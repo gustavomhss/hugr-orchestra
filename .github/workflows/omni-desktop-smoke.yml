@@ -39,6 +39,10 @@ on:
         description: Launch with an existing migrated database and four historical pinned backups
         default: false
         type: boolean
+      repeat_stock:
+        description: Repeat one exact packaged artifact on three fresh Intel runners with stock credentials
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -47,13 +51,37 @@ permissions:
 jobs:
   mac-preview:
     if: ${{ !inputs.startup_ui_only }}
-    name: Package current dev for Mac Intel
+    name: Package current dev for Mac Intel${{ inputs.repeat_stock && format(' stock repeat {0}/3', matrix.sample) || '' }}
     runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        sample: ${{ fromJSON(inputs.repeat_stock && '[1,2,3]' || '[1]') }}
     timeout-minutes: 35
     defaults:
       run:
         shell: bash
     steps:
+      - name: Require an exact stock-path repeat request
+        if: inputs.repeat_stock
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          REUSED_RUN: ${{ inputs.reuse_packaged_run }}
+          EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
+          EXPECT_LIVE_TREE: ${{ inputs.expect_live_tree }}
+          MIGRATED_PROFILE: ${{ inputs.migrated_profile }}
+        run: |
+          set -euo pipefail
+          [[ "$REUSED_RUN" =~ ^[0-9]+$ ]]
+          [[ "$EXPECT_BUNDLED_CLI" == true ]]
+          [[ "$EXPECT_LIVE_TREE" == true ]]
+          [[ "$MIGRATED_PROFILE" == true ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN" |
+            jq -e --arg sha "$SOURCE_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN/artifacts?per_page=100" |
+            jq -e 'any(.artifacts[]; .name == "activity-monitor-mac-intel" and .expired == false)' >/dev/null
       - name: Checkout the requested source
         if: inputs.migrated_profile || (inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == '')
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -141,9 +169,10 @@ jobs:
           spctl --assess --type execute "$app"
           jq -n --arg sha "$SOURCE_SHA" --arg run "$SIGNED_RUN" --arg app "$app" '{sourceSHA:$sha,signedRun:$run,executable:($app + "/Contents/MacOS/HuGR Orchestra"),resources:($app + "/Contents/Resources")}' > build.json
       - name: Measure startup and read the declared cache in packaged Desktop
-        timeout-minutes: 6
+        timeout-minutes: ${{ inputs.repeat_stock && 16 || 6 }}
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
+          QUALIFICATION_SAMPLE: ${{ matrix.sample }}
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
           SIGNED_RUN: ${{ inputs.signed_desktop_run }}
           EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
@@ -620,7 +649,7 @@ jobs:
                 console.log("The first trusted Live recovery request opened the Mac outbox")
               }
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, sample: Number(process.env.QUALIFICATION_SAMPLE), migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
@@ -659,7 +688,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: activity-monitor-mac-first-use-evidence
+          name: activity-monitor-mac-first-use-evidence${{ inputs.repeat_stock && format('-{0}', matrix.sample) || '' }}
           path: |
             ${{ runner.temp }}/activity-monitor/mac-first-use.json
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
