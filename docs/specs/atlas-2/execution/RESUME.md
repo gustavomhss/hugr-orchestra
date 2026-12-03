@@ -1,12 +1,46 @@
-# Continuidade R35 — candidato funcionalmente qualificado, medição em execução
+# Ponto atual de retomada — R35
 
-Em 2026-12-03, a recuperação publicou o checkpoint R34 em `5e7d18488aa77a89840e800289779b3925cc71bb` e avançou o candidato de primeiro mapa até `b96c055f5f416b246773cc05c07f6239d888f9e0`. Server `47131498375` (16/521), UI `47132373967`, tipos `47132383743` e página de produção `47132394330` concluíram com testes/cleanups SUCCESS. As falhas iniciais de include E2E e request/config têm correções explícitas e devem permanecer no histórico.
+**Candidato funcional qualificado; medição completa revisada; performance ainda aberta.** Campanha **IN_PROGRESS / NOT_GRANTED**, performance **NOT_CERTIFIED**, humanos **0/5** e C05 **CLOSED**. Este bloco substitui a nota intermediária de R35; todo o histórico R34 e anterior permanece literalmente após o separador.
 
-Medição representativa iniciada em `47133493251`, snapshot `0bcf20c15fb5211da09fd0643662943881ab6c22`, com protocolo/harness/request R33 inalterados. Não antecipar resultado nem promover o workflow verde a performance PASS. Base de produto fixa R34/dev `528d34c`; dev foi observado em `b2437db`, sem incorporar esse avanço à medição. Ver [CURRENT.md](CURRENT.md).
+## Fonte e trabalho concluído
 
-Campanha **IN_PROGRESS / NOT_GRANTED**, performance **NOT_CERTIFIED**, humanos **0/5**, C05 **CLOSED**. Próximo: revisar a coleta, registrar evidências, conferir guards do HEAD efetivo e continuar o gargalo técnico remanescente. Sem merge em dev, deploy ou execução local de produto.
+Fonte medida: `b96c055f5f416b246773cc05c07f6239d888f9e0`, branch `atlas-first-map`, sobre R34 `1dd9750` / dev fixado `528d34c`. O checkpoint R34 foi publicado em `5e7d184`; a composição intermediária do mesmo PR #1836 foi `d38334b`. O HEAD de revisão vigente e seus guards finais estão no [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836). Ver [CURRENT.md](CURRENT.md) e [índice R35](evidence/r35/README.md).
+
+O candidato implementa reuso de provas para folhas primitivas congeladas, comparação inicial sem serialização desnecessária, snapshot em signal com quatro publicações em batch e templates SVG por documento. Protocol/API pública/outputs nativos não mudaram. Sete caminhos incluem regressões e include E2E explícito de icons.ts.
+
+Gates Linux concluídos: Server `47131498375` **16 testes/521 assertions**, UI/modelo `47132373967` **39/173**, tipos combinados `47132383743` **1 pass** incluindo E2E, página de produção `47132394330` **1 pass**, nove GETs e zero erros. Execuções e cleanups SUCCESS. Os dois PNGs únicos da página foram revisados. HTTP/SSE desse E2E são sintéticos. As falhas iniciais TS6307 e request/config continuam preservadas com suas correções, sem reclassificação.
+
+## Medição R35 concluída — não repetir por documentação
+
+[Run 47133493251](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47133493251), snapshot `0bcf20c15fb5211da09fd0643662943881ab6c22`, único pai b96c055 e único delta `.ci-run.json`: **306/306 observações, 102 por operação**, três repeats, sem falhas/skips/retries/flaky. Auditoria independente **4.181 PASS / zero FAIL**, com **204/204 Event Timing** qualificados.
+
+| Operação | Bitmap p95 | DOM p95 | Event Timing p95 | Meta |
+| --- | ---: | ---: | ---: | ---: |
+| Primeiro mapa indexado | 3.446,4 ms | 3.307,3 ms | Não aplicável | 2.000 ms |
+| Escopo em cache | 402,7 ms | 156,5 ms | 124–132 ms | 500 ms |
+| Seleção | 428,6 ms | 194,9 ms | 92–100 ms | 100 ms |
+
+O escopo tem suporte no limite primário. A seleção possui suporte suplementar exatamente até 100 ms, sem margem, enquanto seu bitmap primário continua acima da meta. O primeiro mapa permanece acima de 2.000 ms. **RES-05 OPEN; NOT_CERTIFIED**. Não trocar relógios, descontar overhead, somar percentis ou promover workflow verde a aceite de desempenho.
+
+O corpus tem **21.693 objetos / 71.120 arestas / 8.871 documentos** e manifesto `09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479`, igual entre repeats. A consistência nativa mixed e as ausências originais continuam explícitas. O ZIP integral de 102.623.017 bytes e seus 354 membros foram preservados sem perda. Treze arquivos PNG foram abertos diretamente, cobrindo 11 classes; outros 293 foram vinculados por bytes idênticos, sem inflar inspeções.
+
+A diferença descritiva do mapa R33→R35 é 3.497,3→3.446,4 ms. Ela não isola causalidade/corpus. Request, protocolos e instrumento são idênticos; dois arquivos do hospedeiro removem um perfil opt-in que estava desativado no baseline. Não repetir a afirmação ampla de harness integralmente idêntico da nota intermediária d38334b.
+
+## Próxima intervenção sustentada
+
+Ler [next-bottleneck.json](evidence/r35/reviews/next-bottleneck.json). Snapshot TTFB p95 1.500,3 ms; responseEnd p95 2.366,2 ms desde navegação; cauda por linha responseEnd→DOM p95 1.028,1 ms, com 31/102 acima de 800 ms. Review termina antes do snapshot em todos os pares; sua rede não é a última resposta nesta amostra. Não somar essas distribuições.
+
+O corpo de 21.675.423 bytes cabe no limite de 64 MiB. A contagem histórica de budgets não demonstra admissão/hits do input R35: faltam telemetria real e atributos JavaScript que não sobrevivem ao JSON. Próximo passo finito: coleta Linux curta com fases read/capture/hash/catalog, eligibility/equality/clone/serialize, admissão/hits e trace de recebimento→parse/modelo→DOM; só então escolher outro patch e medir sua eficácia. Conservar leitura fresca/fingerprint. A latência fria de Ownership é uma frente separada.
+
+A revisão independente também registrou uma [intercalação preexistente entre owners](evidence/r35/reviews/preexisting-stale-owner.json), ainda apenas inferida estaticamente, com roteiro mínimo de regressão. O signal não foi apresentado como correção desse fluxo. Confirmar essa sequência em teste antes de ampliar garantias de cancelamento.
+
+Os guards intermediários de d38334b passaram: `47134278156` com 78 regras, zero gates/erros e 151 warnings do PR; `47134278124` com detector aprovado e execução funcional Own skipped. Conferir os checks do HEAD publicado no PR; não reatribuir o resultado intermediário. O merge sintético observado foi limpo com dev b2437db, mas o produto medido usa a base fixada.
+
+Sem merge em dev, deploy ou execução local de produto. AT2-UX-FIND permanece **0/5**, duas tarefas por pessoa e ≥4/5 por tarefa em até 240 s sem orientação. O gate externo não substitui nem suspende o trabalho técnico. C05 está **CLOSED**.
 
 ---
+
+## Histórico R34 e anterior preservado literalmente
 
 # Ponto atual de retomada — R34
 

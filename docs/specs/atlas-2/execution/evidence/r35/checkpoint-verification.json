@@ -1,0 +1,12 @@
+{
+  "schema": "atlas-r35-checkpoint-verification-v1",
+  "newOrChangedMarkdownLinksChecked": 40,
+  "missingNewLinks": [],
+  "historicalResumeSuffixBytes": 111472,
+  "historicalResumeSuffixSha256": "9c17de774cdeea892de92b3c4e03527cb1adb6a3c9c9bf69c6a87bb3959c752c",
+  "historicalSuffixByteExact": true,
+  "historicalUnchangedLinksNotReaudited": true,
+  "productSource": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "publicationBase": "d38334b270acd08e11c1f2425f647ce462f68886",
+  "scope": "Documentation and evidence only; no local product/test/build/typecheck execution. Final GitHub tree/commit and guards must be verified after publication."
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "runId": 47133493251,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47133493251",
+  "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "snapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "originalArchive": {
+    "path": "/workspace/scratch/3059f8fa30dc/inputs/atlas-r35-performance.zip",
+    "bytes": 102623017,
+    "sha256": "794b600c90732162380429cd613ec9a640eeeaf4f9cc2adf1ebf42b96e985d8a",
+    "members": 354,
+    "bindingBasis": "Archive size/hash, member count, CRC and extraction verified by coordinating agent before this inventory task; identity supplied in task."
+  },
+  "artifactDirectory": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence",
+  "inventoryMethod": "Prepared script executed against extracted originals; it verified every referenced PNG and receipt, PNG structure, dimensions, full byte/RGB class equality, and source hashes unchanged at completion.",
+  "scriptPath": "/workspace/scratch/3059f8fa30dc/r35-image-review/prepared/inventory_images.py",
+  "scriptSha256": "b6e086886ef8ec88b9e6e68739cd4332e8d4671bf05a8f7431d2a2d59b79855e",
+  "visualReviewStatus": "PENDING",
+  "directlyViewedByInventoryAgent": 0
+}

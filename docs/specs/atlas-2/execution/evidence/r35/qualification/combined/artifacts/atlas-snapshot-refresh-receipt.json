@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "qualification": "FOCAL_PRODUCTION_PAGE_REFRESH_WITH_SYNTHETIC_HTTP_DATA",
+  "outcome": "COMPLETED",
+  "source": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+  "bundle": "production",
+  "provenance": {
+    "kind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+    "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+    "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+  },
+  "trigger": "Simulated window focus through the installed AtlasPage listener; fixed Date advances past its existing throttle.",
+  "limits": [
+    "No real repository/store or native HTTP server qualification.",
+    "No performance, physical focus, human findability or global acceptance claim.",
+    "The identical-response step verifies visible stability, not internal object or memo identity."
+  ],
+  "head": "2222222222222222222222222222222222222222",
+  "manifestId": "synthetic-ui-manifest-head",
+  "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+  "snapshotDigests": {
+    "original": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743",
+    "replacement": "3ce8f9a4c7361072643f2d00a72a26c3c00f0401a14b2f0320bf79b3bf5d2027"
+  },
+  "completed": [
+    "initial-selected-reading",
+    "replacement-visible-with-selection",
+    "identical-response-preserves-visible-result"
+  ],
+  "captures": [
+    {
+      "stage": "before",
+      "sha256": "4484a19c1bb7ed6eecbb618dc6440dd943db9883e56aa3014cb7f9dcc754bec5",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts"
+    },
+    {
+      "stage": "after-identical-refresh",
+      "sha256": "b8f0b6469867c8b7eb01fa409ffc9bed9d44e2fba375731a3beb496a66796223",
+      "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "body": null,
+      "responseDigest": "bcfaf3d3ba9808557d1598cd42d00072fed53fefb6240af4d9d3d901df900eba"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/review",
+      "body": null,
+      "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/genesis/knowledge",
+      "body": null,
+      "responseDigest": "9be1456940b0be1031a68cc316303864fcc830e2ede2b5d2c69bafc44dca7524"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "body": null,
+      "responseDigest": "561130be37b474e674fd75058bc6a3a5e7a679acfcc7c36d1a3a8e464ef7c100"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/review",
+      "body": null,
+      "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/genesis/knowledge",
+      "body": null,
+      "responseDigest": "9be1456940b0be1031a68cc316303864fcc830e2ede2b5d2c69bafc44dca7524"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "body": null,
+      "responseDigest": "561130be37b474e674fd75058bc6a3a5e7a679acfcc7c36d1a3a8e464ef7c100"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/review",
+      "body": null,
+      "responseDigest": "de1440af561eefcbdbcef393fcb8803bd176a30df7448445e059bee7a3788be3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/genesis/knowledge",
+      "body": null,
+      "responseDigest": "9be1456940b0be1031a68cc316303864fcc830e2ede2b5d2c69bafc44dca7524"
+    }
+  ],
+  "unexpected": [],
+  "pageErrors": [],
+  "cleanup": [
+    {
+      "resource": "page",
+      "complete": true
+    },
+    {
+      "resource": "synthetic-event-stream",
+      "complete": true
+    }
+  ],
+  "failure": null
+}

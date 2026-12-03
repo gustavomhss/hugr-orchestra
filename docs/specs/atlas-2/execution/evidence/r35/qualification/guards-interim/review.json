@@ -1,0 +1,117 @@
+{
+  "schema": "atlas.r35.guards-interim.review.v1",
+  "state": "PASS_FOR_INTERIM_HEAD",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pr": 1836,
+  "source": "d38334b270acd08e11c1f2425f647ce462f68886",
+  "sourceTree": "f1ff9ffc179838d45d3caeb213f51dff1acceaee",
+  "parents": [
+    "5e7d18488aa77a89840e800289779b3925cc71bb",
+    "b96c055f5f416b246773cc05c07f6239d888f9e0"
+  ],
+  "checkout": {
+    "sha": "3be6e2ed5d9b9fde84c4e0cd3c5125ffb94470b8",
+    "tree": "de2bee66dd2282d6f5227b43cf149b37f671297c",
+    "parents": [
+      "b2437db1424a31351863ceda6c2920119cd4ab83",
+      "d38334b270acd08e11c1f2425f647ce462f68886"
+    ]
+  },
+  "guards": {
+    "run": 47134278156,
+    "job": 144352002996,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47134278156",
+    "summary": {
+      "rules": 78,
+      "changedPaths": 912,
+      "gateFindings": 0,
+      "warnFindings": 151,
+      "errors": 0
+    },
+    "configuredBase": "origin/dev",
+    "effectiveRulesBase": "b2437db1424a31351863ceda6c2920119cd4ab83",
+    "effectiveRulesBaseEvidence": "The job log records checkout of synthetic merge 3be6e2ed with first parent b2437db and runner --base origin/dev. Its run.ts resolves merge-base(origin/dev, HEAD). The synthetic merge contains b2437db as a parent. The runner and rules were preflight-verified unchanged between 528d and b243.",
+    "reportedEventBase": "528d34c0873a1286f9d7b18ca2bebe6dd16982bb",
+    "warningCounts": {
+      "binary-added": 111,
+      "dep-new-added": 2,
+      "large-file": 25,
+      "test-timeout-raised": 13
+    },
+    "incrementalFindings": {
+      "source": 0,
+      "docs": 10,
+      "binaryAdded": 9,
+      "largeFile": 1
+    },
+    "approvalLabelsModifiedByThisTask": false
+  },
+  "atlasGuard": {
+    "run": 47134278124,
+    "job": 144352003498,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47134278124",
+    "detectorBase": "528d34c0873a1286f9d7b18ca2bebe6dd16982bb",
+    "detectorHead": "d38334b270acd08e11c1f2425f647ce462f68886",
+    "detectorResult": "No Own-anchored path changed; nothing to guard.",
+    "functionalSteps": "skipped",
+    "interpretation": "Successful change detection only; no new functional Own snapshot qualification."
+  },
+  "mergeability": {
+    "observedMergeable": true,
+    "observedState": "unstable",
+    "observedBeforeChecksFinished": true,
+    "mergeCommit": "3be6e2ed5d9b9fde84c4e0cd3c5125ffb94470b8"
+  },
+  "scopeLimits": [
+    "These checks qualify exactly d38334b (executed on PR synthetic merge 3be6e2ed); they do not qualify a later evidence checkpoint.",
+    "Full PR warnings include historical changes. Ten findings map to the 54 newly composed paths; all ten are R34 evidence archive warnings.",
+    "Performance, user sessions and cold ownership are separate gates.",
+    "No guard, test, build or typecheck ran locally; no GitHub mutation or extra CI run was performed."
+  ],
+  "artifacts": [
+    {
+      "path": "guards-job.log.gz",
+      "bytes": 28302,
+      "sha256": "1735ab947539206958286b62e9c2fdf2981c93fab03ec3840552fcfacafd8018",
+      "restoredBytes": 207020,
+      "restoredSha256": "2235080a9fe9dec14298157eab89a908405bc70d6a52f77071dc36b20bc894e1",
+      "encoding": "gzip(utf-8)"
+    },
+    {
+      "path": "atlas-guard-job.log.gz",
+      "bytes": 24944,
+      "sha256": "3354d882965e8f03bf73b20618704139bf61856104d9267077009e2f6967a51b",
+      "restoredBytes": 154520,
+      "restoredSha256": "61bee808362ddfc74fe920b6e7b1d844882589ef2018ffb8eb5390bfd806d298",
+      "encoding": "gzip(utf-8)"
+    },
+    {
+      "path": "github-metadata.json",
+      "bytes": 40503,
+      "sha256": "30708333ac7b76b7c8584b445d21a698d8783bb1bd695e5a95e0a544d94c34d8",
+      "restoredBytes": 40503,
+      "restoredSha256": "30708333ac7b76b7c8584b445d21a698d8783bb1bd695e5a95e0a544d94c34d8",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "findings.json",
+      "bytes": 39687,
+      "sha256": "537745f10bbd428623dbb6c8c8a2bc708b823294f7dfb6bb7a6dab8ce81988b1",
+      "restoredBytes": 39687,
+      "restoredSha256": "537745f10bbd428623dbb6c8c8a2bc708b823294f7dfb6bb7a6dab8ce81988b1",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2841,
+      "sha256": "b202e03bc217f3d1b8a5490f8eacec5ee017b7da7f8630775f94a5ee7be199f7",
+      "restoredBytes": 2841,
+      "restoredSha256": "b202e03bc217f3d1b8a5490f8eacec5ee017b7da7f8630775f94a5ee7be199f7",
+      "encoding": "utf-8"
+    }
+  ]
+}

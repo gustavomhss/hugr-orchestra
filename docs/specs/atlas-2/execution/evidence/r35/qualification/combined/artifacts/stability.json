@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "result": "clean",
+  "admitted": true,
+  "executed": 1,
+  "skipped": 0,
+  "flaky": 0,
+  "retried": 0,
+  "attempts": 1,
+  "unapproved": [],
+  "cases": [
+    {
+      "id": "e7326072c09e8b6ca0e9-ba4ddf1b822bc273278f",
+      "file": "e2e/orchestra/atlas-snapshot-refresh.spec.ts",
+      "title": "Atlas refresh replaces label and relations under the same HEAD and manifest while keeping selection @production-channel",
+      "critical": false,
+      "outcome": "expected",
+      "attempts": 1
+    }
+  ],
+  "sourceSha": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+  "runId": 47132394330,
+  "runAttempt": 1,
+  "shard": "local"
+}

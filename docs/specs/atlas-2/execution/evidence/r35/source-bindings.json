@@ -1,0 +1,321 @@
+{
+  "schema": "atlas-r35-source-binding-v1",
+  "source": {
+    "base": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+    "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "tree": "ec8785f3547da4436ff30a27d9d33bfaffde2215",
+    "branch": "atlas-first-map",
+    "files": [
+      "packages/app-shell/e2e/orchestra/atlas-snapshot-refresh.spec.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+      "packages/server/src/atlas-snapshot-response.ts",
+      "packages/server/test/atlas-snapshot-response.test.ts",
+      "packages/app-shell/test-browser/atlas-snapshot-model.test.ts",
+      "packages/app-shell/e2e/tsconfig.json"
+    ],
+    "parent": "ed4a63c0a9d8e60e83d202cf355261f62cce4843"
+  },
+  "snapshot": {
+    "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "tree": "ceeacfceee5b6e6f07c800783613d02407f4cba1",
+    "snapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+    "branch": "ci-run-linux-atlas-r35-performance",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "requestBlob": "0244aaa826addf58860689d37a160e8164205124",
+    "baselineRequest": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+    "population": 306
+  },
+  "performanceExecution": {
+    "status": "ahead",
+    "ahead": 1,
+    "behind": 0,
+    "mergeBase": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "parents": [
+      {
+        "sha": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+        "parents": [
+          "b96c055f5f416b246773cc05c07f6239d888f9e0"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": ".ci-run.json",
+        "status": "added",
+        "blob": "0244aaa826addf58860689d37a160e8164205124"
+      }
+    ],
+    "onlyRequestDelta": true
+  },
+  "interimComposition": {
+    "sha": "d38334b270acd08e11c1f2425f647ce462f68886",
+    "tree": "f1ff9ffc179838d45d3caeb213f51dff1acceaee",
+    "parents": [
+      "5e7d18488aa77a89840e800289779b3925cc71bb",
+      "b96c055f5f416b246773cc05c07f6239d888f9e0"
+    ],
+    "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "branch": "atlas-integration-r32",
+    "docFiles": 47,
+    "status": "ahead",
+    "ahead": 2,
+    "behind": 0,
+    "mergeBase": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "files": [
+      {
+        "path": "docs/specs/atlas-2/execution/CURRENT.md",
+        "status": "modified",
+        "blob": "570546a7f88a6385838c64975aab54fa9905ed63"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/RESUME.md",
+        "status": "modified",
+        "blob": "9618fdc92e3e0b7e02b0f361dc5c55354a5584b9"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "status": "added",
+        "blob": "ebaa6326d42a743c1496a1687e1687bfc084f38e"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/checkpoint-review-pre-diagnostic.json",
+        "status": "added",
+        "blob": "ae689b31df2568c1edca28448ea75c7c847a1dac"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/integration-review.json",
+        "status": "added",
+        "blob": "e02c532d5d41f4fa0c2a006c3c0024395e94e68f"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "status": "added",
+        "blob": "77dbb01058e5a8ab06cc8395cbdb2b21f56ddcb7"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/native-review/analyze_native.py",
+        "status": "added",
+        "blob": "09e9c7fe34610610c62ef8aaf08ae31613393440"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/native-review/review.json",
+        "status": "added",
+        "blob": "f55a84ed14c4a6d5996a1fa9a5f25153dfbe26d4"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/native-review/source-bindings.json",
+        "status": "added",
+        "blob": "1b714464c2da670bd518180b83147486525cbae0"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "status": "added",
+        "blob": "ab0345223cd360b253b744fe29940694c9f9913c"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/analysis-preservation.json",
+        "status": "added",
+        "blob": "375933039c011072d1e4f10aaafe28c56bf08cc6"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-contract.json",
+        "status": "added",
+        "blob": "8aa06736abce0198ceb80f6e8fc4e7bd087e28c4"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-reconciliation.json",
+        "status": "added",
+        "blob": "278cc6df624a84a58ae7c0bb9f7219139e0cc119"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit_navigation.py",
+        "status": "added",
+        "blob": "a950709f209f871dfb4606aa538a058a99c622ac"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/bitmap-review.json",
+        "status": "added",
+        "blob": "0b43b502736683517e66960aa42fbb4daa96bb70"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/e2e-types-metadata.json",
+        "status": "added",
+        "blob": "0ecbb17be1b458cc0d470374682a6ee521da5d39"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/e2e-types-workflow.log.gz",
+        "status": "added",
+        "blob": "e49de5bf14a71213664ba9429d3d32e20e8991b2"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/execution-ci-run.json",
+        "status": "added",
+        "blob": "f955a386c95df17ca7fb9ad8767efbdea773168a"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/first-map.png",
+        "status": "added",
+        "blob": "6fbccdc36a66deb26065340d1f1b6dfa38ef8bfb"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/github-evidence-metadata.json",
+        "status": "added",
+        "blob": "f81f02501fadbf36c40f137d942827662e875af5"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/github-execution-bindings.json",
+        "status": "added",
+        "blob": "469ab1ff6272bbcd4a3456e72597730c379508e8"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/harness-review.json",
+        "status": "added",
+        "blob": "7079fa5c925bab2735e30c99aaa5f2942ba777bc"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/independent-audit.json.gz",
+        "status": "added",
+        "blob": "8407073b82e651fd00011adc64c28048fac1aa4e"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/preservation.json",
+        "status": "added",
+        "blob": "63fa3be0ce68d4eb62989a690eda8b74d7db6b59"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/preserve_artifact.py",
+        "status": "added",
+        "blob": "02aa90e1dd55ae98df9202276891f2ae18c52dd7"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part01",
+        "status": "added",
+        "blob": "bfb32b8dd17d0303181ef932983559896b0d3043"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part02",
+        "status": "added",
+        "blob": "08ce2ab7c9a10a344d9a661fe92403f36ed81c1c"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/request.json",
+        "status": "added",
+        "blob": "f955a386c95df17ca7fb9ad8767efbdea773168a"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/runner-ci-run.compact.json",
+        "status": "added",
+        "blob": "f747fd7734730e2133be3f0f1888397e09b8a428"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/runner-request-baseline.diff",
+        "status": "added",
+        "blob": "f1a10defa5b19f26e560ff45e96e6eff98bcd4b4"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/source-bindings.json",
+        "status": "added",
+        "blob": "436938fb27b7e13a0ae69247e128e72035a6a460"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/source-manifest.json",
+        "status": "added",
+        "blob": "09b4a55269b7eecca08a079de8d36bb98dc0eeda"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/ui-diagnosis.json",
+        "status": "added",
+        "blob": "1a3e78c1e9282c0bf213e7f2f8a2c4caf9ba1f91"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/workflow.log.gz",
+        "status": "added",
+        "blob": "bcd775a9ecfffe59e98bbfe2ddca5380578baa70"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/consumer-metadata.json",
+        "status": "added",
+        "blob": "c32559376c64a6b95392e843bf55a5439f220081"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/consumer-workflow.log.gz",
+        "status": "added",
+        "blob": "770a0902fdb4332783cfbeba7ff4df3467d63c4d"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/core-metadata.json",
+        "status": "added",
+        "blob": "677841a3bc3421a0c32ae3a7f7550db25c35c7fd"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/core-workflow.log.gz",
+        "status": "added",
+        "blob": "d2a8a09c91768a9c8129f3a96f452e0658a2707c"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/gates.json",
+        "status": "added",
+        "blob": "ce9fff3e90ba89e275ac6030e2c07828b0e7641e"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/source-bindings.json",
+        "status": "added",
+        "blob": "007c12af03c8b43ff74d528c38bf96bde77b12bb"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/types-metadata.json",
+        "status": "added",
+        "blob": "5feccc947c50618d53c061195e2ac289515bcb27"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/types-workflow.log.gz",
+        "status": "added",
+        "blob": "35925aa57b14bf583a1eaa9ef16e3747d2f95a03"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/recovery-checkpoint-verification.json",
+        "status": "added",
+        "blob": "04727036863bca0959e30d41f15513e4bead5259"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "status": "added",
+        "blob": "921dd9a72b889c70a6e7a50725e6e075b0224d28"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/preservation.json",
+        "status": "added",
+        "blob": "0820db3c2d38baef94bfb5bfacad1bb1c18dd5da"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/resource-waits.json.gz",
+        "status": "added",
+        "blob": "2ecf7087c96166b8494ccebd97edf448557790f1"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/resource-waits.py",
+        "status": "added",
+        "blob": "54243ac3a664453ddb1b8e16f16df208799b063e"
+      }
+    ],
+    "allDifferencesDocumentation": true
+  },
+  "limits": [
+    "Product tree equality does not transfer the measured checkout corpus, manifest or performance values to later documentation commits.",
+    "Performance remains NOT_CERTIFIED pending collection and evidence review."
+  ]
+}

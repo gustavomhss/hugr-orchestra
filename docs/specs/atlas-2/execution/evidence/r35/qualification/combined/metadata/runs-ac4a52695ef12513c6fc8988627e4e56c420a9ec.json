@@ -1,0 +1,14 @@
+{
+  "workflow_runs": [
+    {
+      "id": 47132383743,
+      "name": "test-ci",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 9636,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47132383743/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47132383743/logs",
+      "workflow_id": 375813162
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "atlas-r35-root-visual-review-v1",
+  "reviewer": "root",
+  "runId": 47133493251,
+  "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "snapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "method": "Original files opened with view_image at their full 1440x900 resolution; no generated images, crops or contact sheets. Exact-byte duplicates remain labeled as duplicates, not distinct visual states.",
+  "directlyOpenedFiles": 6,
+  "distinctByteClasses": 4,
+  "files": [
+    {
+      "queueIndex": 2,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-020.png",
+      "repeat": 0,
+      "operation": "indexedFirstUsefulMap",
+      "sampleIndex": 20,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "sha256": "b60fe648ff2de03ead36ea75b6cf2f17a3d8978627bf5f7279cfc1b7caa36af6",
+      "bytes": 313138,
+      "directlyViewed": true,
+      "resolution": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": "Atlas scope map is visible with kit, sheets, v2, views and source-file cards; consumer/dependency columns and relationship arrows are present. No selected inspector or loading/error overlay.",
+      "result": "USEFUL_EXPECTED_STATE_OBSERVED"
+    },
+    {
+      "queueIndex": 8,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      },
+      "sha256": "670bae3a41e9a0a9e2ccf095760cca423b8f8e4cc897a958fde8917b63314ff2",
+      "bytes": 356891,
+      "directlyViewed": true,
+      "resolution": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": "atlas-api.ts is visibly selected with a blue outline and matching inspector title/path. The map is scrolled to the selected row. Purpose/ownership absence is explicitly displayed as returned data, without an error overlay.",
+      "result": "USEFUL_EXPECTED_STATE_OBSERVED"
+    },
+    {
+      "queueIndex": 9,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "repeat": 0,
+      "operation": "cachedScope",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selection": null
+      },
+      "sha256": "a8e7bcf15830363c65b4d1709077d08e0c841f37f1849bc76f8af3d3ec5eedaa",
+      "bytes": 312768,
+      "directlyViewed": true,
+      "resolution": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": "The v2 scope title, breadcrumb and activity-history.tsx card are visible together with neighboring files and dependency/consumer columns. No selected inspector.",
+      "result": "USEFUL_EXPECTED_STATE_OBSERVED"
+    },
+    {
+      "queueIndex": 10,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-001.png",
+      "repeat": 2,
+      "operation": "cachedScope",
+      "sampleIndex": 1,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "selection": null
+      },
+      "sha256": "381a60419cb5324d00eacb79ea572651650255e1e5f83f7f225513738d1d7253",
+      "bytes": 313140,
+      "directlyViewed": true,
+      "resolution": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": "The parent Atlas scope is restored; v2 and kit cards are visible with the same populated map layout and no selected inspector.",
+      "result": "USEFUL_EXPECTED_STATE_OBSERVED"
+    },
+    {
+      "queueIndex": 11,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-000.png",
+      "repeat": 1,
+      "operation": "indexedFirstUsefulMap",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "sha256": "381a60419cb5324d00eacb79ea572651650255e1e5f83f7f225513738d1d7253",
+      "bytes": 313140,
+      "directlyViewed": true,
+      "resolution": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": "The first useful map for repeat 1 displays the populated Atlas scope, kit card, relations and neighboring columns. The bytes are exactly identical to the represented parent-scope class.",
+      "result": "USEFUL_EXPECTED_STATE_OBSERVED"
+    },
+    {
+      "queueIndex": 12,
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-000.png",
+      "repeat": 2,
+      "operation": "indexedFirstUsefulMap",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "sha256": "381a60419cb5324d00eacb79ea572651650255e1e5f83f7f225513738d1d7253",
+      "bytes": 313140,
+      "directlyViewed": true,
+      "resolution": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": "The first useful map for repeat 2 displays the populated Atlas scope, kit card, relations and neighboring columns. The bytes are exactly identical to the represented parent-scope class.",
+      "result": "USEFUL_EXPECTED_STATE_OBSERVED"
+    }
+  ],
+  "limits": [
+    "Utility of the captured map/selection state only; no assertion of physical presentation time or unaided human findability.",
+    "The visible lower portions of large maps continue below the viewport; no claim to have inspected every offscreen object.",
+    "The selected-object inspection intentionally observes explicit missing-purpose/ownership content without reopening C05 or inferring new native facts."
+  ]
+}

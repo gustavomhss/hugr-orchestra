@@ -1,0 +1,7 @@
+{
+  "content": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./test-browser/lean-types.test.ts\",\"-t\",\"^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$\"],\"env\":{}}",
+  "encoding": "utf-8",
+  "sha": "64e4e4cf650a7b4e4c6f064e039ac1976ea222a7",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/ac4a52695ef12513c6fc8988627e4e56c420a9ec/.ci-run.json",
+  "display_title": ".ci-run.json"
+}

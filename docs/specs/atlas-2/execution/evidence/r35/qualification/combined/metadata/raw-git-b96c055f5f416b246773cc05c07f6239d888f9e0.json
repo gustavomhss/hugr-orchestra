@@ -1,0 +1,35 @@
+{
+  "sha": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "node_id": "C_kwDOU78kOtoAKGI5NmMwNTVmNWY0MTZiMjQ2NzczY2MwNWMwN2Y2MjM5ZDg4OGY5ZTA",
+  "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "author": {
+    "name": "gustavomhss",
+    "email": "gmhelmold@gmail.com",
+    "date": "2026-12-03T14:55:21Z"
+  },
+  "committer": {
+    "name": "gustavomhss",
+    "email": "gmhelmold@gmail.com",
+    "date": "2026-12-03T14:55:21Z"
+  },
+  "tree": {
+    "sha": "ec8785f3547da4436ff30a27d9d33bfaffde2215",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/ec8785f3547da4436ff30a27d9d33bfaffde2215"
+  },
+  "message": "fix(atlas): publish whole snapshots without recursive store adoption\n\nKeep the immutable reading in one Solid signal behind the existing typed state getter. Batch snapshot, review and status transitions and extend the real reactive-consumer regression for atomic pairs. Include the imported icon vocabulary in the E2E type project and scope the coverage locator to the explorer read strip.",
+  "parents": [
+    {
+      "sha": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ed4a63c0a9d8e60e83d202cf355261f62cce4843"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}
