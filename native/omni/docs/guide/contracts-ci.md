@@ -60,13 +60,23 @@ The workflow shares the checkout at `/repo` across three native guests:
 
 | Guest | Preparation | Qualification |
 | --- | --- | --- |
-| `rust:1.98-alpine` | `nodejs npm git gcc musl-dev coreutils procps`; checked-in Rust toolchain | Native Rust tests and static musl fixture |
+| `rust:1.98-alpine` | `nodejs npm git gcc musl-dev coreutils procps bash`; checked-in Rust toolchain | Native Rust tests and static musl fixture |
 | `node:24-alpine` | `git coreutils procps`; `HUGR_NODE24` points to this guest's Node | Node 24 contract and idioms |
 | `node:22-alpine` | `git tar python3 coreutils procps`; prepared Bun 1.4.5 | Node 22, Bun, aggregate verification, existing installed SDK |
 
 Each guest configures Git's safe directory for the shared checkout. The official
 Node 24 Alpine binary qualifies Node 24 on musl; a GNU npm Node binary is not used
 as a substitute. The Node 22 guest remains the installed SDK consumer.
+
+The Rust host-death tests execute `kill -s SIGNAL -- TARGET`. Alpine's coreutils
+and procps builds exclude `kill`, leaving the BusyBox applet, which rejects that
+syntax. The Rust guest therefore puts a two-line Bash-builtin forwarding command
+in a private temporary PATH directory. It forwards every argument and exit status
+without changing the tests. The workflow records the Bash package/hash and command
+hash, then checks external command resolution with signal 0 before starting Rust.
+This test-only directory is discarded with the guest; no product dependency changes.
+See Alpine's [coreutils build](https://github.com/alpinelinux/aports/blob/3.24-stable/main/coreutils/APKBUILD)
+and [procps-ng build](https://github.com/alpinelinux/aports/blob/3.24-stable/main/procps-ng/APKBUILD).
 
 The aggregate verifies the preserved runtime probe and before/after runtime
 hashes without opening paths inside a guest that has already exited. Source,
