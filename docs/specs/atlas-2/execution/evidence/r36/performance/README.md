@@ -33,3 +33,22 @@ A coleta não muda RES-05, C05 ou o aceite humano. O relatório de seleção do 
 A revisão da população R35, no ZIP preservado de SHA-256 `794b600c90732162380429cd613ec9a640eeeaf4f9cc2adf1ebf42b96e985d8a`, encontrou 31 de 102 intervalos `responseEnd → DOM` acima de 800 ms. Por repetição, foram 9/34, 7/34 e 15/34. Em todas, os índices 0, 3, 4, 5 e 10 tiveram cauda longa. Houve 28 casos depois da primeira navegação, incluindo 13 depois do índice 10. O carregamento do documento principal havia terminado até 490,9 ms, antes de qualquer fim de resposta do snapshot observado, a partir de 1.955,2 ms. As diferenças de navegação e as correlações com o fim de rede são descritivas e não localizam trabalho no intervalo posterior.
 
 Na R36, o aquecimento do navegador teve 943,6 ms de cauda. As três linhas instrumentadas tiveram 284,8–331,8 ms, e o controle aos 285,2 ms. Esse padrão, com a ausência de uma causa exclusiva em modelo, codec ou review, não sustenta uma alteração adicional de renderização nesta rodada.
+
+### Confirmação das intervenções na coleta curta
+
+[Run Linux 47199107193](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47199107193), fonte `5cf2dbb6390fd15d6e33177790e72a88a846fa7b`, snapshot `7d0a58e144d0ec8a48b061e5a96060f9b75d7b02`. O [recibo após as intervenções](atlas-r36-optimized-diagnostic.json) tem SHA-256 `148b633b0da8877e8c91f41d1b3823e56c58cb95505995bea2c4aeb7cdb807d6`. A auditoria independente o reconstituiu a partir do log e conferiu o hash. Foram três amostras instrumentadas válidas, mais aquecimento e controle, com seis GETs 200, zero perdas e tamanhos iguais em 5/5.
+
+| Fase, mediana de três linhas | Antes (ms) | Depois (ms) |
+| --- | ---: | ---: |
+| Handler | 1.238,9 | 1.213,0 |
+| Leitura nativa inclusiva | 933,7 | 1.009,8 |
+| Soma dos digests canônicos | 210,4 | 175,0 |
+| Elegibilidade | 151,1 | 77,4 |
+| Igualdade | 130,2 | 168,4 |
+| TTFB | 1.277,5 | 1.227,7 |
+| Navegação ao DOM útil observado | 2.169,5 | 2.075,0 |
+| Fim da resposta ao DOM útil observado | 297,5 | 394,2 |
+
+O número de calls canônicos desceu de 12 para 11 em cada amostra, o que demonstra a remoção dessa repetição. O SCM continuou fazendo as duas consultas frescas. Todos os hits de cache mantiveram leitura fresca e SHA-256. O maior intervalo após o fim de rede voltou a aparecer e atingiu 1.036,9 ms. A seleção continuou parcial, com uma observação inconclusiva e uma vinculada de 108–116 ms.
+
+As contagens do corpus e os tamanhos de resposta são iguais nas duas preparações. Os manifests, o hash do índice e a CPU mudaram. As diferenças de tempo descrevem essas duas coletas. A redução observada na elegibilidade veio acompanhada de aumento na igualdade e ainda não estabelece um ganho global causal. A qualificação representativa usa o produto sem instrumentação e o protocolo original.
