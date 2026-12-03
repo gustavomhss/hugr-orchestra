@@ -75,7 +75,85 @@ jobs:
         with:
           name: omni-win-x64-qa-control-${{ github.sha }}
           path: |
-            native/omni/dist/omni/win32-x64-msvc/artifact-proof.json
+            native/omni/dist/omni/win32-x64-msvc/proof.json
             native/omni/qa/out/qa-ci/
+          if-no-files-found: warn
+          retention-days: 30
+
+  mac-terminal:
+    name: Python PTY diagnostic (${{ matrix.target }})
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'diagnostics'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: darwin-arm64
+            arch: arm64
+          - os: macos-15-intel
+            target: darwin-x64
+            arch: x64
+    env:
+      HUGR_PROOF_HEAD: ${{ github.sha }}
+      HUGR_PROOF_ID: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          architecture: ${{ matrix.arch }}
+      - name: Build the staged binaries on the native image
+        run: node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
+      - name: Capture exit status and terminal bytes from both transports
+        run: node audit-controls/macos-python-pty.mjs qa/out/macos-python-pty
+      - name: Retain PTY observations and input identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-mac-pty-control-${{ matrix.target }}-${{ github.sha }}
+          path: |
+            native/omni/dist/omni/${{ matrix.target }}/proof.json
+            native/omni/qa/out/macos-python-pty/
+          if-no-files-found: warn
+          retention-days: 30
+
+  arm-oracle:
+    name: Windows arm64 independent CIM diagnostic
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'diagnostics'
+    runs-on: windows-11-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          architecture: arm64
+      - name: Prepare a native Rust fixture
+        run: |
+          host=aarch64-pc-windows-msvc
+          if ! command -v rustup >/dev/null; then
+            curl --fail --silent --show-error --location -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$host/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
+            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
+          fi
+      - name: Compare the original queries against native sentinels
+        run: |
+          rustup set default-host aarch64-pc-windows-msvc
+          rustup toolchain install --no-self-update
+          test "$(rustc -vV | sed -n 's/^host: //p')" = aarch64-pc-windows-msvc
+          cargo build --locked --release -p omni-fixture
+          node audit-controls/windows-arm64-cim.mjs "${CARGO_TARGET_DIR:-target}/release/omni-fixture.exe"
+      - name: Retain the phased CIM diagnosis
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-arm64-cim-control-${{ github.sha }}
+          path: ${{ runner.temp }}/omni-arm64-cim-control.json
           if-no-files-found: warn
           retention-days: 30
