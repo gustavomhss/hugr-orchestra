@@ -320,8 +320,13 @@ try {
     lstat(archive).then(() => undefined, (error: NodeJS.ErrnoException) => error.code === "ENOENT" ? true : Promise.reject(error)))
   assert.equal(await sha(executable), toolHash)
   assert.equal(await sha(sentinel), sentinelHash)
-  const emptyReceipt = await waitFor("Empty receipt appears in rendered status", () => evaluate<string>(
-    "[...document.querySelectorAll('[role=\"status\"]')].map(node => node.textContent.trim()).find(text => /^Emptying verified for 1 entries\\.$/.test(text))"), 5_000).catch(() => undefined)
+  const emptyReceipt = await waitFor("Empty receipt appears in rendered status", () => evaluate<string | undefined>(
+    "(() => { const status = [...document.querySelectorAll('[role=\"status\"]')].find(node => " +
+    "node.querySelector(':scope > p')?.textContent.trim() === \"Emptying verified for 1 entries.\"); " +
+    "if (!status) return; const row = [...status.querySelectorAll('details li')].find(item => " +
+    "item.querySelector('code')?.textContent.trim() === " + JSON.stringify(archiveEntries[0]!) +
+    " && item.textContent.includes('Generation 1')); " +
+    "return row ? status.querySelector(':scope > p')?.textContent.trim() : undefined })()"), 5_000).catch(() => undefined)
   const emptyListNotice = await waitFor("Quarantine tab reports no retained entries", () => evaluate<boolean>(
     "document.body.innerText.includes('No registered quarantine entries.') || undefined"), 5_000).catch(() => undefined)
   const emptyReceiptDiagnostic = emptyReceipt && emptyListNotice ? undefined : await captureReceiptDiagnostic("empty-receipt-result.png")
