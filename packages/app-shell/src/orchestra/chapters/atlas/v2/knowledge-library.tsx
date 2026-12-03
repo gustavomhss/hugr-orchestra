@@ -5,7 +5,7 @@ import { useAtlas } from "../atlas-context"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import { openAtlasSheet } from "../sheets/state"
-import { investigationState } from "./state"
+import { investigationHref, investigationState } from "./state"
 import { knowledgeFacts, knowledgeState, type KnowledgeState } from "./knowledge-data"
 import {
   KnowledgeEmpty,
@@ -125,13 +125,27 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
           when={rows().length}
           fallback={
             <KnowledgeEmpty
-              title={language.t("orchestra.atlas.knowledge.empty")}
-              description={language.t("orchestra.atlas.knowledge.emptyHint")}
+              title={language.t(unavailable() ? "orchestra.atlas.knowledge.projectionMissing" : "orchestra.atlas.knowledge.empty")}
+              description={language.t(unavailable() ? "orchestra.atlas.knowledge.projectionMissingHint" : "orchestra.atlas.knowledge.emptyHint")}
               action={
-                <Btn
-                  label={language.t("orchestra.atlas.v2.filter.clear")}
-                  onClick={() => change({ factSearch: "", factState: "all", factTier: "" })}
-                />
+                <Show
+                  when={unavailable()}
+                  fallback={
+                    <Btn
+                      label={language.t("orchestra.atlas.v2.filter.clear")}
+                      onClick={() => change({ factSearch: "", factState: "all", factTier: "" })}
+                    />
+                  }
+                >
+                  <Show when={atlas.genesisKnowledge()?.kind === "knowledge"}>
+                    <Btn
+                      label={language.t("orchestra.atlas.narrative.surface.knowledge")}
+                      onClick={() =>
+                        atlas.go(investigationHref(props.route, "explore", { surface: "knowledge", corpus: "genesis" }))
+                      }
+                    />
+                  </Show>
+                </Show>
               }
             />
           }

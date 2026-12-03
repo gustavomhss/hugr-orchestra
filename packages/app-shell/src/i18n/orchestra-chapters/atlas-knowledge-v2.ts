@@ -1,4 +1,6 @@
 export const ATLAS_KNOWLEDGE_V2_COPY = {
+  "orchestra.atlas.knowledge.projectionMissing": "Repository facts are unavailable",
+  "orchestra.atlas.knowledge.projectionMissingHint": "Atlas could not load the fact projection for this workspace.",
   "orchestra.atlas.knowledge.access": "Access and identity",
   "orchestra.atlas.knowledge.actions": "Available actions",
   "orchestra.atlas.knowledge.activityDescription":
@@ -236,6 +238,8 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
 }
 
 export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
+  "orchestra.atlas.knowledge.projectionMissing": "Fatos do repositório indisponíveis",
+  "orchestra.atlas.knowledge.projectionMissingHint": "O Atlas não conseguiu carregar a projeção de fatos deste workspace.",
   "orchestra.atlas.knowledge.access": "Acesso e identidade",
   "orchestra.atlas.knowledge.actions": "Ações disponíveis",
   "orchestra.atlas.knowledge.activityDescription":

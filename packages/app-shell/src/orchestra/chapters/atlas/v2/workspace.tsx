@@ -53,9 +53,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       ? "flows"
       : props.route.view === "architecture"
         ? "flows"
-        : ["screens", "flows", "changes", "proposals"].includes(props.route.query.surface)
+        : ["map", "knowledge", "screens", "flows", "changes", "proposals"].includes(props.route.query.surface)
           ? props.route.query.surface
-          : "map"
+          : props.route.query.corpus === "genesis"
+            ? "knowledge"
+            : "map"
   const selectInMap = (id: string) =>
     atlas.go(investigationHref(props.route, "explore", { surface: "map", object: id }))
   const ownId = () => props.route.query.own ?? context().scope
@@ -67,7 +69,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const readOwn = async (key: string) => {
     const scope = key.slice(key.indexOf("\0") + 1)
     const result = await atlas.controller.own(scope === "." ? "" : scope)
-    if (!result || result.state !== "ok" || result.readRefusal) {
+    if (!result || result.state !== "ok") {
       const error = new Error(language.t("orchestra.atlas.workspace.ownError"))
       console.error("Atlas ownership reading failed", error)
       throw error

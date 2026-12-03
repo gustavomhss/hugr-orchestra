@@ -20,6 +20,7 @@ import type { AtlasViewProps } from "../views"
 import { openAtlasSheet } from "../sheets/state"
 import { Btn } from "../kit/controls"
 import { AtlasExplorer } from "./explorer"
+import { GenesisKnowledgeOnly } from "../views/genesis-knowledge"
 import { AtlasHomeWorkspace } from "./home-workspace"
 import { AtlasFlowWorkspace } from "./flow-workspace"
 import { AtlasProposalWorkspace } from "./proposal-workspace"
@@ -75,6 +76,7 @@ type AtlasWorkspaceContentProps = AtlasViewProps & {
 export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const ownRefusal = () => (props.own.error || props.own.loading ? undefined : props.own()?.readRefusal)
   const selectedId = createMemo(() => (props.panel() ? undefined : (props.context().selectedId ?? "")))
   const selection = createMemo(() => {
     const id = selectedId()
@@ -109,19 +111,24 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
           class="atw-perspectives"
           aria-label={language.t("orchestra.atlas.narrative.surfaceLabel")}
         >
-          <For each={["map", "screens", "flows", "changes", "proposals"] as const}>
+          <For each={["knowledge", "map", "screens", "flows", "changes", "proposals"] as const}>
             {(id) => (
               <button
                 type="button"
                 data-atlas-perspective={id}
                 aria-current={props.surface() === id ? "page" : undefined}
-                onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: id }))}
+                onClick={() =>
+                  atlas.go(investigationHref(props.route, "explore", { surface: id, corpus: id === "knowledge" ? "genesis" : undefined }))
+                }
               >
                 {language.t(`orchestra.atlas.narrative.surface.${id}`)}
               </button>
             )}
           </For>
         </nav>
+      </Show>
+      <Show when={props.exploring() && props.surface() === "knowledge"}>
+        <GenesisKnowledgeOnly />
       </Show>
       <RetainedWorkspace active={props.active !== false && props.route.view === "overview"}>
         <AtlasHomeWorkspace
@@ -219,6 +226,13 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
                   {language.t("orchestra.atlas.workspace.ownError")}
                   <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void props.onRefreshOwn()} />
                 </p>
+              </Show>
+              <Show when={ownRefusal()}>
+                {(refusal) => (
+                  <p class="atw-error" role="status">
+                    {language.t("orchestra.atlas.workspace.ownUnbound")} <code>{refusal()}</code>
+                  </p>
+                )}
               </Show>
               <Show when={props.own.loading}>
                 <p class="atw-status" role="status">

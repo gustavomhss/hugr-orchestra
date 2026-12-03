@@ -33,6 +33,7 @@ export function AtlasMemoryWorkspace(
   const member = () => MEMBERS.find((id) => id === parts()[0]) ?? "backend"
   const taskId = () => (parts()[1] === "task" ? parts().slice(2).join("/") : "")
   const memory = () => props.model.memory[member()]
+  const logbook = () => (props.model.R.memory.orch ?? []).filter((record) => record.kind === "logbook").toReversed()
   const tasks = createMemo(() => taskLog(memory()).toReversed())
   const task = () => tasks().find((entry) => entry.taskId === taskId())
   const selected = () => selectedCheckpoint(task()?.records ?? [], props.route.query.checkpoint)
@@ -75,6 +76,19 @@ export function AtlasMemoryWorkspace(
         description={language.t("orchestra.atlas.knowledge.memoryDescription")}
         icon="memory"
       />
+      <Show when={logbook().length}>
+        <section class="atk-operation-panel" data-atlas-v2="project-logbook">
+          <h2>{language.t("orchestra.atlas.memory.projectLogbook")}</h2>
+          <For each={logbook()}>
+            {(record) => (
+              <details class="atk-record-origin">
+                <summary>{record.text.trim().split("\n", 1)[0]}</summary>
+                <p style={{ "white-space": "pre-wrap" }}>{record.text}</p>
+              </details>
+            )}
+          </For>
+        </section>
+      </Show>
       <nav class="atk-members" aria-label={language.t("orchestra.atlas.knowledge.memoryMember")}>
         <For each={MEMBERS}>
           {(id) => (

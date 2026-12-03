@@ -1,10 +1,20 @@
-import { createMemo, createSignal, For, Show } from "solid-js"
+import { createMemo, For, Show } from "solid-js"
+import { Dynamic } from "solid-js/web"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "../atlas-context"
-import { atlasHref } from "../atlas-route"
+import { atlasHref, type AtlasQueryPatch } from "../atlas-route"
 import { Seven } from "../kit/controls"
 import { num } from "../kit/format"
 import { AtlasLink } from "../kit/text"
+import { indexGenesis, type IndexedGenesis, type IndexedGenesisDocument } from "./genesis-index"
+
+const scopeLabels = {
+  "orchestra.s1": "orchestra.atlas.genesis.knowledge.scope.s1",
+  "orchestra.interfaces": "orchestra.atlas.genesis.knowledge.scope.s2",
+  "orchestra.s3.agents": "orchestra.atlas.genesis.knowledge.scope.s3",
+  "atlas-continuity-rag-genesis": "orchestra.atlas.genesis.knowledge.scope.s4",
+  "s5-isolated-20261129": "orchestra.atlas.genesis.knowledge.scope.s5",
+} as const
 
 export function GenesisKnowledgeStatus(props: { heading?: boolean } = {}) {
   const atlas = useAtlas()
@@ -14,27 +24,33 @@ export function GenesisKnowledgeStatus(props: { heading?: boolean } = {}) {
     return result?.kind === "knowledge" ? result.documents.length : undefined
   }
   const link = (total: number) => (
-    <AtlasLink href={atlasHref("explore")}>
+    <AtlasLink href={atlasHref("explore", "", { corpus: "genesis" })}>
       {language.t("orchestra.atlas.genesis.knowledge.count", { count: num(total) })}
     </AtlasLink>
   )
   return (
     <>
       <Show when={count()}>
-        {(total) => <Show when={props.heading} fallback={<p>{link(total())}</p>}><h1>{link(total())}</h1></Show>}
+        {(total) => (
+          <Show when={props.heading} fallback={<p>{link(total())}</p>}>
+            <h1>{link(total())}</h1>
+          </Show>
+        )}
       </Show>
-      <GenesisKnowledgeNotice />
+      <GenesisKnowledgeNotice heading={props.heading} />
     </>
   )
 }
 
-export function GenesisKnowledgeNotice() {
+export function GenesisKnowledgeNotice(props: { heading?: boolean } = {}) {
   const atlas = useAtlas()
   const language = useLanguage()
   return (
     <>
       <Show when={atlas.genesisKnowledge.loading}>
-        <p role="status">{language.t("orchestra.atlas.genesis.knowledge.loading")}</p>
+        <Dynamic component={props.heading ? "h1" : "p"} role="status">
+          {language.t("orchestra.atlas.genesis.knowledge.loading")}
+        </Dynamic>
       </Show>
       <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "unavailable"}>
         <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
@@ -50,74 +66,299 @@ export function GenesisKnowledgeResults(props: { query: string }) {
     const result = atlas.genesisKnowledge.loading ? undefined : atlas.genesisKnowledge()
     return result?.kind === "knowledge" ? result : undefined
   }
-  const indexed = createMemo(() => knowledge()?.documents.map((document) => ({
-    document,
-    search: [document.title, document.key, document.scope, document.text, ...document.inputs.map((input) => input.key)]
-      .join("\n")
-      .toLowerCase(),
-  })) ?? [])
-  const matches = createMemo(() => indexed().filter((item) => !props.query || item.search.includes(props.query)))
+  const index = createMemo(() => indexGenesis(knowledge()?.documents ?? []))
+  const query = () => atlas.route().query
+  const scoped = () => index().documentsByScope.get(query().gscope) ?? index().indexed
+  const selected = () => index().indexed.find((item) => item.document.artifact === query().gdoc)
+  const matches = createMemo(() => scoped().filter((item) => !props.query || item.search.includes(props.query)))
+  const observations = createMemo(() =>
+    !props.query
+      ? []
+      : matches().flatMap(({ document, sources }) =>
+          sources.flatMap((source) =>
+            source.observations
+              .filter((item) => `${item.text} ${source.path}`.toLowerCase().includes(props.query))
+              .map((item) => ({ document, source, item })),
+          ),
+        ),
+  )
+  const link = (patch: AtlasQueryPatch) => atlasHref("explore", "", { ...query(), corpus: "genesis", ...patch })
+  const clearSelection = { gdoc: "", gsource: "", gitem: "", gsection: "", gexcerpt: "" }
   return (
     <Show when={knowledge()} keyed>
       {(active) => (
         <section class="at-panel">
           <header class="at-panel-head">
             <h3>{language.t("orchestra.atlas.genesis.knowledge.count", { count: num(matches().length) })}</h3>
+            <Show when={index().observations}>
+              <span>
+                {index().observations === 1
+                  ? language.t("orchestra.atlas.genesis.knowledge.singleObservation")
+                  : language.t("orchestra.atlas.genesis.knowledge.observations", { count: num(index().observations) })}
+              </span>
+            </Show>
           </header>
-          <Seven id="genesis-knowledge" rows={matches()} first={12}>
-            {({ document }) => {
-              const [open, setOpen] = createSignal(false)
-              return (
-                <details class="at-panel" onToggle={(event) => setOpen(event.currentTarget.open)}>
-                  <summary>{document.title} · <code>{document.key}</code></summary>
-                  <Show when={open()}>
-                    <div class="at-reasoning" style={{ "overflow-wrap": "anywhere" }}>
-                      <h4>{language.t("orchestra.atlas.genesis.knowledge.origin")}</h4>
-                      <dl>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.root")}</dt><dd><code>{active.generation}</code></dd>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.scope", { layer: document.layer })}</dt><dd><code>{document.scope}</code></dd>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.manifest")}</dt><dd><code>{document.manifest}</code></dd>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.artifact")}</dt><dd><code>{document.artifact}</code></dd>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.result")}</dt><dd><code>{document.result}</code></dd>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.body")}</dt><dd><code>{document.body}</code></dd>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.receipt")}</dt><dd><code>{document.receipt}</code></dd>
-                        <dt>{language.t("orchestra.atlas.genesis.knowledge.reviews")}</dt>
-                        <dd>
-                          <For each={document.reviews}>
-                            {(review) => (
-                              <details>
-                                <summary>{review.reviewer} · <code>{review.hash}</code></summary>
-                                <p>{review.provenance}</p>
-                              </details>
-                            )}
-                          </For>
-                        </dd>
-                      </dl>
-                      <p>{document.authority}</p>
-                      <ul><For each={document.evidence}>{(evidence) => <li>{evidence}</li>}</For></ul>
-                      <details>
-                        <summary>{language.t("orchestra.atlas.genesis.knowledge.inputs")}</summary>
-                        <ul>
-                          <For each={document.inputs}>
-                            {(input) => <li><code>{input.key}</code> · <code>{input.version}</code></li>}
-                          </For>
-                        </ul>
-                      </details>
-                      <h4>{language.t("orchestra.atlas.genesis.knowledge.limits")}</h4>
-                      <ul><For each={document.gaps}>{(gap) => <li>{gap}</li>}</For></ul>
-                      <pre style={{ "white-space": "pre-wrap", "overflow-wrap": "anywhere" }}>{document.text}</pre>
-                    </div>
-                  </Show>
+          <nav class="at-typechips" aria-label={language.t("orchestra.atlas.genesis.knowledge.scopes")}>
+            <AtlasLink
+              class={query().gscope ? "at-typechip" : "at-typechip on"}
+              href={link({ ...clearSelection, gscope: "" })}
+              current={!query().gscope}
+            >
+              {language.t("orchestra.atlas.explore.group.all")}
+            </AtlasLink>
+            <For each={[...index().documentsByScope]}>
+              {([scope, documents]) => (
+                <AtlasLink
+                  class={query().gscope === scope ? "at-typechip on" : "at-typechip"}
+                  href={link({ ...clearSelection, gscope: scope })}
+                  current={query().gscope === scope}
+                >
+                  {language.t(scopeLabels[documents[0].document.scope])} <span>{num(documents.length)}</span>
+                </AtlasLink>
+              )}
+            </For>
+          </nav>
+          <Show when={selected()} keyed>
+            {(item) => (
+              <section class="at-panel">
+                <header class="at-panel-head">
+                  <h3>{item.document.title}</h3>
+                  <AtlasLink href={link(clearSelection)}>
+                    {language.t("orchestra.atlas.genesis.knowledge.back")}
+                  </AtlasLink>
+                </header>
+                <GenesisDocumentNodes item={item} index={index()} />
+                <details class="at-reasoning">
+                  <summary>{language.t("orchestra.atlas.genesis.knowledge.origin")}</summary>
+                  <GenesisDocumentEvidence generation={active.generation} document={item.document} />
                 </details>
-              )
-            }}
-          </Seven>
-          <Show when={matches().length === 0}>
-            <div class="at-band-empty">{language.t("orchestra.atlas.explore.nothing")}</div>
+              </section>
+            )}
+          </Show>
+          <Show when={!selected()}>
+            <Show when={observations().length}>
+              <h4>{language.t("orchestra.atlas.genesis.knowledge.matchingObservations")}</h4>
+              <Seven id="genesis-search-observations" rows={observations()} first={8}>
+                {({ document, source, item }) => (
+                  <p>
+                    <AtlasLink
+                      href={link({ ...clearSelection, gdoc: document.artifact, gsource: source.id, gitem: item.id })}
+                    >
+                      {item.text} · <code>{source.path}</code>
+                    </AtlasLink>
+                  </p>
+                )}
+              </Seven>
+            </Show>
+            <Seven id="genesis-knowledge" rows={matches()} first={12}>
+              {({ document }) => (
+                <p>
+                  <AtlasLink href={link({ ...clearSelection, gdoc: document.artifact })}>
+                    {document.title} · <code>{document.key}</code>
+                  </AtlasLink>
+                </p>
+              )}
+            </Seven>
+            <Show when={matches().length === 0}>
+              <div class="at-band-empty">{language.t("orchestra.atlas.explore.nothing")}</div>
+            </Show>
           </Show>
         </section>
       )}
     </Show>
+  )
+}
+
+function GenesisDocumentEvidence(props: { generation: string; document: IndexedGenesisDocument["document"] }) {
+  const language = useLanguage()
+  return (
+    <>
+      <dl>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.root")}</dt>
+        <dd>
+          <code>{props.generation}</code>
+        </dd>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.scope", { layer: props.document.layer })}</dt>
+        <dd>
+          <code>{props.document.scope}</code>
+        </dd>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.manifest")}</dt>
+        <dd>
+          <code>{props.document.manifest}</code>
+        </dd>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.artifact")}</dt>
+        <dd>
+          <code>{props.document.artifact}</code>
+        </dd>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.result")}</dt>
+        <dd>
+          <code>{props.document.result}</code>
+        </dd>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.body")}</dt>
+        <dd>
+          <code>{props.document.body}</code>
+        </dd>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.receipt")}</dt>
+        <dd>
+          <code>{props.document.receipt}</code>
+        </dd>
+        <dt>{language.t("orchestra.atlas.genesis.knowledge.reviews")}</dt>
+        <dd>
+          <For each={props.document.reviews}>
+            {(review) => (
+              <details>
+                <summary>
+                  {review.reviewer} · <code>{review.hash}</code>
+                </summary>
+                <p>{review.provenance}</p>
+              </details>
+            )}
+          </For>
+        </dd>
+      </dl>
+      <p>{props.document.authority}</p>
+      <ul>
+        <For each={props.document.evidence}>{(evidence) => <li>{evidence}</li>}</For>
+      </ul>
+      <details>
+        <summary>{language.t("orchestra.atlas.genesis.knowledge.inputs")}</summary>
+        <ul>
+          <For each={props.document.inputs}>
+            {(input) => (
+              <li>
+                <code>{input.key}</code> · <code>{input.version}</code>
+              </li>
+            )}
+          </For>
+        </ul>
+      </details>
+      <h4>{language.t("orchestra.atlas.genesis.knowledge.limits")}</h4>
+      <ul>
+        <For each={props.document.gaps}>{(gap) => <li>{gap}</li>}</For>
+      </ul>
+      <pre style={{ "white-space": "pre-wrap", "overflow-wrap": "anywhere" }}>{props.document.text}</pre>
+    </>
+  )
+}
+
+function GenesisDocumentNodes(props: { item: IndexedGenesisDocument; index: IndexedGenesis }) {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const query = () => atlas.route().query
+  const link = (patch: AtlasQueryPatch) => atlasHref("explore", "", { ...query(), corpus: "genesis", ...patch })
+  const source = () => props.item.sources.find((source) => source.id === query().gsource)
+  const item = () => source()?.observations.find((observation) => observation.id === query().gitem)
+  const section = () => props.item.sections.find((section) => section.id === query().gsection)
+  const excerpt = () => source()?.evidence.find((_, index) => String(index + 1) === query().gexcerpt)
+  const references = createMemo(() => {
+    const cited = new Set([...props.item.document.text.matchAll(/`([a-zA-Z0-9_.:-]+)`/g)].map((match) => match[1]))
+    return props.index.indexed.filter((other) => other !== props.item && cited.has(other.document.key))
+  })
+  return (
+    <div class="at-reasoning" style={{ "overflow-wrap": "anywhere" }}>
+      <Show when={props.item.sources.length}>
+        <h4>{language.t("orchestra.atlas.genesis.knowledge.sourceRecords")}</h4>
+        <div class="at-typechips">
+          <For each={props.item.sources}>
+            {(entry) => (
+              <AtlasLink
+                class={source() === entry ? "at-typechip on" : "at-typechip"}
+                href={link({ gsource: entry.id, gitem: "", gexcerpt: "" })}
+              >
+                {entry.path}
+              </AtlasLink>
+            )}
+          </For>
+        </div>
+      </Show>
+      <Show when={source()} keyed>
+        {(entry) => (
+          <div class="at-panel">
+            <h4>{entry.path}</h4>
+            <code>{entry.git_blob_sha}</code>
+            <Seven id="genesis-observations" rows={entry.observations} first={12}>
+              {(observation) => (
+                <p>
+                  <AtlasLink href={link({ gitem: observation.id, gexcerpt: "" })} current={item() === observation}>
+                    {observation.text}
+                  </AtlasLink>
+                </p>
+              )}
+            </Seven>
+            <Show when={item()} keyed>
+              {(observation) => (
+                <section class="at-panel" aria-label={language.t("orchestra.atlas.genesis.knowledge.observation")}>
+                  <h4>{observation.text}</h4>
+                  <p>{language.t(`orchestra.atlas.genesis.knowledge.kind.${observation.kind}`)}</p>
+                  <p>
+                    {language.t(
+                      entry.evidence.length
+                        ? "orchestra.atlas.genesis.knowledge.recordEvidence"
+                        : "orchestra.atlas.genesis.knowledge.noExcerpt",
+                    )}
+                  </p>
+                  <ul>
+                    <For each={entry.evidence}>
+                      {(evidence, index) => (
+                        <li>
+                          <AtlasLink href={link({ gexcerpt: String(index() + 1) })} current={evidence === excerpt()}>
+                            {entry.path}:{evidence.start_line}–{evidence.end_line}
+                          </AtlasLink>
+                        </li>
+                      )}
+                    </For>
+                  </ul>
+                  <Show when={excerpt()} keyed>
+                    {(evidence) => <pre style={{ "white-space": "pre-wrap" }}>{evidence.quote}</pre>}
+                  </Show>
+                </section>
+              )}
+            </Show>
+          </div>
+        )}
+      </Show>
+      <Show when={props.item.sections.length}>
+        <h4>{language.t("orchestra.atlas.genesis.knowledge.sections")}</h4>
+        <ul>
+          <For each={props.item.sections}>
+            {(entry) => (
+              <li>
+                <AtlasLink href={link({ gsection: entry.id })} current={section() === entry}>
+                  {entry.title}
+                </AtlasLink>
+              </li>
+            )}
+          </For>
+        </ul>
+        <Show when={section()} keyed>
+          {(entry) => <pre style={{ "white-space": "pre-wrap" }}>{entry.text}</pre>}
+        </Show>
+      </Show>
+      <Show when={references().length}>
+        <h4>{language.t("orchestra.atlas.genesis.knowledge.references")}</h4>
+        <ul>
+          <For each={references()}>
+            {(other) => (
+              <li>
+                <AtlasLink
+                  href={link({
+                    gscope: other.document.scope,
+                    gdoc: other.document.artifact,
+                    gsource: "",
+                    gitem: "",
+                    gsection: "",
+                    gexcerpt: "",
+                    q: "",
+                  })}
+                >
+                  {other.document.title} · <code>{other.document.key}</code>
+                </AtlasLink>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
+    </div>
   )
 }
 
@@ -132,13 +373,22 @@ export function GenesisKnowledgeOnly() {
         <label class="at-search">
           <input
             type="search"
+            id="list-search"
             aria-label={language.t("orchestra.atlas.genesis.knowledge.search")}
             placeholder={language.t("orchestra.atlas.genesis.knowledge.search")}
             value={query()}
-            onInput={(event) => atlas.setQuery({ q: event.currentTarget.value }, true)}
+            onInput={(event) =>
+              atlas.setQuery(
+                { q: event.currentTarget.value, gdoc: "", gsource: "", gitem: "", gsection: "", gexcerpt: "" },
+                true,
+              )
+            }
           />
         </label>
         <GenesisKnowledgeNotice />
+        <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "not-configured"}>
+          <p role="status">{language.t("orchestra.atlas.genesis.knowledge.notConfigured")}</p>
+        </Show>
         <GenesisKnowledgeResults query={query().trim().toLowerCase()} />
       </Show>
     </div>

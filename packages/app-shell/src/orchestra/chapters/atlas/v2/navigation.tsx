@@ -3,6 +3,7 @@ import { useLanguage } from "../../../../context/language"
 import type { AtlasModel } from "../atlas-model"
 import type { AtlasRoute, AtlasViewId } from "../atlas-route"
 import { Icon } from "../kit/chips"
+import { useAtlas } from "../atlas-context"
 import { num } from "../kit/format"
 import type { AtlasIconName } from "../kit/icons"
 import { investigationHref } from "./state"
@@ -32,6 +33,7 @@ export type AtlasNavigationProps = {
 
 export function AtlasNavigation(props: AtlasNavigationProps) {
   const language = useLanguage()
+  const atlas = useAtlas()
   const current = () =>
     ["unit", "how", "architecture"].includes(props.route.view)
       ? "explore"
@@ -45,7 +47,15 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
   }
   // The investigation adapter preserves scope, selection, reading and preparation.
   // A selected object is never converted into a destination's scope or filter.
-  const href = (view: AtlasViewId) => investigationHref(props.route, view, {}, view === "memory" ? memory() : "")
+  const href = (view: AtlasViewId) =>
+    investigationHref(
+      props.route,
+      view,
+      view === "explore" && !props.route.query.surface && atlas.genesisKnowledge()?.kind === "knowledge"
+        ? { surface: "knowledge", corpus: "genesis" }
+        : {},
+      view === "memory" ? memory() : "",
+    )
   const helpActive = () => props.route.view === "architecture" || props.route.view === "how"
 
   function navigate(event: MouseEvent, path: string) {

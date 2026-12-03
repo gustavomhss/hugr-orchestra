@@ -1,6 +1,7 @@
 // Copy owned by the Atlas memory view (A31). Keys: orchestra.atlas.memory.<name>, English verbatim from specs/atlas-ui/mock.
 export const ATLAS_MEMORY_COPY = {
   "orchestra.atlas.memory.eyebrow": "Atlas · Memory",
+  "orchestra.atlas.memory.projectLogbook": "Project logbook",
   "orchestra.atlas.memory.role.backend": "Builds server and core",
   "orchestra.atlas.memory.role.jimmy": "Explores the codebase",
   "orchestra.atlas.memory.role.archie": "Plans the work",
@@ -145,6 +146,7 @@ export const ATLAS_MEMORY_COPY = {
 
 export const ATLAS_MEMORY_COPY_BR: Record<keyof typeof ATLAS_MEMORY_COPY, string> = {
   "orchestra.atlas.memory.eyebrow": "Atlas · Memória",
+  "orchestra.atlas.memory.projectLogbook": "Diário do projeto",
   "orchestra.atlas.memory.role.backend": "Constrói servidor e core",
   "orchestra.atlas.memory.role.jimmy": "Explora a base de código",
   "orchestra.atlas.memory.role.archie": "Planeja o trabalho",
