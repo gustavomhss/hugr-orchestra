@@ -1,10 +1,10 @@
 import { Schema } from "effect"
 import type { PDFDocument, PDFField } from "pdf-lib"
-import { Edit, Read } from "./schema"
+import { Edit, Read, SourceRead } from "./schema"
 import { DocumentWork } from "./work"
 
 export async function operate(supplied: unknown, bytes: readonly Uint8Array[]): Promise<DocumentWork.Success> {
-  const input = Schema.decodeUnknownSync(Schema.Union([Read, Edit]))(supplied)
+  const input = Schema.decodeUnknownSync(Schema.Union([Read, SourceRead, Edit]))(supplied)
   if ("operation" in input && input.operation === "encrypt") throw DocumentWork.failure()
   const { PDFDocument, StandardFonts, degrees, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup } = await import("pdf-lib")
   const sources = await Promise.all(bytes.map((data) => PDFDocument.load(data, { updateMetadata: false })))
@@ -18,7 +18,24 @@ export async function operate(supplied: unknown, bytes: readonly Uint8Array[]): 
       if (!source || !bytes[0]) throw DocumentWork.failure("unsupported_schema")
       const pdf = await engine.open(bytes[0])
       try {
-        const selected = select(input.pages ?? source.getPageIndices().map((n) => n + 1), source)
+        if ("source" in input && input.pages?.some((page) => page > source.getPageCount()))
+          return { status: "ok", files: [], metadata: { pageCount: source.getPageCount(), pages: [], ocr: false }, incomplete: [] }
+        const selected = select(input.pages ?? ("source" in input ? [1] : source.getPageIndices().map((n) => n + 1)), source)
+        if ("source" in input) {
+          const files: typeof DocumentWork.File.Type[] = []
+          const pages = input.outline ? [] : selected.map((n) => {
+            const text = pdf.page(n).text()
+            const data = new TextEncoder().encode(text)
+            outputBudget.bytes += data.byteLength
+            if (outputBudget.bytes > 4 * 1024 * 1024) throw DocumentWork.failure("quota_exceeded")
+            files.push({ data, mime: "text/plain; charset=utf-8", metadata: { page: n } })
+            return { page: n, noTextLayer: !text.trim(), chars: text.length }
+          })
+          return { status: "ok", files,
+            metadata: { pageCount: source.getPageCount(), pages, ocr: false },
+            incomplete: pages.some((page) => page.noTextLayer)
+              ? ["No extractable text on some pages; they may be scanned or blank. OCR was not performed."] : [] }
+        }
         const budget = { chars: 0 }
         const pages = selected.map((n) => {
           const raw = pdf.page(n).text()

@@ -5,6 +5,8 @@ import { Context, Effect, Schema } from "effect"
 import type { ReadReferences } from "./read-references"
 import { ToolTextProjection } from "./text-projection"
 import { ReadSelect } from "./read-select"
+import { ReadBaselines } from "./read-baselines"
+import { ReadChanges } from "./read-changes"
 
 const Range = Schema.Struct({ start: Schema.Number, end: Schema.Number })
 const Source = Schema.Struct({
@@ -21,13 +23,26 @@ const Revision = Schema.Union([
 export const Snapshot = Schema.Struct({
   source: Source,
   revision: Revision,
-  representation: Schema.Literals(["utf8", "text-lines", "line-chunks", "directory-entries", "source-span", "outline", "candidates"]),
+  representation: Schema.Literals(["utf8", "text-lines", "line-chunks", "directory-entries", "source-span", "outline", "candidates", "changes", "csv-rows", "sheet-cells", "pdf-text", "log-lines", "git-blob", "git-tree", "format-outline"]),
   requested: Schema.Struct({
     offset: Schema.Number,
     limit: Schema.Number.pipe(Schema.optional),
     select: ReadSelect.Input.pipe(Schema.optional),
   }),
   scope: ReadSelect.Scope.pipe(Schema.optional),
+  baseline: ReadBaselines.Receipt.pipe(Schema.optional),
+  changes: ReadChanges.Receipt.pipe(Schema.optional),
+  anchors: Schema.Array(Schema.Struct({
+    kind: Schema.Literals(["row", "cell", "page", "line", "git"]),
+    label: Schema.String, start: Schema.Number, end: Schema.Number,
+  })).pipe(Schema.optional),
+  extraction: Schema.String.pipe(Schema.optional),
+  rendering: Schema.Struct({
+    unit: Schema.Literal("utf16"), start: Schema.Number, end: Schema.Number, total: Schema.Number,
+  }).pipe(Schema.optional),
+  git: Schema.Struct({
+    revision: Schema.String, object: Schema.String, kind: Schema.Literals(["blob", "tree"]), path: Schema.String,
+  }).pipe(Schema.optional),
   acquired: Schema.Struct({
     unit: Schema.Literals(["bytes", "entries"]),
     ranges: Schema.Array(Range),
@@ -98,6 +113,12 @@ export function snapshot(acquisition: Acquisition): Snapshot {
     representation: acquisition.representation,
     requested: acquisition.requested,
     ...(acquisition.scope ? { scope: acquisition.scope } : {}),
+    ...(acquisition.baseline ? { baseline: acquisition.baseline } : {}),
+    ...(acquisition.changes ? { changes: acquisition.changes } : {}),
+    ...(acquisition.anchors ? { anchors: acquisition.anchors } : {}),
+    ...(acquisition.extraction ? { extraction: acquisition.extraction } : {}),
+    ...(acquisition.rendering ? { rendering: acquisition.rendering } : {}),
+    ...(acquisition.git ? { git: acquisition.git } : {}),
     acquired: acquisition.acquired,
     units: acquisition.units,
     more: acquisition.more,
@@ -156,6 +177,12 @@ export function receipt(observation: Observation, output: ToolOutput) {
     representation: acquisition.representation,
     requested: acquisition.requested,
     ...(acquisition.scope ? { scope: acquisition.scope } : {}),
+    ...(acquisition.baseline ? { baseline: acquisition.baseline } : {}),
+    ...(acquisition.changes ? { changes: acquisition.changes } : {}),
+    ...(acquisition.anchors ? { anchors: acquisition.anchors } : {}),
+    ...(acquisition.extraction ? { extraction: acquisition.extraction } : {}),
+    ...(acquisition.rendering ? { rendering: acquisition.rendering } : {}),
+    ...(acquisition.git ? { git: acquisition.git } : {}),
     acquired: acquisition.acquired,
     delivered: {
       verified: projection !== undefined,
@@ -164,6 +191,12 @@ export function receipt(observation: Observation, output: ToolOutput) {
       complete,
     },
     fragment: { unit: "utf16" as const, start: candidate.view.start, end: candidate.view.end },
+    ...(acquisition.rendering ? {
+      visibleRendering: visible.map((range) => ({
+        start: acquisition.rendering!.start + range.start,
+        end: acquisition.rendering!.start + range.end,
+      })),
+    } : {}),
     more: acquisition.more,
     ...(candidate.next ? { next: { ref: candidate.next } } : {}),
     ...(candidate.replay ? { replay: { ref: candidate.replay } } : {}),
