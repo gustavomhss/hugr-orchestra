@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional]
 
 permissions:
   contents: read
@@ -82,7 +82,7 @@ jobs:
 
   mac-terminal:
     name: Python PTY diagnostic (${{ matrix.target }})
-    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'diagnostics'
+    if: github.ref == 'refs/heads/omni-native-controls' && (inputs.profile == 'diagnostics' || inputs.profile == 'functional')
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     strategy:
@@ -110,6 +110,12 @@ jobs:
         run: node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
       - name: Capture exit status and terminal bytes from both transports
         run: node audit-controls/macos-python-pty.mjs qa/out/macos-python-pty
+      - name: Require the computed interrupt marker and normal exit on both transports
+        if: inputs.profile == 'functional'
+        run: |
+          node --test scripts/qa-ci.test.mjs
+          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
+          node -e 'const r=require("./qa/out/macos-python-pty/receipt.json"); require("node:assert/strict")(r.probes.length === 2 && r.probes.every(p => p.cleaned && p.exit.exitCode === 0))'
       - name: Retain PTY observations and input identity
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -242,5 +248,53 @@ jobs:
         with:
           name: omni-win-conpty-control-${{ github.sha }}
           path: ${{ runner.temp }}/omni-conpty-handle-control.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  arm-oracle-functional:
+    name: Windows arm64 QA oracle preparation and real cleanup controls
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'functional'
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    env:
+      HUGR_PROOF_HEAD: ${{ github.sha }}
+      HUGR_PROOF_ID: win32-arm64-msvc
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          architecture: arm64
+      - name: Prepare native tools on the same Windows image
+        run: |
+          host=aarch64-pc-windows-msvc
+          if ! command -v rustup >/dev/null; then
+            curl --fail --silent --show-error --location -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$host/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
+            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
+          fi
+          pwsh -NoProfile -NonInteractive -Command "if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -ne 'Arm64') { exit 1 }; \$PSVersionTable.PSVersion"
+      - name: Stage native binaries and run real QA oracle preparation
+        run: |
+          rustup set default-host aarch64-pc-windows-msvc
+          rustup toolchain install --no-self-update
+          test "$(rustc -vV | sed -n 's/^host: //p')" = aarch64-pc-windows-msvc
+          node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
+          cargo build --locked --release --workspace --bins
+          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
+          supervisor="$PWD/dist/omni/$HUGR_PROOF_ID/hugr-omni-supervisor.exe"
+          mkdir -p qa/out
+          HUGR_QA_SUPERVISOR="$(cygpath -aw "$supervisor")" HUGR_QA_WIN_ORACLE_TRACE=1 "${CARGO_TARGET_DIR:-target}/release/omni-qa.exe" --windows-oracle-control > qa/out/windows-oracle-control.log 2>&1
+      - name: Retain original control output and scoped workload records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-win-arm64-oracle-repair-${{ github.sha }}
+          path: |
+            native/omni/dist/omni/win32-arm64-msvc/proof.json
+            native/omni/qa/out/windows-oracle-control.log
+            native/omni/qa/out/windows-oracle-control/
           if-no-files-found: warn
           retention-days: 30

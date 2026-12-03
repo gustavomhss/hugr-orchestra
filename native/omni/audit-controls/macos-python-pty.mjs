@@ -161,7 +161,9 @@ async function probe(kind, create, shell, program, env, out, result) {
   const conversation = [
     ["prompt", "expect", shell.prompt], ["say", "write", shell.say], ["said", "expect", shell.said],
     ["prompt after say", "expect", shell.prompt], ["long", "write", shell.long], ["longing", "expect", shell.longing],
-    ["Ctrl-C", "write", "\x03"], ["prompt after Ctrl-C", "expect", shell.prompt], ["exit command", "write", shell.exit],
+    ["Ctrl-C", "write", "\x03"],
+    ...(shell.interrupted === undefined ? [] : [["interrupted", "expect", shell.interrupted]]),
+    ["prompt after Ctrl-C", "expect", shell.prompt], ["exit command", "write", shell.exit],
   ];
   try {
     log({ type: "ready", pid: await bounded(Promise.resolve(transport.ready()), STEP, "spawn") });
