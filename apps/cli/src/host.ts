@@ -3,7 +3,7 @@ export * as ProductHost from "./host"
 import type { Host } from "@orchestra/core/host"
 import { AppDockTools } from "@orchestra/app-dock/application-tools"
 import { ContinuityV2 } from "@orchestra/continuity/v2"
-import { ClaudeCodeHost } from "@orchestra/engine-claude-code/v2/host"
+import { ClaudeCodeContribution } from "@orchestra/engine-claude-code/v2/contribution"
 import { MaestroSeatsV2 } from "@orchestra/maestro/v2/seats"
 
 /**
@@ -22,7 +22,7 @@ export function contributions(dock?: Parameters<typeof AppDockTools.contribution
   return [
     MaestroSeatsV2.contribution,
     ContinuityV2.contribution,
-    ClaudeCodeHost.contribution,
+    ClaudeCodeContribution.contribution,
     ...(dock ? [AppDockTools.contribution(dock)] : []),
   ]
 }

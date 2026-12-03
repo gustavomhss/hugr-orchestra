@@ -7,14 +7,14 @@ import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionMessage } from "@orchestra/core/session/message"
 import { LLMEvent, type ToolDefinition } from "@orchestra/llm"
-import { Cause, Duration, Effect, Layer, Stream } from "effect"
+import { Duration, Effect, Layer, Stream } from "effect"
 import { createHash, randomUUID } from "node:crypto"
 import path from "node:path"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
-import { ModelExecutionOptions } from "@orchestra/core/model-execution-options"
 import { ClaudeHostOptions } from "../host/options"
 import { ClaudeCodeSDK } from "../sdk"
 import { ClaudeCodeTranscript } from "../transcript"
+import { ClaudeCodeDescriptor } from "./descriptor"
 import { ClaudeCodeAccountV2 } from "./account"
 import { ClaudeCodeCatalog } from "./catalog"
 import { ClaudeCodeOutput } from "./output"
@@ -24,9 +24,9 @@ import { ClaudeCodeContext } from "./context"
 import { ClaudeCodeDelivery } from "./delivery"
 import { settleHook, type Decision } from "./tool-hooks"
 
-export const ID = "claude-code"
+export const ID = ClaudeCodeDescriptor.ID
 /** The legacy `session.metadata` key (`host/session.ts`), so legacy Claude-hosted sessions resume on V2. */
-export const STATE_KEY = "claudeCode"
+export const STATE_KEY = ClaudeCodeDescriptor.STATE_KEY
 /** The in-process MCP server that serves the Location's Orchestra tools to Claude Code. */
 export const MCP_SERVER = ClaudeHostOptions.MCP_SERVER
 const MCP_PREFIX = `mcp__${MCP_SERVER}__`
@@ -40,7 +40,6 @@ const GOVERNED_DENIAL = `Load the ${GOVERNED_PLAYBOOK} playbook with \`mcp__${MC
 export const GOVERNED_SESSIONS = 256
 const isGoverned = (name: string) => name.startsWith("maestro_") && !name.startsWith("maestro_arsenal_") && name !== "maestro_workflows"
 
-const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const
 const SUBAGENTS_REFUSED = "Dispatch a seat with `mcp__orchestra__task`: Orchestra runs it as its own Session."
 const QUESTION_DISMISSED = "The owner dismissed this question."
 /** A finished background task's process stays up this long waiting for the task to report; then it is let go. */
@@ -121,48 +120,7 @@ export const make = Effect.gen(function* () {
   return {
     id: ID,
     stateKey: STATE_KEY,
-    describeModel: Effect.fn("ClaudeCodeHost.describeModel")(function* (
-      input: Parameters<ExecutionHost.Interface["describeModel"]>[0],
-    ) {
-      if (input.ref) {
-        const model = input.model
-        if (
-          input.ref.providerID !== "anthropic" ||
-          !model ||
-          model.providerID !== input.ref.providerID ||
-          model.id !== input.ref.id
-        )
-          return { status: "unsupported" as const, reason: "host-model-unsupported" as const }
-        if (!model.enabled) return { status: "unavailable" as const, reason: "host-unavailable" as const }
-        const selected = yield* ModelExecutionOptions.selectVariant(model, input.ref.variant).pipe(
-          Effect.flatMap((value) =>
-            ModelExecutionOptions.options(value.model, value.variant).pipe(
-              Effect.map((options) => ({ options, variant: value.variant })),
-            ),
-          ),
-          Effect.catch(() => Effect.succeed(undefined)),
-        )
-        if (!selected) return { status: "unavailable" as const, reason: "host-options-unsupported" as const }
-        const variant = selected.variant?.id
-        if (
-          (variant !== undefined && variant !== "default" && !EFFORTS.some((effort) => effort === variant)) ||
-          selected.options.generation !== undefined ||
-          Object.keys(selected.options.providerOptions).length > 0
-        )
-          return { status: "unsupported" as const, reason: "host-options-unsupported" as const }
-      }
-      return yield* account.account.pipe(
-        Effect.map(
-          (value): ExecutionHost.Decision =>
-            value.signedIn ? { status: "ready" } : { status: "unavailable", reason: "host-unavailable" },
-        ),
-        Effect.catchCause((cause) =>
-          Cause.hasInterruptsOnly(cause)
-            ? Effect.failCause(cause)
-            : Effect.succeed({ status: "unavailable" as const, reason: "host-unavailable" as const }),
-        ),
-      )
-    }),
+    describeModel: ClaudeCodeDescriptor.describeModel(account),
     stream: (turn) =>
       Stream.unwrap(
         Effect.gen(function* () {
@@ -357,7 +315,7 @@ export const make = Effect.gen(function* () {
               ...(context.sent ? { contextHash } : {}),
             }))
           // The reasoning picker's level, when it is one Claude Code accepts.
-          const effort = EFFORTS.find((level) => level === turn.model?.variant)
+          const effort = ClaudeCodeDescriptor.EFFORTS.find((level) => level === turn.model?.variant)
           const mcp = served.length
             ? yield* Effect.promise(() => server(served, claim, turn.execute, () => governedLoad(turn.session.id)))
             : undefined
