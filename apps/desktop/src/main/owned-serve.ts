@@ -968,6 +968,7 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
   const elapsed = () => Math.round(performance.now() - started)
   const attempt = AbortSignal.any([signal, AbortSignal.timeout(3000)])
   return new Promise<string | undefined>((resolve) => {
+    const state = { responseStarted: false }
     const failed = () => { if (!attempt.aborted) resolve(undefined) }
     const req = request({
       hostname: HOSTNAME,
@@ -978,6 +979,7 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
       auth: `orchestra:${password}`,
       signal: attempt,
     }, (response) => {
+      state.responseStarted = true
       status = response.statusCode
       if (trace) headersMs = elapsed()
       response.once("error", failed)
@@ -1003,7 +1005,8 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
     })
     if (trace) req.once("socket", (socket) => socket.once("connect", () => { connectMs = elapsed() }))
     req.once("error", failed)
-    req.once("close", () => resolve(undefined))
+    // Bun can close the request before the response body ends; only cancellation or no response ends the probe here.
+    req.once("close", () => { if (attempt.aborted || !state.responseStarted) resolve(undefined) })
     req.end()
   })
     .then((body): unknown => body === undefined ? undefined : JSON.parse(body))
