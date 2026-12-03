@@ -641,10 +641,10 @@ jobs:
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
-              assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
               assert.ok(authenticatedMs >= 0, "The owned server must record authenticated readiness")
               if (memberProof?.error) throw memberProof.error
               if (process.env.RECORD_PAIRED_SAMPLE !== "1") {
+                assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
                 assert.ok(sidebarReadyMs <= 5000 && authenticatedMs <= 5000,
                   `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`)
               }
@@ -710,7 +710,7 @@ jobs:
           done
           jq -s '[.[] | {source, pinnedBytes, sidebarReadyMs, authenticatedMs, monitorReadyMs, phaseMs, childStartupMs}]' \
             comparison/{a1,b1,b2,a2}/mac-first-use.json | tee comparison/summary.json
-          jq -e '[.[1], .[2]] | all(.sidebarReadyMs <= 5000 and .authenticatedMs <= 5000)' comparison/summary.json
+          jq -e '[.[1], .[2]] | all(.sidebarReadyMs <= 5000 and .authenticatedMs <= 5000 and .monitorReadyMs <= 5000)' comparison/summary.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
