@@ -33,7 +33,7 @@ export class BaselineError extends Schema.TaggedErrorClass<BaselineError>()("Rea
 export const capture = Effect.fn("ReadBaselines.capture")(function* (input: {
   acquisition: ReadEvidence.Acquisition
   sourceText?: string
-  comparison?: { text: string; scope: Scope }
+  comparison?: { text: string; scope: Scope; representation?: string }
   representation?: string
   owner: ReadReferences.Owner
   references: ReadReferences.Interface
@@ -51,7 +51,7 @@ export const capture = Effect.fn("ReadBaselines.capture")(function* (input: {
   const artifact = yield* input.references.retain(input.owner, comparison.text)
   const id = yield* input.references.prepare(input.owner, {
     kind: "baseline", source: source.source, revision: source.revision,
-    representation: input.representation ?? source.representation, requested: source.requested,
+    representation: input.representation ?? comparison.representation ?? source.representation, requested: source.requested,
     maximum: input.maximum, artifact, scope: comparison.scope,
   })
   return { id, scope: comparison.scope }
@@ -71,9 +71,12 @@ export function label(scope: Scope) {
   return "lines " + scope.offset + "–" + (scope.offset + scope.count - 1) + " (positions)"
 }
 
-function represented(source: ReadEvidence.Acquisition, text?: string): { text: string; scope: Scope } | undefined {
+function represented(source: ReadEvidence.Acquisition, text?: string): { text: string; scope: Scope; representation?: string } | undefined {
   if (source.representation === "utf8" && !source.more)
     return { text: source.content, scope: { kind: "file" } }
+  if (source.representation === "text-lines" && source.units.length === 0 &&
+    source.acquired.complete && source.acquired.ranges.length === 0)
+    return { text: "", scope: { kind: "file" }, representation: "utf8" }
   if (source.representation === "text-lines")
     return {
       text: source.content,

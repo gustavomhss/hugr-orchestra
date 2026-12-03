@@ -81,6 +81,22 @@ describe("explicit retained read comparisons", () => {
     })),
   )
 
+  it.live("treats a fully acquired empty positional read as an empty file baseline", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(root, "empty.txt"), ""))
+      const first = yield* settleTool(registry, call({ path: "empty.txt", offset: 1, limit: 1 }, "empty-base"))
+      const base = baseline(first)
+      expect(base.scope).toEqual({ kind: "file" })
+      const unchanged = yield* settleTool(registry, call({ path: "empty.txt", select: { since: base.id } }, "empty-same"))
+      expect(delta(unchanged).patches).toEqual([])
+      expect(receipt(unchanged).changes).toMatchObject({ unchanged: true, missing: false, beforeLength: 0, afterLength: 0 })
+      yield* Effect.promise(() => Bun.write(path.join(root, "empty.txt"), "new\r\ncontent"))
+      const inserted = yield* settleTool(registry, call({ path: "empty.txt", select: { since: base.id } }, "empty-filled"))
+      expect(reconstruct("", delta(inserted))).toBe("new\r\ncontent")
+      expect(receipt(inserted).changes).toMatchObject({ unchanged: false, missing: false })
+    })),
+  )
+
   it.live("compares only the declared positional line window", () =>
     withTools(({ root, registry }) => Effect.gen(function* () {
       yield* Effect.promise(() => Bun.write(path.join(root, "lines.txt"), "outside\r\none\r\ntwo\r\nafter\r\n"))
