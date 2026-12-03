@@ -26,6 +26,55 @@ type Message = {
 const messages = [...Array.from({ length: 8 }, (_, index) => turn(index, false)).flat(), ...turn(10, true)]
 
 test.describe("regression: session timeline context group resize", () => {
+  test("opens and closes grouped read evidence with the keyboard", async ({ page }) => {
+    const next = { ref: "readref_" + "a".repeat(32) }
+    const replay = { ref: "readref_" + "b".repeat(32) }
+    await mockServer(page, [], turn(10, true, "completed", {
+      read: {
+        source: { canonical: `${directory}/src/recent-a.ts`, resource: "src/recent-a.ts", kind: "file" },
+        revision: { kind: "sha256", digest: "b".repeat(64) },
+        representation: "utf8",
+        requested: { offset: 1 },
+        acquired: { unit: "bytes", ranges: [{ start: 0, end: 24 }], complete: true },
+        delivered: {
+          unit: "bytes",
+          ranges: [{ start: 0, end: 8 }, { start: 16, end: 24 }],
+          complete: false,
+          verified: true,
+        },
+        fragment: { unit: "utf16", start: 0, end: 24 },
+        more: true,
+        next,
+        replay,
+      },
+    }))
+    await configurePage(page)
+    await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+    await expectSessionTitle(page, title)
+
+    const group = page.locator(`[data-timeline-part-ids="${contextIDs.join(",")}"]`)
+    const trigger = group.locator('[data-slot="collapsible-trigger"]')
+    await trigger.click()
+    const summary = group.locator("summary", { hasText: "Read evidence" })
+    const evidence = group.getByRole("region", { name: "Read evidence", exact: true })
+    const card = group.locator('[data-component="read-inspection"]')
+    await expect(card).toHaveCount(0)
+    await trigger.focus()
+    await page.keyboard.press("Tab")
+    await expect(summary).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(evidence).toBeVisible()
+    await expect(evidence.getByText("bytes · [0, 8), [16, 24)", { exact: true })).toBeVisible()
+    await expect(evidence.getByText(`read(${JSON.stringify(next)})`, { exact: true })).toBeVisible()
+    await expect(evidence.getByText(`read(${JSON.stringify(replay)})`, { exact: true })).toBeVisible()
+    await expect(evidence.getByRole("button", { name: "Copy continuation call", exact: true })).toBeVisible()
+    await expect(evidence.getByRole("button", { name: "Copy replay call", exact: true })).toBeVisible()
+    await expect(summary).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(card).toHaveCount(0)
+    await expect(summary).toBeFocused()
+  })
+
   test("remeasures a recent explored context group before the next paint", async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 })
     await mockServer(page)
@@ -223,7 +272,12 @@ async function sampleExpansion(page: Page) {
   )
 }
 
-function turn(index: number, target: boolean, status: "running" | "completed" = "completed"): Message[] {
+function turn(
+  index: number,
+  target: boolean,
+  status: "running" | "completed" = "completed",
+  readMetadata?: Record<string, unknown>,
+): Message[] {
   const userID = id("msg_user", index)
   const assistantID = id("msg_assistant", index)
   return [
@@ -264,6 +318,7 @@ function turn(index: number, target: boolean, status: "running" | "completed" = 
               "read",
               { filePath: "src/recent-a.ts", offset: 0, limit: 120 },
               status,
+              readMetadata,
             ),
             contextTool(contextIDs[1]!, assistantID, "glob", { path: directory, pattern: "**/*.ts" }, status),
             contextTool(
@@ -301,6 +356,7 @@ function contextTool(
   tool: string,
   input: Record<string, unknown>,
   status: "running" | "completed" = "completed",
+  metadata: Record<string, unknown> = {},
 ) {
   return {
     id: partID,
@@ -314,7 +370,7 @@ function contextTool(
       input,
       output: `Completed ${tool}.\n${"detail line\n".repeat(8)}`,
       title: input.filePath || input.path || input.pattern || "completed",
-      metadata: {},
+      metadata,
       time: { start: 1700000000000, end: 1700000000100 },
     },
   }

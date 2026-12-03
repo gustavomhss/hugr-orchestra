@@ -182,6 +182,60 @@ describe("normalizeSessionMessages", () => {
     expect(snapshots(source)?.[1].todos).toBeUndefined()
   })
 
+  test("preserves native Read receipts from completed history and clears stale receipts from failures", () => {
+    const input = { path: "source.ts" }
+    const read = {
+      source: { canonical: "/repo/source.ts", resource: "source.ts", kind: "file" },
+      revision: { kind: "sha256", digest: "a".repeat(64) },
+      representation: "utf8",
+      requested: { offset: 1 },
+      acquired: { unit: "bytes", ranges: [{ start: 0, end: 3 }], complete: true },
+      delivered: { unit: "bytes", ranges: [{ start: 0, end: 3 }], complete: true, verified: true },
+      fragment: { unit: "utf16", start: 0, end: 3 },
+      more: false,
+    }
+    const source: SessionMessageInfo[] = [
+      { id: "msg_user", type: "user", text: "Read source.ts", time: { created: 1 } },
+      {
+        id: "msg_assistant",
+        type: "assistant",
+        agent: "build",
+        model: { id: "model", providerID: "provider" },
+        content: [
+          {
+            type: "tool", id: "call_read", name: "read", time: { created: 2, ran: 3, completed: 4 },
+            state: {
+              status: "completed",
+              input,
+              metadata: {},
+              ...{ structured: { read } },
+              content: [{ type: "text", text: "abc" }],
+            },
+          },
+          {
+            type: "tool", id: "call_failed", name: "read", time: { created: 4, ran: 5, completed: 6 },
+            state: {
+              status: "error",
+              input,
+              error: { type: "unknown", message: "Read reference expired." },
+              metadata: { read },
+              ...{ structured: { read } },
+            },
+          },
+        ],
+        time: { created: 2, completed: 6 },
+      },
+    ]
+
+    const states = normalizeSessionMessages("ses_1", source).parts.get("msg_assistant")?.flatMap((part) =>
+      part.type === "tool" ? [part.state] : [],
+    )
+    expect(states).toEqual([
+      expect.objectContaining({ status: "completed", metadata: { read }, output: "abc" }),
+      expect.objectContaining({ status: "error", metadata: {}, error: "Read reference expired." }),
+    ])
+  })
+
   test("preserves confirmed structured todos when display output is truncated", () => {
     const todos = [{ content: "Confirmed task", status: "completed", priority: "high" }]
     const source = [

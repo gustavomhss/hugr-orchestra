@@ -1,16 +1,19 @@
 export * as ReadReferences from "./read-references"
 
 import { randomUUID } from "node:crypto"
-import { Clock, Context, Effect, Layer, Schema } from "effect"
+import { Clock, Context, Deferred, Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { ToolOutputStore } from "../tool-output-store"
+import type { ReadBaselines } from "./read-baselines"
 import type { ReadSelect } from "./read-select"
+import { ReadFormatSelect } from "./read-format-select"
 
 export const TTL_MILLIS = 15 * 60 * 1_000
 export const MAX_REFERENCES = 256
 export const MAX_RETAINED_BYTES = 32 * 1024 * 1024
 export const MAX_OPERATION_BYTES = 4 * 1024 * 1024
 export const MAX_METADATA_BYTES = 8 * 1024 * 1024
+export const MAX_RECIPIENTS = 32
 
 export interface Owner {
   readonly sessionID: string
@@ -21,6 +24,7 @@ export interface Source {
   readonly canonical: string
   readonly resource: string
   readonly kind: "file" | "directory"
+  readonly gitCommonDir?: string
 }
 
 export type Revision = { readonly kind: "sha256"; readonly digest: string } | { readonly kind: "unverified" }
@@ -70,7 +74,16 @@ export interface OutlineOperation extends Base {
   readonly notice: string
 }
 
-export type SourceOperation = ContinueOperation | SpanOperation | OutlineOperation
+export interface FormatOperation extends Base {
+  readonly kind: "format"
+  readonly select?: ReadFormatSelect.Input | { readonly outline: true }
+  readonly expected?: string
+  readonly position: number
+  readonly choices?: readonly { readonly name: string; readonly ref: string }[]
+  readonly navigation?: string
+}
+
+export type SourceOperation = ContinueOperation | SpanOperation | OutlineOperation | FormatOperation
 
 export interface RetainedOperation extends Base {
   readonly kind: "retained"
@@ -81,13 +94,25 @@ export interface RetainedOperation extends Base {
   readonly next?: SourceOperation
 }
 
-export type Operation = SourceOperation | RetainedOperation
+export interface BaselineOperation extends Base {
+  readonly kind: "baseline"
+  readonly revision: Extract<Revision, { kind: "sha256" }>
+  readonly artifact: ToolOutputStore.RetainedArtifact
+  readonly scope: ReadBaselines.Scope
+}
+
+export type Operation = SourceOperation | RetainedOperation | BaselineOperation
 
 export interface Invocation extends Owner {
   closed: boolean
+  readonly promptAdmission?: Deferred.Deferred<void>
 }
 
-export const invocation = (owner: Owner): Invocation => ({ ...owner, closed: false })
+export const invocation = (owner: Owner, phase?: "prompt-admission"): Invocation => ({
+  ...owner,
+  closed: false,
+  ...(phase ? { promptAdmission: Deferred.makeUnsafe<void>() } : {}),
+})
 
 export const CurrentInvocation = Context.Reference<Invocation | undefined>("@orchestra/ReadReferences/Invocation", {
   defaultValue: () => undefined,
@@ -111,6 +136,8 @@ export class ReferenceError extends Schema.TaggedErrorClass<ReferenceError>()("R
 
 export interface Resolved {
   readonly ref: string
+  /** Content ownership can remain external through recipient-owned replay continuations. */
+  readonly shared?: true
   readonly operation: Operation
   readonly expiresAt: number
 }
@@ -118,8 +145,11 @@ export interface Resolved {
 export interface Interface {
   readonly retain: (owner: Owner, text: string) => Effect.Effect<ToolOutputStore.RetainedArtifact, ReferenceError>
   readonly prepare: (owner: Owner, operation: Operation) => Effect.Effect<string, ReferenceError>
+  /** Stage a host-only handoff for this invocation. ReadSharing validates the Session relationship first. */
+  readonly share: (ref: string, fromSessionID: string, toSessionID: string) => Effect.Effect<void, ReferenceError>
   /** Metadata only. Reauthorize the original source before loading content or executing the operation. */
   readonly resolve: (ref: string, sessionID: string) => Effect.Effect<Resolved, ReferenceError>
+  readonly resolveBaseline: (id: string, sessionID: string) => Effect.Effect<Resolved & { operation: BaselineOperation }, ReferenceError>
   /** Called after source authorization; validates the immutable artifact during bounded acquisition. */
   readonly load: (artifact: ToolOutputStore.RetainedArtifact) => Effect.Effect<string, ReferenceError>
   readonly finish: (current: Invocation, succeeded: boolean) => Effect.Effect<void>
@@ -132,6 +162,8 @@ type Evidence = { readonly value: unknown; readonly bytes: number }
 type Entry = {
   readonly ref: string
   readonly owner: Owner
+  readonly recipients: Set<string>
+  readonly grants: Set<Grant>
   readonly operation: Operation
   readonly bytes: number
   readonly evidence?: Evidence
@@ -154,7 +186,9 @@ type Pending = {
   readonly candidates: Set<string>
   readonly references: Set<string>
   readonly artifacts: Set<string>
+  readonly grants: Set<Grant>
 }
+type Grant = { readonly entry: Entry; readonly recipient: string; readonly invocation: Invocation }
 
 const layer = Layer.effect(
   Service,
@@ -169,7 +203,7 @@ const layer = Layer.effect(
     const pending = (current: Invocation) => {
       const known = invocations.get(current)
       if (known) return known
-      const value: Pending = { candidates: new Set(), references: new Set(), artifacts: new Set() }
+      const value: Pending = { candidates: new Set(), references: new Set(), artifacts: new Set(), grants: new Set() }
       invocations.set(current, value)
       return value
     }
@@ -185,17 +219,25 @@ const layer = Layer.effect(
       pending(current).artifacts.add(artifact.key)
     }
     const forget = (ref: string) => { references.delete(ref) }
+    const accessible = (entry: Entry, sessionID: string) =>
+      entry.owner.sessionID === sessionID || entry.recipients.has(sessionID)
+    const canUseArtifact = (current: Invocation, artifact: Artifact) =>
+      artifact.sessionID === current.sessionID || Array.from(invocations.get(current)?.references ?? []).some((ref) => {
+        const entry = references.get(ref)
+        return entry?.active && accessible(entry, current.sessionID) && entry.artifact === artifact.key
+      })
     const retainedUsage = () => Array.from(artifacts.values()).reduce((bytes, artifact) => bytes + artifact.bytes, 0)
     const metadataUsage = () => {
       const evidence = new Set<Evidence>()
       const bytes = Array.from(references.values()).reduce((bytes, entry) => {
         if (entry.evidence) evidence.add(entry.evidence)
-        return bytes + entry.bytes
+        return bytes + entry.bytes + Array.from(entry.recipients).reduce((size, id) => size + Buffer.byteLength(id, "utf8"), 0) +
+          Array.from(entry.grants).reduce((size, grant) => size + Buffer.byteLength(grant.recipient, "utf8"), 0)
       }, 0)
       return bytes + Array.from(evidence).reduce((bytes, item) => bytes + item.bytes, 0)
     }
     const evict = () => {
-      const oldest = Array.from(references.values()).find((entry) => entry.active && entry.pins.size === 0)
+      const oldest = Array.from(references.values()).find((entry) => entry.active && entry.pins.size === 0 && entry.grants.size === 0)
       if (!oldest) return false
       forget(oldest.ref)
       return true
@@ -226,7 +268,7 @@ const layer = Layer.effect(
     const cleanup = Effect.fn("ReadReferences.cleanup")(function* () {
       const now = yield* Clock.currentTimeMillis
       for (const entry of references.values())
-        if (entry.active && entry.expiresAt <= now && entry.pins.size === 0) forget(entry.ref)
+        if (entry.active && entry.expiresAt <= now && entry.pins.size === 0 && entry.grants.size === 0) forget(entry.ref)
       yield* collect()
     })
     const artifactOf = (handle: ToolOutputStore.RetainedArtifact) => {
@@ -296,8 +338,8 @@ const layer = Layer.effect(
         catch: () => new ReferenceError({ reason: "invalid-operation" }),
       })
       yield* cleanup()
-      const artifact = copied.operation.kind === "retained" ? artifactOf(copied.operation.artifact) : undefined
-      if (copied.operation.kind === "retained" && (!artifact || artifact.sessionID !== owner.sessionID))
+      const artifact = copied.operation.kind === "retained" || copied.operation.kind === "baseline" ? artifactOf(copied.operation.artifact) : undefined
+      if ((copied.operation.kind === "retained" || copied.operation.kind === "baseline") && (!artifact || !canUseArtifact(current, artifact)))
         return yield* new ReferenceError({ reason: "artifact" })
       if (artifact) {
         const binding = identity(copied.operation)
@@ -313,25 +355,36 @@ const layer = Layer.effect(
         yield* collect()
       }
       if (current.closed) return yield* new ReferenceError({ reason: "inactive" })
-      const ref = "readref_" + randomUUID().replaceAll("-", "")
+      const ref = (operation.kind === "baseline" ? "readbase_" : "readref_") + randomUUID().replaceAll("-", "")
       references.set(ref, {
-        ref, owner: Object.freeze({ ...owner }), operation: copied.operation, bytes: copied.bytes,
+        ref, owner: Object.freeze({ ...owner }), recipients: new Set(), grants: new Set(), operation: copied.operation, bytes: copied.bytes,
         evidence: copied.evidence, artifact: artifact?.key, pins: new Set(), active: false, expiresAt: 0,
       })
       pending(current).candidates.add(ref)
       return ref
     })
 
-    const resolve = Effect.fn("ReadReferences.resolve")(function* (ref: string, sessionID: string) {
-      if (!/^readref_[a-f0-9]{32}$/.test(ref)) return yield* new ReferenceError({ reason: "malformed" })
-      const now = yield* Clock.currentTimeMillis
+    const resolveEntry = Effect.fn("ReadReferences.resolveEntry")(function* (ref: string, sessionID: string, baseline: boolean) {
+      if (!(baseline ? /^readbase_[a-f0-9]{32}$/ : /^readref_[a-f0-9]{32}$/).test(ref)) return yield* new ReferenceError({ reason: "malformed" })
       const entry = references.get(ref)
-      if (!entry?.active || entry.owner.sessionID !== sessionID)
+      const current = yield* CurrentInvocation
+      if (!entry?.active || (current && (current.closed || current.sessionID !== sessionID)))
+        return yield* new ReferenceError({ reason: "unavailable" })
+      while (!accessible(entry, sessionID)) {
+        const admissions = Array.from(entry.grants).flatMap((grant) =>
+          grant.recipient === sessionID && grant.invocation.promptAdmission ? [grant.invocation.promptAdmission] : [])
+        if (admissions.length === 0) return yield* new ReferenceError({ reason: "unavailable" })
+        const remaining = entry.expiresAt - (yield* Clock.currentTimeMillis)
+        if (remaining <= 0) return yield* new ReferenceError({ reason: "unavailable" })
+        // An active child can see the committed inbox row before Task acknowledges admission.
+        yield* Effect.raceAll(admissions.map(Deferred.await)).pipe(
+          Effect.timeoutOrElse({ duration: remaining, orElse: () => new ReferenceError({ reason: "unavailable" }) }),
+        )
+      }
+      const now = yield* Clock.currentTimeMillis
+      if (current?.closed || references.get(ref) !== entry)
         return yield* new ReferenceError({ reason: "unavailable" })
       if (entry.expiresAt <= now) return yield* new ReferenceError({ reason: "expired" })
-      const current = yield* CurrentInvocation
-      if (current && (current.closed || current.sessionID !== sessionID))
-        return yield* new ReferenceError({ reason: "unavailable" })
       if (current) {
         entry.pins.add(current)
         pending(current).references.add(ref)
@@ -341,13 +394,46 @@ const layer = Layer.effect(
           pinArtifact(current, artifact)
         }
       }
-      return Object.freeze({ ref, operation: entry.operation, expiresAt: entry.expiresAt })
+      const contentOwner = entry.artifact ? artifacts.get(entry.artifact)?.sessionID : entry.owner.sessionID
+      return Object.freeze({
+        ref, operation: entry.operation, expiresAt: entry.expiresAt,
+        ...(contentOwner !== sessionID ? { shared: true as const } : {}),
+      })
+    })
+
+    const share = Effect.fn("ReadReferences.share")(function* (ref: string, fromSessionID: string, toSessionID: string) {
+      const current = yield* requireInvocation()
+      if ((current.sessionID !== fromSessionID && current.sessionID !== toSessionID) ||
+        !fromSessionID || !toSessionID || toSessionID.length > 256 ||
+        !/^(?:readref|readbase)_[a-f0-9]{32}$/.test(ref))
+        return yield* new ReferenceError({ reason: "unavailable" })
+      const now = yield* Clock.currentTimeMillis
+      if (current.closed) return yield* new ReferenceError({ reason: "inactive" })
+      const entry = references.get(ref)
+      if (!entry?.active || !accessible(entry, fromSessionID))
+        return yield* new ReferenceError({ reason: "unavailable" })
+      if (entry.expiresAt <= now) return yield* new ReferenceError({ reason: "expired" })
+      if (accessible(entry, toSessionID)) return
+      if (Array.from(entry.grants).some((grant) => grant.recipient === toSessionID && grant.invocation === current)) return
+      if (entry.recipients.size + entry.grants.size >= MAX_RECIPIENTS ||
+        metadataUsage() + Buffer.byteLength(toSessionID, "utf8") > MAX_METADATA_BYTES)
+        return yield* new ReferenceError({ reason: "capacity" })
+      const grant = { entry, recipient: toSessionID, invocation: current }
+      entry.grants.add(grant)
+      pending(current).grants.add(grant)
+    })
+
+    const resolve = (ref: string, sessionID: string) => resolveEntry(ref, sessionID, false)
+    const resolveBaseline = Effect.fn("ReadReferences.resolveBaseline")(function* (id: string, sessionID: string) {
+      const resolved = yield* resolveEntry(id, sessionID, true)
+      if (resolved.operation.kind !== "baseline") return yield* new ReferenceError({ reason: "invalid-operation" })
+      return { ...resolved, operation: resolved.operation }
     })
 
     const load = Effect.fn("ReadReferences.load")(function* (handle: ToolOutputStore.RetainedArtifact) {
       const current = yield* requireInvocation()
       const artifact = artifactOf(handle)
-      if (!artifact || artifact.sessionID !== current.sessionID)
+      if (!artifact || !canUseArtifact(current, artifact))
         return yield* new ReferenceError({ reason: "artifact" })
       pinArtifact(current, artifact)
       return yield* store.load(handle).pipe(Effect.mapError(() => new ReferenceError({ reason: "artifact" })))
@@ -361,8 +447,7 @@ const layer = Layer.effect(
         if (current.closed) return
         current.closed = true
         const state = invocations.get(current)
-        if (!state) return
-        for (const ref of state.candidates) {
+        for (const ref of state?.candidates ?? []) {
           const entry = references.get(ref)
           if (!entry) continue
           if (!succeeded) {
@@ -372,14 +457,19 @@ const layer = Layer.effect(
           entry.active = true
           entry.expiresAt = now + TTL_MILLIS
         }
-        for (const ref of state.references) references.get(ref)?.pins.delete(current)
-        for (const key of state.artifacts) artifacts.get(key)?.pins.delete(current)
+        for (const grant of state?.grants ?? []) {
+          grant.entry.grants.delete(grant)
+          if (succeeded && grant.entry.expiresAt > now) grant.entry.recipients.add(grant.recipient)
+        }
+        for (const ref of state?.references ?? []) references.get(ref)?.pins.delete(current)
+        for (const key of state?.artifacts ?? []) artifacts.get(key)?.pins.delete(current)
         invocations.delete(current)
+        if (current.promptAdmission) Deferred.doneUnsafe(current.promptAdmission, Effect.void)
         // Unreferenced content remains charged until cleanup or the next admission proves removal succeeded.
       })
     }))
 
-    return Service.of({ retain, prepare, resolve, load, finish, cleanup })
+    return Service.of({ retain, prepare, share, resolve, resolveBaseline, load, finish, cleanup })
   }),
 )
 
@@ -413,6 +503,39 @@ function validate(operation: Operation) {
     (operation.revision.kind !== "unverified" &&
       (operation.revision.kind !== "sha256" || !/^[a-f0-9]{64}$/.test(operation.revision.digest))))
     throw new Error("Invalid read operation metadata")
+  if (operation.kind === "baseline") {
+    const scope = operation.scope
+    if (operation.source.kind !== "file" || operation.revision.kind !== "sha256" ||
+      !["utf8", "text-lines", "line-chunks", "source-span"].includes(operation.representation) ||
+      !["file", "lines", "selection"].includes(scope.kind) ||
+      (scope.kind === "lines" && (!positive(scope.offset) || !Number.isSafeInteger(scope.count) || scope.count < 0 ||
+        scope.count > 100_000 || !["lf", "literal"].includes(scope.normalization))) ||
+      (scope.kind === "selection" && (!Number.isSafeInteger(scope.start) || !Number.isSafeInteger(scope.end) ||
+        scope.start < 0 || scope.start > scope.end || Object.keys(scope.select).length !== 1 ||
+        !Object.entries(scope.select).every(([key, value]) =>
+          ["symbol", "heading", "pointer"].includes(key) && typeof value === "string"))))
+      throw new Error("Invalid retained comparison scope")
+    return
+  }
+  if (operation.kind === "format") {
+    if (!Number.isSafeInteger(operation.position) || operation.position < 0 ||
+      operation.position > 4 * 1024 * 1024 + 32 * 1024 ||
+      !["csv-rows", "sheet-cells", "pdf-text", "log-lines", "git-blob", "git-tree", "format-outline"].includes(operation.representation) ||
+      (operation.navigation !== undefined && Buffer.byteLength(operation.navigation, "utf8") > 32 * 1024) ||
+      (operation.choices !== undefined && (operation.choices.length > 20 ||
+        operation.choices.some((choice) => typeof choice.name !== "string" || !/^readref_[a-f0-9]{32}$/.test(choice.ref)))))
+      throw new Error("Invalid format continuation")
+    if (operation.select !== undefined)
+      Schema.decodeUnknownSync(Schema.Union([ReadFormatSelect.Input, Schema.Struct({ outline: Schema.Literal(true) })]),
+        { onExcessProperty: "error" })(operation.select)
+    if (operation.revision.kind === "sha256") {
+      if (operation.expected !== operation.revision.digest) throw new Error("Format continuation must verify its capture")
+    } else if (!operation.select || !("git" in operation.select) ||
+      !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(operation.select.git.revision) ||
+      operation.position !== 0 || operation.expected !== undefined)
+      throw new Error("An unacquired format target must name an immutable Git commit")
+    return
+  }
   if (operation.kind === "continue") {
     if (operation.revision.kind !== "sha256" || !positive(operation.offset) || !positive(operation.limit))
       throw new Error("A continuation needs a verifiable revision and a positive range")
@@ -443,7 +566,7 @@ function validate(operation: Operation) {
     operation.end > operation.artifact.length) throw new Error("Invalid retained representation range")
   if (operation.next) {
     validate(operation.next)
-    if (!["continue", "span", "outline"].includes(operation.next.kind) ||
+    if (!["continue", "span", "outline", "format"].includes(operation.next.kind) ||
       identity(operation.next) !== identity(operation))
       throw new Error("Continuation cannot switch source, revision or representation")
   }
@@ -451,9 +574,9 @@ function validate(operation: Operation) {
 
 function identity(operation: Operation) {
   return JSON.stringify([
-    operation.source.canonical, operation.source.resource, operation.source.kind,
+    operation.source.canonical, operation.source.resource, operation.source.kind, operation.source.gitCommonDir,
     operation.revision.kind, operation.revision.kind === "sha256" ? operation.revision.digest : "",
-    operation.representation,
+    operation.representation, operation.kind === "baseline" ? operation.scope : undefined,
   ])
 }
 
