@@ -1,52 +1,28 @@
-name: omni-conpty-k6-test-packages
+name: omni-conpty-k6-from-verified-test-packages
 
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: omni-conpty-k6-${{ github.sha }}
-  cancel-in-progress: false
+  actions: read
 
 defaults:
   run:
     shell: bash
     working-directory: native/omni
 
-jobs:
-  main-tarball:
-    name: Canonical npm main tarball for the Windows test packages
-    if: github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-conpty-k6'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: "22.23.5"
-      - name: Pack the same POSIX main tarball for both lanes
-        run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          node bindings/node/npm/pack.mjs dist/npm-main --main-only
-          sha256sum dist/npm-main/tarballs/*.tgz
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: omni-conpty-test-main-${{ github.sha }}
-          path: native/omni/dist/npm-main/tarballs/*.tgz
-          if-no-files-found: error
-          retention-days: 30
+env:
+  HUGR_PROOF_HEAD: 684aae1c75e4561465c33244b69009b96115ea8d
+  HUGR_PACKAGE_RUN: "47225168677"
+  HUGR_MAIN_TARBALL_SHA256: 340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f
 
+jobs:
   windows:
-    name: Windows test packaging and unchanged K6 (${{ matrix.id }})
+    name: Unchanged K6 from verified Windows test package (${{ matrix.id }})
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-conpty-k6'
-    needs: main-tarball
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 95
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
@@ -55,96 +31,101 @@ jobs:
             os: windows-2022
             arch: x64
             triple: x86_64-pc-windows-msvc
+            tarball_sha256: a170aacab42b86a93b53fe78d766fab47c58f4ba09453ba34e1caee627d1f32e
           - id: win32-arm64-msvc
             os: windows-11-arm
             arch: arm64
             triple: aarch64-pc-windows-msvc
+            tarball_sha256: 52e215f43f3d616d519e821eb5722651f750ad2e96f8c7d13e4b8f28eb4d7fbe
     env:
-      HUGR_CI_CONPTY: "1"
-      HUGR_PROOF_HEAD: ${{ github.sha }}
       HUGR_PROOF_ID: ${{ matrix.id }}
       HUGR_NATIVE_CPU: ${{ matrix.arch }}
       HUGR_RUST_HOST: ${{ matrix.triple }}
-      HUGR_BUN: npx -y bun@1.4.5
-      HUGR_DENO: npx -y deno@2.9.6
+      HUGR_NATIVE_TARBALL_SHA256: ${{ matrix.tarball_sha256 }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.23.5"
           architecture: ${{ matrix.arch }}
-      - name: Install rustup if the Windows image lacks it
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: omni-conpty-k6-test-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          path: native/omni/dist/observed
+          run-id: ${{ env.HUGR_PACKAGE_RUN }}
+          github-token: ${{ github.token }}
+      - name: Stage bytes from the exact test tarball using its manifest
+        id: package_identity
+        run: |
+          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+          test "$(node -p process.arch)" = "$HUGR_NATIVE_CPU"
+          node -e '
+            const assert = require("node:assert/strict");
+            const {execFileSync} = require("node:child_process");
+            const {readFileSync,mkdirSync,writeFileSync} = require("node:fs");
+            const {createHash} = require("node:crypto");
+            const {name,version} = require("./bindings/node/package.json");
+            const id = process.env.HUGR_PROOF_ID;
+            const native = name + "-" + id + "-" + version + ".tgz";
+            const main = name + "-" + version + ".tgz";
+            const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+            const dir = "dist/observed/dist/npm/tarballs";
+            assert.equal(hash(readFileSync(dir + "/" + native)), process.env.HUGR_NATIVE_TARBALL_SHA256);
+            assert.equal(hash(readFileSync(dir + "/" + main)), process.env.HUGR_MAIN_TARBALL_SHA256);
+            const proof = require("./dist/observed/dist/omni/" + id + "/proof.json");
+            assert.equal(proof.source.headSHA, process.env.HUGR_PROOF_HEAD);
+            const receipts = ["node", "bun", "deno"].map(runtime => require("./dist/observed/dist/npm/proofs/" + id + "-" + runtime + ".json"));
+            const readEntry = entry => execFileSync("tar", ["-xzOf", native, "package/" + entry], {cwd: dir, maxBuffer: 16 * 1024 * 1024});
+            const manifest = JSON.parse(readEntry("package.json"));
+            assert.equal(manifest.name, name + "-" + id);
+            assert.equal(manifest.version, version);
+            assert.equal(manifest.main, "hugr-omni.node");
+            const files = {"hugr_omni.node": manifest.main, "hugr-omni-supervisor.exe": "hugr-omni-supervisor.exe", "hugr-omni-service.exe": "hugr-omni-service.exe", "conpty.dll": "conpty.dll", "OpenConsole.exe": "OpenConsole.exe", "LICENSE-Microsoft-ConPTY.txt": "LICENSE-Microsoft-ConPTY.txt"};
+            const packageDir = "dist/conpty-k6/package";
+            mkdirSync(packageDir, {recursive:true});
+            const checks = Object.fromEntries(Object.entries(files).map(([name, entry]) => {
+              const bytes = readEntry(entry);
+              const sha256 = hash(bytes);
+              assert.equal(sha256, proof.sha256[name], name);
+              for (const installed of receipts) assert.equal(sha256, installed.sha256[name], installed.identity.runtime + ": " + name);
+              writeFileSync(packageDir + "/" + name, bytes, {flag:"wx"});
+              return [name, sha256];
+            }));
+            const result = {source:proof.source, packageRun:process.env.HUGR_PACKAGE_RUN, id, nativeSha256:process.env.HUGR_NATIVE_TARBALL_SHA256, mainSha256:process.env.HUGR_MAIN_TARBALL_SHA256, files, checks};
+            writeFileSync("dist/conpty-k6/package-identity.json", JSON.stringify(result,null,2) + "\n");
+            console.log(JSON.stringify(result));
+          '
+      - name: Prepare the exact native source and fixture
+        id: native_tools
         run: |
           if ! command -v rustup >/dev/null; then
             curl --fail --silent --show-error --location -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$HUGR_RUST_HOST/rustup-init.exe"
             "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
             printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
           fi
-      - name: Build the vendor-enabled native test package from pinned inputs
-        run: |
-          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-          test "$(node -p process.arch)" = "$HUGR_NATIVE_CPU"
           rustup set default-host "$HUGR_RUST_HOST"
           rustup toolchain install --no-self-update
           test "$(rustc -vV | sed -n 's/^host: //p')" = "$HUGR_RUST_HOST"
-          node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
-          node bindings/node/npm/pack.mjs dist/npm "$HUGR_PROOF_ID"
-          version="$(node -p 'require("./bindings/node/package.json").version')"
-          rm "dist/npm/tarballs/hugr-omni-$version.tgz"
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: omni-conpty-test-main-${{ github.sha }}
-          path: native/omni/dist/npm/tarballs/
-      - name: Clean install and exercise the test package on Node, Bun and Deno
-        run: |
-          for runtime in node bun deno; do
-            node bindings/node/npm/verify.mjs dist/npm/tarballs "$runtime"
-          done
-      - name: Match extracted test-package bytes to staged and installed receipts
-        id: package_identity
-        run: |
-          version="$(node -p 'require("./bindings/node/package.json").version')"
-          mkdir -p dist/conpty-k6
-          tar -xzf "dist/npm/tarballs/hugr-omni-$HUGR_PROOF_ID-$version.tgz" -C dist/conpty-k6
-          node -e '
-            const assert = require("node:assert/strict");
-            const {readFileSync} = require("node:fs");
-            const {createHash} = require("node:crypto");
-            const id = process.env.HUGR_PROOF_ID;
-            const proof = require("./dist/omni/" + id + "/proof.json");
-            assert.equal(proof.source.headSHA, process.env.GITHUB_SHA);
-            const files = ["hugr_omni.node", "hugr-omni-supervisor.exe", "hugr-omni-service.exe", "conpty.dll", "OpenConsole.exe", "LICENSE-Microsoft-ConPTY.txt"];
-            const checks = Object.fromEntries(files.map((name) => {
-              const sha256 = createHash("sha256").update(readFileSync("dist/conpty-k6/package/" + name)).digest("hex");
-              assert.equal(sha256, proof.sha256[name], name);
-              for (const runtime of ["node", "bun", "deno"]) {
-                const installed = require("./dist/npm/proofs/" + id + "-" + runtime + ".json");
-                assert.equal(sha256, installed.sha256[name], runtime + ": " + name);
-              }
-              return [name, sha256];
-            }));
-            console.log(JSON.stringify({source: proof.source, id, checks}));
-          ' | tee dist/conpty-k6/package-identity.json
+          cargo build --locked --release -p omni-fixture
       - name: Exercise the existing Windows supervisor PTY suite
         run: |
           test_dir="${CARGO_TARGET_DIR:-target}/$HUGR_RUST_HOST/release"
           mkdir -p "$test_dir"
           cp dist/conpty-k6/package/{conpty.dll,OpenConsole.exe} "$test_dir/"
           cargo test --locked --release -p omni-supervisor --features vendor-conpty --target "$HUGR_RUST_HOST" --test windows_pty
-      - name: Observe the exact console host image from the tarball
+      - name: Observe the console host image from the tarball
         id: vendor_image
-        if: ${{ !cancelled() && steps.package_identity.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.native_tools.outcome == 'success' }}
         run: |
-          cargo build --locked --release -p omni-fixture
           package_dir="$PWD/dist/conpty-k6/package"
           HUGR_QA_SUPERVISOR="$(cygpath -aw "$package_dir/hugr-omni-supervisor.exe")"
           HUGR_QA_ADDON="$(cygpath -aw "$package_dir/hugr_omni.node")"
           export HUGR_QA_SUPERVISOR HUGR_QA_ADDON
           node scripts/conpty-installed-probe.mjs "${CARGO_TARGET_DIR:-target}/release/omni-fixture.exe" qa/out/windows-conpty-image/receipt.json
-      - name: Run the original Rust and TypeScript K6 workloads on tarball bytes
+      - name: Run the original Rust and TypeScript K6 workloads
         if: ${{ !cancelled() && steps.vendor_image.outcome == 'success' }}
         run: |
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
@@ -154,15 +135,22 @@ jobs:
           export HUGR_QA_SUPERVISOR HUGR_QA_ADDON
           mkdir -p qa/out
           "${CARGO_TARGET_DIR:-target}/release/omni-qa.exe" --windows-k6-control | tee qa/out/windows-k6-control.log
-      - name: Keep the exact test-package and K6 evidence
+      - name: Recheck package bytes after the workloads
+        if: ${{ !cancelled() && steps.package_identity.outcome == 'success' }}
+        run: |
+          node -e '
+            const assert = require("node:assert/strict"), {readFileSync} = require("node:fs"), {createHash} = require("node:crypto");
+            const {checks} = require("./dist/conpty-k6/package-identity.json");
+            for (const [name, expected] of Object.entries(checks)) {
+              assert.equal(createHash("sha256").update(readFileSync("dist/conpty-k6/package/" + name)).digest("hex"), expected, name);
+            }
+          '
+      - name: Keep the exact package identity and K6 evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: omni-conpty-k6-test-${{ matrix.id }}-${{ github.sha }}
+          name: omni-conpty-k6-from-test-package-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: |
-            native/omni/dist/omni/${{ matrix.id }}/proof.json
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
             native/omni/dist/conpty-k6/package-identity.json
             native/omni/qa/out/windows-conpty-image/receipt.json
             native/omni/qa/out/windows-k6-control.log
