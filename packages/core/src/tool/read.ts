@@ -7,6 +7,7 @@ import { FileSystem } from "../filesystem"
 import { Image } from "../image"
 import { LocationMutation } from "../location-mutation"
 import { PermissionV2 } from "../permission"
+import { ToolOutputStore } from "../tool-output-store"
 import { AbsolutePath } from "../schema"
 import { FileReads } from "./file-reads"
 import { ToolPermissionFailure } from "./permission-failure"
@@ -37,6 +38,7 @@ const layer = Layer.effectDiscard(
     const image = yield* Image.Service
     const permission = yield* PermissionV2.Service
     const reads = yield* FileReads.Service
+    const outputs = yield* ToolOutputStore.Service
 
     yield* tools
       .register({
@@ -44,7 +46,7 @@ const layer = Layer.effectDiscard(
           description: `Read file content, or list one directory.
 
 - Relative paths resolve from the working directory; external paths ask the owner first.
-- UTF-8 text up to 50 KB returns whole. Larger files, or explicit offset/limit, return source lines starting at the 1-based offset, normally within 2000 lines and 50 KB. Follow the supplied continuation for remaining source lines.
+- Small UTF-8 files return whole within the output budget. Paged reads use 1-based source-line offset/limit, normally within 2000 lines and 50 KB. Follow the supplied continuation. Budgets too small for recoverable pagination are refused.
 - Long source lines use labeled JSONL fragments when needed: concatenate each record's decoded text in order. This preserves Unicode and original line endings. A single source line over 4 MB is refused.
 - The final output budget may retain the full response in a managed file. Read that path with offset/limit to recover it.
 - Directories list one level, directories first, with a trailing path separator. Offset/limit count entries.
@@ -61,15 +63,21 @@ const layer = Layer.effectDiscard(
                 { type: "file", data: output.content, mime: output.mime, name: input.path },
               ]
             }
+            const representation = "representation" in output && output.representation === "line-chunks"
+              ? "JSONL source fragments: concatenate each record's decoded text in order."
+              : ""
             const continuation = output.next === undefined
               ? ""
-              : `\n\nContinue reading source: read(${JSON.stringify({ path: input.path, offset: output.next })})`
-            if ("entries" in output)
-              return [{ type: "text", text: (output.entries.map((entry) => entry.path).join("\n") || "(empty directory)") + continuation }]
-            const representation = output.representation === "line-chunks"
-              ? "JSONL source fragments: concatenate each record's decoded text in order.\n"
-              : ""
-            return [{ type: "text", text: representation + output.content + continuation }]
+              : `Continue reading source: read(${JSON.stringify({ path: input.path, offset: output.next })})`
+            // Half the minimum paginated byte budget remains available for metadata, including this newline.
+            const notes = [representation, continuation].filter(Boolean).join(" ")
+            const header = Buffer.byteLength(notes, "utf8") <= 255
+              ? notes
+              : [representation, `Continue reading source at offset ${output.next} using the same path.`].filter(Boolean).join(" ")
+            const content = "entries" in output
+              ? output.entries.map((entry) => /[\u0000-\u001f\u007f]/.test(entry.path) ? JSON.stringify(entry.path) : entry.path).join("\n") || "(empty directory)"
+              : output.content
+            return [{ type: "text", text: header ? `${header}\n${content}` : content }]
           },
           execute: (input, context) => {
             return Effect.gen(function* () {
@@ -100,10 +108,11 @@ const layer = Layer.effectDiscard(
               })
               if (type === "directory")
                 return yield* reader.list(absolute, { offset: input.offset, limit: input.limit })
+              const limits = yield* outputs.limits()
               const content = yield* reader.read(absolute, resource, {
                 offset: input.offset,
                 limit: input.limit,
-              })
+              }, limits)
               const observation = ReadToolFileSystem.observation(content)
               if (observation)
                 yield* reads.stage({
@@ -128,6 +137,7 @@ const layer = Layer.effectDiscard(
                   error instanceof ReadToolFileSystem.BinaryFileError ||
                   error instanceof ReadToolFileSystem.MediaIngestLimitError ||
                   error instanceof ReadToolFileSystem.ReadAcquisitionLimitError ||
+                  error instanceof ReadToolFileSystem.ReadOutputBudgetError ||
                   error instanceof ReadToolFileSystem.MalformedUtf8Error ||
                   error instanceof ReadToolFileSystem.OffsetOutOfRangeError ||
                   error instanceof ReadToolFileSystem.PathKindError ||
@@ -148,5 +158,5 @@ const layer = Layer.effectDiscard(
 export const node = makeLocationNode({
   name: "tool/read",
   layer,
-  deps: [ToolRegistry.node, ReadToolFileSystem.node, LocationMutation.node, Image.node, PermissionV2.node, FileReads.node],
+  deps: [ToolRegistry.node, ReadToolFileSystem.node, LocationMutation.node, Image.node, PermissionV2.node, FileReads.node, ToolOutputStore.node],
 })

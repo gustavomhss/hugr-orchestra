@@ -6,7 +6,7 @@ Everything an agent can call: the built-in file, shell and web tools, Maestro's 
 
 | Tool | What it does |
 | --- | --- |
-| `read` | Files (whole up to 50 KB, then pages of 2,000 lines) and images up to 20 MB. [Details](#read) |
+| `read` | Native text, recoverable source pages, directory listings and images up to 20 MB. [Details](#read) |
 | `write`, `edit` | Write and change files; return the language server's diagnostics for the changed file |
 | `apply_patch` | Multi-file patches with tolerant hunk matching; validates every file before writing any |
 | `bash` | Commands with a timeout (2 minutes default, 10 at most) and a 1 MB output cap; background jobs through `process_get`, `process_wait`, `process_cancel` |
@@ -23,7 +23,7 @@ Fallback file-name search refreshes its cached file and directory list on a sear
 
 When you refuse a tool call, the agent is told why. If you wrote feedback in the permission dock, the agent gets your words; if a deny rule blocked the call, it gets the rule (action and resource), so it can choose another route instead of retrying blindly.
 
-`bash` keeps both ends of long output. Past 1 MB the start and the end are kept and the middle is marked as omitted, so the error at the bottom of a long build is still visible. A command that times out returns what it printed before the limit, with the timeout notice. `write` refuses to overwrite a file that changed after the agent last read it; the agent has to read it again first. A new file, or one the agent never read, is written as before.
+`bash` keeps both ends of long output. Past 1 MB the start and the end are kept and the middle is marked as omitted, so the error at the bottom of a long build is still visible. A command that times out returns what it printed before the limit, with the timeout notice. `write` refuses to overwrite a tracked file that changed after the agent's last successful read; the agent has to read it again first. Source tracking is bounded to 4 MiB. A new file, or one the agent never read, is written as before.
 
 ### Redirect checks are not a network sandbox
 
@@ -31,20 +31,28 @@ The redirect guard checks the addresses a target name resolves to before the nex
 
 ## `read`
 
-Built so a small file costs as little as possible and a large one can be walked without guessing.
+A normal call still needs only `path`; `offset` and `limit` remain optional. Text reaches the model directly, while structured source metadata remains available for inspection.
 
 | Input | Behavior |
 | --- | --- |
-| File up to 50 KB | Returned whole, without line numbers (no tokens spent on a number column) |
-| Larger file | Paged with a 1-based `offset` and `limit`, at most 2,000 lines or 50 KB per call; each result says if it was cut (`truncated`) and where the next page starts (`next`) |
-| Line over 2,000 characters | Cut with `... (line truncated to 2000 chars)` |
-| Directory | One level, directories first, same paging |
-| Image (JPEG, PNG, GIF, WebP, up to 20 MB) | Detected by its first bytes, not its extension, and sent as an attachment; resized with Lanczos3 if over 2000 pixels on a side or 5 MB encoded |
-| Binary, PDF, invalid UTF-8 | Refused with "Cannot read binary file" or "File is not valid UTF-8" |
-| Path outside the working directory | Asks for external-directory permission first; relative paths resolve from the working directory |
+| Small UTF-8 file | Returned whole when it fits the configured output budget, without line numbers or JSON escaping around the text. |
+| Paged file | Uses 1-based source-line `offset` and `limit`, up to the requested limit and the effective output budget. The normal cap remains 2,000 lines / 50 KiB, with room reserved for continuation. |
+| Long source line in a page, or a line exceeding its available byte budget | Labeled JSONL records `{line, part, text}` preserve the selected source. Concatenating the decoded `text` fields in order restores the selection, including Unicode, BOM and line endings. |
+| Final response exceeds the output budget | The normal output store retains the complete response and returns its managed path. Read that path with `offset`/`limit`; fragment records are sized to remain recoverable under the same budget. |
+| Directory | Lists one level, directories first, with entry-based pagination. Names containing control characters are quoted/escaped so one filename remains one entry. |
+| Image (JPEG, PNG, GIF, WebP, up to 20 MiB) | Detected from its bytes and sent as an attachment; existing image normalization remains in effect. |
+| Binary, PDF, invalid UTF-8 | Refused with the specific actionable error. PDF/document adapters are not part of this corrective increment. |
+| Path outside the working directory | Asks for external-directory permission first; relative paths resolve from the working directory. |
 
-*Example:* facing a 4 MB test log, a seat runs `grep` for the failure, then one `read` with `offset` at the line grep reported, and gets a page that starts at the error.
+The continuation identifies the next source offset. When it includes a complete call, reuse that call; a very long source path uses a compact instruction to keep the same path and advance the offset. The compact header occupies at most one line.
 
+Recoverable pagination requires at least two output lines and 512 bytes. A smaller configured budget produces an explicit pagination-budget error when paging is required. A complete small result may still fit a smaller budget.
+
+Successful file reads acquire and hash the same bytes up to 4 MiB. The overwrite guard is committed only after the canonical tool result settles successfully; a failed read, output-retention failure or interruption preserves the previous guard. A full-source digest used to protect a partial read does not claim the entire file was shown to the model. Larger sources keep the existing untracked overwrite policy.
+
+An acquisition that grows past the tracking cap, or an individual requested source line above 4 MiB, is refused explicitly. Large files with bounded source lines remain pageable in streaming mode.
+
+*Example:* for a large test log, use `grep` to locate the failure, then `read` with that source-line offset. Follow the returned continuation when more source lines are needed; a managed recovery path refers to the retained response, not to the original source path.
 ## Maestro's tools
 
 | Group | What it holds |

@@ -11,7 +11,7 @@ import { Location } from "@orchestra/core/location"
 import { Image } from "@orchestra/core/image"
 import { PermissionV2 } from "@orchestra/core/permission"
 import { SessionV2 } from "@orchestra/core/session"
-import { AbsolutePath } from "@orchestra/core/schema"
+import { AbsolutePath, RelativePath } from "@orchestra/core/schema"
 import { Global } from "@orchestra/core/global"
 import { LocationMutation } from "@orchestra/core/location-mutation"
 import { location } from "./fixture/location"
@@ -30,6 +30,7 @@ const readCalls: {
   page: ReadToolFileSystem.PageInput
 }[] = []
 const listCalls: ReadToolFileSystem.PageInput[] = []
+let listResult = new ReadToolFileSystem.ListPage({ entries: [], truncated: false })
 let resolvedType: "file" | "directory" = "file"
 let resolveFailure: unknown
 let readResult: FileSystem.Content | ReadToolFileSystem.TextPage = {
@@ -53,7 +54,7 @@ const reader = Layer.succeed(
     list: (_path, input = {}) =>
       Effect.sync(() => {
         listCalls.push(input)
-        return new ReadToolFileSystem.ListPage({ entries: [], truncated: false })
+        return listResult
       }),
   }),
 )
@@ -161,6 +162,7 @@ describe("ReadTool", () => {
     assertions.length = 0
     readCalls.length = 0
     listCalls.length = 0
+    listResult = new ReadToolFileSystem.ListPage({ entries: [], truncated: false })
     allow = true
     denyError = undefined
     resolvedType = "file"
@@ -673,7 +675,7 @@ describe("ReadTool", () => {
         }),
       ).toEqual({
         type: "text",
-        value: 'hello\n\nContinue reading source: read({"path":"large.txt","offset":3})',
+        value: 'Continue reading source: read({"path":"large.txt","offset":3})\nhello',
       })
       expect(readCalls).toEqual([
         { input: AbsolutePath.make(path.join(process.cwd(), "large.txt")), page: { offset: 2, limit: 1 } },
@@ -731,6 +733,25 @@ describe("ReadTool", () => {
       expect(result.result).toEqual({ type: "text", value: "hello" })
       expect(result.output?.structured).toEqual(readResult)
       expect(result.outputPaths).toBeUndefined()
+    }),
+  )
+
+  it.effect("preserves directory entry boundaries for filenames containing line breaks", () =>
+    Effect.gen(function* () {
+      resolvedType = "directory"
+      listResult = new ReadToolFileSystem.ListPage({
+        entries: [
+          FileSystem.Entry.make({ path: RelativePath.make("first\nsecond"), type: "file" }),
+          FileSystem.Entry.make({ path: RelativePath.make("ordinary.txt"), type: "file" }),
+        ],
+        truncated: false,
+      })
+      const registry = yield* ToolRegistry.Service
+      expect(yield* executeTool(registry, {
+        sessionID,
+        ...toolIdentity,
+        call: { type: "tool-call", id: "call-directory-newline", name: "read", input: { path: "src" } },
+      })).toEqual({ type: "text", value: '"first\\nsecond"\nordinary.txt' })
     }),
   )
 

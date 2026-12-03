@@ -52,6 +52,19 @@ export class ReadAcquisitionLimitError extends Schema.TaggedErrorClass<ReadAcqui
   }
 }
 
+export class ReadOutputBudgetError extends Schema.TaggedErrorClass<ReadOutputBudgetError>()(
+  "ReadTool.ReadOutputBudgetError",
+  {
+    resource: Schema.String,
+    maxLines: Schema.Number,
+    maxBytes: Schema.Number,
+  },
+) {
+  override get message() {
+    return `Read output budget cannot support paged recovery for ${this.resource}: at least 2 lines and 512 bytes are required (configured ${this.maxLines} lines and ${this.maxBytes} bytes).`
+  }
+}
+
 export class MalformedUtf8Error extends Schema.TaggedErrorClass<MalformedUtf8Error>()("ReadTool.MalformedUtf8Error", {
   resource: Schema.String,
 }) {
@@ -84,6 +97,7 @@ export type ReadError =
   | BinaryFileError
   | MediaIngestLimitError
   | ReadAcquisitionLimitError
+  | ReadOutputBudgetError
   | MalformedUtf8Error
   | OffsetOutOfRangeError
   | PathKindError
@@ -111,12 +125,18 @@ export class ListPage extends Schema.Class<ListPage>("ReadTool.ListPage")({
   next: PositiveInt.pipe(Schema.optional),
 }) {}
 
+export interface OutputLimits {
+  readonly maxLines: number
+  readonly maxBytes: number
+}
+
 export interface Interface {
   readonly inspect: (path: AbsolutePath) => Effect.Effect<"file" | "directory", InspectError>
   readonly read: (
     path: AbsolutePath,
     resource: string,
     page?: PageInput,
+    limits?: OutputLimits,
   ) => Effect.Effect<FileSystem.Content | TextPage, ReadError>
   readonly list: (path: AbsolutePath, page?: PageInput) => Effect.Effect<ListPage, FSUtil.Error>
 }
@@ -201,6 +221,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
   input: string,
   resource: string,
   page: PageInput = {},
+  limits: OutputLimits = { maxLines: MAX_READ_LINES, maxBytes: MAX_READ_BYTES },
 ) {
   const real = yield* fs.realPath(input)
   return yield* Effect.scoped(
@@ -278,7 +299,9 @@ export const read = Effect.fn("ReadTool.read")(function* (
         return reason ? Effect.fail(new ToolSafety.Denied({ reason })) : Effect.void
       }
       yield* inspectChunk(first)
-      const paged = size > MAX_READ_BYTES || page.offset !== undefined || page.limit !== undefined
+      const paged = size > Math.min(MAX_READ_BYTES, limits.maxBytes) ||
+        page.offset !== undefined || page.limit !== undefined ||
+        (captured !== undefined && captured.reduce((count, byte) => count + (byte === 10 ? 1 : 0), 1) > limits.maxLines)
       if (!paged) {
         if (binary(resource, first)) return yield* Effect.fail(new BinaryFileError({ resource }))
         // A BOM is source content too; preserving it keeps replay of the acquisition literal.
@@ -301,8 +324,14 @@ export const read = Effect.fn("ReadTool.read")(function* (
           mime: FSUtil.mimeType(real),
         })
       }
+      if (limits.maxLines < 2 || limits.maxBytes < 512)
+        return yield* Effect.fail(new ReadOutputBudgetError({ resource, ...limits }))
+      // The model projection reserves one metadata line. Its UTF-8 header, including the newline, must fit this reserve.
+      const reservedBytes = Math.min(512, Math.floor(limits.maxBytes / 2))
+      const pageBytes = Math.min(PAGE_BYTES, limits.maxBytes - reservedBytes)
+      const pageLines = Math.min(PAGE_LINES, limits.maxLines - 1)
       const offset = page.offset ?? 1
-      const limit = Math.min(page.limit ?? PAGE_LINES, PAGE_LINES)
+      const limit = Math.min(page.limit ?? pageLines, pageLines)
       const lines: { line: number; text: string; raw: string }[] = []
       const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
       let pending = ""
@@ -315,7 +344,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
           line++
           return true
         }
-        if (lines.length >= limit || bytes >= PAGE_BYTES) {
+        if (lines.length >= limit || bytes >= pageBytes) {
           next = line
           return false
         }
@@ -323,7 +352,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
         const text = body.endsWith("\r") ? body.slice(0, -1) : body
         const size = Buffer.byteLength(text, "utf-8") + (lines.length > 0 ? 1 : 0)
         // One oversized first line is kept complete, then the registry retains/bounds its chunk representation.
-        if (lines.length > 0 && bytes + size > PAGE_BYTES) {
+        if (lines.length > 0 && bytes + size > pageBytes) {
           next = line
           return false
         }
@@ -335,7 +364,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
       const consumeChunk = Effect.fnUntraced(function* (chunk: Uint8Array) {
         let start = 0
         while (start < chunk.length) {
-          if (lines.length >= limit || bytes >= PAGE_BYTES) {
+          if (lines.length >= limit || bytes >= pageBytes) {
             next = line
             return false
           }
@@ -347,7 +376,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
           if (line >= offset) {
             pendingBytes += segment.length
             // A later line that cannot fit belongs to the next page; do not ingest its unneeded tail.
-            if (lines.length > 0 && bytes + pendingBytes > PAGE_BYTES + 2) {
+            if (lines.length > 0 && bytes + pendingBytes > pageBytes + 2) {
               next = line
               return false
             }
@@ -379,10 +408,10 @@ export const read = Effect.fn("ReadTool.read")(function* (
       if (lines.length === 0 && offset !== 1) return yield* Effect.fail(new OffsetOutOfRangeError({ offset }))
       const reason = inspector.finish()
       if (reason) return yield* new ToolSafety.Denied({ reason })
-      const chunked = lines.some((entry) => entry.text.length > MAX_LINE_LENGTH)
+      const chunked = lines.some((entry) => entry.text.length > MAX_LINE_LENGTH || Buffer.byteLength(entry.text, "utf-8") > pageBytes)
       return attest(new TextPage({
         type: "text-page",
-        content: chunked ? lineChunks(lines) : lines.map((entry) => entry.text).join("\n"),
+        content: chunked ? lineChunks(lines, pageBytes) : lines.map((entry) => entry.text).join("\n"),
         ...(chunked ? { representation: "line-chunks" as const } : {}),
         mime: FSUtil.mimeType(real),
         offset,
@@ -395,25 +424,33 @@ export const read = Effect.fn("ReadTool.read")(function* (
 
 /**
  * Lossless source-line fragments. Each JSONL record is itself shorter than the normal line threshold, including
- * escaping and UTF-16 surrogate pairs, so the registry's managed artifact can be read with ordinary offset/limit.
+ * escaping and UTF-16 surrogate pairs. Its UTF-8 size also fits one budgeted source line, so the registry's managed
+ * artifact can be read with ordinary offset/limit without generating a cascade of truncated recovery artifacts.
  * Concatenating each record's text reproduces the selected source bytes, including CRLF/LF and a final terminator.
  */
-function lineChunks(lines: readonly { line: number; raw: string }[]) {
+function lineChunks(lines: readonly { line: number; raw: string }[], maxBytes: number) {
   const records: string[] = []
   for (const source of lines) {
     let part = 1
     let text = ""
-    let length = JSON.stringify({ line: source.line, part, text }).length
+    const empty = JSON.stringify({ line: source.line, part, text })
+    let length = empty.length
+    let bytes = Buffer.byteLength(empty, "utf-8")
     for (const char of source.raw) {
-      const size = JSON.stringify(char).length - 2
-      if (length + size >= MAX_LINE_LENGTH) {
+      const encoded = JSON.stringify(char)
+      const size = encoded.length - 2
+      const byteSize = Buffer.byteLength(encoded, "utf-8") - 2
+      if (length + size >= MAX_LINE_LENGTH || bytes + byteSize > maxBytes) {
         records.push(JSON.stringify({ line: source.line, part, text }))
         part++
         text = ""
-        length = JSON.stringify({ line: source.line, part, text }).length
+        const empty = JSON.stringify({ line: source.line, part, text })
+        length = empty.length
+        bytes = Buffer.byteLength(empty, "utf-8")
       }
       text += char
       length += size
+      bytes += byteSize
     }
     records.push(JSON.stringify({ line: source.line, part, text }))
   }
@@ -456,7 +493,7 @@ const layer = Layer.effect(
     const fs = yield* FSUtil.Service
     return Service.of({
       inspect: (path) => inspect(fs, path),
-      read: (path, resource, page) => read(fs, path, resource, page),
+      read: (path, resource, page, limits) => read(fs, path, resource, page, limits),
       list: (path, page) => list(fs, path, page),
     })
   }),
