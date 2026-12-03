@@ -28,6 +28,7 @@ type Catalog = NonNullable<AtlasSnapshot["catalog"]>
 type Manifest = NonNullable<AtlasSnapshot["readManifest"]>
 type Reading = AtlasSnapshot & { catalog: Catalog; readManifest: Manifest }
 type SnapshotReply = AtlasOutput<"snapshot"> | Promise<AtlasOutput<"snapshot">> | Error
+type ReadRequest = { endpoint: "snapshot" | "review"; signal?: AbortSignal }
 
 function reading(label: string, destination: string): Reading {
   const readManifest: Manifest = {
@@ -80,20 +81,24 @@ function reading(label: string, destination: string): Reading {
   return { ...atlasFixture(), head: "same-code", readManifest, catalog }
 }
 
-function mount() {
+function mount(observeRead?: (request: ReadRequest) => void) {
   return createRoot((dispose) => {
     let next: SnapshotReply = { state: "empty" } as AtlasOutput<"snapshot">
     let held: string[] = []
     // Only the two reads are exercised. Unexpected writes have no stub and fail loudly.
     const transport = {
-      snapshot: async () => {
+      snapshot: async (signal?: AbortSignal) => {
+        observeRead?.({ endpoint: "snapshot", signal })
         if (next instanceof Error) throw next
         return next
       },
-      review: async () => ({
-        state: "ok", unreadable: false, held, proposals: [], memoryProposals: [],
-        interview: { batch: [], deferred: 0 },
-      } as AtlasOutput<"review">),
+      review: async (signal?: AbortSignal) => {
+        observeRead?.({ endpoint: "review", signal })
+        return {
+          state: "ok", unreadable: false, held, proposals: [], memoryProposals: [],
+          interview: { batch: [], deferred: 0 },
+        } as AtlasOutput<"review">
+      },
     } as AtlasTransport
     const warm = createAtlasWarm()
     const controller = createAtlasController(
@@ -268,4 +273,50 @@ test("a loading subscriber can switch owners without publishing the completed re
   expect(unwrap(state.snapshot)).toBe(second)
   expect(state.review?.held).toEqual(["second-review"])
   expect(view.warm.read(state.key!)?.snapshot).toBe(second)
+})
+
+test("a loading subscriber can switch owners after the original read starts without repeating the replacement read", async () => {
+  const requests: ReadRequest[] = []
+  const view = mount((request) => requests.push(request))
+  const first = Promise.withResolvers<AtlasOutput<"snapshot">>()
+  const second = Promise.withResolvers<AtlasOutput<"snapshot">>()
+  const next = reading("Replacement owner", "dep/new.ts")
+  const replacement = { pending: undefined as Promise<void> | undefined }
+  const state = view.controller.state
+  createRoot((dispose) => {
+    mounted.push(dispose)
+    createComputed(() => {
+      if (!state.loading || state.key !== "local\0/starting-owner") return
+      untrack(() => {
+        view.reply(second.promise, ["replacement-review"])
+        replacement.pending = view.select("/replacement-owner")
+      })
+    })
+  })
+
+  view.reply(first.promise, ["starting-review"])
+  const selectingFirst = view.select("/starting-owner")
+  expect(replacement.pending).toBeDefined()
+  expect(requests.map((request) => [request.endpoint, request.signal?.aborted])).toEqual([
+    ["snapshot", true], ["review", true], ["snapshot", false], ["review", false],
+  ])
+  expect(requests[0]?.signal).toBe(requests[1]?.signal)
+  expect(requests[2]?.signal).toBe(requests[3]?.signal)
+  expect(requests[0]?.signal).not.toBe(requests[2]?.signal)
+
+  first.resolve(reading("Starting owner", "dep/old.ts"))
+  await selectingFirst
+  expect(state.key).toBe("local\0/replacement-owner")
+  expect(state.loading).toBe(true)
+  expect(state.snapshot).toBeUndefined()
+  expect(view.warm.read("local\0/starting-owner")).toBeUndefined()
+  expect(view.warm.read(state.key!)).toBeUndefined()
+
+  second.resolve(next)
+  await replacement.pending
+  expect(state.loading).toBe(false)
+  expect(unwrap(state.snapshot)).toBe(next)
+  expect(state.review?.held).toEqual(["replacement-review"])
+  expect(view.warm.read(state.key!)?.snapshot).toBe(next)
+  expect(requests).toHaveLength(4)
 })
