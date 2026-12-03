@@ -59,6 +59,9 @@ fn cap(workload: &str, mode: Mode) -> Duration {
 const RESERVE: Duration = Duration::from_secs(10);
 const AFTER: Duration = Duration::from_secs(25);
 
+/// Private CI override for writing a phase's reports and logs in place.
+const PHASE_OUT: &str = "HUGR_QA_PHASE_OUT";
+
 pub fn main(args: &[String]) -> ExitCode {
     match plan(args) {
         Ok(true) => ExitCode::SUCCESS,
@@ -122,7 +125,7 @@ fn plan(args: &[String]) -> Result<bool, String> {
     // An identity the controls could not take stops the run (exit 2): they could not vouch for the harness.
     let control = control::control(&setup).map_err(|e| format!("the controls: {e}"))?;
     eprintln!("qa/run: oracle control: {control:?}");
-    let out = root.join("qa/out");
+    let out = std::env::var_os(PHASE_OUT).map_or_else(|| root.join("qa/out"), PathBuf::from);
     let logs = out.join("logs");
     std::fs::create_dir_all(&logs).map_err(|e| format!("{}: {e}", logs.display()))?;
     let mut invocations = Vec::new();
@@ -153,6 +156,7 @@ fn plan(args: &[String]) -> Result<bool, String> {
                     .map(PathBuf::from)
                     .unwrap_or_else(|| release.join(addon()));
                 cmd.envs(own.to_env())
+                    .env_remove(PHASE_OUT)
                     .env("HUGR_OMNI_SUPERVISOR", supervisor)
                     .env("HUGR_OMNI_ADDON", addon);
                 let bound = cap(workload, mode).min(left);

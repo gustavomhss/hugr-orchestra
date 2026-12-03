@@ -2,7 +2,7 @@
 // Existing full QA against staged native binaries, followed by the real orphan-injection control.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, renameSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { availableParallelism, cpus, release } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,36 +15,40 @@ const FULL_BOUND_MS = 45 * 60_000;
 function runPhase(name, root, out, qa, env, pinned, plans, host) {
   const negative = name === "negative";
   const dir = join(out, name);
-  assert(!existsSync(dir), "a previous phase cannot be overwritten: " + dir);
-  mkdirSync(dir);
-  const generated = join(root, "qa/out");
-  for (const path of ["report.json", "report.md", "logs"]) {
-    assert(!existsSync(join(generated, path)), "stale QA output would make this phase ambiguous: " + path);
-  }
   const args = [negative ? "--quick" : "--full", "--no-k4", "--lang", "rust,ts", ...(negative ? ["--inject-orphan"] : [])];
   const quickMinutes = host.os === "win32" ? 18 : 6;
   const boundMs = negative ? (quickMinutes + 6) * 60_000 : FULL_BOUND_MS;
-  const stdout = openSync(join(dir, "stdout.log"), "wx");
-  const stderr = openSync(join(dir, "stderr.log"), "wx");
-  const phase = { name, qualifying: !negative, command: qa, args, boundMs, started: new Date().toISOString(), pass: false };
+  const phase = { name, qualifying: !negative, command: qa, args, boundMs, outputRoot: dir,
+    started: new Date().toISOString(), pass: false };
+  const streams = [];
+  let created = false;
   const start = performance.now();
   console.log("qa-ci: starting " + name + " (existing measured budget " + (negative ? quickMinutes : 30) + " minutes)");
   try {
-    const result = spawnSync(qa, args, { cwd: root, env, timeout: boundMs, killSignal: "SIGKILL", stdio: ["ignore", stdout, stderr] });
+    assert(!existsSync(dir), "a previous phase cannot be overwritten: " + dir);
+    mkdirSync(dir);
+    created = true;
+    for (const stream of ["stdout", "stderr"]) streams.push(openSync(join(dir, stream + ".log"), "wx"));
+    const result = spawnSync(qa, args, { cwd: root, env: { ...env, HUGR_QA_PHASE_OUT: dir },
+      timeout: boundMs, killSignal: "SIGKILL", stdio: ["ignore", ...streams] });
     phase.status = result.status;
     phase.signal = result.signal;
     if (result.error) phase.executionError = result.error.message;
+  } catch (error) {
+    phase.executionError = error.message;
   } finally {
-    closeSync(stdout);
-    closeSync(stderr);
+    for (const stream of streams) {
+      try {
+        closeSync(stream);
+      } catch (error) {
+        phase.executionError ??= error.message;
+      }
+    }
     phase.elapsedMs = performance.now() - start;
     phase.finished = new Date().toISOString();
-    for (const path of ["report.json", "report.md", "logs"]) {
-      if (existsSync(join(generated, path))) renameSync(join(generated, path), join(dir, path));
-    }
-    phase.outputs = outputFiles(dir);
   }
   try {
+    if (created) phase.outputs = outputFiles(dir);
     assert(!phase.executionError && phase.signal === null, "QA did not finish normally: " + (phase.executionError ?? phase.signal));
     const report = JSON.parse(readFileSync(join(dir, "report.json"), "utf8"));
     phase.qualification = qualify(report, phase.status, pinned, plans, negative, host);
@@ -62,7 +66,8 @@ function main() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   const target = resolve(root, process.env.CARGO_TARGET_DIR ?? "target");
   const out = resolve(root, process.env.HUGR_QA_CI_OUT ?? "qa/out/qa-ci");
-  assert(!existsSync(join(out, "receipt.json")), "a previous QA receipt cannot be overwritten");
+  const receiptPath = join(out, "receipt.json");
+  assert(!existsSync(receiptPath), "a previous QA receipt cannot be overwritten");
   mkdirSync(out, { recursive: true });
   const receipt = { schema: "hugr-omni-full-qa-ci-v1", status: "error", started: new Date().toISOString(),
     scope: native.id + " full QA-A..E and K1/K2/K3/K5/K6/K7, Rust and Node; K4 is measured separately",
@@ -72,6 +77,7 @@ function main() {
     scheduling: { sequential: true, retries: 0, measuredBudgetsMinutes: { full: 30, negativeQuick: windows ? 18 : 6 } },
     github: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID,
       runAttempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB, sha: process.env.GITHUB_SHA }, phases: [] };
+  writeFileSync(receiptPath, JSON.stringify({ ...receipt, status: "running" }, null, 2) + "\n", { flag: "wx" });
   try {
     assert.equal(process.env.GITHUB_ACTIONS, "true", "full QA qualification runs only on GitHub Actions");
     assert(Number(process.versions.node.split(".")[0]) >= 22, "QA requires Node 22+");
@@ -112,7 +118,7 @@ function main() {
   } finally {
     if (windows) receipt.k8 = receipt.status === "pass" ? "PENDING_SEPARATE_K4" : "NOT_QUALIFIED_QA_FAILED";
     receipt.finished = new Date().toISOString();
-    writeFileSync(join(out, "receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
+    writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n");
     console.log("OMNI_FULL_QA_RECEIPT=" + JSON.stringify(receipt));
     process.exitCode = receipt.status === "pass" ? 0 : 1;
   }
