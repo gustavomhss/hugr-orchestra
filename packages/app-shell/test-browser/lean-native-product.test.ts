@@ -37,12 +37,12 @@ function proof() {
     const app = yield* AppProcess.Service
     const run = (command: string, args: string[], cwd: string, env: Record<string, string>) =>
       app.run(ChildProcess.make(command, args, { cwd, env, extendEnv: false }), { timeout: 600_000 })
+    const hostEnv = { ...(process.env as Record<string, string>), ORCHESTRA_CHANNEL: "dev" }
+    const distribution = (args: string[]) =>
+      run(process.execPath, ["test/fixture/lean-native-distribution.ts", ...args], cli, hostEnv)
 
     // 1. Build the shipped CLI for this host, without the install step or the compile evidence.
-    const built = yield* run(process.execPath, ["script/build.ts", "--single", "--skip-install", "--no-compile-evidence"], cli, {
-      ...(process.env as Record<string, string>),
-      ORCHESTRA_CHANNEL: "dev",
-    })
+    const built = yield* run(process.execPath, ["script/build.ts", "--single", "--skip-install", "--no-compile-evidence"], cli, hostEnv)
     expect(built.exitCode, built.stdout.toString() + built.stderr.toString()).toBe(0)
     const targets = (yield* Effect.promise(() => Array.fromAsync(new Bun.Glob("cli-*").scan({ cwd: path.join(cli, "dist"), onlyFiles: false }))))
     expect(targets).toHaveLength(1)
@@ -123,10 +123,7 @@ function proof() {
 
     const npm = path.join(scratch, "npm")
     const { version } = yield* Effect.promise(() => Bun.file(path.join(dist, targets[0]!, "package.json")).json())
-    const distribution = (operation: "prepare" | "verify", directory: string) => run(process.execPath,
-      ["test/fixture/lean-native-distribution.ts", operation, directory, target, version], cli,
-      process.env as Record<string, string>)
-    const prepared = yield* distribution("prepare", scratch)
+    const prepared = yield* distribution(["prepare", dist, target, version, scratch])
     expect(prepared.exitCode, prepared.stdout.toString() + prepared.stderr.toString()).toBe(0)
     const pack = (name: string) => run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], path.join(npm, name), env)
     const packages = yield* Effect.all([pack("cli"), pack(targets[0]!)], { concurrency: 2 })
@@ -139,7 +136,7 @@ function proof() {
     expect(install.exitCode, install.stdout.toString() + install.stderr.toString()).toBe(0)
     const modules = path.join(scratch, "install/node_modules")
     const installedPlatform = path.join(modules, "@humanguardrail", targets[0]!)
-    const verified = yield* distribution("verify", installedPlatform)
+    const verified = yield* distribution(["verify", installedPlatform, target, version])
     expect(verified.exitCode, verified.stdout.toString() + verified.stderr.toString()).toBe(0)
     yield* Effect.promise(() => verifyInstalledLean(path.join(installedPlatform, "bin")))
     console.log(`Installed native CLI payload verified for ${target}`)
@@ -184,24 +181,15 @@ function proof() {
       native ? ["-lc", 'exec "$@"', "bash", launcher, ...serve] : [launcher, ...serve], {
       cwd: project, env, extendEnv: false,
     }))
-    const listening = yield* Deferred.make<string, Error>()
+    const listening = yield* Deferred.make<string>()
     const logs: string[] = []
-    const readinessError = (reason: string) => new Error(`Installed CLI ${reason} before listening\n${logs.join("\n").slice(-8_192)}`)
-    yield* Effect.forkScoped(server.all.pipe(
-      Stream.decodeText,
-      Stream.splitLines,
-      Stream.runForEach((line) => {
-        logs.push(line)
-        if (logs.length > 140) logs.shift()
-        const url = line.match(/listening on (http:\/\/\S+)/)?.[1]
-        return url ? Deferred.succeed(listening, url) : Effect.void
-      }),
-      Effect.andThen(() => Deferred.fail(listening, readinessError("closed its output"))),
-    ))
-    const base = yield* Deferred.await(listening).pipe(Effect.timeoutOrElse({
-      duration: "120 seconds",
-      orElse: () => Effect.fail(readinessError("timed out")),
-    }))
+    yield* Effect.forkScoped(server.all.pipe(Stream.decodeText, Stream.splitLines, Stream.runForEach((line) => {
+      logs.push(line)
+      if (logs.length > 140) logs.shift()
+      const url = line.match(/listening on (http:\/\/\S+)/)?.[1]
+      return url ? Deferred.succeed(listening, url) : Effect.void
+    })))
+    const base = yield* Deferred.await(listening).pipe(Effect.timeout("120 seconds"))
 
     const call = async <T>(route: string, method = "GET", body?: unknown, directory = project, timeout = 180_000): Promise<T> => {
       const target = new URL(route, base)
