@@ -128,6 +128,22 @@ describe("explicit retained read comparisons", () => {
     })),
   )
 
+  it.live("preserves a literal carriage return before a positional line terminator", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const file = path.join(root, "carriage-return.txt")
+      yield* Effect.promise(() => Bun.write(file, "outside\ninitial\r\r\noutside"))
+      const first = yield* settleTool(registry, call({ path: "carriage-return.txt", offset: 2, limit: 1 }, "cr-base"))
+      const input = { path: "carriage-return.txt", select: { since: baseline(first).id } }
+      const unchanged = yield* settleTool(registry, call(input, "cr-same"))
+      expect(receipt(unchanged).changes?.unchanged).toBe(true)
+      expect(delta(unchanged).patches).toEqual([])
+
+      yield* Effect.promise(() => Bun.write(file, "outside\nedited\r\r\noutside"))
+      const changed = delta(yield* settleTool(registry, call(input, "cr-diff")))
+      expect(reconstruct("initial\r", changed)).toBe("edited\r")
+    })),
+  )
+
   it.live("reports an unchanged selection separately from a changed whole-source fingerprint", () =>
     withTools(({ root, registry }) => Effect.gen(function* () {
       yield* Effect.promise(() => Bun.write(path.join(root, "object.json"), '{"target":null,"other":1}'))

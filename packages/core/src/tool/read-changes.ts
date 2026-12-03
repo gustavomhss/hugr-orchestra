@@ -81,7 +81,7 @@ const select = Effect.fn("ReadChanges.select")(function* (
     const selected = lines.slice(scope.offset - 1, scope.offset - 1 + scope.count)
     return {
       text: scope.normalization === "literal" ? selected.join("")
-        : selected.map((line) => line.replace(/\r?\n$/, "").replace(/\r$/, "")).join("\n"),
+        : selected.map((line) => line.replace(/\n$/, "").replace(/\r$/, "")).join("\n"),
       missing: scope.count > 0 && selected.length === 0, scope,
     }
   }
