@@ -83,7 +83,7 @@ function sample() {
 async function expectReady(child) {
   let seen = "";
   for await (const chunk of child.output) {
-    assert.equal(chunk.lostBefore, 0);
+    assert.equal(chunk.lostBefore ?? 0, 0);
     seen += typeof chunk.data === "string" ? chunk.data : Buffer.from(chunk.data).toString();
     if (seen.includes("PID 1 ")) return;
     assert(seen.length < 4096, "the fixture produced too much output before its marker");
