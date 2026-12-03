@@ -1,7 +1,9 @@
 # ADR-0007 — A managed Linux work session owns its descendants from creation
 
-Status: accepted for a mechanism proof by the technical lead, 2026-12-02. Production implementation follows only
-after that proof passes in Linux GitHub Actions. This extends ADR-0006; it does not relabel its observed processes.
+Status: accepted by the technical lead, 2026-12-02. The mechanism proof passed in Linux GitHub Actions at
+`ed4a445a09d840ce19da8e866484db4698029c99` ([run 47025230075](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47025230075));
+production implementation proceeds against the separate installed acceptance below. This extends ADR-0006;
+it does not relabel its observed processes.
 
 ## Goal and first supported boundary
 
@@ -14,6 +16,8 @@ When the root exits or crashes, the manager stops all remaining processes in tha
 other users, GUI/IDE/cron work started outside these sessions, and unsupported shells remain observed only.
 This is lifecycle ownership for cooperative workloads, not a sandbox against a process deliberately migrating
 itself to another authorized cgroup.
+Requests to an independent container/service daemon do not make that daemon's separately created workloads
+descendants of the managed client. Their ownership is outside this session's cgroup boundary.
 
 ## Backend decision
 

@@ -56,7 +56,7 @@ async function listener(t, stateDir, pid) {
     sockets.add(socket)
     socket.on('error', () => {})
     socket.on('close', () => sockets.delete(socket))
-    socket.once('data', () => socket.end(`${JSON.stringify({ v: 1, ok: true, result: { service: { pid } } })}\n`))
+    socket.once('data', () => socket.end(`${JSON.stringify({ v: 2, ok: true, result: { service: { pid } } })}\n`))
   })
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(path.join(stateDir, 'service.sock'), resolve) })
   await fs.chmod(path.join(stateDir, 'service.sock'), 0o600)

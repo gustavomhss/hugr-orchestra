@@ -249,6 +249,22 @@ try {
     }
   }
 
+  if (process.env.HUGR_SESSION_PROOF === "1") {
+    assert(runtime === "node" && process.platform === "linux", "session proof requires Linux and Node");
+    const runner = resolve(dirname(fileURLToPath(import.meta.url)), "../../../scripts/session-ci.mjs");
+    try {
+      const result = await promisify(execFile)(process.execPath, [runner, project, join(proofs, `${id}-session.json`)], {
+        cwd: project, env, timeout: 420_000, maxBuffer: 4 * 1024 * 1024,
+      });
+      process.stdout.write(result.stdout);
+      process.stderr.write(result.stderr);
+    } catch (error) {
+      if (error.stdout) process.stdout.write(error.stdout);
+      if (error.stderr) process.stderr.write(error.stderr);
+      throw error;
+    }
+  }
+
   if (runtime === "node") {
     // The loader's messages, from the package alone (no platform package, no checkout): unsupported, and not installed.
     const alone = join(tmp, "alone");

@@ -1,10 +1,10 @@
-//! Wire values for the observation service, independent of the managed-child protocol.
+//! Wire values for per-user observation and session attribution, independent of the SDK protocol.
 
 #[cfg(any(target_os = "linux", target_os = "macos", test))]
 use serde::Deserialize;
 use serde::Serialize;
 
-pub(crate) const VERSION: u8 = 1;
+pub(crate) const VERSION: u8 = 2;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) const SCAN_INTERVAL_MS: u64 = 1000;
 pub(crate) const STALE_AFTER_MS: u64 = 5000;
@@ -35,6 +35,8 @@ pub(crate) struct Process {
     pub name: String,
     pub birth: String,
     pub mode: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub session_id: Option<String>,
     pub capabilities: Capabilities,
 }
 
@@ -72,6 +74,7 @@ pub(crate) struct Coverage {
     pub scope: &'static str,
     pub automatic: bool,
     pub managed: usize,
+    pub sessions: usize,
     pub limitations: Vec<&'static str>,
 }
 
