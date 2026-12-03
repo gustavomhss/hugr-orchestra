@@ -20,7 +20,7 @@ const cli = path.resolve(import.meta.dir, "../../../apps/cli")
 const pinnedArchive = path.join(cli, "../../packages/core/vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz")
 const password = "lean-native-product-password"
 const authorization = `Basic ${Buffer.from(`orchestra:${password}`).toString("base64")}`
-const killDiagnostic = "Lean retained this output before SIGKILL: café 🔥"
+const killDiagnostic = "Lean retained this interrupted command output: café 🔥"
 const failDiagnostic = "Lean retained this test failure: café 🔥"
 
 if (process.env.LEAN_NATIVE_PRODUCT_URL === undefined) {
@@ -211,24 +211,29 @@ function proof() {
       // The project disables Orchestra's projection, so every reduction must come from the configured shell.
       expect((yield* Effect.promise(() => dashboard(collectorProject))).enabled).toBe(false)
       const success = yield* Effect.promise(() => go("call_collector_success", collectorProject))
-      expect(success).not.toContain("=== RUN")
-      expect(success).toContain("PASS")
-      expect(success).toContain("Command exited with code 0")
+      if (success.includes("=== RUN")) {
+        const control = yield* run(shell, ["-c", "go test -v ."], collectorProject, env)
+        console.log(`Lean standalone control: exit ${control.exitCode}, stdout ${control.stdout.length} bytes, stderr ${control.stderr.toString()}`)
+      }
 
       yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "failure"))
       const failure = yield* Effect.promise(() => go("call_collector_failure", collectorProject))
-      expect(failure).toContain(failDiagnostic)
-      expect(failure).toContain("=== RUN   TestCase29")
-      expect(failure).toContain("Command exited with code 1")
-
       yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "kill"))
       const group = yield* Effect.forkScoped(killCollectorGroup(collectorProject, shell, server.pid))
       const interrupted = yield* Effect.promise(() => go("call_collector_killed", collectorProject))
       yield* Fiber.join(group)
-      console.log(`Lean native collector results: ${JSON.stringify({ success, failure, interrupted })}`)
+      console.log(`Lean native collector model-visible bytes: ${JSON.stringify({
+        success: Buffer.byteLength(success), failure: Buffer.byteLength(failure), interrupted: Buffer.byteLength(interrupted),
+      })}`)
+      expect(success).not.toContain("=== RUN")
+      expect(success).toContain("PASS")
+      expect(success).toContain("Command exited with code 0")
+      expect(failure).toContain(failDiagnostic)
+      expect(failure.match(/=== RUN   TestCase\d+/g)).toHaveLength(30)
+      expect(failure).toContain("Command exited with code 1")
       expect(interrupted).toContain(killDiagnostic)
-      expect(interrupted).toContain("=== RUN   TestCase29")
-      expect(interrupted).toMatch(/SIGKILL|exited with code 137/)
+      expect(interrupted.match(/=== RUN   TestCase\d+/g)).toHaveLength(30)
+      expect(interrupted).toContain("Command exited with code 137")
     }
   })
 }
@@ -274,7 +279,8 @@ function killCollectorGroup(project: string, shell: string, serverPid: number) {
     const relay = rows.find((row) => row.parent === group && row.args.includes("dist/cli/shell-relay.js"))
     if (!leader || !relay || group === undefined || group < 2 || relay.group === group ||
       rows.some((row) => (row.pid === process.pid || row.pid === serverPid) && row.group === group)) {
-      throw new Error(`No isolated collector group for worker ${worker}: ${JSON.stringify({ group, leader, relay })}`)
+      const members = rows.filter((row) => row.group === group || row.parent === group)
+      throw new Error(`No isolated collector group for worker ${worker}: ${JSON.stringify({ group, leader, relay, members })}`)
     }
     process.kill(-group, "SIGKILL")
     console.log(`Lean native collector sent SIGKILL to group ${group}, with relay ${relay.pid} in group ${relay.group}`)

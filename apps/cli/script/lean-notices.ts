@@ -11,7 +11,7 @@ export const leanPin = {
   producer: "https://github.com/gustavomhss/HuGR-Lean/actions/runs/46999377348",
   sha256: "0fef86eb7c39edcdf8e794625824d6efd9792c8cce8f55d617ce015c2a8d3482",
   integrity: "sha512-tYh3TWov001vQnqHYVIeONkaWyhctzeG0GWEkfnBD+kc7hAdAu/xbRryqDKDoyeOxh5zliaxwsporpq2tcNGcA==",
-  modifications: "npm registry tarball bytes unchanged; immutable filename. All shipped license/provenance materials copied byte-for-byte.",
+  modifications: "npm registry tarball bytes unchanged; immutable filename. LICENSE, NOTICE, licenses/** and SOURCES.md copied byte-for-byte into the CLI.",
 }
 export const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 

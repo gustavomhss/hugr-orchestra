@@ -290,6 +290,7 @@ const layer = Layer.effectDiscard(
                 }
                 const captured = yield* appProcess.run(wrapped, {
                   combineOutput: true,
+                  reportSignalExitCode: true,
                   timeout: Duration.millis(timeout),
                   maxOutputBytes: MAX_CAPTURE_BYTES,
                   inspect: (chunk) => {
