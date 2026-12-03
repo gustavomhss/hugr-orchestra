@@ -7,6 +7,9 @@ use super::{HOST, Os, Request};
 
 /// Inherited (unless `inherit_env` is false) + overrides in call order; keys case-insensitive on Windows.
 pub(super) fn build(req: &Request) -> Vec<(OsString, OsString)> {
+    if HOST == Os::Unix && !req.inherit_env {
+        return merge(std::iter::empty(), &req.env, false, HOST);
+    }
     merge(std::env::vars_os(), &req.env, req.inherit_env, HOST)
 }
 
@@ -21,6 +24,21 @@ pub(super) fn merge(
 ) -> Vec<(OsString, OsString)> {
     if matches!(os, Os::Windows) {
         return merge_windows(host, overrides, inherit);
+    }
+    if !inherit && overrides.len() > 1 {
+        // The final operation decides each exact name, including removals. Reverse the survivors
+        // to retain the order of their final assignments.
+        let mut seen = HashSet::with_capacity(overrides.len());
+        let mut env = Vec::with_capacity(overrides.len());
+        for (name, value) in overrides.iter().rev() {
+            if seen.insert(name.as_os_str())
+                && let Some(value) = value
+            {
+                env.push((name.clone(), value.clone()));
+            }
+        }
+        env.reverse();
+        return env;
     }
     let mut env: Vec<(OsString, OsString)> = if inherit {
         host.into_iter().collect()
