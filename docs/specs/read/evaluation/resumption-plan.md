@@ -1,0 +1,37 @@
+# Read evaluation credential resumption plan
+
+Status: **PROPOSED; no resumed calls launched**.
+
+The first campaign, [47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070), has an immutable [evidence record](evidence.md). Both common probes received HTTP 401 “API key expired.” No task episode was attempted. Its two raw attempts and **$0.088575** of conservative reservations remain part of the evaluation history.
+
+## Budget
+
+Keep the originally approved ceiling at **$20**. Compute the new campaign allocation as:
+
+`remaining = 20 - 0.088575 = 19.911425 USD`
+
+Each of its six fresh ledgers receives `remaining / 6`, approximately **$3.318570833333…**. Derive that value; do not hard-code a rounded allocation. The existing per-episode cap, request-byte cap, call/time limits, token limit, model IDs, generation settings and pinned prices stay fixed.
+
+New ledgers can start empty because their combined limits exclude the predecessor liability. Preserve the predecessor separately and add its reservation exactly once when reporting aggregate budget use:
+
+`aggregateBudgetUse = priorReservedUSD + sum(currentLedgerChargesUSD)`
+
+This quantity mixes metered charges and conservative reservations and must not be labeled observed provider billing.
+
+## Minimal changes for review
+
+1. **`docs/specs/read/evaluation/run.json`**: add an explicit resumption record containing the predecessor run ID, evaluated source SHA, complete-artifact digest, each historical ledger amount and their $0.088575 total. Keep `approvedMaximumUSD: 20`. The existing qualified runtime and unchanged contract remain pinned.
+2. **`packages/core/test/fixture/read-evaluation-budget.ts`**: add a small allocation helper that rejects nonfinite, negative or excessive predecessor reservations and derives the remaining total and per-ledger limit. Budget admission must enforce that effective limit when validating restored ledgers as well as fresh ones; a stale full-sized ledger must fail before network access.
+3. **`packages/core/script/read-evaluation.ts`**: freeze that allocation; initialize each new ledger with its reduced limit; report predecessor liability, current campaign charges and aggregate budget use separately. Check the aggregate against $20. Do not import or rename old attempt IDs.
+4. **`packages/core/test/tool-read-evaluation.test.ts`**: add a focused regression proving all six new allocations plus the predecessor stay within $20, invalid carry values and stale full-sized ledgers fail before admission, and the predecessor is counted once.
+5. Update the evaluation README with the resumption and immutable predecessor links. No public product code or schema change is required. The existing probe-prerequisite workflow and separate repetition-zero ledger transfer can stay intact.
+
+## Qualification and launch
+
+Run the focused harness tests, whole-core typecheck and a dry freeze verifying the explicit reduced allocation. No new broad product suite is required solely for this bookkeeping change. Review the generated allocation and definition hashes before any live request.
+
+Once the owner has replaced the expired GitHub Actions secret, root can create a new reviewed source commit and trigger a new first-attempt workflow. The previous failed run must remain intact; its report must not be overwritten or described as a completed benchmark.
+
+The continuation still contains **180 pending core episodes, 10 pending adapter episodes and 8 planned accounting probes**. The two earlier failed authentication attempts are additional preserved preflight attempts, not completed definition probes or model task failures. Both new prerequisite probe jobs must pass before task admission. Any further authentication failure again persists evidence and stops admission within the reduced allocation.
+
+This is a proposed bookkeeping change. The recorded campaign remains stopped; no resumed provider call has been made.

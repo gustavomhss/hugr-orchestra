@@ -1,0 +1,65 @@
+{
+  "sourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+  "checks": [
+    {
+      "id": "A01",
+      "hash": "7ab162c821d3f29103c3b82dae7b637491a5530b0bcf9394a18c22311329e390",
+      "checks": [
+        {
+          "phase": 0,
+          "checked": "fixture-bytes",
+          "bytes": 670
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "hash": "b0a1e55869c9f1790eb508dd860d232667d23b7696cf47f62c5490df62378a78",
+      "checks": [
+        {
+          "phase": 0,
+          "checked": "fixture-bytes",
+          "bytes": 120
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "hash": "d4956c2a6adf4a98898e657d589e96c3a66f3330868e8c9876eb1e3a8457ade6",
+      "checks": [
+        {
+          "phase": 0,
+          "checked": "fixture-bytes",
+          "bytes": 169
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "hash": "d231be0d44781e7cc19002f1176cc93e9394d6eb285c86e75e7859a5a7a7b640",
+      "checks": [
+        {
+          "phase": 0,
+          "checked": "fixture-bytes",
+          "bytes": 296
+        },
+        {
+          "phase": 1,
+          "checked": "fixture-bytes",
+          "bytes": 76
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "hash": "738ff193dd912d26f9afee5032c92256f7aea4204f3b23a65fa7a3c65a8c927d",
+      "checks": [
+        {
+          "phase": 0,
+          "checked": "frozen-git-object",
+          "bytes": 82
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "model": "openai/gpt-5.5",
+  "limit": 3.3333333333333335,
+  "charged": 0.07552,
+  "entries": [
+    {
+      "attempt": "gpt55-probe-common-http-0",
+      "reserved": 0.07552,
+      "charged": 0.07552,
+      "accounting": "reserved-upper-bound"
+    }
+  ]
+}
