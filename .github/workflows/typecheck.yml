@@ -142,12 +142,39 @@ jobs:
           if ($checksum.Count -ne 1) { throw "Missing unique $package checksum in the producer feed" }
           $hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($hash -cne $checksum[0].Substring(0, 64)) { throw "Windows installer hash differs from producer feed" }
+          function Get-OrchestraRegistration {
+            $registryPaths = @(
+              'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+              'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+              'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+            )
+            Get-ItemProperty -Path $registryPaths -ErrorAction SilentlyContinue |
+              Where-Object { $_.DisplayName -like 'HuGR Orchestra*' -and $_.InstallLocation } |
+              Select-Object DisplayName, DisplayVersion, InstallLocation
+          }
           $root = Join-Path $env:RUNNER_TEMP 'orchestra-install'
+          $defaultRoot = Join-Path $env:LOCALAPPDATA 'Programs/HuGR Orchestra'
+          if ((Get-OrchestraRegistration) -or (Test-Path $root) -or (Test-Path $defaultRoot)) {
+            throw "Windows installer proof requires a fresh runner without an existing Orchestra installation"
+          }
           $install = Start-Process $installer -ArgumentList "/S /D=$root" -Wait -PassThru
+          $registration = @(Get-OrchestraRegistration)
+          $roots = @($root, $defaultRoot) + @($registration | ForEach-Object { $_.InstallLocation })
+          $installedRoots = @($roots | ForEach-Object { $_.TrimEnd('\', '/') } | Select-Object -Unique |
+            Where-Object { (Test-Path (Join-Path $_ 'HuGR Orchestra.exe') -PathType Leaf) -and
+              (Test-Path (Join-Path $_ 'resources/app.asar') -PathType Leaf) })
+          @{
+            sourceSHA = $env:PRODUCT_SHA; producerRun = $env:PRODUCER_RUN; installerSha256 = $hash
+            hostArchitecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+            requestedLocation = $root; searchedLocations = $roots; registration = $registration; exitCode = $install.ExitCode
+            observedFiles = @($roots | Select-Object -Unique | ForEach-Object {
+              Get-ChildItem -LiteralPath $_ -ErrorAction SilentlyContinue | Select-Object -First 20 Name, Length
+            })
+          } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $receipts 'install-observation.json')
           if ($install.ExitCode -ne 0) { throw "NSIS exited $($install.ExitCode)" }
-          $exe = Join-Path $root 'HuGR Orchestra.exe'
+          if ($installedRoots.Count -ne 1) { throw "NSIS returned without exactly one complete Orchestra installation" }
+          $exe = Join-Path $installedRoots[0] 'HuGR Orchestra.exe'
           $installed = Get-Item $exe
-          if (!(Test-Path (Join-Path $root 'resources/app.asar'))) { throw "Installer returned without app.asar" }
           $feed = Get-Content (Join-Path $env:RUNNER_TEMP 'windows-desktop-feed/latest.yml')
           $version = ($feed | Select-String '^version: (.+)$').Matches[0].Groups[1].Value.Trim("'").Trim('"')
           $machine = if ($env:INSTALLER_ARCH -eq 'x64') { 0x8664 } else { 0xAA64 }
@@ -165,7 +192,7 @@ jobs:
             sourceSHA = $env:PRODUCT_SHA; producerRun = $env:PRODUCER_RUN; installer = $package
             installerSha256 = $hash; signature = (Get-AuthenticodeSignature $installer).Status.ToString()
             architecture = $env:INSTALLER_ARCH; peMachine = $installedMachine; peProductVersion = $installed.VersionInfo.ProductVersion
-            version = $version; exitCode = $install.ExitCode
+            version = $version; exitCode = $install.ExitCode; installedLocation = $installedRoots[0]
           } | ConvertTo-Json | Set-Content $installReceipt
           "INSTALLED_DESKTOP=$exe" >> $env:GITHUB_ENV
           "INSTALL_RECEIPT=$installReceipt" >> $env:GITHUB_ENV
