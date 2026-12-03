@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local Orchestra 0.3.10 promotion receipt from successful, original CI evidence."""
+"""Build the Orchestra 0.3.10 promotion receipt from original CI evidence."""
 
 import argparse
 import base64
@@ -481,7 +481,7 @@ requireStableQualification(receipts, {sourceSha: process.env.GITHUB_SHA, runId: 
         "validation": {
             "result": "pass", "appVersion": VERSION, "cliVersion": VERSION,
             "completedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "method": "Product execution and signing checks ran in GitHub Actions. Local verification reads only original artifact bytes and producer evidence.",
+            "method": "Product execution, signing checks, and verification of original artifact bytes ran in GitHub Actions.",
             "checks": checks,
             "signingScope": {"desktopMac": "Developer ID signed and notarized", "desktopWindows": "unsigned",
                              "standaloneCLI": "no release signing requested"},
