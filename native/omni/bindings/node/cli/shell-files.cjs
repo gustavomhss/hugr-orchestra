@@ -8,13 +8,14 @@ const fail = (code, message) => Object.assign(new Error(message), { code });
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 
 async function directory(path, uid, { create = false, privateMode = false, ancestor = false } = {}) {
+  const parent = dirname(path);
+  if (parent !== path && !await directory(parent, uid, { create, ancestor: true })) return false;
   let info = await fs.lstat(path).catch((error) => {
     if (error.code === "ENOENT") return null;
     throw error;
   });
   if (!info && !create) return false;
   if (!info) {
-    await directory(dirname(path), uid, { create: true, ancestor: true });
     let created = true;
     await fs.mkdir(path, { mode: 0o700 }).catch((error) => {
       if (error.code !== "EEXIST") throw error;
@@ -29,7 +30,7 @@ async function directory(path, uid, { create = false, privateMode = false, ances
   // Ancestors may be root-owned (/home or a sticky /tmp); edited directories may not.
   const owner = info.uid === uid || (ancestor && info.uid === 0);
   const writable = (info.mode & (privateMode ? 0o077 : 0o022)) !== 0;
-  const stickyAncestor = ancestor && (info.mode & 0o1000) !== 0;
+  const stickyAncestor = ancestor && info.uid === 0 && (info.mode & 0o1000) !== 0;
   if (!info.isDirectory() || await fs.realpath(path) !== path || !owner || (writable && !stickyAncestor)) {
     throw fail("UNSAFE_DIRECTORY", "Refusing unsafe or symlinked directory " + path + "; use an owned directory with safe permissions.");
   }
@@ -49,6 +50,7 @@ async function snapshot(path, uid, { privateMode = false, maxBytes = 2 * 1024 * 
     if (!info.isFile() || info.uid !== uid || info.nlink !== 1 || (info.mode & (privateMode ? 0o077 : 0o022)) !== 0) {
       throw fail("UNSAFE_FILE", "Refusing non-owned, shared or writable startup artifact " + path + ".");
     }
+    if ((info.mode & 0o7000) !== 0) throw fail("UNSAFE_FILE", "Refusing special permission bits on " + path + "; review and remove those bits explicitly before changing shell integration.");
     if (info.size > maxBytes) throw fail("FILE_LIMIT", path + " exceeds the bounded startup-file limit.");
     const buffer = Buffer.alloc(maxBytes + 1);
     let bytes = 0;
@@ -61,16 +63,17 @@ async function snapshot(path, uid, { privateMode = false, maxBytes = 2 * 1024 * 
     const data = buffer.subarray(0, bytes);
     const current = await fs.lstat(path);
     if (current.dev !== info.dev || current.ino !== info.ino) throw fail("ARTIFACT_CHANGED", path + " changed while being read; retry after reviewing it.");
-    return { data, dev: info.dev, ino: info.ino, mode: info.mode & 0o777 };
+    return { data, dev: info.dev, ino: info.ino, uid: info.uid, gid: info.gid, mode: info.mode & 0o7777 };
   } finally { await handle.close(); }
 }
 
 function same(left, right) {
   return left === null || right === null ? left === right
-    : left.dev === right.dev && left.ino === right.ino && left.mode === right.mode && left.data.equals(right.data);
+    : left.dev === right.dev && left.ino === right.ino && left.uid === right.uid && left.gid === right.gid
+      && left.mode === right.mode && left.data.equals(right.data);
 }
 
-async function replace(path, before, after, uid, mode = 0o600) {
+async function replace(path, before, after, uid, mode = 0o600, gid = before?.gid) {
   if (!same(await snapshot(path, uid), before)) throw fail("ARTIFACT_CHANGED", path + " changed concurrently; its current contents were preserved.");
   if (after !== null && !Buffer.isBuffer(after)) after = Buffer.from(after);
   if (after && after.length > 2 * 1024 * 1024) throw fail("FILE_LIMIT", path + " would exceed the startup-file limit; it was preserved.");
@@ -80,6 +83,10 @@ async function replace(path, before, after, uid, mode = 0o600) {
   const temporary = path + "." + randomUUID() + ".tmp";
   const handle = await fs.open(temporary, "wx", 0o600);
   try {
+    if (gid !== undefined) {
+      try { await handle.chown(uid, gid); }
+      catch (error) { throw fail("PRESERVATION_FAILED", "Cannot preserve group " + gid + " on " + path + ": " + error.message + ". The existing file was not replaced."); }
+    }
     await handle.chmod(before?.mode ?? mode);
     await handle.writeFile(after);
     if (!same(await snapshot(path, uid), before)) throw fail("ARTIFACT_CHANGED", path + " changed before replacement; its contents were preserved.");
@@ -106,7 +113,7 @@ async function apply(changes, uid) {
   } catch (error) {
     error.rollbackErrors = [];
     for (const change of written.reverse()) {
-      try { await replace(change.path, change.current, change.before?.data ?? null, uid, change.before?.mode); }
+      try { await replace(change.path, change.current, change.before?.data ?? null, uid, change.before?.mode, change.before?.gid); }
       catch (rollback) { error.rollbackErrors.push(rollback.message); }
     }
     throw error;

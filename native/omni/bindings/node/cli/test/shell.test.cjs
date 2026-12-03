@@ -8,7 +8,7 @@ const { tmpdir } = require("node:os");
 const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
 const { enable, disable, status } = require("../shell.cjs");
-const { apply, snapshot } = require("../shell-files.cjs");
+const { apply, snapshot, replace } = require("../shell-files.cjs");
 
 async function fixture(t) {
   const root = await fs.mkdtemp(join(tmpdir(), "omni-bash-"));
@@ -147,6 +147,67 @@ test("a restrictive caller umask does not change existing startup modes or priva
   assert.equal((await fs.stat(join(f.stateDir, "shell.json"))).mode & 0o777, 0o600);
   await disable(f);
   assert.equal(await fs.readFile(rc, "utf8"), "# user configuration\n");
+});
+
+test("replacement and rollback preserve the original group, and a group-preservation failure leaves the file intact", async (t) => {
+  const f = await fixture(t);
+  const rc = join(f.home, ".bashrc");
+  await fs.writeFile(rc, "before\n", { mode: 0o640 });
+  // Exercise a distinct real group when this unprivileged runner has one.
+  // The injected refusal below still verifies the failure contract on single-group hosts.
+  const alternate = process.getgroups().find((gid) => gid !== process.getgid());
+  if (alternate !== undefined) await fs.chown(rc, process.getuid(), alternate);
+  const original = await fs.stat(rc);
+  await replace(rc, await snapshot(rc, process.getuid()), "after\n", process.getuid());
+  assert.equal((await fs.stat(rc)).gid, original.gid);
+  assert.equal((await fs.stat(rc)).mode & 0o7777, original.mode & 0o7777);
+  await assert.rejects(apply([
+    { path: rc, before: await snapshot(rc, process.getuid()), after: null },
+    { path: join(f.home, ".profile"), before: null, after: () => { throw new Error("rollback deletion"); } },
+  ], process.getuid()), /rollback deletion/);
+  assert.equal((await fs.stat(rc)).gid, original.gid);
+  assert.equal(await fs.readFile(rc, "utf8"), "after\n");
+  const open = fs.open.bind(fs);
+  const mocked = t.mock.method(fs, "open", async (path, flags, ...args) => {
+    const handle = await open(path, flags, ...args);
+    if (flags === "wx" && path.startsWith(rc + ".")) {
+      t.mock.method(handle, "chown", async () => { throw Object.assign(new Error("injected group refusal"), { code: "EPERM" }); });
+    }
+    return handle;
+  });
+  try {
+    await assert.rejects(replace(rc, await snapshot(rc, process.getuid()), "must not replace\n", process.getuid()), { code: "PRESERVATION_FAILED" });
+  } finally { mocked.mock.restore(); }
+  assert.equal(await fs.readFile(rc, "utf8"), "after\n");
+  assert.equal((await fs.stat(rc)).gid, original.gid);
+  assert.equal((await fs.stat(rc)).mode & 0o7777, original.mode & 0o7777);
+});
+
+test("special permission bits are refused without changing startup content or mode", async (t) => {
+  for (const bits of [0o4000, 0o2000, 0o1000]) {
+    const f = await fixture(t);
+    const rc = join(f.home, ".bashrc");
+    await fs.writeFile(rc, "preserve special file\n", { mode: 0o600 });
+    await fs.chmod(rc, 0o600 | bits);
+    await assert.rejects(enable(f), { code: "UNSAFE_FILE" });
+    assert.equal(await fs.readFile(rc, "utf8"), "preserve special file\n");
+    assert.equal((await fs.stat(rc)).mode & 0o7777, 0o600 | bits);
+    await assert.rejects(fs.stat(join(f.home, ".bash_profile")), { code: "ENOENT" });
+  }
+});
+
+test("an existing private HOME below an unsafe ancestor is refused before startup or state writes", async (t) => {
+  const f = await fixture(t);
+  const parent = join(f.home, "shared");
+  const home = join(parent, "private-home");
+  await fs.mkdir(home, { recursive: true, mode: 0o700 });
+  const rc = join(home, ".bashrc");
+  await fs.writeFile(rc, "preserve beneath unsafe parent\n", { mode: 0o600 });
+  await fs.chmod(parent, 0o777);
+  await assert.rejects(enable({ ...f, home }), { code: "UNSAFE_DIRECTORY" });
+  assert.equal(await fs.readFile(rc, "utf8"), "preserve beneath unsafe parent\n");
+  assert.deepEqual(await fs.readdir(home), [".bashrc"]);
+  await assert.rejects(fs.stat(f.stateDir), { code: "ENOENT" });
 });
 
 test("a failed multi-file edit rolls back owned changes and never erases a concurrent user edit", async (t) => {

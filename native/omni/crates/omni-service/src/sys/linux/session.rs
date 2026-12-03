@@ -13,7 +13,9 @@ pub(crate) fn cgroup(pid: u32) -> io::Result<String> {
         return Err(io::Error::other("cgroup membership exceeds its bound"));
     }
     let mut groups = text.lines().filter_map(|line| line.strip_prefix("0::"));
-    let group = groups.next().ok_or_else(|| io::Error::other("cgroup v2 membership is unavailable"))?;
+    let group = groups
+        .next()
+        .ok_or_else(|| io::Error::other("cgroup v2 membership is unavailable"))?;
     if groups.next().is_some() || !valid_group(group) {
         return Err(io::Error::other("invalid cgroup v2 membership"));
     }
@@ -31,7 +33,9 @@ pub(crate) fn group_empty(group: &str) -> io::Result<bool> {
     if !valid_group(group) || group == "/" {
         return Err(io::Error::other("invalid owned cgroup"));
     }
-    let path = Path::new("/sys/fs/cgroup").join(group.trim_start_matches('/')).join("cgroup.events");
+    let path = Path::new("/sys/fs/cgroup")
+        .join(group.trim_start_matches('/'))
+        .join("cgroup.events");
     let text = match fs::read_to_string(path) {
         Ok(text) => text,
         Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(true),
@@ -46,9 +50,13 @@ pub(crate) fn group_empty(group: &str) -> io::Result<bool> {
 
 pub(crate) fn umask() -> io::Result<u32> {
     let status = fs::read_to_string("/proc/self/status")?;
-    let value = status.lines().find_map(|line| line.strip_prefix("Umask:"))
+    let value = status
+        .lines()
+        .find_map(|line| line.strip_prefix("Umask:"))
         .ok_or_else(|| io::Error::other("the caller umask is unavailable"))?;
-    u32::from_str_radix(value.trim(), 8).ok().filter(|mask| *mask <= 0o777)
+    u32::from_str_radix(value.trim(), 8)
+        .ok()
+        .filter(|mask| *mask <= 0o777)
         .ok_or_else(|| io::Error::other("invalid caller umask"))
 }
 
@@ -72,15 +80,28 @@ pub(crate) fn publish_new(source: &Path, destination: &Path) -> io::Result<()> {
     let destination = CString::new(destination.as_os_str().as_bytes()).map_err(io::Error::other)?;
     // SAFETY: both C strings live through the syscall. NOREPLACE prevents replacing any receipt.
     let result = unsafe {
-        libc::renameat2(libc::AT_FDCWD, source.as_ptr(), libc::AT_FDCWD, destination.as_ptr(), libc::RENAME_NOREPLACE)
+        libc::syscall(
+            libc::SYS_renameat2,
+            libc::AT_FDCWD,
+            source.as_ptr(),
+            libc::AT_FDCWD,
+            destination.as_ptr(),
+            libc::RENAME_NOREPLACE,
+        )
     };
-    if result == 0 { Ok(()) } else { Err(io::Error::last_os_error()) }
+    if result == 0 {
+        Ok(())
+    } else {
+        Err(io::Error::last_os_error())
+    }
 }
 
 pub(crate) fn nonblocking(fd: BorrowedFd<'_>) -> io::Result<()> {
     // SAFETY: the borrowed descriptor remains live; fcntl only reads/updates its status flags.
     let flags = unsafe { libc::fcntl(fd.as_raw_fd(), libc::F_GETFL) };
-    if flags < 0 { return Err(io::Error::last_os_error()) }
+    if flags < 0 {
+        return Err(io::Error::last_os_error());
+    }
     // SAFETY: preserves all existing flags and changes only nonblocking I/O on our owned pipe.
     if unsafe { libc::fcntl(fd.as_raw_fd(), libc::F_SETFL, flags | libc::O_NONBLOCK) } < 0 {
         return Err(io::Error::last_os_error());

@@ -37,8 +37,9 @@ values or output. It also discovers processes launched outside managed sessions.
 `sessions enable --shell bash` enables the Linux session integration. It preflights the backend, records the
 absolute real Bash and native launcher paths, and prepends an owned block to `.bashrc` and the effective login
 profile. The login profile is the first existing `.bash_profile`, `.bash_login` or `.profile`; `.bash_profile`
-is created only when none exists. Repeating enable is idempotent. Existing foreign, insecure or changed owned
-configuration is refused.
+is created only when none exists. Repeating enable is idempotent. Existing content, POSIX modes and file groups
+are preserved. Foreign or insecure configuration, files with special permission bits, and changed owned blocks
+are refused.
 
 Neither command requires sudo, changes your login shell, changes global `SHELL`, enables linger or configures an
 agent. The npm package has no lifecycle installation script. Logout still follows your system's user-service

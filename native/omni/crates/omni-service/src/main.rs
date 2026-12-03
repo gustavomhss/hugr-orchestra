@@ -7,9 +7,9 @@ mod paths;
 mod protocol;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 mod server;
-mod sys;
 #[cfg(target_os = "linux")]
 mod session;
+mod sys;
 
 use std::io::Write;
 use std::path::PathBuf;
@@ -34,12 +34,21 @@ fn parse(arguments: Vec<std::ffi::OsString>) -> Result<Command, ApiError> {
             Ok(Command::Serve(path))
         }
         [command, flag] if command == "snapshot" && flag == "--json" => Ok(Command::Snapshot(None)),
-        [command, state_flag, state, json] if command == "snapshot" && state_flag == "--state-dir" && json == "--json" => {
+        [command, state_flag, state, json]
+            if command == "snapshot" && state_flag == "--state-dir" && json == "--json" =>
+        {
             let state = PathBuf::from(state);
-            if !state.is_absolute() { return Err(ApiError::new("BAD_REQUEST", "--state-dir must be absolute.")) }
+            if !state.is_absolute() {
+                return Err(ApiError::new("BAD_REQUEST", "--state-dir must be absolute."));
+            }
             Ok(Command::Snapshot(Some(state)))
         }
-        [command, ..] if matches!(command.to_str(), Some("session-probe" | "session" | "session-root" | "sessions" | "session-stop")) => {
+        [command, ..]
+            if matches!(
+                command.to_str(),
+                Some("session-probe" | "session" | "session-root" | "sessions" | "session-stop")
+            ) =>
+        {
             Ok(Command::Session(arguments))
         }
         [flag] if flag == "--help" || flag == "-h" => Ok(Command::Help),
@@ -77,7 +86,10 @@ fn main() -> ExitCode {
             }
         }
         Command::Snapshot(path) => {
-            let collector = path.as_deref().map(inventory::Collector::with_state).unwrap_or_else(inventory::Collector::new);
+            let collector = path
+                .as_deref()
+                .map(inventory::Collector::with_state)
+                .unwrap_or_else(inventory::Collector::new);
             let mut state = inventory::State::default();
             state.update(collector.scan());
             let result = state.listing();
@@ -89,7 +101,12 @@ fn main() -> ExitCode {
         }
         Command::Session(arguments) => {
             #[cfg(target_os = "linux")]
-            { match session::execute(arguments) { Ok(code) => ExitCode::from(code), Err(error) => fail(error, 1) } }
+            {
+                match session::execute(arguments) {
+                    Ok(code) => ExitCode::from(code),
+                    Err(error) => fail(error, 1),
+                }
+            }
             #[cfg(not(target_os = "linux"))]
             {
                 if arguments.first().is_some_and(|command| command == "session-probe") {
@@ -97,7 +114,10 @@ fn main() -> ExitCode {
                     let _ = std::io::stdout().lock().write_all(&protocol::encode(Ok(value)));
                     ExitCode::from(20)
                 } else {
-                    fail(ApiError::new("UNSUPPORTED", "Managed sessions currently require Linux."), 1)
+                    fail(
+                        ApiError::new("UNSUPPORTED", "Managed sessions currently require Linux."),
+                        1,
+                    )
                 }
             }
         }

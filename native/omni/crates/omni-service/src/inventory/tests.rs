@@ -116,16 +116,35 @@ fn managed_counts_are_disjoint_and_attribution_failure_is_visible() {
     managed.mode = "managed";
     managed.session_id = Some("0".repeat(32));
     let mut state = State::default();
-    state.update(Ok(Snapshot { processes: vec![managed], total: 2, managed: 1, sessions: 1, ..Snapshot::default() }));
+    state.update(Ok(Snapshot {
+        processes: vec![managed],
+        total: 2,
+        managed: 1,
+        sessions: 1,
+        ..Snapshot::default()
+    }));
     assert_eq!(state.status().counts.observed, 1);
     assert_eq!(state.status().counts.managed, 1);
     assert_eq!(state.status().coverage.sessions, 1);
     assert_eq!(state.status().coverage.mode, "mixed");
-    state.update(Ok(Snapshot { processes: vec![record()], total: 1,
-        ownership_error: Some("manager unavailable".into()), ..Snapshot::default() }));
+    state.update(Ok(Snapshot {
+        processes: vec![record()],
+        total: 1,
+        ownership_error: Some("manager unavailable".into()),
+        ..Snapshot::default()
+    }));
     let status = state.status();
     assert_eq!(status.counts.managed, 0);
     assert!(!status.sample.complete);
     assert_eq!(status.sample.error.as_deref(), Some("manager unavailable"));
-    assert_eq!(state.authorize_signal(&Identity { pid: 42, birth: "boot:1".into() }).unwrap_err().code, "INCOMPLETE_SNAPSHOT");
+    assert_eq!(
+        state
+            .authorize_signal(&Identity {
+                pid: 42,
+                birth: "boot:1".into()
+            })
+            .unwrap_err()
+            .code,
+        "INCOMPLETE_SNAPSHOT"
+    );
 }

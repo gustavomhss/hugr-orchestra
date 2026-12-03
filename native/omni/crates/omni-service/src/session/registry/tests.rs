@@ -10,23 +10,43 @@ static NEXT: AtomicUsize = AtomicUsize::new(0);
 
 struct Directory(PathBuf);
 impl Drop for Directory {
-    fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); }
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
 }
 
 fn directory() -> Directory {
-    let path = std::env::temp_dir().join(format!("omni-receipt-test-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+    let path = std::env::temp_dir().join(format!(
+        "omni-receipt-test-{}-{}",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    ));
     fs::DirBuilder::new().mode(0o700).create(&path).unwrap();
     fs::DirBuilder::new().mode(0o700).create(path.join("sessions")).unwrap();
     Directory(path)
 }
 
 fn fixture(id: &str) -> Receipt {
-    Receipt { v: 1, id: id.into(), unit: unit(id), invocation_id: "1".repeat(32),
-        root: Identity { pid: 4242, birth: "boot:1".into() }, cgroup: format!("/user.slice/{}", unit(id)) }
+    Receipt {
+        v: 1,
+        id: id.into(),
+        unit: unit(id),
+        invocation_id: "1".repeat(32),
+        root: Identity {
+            pid: 4242,
+            birth: "boot:1".into(),
+        },
+        cgroup: format!("/user.slice/{}", unit(id)),
+    }
 }
 
 fn write(path: &Path, receipt: &Receipt) {
-    let file = OpenOptions::new().write(true).create_new(true).mode(0o600).open(path).unwrap();
+    let file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(path)
+        .unwrap();
     serde_json::to_writer(file, receipt).unwrap();
 }
 

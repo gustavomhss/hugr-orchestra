@@ -8,21 +8,37 @@ use crate::model::ApiError;
 pub(crate) enum Command {
     Probe(PathBuf),
     Launch(PathBuf, Vec<OsString>),
-    Root { state: PathBuf, id: String, cwd: PathBuf, keys: String, target: Vec<OsString> },
+    Root {
+        state: PathBuf,
+        id: String,
+        cwd: PathBuf,
+        keys: String,
+        target: Vec<OsString>,
+    },
     List(PathBuf),
     Stop(PathBuf, String),
 }
 
 fn path(value: &OsString) -> Result<PathBuf, ApiError> {
     let path = PathBuf::from(value);
-    if !path.is_absolute() || path.components().any(|part| !matches!(part, Component::RootDir | Component::Normal(_))) {
-        return Err(ApiError::new("BAD_REQUEST", "Session paths must be absolute, without . or .. components."));
+    if !path.is_absolute()
+        || path
+            .components()
+            .any(|part| !matches!(part, Component::RootDir | Component::Normal(_)))
+    {
+        return Err(ApiError::new(
+            "BAD_REQUEST",
+            "Session paths must be absolute, without . or .. components.",
+        ));
     }
     Ok(path)
 }
 
 fn text(value: &OsString) -> Result<String, ApiError> {
-    value.to_str().map(String::from).ok_or_else(|| ApiError::new("BAD_REQUEST", "Session metadata must be UTF-8."))
+    value
+        .to_str()
+        .map(String::from)
+        .ok_or_else(|| ApiError::new("BAD_REQUEST", "Session metadata must be UTF-8."))
 }
 
 pub(crate) fn parse(arguments: Vec<OsString>) -> Result<Command, ApiError> {
@@ -36,31 +52,64 @@ pub(crate) fn parse(arguments: Vec<OsString>) -> Result<Command, ApiError> {
             super::context::arguments(target)?;
             Ok(Command::Launch(path(state)?, target.to_vec()))
         }
-        [op, flag, state, id_flag, id, json] if op == "session-stop" && flag == "--state-dir" && id_flag == "--id" && json == "--json" => {
+        [op, flag, state, id_flag, id, json]
+            if op == "session-stop" && flag == "--state-dir" && id_flag == "--id" && json == "--json" =>
+        {
             let id = text(id)?;
-            if !super::registry::valid_id(&id) { return Err(invalid()) }
+            if !super::registry::valid_id(&id) {
+                return Err(invalid());
+            }
             Ok(Command::Stop(path(state)?, id))
         }
-        [op, flag, state, id_flag, id, cwd_flag, cwd, keys_flag, keys, separator, target @ ..]
-            if op == "session-root" && flag == "--state-dir" && id_flag == "--id" && cwd_flag == "--cwd"
-                && keys_flag == "--env-keys" && separator == "--" => {
+        [
+            op,
+            flag,
+            state,
+            id_flag,
+            id,
+            cwd_flag,
+            cwd,
+            keys_flag,
+            keys,
+            separator,
+            target @ ..,
+        ] if op == "session-root"
+            && flag == "--state-dir"
+            && id_flag == "--id"
+            && cwd_flag == "--cwd"
+            && keys_flag == "--env-keys"
+            && separator == "--" =>
+        {
             let id = text(id)?;
-            if !super::registry::valid_id(&id) { return Err(invalid()) }
+            if !super::registry::valid_id(&id) {
+                return Err(invalid());
+            }
             super::context::arguments(target)?;
-            Ok(Command::Root { state: path(state)?, id, cwd: path(cwd)?, keys: text(keys)?, target: target.to_vec() })
+            Ok(Command::Root {
+                state: path(state)?,
+                id,
+                cwd: path(cwd)?,
+                keys: text(keys)?,
+                target: target.to_vec(),
+            })
         }
         _ => Err(invalid()),
     }
 }
 
 fn invalid() -> ApiError {
-    ApiError::new("BAD_REQUEST", "Use session-probe/sessions --state-dir ABS --json; session --state-dir ABS -- PROGRAM ARGS; or session-stop --state-dir ABS --id ID --json.")
+    ApiError::new(
+        "BAD_REQUEST",
+        "Use session-probe/sessions --state-dir ABS --json; session --state-dir ABS -- PROGRAM ARGS; or session-stop --state-dir ABS --id ID --json.",
+    )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn args(values: &[&str]) -> Vec<OsString> { values.iter().map(OsString::from).collect() }
+    fn args(values: &[&str]) -> Vec<OsString> {
+        values.iter().map(OsString::from).collect()
+    }
 
     #[test]
     fn rejects_ambiguous_metadata_and_requires_explicit_target_boundary() {
@@ -68,6 +117,16 @@ mod tests {
         assert!(parse(args(&["session", "--state-dir", "/tmp/state", "--"])).is_err());
         assert!(parse(args(&["session", "--state-dir", "/tmp/state", "/bin/bash"])).is_err());
         assert!(parse(args(&["session-probe", "--state-dir", "relative", "--json"])).is_err());
-        assert!(parse(args(&["session-stop", "--state-dir", "/tmp/state", "--id", "arbitrary.service", "--json"])).is_err());
+        assert!(
+            parse(args(&[
+                "session-stop",
+                "--state-dir",
+                "/tmp/state",
+                "--id",
+                "arbitrary.service",
+                "--json"
+            ]))
+            .is_err()
+        );
     }
 }

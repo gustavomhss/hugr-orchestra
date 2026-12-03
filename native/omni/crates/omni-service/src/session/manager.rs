@@ -28,16 +28,24 @@ fn error(message: impl Into<String>) -> ApiError {
 }
 
 fn io_error(error: std::io::Error) -> ApiError {
-    ApiError::new("SESSION_MANAGER", format!("Cannot query the user service manager: {error}"))
+    ApiError::new(
+        "SESSION_MANAGER",
+        format!("Cannot query the user service manager: {error}"),
+    )
 }
 
 fn drain(reader: &mut impl Read, bytes: &mut Vec<u8>, ended: &mut bool) -> Result<(), ApiError> {
     let mut buffer = [0u8; 4096];
     loop {
         match reader.read(&mut buffer) {
-            Ok(0) => { *ended = true; return Ok(()) }
+            Ok(0) => {
+                *ended = true;
+                return Ok(());
+            }
             Ok(count) => {
-                if bytes.len() + count > OUTPUT_LIMIT { return Err(error("Manager output exceeded 256 KiB.")) }
+                if bytes.len() + count > OUTPUT_LIMIT {
+                    return Err(error("Manager output exceeded 256 KiB."));
+                }
                 bytes.extend_from_slice(&buffer[..count]);
             }
             Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => return Ok(()),
@@ -48,13 +56,29 @@ fn drain(reader: &mut impl Read, bytes: &mut Vec<u8>, ended: &mut bool) -> Resul
 }
 
 fn output(program: &str, args: &[OsString], deadline: Instant) -> Result<Output, ApiError> {
-    if Instant::now() >= deadline { return Err(ApiError::new("TIMEOUT", "Manager request deadline expired.")) }
-    let mut child = Command::new(program).args(args).current_dir("/")
-        .env("LC_ALL", "C").env("SYSTEMD_COLORS", "0").env("SYSTEMD_PAGER", "")
-        .stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(io_error)?;
+    if Instant::now() >= deadline {
+        return Err(ApiError::new("TIMEOUT", "Manager request deadline expired."));
+    }
+    let mut child = Command::new(program)
+        .args(args)
+        .current_dir("/")
+        .env("LC_ALL", "C")
+        .env("SYSTEMD_COLORS", "0")
+        .env("SYSTEMD_PAGER", "")
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(io_error)?;
     let result = (|| {
-        let mut stdout = child.stdout.take().ok_or_else(|| error("Manager stdout is unavailable."))?;
-        let mut stderr = child.stderr.take().ok_or_else(|| error("Manager stderr is unavailable."))?;
+        let mut stdout = child
+            .stdout
+            .take()
+            .ok_or_else(|| error("Manager stdout is unavailable."))?;
+        let mut stderr = child
+            .stderr
+            .take()
+            .ok_or_else(|| error("Manager stderr is unavailable."))?;
         crate::sys::linux::session::nonblocking(stdout.as_fd()).map_err(io_error)?;
         crate::sys::linux::session::nonblocking(stderr.as_fd()).map_err(io_error)?;
         let (mut out, mut err) = (Vec::new(), Vec::new());
@@ -63,13 +87,17 @@ fn output(program: &str, args: &[OsString], deadline: Instant) -> Result<Output,
             drain(&mut stdout, &mut out, &mut out_end)?;
             drain(&mut stderr, &mut err, &mut err_end)?;
             if let Some(status) = child.try_wait().map_err(io_error)?
-                && out_end && err_end
+                && out_end
+                && err_end
             {
                 let text = String::from_utf8(out).map_err(|_| error("Manager output is not UTF-8."))?;
                 return Ok(Output { status, text });
             }
             if Instant::now() >= deadline {
-                return Err(ApiError::new("TIMEOUT", "User manager exceeded its bounded request deadline."));
+                return Err(ApiError::new(
+                    "TIMEOUT",
+                    "User manager exceeded its bounded request deadline.",
+                ));
             }
             std::thread::sleep(Duration::from_millis(5));
         }
@@ -90,29 +118,51 @@ pub(crate) fn preflight() -> Result<(), ApiError> {
         return Err(ApiError::new("UNSUPPORTED", "Managed sessions require cgroup v2."));
     }
     if crate::sys::unix::uid() == 0 {
-        return Err(ApiError::new("UNSUPPORTED", "Managed sessions require an unprivileged user manager."));
+        return Err(ApiError::new(
+            "UNSUPPORTED",
+            "Managed sessions require an unprivileged user manager.",
+        ));
     }
     let deadline = Instant::now() + BUDGET;
     let version = output(RUN, &["--version".into()], deadline)?;
-    let client = version.text.split_whitespace().nth(1).and_then(|text| text.parse::<u32>().ok());
+    let client = version
+        .text
+        .split_whitespace()
+        .nth(1)
+        .and_then(|text| text.parse::<u32>().ok());
     if !version.status.success() || client.is_none_or(|version| version < 254) {
-        return Err(ApiError::new("UNSUPPORTED", "Managed sessions require systemd-run 254 or later."));
+        return Err(ApiError::new(
+            "UNSUPPORTED",
+            "Managed sessions require systemd-run 254 or later.",
+        ));
     }
     let mut args = base();
     args.extend(["show".into(), "--property=Version".into(), "--value".into()]);
     let version = output(CONTROL, &args, deadline)?;
     let digits: String = version.text.trim().chars().take_while(char::is_ascii_digit).collect();
     if !version.status.success() || digits.parse::<u32>().ok().is_none_or(|version| version < 254) {
-        return Err(ApiError::new("UNSUPPORTED", "A reachable systemd user manager version 254 or later is required."));
+        return Err(ApiError::new(
+            "UNSUPPORTED",
+            "A reachable systemd user manager version 254 or later is required.",
+        ));
     }
     Ok(())
 }
 
 pub(crate) fn properties(units: &[String], budget: Duration) -> Result<BTreeMap<String, Fields>, ApiError> {
-    if units.is_empty() { return Ok(BTreeMap::new()) }
-    if units.len() > super::registry::LIMIT { return Err(error("Session unit query exceeds its bound.")) }
+    if units.is_empty() {
+        return Ok(BTreeMap::new());
+    }
+    if units.len() > super::registry::LIMIT {
+        return Err(error("Session unit query exceeds its bound."));
+    }
     let mut args = base();
-    args.extend(["show".into(), "--all".into(), format!("--property={PROPERTIES}").into(), "--".into()]);
+    args.extend([
+        "show".into(),
+        "--all".into(),
+        format!("--property={PROPERTIES}").into(),
+        "--".into(),
+    ]);
     args.extend(units.iter().map(OsString::from));
     let result = output(CONTROL, &args, Instant::now() + budget)?;
     let values = parse(&result.text)?;
@@ -131,11 +181,21 @@ fn parse(text: &str) -> Result<BTreeMap<String, Fields>, ApiError> {
     for block in text.split("\n\n").filter(|block| !block.trim().is_empty()) {
         let mut fields = Fields::new();
         for line in block.lines() {
-            let (key, value) = line.split_once('=').ok_or_else(|| error("Invalid manager property record."))?;
-            if fields.insert(key.into(), value.into()).is_some() { return Err(error("Duplicate manager property.")) }
+            let (key, value) = line
+                .split_once('=')
+                .ok_or_else(|| error("Invalid manager property record."))?;
+            if fields.insert(key.into(), value.into()).is_some() {
+                return Err(error("Duplicate manager property."));
+            }
         }
-        let id = fields.get("Id").filter(|id| !id.is_empty()).ok_or_else(|| error("Manager returned no unit id."))?.clone();
-        if result.insert(id, fields).is_some() { return Err(error("Duplicate manager unit identity.")) }
+        let id = fields
+            .get("Id")
+            .filter(|id| !id.is_empty())
+            .ok_or_else(|| error("Manager returned no unit id."))?
+            .clone();
+        if result.insert(id, fields).is_some() {
+            return Err(error("Duplicate manager unit identity."));
+        }
     }
     Ok(result)
 }

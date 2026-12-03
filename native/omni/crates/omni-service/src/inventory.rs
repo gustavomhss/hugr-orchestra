@@ -58,9 +58,17 @@ impl Collector {
     pub(crate) fn with_state(path: &std::path::Path) -> Self {
         let source = Self::new();
         #[cfg(target_os = "linux")]
-        { Self { state_dir: Some(path.into()), ..source } }
+        {
+            Self {
+                state_dir: Some(path.into()),
+                ..source
+            }
+        }
         #[cfg(not(target_os = "linux"))]
-        { let _ = path; source }
+        {
+            let _ = path;
+            source
+        }
     }
 
     pub(crate) fn scan(&self) -> Result<Snapshot, String> {
@@ -100,7 +108,10 @@ impl Collector {
                     match ownership.classify(&mut process, self.boot.as_deref().unwrap_or("")) {
                         Ok(true) => (),
                         Ok(false) => continue,
-                        Err(_) => { snapshot.unavailable += 1; continue }
+                        Err(_) => {
+                            snapshot.unavailable += 1;
+                            continue;
+                        }
                     }
                     #[cfg(not(target_os = "linux"))]
                     let _ = &mut process;
