@@ -105,11 +105,62 @@
   },
   "performance": {
     "state": "NOT_CERTIFIED",
-    "speedup": "NOT_ESTABLISHED",
-    "pendingRunId": 47106624728,
+    "speedup": "CAUSAL_SPEEDUP_NOT_ESTABLISHED",
+    "runId": 47106624728,
     "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
     "source": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
-    "note": "Functional qualification and generator reproducibility do not demonstrate speedup. The separate full measurement remains source-bound."
+    "observed": {
+      "collection": "COMPLETE",
+      "workflow": "SUCCESS",
+      "runtimeTests": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "retries": 0,
+        "flaky": 0
+      },
+      "observations": 306,
+      "eventTimingBindings": 204,
+      "percentile": "nearest-rank",
+      "operations": {
+        "indexedFirstUsefulMap": {
+          "observations": 102,
+          "budgetP95ms": 2000,
+          "bitmapP95ms": 3497.3000000000466,
+          "domP95ms": 3350.4000000000233,
+          "eventTimingP95IntervalMs": null
+        },
+        "cachedScope": {
+          "observations": 102,
+          "budgetP95ms": 500,
+          "bitmapP95ms": 384.9000000000233,
+          "domP95ms": 144.0999999998603,
+          "eventTimingP95IntervalMs": {
+            "lower": 116,
+            "upper": 124
+          }
+        },
+        "localSelection": {
+          "observations": 102,
+          "budgetP95ms": 100,
+          "bitmapP95ms": 406.4000000001397,
+          "domP95ms": 188.5,
+          "eventTimingP95IntervalMs": {
+            "lower": 92,
+            "upper": 100
+          }
+        }
+      },
+      "catalogObjects": 21511,
+      "catalogEdges": 70795,
+      "indexedDocuments": 8852,
+      "sameManifestAcrossRepeats": true,
+      "manifestId": "25b736bd89e6197415731fbdd55834c505aad3c73723e73e1a5bd8df322caa27",
+      "imageIntegrity": "306/306 verified;22 direct views cover15/15 distinct PNG classes, remaining284 mapped by exact bytes. Original bitmapReview fields stay untouched; separate image-review.json records the review.",
+      "performance": "NOT_CERTIFIED",
+      "interpretation": "Cached scope has numerical upper-bound support within500ms. Selection supplemental Event Timing upper interval reaches100ms exactly; bitmap upper bound remains406.4ms and physical/global certification is not granted. First map remains above2000ms. Historical comparison is descriptive across changed sources/corpora with multiple interventions, not causal attribution to ancestor memo."
+    },
+    "review": "../performance/review.json"
   },
   "publicationGuards": {
     "source": "5c8ff2ec506d66250024a397e81447be22143c2e",
@@ -119,6 +170,12 @@
     "rule": "agent-scratch",
     "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
     "fix": "Delete loose .log; preserve complete original bytes in .log.gz with explicit decoding and original hash mappings. No rule, ignore, label, test or product change.",
-    "retry": "pending"
+    "retry": "SUCCESS",
+    "fixedSource": "9898d771b238f012c292cdaa1932e75afa53dce5",
+    "successRunId": 47110920794,
+    "atlasDetectorRunId": 47110920678,
+    "guardRuleChanged": false,
+    "approvalLabelAdded": false,
+    "ignoreAdded": false
   }
 }

@@ -1,0 +1,1785 @@
+{
+  "schemaVersion": 1,
+  "runId": 47106624728,
+  "artifactId": 15722500754,
+  "source": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+  "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+  "sourceZipBytes": 102565728,
+  "sourceZipSha256": "2ad4bdbb0858bc0fa292468b7dba81aac6a35918ccf92a6f771b26449e4ce558",
+  "archive": "r33-performance-originals.tar.xz",
+  "archiveBytes": 3736844,
+  "archiveSha256": "acc0c076d12ea0405f34b5523396ef5b5df829bd4c2f753900067dae2671b42c",
+  "scope": "Every original member of the GitHub Actions ZIP, unchanged bytes and relative path; no exclusions or deduplication. Tar header metadata normalized for deterministic packaging.",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/0952892da3318ecd2504c59bb938dc0152a996c0.json",
+      "bytes": 5007019,
+      "sha256": "8351943a86775d1a0a7a93903d7a5d72dcd8fc9d3b753877866e24b57956f146"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/312fd7414136e8c2d6dd9af1e1abbe34e4992f50.json",
+      "bytes": 777,
+      "sha256": "a7c8e2241afa3db30ddb59a448ca09cec0af3111d8018e73ad6f7b8021efefb6"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/35e80c92e238a5a28827554831695e91ababfc1c.log",
+      "bytes": 8682,
+      "sha256": "de2845837a6623c8763d5d90ca65da0ba7d4dea0f0eb68e2b975cdd7a86c8cb9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/4f86d9830440ba04a8f80b7370e73681d6713135.json",
+      "bytes": 173490,
+      "sha256": "4168565c090e7d8fb19f5a3dd15684ed6c60f0dfd0d277dc5678588c3499bd90"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/52819702a38e63098e1ce3abf5f7d146c87fd01a.json",
+      "bytes": 173490,
+      "sha256": "fa945bb4872600fcbd2011e68d9610a8c276e634365420a2bc89f2dd970898ec"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/563359f6a186ca2b7eccbf8e86e048c4fb3340aa.log",
+      "bytes": 8696,
+      "sha256": "f69489e16139c53ddee27bde7985fcc9ca7489e2568a4c1215b63e90a69b6835"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/6bb08f8ad422f97e68ad18dcae3fab61b17c53fa.json",
+      "bytes": 5001896,
+      "sha256": "2a3d754fcd72d5770f2f6785afd03b5a73b7d9bb86c94cbff66e346e1f6201c6"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/7bc92fe8e106d8760dfde6710a4d916d00a93217.json",
+      "bytes": 782,
+      "sha256": "e877c6bdff8a8eb92a8e901a6f7e1a5e2d4c96a2afd11b8473d6eb9f04520d84"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/9859e5c3b0fd429e82593e290e1a94c21b17fc89.log",
+      "bytes": 8687,
+      "sha256": "0cee9dcf01d71b6ec603a45697372b62e4f057ee58b69693f7a29b16c336b477"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/a98745621486c0ff4ed1e1c64669847bf764dcfe.json",
+      "bytes": 173490,
+      "sha256": "6b4a6d3bcf897f46e67a807fff282bae4d91250131eb27f47fdcb704327169d3"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/b8f7e185a5a112ea61856eb37a1ebebf272be30f.json",
+      "bytes": 782,
+      "sha256": "7b8474d2e3e3fd98c67d76845428ddd090a93513f0822a2557250c2b59d6541e"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/becbc4645607266ecc4ddadc24d26daf4f8242bd.json",
+      "bytes": 5016471,
+      "sha256": "e02b861c2c5d73712fac636cf22df2fe5177aac64869371d09629269e98a0756"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 687088,
+      "sha256": "6b5a2bf5d3f8a9802e8a1f468e40e88e2db6400b1ae3035443f1652d6dced77f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "bytes": 14157,
+      "sha256": "10e34e66106c1b6fda79ee9d01d0cb602d16f5ee7c58240476b04601991e4e56"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 782,
+      "sha256": "e877c6bdff8a8eb92a8e901a6f7e1a5e2d4c96a2afd11b8473d6eb9f04520d84"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 173490,
+      "sha256": "fa945bb4872600fcbd2011e68d9610a8c276e634365420a2bc89f2dd970898ec"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native.log",
+      "bytes": 8687,
+      "sha256": "0cee9dcf01d71b6ec603a45697372b62e4f057ee58b69693f7a29b16c336b477"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+      "bytes": 4825130,
+      "sha256": "ad408ee191c5aad4034efa0386d084f853787224f0e5540872e1590b895fe0e9"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+      "bytes": 5016471,
+      "sha256": "e02b861c2c5d73712fac636cf22df2fe5177aac64869371d09629269e98a0756"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-native-log-1ceb3816eeb526306406f185f5f58cda5e467572.log",
+      "bytes": 8687,
+      "sha256": "0cee9dcf01d71b6ec603a45697372b62e4f057ee58b69693f7a29b16c336b477"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-native-process-exit-7497ee39ee1e51963f688816bc9b875bb1df1929.json",
+      "bytes": 782,
+      "sha256": "e877c6bdff8a8eb92a8e901a6f7e1a5e2d4c96a2afd11b8473d6eb9f04520d84"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-native-receipt-1518397feb20cefc316280882be39691218b2e2f.json",
+      "bytes": 173490,
+      "sha256": "fa945bb4872600fcbd2011e68d9610a8c276e634365420a2bc89f2dd970898ec"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/attachments/atlas-performance-receipt-8892b01a98d1f7e0362c90a893cd6b5ec2444090.json",
+      "bytes": 5016471,
+      "sha256": "e02b861c2c5d73712fac636cf22df2fe5177aac64869371d09629269e98a0756"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-001.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-002.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-003.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-004.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-005.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-006.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-007.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-008.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-009.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-010.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-011.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-012.png",
+      "bytes": 313461,
+      "sha256": "5950bb61e92639736e375c2f9a9dde66b51759b09d1a48c370993b736a0d4d89"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-013.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-014.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-015.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-016.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-017.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-018.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-019.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-020.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-021.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-022.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-023.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-024.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-025.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-026.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-027.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-028.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-029.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-030.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-031.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-032.png",
+      "bytes": 313461,
+      "sha256": "5950bb61e92639736e375c2f9a9dde66b51759b09d1a48c370993b736a0d4d89"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-033.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-001.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-002.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-003.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-004.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-005.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-006.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-007.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-008.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-009.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-010.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-011.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-012.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-013.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-014.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-015.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-016.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-017.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-018.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-019.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-020.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-021.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-022.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-023.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-024.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-025.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-026.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-027.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-028.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-029.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-030.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-031.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-032.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-033.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-002.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-003.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-004.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-005.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-006.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-007.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-008.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-009.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-010.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-011.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-012.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-013.png",
+      "bytes": 356915,
+      "sha256": "36b669e2d494d503172a3c6ae37aab69665149c1e5e5480e55340cce44336331"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-014.png",
+      "bytes": 354720,
+      "sha256": "f33ed0383fd54c571bcb4f022e55b4d45213526b708c5985f0105c1999fd79db"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-015.png",
+      "bytes": 356895,
+      "sha256": "d14cc9bcf2e12aa250ca7fd6e120715c433d1ab7cae194036cfeeb20d03b3d42"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-016.png",
+      "bytes": 354720,
+      "sha256": "f33ed0383fd54c571bcb4f022e55b4d45213526b708c5985f0105c1999fd79db"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-017.png",
+      "bytes": 356915,
+      "sha256": "36b669e2d494d503172a3c6ae37aab69665149c1e5e5480e55340cce44336331"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-018.png",
+      "bytes": 354720,
+      "sha256": "f33ed0383fd54c571bcb4f022e55b4d45213526b708c5985f0105c1999fd79db"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-019.png",
+      "bytes": 356915,
+      "sha256": "36b669e2d494d503172a3c6ae37aab69665149c1e5e5480e55340cce44336331"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-020.png",
+      "bytes": 354720,
+      "sha256": "f33ed0383fd54c571bcb4f022e55b4d45213526b708c5985f0105c1999fd79db"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-021.png",
+      "bytes": 356915,
+      "sha256": "36b669e2d494d503172a3c6ae37aab69665149c1e5e5480e55340cce44336331"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-022.png",
+      "bytes": 354720,
+      "sha256": "f33ed0383fd54c571bcb4f022e55b4d45213526b708c5985f0105c1999fd79db"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-023.png",
+      "bytes": 356915,
+      "sha256": "36b669e2d494d503172a3c6ae37aab69665149c1e5e5480e55340cce44336331"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-024.png",
+      "bytes": 354720,
+      "sha256": "f33ed0383fd54c571bcb4f022e55b4d45213526b708c5985f0105c1999fd79db"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-025.png",
+      "bytes": 356915,
+      "sha256": "36b669e2d494d503172a3c6ae37aab69665149c1e5e5480e55340cce44336331"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-026.png",
+      "bytes": 354720,
+      "sha256": "f33ed0383fd54c571bcb4f022e55b4d45213526b708c5985f0105c1999fd79db"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-027.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-028.png",
+      "bytes": 354654,
+      "sha256": "54dcc6f9864c86e388a8f4162632e378185add3a84ab4308b593be402f8ff7f7"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-029.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-030.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-031.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-032.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-033.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-native-preparation-receipt.json",
+      "bytes": 14157,
+      "sha256": "5da516f53879dd087baa14b807867a927ceddad661ebb870c0d2ac53cff0128b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-native-process-exit.json",
+      "bytes": 782,
+      "sha256": "7b8474d2e3e3fd98c67d76845428ddd090a93513f0822a2557250c2b59d6541e"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-native-receipt.json",
+      "bytes": 173490,
+      "sha256": "4168565c090e7d8fb19f5a3dd15684ed6c60f0dfd0d277dc5678588c3499bd90"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-native.log",
+      "bytes": 8682,
+      "sha256": "de2845837a6623c8763d5d90ca65da0ba7d4dea0f0eb68e2b975cdd7a86c8cb9"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-performance-partial-receipt.json",
+      "bytes": 4810563,
+      "sha256": "10d36f7c72064f091b3699203a117530824be2bb4e7f8f64e575df3033a42b4a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-performance-receipt.json",
+      "bytes": 5001896,
+      "sha256": "2a3d754fcd72d5770f2f6785afd03b5a73b7d9bb86c94cbff66e346e1f6201c6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/attachments/atlas-native-log-62359d26a5503b7137de200ed5626b681f3a25ab.log",
+      "bytes": 8682,
+      "sha256": "de2845837a6623c8763d5d90ca65da0ba7d4dea0f0eb68e2b975cdd7a86c8cb9"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/attachments/atlas-native-process-exit-5ee9fb4c64083ff05295c65762133da4163a7541.json",
+      "bytes": 782,
+      "sha256": "7b8474d2e3e3fd98c67d76845428ddd090a93513f0822a2557250c2b59d6541e"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/attachments/atlas-native-receipt-497b728f7db3b8822685e81209b5f69fa98ebe4c.json",
+      "bytes": 173490,
+      "sha256": "4168565c090e7d8fb19f5a3dd15684ed6c60f0dfd0d277dc5678588c3499bd90"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/attachments/atlas-performance-receipt-8d4c474b7aa5d6130c5ad177bc5615eb4268f286.json",
+      "bytes": 5001896,
+      "sha256": "2a3d754fcd72d5770f2f6785afd03b5a73b7d9bb86c94cbff66e346e1f6201c6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-000.png",
+      "bytes": 313461,
+      "sha256": "5950bb61e92639736e375c2f9a9dde66b51759b09d1a48c370993b736a0d4d89"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-001.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-002.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-003.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-004.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-005.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-006.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-007.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-008.png",
+      "bytes": 313461,
+      "sha256": "5950bb61e92639736e375c2f9a9dde66b51759b09d1a48c370993b736a0d4d89"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-009.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-010.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-011.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-012.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-013.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-014.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-015.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-016.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-017.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-018.png",
+      "bytes": 313461,
+      "sha256": "5950bb61e92639736e375c2f9a9dde66b51759b09d1a48c370993b736a0d4d89"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-019.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-020.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-021.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-022.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-023.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-024.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-025.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-026.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-027.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-028.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-029.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-030.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-031.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-032.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-033.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-000.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-001.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-002.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-003.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-004.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-005.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-006.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-007.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-008.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-009.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-010.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-011.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-012.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-013.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-014.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-015.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-016.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-017.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-018.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-019.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-020.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-021.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-022.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-023.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-024.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-025.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-026.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-027.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-028.png",
+      "bytes": 314231,
+      "sha256": "9e9031f65f7eaef889b5ce3d2a0d92efd9125886fbc06827c813e22fa10a4e5d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-029.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-030.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-031.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-032.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-033.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-000.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-001.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-002.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-003.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-004.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-005.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-006.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-007.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-008.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-009.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-010.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-011.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-012.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-013.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-014.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-015.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-016.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-017.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-018.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-019.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-020.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-021.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-022.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-023.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-024.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-025.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-026.png",
+      "bytes": 354717,
+      "sha256": "65d2a43c1a130d1c04674ae4297fe32422563d879bcb8957e2f3a9c430be0a47"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-027.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-028.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-029.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-030.png",
+      "bytes": 354720,
+      "sha256": "f79968be5cfc3da0590659b9ec060435c4aa63e0db0e2efe31193ba109811b55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-031.png",
+      "bytes": 356915,
+      "sha256": "935918c37494f6856dd37355147a3e4602bacb3e306cf8fd6f8e97cea362b1bd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-032.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-033.png",
+      "bytes": 356892,
+      "sha256": "e1ba3b1b3692ffa9b6072ec9f699cee3150f9c2787b64119a96748c60ea5a7e0"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-native-preparation-receipt.json",
+      "bytes": 14157,
+      "sha256": "e275f3a3efe70a530bfd68ab67c0b41afdd2d12de8ea8ec18bdab1bb6c8f8c7d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-native-process-exit.json",
+      "bytes": 777,
+      "sha256": "a7c8e2241afa3db30ddb59a448ca09cec0af3111d8018e73ad6f7b8021efefb6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-native-receipt.json",
+      "bytes": 173490,
+      "sha256": "6b4a6d3bcf897f46e67a807fff282bae4d91250131eb27f47fdcb704327169d3"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-native.log",
+      "bytes": 8696,
+      "sha256": "f69489e16139c53ddee27bde7985fcc9ca7489e2568a4c1215b63e90a69b6835"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-performance-partial-receipt.json",
+      "bytes": 4815686,
+      "sha256": "37f2db6791cd180665abcd862cf01dc08641c5b6056a51ff07f867d4cbc6d974"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-performance-receipt.json",
+      "bytes": 5007019,
+      "sha256": "8351943a86775d1a0a7a93903d7a5d72dcd8fc9d3b753877866e24b57956f146"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/attachments/atlas-native-log-210a9d04d3004b877b8b1c6839ab0f25e63adedc.log",
+      "bytes": 8696,
+      "sha256": "f69489e16139c53ddee27bde7985fcc9ca7489e2568a4c1215b63e90a69b6835"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/attachments/atlas-native-process-exit-5dc5e02f95705202cec2ee379cf1bf9c99b9bbed.json",
+      "bytes": 777,
+      "sha256": "a7c8e2241afa3db30ddb59a448ca09cec0af3111d8018e73ad6f7b8021efefb6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/attachments/atlas-native-receipt-cc52bcb36434d9df000f4e42ae2d4c4a053a9c31.json",
+      "bytes": 173490,
+      "sha256": "6b4a6d3bcf897f46e67a807fff282bae4d91250131eb27f47fdcb704327169d3"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/attachments/atlas-performance-receipt-40690653cf81ffedafe23a0c58ba1fdbe0aa2642.json",
+      "bytes": 5007019,
+      "sha256": "8351943a86775d1a0a7a93903d7a5d72dcd8fc9d3b753877866e24b57956f146"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-000.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-001.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-002.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-003.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-004.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-005.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-006.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-007.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-008.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-009.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-010.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-011.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-012.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-013.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-014.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-015.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-016.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-017.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-018.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-019.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-020.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-021.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-022.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-023.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-024.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-025.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-026.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-027.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-028.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-029.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-030.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-031.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-032.png",
+      "bytes": 313450,
+      "sha256": "ffca8b00434785f7bb33c11ef54c27d7abcba76301983496ea7ea5b37e1b2993"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-033.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-000.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-001.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-002.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-003.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-004.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-005.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-006.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-007.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-008.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-009.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-010.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-011.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-012.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-013.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-014.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-015.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-016.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-017.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-018.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-019.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-020.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-021.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-022.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-023.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-024.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-025.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-026.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-027.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-028.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-029.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-030.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-031.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-032.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-033.png",
+      "bytes": 314232,
+      "sha256": "ab52425c82988e2396a7350903a6916ddc7ccfe03e5a1a337df26ee4b46bb489"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-000.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-001.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-002.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-003.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-004.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-005.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-006.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-007.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-008.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-009.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-010.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-011.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-012.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-013.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-014.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-015.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-016.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-017.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-018.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-019.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-020.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-021.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-022.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-023.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-024.png",
+      "bytes": 354719,
+      "sha256": "48c7f0959905ce18257b32625ea1f7f11a64e8b00ba3108ba94204c879e4b0e4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-025.png",
+      "bytes": 356895,
+      "sha256": "d14cc9bcf2e12aa250ca7fd6e120715c433d1ab7cae194036cfeeb20d03b3d42"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-026.png",
+      "bytes": 354719,
+      "sha256": "8b2d85068d76bfc2bc0cb8b9724c18d39e6d410384062a4893279dbb80cec374"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-027.png",
+      "bytes": 356895,
+      "sha256": "d14cc9bcf2e12aa250ca7fd6e120715c433d1ab7cae194036cfeeb20d03b3d42"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-028.png",
+      "bytes": 354719,
+      "sha256": "8b2d85068d76bfc2bc0cb8b9724c18d39e6d410384062a4893279dbb80cec374"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-029.png",
+      "bytes": 356895,
+      "sha256": "d14cc9bcf2e12aa250ca7fd6e120715c433d1ab7cae194036cfeeb20d03b3d42"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-030.png",
+      "bytes": 354719,
+      "sha256": "8b2d85068d76bfc2bc0cb8b9724c18d39e6d410384062a4893279dbb80cec374"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-031.png",
+      "bytes": 356895,
+      "sha256": "d14cc9bcf2e12aa250ca7fd6e120715c433d1ab7cae194036cfeeb20d03b3d42"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-032.png",
+      "bytes": 354719,
+      "sha256": "8b2d85068d76bfc2bc0cb8b9724c18d39e6d410384062a4893279dbb80cec374"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-033.png",
+      "bytes": 356895,
+      "sha256": "19d553bced4e4ebda753275a45b226d436a0889dc46086e9cee8d10c3082a70d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 1244,
+      "sha256": "50e0eea912e7a1224a1c4b46fe80d54228e089d906aea5e5b6651a35647e23ce"
+    },
+    {
+      "path": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 106,
+      "sha256": "8600e27531117268c9ad976ad8601e69054798ac5ff1e3fc427e1c4d4eebf28d"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 283976,
+      "sha256": "7d8fe5990223d45ea774def7c4659c5f4980ebc8dae22add1c99aaef7b68d5c5"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 4249,
+      "sha256": "44a1bddf31ca990ce1b83079dded62a79c7c3c42660bb00cad960ba3693aa412"
+    },
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 370,
+      "sha256": "d2dfbe064885cbd8aac00913651d3c78697ead1b7e11e98c00f9485be1cb29c7"
+    }
+  ]
+}

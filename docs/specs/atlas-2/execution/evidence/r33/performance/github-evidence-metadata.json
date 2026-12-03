@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Selected fields from GitHub MCP read-only responses; no signed download URLs retained.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "artifact": {
+    "id": 15722500754,
+    "name": "playwright-ubuntu-24.04-1",
+    "size_in_bytes": 102565728,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15722500754",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15722500754/zip",
+    "expired": false,
+    "created_at": "2026-12-03T13:00:18Z",
+    "expires_at": "2026-12-10T12:59:55Z",
+    "updated_at": "2026-12-03T13:00:18Z",
+    "digest": "sha256:2ad4bdbb0858bc0fa292468b7dba81aac6a35918ccf92a6f771b26449e4ce558",
+    "workflow_run": {
+      "id": 47106624728,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "ci-run-linux-atlasr33-performance",
+      "head_sha": "fd09a085ed49ef77597b3d1c33173d2858f7190b"
+    }
+  },
+  "run": {
+    "id": 47106624728,
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47106624728",
+    "head_sha": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+    "head_branch": "ci-run-linux-atlasr33-performance",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "created_at": "2026-12-03T12:32:29Z",
+    "updated_at": "2026-12-03T13:00:33Z"
+  },
+  "jobs": [
+    {
+      "id": 144254034943,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144270215896,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

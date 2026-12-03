@@ -4,7 +4,7 @@ Contrato: **AT2-R1**. Continuação **R33**. Campanha: **IN_PROGRESS / NOT_GRANT
 
 A retomada concluiu a preparação técnica T1/T2, a coleta nativa histórica, a correção de trabalho duplicado em Ownership e a leitura do snapshot sem reatividade profunda. A composição limpa R33 é [537eada](https://github.com/gustavomhss/hugr-orchestra/commit/537eadaecf6b72367f8d9ca7639dd04e130aeea7), funcionalmente qualificada, construída sobre o baseline `atlas-integration-r32` [1391ebf](https://github.com/gustavomhss/hugr-orchestra/commit/1391ebfa7da4ca2955155f164ada6999f3f69228), composto com `dev` [0802dd5](https://github.com/gustavomhss/hugr-orchestra/commit/0802dd57fc8fa8d1cb087591f833c24be07bc5e9). **O aceite global continua pendente de desempenho e das cinco sessões humanas.** Estados históricos de WPs não representam 22 funcionalidades por implementar.
 
-R33 concluiu o diagnóstico HTTP nativo, a prova focal de frescor na página real com dados sintéticos e a análise do custo do probe. O candidato nativo [4d64c5d](https://github.com/gustavomhss/hugr-orchestra/commit/4d64c5d6bdd711bc3fec4d51de526ca7d18b7868), em `atlas-catalog-r33`, passou qualidade e produtor oficiais; o único bundle alterado foi verificado e instalado em [8b1fe45](https://github.com/gustavomhss/hugr-orchestra/commit/8b1fe45b195789ccc5f75b68c389c3eec844e94a). A [coleta representativa 47106624728](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47106624728) está **IN_PROGRESS**, sem resultado de desempenho neste checkpoint. Desempenho **NOT_CERTIFIED**, cinco sessões humanas pendentes e busca histórica de C05 **CLOSED**.
+R33 concluiu o diagnóstico HTTP nativo, a prova focal de frescor na página real com dados sintéticos e a análise do custo do probe. O candidato nativo [4d64c5d](https://github.com/gustavomhss/hugr-orchestra/commit/4d64c5d6bdd711bc3fec4d51de526ca7d18b7868), em `atlas-catalog-r33`, passou qualidade e produtor oficiais; o único bundle alterado foi verificado e instalado em [8b1fe45](https://github.com/gustavomhss/hugr-orchestra/commit/8b1fe45b195789ccc5f75b68c389c3eec844e94a). A [coleta representativa 47106624728](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47106624728) **concluiu com 306/306 observações**, 102 por operação, três testes aprovados e zero falhas, skips ou retries. Os resultados atuais estão na seção seguinte. Desempenho **NOT_CERTIFIED**, cinco sessões humanas pendentes e busca histórica de C05 **CLOSED**.
 
 ## O que foi concluído
 
@@ -19,7 +19,32 @@ R33 concluiu o diagnóstico HTTP nativo, a prova focal de frescor na página rea
 
 A fonte instalada de Ownership é [aa86de4](https://github.com/gustavomhss/hugr-orchestra/commit/aa86de4d203472da3dfe06d972c1925a54cdd77e). O mesmo módulo Atlas completo está na feature [1f93dc4](https://github.com/gustavomhss/hugr-orchestra/commit/1f93dc4e51a35ae1762467c1556c4547a5db6cc9): árvore 5a764da50094290cdf955e97ad2a296fe310c94f. A equivalência do módulo não transfere automaticamente corpus, manifesto ou desempenho entre checkouts.
 
-## Desempenho: população completa, duas metas ainda não certificadas
+## Desempenho R33: coleta completa, certificação pendente
+
+O [run 47106624728](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47106624728) executou a fonte instalada `8b1fe45b195789ccc5f75b68c389c3eec844e94a`, snapshot `fd09a085ed49ef77597b3d1c33173d2858f7190b`. A coleta preserva o request e os protocolos originais: **306/306 observações**, 102 por operação em três repetições, workers 1, retries 0; três testes passaram, sem skips ou flaky. As **204 ligações Event Timing** passaram a validação semântica e temporal, sem issues ou invalidações. O cleanup nativo terminou nas três repetições e o cleanup do workflow passou.
+
+P95 agregado nearest-rank das 102 observações de cada operação:
+
+| Operação | Meta | Recibo de bitmap | Observação DOM | Event Timing do navegador |
+| --- | ---: | ---: | ---: | ---: |
+| Primeiro mapa útil | 2.000 ms | 3.497,3 ms | 3.350,4 ms | Não aplicável à carga inicial |
+| Escopo em cache | 500 ms | 384,9 ms | 144,1 ms | Intervalo de 116 a 124 ms |
+| Seleção local | 100 ms | 406,4 ms | 188,5 ms | Intervalo de 92 a 100 ms |
+
+**O primeiro mapa continua acima da meta.** O escopo tem suporte numérico dentro da meta, inclusive pelo limite superior do recibo de bitmap. A seleção tem suporte numérico suplementar pelo Event Timing, cujo intervalo superior está **exatamente em 100 ms**, sem margem. Isso não é uma certificação de apresentação física ou de aceite global: bitmap/DOM incluem a automação e coleta, enquanto Event Timing descreve o evento até a atualização do navegador, com a semântica observada no dispatch. A resolução de oito milissegundos permanece representada pelo intervalo; não subtrair overhead, trocar relógios ou somar percentis.
+
+O corpus desta execução tem **21.511 objetos, 70.795 arestas e 8.852 documentos indexados**. O manifesto `25b736bd89e6197415731fbdd55834c505aad3c73723e73e1a5bd8df322caa27` é idêntico nas três repetições. Consistência mixed, fontes ausentes e a preparação nativa antes da medição permanecem explícitas. Esses números não descrevem uma sessão humana nem a inicialização fria de um store.
+
+Os 102 recursos de snapshot ligados a essas navegações retornaram HTTP 200, com **21.543.120 bytes decodificados**. O p95 de espera por headers foi 1.456,8 ms, o término da resposta ocorreu em 2.208,9 ms desde a navegação, a transferência do corpo levou 90,5 ms e o intervalo de responseEnd até a observação DOM teve p95 de 1.349,0 ms. Cada intervalo foi calculado por observação antes do percentil; esses p95 não se somam nem se subtraem. A completude do buffer de recursos não foi registrada, portanto isso é diagnóstico dos recursos observados, sem alegação de trace de rede completo. O término da resposta já excede a meta total em parte da população e ajuda a localizar o próximo trabalho no primeiro mapa.
+
+A [revisão numérica](evidence/r33/performance/review.json), a [revisão de imagens](evidence/r33/performance/image-review.json) e o [manifesto de preservação](evidence/r33/performance/preservation.json) conservam os limites. O [arquivo completo](evidence/r33/performance/r33-performance-originals.tar.xz) restaura **todos os 354 membros originais**, incluindo os 306 PNGs, com caminhos e bytes iguais aos do ZIP de CI.
+
+A integridade dos 306 PNGs foi conferida. Foram vistos diretamente **22 arquivos**, cobrindo as **15 classes de bytes/RGB distintas**; os outros 284 estão vinculados por comparação integral de bytes, sem serem contados como 284 inspeções independentes. As classes mostram mapa, alvos, seleção e inspetor coerentes, com recortes de viewport documentados e ausências de finalidade/ownership explícitas. Os campos `bitmapReview` dos recibos originais permanecem inalterados; a revisão visual é um documento separado e não é aceite humano ou medição de apresentação física.
+
+A comparação com R32 abaixo é descritiva: a seleção passou do intervalo Event Timing de 188–196 ms para 92–100 ms, e o escopo de 212–220 ms para 116–124 ms. Fontes e corpora mudaram e houve mais de uma intervenção; isso não isola a contribuição do memo de ancestrais nem demonstra speedup causal. A campanha permanece **IN_PROGRESS / NOT_GRANTED**, com desempenho **NOT_CERTIFIED**.
+
+### Referência histórica R32 — população anterior às correções
+
 
 O [benchmark 47023015198](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47023015198) pertence à fonte 7a0c00f e ao snapshot 9253bc4, **anteriores à otimização de Ownership**. Foram preservadas 306/306 observações, 102 por operação em três repetições, zero falhas, skips ou retries. As 204 observações de Event Timing têm vínculo qualificado com a ação e o estado; não houve ausência, filtragem de falhas ou substituição por zero.
 
@@ -31,7 +56,7 @@ P95 nearest-rank, com as metas originais:
 | Escopo em cache | 500 ms | 462,2 ms | 241,9 ms | Intervalo de 212 a 220 ms |
 | Seleção local | 100 ms | 510,9 ms | 275,7 ms | Intervalo de 188 a 196 ms |
 
-**Escopo em cache tem suporte numérico dentro da meta. Seleção e primeiro mapa continuam NOT_CERTIFIED.** Event Timing exclui a entrega do screenshot, mas inclui o trabalho síncrono do próprio probe e possíveis layouts forçados. O resultado acima da meta não atribui automaticamente todo o excesso ao produto. O intervalo preserva o arredondamento de oito milissegundos; esses relógios não são apresentação física, INP ou uma medida isolada de paint.
+**Naquela coleta R32, escopo em cache tinha suporte numérico dentro da meta; seleção e primeiro mapa não foram certificados.** Event Timing exclui a entrega do screenshot, mas inclui o trabalho síncrono do próprio probe e possíveis layouts forçados. O resultado acima da meta não atribui automaticamente todo o excesso ao produto. O intervalo preserva o arredondamento de oito milissegundos; esses relógios não são apresentação física, INP ou uma medida isolada de paint.
 
 O corpus observado contém 21.251 objetos, 69.809 arestas e 8.749 documentos indexados. O manifesto é idêntico nas três repetições; ausências de conhecimento e consistência mixed continuam explícitas. O [arquivo de evidência](evidence/r32-performance-evidence.tar.xz) restaura os 354 arquivos originais, incluindo todos os 306 PNGs, sem perda de bytes.
 
@@ -50,7 +75,7 @@ A análise histórica registrou pesos amostrados de 467,313 no filtro de relaç�
 | [Funcional 47035592655](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47035592655) | 41 pass, 0 fail, cinco arquivos, 301 assertions. Snapshot `c69216daf94769edabf1bda4dd2a08e059983e7b`; pai `1391ebf`; único delta `.ci-run.json`. |
 | [Tipos 47035597461](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47035597461) | PASS de tipos, sem inferir cobertura E2E pelo nome do workflow. Snapshot `375a8d81cdd7a5fd74cc6686ac1be48b332d8b77`; pai `1391ebf`; único delta `.ci-run.json`. |
 
-Os dois workflows e seus cleanups Linux passaram. O harness inicial de frescor usa controlador e modelos reais, mas não monta AtlasPage. R33 acrescentou a prova focal da página de produção descrita abaixo, com dados HTTP explicitamente sintéticos. **A população representativa após o patch e a observação da página com o candidato nativo instalado continuam pendentes; desempenho permanece NOT_CERTIFIED.**
+Os dois workflows e seus cleanups Linux passaram. O harness inicial de frescor usa controlador e modelos reais, mas não monta AtlasPage. R33 acrescentou a prova focal da página de produção descrita abaixo, com dados HTTP explicitamente sintéticos. **A população representativa com o candidato instalado foi concluída em R33, com os resultados e limites apresentados acima; desempenho permanece NOT_CERTIFIED.**
 
 Na navegação limpa do diagnóstico R32, `responseEnd` foi 2.292,5 ms, acima da meta total de 2.000 ms; uma navegação isolada não define p95 nem atribui esse custo a uma única etapa. A atribuição nativa R33 está abaixo. Preservar o protocolo, o corpus contratado e as 306 observações ao qualificar o candidato final.
 
@@ -79,7 +104,7 @@ O candidato [4d64c5d](https://github.com/gustavomhss/hugr-orchestra/commit/4d64c
 
 O artefato oficial `15716254468`, 440.166 bytes, tem SHA-256 `d3e07c357d9b31fbe549b28ec438048c18fe6ea32c38298fd789ec1322f5f8aa`. A comparação verificada identifica somente `src/generated/surface.js` alterado: 638.015 bytes, SHA-256 `956b37e7dd6ba8e6a14116dfa2d7f843781cdee862bfb482086ea7d434f77987`. [Proveniência](evidence/r33/qualification/producer-provenance.json) e [verificação do delta](evidence/r33/qualification/producer-verified-changes.json) estão preservadas. O bundle oficial foi instalado no candidato [8b1fe45](https://github.com/gustavomhss/hugr-orchestra/commit/8b1fe45b195789ccc5f75b68c389c3eec844e94a), pai `4d64c5d`, tree `7ec4ae91bca19a2f4e2dd359bfdea882e33b953f`; blob `62940e1f8e544febdc905a90204d581859c4116e`. **Qualidade e reprodutibilidade do produtor não estabelecem ganho de latência.**
 
-A [coleta completa 47106624728](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47106624728), snapshot `fd09a085ed49ef77597b3d1c33173d2858f7190b`, mede essa fonte instalada `8b1fe45`. O request é exatamente o histórico de `9253bc4`/47023015198, com 306 observações planejadas. Está **IN_PROGRESS**: não há novo p95, conclusão de meta ou speedup neste checkpoint. Uma composição documental posterior não herda um p95 de HEAD; registrar a equivalência dos arquivos de produto separadamente.
+A [coleta completa 47106624728](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47106624728), snapshot `fd09a085ed49ef77597b3d1c33173d2858f7190b`, mediu essa fonte instalada `8b1fe45`. O request é exatamente o histórico de `9253bc4`/47023015198 e todas as 306 observações foram coletadas. Os p95 agregados estão na seção R33 acima; o resultado não isola ganho causal do memo. Uma composição documental posterior não herda um p95 de HEAD; a equivalência dos arquivos de produto fica registrada separadamente.
 
 A revisão do fingerprint do índice não encontrou SHA duplicado dentro da mesma captura: a leitura inicial e os consumidores reutilizam o Buffer/digest pelo caminho exato em `createReadSources`. Uma captura nova relê e identifica os bytes para detectar substituições de mesmo tamanho/mtime. Nenhum patch de remoção de hash foi adotado; a [revisão de fonte e pilhas](evidence/r33/snapshot-profile/r33-index-fingerprint-review.json) preserva a distinção entre fingerprint dos bytes e identidade canônica do manifesto.
 
@@ -125,16 +150,18 @@ A integração inicial corrigiu conflitos reais e produziu o lock no Linux com o
 
 | Frente restante | Próximo resultado necessário |
 | --- | --- |
-| Desempenho | Concluir e revisar a coleta de 306 observações em `8b1fe45`, qualificar os consumidores aplicáveis e vincular explicitamente a fonte integrada; nenhuma meta foi certificada pelo diagnóstico ou pelos gates do produtor. A leitura fria de Ownership continua aberta. |
+| Desempenho | Reduzir o custo do primeiro mapa (bitmap p95 3.497,3 ms para meta 2.000 ms) preservando frescor, identidade e protocolo; manter explícitos o limite suplementar da seleção e a certificação ainda pendente. A leitura fria de Ownership continua aberta. Os consumidores e a coleta R33 já estão concluídos. |
 | Rodada humana | Vincular um ambiente real e seu corpus/manifesto; aplicar as cinco sessões e revisar os resultados sem usar agentes como participantes. |
 | Integração final | Reconciliar candidato/destino, revisão independente, gates aplicáveis e conflitos, conforme RES-07 e a autorização vigente. O gate humano externo permanece separado do fechamento técnico; PRs continuam draft e nenhum merge é concedido por este registro. |
 
 O [contrato AT2-R1](../CONTRACTS.md) e [PLAN §18–19](../PLAN.md) exigem AT2-UX-FIND para declarar o aceite integral. [RESUME — RES-07 e gate externo](RESUME.md) distingue esse aceite do fechamento técnico da integração: sessões humanas pendentes não dispensam nem suspendem as correções, medições, revisão e gates executáveis. Essa distinção não altera metas, concede aceite ou substitui a autorização vigente para merge/deploy.
 
+O checkpoint documental teve um finding de empacotamento por log solto em 5c8ff2e; o log foi arquivado com restauração exata em 9898d77. Os [guards 47110920794](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47110920794) e o [detector Atlas 47110920678](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47110920678) passaram. Nenhuma regra, ignore ou label de aprovação foi alterado.
+
 Não houve merge em dev ou deploy. Não foram executados produto, testes, builds ou geradores localmente, nem jobs Windows/macOS, nem reinício do Orchestra do responsável.
 
 ## Como continuar sem repetir a campanha
 
-Começar pela composição limpa `537eada`, pelo candidato medido `8b1fe45` e pelo [vínculo de fontes/gates R33](evidence/r33/source-and-gates.json). Diagnóstico, prova focal, qualidade/produtor, consumidor e tipos estão concluídos; a coleta representativa 47106624728 segue em andamento. A verificação E2E adicional passou, mas a cobertura já existia no gate combinado. Aguardar e revisar os resultados representativos sem repetir os gates concluídos por causa de documentação. Conservar o diagnóstico opt-in e seu spec em `atlas-profile-r33`. Atualizar somente os resultados novos, sem transferir resultados entre fontes, corpora ou populações. Preservar os recibos históricos, inclusive a imagem rejeitada e a primeira tentativa do harness de mutações que falhou ao conferir o formato abreviado de uma mensagem; a correção desse harness não alterou o hash absoluto exigido pelo teste do produto.
+Começar pela composição limpa `537eada`, pelo candidato medido `8b1fe45` e pelo [vínculo de fontes/gates R33](evidence/r33/source-and-gates.json). Diagnóstico, prova focal, qualidade/produtor, consumidor, tipos e a coleta representativa 47106624728 estão concluídos. A verificação E2E adicional passou, mas a cobertura já existia no gate combinado. O próximo trabalho de desempenho deve partir dos resultados R33 e focar o primeiro mapa; não repetir gates concluídos por mudanças documentais. Conservar o diagnóstico opt-in e seu spec em `atlas-profile-r33`. Atualizar somente os resultados novos, sem transferir resultados entre fontes, corpora ou populações. Preservar os recibos históricos, inclusive a imagem rejeitada e a primeira tentativa do harness de mutações que falhou ao conferir o formato abreviado de uma mensagem; a correção desse harness não alterou o hash absoluto exigido pelo teste do produto.
 
 Repetir apenas a qualificação necessária a uma mudança concreta. Atualizações documentais não exigem outra coleta de 306 amostras. O diagnóstico de 36 cliques e três navegações não substitui essa população nem concede aceite. Os resultados R30/R31 e os estados históricos permanecem no Git e em [RESUME.md](RESUME.md); nenhum deles é apagado ou promovido por esta consolidação.
