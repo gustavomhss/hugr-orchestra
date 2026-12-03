@@ -23,8 +23,6 @@ jobs:
         case: [stop, custody]
     env:
       QA_SOURCE: ${{ inputs.source_sha }}
-      QA_PACKAGE: ${{ runner.temp }}/provisioned-package
-      QA_EVIDENCE: ${{ runner.temp }}/provisioned-ui
       QA_CASE: ${{ matrix.case }}
       LANG: en_US.UTF-8
       OMP_THREAD_LIMIT: "1"
@@ -35,6 +33,7 @@ jobs:
           persist-credentials: false
       - name: Prepare the graphical host
         run: |
+          printf 'QA_PACKAGE=%s/provisioned-package\nQA_EVIDENCE=%s/provisioned-ui\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends weston xvfb xauth xdotool imagemagick tesseract-ocr
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
