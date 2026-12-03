@@ -139,7 +139,7 @@ const layer = Layer.effectDiscard(
     yield* tools
       .register({
         [name]: Tool.make({
-          description: `Run a command in a fresh, non-interactive process, with the configured shell or else \`/bin/sh\` (\`cmd.exe\` on Windows).
+          description: `Run a command in a fresh, non-interactive process with the configured shell. On Unix, ordinary foreground calls use \`sh\` from the host PATH when safe and fall back to \`/bin/sh\`. The Windows default is \`cmd.exe\`.
 
 - \`cd\`, variables and other shell state do not carry over between calls. Commands run in the working directory; to run one elsewhere, set \`workdir\` rather than starting with \`cd\`. A \`workdir\` outside the working directory asks the owner first.
 - ${AgentTerminal.stdinNote()} Credential-like variables such as \`GH_TOKEN\` and the SSH agent are removed.

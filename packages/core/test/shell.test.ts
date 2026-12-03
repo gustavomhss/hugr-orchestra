@@ -34,9 +34,10 @@ describe("shell", () => {
     const workspaceAlias = path.join(host.path, "workspace")
     await symlink(workspace.path, workspaceAlias)
     await symlink(localShell, path.join(host.path, "sh"))
-    const candidates = ["", ".", "bin", workspace.path, workspaceAlias, host.path, fallback.path]
-    expect(await Shell.hostSh(candidates.join(path.delimiter), [workspace.path])).toBe(hostShell)
-    expect(await Shell.hostSh(candidates.slice(0, -1).join(path.delimiter), [workspace.path])).toBe("/bin/sh")
+    expect(await Shell.hostSh(fallback.path, [workspace.path])).toBe(hostShell)
+    for (const unsafe of ["", ".", "bin", workspace.path, workspaceAlias, host.path]) {
+      expect(await Shell.hostSh([fallback.path, unsafe].join(path.delimiter), [workspace.path])).toBe("/bin/sh")
+    }
     expect(await Shell.hostSh(undefined, [workspace.path])).toBe("/bin/sh")
   })
 
