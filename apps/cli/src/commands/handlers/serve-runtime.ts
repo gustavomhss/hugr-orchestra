@@ -37,7 +37,10 @@ export function runDesktopOwnedServe(port: number, trace?: (phase: string) => vo
     activityApprovalStdin: true,
     register: false,
     desktopStartupTrace: trace,
-    onListening: () => Effect.sync(() => { writeSync(1, `${DesktopOwnedListenerHint}\n`) }),
+    onListening: () => Effect.try({
+      try: () => { writeSync(1, `${DesktopOwnedListenerHint}\n`) },
+      catch: () => undefined,
+    }).pipe(Effect.ignore),
   }).pipe(
     Effect.provide(Daemon.layer),
     Effect.provide(NodeServices.layer),
