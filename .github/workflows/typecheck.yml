@@ -3,8 +3,32 @@ name: Release candidate receipt
 on:
   workflow_dispatch:
     inputs:
+      cli_run:
+        description: Successful CLI producer run for the frozen candidate
+        type: string
+        required: true
+      desktop_run:
+        description: Successful Desktop producer run for the frozen candidate
+        type: string
+        required: true
+      distribution_run:
+        description: Successful Distribution qualification run for the frozen candidate
+        type: string
+        required: true
       full_run:
-        description: Successful full CI run for the frozen candidate
+        description: Successful Full CI run for the frozen candidate
+        type: string
+        required: true
+      signed_run:
+        description: Successful Signed Apple Silicon installation and update run for the frozen candidate
+        type: string
+        required: true
+      intel_run:
+        description: Successful Signed Intel installation run for the frozen candidate
+        type: string
+        required: true
+      windows_run:
+        description: Successful Windows x64 and ARM64 installation run for the frozen candidate
         type: string
         required: true
 
@@ -13,7 +37,7 @@ permissions:
   actions: read
 
 env:
-  SOURCE_SHA: cba6a4614b139926b9918dd72d56ae4abd6184f2
+  SOURCE_SHA: d06cc0c09ace3132643379e4320b6fe53631fa34
 
 jobs:
   verify:
@@ -37,20 +61,25 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          CLI_RUN: ${{ inputs.cli_run }}
+          DESKTOP_RUN: ${{ inputs.desktop_run }}
+          DISTRIBUTION_RUN: ${{ inputs.distribution_run }}
           FULL_RUN: ${{ inputs.full_run }}
+          SIGNED_RUN: ${{ inputs.signed_run }}
+          INTEL_RUN: ${{ inputs.intel_run }}
+          WINDOWS_RUN: ${{ inputs.windows_run }}
         run: |
-          [[ "$FULL_RUN" =~ ^[0-9]+$ ]]
           python3 receipt-tool/script/prepare-release-validation.py \
             --checkout "$GITHUB_WORKSPACE/candidate" \
             --out "$RUNNER_TEMP/orchestra-validated" \
             --sha "$SOURCE_SHA" \
-            --cli-run 47202509369 \
-            --desktop-run 47203269996 \
-            --distribution-run 47206765785 \
+            --cli-run "$CLI_RUN" \
+            --desktop-run "$DESKTOP_RUN" \
+            --distribution-run "$DISTRIBUTION_RUN" \
             --full-run "$FULL_RUN" \
-            --signed-run 47213030548 \
-            --intel-run 47212128093 \
-            --windows-run 47213036446 \
+            --signed-run "$SIGNED_RUN" \
+            --intel-run "$INTEL_RUN" \
+            --windows-run "$WINDOWS_RUN" \
             --proof-sha ef9a12c966995eead0f4efa7b2338c143e3bb7c9 \
             --windows-proof-sha 6c2293b8fba9cd811f76bced4fb0fb1278ad9e30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
