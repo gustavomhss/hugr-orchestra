@@ -49,8 +49,9 @@ def load():
 
 class CurrentFixture:
     """Reuse the qualified new Handoff fixture's setup, without running its test methods."""
-    def __init__(self, package):
+    def __init__(self, package, add_cleanup):
         self.package = package; self.stack = contextlib.ExitStack()
+        add_cleanup(self.close)
         native = package.external["nativeBridge"]; files = native["files"]; directory = native["directory"]
         bridge_fixture = L.module("final_r15_synthetic_bridge", files["synthetic_bridge_r15.py"],
             directory / "synthetic_bridge_r15.py", {"native_bridge_r15": package.nativeEntry})
@@ -78,7 +79,15 @@ class CurrentFixture:
         self.b = h.b; self.host = self.bound["authority"]["executionHost"]
         self.pins = dict(self.bound["authority"]["transportPins"],
             restorationHelperSHA256=M.sha(package.external["restorer"]["files"]["restore_r15.py"]))
-        self.owner = h.owner; self.dispatch = copy.deepcopy(h.dispatch); self.held = copy.deepcopy(h.held)
+        # The native producer adds its task hash to the presentation event.
+        owner_raws = dict(h.owner_raws)
+        presented = self.b.parsed(owner_raws["native-presentation.json"])
+        presented["data"]["taskHash"] = V.sha(b"SYNTHETIC Final R15 runtime task binding")
+        owner_raws["native-presentation.json"] = self.b.encoded(presented)
+        self.owner = h.p.owner_from_raws(owner_raws, h.f.raws["ownerScope"], self.context, h.modules,
+                                        h.files, h.manifest, h.operator, h.owner_head, self.bundle)
+        self.dispatch = copy.deepcopy(h.dispatch); self.held = copy.deepcopy(h.held)
+        self.dispatch["preparationSHA256"] = V.sha(self.b.encoded(self.owner))
         self.complete_synthetic_task_records(V)
         self.add_post_task_readback(self.dispatch)
         self.add_post_task_readback(self.held)

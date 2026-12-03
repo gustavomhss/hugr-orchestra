@@ -17,8 +17,7 @@ class CurrentAuthorityTests(unittest.TestCase):
     def setUpClass(cls):
         cls.package = F.load()
     def setUp(self):
-        self.x = F.CurrentFixture(self.package)
-        self.addCleanup(self.x.close)
+        self.x = F.CurrentFixture(self.package, self.addCleanup)
 
     def test_full_current_owner_six_field_task_and_h3_checks_are_real(self):
         result, bound, owner, provenance = self.x.check()
