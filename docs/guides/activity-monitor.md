@@ -155,6 +155,8 @@ Select **Arm quarantine…** on a verified **Ready** row. The Desktop opens a na
 
 ### Provision Linux custody
 
+If **Quarantine** reports a ledger read failure, check that the Linux custody service is running, then select **Refresh** in the affected section. In **IN/OUT → Move files**, use **Refresh files**.
+
 Use a trusted Wayland session with Chromium sandboxing enabled and without X11 or input-injection interfaces available to delegated commands. Launch the owned, packaged Desktop with `XDG_SESSION_TYPE=wayland` and `WAYLAND_DISPLAY` set and `DISPLAY` unset. The operating system must prevent other processes from tracing Desktop during its launch.
 
 Install the matching Orchestra CLI and Omni files in an administrator-owned location. Create a separate root-owned directory with mode `0700` on a supported local disk filesystem. Under that root, create private `repositories`, `worktrees` and `quarantine` directories. Add each managed Git worktree from a primary checkout in `repositories`. Keep the checkout, worktree, Git metadata and eligible cache directories under administrator control. Declare the registrations in `registrations.json` as entries such as `{"projectID":"example","repository":"repo","worktree":"copy"}`. The directory names are single components under their respective directories. Use a separate custody root for a different registration set once this ledger contains evidence.
