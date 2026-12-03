@@ -30,7 +30,7 @@ const MAX_RESPONSE_BYTES = 64 * 1024 * 1024
 const MAX_INPUT_WEIGHT = 128 * 1024 * 1024
 const MAX_INPUT_MEMBERS = 2_000_000
 const MAX_INPUT_DEPTH = 128
-const MAX_LEAF_PROOFS = 65_536
+const MAX_FROZEN_PROOFS = 65_536
 // Shared with the bundled native reader and subscribed only by the isolated Actions fixture.
 const diagnostics = channel("orchestra.atlas.r36.snapshot")
 
@@ -42,13 +42,13 @@ type TraversalDiagnostics = {
   proofHits: number
   equalityProofHits: number
 }
-type LeafProof = {
+type FrozenProof = {
   readonly weight: number
   readonly members: number
-  readonly depth: 0 | 1
+  readonly depth: number
   equalTo?: object
 }
-type InputMemo = { readonly leaves: WeakMap<object, LeafProof>; count: number }
+type InputMemo = { readonly proofs: WeakMap<object, FrozenProof>; count: number }
 type Entry = {
   readonly input: AtlasSnapshotResponseInput
   readonly context: SnapshotContext
@@ -81,12 +81,12 @@ export function makeAtlasSnapshotResponse<E, R>(
       trace.publish({ stage: "response.read", ms: performance.now() - readStarted, result: Exit.isFailure(exit) ? "failure" : "success" })
     }))) : reading)
     const fresh = entry === undefined
-    const memo: InputMemo = entry?.memo ?? { leaves: new WeakMap(), count: 0 }
+    const memo: InputMemo = entry?.memo ?? { proofs: new WeakMap(), count: 0 }
     const eligibilityStarted = trace ? performance.now() : 0
     const rejection = inputRejection(input, memo, traversal)
     trace?.publish({
       stage: "response.eligibility", ms: performance.now() - eligibilityStarted, result: rejection ?? "eligible",
-      proofHits: traversal?.proofHits, proofs: memo.count, proofLimit: MAX_LEAF_PROOFS,
+      proofHits: traversal?.proofHits, proofs: memo.count, proofLimit: MAX_FROZEN_PROOFS,
     })
     if (rejection) {
       entry = undefined
@@ -119,7 +119,7 @@ export function makeAtlasSnapshotResponse<E, R>(
       }
     }
     // Proofs may point only into their own captured entry. A replacement drops the old memo with that entry.
-    const retained: InputMemo = fresh ? memo : { leaves: new WeakMap(), count: 0 }
+    const retained: InputMemo = fresh ? memo : { proofs: new WeakMap(), count: 0 }
     entry = undefined
     const candidate = ++generation
     // Encode the same independent capture that could be admitted. Cloning after an Effectful encoder would allow
@@ -234,9 +234,9 @@ function plainData(value: unknown, budget: InputBudget, memo: InputMemo, trace: 
   if (typeof value !== "object" || types.isProxy(value) || parents.has(value)) return false
   const array = Array.isArray(value)
   if (Object.getPrototypeOf(value) !== (array ? Array.prototype : prototype)) return false
-  const proof = memo.leaves.get(value)
+  const proof = memo.proofs.get(value)
   if (proof !== undefined) {
-    // A repeated occurrence still pays its full logical cost, including when a DAG repeats the same leaf.
+    // A repeated occurrence still pays its full logical cost, including when a DAG repeats a subtree.
     budget.members -= proof.members
     if (trace) {
       trace.proofHits++
@@ -256,23 +256,27 @@ function plainData(value: unknown, budget: InputBudget, memo: InputMemo, trace: 
   if (budget.members < 0) return false
   if (array && keys.length !== value.length + 1) return false
   parents.add(value)
-  let leaf = true
-  const valid = keys.every((key) => {
-    if (array && key === "length") return true
+  let frozenDepth = memo.count < MAX_FROZEN_PROOFS && Object.isFrozen(value) ? 0 : undefined
+  const valid = keys.every((key, index) => {
+    // Array index keys precede the built-in length property in ascending order.
+    if (array && index === keys.length - 1) return key === "length"
+    if (array && key !== String(index)) return false
     const property = Object.getOwnPropertyDescriptor(value, key)
-    if (property && "value" in property && typeof property.value === "object" && property.value !== null) leaf = false
-    return typeof key === "string"
-      && consume(budget, 16 + key.length * 2)
-      && (!array || /^(0|[1-9][0-9]*)$/.test(key) && Number(key) < value.length)
-      && property?.enumerable === true
-      && "value" in property
-      && plainData(property.value, budget, memo, trace, Object.prototype, parents, depth + 1)
+    if (typeof key !== "string" || !consume(budget, 16 + key.length * 2) || property?.enumerable !== true
+      || !("value" in property) || !plainData(property.value, budget, memo, trace, Object.prototype, parents, depth + 1)) return false
+    if (frozenDepth === undefined) return true
+    if (typeof property.value !== "object" || property.value === null) {
+      frozenDepth = Math.max(frozenDepth, 1)
+      return true
+    }
+    // A frozen parent can reuse a walk only after every object child has its own proof.
+    const child = memo.proofs.get(property.value)
+    frozenDepth = child === undefined ? undefined : Math.max(frozenDepth, child.depth + 1)
+    return true
   })
   parents.delete(value)
-  // The compact native index reuses frozen edges and primitive arrays. Shallow freezing a container of
-  // objects is insufficient: only validated leaves with immutable own data properties can skip a later walk.
-  if (valid && leaf && memo.count < MAX_LEAF_PROOFS && Object.isFrozen(value)) {
-    memo.leaves.set(value, { weight: weight - budget.weight, members: members - budget.members, depth: keys.length > (array ? 1 : 0) ? 1 : 0 })
+  if (valid && frozenDepth !== undefined && memo.count < MAX_FROZEN_PROOFS) {
+    memo.proofs.set(value, { weight: weight - budget.weight, members: members - budget.members, depth: frozenDepth })
     memo.count++
   }
   return valid
@@ -289,7 +293,7 @@ function sameData(left: unknown, right: unknown, memo: InputMemo, trace: Travers
   if (Object.is(left, right)) return true
   if (typeof left !== "object" || left === null || typeof right !== "object" || right === null) return false
   if (Object.getPrototypeOf(left) !== Object.getPrototypeOf(right)) return false
-  const proof = memo.leaves.get(left)
+  const proof = memo.proofs.get(left)
   if (proof?.equalTo === right) {
     if (trace) trace.equalityProofHits++
     return true
