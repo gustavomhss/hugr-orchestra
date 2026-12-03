@@ -288,10 +288,22 @@ jobs:
           await probe.stop(true)
           const started = performance.now()
           const startedEpoch = Date.now()
-          const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
-            env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp, ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
+          const runnerOmniOverrides = ["HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR"].filter((name) => process.env[name] !== undefined)
+          console.log("Removed runner Omni override variables for packaged Desktop", JSON.stringify(runnerOmniOverrides))
+          const desktopEnv = Object.fromEntries(
+            Object.entries({
+              ...process.env,
+              ...profileEnv,
+              TMPDIR: desktopTemp,
+              ORCHESTRA_DISABLE_MODELS_FETCH: "1",
+              ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
               ...(verifyTree || migratedProfile ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath } : {}),
               ...(verifyTree ? { ORCHESTRA_CONFIG_DIR: userConfig } : {}),
+            }).filter(([key]) => key !== "HUGR_OMNI_ADDON" && key !== "HUGR_OMNI_SUPERVISOR"),
+          )
+          assert.equal("HUGR_OMNI_ADDON" in desktopEnv, false)
+          assert.equal("HUGR_OMNI_SUPERVISOR" in desktopEnv, false)
+            env: desktopEnv,
             },
             stdout: "inherit", stderr: "inherit",
           })
