@@ -80,7 +80,7 @@ test("Atlas refresh replaces label and relations under the same HEAD and manifes
     const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
     const explorer = workspace.locator('[data-atlas-v2="explorer"]')
     const selected = nodeCard(page, SYNTHETIC.anchor)
-    const coverage = workspace.locator(".atv-read-context").first()
+    const coverage = explorer.locator(":scope > .atv-read-strip > details.atv-read-context")
     const coverageIcon = coverage.locator(".atv-coverage > svg")
     const fileIcons = selected.locator(".atv-node-icon > svg, .atv-kind > svg")
     const checkGlyph = async (icon: Locator, name: AtlasIconName) => {
@@ -117,6 +117,7 @@ test("Atlas refresh replaces label and relations under the same HEAD and manifes
     await readyView(page, view)
     // Repeated glyphs own their children; parsing reuse must not move one icon into another.
     await checkFileIcons()
+    await expect(coverage).toHaveCount(1)
     await expect(coverage).toHaveAttribute("data-coverage", "partial")
     await checkGlyph(coverageIcon, "warning")
     await expect(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
