@@ -1,5 +1,6 @@
 import type { Pack } from "../manifest"
-import lock from "./kysely-codegen.package-lock.json"
+import { readPackageLock } from "../npm-lock"
+import lock from "./kysely-codegen.package-lock.json" with { type: "file" }
 
 // kysely-codegen loads its database driver as an optional peer and requires `typescript` without declaring it, so the
 // pack pins the PostgreSQL and MySQL drivers and TypeScript alongside it (`kysely` comes in as its required peer).
@@ -26,7 +27,9 @@ export default {
         null,
         2,
       ) + "\n",
-    lock: JSON.stringify(lock, null, 2) + "\n",
+    get lock() {
+      return readPackageLock(lock, import.meta.url)
+    },
   },
   launch: ["{install}/node_modules/kysely-codegen/dist/cli/bin.js"],
   fit: {

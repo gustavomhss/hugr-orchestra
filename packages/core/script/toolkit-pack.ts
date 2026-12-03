@@ -86,7 +86,12 @@ async function add(id: string) {
     path.join(PACKS, `${id}.ts`),
     [
       `import type { Pack } from "../manifest"`,
-      ...(kind === "npm" ? [`import lock from "./${id}.package-lock.json"`] : []),
+      ...(kind === "npm"
+        ? [
+            'import { readPackageLock } from "../npm-lock"',
+            `import lock from "./${id}.package-lock.json" with { type: "file" }`,
+          ]
+        : []),
       "",
       `const VERSION = "${version}"`,
       "",
@@ -199,7 +204,9 @@ async function template(id: string, kind: string, upstream: string, version: str
       "  install: {",
       '    kind: "npm",',
       `    packageJson: JSON.stringify({ name: "backend-toolkit-${id}", private: true, dependencies: { "${upstream}": VERSION } }, null, 2) + "\\n",`,
-      '    lock: JSON.stringify(lock, null, 2) + "\\n",',
+      "    get lock() {",
+      "      return readPackageLock(lock, import.meta.url)",
+      "    },",
       "  },",
       `  launch: ["{install}/node_modules/${upstream}/${String(bin ?? "TODO-PIN").replace(/^\.\//, "")}"],`,
     ].join("\n")

@@ -1,5 +1,6 @@
 import type { Pack } from "../manifest"
-import lock from "./modelina.package-lock.json"
+import { readPackageLock } from "../npm-lock"
+import lock from "./modelina.package-lock.json" with { type: "file" }
 
 // The AsyncAPI CLI's `generate models` delegates to this package, so it is the engine itself without the CLI's
 // server, generator and linter. The lock's `node_modules/npm/node_modules/*` entries are bundled inside the npm tarball
@@ -21,7 +22,9 @@ export default {
         null,
         2,
       ) + "\n",
-    lock: JSON.stringify(lock, null, 2) + "\n",
+    get lock() {
+      return readPackageLock(lock, import.meta.url)
+    },
   },
   launch: ["{install}/node_modules/@asyncapi/modelina-cli/bin/run_bin"],
   fit: { role: "generator", input: "an AsyncAPI document", skills: ["backend-api"] },

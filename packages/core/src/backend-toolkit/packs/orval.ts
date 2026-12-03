@@ -1,5 +1,6 @@
 import type { Pack } from "../manifest"
-import lock from "./orval.package-lock.json"
+import { readPackageLock } from "../npm-lock"
+import lock from "./orval.package-lock.json" with { type: "file" }
 
 // The lock keeps every platform's optional packages (esbuild's among them), so one lock installs on all five targets.
 const VERSION = "8.39.0"
@@ -24,7 +25,9 @@ export default {
     packageJson:
       JSON.stringify({ name: "backend-toolkit-orval", private: true, dependencies: { orval: VERSION } }, null, 2) +
       "\n",
-    lock: JSON.stringify(lock, null, 2) + "\n",
+    get lock() {
+      return readPackageLock(lock, import.meta.url)
+    },
   },
   launch: ["{install}/node_modules/orval/dist/bin/orval.mjs"],
   fit: { role: "generator", input: "an OpenAPI description", skills: ["backend-api"] },

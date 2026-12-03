@@ -1,5 +1,6 @@
 import type { Pack } from "../manifest"
-import lock from "./protoc-gen-es.package-lock.json"
+import { readPackageLock } from "../npm-lock"
+import lock from "./protoc-gen-es.package-lock.json" with { type: "file" }
 
 const VERSION = "2.16.0"
 
@@ -18,7 +19,9 @@ export default {
         null,
         2,
       ) + "\n",
-    lock: JSON.stringify(lock, null, 2) + "\n",
+    get lock() {
+      return readPackageLock(lock, import.meta.url)
+    },
   },
   launch: ["{install}/node_modules/@bufbuild/protoc-gen-es/bin/protoc-gen-es"],
   fit: { role: "generator", input: "a Buf module of .proto files", skills: ["backend-api"] },
