@@ -3,6 +3,7 @@ import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import { cpus, totalmem } from "node:os"
 import { join } from "node:path"
+import { gzipSync } from "node:zlib"
 import type { CDPSession, Page } from "@playwright/test"
 import { atlasHref } from "../../../src/orchestra/chapters/atlas/atlas-route"
 import { benchmark } from "../benchmark"
@@ -231,6 +232,11 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
     const bytes = JSON.stringify(receipt, null, 2) + "\n"
     const path = testInfo.outputPath("atlas-r36-diagnostic.json")
     writeFileSync(path, bytes)
+    // GitHub artifact downloads can be unavailable independently of job logs.
+    const encoded = gzipSync(bytes).toString("base64")
+    for (let offset = 0; offset < encoded.length; offset += 8_192) {
+      process.stdout.write(`ATLAS_R36_RECEIPT ${offset} ${encoded.slice(offset, offset + 8_192)}\n`)
+    }
     await testInfo.attach("atlas-r36-diagnostic", { path, contentType: "application/json" })
     report({
       state: receipt.state,
