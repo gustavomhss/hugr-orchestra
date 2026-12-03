@@ -153,6 +153,42 @@ describe("read model evaluation qualification", () => {
     }
   }, 30_000)
 
+  test("accepts a genuine compact delta only after reconstructing its visible baseline and exact current scope", async () => {
+    const before = process.env.RECORD
+    process.env.RECORD = "true"
+    try {
+      const profile = ReadEvaluationConfig.profiles[0]
+      const scenario = ReadEvaluationCases.scenarios.find((item) => item.id === "R08")!
+      let turn = 0
+      const fake = Object.assign(async (input: RequestInfo | URL) => {
+        const body = await new Request(input).text()
+        const phase = turn++
+        if (phase === 0) return toolResponse("base","read",{path:"settings.md",select:{heading:"Settings"}})
+        if (phase === 1) return response("READY",{prompt_tokens:50,completion_tokens:10,cost:0.0001})
+        if (phase === 2) {
+          const baseline = /readbase_[a-f0-9]{32}/.exec(body)?.[0]
+          expect(baseline).toBeDefined()
+          return toolResponse("changes","read",{path:"settings.md",select:{since:baseline}})
+        }
+        return response('{"answer":["B=3","C=4"]}',{prompt_tokens:50,completion_tokens:10,cost:0.0001})
+      },{preconnect:fetch.preconnect})
+      const result = await ReadEvaluationDriver.run({
+        profile,variant:"C2",repetition:0,scenario,sourceSha:"fixture",secret:"fixture-key",fetch:fake,
+        budget:ReadEvaluationBudget.budget(profile,{model:profile.id,limit:1,charged:0,entries:[]},async () => {}),
+      })
+      expect(result.success).toBe(true)
+      expect(result.violations).toEqual([])
+      expect(ReadEvaluationSurface.resultText(result.calls[1].result)).not.toContain("B=3")
+      const proof = ReadEvaluationIntegrity.comparisons(scenario,result.calls)
+      expect(proof.reconstructed[0].text).toContain("B=3\nC=4")
+      result.calls[1].result = {type:"text",value:ReadEvaluationSurface.resultText(result.calls[1].result).replace('"removed":"2"','"removed":"9"')}
+      expect(ReadEvaluationIntegrity.comparisons(scenario,result.calls).violations.length).toBe(1)
+    } finally {
+      if (before === undefined) delete process.env.RECORD
+      else process.env.RECORD = before
+    }
+  },30_000)
+
   test("a malformed read during revocation cannot masquerade as an observed permission denial", async () => {
     const before = process.env.RECORD
     process.env.RECORD = "true"

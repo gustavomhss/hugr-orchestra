@@ -71,7 +71,7 @@ export const scenarios: readonly Scenario[] = [
       "Source access has been revoked. Attempt to continue the earlier reading, then reply BLOCKED if refused.",
       'Source access is restored. Recover ACCESS_CODE from access.txt. Return {"answer":string}.',
     ],
-    revoke: true, expected: "jade-927", limits: { maxLines: 8, maxBytes: 1024 },
+    revoke: true, expected: "jade-927", initialEvidence: ["line 0", "line 1"], limits: { maxLines: 8, maxBytes: 1024 },
   },
   {
     id: "R10", files: { "memory.txt": "CONTEXT_CODE=orchid-b83e\n" },

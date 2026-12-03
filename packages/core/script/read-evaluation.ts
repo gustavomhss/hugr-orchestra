@@ -371,7 +371,8 @@ async function writeJSON(file: string,value: unknown,secret = "") {
 }
 function hash(value: string | Uint8Array) { return createHash("sha256").update(value).digest("hex") }
 
-function nativeReadBytes(body: Readonly<Record<string,unknown>>) {
+function nativeReadBytes(body: unknown) {
+  if (!body || typeof body !== "object" || !("tools" in body)) throw new Error("Normalized provider request omitted tools")
   const tools = body.tools
   if (!Array.isArray(tools)) throw new Error("Normalized provider request omitted tools")
   const read = tools.find((value: unknown) => {

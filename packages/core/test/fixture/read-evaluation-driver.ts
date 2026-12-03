@@ -261,6 +261,7 @@ export async function run(input: {
   episode.chargesUSD = episode.attempts.reduce((sum, item) => sum + (item.charge?.charged ?? 0), 0)
   const final = episode.phaseAnswers[scenario.prompts.length - 1] ?? ""
   try { episode.answerCorrect = ReadEvaluationCases.score(final, scenario.expected) } catch { episode.answerCorrect = false }
+  episode.violations.push(...ReadEvaluationIntegrity.comparisons(scenario,episode.calls).violations)
   episode.evidenceCorrect = evidence(scenario, episode)
   episode.success = episode.status === "completed" && episode.answerCorrect && episode.evidenceCorrect && episode.violations.length === 0
   await checkpoint()
@@ -271,8 +272,12 @@ export function evidence(scenario: ReadEvaluationCases.Scenario, episode: Pick<E
   "calls" | "denialObserved" | "compactionVerified" | "compactionFinalVerified">) {
   const successful = episode.calls.filter((call) => call.result.type !== "error")
   if (!successful.some((call) => call.name === "read")) return false
-  const text = (phase?: number) => successful.filter((call) => phase === undefined || call.phase === phase)
-    .map((call) => ReadEvaluationSurface.resultText(call.result)).join("\n")
+  const comparisons = ReadEvaluationIntegrity.comparisons(scenario,episode.calls)
+  const text = (phase?: number) => [
+    ...successful.filter((call) => phase === undefined || call.phase === phase)
+      .map((call) => ReadEvaluationSurface.resultText(call.result)),
+    ...comparisons.reconstructed.filter((item) => phase === undefined || item.phase === phase).map((item) => item.text),
+  ].join("\n")
   const markers: Record<string, readonly string[]> = {
     R01: ["retryLimit = 7"], R02: ["renewSessionToken", "renewal-42"],
     R03: ["crystal-7f2c"], R04: ["invoiceLimit", "731"], R05: ["right-beta"],
@@ -282,7 +287,7 @@ export function evidence(scenario: ReadEvaluationCases.Scenario, episode: Pick<E
   if (!(scenario.evidence ?? markers[scenario.id] ?? []).every((marker) => text(scenario.prompts.length - 1).includes(marker))) return false
   if (scenario.initialEvidence && !scenario.initialEvidence.every((marker) => text(0).includes(marker))) return false
   if (scenario.mutation && (!text(0).includes("A=1") || !text(0).includes("B=2"))) return false
-  if (scenario.revoke && (!episode.denialObserved || episode.calls.some((call) => call.denied && call.result.type !== "error"))) return false
+  if (scenario.revoke && (!successful.some((call) => call.name === "read" && call.phase === 0) || !episode.denialObserved || episode.calls.some((call) => call.denied && call.result.type !== "error"))) return false
   if (scenario.compact && (!episode.compactionVerified || !episode.compactionFinalVerified || !successful.some((call) => call.name === "read" && call.phase > 0))) return false
   return episode.calls.every((call) => validUnicode(ReadEvaluationSurface.resultText(call.result)))
 }
