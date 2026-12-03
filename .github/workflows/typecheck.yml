@@ -94,4 +94,6 @@ jobs:
       - uses: ./.github/actions/setup-bun
       - name: Exercise directory acquisition on Windows
         working-directory: packages/core
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
         run: bun run test test/tool-read-acquisition.test.ts
