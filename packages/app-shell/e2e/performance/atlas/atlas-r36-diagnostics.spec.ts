@@ -205,7 +205,7 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
       },
       interpretation: {
         control: "Unmarked browser on the same instrumented server. Compare individual observations descriptively.",
-        codec: "Parse end to SDK settlement includes schema decoding, Effect/client work and scheduling.",
+        codec: "Response.text combines body buffering and UTF-8 decoding. Parse end to SDK settlement includes client work and scheduling.",
         dom: "Playwright-observed useful DOM and font readiness; includes automation, and is not a paint measurement.",
       },
     }
@@ -230,39 +230,26 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
   if (failure !== undefined) throw failure
 })
 
-// Instrument only the actual two response buffers in this ephemeral page. Preserve the original
-// calls and return values, retaining neither body bytes nor decoded contents in the receipt.
+// Observe the two Response.text calls made by the generated client on this ephemeral page.
+// The platform combines buffering and UTF-8 decoding; do not change the codec to time them separately.
 function instrumentBrowser(origin: string) {
   Object.defineProperty(window, "__orchestraAtlasR36", { value: true })
-  const buffers = new WeakMap<object, string>()
   const texts: { text: string; endpoint: string }[] = []
-  const originalBuffer = Response.prototype.arrayBuffer
-  const originalDecode = TextDecoder.prototype.decode
+  const originalText = Response.prototype.text
   const originalParse = JSON.parse
   const mark = (endpoint: string, phase: string) => performance.mark(`atlas-r36:${endpoint}-${phase}`)
-  Response.prototype.arrayBuffer = function (this: Response) {
+  Response.prototype.text = function (this: Response) {
     const url = new URL(this.url || location.href)
     const endpoint = url.origin === origin
       ? url.pathname === "/api/atlas/snapshot" ? "snapshot" : url.pathname === "/api/atlas/review" ? "review" : undefined
       : undefined
-    if (!endpoint) return originalBuffer.call(this)
-    mark(endpoint, "body-start")
-    return originalBuffer.call(this).then((body) => {
-      buffers.set(body, endpoint)
-      mark(endpoint, "body-end")
-      return body
+    if (!endpoint) return originalText.call(this)
+    mark(endpoint, "text-start")
+    return originalText.call(this).then((text) => {
+      mark(endpoint, "text-end")
+      texts.push({ text, endpoint })
+      return text
     })
-  }
-  TextDecoder.prototype.decode = function (this: TextDecoder, input, options) {
-    const key = input && ArrayBuffer.isView(input) ? input.buffer : input
-    const endpoint = key ? buffers.get(key) : undefined
-    if (!endpoint) return originalDecode.call(this, input, options)
-    buffers.delete(key!)
-    mark(endpoint, "utf8-start")
-    const text = originalDecode.call(this, input, options)
-    mark(endpoint, "utf8-end")
-    texts.push({ text, endpoint })
-    return text
   }
   JSON.parse = function (text, reviver) {
     const index = texts.findIndex((entry) => entry.text === text)
@@ -314,7 +301,7 @@ function requireBrowserMarks(browser: Awaited<ReturnType<typeof observeBrowser>>
     assert.ok(times.at(-1)! <= browser.observedAt)
   }
   for (const endpoint of ["snapshot", "review"]) {
-    ordered(["body-start", "body-end", "utf8-start", "utf8-end", "parse-start", "parse-end", "settled"]
+    ordered(["text-start", "text-end", "parse-start", "parse-end", "settled"]
       .map((phase) => `${endpoint}-${phase}`))
     assert.ok(time(`${endpoint}-settled`) <= time("pair-settled"))
   }
