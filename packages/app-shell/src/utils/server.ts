@@ -1,4 +1,4 @@
-import { Orchestra } from "@orchestra/client"
+import { Orchestra, type SessionsContextOutput, type SessionsMessageOutput } from "@orchestra/client"
 import type { ServerConnection } from "@/context/server"
 import type {
   RequestOptions,
@@ -192,8 +192,10 @@ function buildServerApi(input: {
         commit: (value: Parameters<typeof orchestra.sessions.commit>[0], requestOptions?: Parameters<typeof orchestra.sessions.commit>[1]) =>
           orchestra.sessions.commit(value, requestOptions),
       },
+      // These client methods unwrap the response's data even though their declared output still includes the envelope.
       context: (value: Parameters<typeof orchestra.sessions.context>[0], requestOptions?: Parameters<typeof orchestra.sessions.context>[1]) =>
-        orchestra.sessions.context(value, requestOptions).then((messages) => messages.map(adaptShellMessage)),
+        orchestra.sessions.context(value, requestOptions)
+          .then((messages) => (messages as unknown as SessionsContextOutput["data"]).map(adaptShellMessage)),
       history: (value: Parameters<typeof orchestra.sessions.history>[0], requestOptions?: Parameters<typeof orchestra.sessions.history>[1]) =>
         orchestra.sessions.history(value, requestOptions),
       events: (value: Parameters<typeof orchestra.sessions.events>[0], requestOptions?: Parameters<typeof orchestra.sessions.events>[1]) =>
@@ -201,7 +203,7 @@ function buildServerApi(input: {
       interrupt: (value: Parameters<typeof orchestra.sessions.interrupt>[0], requestOptions?: Parameters<typeof orchestra.sessions.interrupt>[1]) =>
         orchestra.sessions.interrupt(value, requestOptions),
       message: (value: Parameters<typeof orchestra.sessions.message>[0], requestOptions?: Parameters<typeof orchestra.sessions.message>[1]) =>
-        orchestra.sessions.message(value, requestOptions).then(adaptShellMessage),
+        orchestra.sessions.message(value, requestOptions).then((message) => adaptShellMessage(message as unknown as NativeSessionMessage)),
       processes: (value: Parameters<typeof orchestra.sessions.processes>[0], requestOptions?: Parameters<typeof orchestra.sessions.processes>[1]) =>
         orchestra.sessions.processes(value, requestOptions),
       getSubagentModels: (value: Parameters<typeof orchestra.sessions.getSubagentModels>[0], requestOptions?: Parameters<typeof orchestra.sessions.getSubagentModels>[1]) =>
@@ -386,7 +388,7 @@ function buildServerApi(input: {
 export type ServerAdapter = ReturnType<typeof buildServerApi>
 
 // `{ providerID, modelID }` from the composer or `{ providerID, id, variant }` from a command.
-type NativeSessionMessage = Awaited<ReturnType<ReturnType<typeof Orchestra.make>["sessions"]["message"]>>
+type NativeSessionMessage = SessionsMessageOutput["data"]
 
 function adaptShellMessage(message: NativeSessionMessage) {
   if (message.type !== "shell" || typeof message.output !== "string") return message
