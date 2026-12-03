@@ -83,7 +83,7 @@ const layer = Layer.effectDiscard(
         input: Input,
         output: Presentation,
         structured: Output,
-        toStructuredOutput: ({ output }) => output.body,
+        toStructuredOutput: ({ output }) => Schema.decodeUnknownSync(Output)(output.body),
         toModelOutput: ({ output }) => project(output).parts,
         execute: (input, context) =>
           Effect.gen(function* () {
@@ -266,7 +266,7 @@ const layer = Layer.effectDiscard(
   }),
 )
 
-function project(presentation: Presentation) {
+function project(presentation: typeof Presentation.Encoded) {
   const body = presentation.body
   if ("encoding" in body && body.encoding === "utf8")
     return { parts: [{ type: "text" as const, text: body.content }], text: body.content, bodyStart: 0 }
