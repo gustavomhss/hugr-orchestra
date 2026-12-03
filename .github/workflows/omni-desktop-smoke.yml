@@ -189,7 +189,7 @@ jobs:
           cat > .activity-mac-proof.ts <<'TS'
           import assert from "node:assert/strict"
           import { Database } from "bun:sqlite"
-          import { copyFileSync, existsSync, mkdirSync, realpathSync } from "node:fs"
+          import { copyFileSync, existsSync, mkdirSync, realpathSync, unlinkSync } from "node:fs"
           import { homedir } from "node:os"
           import { basename, dirname, join } from "node:path"
 
@@ -207,6 +207,37 @@ jobs:
           const versionManifest = await Bun.file(join(build.resources, "cli/manifest.json")).json()
           const binary = versionManifest.artifacts.find((entry: { target: string }) => entry.target === "darwin-x64-baseline")
           assert.ok(binary)
+          const cpuProfileDir = join(evidence, "cpu-profile")
+          const cpuProfileControlDir = join(evidence, "cpu-profile-control")
+          mkdirSync(cpuProfileDir)
+          mkdirSync(cpuProfileControlDir)
+          const controlCliPath = join(build.resources, "cli", basename(binary.file))
+          const cpuProfileControl = Bun.spawn([controlCliPath, "--version"], {
+            env: { ...process.env, BUN_CPU_PROFILE: "1", BUN_CPU_PROFILE_DIR: cpuProfileControlDir },
+            stdout: "pipe", stderr: "pipe", timeout: 30_000,
+          })
+          const [controlVersion, controlStderr, controlExitCode] = await Promise.all([
+            new Response(cpuProfileControl.stdout).text(),
+            new Response(cpuProfileControl.stderr).text(),
+            cpuProfileControl.exited,
+          ])
+          assert.equal(controlExitCode, 0, "The retained packaged CLI --version control must exit successfully")
+          assert.equal(controlVersion, versionManifest.version + "\n")
+          const controlProfiles = [...new Bun.Glob("*.cpuprofile").scanSync({ cwd: cpuProfileControlDir, absolute: true })]
+          const validControlProfiles = []
+          for (const path of controlProfiles) {
+            const profile = await Bun.file(path).json()
+            if (Array.isArray(profile.nodes) && profile.nodes.length > 0) validControlProfiles.push(path)
+            unlinkSync(path)
+          }
+          const cpuProfileEnabled = validControlProfiles.length > 0
+          console.log("Exact packaged CLI BUN_CPU_PROFILE control emitted a valid profile", cpuProfileEnabled)
+          if (!cpuProfileEnabled && controlStderr.length > 0) console.log("CPU profile control stderr was nonempty")
+          await Bun.write(join(evidence, "cpu-profile-control.json"), JSON.stringify({
+            source: build.sourceSHA, sample: Number(process.env.QUALIFICATION_SAMPLE), executable: basename(controlCliPath),
+            exitCode: controlExitCode, versionMatches: true, emittedProfile: cpuProfileEnabled,
+            profileCount: controlProfiles.length, validProfileCount: validControlProfiles.length,
+          }, null, 2))
           async function verifyCli() {
             const cliPath = join(build.resources, "cli", basename(binary.file))
             const clock = performance.now()
@@ -242,8 +273,6 @@ jobs:
           }
           const desktopTemp = join(evidence, "desktop-tmp")
           mkdirSync(desktopTemp)
-          const cpuProfileDir = join(evidence, "cpu-profile")
-          mkdirSync(cpuProfileDir)
           const verifyTree = process.env.EXPECT_LIVE_TREE === "true"
           const reportPath = join(desktopTemp, "owned-server.json")
           const project = join(realpathSync(desktopTemp), "monitor-fixture-project")
@@ -315,10 +344,10 @@ jobs:
           await probe.stop(true)
           const started = performance.now()
           const startedEpoch = Date.now()
-          console.log("Bun CPU profiling is enabled for the packaged child; startup timing is diagnostic-only for this run")
+          console.log(`Bun CPU profiling enabled after exact binary control: ${cpuProfileEnabled}; startup timing is diagnostic-only for this run`)
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
             env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp, ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
-              BUN_OPTIONS: `--cpu-prof --cpu-prof-dir ${cpuProfileDir}`,
+              ...(cpuProfileEnabled ? { BUN_CPU_PROFILE: "1", BUN_CPU_PROFILE_DIR: cpuProfileDir } : {}),
               ...(verifyTree || migratedProfile ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath } : {}),
               ...(verifyTree ? { ORCHESTRA_CONFIG_DIR: userConfig } : {}),
             },
@@ -664,7 +693,7 @@ jobs:
               const versionMs = await verifyCli()
               const credentialFileFallback = existsSync(join(desktopTemp, "data", "orchestra", "credential.key"))
               console.log("Stock credential file fallback present", credentialFileFallback)
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, sample: Number(process.env.QUALIFICATION_SAMPLE), migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, childStartupCpuUs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, credentialFileFallback, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, sample: Number(process.env.QUALIFICATION_SAMPLE), migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, childStartupCpuUs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, credentialFileFallback, cpuProfileEnabled, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               assert.equal(credentialFileFallback, false, "Stock Keychain launch must not fall back to a credential file")
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
@@ -699,7 +728,8 @@ jobs:
             }
             await desktop.exited
             const cpuProfiles = [...new Bun.Glob("*.cpuprofile").scanSync({ cwd: cpuProfileDir, absolute: true })]
-            assert.ok(cpuProfiles.length > 0, "The packaged Bun server must emit a CPU profile on exit")
+            if (cpuProfileEnabled) assert.ok(cpuProfiles.length > 0, "The profiled packaged Bun server must emit a CPU profile on exit")
+            else console.log("Skipped launch profiling because the exact packaged binary control emitted no profile")
             for (const path of cpuProfiles) {
               const profile = await Bun.file(path).json()
               assert.ok(Array.isArray(profile.nodes) && profile.nodes.length > 0, `CPU profile ${basename(path)} must contain sampled nodes`)
@@ -714,13 +744,14 @@ jobs:
           name: activity-monitor-mac-first-use-evidence${{ inputs.repeat_stock && format('-{0}', matrix.sample) || '' }}
           path: |
             ${{ runner.temp }}/activity-monitor/mac-first-use.json
+            ${{ runner.temp }}/activity-monitor/cpu-profile-control.json
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && hashFiles('${{ runner.temp }}/activity-monitor/cpu-profile/*.cpuprofile') != ''
         with:
           name: activity-monitor-mac-cpu-profile${{ inputs.repeat_stock && format('-{0}', matrix.sample) || '' }}
           path: ${{ runner.temp }}/activity-monitor/cpu-profile/*.cpuprofile
