@@ -9,7 +9,7 @@ fn tree_identity_is_generation_qualified_stable_and_exact() {
     let identities = [(1, 1), (2, 1), (u64::MAX, u64::MAX)].map(|(generation, id)| {
         let (sup, mut peer) = connect(generation, BOUND, &READY);
         let sup = sup.expect("start");
-        let caller = std::thread::spawn(move || super::super::spawn_on(&sup, &spec(false)));
+        let caller = std::thread::spawn(move || super::super::spawn_on(&sup, spec(false)));
         let Msg::Spawn(spawn) = peer.next().expect("spawn request") else {
             panic!("expected Spawn");
         };

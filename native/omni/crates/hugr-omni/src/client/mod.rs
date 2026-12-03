@@ -107,7 +107,7 @@ pub(crate) fn runtime() -> Result<&'static tokio::runtime::Runtime, Error> {
 /// argument that cannot be passed safely, e.g. to a batch file) / `Io`.
 /// A Unix PTY root is held before exec until `Tree::go`: the caller starts its reader on the terminal
 /// output first, then calls `go`, so `spawn_pty()` still reports exec failures synchronously.
-pub(crate) fn spawn(spec: &Spec) -> Result<Spawned, Error> {
+pub(crate) fn spawn(spec: Spec) -> Result<Spawned, Error> {
     let rt = runtime()?;
     let sup = if spec.member_isolation {
         if !matches!(spec.mode, crate::spawn::Mode::Pipe) {
