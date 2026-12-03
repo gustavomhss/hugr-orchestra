@@ -20,7 +20,6 @@ import { AppProcess } from "@orchestra/core/process"
 import { ResearchAllowance } from "@orchestra/core/research/allowance"
 import { ResearchRecords } from "@orchestra/core/research/records"
 import { ResearchSeatTools } from "@orchestra/core/research/seat-tools"
-import { ReviewTools } from "@orchestra/core/review/tools"
 import { ReviewCodeBinary } from "@orchestra/core/review/code-binary"
 import { Ripgrep } from "@orchestra/core/ripgrep"
 import { SessionStore } from "@orchestra/core/session"
@@ -38,21 +37,9 @@ import { GovernanceBackgroundV2 } from "./governance/background"
 import { GovernanceRecordsV2 } from "./governance/records"
 import { WorkflowAdmissionV2 } from "./governance/workflow-admission"
 import { MaestroSeats } from "./seats-service"
-import { MaestroAdmissionTools } from "./tools/admission"
-import { MaestroApprovalTools } from "./tools/approval"
-import { MaestroAtlasMemoryTools } from "./tools/atlas-memory"
 import { MaestroToolGate } from "./tools/gate"
-import { MaestroPlanningTools } from "./tools/planning"
 import { MaestroResearchTools } from "./tools/research"
-import { MaestroResultTools } from "./tools/result"
 import { MaestroReviewTools } from "./tools/review"
-import { MaestroReviewCheckTools } from "./tools/review-checks"
-import { MaestroReviewEvidenceTools } from "./tools/review-engagement-evidence"
-import { MaestroWorkflowDraftTools } from "./tools/workflow-draft"
-import { MaestroHookDraftTools } from "./tools/hook-draft"
-import { MaestroModernizationTools } from "./tools/modernization"
-import { MaestroSkillEvaluationTools } from "./tools/skill-evaluate"
-import { MaestroWorkflowTools } from "./tools/workflows"
 import { WorkflowArmV2 } from "./workflow/arm"
 import { WorkflowRelayV2 } from "./workflow/relay"
 
@@ -65,6 +52,21 @@ import { WorkflowRelayV2 } from "./workflow/relay"
  */
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
+    const {
+      MaestroAdmissionTools,
+      MaestroApprovalTools,
+      MaestroAtlasMemoryTools,
+      MaestroPlanningTools,
+      MaestroResultTools,
+      MaestroReviewCheckTools,
+      MaestroReviewEvidenceTools,
+      MaestroWorkflowDraftTools,
+      MaestroHookDraftTools,
+      MaestroModernizationTools,
+      MaestroSkillEvaluationTools,
+      MaestroWorkflowTools,
+      ReviewTools,
+    } = yield* Effect.promise(() => import("./tool-factories"))
     const tools = yield* Tools.Service
     const agents = yield* AgentV2.Service
     const seats = yield* MaestroSeats.Service
