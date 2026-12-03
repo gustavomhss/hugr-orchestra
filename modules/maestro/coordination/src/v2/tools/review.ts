@@ -2,12 +2,12 @@ export * as MaestroReviewTools from "./review"
 
 export { analysisStore, rawArtifactPath, reviewBinding } from "./review-binding"
 export { analyzeLane } from "./review-analysis"
+export { Execution, executionNode } from "./review-execution"
 
 import { createHash } from "node:crypto"
 import { and, desc, eq } from "drizzle-orm"
-import { Cause, Context, Effect, Layer, Option, Schema } from "effect"
+import { Cause, Effect, Option, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
-import { Node } from "@orchestra/core/effect/app-node"
 import { BoardProjectTable } from "@orchestra/core/board/sql"
 import { BoardThread } from "@orchestra/core/board/thread"
 import { Database } from "@orchestra/core/database/database"
@@ -25,7 +25,7 @@ import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
 import { ReviewScratch } from "@orchestra/core/review-toolkit/scratch-copy"
 import { AppProcess } from "@orchestra/core/process"
 import { SessionSchema, type SessionV2 } from "@orchestra/core/session"
-import { SessionExecution } from "@orchestra/core/session/execution"
+import type { SessionExecution } from "@orchestra/core/session/execution"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
@@ -55,18 +55,6 @@ export const names = {
   request: "maestro_request_review",
   review: "maestro_record_review",
 } as const
-
-/** The process-global Session execution, when the host exports one; without it a cold review is refused. */
-export class Execution extends Context.Service<Execution, Option.Option<SessionExecution.Interface>>()(
-  "@orchestra/maestro/tools/Execution",
-) {}
-
-export const executionNode = Node.makeGlobalNode({
-  // A capture, never a fresh execution graph: the Location reads the process's own execution service when it has one.
-  name: "maestro/tools/global/execution",
-  layer: Layer.effect(Execution, Effect.serviceOption(SessionExecution.Service)),
-  deps: [],
-})
 
 const Check = Schema.Struct({
   id: Schema.String,
