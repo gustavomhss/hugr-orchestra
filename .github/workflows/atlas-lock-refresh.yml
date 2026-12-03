@@ -1,0 +1,115 @@
+name: Atlas integration lock producer
+
+# Temporary producer on an isolated branch. The ordinary setup-bun and test-ci gates remain frozen.
+on:
+  push:
+    branches: [atlas-lock-refresh]
+
+permissions:
+  contents: read
+
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FEATURE_PARENT: 913672cd103d9667a55565236fc87d37ce1f2582
+      DEV_PARENT: dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33
+      BOOTSTRAP_TREE: 0227f6fe99cd1bbecc679eed939b188385c13263
+      BOOTSTRAP_LOCK: ea7d0c7c4c935df3749c66af7ee80f30df615bb5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: Bind producer to the isolated integration candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { createHash } from 'node:crypto'
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trimEnd()
+          const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex')
+          assert.equal(process.platform, 'linux')
+          assert.equal(process.env.GITHUB_REPOSITORY, 'gustavomhss/hugr-orchestra')
+          assert.equal(git('rev-parse', 'HEAD'), process.env.GITHUB_SHA)
+          assert.equal(git('rev-parse', 'HEAD^1^{tree}'), process.env.BOOTSTRAP_TREE)
+          assert.equal(git('rev-list', '--parents', '-n', '1', 'HEAD^1').split(' ').slice(1).join(' '),
+            `${process.env.FEATURE_PARENT} ${process.env.DEV_PARENT}`)
+          assert.equal(git('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD^1', 'HEAD'),
+            '.github/workflows/atlas-lock-refresh.yml')
+          assert.equal(git('rev-parse', 'HEAD:bun.lock'), process.env.BOOTSTRAP_LOCK)
+          assert.equal(git('status', '--porcelain', '--untracked-files=no'), '')
+          const manifests = git('ls-files', '-z').split('\0').filter(file => /(^|\/)package\.json$/.test(file)).sort()
+          const receipt = {
+            schemaVersion: 1, kind: 'atlas-r32-official-linux-lock-producer', qualified: false,
+            startedAt: new Date().toISOString(), runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT, source: process.env.GITHUB_SHA,
+            integrationSource: git('rev-parse', 'HEAD^1'), integrationTree: process.env.BOOTSTRAP_TREE,
+            parents: [process.env.FEATURE_PARENT, process.env.DEV_PARENT],
+            bootstrapLock: { gitBlob: process.env.BOOTSTRAP_LOCK, sha256: hash('bun.lock') },
+            manifests: manifests.map(path => ({ path, sha256: hash(path) })),
+            sourceCleanBefore: true,
+            producer: '.github/actions/setup-bun/action.yml with documented allow-lockfile-update=true',
+            qualification: 'Pending official install, manifest consistency and frozen reinstallation.',
+          }
+          mkdirSync('test-ci-evidence/atlas-lock', { recursive: true })
+          writeFileSync('test-ci-evidence/atlas-lock/provenance.json', JSON.stringify(receipt, null, 2) + '\n')
+          NODE
+      - name: Produce the dependency lock with the official installer
+        uses: ./.github/actions/setup-bun
+        with:
+          allow-lockfile-update: "true"
+      - name: Verify dependency manifests and frozen reinstallation
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun --no-install ./packages/script/src/ci-install-lock.ts
+          sha256sum bun.lock > "$RUNNER_TEMP/atlas-lock-before-frozen.sha256"
+          bun install --frozen-lockfile --ignore-scripts
+          sha256sum --check "$RUNNER_TEMP/atlas-lock-before-frozen.sha256"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { createHash } from 'node:crypto'
+          import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trimEnd()
+          const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex')
+          const file = 'test-ci-evidence/atlas-lock/provenance.json'
+          const receipt = JSON.parse(readFileSync(file, 'utf8'))
+          receipt.manifestsAfter = receipt.manifests.map(({path}) => ({ path, sha256: hash(path) }))
+          assert.deepEqual(receipt.manifestsAfter, receipt.manifests)
+          assert.equal(git('diff', '--name-only'), 'bun.lock')
+          assert.equal(git('diff', '--cached', '--name-only'), '')
+          receipt.generatedLock = {
+            gitBlob: git('hash-object', 'bun.lock'), sha256: hash('bun.lock'), bytes: readFileSync('bun.lock').length,
+          }
+          receipt.bunVersion = execFileSync('bun', ['--version'], { encoding: 'utf8' }).trim()
+          receipt.nodeVersion = process.version
+          receipt.commands = [
+            'official setup-bun install with allow-lockfile-update=true',
+            'bun --no-install ./packages/script/src/ci-install-lock.ts',
+            'bun install --frozen-lockfile --ignore-scripts',
+          ]
+          receipt.frozenInstallKeptLockBytes = true
+          receipt.changedTrackedPaths = ['bun.lock']
+          receipt.finishedAt = new Date().toISOString()
+          receipt.qualified = true
+          receipt.qualification = 'Official generated lock with unchanged manifests and successful frozen reinstallation; integration tests remain separate.'
+          copyFileSync('bun.lock', 'test-ci-evidence/atlas-lock/bun.lock')
+          writeFileSync('test-ci-evidence/atlas-lock/bun-lock.patch', git('diff', '--', 'bun.lock') + '\n')
+          writeFileSync(file, JSON.stringify(receipt, null, 2) + '\n')
+          NODE
+      - name: Preserve lock producer evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: atlas-lock-linux-${{ github.run_attempt }}
+          path: test-ci-evidence/atlas-lock/
+          if-no-files-found: error
+          retention-days: 7
