@@ -42,18 +42,18 @@ fn owned_strings_preserve_raw_bytes_order_and_pointer_arrays() -> Result<(), Str
     assert_eq!(prepared.argv[0].to_bytes(), b"custom argv0");
     assert!(prepared.argv[1].to_bytes().is_empty());
     assert_eq!(prepared.argv[2].to_bytes(), &[0xff, b' ']);
-    assert_eq!(prepared.envp[0].to_bytes(), b"DUPLICATE=");
-    assert_eq!(prepared.envp[1].to_bytes(), b"DUPLICATE=\xff= ");
+    assert_eq!(prepared.envp.bytes, b"DUPLICATE=\0DUPLICATE=\xff= \0");
+    assert_eq!(prepared.envp.offsets, [0, b"DUPLICATE=\0".len()]);
     let (argv, envp) = prepared.ptrs();
     assert_eq!(argv.len(), prepared.argv.len() + 1);
-    assert_eq!(envp.len(), prepared.envp.len() + 1);
+    assert_eq!(envp.len(), prepared.envp.offsets.len() + 1);
     assert_eq!(argv.last(), Some(&std::ptr::null_mut()));
     assert_eq!(envp.last(), Some(&std::ptr::null_mut()));
     for (pointer, value) in argv.iter().zip(&prepared.argv) {
         assert_eq!(*pointer, value.as_ptr().cast_mut());
     }
-    for (pointer, value) in envp.iter().zip(&prepared.envp) {
-        assert_eq!(*pointer, value.as_ptr().cast_mut());
+    for (pointer, offset) in envp.iter().zip(&prepared.envp.offsets) {
+        assert_eq!(*pointer, prepared.envp.bytes[*offset..].as_ptr().cast_mut().cast());
     }
     Ok(())
 }
@@ -117,8 +117,7 @@ fn owned_preparation_keeps_privileged_restriction() -> Result<(), String> {
     assert_eq!(prepared.argv[0], prepared.program);
     assert!(prepared.argv[1].to_bytes().is_empty());
     assert_eq!(prepared.argv[2].to_bytes(), &[0xff, b' ']);
-    assert_eq!(prepared.envp.len(), 2);
-    assert_eq!(prepared.envp[0].to_bytes(), b"PATH=/usr/bin:/bin");
-    assert_eq!(prepared.envp[1].to_bytes(), b"LANG=C");
+    assert_eq!(prepared.envp.bytes, b"PATH=/usr/bin:/bin\0LANG=C\0");
+    assert_eq!(prepared.envp.offsets, [0, b"PATH=/usr/bin:/bin\0".len()]);
     Ok(())
 }

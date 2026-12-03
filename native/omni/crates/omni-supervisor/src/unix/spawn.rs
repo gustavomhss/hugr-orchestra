@@ -33,7 +33,7 @@ impl Fail {
 pub(super) struct Prepared {
     pub program: CString,
     argv: Vec<CString>,
-    envp: Vec<CString>,
+    envp: Environment,
     pub cwd: CString,
 }
 
@@ -53,16 +53,19 @@ impl Prepared {
         if s.verbatim.is_some() {
             return Err(invalid("a verbatim command line exists only on Windows"));
         }
-        let mut envp = Vec::with_capacity(s.env.len());
-        for (mut k, v) in s.env {
+        let capacity = s.env.iter().map(|(k, v)| k.len() + v.len() + 2).sum();
+        let mut envp = Environment {
+            bytes: Vec::with_capacity(capacity),
+            offsets: Vec::with_capacity(s.env.len()),
+        };
+        for (k, v) in s.env {
             if k.is_empty() || k.contains(&b'=') {
                 return Err(invalid("an environment name is empty or contains '='"));
             }
-            // Reuse the decoded key, including room for CString's trailing NUL. No request bytes are cached.
-            k.reserve_exact(v.len() + 2);
-            k.push(b'=');
-            k.extend_from_slice(&v);
-            envp.push(c(k, "an environment entry")?);
+            if k.contains(&0) || v.contains(&0) {
+                return Err(invalid("an environment entry contains a NUL byte"));
+            }
+            envp.push(&k, &v);
         }
         Ok(Prepared {
             program: c(s.program, "the program path")?,
@@ -80,7 +83,10 @@ impl Prepared {
     #[cfg(target_os = "linux")]
     pub(super) fn restrict(&mut self) {
         self.argv[0] = self.program.clone();
-        self.envp = vec![c"PATH=/usr/bin:/bin".to_owned(), c"LANG=C".to_owned()];
+        self.envp.bytes.clear();
+        self.envp.offsets.clear();
+        self.envp.push(b"PATH", b"/usr/bin:/bin");
+        self.envp.push(b"LANG", b"C");
     }
 
     /// NULL-terminated pointer arrays for `execve`/`posix_spawn`; valid while `self` lives.
@@ -91,7 +97,7 @@ impl Prepared {
             p.push(std::ptr::null_mut());
             p
         };
-        (list(&self.argv), list(&self.envp))
+        (list(&self.argv), self.envp.ptrs())
     }
 
     /// Maps an exec-stage errno to a typed failure: an unusable cwd wins, since `chdir` runs first.
@@ -109,6 +115,32 @@ impl Prepared {
             errno,
             format!("{stage} {}: {os}", show(&self.program)),
         )
+    }
+}
+
+/// A request-owned block of NUL-terminated environment entries. Each offset points to the
+/// start of one entry. Build the whole block before lending it as an environment vector.
+struct Environment {
+    bytes: Vec<u8>,
+    offsets: Vec<usize>,
+}
+
+impl Environment {
+    /// Add a validated key and value, keeping wire order and duplicate keys.
+    fn push(&mut self, key: &[u8], value: &[u8]) {
+        self.offsets.push(self.bytes.len());
+        self.bytes.extend_from_slice(key);
+        self.bytes.push(b'=');
+        self.bytes.extend_from_slice(value);
+        self.bytes.push(0);
+    }
+
+    fn ptrs(&self) -> Vec<*mut libc::c_char> {
+        let start = self.bytes.as_ptr();
+        let mut ptrs = Vec::with_capacity(self.offsets.len() + 1);
+        ptrs.extend(self.offsets.iter().map(|&offset| start.wrapping_add(offset).cast_mut().cast()));
+        ptrs.push(std::ptr::null_mut());
+        ptrs
     }
 }
 
