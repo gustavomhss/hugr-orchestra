@@ -303,6 +303,13 @@ def pipe():
         png, words, screen = capture("shell-result")
         if re.search(r"(?<![0-9])17307(?![0-9])", screen):
             record("OMNI-01", "Run local command in a new session without a model", "pass", "Visible output 17307", png)
+            time.sleep(1.2)
+            png, words, screen = capture("single-shell-turn")
+            user_rows = [word for word in words if normalize(word["text"]) == "you"
+                         and 305 <= int(word["left"]) <= 550 and 145 <= int(word["top"]) <= 860]
+            record("OMNI-01", "Show one transcript entry for the command",
+                   "pass" if len(user_rows) == 1 else "fail",
+                   f"{len(user_rows)} visible You entries in the session", png)
             return
         if normalize("Choose a model before sending") in normalize(screen):
             record("OMNI-01", "Run local command in a new session without a model", "fail", "Shell blocked by Select a model", png)
@@ -332,7 +339,8 @@ def member_read():
     visible("Read members", "read-live-members", area=(319, 385, WIDTH, HEIGHT), timeout=8, click=True)
     time.sleep(2.0)
     png, _, screen = capture("actual-member-reading")
-    record("OMNI-01", "Read members from visible tree", "observed", screen[-2200:], png)
+    confirmed = "omniprocesses" in normalize(screen) and re.search(r"\bsleep\b", screen)
+    record("OMNI-01", "Read members from visible tree", "pass" if confirmed else "fail", screen[-2200:], png)
 
 
 def qualification_messages():
