@@ -33,6 +33,8 @@ reconcile its existing TechLead origin before a second identity is selected.
 - Omni has a standalone service guide, a source-based SDK guide, and an explanation of its Orchestra integration.
 - The Linux Omni service has an installed-consumer/systemd proof with [retained receipts](../../../native/omni/docs/evidence/service-2026-12-02/README.md).
 - The 14 installed Linux Bash session scenarios, including an unmodified public agent, passed at historical source `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`; [exact receipts](../../../native/omni/docs/evidence/session-2026-12-02/README.md) also preserve the separate mechanism proof and qualify new supported work sessions. The current SDK/release lane does not rerun those scenarios.
+- **Omni integration is blocked by the final-head K4.** [r23 / 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) failed Rust PID at
+  492.515 µs against 467.452 µs. Merge and mirror verification remain pending.
 - **Omni r22 Linux qualification passed** at `eaef44988c90092278da85c0a33ea86c9eb4946c` in [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799).
   Source contracts and installed SDK cover four Linux variants. Full QA and original K4 cover x64 glibc.
   The [qualification report](../../../native/omni/docs/evidence/qualification-2026-12-03/README.md) retains

@@ -1,5 +1,8 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
+Final-head status: **r23 Rust PID K4 FAIL.** The [original run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`
+recorded 492.515 µs against the 467.452 µs limit. Merge and post-merge mirror verification remain blocked.
+
 Status: **r22 PASS for the original Linux qualification run** at `eaef44988c90092278da85c0a33ea86c9eb4946c`.
 Version `0.1.0` retains the main npm package and all eight native optional packages. The qualification round
 started after [PR #1840](https://github.com/gustavomhss/hugr-orchestra/pull/1840), whose
@@ -728,3 +731,42 @@ thresholds in that phase. Independent inspection of the raw report checked the e
 K5/K6, and the absence of other Omni defects for this run. Final-head evidence requires the same checks.
 The Linux delivery ends when the final candidate head passes its applicable gates and [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
 records the actual canonical merge, mirror workflow, matching Git tree and `Orchestra-Commit` trailer.
+
+## Thirteenth run: final-head Rust PID K4 failed
+
+[Original r23 / 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) checked out `27685c8ac3e9cc22296782bc61f603cfb3f410e3`.
+The first 43 release stages passed. Stage 44 was the original K4 with 1,000 samples and 30 warmups per arm,
+zero retries. The final seven stages were NOT_RUN, including x64 glibc pack, K9, installed SDK and executed
+documentation. [The original release ZIP](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615/artifacts/15773962057) has SHA-256
+`a41f5c4b47152cefab5111282df3d2e0302988579e9d92a1e0ae408f8db931b6`.
+
+| Metric, microseconds | Omni | stdlib | Original limit | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Rust time to PID | 492.515 | 167.452 | 467.452 | FAIL by 25.063 |
+| Rust round trip | 1,077.012 | 787.368 | 1,087.368 | PASS |
+| Node time to PID | 974.373 | 1,377.889 | 1,722.361 | PASS |
+| Node round trip | 1,595.462 | 1,931.081 | 2,413.851 | PASS |
+
+The 12 production binary hashes, five measured executable/runtime hashes and 11 K4 input hashes match r22.
+r23 used AMD EPYC 7763, while r22 used AMD EPYC 9V45. Original K4 ran without a tracer. The separate diagnostic
+shows similar per-request syscall counts across both runs. Traced intervals increased before and after clone
+on r23. That evidence does not isolate a code defect or justify changing the product or thresholds.
+Both source-pinned outcomes retain their original verdicts.
+
+The three additional contract/SDK lanes, public registry observation, Guards, CLI smoke and Atlas guard passed.
+The full native `omni` workflow was skipped under the scope of this PR.
+
+The [r23 run record](runs/27685c8a/run.json) records all six official artifact identities and job outcomes.
+The [retention manifest](runs/27685c8a/retained-files.json) maps 246 original members and six original logs to
+byte-preserving copies. It lists 24 archive-only members and their SHA-256 values. The three additional lane
+tarball pairs match the corresponding r22 bytes.
+
+The [full and negative QA phase receipt](runs/27685c8a/full-qa/receipt.json) matches 79 source inputs and all
+48 outputs. Full QA completed 20 invocations in 445.061 s, 1,302 Omni tasks, 1,292 stdlib tasks and two
+1,000-task soaks with zero Omni defects. The negative phase completed all 20 invocations in 142.905 s, with
+exactly ten injected orphans and no independent failure. The cleanup oracle passed. These results retain
+their Linux x64 glibc scope. Integration remains blocked on the original K4 result.
+
+The [PR](https://github.com/gustavomhss/hugr-orchestra/pull/1843) and
+[campaign issue update](https://github.com/gustavomhss/hugr-orchestra/issues/1828#issuecomment-7392651461)
+record the shared handoff. The current post-merge proof remains the earlier #1840 mirror delivery.

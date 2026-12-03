@@ -8,6 +8,11 @@ The promises themselves are `docs/api-contract.md`; the items are `docs/acceptan
 
 ## Current candidate evidence
 
+**Final-head r23 integration blocked.** [Run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`
+failed original Rust time-to-PID K4 at 492.515 µs against 467.452 µs. Rust round trip and both Node metrics
+passed. The subsequent x64 glibc installed package and executed documentation steps were NOT_RUN.
+The r22 results below retain their own source scope.
+
 **Linux candidate r22 PASS.** Source `eaef44988c90092278da85c0a33ea86c9eb4946c`, platform packages at `0.1.0`,
 passed all six jobs of [run 47162167799][qualified-run]. The [qualification report][qualify] retains the original
 51-stage release log, codec and signal controls, four-target package and runtime receipts, original K4 and full QA.

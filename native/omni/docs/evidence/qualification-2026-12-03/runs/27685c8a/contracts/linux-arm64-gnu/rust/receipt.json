@@ -1,0 +1,728 @@
+{
+  "schema": "hugr-omni-linux-contracts-v1",
+  "status": "pass",
+  "id": "linux-arm64-gnu",
+  "mode": "rust",
+  "started": "2026-12-03T21:06:23.211Z",
+  "scope": "Native debug Rust core/contract/teeth with the shipped release supervisor",
+  "actions": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47202778615",
+    "attempt": "1",
+    "job": "packages",
+    "workflowSHA": "8aa39e67a98a6cd31cb930738029aac3b1ee45af"
+  },
+  "preparation": [
+    {
+      "name": "rust-version",
+      "command": "rustc",
+      "args": [
+        "-vV"
+      ],
+      "started": "2026-12-03T21:06:24.005Z",
+      "elapsedMs": 28.260774000000083,
+      "boundMs": 30000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "rust-version.stdout.log",
+        "sha256": "ec378196e9fa222ab807fd49cb9dae156a9bd18069b9440fd4e0a6c57c6971cb"
+      },
+      "stderr": {
+        "file": "rust-version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "rust-sysroot",
+      "command": "rustc",
+      "args": [
+        "--print",
+        "sysroot"
+      ],
+      "started": "2026-12-03T21:06:24.034Z",
+      "elapsedMs": 31.18082400000003,
+      "boundMs": 30000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "rust-sysroot.stdout.log",
+        "sha256": "2ab887c59520c71303797caf48731304a5b503e76f48880a03d1e079fc4908d5"
+      },
+      "stderr": {
+        "file": "rust-sysroot.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "build-fixture",
+      "command": "cargo",
+      "args": [
+        "build",
+        "--locked",
+        "--target",
+        "aarch64-unknown-linux-gnu",
+        "-p",
+        "omni-fixture",
+        "--message-format=json"
+      ],
+      "started": "2026-12-03T21:06:24.067Z",
+      "elapsedMs": 1425.75609,
+      "boundMs": 900000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "build-fixture.stdout.log",
+        "sha256": "845e7dde59f21f442d0169751486ed161c6b291eb525b2a2a1f7cc8e0c92cb92"
+      },
+      "stderr": {
+        "file": "build-fixture.stderr.log",
+        "sha256": "d18d79f71fa9a11c49b0d25959d25c7d89719e16aa2d93b748ee32171ac6b304"
+      }
+    },
+    {
+      "name": "build-tests",
+      "command": "cargo",
+      "args": [
+        "test",
+        "--locked",
+        "--target",
+        "aarch64-unknown-linux-gnu",
+        "-p",
+        "hugr-omni",
+        "--lib",
+        "--test",
+        "contract",
+        "--test",
+        "teeth",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "started": "2026-12-03T21:06:25.502Z",
+      "elapsedMs": 17007.574915999998,
+      "boundMs": 900000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "build-tests.stdout.log",
+        "sha256": "35612485631340dafd6a8605ae15daadeb2f95f0402398bc61d7e468f1a3ac51"
+      },
+      "stderr": {
+        "file": "build-tests.stderr.log",
+        "sha256": "bb746480ab6097f926a23fc6f440d34e07eca615aa5b800965a57ddc2a1a9b4b"
+      }
+    }
+  ],
+  "suites": [
+    {
+      "name": "core",
+      "binary": {
+        "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/hugr_omni-55d181a3b8c48eb5",
+        "bytes": 67176840,
+        "sha256": "a84ca2ecd0542fed50df97640a1c38ae1e762f3350e486b61bb66d62fa8ab229",
+        "mode": 493,
+        "binary": {
+          "format": "elf",
+          "cpu": "arm64",
+          "static": false,
+          "needed": [
+            "libgcc_s.so.1",
+            "libm.so.6",
+            "libc.so.6"
+          ]
+        },
+        "sha256After": "a84ca2ecd0542fed50df97640a1c38ae1e762f3350e486b61bb66d62fa8ab229"
+      },
+      "listing": {
+        "command": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/hugr_omni-55d181a3b8c48eb5",
+        "args": [
+          "--list",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T21:06:42.601Z",
+        "elapsedMs": 6.322519999997894,
+        "boundMs": 30000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "core-list.stdout.log",
+          "sha256": "accf08435a14a5736b66cbd533aa27ecde7b2a464b19ec1050d98cd958c4457b"
+        },
+        "stderr": {
+          "file": "core-list.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "execution": {
+        "command": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/hugr_omni-55d181a3b8c48eb5",
+        "args": [
+          "--nocapture",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T21:06:42.609Z",
+        "elapsedMs": 15204.350948,
+        "boundMs": 600000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "core.stdout.log",
+          "sha256": "e5673187d90ba2f0f554d3d6fdd73d84ab564ada19164f5af860aca77cc10b96"
+        },
+        "stderr": {
+          "file": "core.stderr.log",
+          "sha256": "bb7ea4f7207a114ef6b363e920fb500ef5fb1b48bfd2c51c100eaa221b08405f"
+        }
+      },
+      "result": {
+        "passed": 157,
+        "failed": 0,
+        "pending": 0,
+        "skipped": 0,
+        "tests": [
+          "binding::tests::byte_limits_are_whole_non_negative_numbers",
+          "binding::tests::millis_are_finite_non_negative_and_round_up",
+          "binding::tests::pty_sides_are_whole_numbers_from_1_to_32767",
+          "client::tests::batch::batch_stop_rejects_wrong_reply_shape",
+          "client::tests::batch::batch_stop_requires_capability_without_closing_old_channel",
+          "client::tests::batch::batch_stop_routes_ordered_results_and_explicit_refusal",
+          "client::tests::channel::admission_keeps_room_for_cleanup",
+          "client::tests::channel::congestion_then_recovery",
+          "client::tests::channel::every_waiter_gets_its_own_reply_under_a_flood",
+          "client::tests::channel::spawn_failures_keep_their_code_and_the_generation",
+          "client::tests::deadlines::a_list_or_a_detached_request_alone_times_out_against_a_silent_peer",
+          "client::tests::deadlines::a_stop_alone_times_out_against_a_silent_peer",
+          "client::tests::deadlines::concurrent_callers_share_one_failed_start",
+          "client::tests::frames::partial_frames_are_reassembled_and_a_cut_frame_is_death",
+          "client::tests::frames::protocol_violations_end_the_generation",
+          "client::tests::frames::the_binary_is_found_by_env_then_module_then_executable",
+          "client::tests::frames::tree_reply_violations_end_the_generation",
+          "client::tests::go::a_go_refused_by_admission_stays_held",
+          "client::tests::go::every_caller_gets_the_one_go_outcome",
+          "client::tests::identity::an_identity_ends_its_own_process",
+          "client::tests::identity::an_identity_never_signals_a_reaped_and_reused_number",
+          "client::tests::identity::an_identity_of_a_process_that_is_not_our_child_is_never_armed",
+          "client::tests::identity::an_unverifiable_supervisor_is_abandoned_and_named",
+          "client::tests::ledger::every_error_path_returns_fds_threads_and_processes",
+          "client::tests::ledger::ledger",
+          "client::tests::lifetime::a_burst_of_unknown_exits_is_absorbed",
+          "client::tests::lifetime::a_stalled_observation_preserves_the_generation_and_validates_its_late_reply",
+          "client::tests::lifetime::a_stalled_peer_fails_the_spawn_and_ends_the_generation",
+          "client::tests::lifetime::death_mid_flight_fails_every_call_and_the_next_spawn_restarts",
+          "client::tests::lifetime::observation_refuses_an_older_supervisor_without_sending_a_request",
+          "client::tests::lifetime::selective_stop_preserves_explicit_outcomes",
+          "client::tests::lifetime::several_waiters_of_one_stop_all_get_it",
+          "client::tests::lifetime::tree_observation_falls_back_to_the_v2_observation_request",
+          "client::tests::lookup::a_configured_supervisor_is_set_before_the_start_and_never_changed_after_it",
+          "client::tests::lookup::a_module_directory_others_can_write_to_supplies_no_supervisor",
+          "client::tests::lookup::a_symlinked_executable_also_looks_next_to_its_real_file",
+          "client::tests::lookup::package_hints_never_replace_explicit_choices_or_an_already_started_host",
+          "client::tests::tree_id::tree_identity_is_generation_qualified_stable_and_exact",
+          "client::tests::unix::a_forked_copy_refuses_the_client",
+          "client::tests::unix::an_unaccounted_descriptor_ends_the_generation",
+          "client::tests::unix::pipe_ends_travel_with_the_spawn_frame",
+          "client::tests::unix::spawn_round_trip_meets_the_k4_budget",
+          "client::tests::unix::the_pty_master_arrives_and_go_reports_exec",
+          "io::queue::reader::cache::tests::a_disconnected_idle_channel_returns_the_job_to_creation_once",
+          "io::queue::reader::cache::tests::a_foreign_pid_is_refused_before_an_inherited_mutex_or_channel_is_touched",
+          "io::queue::reader::cache::tests::a_full_stale_channel_keeps_both_jobs_and_falls_back_without_waiting",
+          "io::queue::reader::cache::tests::creation_failure_releases_the_new_pipe_and_keeps_an_existing_reader_independent",
+          "io::queue::reader::cache::tests::occupied_readers_do_not_queue_new_pipes_and_only_two_idle_workers_remain",
+          "io::queue::reader::cache::tests::repeated_handoff_reuses_the_thread_and_releases_file_and_capture_before_idle",
+          "io::tests::collect::a_drop_before_collecting_keeps_the_prefix",
+          "io::tests::collect::a_pending_drop_at_a_bounded_end_is_a_failure",
+          "io::tests::collect::a_read_failure_keeps_the_prefixes",
+          "io::tests::collect::collect_claims_when_called",
+          "io::tests::collect::collect_keeps_everything_to_the_end",
+          "io::tests::collect::collect_keeps_output_written_before_the_claim",
+          "io::tests::collect::collect_stops_at_the_limit",
+          "io::tests::collect::collect_waits_within_after_end",
+          "io::tests::collect::the_limit_keeps_the_rest_of_the_batch",
+          "io::tests::hold::a_full_stream_holds_the_writer_back_and_loses_nothing",
+          "io::tests::hold::detaching_releases_a_held_writer",
+          "io::tests::hold::ending_the_output_releases_a_held_writer",
+          "io::tests::hold::with_no_consumer_the_usual_budget_applies",
+          "io::tests::lines::a_1_mib_line_split_before_its_newline_is_one_piece",
+          "io::tests::lines::a_gap_cuts_the_line",
+          "io::tests::lines::dropping_lines_counts_what_they_held",
+          "io::tests::lines::end_yields_the_line_in_progress",
+          "io::tests::lines::lines_split_on_newlines_and_keep_the_last",
+          "io::tests::lines::long_lines_come_in_pieces",
+          "io::tests::output::a_consumer_that_keeps_up_loses_nothing",
+          "io::tests::output::a_flood_without_a_consumer_never_blocks_the_writer",
+          "io::tests::output::a_paused_consumer_gets_16_mib_and_the_drop_count",
+          "io::tests::output::bytes_mode_is_exact",
+          "io::tests::output::decoding_restarts_at_a_gap",
+          "io::tests::output::dropping_output_counts_what_it_held",
+          "io::tests::output::end_delivers_what_the_pipe_still_holds",
+          "io::tests::output::end_stops_at_what_is_queued",
+          "io::tests::output::terminal_output_is_one_stream",
+          "io::tests::output::text_decodes_across_reads",
+          "io::tests::output::the_output_ends_when_every_holder_closed_it",
+          "io::tests::output::there_is_a_single_consumer",
+          "io::tests::stdin::a_closed_pipe_is_closed",
+          "io::tests::stdin::abandon_settles_pending_writes",
+          "io::tests::stdin::dropping_stdin_closes_the_child_end",
+          "io::tests::stdin::write_waits_for_the_pipe",
+          "io::tests::stdin::writes_apply_in_order_and_close_flushes",
+          "io::tests::the_futures_are_send",
+          "process::run::tests::a_run_that_finishes_at_its_deadline_timed_out_whatever_came_first",
+          "process::tests::agent_loop::an_agent_loop_leaves_nothing_behind",
+          "process::tests::big::a_spawn_with_a_large_environment_starts",
+          "process::tests::deadline::a_cancel_after_the_root_exited_stops_the_rest_and_keeps_its_exit",
+          "process::tests::deadline::a_member_without_the_pipes_is_stopped_at_the_timeout",
+          "process::tests::deadline::a_run_with_a_zero_timeout_always_times_out",
+          "process::tests::deadline::dropping_a_run_future_kills_its_tree",
+          "process::tests::deadline::lingering_armed_work_lets_go_without_its_deadline",
+          "process::tests::deadline::run_never_blocks_the_callers_executor",
+          "process::tests::deadline::run_stops_a_resisting_holder_when_the_grace_window_ends",
+          "process::tests::deadline::the_armed_work_lets_go_of_its_child",
+          "process::tests::deadline::the_run_future_is_send",
+          "process::tests::exit::grace_is_whole_milliseconds_rounded_up_and_bounded",
+          "process::tests::exit::reason_is_the_root_status_unless_the_library_acted_first",
+          "process::tests::exit::signal_names_follow_each_os_numbering",
+          "process::tests::host::host_role",
+          "process::tests::host::lost::lingering_ends_when_the_supervisor_is_lost",
+          "process::tests::host::lost::lingering_role",
+          "process::tests::host::lost::lost_role",
+          "process::tests::host::lost::run_keeps_what_it_collected_when_the_supervisor_dies",
+          "process::tests::host::the_host_calls_process_exit",
+          "process::tests::host::the_host_gets_ctrl_c",
+          "process::tests::host::the_host_gets_sigterm",
+          "process::tests::host::the_host_is_killed_hard",
+          "process::tests::host::the_host_panics",
+          "process::tests::host::the_host_returns_from_main",
+          "process::tests::inventory::actor::root",
+          "process::tests::inventory::initial_inventory_failure_preserves_cancellation",
+          "process::tests::inventory::initial_inventory_failure_preserves_the_original_timeout",
+          "process::tests::inventory::periodic_inventory_failure_preserves_cancellation",
+          "process::tests::inventory::periodic_inventory_failure_preserves_the_original_timeout",
+          "process::tests::inventory::recovered_watch_releases_weak_state_after_drop",
+          "process::tests::inventory::recovered_watch_releases_weak_state_after_normal_completion",
+          "process::tests::inventory::role",
+          "process::tests::inventory::rss_watch_recovers_after_a_real_incomplete_inventory",
+          "process::tests::memory::a_descendant_over_the_cap_kills_the_whole_tree",
+          "process::tests::memory::a_root_over_the_cap_is_killed_with_memory_exceeded",
+          "process::tests::memory::a_tree_under_the_cap_exits_normally",
+          "process::tests::memory::an_escaped_descendant_can_trigger_memory_exceeded_without_a_member_receipt",
+          "process::tests::memory::another_stop_does_not_report_a_memory_sample",
+          "process::tests::scope::dropping_a_child_after_the_callers_runtime_shut_down_kills_its_whole_tree",
+          "process::tests::scope::dropping_a_child_kills_its_whole_tree",
+          "process::tests::tree::a_cooperative_child_exits_on_the_graceful_request",
+          "process::tests::tree::a_resisting_tree_is_forced_at_the_deadline",
+          "process::tests::tree::exit_codes_and_signals_are_reported_as_is",
+          "process::tests::tree::kill_forces_the_whole_tree_at_once",
+          "process::tests::tree::stop_after_the_root_exited_ends_the_rest_and_keeps_its_exit",
+          "process::tests::tree::stop_ends_the_whole_tree_once",
+          "pty::tests::a_program_that_prints_and_exits_at_once_loses_nothing_300_times",
+          "pty::tests::an_exec_failure_of_the_held_root_comes_back_from_spawn_pty",
+          "spawn::tests::a_clean_env_is_only_what_was_passed_plus_system_root_on_windows",
+          "spawn::tests::a_windows_drive_relative_command_is_refused",
+          "spawn::tests::an_owner_denied_file_does_not_hide_a_runnable_one_later_on_path",
+          "spawn::tests::cwd_resolves_against_the_host_cwd_and_must_be_a_directory",
+          "spawn::tests::env_merges_over_the_inherited_one_in_call_order_and_none_removes",
+          "spawn::tests::env_names_ignore_case_on_windows_only",
+          "spawn::tests::invalid_input_is_reported_before_anything_is_looked_up",
+          "spawn::tests::invalid_strings_are_invalid_arguments_naming_the_field",
+          "spawn::tests::prepare_resolves_on_the_childs_final_path",
+          "spawn::tests::pty_sizes_and_durations_are_range_checked",
+          "spawn::tests::resolve::a_bare_name_is_the_first_runnable_file_on_the_childs_path",
+          "spawn::tests::resolve::a_missing_program_or_path_is_not_found_saying_so",
+          "spawn::tests::resolve::a_path_with_a_separator_resolves_against_cwd_and_never_uses_path",
+          "spawn::tests::resolve::file_system_errors_are_refusals_or_io_never_missing",
+          "spawn::tests::resolve::windows_finds_npm_cmd_through_pathext",
+          "spawn::tests::resolve::windows_paths_resolve_against_the_childs_cwd_never_the_hosts",
+          "spawn::tests::resolve::windows_starts_only_exe_com_bat_cmd",
+          "spawn::tests::verbatim::prepare_refuses_verbatim_on_unix_before_resolving",
+          "spawn::tests::verbatim::verbatim_is_windows_only_alone_and_without_nul",
+          "spawn::tests::verbatim::verbatim_never_reaches_a_batch_file",
+          "spawn::tests::windows_cwd_is_absolute_or_refused_before_the_host_cwd_is_read",
+          "spawn::tests::windows_names_ignore_case_over_the_whole_utf16_even_with_lone_surrogates"
+        ],
+        "ignoredHelpers": [
+          {
+            "name": "client::tests::ledger::ledger",
+            "executedAndAssertedBy": "client::tests::ledger::every_error_path_returns_fds_threads_and_processes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contract",
+      "binary": {
+        "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/contract-5de1d3a76bcfeea0",
+        "bytes": 57072144,
+        "sha256": "001472d6141ade03c3ef01d5e518bba48929eac8aa7f1f79d69622751b814aa8",
+        "mode": 493,
+        "binary": {
+          "format": "elf",
+          "cpu": "arm64",
+          "static": false,
+          "needed": [
+            "libgcc_s.so.1",
+            "libm.so.6",
+            "libc.so.6"
+          ]
+        },
+        "sha256After": "001472d6141ade03c3ef01d5e518bba48929eac8aa7f1f79d69622751b814aa8"
+      },
+      "listing": {
+        "command": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/contract-5de1d3a76bcfeea0",
+        "args": [
+          "--list",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T21:06:58.007Z",
+        "elapsedMs": 10.318685999998706,
+        "boundMs": 30000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "contract-list.stdout.log",
+          "sha256": "d79229ee71d6457ab7e5bdf2aee53a3e447c57778e13eaf7be0495ccc8f30757"
+        },
+        "stderr": {
+          "file": "contract-list.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "execution": {
+        "command": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/contract-5de1d3a76bcfeea0",
+        "args": [
+          "--nocapture",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T21:06:58.018Z",
+        "elapsedMs": 16636.625523000002,
+        "boundMs": 600000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "contract.stdout.log",
+          "sha256": "94e53af8d76a77179394ffcac2cccec44064f6e854c0edc04f54a94b0bdd2404"
+        },
+        "stderr": {
+          "file": "contract.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "result": {
+        "passed": 1,
+        "failed": 0,
+        "pending": 0,
+        "skipped": 0,
+        "tests": [
+          "contract"
+        ],
+        "ignoredHelpers": [],
+        "contract": {
+          "passed": 37,
+          "pending": 0,
+          "failed": 0,
+          "skipped": 0,
+          "scenarios": [
+            "C-ENV-01.clean",
+            "C-ENV-01.inherit",
+            "C-ERR-01.not-executable",
+            "C-ERR-01.outcomes",
+            "C-ERR-02.inputs",
+            "C-EXIT-01.codes",
+            "C-EXIT-01.precedence",
+            "C-EXIT-01.signal",
+            "C-IO-01.decode",
+            "C-IO-01.lines",
+            "C-IO-01.live",
+            "C-IO-01.merge",
+            "C-IO-02.no-consumer",
+            "C-IO-02.paused",
+            "C-IO-02.single-consumer",
+            "C-IO-03.stdin",
+            "C-IO-04.hold",
+            "C-IO-04.run",
+            "C-KILL-01.tree",
+            "C-KILL-02.forced",
+            "C-KILL-02.graceful",
+            "C-KILL-03.setsid",
+            "C-PROC-01.tree",
+            "C-PTY-01.size",
+            "C-PTY-02.interact",
+            "C-PTY-03.output",
+            "C-PTY-04.tree",
+            "C-RUN-01.output-limit",
+            "C-RUN-01.result",
+            "C-RUN-01.timeout-after-exit",
+            "C-SPAWN-01.child-path",
+            "C-SPAWN-01.no-path",
+            "C-SPAWN-02.args",
+            "C-SPAWN-02.verbatim-unix",
+            "C-SPAWN-03.relative",
+            "C-TMO-01.tree",
+            "C-TMO-02.abort"
+          ],
+          "files": 45,
+          "other": 8
+        }
+      }
+    },
+    {
+      "name": "teeth",
+      "binary": {
+        "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/teeth-4f37ed6248c29820",
+        "bytes": 57433440,
+        "sha256": "1f832ac8157798f6f411e94ceb69cf0574a137d5ff8fc99a406e375b303e4efe",
+        "mode": 493,
+        "binary": {
+          "format": "elf",
+          "cpu": "arm64",
+          "static": false,
+          "needed": [
+            "libgcc_s.so.1",
+            "libm.so.6",
+            "libc.so.6"
+          ]
+        },
+        "sha256After": "1f832ac8157798f6f411e94ceb69cf0574a137d5ff8fc99a406e375b303e4efe"
+      },
+      "listing": {
+        "command": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/teeth-4f37ed6248c29820",
+        "args": [
+          "--list",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T21:07:14.831Z",
+        "elapsedMs": 9.300070999997843,
+        "boundMs": 30000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "teeth-list.stdout.log",
+          "sha256": "86cf010bc30f1e9515631337365906c14061fb4a2c6da6a96a032822338adb96"
+        },
+        "stderr": {
+          "file": "teeth-list.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "execution": {
+        "command": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/deps/teeth-4f37ed6248c29820",
+        "args": [
+          "--nocapture",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T21:07:14.841Z",
+        "elapsedMs": 24.186213000000862,
+        "boundMs": 600000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "teeth.stdout.log",
+          "sha256": "bc9628108c6adce5afeb52dde195fc25f7aa0d62099efd01bd6f280e5d5d2cfe"
+        },
+        "stderr": {
+          "file": "teeth.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "result": {
+        "passed": 3,
+        "failed": 0,
+        "pending": 0,
+        "skipped": 0,
+        "tests": [
+          "harness_failures_are_never_pending",
+          "ledger_teeth",
+          "regex_table"
+        ],
+        "ignoredHelpers": []
+      }
+    }
+  ],
+  "source": {
+    "head": "27685c8ac3e9cc22296782bc61f603cfb3f410e3",
+    "tree": "0a0684cabe45f5648941ad08cb31aecee64c0ce1",
+    "omniTree": "9a32578643c0f5e6d96686782b34524434468c31",
+    "prefix": "native/omni"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "glibc",
+    "kernel": "7.0.0-1020-azure",
+    "uid": 1001,
+    "euid": 1001
+  },
+  "artifact": {
+    "buildReceiptSha256": "bfcea47d4fbcc3f03f28f802d4b3823b6567b3a8c78626c959ea06fdd14ba574",
+    "sha256": {
+      "hugr_omni.node": "83317c5125ae06c925fe5ec022c77bc3dd5f4d57cc0a194f813ac90114065109",
+      "hugr-omni-supervisor": "f0c0979600935cecb77f2e259fca38191fa53de981ad21db55755d0cb1d6a3c0",
+      "hugr-omni-service": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+    },
+    "binaries": {
+      "addon": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": false,
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "libpthread.so.0",
+          "libdl.so.2"
+        ]
+      },
+      "supervisor": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": true,
+        "needed": []
+      },
+      "service": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": true,
+        "needed": []
+      }
+    }
+  },
+  "inventory": {
+    "rust": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    },
+    "ts": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-ERR-02.numbers",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    }
+  },
+  "inputs": {
+    "file": "inputs.json",
+    "sha256": "1b48e40cffd3f5c944b8cab3003df04194f7e48c74cd9eba0a68d969e2116f37",
+    "count": 374
+  },
+  "runtime": {
+    "name": "rust",
+    "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: aarch64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8",
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "glibc",
+    "path": "/home/runner/.rustup/toolchains/1.98.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "bytes": 1261376,
+    "sha256": "9d7a5b460112fc7290514b05cc30aea07b0a1430598a26594aa9755ebdba6001",
+    "mode": 493,
+    "sha256After": "9d7a5b460112fc7290514b05cc30aea07b0a1430598a26594aa9755ebdba6001"
+  },
+  "fixture": {
+    "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/omni-fixture",
+    "bytes": 6331144,
+    "sha256": "89418bb330a361678e4a611cd43aed242630e918b3414c4ee6471fe769dd6b2c",
+    "mode": 493,
+    "binary": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ]
+    }
+  },
+  "sourceAfter": {
+    "head": "27685c8ac3e9cc22296782bc61f603cfb3f410e3",
+    "tree": "0a0684cabe45f5648941ad08cb31aecee64c0ce1",
+    "omniTree": "9a32578643c0f5e6d96686782b34524434468c31",
+    "prefix": "native/omni"
+  },
+  "finished": "2026-12-03T21:07:15.074Z"
+}

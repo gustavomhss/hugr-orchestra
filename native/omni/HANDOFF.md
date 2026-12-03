@@ -6,6 +6,16 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
+- O owner autorizou os quatro runners macOS/Windows em 2026-12-03. A matriz inicial de pacote e K9
+  [47206154107](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47206154107) usa o SHA r23.
+  Contrato, QA e K4 nativos precisam de resultados próprios no candidato.
+  A [correção de alocações](PLAN.md#qualify--contratos-linux-e-carga-completa-do-candidato) registra o escopo
+  e a preservação do K4 original.
+- **Integração bloqueada pelo K4 de r23.** O head final `27685c8ac3e9cc22296782bc61f603cfb3f410e3` incorporou
+  `dev` em `d0ba856b5`. No [run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615), Rust PID mediu 492,515 µs contra o limite
+  original de 467,452 µs. Rust RTT e as duas métricas Node passaram. As sete etapas posteriores a K4,
+  incluindo pack/SDK/docs x64 glibc, ficaram NOT_RUN. O PR #1843 permanece draft e o mirror ainda aponta
+  para a integração #1840. Os binários e entradas medidos são idênticos aos de r22.
 - **r22 PASS no candidato Linux:** fonte `eaef44988c90092278da85c0a33ea86c9eb4946c`,
   [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799), seis jobs verdes e seis ZIPs conferidos.
   O [relatório da rodada](docs/evidence/qualification-2026-12-03/README.md) conserva os recibos originais,
@@ -32,8 +42,8 @@ atualizado exclusivamente pelo workflow canônico existente.
   O [relatório anterior](docs/evidence/release-2026-12-03/README.md) e os
   [24 recibos SDK originais](docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
   conservam suas fontes, artefatos e cobertura.
-- Execução somente em GitHub Actions Linux. Sem testes/build/formatters locais, runners nativos macOS/Windows,
-  ativação no host, upload de registry ou tags. Os recibos r22 pertencem a `eaef4498`; o head documental
+- Execução em GitHub Actions nos runners Linux e nos quatro alvos nativos autorizados. A autorização de
+  qualificação não inclui execução local, ativação no host, upload de registry ou tags. Os recibos r22 pertencem a `eaef4498`; o head documental
   exige seus próprios checks Linux aplicáveis. Integração canônica e comparação exata do mirror são registradas
   no [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843). Um preview não é prova pós-merge.
 - H2 está corrigido no fonte, mas Linux não qualifica Windows H2/H5/H8 nem os demais requisitos nativos de WP-H.

@@ -56,6 +56,10 @@ the candidate. Completed assertions and retained receipts establish what passed.
 installed consumers, original K4 and full QA against exact candidate receipts. The
 [previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
 
+**Final-head r23 K4 FAIL:** [run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) measured Rust time to PID at
+492.515 µs against the original 467.452 µs limit. The subsequent x64 glibc packaging,
+installed SDK and executed documentation were NOT_RUN. Canonical integration is blocked.
+
 **Linux candidate r22 PASS:** source `eaef44988c90092278da85c0a33ea86c9eb4946c` passed all six jobs in
 [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799). Its original 51-stage release gate covered codec and GNU/musl signal controls, K4,
 pack, installed SDK and executed documentation. The [qualification report](docs/evidence/qualification-2026-12-03/README.md)
@@ -65,10 +69,11 @@ r20 Rust PID K4 FAIL and r21 rustfmt FAIL with K4 NOT_RUN, each on its original 
 A documentation/evidence head requires its own applicable Linux checks. [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
 records canonical integration and exact mirror identity separately from runtime receipts.
 
-The current campaign permits execution only in **Linux GitHub Actions**. No local build, test, formatter or
-product execution is part of it. It does not authorize macOS/Windows runners, registry uploads, release tags or
-activation on the user's machine. The existing multi-OS `omni-artifacts.yml` and mirror `release.yml` must not be
-dispatched under this scope. Their unqualified rows remain open unless applicable existing receipts are recovered.
+The owner authorized GitHub Actions for Linux, macOS arm64/x64 and Windows arm64/x64. Keep gates and runtime
+receipts tied to the exact source and runner. The native `omni-artifacts.yml` qualification opt-in includes K9,
+the source contracts, WP-H checks and the original QA and K4 workloads. It uses one main tarball packed on POSIX
+and verifies those same bytes on all native runners. Product execution remains in hosted CI. Publication,
+staging, tags and activation are separate operations.
 
 Reuse the existing build and package path on the native Linux OS/CPU/ABI:
 
