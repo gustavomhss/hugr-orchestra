@@ -191,18 +191,21 @@ describe("ReadToolFileSystem acquisition", () => {
   it.effect("binds sorted directory pages and preserves special names", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
+      const canonical = yield* files.realPath(directory)
       yield* fs.ensureDir(path.join(directory, "folder"))
-      // Windows forbids control characters in names; POSIX still exercises newline escaping.
-      const special = process.platform === "win32" ? "a 🌕 name.txt" : "a\nname.txt"
-      for (const name of [special, "b.txt", "c.txt"])
+      // Win32 cannot create paths containing a newline. Exercise quoting directly on every platform.
+      const newlineName = "a\nname.txt"
+      const selectedName = process.platform === "win32" ? "a 🌕 name.txt" : newlineName
+      for (const name of [selectedName, "b.txt", "c.txt"])
         yield* files.writeFileString(path.join(directory, name), name)
       const full = yield* ReadToolFileSystem.list(fs, directory)
       const selected = yield* ReadToolFileSystem.list(fs, directory, { offset: 2, limit: 1 })
       const acquisition = ReadToolFileSystem.observation(selected)?.acquisition
-      const rendered = process.platform === "win32" ? special : JSON.stringify(special)
+      const rendered = process.platform === "win32" ? selectedName : JSON.stringify(newlineName)
 
+      expect(ReadEvidence.directoryText([{ path: newlineName }])).toBe('"a\\nname.txt"')
       expect(acquisition).toEqual({
-        source: { canonical: yield* fs.realPath(directory), resource: directory, kind: "directory" },
+        source: { canonical, resource: directory, kind: "directory" },
         revision: {
           kind: "sha256",
           digest: createHash("sha256").update(JSON.stringify(full.entries.map((entry) => ({ path: entry.path, type: entry.type })))).digest("hex"),
@@ -214,7 +217,7 @@ describe("ReadToolFileSystem acquisition", () => {
         units: [{ start: 0, end: rendered.length, sourceStart: 1, sourceEnd: 2, atomic: true }],
         more: true,
       })
-      if (process.platform !== "win32") expect(JSON.parse(acquisition!.content)).toBe(special)
+      if (process.platform !== "win32") expect(JSON.parse(acquisition!.content)).toBe(newlineName)
       expect(acquisition!.content.split("\n")).toHaveLength(1)
       expect(ReadToolFileSystem.observation(selected)?.digest).toBeUndefined()
       expect(acquisition?.revision).toEqual(ReadToolFileSystem.observation(full)?.acquisition?.revision)
