@@ -48,7 +48,8 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
   )
   const bare = (yield* query(["rev-parse", "--is-bare-repository"])).toString("utf8").trim() === "true"
   const root = (yield* query(["rev-parse", bare ? "--absolute-git-dir" : "--show-toplevel"])).toString("utf8").trim()
-  if ((yield* fs.realPath(root)) !== repository)
+  // Git and the filesystem can spell the same Windows drive and separators differently.
+  if (path.relative(repository, yield* fs.realPath(root)) !== "")
     return yield* new ReadFormats.FormatError({ reason: "invalid",
       detail: "The Git path must identify the repository root, not a nested directory." })
   const oid = (bytes: Uint8Array) => {
