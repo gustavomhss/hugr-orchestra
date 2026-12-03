@@ -4,14 +4,6 @@ export * as DockMcp from "./dock-mcp"
 // interface as an outline (hierarchy, roles, names, states) and acts on it by ref, with no screenshot and no model call
 // anywhere in the path: every answer is computed from the accessibility tree the dock already reads.
 
-import { Server } from "@modelcontextprotocol/sdk/server/index.js"
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
-import {
-  CallToolRequestSchema,
-  ListResourcesRequestSchema,
-  ListToolsRequestSchema,
-  ReadResourceRequestSchema,
-} from "@modelcontextprotocol/sdk/types.js"
 import type { ToolContext } from "@orchestra/plugin"
 import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { McpProvided } from "@orchestra/core/mcp/provided"
@@ -43,11 +35,14 @@ export function layer(port: Transport) {
   return Layer.succeed(McpProvided.Service, McpProvided.Service.of({
     servers: () => Effect.tryPromise(async () => {
       const tabs = await request(port, "list", {}, AbortSignal.timeout(3000), 3000)
-      return named(Array.isArray(tabs) ? tabs.filter(isTab) : []).map(([name, tab]) => {
+      const interfaces = named(Array.isArray(tabs) ? tabs.filter(isTab) : [])
+      if (interfaces.length === 0) return []
+      const sdk = await import("./dock-mcp-sdk")
+      return interfaces.map(([name, tab]) => {
         const key = `${tab.tabID}:${tab.generation ?? 0}`
         const known = servers.get(name)
         if (known?.key === key) return known.server
-        const server = { name, key, connect: () => serve(port, name, tab) }
+        const server = { name, key, connect: () => serve(port, name, tab, sdk) }
         servers.set(name, { key, server })
         return server
       })
@@ -75,7 +70,9 @@ function host(url?: string) {
   return name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "page"
 }
 
-function serve(port: Transport, name: string, tab: Tab) {
+function serve(port: Transport, name: string, tab: Tab, sdk: typeof import("./dock-mcp-sdk")) {
+  const { Server, InMemoryTransport, ListToolsRequestSchema, ListResourcesRequestSchema,
+    ReadResourceRequestSchema, CallToolRequestSchema } = sdk
   const [client, side] = InMemoryTransport.createLinkedPair()
   const app = linux(tab) ? linuxApp(port) : browserApp(port, tab)
   const server = new Server({ name, version: "1.0.0" }, { capabilities: { tools: {}, resources: {} } })
