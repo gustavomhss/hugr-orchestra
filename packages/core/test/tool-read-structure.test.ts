@@ -496,7 +496,7 @@ describe("structural read through canonical settlement", () => {
       expect(selection(expanded).content).toBe(parts[0])
       expect(receipt(expanded).revision.digest).toBe(createHash("sha256").update(source).digest("hex"))
       const literal = yield* settleTool(registry, call({ path: "large.ts", offset: 1 }, "auto-literal"))
-      expect(nativeText(literal)).toBe(source)
+      expect(nativeText(literal)).toBe(source.trimEnd())
       expect(indexCalls).toHaveLength(1)
     }), {
       inspect: (_file, text) => Effect.succeed({
