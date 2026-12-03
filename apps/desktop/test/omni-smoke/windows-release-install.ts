@@ -5,6 +5,7 @@ import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmS
 import path from "node:path"
 import { fakeLLM, isolated, provider, until, writeConfig } from "@orchestra/omni-campaign/lib"
 import { WindowsInventory } from "@orchestra/omni-campaign/windows-inventory"
+import { connect, packagedRenderer } from "../activity-packaged-ui.hosted"
 import { events, type Report } from "./fixtures"
 import { emergency } from "./inventory"
 
@@ -34,6 +35,7 @@ const evidence: Record<string, unknown> = {
 let stage = "fixture setup"
 let app: ReturnType<typeof spawn> | undefined
 let server: Report | undefined
+let cdp: Awaited<ReturnType<typeof connect>> | undefined
 const identities: NonNullable<Awaited<ReturnType<typeof WindowsInventory.capture>>>[] = []
 
 try {
@@ -49,10 +51,17 @@ try {
 
   stage = "installed application startup"
   const launchedAt = performance.now()
-  const launched = app = spawn(executable, [], {
-    cwd: scratch.project, windowsHide: false, stdio: "ignore",
+  const launched = app = spawn(executable, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
+    cwd: scratch.project, windowsHide: false, stdio: ["ignore", "ignore", "pipe"],
     env: { ...scratch.env, TMP: temporary, TEMP: temporary, TMPDIR: temporary,
-      ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_CONFIG_DIR: config, ORCHESTRA_DESKTOP_OMNI_SMOKE: report },
+      ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_CONFIG_DIR: config, ORCHESTRA_DESKTOP_OMNI_SMOKE: report,
+      ELECTRON_ENABLE_LOGGING: "1" },
+  })
+  let debugPort: string | undefined
+  let startupTail = ""
+  launched.stderr?.on("data", (chunk: Buffer) => {
+    startupTail = (startupTail + chunk.toString()).slice(-512)
+    debugPort ??= /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(startupTail)?.[1]
   })
   let launchError: Error | undefined
   launched.once("error", (error) => { launchError = error })
@@ -76,13 +85,47 @@ try {
   assert.ok(path.resolve(ready.userData).startsWith(path.resolve(temporary) + path.sep))
   const base = new URL(ready.url)
   assert.equal(base.origin, `http://127.0.0.1:${base.port}`)
-  const renderer = "oc://renderer/index.html"
-  const visible = await until(45_000, "visible native Desktop renderer", () => events(report).find((event) =>
+  const visible = await until(45_000, "visible native Desktop window", () => events(report).find((event) =>
     event.name === "gui-visible" && event.pid === ready.pid && event.displays?.length
-      && event.windows?.some((window) => window.visible && "url" in window && window.url === renderer)))
-  Object.assign(evidence, { packaged: ready.packaged, versions: ready.versions, visibleWindow: true, renderer,
+      && event.windows?.some((window) => window.visible)))
+  Object.assign(evidence, { packaged: ready.packaged, versions: ready.versions, visibleWindow: true,
     displays: visible.displays?.length, sidecarPID: sidecar.pid, desktopPID: desktop.pid,
     startupObservedMs: Math.round(performance.now() - launchedAt) })
+
+  stage = "installed product renderer DOM"
+  const portFile = path.join(ready.userData, "DevToolsActivePort")
+  const port = await until(60_000, "loopback renderer debugger", () => {
+    if (debugPort) return debugPort
+    if (existsSync(portFile)) return /^(\d+)\r?\n/.exec(readFileSync(portFile, "utf8"))?.[1]
+  })
+  const endpoint = new URL("http://127.0.0.1:" + port + "/json/list")
+  const target = await until(60_000, "packaged Electron renderer target", async () => {
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(2_000), redirect: "error" }).catch(() => undefined)
+    if (!response?.ok) return
+    const targets = await response.json() as { type: string; url: string; webSocketDebuggerUrl?: string }[]
+    return targets.find((entry) => entry.type === "page" && packagedRenderer(entry.url) && entry.webSocketDebuggerUrl)
+  })
+  const socket = new URL(target.webSocketDebuggerUrl!)
+  assert.equal(socket.origin, "ws://127.0.0.1:" + port)
+  const renderer = cdp = await connect(socket)
+  type RendererState = { url: string; visible: boolean; mounted: boolean; loading: boolean; splash: boolean }
+  const mounted = await until(60_000, "visible mounted application past the splash", async () => {
+    const reply = await renderer.send<{ result: { value?: RendererState }; exceptionDetails?: { text: string } }>(
+      "Runtime.evaluate", { expression: `({
+        url: location.href,
+        visible: document.visibilityState === "visible",
+        mounted: !!document.querySelector("#root")?.childElementCount,
+        loading: !!document.querySelector("[data-app-loading]"),
+        splash: !!document.querySelector(".comet-splash")
+      })`, returnByValue: true },
+    )
+    assert.ok(!reply.exceptionDetails, reply.exceptionDetails?.text)
+    const state = reply.result.value
+    evidence.rendererState = state
+    return state?.visible && state.mounted && !state.loading && !state.splash && packagedRenderer(state.url) ? state : undefined
+  })
+  evidence.renderer = mounted.url
+  evidence.rendererObservedMs = Math.round(performance.now() - launchedAt)
 
   async function api<T>(route: string, method = "GET", body?: unknown): Promise<T> {
     const url = new URL(route, base)
@@ -125,6 +168,7 @@ try {
   Object.assign(evidence, { status: "fail", stage, error: error instanceof Error ? error.message : String(error) })
   throw error
 } finally {
+  cdp?.close()
   peer.stop()
   try {
     if (app) {
