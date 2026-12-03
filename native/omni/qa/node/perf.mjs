@@ -4,11 +4,10 @@
 
 import { spawn as cpSpawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { join } from "node:path";
 import { run, runPty, spawn } from "./arm.mjs";
 import { emit, hung, oracle, ownBoundMs, setup } from "./runner.mjs";
 
-const omni = createRequire(import.meta.url)(join(setup.root, "bindings/node/index.js"));
+const omni = createRequire(import.meta.url)("../../bindings/node/index.js");
 
 /** `promise`, or `null` once `untilMs` (a `Date.now()` instant) has passed. */
 function before(promise, untilMs) {

@@ -7,11 +7,10 @@
 
 import { spawn as cpSpawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { join } from "node:path";
 import { TerminalStream } from "./terminal-stream.mjs";
 
 const windows = process.platform === "win32";
-const omni = createRequire(import.meta.url)(join(process.env.HUGR_QA_ROOT, "bindings/node/index.js"));
+const omni = createRequire(import.meta.url)("../../bindings/node/index.js");
 
 /** `spec`: { program, args, cwd?, env, timeoutMs?, graceMs, input?, cancelAfterMs?, stdinPipe?, maxOutputBytes? } */
 export async function run(arm, spec, ctx) {
