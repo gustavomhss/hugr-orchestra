@@ -222,6 +222,9 @@ const getBase = (appId: string): Configuration => ({
     asarUnpack: [
       "out/main/cli-digest-worker.mjs",
       "out/main/chunks/cli-artifact-integrity.mjs",
+      // Match the unpacked worker's Node lookup and preserve the binding wrapper's CommonJS package scope.
+      "node_modules/hugr-omni/package.json",
+      "node_modules/hugr-omni/index.js",
       ...(process.platform === "darwin" ? readMacWorkerAssets() : []),
     ],
     signIgnore: ["/Resources/cli/", "/Resources/claude-code/"],

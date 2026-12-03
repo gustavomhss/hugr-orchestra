@@ -68,7 +68,7 @@ const require = __cjs_mod__.createRequire(import.meta.url);
       // loads only its used modules from the packaged archive.
       externalizeDeps: {
         include: [nodePtyPkg],
-        exclude: mac ? ["@orchestra/core", "effect", "hugr-omni"] : ["@orchestra/core"],
+        exclude: mac ? ["@orchestra/core", "effect"] : ["@orchestra/core"],
       },
     },
     plugins: [
