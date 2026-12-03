@@ -1,0 +1,38 @@
+{
+  "source": "992e147c45",
+  "ciSnapshot": "2712c799c046dc6b61fe0a1e526050cd9b50d7ac",
+  "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47195999962",
+  "artifact": [
+    {
+      "digest": "sha256:9d23a50f5ac83b93739e2124d69e21835d596aff00165f47d7fe2eecc5940375",
+      "id": 15769308745,
+      "name": "playwright-ubuntu-24.04-1",
+      "size_in_bytes": 1253218
+    }
+  ],
+  "nativeCleanup": {
+    "originalStorePreserved": true,
+    "trackedSourcesPreserved": true,
+    "onlyGeneratedIndexRemoved": true
+  },
+  "http": {
+    "status": 200,
+    "bytes": 7322,
+    "sha256": "925d73a8487a1ceac1881664680a135b64713c4579ea1257e6a2d2a512d471ee",
+    "clientWallMs": 25343.145516999997,
+    "retries": 0
+  },
+  "profile": {
+    "file": "atlas-own-profile.json",
+    "samplerState": "collected",
+    "samples": 4697,
+    "handlerElapsedMs": 24945.325292000023,
+    "processCpuMicroseconds": {
+      "user": 29023082,
+      "system": 1996243
+    },
+    "sha256": "b20b9031aa262c3d7e6bbf8bb7da9a9eba0b2df51cfb2a6f50c7eec2b674ab78",
+    "receiptSha256": "b0fe9bb6673de9b279504da430b56da8b2f8dc543ef4473ccf3a0d58d4f919e2"
+  },
+  "limit": "Cold diagnostic single sample on a new indexed checkout. Corpus differs from R32. No causal wall-time speedup, percentile or contractual cold threshold inferred."
+}
