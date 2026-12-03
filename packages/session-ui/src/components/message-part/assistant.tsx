@@ -12,6 +12,7 @@ import { getDirectory } from "./support"
 import { getToolInfo, urls } from "./tool-info"
 import { list, same, PartGroup, sameGroups, groupParts, renderable, index, isContextGroupTool } from "./group"
 import { Part } from "./registry"
+import { ReadInspectionDisclosure } from "../read-inspection-card"
 
 export function AssistantParts(props: {
   messages: AssistantMessage[]
@@ -148,7 +149,7 @@ function contextToolTrigger(part: ToolPart, i18n: ReturnType<typeof useI18n>) {
       if (limit !== undefined) args.push("limit=" + limit)
       return {
         title: i18n.t("ui.tool.read"),
-        subtitle: filePath ? getFilename(filePath) : "",
+        subtitle: typeof input.path === "string" ? getFilename(input.path) : filePath ? getFilename(filePath) : typeof input.ref === "string" ? input.ref : "",
         args,
       }
     }
@@ -395,6 +396,15 @@ export function ContextToolGroup(props: {
                       </div>
                     </div>
                   </div>
+                  <Show when={partAccessor().tool === "read"}>
+                    <ReadInspectionDisclosure
+                      value={"metadata" in partAccessor().state ? (partAccessor().state as { metadata?: Record<string, unknown> }).metadata?.read : undefined}
+                      status={partAccessor().state.status}
+                      output={partAccessor().state.status === "completed" ? (partAccessor().state as { output: string }).output : undefined}
+                      error={partAccessor().state.status === "error" ? (partAccessor().state as { error: string }).error : undefined}
+                      onSizeChange={props.onSizeChange}
+                    />
+                  </Show>
                 </div>
               )
             }}

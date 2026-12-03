@@ -90,7 +90,7 @@ const layer = Layer.effectDiscard(
           "- Select one {symbol:\"name\"}, {heading:\"Title\"}, {pointer:\"/key/0\"}, or {outline:true}. Headings match exactly; JSON Pointer escapes ~0/~1, empty selects root.",
           "- Formats: {rows:{from:1,to:100}} excludes the CSV header; {cells:{sheet:\"Sheet1\",range:\"A1:C10\"}}; {pages:{from:1,to:2}}; {log:{tail:100}}; {git:{revision:\"commit\",path:\"file\"}} with repository-root path. XLSX/PDF start with useful content; outline discovers ranges. Formulas/cache stay separate; PDF extraction does not imply OCR.",
           "- Compare {since:\"readbase_…\"} with the same path; copy the baseline ID. Its retained scope applies; line scopes are positional. Missing/expired baselines require rereading.",
-          "- Copy supplied ref alone to continue/recover. Permissions are rechecked; source continuations reject edits, retained recovery preserves old bytes. Receipts do not prove later context presence.",
+          "- Copy supplied ref alone to continue/recover. Permissions are rechecked; source continuations reject edits, retained recovery preserves old bytes. Pass refs explicitly in same-workspace parent/child Task handoffs; recipient permissions still apply. Receipts do not prove later context presence.",
           "- Select cannot combine with offset. Structural/format sources are bounded to 4 MiB. Ordinary reads never start language servers.",
           "- Relative paths use the working directory; external paths ask. Directories list one level. JPEG/PNG/GIF/WebP attachments support 20 MB. Unsupported encodings/formats fail explicitly."
         ].join("\n"),

@@ -13,6 +13,7 @@ export const MAX_REFERENCES = 256
 export const MAX_RETAINED_BYTES = 32 * 1024 * 1024
 export const MAX_OPERATION_BYTES = 4 * 1024 * 1024
 export const MAX_METADATA_BYTES = 8 * 1024 * 1024
+export const MAX_RECIPIENTS = 32
 
 export interface Owner {
   readonly sessionID: string
@@ -72,7 +73,6 @@ export interface OutlineOperation extends Base {
   readonly notice: string
 }
 
-/** Unknown Git child bytes remain unverified until acquisition; its selector pins a verified immutable commit. */
 export interface FormatOperation extends Base {
   readonly kind: "format"
   readonly select?: ReadFormatSelect.Input | { readonly outline: true }
@@ -137,6 +137,8 @@ export interface Resolved {
 export interface Interface {
   readonly retain: (owner: Owner, text: string) => Effect.Effect<ToolOutputStore.RetainedArtifact, ReferenceError>
   readonly prepare: (owner: Owner, operation: Operation) => Effect.Effect<string, ReferenceError>
+  /** Host-only handoff. ReadSharing verifies a direct same-Location Session relationship before calling. */
+  readonly share: (ref: string, fromSessionID: string, toSessionID: string) => Effect.Effect<void, ReferenceError>
   /** Metadata only. Reauthorize the original source before loading content or executing the operation. */
   readonly resolve: (ref: string, sessionID: string) => Effect.Effect<Resolved, ReferenceError>
   readonly resolveBaseline: (id: string, sessionID: string) => Effect.Effect<Resolved & { operation: BaselineOperation }, ReferenceError>
@@ -152,6 +154,7 @@ type Evidence = { readonly value: unknown; readonly bytes: number }
 type Entry = {
   readonly ref: string
   readonly owner: Owner
+  readonly recipients: Set<string>
   readonly operation: Operation
   readonly bytes: number
   readonly evidence?: Evidence
@@ -205,12 +208,19 @@ const layer = Layer.effect(
       pending(current).artifacts.add(artifact.key)
     }
     const forget = (ref: string) => { references.delete(ref) }
+    const accessible = (entry: Entry, sessionID: string) =>
+      entry.owner.sessionID === sessionID || entry.recipients.has(sessionID)
+    const canUseArtifact = (current: Invocation, artifact: Artifact) =>
+      artifact.sessionID === current.sessionID || Array.from(invocations.get(current)?.references ?? []).some((ref) => {
+        const entry = references.get(ref)
+        return entry?.active && accessible(entry, current.sessionID) && entry.artifact === artifact.key
+      })
     const retainedUsage = () => Array.from(artifacts.values()).reduce((bytes, artifact) => bytes + artifact.bytes, 0)
     const metadataUsage = () => {
       const evidence = new Set<Evidence>()
       const bytes = Array.from(references.values()).reduce((bytes, entry) => {
         if (entry.evidence) evidence.add(entry.evidence)
-        return bytes + entry.bytes
+        return bytes + entry.bytes + Array.from(entry.recipients).reduce((size, id) => size + Buffer.byteLength(id, "utf8"), 0)
       }, 0)
       return bytes + Array.from(evidence).reduce((bytes, item) => bytes + item.bytes, 0)
     }
@@ -317,7 +327,7 @@ const layer = Layer.effect(
       })
       yield* cleanup()
       const artifact = copied.operation.kind === "retained" || copied.operation.kind === "baseline" ? artifactOf(copied.operation.artifact) : undefined
-      if ((copied.operation.kind === "retained" || copied.operation.kind === "baseline") && (!artifact || artifact.sessionID !== owner.sessionID))
+      if ((copied.operation.kind === "retained" || copied.operation.kind === "baseline") && (!artifact || !canUseArtifact(current, artifact)))
         return yield* new ReferenceError({ reason: "artifact" })
       if (artifact) {
         const binding = identity(copied.operation)
@@ -335,7 +345,7 @@ const layer = Layer.effect(
       if (current.closed) return yield* new ReferenceError({ reason: "inactive" })
       const ref = (operation.kind === "baseline" ? "readbase_" : "readref_") + randomUUID().replaceAll("-", "")
       references.set(ref, {
-        ref, owner: Object.freeze({ ...owner }), operation: copied.operation, bytes: copied.bytes,
+        ref, owner: Object.freeze({ ...owner }), recipients: new Set(), operation: copied.operation, bytes: copied.bytes,
         evidence: copied.evidence, artifact: artifact?.key, pins: new Set(), active: false, expiresAt: 0,
       })
       pending(current).candidates.add(ref)
@@ -346,7 +356,7 @@ const layer = Layer.effect(
       if (!(baseline ? /^readbase_[a-f0-9]{32}$/ : /^readref_[a-f0-9]{32}$/).test(ref)) return yield* new ReferenceError({ reason: "malformed" })
       const now = yield* Clock.currentTimeMillis
       const entry = references.get(ref)
-      if (!entry?.active || entry.owner.sessionID !== sessionID)
+      if (!entry?.active || !accessible(entry, sessionID))
         return yield* new ReferenceError({ reason: "unavailable" })
       if (entry.expiresAt <= now) return yield* new ReferenceError({ reason: "expired" })
       const current = yield* CurrentInvocation
@@ -364,6 +374,26 @@ const layer = Layer.effect(
       return Object.freeze({ ref, operation: entry.operation, expiresAt: entry.expiresAt })
     })
 
+    const share = Effect.fn("ReadReferences.share")(function* (ref: string, fromSessionID: string, toSessionID: string) {
+      const current = yield* requireInvocation()
+      if ((current.sessionID !== fromSessionID && current.sessionID !== toSessionID) ||
+        !fromSessionID || !toSessionID || toSessionID.length > 256 ||
+        !/^(?:readref|readbase)_[a-f0-9]{32}$/.test(ref))
+        return yield* new ReferenceError({ reason: "unavailable" })
+      const now = yield* Clock.currentTimeMillis
+      if (current.closed) return yield* new ReferenceError({ reason: "inactive" })
+      const entry = references.get(ref)
+      if (!entry?.active || !accessible(entry, fromSessionID))
+        return yield* new ReferenceError({ reason: "unavailable" })
+      if (entry.expiresAt <= now) return yield* new ReferenceError({ reason: "expired" })
+      if (accessible(entry, toSessionID)) return
+      if (entry.recipients.size >= MAX_RECIPIENTS ||
+        metadataUsage() + Buffer.byteLength(toSessionID, "utf8") > MAX_METADATA_BYTES)
+        return yield* new ReferenceError({ reason: "capacity" })
+      // Records this recipient for the exact reference. Original TTL and source authorization stay unchanged.
+      entry.recipients.add(toSessionID)
+    })
+
     const resolve = (ref: string, sessionID: string) => resolveEntry(ref, sessionID, false)
     const resolveBaseline = Effect.fn("ReadReferences.resolveBaseline")(function* (id: string, sessionID: string) {
       const resolved = yield* resolveEntry(id, sessionID, true)
@@ -374,7 +404,7 @@ const layer = Layer.effect(
     const load = Effect.fn("ReadReferences.load")(function* (handle: ToolOutputStore.RetainedArtifact) {
       const current = yield* requireInvocation()
       const artifact = artifactOf(handle)
-      if (!artifact || artifact.sessionID !== current.sessionID)
+      if (!artifact || !canUseArtifact(current, artifact))
         return yield* new ReferenceError({ reason: "artifact" })
       pinArtifact(current, artifact)
       return yield* store.load(handle).pipe(Effect.mapError(() => new ReferenceError({ reason: "artifact" })))
@@ -406,7 +436,7 @@ const layer = Layer.effect(
       })
     }))
 
-    return Service.of({ retain, prepare, resolve, resolveBaseline, load, finish, cleanup })
+    return Service.of({ retain, prepare, share, resolve, resolveBaseline, load, finish, cleanup })
   }),
 )
 
@@ -513,7 +543,7 @@ function identity(operation: Operation) {
   return JSON.stringify([
     operation.source.canonical, operation.source.resource, operation.source.kind,
     operation.revision.kind, operation.revision.kind === "sha256" ? operation.revision.digest : "",
-    operation.representation,
+    operation.representation, operation.kind === "baseline" ? operation.scope : undefined,
   ])
 }
 

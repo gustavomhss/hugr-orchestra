@@ -32,6 +32,8 @@ import { SessionSchema } from "../session/schema"
 import { SessionStore } from "../session/store"
 import { SessionSubagentModels } from "../session/subagent-models"
 import { ToolRegistry } from "./registry"
+import { ReadReferences } from "./read-references"
+import { ReadSharing } from "./read-sharing"
 import { TaskBackground } from "./task-background"
 import { TaskGovernance } from "./task-governance"
 import { ToolText } from "./text"
@@ -87,6 +89,7 @@ const layer = Layer.effectDiscard(
     const permission = yield* PermissionV2.Service
     const sessions = yield* SessionV2.Service
     const store = yield* SessionStore.Service
+    const readReferences = yield* ReadReferences.Service
     const execution = yield* SessionExecution.Service
     const events = yield* EventV2.Service
     const policy = yield* SessionSubagentModels.Service
@@ -212,6 +215,10 @@ const layer = Layer.effectDiscard(
               delivery: recordedInput?.delivery ?? "queue",
               resume: false,
             })
+            yield* ReadSharing.transfer({
+              references: readReferences, sessions: store, location,
+              from: parent.id, to: child.id, text: admitted.prompt.text,
+            })
             const previous =
               admitted.promotedSeq === undefined
                 ? undefined
@@ -270,6 +277,10 @@ const layer = Layer.effectDiscard(
             if (reply.agent !== target.id)
               return yield* new ToolFailure({ message: `Task ${child.id} reply agent differs from the recorded child` })
             const settled = yield* governance.settle({ child, reply, admission, context })
+            yield* ReadSharing.transfer({
+              references: readReferences, sessions: store, location,
+              from: child.id, to: parent.id, text: settled.text,
+            })
             if (brief)
               yield* BoardThread.write(database.db, { id: `bno_${promptID}_r`, issue: brief.issue, kind: settled.blocked ? "question" : "return", author: target.id, body: settled.text, attempt: brief.attempt, sessionID: child.id }).pipe(Effect.orDie)
             return {
@@ -310,6 +321,7 @@ export const node: LayerNode.Node<never, never, typeof Node.tags.values.location
   layer,
   deps: [
     ToolRegistry.node,
+    ReadReferences.node,
     Location.node,
     AgentV2.node,
     Catalog.node,
