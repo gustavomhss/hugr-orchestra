@@ -7,7 +7,8 @@ type Stream = "stdout" | "stderr"
 type Event =
   | { type: "spawn"; pid: number | undefined }
   | { type: "error"; message: string; name: string; code?: unknown; syscall?: unknown; path?: unknown }
-  | { type: "exit" | "close"; code: number | null; signal: NodeJS.Signals | null }
+  | { type: "exit"; code: number | null; signal: NodeJS.Signals | null }
+  | { type: "close"; code: number | null; signal: NodeJS.Signals | null }
   | { type: "data"; stream: Stream; data: Uint8Array }
   | { type: "end"; stream: Stream }
   | { type: "stdin"; id: number }
@@ -71,6 +72,7 @@ export function makeMacWorkerChild(port: MessagePort): DesktopOmni.Spawned & { a
     else stream.once("drain", ack)
   }))
   const disconnected = () => dispatch(() => {
+    if (state.disconnected) return
     state.disconnected = true
     port.close()
     if (state.closed) { stdout.end(); stderr.end(); return }
