@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid]
 
 permissions:
   contents: read
@@ -296,5 +296,71 @@ jobs:
             native/omni/dist/omni/win32-arm64-msvc/proof.json
             native/omni/qa/out/windows-oracle-control.log
             native/omni/qa/out/windows-oracle-control/
+          if-no-files-found: warn
+          retention-days: 30
+
+  mac-pid:
+    name: macOS PID phase diagnostic (${{ matrix.target }})
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'mac-pid'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: darwin-arm64
+            arch: arm64
+          - os: macos-15-intel
+            target: darwin-x64
+            arch: x64
+    env:
+      HUGR_PROOF_HEAD: ${{ github.sha }}
+      HUGR_PROOF_ID: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          architecture: ${{ matrix.arch }}
+      - name: Build native instrumented binaries and fixture
+        run: |
+          node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
+          cargo build --locked --release -p omni-fixture
+      - name: Record spawn phase timestamps with both cleanup schedules
+        run: |
+          export HUGR_OMNI_ADDON="$PWD/dist/omni/$HUGR_PROOF_ID/hugr_omni.node"
+          export HUGR_OMNI_SUPERVISOR="$PWD/dist/omni/$HUGR_PROOF_ID/hugr-omni-supervisor"
+          for mode in successive settled; do
+            trace="$PWD/qa/out/macos-pid/$mode"
+            mkdir -p "$trace"
+            HUGR_OMNI_MAC_PID_TRACE="$trace" node scripts/k4-macos-pid-trace.mjs "${CARGO_TARGET_DIR:-target}/release/omni-fixture" "$mode" | tee "$trace/host.json"
+            for attempt in 1 2 3 4 5; do
+              if compgen -G "$trace/supervisor-*.tsv" >/dev/null; then break; fi
+              sleep "$attempt"
+            done
+            node -e '
+              const fs = require("node:fs"), assert = require("node:assert/strict");
+              const path = process.argv[1], receipt = require(path + "/host.json");
+              const file = fs.readdirSync(path).filter(n => /^supervisor-\d+\.tsv$/.test(n));
+              assert.equal(file.length, 1);
+              const rows = fs.readFileSync(path + "/" + file[0], "utf8").trim().split("\n").slice(1).map(l => l.split("\t"));
+              const requests = rows.filter(r => r[1] === "sup_spawn_request").slice(0, 48).map(r => r[3]);
+              const replies = rows.filter(r => r[1] === "sup_reply_enqueue").slice(0, 48);
+              assert.equal(requests.length, 48);
+              assert.deepEqual(replies.map(r => r[3]), requests);
+              assert.deepEqual(replies.map(r => Number(r[4])), receipt.samples.map(row => row.pid));
+            ' "$trace"
+          done
+      - name: Retain the raw phase observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-macos-pid-control-${{ matrix.target }}-${{ github.sha }}
+          path: |
+            native/omni/dist/omni/${{ matrix.target }}/proof.json
+            native/omni/qa/out/macos-pid/
           if-no-files-found: warn
           retention-days: 30
