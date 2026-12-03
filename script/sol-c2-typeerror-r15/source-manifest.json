@@ -1,0 +1,47 @@
+{
+  "schema": "sol-c2-typeerror-source-r15",
+  "entrypoint": "typeerror_getter_r15.py",
+  "testCount": 6,
+  "oracleCaseCount": 2,
+  "fixtureExecutionCount": 6,
+  "qualificationWorkflow": ".github/workflows/sol-c2-typeerror-r15.yml",
+  "qualificationFormat": "r13-handoff-results",
+  "frozenSourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2635,
+      "sha256": "821752cf58061227239c3b9f43bb1b666af4d904713cce047c6069acd024ee49"
+    },
+    {
+      "path": "fixtures/selective-error/error.ts",
+      "bytes": 6571,
+      "sha256": "ba8b9c636286254658c1f58fb691f75ae3e1cefbb892070f10863925d0597f57"
+    },
+    {
+      "path": "fixtures/selective-error/record.ts",
+      "bytes": 150,
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "path": "fixtures/selective-typeerror/error.ts",
+      "bytes": 6575,
+      "sha256": "d85bf8a5a1eb4fc490a057e33350fea23f3e3a6ac8be1944a32dc24951709da7"
+    },
+    {
+      "path": "fixtures/selective-typeerror/record.ts",
+      "bytes": 150,
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "path": "oracle.ts",
+      "bytes": 5352,
+      "sha256": "9c018fc8618220723e00711e5ee885cd9e1e1bdc08351202b1433f2623e3d4cb"
+    },
+    {
+      "path": "typeerror_getter_r15.py",
+      "bytes": 29941,
+      "sha256": "542ce415ce585dfb82b5cd06ea473d1b6cb7ba56ff3444fc51b35297c7e108fc"
+    }
+  ]
+}
