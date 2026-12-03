@@ -78,7 +78,12 @@ jobs:
           [[ "$EXPECT_LIVE_TREE" == true ]]
           [[ "$MIGRATED_PROFILE" == true ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN" |
-            jq -e '.status == "completed" and .conclusion == "success" and .path == ".github/workflows/omni-desktop-smoke.yml"' >/dev/null
+            jq -e '.status == "completed" and .path == ".github/workflows/omni-desktop-smoke.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN/jobs?per_page=100" |
+            jq -e '.jobs | any(.name == "Package current dev for Mac Intel" and
+              (.steps | any(.name == "Build actual macOS Desktop side by side" and .conclusion == "success")) and
+              (.steps | any(.name == "Archive app bundle and build provenance" and .conclusion == "success")) and
+              (.steps | any(.name == "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02" and .conclusion == "success")))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN/artifacts?per_page=100" |
             jq -e 'any(.artifacts[]; .name == "activity-monitor-mac-intel" and .expired == false)' >/dev/null
       - name: Checkout the requested source
