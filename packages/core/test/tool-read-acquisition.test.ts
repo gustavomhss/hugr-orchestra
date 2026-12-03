@@ -192,13 +192,17 @@ describe("ReadToolFileSystem acquisition", () => {
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
       yield* fs.ensureDir(path.join(directory, "folder"))
-      for (const name of ["a\nname.txt", "b.txt", "c.txt"])
+      // Win32 cannot create paths containing a newline. Exercise quoting directly on every platform.
+      const newlineName = "a\nname.txt"
+      const selectedName = process.platform === "win32" ? "a name.txt" : newlineName
+      for (const name of [selectedName, "b.txt", "c.txt"])
         yield* files.writeFileString(path.join(directory, name), name)
       const full = yield* ReadToolFileSystem.list(fs, directory)
       const selected = yield* ReadToolFileSystem.list(fs, directory, { offset: 2, limit: 1 })
       const acquisition = ReadToolFileSystem.observation(selected)?.acquisition
-      const rendered = JSON.stringify("a\nname.txt")
+      const rendered = process.platform === "win32" ? selectedName : JSON.stringify(newlineName)
 
+      expect(ReadEvidence.directoryText([{ path: newlineName }])).toBe('"a\\nname.txt"')
       expect(acquisition).toEqual({
         source: { canonical: directory, resource: directory, kind: "directory" },
         revision: {
