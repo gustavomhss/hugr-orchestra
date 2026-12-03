@@ -1,6 +1,6 @@
 import { ReadEvaluationConfig } from "./read-evaluation-config"
 
-export type Meter = { inputTokens?: number; outputTokens?: number; cost?: number }
+export type Meter = { inputTokens?: number; outputTokens?: number; cachedInputTokens?: number; cost?: number }
 export type Charge = {
   attempt: string
   reserved: number

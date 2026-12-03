@@ -13,9 +13,16 @@ import { ReadEvaluationSurface } from "../test/fixture/read-evaluation-surface"
 import { ReadEvaluationConfig } from "../test/fixture/read-evaluation-config"
 import { ReadEvaluationBudget } from "../test/fixture/read-evaluation-budget"
 import { ReadEvaluationTransport } from "../test/fixture/read-evaluation-transport"
+import { ReadEvaluationIntegrity } from "../test/fixture/read-evaluation-integrity"
 import { ReadEvaluationDriver } from "../test/fixture/read-evaluation-driver"
 import { ReadEvaluationReport } from "../test/fixture/read-evaluation-report"
 
+type FrozenAdapter = {
+  scenario: Omit<ReadEvaluationCases.Scenario,"files">
+  filesBase64: Record<string,string>
+  filesSHA256: Record<string,string>
+  hash: string
+}
 const repository = path.resolve(import.meta.dir, "../../..")
 const output = path.resolve(process.env.READ_EVAL_OUTPUT ?? path.join(repository, ".read-evaluation"))
 const sourceSha = process.env.GITHUB_SHA ?? "UNPINNED"
@@ -24,6 +31,7 @@ const [mode, modelSlug, repetitionText, scenarioID, variantText] = process.argv.
 if (mode === "freeze") await freeze(modelSlug === "--dry")
 else if (mode === "timing") await timing(modelSlug ?? "0")
 else if (mode === "probe") await probe(modelSlug, repetitionText)
+else if (mode === "validate-adapters") await validateAdapters()
 else if (mode === "episode") await episode(modelSlug, Number(repetitionText), scenarioID, variantText)
 else if (mode === "report") await report()
 else throw new Error("Use freeze, timing, probe, episode or report")
@@ -35,7 +43,7 @@ async function freeze(dry: boolean) {
   if (!dry && (!/^[a-f0-9]{40}$/.test(run.qualifiedSourceSha) || !run.deterministicRunURL.includes("/actions/runs/") ||
     run.approvedMaximumUSD !== ReadEvaluationConfig.settings.totalUSD || sourceSha === "UNPINNED"))
     throw new Error("Freeze requires a qualified product SHA, deterministic Actions receipt and the approved $20 ceiling")
-  const adapterFixtures = []
+  const adapterFixtures: FrozenAdapter[] = []
   for (const adapter of adapters) {
     const { prepare,files,...scenario } = adapter
     const snapshot = await Effect.runPromise(ReadEvaluationFixture.withFixture(files,({root}) =>
@@ -80,6 +88,21 @@ async function freeze(dry: boolean) {
             normalized.push({ model: profile.id, variant, scenario: scenario.id, body: prepared.body,
               bytes: Buffer.byteLength(JSON.stringify(prepared.body)) })
           }
+      for (const profile of ReadEvaluationConfig.profiles)
+        for (const fixture of adapterFixtures) {
+          const prepared = yield* LLMClient.prepare(ReadEvaluationDriver.request(profile,"prepare-only",definitions.C2,
+            [Message.user(fixture.scenario.prompts[0])]))
+          normalized.push({model:profile.id,variant:"C2",scenario:fixture.scenario.id,body:prepared.body,
+            bytes:Buffer.byteLength(JSON.stringify(prepared.body))})
+        }
+      const normalizedProbes = []
+      for (const profile of ReadEvaluationConfig.profiles)
+        for (const variant of ["common","C0","C1","C2"]) {
+          const tools = variant === "common" ? definitions.C2.filter((item) => item.name === "grep") : definitions[variant]
+          const prepared = yield* LLMClient.prepare(LLM.updateRequest(ReadEvaluationDriver.request(profile,"prepare-only",tools,
+            [Message.user("Reply OK. Do not call a tool.")]),{toolChoice:"none"}))
+          normalizedProbes.push({model:profile.id,variant,body:prepared.body,bytes:Buffer.byteLength(JSON.stringify(prepared.body))})
+        }
       return {
         version: 1, frozenAt: new Date().toISOString(), sourceSha, ...run,
         settings: ReadEvaluationConfig.settings, profiles: ReadEvaluationConfig.profiles,
@@ -87,11 +110,14 @@ async function freeze(dry: boolean) {
         definitions,
         definitionHashes: Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
           [variant, hash(JSON.stringify(definitions[variant]))])),
+        normalizedReadDefinitionBytes: Object.fromEntries(normalized.filter((item) => item.scenario === "R01").map((item) =>
+          [item.model + ":" + item.variant,nativeReadBytes(item.body)])),
         descriptionWords: Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
           [variant, definitions[variant].find((item) => item.name === "read")!.description.trim().split(/\s+/).length])),
         definitionBytes: Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
           [variant, Buffer.byteLength(JSON.stringify(definitions[variant].find((item) => item.name === "read")))])),
         normalizedInitialBodies: normalized,
+        normalizedProbeBodies: normalizedProbes,
         fixtures: ReadEvaluationCases.scenarios.map((scenario) => ({
           ...scenario, hash: ReadEvaluationDriver.fixtureHash(scenario),
           filesSHA256: Object.fromEntries(Object.entries(scenario.files).map(([name,text]) => [name,hash(text)])),
@@ -126,7 +152,7 @@ async function freeze(dry: boolean) {
   console.log("READ_EVAL_MANIFEST " + JSON.stringify({
     sourceSha, qualifiedSourceSha: run.qualifiedSourceSha, hash: hash(JSON.stringify(manifest)),
     coreEpisodes: coreEpisodes.length, adapterEpisodes: adapterEpisodes.length, episodes: manifest.episodes.length, probes: manifest.probes.length,
-    definitionBytes: manifest.definitionBytes, descriptionWords: manifest.descriptionWords, dry,
+    canonicalDefinitionBytes: manifest.definitionBytes, normalizedReadDefinitionBytes: manifest.normalizedReadDefinitionBytes, descriptionWords: manifest.descriptionWords, dry,
   }))
 }
 
@@ -205,6 +231,51 @@ async function probe(slug: string, variantText: string) {
     costUSD: attempts.reduce((sum,item) => sum + (item.charge?.charged ?? 0),0), error: result.error }))
 }
 
+async function validateAdapters() {
+  const manifest = await frozen()
+  const checks = []
+  const calls: Record<string,unknown> = {
+    A01:{path:"renewal.xlsx",select:{cells:{sheet:"Renewals",range:"A4:D4"}}},
+    A02:{path:"memo.pdf",select:{pages:{from:3,to:3}}},
+    A03:{path:"records.csv",select:{rows:{from:3,to:3}}},
+    A04:{path:"service.log",select:{log:{tail:5}}},
+    A05:{path:"ledger-repo",select:{git:{revision:"approved-review",path:"release.txt"}}},
+  }
+  for (const frozen of manifest.adapterFixtures) {
+    const scenario: ReadEvaluationCases.Scenario = { ...frozen.scenario,
+      files:Object.fromEntries(Object.entries(frozen.filesBase64).map(([name,value]) =>
+        [name,new Uint8Array(Buffer.from(value,"base64"))])) }
+    if (ReadEvaluationDriver.fixtureHash(scenario) !== frozen.hash) throw new Error("Frozen adapter byte round-trip changed")
+    const checked = await Effect.runPromise(ReadEvaluationFixture.withFixture(scenario.files,({root,call}) =>
+      Effect.gen(function* () {
+        const outcomes = []
+        for (let phase = 0; phase < scenario.prompts.length; phase++) {
+          if (phase > 0 && scenario.rotation) {
+            yield* Effect.promise(() => rename(path.join(root,scenario.rotation!.path),path.join(root,scenario.rotation!.rotated)))
+            yield* Effect.promise(() => Bun.write(path.join(root,scenario.rotation!.path),scenario.rotation!.text))
+          }
+          const result = yield* call("read",calls[scenario.id],scenario.id + "-" + phase)
+          if (result.result.type === "error") throw new Error("Frozen adapter read failed: " + ReadEvaluationSurface.resultText(result.result))
+          const native = result.output?.structured
+          const receipt = native !== null && typeof native === "object" && "read" in native ? native.read : undefined
+          const integrity = yield* Effect.promise(() => ReadEvaluationIntegrity.inspect({
+            scenario,root,phase,callID:scenario.id + "-" + phase,receipt,native,result:result.result,
+            artifacts:new Set(result.outputPaths ?? []),
+          }))
+          if (integrity.violations.length) throw new Error(JSON.stringify(integrity.violations))
+          const text = ReadEvaluationSurface.resultText(result.result)
+          const markers = phase === scenario.prompts.length-1 ? scenario.evidence : scenario.initialEvidence
+          if (!(markers ?? []).every((marker) => text.includes(marker))) throw new Error("Frozen adapter evidence missing: " + scenario.id)
+          outcomes.push({phase,checked:integrity.checked,bytes:Buffer.byteLength(text)})
+        }
+        return outcomes
+      })))
+    checks.push({id:scenario.id,hash:frozen.hash,checks:checked})
+  }
+  await writeJSON(path.join(output,"adapter-validation.json"),{sourceSha,checks})
+  console.log("READ_EVAL_ADAPTER_VALIDATION " + JSON.stringify({sourceSha,checks}))
+}
+
 async function timing(sample: string) {
   const source = Array.from({ length: 200 }, (_, index) =>
     "export function timing" + index + "() { return " + index + " }\n").join("")
@@ -274,7 +345,7 @@ async function frozen() {
   const manifest = await Bun.file(path.join(output,"manifest.json")).json() as {
     sourceSha: string; definitionHashes: Record<string,string>;
     fixtures: { id: string; hash: string }[]; episodes: { id: string }[];
-    adapterFixtures: { scenario: Omit<ReadEvaluationCases.Scenario,"files">; filesBase64: Record<string,string>; hash:string }[]
+    adapterFixtures: FrozenAdapter[]
   }
   if (manifest.sourceSha !== sourceSha) throw new Error("Frozen manifest belongs to another source")
   return manifest
@@ -299,3 +370,15 @@ async function writeJSON(file: string,value: unknown,secret = "") {
   await rename(file + ".tmp",file)
 }
 function hash(value: string | Uint8Array) { return createHash("sha256").update(value).digest("hex") }
+
+function nativeReadBytes(body: Readonly<Record<string,unknown>>) {
+  const tools = body.tools
+  if (!Array.isArray(tools)) throw new Error("Normalized provider request omitted tools")
+  const read = tools.find((value: unknown) => {
+    if (!value || typeof value !== "object" || !("function" in value)) return false
+    const fn = value.function
+    return fn !== null && typeof fn === "object" && "name" in fn && fn.name === "read"
+  })
+  if (!read) throw new Error("Normalized provider request omitted read definition")
+  return Buffer.byteLength(JSON.stringify(read))
+}

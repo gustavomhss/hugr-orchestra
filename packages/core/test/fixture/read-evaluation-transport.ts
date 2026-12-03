@@ -10,6 +10,7 @@ export type Attempt = {
   status?: number
   response?: string
   error?: string
+  usage?: ReadEvaluationBudget.Meter
   charge?: ReadEvaluationBudget.Charge
 }
 
@@ -45,7 +46,8 @@ export function transport(input: {
       attempt.status = response.status
       const raw = await boundedText(response.clone(), ReadEvaluationConfig.settings.maxResponseBytes)
       attempt.response = redact(raw, input.secret)
-      await input.budget.settle(attempt.charge, usage(raw))
+      attempt.usage = usage(raw)
+      await input.budget.settle(attempt.charge, attempt.usage)
       return response
     } catch (error) {
       attempt.error = redact(error instanceof Error ? error.message : "transport-failure", input.secret).slice(0,500)
@@ -73,10 +75,12 @@ export function usage(raw: string): ReadEvaluationBudget.Meter | undefined {
     const inputTokens = finite(meter.prompt_tokens)
     const outputTokens = finite(meter.completion_tokens)
     const cost = finite(meter.cost)
+    const cachedInputTokens = finite(record(meter.prompt_tokens_details)?.cached_tokens)
     result = { ...result,
       ...(inputTokens !== undefined ? { inputTokens } : {}),
       ...(outputTokens !== undefined ? { outputTokens } : {}),
       ...(cost !== undefined ? { cost } : {}),
+      ...(cachedInputTokens !== undefined ? { cachedInputTokens } : {}),
     }
   }
   return result

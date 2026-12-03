@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Effect, Layer } from "effect"
-import { LLMClient, Message } from "@orchestra/llm"
+import { LLMClient, Message, Usage } from "@orchestra/llm"
 import { FetchHttpClient } from "effect/unstable/http"
 import { RequestExecutor } from "@orchestra/llm/route"
 import { it } from "./lib/effect"
@@ -190,6 +190,27 @@ describe("read model evaluation qualification", () => {
       source:{canonical:"/fixture/small.ts",kind:"file"},revision:{kind:"sha256",digest:"0".repeat(64)},
     } })
     expect(revision.violations[0].kind).toBe("revision")
+  })
+
+  test("counts every sent retry and excludes incomplete or zero-attempt usage from paired totals", () => {
+    const episode: ReadEvaluationDriver.Episode = {
+      id:"retry",model:"openai/gpt-5.5",variant:"C2",repetition:0,condition:"cold",scenario:"R01",
+      fixtureHash:"fixture",sourceSha:"source",status:"completed",success:true,answerCorrect:true,evidenceCorrect:true,
+      denialObserved:false,compactionVerified:true,compactionFinalVerified:true,violations:[],phaseAnswers:[],calls:[],
+      parser:[],warmupMs:0,setupMs:0,taskMs:0,totalMs:0,processElapsedMs:0,chargesUSD:0,
+      turns:[{phase:0,prepared:{},preparedBytes:1,milliseconds:1,response:{
+        message:Message.assistant("ok"),events:[],usage:Usage.from({inputTokens:200,outputTokens:20}),finishReason:"stop",
+      }}],
+      attempts:[
+        {id:"retry0",request:{},requestBytes:1,milliseconds:1,sent:true,usage:{inputTokens:100,outputTokens:10}},
+        {id:"retry1",request:{},requestBytes:1,milliseconds:1,sent:true,usage:{inputTokens:200,outputTokens:20}},
+      ],
+    }
+    expect(ReadEvaluationDriver.summary(episode)).toMatchObject({inputTokens:300,outputTokens:30,usageComplete:true,httpAttempts:2})
+    delete episode.attempts[0].usage
+    expect(ReadEvaluationDriver.summary(episode)).toMatchObject({inputTokens:null,outputTokens:null,knownInputTokens:200,knownOutputTokens:20,usageComplete:false})
+    episode.attempts.length = 0
+    expect(ReadEvaluationDriver.summary(episode)).toMatchObject({inputTokens:null,outputTokens:null,knownInputTokens:null,usageComplete:false,httpAttempts:0})
   })
 
   test("refuses live evaluation without both opt-in and key", async () => {

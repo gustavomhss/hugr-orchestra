@@ -291,6 +291,11 @@ export function summary(episode: Episode) {
   const parserMs = episode.parser.reduce((sum, item) => sum + item.milliseconds, 0)
   const toolMs = episode.calls.reduce((sum, item) => sum + item.milliseconds, 0)
   const usage = episode.turns.flatMap((turn) => turn.response?.usage ? [turn.response.usage] : [])
+  const sent = episode.attempts.filter((attempt) => attempt.sent)
+  const input = sent.flatMap((attempt) => attempt.usage?.inputTokens !== undefined ? [attempt.usage.inputTokens] : [])
+  const output = sent.flatMap((attempt) => attempt.usage?.outputTokens !== undefined ? [attempt.usage.outputTokens] : [])
+  const cached = sent.flatMap((attempt) => attempt.usage?.cachedInputTokens !== undefined ? [attempt.usage.cachedInputTokens] : [])
+  const usageComplete = sent.length > 0 && input.length === sent.length && output.length === sent.length
   return {
     id: episode.id, model: episode.model, variant: episode.variant, repetition: episode.repetition,
     scenario: episode.scenario, condition: episode.condition, status: episode.status,
@@ -308,10 +313,13 @@ export function summary(episode: Episode) {
     }).length,
     httpAttempts: episode.attempts.filter((attempt) => attempt.sent).length,
     admissionFailures: episode.attempts.filter((attempt) => !attempt.sent).length,
-    inputTokens: usage.length ? usage.reduce((sum, item) => sum + (item.inputTokens ?? 0), 0) : null,
-    outputTokens: usage.length ? usage.reduce((sum, item) => sum + (item.outputTokens ?? 0), 0) : null,
-    cachedInputTokens: usage.length ? usage.reduce((sum, item) => sum + (item.cacheReadInputTokens ?? 0), 0) : null,
-    usageComplete: usage.length === episode.turns.length && usage.every((item) => item.inputTokens !== undefined && item.outputTokens !== undefined),
+    inputTokens: usageComplete ? input.reduce((sum,value) => sum+value,0) : null,
+    outputTokens: usageComplete ? output.reduce((sum,value) => sum+value,0) : null,
+    knownInputTokens: input.length ? input.reduce((sum,value) => sum+value,0) : null,
+    knownOutputTokens: output.length ? output.reduce((sum,value) => sum+value,0) : null,
+    cachedInputTokens: sent.length && cached.length === sent.length ? cached.reduce((sum,value) => sum+value,0) : null,
+    successfulTurnCachedInputTokens: usage.length ? usage.reduce((sum,item) => sum+(item.cacheReadInputTokens ?? 0),0) : null,
+    usageComplete,
     costUSD: episode.chargesUSD,
     accounting: [...new Set(episode.attempts.map((item) => item.charge?.accounting).filter(Boolean))],
     taskMs: episode.taskMs, totalMs: episode.totalMs, processElapsedMs: episode.processElapsedMs, setupMs: episode.setupMs,

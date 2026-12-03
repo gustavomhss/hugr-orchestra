@@ -14,7 +14,7 @@ The core comparison contains **180 task episodes**: ten scenarios, three model-f
 - Repetition 0 is cold. Repetitions 1 and 2 prewarm the same unrelated TypeScript parser input for every variant. Each task runs in a fresh Bun process with a new fixture directory, Session graph and retention store. Five additional fresh processes measure ordinary reads and first/warm structural calls independently.
 - At most three model jobs run concurrently while the epic suite is active.
 
-Before any live request, `freeze` writes the actual definitions and 60 normalized initial core request bodies, source SHA, deterministic gate URL, exact fixture hashes and expected answers, provider settings, ordered 190-episode schedule and eight probes. Binary adapter fixtures and the Git object database are generated once and retained as exact bytes for both models. A model episode checks its fixture and definition hash against that manifest.
+Before any live request, `freeze` writes the actual definitions and normalized initial core/adapter request bodies plus all eight accounting probes, source SHA, deterministic gate URL, exact fixture hashes and expected answers, provider settings, ordered 190-episode schedule and eight probes. Binary adapter fixtures and the Git object database are generated once and retained as exact bytes for both models. A model episode checks its fixture and definition hash against that manifest.
 
 ## Controls and execution
 

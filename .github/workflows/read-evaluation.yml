@@ -33,7 +33,9 @@ jobs:
       - uses: ./.github/actions/ripgrep
       - uses: ./.github/actions/omni-binaries
       - name: Freeze definitions, normalized bodies, exact fixtures and budget
-        run: bun packages/core/script/read-evaluation.ts freeze
+        run: |
+          bun packages/core/script/read-evaluation.ts freeze
+          bun packages/core/script/read-evaluation.ts validate-adapters
       - name: Measure separate cold and warm structural timing
         run: |
           for sample in 0 1 2 3 4; do

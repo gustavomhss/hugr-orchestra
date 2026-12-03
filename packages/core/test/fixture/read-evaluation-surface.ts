@@ -1,4 +1,4 @@
-import { ToolDefinition, type ToolResultValue } from "@orchestra/llm"
+import { ToolDefinition, type ToolResultValue, type ToolContent } from "@orchestra/llm"
 
 export type Variant = "C0" | "C1" | "C2"
 export const variants: readonly Variant[] = ["C0", "C1", "C2"]
@@ -70,7 +70,7 @@ export function surface(variant: Variant) {
     },
     project(result: ToolResultValue): ToolResultValue {
       if (result.type === "content") return {
-        type: "content", value: result.value.map((part) => part.type === "text" ? { ...part, text: transform(part.text) } : part),
+        type: "content", value: result.value.map((part: ToolContent) => part.type === "text" ? { ...part, text: transform(part.text) } : part),
       }
       if (typeof result.value === "string") return { ...result, value: transform(result.value) }
       return result
@@ -80,7 +80,7 @@ export function surface(variant: Variant) {
 
 export function resultText(result: ToolResultValue) {
   if (typeof result.value === "string") return result.value
-  if (result.type === "content") return result.value.flatMap((part) => part.type === "text" ? [part.text] : []).join("\n")
+  if (result.type === "content") return result.value.flatMap((part: ToolContent) => part.type === "text" ? [part.text] : []).join("\n")
   return JSON.stringify(result.value) ?? ""
 }
 

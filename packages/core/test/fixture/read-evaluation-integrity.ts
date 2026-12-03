@@ -123,7 +123,7 @@ function gitBytes(files: Readonly<Record<string,string | Uint8Array>>,repository
   }
   if (selected !== git.object) return
   const target = object(selected)
-  return target?.kind === git.kind ? target.body : undefined
+  return target && target.kind === git.kind ? target.body : undefined
 }
 
 function decoded(text: string) {
