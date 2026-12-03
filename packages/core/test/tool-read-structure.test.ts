@@ -491,7 +491,7 @@ describe("structural read through canonical settlement", () => {
       const first = page.candidates?.[0]
       if (!first) throw new Error("Expected expandable source")
       const expanded = yield* settleTool(registry, call({ ref: first.ref }, "auto-expand"))
-      expect(selection(expanded).content).toBe(parts[0]!.trimEnd())
+      expect(selection(expanded).content).toBe(parts[0])
       expect(receipt(expanded).revision.digest).toBe(createHash("sha256").update(source).digest("hex"))
       const literal = yield* settleTool(registry, call({ path: "large.ts", offset: 1 }, "auto-literal"))
       expect(nativeText(literal)).toBe(source)
