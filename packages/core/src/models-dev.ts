@@ -137,8 +137,6 @@ export type Provider = Schema.Schema.Type<typeof Provider>
 
 export const Event = ModelsDev.Event
 
-declare const ORCHESTRA_MODELS_DEV_JSON: string | undefined
-
 export interface Interface {
   readonly get: () => Effect.Effect<Record<string, Provider>>
   readonly refresh: (force?: boolean) => Effect.Effect<void>
@@ -199,12 +197,6 @@ const layer = Layer.effect(
       Effect.map((v) => v as Record<string, Provider> | undefined),
     )
 
-    const loadSnapshot = Effect.sync(() => {
-      if (typeof ORCHESTRA_MODELS_DEV_JSON === "undefined") return
-      // The build verifies this snapshot before embedding it.
-      return JSON.parse(ORCHESTRA_MODELS_DEV_JSON) as Record<string, Provider>
-    })
-
     const fetchAndWrite = Effect.fn("ModelsDev.fetchAndWrite")(function* () {
       const text = yield* fetchApi()
       const tempfile = `${filepath}.${process.pid}.${Date.now()}.tmp`
@@ -223,7 +215,8 @@ const layer = Layer.effect(
     const populate = Effect.gen(function* () {
       const fromDisk = yield* loadFromDisk
       if (fromDisk) return fromDisk
-      const snapshot = yield* loadSnapshot
+      const { packagedSnapshot } = yield* Effect.promise(() => import("./models-dev-embedded"))
+      const snapshot = packagedSnapshot()
       if (snapshot) return snapshot
       if (Flag.ORCHESTRA_DISABLE_MODELS_FETCH) return {}
       // Flock is cross-process: concurrent Orchestra CLIs can race on this cache file.
