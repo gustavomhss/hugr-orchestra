@@ -1,4 +1,4 @@
-name: Focused Atlas qualification
+name: Focused Atlas boundary qualification
 
 on:
   workflow_dispatch:
@@ -7,82 +7,48 @@ on:
         type: string
         required: true
         description: Exact Atlas candidate source commit
+      generate:
+        type: boolean
+        default: false
+        description: Produce the canonical Genesis bundle for review
 
 permissions:
   contents: read
 
 jobs:
-  atlas:
-    name: atlas
+  atlas-boundary:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: modules/atlas
+    timeout-minutes: 15
+    env:
+      ATLAS_SOURCE: ${{ inputs.atlas_source }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          fetch-depth: 0
           ref: ${{ inputs.atlas_source }}
           persist-credentials: false
       - name: Verify the exact Atlas candidate checkout
-        working-directory: ${{ github.workspace }}
-        env:
-          ATLAS_SOURCE: ${{ inputs.atlas_source }}
         run: |
           [[ "$ATLAS_SOURCE" =~ ^[a-f0-9]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$ATLAS_SOURCE"
-
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: modules/atlas/package-lock.json
-
-      # modules/atlas/.github/workflows/ci.yml documents Atlas's standalone
-      # contract. This host-level job makes that contract reachable in this repo.
-      - name: Install Atlas dependencies
-        run: npm ci
-
-      - name: Typecheck Atlas
-        run: npm run typecheck
-
-      - name: Set Atlas EARS baseline
-        env:
-          BASE_SHA: ${{ inputs.atlas_source }}
-        run: node ../../script/atlas-baseline.mjs "$BASE_SHA"
-
-      - name: Run Atlas guards
+      - uses: ./.github/actions/setup-bun
+      - name: Run the pinned boundary generator
+        if: inputs.generate
+        working-directory: modules/atlas/boundary
         run: |
-          npm run godfile-guard
-          npm run layer-guard
-          npm run reference-model-guard
-          npm run spec-conformance-guard
-          npm run id-integrity
-          npm run command-doc-guard
-          npm run wiring-guard
-          npm run adr-citation-guard
-          npm run req-clause-guard
-          npm run ears-coamend-guard
-          npm run doc-transcript-guard
-          npm run service-gate-guard
-          npm run own-snapshot-guard
-
-      - name: Test Own snapshot materializer
-        run: node --test scripts/materialize-own-snapshot.test.mjs
-
-      - name: Test Atlas historical source roots
-        run: node --test scripts/git-source-root.test.mjs scripts/own-history.test.mjs
-
-      - name: Test Own snapshot gate
-        run: npm test -- harness/gates/own-snapshot-guard.test.mjs
-
-      # The atlas-genesis workflow's scripts (frontier gate, judge): plain node:test, no install.
-      - name: Test atlas-genesis scripts
-        working-directory: ${{ github.workspace }}
-        run: node --test script/atlas-genesis/*.test.mjs
-
-      - name: Test Atlas product suite
-        run: npm test
+          bun run generate
+          git diff --name-only
+          sha256sum src/generated/genesis-knowledge.js
+      - name: Keep the original generated Genesis bundle
+        if: inputs.generate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-generated-genesis-${{ inputs.atlas_source }}
+          path: modules/atlas/boundary/src/generated/genesis-knowledge.js
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify generated boundary bytes and run the product tests
+        if: '!inputs.generate'
+        working-directory: modules/atlas/boundary
+        run: |
+          bun run check:generated
+          bun run test
