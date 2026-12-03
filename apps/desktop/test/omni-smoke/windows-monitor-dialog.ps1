@@ -270,6 +270,26 @@ do {
         $missing += "Target UUID: " + $statement.targetUUID
       }
     }
+    if ($statement.archiveName) {
+      $archiveLine = @($detail -split "`r?`n" | Where-Object {
+        [regex]::IsMatch((Normalize-Ocr $_), [regex]::Escape('Pinned artifact installer'), [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+      } | Select-Object -First 1)[0]
+      $archiveNamePattern = [regex]::Escape([string]$statement.archiveName).Replace('1_', '[1Il]_')
+      if (!$archiveLine -or ![regex]::IsMatch([string]$archiveLine, $archiveNamePattern, [Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
+        $missing += "Archive filename: " + $statement.archiveName
+      }
+    }
+    if ($statement.archiveUUID) {
+      $idLine = @($detail -split "`r?`n" | Where-Object {
+        [regex]::IsMatch($_, '(?i)^\s*ID\s*[^0-9a-z\r\n]{1,3}\s*"?[0-9a-fOIl]{8}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{12}')
+      } | Select-Object -First 1)[0]
+      $idMatch = [regex]::Match([string]$idLine,
+        '(?i)^\s*ID\s*[^0-9a-z\r\n]{1,3}\s*"?([0-9a-fOIl]{8}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{12})')
+      $observedID = $idMatch.Groups[1].Value.ToLowerInvariant().Replace('o', '0').Replace('i', '1').Replace('l', '1')
+      if (!$idMatch.Success -or $observedID -cne ([string]$statement.archiveUUID).ToLowerInvariant()) {
+        $missing += "Archive ID: " + $statement.archiveUUID
+      }
+    }
     if ($missing.Count -ne 0 -or $target -eq [IntPtr]::Zero) {
       $inventory = ConvertTo-Json -InputObject @($controls) -Compress
       throw "The native dialog did not expose the bound statement and decision button. Missing: $missing. OCR: $detail. Child controls: $inventory"

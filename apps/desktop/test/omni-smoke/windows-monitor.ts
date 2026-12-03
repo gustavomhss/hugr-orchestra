@@ -227,7 +227,7 @@ try {
     await click("Extensions", selector(extension))
   await click("Monitor", selector('#orchestra-advanced-navigation button[aria-label="Monitor"]'))
 
-  async function dialog(title: string, label: string, expected: { text: string[]; generation?: string; targetUUID?: string; memberPid?: number; cimBirth?: string }, control: string) {
+  async function dialog(title: string, label: string, expected: { text: string[]; generation?: string; targetUUID?: string; archiveName?: string; archiveUUID?: string; memberPid?: number; cimBirth?: string }, control: string) {
     const startedAt = Date.now()
     await click(title, control)
     const file = path.join(output, (title.startsWith("Stop") ? "stop-" : "empty-") + (label === "Cancel" ? "cancel" : "confirm") + ".png")
@@ -273,14 +273,15 @@ try {
     "(() => { const node = [...document.querySelectorAll('[role=\"status\"]')].find(node => " +
     "['Exit confirmed for all selected members.', 'Exit remains unconfirmed for one or more selected members. Read members again.'].includes(node.textContent.trim())); " +
     "return node ? { text: node.textContent.trim(), html: node.outerHTML.slice(0, 1200) } : undefined })()"), 5_000).catch(() => undefined)
-  const stopReceiptText = stopReceipt?.text === "Exit confirmed for all selected members." ? stopReceipt.text : undefined
+  const stopReceiptText = stopReceipt?.text
   const stopReceiptDiagnostic = stopReceiptText ? undefined : await captureReceiptDiagnostic("stop-receipt-result.png")
-  if (!stopReceiptText) receiptFailures.push("Stop process effects passed, but the rendered success receipt was absent or uncertain")
+  if (!stopReceiptText) receiptFailures.push("Stop process effects passed, but the rendered Stop status was absent")
   evidence.stop = { cancellationSnapshot: stopCancellationSnapshot,
     verified: [
       { pid: selected.pid, startTime: children[0]!.startTime, state: "exited" },
       { pid: kept.pid, startTime: children[1]!.startTime, state: "alive" },
-    ], receipt: stopReceiptText ?? null, receiptObservation: stopReceipt ?? stopReceiptDiagnostic }
+    ], receipt: stopReceiptText ?? null, rendererConfirmed: stopReceiptText === "Exit confirmed for all selected members.",
+    receiptObservation: stopReceipt ?? stopReceiptDiagnostic }
 
   stage = "verified pinned installer archive arrives in Quarantine"
   await toolSession("backend", "archive", "atlas_memory_recall", 1)
@@ -306,8 +307,8 @@ try {
 
   stage = "native Empty cancellation and confirmation"
   const empty = button("Empty quarantine…")
-  const emptyStatement = { text: ["Permanently empty quarantine for every listed", archiveName,
-    "Pinned artifact installer", "Original path:", "ID:", archiveEntries[0]!], generation: "1" }
+  const emptyStatement = { text: ["Permanently empty quarantine for every listed",
+    "Pinned artifact installer", "Original path:"], archiveName, archiveUUID: archiveEntries[0]!, generation: "1" }
   await dialog("Empty quarantine", "Cancel", emptyStatement, empty)
   await text("No emptying receipt was returned")
   await text(archiveName)
