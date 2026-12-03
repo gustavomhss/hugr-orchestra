@@ -1,6 +1,10 @@
 import { expect, test } from "bun:test"
 import { pollOwnedServeHealth, probeOwnedServeHealth } from "./owned-serve"
 
+async function bounded<A>(promise: Promise<A>, phase: string) {
+  return Promise.race([promise, Bun.sleep(4000).then(() => { throw new Error(`timed out: ${phase}`) })])
+}
+
 async function fixture(version = "1.2.3") {
   const password = "fixture-password"
   const authorization = `Basic ${Buffer.from(`orchestra:${password}`).toString("base64")}`
@@ -40,7 +44,7 @@ test("listener hint joins a stalled authenticated probe before retrying once", a
   const hint = new AbortController()
   const ready = pollOwnedServeHealth(test.check, stop.signal, hint.signal)
   try {
-    await test.first
+    await bounded(test.first, "first request")
     hint.abort()
     hint.abort()
     await Promise.race([ready, Bun.sleep(2500).then(() => { throw new Error("hint did not wake the probe") })])
@@ -50,9 +54,9 @@ test("listener hint joins a stalled authenticated probe before retrying once", a
   } finally {
     stop.abort()
     test.server.stop(true)
-    await ready.catch(() => {})
+    await bounded(ready.catch(() => {}), "probe cleanup")
   }
-})
+}, 10_000)
 
 test("a listener hint cannot accept a different server version", async () => {
   const test = await fixture("1.2.2")
@@ -60,16 +64,16 @@ test("a listener hint cannot accept a different server version", async () => {
   const hint = new AbortController()
   const ready = pollOwnedServeHealth(test.check, stop.signal, hint.signal)
   try {
-    await test.first
+    await bounded(test.first, "first request")
     hint.abort()
     await expect(ready).rejects.toThrow("different health version than its manifest")
     expect(test.state.maxInFlight).toBe(1)
   } finally {
     stop.abort()
     test.server.stop(true)
-    await ready.catch(() => {})
+    await bounded(ready.catch(() => {}), "probe cleanup")
   }
-})
+}, 10_000)
 
 test("stopping a stalled probe prevents the hint from starting another", async () => {
   const test = await fixture()
@@ -77,7 +81,7 @@ test("stopping a stalled probe prevents the hint from starting another", async (
   const hint = new AbortController()
   const ready = pollOwnedServeHealth(test.check, stop.signal, hint.signal)
   try {
-    await test.first
+    await bounded(test.first, "first request")
     stop.abort(new Error("stopped"))
     hint.abort()
     await expect(ready).rejects.toThrow("stopped")
@@ -85,9 +89,9 @@ test("stopping a stalled probe prevents the hint from starting another", async (
     expect(test.state.inFlight).toBe(0)
   } finally {
     test.server.stop(true)
-    await ready.catch(() => {})
+    await bounded(ready.catch(() => {}), "probe cleanup")
   }
-})
+}, 10_000)
 
 test("without a hint the ordinary polling interval remains active", async () => {
   const stop = new AbortController()
