@@ -1,0 +1,96 @@
+name: Backend toolkit compiled lock proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact source commit containing the deferred lockfile getters
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compiled-locks:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.3.14
+      - name: Compare source and compiled getter bytes with the pinned JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun -e 'if (process.versions.bun !== "1.3.14") process.exit(1)'
+
+          probe=.backend-lock-compile-probe
+          toolkit=packages/core/src/backend-toolkit
+          mkdir -p "$probe/source/packs" "$probe/out" "$probe/run"
+          cp "$toolkit/npm-lock.ts" "$probe/source/"
+          for id in kysely-codegen modelina orval protoc-gen-es; do
+            cp "$toolkit/packs/$id.ts" "$toolkit/packs/$id.package-lock.json" "$probe/source/packs/"
+          done
+
+          cat > "$probe/expected.ts" <<'TS'
+          import { createHash } from "node:crypto"
+          import { readFileSync } from "node:fs"
+
+          const names = ["kysely-codegen", "modelina", "orval", "protoc-gen-es"]
+          const hashes = names.map((name) => {
+            const source = new URL(`../packages/core/src/backend-toolkit/packs/${name}.package-lock.json`, import.meta.url)
+            const lock = JSON.stringify(JSON.parse(readFileSync(source, "utf8")), null, 2) + "\n"
+            return [name, createHash("sha256").update(lock).digest("hex")]
+          })
+          console.log(JSON.stringify(hashes))
+          TS
+
+          cat > "$probe/source/packs.ts" <<'TS'
+          import { createHash } from "node:crypto"
+          import kyselyCodegen from "./packs/kysely-codegen"
+          import modelina from "./packs/modelina"
+          import orval from "./packs/orval"
+          import protocGenEs from "./packs/protoc-gen-es"
+
+          export function lockHashes() {
+            return [kyselyCodegen, modelina, orval, protocGenEs].map((pack) => {
+              const lock: unknown = pack.install.lock
+              if (typeof lock !== "string") throw new Error(`${pack.id} install.lock did not return a string`)
+              return [pack.id, createHash("sha256").update(lock).digest("hex")]
+            })
+          }
+          TS
+
+          cat > "$probe/source/entry.ts" <<'TS'
+          const { lockHashes } = await import("./packs")
+          console.log(JSON.stringify(lockHashes()))
+          TS
+
+          bun "$probe/expected.ts" > "$probe/expected.json"
+          bun "$probe/source/entry.ts" > "$probe/source.json"
+          diff -u "$probe/expected.json" "$probe/source.json"
+
+          suffix=
+          if [[ "$RUNNER_OS" == Windows ]]; then suffix=.exe; fi
+          bun build "$probe/source/entry.ts" --compile --format=esm --outfile "$probe/out/plain$suffix"
+          bun build "$probe/source/entry.ts" --compile --format=esm --splitting --minify --outfile "$probe/out/split$suffix"
+
+          # Neither executable can fall back to its build-time source tree.
+          mv "$probe/source" "$probe/input-evidence"
+          (
+            cd "$probe/run"
+            "../out/plain$suffix" > plain.json
+            "../out/split$suffix" > split.json
+          )
+          diff -u "$probe/expected.json" "$probe/run/plain.json"
+          diff -u "$probe/expected.json" "$probe/run/split.json"
+          cat "$probe/run/split.json"
