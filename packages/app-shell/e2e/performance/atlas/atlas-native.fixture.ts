@@ -8,7 +8,7 @@ import type { Page, TestInfo } from "@playwright/test"
 import type { AtlasNativeReady } from "./atlas-native.runtime"
 
 /** Boots the real HttpApi in Bun; the browser does not intercept or fulfill any API request. */
-export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean } = {}) {
+export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean; ownProfile?: boolean } = {}) {
   assert.ok(process.env.CI === "true" && process.env.GITHUB_WORKSPACE, "Actions checkout required")
   const temporary = mkdtempSync(join(tmpdir(), "atlas-performance-"))
   const receiptPath = testInfo.outputPath("atlas-native-receipt.json")
@@ -22,7 +22,7 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
   const child = spawn(
     process.versions.bun ? process.execPath : "bun",
     [fileURLToPath(new URL("./atlas-native.runtime.ts", import.meta.url)), process.env.GITHUB_WORKSPACE, receiptPath,
-      ...(options.diagnostics ? ["--diagnostics"] : [])],
+      ...(options.diagnostics ? ["--diagnostics"] : []), ...(options.ownProfile ? ["--own-profile"] : [])],
     {
       cwd: process.env.GITHUB_WORKSPACE,
       stdio: ["pipe", "pipe", "pipe"],
@@ -161,6 +161,9 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
     const result = await exited.promise
     try {
       await testInfo.attach("atlas-native-log", { path: logPath, contentType: "text/plain" })
+      const ownProfilePath = join(testInfo.outputDir, "atlas-own-profile.json")
+      if (existsSync(ownProfilePath))
+        await testInfo.attach("atlas-own-profile", { path: ownProfilePath, contentType: "application/json" })
       if (existsSync(exitPath))
         await testInfo.attach("atlas-native-process-exit", { path: exitPath, contentType: "application/json" })
       if (existsSync(deadlinePath))

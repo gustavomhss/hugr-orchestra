@@ -37,7 +37,7 @@ export interface AtlasNativeReady {
 
 // A Bun child hosts the actual Core and Server packages. No Core runtime enters Playwright's Node transform.
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
-async function serveAtlas(directory: string, receiptPath: string, diagnostics = false) {
+async function serveAtlas(directory: string, receiptPath: string, diagnostics = false, ownProfile = false) {
   const started = performance.now()
   const progress = (phase: string, detail: Record<string, unknown> = {}) => {
     const memory = process.memoryUsage()
@@ -249,12 +249,19 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       ),
       { disableLogger: true },
     )
+    const ownObserver = ownProfile ? await import("./atlas-own-profile") : undefined
+    let ownProfileRequested = false
     const requests: { method: string; path: string; status: number }[] = []
     const server = Bun.serve({
       hostname: "127.0.0.1",
       port: 0,
       async fetch(request, listener) {
-        const response = await web.handler(request)
+        const observe = !ownProfileRequested && request.method === "GET" &&
+          new URL(request.url).pathname === "/api/atlas/own" ? ownObserver : undefined
+        if (observe) ownProfileRequested = true
+        const response = observe
+          ? await observe.profileAtlasOwn(request, (input) => web.handler(input), join(dirname(receiptPath), "atlas-own-profile.json"), progress)
+          : await web.handler(request)
         // The actual event route heartbeats every 15s; Bun's default 10s idle timer must not cut that stream.
         if (response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() === "text/event-stream")
           listener.timeout(request, 0)
@@ -498,11 +505,11 @@ function storeBytes(directory: string, excludeOutput = false): { path: string; k
 }
 
 if (import.meta.main) {
-  const [directory, receiptPath, mode] = process.argv.slice(2)
+  const [directory, receiptPath, ...modes] = process.argv.slice(2)
   assert.ok(directory && receiptPath, "Expected checkout and native receipt paths")
-  assert.ok(mode === undefined || mode === "--diagnostics", "Unsupported native fixture argument")
+  assert.ok(modes.every((mode) => mode === "--diagnostics" || mode === "--own-profile"), "Unsupported native fixture argument")
   try {
-    await serveAtlas(directory, receiptPath, mode === "--diagnostics")
+    await serveAtlas(directory, receiptPath, modes.includes("--diagnostics"), modes.includes("--own-profile"))
   } catch (error) {
     if (!existsSync(receiptPath))
       writeFileSync(
