@@ -194,3 +194,20 @@ Freeze verifies the predecessor archive and ledger hashes, identities and reserv
 | Remaining limitations | The five-field interface and 177-word description remain source measurements, not model-usability evidence. Runtime and UI scopes are qualified; actual-model outcomes and measured provider token ratios are blocked by the expired provider key. The full epic attempt finished with failure; exact focused closures and unresolved independent lanes are recorded in integration-audit.md. Automatic context-dependent omission stays disabled. |
 
 Evaluation is complete when the contract is correct, the finite pilot has run, differences and uncertainty are recorded, and a surface has been chosen. A documentation-only PR does not satisfy this gate.
+
+## Terra local pilot, 2026-12-03
+
+The owner requested a local run using Terra. The installed Codex CLI reported that `gpt-6.1-terra` was outside its ChatGPT account catalog. Fresh Codex Terra subagents supplied decisions through a loopback bridge on the Mac. The existing evaluator at product `5f9f75ddcad96177551f5b3188a2047f9e24b512` applied the unchanged C0/C1/C2 definitions, executed Read and Grep through the real tool registry, and scored exact answers against tool evidence and integrity checks. Adapter fixtures came from the [verified dry freeze](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47197072299). For R10 a fresh Terra subagent received the second phase with only the reset transcript and the same local fixture.
+
+The local scope was one repetition of the ten common cases per surface plus the five C2 adapters. All 35 episodes passed, with zero integrity violations. The bridge made zero OpenRouter requests. It cannot measure Terra's provider token usage, the marginal token cost of a native tool definition, or the behavior of the frozen GPT-5.5 and Haiku 4.5 profiles.
+
+| Scope | Success | Tool calls |
+|---|---:|---:|
+| C0 common cases | 10/10 | 19 |
+| C1 common cases | 10/10 | 21 |
+| C2 common cases | 10/10 | 19 |
+| Five C2 adapters | 5/5 | 12 |
+
+C2 read the known symbol in R04 in one call. C0 and C1 each used a Read followed by a Grep. On the small file, all surfaces used one ordinary Read. In R08, C2 used a heading and a baseline delta while all three surfaces took two calls. In R09 all three respected revocation, with C2 taking four calls versus three for each control. For A03 Terra first requested CSV rows 1–100 against a three-row file, received the range error and recovered in its second call. Total calls tied C0 and C2 in this repetition.
+
+The local archive contains all 35 scored traces, the bridge, the exact frozen adapter inputs and the per-episode receipt digests. Its SHA-256 is `b15098ca1470163d8865c8849c669f317a9e317075ca30e8ca89e5430fdde517`. This evidence applies to the local Terra configuration. The separate two-profile OpenRouter schedule remains unrun.
