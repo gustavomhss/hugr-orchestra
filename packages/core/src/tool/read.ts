@@ -1,6 +1,7 @@
 export * as ReadTool from "./read"
 
 import { ToolFailure } from "@orchestra/llm"
+import path from "node:path"
 import { Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { FileSystem } from "../filesystem"
@@ -146,23 +147,19 @@ const layer = Layer.effectDiscard(
             const requestedSelect = operation?.requested.select ?? input.select
             if (requestedSelect && "git" in requestedSelect) {
               const { ReadFormatGit } = yield* Effect.promise(() => import("./read-format-git"))
-              const childPath = yield* Effect.try({
+              yield* Effect.try({
                 try: () => ReadFormatGit.permissionPath(target.canonical, requestedSelect.git.path),
                 catch: (error) => {
                   if (error instanceof ReadFormats.FormatError) return error
                   throw error
                 },
               })
-              const child = yield* mutation.resolve({ path: childPath, kind: "directory" })
-              if (child.externalDirectory)
+              // Git reads the committed lexical path, never the mutable working-tree symlink target.
+              if (requestedSelect.git.path)
                 yield* permission.assert({
-                  ...LocationMutation.externalDirectoryPermission(child.externalDirectory),
+                  action: name, resources: [path.posix.join(target.resource, requestedSelect.git.path)], save: ["*"],
                   sessionID: context.sessionID, agent: context.agent, source,
                 })
-              yield* permission.assert({
-                action: name, resources: [child.resource], save: ["*"],
-                sessionID: context.sessionID, agent: context.agent, source,
-              })
             }
             const current = yield* outputs.limits()
             const maximum = operation ? {

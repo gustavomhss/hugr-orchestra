@@ -291,6 +291,18 @@ describe("format reading through the canonical leaf and settlement", () => {
       expect(gitCalls.length).toBe(beforeChild)
       expect(requests.some((request) => request.action === "read" &&
         request.resources.some((resource) => resource.replaceAll("\\", "/").endsWith("private.txt")))).toBe(true)
+      // Immutable path authority cannot be replaced by a mutable working-tree symlink target.
+      yield* Effect.promise(async () => {
+        await fs.unlink(path.join(repository, "private.txt"))
+        await fs.writeFile(path.join(repository, "public.txt"), "allowed working-tree bytes")
+        await fs.symlink("public.txt", path.join(repository, "private.txt"), "file")
+      })
+      const beforeAlias = gitCalls.length
+      const deniedAlias = yield* settleTool(registry, call({ path: "repo",
+        select: { git: { revision: "HEAD", path: "private.txt" } } }, "git-deny-path-alias"))
+      expect(deniedAlias.result.type).toBe("error")
+      expect(String(deniedAlias.result.value)).toContain("permission rules deny")
+      expect(gitCalls.length).toBe(beforeAlias)
       controls.denyResource = undefined
       const tree = yield* settleTool(registry, call({ path: "repo", select: { git: { revision: "HEAD" } } }, "git-tree"))
       const choice = format(tree).choices?.find((item) => item.name === "private.txt")

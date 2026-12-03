@@ -86,7 +86,11 @@ export const render = Effect.fn("ReadFormatOutput.render")(function* (input: {
     encoded: fragment.encoded,
     notice: (result.git ? "Git " + result.git.kind + " at commit " + result.git.revision + "."
       : result.representation === "pdf-text" ? "Extracted PDF page text; no OCR. No text can mean scanned or blank."
-      : result.representation === "sheet-cells" ? "Spreadsheet cells: formulas/cache are separate; no recalculation."
+      : result.representation === "sheet-cells" ? "XLSX " +
+        (result.notice.includes("first-sheet preview") ? "preview " : "cells ") +
+        JSON.stringify(result.anchors[0]?.label ?? "") + "–" +
+        (result.anchors.at(-1)?.label.split("!").at(-1) ?? "") +
+        "; formulas/cache separate; no recalculation."
       : result.representation === "csv-rows" ? "CSV data rows; header is separate; literal string values."
       : result.representation === "log-lines" ? "Literal log tail, lines " + (result.anchors[0]?.label ?? "") + "."
       : "Format outline; entries are navigation.") +
@@ -102,7 +106,8 @@ const page = Effect.fn("ReadFormatOutput.page")(function* (
     return yield* new ReadToolFileSystem.ReadOutputBudgetError({ resource, ...maximum })
   const encoded = maximum.maxLines <= 2
   const byteLimit = maximum.maxBytes - Math.min(256, Math.floor(maximum.maxBytes / 2))
-  const lineLimit = Math.min(limit ?? ReadToolFileSystem.MAX_READ_LINES, maximum.maxLines - 2)
+  const lineLimit = Math.min(limit ?? ReadToolFileSystem.MAX_READ_LINES,
+    encoded ? ReadToolFileSystem.MAX_READ_LINES : maximum.maxLines - 2)
   let bytes = encoded ? Buffer.byteLength(JSON.stringify({ text: "" }), "utf8") : 0
   let length = 0
   let lines = 0
