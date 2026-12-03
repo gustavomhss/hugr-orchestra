@@ -1,0 +1,30 @@
+{
+  "ageTimeoutSeconds": 120,
+  "artifactName": "sol-checkpoint-stream-r15-qualification",
+  "entrypoint": "restore_checkpoint.py",
+  "files": [
+    {
+      "bytes": 1337,
+      "path": "README.md",
+      "sha256": "a5abcaa644cff799ef9ef66dbee0d3de76fa5406b38a5f86b28d7dd5bb9e4fa9"
+    },
+    {
+      "bytes": 14555,
+      "path": "restore_checkpoint.py",
+      "sha256": "73ab273bc697ac1de1ae3aabddcf1bd6f7a5e0cdaccfe1715426b7beee96f09f"
+    },
+    {
+      "bytes": 12743,
+      "path": "test_restore_checkpoint.py",
+      "sha256": "7d709289d090487f42d0249cb1956e32b66d3381adfdd5a2f5228310f237d334"
+    }
+  ],
+  "legacyCommit": "d32765ac6e1884554709de78fe5308ae236ae257",
+  "legacySourceSHA256": "9bf491fe5ab0038ee3826abda6df2332a884d86adada1e303d947529388e6986",
+  "nativeExecutionPerformed": false,
+  "schema": "sol-checkpoint-stream-source-r15",
+  "testCount": 7,
+  "testPattern": "test_restore_checkpoint.py",
+  "workflow": ".github/workflows/sol-checkpoint-stream-r15.yml",
+  "workflowSHA256": "459ceacda08132fe3bcc05e7f4987e210b3a3460e64bb24a64412426283da9d4"
+}
