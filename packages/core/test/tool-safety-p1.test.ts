@@ -57,14 +57,18 @@ it.live("raw process hook sees credentials after memory cap; unbound provider pr
   }),
 )
 
-it.live("Core reader scans full acquired line before cropping, including chunk-crossing credential", () =>
+it.live("Core reader scans the full acquired line before rendering chunks, including chunk-crossing credentials", () =>
   Effect.gen(function* () {
     const tmp = yield* fixture
     const fs = yield* FSUtil.Service
     const file = path.join(tmp.path, "large.txt")
-    yield* fs.writeFileString(file, "ordinary "+"x".repeat(70000)+"\n")
+    const clean = "ordinary " + "x".repeat(70_000)
+    yield* fs.writeFileString(file, clean + "\n")
     const control = yield* ReadToolFileSystem.read(fs, file, file, { limit: 1 })
-    expect("type" in control && control.content.length < 3000).toBe(true)
+    expect(control).toMatchObject({ type: "text-page", representation: "line-chunks" })
+    if (!("type" in control)) throw new Error("Expected the long text line to be split into chunks")
+    const reconstructed = control.content.split("\n").map((record) => (JSON.parse(record) as { text: string }).text).join("")
+    expect(reconstructed).toBe(clean)
     for (const prefix of [1980, 65520]) {
       yield* fs.writeFileString(file, "x".repeat(prefix)+" "+secret+"\n"+"ordinary\n".repeat(10000))
       const denied = yield* Effect.flip(ReadToolFileSystem.read(fs, file, file, { limit: 1 }))
