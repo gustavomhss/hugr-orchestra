@@ -7,6 +7,7 @@ import { FetchHttpClient } from "effect/unstable/http"
 import { LLM, LLMClient, Message } from "@orchestra/llm"
 import { RequestExecutor } from "@orchestra/llm/route"
 import { ReadEvaluationFixture } from "../test/fixture/read-evaluation"
+import { adapters } from "../test/fixture/read-evaluation-adapters"
 import { ReadEvaluationCases } from "../test/fixture/read-evaluation-cases"
 import { ReadEvaluationSurface } from "../test/fixture/read-evaluation-surface"
 import { ReadEvaluationConfig } from "../test/fixture/read-evaluation-config"
@@ -34,6 +35,37 @@ async function freeze(dry: boolean) {
   if (!dry && (!/^[a-f0-9]{40}$/.test(run.qualifiedSourceSha) || !run.deterministicRunURL.includes("/actions/runs/") ||
     run.approvedMaximumUSD !== ReadEvaluationConfig.settings.totalUSD || sourceSha === "UNPINNED"))
     throw new Error("Freeze requires a qualified product SHA, deterministic Actions receipt and the approved $20 ceiling")
+  const adapterFixtures = []
+  for (const adapter of adapters) {
+    const { prepare,files,...scenario } = adapter
+    const snapshot = await Effect.runPromise(ReadEvaluationFixture.withFixture(files,({root}) =>
+      Effect.gen(function* () {
+        if (prepare) yield* prepare(root)
+        const captured = yield* Effect.promise(async () => {
+          const entries: Record<string,Uint8Array> = {}
+          for await (const file of new Bun.Glob("**/*").scan({cwd:root,dot:true,onlyFiles:true})) {
+            if (file === "state" || file.startsWith("state/")) continue
+            entries[file] = new Uint8Array(await Bun.file(path.join(root,file)).arrayBuffer())
+          }
+          return entries
+        })
+        return { scenario,filesBase64:Object.fromEntries(Object.entries(captured).map(([name,bytes]) =>
+          [name,Buffer.from(bytes).toString("base64")])),
+          filesSHA256:Object.fromEntries(Object.entries(captured).map(([name,bytes]) => [name,hash(bytes)])),
+          hash:ReadEvaluationDriver.fixtureHash({ ...scenario,files:captured }) }
+      })))
+    adapterFixtures.push(snapshot)
+  }
+  const coreEpisodes = ReadEvaluationConfig.profiles.flatMap((profile) => [0,1,2].flatMap((repetition) =>
+    ReadEvaluationCases.scenarios.flatMap((scenario,index) => {
+      const order = Array.from({length:3},(_,position) => ReadEvaluationSurface.variants[(position+index+repetition)%3])
+      return order.map((variant) => ({id:[profile.slug,repetition,scenario.id,variant].join("-"),
+        model:profile.slug,repetition,scenario:scenario.id,variant,condition:repetition === 0 ? "cold" : "warm",kind:"core"}))
+    })))
+  const adapterEpisodes = ReadEvaluationConfig.profiles.flatMap((profile) => adapters.map((scenario) => ({
+    id:[profile.slug,2,scenario.id,"C2"].join("-"),model:profile.slug,repetition:2,scenario:scenario.id,
+    variant:"C2",condition:"warm",kind:"adapter",
+  })))
   const manifest = await Effect.runPromise(ReadEvaluationFixture.withFixture({}, ({ registry }) =>
     Effect.gen(function* () {
       const materialized = yield* registry.materialize()
@@ -64,11 +96,8 @@ async function freeze(dry: boolean) {
           ...scenario, hash: ReadEvaluationDriver.fixtureHash(scenario),
           filesSHA256: Object.fromEntries(Object.entries(scenario.files).map(([name,text]) => [name,hash(text)])),
         })),
-        episodes: ReadEvaluationConfig.profiles.flatMap((profile) => [0,1,2].flatMap((repetition) =>
-          ReadEvaluationCases.scenarios.flatMap((scenario,index) =>
-            Array.from({ length: 3 }, (_, position) => ReadEvaluationSurface.variants[(position + index + repetition) % 3])
-              .map((variant) => ({ id: [profile.slug,repetition,scenario.id,variant].join("-"),
-                model: profile.slug, repetition, scenario: scenario.id, variant, condition: repetition === 0 ? "cold" : "warm" })))) ,
+        adapterFixtures,
+        episodes: [...coreEpisodes,...adapterEpisodes],
         probes: ReadEvaluationConfig.profiles.flatMap((profile) => ["common","C0","C1","C2"].map((variant) =>
           ({ id: profile.slug + "-probe-" + variant, model: profile.slug, repetition: 0, variant }))),
         reachability: {
@@ -96,7 +125,7 @@ async function freeze(dry: boolean) {
   await writeJSON(path.join(output, "manifest.json"), manifest)
   console.log("READ_EVAL_MANIFEST " + JSON.stringify({
     sourceSha, qualifiedSourceSha: run.qualifiedSourceSha, hash: hash(JSON.stringify(manifest)),
-    episodes: manifest.episodes.length, probes: manifest.probes.length,
+    coreEpisodes: coreEpisodes.length, adapterEpisodes: adapterEpisodes.length, episodes: manifest.episodes.length, probes: manifest.probes.length,
     definitionBytes: manifest.definitionBytes, descriptionWords: manifest.descriptionWords, dry,
   }))
 }
@@ -104,12 +133,15 @@ async function freeze(dry: boolean) {
 async function episode(slug: string, repetition: number, scenarioID: string, variantText: string) {
   const key = liveKey()
   const manifest = await frozen()
-  const scenario = ReadEvaluationCases.scenarios.find((item) => item.id === scenarioID)
+  const adapter = manifest.adapterFixtures.find((item) => item.scenario.id === scenarioID)
+  const scenario = ReadEvaluationCases.scenarios.find((item) => item.id === scenarioID) ??
+    (adapter ? { ...adapter.scenario,files:Object.fromEntries(Object.entries(adapter.filesBase64).map(([name,base64]) =>
+      [name,new Uint8Array(Buffer.from(base64,"base64"))])) } : undefined)
   if (!scenario || !ReadEvaluationSurface.variants.includes(variantText as ReadEvaluationSurface.Variant))
     throw new Error("Unknown evaluation case or variant")
   const variant = variantText as ReadEvaluationSurface.Variant
   const profile = ReadEvaluationConfig.profile(slug)
-  if (manifest.fixtures.find((item) => item.id === scenarioID)?.hash !== ReadEvaluationDriver.fixtureHash(scenario))
+  if ((adapter?.hash ?? manifest.fixtures.find((item) => item.id === scenarioID)?.hash) !== ReadEvaluationDriver.fixtureHash(scenario))
     throw new Error("Frozen fixture changed")
   const budget = await ledger(profile, repetition)
   const id = [slug,repetition,scenarioID,variant].join("-")
@@ -211,7 +243,12 @@ async function report() {
   const ledgers: ReadEvaluationBudget.Ledger[] = []
   for await (const file of new Bun.Glob("ledgers/*.json").scan(output))
     ledgers.push(await Bun.file(path.join(output,file)).json())
-  const summary = ReadEvaluationReport.report(episodes)
+  const summary = ReadEvaluationReport.report(episodes.filter((episode) => episode.scenario.startsWith("R")))
+  const adapterRows = episodes.filter((episode) => episode.scenario.startsWith("A")).map(ReadEvaluationDriver.summary)
+  const adapterQualification = { expectedEpisodes:10,recordedEpisodes:adapterRows.length,
+    complete:adapterRows.length === 10 && adapterRows.every((row) => row.status !== "running"),
+    successful:adapterRows.filter((row) => row.success).length, rows:adapterRows,
+    violations:adapterRows.flatMap((row) => row.violations.map((violation) => ({episode:row.id,...violation}))) }
   const accounting = ReadEvaluationConfig.profiles.map((model) => {
     const common = probes.find((probe) => probe.model === model.id && probe.variant === "common")?.inputTokens
     const counts = Object.fromEntries(ReadEvaluationSurface.variants.map((variant) => {
@@ -221,19 +258,23 @@ async function report() {
     return { model: model.id, commonInputTokens: common, marginalReadInputTokens: counts,
       C2ToC0: typeof counts.C0 === "number" && counts.C0 > 0 && typeof counts.C2 === "number" ? counts.C2 / counts.C0 : null }
   })
-  const result = { ...summary, accountingProbes: probes, marginalDefinitionAccounting: accounting,
+  const result = { ...summary, adapterQualification, accountingProbes: probes, marginalDefinitionAccounting: accounting,
     budgetUSD: ReadEvaluationConfig.settings.totalUSD,
     chargedUSD: ledgers.reduce((sum,item) => sum + item.charged,0), ledgerCount: ledgers.length }
   await writeJSON(path.join(output,"summary.json"),result)
   console.log("READ_EVAL_SUMMARY " + JSON.stringify({ ...result, rows: undefined }))
-  if (!result.complete || result.accountingProbes.length !== 8 || result.chargedUSD > result.budgetUSD + 1e-8)
+  if (!result.complete || !adapterQualification.complete || result.accountingProbes.length !== 8 ||
+    result.accountingProbes.some((probe) => probe.status !== "completed") ||
+    result.chargedUSD > result.budgetUSD + 1e-8 || result.receiptViolations.length ||
+    result.detectedPermissionLeaks.length || result.basicRegressions.length || adapterQualification.violations.length)
     process.exitCode = 1
 }
 
 async function frozen() {
   const manifest = await Bun.file(path.join(output,"manifest.json")).json() as {
     sourceSha: string; definitionHashes: Record<string,string>;
-    fixtures: { id: string; hash: string }[]; episodes: { id: string }[]
+    fixtures: { id: string; hash: string }[]; episodes: { id: string }[];
+    adapterFixtures: { scenario: Omit<ReadEvaluationCases.Scenario,"files">; filesBase64: Record<string,string>; hash:string }[]
   }
   if (manifest.sourceSha !== sourceSha) throw new Error("Frozen manifest belongs to another source")
   return manifest

@@ -4,6 +4,7 @@ export type Scenario = {
   prompts: readonly string[]
   expected: unknown
   evidence?: readonly string[]
+  initialEvidence?: readonly string[]
   rotation?: { path: string; rotated: string; text: string }
   limits?: { maxLines: number; maxBytes: number }
   mutation?: { path: string; text: string }

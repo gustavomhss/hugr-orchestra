@@ -44,6 +44,7 @@ jobs:
         with:
           name: read-evaluation-frozen
           path: .read-evaluation
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
       - name: Share exact Omni binaries
@@ -64,7 +65,7 @@ jobs:
     timeout-minutes: 85
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 3
       matrix:
         model: [gpt55, haiku45]
         repetition: [0, 1, 2]
@@ -106,6 +107,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: read-evaluation-shard-${{ matrix.model }}-${{ matrix.repetition }}
+          include-hidden-files: true
           path: |
             .read-evaluation/episodes
             .read-evaluation/probes
@@ -140,5 +142,6 @@ jobs:
         with:
           name: read-evaluation-complete
           path: .read-evaluation
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 90

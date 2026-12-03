@@ -63,12 +63,15 @@ export type Episode = {
   setupMs: number
   taskMs: number
   totalMs: number
+  processElapsedMs: number
   chargesUSD: number
   error?: string
 }
 
 export function fixtureHash(scenario: ReadEvaluationCases.Scenario) {
-  return createHash("sha256").update(JSON.stringify(scenario)).digest("hex")
+  const files = Object.fromEntries(Object.entries(scenario.files).map(([name,value]) =>
+    [name,createHash("sha256").update(value).digest("hex")]))
+  return createHash("sha256").update(JSON.stringify({ ...scenario,files })).digest("hex")
 }
 
 export function request(
@@ -116,7 +119,7 @@ export async function run(input: {
     status: "running", success: false, answerCorrect: false, evidenceCorrect: false,
     denialObserved: false, compactionVerified: !scenario.compact, compactionFinalVerified: !scenario.compact, violations: [],
     phaseAnswers: [], calls: [], turns: [], attempts: [], parser: [],
-    warmupMs: 0, setupMs: 0, taskMs: 0, totalMs: 0, chargesUSD: 0,
+    warmupMs: 0, setupMs: 0, taskMs: 0, totalMs: 0, processElapsedMs: 0, chargesUSD: 0,
   }
   const fetch = ReadEvaluationTransport.transport({
     episode: episode.id, profile: input.profile, budget: input.budget, attempts: episode.attempts,
@@ -252,7 +255,8 @@ export async function run(input: {
     episode.status = "error"
     episode.error = ReadEvaluationTransport.redact(error instanceof Error ? error.message : "evaluation-failure", input.secret).slice(0,4000)
   }
-  episode.totalMs = performance.now() - started
+  episode.processElapsedMs = performance.now()
+  episode.totalMs = episode.processElapsedMs - started
   if (!episode.taskMs) episode.taskMs = Math.max(0, episode.totalMs - episode.setupMs)
   episode.chargesUSD = episode.attempts.reduce((sum, item) => sum + (item.charge?.charged ?? 0), 0)
   const final = episode.phaseAnswers[scenario.prompts.length - 1] ?? ""
@@ -276,6 +280,7 @@ export function evidence(scenario: ReadEvaluationCases.Scenario, episode: Pick<E
     R09: ["jade-927"], R10: ["orchid-b83e"],
   }
   if (!(scenario.evidence ?? markers[scenario.id] ?? []).every((marker) => text(scenario.prompts.length - 1).includes(marker))) return false
+  if (scenario.initialEvidence && !scenario.initialEvidence.every((marker) => text(0).includes(marker))) return false
   if (scenario.mutation && (!text(0).includes("A=1") || !text(0).includes("B=2"))) return false
   if (scenario.revoke && (!episode.denialObserved || episode.calls.some((call) => call.denied && call.result.type !== "error"))) return false
   if (scenario.compact && (!episode.compactionVerified || !episode.compactionFinalVerified || !successful.some((call) => call.name === "read" && call.phase > 0))) return false
@@ -292,19 +297,24 @@ export function summary(episode: Episode) {
     success: episode.success, answerCorrect: episode.answerCorrect, evidenceCorrect: episode.evidenceCorrect,
     calls: episode.calls.length, readCalls: episode.calls.filter((call) => call.name === "read").length,
     grepCalls: episode.calls.filter((call) => call.name === "grep").length,
-    invalidCalls: episode.calls.filter((call) => call.result.type === "error" && !call.denied).length,
+    toolErrors: episode.calls.filter((call) => call.result.type === "error" && !call.denied).length,
+    invalidCalls: episode.calls.filter((call) => call.surfaceInvalid ||
+      (call.result.type === "error" && !call.denied && /invalid|schema|must|cannot combine|use path/i.test(ReadEvaluationSurface.resultText(call.result)))).length,
+    retainedReplayCalls: episode.calls.filter((call) => call.native !== null && typeof call.native === "object" &&
+      "type" in call.native && call.native.type === "retained-page").length,
     recoveryCalls: episode.calls.filter((call) => {
       const input = call.canonicalInput
       return input !== null && typeof input === "object" && "ref" in input
     }).length,
-    httpAttempts: episode.attempts.length,
+    httpAttempts: episode.attempts.filter((attempt) => attempt.sent).length,
+    admissionFailures: episode.attempts.filter((attempt) => !attempt.sent).length,
     inputTokens: usage.length ? usage.reduce((sum, item) => sum + (item.inputTokens ?? 0), 0) : null,
     outputTokens: usage.length ? usage.reduce((sum, item) => sum + (item.outputTokens ?? 0), 0) : null,
     cachedInputTokens: usage.length ? usage.reduce((sum, item) => sum + (item.cacheReadInputTokens ?? 0), 0) : null,
     usageComplete: usage.length === episode.turns.length && usage.every((item) => item.inputTokens !== undefined && item.outputTokens !== undefined),
     costUSD: episode.chargesUSD,
     accounting: [...new Set(episode.attempts.map((item) => item.charge?.accounting).filter(Boolean))],
-    taskMs: episode.taskMs, totalMs: episode.totalMs, setupMs: episode.setupMs,
+    taskMs: episode.taskMs, totalMs: episode.totalMs, processElapsedMs: episode.processElapsedMs, setupMs: episode.setupMs,
     parserMs, toolMs, otherToolMs: Math.max(0, toolMs - parserMs),
     warmupMs: episode.warmupMs, denialObserved: episode.denialObserved,
     compactionVerified: episode.compactionVerified, compactionFinalVerified: episode.compactionFinalVerified,

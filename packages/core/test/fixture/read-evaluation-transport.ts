@@ -5,6 +5,7 @@ export type Attempt = {
   id: string
   request: unknown
   requestBytes: number
+  sent: boolean
   milliseconds: number
   status?: number
   response?: string
@@ -30,7 +31,7 @@ export function transport(input: {
     if (record(parsed)?.model !== input.profile.id) throw new Error("Unexpected evaluation model")
     const attempt: Attempt = {
       id: input.episode + "-http-" + input.attempts.length,
-      request: parsed, requestBytes: Buffer.byteLength(body), milliseconds: 0,
+      request: parsed, requestBytes: Buffer.byteLength(body), milliseconds: 0, sent: false,
     }
     input.attempts.push(attempt)
     const started = performance.now()
@@ -39,6 +40,7 @@ export function transport(input: {
       if (spent + ReadEvaluationBudget.upperBound(attempt.requestBytes, input.profile) > ReadEvaluationConfig.settings.maxEpisodeUSD)
         throw new Error("episode-budget-exhausted")
       attempt.charge = await input.budget.reserve(attempt.id, attempt.requestBytes)
+      attempt.sent = true
       const response = await underlying(request)
       attempt.status = response.status
       const raw = await boundedText(response.clone(), ReadEvaluationConfig.settings.maxResponseBytes)

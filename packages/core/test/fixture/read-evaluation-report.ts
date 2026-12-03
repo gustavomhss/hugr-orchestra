@@ -76,6 +76,8 @@ export function report(episodes: readonly ReadEvaluationDriver.Episode[]) {
       "Paired efficiency comparisons include only both-successful episodes; all failures and their costs remain listed separately.",
       "otherToolMs includes source I/O, validation, retention and settlement after subtracting measured parser time; it is not pure I/O latency.",
       "Cold means a fresh process without parser prewarm. Warm repetitions prewarm the same unrelated TypeScript function for every variant.",
+      "processElapsedMs includes process/module startup for the fresh-process live runner; totalMs starts at fixture construction and taskMs after prewarm.",
+      "Provider cache placement is none; automatic provider prefix caches may still apply and reported cached input is retained separately.",
       "The fixture forces no active LSP snapshot and uses the actual tree-sitter fallback; external language-server startup is outside this measurement.",
       "This finite pilot is descriptive and does not establish statistical significance.",
     ],
