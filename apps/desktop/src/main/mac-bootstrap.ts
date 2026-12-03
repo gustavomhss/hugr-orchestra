@@ -29,7 +29,7 @@ export type PreparedMacDesktop = {
   handoff(): EarlyLink[]
 }
 
-void startMacDesktop()
+await startMacDesktop()
 
 async function startMacDesktop() {
   const cancellation = new AbortController()
