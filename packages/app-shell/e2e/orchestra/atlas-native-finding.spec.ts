@@ -223,6 +223,120 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
     const registryText = await saveSource(registryHTTP, REGISTRY)
     expect(registryText).toContain('atlas: lazy(() => import("./chapters/atlas/atlas"))')
 
+    await test.step("Prepare T1 from a clean repository scope using only the task term Atlas", async () => {
+      const path = corpus.find((entry) => entry.caseId === "C01")?.path
+      expect(path).toBe("packages/server/src/handlers/atlas.ts")
+      if (!path) throw new Error("C01 is absent from the fixed corpus")
+      const pages: string[] = []
+      const images: { file: string; bytes: number; sha256: string; url: string }[] = []
+      const purposePreparation: Record<string, unknown> = {
+        task: "T1", state: "preparing", query: "Atlas", initialScope: ".", caseId: "C01",
+        qualification: "TECHNICAL_PREPARATION_ONLY", humanSessions: 0, humanAcceptance: "NOT_GRANTED",
+        purposeDeclaration: "NOT_YET_OBSERVED", factsInvented: false,
+        selectionMethod: "Facilitator oracle selects C01 among visible results; not a human discovery claim",
+        pages, images,
+      }
+      receipt.purposePreparation = purposePreparation
+      const captureT1 = async (name: string) => {
+        const file = `atlas-t1-${name}.png`
+        const output = testInfo.outputPath(file)
+        const bytes = await page.screenshot({ path: output, fullPage: false, animations: "disabled" })
+        await testInfo.attach(file, { path: output, contentType: "image/png" })
+        images.push({ file, bytes: bytes.length, sha256: digest(bytes), url: page.url() })
+        checkpoint()
+      }
+      const initialURL = new URL(atlasHref("explore", "", {
+        experience: "2", scope: ".", target: ".", surface: "map",
+      }), binding.origin).href
+      const [broadHTTP] = await Promise.all([
+        page.waitForResponse((response) => matches(response, "/api/atlas/snapshot"), { timeout: UI_TIMEOUT_MS }),
+        page.goto(initialURL, { waitUntil: "commit" }),
+      ])
+      expect(broadHTTP.status()).toBe(200)
+      expect(new URL(broadHTTP.url()).searchParams.get("location[directory]")).toBe(binding.directory)
+      const explorer = page.locator('[data-atlas-v2="explorer"]')
+      const search = explorer.getByRole("searchbox", { name: "Encontrar dentro deste escopo", exact: true })
+      await expect(explorer.getByRole("heading", { level: 1 })).toHaveAttribute("title", ".")
+      await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", binding.manifestId)
+      await expect(search).toHaveValue("")
+      await expect(explorer.locator('[data-atlas-v2="inspector"]')).toHaveCount(0)
+      await expect(explorer.locator('[data-atlas-v2="relation-inspector"]')).toHaveCount(0)
+      await expect(sourcePanel).toHaveCount(0)
+      await expect(page).toHaveURL((url) => url.searchParams.get("scope") === "." &&
+        !["object", "relation", "source", "fact", "mapFilter"].some((key) => url.searchParams.has(key)))
+      purposePreparation.initialState = { url: page.url(), query: "", scope: ".", selectedObject: null,
+        sourcePanelOpen: false, manifestId: binding.manifestId, snapshotRequest: broadHTTP.url(), snapshotStatus: broadHTTP.status() }
+      await captureT1("clean-start")
+      // Only a word present in the participant prompt enters search. Paths/IDs are facilitator assertions.
+      await search.fill("Atlas")
+      await expect(search).toHaveValue("Atlas")
+      const results = explorer.locator('[data-atlas-v2="explorer-search"]')
+      const rows = results.locator("article[data-node-id]")
+      await expect(rows).not.toHaveCount(0)
+      while (!(await rows.evaluateAll((elements) => elements.map((element) => element.getAttribute("data-node-id")))).includes(path)) {
+        const pagination = results.getByRole("navigation", { name: "Objetos e relações", exact: true })
+        const range = pagination.locator('[aria-live="polite"]')
+        await expect(range).toBeVisible()
+        const before = await range.innerText()
+        expect(pages).not.toContain(before)
+        pages.push(before)
+        expect(pages.length).toBeLessThanOrEqual(catalog.nodes.length)
+        const next = pagination.getByRole("button", { name: "Próxima página", exact: true })
+        await expect(next).toBeEnabled()
+        await next.click()
+        await expect(range).not.toHaveText(before)
+      }
+      const card = results.locator(`article[data-node-id="${path}"]`)
+      await expect(card).toHaveCount(1)
+      await expect(card.locator(".atv-node-purpose")).toHaveCount(0)
+      await expect(card.locator("code.atv-node-path")).toHaveText(path)
+      purposePreparation.resultFallback = { kind: "name-and-path", title: await card.locator(".atv-node-title > strong").innerText(),
+        path: await card.locator("code.atv-node-path").innerText(), purposeDeclarationDisplayed: false }
+      await card.locator("button.atv-node-select").click()
+      const object = inspector(path)
+      await expect(object).toHaveAttribute("data-selected-id", path)
+      const purpose = object.locator(".atv-inspector-section")
+        .filter({ has: page.getByRole("heading", { name: "Finalidade", exact: true }) })
+      const fallback = purpose.locator("p.atv-muted")
+      await expect(fallback).toHaveText("Esta leitura não retornou uma declaração de finalidade para o objeto.")
+      await fallback.scrollIntoViewIfNeeded()
+      await expect(fallback).toBeVisible()
+      purposePreparation.purposeDeclaration = "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE"
+      purposePreparation.purposeFallback = await fallback.innerText()
+      await captureT1("c01-purpose-fallback")
+      await object.getByRole("button", { name: "Fontes", exact: true }).click()
+      await object.getByRole("button", { name: `Abrir fonte: ${path}`, exact: true }).click()
+      await expect(sourcePanel.locator("code[data-source-path]")).toHaveText(path)
+      await expect(sourcePanel.locator(".atw-source-revision dd code")).toHaveText(readManifest.code!.revision!)
+      await sourcePanel.locator(".atw-source-identity summary").click()
+      await expect(sourcePanel.locator(".atw-source-identity dd code")).toHaveText(binding.manifestId)
+      const [response] = await Promise.all([
+        page.waitForResponse((result) => matches(result, "/api/fs/read", path), { timeout: UI_TIMEOUT_MS }),
+        sourcePanel.getByRole("button", { name: "Ler arquivo atual", exact: true }).click(),
+      ])
+      expect(response.request().method()).toBe("GET")
+      expect(response.status()).toBe(200)
+      expect(new URL(response.url()).searchParams.get("location[directory]")).toBe(binding.directory)
+      const bytes = await response.body()
+      expect(bytes.equals(readFileSync(join(binding.directory, path))), "C01 native source bytes").toBe(true)
+      const text = bytes.toString("utf8")
+      await expect(sourcePanel.locator("pre.atw-code")).toHaveText(text)
+      expect(await sourcePanel.locator("pre.atw-code").textContent()).toBe(text)
+      expect(text).toContain('export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas"')
+      expect(text).toContain("const location = yield* Location.Service")
+      const file = "atlas-t1-source-c01-atlas.ts.txt"
+      const output = testInfo.outputPath(file)
+      writeFileSync(output, bytes)
+      await testInfo.attach(file, { path: output, contentType: "text/plain" })
+      purposePreparation.source = { path, file, bytes: bytes.length, sha256: digest(bytes), request: response.url(),
+        manifestId: binding.manifestId, revision: readManifest.code!.revision }
+      purposePreparation.state = "search-and-source-path-executable-without-purpose-declaration"
+      checkpoint()
+      await openAtlas()
+      await expect(page.locator('[data-atlas-v2="screen-workspace"]')).toBeVisible()
+      await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", binding.manifestId)
+    })
+
     await test.step("Capture the real Ownership screen before revealing implementation sources", async () => {
       const [ownHTTP] = await Promise.all([
         page.waitForResponse((response) => matches(response, "/api/atlas/own"), { timeout: OWN_PREPARATION_TIMEOUT_MS }),
