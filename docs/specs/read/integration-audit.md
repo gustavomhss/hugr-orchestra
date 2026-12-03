@@ -280,3 +280,11 @@ These upstream changes and their focused qualification do not retroactively turn
 
 - Assess the incoming upstream fixes on the integrated source; preserve useful targeted results separately from original failures and obtain supported baseline reproduction when needed.
 - Link the final actual-model evidence from the evaluation ledger when available. Deterministic fixtures, DOM tests, and typechecks are separate forms of evidence.
+
+## Final reconciliation
+
+[Combined epic run 47209851538](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47209851538) checked out synthetic merge `8ff692b6008d4fd099c177615b520945a2bcb3e4` of `d0ba856b5a3d6c467f1c5dc916cbd5906b746f25` and `df89c06b12ab82c588703e89ce0d8755fcae0c3a`. Its tree equals the Read candidate tree `ec070a7c378242b6c90397dc5e678d4e9ccc673e`. The companion [workspace typecheck](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47209851287), [Guardrail](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47209851241) and [Atlas guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47209800532) passed.
+
+While the epic ran, `dev` advanced to `4a5ffc84410a08639fa39fb1b00f293790d53d3b`. Its tree matches `fcd7e96678427b7da525e1e522ebdd82b170afa5`, which incorporates the same Review fix (#1856), cross-spawn and backend-toolkit recipe updates (#1857), a desktop installer workflow correction (#1859), the isolated daemon lock fixture (#1861) and the Agents refocus correction (#1862). The merge took all incoming changes and retained the Read campaign. Exact candidate, scoped follow-up, and merge receipts are tracked in [PR #1849](https://github.com/gustavomhss/hugr-orchestra/pull/1849).
+
+The owner accepted the [local Terra model qualification](model-evaluation.md#terra-local-pilot-2026-12-03). The raw 35 receipts and the original OpenRouter preflight are tracked in this repository.

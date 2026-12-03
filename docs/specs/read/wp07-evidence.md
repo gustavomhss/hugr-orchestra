@@ -24,7 +24,7 @@ Independent implementers crossed the runtime, sharing, UI, evaluation integrity,
 
 The original full epic was run once and failed: 74 successful jobs, 21 failed, four cancelled and one skipped. Focused closure is not a replacement claim of full-suite success. [integration-audit.md](integration-audit.md) records every original nonpassing lane, exact source/snapshot provenance, subsequent narrow closures and actual baseline comparisons.
 
-The strict boundary checker still reports three pre-existing Lean test imports, reproduced on baseline and candidate with zero added violations. The workflow-authoring coordinate assertions were reproduced on baseline. The authorized fresh CLI retry passed. Cassandra's original and repeated broad shard failed while its isolated baseline case passed; different process histories leave that cause unresolved. Remaining workflow browser failures and cancelled lanes are identified rather than silently treated as passing. No guard exemption or timeout weakening was applied.
+The original boundary comparison reported three pre-existing Lean test imports, reproduced on baseline and candidate with zero added violations. The workflow-authoring coordinate assertions were reproduced on baseline. The authorized fresh CLI retry passed. Cassandra's original and repeated broad shard failed while its isolated baseline case passed. The original workflow browser failures and cancelled lanes are retained in the audit. The follow-up evidence below records the corrected boundary check and matched Cassandra run.
 
 ## Model evaluation
 
