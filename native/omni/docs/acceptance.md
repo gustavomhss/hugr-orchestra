@@ -44,7 +44,7 @@ Owner = the work package that turns the item green. Contract tests are read-only
 | C-PAR-01 (v0.2) | The glossary (`docs/api-contract.md` §2) has ≤ 15 concepts and none of the excluded capabilities; every public function, option and result field of each language maps to it, and each concept exists in all 3 languages; CI fails on drift | W18 |
 | C-ARC-01 | All process semantics live in the Rust core; TS loads it via Node-API, Python via a CPython extension; binding sources never spawn/signal processes or implement timeouts | W18 |
 | C-GUA-01 | Every GUARANTEES row has per-OS status and links the scenario or KPI that proves it; CI fails on a missing link | W18 |
-| C-DOC-01 | The root README and guide lead with TypeScript (Python and Rust as equals); each language quickstart ≤ 10 lines; every README code block runs in CI on 3 OS | W18 |
+| C-DOC-01 | The root README and guide lead with TypeScript (Python and Rust as equals); each language quickstart ≤ 10 lines; every portable README code block runs in CI on 3 OS. The closed Linux/systemd Bash service recipes run verbatim in Linux installed acceptance with exact source/package/block/command receipts and confirmed restoration; they are N/A only on macOS/Windows. Release qualification requires both; unknown or mixed recipes fail | W18 |
 | C-PKG-01 | Clean install with no compiler on 5 targets runs the hello example (= K9): npm / bun / deno in v0.1; pip / uv / cargo in v0.2 | W14 |
 | C-REL-01 | One tag publishes npm, PyPI and crates.io at the same version; post-publish smoke passes on 5 targets; CHANGELOG and SemVer 0.x policy published | W21 |
 

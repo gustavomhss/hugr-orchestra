@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { requireServiceReceipt, serviceMode, validateServiceReceipt } from "./service.mjs";
+import { LINUX_SERVICE_REASON, planServiceBlocks, requireServiceReceipt, serviceMode, validateServiceReceipt } from "./service.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const HASH = "a".repeat(64);
@@ -57,7 +57,43 @@ test("only the known service documents and closed command recipes delegate", () 
   assert.throws(() => serviceMode({ ...block, file: "docs/guide/other.md" }), /recognized service document/);
   assert.throws(() => serviceMode({ ...block, code: "omni install\nnode --version" }), /unsupported or mixed/);
   assert.throws(() => serviceMode({ ...block, code: "omni no-such-command" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "omni install" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "omni sessions enable --shell bash\nomni install" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "omni install\nomni install\nomni sessions enable --shell bash" }), /unsupported or mixed/);
   assert.throws(() => serviceMode({ ...block, file: "docs/guide/service.md", code: sourceCode.replace("--locked ", "") }), /unsupported or mixed/);
+});
+
+// These are Linux-run policy controls, not native macOS/Windows execution or qualification.
+for (const platform of ["linux", "darwin", "win32"]) {
+  test(`closed service applicability on ${platform} preserves every portable block`, () => {
+    const portable = [
+      { ...block, lang: "ts", code: "console.log('portable')" },
+      { ...block, lang: "rust", code: "fn main() {}" },
+      { ...block, code: "node --version" },
+    ];
+    const service = [block, { ...block, file: "docs/guide/service.md", code: sourceCode },
+      { ...block, code: "omni sessions status\nomni sessions list\nomni status\nomni ps" }];
+    const plan = planServiceBlocks([...portable, ...service], { platform });
+    assert.deepEqual(plan.portable, portable);
+    assert.deepEqual(plan.required, platform === "linux" ? service : []);
+    assert.deepEqual(plan.notApplicable, platform === "linux" ? [] : service);
+    if (platform === "linux") {
+      assert.throws(() => requireServiceReceipt(plan.required, { root: "/fixture", repo: "/fixture" }), /HUGR_SERVICE_DOCS_RECEIPT/);
+    } else {
+      assert.deepEqual(requireServiceReceipt(plan.required, { root: "/missing", repo: "/missing" }), []);
+      assert.equal(LINUX_SERVICE_REASON, "Linux/systemd Bash only; a release still requires the Linux execution receipt");
+    }
+    for (const code of ["omni install", "omni unknown", "omni install\nnode --version"]) {
+      assert.throws(() => planServiceBlocks([{ ...block, code }], { platform }), /unsupported or mixed/);
+    }
+    assert.throws(() => planServiceBlocks([{ ...block, file: "docs/guide/other.md" }], { platform }), /recognized service document/);
+  });
+}
+
+test("no other platform can obtain an N/A service classification", () => {
+  for (const platform of ["freebsd", "windows", "linux-x64", "", undefined]) {
+    assert.throws(() => planServiceBlocks([block], { platform }), /unsupported documentation platform/);
+  }
 });
 
 test("an intact matching receipt passes the same validator that rejects mutations", () => {
@@ -107,16 +143,20 @@ test("static checking needs no receipt; execution without one fails before invok
     const marker = join(root, "unexpected-command");
     mkdirSync(dirname(guide), { recursive: true });
     mkdirSync(bin);
-    writeFileSync(guide, "# Service\n\n```sh\nomni install\n```\n");
+    writeFileSync(guide, `# Service\n\n\`\`\`sh\n${block.code}\n\`\`\`\n`);
     writeFileSync(join(bin, "omni"), `#!${process.execPath}\nrequire('node:fs').writeFileSync(${JSON.stringify(marker)}, 'ran');\n`, { mode: 0o755 });
     const env = { ...process.env, PATH: `${bin}:${process.env.PATH}` };
     delete env.HUGR_SERVICE_DOCS_RECEIPT;
     const args = [join(here, "check.mjs"), "--root", root, "--repo", resolve(here, "../.."), "docs/guide/service.md"];
     const staticRun = spawnSync(process.execPath, [...args, "--static"], { env, encoding: "utf8", timeout: 10_000 });
     assert.equal(staticRun.status, 0, staticRun.stdout + staticRun.stderr);
+    const overrideRun = spawnSync(process.execPath, [...args, "--platform", "darwin"], { env, encoding: "utf8", timeout: 10_000 });
+    assert.equal(overrideRun.status, 2, overrideRun.stdout + overrideRun.stderr);
+    assert.match(overrideRun.stderr, /unknown argument --platform/);
     const execution = spawnSync(process.execPath, args, { env, encoding: "utf8", timeout: 10_000 });
     assert.equal(execution.status, 1, execution.stdout + execution.stderr);
     assert.match(execution.stderr, /HUGR_SERVICE_DOCS_RECEIPT/);
+    assert.match(execution.stderr, /N\/A Linux\/systemd Bash recipes 0/);
     assert.equal(existsSync(marker), false, "readme-check executed a lifecycle command outside acceptance");
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

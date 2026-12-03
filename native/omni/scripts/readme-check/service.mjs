@@ -7,9 +7,11 @@ import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { commands, extract } from "./blocks.mjs";
 
 export const SERVICE_DOCS = ["README.md", "bindings/node/README.md", "docs/guide/service.md"];
-const INSTALLED = new Set([
-  "omni install", "omni sessions enable --shell bash", "omni sessions status", "omni sessions list", "omni status", "omni ps",
-]);
+export const LINUX_SERVICE_REASON = "Linux/systemd Bash only; a release still requires the Linux execution receipt";
+const INSTALLED = [
+  ["omni install", "omni sessions enable --shell bash"],
+  ["omni sessions status", "omni sessions list", "omni status", "omni ps"],
+];
 const SOURCE = [
   "cargo build --locked --release -p omni-service -p omni-supervisor -p hugr-omni-node",
   "node bindings/node/cli/main.cjs install",
@@ -35,10 +37,19 @@ export function serviceMode(block, root) {
   const file = root ? relative(root, resolve(root, block.file)).replaceAll("\\", "/") : block.file;
   assert(SERVICE_DOCS.includes(file), `${block.file}:${block.line}: service commands require a recognized service document`);
   assert(rows.length && rows.every(({ argv }) => argv), `${block.file}:${block.line}: service commands must be simple commands`);
-  if (rows.every(({ line }) => INSTALLED.has(line))) return "installed";
-  assert(file === "docs/guide/service.md" && JSON.stringify(rows.map(({ line }) => line)) === JSON.stringify(SOURCE),
+  const matches = (recipe) => JSON.stringify(rows.map(({ line }) => line)) === JSON.stringify(recipe);
+  if (INSTALLED.some(matches)) return "installed";
+  assert(file === "docs/guide/service.md" && matches(SOURCE),
     `${block.file}:${block.line}: unsupported or mixed service documentation recipe`);
   return "source";
+}
+
+/** Only the closed Linux recipes have platform applicability; every other runnable block remains portable. */
+export function planServiceBlocks(blocks, { root, platform }) {
+  assert(["linux", "darwin", "win32"].includes(platform), `unsupported documentation platform: ${platform}`);
+  const portable = [], service = [];
+  for (const block of blocks) (serviceMode(block, root) ? service : portable).push(block);
+  return { portable, required: platform === "linux" ? service : [], notApplicable: platform === "linux" ? [] : service };
 }
 
 export function describeServiceBlock(block, root) {

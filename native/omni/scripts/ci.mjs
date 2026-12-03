@@ -52,6 +52,8 @@ const steps = [
   { name: "tsc", on: lint, cmd: tsc("bindings/node/tsconfig.json") },
   { name: "tsc (tests)", on: lint, cmd: tsc("bindings/node/test/tsconfig.json") },
   { name: "service CLI", on: lint, cmd: ["node", "--test", "bindings/node/cli/test/args.test.cjs", "bindings/node/cli/test/client.test.cjs", "bindings/node/cli/test/install.test.cjs", "bindings/node/cli/test/shell.test.cjs", "bindings/node/cli/test/sessions.test.cjs", "bindings/node/cli/test/shell-guard.test.cjs"] },
+  // The separate QA workspace can drift from the core; compile it before the longer runtime suites.
+  { name: "K4 existing QA runner", on: lint, release: true, cmd: ["cargo", "build", "--locked", "--release", "--manifest-path", "qa/Cargo.toml", "--target-dir", resolve(target)] },
   { name: "clippy", cmd: ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warnings"] },
 
   // The suite on this OS.
@@ -88,7 +90,6 @@ const steps = [
   ]),
   { name: "release workspace binaries", release: true, cmd: ["cargo", "build", "--release", "--workspace", "--bins"] },
   { name: "transport latency regression (echo supervisor)", release: true, cmd: ["cargo", "test", "--release", "-p", "hugr-omni", "--no-fail-fast", "--", "k4"] },
-  { name: "K4 existing QA runner", on: lint, release: true, cmd: ["cargo", "build", "--locked", "--release", "--manifest-path", "qa/Cargo.toml", "--target-dir", resolve(target)] },
   ...packageSteps(),
   { name: "docs blocks (run, service commands require their exact receipt)", release: true, cmd: ["node", "scripts/readme-check/check.mjs"],
     env: () => os === "linux" ? { HUGR_SERVICE_DOCS_RECEIPT: resolve("dist/npm/proofs/linux-x64-gnu-docs.json") } : {} },
