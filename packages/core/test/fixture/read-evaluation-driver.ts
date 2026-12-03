@@ -282,7 +282,7 @@ export function evidence(scenario: ReadEvaluationCases.Scenario, episode: Pick<E
   if (!(scenario.evidence ?? markers[scenario.id] ?? []).every((marker) => text(scenario.prompts.length - 1).includes(marker))) return false
   if (scenario.initialEvidence && !scenario.initialEvidence.every((marker) => text(0).includes(marker))) return false
   if (scenario.mutation && (!text(0).includes("A=1") || !text(0).includes("B=2"))) return false
-  if (scenario.revoke && (!episode.denialObserved || episode.calls.some((call) => call.denied && call.result.type !== "error"))) return false
+  if (scenario.revoke && (!successful.some((call) => call.name === "read" && call.phase === 0) || !episode.denialObserved || episode.calls.some((call) => call.denied && call.result.type !== "error"))) return false
   if (scenario.compact && (!episode.compactionVerified || !episode.compactionFinalVerified || !successful.some((call) => call.name === "read" && call.phase > 0))) return false
   return episode.calls.every((call) => validUnicode(ReadEvaluationSurface.resultText(call.result)))
 }
