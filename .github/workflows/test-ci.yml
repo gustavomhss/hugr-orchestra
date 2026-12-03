@@ -237,7 +237,7 @@ jobs:
           import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
           import path from 'node:path'
           import { spawnSync } from 'node:child_process'
-          import { benchmarkEnvironment, playwrightArgs, validateRequest, validateSelection } from './script/test-ci-request.ts'
+          import { benchmarkEnvironment, isAtlasDiagnosticSelection, playwrightArgs, validateRequest, validateSelection } from './script/test-ci-request.ts'
           import { locateTestPackage } from './script/test-ci-location.ts'
           const request = validateRequest(JSON.parse(readFileSync('.ci-run.json', 'utf8')),
             (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
@@ -247,7 +247,9 @@ jobs:
           const benchmark = benchmarkEnvironment(request.benchmarkRenderer, process.env.GITHUB_SHA)
           writeFileSync('test-ci-evidence/benchmark-runtime.json', JSON.stringify(benchmark))
           const env = { ...process.env, ...benchmark }
-          const args = ['run', 'test:e2e:local', ...playwrightArgs(request), '--trace', 'retain-on-failure']
+          // The isolated Atlas probe emits only timings and counts. A failure trace can include HTTP payloads.
+          const trace = isAtlasDiagnosticSelection(request) ? 'off' : 'retain-on-failure'
+          const args = ['run', 'test:e2e:local', ...playwrightArgs(request), '--trace', trace]
           const listed = spawnSync('bun', [...args, '--list', '--reporter=json'], { cwd, env, encoding: 'utf8' })
           if (listed.error || listed.status !== 0) throw new Error(`playwright selection failed: ${listed.error ?? listed.stderr}`)
           writeFileSync('test-ci-evidence/playwright-selection.json', listed.stdout)

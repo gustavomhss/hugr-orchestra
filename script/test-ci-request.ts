@@ -161,11 +161,15 @@ export function benchmarkEnvironment(renderer: string | undefined, sha: string |
   return { RESEARCH_BENCH_RENDERER: renderer, RESEARCH_BENCH_REVISION: sha }
 }
 
+export function isAtlasDiagnosticSelection(request: ReturnType<typeof validateRequest>) {
+  return request.config === "e2e/performance/playwright.config.ts" && request.args.length === 1 && request.args[0] === atlasDiagnostic
+}
+
 export function playwrightArgs(request: ReturnType<typeof validateRequest>) {
   if (!request.config || !Object.hasOwn(configs, request.config)) throw new Error("playwright config required")
   // Playwright treats CLI filenames as regexes against absolute paths, including Windows separators.
   const files = request.args.map((file) => `(^|[\\\\/])${file.replaceAll(".", "\\.").replaceAll("/", "[\\\\/]")}$`)
-  const repeat = request.args.length === 1 && request.args[0] === atlasDiagnostic
+  const repeat = isAtlasDiagnosticSelection(request)
     ? 1
     : configs[request.config as keyof typeof configs].repeat
   return [
