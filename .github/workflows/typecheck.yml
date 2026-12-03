@@ -7,12 +7,17 @@ on:
         description: Exact Relay review fixture candidate commit
         required: true
         type: string
+      windows_only:
+        description: Run only the Windows filesystem fixture
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   agents:
+    if: ${{ !inputs.windows_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     env:
@@ -62,3 +67,25 @@ jobs:
             packages/app-shell/e2e/playwright-report
           if-no-files-found: ignore
           retention-days: 7
+  read-acquisition:
+    if: inputs.windows_only
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      APP_SOURCE: ${{ inputs.app_source }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.app_source }}
+          persist-credentials: false
+      - name: Verify the exact candidate checkout
+        run: |
+          [[ "$APP_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$APP_SOURCE"
+      - uses: ./.github/actions/setup-bun
+      - name: Exercise directory acquisition on Windows
+        working-directory: packages/core
+        run: bun run test test/tool-read-acquisition.test.ts
