@@ -42,6 +42,7 @@ export const render = Effect.fn("ReadStructure.render")(function* (input: {
   readonly owner: ReadReferences.Owner
   readonly references: ReadReferences.Interface
   readonly symbols: ReadSymbols.Interface
+  readonly indexed?: ReadSymbols.Result
 }) {
   const source = input.acquisition
   if (source.revision.kind !== "sha256")
@@ -86,7 +87,7 @@ export const render = Effect.fn("ReadStructure.render")(function* (input: {
       if (result.kind === "error") return yield* new ToolFailure({ message: result.message })
       return outline(result.candidates, "outline", "Structural outline; entries are navigation, not source content.")
     }
-    const indexed = yield* input.symbols.inspect(source.source.canonical, source.content)
+    const indexed = input.indexed ?? (yield* input.symbols.inspect(source.source.canonical, source.content))
     if ("outline" in selection)
       return outline(indexed.candidates, "outline",
         "Symbol headers; bodies omitted. Headers: max 512 UTF-8 bytes; cuts/unavailable marked." +

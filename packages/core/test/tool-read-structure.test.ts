@@ -472,6 +472,94 @@ describe("structural read through canonical settlement", () => {
       expect(indexCalls).toEqual([])
     })),
   )
+
+  it.live("automatically gives a substantial code file a body-free outline with revision-bound expansion", () =>
+    withTools(({ root, registry, indexCalls }) => Effect.gen(function* () {
+      const prefix = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\n") + "\n"
+      const parts = ["alpha", "beta", "gamma"].map((name) =>
+        "export function " + name + "() { return '" + name.toUpperCase() + "_BODY' }\n")
+      const source = prefix + parts.join("")
+      const target = path.join(root, "large.ts")
+      yield* Effect.promise(() => Bun.write(target, source))
+      const initial = yield* settleTool(registry, call({ path: "large.ts" }, "auto-outline"))
+      const page = selection(initial)
+      expect(page.representation).toBe("outline")
+      expect(page.total).toBe(3)
+      expect(page.content).not.toContain("ALPHA_BODY")
+      // Payload-only comparison; this does not claim lower total tokens or better task outcomes.
+      expect(Buffer.byteLength(page.content, "utf8")).toBeLessThan(Buffer.byteLength(source, "utf8") / 3)
+      expect(nativeText(initial)).toContain("offset:1")
+      expect(indexCalls).toHaveLength(1)
+      const first = page.candidates?.[0]
+      if (!first) throw new Error("Expected expandable source")
+      const expanded = yield* settleTool(registry, call({ ref: first.ref }, "auto-expand"))
+      expect(selection(expanded).content).toBe(parts[0])
+      expect(receipt(expanded).revision.digest).toBe(createHash("sha256").update(source).digest("hex"))
+      const literal = yield* settleTool(registry, call({ path: "large.ts", offset: 1 }, "auto-literal"))
+      expect(nativeText(literal)).toBe(source.trimEnd())
+      expect(indexCalls).toHaveLength(1)
+    }), {
+      inspect: (_file, text) => Effect.succeed({
+        complete: true, basis: "tree-sitter" as const,
+        candidates: ["alpha", "beta", "gamma"].map((name) => {
+          const start = text.indexOf("export function " + name)
+          const end = text.indexOf("\n", start) + 1
+          return { name, shortName: name, line: 181, depth: 0, symbolKind: "function",
+            span: { start, end }, select: { symbol: name } }
+        }),
+      }),
+    }),
+  )
+
+  it.live("auto-outlines a single class with multiple methods, not only top-level functions", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const prefix = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\n") + "\n"
+      const implementation = "export class Service {\n  a() { return 'A_BODY' }\n" +
+        "  b() { return 'B_BODY' }\n  c() { return 'C_BODY' }\n}\n"
+      yield* Effect.promise(() => Bun.write(path.join(root, "class.ts"), prefix + implementation))
+      const result = yield* settleTool(registry, call({ path: "class.ts" }, "auto-class"))
+      expect(selection(result).representation).toBe("outline")
+      expect(selection(result).total).toBe(4)
+      expect(nativeText(result)).not.toContain("A_BODY")
+    }), {
+      inspect: (_file, text) => Effect.succeed({
+        complete: true, basis: "tree-sitter" as const,
+        candidates: ["Service", "Service.a", "Service.b", "Service.c"].map((name) => {
+          const signature = name === "Service" ? "export class Service" : name.split(".")[1] + "()"
+          const start = text.indexOf(signature)
+          return { name, shortName: name.split(".").at(-1)!, symbolKind: name === "Service" ? "class" : "method",
+            line: 181, depth: name === "Service" ? 0 : 1,
+            span: { start, end: name === "Service" ? text.length : text.indexOf("\n", start) },
+            select: { symbol: name } }
+        }),
+      }),
+    }),
+  )
+
+  it.live("keeps small, ambiguous, non-code and unstructured reads literal", () =>
+    withTools(({ root, registry, indexCalls }) => Effect.gen(function* () {
+      const source = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\n") + "\n" +
+        "export function only() { return 1 }\n"
+      yield* Effect.promise(() => Bun.write(path.join(root, "single.ts"), source))
+      const single = yield* settleTool(registry, call({ path: "single.ts" }, "auto-single"))
+      expect(nativeText(single)).toBe(source)
+      yield* Effect.promise(() => Bun.write(path.join(root, "notes.txt"), source))
+      const notes = yield* settleTool(registry, call({ path: "notes.txt" }, "auto-notes"))
+      expect(nativeText(notes)).toBe(source)
+      expect(indexCalls).toHaveLength(1)
+      yield* Effect.promise(() => Bun.write(path.join(root, "small.ts"),
+        "export function one() { return 1 }\nexport function two() { return 2 }\n"))
+      const small = yield* settleTool(registry, call({ path: "small.ts" }, "auto-small"))
+      expect(nativeText(small)).toContain("export function one()")
+      expect(indexCalls).toHaveLength(1)
+    }), {
+      inspect: () => Effect.succeed({ complete: true, basis: "tree-sitter" as const,
+        candidates: [{ name: "only", shortName: "only", line: 181, depth: 0,
+          span: { start: 0, end: 1 }, select: { symbol: "only" } }],
+      }),
+    }),
+  )
+
 })
 
 function selection(settled: ToolRegistry.Settlement) {
