@@ -284,6 +284,17 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 ### Fase 0: validação
 
+#### SESSION · Ownership automático de sessões Linux
+- **Quem:** lead e três frentes independentes: backend, onboarding/revisão, prova/QA. **Depende:** SERVICE e ADR-0007.
+- **Escreve:** `crates/omni-service/**`, `bindings/node/cli/**`, `qa/session-proof/**`, harness/empacotamento de aceitação, workflow Linux e documentação de sessão.
+- **Completude:** prova real antes da implementação; sessão criada em unit systemd com MainPID e herança de cgroup; onboarding Bash genérico ativado uma vez; atribuição verificada e parada de sessão; consumidor instalado e agente sem adaptação.
+- **Sucesso:** uma nova shell suportada inicia normalmente e seus comandos/agents pertencem à sessão sem prefixos; saída/crash da raiz limpa os descendentes mantendo processos externos vivos.
+- **Invariantes:** SDK/protocolo supervisor congelados; nenhum ownership inferido por nome/PPID/env; sem migração arbitrária; parada/restart do observer preserva sessões; desconexão de bridge não é confundida com morte da raiz; sem garantia de máquina inteira ou sandbox.
+- **Qualidade:** arquivos de código até 400 linhas; comandos/IPC limitados; identidades e unidade/InvocationID conferidos; estado privado; startup reversível; TTY/ambiente e shell aninhada testados; controle negativo de cleanup real.
+- **DoD:** mecanismo e pacote/onboarding provados no Actions Linux; contrato da falha do observer/bridge explícito; revisão independente sem P0/P1; checks verdes e recibos retidos. Sem native macOS/Windows nesta campanha.
+- **Estado:** prova de mecanismo em preparação na branch `omni-session`, base `dadb67f`; produção aguarda a prova. Decisões e limites em [ADR-0007](docs/adr/0007-managed-session.md).
+- **Não fazer:** instalar no host do stakeholder, publicar registries/tags, adicionar adapters por agente, exigir prefixo por comando, prometer cleanup por agente filho quando a shell raiz permanece viva.
+
 #### H0 · Owner: decisões, conversas, aprovações
 - **Quem:** você · **Depende:** — · **Escreve:** `docs/research/conversations.md`, `docs/partners/**`
 - **Completude:** G0-05, REL-02. (UX-02 passou para o lead: D5/D12.)

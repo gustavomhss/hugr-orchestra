@@ -1,0 +1,39 @@
+name: omni-session
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - native/omni/qa/session-proof/**
+      - .github/workflows/omni-session.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omni-session-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mechanism-linux:
+    name: Session ownership mechanism (Linux only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HUGR_PROOF_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Prove the real user-systemd ownership mechanism
+        run: python3 native/omni/qa/session-proof/probe.py --receipt "$RUNNER_TEMP/omni-session-proof.json"
+      - name: Retain the mechanism receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: omni-session-mechanism-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/omni-session-proof.json
+          if-no-files-found: error
+          retention-days: 7
