@@ -194,7 +194,8 @@ describe("normalizeSessionMessages", () => {
       fragment: { unit: "utf16", start: 0, end: 3 },
       more: false,
     }
-    const source = [
+    const source: SessionMessageInfo[] = [
+      { id: "msg_user", type: "user", text: "Read source.ts", time: { created: 1 } },
       {
         id: "msg_assistant",
         type: "assistant",
@@ -224,7 +225,7 @@ describe("normalizeSessionMessages", () => {
         ],
         time: { created: 2, completed: 6 },
       },
-    ] satisfies SessionMessageInfo[]
+    ]
 
     const states = normalizeSessionMessages("ses_1", source).parts.get("msg_assistant")?.flatMap((part) =>
       part.type === "tool" ? [part.state] : [],
