@@ -10,6 +10,9 @@ use crate::report::{Invocation, Run};
 use crate::setup::{Mode, Setup};
 use crate::{control, fetch, oracle, report};
 
+#[cfg(windows)]
+mod windows_ts_console;
+
 /// The languages of v0.1. Python joins in v0.2 as one more runner speaking the same protocol (`qa/README.md`).
 const LANGS: [&str; 2] = ["rust", "ts"];
 
@@ -63,6 +66,10 @@ const AFTER: Duration = Duration::from_secs(25);
 const PHASE_OUT: &str = "HUGR_QA_PHASE_OUT";
 
 pub fn main(args: &[String]) -> ExitCode {
+    #[cfg(windows)]
+    if args.len() == 1 && args[0] == "--diagnose-windows-ts-console" {
+        return windows_ts_console::main();
+    }
     match plan(args) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::from(1),
