@@ -20,6 +20,7 @@ on:
           - macos-packages
           - windows-qa
           - windows-x64-qa-fixed
+          - windows-arm64-qa-fixed
           - windows-qualification
           - windows-k4
           - windows-x64-qa-from-k4
@@ -341,7 +342,7 @@ jobs:
 
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -377,7 +378,7 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
     strategy:
       fail-fast: false
       matrix:
@@ -385,6 +386,8 @@ jobs:
           ${{ fromJSON((inputs.scope == 'macos-qa' || inputs.scope == 'macos-packages') &&
             '[{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
               {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"}]' ||
+            inputs.scope == 'windows-arm64-qa-fixed' &&
+            '[{"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}]' ||
             inputs.scope == 'windows-x64-qa-fixed' &&
             '[{"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"}]' ||
             '[{"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
@@ -411,7 +414,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: ${{ inputs.scope == 'windows-x64-qa-fixed' && '22.23.5' || '22' }}
+          node-version: ${{ (inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed') && '22.23.5' || '22' }}
           architecture: ${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
 
       - name: Artifact gate controls
@@ -529,8 +532,8 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Prime the original QA build recipes before recording x64 input identity
-        if: inputs.scope == 'windows-x64-qa-fixed'
+      - name: Prime the original QA build recipes before recording Windows input identity
+        if: inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed'
         run: |
           test "$HUGR_PROOF_HEAD" = 57f94b8bc660c4e496a50e3e8f3b3b283719a98e
           cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --bin omni-qa windows_ts_injection -- --nocapture
@@ -542,7 +545,7 @@ jobs:
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening
-        if: ${{ inputs.scope != 'windows-k4' && inputs.scope != 'windows-x64-qa-fixed' && inputs.scope != 'macos-packages' && !cancelled() && steps.native_tools.outcome == 'success' }}
+        if: ${{ inputs.scope != 'windows-k4' && inputs.scope != 'windows-x64-qa-fixed' && inputs.scope != 'windows-arm64-qa-fixed' && inputs.scope != 'macos-packages' && !cancelled() && steps.native_tools.outcome == 'success' }}
         run: |
           HUGR_NATIVE_CPU="$(node -p 'process.arch')"
           export HUGR_NATIVE_CPU
