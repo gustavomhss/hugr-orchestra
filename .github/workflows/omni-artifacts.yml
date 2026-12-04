@@ -23,6 +23,7 @@ on:
           - windows-k4
           - windows-x64-qa-from-k4
           - windows-x64-console-identity
+          - windows-x64-console-verify
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -434,10 +435,10 @@ jobs:
           retention-days: 30
 
   windows-x64-qa-from-k4:
-    name: ${{ inputs.scope == 'windows-x64-console-identity' && 'Windows x64 console identity diagnostic' || 'Full Windows x64 QA from the exact K4 package' }}
-    if: (inputs.scope == 'windows-x64-qa-from-k4' || inputs.scope == 'windows-x64-console-identity') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    name: ${{ startsWith(inputs.scope, 'windows-x64-console-') && 'Windows x64 console identity diagnostic' || 'Full Windows x64 QA from the exact K4 package' }}
+    if: (inputs.scope == 'windows-x64-qa-from-k4' || startsWith(inputs.scope, 'windows-x64-console-')) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: windows-2022
-    timeout-minutes: ${{ inputs.scope == 'windows-x64-console-identity' && 15 || 100 }}
+    timeout-minutes: ${{ startsWith(inputs.scope, 'windows-x64-console-') && 15 || 100 }}
     env:
       HUGR_PROOF_HEAD: ${{ inputs.ref }}
       HUGR_PROOF_ID: win32-x64-msvc
@@ -513,12 +514,22 @@ jobs:
       - name: Original full Windows x64 workloads and negative orphan control
         if: inputs.scope == 'windows-x64-qa-from-k4'
         run: node scripts/qa-ci.mjs
+      - name: Verify the prebuilt fixture stays byte-identical through the original QA build recipes
+        if: inputs.scope == 'windows-x64-console-verify'
+        run: |
+          before="$(sha256sum target/release/omni-fixture.exe)"
+          cargo build --release --workspace --bins --target-dir target
+          cargo build --release -p hugr-omni-node --target-dir target
+          after="$(sha256sum target/release/omni-fixture.exe)"
+          printf 'Fixture before: %s\nFixture after: %s\n' "$before" "$after"
+          test "$before" = "$after"
       - name: Apply the bounded console oracle instrumentation
-        if: inputs.scope == 'windows-x64-console-identity'
+        if: startsWith(inputs.scope, 'windows-x64-console-')
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
           HUGR_DIAGNOSTIC_HEAD: ${{ inputs.variant }}
+          HUGR_DIAGNOSTIC_SCOPE: ${{ inputs.scope }}
         run: |
           test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
           [[ "$HUGR_DIAGNOSTIC_HEAD" =~ ^[0-9a-f]{40}$ ]]
@@ -528,12 +539,19 @@ jobs:
           patch_file="$(mktemp)"
           gh api "$endpoint" -H 'Accept: application/vnd.github.diff' > "$patch_file"
           git apply --index "$patch_file"
-          expected="$(printf '%s\n' native/omni/qa/node/qa.mjs native/omni/qa/src/oracle/rules/console.rs native/omni/qa/src/plan.rs native/omni/qa/src/plan/windows_ts_console.rs)"
+          expected_paths=(native/omni/qa/node/qa.mjs native/omni/qa/src/oracle/rules/console.rs native/omni/qa/src/plan.rs native/omni/qa/src/plan/windows_ts_console.rs)
+          if [[ "$HUGR_DIAGNOSTIC_SCOPE" == windows-x64-console-verify ]]; then
+            expected_paths+=(native/omni/qa/src/invoke.rs)
+          fi
+          expected="$(printf '%s\n' "${expected_paths[@]}" | LC_ALL=C sort)"
           test "$(git diff --cached --name-only)" = "$expected"
           git diff --cached --check
           printf 'Diagnostic parent %s, instrumentation %s\n' "$HUGR_PROOF_HEAD" "$HUGR_DIAGNOSTIC_HEAD"
+      - name: Test the Windows TypeScript PinConsole receipt bound
+        if: inputs.scope == 'windows-x64-console-verify'
+        run: cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa windows_ts_pin_console -- --nocapture
       - name: Observe original Node console handshakes without running workloads
-        if: inputs.scope == 'windows-x64-console-identity'
+        if: startsWith(inputs.scope, 'windows-x64-console-')
         run: |
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
           export HUGR_QA_SUPERVISOR="$(node -p 'require("node:path").resolve("dist/omni", process.env.HUGR_PROOF_ID, "hugr-omni-supervisor.exe")')"
@@ -547,9 +565,9 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always() && inputs.scope == 'windows-x64-console-identity'
+        if: always() && startsWith(inputs.scope, 'windows-x64-console-')
         with:
-          name: omni-windows-x64-console-identity-${{ env.HUGR_PROOF_HEAD }}
+          name: omni-${{ inputs.scope }}-${{ env.HUGR_PROOF_HEAD }}
           path: native/omni/qa/out/windows-ts-console-control/
           if-no-files-found: error
           retention-days: 30
