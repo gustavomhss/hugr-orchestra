@@ -38,7 +38,7 @@ Genesis e corpus nativo isolado não qualificam automaticamente a nova fonte.
 
 ## Conflitos tratados
 
-| Jornada | Conflito | Correção preparada |
+| Jornada | Conflito | Correção implementada |
 | --- | --- | --- |
 | Biblioteca com projeção indisponível | A leitura Genesis era condicionada ao sucesso do snapshot de Fatos; a indisponibilidade de uma fonte bloqueava outra fonte independente. | Genesis conserva seu ciclo de leitura e retry. Biblioteca continua acessível sem catálogo; Fatos conserva sua própria falha, sem inferir zero fatos. |
 | Lista → detalhe do fato | A lista compartilhada classificava tier ausente como governante, enquanto o detalhe informava autoridade ausente. | Uma classificação comum conserva candidato, substituído, STALE, T0/T1/T2 e autoridade não registrada. A origem da evidência permanece inspecionável. |
@@ -67,22 +67,104 @@ prosseguem independentemente desse bloqueio.
 
 | Classe | Alcance desta retomada |
 | --- | --- |
-| Fixture sintética | Regressões determinísticas preparadas para as transições, os rótulos e a independência das fontes. O resultado Linux deve ser vinculado ao SHA efetivamente executado. |
-| Corpus nativo isolado | O spec existente cria um projeto controlado no CI e usa leitores nativos. Isso comprova esse corpus e não o acervo operacional do responsável. |
+| Fixture sintética | As seis variantes de jornadas passaram em 1440, 1024 e 390 px, nos temas claro e escuro. Foram capturadas 273 imagens; 20 receberam inspeção visual técnica. Os quatro casos Genesis passaram na segunda rodada; a falha inicial dos dois casos novos permanece registrada. |
+| Corpus nativo isolado | Um caso passou usando 11 arquivos derivados do checkout do CI, `openSurface` e transporte HTTP real. Produziu 12 capturas e dois painéis. A autoridade T2 é declarada para o teste, `productionStore: false` e a verificação de Ownership não foi realizada. Isso comprova esse corpus controlado; não comprova publicação, entrega a agente ou o acervo operacional do responsável. |
 | Acervo arquivado | A evidência anterior de 190 documentos e 2.178 observações, geração `4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc`, permanece histórica. Não houve novo replay nesta retomada. |
 | Dados ao vivo | Nenhuma nova comprovação de Genesis, projeção Fatos ou briefing Ownership do Desktop atual. A prévia antiga do mapa não fornece esse vínculo. |
 | Uso humano | Nenhuma sessão realizada, nenhum convite enviado e nenhum aceite inferido. UX-FIND continua 0/5. |
 
 ## Qualificação do candidato
 
-Em preparação. Os recibos finais devem registrar fonte, árvore, snapshot,
-request, run, jobs, artefatos, resultados e limitações. A ausência local de Bun
-e autenticação do `gh` impede usar diretamente o launcher. A alternativa
-preserva seu contrato: árvore Git exata, único delta `.ci-run.json`, pai fixado,
-workflow `test-ci.yml` intacto, ref `ci-run-linux-*`, seleção verificada pelo
-workflow e acompanhamento pelo par SHA/ref. Nenhum teste é executado localmente.
+A fonte de produto é
+[`b6b304b1f9665be79c1e44f31a816ecdee5dcd8a`](https://github.com/gustavomhss/hugr-orchestra/commit/b6b304b1f9665be79c1e44f31a816ecdee5dcd8a),
+árvore `9c8bb498f7fb3946ca23f62cf184b1b20e806117`, descendente direto do
+handoff. A fonte seguinte,
+[`50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4`](https://github.com/gustavomhss/hugr-orchestra/commit/50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4),
+muda exclusivamente o spec Genesis: seis adições e cinco remoções para
+delimitar a região dos alertas. O produto, a suíte de capturas e o teste de
+autoridade são idênticos entre essas duas fontes.
 
-O guardrail do incremento usa um PR empilhado com base `atlas-ux-redesign`.
-Essa base será registrada explicitamente; não representa qualificação da
-integração com `dev`. Merge em `dev`, release, deploy e ativação de produção
+| Gate | Fonte / snapshot executado | Resultado |
+| --- | --- | --- |
+| [Jornadas — rodada 1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245401859) | `b6b304b1` / `7d76a45f` | **FAIL: 9 passes, 2 falhas**, sem skip, retry ou flaky. Os sete casos da suíte de capturas passaram: seis variantes sintéticas e um corpus nativo isolado. Os dois casos Genesis anteriores passaram; os dois novos interromperam na asserção de alerta. |
+| [Genesis — rodada 2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247033633) | `50c660e5` / `bd956c97` | **PASS: 4 testes**, sem skip, retry ou flaky. Os cenários 503 e 501 completaram leitura, origem da evidência, retorno com foco e consulta, distinção de falhas de Fatos, indisponibilidade e recuperação próprias do Genesis. |
+| [Autoridade](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245405557) | `b6b304b1` / `53c8a1f7` | **PASS: 6 testes, 35 asserções**. O controle Omni não é instrumentado para esta seleção unitária; não há certificação Omni. |
+| [Tipos](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245407717) | `b6b304b1` / `36a541ee` | **PASS** no teste combinado de Schema, Core, Client, Server, app-shell, session-ui e ui, incluindo os tipos E2E. Controle Omni: `not applicable`, com nonce correspondente; não comprova spawn Omni. |
+| [Guardrails da fonte seguinte](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246887925) | `50c660e5`, base `atlas-ux-redesign` em `8f3d8c24` | **PASS: 78 regras, 15 caminhos, zero achados e erros**. Não é qualificação contra `dev`. |
+| [Own guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246887827) | `50c660e5` | Workflow bem-sucedido, **no-op**: nenhum caminho ancorado em Own foi alterado. Não representa nova verificação de snapshot Ownership. |
+
+### Falha preservada e repetição delimitada
+
+Os traces da rodada 1 mostram um único `<div role="alert">` vazio, pertencente
+à região global de notificações, fora de `main.atw-main`. A asserção nova
+contava esse elemento; não foi encontrado texto de falha da projeção vazando
+para a Biblioteca. O ajuste delimita os alertas ao conteúdo, sem remover a
+região acessível de notificações nem enfraquecer a distinção entre as falhas
+de Genesis e Fatos.
+
+Na primeira rodada, as etapas posteriores a essa asserção nos cenários 503 e
+501 **não foram executadas**. Elas foram aprovadas na rodada 2. A composição
+tem **11 casos de jornada distintos**: sete casos da suíte de capturas da
+primeira rodada e quatro Genesis da segunda. Somar 9 + 4 contaria duas vezes
+os dois casos Genesis anteriores. A primeira rodada continua registrada como
+falha; tipos e autoridade foram executados sobre `b6b304b1`, não novamente
+sobre `50c660e5`.
+
+Durante o acompanhamento, a API e a interface ainda mostraram o job em
+execução/“Starting job”, com logs parciais indisponíveis. A conclusão recebida
+depois confirmou sucesso; os logs finais registram os quatro testes. Essa
+defasagem de observação não é classificada como falha do produto ou diagnóstico
+de infraestrutura. O run não foi cancelado nem repetido.
+
+### Recibos e alcance da execução
+
+Os [recibos de qualificação](evidence/desktop-journeys/qualification.json) e
+o [detalhamento Linux](evidence/desktop-journeys/linux-ci.json) conservam
+fonte, árvore, snapshot, request, run, jobs, artefatos, resultados e limites.
+O [recibo Genesis](evidence/desktop-journeys/genesis-retest.json) preserva a
+proveniência sintética, geração, digest, origem HTTP e diretório dos dois
+cenários 501/503 extraídos dos anexos da rodada aprovada.
+A ausência local de Bun e autenticação do `gh` impediu usar diretamente o
+launcher. O transporte pelo conector preservou seu contrato: árvore Git exata
+conferida por SHA, único delta `.ci-run.json`, pai fixado, workflow
+`test-ci.yml` intacto, ref `ci-run-linux-*`, seleção verificada pelo workflow
+e acompanhamento pelo par SHA/ref. Nenhum teste, build ou typecheck foi
+executado localmente.
+
+O Playwright executou em Linux, Chromium, um worker, sem retries, com build
+web de produção recém-gerado. Esse build usa o app-shell, mas **não é um build
+do pacote Desktop nem uma sessão na instância instalada**. Os manifests das
+seis variantes registram zero violações geométricas e zero endpoints
+inesperados. Há um erro de console deliberado no cenário de conflito de
+renomeação da investigação; ele corresponde ao esperado pela suíte.
+
+O [PR #1867](https://github.com/gustavomhss/hugr-orchestra/pull/1867) tem base
+`atlas-ux-redesign`. Os recibos distinguem a fonte testada do fechamento
+documental posterior. Merge em `dev`, release, deploy e ativação de produção
 continuam fora desta execução.
+
+## Revisão visual e trabalho restante
+
+A [amostra visual](evidence/desktop-journeys/visual-review.json) contém os
+paths no artefato e SHA-256 de 20 PNGs inspecionados: Fatos com autoridade
+ausente, checkpoint, troca de agente, Ownership e Atividade, em 1440 e 390 px,
+nos dois temas. Não foi observado defeito visual bloqueante nessa amostra.
+Ela não concede aceite de usabilidade, acessibilidade ou desempenho.
+
+| Observação | Evidência e consequência | Próximo passo |
+| --- | --- | --- |
+| VM-01 — densidade da Memória em 390 px | Agentes, abas e histórico com caminhos longos ocupam a primeira dobra; o conteúdo do checkpoint fica abaixo dela. Não foi observado corte horizontal. | Avaliar a prioridade do conteúdo selecionado e a densidade do histórico em uso de viewport estreito, mantendo a origem completa acessível. |
+| VM-02 — identidade do arquivo em Ownership em 390 px | O seletor exibe o prefixo do caminho e corta o basename `atlas-route.ts`. Declaração e política seguem separadas e com origem legível. | Conferir o percurso de escolha do arquivo e expor seu nome final com caminho completo legível. O seletor aberto não foi inspecionado nesta amostra. |
+
+Essas observações não foram comparadas a um baseline visual anterior, portanto
+não são classificadas como regressões. As imagens de Atividade mostram os
+comprovantes; o diário fica fora da amostra estática da primeira dobra. Sua
+presença em Atividade e ausência em Memória foram verificadas pelas asserções
+das seis jornadas sintéticas, não inferidas das imagens.
+
+O artefato da primeira rodada tem SHA-256
+`a30167b970318cac8b0dd713f6e97ee115f44a3e769135eddced6a2ff774bee2`
+e expira em **11 de dezembro de 2026, 01:46:17 UTC**. A branch preserva os
+resultados, identidades e hashes; os PNGs permanecem no artefato temporário do
+GitHub Actions. A qualificação da instância Desktop atual e as sessões humanas
+permanecem pendentes. Esse limite não reabre C05 nem a frente de performance.

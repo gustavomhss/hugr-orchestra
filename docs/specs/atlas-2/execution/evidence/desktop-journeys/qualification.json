@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 2,
+  "repository": "gustavomhss/hugr-orchestra",
+  "targetBranch": "atlas-ux-redesign",
+  "candidateBranch": "atlas-journey-fixes",
+  "sourceCommit": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+  "sourceTree": "9c8bb498f7fb3946ca23f62cf184b1b20e806117",
+  "preparedLocalCommit": "939c6f2b4f72de89768298bdc92451aa5b6885d6",
+  "preparedTreeEqualsPublishedTree": true,
+  "baseCommit": "8f3d8c2499af7cd9537a062a05cd9a7a0887f105",
+  "pullRequest": {
+    "number": 1867,
+    "base": "atlas-ux-redesign",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1867"
+  },
+  "transport": {
+    "gitPush": "UNAVAILABLE_NO_WRITE_CREDENTIAL",
+    "publishedVia": "GitHub connector",
+    "launcher": "NOT_RUN_LOCAL_BUN_AND_GH_UNAVAILABLE",
+    "workflow": ".github/workflows/test-ci.yml",
+    "workflowModified": false,
+    "snapshotDelta": [
+      ".ci-run.json"
+    ],
+    "queue": "Only two stale queued records older than 30 minutes at dispatch",
+    "testOS": "Linux only"
+  },
+  "gates": [
+    {
+      "name": "journeys",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "e2e/orchestra/atlas-v2-genesis.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "requestBlob": "59f24dd7d3601757eaa91d632e115ab17d2fe0db",
+      "snapshotTree": "27454e273da215b77127586b8f4bc54468fe8eff",
+      "snapshotCommit": "7d76a45fc60ac464dd250d3433b4324c7189bbe6",
+      "snapshotParent": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+      "ref": "ci-run-linux-atlas-journeys-7d76a45",
+      "runId": 47245401859,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245401859",
+      "attempt": 1,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 144750320515,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245401859/job/144750320515"
+        },
+        {
+          "id": 144747285320,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure",
+          "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245401859/job/144747285320"
+        }
+      ],
+      "testEvidence": {
+        "passed": 9,
+        "failed": 2,
+        "skipped": 0,
+        "flaky": 0,
+        "selectedTests": 11,
+        "workers": 1,
+        "retries": 0,
+        "repeatEach": 1,
+        "bundle": "production",
+        "durationMs": 236636.566,
+        "collectionSucceeded": true,
+        "nonemptyOutput": true,
+        "passes": [
+          "native integration corpus exploration/ownership/reading",
+          "synthetic journeys 1440 light",
+          "synthetic journeys 1440 dark",
+          "synthetic journeys 1024 light",
+          "synthetic journeys 1024 dark",
+          "synthetic journeys 390 light",
+          "synthetic journeys 390 dark",
+          "Genesis approved documents beside indexed project",
+          "Genesis generation replacement and unavailable reading recovery"
+        ],
+        "failures": [
+          {
+            "title": "Atlas 2 reads Genesis independently of projection HTTP 503",
+            "file": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+            "line": 364,
+            "assertion": "expect(atlas.getByRole('alert')).toHaveCount(0)",
+            "expected": 0,
+            "actual": 1,
+            "timeoutMs": 10000,
+            "confirmedCause": "The broad Atlas locator counts the globally mounted empty toast live region. The trace contains one empty DIV with role=alert, not an error message from project projection.",
+            "traceSnapshot": "after@call@21790",
+            "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-4a90a-HTTP-503-production-channel-chromium/trace.zip",
+            "limit": "Search is enabled with unavailable projection. All assertions after the empty-alert check remain unexecuted and unproven in these two scenarios.",
+            "recommendedFix": "Scope content alerts to main.atw-main; do not remove the toast live region or weaken projection/Genesis error discrimination."
+          },
+          {
+            "title": "Atlas 2 reads Genesis independently of projection HTTP 501",
+            "file": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+            "line": 364,
+            "assertion": "expect(atlas.getByRole('alert')).toHaveCount(0)",
+            "expected": 0,
+            "actual": 1,
+            "timeoutMs": 10000,
+            "confirmedCause": "The broad Atlas locator counts the globally mounted empty toast live region. The trace contains one empty DIV with role=alert, not an error message from project projection.",
+            "traceSnapshot": "after@call@135",
+            "tracePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-ddc8c-HTTP-501-production-channel-chromium/trace.zip",
+            "limit": "Search is enabled with unavailable projection. All assertions after the empty-alert check remain unexecuted and unproven in these two scenarios.",
+            "recommendedFix": "Scope content alerts to main.atw-main; do not remove the toast live region or weaken projection/Genesis error discrimination."
+          }
+        ],
+        "build": {
+          "command": "bun run build && bun run serve -- --host 0.0.0.0 --port 3000 --strictPort",
+          "cwd": "apps/web",
+          "evidence": "Playwright runtime config records fresh production web bundle server (reuseExistingServer:false), and all 11 tests executed.",
+          "limit": "This is the production web bundle shared by the app shell; it is not a build of the Desktop package or a session in the installed Desktop."
+        }
+      },
+      "omniControl": {
+        "status": "not applicable",
+        "reason": "runner is playwright"
+      },
+      "artifact": {
+        "id": 15792383065,
+        "name": "playwright-ubuntu-24.04-1",
+        "bytes": 166540611,
+        "sha256": "a30167b970318cac8b0dd713f6e97ee115f44a3e769135eddced6a2ff774bee2",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245401859/artifacts/15792383065",
+        "expiresAt": "2026-12-11T01:46:17Z",
+        "downloadedSha256Matches": true,
+        "entries": 922,
+        "extractedEntries": 901,
+        "extractedExtensions": [
+          ".md",
+          ".json",
+          ".png",
+          ".zip"
+        ],
+        "syntheticCaptures": 273,
+        "nativeCaptures": 12,
+        "nativePanelCaptures": 2,
+        "syntheticGeometryViolations": 0,
+        "syntheticUnexpectedEndpoints": 0,
+        "expectedConsoleErrors": {
+          "Atlas investigation label update refused conflict": 1
+        },
+        "visualReview": {
+          "type": "assistant technical review of static screenshots",
+          "report": "visual-review.json",
+          "inspectedImages": 20,
+          "blockingDefectsObserved": 0,
+          "nonblockingObservations": 2,
+          "humanAcceptance": "NOT_GRANTED"
+        },
+        "humanFormativeEvidence": "EXTERNAL_PENDING",
+        "syntheticUnanticipatedBrowserErrors": 0,
+        "nativeCorpusBrowserErrors": 0,
+        "preservation": "Archive paths and hashes are persisted; screenshots remain in the GitHub Actions artifact until its expiresAt date."
+      }
+    },
+    {
+      "name": "authority",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "requestBlob": "0b52b2b050f4e31092a3d95119f50d9eeb2d1084",
+      "snapshotTree": "1b52b1cb27cbecc0a0689f5105bb03cfa9735f4a",
+      "snapshotCommit": "53c8a1f7ccbad8ebe32cc37d6df5b09fb98d664b",
+      "snapshotParent": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+      "ref": "ci-run-linux-atlas-authority-53c8a1f",
+      "runId": 47245405557,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245405557",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 144748142534,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245405557/job/144748142534"
+        },
+        {
+          "id": 144747297137,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245405557/job/144747297137"
+        }
+      ],
+      "testEvidence": {
+        "file": "src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
+        "passed": 6,
+        "failed": 0,
+        "assertions": 35,
+        "files": 1,
+        "nonemptyOutput": true,
+        "selectedTestsExecuted": true
+      },
+      "omniControl": {
+        "nonceCount": 1,
+        "matchingVerdictCount": 0,
+        "status": "not instrumented for this unit request",
+        "reason": "app-shell bunfig preloads test-guard and happydom only; test-ci.yml adds the omni control explicitly only to test-browser requests; test-ci.ts does not require a control verdict when package bunfig lacks that preload."
+      }
+    },
+    {
+      "name": "types",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "requestBlob": "c4f7c9edcae9d36bf0c41ee42415a200504360d3",
+      "snapshotTree": "3fc21ec351aabeb4d2687518309fb69630028e36",
+      "snapshotCommit": "36a541eec9d90e46b51d11dc25f2232d5cc974d5",
+      "snapshotParent": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+      "ref": "ci-run-linux-atlas-types-36a541e",
+      "runId": 47245407717,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245407717",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 144748980121,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245407717/job/144748980121"
+        },
+        {
+          "id": 144747303379,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245407717/job/144747303379"
+        }
+      ],
+      "testEvidence": {
+        "passed": 1,
+        "failed": 0,
+        "files": 1,
+        "nonemptyOutput": true,
+        "selectedTestsExecuted": true,
+        "pattern": "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$",
+        "packages": [
+          "schema",
+          "core",
+          "client",
+          "server",
+          "app-shell",
+          "session-ui",
+          "ui"
+        ],
+        "includesE2ETypes": true,
+        "testDurationMs": 105269.86
+      },
+      "omniControl": {
+        "nonceCount": 1,
+        "matchingVerdictCount": 1,
+        "nonceMatched": true,
+        "status": "not applicable",
+        "reason": "focused: no declaring test ran; this run made no omni spawn and delegated none, so it proved nothing about omni."
+      }
+    }
+  ],
+  "guards": [
+    {
+      "runId": 47245232028,
+      "jobId": 144746711212,
+      "name": "guards",
+      "conclusion": "success",
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245232028",
+      "evidence": "guards: 78 rules, 15 changed paths, 0 gate and 0 warn findings, 0 errors."
+    },
+    {
+      "runId": 47245232053,
+      "jobId": 144746711861,
+      "name": "atlas own-snapshot guard",
+      "conclusion": "success",
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245232053",
+      "evidence": "No Own-anchored path changed; nothing to guard.",
+      "limit": "Workflow success is a no-op for own-anchored paths, not a newly executed ownership snapshot verification."
+    }
+  ],
+  "limits": {
+    "fixture": "PASS: six matrix journey cases on b6b304b1 and four Genesis cases on 50c660e5; source product is unchanged. The original run remains failed 9/2.",
+    "isolatedNativeCorpus": "PASS_SOURCE_DERIVED_TEST_CORPUS_NOT_PRODUCTION_STORE",
+    "archivedCorpus": "HISTORICAL_HANDOFF_ONLY_NO_NEW_REPLAY",
+    "liveDesktop": "BLOCKED_CURRENT_CANDIDATE_NOT_ACCESSIBLE",
+    "humanSessions": "0/5",
+    "acceptance": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performance": "NOT_CERTIFIED",
+    "performanceWork": "CLOSED_BY_OWNER",
+    "firstMap2Seconds": "PENDING_ACCEPTANCE",
+    "localTestsBuildsTypechecks": "NOT_RUN",
+    "installedDesktop": "UNCHANGED"
+  },
+  "observedAtUTC": "2026-12-04T02:06:38.099Z",
+  "scope": "Qualification of this Atlas increment; not qualification of integration with dev or the installed Desktop.",
+  "testCorrectionSource": {
+    "sha": "50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4",
+    "tree": "c040ae87973470d116fc20fa3ed9ee1ef520cc5d",
+    "parent": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+    "filesChanged": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "additions": 6,
+        "deletions": 5
+      }
+    ],
+    "productSourceUnchanged": true
+  },
+  "retests": [
+    {
+      "round": 2,
+      "reason": "Correct the alert assertion scope proven wrong by round-1 trace evidence; no product source changes.",
+      "source": {
+        "sha": "50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4",
+        "tree": "c040ae87973470d116fc20fa3ed9ee1ef520cc5d",
+        "parent": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+        "filesChanged": [
+          {
+            "path": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+            "additions": 6,
+            "deletions": 5
+          }
+        ],
+        "productSourceUnchanged": true
+      },
+      "snapshot": {
+        "sha": "bd956c97df2a1a7f6882969cfa25a14e7b743954",
+        "tree": "42b385f905a2ff8e9bb9296d04b2dd6c7237113d",
+        "parent": "50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4",
+        "onlyChangedFile": ".ci-run.json",
+        "ref": "ci-run-linux-genesis-bd956c9"
+      },
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-genesis.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "run": {
+        "id": 47247033633,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247033633",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "startedAt": "2026-12-04T01:51:39Z",
+        "jobs": [
+          {
+            "id": 144757440532,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "startedAt": "2026-12-04T02:01:54Z",
+            "completedAt": "2026-12-04T02:01:59Z",
+            "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247033633/job/144757440532"
+          },
+          {
+            "id": 144752814178,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success",
+            "startedAt": "2026-12-04T01:51:42Z",
+            "completedAt": "2026-12-04T02:01:52Z",
+            "detailsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247033633/job/144752814178"
+          }
+        ],
+        "initializationObservation": {
+          "observedBy": "root agent using signed-in GitHub job UI",
+          "sourceUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247033633/job/144752814178",
+          "receivedAtUTC": "2026-12-04T02:02:31.811Z",
+          "status": "currently running",
+          "jobName": "test (ubuntu-24.04)",
+          "startedAtUTC": "2026-12-04T01:51:42Z",
+          "visibleText": "Starting job ...",
+          "stepsVisible": false,
+          "logsVisible": false,
+          "interpretation": "The browser displayed Starting job with no visible steps or logs. This records the displayed state only. Later API metadata reported completion at 02:02:00Z; the earlier view was not reliable evidence of the execution stage or of an infrastructure failure.",
+          "workflowJobTimeoutMinutes": 45,
+          "timeoutLimit": "The workflow declares 45 minutes for the job. Final conclusion was success, not timeout.",
+          "laterMetadata": {
+            "status": "completed",
+            "conclusion": "success",
+            "completedAtUTC": "2026-12-04T02:02:00Z",
+            "receivedAtUTC": "2026-12-04T02:04:12Z"
+          }
+        },
+        "monitoringLimit": {
+          "liveJobLogs": "One purpose-built job-log read returned 404 BlobNotFound before completion.",
+          "restJobSteps": "The run jobs endpoint returned an empty steps array.",
+          "cancelled": false,
+          "repeated": false
+        },
+        "completedAt": "2026-12-04T02:02:00Z",
+        "finalMetadataReceivedAtUTC": "2026-12-04T02:04:12Z"
+      },
+      "guards": [
+        {
+          "name": "guards",
+          "runId": 47246887925,
+          "jobId": 144752309611,
+          "conclusion": "success",
+          "sourceSha": "50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4",
+          "baseRef": "atlas-ux-redesign",
+          "baseSha": "8f3d8c2499af7cd9537a062a05cd9a7a0887f105",
+          "evidence": "guards: 78 rules, 15 changed paths, 0 gate and 0 warn findings, 0 errors.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246887925"
+        },
+        {
+          "name": "atlas own-snapshot guard",
+          "runId": 47246887827,
+          "jobId": 144752309664,
+          "conclusion": "success",
+          "sourceSha": "50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4",
+          "evidence": "No Own-anchored path changed; nothing to guard.",
+          "limit": "No ownership snapshot verification was newly executed.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246887827"
+        }
+      ],
+      "testEvidence": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "workers": 1,
+        "retries": 0,
+        "repeatEach": 1,
+        "bundle": "production",
+        "durationMs": 59008.035,
+        "startTimeUTC": "2026-12-04T02:00:44.231Z",
+        "cases": [
+          {
+            "title": "Atlas 2 reads approved Genesis documents beside an indexed project",
+            "status": "passed",
+            "durationMs": 4570
+          },
+          {
+            "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading",
+            "status": "passed",
+            "durationMs": 2824
+          },
+          {
+            "title": "Atlas 2 reads Genesis independently of projection HTTP 503",
+            "status": "passed",
+            "durationMs": 3864
+          },
+          {
+            "title": "Atlas 2 reads Genesis independently of projection HTTP 501",
+            "status": "passed",
+            "durationMs": 3478
+          }
+        ],
+        "projectionScenarios": [
+          {
+            "projectionStatus": 503,
+            "allTestStepsExecuted": true,
+            "provenanceKind": "synthetic-ui-fixture",
+            "productionStore": false,
+            "nativeEvidence": false,
+            "origin": "http://127.0.0.1:4096",
+            "directory": "/synthetic/atlas-ui-corpus",
+            "genesisResponseDigest": "613580e1b6ab85334afbc53496f156a41d5605fd9d75ece6ddbfed67d9456fd5",
+            "generation": "1111111111111111111111111111111111111111111111111111111111111111",
+            "unavailableGenesisStatus": 503,
+            "recoveredGeneration": "1111111111111111111111111111111111111111111111111111111111111111",
+            "unexpectedEndpoints": [],
+            "pageErrors": [],
+            "runtimeAttachment": "atlas-v2-genesis-projection-503.json",
+            "verifiedBehavior": [
+              "Reading available despite failed/unsupported project projection",
+              "No project projection alert in the valid Library content",
+              "Observation/source identities remain visible",
+              "Search and focus return correctly",
+              "Facts retains its own unavailable/error state",
+              "Genesis failure is explicit and does not become an empty corpus",
+              "Retry recovers the recorded Genesis generation",
+              "Read origin and directory remain tied to the fixture owner"
+            ]
+          },
+          {
+            "projectionStatus": 501,
+            "allTestStepsExecuted": true,
+            "provenanceKind": "synthetic-ui-fixture",
+            "productionStore": false,
+            "nativeEvidence": false,
+            "origin": "http://127.0.0.1:4096",
+            "directory": "/synthetic/atlas-ui-corpus",
+            "genesisResponseDigest": "613580e1b6ab85334afbc53496f156a41d5605fd9d75ece6ddbfed67d9456fd5",
+            "generation": "1111111111111111111111111111111111111111111111111111111111111111",
+            "unavailableGenesisStatus": 503,
+            "recoveredGeneration": "1111111111111111111111111111111111111111111111111111111111111111",
+            "unexpectedEndpoints": [],
+            "pageErrors": [],
+            "runtimeAttachment": "atlas-v2-genesis-projection-501.json",
+            "verifiedBehavior": [
+              "Reading available despite failed/unsupported project projection",
+              "No project projection alert in the valid Library content",
+              "Observation/source identities remain visible",
+              "Search and focus return correctly",
+              "Facts retains its own unavailable/error state",
+              "Genesis failure is explicit and does not become an empty corpus",
+              "Retry recovers the recorded Genesis generation",
+              "Read origin and directory remain tied to the fixture owner"
+            ]
+          }
+        ]
+      },
+      "artifact": {
+        "id": 15794798992,
+        "name": "playwright-ubuntu-24.04-1",
+        "bytes": 1237833,
+        "sha256": "1f1c594a6be613e233ce7179db06a5b0b99c8efa89d6e40f01a965333dbac191",
+        "downloadedSha256Matches": true,
+        "entries": 12,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247033633/artifacts/15794798992",
+        "expiresAtUTC": "2026-12-11T02:01:43Z",
+        "attachmentSource": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "encoding": "base64 body in test result attachments",
+          "names": [
+            "atlas-v2-genesis-provenance.json",
+            "atlas-v2-genesis-refresh-provenance.json",
+            "atlas-v2-genesis-projection-503.json",
+            "atlas-v2-genesis-projection-501.json"
+          ]
+        },
+        "extractionNote": "decoded-attachments/*.json are local decoded derivatives of runtime report attachment bodies, not individual ZIP members.",
+        "reasonForDownload": "Confirm the final 503/501 scenario provenance, source owner, failure/recovery, and empty unexpected/page-error lists."
+      },
+      "durableEvidenceSummary": "genesis-retest.json"
+    }
+  ],
+  "composedConclusion": {
+    "status": "AUTOMATED_SCOPE_PASSED",
+    "initialRunStillFailed": true,
+    "initialJourneys": {
+      "runId": 47245401859,
+      "passed": 9,
+      "failed": 2
+    },
+    "reusedGates": {
+      "authority": {
+        "runId": 47245405557,
+        "sourceSha": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+        "passed": 6,
+        "failed": 0
+      },
+      "types": {
+        "runId": 47245407717,
+        "sourceSha": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+        "passed": 1,
+        "failed": 0
+      },
+      "captureJourneys": {
+        "runId": 47245401859,
+        "sourceSha": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+        "passed": 7,
+        "failed": 0
+      }
+    },
+    "rationale": "The verified diff from source b6b304b to source 50c660e changes only the Genesis spec. Product sources and the capture spec are identical; reused gates are not claimed to have been rerun on the new head.",
+    "countWarning": "Round-1's two existing Genesis passes are repeated inside the four-case Genesis retest; 9+4 is not 13 distinct cases.",
+    "remaining": "Human sessions/acceptance and any live Desktop qualification remain outside these automated gates.",
+    "distinctJourneyCasesPassed": 11,
+    "journeyComposition": [
+      {
+        "runId": 47245401859,
+        "sourceSha": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "runId": 47247033633,
+        "sourceSha": "50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4",
+        "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "passed": 4,
+        "failed": 0
+      }
+    ],
+    "notASingleGreenElevenCaseRun": true
+  },
+  "detailedReceipt": "linux-ci.json",
+  "visualReview": "visual-review.json",
+  "publication": {
+    "targetBranch": "atlas-ux-redesign",
+    "candidateBranch": "atlas-journey-fixes",
+    "expectedBase": "8f3d8c2499af7cd9537a062a05cd9a7a0887f105",
+    "policy": "fast-forward only, expected-sha checked",
+    "qualifiedSource": "50c660e5e34c9a22abbd35a32fc3ce3f1b04a5c4",
+    "closingChange": "Documentation and evidence only; source qualification remains bound to the commits above.",
+    "integrationIntoDev": "NOT_AUTHORIZED_NOT_PERFORMED"
+  },
+  "genesisEvidence": "genesis-retest.json"
+}

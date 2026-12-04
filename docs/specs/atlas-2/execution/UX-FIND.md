@@ -322,9 +322,25 @@ e conserva os resultados negativos anteriores. A mesma referência apresenta
 as correções de Biblioteca, autoridade dos fatos e origem da retomada.
 
 A inspeção do navegador encontrou somente a prévia antiga do mapa; a entrada
-web documentada recusou conexão. A comprovação nova em Linux deve conservar
-suas classes de evidência: fixture sintética, corpus nativo isolado, acervo
-arquivado histórico e dados ao vivo. Nenhuma delas é sessão de participante.
+web documentada recusou conexão. A prova nova em Linux usa fixture sintética
+e corpus nativo isolado. O acervo arquivado permanece histórico e não houve
+comprovação nova de dados ao vivo. Nenhuma dessas evidências constitui sessão
+de participante.
 `evaluationBinding` permanece sem vínculo ao ambiente dos participantes,
 `sessions: []` permanece vazio e o resultado humano continua **0/5**,
 **NOT_GRANTED**. C05 e a frente de performance permanecem encerrados.
+
+As seis variantes sintéticas (1440, 1024 e 390 px, claro/escuro) e o corpus
+nativo isolado passaram no run `47245401859`. O run completo terminou com
+**9 passes e 2 falhas** nos novos casos Genesis, por contagem da região global
+vazia de notificações. A repetição Genesis no run `47247033633` passou nos
+quatro casos, com a mesma fonte de produto e apenas o escopo das asserções
+corrigido. A composição tem 11 casos de jornada distintos; o resultado
+negativo original é preservado.
+
+A [revisão visual técnica](evidence/desktop-journeys/visual-review.json)
+inspecionou 20 capturas sintéticas, sem atribuir-lhes aceite humano. Em 390 px,
+o histórico desloca o conteúdo do checkpoint para abaixo da primeira dobra
+(VM-01), e o seletor de Ownership corta o nome final do arquivo (VM-02).
+Não houve comparação visual com baseline nem inspeção do seletor aberto.
+São observações para orientar o próximo percurso, não regressões confirmadas.

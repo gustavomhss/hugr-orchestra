@@ -30,3 +30,12 @@ A [coleta representativa R36](https://github.com/gustavomhss/hugr-orchestra/acti
 | **RES-07 — integração** | [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) aberto em draft, com #1858 incorporado na branch do PR. Composição qualificada sobre `d0ba856b5a3d6c467f1c5dc916cbd5906b746f25`. A verificação estática contra o `dev` observado em `4a5ffc84410a08639fa39fb1b00f293790d53d3b` ficou sem conflito. A qualificação Linux se refere à composição registrada. Merge em dev, release e deploy permanecem pendentes de autorização explícita. |
 
 A [comparação local do Explorador](https://github.com/gustavomhss/hugr-orchestra/tree/a21b32dd267b1a7c37ef1ef6e4cc32a68d3abe3f/docs/specs/atlas-2/execution/evidence/r36/map-local) foi preservada na branch `atlas-map-latency`. A mediana após a resposta caiu de 2.609,8 para 2.181,3 ms, com cinco dos seis pares melhores. O candidato local `8b3c24b9b15d64366b02c217539aca5f572b124a` ficou na branch experimental. A referência de aceite continua a coleta representativa do produto já qualificado em Linux.
+
+## Continuidade do redesenho Desktop
+
+A [retomada das jornadas](ASTRA-DESKTOP-CONTINUATION.md) parte do handoff
+`8f3d8c2499af7cd9537a062a05cd9a7a0887f105` em `atlas-ux-redesign`. Ela registra
+a reconciliação dos três runs anteriores, os conflitos de origem e autoridade,
+o bloqueio concreto de acesso ao Desktop atual e a qualificação própria do
+incremento. O encerramento R36, C05 fechado e os critérios de aceite acima
+permanecem. A nova fonte não herda automaticamente os passes de R36.
