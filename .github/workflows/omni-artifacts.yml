@@ -1118,7 +1118,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: ${{ env.CONTROL_SHA }}
-          fetch-depth: 2
+          fetch-depth: ${{ inputs.scope == 'macos-inventory-cpu-control' && 3 || 2 }}
           persist-credentials: false
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         if: inputs.scope == 'macos-pid-ab'
