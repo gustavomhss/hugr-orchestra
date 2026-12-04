@@ -313,3 +313,18 @@ entradas reais do diário de entregas. A regressão Playwright cobre dois
 agentes com regras diferentes e verifica que a tarefa de um não aparece no
 outro. O snapshot Linux `d193ecb3c4ba7e37d1590cdc345572087bde58fd` foi enviado
 ao GitHub. O launcher expirou enquanto aguardava o início do workflow.
+
+## 12. Continuidade das jornadas após o handoff Desktop
+
+A [continuidade registrada](ASTRA-DESKTOP-CONTINUATION.md) reconcilia o snapshot
+`d193ecb3` com o run efetivo `47242045645`, que terminou com falha de coleta,
+e conserva os resultados negativos anteriores. A mesma referência apresenta
+as correções de Biblioteca, autoridade dos fatos e origem da retomada.
+
+A inspeção do navegador encontrou somente a prévia antiga do mapa; a entrada
+web documentada recusou conexão. A comprovação nova em Linux deve conservar
+suas classes de evidência: fixture sintética, corpus nativo isolado, acervo
+arquivado histórico e dados ao vivo. Nenhuma delas é sessão de participante.
+`evaluationBinding` permanece sem vínculo ao ambiente dos participantes,
+`sessions: []` permanece vazio e o resultado humano continua **0/5**,
+**NOT_GRANTED**. C05 e a frente de performance permanecem encerrados.

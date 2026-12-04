@@ -1,6 +1,7 @@
 import { For, Show } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import type { AtlasFact } from "../atlas-model"
+import { knowledgeAuthorityLabel } from "./knowledge-data"
 import { Icon } from "../kit/chips"
 import type { AtlasIconName } from "../kit/icons"
 import type { AtlasExplorerNode, AtlasOwnerDeclaration, AtlasReadView, AtlasSourceReference } from "./types"
@@ -264,15 +265,7 @@ export function FactList(props: { facts?: readonly AtlasFact[]; onOpen: (key: st
                 <span class="atv-fact-heading">
                   <span class="atv-fact-authority">
                     {fact.tier}
-                    <span>
-                      {language.t(
-                        fact.kind === "candidate"
-                          ? "orchestra.atlas.v2.fact.candidate"
-                          : fact.tier === "T2"
-                            ? "orchestra.atlas.v2.fact.advisory"
-                            : "orchestra.atlas.v2.fact.governing",
-                      )}
-                    </span>
+                    <span>{language.t(knowledgeAuthorityLabel(fact))}</span>
                   </span>
                   <Icon name="arrow" />
                 </span>

@@ -3,6 +3,7 @@ import { createAtlasModel, type AtlasMemoryTask } from "../atlas-model"
 import { atlasFixture } from "../atlas-model.fixture"
 import type { AtlasReview } from "../atlas-types"
 import {
+  knowledgeAuthorityLabel,
   knowledgeFacts,
   knowledgeReview,
   knowledgeState,
@@ -10,6 +11,24 @@ import {
   nativeHistory,
   selectedCheckpoint,
 } from "./knowledge-data"
+
+test("fact authority is never inferred from an absent or unrecognized tier", () => {
+  const fact = createAtlasModel(atlasFixture()).facts[0]
+  expect(knowledgeAuthorityLabel({ ...fact, tier: "" })).toBe("orchestra.atlas.v2.fact.authorityUnknown")
+  expect(knowledgeAuthorityLabel({ ...fact, tier: "unrecognized" })).toBe("orchestra.atlas.v2.fact.authorityUnknown")
+  expect(knowledgeAuthorityLabel({ ...fact, tier: "T0" })).toBe("orchestra.atlas.v2.fact.governing")
+  expect(knowledgeAuthorityLabel({ ...fact, tier: "T1" })).toBe("orchestra.atlas.v2.fact.governing")
+  expect(knowledgeAuthorityLabel({ ...fact, tier: "T2" })).toBe("orchestra.atlas.v2.fact.advisory")
+})
+
+test("candidate, superseded and stale records retain their state before any governing label", () => {
+  const fact = createAtlasModel(atlasFixture()).facts[0]
+  expect(knowledgeAuthorityLabel({ ...fact, kind: "candidate", tier: "T1" })).toBe("orchestra.atlas.v2.fact.candidate")
+  expect(knowledgeAuthorityLabel({ ...fact, retired: true, tier: "T1" })).toBe("orchestra.atlas.v2.fact.retiredStatus")
+  expect(knowledgeAuthorityLabel({ ...fact, storedFreshness: "STALE", tier: "T1" })).toBe(
+    "orchestra.atlas.knowledge.state.drifted",
+  )
+})
 
 test("knowledge search respects scope boundaries and keeps unknown freshness distinct", () => {
   const fixture = atlasFixture()

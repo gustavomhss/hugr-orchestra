@@ -6,7 +6,7 @@ import { SourceLink } from "./read-context"
 import type { AtlasSourceReference } from "./types"
 import { AtlasFactActions } from "./knowledge-actions"
 import { AtlasFactReasoning } from "./fact-reasoning"
-import { knowledgeState } from "./knowledge-data"
+import { knowledgeAuthorityLabel } from "./knowledge-data"
 import "./knowledge.css"
 
 export function AtlasFactDetail(props: {
@@ -17,14 +17,6 @@ export function AtlasFactDetail(props: {
   onOpenFact?: (key: string) => void
 }) {
   const language = useLanguage()
-  const authorityLabel = () => {
-    if (props.fact.retired) return "orchestra.atlas.v2.fact.retiredStatus"
-    if (props.fact.kind === "candidate") return "orchestra.atlas.v2.fact.candidate"
-    if (knowledgeState(props.fact) === "drifted") return "orchestra.atlas.knowledge.state.drifted"
-    if (props.fact.tier === "T2") return "orchestra.atlas.v2.fact.advisory"
-    if (props.fact.tier === "T0" || props.fact.tier === "T1") return "orchestra.atlas.v2.fact.governing"
-    return "orchestra.atlas.v2.fact.authorityUnknown"
-  }
   const reference = (): AtlasSourceReference => ({
     id: props.fact.key,
     label: props.fact.file,
@@ -41,7 +33,7 @@ export function AtlasFactDetail(props: {
         <Show when={props.fact.tier}>
           <span class="atv-fact-authority">{props.fact.tier}</span>
         </Show>
-        <span>{language.t(authorityLabel())}</span>
+        <span>{language.t(knowledgeAuthorityLabel(props.fact))}</span>
       </div>
       <div class="atk-fact-state-grid">
         <div>

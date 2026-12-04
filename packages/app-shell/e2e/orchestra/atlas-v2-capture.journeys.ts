@@ -51,8 +51,23 @@ export async function exploreFactSource(h: CaptureHarness) {
   await select.click()
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: /^Fatos/ }).click()
-  await inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`).click()
   const panel = h.workspace.locator(".atw-inspector")
+  const noAuthority = inspector.locator(`button[data-fact-key="${SYNTHETIC.noAuthority}"]`)
+  await expect(noAuthority).toContainText("Autoridade não registrada")
+  await expect(noAuthority).not.toContainText("Governante")
+  await expect(inspector.locator(`button[data-fact-key="${SYNTHETIC.staleNoDiff}"]`)).toContainText("Código alterado")
+  await noAuthority.click()
+  const unclassifiedDetail = panel.locator(`[data-fact-detail="${SYNTHETIC.noAuthority}"]`)
+  await expect(unclassifiedDetail).toContainText("Autoridade não registrada")
+  await expect(unclassifiedDetail).not.toContainText("Governante")
+  await expect(
+    unclassifiedDetail.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true }),
+  ).toBeEnabled()
+  h.identities({ fact: SYNTHETIC.noAuthority, factRead: SYNTHETIC.manifest })
+  await h.capture("fact-authority-unknown", unclassifiedDetail)
+  await h.closePanel()
+  await inspector.getByRole("button", { name: /^Fatos/ }).click()
+  await inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`).click()
   const fact = panel.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
   await expect(fact.getByRole("heading", { level: 2 })).toContainText("A navegação preserva")
   h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, scope: SYNTHETIC.scope, object: SYNTHETIC.anchor })
@@ -137,6 +152,75 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await expect(memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })).toBeVisible()
   await expect(memory).toContainText("Pronto para revisão visual")
   await h.capture("memory-checkpoint", memory)
+  const panel = h.workspace.locator(".atw-inspector")
+  const beforeExecutions = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").length
+  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
+  h.identities({
+    hostKind: "resume",
+    resumeMember: "backend",
+    resumeTask: SYNTHETIC.task,
+    resumeEvent: "synthetic-checkpoint-2",
+    resumeSession: "synthetic-session-2",
+  })
+  await memory
+    .locator(".atk-checkpoint-list")
+    .getByRole("button")
+    .filter({ hasText: "Aguardar revisão do contrato" })
+    .click()
+  await expect(panel).toHaveCount(0)
+  h.identities({
+    checkpoint: "synthetic-checkpoint-1",
+    prepare: null,
+    preparedRead: null,
+    preparationOpen: null,
+    hostKind: null,
+    hostOperation: null,
+    resumeMode: null,
+    resumeMember: null,
+    resumeTask: null,
+    resumeEvent: null,
+    resumeSession: null,
+    scope: SYNTHETIC.scope,
+    target: SYNTHETIC.scope,
+  })
+  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
+  h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1" })
+  await memory.getByRole("button", { name: "Voltar", exact: true }).click()
+  await expect(panel).toHaveCount(0)
+  await expect(byTask).toHaveAttribute("aria-pressed", "true")
+  h.identities({ checkpoint: null, prepare: null, hostKind: null, resumeEvent: null, resumeSession: null })
+  await memory.getByRole("button", { name: new RegExp(SYNTHETIC.task) }).click()
+  await expect(memory.locator(".atk-memory-record")).toContainText("Pronto para revisão visual")
+  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
+  h.identities({ resumeEvent: "synthetic-checkpoint-2", resumeSession: "synthetic-session-2" })
+  await otherAgent.click()
+  await expect(otherAgent).toHaveAttribute("aria-pressed", "true")
+  await expect(byTask).toHaveAttribute("aria-pressed", "true")
+  await expect(panel).toHaveCount(0)
+  await expect(memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })).toHaveCount(0)
+  h.identities({
+    memoryTab: "tasks",
+    checkpoint: null,
+    prepare: null,
+    preparedRead: null,
+    preparationOpen: null,
+    hostKind: null,
+    hostOperation: null,
+    resumeMode: null,
+    resumeMember: null,
+    resumeTask: null,
+    resumeEvent: null,
+    resumeSession: null,
+    scope: SYNTHETIC.scope,
+    target: SYNTHETIC.scope,
+  })
+  expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(
+    beforeExecutions,
+  )
+  await h.capture("memory-agent-switch", memory)
   await h.go("activity")
   const activity = h.surface("activity-workspace")
   await expect(activity.locator('[data-operation-id="synthetic-recorded-operation"]')).toBeVisible()

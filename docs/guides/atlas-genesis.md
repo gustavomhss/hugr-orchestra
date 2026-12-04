@@ -146,6 +146,12 @@ Open an observation to inspect its source record and the preserved excerpts. Doc
 references to other approved results. **Code map** opens the repository structure. **Facts** reads the
 workspace fact projection and **Memory** shows project rules and task checkpoints for the selected agent. **Activity** shows the project delivery log.
 
+The Library reads its configured Genesis corpus independently of the workspace fact projection. If the projection
+is unavailable, approved Genesis documents can still be read with their original generation, source and approval
+receipts. Facts and the code map still depend on the project projection and report its failures separately.
+If Genesis itself cannot be verified, the Library reports that failure and lets you retry; an unavailable source
+never means an empty verified corpus.
+
 Set `ORCHESTRA_ATLAS_GENESIS_CONFIG` to the absolute path of a JSON file in the environment of the Desktop
 process. If Desktop connects to a separately managed server, set it in that server's environment. The config
 selects one project and uses the same carrier and mount request as the native `generation-read` command.

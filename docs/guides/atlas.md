@@ -21,6 +21,17 @@ Select an object to read its purpose, ownership, facts and sources. The relation
 
 See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impact](atlas-impact.md) for blast radius and comparisons.
 
+### Read agent memory and fact authority
+
+In **Memory**, choose an agent, then open **Project memory** or **Task memory**. Switching agents keeps that tab
+and clears the previous task and checkpoint. Choosing a different agent, task or checkpoint also closes the
+previous resume preparation. Choose **Resume from this checkpoint** again to prepare the newly selected origin;
+existing host receipts remain available in **Activity**, alongside the project delivery log.
+
+Fact lists and details preserve the same authority and lifecycle labels. An absent or unrecognized authority tier
+is shown as **Authority not recorded**. Candidates, superseded facts and records with stale sources keep their
+recorded state when opened from the map, a query or an ownership briefing.
+
 ### Indexing TypeScript repositories
 
 Atlas runs its pinned TypeScript indexer with a private Node runtime managed by Orchestra. Orchestra downloads and verifies that runtime on first use, then reuses the cached installation; you do not need to install Node separately. Indexing reports if the host is unsupported or the runtime cannot be prepared. The indexer follows the repository's configuration and has ten minutes to finish once started.

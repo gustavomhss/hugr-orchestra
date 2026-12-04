@@ -61,12 +61,33 @@ export function AtlasMemoryWorkspace(
   const proposals = () =>
     atlas.controller.state.review?.memoryProposals.filter((proposal) => proposal.member === member()) ?? []
   const busy = () => atlas.controller.state.pending.includes("memoryDecide")
+  // A resume belongs to one memory origin. Leave retained host drafts and receipts
+  // intact, but remove their URL binding when the user chooses a different origin.
+  const resetResume = () =>
+    props.route.query.hostKind === "resume"
+      ? {
+          prepare: undefined,
+          preparedRead: undefined,
+          preparationOpen: undefined,
+          hostKind: undefined,
+          hostOperation: undefined,
+          resumeMode: undefined,
+          resumeMember: undefined,
+          resumeTask: undefined,
+          resumeEvent: undefined,
+          resumeSession: undefined,
+        }
+      : {}
   const choose = (next: AtlasMemberId, tab: "project" | "tasks", id?: string) =>
     atlas.go(
       investigationHref(
         props.route,
         "memory",
-        { checkpoint: undefined, memoryTab: tab === "tasks" && !id ? "tasks" : undefined },
+        {
+          ...(unknownMember() || next !== member() || (id ?? "") !== taskId() ? resetResume() : {}),
+          checkpoint: undefined,
+          memoryTab: tab === "tasks" && !id ? "tasks" : undefined,
+        },
         id ? `${next}/task/${id}` : next,
       ),
     )
@@ -158,7 +179,12 @@ export function AtlasMemoryWorkspace(
                           type="button"
                           classList={{ "is-selected": selected().record === record }}
                           disabled={!memoryCheckpointKey(record)}
-                          onClick={() => atlas.setQuery({ checkpoint: memoryCheckpointKey(record) })}
+                          onClick={() =>
+                            atlas.setQuery({
+                              ...(selected().record !== record ? resetResume() : {}),
+                              checkpoint: memoryCheckpointKey(record),
+                            })
+                          }
                         >
                           <span>
                             <Icon name="history" />

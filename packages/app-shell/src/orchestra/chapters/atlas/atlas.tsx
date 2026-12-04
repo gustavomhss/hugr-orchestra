@@ -69,8 +69,9 @@ export default function AtlasPage(props: ChapterPageProps) {
   })
   const genesisRead = { current: undefined as AbortController | undefined }
   onCleanup(() => genesisRead.current?.abort())
-  const canReadGenesis = () => !!controller.state.snapshot || controller.state.empty
-  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(canReadGenesis, async () => {
+  // Genesis verifies its own corpus. A failed project projection must not prevent that independent read.
+  // ChapterRoute remounts this page when server/directory changes; cleanup aborts the preceding owner's read.
+  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(async () => {
     genesisRead.current?.abort()
     const request = new AbortController()
     genesisRead.current = request
@@ -87,7 +88,7 @@ export default function AtlasPage(props: ChapterPageProps) {
   onCleanup(() => setCrumbTrail([]))
   // D6: refetch on window focus, at most once a minute.
   const refreshGenesis = () => {
-    if (canReadGenesis()) void refetchGenesis()
+    void refetchGenesis()
   }
   const genesisRefresh = { checkedAt: Date.now() }
   makeEventListener(window, "focus", () => {
@@ -105,6 +106,9 @@ export default function AtlasPage(props: ChapterPageProps) {
     if (!current) return
     if (!current.R.catalog || current.R.catalog.manifestId !== current.R.readManifest?.manifestId) return current
   })
+  const libraryView = () =>
+    knowledgeView() ||
+    (controller.state.empty && route().view === "overview" && !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge")
   const toaster = createToaster()
   const [frame, setFrame] = createStore({
     flush: false,
@@ -188,7 +192,7 @@ export default function AtlasPage(props: ChapterPageProps) {
   // The store banner: a store in git serves only machine-proven facts and refuses writes (mock app.js:60).
   const banner = () => {
     const current = model()
-    return !knowledgeView() && !!current && current.provenance() !== "trusted" && !frame.bannerHidden
+    return !libraryView() && !!current && current.provenance() !== "trusted" && !frame.bannerHidden
   }
 
   return (
@@ -232,7 +236,7 @@ export default function AtlasPage(props: ChapterPageProps) {
               />
             </div>
           </Show>
-          <Show when={controller.state.error}>
+          <Show when={!libraryView() && controller.state.error}>
             {(error) => (
               <p class="mx-error" role="alert">
                 {error()}
@@ -251,6 +255,9 @@ export default function AtlasPage(props: ChapterPageProps) {
             <Match when={route().query.hostOperation && (!model() || !model()?.R.catalog)}>
               <AtlasOperationRecovery operationId={route().query.hostOperation} host={host} />
             </Match>
+            <Match when={libraryView() && (!model() || withoutCatalog())}>
+              <AtlasReadingLibrary />
+            </Match>
             <Match when={controller.state.unavailable}>
               <div class="at-page narrow">
                 <div class="mx-empty at-held">
@@ -260,14 +267,6 @@ export default function AtlasPage(props: ChapterPageProps) {
                   <strong>{language.t("orchestra.atlas.frame.unavailable")}</strong>
                 </div>
               </div>
-            </Match>
-            <Match
-              when={
-                (controller.state.empty && route().view === "overview" && !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge") ||
-                (knowledgeView() && (controller.state.empty || withoutCatalog()))
-              }
-            >
-              <AtlasReadingLibrary />
             </Match>
             <Match when={route().view === "memory" && withoutCatalog()}>
               {(current) => <AtlasMemoryWorkspace model={current()} route={route()} />}

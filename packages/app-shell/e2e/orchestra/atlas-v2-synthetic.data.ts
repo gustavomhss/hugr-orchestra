@@ -20,6 +20,8 @@ export const SYNTHETIC = {
   base: "1111111111111111111111111111111111111111",
   head: "2222222222222222222222222222222222222222",
   fact: "synthetic-fact-route-identity",
+  noAuthority: "synthetic-fact-no-authority",
+  staleNoDiff: "synthetic-fact-stale-no-diff",
   task: "synthetic-task-navigation",
   projectRule: "Uma referência preservada não deve ser renomeada como leitura atual.",
   otherProjectRule: "O escopo desta regra pertence ao segundo agente.",
@@ -247,6 +249,10 @@ export const syntheticSnapshot = Schema.decodeUnknownSync(AtlasSnapshot)({
       authoring: "SUPERSEDED",
       supersededBy: SYNTHETIC.fact,
     }),
+    fact(SYNTHETIC.noAuthority, SYNTHETIC.anchor, "A fonte deste fato não registra autoridade.", { tier: "" }),
+    fact(SYNTHETIC.staleNoDiff, SYNTHETIC.anchor, "A leitura ficou desatualizada sem um diff disponível.", {
+      storedFreshness: "STALE",
+    }),
   ],
   candidates: [
     fact(
@@ -346,6 +352,7 @@ export const syntheticSnapshot = Schema.decodeUnknownSync(AtlasSnapshot)({
         member: "orch",
         kind: "logbook",
         text: "",
+        scope: null,
         at: SYNTHETIC.now,
         refs: [],
         entry: { prId: "48", shipped: SYNTHETIC.delivery },

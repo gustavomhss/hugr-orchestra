@@ -11,6 +11,15 @@ export function knowledgeState(fact: AtlasFact): Exclude<KnowledgeState, "all"> 
   return fact.storedFreshness === "FRESH" ? "current" : "unknown"
 }
 
+export function knowledgeAuthorityLabel(fact: AtlasFact) {
+  if (fact.retired) return "orchestra.atlas.v2.fact.retiredStatus"
+  if (fact.kind === "candidate") return "orchestra.atlas.v2.fact.candidate"
+  if (knowledgeState(fact) === "drifted") return "orchestra.atlas.knowledge.state.drifted"
+  if (fact.tier === "T2") return "orchestra.atlas.v2.fact.advisory"
+  if (fact.tier === "T0" || fact.tier === "T1") return "orchestra.atlas.v2.fact.governing"
+  return "orchestra.atlas.v2.fact.authorityUnknown"
+}
+
 export function knowledgeFacts(model: AtlasModel, filter: KnowledgeFilter = {}) {
   const scope = (filter.scope ?? ".").replace(/\/$/, "")
   const words = (filter.text ?? "").trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)

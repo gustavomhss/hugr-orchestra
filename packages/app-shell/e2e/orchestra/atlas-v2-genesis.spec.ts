@@ -317,3 +317,138 @@ test("Atlas 2 replaces Genesis generations and recovers an unavailable reading @
     await fixture.dispose()
   }
 })
+
+for (const projectionStatus of [503, 501]) {
+  test(`Atlas 2 reads Genesis independently of projection HTTP ${projectionStatus} @production-channel`, async ({
+    page,
+    baseURL,
+  }, testInfo) => {
+    if (!process.env.CI) throw new Error("Run this regression through GitHub Actions test-ci, not locally")
+    expect(testInfo.config.metadata.bundle).toBe("production")
+    expect(baseURL).toBeTruthy()
+    const errors: string[] = []
+    const reads: string[] = []
+    page.on("pageerror", (error) => errors.push(error.message))
+    page.on("request", (request) => {
+      const path = new URL(request.url()).pathname
+      if (request.method() === "GET" && ["/api/atlas/snapshot", "/api/atlas/genesis/knowledge"].includes(path))
+        reads.push(request.url())
+    })
+    const fixture = await setupSyntheticAtlas(page, "light", { genesis })
+    const releases: (() => void)[] = []
+    await page.route(
+      (url) => url.pathname === "/api/atlas/snapshot",
+      (route) => {
+        if (route.request().method() !== "GET") return route.fallback()
+        return route.fulfill({
+          status: projectionStatus,
+          contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
+          body: JSON.stringify({ error: "Synthetic project projection unavailable" }),
+        })
+      },
+    )
+    try {
+      const projectionResponse = page.waitForResponse(
+        (response) => new URL(response.url()).pathname === "/api/atlas/snapshot",
+      )
+      await page.goto(
+        new URL(atlasHref("explore", "", { surface: "knowledge", corpus: "genesis" }), baseURL).href,
+      )
+      expect((await projectionResponse).status()).toBe(projectionStatus)
+      const atlas = page.locator('[data-component="orchestra-atlas"][data-atlas-experience="2"]')
+      const navigation = atlas.locator('[data-atlas-v2="navigation"]')
+      const library = atlas.locator('[data-atlas-reading="library"]')
+      const search = library.getByRole("searchbox", { name: "Buscar documentos e observações do Genesis" })
+      await expect(search).toBeEnabled()
+      await expect(atlas.getByRole("alert")).toHaveCount(0)
+      await search.fill("preserves source identity")
+      const result = library.getByRole("link", { name: new RegExp(observation) })
+      await result.click()
+      const reader = library.locator('[data-atlas-reading="reader"]')
+      await expect(reader.getByRole("heading", { name: observation, exact: true })).toBeFocused()
+      const excerpt = reader.getByRole("link", { name: `${source}:18–18`, exact: true })
+      await excerpt.click()
+      await expect(reader.locator(".atr-code pre")).toHaveText(quote)
+      await reader.getByText("Evidência original e aprovação", { exact: true }).click()
+      for (const identity of [genesis.generation, other.manifest, other.artifact, other.body, other.receipt])
+        await expect(reader.locator("dd > code").filter({ hasText: identity })).toHaveText(identity)
+      await expect(reader.getByText(other.gaps[0], { exact: true })).toBeVisible()
+      await reader.getByRole("link", { name: "Voltar à observação", exact: true }).click()
+      await expect(excerpt).toBeFocused()
+      await reader.getByRole("link", { name: "Voltar aos resultados", exact: true }).click()
+      await expect(search).toHaveValue("preserves source identity")
+      await expect(result).toBeFocused()
+
+      // A verified Genesis fixture never manufactures a readable or empty project projection.
+      await navigation.getByRole("link", { name: "Fatos", exact: true }).click()
+      await expect(library).toHaveCount(0)
+      await expect(atlas.locator('[data-atlas-v2="knowledge-library"]')).toHaveCount(0)
+      if (projectionStatus === 501)
+        await expect(atlas.getByText("Este servidor não oferece o Atlas.", { exact: true })).toBeVisible()
+      if (projectionStatus === 503) {
+        await expect(atlas.getByRole("alert")).toBeVisible()
+        await expect(atlas.getByRole("button", { name: "Tentar de novo", exact: true })).toBeEnabled()
+      }
+      await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
+      await expect(search).toBeEnabled()
+      await expect(atlas.getByRole("alert")).toHaveCount(0)
+
+      fixture.setGenesis("unavailable")
+      const failure = page.waitForResponse(
+        (response) => new URL(response.url()).pathname === "/api/atlas/genesis/knowledge",
+      )
+      await page.reload()
+      expect((await failure).status()).toBe(503)
+      await expect(atlas.getByRole("alert")).toHaveText("Não foi possível verificar o índice de conhecimento do Genesis.")
+      await expect(search).toHaveCount(0)
+      await expect(library.getByText(observation, { exact: true })).toHaveCount(0)
+
+      const retry = fixture.holdNext("GET", "/api/atlas/genesis/knowledge")
+      releases.push(retry.release)
+      fixture.setGenesis(genesis)
+      await library.getByRole("button", { name: "Tentar novamente", exact: true }).click()
+      await retry.requested
+      await expect(library).toHaveAttribute("aria-busy", "true")
+      await expect(library.getByRole("status")).toHaveText("Verificando o índice de conhecimento do Genesis…")
+      await expect(library.getByRole("alert")).toHaveCount(0)
+      retry.release()
+      await expect(search).toBeEnabled()
+      await expect(library).toHaveAttribute("aria-busy", "false")
+      await expect(atlas.getByRole("alert")).toHaveCount(0)
+      expect(reads.some((url) => new URL(url).pathname === "/api/atlas/genesis/knowledge")).toBe(true)
+      expect(reads.every((value) => {
+        const url = new URL(value)
+        return url.origin === `http://127.0.0.1:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}` &&
+          url.searchParams.get("location[directory]") === SYNTHETIC.directory
+      })).toBe(true)
+      expect(fixture.unexpected).toEqual([])
+      expect(errors).toEqual([])
+      await testInfo.attach(`atlas-v2-genesis-projection-${projectionStatus}.json`, {
+        contentType: "application/json",
+        body: Buffer.from(
+          JSON.stringify(
+            {
+              provenance: fixture.provenance,
+              bundle: testInfo.config.metadata.bundle,
+              projectionStatus,
+              genesis: { generation: genesis.generation, responseDigest: hash(JSON.stringify(genesis)) },
+              unavailableGenesisStatus: 503,
+              recoveredGeneration: genesis.generation,
+              reads,
+              requests: fixture.requests,
+              unexpected: fixture.unexpected,
+              pageErrors: errors,
+            },
+            null,
+            2,
+          ),
+        ),
+      })
+    } finally {
+      for (const release of releases) release()
+      await page.close()
+      await fixture.dispose()
+    }
+  })
+}

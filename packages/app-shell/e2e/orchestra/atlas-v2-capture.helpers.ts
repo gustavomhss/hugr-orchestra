@@ -93,11 +93,11 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
             const main = element.closest<HTMLElement>(".atw-main")!
             const bar = element
               .closest(".atw-workspace")!
-              .querySelector<HTMLElement>(":scope > .atw-investigation-bar")!
+              .querySelector<HTMLElement>(":scope > .atw-investigation-bar")
             const header = element.querySelector<HTMLElement>(".atw-panel-head")!
             const close = header.querySelector<HTMLButtonElement>('button[aria-label="Fechar"]')!
             const bounds = main.getBoundingClientRect()
-            const top = Math.max(bounds.top, bar.getBoundingClientRect().bottom, 0)
+            const top = Math.max(bounds.top, bar?.getBoundingClientRect().bottom ?? bounds.top, 0)
             const bottom = Math.min(bounds.bottom, innerHeight)
             const inside = (node: HTMLElement) => {
               const box = node.getBoundingClientRect()
@@ -139,10 +139,10 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           const main = root.closest<HTMLElement>(".atw-main")!
           if (!(active instanceof HTMLElement) || (active !== main && !root.contains(active))) return false
           if (active === main) return true
-          const bar = root.querySelector<HTMLElement>(":scope > .atw-investigation-bar")!
+          const bar = root.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
           const area = main.getBoundingClientRect()
           const bounds = active.getBoundingClientRect()
-          const top = bar.contains(active) ? area.top : Math.max(area.top, bar.getBoundingClientRect().bottom)
+          const top = bar?.contains(active) ? area.top : Math.max(area.top, bar?.getBoundingClientRect().bottom ?? area.top)
           const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
           return (
             bounds.width > 0 &&
@@ -173,6 +173,18 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       if (!(root instanceof HTMLElement)) throw new Error("Atlas workspace is not mounted")
       const bound = root.getBoundingClientRect()
       const families = [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family)
+      const primary = root
+        .closest('[data-component="orchestra-atlas"]')
+        ?.querySelector<HTMLElement>('[data-atlas-v2="navigation"]')
+      if (!primary) throw new Error("Atlas navigation is not mounted")
+      const primaryNavigation = {
+        options: [...primary.querySelectorAll<HTMLElement>(".atw-nav-primary a")].map(
+          (link) => link.dataset.atlasDestination,
+        ),
+        active: [...primary.querySelectorAll<HTMLElement>('a[aria-current="page"]')].map(
+          (link) => link.dataset.atlasDestination,
+        ),
+      }
       const navigation = root.querySelector<HTMLElement>(".atw-content > .atw-perspectives")
       const navigationBounds = navigation?.getBoundingClientRect()
       const perspectiveNavigation =
@@ -222,6 +234,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
         fonts: { status: document.fonts.status, loaded: [...new Set(families)] },
         typography,
         containers,
+        primaryNavigation,
         perspectiveNavigation,
       }
     })
@@ -241,16 +254,26 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     for (const container of layout.containers)
       if (container.readingSurface || !/auto|scroll/.test(container.overflowX))
         checkGeometry(`unintended overflow in ${container.name}`, container.scrollWidth, "<=", container.width + 1)
+    expect(layout.primaryNavigation.options, "The Library and map have independent primary destinations").toEqual([
+      "explore",
+      "memory",
+      "facts",
+      "ownership",
+      "code-map",
+    ])
+    expect(layout.primaryNavigation.active, "One Atlas destination is current").toHaveLength(1)
     if (layout.perspectiveNavigation) {
       const navigation = layout.perspectiveNavigation
-      expect(navigation.options, "All exploration destinations remain available").toEqual([
-        "map",
+      expect(navigation.options, "All secondary investigations remain available").toEqual([
         "screens",
         "flows",
         "changes",
         "proposals",
       ])
-      expect(navigation.active, "One exploration destination is current").toHaveLength(1)
+      const perspective = new URL(page.url()).searchParams.get("surface") ?? "map"
+      expect(navigation.active.map((active) => active.id), "The selected secondary investigation matches the route").toEqual(
+        ["screens", "flows", "changes", "proposals"].includes(perspective) ? [perspective] : [],
+      )
       for (const active of navigation.active) {
         checkGeometry(`active ${active.id} tab left edge`, active.left, ">=", navigation.left - 1)
         checkGeometry(`active ${active.id} tab right edge`, active.right, "<=", navigation.right + 1)
