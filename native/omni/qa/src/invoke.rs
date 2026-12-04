@@ -59,7 +59,9 @@ pub fn invoke(
     let windows_ts = cfg!(windows) && lang == "ts";
     let register_injection = windows_ts
         && arm == "omni"
-        && cmd.get_envs().any(|(key, value)| key == INJECT && value == Some(OsStr::new("1")));
+        && cmd
+            .get_envs()
+            .any(|(key, value)| key == INJECT && value == Some(OsStr::new("1")));
     let mut injection = register_injection.then_some(InjectionRegistration::Awaiting);
     std::thread::spawn(move || {
         let mut junk = Vec::new();
@@ -180,7 +182,10 @@ impl InjectionRegistration {
         let Self::Registered { pid, from, received } = std::mem::replace(self, Self::Consumed) else {
             return;
         };
-        let mut matches = probe.roots.iter_mut().filter(|root| root.pid == pid && root.from == from);
+        let mut matches = probe
+            .roots
+            .iter_mut()
+            .filter(|root| root.pid == pid && root.from == from);
         if let Some(root) = matches.next()
             && matches.next().is_none()
         {
