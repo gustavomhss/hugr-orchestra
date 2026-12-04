@@ -40,6 +40,7 @@ on:
           - macos-pid-ab
           - macos-darwin-actions
           - macos-reap-scan-control
+          - macos-inventory-cpu-control
 
 permissions:
   contents: read
@@ -1095,7 +1096,7 @@ jobs:
 
   macos-pid-control:
     name: Paired macOS PID phase diagnostic (${{ matrix.cpu }})
-    if: (inputs.scope == 'macos-pid-control' || inputs.scope == 'macos-pid-ab') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: (inputs.scope == 'macos-pid-control' || inputs.scope == 'macos-pid-ab' || inputs.scope == 'macos-inventory-cpu-control') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     strategy:
@@ -1108,6 +1109,7 @@ jobs:
       CONTROL_SHA: ${{ inputs.ref }}
       VARIANT_SHA: ${{ inputs.variant }}
       DIAGNOSTIC_AB: ${{ inputs.scope == 'macos-pid-ab' }}
+      DIAGNOSTIC_CPU: ${{ inputs.scope == 'macos-inventory-cpu-control' }}
       HUGR_PROOF_ID: ${{ matrix.id }}
     defaults:
       run:
@@ -1143,7 +1145,11 @@ jobs:
               if [[ "$directory" == mac-variant/* ]]; then HUGR_PROOF_HEAD="$VARIANT_SHA"; fi
               export HUGR_PROOF_HEAD
               test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-              test "$(git rev-parse HEAD^)" = d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e
+              if [[ "$DIAGNOSTIC_CPU" == true ]]; then
+                test "$(git rev-parse HEAD^)" = 379d9ea8be40c760697b6422043106cf757a3554
+              else
+                test "$(git rev-parse HEAD^)" = d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e
+              fi
               node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
               cargo build --locked --release -p omni-fixture
               cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target
