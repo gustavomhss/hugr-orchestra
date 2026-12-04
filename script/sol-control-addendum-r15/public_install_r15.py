@@ -79,7 +79,8 @@ def _capture(worktree, cohort, host_root, host, case_commit, lock_sha256, output
         resolved = os.path.realpath(path, strict=True)
         if root_link:
             if resolved != allowed: raise Hold('cohort root mismatch')
-        elif os.path.commonpath((resolved, allowed)) != allowed: raise Hold('cohort escape')
+        elif os.path.commonpath((resolved, allowed)) != allowed:
+            raise Hold('cohort escape: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
         census[name] = {'physicalPath': resolved, 'identity': _identity(info),
                         'physicalIdentity': _identity(os.stat(resolved, follow_symlinks=False))}
         if SECRET.search(name) or SECRET.search(resolved) or (stat.S_ISLNK(info.st_mode) and SECRET.search(os.readlink(path))):

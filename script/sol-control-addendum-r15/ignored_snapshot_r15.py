@@ -190,7 +190,7 @@ def _snapshot(worktree, cohort, public_receipt):
             if root_link:
                 if resolved != normalized[name]: raise Hold('unapproved symbolic link')
             elif os.path.commonpath((resolved, allowed)) != allowed:
-                raise Hold('unapproved symbolic link')
+                raise Hold('unapproved symbolic link: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
             entry.update(kind='link', target=target)
             entries.append(entry)
             if _identity(os.lstat(path)) != _identity(before):

@@ -89,9 +89,9 @@
       "sha256": "2bcdc185c944a484420cb3f9d72a5d7b5b684c73d24a2a87f556f2940273a382"
     },
     {
-      "bytes": 16643,
+      "bytes": 16711,
       "path": "ignored_snapshot_r15.py",
-      "sha256": "5234b6f5a350c91c7417c1a603910fd4901925fdde2385b3426404fae3182579"
+      "sha256": "03117a87e7494fc941699d1e572fe087c605b685fe4041d9f66b4d4303d014fa"
     },
     {
       "bytes": 9917,
@@ -99,9 +99,9 @@
       "sha256": "992c3cf13011a734943e0c35d70339625015ce9de9ec7dc6a9917ed3fbfffe6d"
     },
     {
-      "bytes": 8750,
+      "bytes": 8830,
       "path": "public_install_r15.py",
-      "sha256": "8382122f27b0ba85b8d27c3d2674965fb5b64a828ba43ed5f65bf6a2131b25bc"
+      "sha256": "ac506fbcff9d92d19a289cdb3afc7546405e3d69392564cdc42c1f0f0f9b61af"
     },
     {
       "bytes": 7893,

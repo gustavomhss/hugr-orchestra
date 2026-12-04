@@ -23,6 +23,9 @@ def main():
     if not dependencies.is_dir(): raise RuntimeError('runtime node_modules missing')
     hits = []
     count = 0
+    external_count = 0
+    external_links = []
+    cohort_root = os.path.realpath(dependencies, strict=True)
     def onerror(error): raise error
     for parent, directories, files in os.walk(dependencies, followlinks=False, onerror=onerror):
         for name in directories + files:
@@ -30,8 +33,16 @@ def main():
             if SECRET.search(relative):
                 count += 1
                 if len(hits) < 10: hits.append(relative)
+            candidate = Path(parent) / name
+            if candidate.is_symlink():
+                try: target = os.path.realpath(candidate, strict=True)
+                except OSError: target = '<unavailable>'
+                if target == '<unavailable>' or os.path.commonpath((cohort_root, target)) != cohort_root:
+                    external_count += 1
+                    if len(external_links) < 10: external_links.append({'relative': relative, 'resolved': target})
     print(json.dumps({'schema': 'sol-control-host-ignored-name-audit-r15',
-                      'matches': count, 'firstRelativePaths': hits}, sort_keys=True), flush=True)
+                      'matches': count, 'firstRelativePaths': hits, 'outsideLinks': external_count,
+                      'firstOutsideLinks': external_links}, sort_keys=True), flush=True)
     # Synthetic Case/host, actual installed runtime dependency cohort: capture
     # metadata pre-COLD, then exercise the full receipt-aware census.
     import public_install_r15
