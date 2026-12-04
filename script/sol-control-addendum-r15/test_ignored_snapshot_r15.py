@@ -85,7 +85,7 @@ class IgnoredSnapshotTests(unittest.TestCase):
     def add_nested_app_dock_alias(self, *, declared=True, import_name='app-dock', target_name='@orchestra/app-dock'):
         (self.dependency / 'payload.bin').unlink()
         self.dependency.rmdir()
-        (self.worktree / '.gitignore').write_text('node_modules\n*.rogue\n')
+        (self.worktree / '.gitignore').write_text('apps/cli/node_modules/\n*.rogue\n')
         package_parent = self.worktree / 'modules' if declared else self.worktree / 'modules' / 'nested'
         package = package_parent / 'app-dock'
         package.mkdir(parents=True)
@@ -93,12 +93,15 @@ class IgnoredSnapshotTests(unittest.TestCase):
                          'workspaces': {'packages': ['modules/*']}}
         (self.worktree / 'package.json').write_text(json.dumps(root_manifest, sort_keys=True))
         (package / 'package.json').write_text(json.dumps({'name': target_name}, sort_keys=True))
-        alias_parent = self.worktree / 'apps' / 'cli' / 'node_modules' / '@orchestra'
+        cli = self.worktree / 'apps' / 'cli'
+        cli.mkdir(parents=True)
+        (cli / 'package.json').write_text(json.dumps({'name': 'synthetic-cli'}, sort_keys=True))
+        alias_parent = cli / 'node_modules' / '@orchestra'
         alias_parent.mkdir(parents=True)
         link = alias_parent / import_name
         relative_target = os.path.relpath(package, alias_parent)
         link.symlink_to(relative_target, target_is_directory=True)
-        self.git('add', '.gitignore', 'package.json', str(package.relative_to(self.worktree) / 'package.json'))
+        self.git('add', '.gitignore', 'package.json', 'apps/cli/package.json', str(package.relative_to(self.worktree) / 'package.json'))
         self.git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'declare app dock workspace')
         node_modules = self.worktree / 'apps' / 'cli' / 'node_modules'
         return {'apps/cli/node_modules': str(node_modules.resolve(strict=True))}

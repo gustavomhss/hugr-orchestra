@@ -29,7 +29,7 @@ jobs:
           source = Path("script/sol-v11-final-return-r15").resolve()
           evidence = Path("r15-final-return-evidence")
           evidence.mkdir()
-          expected = "b5d149699416552102428a5aeb9b79a35160116fc59cefe927e90e9de36807aa"
+          expected = "b1cce3b035e19cf406216a266705a5f8d61ceba015ffbc7f9545766b454c9d05"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),

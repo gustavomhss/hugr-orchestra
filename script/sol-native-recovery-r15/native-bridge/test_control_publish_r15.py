@@ -1,5 +1,8 @@
 """Pure synthetic guards for the owner publication operator; no native execution."""
 import copy
+import json
+import bridge_common_r15 as b
+import control_plan_phases_r15 as H
 import unittest
 
 import control_publish_r15 as P
@@ -23,6 +26,34 @@ class ControlPublishTests(unittest.TestCase):
         changed["sprint"]["work_packages"][0]["checklist"].pop()
         with self.assertRaisesRegex(ValueError, "lost qualified work-package controls"):
             P._preview(changed, self.document)
+
+    def test_publication_reconciliation_requires_exact_active_draft_and_checksum(self):
+        initial = {"id": "actual-document", "versionId": "first", "versionCounter": 1,
+                   "createdAt": "created", "updatedAt": "first", "active": False,
+                   "activeVersionId": None, "tags": [], "nodes": ["native"]}
+        draft = dict(initial, versionId="second", versionCounter=2, updatedAt="second", nodes=["factory"])
+        draft["checksum"] = "b" * 64
+        document = {"nodes": ["factory"], "tags": []}
+        payload = {"versionId": "second", "expectedChecksum": "b" * 64}
+        stored = {key: value for key, value in draft.items() if key != "checksum"}
+        active = dict(stored, active=True, activeVersionId="second", updatedAt="published")
+        view = dict(active, activeVersion=dict(stored, workflowId="actual-document"), runnable=True,
+                    checksum=b.sha(json.dumps(active, sort_keys=True, ensure_ascii=False).encode()))
+        P._published_readback(initial, draft, view, payload, document, H._draft_chain)
+        for kind in ("unpublished", "body", "checksum", "wrong-version", "wrong-payload"):
+            altered = copy.deepcopy(view); request = dict(payload)
+            if kind == "unpublished":
+                altered["active"] = False
+            elif kind == "body":
+                altered["activeVersion"]["nodes"] = ["other"]
+            elif kind == "checksum":
+                altered["checksum"] = "f" * 64
+            elif kind == "wrong-version":
+                altered["activeVersionId"] = "other"
+            else:
+                request["expectedChecksum"] = "a" * 64
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                P._published_readback(initial, draft, altered, request, document, H._draft_chain)
 
     def test_invalid_or_original_document_never_reaches_io(self):
         for value in ("../outside", P.OLD_DOCUMENT):

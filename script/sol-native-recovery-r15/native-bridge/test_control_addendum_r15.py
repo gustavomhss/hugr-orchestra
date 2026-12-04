@@ -219,6 +219,8 @@ class ControlAddendumTests(unittest.TestCase):
         Path(self.temp.name, "operator").mkdir(mode=0o700)
         self.fixture = ControlAddendumFixture(self.actual_engine)
         self.env = self.fixture.env
+        self.env["engine"] = types.SimpleNamespace(post=mock.Mock(return_value={"httpStatus": 200}))
+        self.env["io"] = types.SimpleNamespace()
         self.guard = self.bridge_fixture.env["guard"]
         self.fixture.env["guard"] = self.guard
         self.stack.enter_context(mock.patch.object(self.guard, "guard", return_value={"baselinePrefix": PREFIX}))
@@ -239,7 +241,6 @@ class ControlAddendumTests(unittest.TestCase):
         self.credential = {"executionHost": HOST, "gateSHA256": self.fixture.campaign_value["cold"]["gateSHA256"]}
         self.stack.enter_context(mock.patch.object(self.guard, "current_credential",
             return_value=(self.credential, {"credential": "synthetic"})))
-        self.stack.enter_context(mock.patch.object(self.env["engine"], "post", return_value={"httpStatus": 202}))
 
     def database(self):
         db = sqlite3.connect(":memory:")
@@ -276,6 +277,11 @@ class ControlAddendumTests(unittest.TestCase):
         env = {
             "controlSource": {
                 "manifest": {"caseLockSHA256": CASE_LOCK_SHA256},
+                "files": {
+                    "workspace_catalog_3c.json": (
+                        Path(__file__).parents[2] / "sol-control-addendum-r15" / "workspace_catalog_3c.json"
+                    ).read_bytes(),
+                },
                 "support": types.SimpleNamespace(exact_json=lambda raw: json.loads(raw.decode("utf-8"))),
             },
             "controlSnapshot": types.SimpleNamespace(SECRET=ControlAddendumTests.snapshot_module.SECRET),
@@ -297,10 +303,10 @@ class ControlAddendumTests(unittest.TestCase):
             "memberID": "archie",
             "profile": "upstream",
             "parentSessionID": b.SID,
-            "parentMessageID": "msg_authoring_parent",
-            "parentCallID": "call_archie_authoring",
-            "authorSessionID": "ses_archie_authoring",
-            "authorMessageID": "msg_archie_authoring",
+            "parentMessageID": "msg_ParentAuthoring1",
+            "parentCallID": "callArchieAuthoring1",
+            "authorSessionID": "ses_ArchieAuthoring1",
+            "authorMessageID": "msg_ArchieAuthoring1",
             "logicalTaskID": "task_archie_authoring",
         }
         parameters = {
@@ -315,7 +321,7 @@ class ControlAddendumTests(unittest.TestCase):
         admission = {"id": "evt_synthetic_admission", "seq": b.BASELINE + 1,
             "type": "maestro.admission.decided.1", "data": {
                 "sessionID": b.SID, "methodVersion": "admit-request-v1", "outcome": "READY_TO_DRAFT",
-                "messageID": "msg_authoring_parent",
+                "messageID": "msg_ParentAuthoring1",
                 "assessment": {"kind": "work", "activeWorkEffect": "none", "unknowns": [],
                                "goal": "Author the separately versioned control proposal."},
             }}
@@ -451,7 +457,12 @@ class ControlAddendumTests(unittest.TestCase):
         self.assertEqual(request["delivery"], "queue")
         self.assertIs(request["resume"], True)
         self.assertIn("Synthetic authorized control-addendum request.", request["prompt"]["text"])
-        self.assertIn(b.encoded(self.fixture.proposal_document).decode(), request["prompt"]["text"])
+        tool_input = json.loads(request["prompt"]["text"].split("Exact archie_draft_workflow input:\n", 1)[1])
+        self.assertEqual(tool_input, {
+            "name": self.fixture.proposal_document["name"],
+            "description": self.fixture.proposal_document["description"],
+            "sprint": b.encoded(self.fixture.proposal_document["meta"]["relay"]["sprint"]).decode(),
+        })
         self.assertIs(prepared["nativeInputSubmitted"], False)
         self.assertIs(prepared["executionAuthorityCreated"], False)
         self.fixture.env["readControlBaseline"].assert_called_once()
@@ -543,7 +554,7 @@ class ControlAddendumTests(unittest.TestCase):
             self.assertEqual(marker["state"], "attempted")
             self.assertEqual(marker["requestSHA256"], b.sha(raw))
             self.assertEqual(b.unpack(prepared["request"]), raw)
-            return {"httpStatus": 202, "responseBody": {"accepted": True}}
+            return {"httpStatus": 200, "responseBody": {"accepted": True}}
 
         self.env["engine"].post.side_effect = response
         result = self.execute("admit", prepared, inspection)

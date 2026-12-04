@@ -295,11 +295,13 @@ def _relay_read(env, document_id):
     adapted = original.replace(before, after, 1)
     b.need(adapted.replace(after, before, 1) == original, "Native API changed outside read-only path restriction")
     q = env["nativeModules"]["continuation_r11"]
-    original_namespace = dict(q.api.__globals__)
-    exec(compile(original, "<qualified-original-native-api>", "exec"), original_namespace)
-    actual, qualified = q.api.__code__, original_namespace["api"].__code__
-    b.need((actual.co_code, actual.co_consts, actual.co_names) ==
-           (qualified.co_code, qualified.co_consts, qualified.co_names), "Executing API differs from qualified source")
+    module_code = compile(raw, "<qualified-original-native-api-module>", "exec", dont_inherit=True)
+    functions = [value for value in module_code.co_consts if isinstance(value, types.CodeType) and value.co_name == "api"]
+    b.need(len(functions) == 1, "Unique compiled native API required")
+    actual, qualified = q.api.__code__, functions[0]
+    b.need((actual.co_code, actual.co_consts, actual.co_names, actual.co_varnames) ==
+           (qualified.co_code, qualified.co_consts, qualified.co_names, qualified.co_varnames),
+           "Executing API differs from qualified source")
     path = "/api/relay/document/" + quote(document_id, safe="") + "?" + urlencode({"location[directory]": b.CASE})
     namespace = dict(q.api.__globals__, _control_relay_path=path)
     exec(compile(adapted, "<qualified-read-only-control-document-api>", "exec"), namespace)

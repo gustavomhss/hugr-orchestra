@@ -31,7 +31,7 @@ jobs:
           python3 - <<'PYTHON'
           from pathlib import Path
           import hashlib,json,os
-          for name,digest in [('control-source','008ed23735d98f4df431c69c31ff0638b73f964f85878d651b3ecc25a143419e'),('control-host-source','3422bb6123c0748398b17ab88eb062c1c4aac97ebe2bf9ff4a384b7210f9591e')]:
+          for name,digest in [('control-source','a258e8c4929b1012f953572085a1cfce7b02966c9c1f5a283778ce46675cd7b3'),('control-host-source','e9e00d3cee59326f25c08acf603cb6b32d5d246cd169029fcecb9ae83ffb41eb')]:
               directory=Path(os.environ['RUNNER_TEMP'])/name
               raw=(directory/'source-manifest.json').read_bytes()
               assert hashlib.sha256(raw).hexdigest()==digest
@@ -66,7 +66,6 @@ jobs:
           set -euo pipefail
           mkdir -p script/sol-control-host-r15 "$RUNNER_TEMP/control-host-evidence"
           cp "$RUNNER_TEMP/control-host-source/gate.ts" script/sol-control-host-r15/gate.ts
-          ln -s "$GITHUB_WORKSPACE/packages/core/node_modules" script/sol-control-host-r15/node_modules
           CI=true CONTROL_DIRECTORY="$RUNNER_TEMP/control-source" RUNTIME_CHECKOUT="$GITHUB_WORKSPACE" CONTROL_HOST_SOURCE="$RUNNER_TEMP/control-host-source" python3 "$RUNNER_TEMP/control-host-source/qualify.py" 2>&1 | tee "$RUNNER_TEMP/control-host-evidence/composition.log"
       - name: Retain actual host composition output
         if: always()

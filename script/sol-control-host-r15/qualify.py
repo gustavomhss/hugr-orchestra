@@ -72,6 +72,17 @@ def main():
         if candidate.exists():
             cohort[name] = os.path.realpath(candidate, strict=True)
     if 'node_modules' not in cohort: raise RuntimeError('runtime node_modules unavailable')
+    ignored = git('ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '-z')
+    if len(ignored) > 64 * 1024 * 1024 or (ignored and not ignored.endswith(b'\0')):
+        raise RuntimeError('ignored path enumeration incomplete')
+    ignored_paths = [os.fsdecode(item).rstrip('/') for item in ignored.split(b'\0') if item]
+    unknown_ignored = [name for name in ignored_paths
+                       if not any(name == key or name.startswith(key + '/') for key in cohort)]
+    print(json.dumps({'schema': 'sol-control-host-ignored-cohort-audit-r15',
+                      'ignoredPaths': len(ignored_paths), 'cohortRoots': sorted(cohort),
+                      'unknownCount': len(unknown_ignored), 'unknownRelativePaths': unknown_ignored[:100]},
+                     sort_keys=True), flush=True)
+    if unknown_ignored: raise RuntimeError('unknown ignored paths outside generated cohort')
     with tempfile.TemporaryDirectory(prefix='sol-real-public-cohort-') as temporary:
         base = Path(temporary).resolve()
         operator = base / 'operator' / 'control-addendum-r15'; operator.mkdir(parents=True)
@@ -104,8 +115,16 @@ def main():
         executable = runtime / 'script' / 'sol-control-host-r15' / 'gate.ts'
         if executable.read_bytes() != (host_source / 'gate.ts').read_bytes():
             raise RuntimeError('runtime gate source differs from qualified source')
-        result = subprocess.run(['bun', 'run', str(executable)], cwd=runtime, env=env, timeout=240)
-        return result.returncode
+        gate_node_modules = runtime / 'script' / 'sol-control-host-r15' / 'node_modules'
+        gate_dependencies = runtime / 'packages' / 'core' / 'node_modules'
+        if os.path.lexists(gate_node_modules) or not gate_dependencies.is_dir():
+            raise RuntimeError('qualification-only gate dependency link unavailable')
+        gate_node_modules.symlink_to(gate_dependencies, target_is_directory=True)
+        try:
+            result = subprocess.run(['bun', 'run', str(executable)], cwd=runtime, env=env, timeout=240)
+            return result.returncode
+        finally:
+            gate_node_modules.unlink()
     finally:
         fixture.doCleanups()
 

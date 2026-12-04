@@ -1,6 +1,7 @@
 """Derive an isolated H3 boundary for an independently checked control publication."""
 import ast
 import hashlib
+import json
 import re
 import types
 
@@ -14,7 +15,8 @@ def bind_candidate_boundary(originalGate, originalSourceBytes, checkedControlPro
             raise ValueError("Control candidate boundary: " + reason)
     need(type(originalSourceBytes) is bytes and hashlib.sha256(originalSourceBytes).hexdigest() == ORIGINAL_SHA256,
          "exact original C2 boundary source required")
-    proof = checkedControlProof
+    # Freeze the checked JSON values; later caller mutations cannot retarget the boundary.
+    proof = json.loads(json.dumps(checkedControlProof, ensure_ascii=False, allow_nan=False, sort_keys=True))
     publication = proof.get("publication", {})
     document = publication.get("documentID")
     host, project = proof.get("executionHost"), publication.get("projectID")
@@ -53,9 +55,13 @@ def bind_candidate_boundary(originalGate, originalSourceBytes, checkedControlPro
     need(adapted.replace(guard, anchor, 1).replace(new, old, 1) == original,
          "boundary changed beyond control publication and Plan/CURRENT bindings")
     namespace = dict(vars(originalGate))
-    original_namespace = dict(namespace)
-    exec(compile(original, "<qualified-original-h3-boundary>", "exec"), original_namespace)
-    actual, qualified = originalGate.native_boundary.__code__, original_namespace["native_boundary"].__code__
+    # Compare against the original full module compilation. Python may optimize
+    # a function differently when compiled as an isolated source fragment.
+    module_code = compile(originalSourceBytes, "<qualified-original-h3-module>", "exec", dont_inherit=True)
+    functions = [value for value in module_code.co_consts
+                 if isinstance(value, types.CodeType) and value.co_name == "native_boundary"]
+    need(len(functions) == 1, "unique compiled original H3 boundary required")
+    actual, qualified = originalGate.native_boundary.__code__, functions[0]
     def executable_shape(code):
         constants = tuple(executable_shape(value) if isinstance(value, types.CodeType) else value for value in code.co_consts)
         return code.co_code, code.co_names, code.co_varnames, constants
@@ -68,7 +74,7 @@ def bind_candidate_boundary(originalGate, originalSourceBytes, checkedControlPro
         namespace[name] = rebound
     namespace.update(_control_document_id=document, _control_plan_id=plan, _control_context_id=context,
                      _control_context_hash=context_hash, _control_project_id=project, _control_host=host)
-    exec(compile(adapted, "<qualified-control-h3-boundary>", "exec"), namespace)
+    exec(compile(adapted, "<qualified-control-h3-boundary>", "exec", dont_inherit=True), namespace)
     result = types.SimpleNamespace(**namespace)
     provenance = {"schema": "sol-control-candidate-boundary-adapter-r15", "originalSourceSHA256": ORIGINAL_SHA256,
                   "originalBoundarySHA256": hashlib.sha256(original.encode()).hexdigest(),

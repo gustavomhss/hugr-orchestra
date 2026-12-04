@@ -173,6 +173,20 @@ def _preview(view, document):
                    for a, e in zip(actual, expected)), "Preview lost qualified work-package controls")
 
 
+def _published_readback(initial, draft, view, payload, document, validate_chain):
+    """Require an actually active, checksum-valid publication of the exact patched version."""
+    b.need(type(payload) is dict and set(payload) == {"versionId", "expectedChecksum"}
+           and payload["versionId"] == draft.get("versionId")
+           and payload["expectedChecksum"] == draft.get("checksum")
+           and all(draft.get(key) == value == view.get(key) for key, value in document.items()),
+           "Published view or exact version/checksum request differs from factory draft")
+    validate_chain(initial, draft, view)
+    live = {key: value for key, value in view.items() if key not in ("checksum", "activeVersion", "runnable")}
+    b.need(not live.get("tags") and type(view.get("checksum")) is str
+           and view["checksum"] == b.sha(json.dumps(live, sort_keys=True, ensure_ascii=False).encode()),
+           "Actual active publication checksum differs")
+
+
 def _api(env, phase, document_id, payload=None, *, read=False):
     b.need(phase in PHASES, "Explicit owner operation phase required")
     b.need(re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", document_id)
@@ -196,11 +210,12 @@ def _api(env, phase, document_id, payload=None, *, read=False):
     b.need(derived.replace(new_method, old_method, 1).replace(new_path, old_path, 1) == original,
            "Owner API changed beyond exact path, payload and method")
     q = env["nativeModules"]["continuation_r11"]
-    reference = dict(q.api.__globals__)
-    exec(compile(original, "<qualified-native-api>", "exec"), reference)
-    a, c = q.api.__code__, reference["api"].__code__
-    b.need((a.co_code, a.co_consts, a.co_names) == (c.co_code, c.co_consts, c.co_names),
-           "Running native API differs from qualified source")
+    module_code = compile(raw, "<qualified-native-api-module>", "exec", dont_inherit=True)
+    functions = [value for value in module_code.co_consts if isinstance(value, types.CodeType) and value.co_name == "api"]
+    b.need(len(functions) == 1, "Unique compiled native API required")
+    a, c = q.api.__code__, functions[0]
+    b.need((a.co_code, a.co_consts, a.co_names, a.co_varnames) ==
+           (c.co_code, c.co_consts, c.co_names, c.co_varnames), "Running native API differs from qualified source")
     namespace = dict(q.api.__globals__, _owner_path=path, _owner_payload=payload, _owner_method=method)
     exec(compile(derived, "<qualified-owner-control-api>", "exec"), namespace)
     status, response_raw, response = namespace["api"](path, payload)
@@ -407,7 +422,11 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
                    and all(view.get(key) == value for key, value in ctx["document"].items()),
                    "Actual owner patch is not one exact factory save")
         else:
-            env["controlPlanPhases"]._draft_chain(_json(b.unpack(prepared["initialDraft"]), env), prior_draft, view)
+            ctx = _context(campaign_raw, b.unpack(prepared["authoringPreparation"]), b.unpack(prepared["authoringObservation"]),
+                           b.unpack(prepared["initialDraft"]), b.unpack(prepared["childEvents"]), env,
+                           prepared["sourceManifestSHA256"], prepared["expectedSequence"])
+            _published_readback(ctx["initialDraft"], prior_draft, view, _json(b.unpack(prepared["payload"]), env),
+                                ctx["document"], env["controlPlanPhases"]._draft_chain)
         if response.get("state") == "responded":
             b.need(response["response"]["status"] == 200 and response["response"]["view"] == view,
                    "Actual returned and reread owner results differ")
@@ -418,4 +437,6 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
             "preparationSHA256": b.sha(prepared_raw), "attemptSHA256": b.sha(marker_raw),
             "responseSHA256": b.sha(response_raw) if response_raw is not None else None,
             "draftSHA256": b.sha(b.encoded(prior_draft)), "view": view, "readback": live_after,
-            "response": response, "after": after, "nativeAuthorityCreated": False}
+            "response": response, "after": after,
+            "ownerRequestConfirmed": response.get("state") == "responded",
+            "nativeAuthorityCreated": False}

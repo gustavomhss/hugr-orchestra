@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "fbb2afa6a8998356da9353f9f7c63a34e4253a60741f29319806638d2eb419c8"
+          expected = "e7036c8fd7c9fa5c03a9b304b10d32f14d834fcd01092e616e04327a12d1a86a"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -46,7 +46,7 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-tail-source-r15"
-          assert manifest["testCount"] == 46
+          assert manifest["testCount"] == 50
           assert len(manifest["files"]) == 8
           assert len({r["path"] for r in manifest["files"]}) == 8
           rows = []
@@ -74,7 +74,7 @@ jobs:
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "cec68b0782b8e2ef4d11c0e96e206172295a48bd8a210486f77025215be4d946"
+          assert dependencies["nativeSourceManifestSHA256"] == "cf4805aa5c8af844b07869a14c28061a2c9d38c447612fecb8e37745a4b597fc"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -108,7 +108,7 @@ jobs:
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 107
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 108
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}
@@ -131,7 +131,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 script/sol-parallel-unittest-r15.py --source script/sol-v11-tail-r15 --pattern 'test_*.py' --expected 46 --evidence r15-tail-evidence 2>&1 | tee r15-tail-evidence/tests.log
+          python3 script/sol-parallel-unittest-r15.py --source script/sol-v11-tail-r15 --pattern 'test_*.py' --expected 50 --evidence r15-tail-evidence 2>&1 | tee r15-tail-evidence/tests.log
       - name: Retain source roster, actual outcomes and complete logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

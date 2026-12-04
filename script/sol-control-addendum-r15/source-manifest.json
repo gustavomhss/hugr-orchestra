@@ -9,9 +9,9 @@
       "sha256": "7ae1dc294e2d02756b0ff6fc6eb0537959c86a4421a9b7d93c7034ab94de5494"
     },
     {
-      "bytes": 5587,
+      "bytes": 6113,
       "path": "candidate_boundary_r15.py",
-      "sha256": "96761c23d02671a6e8e39de782a7b1b59848a8f62d20467b8e2ad50fa922d394"
+      "sha256": "f282057198f888d671ddf72634febf140039f8ef7d97b3c357e98468ed7d574b"
     },
     {
       "bytes": 27694,
@@ -134,9 +134,9 @@
       "sha256": "888da6de7890646c3c8e285e02fd1a9f3f47ea98a751b87c9703039e4018d9b7"
     },
     {
-      "bytes": 21383,
+      "bytes": 21565,
       "path": "test_ignored_snapshot_r15.py",
-      "sha256": "483441cebef12af308b1fe9d2ec24081c1c107d7e62365722dae493063e019a1"
+      "sha256": "264bbc4d70816a9738b1194e11ff0563f901d2ba91d3faf24ac12a25404f9fcd"
     },
     {
       "bytes": 11704,

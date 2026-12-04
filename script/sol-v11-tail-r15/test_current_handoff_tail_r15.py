@@ -10,6 +10,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import tempfile
 import types
 import unittest
 from unittest.mock import patch
@@ -159,7 +160,12 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.assertEqual(self.package["dependencies"]["c2SourceManifestSHA256"], C2.C2_MANIFEST_SHA256)
         self.assertEqual(self.handoff["activeReviewPath"],
             self.H.active_review_path(self.hf.bound["state"], self.fixture.env))
-        self.assertEqual(self.package["dependencies"]["nativeSourceManifestSHA256"], E.NATIVE_MANIFEST)
+        native_pin = self.package["dependencies"]["nativeSourceManifestSHA256"]
+        self.assertEqual(native_pin, self.package["nativeEnv"]["manifestSHA256"])
+        if self.package["control"] is None:
+            self.assertEqual(native_pin, E.NATIVE_MANIFEST)
+        else:
+            self.assertNotEqual(native_pin, E.NATIVE_MANIFEST)
         legacy = self.package["nativeEnv"]["external"]["legacyRestorer"][1]
         self.assertEqual(legacy["expectedTestCount"], 42)
         self.assertEqual(E.roster_paths(legacy), [row["file"] for row in legacy["files"]])
@@ -615,6 +621,88 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.assertIn("sol-c-signed-envelope-v1", source)
         self.assertNotIn("r14C2Publication", source)
         self.assertNotIn("sourceManifestSHA256", source)
+
+    def test_offline_control_resolvers_bind_exact_indexed_bytes_and_descriptors(self):
+        baseline = b"synthetic owner baseline snapshot"
+        public_install = b"synthetic public install receipt"
+        with tempfile.TemporaryDirectory() as folder:
+            baseline_path = Path(folder) / "owner-baseline.json"
+            install_path = Path(folder) / "public-install.json"
+            baseline_path.write_bytes(baseline)
+            install_path.write_bytes(public_install)
+            baseline_sha, install_sha = E.sha(baseline), E.sha(public_install)
+            env = {}
+            E.install_offline_control_resolvers(env, self.package["base"], {
+                "baseline": (baseline_path, baseline_sha),
+                "publicInstall": (install_path, install_sha),
+            })
+            baseline_descriptor = {
+                "path": "/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/owner-baseline.json",
+                "bytes": len(baseline), "sha256": baseline_sha,
+            }
+            install_descriptor = {
+                "path": "/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/public-install-receipt.json",
+                "bytes": len(public_install), "sha256": install_sha,
+            }
+            self.assertEqual(env["readControlBaseline"](baseline_descriptor), baseline)
+            self.assertEqual(env["readControlPublicInstall"](install_descriptor), public_install)
+            with self.assertRaisesRegex(ValueError, "original native descriptor"):
+                env["readControlBaseline"](dict(baseline_descriptor, sha256="0" * 64))
+            with self.assertRaisesRegex(ValueError, "original native descriptor"):
+                env["readControlPublicInstall"](dict(install_descriptor, path="/tmp/wrong-receipt"))
+
+    def test_offline_control_resolver_rechecks_file_digest_after_binding(self):
+        baseline = b"synthetic owner baseline snapshot"
+        public_install = b"synthetic public install receipt"
+        with tempfile.TemporaryDirectory() as folder:
+            baseline_path = Path(folder) / "owner-baseline.json"
+            install_path = Path(folder) / "public-install.json"
+            baseline_path.write_bytes(baseline)
+            install_path.write_bytes(public_install)
+            baseline_sha, install_sha = E.sha(baseline), E.sha(public_install)
+            env = {}
+            E.install_offline_control_resolvers(env, self.package["base"], {
+                "baseline": (baseline_path, baseline_sha),
+                "publicInstall": (install_path, install_sha),
+            })
+            descriptor = {
+                "path": "/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/owner-baseline.json",
+                "bytes": len(baseline), "sha256": baseline_sha,
+            }
+            self.assertEqual(env["readControlBaseline"](descriptor), baseline)
+            baseline_path.write_bytes(b"changed after resolver binding")
+            with self.assertRaisesRegex(ValueError, "offline control evidence changed"):
+                env["readControlBaseline"](descriptor)
+
+    def test_cli_rejects_incomplete_offline_control_file_and_digest_pairs(self):
+        base_args = ["tail_r15.py", "--source-manifest-sha256", MANIFEST_SHA,
+                     "sign-c", "--preparation", "/tmp/preparation.json", "--preparation-sha256", "a" * 64,
+                     "--request", "/tmp/request.json", "--request-sha256", "b" * 64, "--out", "/tmp/out"]
+        partial_pairs = (
+            ["--control-baseline-file", "/tmp/baseline.json"],
+            ["--control-baseline-sha256", "c" * 64],
+            ["--control-public-install-file", "/tmp/public-install.json"],
+            ["--control-public-install-sha256", "d" * 64],
+        )
+        for partial in partial_pairs:
+            with self.subTest(partial=partial), patch.object(E.sys, "argv", [*base_args[:3], *partial, *base_args[3:]]), \
+                 self.assertRaisesRegex(ValueError, "all four offline control evidence flags"):
+                E.main()
+
+    def test_darwin_signer_cli_passes_both_offline_inputs_to_bootstrap(self):
+        args = ["tail_r15.py", "--source-manifest-sha256", MANIFEST_SHA,
+                "--control-baseline-file", "/tmp/baseline.json", "--control-baseline-sha256", "a" * 64,
+                "--control-public-install-file", "/tmp/public-install.json", "--control-public-install-sha256", "b" * 64,
+                "sign-c", "--preparation", "/tmp/preparation.json", "--preparation-sha256", "c" * 64,
+                "--request", "/tmp/request.json", "--request-sha256", "d" * 64, "--out", "/tmp/out"]
+        with patch.object(E.sys, "argv", args), patch.object(E.sys, "platform", "darwin"), \
+             patch.object(E, "bootstrap", side_effect=RuntimeError("stop after CLI binding")) as bootstrap, \
+             self.assertRaisesRegex(RuntimeError, "stop after CLI binding"):
+            E.main()
+        self.assertEqual(bootstrap.call_args.kwargs["offline_control_evidence"], {
+            "baseline": (Path("/tmp/baseline.json"), "a" * 64),
+            "publicInstall": (Path("/tmp/public-install.json"), "b" * 64),
+        })
 
     def test_tail_guard_refuses_pre_task_policy_without_touching_native_or_clean_case(self):
         h = self.fixture

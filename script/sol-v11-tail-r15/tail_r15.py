@@ -25,6 +25,8 @@ GETTER_DIRECTORY = ROOT / "operator/c2-typeerror-source-r15"
 CONTROL_DIRECTORY = ROOT / "operator/control-addendum-source-r15"
 SCHEMA = "sol-native-tail-source-r15"
 SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
+CONTROL_TAIL_DIRECTORY = ROOT / "operator/tail-control-source-r15"
+CONTROL_NATIVE_DIRECTORY = ROOT / "operator/native-control-source-r15"
 OWNER_REFERENCE_DIRECTORY = ROOT / "operator/tail-owner-sources-r15"
 
 def need(value, message):
@@ -43,7 +45,8 @@ def load(name, raw, path):
 
 def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *,
               restorer_directory, credentials_directory, native_directory,
-              historical_handoff_directory, handoff_directory, legacy_directory, getter_directory=None, control_directory=None):
+              historical_handoff_directory, handoff_directory, legacy_directory, getter_directory=None, control_directory=None,
+              offline_control_evidence=None):
     if getter_directory is None:
         getter_directory = c2_dir.with_name("sol-c2-typeerror-r15")
     # Authenticate the historical file reader before calling it; no historical main is invoked.
@@ -119,8 +122,12 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
         need(ac["files"] == af, "complete control source roster differs")
         control = {"entry": ae, "context": ac}
         native_entry.configure_control(env, control_directory, c2_dir, getter_directory,
-                                       require_installed=sys.platform.startswith("linux") and source_dir == SOURCE_DIRECTORY)
+                                       require_installed=sys.platform.startswith("linux") and source_dir == CONTROL_TAIL_DIRECTORY)
         need(callable(env.get("checkControlAddendumProof")), "qualified native control checker missing")
+        if offline_control_evidence is not None:
+            install_offline_control_resolvers(env, base, offline_control_evidence)
+    else:
+        need(offline_control_evidence is None, "offline evidence requires qualified control source")
     template = handoff_module.bootstrap_handoff(env, native_pin)
     return {"files": files, "manifest": manifest, "base": base, "tailFiles": tail_files,
             "tailDirectory": historical_dir, "nativeDirectory": native_bridge_dir,
@@ -130,6 +137,31 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
             "getter": {"entry": getter_entry, "context": getter_context, "adapter": getter_adapter},
             "control": control,
             "c2Package": {"context": c2_context, "support": support, "gate": gate, "qualifier": qualifier}}
+
+def install_offline_control_resolvers(env, base, evidence):
+    """Bind local indexed snapshots to the exact original Linux proof descriptors."""
+    need(type(evidence) is dict and set(evidence) == {"baseline", "publicInstall"},
+         "both offline control evidence inputs required")
+    paths = {"baseline": "/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/owner-baseline.json",
+             "publicInstall": "/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/public-install-receipt.json"}
+    def make_resolver(name):
+        local, pin = evidence[name]
+        need(isinstance(local, Path) and local.is_absolute() and local.resolve(strict=True) == local
+             and isinstance(pin, str) and re.fullmatch("[a-f0-9]{64}", pin), "exact offline evidence path and pin required")
+        initial = base.regular(local, limit=128 * 1024 * 1024)
+        need(0 < len(initial) <= 128 * 1024 * 1024 and sha(initial) == pin, "offline control evidence digest differs")
+        def resolve(descriptor):
+            need(type(descriptor) is dict and set(descriptor) == {"path", "sha256", "bytes"}
+                 and descriptor["path"] == paths[name] and descriptor["sha256"] == pin
+                 and type(descriptor["bytes"]) is int and descriptor["bytes"] == len(initial),
+                 "offline evidence does not match original native descriptor")
+            current = base.regular(local, limit=128 * 1024 * 1024)
+            need(current == initial and sha(current) == pin, "offline control evidence changed")
+            return current
+        return resolve
+    env["readControlBaseline"] = make_resolver("baseline")
+    env["readControlPublicInstall"] = make_resolver("publicInstall")
+
 
 def bridge(package, authority_bundle, context, *, owner_resolver=None):
     handoff = package["handoffModule"].tail_bridge(package["nativeEnv"], package["nativePin"],
@@ -303,9 +335,11 @@ def roster_paths(manifest):
     return paths
 
 def canonical_sources(args, package):
-    need(sys.platform.startswith("linux") and args.source_dir == SOURCE_DIRECTORY
+    expected_tail = CONTROL_TAIL_DIRECTORY if package["control"] is not None else SOURCE_DIRECTORY
+    expected_native = CONTROL_NATIVE_DIRECTORY if package["control"] is not None else ROOT / "operator/native-round-source-r15"
+    need(sys.platform.startswith("linux") and args.source_dir == expected_tail
          and args.historical_tail_source_dir == ROOT / "operator/tail-source-r13"
-         and args.native_bridge_source_dir == ROOT / "operator/native-round-source-r15"
+         and args.native_bridge_source_dir == expected_native
          and args.c2_source_dir == ROOT / "operator/c2-supplement-source-r14"
          and args.getter_source_dir == GETTER_DIRECTORY
          and all(getattr(args, key + "_directory") == ROOT / "operator" / value
@@ -313,6 +347,14 @@ def canonical_sources(args, package):
          "actual canonical installed source directories required")
     if package["control"] is not None:
         need(args.control_source_dir == CONTROL_DIRECTORY, "actual control source directory required")
+    if package["control"] is not None:
+        expected = {"source-manifest.json", *roster_paths(package["manifest"])}
+        actual = set()
+        for directory, dirs, names in os.walk(args.source_dir, followlinks=False):
+            need(all(not (Path(directory) / name).is_symlink() for name in dirs + names),
+                 "installed control Tail cannot contain symlinks")
+            actual.update(str((Path(directory) / name).relative_to(args.source_dir)) for name in names)
+        need(actual == expected, "complete installed control Tail source roster required")
     env = package["nativeEnv"]
     packages = [(args.source_dir, package["manifest"]), (args.historical_tail_source_dir,
         json.loads(package["base"].regular(args.historical_tail_source_dir / "source-manifest.json"))),
@@ -337,6 +379,9 @@ def parser():
     cli.add_argument("--c2-source-dir", type=Path, default=ROOT / "operator/c2-supplement-source-r14")
     cli.add_argument("--getter-source-dir", type=Path, default=GETTER_DIRECTORY)
     cli.add_argument("--control-source-dir", type=Path, default=CONTROL_DIRECTORY)
+    for name in ("baseline", "public-install"):
+        cli.add_argument("--control-" + name + "-file", type=Path)
+        cli.add_argument("--control-" + name + "-sha256")
     cli.add_argument("--owner-reference-file", type=Path, help="Exact private owner preparation for offline replay")
     sub = cli.add_subparsers(dest="command", required=True)
     for name in ("prepare-candidate", "prepare-code", "prepare-continuation"):
@@ -381,16 +426,27 @@ def parser():
 
 def main():
     args = parser().parse_args()
+    offline_values = (args.control_baseline_file, args.control_baseline_sha256,
+                      args.control_public_install_file, args.control_public_install_sha256)
+    need(not any(value is not None for value in offline_values) or all(value is not None for value in offline_values),
+         "all four offline control evidence flags must be supplied together")
+    offline = None
+    if all(value is not None for value in offline_values):
+        need(sys.platform == "darwin" and args.command in ("sign-c", "capture"),
+             "offline control evidence is restricted to Darwin sign-c/capture")
+        offline = {"baseline": (args.control_baseline_file, args.control_baseline_sha256),
+                   "publicInstall": (args.control_public_install_file, args.control_public_install_sha256)}
     package = bootstrap(args.source_dir, args.source_manifest_sha256, args.historical_tail_source_dir,
         args.native_bridge_source_dir, args.c2_source_dir, getter_directory=args.getter_source_dir,
-        control_directory=args.control_source_dir,
+        control_directory=args.control_source_dir, offline_control_evidence=offline,
         **{name + "_directory": getattr(args, name + "_directory") for name in DEPENDENCY_DIRECTORIES})
     base, files = package["base"], package["tailFiles"]
     operator_sha = sha(package["files"]["tail_r15.py"])
     need(sha(base.regular(Path(__file__).resolve())) == operator_sha, "actual TailR15 entry differs")
     basic = basic_handoff(package)
     if args.command == "custody":
-        need(sys.platform.startswith("linux") and args.source_dir == SOURCE_DIRECTORY,
+        expected_tail = CONTROL_TAIL_DIRECTORY if package["control"] is not None else SOURCE_DIRECTORY
+        need(sys.platform.startswith("linux") and args.source_dir == expected_tail,
              "candidate custody requires the actual Linux installation")
         custody = ROOT / "runtime/docs/handoffs/sol-native-review/with-hosted-custody.sh"
         need(sha(base.regular(custody)) == "43189047799fe57c744a6eeb5cdc0d43a535e0807128f5f71215d07fc7675c0f"
