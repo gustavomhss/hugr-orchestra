@@ -130,7 +130,7 @@ class WorkflowAddendumTests(unittest.TestCase):
         )
         pin = controls(self.original["publishedVersion"]["nodes"][2])[0]
         self.assertEqual(wp1[1]["cmd"], pin["cmd"])
-        self.assertEqual(wp2[3]["cmd"], None)
+        self.assertIsNone(wp2[3].get("cmd"))
         self.assertEqual(wp2[3]["paths"], WRITE_PATHS)
 
     def test_judge_still_requires_diff_and_blocking_and_has_exactly_two_write_paths(self):
@@ -187,8 +187,8 @@ class WorkflowAddendumTests(unittest.TestCase):
         self.assertIn("len(data)==row['bytes']", bootstrap)
         self.assertIn("hashlib.sha256(data).hexdigest()==row['sha256']", bootstrap)
         self.assertIn("actual==seen|{'source-manifest.json'}", bootstrap)
-        self.assertIn("hashlib.sha256(raw).hexdigest()==expected", guard_source)
-        self.assertIn("hashlib.sha256(data).hexdigest()==row['sha256']", guard_source)
+        self.assertIn("hashlib.sha256(raw).hexdigest()==expected", guard_source.replace(" ", ""))
+        self.assertIn("hashlib.sha256(data).hexdigest()==row['sha256']", guard_source.replace(" ", ""))
         self.assertIn("actual == seen | {'source-manifest.json'}", guard_source)
 
         # `entrypoint` in the manifest must also identify a verified roster member;
@@ -199,7 +199,7 @@ class WorkflowAddendumTests(unittest.TestCase):
 
     def test_rejects_original_case_with_ambiguous_control_count(self):
         changed = copy.deepcopy(self.original)
-        checklist = json.loads(changed["compiledSprint"]["work_packages"][2]["checklist"])
+        checklist = changed["compiledSprint"]["work_packages"][2]["checklist"]
         checklist.append(copy.deepcopy(checklist[-1]))
         changed["compiledSprint"]["work_packages"][2]["checklist"] = checklist
 

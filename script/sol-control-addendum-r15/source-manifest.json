@@ -98,9 +98,9 @@
       "sha256": "992c3cf13011a734943e0c35d70339625015ce9de9ec7dc6a9917ed3fbfffe6d"
     },
     {
-      "bytes": 7783,
+      "bytes": 7893,
       "path": "test_coercion_addendum_r15.py",
-      "sha256": "7128aefa91d4639cbc15b918224ca705883467ea415df9e4210889c238ca985c"
+      "sha256": "81e625766530556ca0e12b06d956fdc6a3368cc076f158b9c7a95947a10cf9c3"
     },
     {
       "bytes": 4441,
@@ -118,9 +118,9 @@
       "sha256": "8a6b8ba7772cc8d3f5a1e4e0c54d3651db9102d7139922ee3ba60d0b4880b351"
     },
     {
-      "bytes": 11683,
+      "bytes": 11704,
       "path": "test_workflow_addendum_r15.py",
-      "sha256": "3ecabe875ca0242ca001638aaf1afb47fba7fa6fbea104f45807a2e5f3d53ddd"
+      "sha256": "02bbf9bea3fa7b20e7c7593c27db79c846ba0f1356b2ecc05400e355f9f70bec"
     },
     {
       "bytes": 13593,

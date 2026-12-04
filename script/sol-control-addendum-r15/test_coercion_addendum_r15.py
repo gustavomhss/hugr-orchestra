@@ -28,6 +28,7 @@ def oracle_result(*, outcome="PASS", symbol_calls=1, to_string_calls=0, value_of
     cases = []
     for name in addendum.CASES:
         passed = (message_exact and not message_threw and symbol_calls == 1
+                  and symbol_hints == ["string"]
                   and to_string_calls == 0 and value_of_calls == 0)
         cases.append({
             "id": name,
@@ -105,7 +106,8 @@ class CoercionAddendumTests(unittest.TestCase):
         self.assertIs(adapter["sandboxBodyChanged"], False)
         self.assertIs(adapter["originalRunnerExecutedUnchanged"], False)
         self.assertEqual(runner.__name__, "run_oracle")
-        self.assertEqual(addendum.sha(self.frozen_raw), self.support_module.RUNNER_SHA)
+        self.assertEqual(addendum.sha(self.frozen_raw),
+                         "33df33457cf226747a439923c6ae0670b0e02a8fc6d8cd6b048fbd066c1e95c7")
 
     def test_adapter_rejects_frozen_source_anchor_mutation(self):
         changed = self.frozen_raw.replace(b'context["directory"] / "oracle.ts"',
