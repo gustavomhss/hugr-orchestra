@@ -29,7 +29,9 @@ cat > "$project/orchestra.json" <<CONFIG
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "process_control", "resource": "*", "effect": "ask" },
-        { "action": "bash", "resource": "*", "effect": "ask" }
+        { "action": "bash", "resource": "*", "effect": "ask" },
+        { "action": "effect", "resource": "capability:job:process.start", "effect": "allow" },
+        { "action": "read", "resource": "capability:job:process.start", "effect": "allow" }
       ]
     }
   },
