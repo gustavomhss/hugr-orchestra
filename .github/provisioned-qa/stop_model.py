@@ -93,6 +93,7 @@ def select_model():
     # the model popup, instead of accepting the result row on its own.
     selected_area = (trigger[0] - 90, trigger[1] - 12, trigger[0] + 185, trigger[1] + 12)
     png = g.visible(DISPLAY_NAME, "stop-chat-qwen-selected", area=selected_area, timeout=15)
+    g.key("Escape")
     g.record(CASE, "Select the trusted project's local model in Chat", "pass", DISPLAY_NAME, png)
 
 
@@ -148,9 +149,19 @@ def wait_for_start(executable, args, count):
 
 def start_task(executable, args, count):
     png, words, _ = g.capture("stop-chat-composer-" + executable)
-    editor = g.locate(words, "Ask anything", area=INPUT) or g.locate(words, "Message Maestro", area=INPUT)
+    editor = (g.locate(words, "Ask anything", area=INPUT)
+              or g.locate(words, "Message Maestro", area=INPUT)
+              or g.locate(words, "Ask", area=INPUT))
     if editor is None:
-        raise g.Blocked(f"The Chat composer was unavailable ({png}).")
+        model = g.locate(words, DISPLAY_NAME, area=INPUT)
+        if model is None or g.locate(words, "Connect provider", area=INPUT):
+            raise g.Blocked(f"The Chat composer was unavailable ({png}).")
+        area = (max(INPUT[0], model[0] - 135), model[1] - 85, model[0] + 260, model[1] - 12)
+        zoom = g.crop_words(png, area, scale=3, psm=6)
+        editor = g.locate(zoom, "Ask", area=area) or g.locate(zoom, "Message", area=area)
+        if editor is None:
+            # The empty editable surface is directly above the visible model control.
+            editor = (model[0] + 28, model[1] - 52)
     g.click_xy(*editor)
     argv = '["/usr/bin/' + executable + '",' + ",".join('"' + value + '"' for value in args) + "]"
     g.type_text(
@@ -158,6 +169,7 @@ def start_task(executable, args, count):
         + argv
         + ". Do not use a shell and do not change files. Leave the process running and tell me whether the tool started."
     )
+    g.observe(["Use the process_control tool"], "stop-draft-" + executable, timeout=8)
     g.key("Return")
     wait_for_start(executable, args, count)
 
