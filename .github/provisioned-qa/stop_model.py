@@ -111,26 +111,27 @@ def wait_for_start(executable, args, count):
             detail_png, _, detail = g.capture("stop-process-control-expanded-error")
             g.record(CASE, "Read expanded process_control error", "fail", detail[-5500:], detail_png)
             raise g.Blocked(f"process_control failed before creating {executable} ({detail_png}).")
-        confirmation = g.locate(words, "Allow once", area=g.panel)
-        if confirmation:
-            # Match the exact requested command under the permission prompt. A mention in the
-            # user's chat message outside that section cannot authorize any tool execution.
-            prompt = g.locate(words, "Requested", area=(
-                max(300, confirmation[0] - 420), max(100, confirmation[1] - 270),
-                min(g.WIDTH, confirmation[0] + 550), confirmation[1],
-            ))
-            lines = {}
-            if prompt is not None:
-                command_area = (max(300, prompt[0] - 55), prompt[1] + 8,
-                                min(g.WIDTH, confirmation[0] + 32), confirmation[1] - 8)
-                for word in g.crop_words(png, command_area, scale=3, psm=6):
-                    line = tuple(word[key] for key in ("block_num", "par_num", "line_num"))
-                    lines.setdefault(line, []).append(word["text"])
-            commands = {" ".join(line) for line in lines.values()}
-            if expected not in commands:
-                raise g.Blocked(f"An unexpected or unreadable permission request appeared for {executable} ({png}).")
-            if not approval_clicked:
+        permission = g.locate(words, "Permission required", (295, 450, 1350, 1038))
+        if permission:
+            prompt = g.locate(words, "Requested", (295, permission[1] + 20, 1350, 1038))
+            if prompt is None:
+                time.sleep(0.8)
+                continue
+            field = (max(295, prompt[0] - 60), prompt[1] + 7,
+                     min(g.WIDTH, prompt[0] + 330), prompt[1] + 30)
+            rendered = g.crop_words(png, field, scale=4, psm=7)
+            command = " ".join(word["text"] for word in rendered).strip()
+            if command != expected:
+                g.record(CASE, "Read the requested executable from the permission card", "fail",
+                         f"Expected {expected!r}; approval showed {command!r}.", png)
+                raise g.Blocked(f"The unapproved command did not match the provisioned executable ({png}).")
+            buttons = (295, prompt[1] + 55, 1525, 1048)
+            confirmation = g.locate(words, "Allow once", buttons)
+            if confirmation is None:
+                confirmation = g.locate(g.crop_words(png, buttons, scale=3, psm=6), "Allow once", buttons)
+            if confirmation is not None and not approval_clicked:
                 g.click_xy(*confirmation)
+                g.record(CASE, "Approve the exact workload once in Chat", "pass", expected, png)
                 approval_clicked = True
             time.sleep(0.8)
             continue
@@ -176,11 +177,11 @@ def start_task(executable, args, count):
     g.click_xy(*editor)
     argv = '["/usr/bin/' + executable + '",' + ",".join('"' + value + '"' for value in args) + "]"
     g.type_text(
-        "Use the process_control tool exactly once. Set action to start, mode to pipe, and argv to "
+        'Use the process_control tool with this exact JSON object: {"action":"start","mode":"pipe","argv":'
         + argv
-        + ". Omit cwd and env. Pass every argv element as a string. Do not use a shell or change files. Leave the process running and tell me whether the tool started."
+        + '}. Preserve the absolute pathname in argv[0]. A basename is invalid. Leave it running and report the tool result.'
     )
-    g.observe(["process_control tool exactly once"], "stop-draft-" + executable, timeout=8)
+    g.observe(["process_control tool with this exact"], "stop-draft-" + executable, timeout=8)
     g.key("Return")
     wait_for_start(executable, args, count)
 

@@ -23,7 +23,7 @@ cat > "$project/orchestra.json" <<CONFIG
 {
   "agents": {
     "maestro": {
-      "system": "You operate a disposable Activity Monitor project. Use only process_control to start the explicitly requested argv. Show the result from the actual tool. Leave the process running for the user.",
+      "system": "You operate a disposable Activity Monitor project with exact executable isolation. Copy the requested process_control JSON arguments verbatim. argv[0] MUST be the provided absolute path starting with /usr/bin/, including every slash. A basename like sleep or tail cannot start an isolated process. Do not add any properties. Report the actual tool result and leave the process running.",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "process_control", "resource": "*", "effect": "ask" },
