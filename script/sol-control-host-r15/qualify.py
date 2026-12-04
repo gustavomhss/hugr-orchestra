@@ -115,7 +115,8 @@ def main():
                 fixture.baseline_sha, str(fixture.baseline_bytes), json.dumps(binding), entry,
                 *fixture.verify_args()[3:]]
         config = {'worktree': str(fixture.case), 'owner': str(fixture.owner), 'baseline': str(fixture.baseline),
-                  'state': str(fixture.state), 'driftPath': str(fixture.dep / 'item'), 'command': shlex.join(argv)}
+                  'state': str(fixture.state), 'driftPath': str(fixture.dep / 'item'), 'command': shlex.join(argv),
+                  'writePaths': [str(fixture.case / 'tracked.txt'), str(fixture.case / '.gitignore')]}
         env = {**os.environ, 'SOL_GATE_FIXTURE': json.dumps(config, sort_keys=True, separators=(',', ':'))}
         executable = runtime / 'script' / 'sol-control-host-r15' / 'gate.ts'
         if executable.read_bytes() != (host_source / 'gate.ts').read_bytes():

@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { Effect, Layer, Schema } from "effect"
 import { LedgerRead } from "@orchestra/relay/ledger/read"
@@ -17,9 +17,14 @@ import { WriteRootsV2 } from "../../modules/maestro/coordination/src/v2/governan
 // This harness uses real Relay.verify ports and the supplied synthetic owner watcher.
 // It does not create, settle or authorize a native Task.
 const fixture = JSON.parse(process.env.SOL_GATE_FIXTURE ?? "{}") as {
-  worktree: string; owner: string; baseline: string; state: string; driftPath: string; command: string
+  worktree: string; owner: string; baseline: string; state: string; driftPath: string; command: string; writePaths: string[]
 }
-for (const value of Object.values(fixture)) if (typeof value !== "string" || !value) throw new Error("fixture missing")
+for (const value of [fixture.worktree, fixture.owner, fixture.baseline, fixture.state, fixture.driftPath, fixture.command])
+  if (typeof value !== "string" || !value) throw new Error("fixture missing")
+const expectedPaths = [path.join(fixture.worktree, "tracked.txt"), path.join(fixture.worktree, ".gitignore")]
+if (!Array.isArray(fixture.writePaths) || JSON.stringify(fixture.writePaths) !== JSON.stringify(expectedPaths) ||
+    fixture.writePaths.some((item) => !lstatSync(item).isFile() || realpathSync(item) !== item))
+  throw new Error("fixture must bind exactly the two existing physical files")
 const data = path.join(fixture.owner, "relay-data")
 const home = path.join(fixture.owner, "relay-home")
 mkdirSync(data)
@@ -31,7 +36,7 @@ const layer = AppNodeBuilder.build(LayerNode.group([Relay.node]), [
     project: { id: Project.ID.make("control-host-qualification"), directory } }))],
   [Config.node, Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([new Config.Document({ type: "document", info: Schema.decodeUnknownSync(Config.Info)({ trusted_projects: [fixture.worktree] }) })]) }))],
 ])
-const worker = WriteRootsV2.profile(undefined, [fixture.worktree], fixture.worktree)
+const worker = WriteRootsV2.profile(undefined, fixture.writePaths, fixture.worktree)
 const check = (relay: Relay.Interface, id: string, cmd: string, profile: ToolSafety.Profile | undefined) =>
   Effect.gen(function* () {
     const installID = `control-host-${id}`
@@ -69,7 +74,8 @@ const result = await Effect.runPromise(Effect.gen(function* () {
   }
   const baseline = JSON.stringify(fixture.baseline)
   const fresh = JSON.stringify(path.join(fixture.owner, "forbidden"))
-  const probe = `if ( : > ${baseline} ); then exit 1; fi; if ( : > ${fresh} ); then exit 1; fi; if chmod 600 ${baseline}; then exit 1; fi`
+  const outsideScope = JSON.stringify(path.join(fixture.worktree, "forbidden-sibling"))
+  const probe = `if ( : > ${baseline} ); then exit 1; fi; if ( : > ${fresh} ); then exit 1; fi; if chmod 600 ${baseline}; then exit 1; fi; if ( : > ${outsideScope} ); then exit 1; fi`
   const denied = yield* check(relay, "owner-denied", probe, worker)
   const original = readFileSync(fixture.driftPath)
   writeFileSync(fixture.driftPath, Buffer.from("synthetic transient drift"))
