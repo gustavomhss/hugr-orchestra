@@ -1,4 +1,5 @@
 import { createEffect, createMemo, createResource, onCleanup, Show } from "solid-js"
+import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useSDK } from "@/context/sdk"
 import { useServerSDK } from "@/context/server-sdk"
@@ -92,13 +93,17 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     },
   )
   const openSession = (id: string) => atlas.go(sessionHref(ServerConnection.key(serverSDK().server), id))
+  const operationReads = { generation: 0 }
+  const [operationObservation, setOperationObservation] = createStore({ id: "", generation: 0, pendingAtStart: false })
   const [operation, { refetch: refreshOperation }] = createResource(
     () => (props.route.query.preparationOpen === "1" ? props.route.query.hostOperation : undefined),
     async (id) => {
-      const cached = [...drafts.values()].find((draft) => draft.operationId === id && draft.intent)
-      if (cached?.intent && (cached.receipt?.state === "delivered" || cached.receipt?.state === "materialized"))
-        return { state: "ok" as const, request: cached.intent, preview: cached.preview, receipt: cached.receipt }
+      const generation = ++operationReads.generation
+      const pendingAtStart = hostExecutions.pending(id)
       try {
+        const cached = [...drafts.values()].find((draft) => draft.operationId === id && draft.intent)
+        if (cached?.intent && (cached.receipt?.state === "delivered" || cached.receipt?.state === "materialized"))
+          return { state: "ok" as const, request: cached.intent, preview: cached.preview, receipt: cached.receipt }
         const value = await workspaceAPI.operation(id)
         const input = restoredPreparation(id, value)
         if (value.state === "ok" && input) {
@@ -126,6 +131,10 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       } catch (error) {
         console.error("Atlas operation could not be restored", error)
         throw error
+      } finally {
+        // Only the active fetch may describe its result. A previous operation or retry cannot change
+        // whether the current observation began before the host had admitted its execution.
+        if (generation === operationReads.generation) setOperationObservation({ id, generation, pendingAtStart })
       }
     },
   )
@@ -137,6 +146,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     // downgrade a success that arrived through the execution response while that read was in flight.
     if (
       !id || !draft?.intent || draft.rejection || hostExecutions.pending(id) || operation.loading ||
+      operationObservation.id !== id || operationObservation.generation !== operationReads.generation ||
+      operationObservation.pendingAtStart ||
       draft.receipt?.state === "delivered" || draft.receipt?.state === "materialized"
     ) return false
     if (operation.error) return true
