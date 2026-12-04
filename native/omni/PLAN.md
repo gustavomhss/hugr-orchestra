@@ -745,8 +745,9 @@ O K9 de `4d5b8b0` passou nos dois macOS. O K4 anterior em `d2ba7be` conserva os 
 O controle A/B do PowerShell legado no ARM64 falhou nos dois backends para Rust e TypeScript em `8fad11d`.
 [macOS K9 47248349174](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47248349174) · [K4 histórico](docs/evidence/qualification-2026-12-03/runs/d2ba7be/README.md#original-k4) · [Controle ARM64](docs/evidence/qualification-2026-12-03/runs/8fad11d/README.md)
 
-No momento deste registro, QA completo e negativo do Windows x64 e os contratos e hardening no fonte exato
-continuavam em execução. [QA x64 47247384892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247384892) · [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668)
+W14 tem nove tarballs auditados e K9 verde nas 22 combinações aplicáveis. Os quatro jobs de contratos e
+hardening nativos passaram no fonte exato. QA completo e negativo do Windows x64 seguem em execução.
+[Matriz de pacotes](docs/evidence/qualification-2026-12-03/runs/4d5b8b/package-matrix.md) · [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668) · [QA x64 47247384892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247384892)
 
 ### Histórico dos pacotes de trabalho
 

@@ -2,9 +2,9 @@
 
 Status: **PROCEDURE PREPARED; AUTHORITY AND CONFIGURATION NOT_VERIFIED**.
 
-This procedure prepares W21's publication step. The current campaign qualifies Linux candidates and records
-evidence; it does not create npm packages, trusted publishers, registry stages, publishing workflows or release
-tags. [RELEASING.md](../RELEASING.md) owns the package inventory, qualification requirements and approval order.
+This procedure prepares W21's publication step. The current campaign qualifies candidates on authorized GitHub Actions
+runners and records their package evidence. Trusted-publisher setup, npm staging, publishing workflows and
+release tags require the separate release step. [RELEASING.md](../RELEASING.md) owns the package inventory, qualification requirements and approval order.
 All nine tarballs and their applicable receipts must be concrete before requesting approval for the exact release.
 
 ## Publishing identity

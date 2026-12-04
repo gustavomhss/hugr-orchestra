@@ -1,5 +1,12 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
+The current draft candidate `4d5b8b0` passed six Linux qualification jobs, the original Windows K4 on both
+architectures, all 22 applicable installed K9 SDK/runtime combinations and the four macOS/Windows source
+contract and hardening jobs. Original macOS K4 failures remain recorded under `d2ba7be`. The
+Windows ARM64 PowerShell control remains red with both backends. [Candidate receipts](runs/4d5b8b/README.md) ·
+[Tarballs and runtime matrix](runs/4d5b8b/package-matrix.md) · [Original macOS K4](runs/d2ba7be/README.md#original-k4) ·
+[Windows ARM64 PowerShell](runs/8fad11d/README.md)
+
 [Measured checkout `2343d319`](runs/2343d319/README.md) passed original K4 on both macOS targets.
 Both Windows targets failed Rust time to PID and passed the other three metrics. The Linux workflow on that checkout
 passed four jobs and stopped its x64 release and full-QA lanes at rustfmt before K4 and workloads. The

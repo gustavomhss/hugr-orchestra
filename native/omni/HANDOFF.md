@@ -21,8 +21,9 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
 - **PowerShell legado, Windows ARM64** · O controle A/B mediu `8fad11d` e falhou nas quatro combinações de
   backend e linguagem. O PSReadLine devolveu a entrada intacta. O marcador `QA42` e o prompt seguinte
   não apareceram. Uma correção dentro do prazo existente segue em aberto. [Run 47247955116](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247955116) · [Recibo](docs/evidence/qualification-2026-12-03/runs/8fad11d/README.md)
-- **Em andamento neste checkpoint** · QA completo e negativo no Windows x64 com o pacote do K4 e a matriz
-  de contratos e hardening no fonte exato. [QA x64 47247384892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247384892) · [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668)
+- **Contratos, hardening e K9** · Quatro jobs nativos de contratos e hardening passaram no fonte exato.
+  São nove tarballs `0.1.0` com K9 aprovado nas 22 combinações aplicáveis. [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668) · [Matriz auditada](docs/evidence/qualification-2026-12-03/runs/4d5b8b/package-matrix.md)
+- **QA Windows x64** · QA completo e negativo com o pacote do K4 em execução. [QA x64 47247384892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247384892)
 
 ### Rodadas anteriores
 
