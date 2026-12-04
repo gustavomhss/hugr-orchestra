@@ -135,7 +135,7 @@ class ControlAddendumFixture:
                 prepare_plan=lambda raw, manifest, env: {"expectedSequence": b.BASELINE},
             ),
             "manifest": {"controlAddendumSourceManifestSHA256": PIN},
-            "manifestSHA256": PIN,
+            "manifestSHA256": "9" * 64,
             "controlSource": self.source,
             "controlCoercion": types.SimpleNamespace(
                 bound_qualification=lambda source, raw: {"sourceManifestSHA256": PIN}
@@ -191,7 +191,7 @@ class ControlAddendumFixture:
         })
 
     def prepare(self):
-        return control.prepare_authoring(self.campaign_raw, self.prelude(), self.env, PIN, b.BASELINE)
+        return control.prepare_authoring(self.campaign_raw, self.prelude(), self.env, self.env["manifestSHA256"], b.BASELINE)
 
     @property
     def campaign_raw(self):
@@ -525,18 +525,63 @@ class ControlAddendumTests(unittest.TestCase):
         raw = self.fixture.prelude(baseline={"path": control.BASELINE_PATH + ".other"})
 
         with self.assertRaisesRegex(ValueError, "Independent owner baseline reference"):
-            control.prepare_authoring(self.fixture.campaign_raw, raw, self.env, PIN, b.BASELINE)
+            control.prepare_authoring(self.fixture.campaign_raw, raw, self.env, self.env["manifestSHA256"], b.BASELINE)
 
         self.fixture.env["readControlBaseline"].assert_not_called()
+
+    def test_current_native_source_is_separate_from_control_source_pin(self):
+        prepared = self.fixture.prepare()
+        self.assertEqual(prepared["sourceManifestSHA256"], "9" * 64)
+        self.assertEqual(self.env["controlSource"]["manifestSHA256"], PIN)
+
+    def test_known_retained_native_source_reconstructs_original_request_and_unknown_is_rejected(self):
+        prelude = self.fixture.prelude()
+        original = self.fixture.prepare()
+        retained = control.prepare_authoring(self.fixture.campaign_raw, prelude, self.env,
+                    control.RETAINED_AUTHORING_SOURCE_SHA256, b.BASELINE, retained=True)
+        self.assertEqual(retained["sourceManifestSHA256"], control.RETAINED_AUTHORING_SOURCE_SHA256)
+        self.assertEqual(retained["request"], original["request"])
+        self.assertEqual(self.env["controlSource"]["manifestSHA256"], PIN)
+        self.env["readControlBaseline"].reset_mock()
+        with self.assertRaisesRegex(ValueError, "known retained producer"):
+            control.prepare_authoring(self.fixture.campaign_raw, prelude, self.env, "f" * 64,
+                                     b.BASELINE, retained=True)
+        self.env["readControlBaseline"].assert_not_called()
+
+    def test_retained_authoring_cannot_be_admitted_as_new_current_source(self):
+        prepared = control.prepare_authoring(self.fixture.campaign_raw, self.fixture.prelude(), self.env,
+                    control.RETAINED_AUTHORING_SOURCE_SHA256, b.BASELINE, retained=True)
+        with self.assertRaisesRegex(ValueError, "observation-only"):
+            control.authoring_execute("admit", self.fixture.campaign_raw, b.encoded(prepared),
+                                      Path(self.temp.name) / "transport", self.env, retained_observe=True)
+        self.env["engine"].post.assert_not_called()
 
     def test_prepare_rejects_baseline_hash_mismatch_after_exact_path_resolution(self):
         raw = self.fixture.prelude(baseline={"sha256": "0" * 64})
 
         with self.assertRaisesRegex(ValueError, "Owner baseline changed"):
-            control.prepare_authoring(self.fixture.campaign_raw, raw, self.env, PIN, b.BASELINE)
+            control.prepare_authoring(self.fixture.campaign_raw, raw, self.env, self.env["manifestSHA256"], b.BASELINE)
 
         self.fixture.env["readControlBaseline"].assert_called_once_with({
             "path": control.BASELINE_PATH, "sha256": "0" * 64, "bytes": len(self.fixture.baseline_raw)})
+
+    def test_retained_observation_rechecks_original_attempt_without_another_post(self):
+        self.env["manifestSHA256"] = control.RETAINED_AUTHORING_SOURCE_SHA256
+        prepared = self.fixture.prepare()
+        inspection = self.execute("inspect", prepared)
+        self.execute("admit", prepared, inspection)
+        folder = Path(b.ROOT) / "operator/native-control-addendum-r15/authoring"
+        attempt = (folder / "attempt.json").read_bytes()
+        self.env["manifestSHA256"] = "9" * 64
+
+        observed = control.authoring_execute("observe", self.fixture.campaign_raw, b.encoded(prepared),
+            Path(self.temp.name) / "transport", self.env, retained_observe=True)
+
+        self.assertEqual(observed["sourceManifestSHA256"], "9" * 64)
+        self.assertEqual(observed["producerSourceManifestSHA256"], control.RETAINED_AUTHORING_SOURCE_SHA256)
+        self.assertEqual(observed["attemptSHA256"], b.sha(attempt))
+        self.assertEqual((folder / "attempt.json").read_bytes(), attempt)
+        self.assertEqual(self.env["engine"].post.call_count, 1)
 
     def test_inspection_creates_no_marker_and_submits_nothing(self):
         prepared = self.fixture.prepare()

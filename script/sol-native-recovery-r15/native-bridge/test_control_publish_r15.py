@@ -1,9 +1,11 @@
 """Pure synthetic guards for the owner publication operator; no native execution."""
 import copy
 import json
+from contextlib import nullcontext
 import bridge_common_r15 as b
 import control_plan_phases_r15 as H
 import unittest
+from unittest import mock
 
 import control_publish_r15 as P
 
@@ -61,6 +63,33 @@ class ControlPublishTests(unittest.TestCase):
                 P._api({}, "patch", value, b"{}")
         with self.assertRaisesRegex(ValueError, "owner operation phase"):
             P._api({}, "delete", "11111111-2222-4333-8444-555555555555", b"{}")
+
+    def test_guard_requests_retained_source_observation_and_checks_producer_binding(self):
+        producer = "3fb7f1cd8a14eb1a20611abcc064e11ae1bcab634c921e3d56b5079b4a14adcb"
+        current_source = "9" * 64
+        original = {"sourceManifestSHA256": producer, "parentHead": 42, "eventPrefix": {"head": 42}, "events": [],
+                    "attemptSHA256": "a" * 64}
+        current = {**original, "sourceManifestSHA256": current_source,
+                   "producerSourceManifestSHA256": producer, "active": {}, "pendingInputs": 0}
+        author_raw = b.encoded({"schema": "synthetic-preparation"})
+        observation_raw = b.encoded(original)
+        children_raw = b.encoded([])
+        prepared = {"authoringPreparation": b.asset(author_raw), "authoringObservation": b.asset(observation_raw),
+                    "initialDraft": b.asset(b.encoded({})), "childEvents": b.asset(children_raw),
+                    "sourceManifestSHA256": current_source, "expectedSequence": 42}
+        execute = mock.Mock(return_value=current)
+        db = mock.Mock()
+        db.execute.side_effect = [mock.Mock(fetchall=mock.Mock(return_value=[])),
+                                  mock.Mock(fetchone=mock.Mock(return_value=(b.PROJECT, b.SID)))]
+        guard = mock.Mock(database=mock.Mock(return_value=nullcontext(db)),
+                          parent_tail=mock.Mock(return_value=[{"type": "session.next.step.ended.1"}]))
+        env = {"controlAddendum": mock.Mock(authoring_execute=execute), "manifestSHA256": current_source,
+               "guard": guard, "controlSource": {"support": mock.Mock(exact_json=lambda raw: json.loads(raw.decode()))}}
+        with mock.patch.object(P, "_context", return_value={"childID": "synthetic-child"}), \
+             mock.patch.object(b, "native_terminal", return_value=True):
+            self.assertEqual(P._guard(b"{}", prepared, "synthetic-transport", env), current)
+        execute.assert_called_once_with("observe", b"{}", author_raw, "synthetic-transport", env,
+                                        retained_observe=True)
 
     def test_mutation_and_read_payload_shapes_cannot_be_mixed(self):
         document_id = "11111111-2222-4333-8444-555555555555"

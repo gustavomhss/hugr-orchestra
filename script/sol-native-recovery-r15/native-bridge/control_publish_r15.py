@@ -34,14 +34,15 @@ def _context(campaign_raw, authoring_prepared_raw, authoring_observation_raw, in
     campaign = env["prepare"].campaign(campaign_raw, env); env["campaign"] = campaign
     authoring = b.parsed(authoring_prepared_raw)
     prelude_raw = b.unpack(authoring["prelude"]); prelude = b.parsed(prelude_raw)
-    rebuilt = env["controlAddendum"].prepare_authoring(campaign_raw, prelude_raw, env, manifest,
-                                                        authoring["expectedSequence"])
+    rebuilt = env["controlAddendum"].prepare_authoring(campaign_raw, prelude_raw, env,
+                                                        authoring.get("sourceManifestSHA256"),
+                                                        authoring["expectedSequence"], retained=True)
     b.need(authoring == rebuilt and authoring["executionHost"] == campaign["restoration"]["executionHost"],
            "Exact qualified original authoring preparation required")
     observation = b.parsed(authoring_observation_raw); draft = _json(initial_draft_raw, env)
     b.need(observation.get("schema") == "sol-native-control-authoring-observation-r15"
            and observation.get("preparationSHA256") == b.sha(authoring_prepared_raw)
-           and observation.get("sourceManifestSHA256") == manifest and observation.get("executionHost") == authoring["executionHost"]
+           and observation.get("sourceManifestSHA256") == authoring["sourceManifestSHA256"] and observation.get("executionHost") == authoring["executionHost"]
            and observation.get("parentHead") == expected and observation.get("active") == {}
            and observation.get("pendingInputs") == 0 and observation.get("nativeInputSubmittedByObserver") is False,
            "Actual idle original authoring observation at this head required")
@@ -54,7 +55,7 @@ def _context(campaign_raw, authoring_prepared_raw, authoring_observation_raw, in
            "Exact qualified factory document and six parameters required")
     parent_events = observation["events"]
     parent_calls = [event for event in parent_events if event.get("type") == "session.next.tool.called.1"]
-    b.need(all(event.get("data", {}).get("tool") in ("skill", "task") for event in parent_calls)
+    b.need(all(event.get("data", {}).get("tool") in ("skill", "task", "read", "grep", "glob") for event in parent_calls)
            and not any(event.get("type", "").startswith(("maestro.approval.", "maestro.authorization.", "maestro.dispatch."))
                        for event in parent_events), "Authoring parent may not dispatch, approve, grant or invoke other tools")
     calls = [event for event in parent_calls if event.get("data", {}).get("tool") == "task"]
@@ -231,9 +232,12 @@ def _api(env, phase, document_id, payload=None, *, read=False):
 
 def _guard(campaign_raw, prepared, transport, env):
     authoring_raw = b.unpack(prepared["authoringPreparation"])
-    current = env["controlAddendum"].authoring_execute("observe", campaign_raw, authoring_raw, transport, env)
+    current = env["controlAddendum"].authoring_execute("observe", campaign_raw, authoring_raw, transport, env,
+                                                        retained_observe=True)
     original = b.parsed(b.unpack(prepared["authoringObservation"]))
-    b.need(current["parentHead"] == prepared["expectedSequence"] == original["parentHead"]
+    b.need(current["sourceManifestSHA256"] == env["manifestSHA256"]
+           and current.get("producerSourceManifestSHA256") == original.get("sourceManifestSHA256")
+           and current["parentHead"] == prepared["expectedSequence"] == original["parentHead"]
            and current["eventPrefix"] == original["eventPrefix"] and current["events"] == original["events"]
            and current["attemptSHA256"] == original["attemptSHA256"]
            and current["active"] == {} and current["pendingInputs"] == 0,

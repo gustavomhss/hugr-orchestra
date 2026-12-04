@@ -262,14 +262,15 @@ def prepare_phase(phase, campaign_raw, prelude_raw, evidence_raw, env, manifest,
     author_prep = values["authoringPreparation"]
     b.need(type(author_prep.get("expectedSequence")) is int and b.BASELINE <= author_prep["expectedSequence"] < expected,
            "Actual authoring source boundary required")
-    preparation = env["controlAddendum"].prepare_authoring(campaign_raw, prelude_raw, env, manifest,
-                                                            author_prep["expectedSequence"])
+    preparation = env["controlAddendum"].prepare_authoring(campaign_raw, prelude_raw, env,
+                                                            author_prep.get("sourceManifestSHA256"),
+                                                            author_prep["expectedSequence"], retained=True)
     b.need(author_prep == preparation and author_prep.get("executionHost") == campaign["restoration"]["executionHost"],
            "Actual qualified authoring preparation differs")
     obs = values["authoringObservation"]
     b.need(obs.get("preparationSHA256") == b.sha(b.unpack(evidence["authoringPreparation"]))
            and obs.get("executionHost") == author_prep["executionHost"]
-           and obs.get("sourceManifestSHA256") == manifest and obs.get("parentHead") <= expected,
+           and obs.get("sourceManifestSHA256") == author_prep.get("sourceManifestSHA256") and obs.get("parentHead") <= expected,
            "Actual authoring observation differs")
     proposal, publication = _publication(values, prelude, env)
     owner = _decode(b.unpack(prelude["ownerAuthorization"]), env)
@@ -333,7 +334,7 @@ def _relay_read(env, document_id):
 
 
 def _allowed_calls(calls, phase):
-    allowed = {"skill", "task", "maestro_workflows", "maestro_record_admission",
+    allowed = {"skill", "task", "read", "grep", "glob", "maestro_workflows", "maestro_record_admission",
                "maestro_record_plan_revision", "maestro_record_context"}
     b.need(all(event["data"].get("tool") in allowed for event in calls),
            "Parent control phase may not invoke shell, Git or unrelated tools")

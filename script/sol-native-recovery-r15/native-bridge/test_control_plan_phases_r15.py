@@ -69,6 +69,9 @@ class ControlPlanPhaseTests(unittest.TestCase):
 
     def test_parent_tool_allowlist_rejects_shell_and_reordered_admission(self):
         calls = [{"seq": 0, "data": {"tool": "task"}},
+                 {"seq": 0, "data": {"tool": "read"}},
+                 {"seq": 0, "data": {"tool": "grep"}},
+                 {"seq": 0, "data": {"tool": "glob"}},
                  {"seq": 1, "data": {"tool": "maestro_workflows", "input": {"workflow": "synthetic-draft"}}},
                  {"seq": 2, "data": {"tool": "maestro_workflows", "input": {"workflow": "synthetic-draft"}}},
                  {"seq": 4, "data": {"tool": "maestro_record_admission"}}]

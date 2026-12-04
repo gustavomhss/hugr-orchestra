@@ -562,9 +562,14 @@ def live_guard(proof_raw, transport, env, *, expected=None, idle=True, admission
             'nativeInputSubmitted': False, 'executionAuthorityCreated': False}
 
 
-def prepare_authoring(campaign_raw, prelude_raw, env, manifest, expected):
+RETAINED_AUTHORING_SOURCE_SHA256 = '3fb7f1cd8a14eb1a20611abcc064e11ae1bcab634c921e3d56b5079b4a14adcb'
+
+
+def prepare_authoring(campaign_raw, prelude_raw, env, manifest, expected, *, retained=False):
     """Prepare the first native authoring turn, without submitting it."""
     import json
+    b.need(manifest == env['manifestSHA256'] or retained is True and manifest == RETAINED_AUTHORING_SOURCE_SHA256,
+           'New authoring preparation must use current qualified source or known retained producer')
     p = env['prepare']
     campaign = p.campaign(campaign_raw, env); env['campaign'] = campaign
     prelude = b.parsed(prelude_raw)
@@ -634,7 +639,7 @@ def prepare_authoring(campaign_raw, prelude_raw, env, manifest, expected):
             'nativeInputSubmitted': False, 'executionAuthorityCreated': False}
 
 
-def authoring_execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=None):
+def authoring_execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=None, retained_observe=False):
     """One exclusive authoring attempt; an uncertain response can only be observed."""
     import json
     import os
@@ -643,10 +648,14 @@ def authoring_execute(mode, campaign_raw, prepared_raw, transport, env, *, inspe
     from pathlib import Path
     b.need(mode in ('inspect', 'admit', 'observe') and env.get('controlInstalled') is True,
            'Actual installed control source and explicit authoring mode required')
+    b.need(not retained_observe or mode == 'observe', 'Retained producer preparation is observation-only')
     prepared = b.parsed(prepared_raw)
     rebuilt = prepare_authoring(campaign_raw, b.unpack(prepared['prelude']), env,
-                                  prepared['sourceManifestSHA256'], prepared['expectedSequence'])
-    b.need(prepared == rebuilt and prepared['sourceManifestSHA256'] == env['manifestSHA256'],
+                                  prepared['sourceManifestSHA256'], prepared['expectedSequence'],
+                                  retained=retained_observe)
+    b.need(prepared == rebuilt and (prepared['sourceManifestSHA256'] == env['manifestSHA256']
+           or retained_observe and mode == 'observe'
+           and prepared['sourceManifestSHA256'] == RETAINED_AUTHORING_SOURCE_SHA256),
            'Authoring preparation differs from qualified prelude')
     prelude = b.parsed(b.unpack(prepared['prelude']))
     proposal = b.parsed(b.unpack(prelude['proposal'])); binding = proposal['binding']
@@ -697,7 +706,8 @@ def authoring_execute(mode, campaign_raw, prepared_raw, transport, env, *, inspe
                    'Actual authoring response must bind the original exclusive attempt')
             response = b.asset(response_raw)
         return {'schema': 'sol-native-control-authoring-observation-r15', 'executionHost': prepared['executionHost'],
-                'sourceManifestSHA256': prepared['sourceManifestSHA256'], 'preparationSHA256': b.sha(prepared_raw),
+                'sourceManifestSHA256': env['manifestSHA256'],
+                'producerSourceManifestSHA256': prepared['sourceManifestSHA256'], 'preparationSHA256': b.sha(prepared_raw),
                 'attemptSHA256': b.sha(attempt_raw), 'parentHead': head, 'eventPrefix': event_prefix,
                 'events': events, 'active': active, 'pendingInputs': pending, 'restoredNativePrefixes': preserved,
                 'filesystem': filesystem, 'credentialCurrent': credential, 'credentialEvidence': credential_proof,
