@@ -12,10 +12,10 @@
     "historicalHandoff": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
     "historicalTail": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
     "legacyRestorer": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab",
-    "nativeBridge": "7f5ba11d0105925cd8a5366fa94e3ad32658417b82223155c65c99f841370938",
+    "nativeBridge": "df2e023d1323303c5c7f5ff41ce6b3eb6e07b9d1da4396d0178da16930922949",
     "nativeR6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
     "restorer": "aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc",
-    "tail": "410871728f58fd9cca2972c2fd6cf170694888021d3e3841d373f0a3ce0e9f7c"
+    "tail": "ca7a4be930b77478088cf0fe8c585c9b53aa166e4ee4de728c2360bc1a7c8d37"
   },
   "files": [
     {

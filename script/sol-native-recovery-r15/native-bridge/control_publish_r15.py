@@ -422,9 +422,8 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
         for key in ("schema", "phase", "state", "executionHost", "sourceManifestSHA256", "preparationSHA256",
                     "payloadSHA256", "documentID", "parentHead", "nativeAuthorityCreated"):
             b.need(supplied.get(key) == inspection[key], "Exact prior owner inspection required")
+        _retained_custody_progress(supplied["before"]["credentialCurrent"], before["credentialCurrent"], env)
         b.need(supplied["before"]["eventPrefix"] == before["eventPrefix"]
-               and all(supplied["before"]["credentialCurrent"][key] == before["credentialCurrent"][key]
-                       for key in ("process", "custody", "nativeBinary", "executionHost"))
                and supplied["liveDocument"]["view"] == live["view"],
                "Inspected draft, native prefix, process or custody changed")
         _private(ROOT); _private(folder)
@@ -465,11 +464,8 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
                and response.get("state") == "responded" and response.get("response", {}).get("status") == 200,
                "Retained PATCH can only be observed from its original successful response")
     after = _guard(campaign_raw, prepared, transport, env)
-    if retained_patch:
-        _retained_custody_progress(marker["before"]["credentialCurrent"], after["credentialCurrent"], env)
+    _retained_custody_progress(marker["before"]["credentialCurrent"], after["credentialCurrent"], env)
     b.need(after["eventPrefix"] == marker["before"]["eventPrefix"]
-           and (retained_patch or all(after["credentialCurrent"][key] == marker["before"]["credentialCurrent"][key]
-                   for key in ("process", "custody", "nativeBinary", "executionHost")))
            and after["watcher"]["before"]["nonce"] == marker["before"]["watcher"]["after"]["nonce"]
            and after["watcher"]["before"]["sequence"] >= marker["before"]["watcher"]["after"]["sequence"],
            "Actual post-operation prefix/watcher differs")

@@ -14,9 +14,9 @@
   "entrypoint": "native_bridge_r15.py",
   "files": [
     {
-      "bytes": 4301,
+      "bytes": 4608,
       "path": "README.md",
-      "sha256": "3caaa3227f0c55032d9dad97740cac7743a680532b159e2164de0f8d14539da3"
+      "sha256": "6a3e1cb547aaa3987cb6824f281f712a80646dbf3efcce542bcc3fc0a4321a81"
     },
     {
       "bytes": 539,
@@ -74,9 +74,9 @@
       "sha256": "0e6ca5c2a7753acb3f1cbd6ad2f5dda8c7c8cf76051d770279a819a670787956"
     },
     {
-      "bytes": 37642,
+      "bytes": 37326,
       "path": "control_publish_r15.py",
-      "sha256": "ddc9221d8e3290b5e2e5b267eada41498f494fe16c18b624291f75d706cbd106"
+      "sha256": "e0b434b0ee96c59f358dcbff2d840fc11a0eaff507e479c4f9a60cedda8c26e1"
     },
     {
       "bytes": 77198,

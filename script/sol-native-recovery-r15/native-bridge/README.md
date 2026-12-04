@@ -24,3 +24,5 @@ The owner PATCH readback permits only the exact `Workflow start` name which Rela
 The qualified `bba18dede810c1424116bb429642d3701ef0b27d7d284c4dd08f3bdff53a898b` PATCH producer is retained for observation of its existing definite HTTP 200 attempt only. A new consumer reconstructs its original preparation and request, reads the physical original marker and response, and reports observer and producer separately. It cannot inspect or admit another PATCH under that retained source.
 
 A retained PATCH observation may follow newer durable custody ACKs. Its complete COLD identity stays exact, both ACKs satisfy the original 900-second freshness guard at their actual observation times, and checkpoint/receipt progression is monotonic. The original marker is preserved.
+
+The same exact-identity custody progression applies across owner inspection/admission and all owner observations, so the unchanged automatic checkpoint service may advance during a preview or publication. Every original event-prefix, live-document, nonce, and watcher progress comparison remains required.
