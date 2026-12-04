@@ -137,13 +137,17 @@ class OmniError extends Error {
     if (result != null) this.result = result;
   }
 }
-/** Snapshot the calling JS runtime's `process.env`, including worker-local changes (WP-H).
- * Merge Windows names case-insensitively and forward unsupported options for the addon's usual validation.
- */
-function withEnv(options = {}) {
+function withEnv(options = {}, pack) {
   if (options === null || typeof options !== "object" || (options.inheritEnv !== undefined && options.inheritEnv !== true)) return options;
   const own = options.env;
   if (own !== undefined && own !== null && typeof own !== "object") return options;
+  const inherited = Object.entries(process.env);
+  const canInherit = (name, value) => typeof value === "string" && name !== "" && !/[=\0]/.test(name);
+  const entries = pack && own == null && Object.keys(Object.prototype).length === 0 && inherited.filter(([name, value]) => canInherit(name, value));
+  if (entries && entries.every(([name, value]) => !(name in Object.prototype) && !/^[0-9]+$|[\uD800-\uDFFF]/u.test(name) && !value.includes("\0"))) {
+    pack(entries.map(([name, value]) => `${name}=${value}`).join("\0"));
+    return { ...options, inheritEnv: false, env: undefined };
+  }
   const env = {};
   const spelled = process.platform === "win32" ? new Map() : undefined;
   const put = (name, value) => {
@@ -153,18 +157,14 @@ function withEnv(options = {}) {
     spelled?.set(key, name);
     env[name] = value;
   };
-  for (const [name, value] of Object.entries(process.env)) {
-    // Names the OS cannot carry as variables (Windows' per-drive `=C:`) stay out.
-    if (typeof value !== "string" || name === "" || name.includes("=") || name.includes("\0")) continue;
+  for (const [name, value] of inherited) {
+    if (!canInherit(name, value)) continue;
     if (spelled === undefined) env[name] = value;
     else put(name, value);
   }
-  for (const name of Object.keys(own ?? {})) {
-    if (own[name] !== undefined) put(name, own[name]);
-  }
+  for (const name of Object.keys(own ?? {})) if (own[name] !== undefined) put(name, own[name]);
   return { ...options, inheritEnv: false, env };
 }
-/** A promise for `start()`, which may also throw synchronously (an option refused while the addon converts it). */
 function later(start) {
   try {
     return start();
@@ -172,8 +172,6 @@ function later(start) {
     return Promise.reject(e);
   }
 }
-// Runs and children share one native token and one listener per AbortSignal.
-// The addon refuses other signal values as INVALID_ARGUMENT.
 const cancels = new WeakMap();
 function cancelOf(signal) {
   if (typeof signal !== "object" || signal === null || typeof signal.addEventListener !== "function") return undefined;
@@ -307,7 +305,12 @@ function start(method, command, args, options) {
   if (options != null && "memberIsolation" in Object(options) && native.supportsMemberIsolation?.() !== true) {
     throw refused("member isolation requires a compatible native addon");
   }
-  return native[method](command, args ?? [], withEnv(options), cancelOf(options?.signal));
+  let packed;
+  const acceptPacked = method === "spawn" && typeof native.spawnPackedEnv === "function";
+  const prepared = withEnv(options, acceptPacked ? (env) => { packed = env; } : undefined);
+  const cancel = cancelOf(options?.signal);
+  if (packed !== undefined) return native.spawnPackedEnv(command, args ?? [], packed, prepared, cancel);
+  return native[method](command, args ?? [], prepared, cancel);
 }
 function spawn(command, args, options) {
   const child = start("spawn", command, args, options);

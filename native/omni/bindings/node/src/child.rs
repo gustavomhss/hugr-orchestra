@@ -17,7 +17,7 @@ use napi_derive::napi;
 
 use hugr_omni::{Child, Chunk, Line, Lines, Output, PipeChild, PtyChild, PtySize, binding};
 
-use crate::convert::{self, Bytes, Cancel, ChunkJs, DroppedJs, Js, LineJs};
+use crate::convert::{self, Bytes, ChunkJs, DroppedJs, Js, LineJs};
 use crate::{error, exec};
 
 /// How often the keeper asks whether a collected child's tree is gone (at most).
@@ -40,27 +40,6 @@ impl Deref for Kid {
             Kid::Pty(child) => child,
         }
     }
-}
-
-/// Starts a child: throws (synchronously) what the core refuses or fails to start (contract §3, §8).
-#[napi]
-pub fn spawn(
-    env: Env,
-    command: Js<'_, String>,
-    args: Js<'_, Vec<Js<'_, String>>>,
-    options: Option<Js<'_, Object<'_>>>,
-    cancel: Option<&Cancel>,
-) -> napi::Result<NativeChild> {
-    let (cmd, pty) = convert::command(&env, command, args, options, cancel)?;
-    let kid = match pty {
-        true => cmd.spawn_pty().map(Kid::Pty),
-        false => cmd.spawn().map(Kid::Pipe),
-    };
-    let kid = Arc::new(kid.map_err(|e| error::omni(&env, &e))?);
-    if let Some(owned) = error::owned(&env) {
-        owned.add(&kid); // stopped when this JS environment goes away (H1)
-    }
-    Ok(NativeChild { kid })
 }
 
 /// Capability marker for the fail-closed isolated spawn option.

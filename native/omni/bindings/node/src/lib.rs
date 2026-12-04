@@ -22,6 +22,7 @@ mod convert;
 mod error;
 mod exec;
 mod run;
+mod spawn;
 mod teardown;
 
 #[cfg(windows)]

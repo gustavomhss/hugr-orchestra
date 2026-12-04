@@ -17,6 +17,8 @@ use hugr_omni::{
 
 use crate::error;
 
+mod environment;
+
 /// The cancellation behind one `AbortSignal`: `index.js` makes one per signal and cancels it when the signal aborts.
 #[napi]
 #[derive(Default)]
@@ -102,6 +104,7 @@ pub(crate) fn command(
     args: Js<'_, Vec<Js<'_, String>>>,
     options: Option<Js<'_, Object<'_>>>,
     cancel: Option<&Cancel>,
+    packed_env: Option<&str>,
 ) -> napi::Result<(Command, bool)> {
     let mut cmd = Command::new(one(env, "command", program, "a string, the program to run")?);
     for (i, arg) in one(env, "args", args, "an array of strings")?.into_iter().enumerate() {
@@ -126,23 +129,7 @@ pub(crate) fn command(
     if let Some(cwd) = field::<String>(env, &o, "cwd", "a string, the path of a directory")? {
         cmd.cwd(cwd);
     }
-    if let Some(vars) = field::<Object>(env, &o, "env", "an object of strings")? {
-        for key in Object::keys(&vars)? {
-            match vars.get::<Js<String>>(&key)? {
-                Some(Either::A(value)) => _ = cmd.env(key, value),
-                Some(Either::B(other)) if nullish(&other) => _ = cmd.env_remove(key),
-                Some(Either::B(other)) => {
-                    return Err(error::refused(
-                        env,
-                        &format!("env.{key}"),
-                        &other,
-                        "a string, or null to remove it",
-                    ));
-                }
-                None => {} // `undefined`: as if absent
-            }
-        }
-    }
+    environment::apply(env, &o, &mut cmd, packed_env)?;
     if let Some(isolated) = field::<bool>(env, &o, "memberIsolation", "true or false")? {
         cmd.member_isolation(isolated);
     }
