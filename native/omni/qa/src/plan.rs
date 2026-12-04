@@ -10,6 +10,9 @@ use crate::report::{Invocation, Run};
 use crate::setup::{Mode, Setup};
 use crate::{control, fetch, oracle, report};
 
+#[cfg(all(windows, target_arch = "aarch64"))]
+mod windows_k1_soak;
+
 /// The languages of v0.1. Python joins in v0.2 as one more runner speaking the same protocol (`qa/README.md`).
 const LANGS: [&str; 2] = ["rust", "ts"];
 
@@ -63,6 +66,12 @@ const AFTER: Duration = Duration::from_secs(25);
 const PHASE_OUT: &str = "HUGR_QA_PHASE_OUT";
 
 pub fn main(args: &[String]) -> ExitCode {
+    #[cfg(all(windows, target_arch = "aarch64"))]
+    if let Some((flag, inputs)) = args.split_first()
+        && flag == "--diagnose-arm64-ts-k6-ownership"
+    {
+        return windows_k1_soak::main(inputs);
+    }
     match plan(args) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::from(1),

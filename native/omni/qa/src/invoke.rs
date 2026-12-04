@@ -35,6 +35,7 @@ pub fn invoke(
     log: &Path,
     (bound, prefix): (Duration, &str),
 ) -> Result<Invocation, String> {
+    let soak_trace = Watch::soak_trace_path(lang, workload, arm, cmd, log);
     let file = std::fs::File::create(log).map_err(|e| format!("{}: {e}", log.display()))?;
     let start = oracle::before_spawn();
     let mut child = cmd
@@ -46,7 +47,7 @@ pub fn invoke(
         .map_err(|e| format!("{lang} runner: {e}"))?;
     let stdout = child.stdout.take().ok_or("no runner stdout")?;
     let stdin = Arc::new(Mutex::new(child.stdin.take().ok_or("no runner stdin")?));
-    let watch = Watch::start_runner(child.id(), start, oracle::requires_console(workload, arm));
+    let watch = Watch::start_runner(child.id(), start, oracle::requires_console(workload, arm), soak_trace);
     let pin_within = if workload == "K6" {
         SOAK_TASK_WITHIN
     } else {
