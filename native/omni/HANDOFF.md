@@ -10,10 +10,14 @@ atualizado exclusivamente pelo workflow canônico existente.
 
 Candidato `0.1.0` no checkout `e281b41242a3ee2fa2d6617b0534ae4795e21e8a`. Os seis jobs Linux
 passaram no SHA exato, incluindo K4 original, QA completo e dez órfãos no controle negativo.
-Os dois Macs têm prova de QA aprovada. O PR #1843 segue em draft enquanto o QA Windows termina.
+Os dois Macs e os dois Windows têm prova de QA aprovada. O PR #1843 foi integrado em `dev`
+no commit `ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a`.
+O espelho canônico está no commit `233f0622089b87a4aeb744db6b96a9bb9dfdd9f4`, com a mesma
+árvore `272d85fd77225bb2c231a1bbf944a0dc906afbc6` e o trailer do merge.
 [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843) ·
 [Linux integrado](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47391829931) ·
-[Windows integrado](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47392221602)
+[Windows integrado](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47392221602) ·
+[Espelho](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47401433333)
 
 - **Bloqueios da matriz em `721b8df`** · macOS ARM64 ficou sem runner nas duas imagens hospedadas.
   No Mac Intel, o controle negativo esgotou a janela do K6 Node após o QA completo passar.
@@ -23,9 +27,10 @@ Os dois Macs têm prova de QA aprovada. O PR #1843 segue em draft enquanto o QA 
   [Matriz e recibos do candidato](docs/evidence/qualification-2026-12-03/runs/721b8df/README.md)
 
 - **Recuperação nativa** · A imagem hospedada `xcode-27` executou o primeiro K4 do Mac ARM64, com
-  RTT aprovado em Rust e Node. O Mac Intel tem um candidato de QA que antecipa o K6 Node dentro
-  do mesmo prazo da fase negativa. O QA Windows ARM64 conserva os dois vermelhos originais
-  enquanto a observação no contexto completo captura a identidade de processos e o VT do REPL.
+  RTT aprovado em Rust e Node. O Mac Intel passou a fase negativa com o K6 Node mais cedo e o
+  mesmo prazo. A captura do Windows ARM64 confirmou a associação de um PPID impossível. Após
+  corrigir o oráculo, o K6 Node registrou zero incompletos e o Node REPL Rust passou no negativo.
+  Os recibos anteriores conservam seus resultados originais e as exceções de PID aprovadas.
   [Recuperação e recibos](docs/evidence/qualification-2026-12-03/runs/721b8df/qa-recovery.md)
 
 Os recibos abaixo em `4d5b8b0` preservam a identidade do candidato anterior.

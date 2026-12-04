@@ -808,6 +808,12 @@ No Windows ARM64, o controle contextual retém o QA completo e a sequência nega
 Node REPL, com o K1 e o VT rastreados. O recibo diagnóstico tem finalidade causal.
 [Recuperação e recibos](docs/evidence/qualification-2026-12-03/runs/721b8df/qa-recovery.md)
 
+O candidato `e281b412` passou os gates aplicáveis com as exceções de PID aprovadas. O PR #1843
+foi integrado em `dev` no commit `ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a`.
+O espelho replicou a mesma árvore no commit `233f0622089b87a4aeb744db6b96a9bb9dfdd9f4`.
+[Recibos finais](docs/evidence/qualification-2026-12-03/runs/721b8df/qa-recovery.md) ·
+[Sincronização](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47401433333)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |

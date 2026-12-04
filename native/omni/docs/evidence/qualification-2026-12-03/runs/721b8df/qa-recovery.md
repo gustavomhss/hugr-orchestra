@@ -104,3 +104,22 @@ including the original CRLF checkout representation on Windows.
 
 [Integrated Windows QA](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47392221602) ·
 [Integrated Linux CI](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47391829931)
+
+The integrated Windows run passed source checks, K9, full QA and the negative orphan control
+on both architectures in attempt 1. ARM64 Node K6 completed 1,000 tasks with zero incomplete
+observations in each QA phase. Rust QA-C restored the Node REPL prompt after Ctrl-C in the
+173 ms negative task. The earlier REPL failure was not reproduced by the isolated or
+contextual diagnostics, so the results establish the candidate verdict rather than a cause
+for that historical failure. Both Windows fixtures match their previous binaries except for
+24 bytes of linker/debug metadata. The original K4 results remain separate records.
+[Windows x64 receipt](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47392221602/artifacts/15875863177) ·
+[Windows ARM64 receipt](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47392221602/artifacts/15876728542)
+
+PR #1843 was squash-merged to `dev` as `ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a`. Its
+`native/omni` tree matches the qualified tree `272d85fd77225bb2c231a1bbf944a0dc906afbc6`.
+The successful canonical mirror job advanced to `233f0622089b87a4aeb744db6b96a9bb9dfdd9f4`.
+The mirror root tree is identical and its `Orchestra-Commit` trailer matches the merge SHA.
+Package publication remains outside this campaign.
+[Merge](https://github.com/gustavomhss/hugr-orchestra/commit/ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a) ·
+[Canonical mirror job](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47401433333) ·
+[Mirror commit](https://github.com/gustavomhss/hugr-omni/commit/233f0622089b87a4aeb744db6b96a9bb9dfdd9f4)
