@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "visual-evidence-publication-curation",
+  "date": "2026-12-04",
+  "changes": [
+    "Remove transient absolute inspection-root prefix from locator metadata.",
+    "Keep original audited manifest hash distinct from published normalized manifest hash."
+  ],
+  "originalMetadataSha256": {
+    "03-imagens-inspecionadas-2026-12-04.json": "0fa5ec4f1e15f4777bad56d76f5fe6f7344a05c81546acd7d7b7e59acd3e8515",
+    "04-inventario-visual-2026-12-04.md": "5ef71aa16bd0e7835af70bce84712c8f397c690adb6608d08a2aa33f21f13875",
+    "05-auditoria-integridade-2026-12-04.json": "914c3941600f9d7b70b950d6edfd91fa1e3b3772c3b9471c073a0641c9bdc80e"
+  },
+  "publishedMetadataSha256": {
+    "03-imagens-inspecionadas-2026-12-04.json": "16013ee9dc2a70c6d8f3923b3471c8a6eae882c5d19337a1c6411ce8beb00186",
+    "04-inventario-visual-2026-12-04.md": "7655d4b7b15fb3270b2c3c2f78875c76e907937690fb3a23c6d153c989a8cd5c",
+    "05-auditoria-integridade-2026-12-04.json": "068c6acda317399073456c69df18b32585da1f5217809217308901fe30d19c0b"
+  },
+  "unchanged": [
+    "All PNG bytes and hashes",
+    "Frozen first-impression document and checksum",
+    "Visual findings and original review narrative"
+  ],
+  "frozenFirstImpressionSha256": "2448a6f6e6314c5fa2fcf93f88736d63d6003e413ef03977598c75f0fd0c1fe2"
+}

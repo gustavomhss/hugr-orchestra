@@ -1,28 +1,37 @@
 # Atlas — implementação do refinamento de UX
 
-**Data:** 4 de dezembro de 2026. **Estado:** **INITIAL_UI_FAILED_FIXES_READY**.
+**Data:** 4 de dezembro de 2026. **Estado:** **TECHNICALLY_QUALIFIED**.
+Este é o checkpoint de evidências preparado para integração; o
+[PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877)
+é a referência para o resultado do merge.
 
-Este registro descreve o incremento de interface implementado após a autorização da
-[direção de desenho](UX-DESIGN-DIRECTION.md). A primeira fonte publicada é `d36b41f45a6ce76e95202003da6d859bb7dd885e` no [PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877). Ela inclui entrada e confiança, Memória, Atividade, Ownership/preparação, adaptação das asserções de identidade e a correção da troca de checkpoint pela lateral. O [recibo](evidence/ux-refinement/qualification.json) vincula cada qualificação à sua fonte exata. A documentação acompanha o código em commit próprio.
+O incremento implementa a [direção de desenho](UX-DESIGN-DIRECTION.md)
+autorizada após o [relatório de primeiro uso](UX-FIRST-USE.md). A fonte
+inicial foi `d36b41f45a6ce76e95202003da6d859bb7dd885e`; a fonte final de
+interface qualificada é `4be7b70609c36b08948a16fb94bfd283a4f0dc1a`.
+O [índice de evidências](evidence/ux-refinement/qualification.json)
+separa a primeira rodada, o resultado final e a composição com dev.
 
-O [relatório de primeiro uso](UX-FIRST-USE.md), suas capturas e seus achados permanecem como diagnóstico do
-baseline. Implementar uma intervenção não encerra o achado nem demonstra que uma pessoa compreendeu o fluxo.
-Os resultados anteriores de testes e capturas não qualificam esta nova composição.
+Implementar uma intervenção não encerra automaticamente o achado de
+usabilidade nem demonstra que uma pessoa compreendeu o fluxo.
+O diagnóstico original e sua rejeição visual foram preservados.
 
 ## 1. Estado dos gates
 
 | Dimensão | Estado neste checkpoint |
 | --- | --- |
-| Código do refinamento | Componentes integrados; correções da primeira execução e do parecer de novato prontas para nova qualificação. |
-| CI Linux inicial | UI **34/45**, com **11 falhas**; nativos **2/2**, tipos combinados e paletas **16/16** passaram na fonte inicial. Os ajustes posteriores precisam de nova execução. |
-| Capturas e revisão visual inicial | Parecer independente sobre **20 PNGs**, mais inspeção técnica das capturas nativas. Relatório preservado em [NOVICE-REVIEW-INITIAL](evidence/ux-refinement/NOVICE-REVIEW-INITIAL.md); revisão final pendente. |
-| Aceite visual pelo responsável | **USER_REJECTED / OPEN**, conforme [CURRENT](CURRENT.md), até uma nova decisão explícita. |
-| Avaliação humana AT2-UX-FIND | **0/5 sessões**; aceite global **NOT_GRANTED**. O agente avaliador não conta como participante humano. |
-| C05 e performance | C05 **CLOSED**; engenharia de performance **CLOSED / NOT_CERTIFIED**; meta de 2 s **PENDING_ACCEPTANCE**. Este incremento não reabre esses trabalhos nem concede seu aceite. |
+| Código do refinamento | Entrada, confiança, Memória, Atividade, Ownership, preparação e adaptação estreita implementadas e qualificadas. |
+| CI Linux da fonte final | UI **45/45**, nativos **2/2**, tipos combinados de sete pacotes e paletas **16/16** passaram. [Recibo](evidence/ux-refinement/QUALIFICATION-FINAL-ROUND.md). |
+| Histórico da qualificação | Primeira rodada **34/45**, com **11 falhas**, preservada integralmente em [qualification.initial.json](evidence/ux-refinement/qualification.initial.json). |
+| Revisões | [Revisão adversarial de código](evidence/ux-refinement/PR-1877-ADVERSARIAL-REVIEW.md) e [nova revisão visual](evidence/ux-refinement/NOVICE-REVIEW-RESUME.md), cada uma com fonte e limites próprios. |
+| Composição para integração | `aded2449` reúne o delta Atlas qualificado e o dev `ba79d1dd`, com [recibo próprio](evidence/ux-refinement/INTEGRATION-COMPOSITION.md). |
+| Aceite visual pelo responsável | **USER_REJECTED / OPEN**, até nova decisão explícita. |
+| Avaliação humana AT2-UX-FIND | **0/5 sessões**; aceite global **NOT_GRANTED**. Agente avaliador não conta como participante humano. |
+| C05 e performance | C05 **CLOSED**; engenharia **CLOSED / NOT_CERTIFIED**; meta de 2 s **PENDING_ACCEPTANCE**. Nenhum desses trabalhos foi reaberto. |
 
-Na etapa de documentação, a verificação local limita-se à leitura do código e dos guias e a `git diff --check`.
-Não foram executados produto, testes, build, tipos, geração de paletas ou novas jornadas Desktop nesta etapa.
-Publicação, CI e eventual aceite devem registrar a fonte e seus próprios resultados no checkpoint de integração.
+Nenhum produto, teste, build, typecheck ou geração de paleta foi executado
+localmente nesta retomada. A leitura e a preparação documental local não
+substituem a qualificação de produto em Actions Linux.
 
 ## 2. Anatomia implementada
 
@@ -32,7 +41,7 @@ Publicação, CI e eventual aceite devem registrar a fonte e seus próprios resu
 | Memória vazia | Ausência de checkpoints oferece memória de projeto e troca de agente. Busca sem resultado oferece limpar a busca. Histórico de PR vazio ocupa uma área compacta. | Indisponível, vazio e filtro sem correspondência permanecem estados diferentes. Nenhuma ação de leitura promete criar um checkpoint. |
 | Atividade | Ferramentas agrupam categorias e filtros. O registro completo reúne identidade/horário, resultado/razão, contexto, ações e evidência. Entregas nomeiam trabalho registrado, decisões, trade-offs, riscos e pendências quando fornecidos. | Cada fonte mantém sua ordem nativa. A página não fabrica uma cronologia global. Recibo e origem exatos continuam expansíveis. Abertura da operação lê seu registro; reconciliação exige ação explícita no painel. |
 | Ownership | Objeto e escopo precedem propósito e **Preparar arquivos locais**. O documento é a superfície principal. Responsabilidade declarada, acesso da política e relações ficam no contexto complementar; evidência do documento vem abaixo. | Identidade completa permanece selecionável. A declaração de responsabilidade não concede permissão. Gestão de território conserva a condição de permissão existente. Escopo lido, seleção do mapa e alvo de contexto continuam independentes. |
-| Preparação | Alvo e estado aparecem antes e depois do preview. Conteúdo/arquivos, limites e decisão formam a sequência principal. Cada arquivo informa criar/substituir; conteúdo antecede os hashes em expansão interna. Prompt integral e identidades ficam em expansões secundárias. | Preview conserva alvo, fontes e intenção originais. **Fechar** oculta e preserva o rascunho; **Descartar preview** remove seu vínculo. Recusa e resultado incerto continuam próximos da ação, com o efeito real da reconciliação explicado. |
+| Preparação | Alvo e estado aparecem antes e depois do preview. Conteúdo/arquivos, limites e decisão formam a sequência principal. Cada arquivo informa criar/substituir; conteúdo antecede os hashes em expansão interna. Prompt integral e identidades ficam em expansões secundárias. | Preview conserva alvo, fontes e intenção originais. **Fechar** oculta e preserva o rascunho; **Descartar prévia** remove o rascunho ativo e seu vínculo. Recusa e resultado incerto continuam próximos da ação, com o efeito real da reconciliação explicado. |
 
 As implementações estão em
 [`memory-workspace.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx),
@@ -94,28 +103,44 @@ preenchimento, espaçamento e hairlines internos. Não foi adicionada uma camada
 Memória passa a lista/leitor alternados em 760 px de container; Atividade organiza o registro em uma coluna em
 600 px; Ownership coloca contexto abaixo do documento em 940 px e empilha suas seções em 620 px. Na preparação,
 o workspace de até 700 px prioriza o painel e mantém a vista subjacente montada; em painel de até 400 px, conteúdo
-expandido deixa de ter limite de altura interno. Essas regras implementadas ainda precisam de revisão visual e
-de foco no ambiente real. Em particular, um documento longo pode afastar o contexto de Ownership em largura estreita.
+expandido deixa de ter limite de altura interno. Essas regras receberam inspeção nas capturas finais e cobertura de foco nas jornadas Linux;
+a avaliação de interação no ambiente real permanece separada. Em particular, um documento longo pode afastar o contexto de Ownership em largura estreita.
 
-## 5. Próxima qualificação
+## 5. Qualificação final e continuidade da evidência
 
-A CI de integração deve qualificar a fonte final em Linux, incluindo tipos e geração/verificação das paletas.
-As jornadas relevantes cobrem Memória e retomada histórica, Atividade e recuperação, Ownership e escrita local,
-além de continuidade, recusa e corrida entre leitura e operação. As asserções de preview agora conferem o alvo
-completo em `.ath-target-path`; o título apresenta o nome curto. Os cenários ajustados constituem cobertura
-planejada, sem resultado antecipado neste registro.
+A [qualificação final](evidence/ux-refinement/QUALIFICATION-FINAL-ROUND.md)
+vincula UI 45/45, nativos 2/2, tipos e paletas 16/16 à fonte
+`4be7b70609c36b08948a16fb94bfd283a4f0dc1a`. Os quatro snapshots são filhos
+diretos dessa fonte e acrescentam somente `.ci-run.json`.
+As falhas da primeira rodada e suas identidades foram preservadas no
+[recibo inicial](evidence/ux-refinement/qualification.initial.json).
+A segunda rodada 44/45 e a correção de coleta de Memória continuam
+identificadas no histórico do PR; não são reescritas como sucesso contínuo.
 
-A revisão visual deve usar 1440, 1024 e 390 px, light/dark, conteúdo curto e longo, inspector aberto e expansões
-de origem/recibo. Deve verificar ordem da leitura, área útil, contraste, profundidade, retorno e ação principal,
-além de ausência de overflow. O estado de preparação deve cobrir preview, fechamento/reabertura, descarte,
-recusa, erro de leitura, resultado incerto e resultado confirmado. Abertura do recibo e reconciliação precisam
-ser compreendidas como ações de efeitos diferentes. Arquivos locais, publicação Git e entrega ao agente precisam
-continuar reconhecíveis como resultados distintos.
+A [revisão visual da retomada](evidence/ux-refinement/NOVICE-REVIEW-RESUME.md)
+é um novo parecer sobre capturas finais. Sua primeira impressão foi
+congelada antes do conjunto restante. O inventário registra as imagens
+efetivamente vistas, origens, dimensões e hashes; uma seleção permanece
+no repositório para não depender da expiração dos artefatos de CI.
+Essa inspeção não registra cliques, rolagem real ou participantes humanos.
 
-Capturas e revisão técnica por agentes serão evidências da implementação; o aceite visual continua sendo uma
-decisão do responsável. A validação humana segue o protocolo [AT2-UX-FIND](UX-FIND.md): cinco pessoas, duas tarefas,
-pelo menos quatro sucessos por tarefa em até 240 segundos, sem orientação e com objeto/evidência corretos.
-Nenhuma sessão humana foi realizada nesta etapa, e este registro não declara a experiência impecável.
+A [revisão adversarial](evidence/ux-refinement/PR-1877-ADVERSARIAL-REVIEW.md)
+não encontrou regressão concreta bloqueadora nos contratos examinados de
+Memória, Atividade, Ownership, preparação e identidade. As verificações
+de recibo, payload, histórico, quantidade de POSTs e visibilidade foram
+preservadas. Novo código de produto exigiria revisão própria.
+
+A [composição com dev](evidence/ux-refinement/INTEGRATION-COMPOSITION.md)
+preserva os caminhos do Atlas e incorpora a integração independente do
+Omni; os dois percursos nativos receberam execução própria nessa composição.
+A comparação de árvores é prova de identidade do conteúdo, não de todos
+os comportamentos do monorepo. O resultado de integração fica no recibo do PR.
+
+A validação humana conserva o protocolo [AT2-UX-FIND](UX-FIND.md):
+cinco pessoas, duas tarefas, pelo menos quatro sucessos por tarefa em
+até 240 segundos, sem orientação, com objeto e evidência corretos.
+Nenhuma sessão humana foi realizada nesta etapa. O aceite visual
+continua sendo uma decisão do responsável.
 
 ## 6. Guias atualizados
 

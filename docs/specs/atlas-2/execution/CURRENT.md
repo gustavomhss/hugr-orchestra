@@ -1,21 +1,46 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
-## Refinamento autorizado em 2026-12-04 — qualificação em andamento
+## Refinamento de 2026-12-04 — qualificação final consolidada
 
-Após o relatório de primeiro uso, o responsável autorizou a implementação.
-O [PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877) reúne a
-fonte `d36b41f45a6ce76e95202003da6d859bb7dd885e`: orientação de entrada,
-seleção e alvo, confiança dos fatos, Memória, Atividade, Ownership e preparação.
-A [anatomia implementada](UX-IMPLEMENTATION.md) e o
-[recibo de qualificação](evidence/ux-refinement/qualification.json) registram
-o incremento e suas fontes. CI Linux e revisão das novas capturas estão em
-andamento. Nenhum teste ou build do produto foi executado localmente.
+O [PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877) contém
+a fonte de interface `4be7b70609c36b08948a16fb94bfd283a4f0dc1a`: orientação
+de entrada, seleção e alvo, confiança dos fatos, Memória, Atividade,
+Ownership e preparação. A [anatomia implementada](UX-IMPLEMENTATION.md)
+descreve o incremento.
 
-O responsável ainda não concedeu novo aceite visual; humanos continuam
-**0/5** e aceite global **NOT_GRANTED**. C05 e engenharia de performance
-continuam encerrados com seus limites. Esta qualificação não é release nem deploy.
+A qualificação final dessa fonte passou em GitHub Actions Linux:
+**45/45 jornadas de UI**, **2/2 percursos nativos**, **tipos combinados de
+sete pacotes** e **16/16 testes de paletas**. Os guards executaram 78 regras
+sobre 114 caminhos, sem gate, aviso ou erro; Own foi **NO_OP**, sem prova
+funcional adicional. O [índice de qualificação](evidence/ux-refinement/qualification.json)
+liga o [recibo final](evidence/ux-refinement/QUALIFICATION-FINAL-ROUND.md)
+à [primeira rodada preservada](evidence/ux-refinement/qualification.initial.json),
+que teve 34 aprovações e 11 falhas. Não se declara suíte inteira do monorepo verde.
 
-## Atualização de 2026-12-04 — integração concluída, qualidade de UX aberta
+A retomada produziu uma [nova revisão visual](evidence/ux-refinement/NOVICE-REVIEW-RESUME.md)
+sobre originais da fonte final e uma
+[revisão adversarial de código](evidence/ux-refinement/PR-1877-ADVERSARIAL-REVIEW.md).
+Esses registros têm escopo e limites próprios. A nova revisão não reconstrói
+como original o parecer mencionado na sessão anterior que não foi localizado
+publicado. A impressão inicial e as imagens selecionadas foram preservadas.
+
+O `dev` avançou separadamente para `ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a`
+com a integração do Omni. A composição `aded2449d02785077eaac7a2505d7930157dc853`
+preserva integralmente esse dev e o delta de 114 caminhos do Atlas. A
+[prova de composição](evidence/ux-refinement/INTEGRATION-COMPOSITION.md)
+registra as árvores, os guards e a qualificação nativa da composição.
+Este documento é o checkpoint preparado para integração; o estado e o
+recibo do [PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877)
+registram o resultado do merge em dev e o SHA efetivamente integrado.
+
+O aceite visual do responsável permanece **USER_REJECTED / OPEN**,
+humanos **0/5** e aceite global **NOT_GRANTED**. A qualificação não valida
+o Desktop instalado nem concede aceite humano. C05 e engenharia de
+performance continuam encerrados com seus limites; não houve release,
+deploy ou nova medição de performance nesta retomada.
+
+## Histórico — integração anterior e diagnóstico em 2026-12-04
+
 
 O [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) foi
 integrado em `dev` no commit `a95594df5bf64622c873348ba9b71f038f0d888f`.
