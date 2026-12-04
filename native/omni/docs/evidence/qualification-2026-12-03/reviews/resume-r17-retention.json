@@ -1,0 +1,292 @@
+{
+  "schema": "hugr-omni-retention-review-v1",
+  "reviewer": "omni_qa_fixes",
+  "recordedAt": "2026-12-03T15:31:46.574747Z",
+  "scope": "Read-only review of r17 evidence retention, the Seventh run README section and the QUALIFY PLAN update; source implementation review is separate.",
+  "source": {
+    "head": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+    "tree": "8b0613c1ceb6b7d06abdf989d90c1ef395bf2579",
+    "omniTree": "60b3603d8fec0c9f8d0777e9417fd58c9a1ad55f",
+    "prefix": "native/omni"
+  },
+  "runId": 47134843235,
+  "status": "pass",
+  "qualifiesProduct": false,
+  "globalQualification": "FAIL; original Rust time-to-PID K4 result remains failed.",
+  "findings": {
+    "p0": 0,
+    "p1": 0,
+    "materiallyIncorrectClaims": 0,
+    "items": []
+  },
+  "filesAtRecording": {
+    "readme": {
+      "path": "native/omni/docs/evidence/qualification-2026-12-03/README.md",
+      "bytes": 28904,
+      "sha256": "9bce91d24606711d64d46672335318a6075e6c87e2db4061bf80bab6ba1607a4",
+      "capturedAt": "2026-12-03T15:31:46.574747Z"
+    },
+    "plan": {
+      "path": "native/omni/PLAN.md",
+      "bytes": 105106,
+      "sha256": "07245e3859d8e5aeb31fd52970098c7c8779efaa0edaf1cba89599fd54a58255",
+      "capturedAt": "2026-12-03T15:31:46.574747Z"
+    },
+    "run": {
+      "path": "native/omni/docs/evidence/qualification-2026-12-03/runs/f02d6689/run.json",
+      "bytes": 29823,
+      "sha256": "f9359f3aebf0868493d797d3463c0e0448cd3efb6444063eab03e174ac932cf6",
+      "capturedAt": "2026-12-03T15:31:46.574747Z"
+    },
+    "retainedFiles": {
+      "path": "native/omni/docs/evidence/qualification-2026-12-03/runs/f02d6689/retained-files.json",
+      "bytes": 81207,
+      "sha256": "6f181a58a92e10532808115200745387eace05e03c90d76164d345e7548a8990",
+      "capturedAt": "2026-12-03T15:31:46.574747Z"
+    }
+  },
+  "hashTiming": "These exact file hashes were captured when this completed review was materialized. They were not retroactively attributed to the first read of the files.",
+  "method": [
+    "Compared current official GitHub run-job and artifact metadata with run.json; all six archive digests, sizes, identities and expiry metadata matched.",
+    "Read each local ZIP as data, computed its SHA256, classified every non-directory entry using retained-files.json, and compared retained bytes, sizes and SHA256 values directly with their original archive entries.",
+    "Re-fetched the two decoded GitHub job logs and compared their UTF-8 byte lengths and SHA256 values with the retained log records.",
+    "Compared each of the three derived audits byte-for-byte with the previously completed scratch audit, and checked their manifest sizes and hashes.",
+    "Read original source files through git show f02d66896ac33437aa0c2eb58e259c975c14a0e4:native/omni/<path>; compared SHA256 and recorded sizes. The editing worktree was not used as the source authority.",
+    "Resolved all contract log references relative to their receipt directories, checked each retained file hash, and reconciled reference and unique-file counts.",
+    "Compared README and PLAN claims with the retained original receipts, reports, audit findings, job results and canonical gate ordering from the original source blob.",
+    "Recounted initiated supervisor syscalls, fixture children and per-child rt_sigaction calls from r15/r17 trace bytes; verified compressed/uncompressed trace identities and the published allocation counts.",
+    "Recomputed original K4 limits from the retained records using max(stdlib * 1.25, stdlib + 300 microseconds), confirmed sample counts, and checked canonical-stage markers in the official release job log.",
+    "No product, build, test, formatter or benchmark was executed locally. No repository file was edited by this review. This JSON only records the already completed review."
+  ],
+  "retention": {
+    "officialArchivesVerified": 6,
+    "archiveFileEntries": 270,
+    "retainedOriginalMappings": 246,
+    "uniqueOriginalRetainedPaths": 245,
+    "archiveOnlyEntries": 24,
+    "officialDecodedJobLogs": 2,
+    "derivedAudits": 3,
+    "filesOnDiskIncludingRunAndManifest": 252,
+    "missingEntries": 0,
+    "unexpectedFiles": 0,
+    "byteMismatches": 0,
+    "sharedPath": {
+      "file": "build/linux-x64-gnu.json",
+      "artifactIds": [
+        15740009142,
+        15739678704
+      ],
+      "bytes": 1145,
+      "sha256": "d18bbcab84d4d529b2ab248a4554eb370f90a24eddad711b21c28adc6ac48087",
+      "reason": "Two identical original archive entries map to the same retained path; README correctly counts archive entries."
+    },
+    "archiveExpiry": "All six original Actions archives have recorded expiry dates on 2027-01-02; exact UTC timestamps remain in run.json.",
+    "archiveOnlyLimit": "The 24 binary, tarball and compressed-trace entries depend on the identified Actions archives and their retention period."
+  },
+  "sourceVerification": {
+    "sourceAuthority": "Git blobs from the exact original commit; not mutable worktree bytes.",
+    "contractInputsPerVariant": {
+      "linux-arm64-gnu": 371,
+      "linux-arm64-musl": 371,
+      "linux-x64-musl": 371
+    },
+    "fullQaInputs": 79,
+    "officialK4Inputs": 11,
+    "diagnosticK4Inputs": 12,
+    "uniqueSourceBlobsHashed": 447,
+    "mismatches": 0,
+    "measurementInputsComparedWithR15": 8,
+    "measurementInputsUnchangedSinceR15": true
+  },
+  "contractsAndSdk": {
+    "variants": 3,
+    "suites": 38,
+    "contractScenarioExecutions": 491,
+    "installedConsumers": 7,
+    "commonSdkCases": 35,
+    "nodeWorkerControls": 6,
+    "literalNodeGuideBlocks": 6,
+    "rawLogReferences": 138,
+    "uniqueResolvedLogFiles": 138,
+    "logsPerVariant": {
+      "linux-arm64-gnu": 50,
+      "linux-arm64-musl": 44,
+      "linux-x64-musl": 44
+    },
+    "logCountReconciliation": "The prior verifiedLogFiles=94 field covers suite execution/listing logs; 44 preparation/action logs complete the 138 total. Repeated basenames resolve to different receipt directories.",
+    "denoMusl": "not_applicable",
+    "installedX64Glibc": "NOT_RUN at this source; no substitution by the other three installed-SDK lanes."
+  },
+  "fullQa": {
+    "status": "pass",
+    "invocations": 20,
+    "omniTasks": 1302,
+    "stdlibTasks": 1292,
+    "soakTasks": 2000,
+    "omniFailuresOrSkips": 0,
+    "omniOrphans": 0,
+    "omniHangs": 0,
+    "omniLostBytes": 0,
+    "omniCrashes": 0,
+    "omniIncompleteObservations": 0,
+    "omniUnobserved": 0,
+    "omniFinalLeftovers": 0,
+    "interactiveProgramsPerLanguage": [
+      "bash",
+      "zsh",
+      "pwsh",
+      "node-repl",
+      "python-repl"
+    ],
+    "powerShellMs": {
+      "rust": 4637,
+      "typescript": 638
+    },
+    "k3P95OverGraceMs": {
+      "rust": 20,
+      "typescript": 13
+    },
+    "k6HostAndSupervisorFdDeltas": 0,
+    "k6HostRssGrowthKiB": {
+      "rust": 268,
+      "typescript": 2728
+    },
+    "elapsedMs": 451990.710771,
+    "negative": {
+      "exitCode": 1,
+      "verdict": "fail",
+      "controlQualification": "pass",
+      "injectedOrphans": 10,
+      "orphansPerLanguage": 5,
+      "unrelatedOmniTaskFailures": 0,
+      "elapsedMs": 143592.124234,
+      "k3SurvivingTrees": 2,
+      "interpretation": "Both surviving-tree K3 observations are the same deliberately injected QA-B orphans, not additional unrelated failures."
+    }
+  },
+  "releaseAndK4": {
+    "passedCanonicalStagesBeforeK4": 43,
+    "samplesPerArm": 1000,
+    "warmupsPerArm": 30,
+    "retries": 0,
+    "criterion": {
+      "ratio": 1.25,
+      "additionalUs": 300,
+      "operator": "OR",
+      "metrics": [
+        "pid_p50_us",
+        "rt_p50_us"
+      ]
+    },
+    "metrics": [
+      {
+        "runner": "rust",
+        "metric": "timeToPid",
+        "omniUs": 455.935,
+        "stdlibUs": 139.384,
+        "limitUs": 439.384,
+        "result": "fail",
+        "excessUs": 16.551
+      },
+      {
+        "runner": "rust",
+        "metric": "roundTrip",
+        "omniUs": 904.427,
+        "stdlibUs": 610.961,
+        "limitUs": 910.961,
+        "result": "pass"
+      },
+      {
+        "runner": "node",
+        "metric": "timeToPid",
+        "omniUs": 1052.8529999999137,
+        "stdlibUs": 1300.7089999999835,
+        "limitUs": 1625.8862499999793,
+        "result": "pass"
+      },
+      {
+        "runner": "node",
+        "metric": "roundTrip",
+        "omniUs": 1525.242000000162,
+        "stdlibUs": 1719.9359999999615,
+        "limitUs": 2149.919999999952,
+        "result": "pass"
+      }
+    ],
+    "postK4NotRun": [
+      "K9 artifact mutation controls",
+      "K9 packing",
+      "Clean installed Node/Bun/Deno x64 glibc proofs",
+      "Executed documentation and skill blocks"
+    ],
+    "trace": {
+      "qualifying": false,
+      "omniSpawnsPerTrace": 230,
+      "stdlibSpawnsPerTrace": 230,
+      "supervisorMmap": {
+        "r15": 3082,
+        "r17": 1411
+      },
+      "supervisorMunmap": {
+        "r15": 3077,
+        "r17": 1405
+      },
+      "supervisor16KiBMaps": {
+        "r15": 204,
+        "r17": 1
+      },
+      "supervisorGetdents64": {
+        "r15": 1840,
+        "r17": 1840
+      },
+      "rtSigactionCallsPerChild": {
+        "omni": 66,
+        "stdlib": 6
+      },
+      "independentRecountMatchesPublishedClaims": true
+    }
+  },
+  "limitations": [
+    "Passing evidence-retention review does not qualify the candidate or supersede the original failed K4 result.",
+    "Trace timing is affected by ptrace; separate CI hosts do not establish a precise causal latency saving.",
+    "CI before/after runtime hashes establish recorded runtime stability; runtime executables not included in the archives were not independently executed or reproduced locally.",
+    "The subsequent private signal-preparation implementation was outside this review and requires its own independent review and new hosted CI.",
+    "Publisher authority remains NOT_VERIFIED; this review performed no publication."
+  ],
+  "derivedAuditIdentities": {
+    "release-audit.json": {
+      "path": "native/omni/docs/evidence/qualification-2026-12-03/runs/f02d6689/analysis/release-audit.json",
+      "bytes": 12697,
+      "sha256": "dfd90fcbfe1eee35861768aaeb02263d2281c8290c2ad777840cd1fe2b621725",
+      "capturedAt": "2026-12-03T15:31:46.574747Z"
+    },
+    "contract-sdk-audit.json": {
+      "path": "native/omni/docs/evidence/qualification-2026-12-03/runs/f02d6689/analysis/contract-sdk-audit.json",
+      "bytes": 42469,
+      "sha256": "3e800acc6bb03dc1d0c3ffea3368d4dec3334ab40aa06207364bbb4e473f13f9",
+      "capturedAt": "2026-12-03T15:31:46.574747Z"
+    },
+    "full-qa-audit.json": {
+      "path": "native/omni/docs/evidence/qualification-2026-12-03/runs/f02d6689/analysis/full-qa-audit.json",
+      "bytes": 199837,
+      "sha256": "d461dcd19aa89ef53a6572c61b3e65533a291b596bcbace048b0a68236fe47ec",
+      "capturedAt": "2026-12-03T15:31:46.574747Z"
+    }
+  },
+  "officialJobLogIdentities": [
+    {
+      "jobId": 144354002265,
+      "file": "release-job.txt",
+      "bytes": 279167,
+      "sha256": "1442dd5b918cd8ea871a88f7807911a5344963074d1cc5e2a1f94e223cfd9876",
+      "officialRecaptureMatched": true
+    },
+    {
+      "jobId": 144354002707,
+      "file": "full-qa-job.txt",
+      "bytes": 151284,
+      "sha256": "ff379298fe759c3ad35a12550f9308ccd664af4f52bc01785a114f15824b05c7",
+      "officialRecaptureMatched": true
+    }
+  ]
+}

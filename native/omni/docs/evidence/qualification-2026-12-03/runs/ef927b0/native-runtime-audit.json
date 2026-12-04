@@ -1,0 +1,175 @@
+{
+  "omni-native-qualification-win32-x64-msvc-ef927b0d4455219a1495f7df6720a9c0c1f4ea5f": {
+    "id": 15779110233,
+    "K4": "fail",
+    "metrics": {
+      "rust": {
+        "pid_p50_us": {
+          "omniUs": 1091.6000000000001,
+          "stdUs": 617.6,
+          "limitUs": 917.6,
+          "additionalUs": 474.0000000000001,
+          "ratio": 1.7674870466321244,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 2905.9,
+          "stdUs": 2376.1,
+          "limitUs": 2970.125,
+          "additionalUs": 529.8000000000002,
+          "ratio": 1.222970413703127,
+          "pass": true
+        }
+      },
+      "node": {
+        "pid_p50_us": {
+          "omniUs": 6615.499999999884,
+          "stdUs": 1455.500000000029,
+          "limitUs": 1819.3750000000364,
+          "additionalUs": 5159.9999999998545,
+          "ratio": 4.545173479903642,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 8520.399999999881,
+          "stdUs": 3277.200000000448,
+          "limitUs": 4096.50000000056,
+          "additionalUs": 5243.199999999433,
+          "ratio": 2.5999023556690823,
+          "pass": false
+        }
+      }
+    },
+    "QA": "error"
+  },
+  "omni-native-qualification-darwin-x64-ef927b0d4455219a1495f7df6720a9c0c1f4ea5f": {
+    "id": 15778906735,
+    "K4": "fail",
+    "metrics": {
+      "rust": {
+        "pid_p50_us": {
+          "omniUs": 1730.463,
+          "stdUs": 1288.907,
+          "limitUs": 1611.13375,
+          "additionalUs": 441.55600000000004,
+          "ratio": 1.3425817378600629,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 4928.365,
+          "stdUs": 4447.5,
+          "limitUs": 5559.375,
+          "additionalUs": 480.8649999999998,
+          "ratio": 1.1081202922990443,
+          "pass": true
+        }
+      },
+      "node": {
+        "pid_p50_us": {
+          "omniUs": 2216.8089999995573,
+          "stdUs": 1553.6429999992833,
+          "limitUs": 1942.0537499991042,
+          "additionalUs": 663.1660000002739,
+          "ratio": 1.4268458069199808,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 5430.624999999054,
+          "stdUs": 4876.47300000026,
+          "limitUs": 6095.591250000325,
+          "additionalUs": 554.151999998794,
+          "ratio": 1.113637869008762,
+          "pass": true
+        }
+      }
+    },
+    "QA": "fail"
+  },
+  "omni-native-qualification-darwin-arm64-ef927b0d4455219a1495f7df6720a9c0c1f4ea5f": {
+    "id": 15778810878,
+    "K4": "fail",
+    "metrics": {
+      "rust": {
+        "pid_p50_us": {
+          "omniUs": 738.083,
+          "stdUs": 324.333,
+          "limitUs": 624.3330000000001,
+          "additionalUs": 413.74999999999994,
+          "ratio": 2.2756950418242976,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 3616.208,
+          "stdUs": 3228.5,
+          "limitUs": 4035.625,
+          "additionalUs": 387.7080000000001,
+          "ratio": 1.1200892055133964,
+          "pass": true
+        }
+      },
+      "node": {
+        "pid_p50_us": {
+          "omniUs": 1318.3340000005046,
+          "stdUs": 839.5829999990383,
+          "limitUs": 1139.5829999990383,
+          "additionalUs": 478.7510000014663,
+          "ratio": 1.5702247425233893,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 4567.832999999837,
+          "stdUs": 4259.791999999834,
+          "limitUs": 5324.739999999792,
+          "additionalUs": 308.0410000000029,
+          "ratio": 1.0723136247028058,
+          "pass": true
+        }
+      }
+    },
+    "QA": "fail"
+  },
+  "omni-native-qualification-win32-arm64-msvc-ef927b0d4455219a1495f7df6720a9c0c1f4ea5f": {
+    "id": 15774654647,
+    "K4": "fail",
+    "metrics": {
+      "rust": {
+        "pid_p50_us": {
+          "omniUs": 3338.5,
+          "stdUs": 2623.1000000000004,
+          "limitUs": 3278.8750000000005,
+          "additionalUs": 715.3999999999996,
+          "ratio": 1.272730738439251,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 7807.1,
+          "stdUs": 7060.5,
+          "limitUs": 8825.625,
+          "additionalUs": 746.6000000000004,
+          "ratio": 1.105743219318745,
+          "pass": true
+        }
+      },
+      "node": {
+        "pid_p50_us": {
+          "omniUs": 8714.200000000346,
+          "stdUs": 3665.299999999661,
+          "limitUs": 4581.624999999576,
+          "additionalUs": 5048.900000000685,
+          "ratio": 2.3774861539304157,
+          "pass": false
+        },
+        "rt_p50_us": {
+          "omniUs": 13231.199999999262,
+          "stdUs": 8173.599999999624,
+          "limitUs": 10216.99999999953,
+          "additionalUs": 5057.599999999638,
+          "ratio": 1.6187726338455357,
+          "pass": false
+        }
+      }
+    },
+    "QA": "error",
+    "QAError": "qa/run: the controls: the sentinel could not be identified: \"powershell.exe\" did not finish within 30s"
+  }
+}

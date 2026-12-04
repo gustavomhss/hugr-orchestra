@@ -1,0 +1,39 @@
+{
+  "schema": "hugr-omni-static-review-v1",
+  "baseHead": "fd3daddc1cefd18674fba88500eea1b75322db5c",
+  "reviewer": "independent read-only recovery reviewer",
+  "verdict": "PASS_FOR_CI",
+  "p0": 0,
+  "p1": 0,
+  "runtimeVerification": "NOT_RUN: requires the original GitHub Actions Linux gates",
+  "performanceBenefit": "NOT_MEASURED",
+  "files": [
+    {
+      "path": "crates/omni-proto/src/codec/mod.rs",
+      "sha256": "2ef1ef94717858ad118e5c5a8f8f5bde68b1b56d454d5152716210243c23be8b"
+    },
+    {
+      "path": "crates/omni-proto/src/codec/spawn_tests.rs",
+      "sha256": "22c545d131d24e8926016763bf0ea2035834ce41291beb3029277a34ed3a25a2"
+    },
+    {
+      "path": "crates/omni-supervisor/src/unix/spawn.rs",
+      "sha256": "d1b8ac8eccf5b3be446c43f75f756030b32890e8a725b0882f497ec3d909f201"
+    },
+    {
+      "path": "crates/omni-supervisor/src/unix/spawn/tests.rs",
+      "sha256": "3290b076240408e07ff21c6837ffb6e2e4527b00275fe0982bd1139585f14613"
+    },
+    {
+      "path": "crates/omni-supervisor/src/unix/start_child.rs",
+      "sha256": "21582ff527196595cbb9c164d9e58fbaa884ff291e4eaacf26e57e3a30ae04ed"
+    }
+  ],
+  "findings": [
+    "Validated counts precede vector reservations; the existing frame bound remains.",
+    "Owned request bytes preserve validation order, errors, raw bytes, duplicate environment entries, pointer lifetime and isolated policy ordering.",
+    "Descriptor transfer and cleanup, public API, wire protocol, containment scans and signals are unchanged.",
+    "Six private controls added; no existing assertions or KPI thresholds weakened.",
+    "No local product execution, build, test or formatter."
+  ]
+}

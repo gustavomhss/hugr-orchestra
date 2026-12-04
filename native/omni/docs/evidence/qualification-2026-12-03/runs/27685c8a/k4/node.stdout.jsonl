@@ -1,0 +1,3 @@
+{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"omni","pid_p50_us":974.3730000000141,"rt_p50_us":1595.4619999999977,"samples":1000}
+{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"std","pid_p50_us":1377.8889999998682,"rt_p50_us":1931.0810000001766,"samples":1000}
+{"kind":"end"}

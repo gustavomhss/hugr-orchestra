@@ -1,0 +1,279 @@
+{
+  "schema": "hugr-omni-r21-retention-review-v1",
+  "recordedAt": "2026-12-03T17:24:10Z",
+  "reviewer": "omni_recovery_audit",
+  "status": "PASS_FOR_RETENTION_AND_ROOT_NARRATIVE",
+  "qualificationStatus": "FAIL: r21 release stopped at rustfmt; original K4 NOT_RUN",
+  "source": {
+    "head": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+    "tree": "56fb06f6837778af172495621d094fafcadc3efe",
+    "omniTree": "9f1cee7747b6af99b9628dcf1bb460835f803756",
+    "parent": "d9df4447a6d07c7193a946df435b7216928590e0",
+    "runId": 47155910657
+  },
+  "scope": {
+    "retainedRun": "native/omni/docs/evidence/qualification-2026-12-03/runs/ebf67632",
+    "rootNarrativeReviewed": [
+      "Qualification README header and Eleventh run section, with preservation of earlier sections",
+      "PLAN QUALIFY r21 visual-correction decision and Estado paragraph"
+    ],
+    "excluded": [
+      "The codec formatting correction and this reviewer's five updated documentation files are independently covered by resume-r21-format.json; they are not self-approved here.",
+      "No new semantic review of earlier product changes or earlier diagnostic traces.",
+      "The registry and auxiliary metadata originally authored by this reviewer were checked here for byte-preserving retention and correctly bounded use; they are not presented as a new independent product audit."
+    ]
+  },
+  "method": "Read ZIPs, immutable Git objects, official GitHub metadata, original decoded logs, receipts and documents as data. Compare retained bytes and manifest hashes exhaustively, verify source provenance and review the two root-authored narrative deltas. No formatter, compiler, test suite, product executable, rerun or mutation of reviewed inputs was performed.",
+  "reviewedIdentities": {
+    "native/omni/PLAN.md": {
+      "bytes": 107586,
+      "sha256": "0c27f6b3603aa67f72973960bd2015cbdcdc039bf46ecb41ca7f543a5ba01631"
+    },
+    "native/omni/docs/evidence/qualification-2026-12-03/README.md": {
+      "bytes": 53026,
+      "sha256": "d15aa3aecc05c7b68b96cbd244880d0b47dce68c44edbe560ea28e017e6d79a1"
+    },
+    "native/omni/docs/evidence/qualification-2026-12-03/runs/ebf67632/run.json": {
+      "bytes": 29062,
+      "sha256": "816ac7d4ebfde6be4f9473cc375c5ddd0a3b2ec852a6788dbef73a8353c3dcbe"
+    },
+    "native/omni/docs/evidence/qualification-2026-12-03/runs/ebf67632/retained-files.json": {
+      "bytes": 77796,
+      "sha256": "1944e517b42f1a162ea75df1441503078e643925dfc072704fc7808082a7c7a3"
+    }
+  },
+  "archiver": {
+    "path": "/workspace/scratch/32fe3b569c87/evidence/archive_r21.py",
+    "sha256": "96b7ce694baa78e1942fde53d7eb9fc6bf213f43e148edb5f6794a5a4b5505cd",
+    "executedByReviewer": false,
+    "assessment": "Static inspection plus independent output verification. Every original archive entry is accounted for; save refuses conflicting overwrites. Five analyses/metadata and two original support files are separately described even though their seven entries share derivedAnalyses."
+  },
+  "officialProvenance": {
+    "commitUrl": "https://github.com/gustavomhss/hugr-orchestra/commit/ebf67632c99c3ff8280c5ddafd603f0065138230",
+    "commitApi": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/ebf67632c99c3ff8280c5ddafd603f0065138230",
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657",
+    "artifactsApi": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47155910657/artifacts",
+    "jobsApi": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47155910657/jobs",
+    "officialArtifactMetadataEqualsRetained": true,
+    "officialJobMetadataEqualsRetained": true,
+    "canonicalCommitTreeEqualsLocalImmutableGitObject": true,
+    "localImmutableOmniTreeEqualsRunIdentity": true,
+    "jobs": {
+      "completed": 6,
+      "success": 5,
+      "failure": 1,
+      "failingJobId": 144429744521,
+      "fullQaJobId": 144429744098
+    },
+    "releaseLaneArtifactPresent": false
+  },
+  "retention": {
+    "checks": {
+      "total": 552,
+      "passed": 552,
+      "failures": []
+    },
+    "counts": {
+      "retainedArchiveFiles": 235,
+      "retainedOriginalUnique": 235,
+      "logs": 2,
+      "analysesAndMetadata": 5,
+      "failureSupportFiles": 2,
+      "derivedAnalysesEntries": 7,
+      "archiveOnly": 20,
+      "indexes": 2,
+      "actualRetainedFiles": 246,
+      "zipEntries": 255
+    },
+    "retainedCategories": {
+      "build": 4,
+      "fullQa": 49,
+      "sdk": 14,
+      "contracts": 167,
+      "registry": 1
+    },
+    "archives": [
+      {
+        "id": 15754030598,
+        "name": "omni-full-qa-linux-x64-gnu-ebf67632c99c3ff8280c5ddafd603f0065138230",
+        "sha256": "c6d08757e4f81d7688e61391f67a8c3c292b00f9e282f38da4d551043965f2e9",
+        "bytes": 3920339,
+        "entries": 55,
+        "expiresAt": "2027-01-02T17:14:46Z"
+      },
+      {
+        "id": 15751829652,
+        "name": "omni-release-linux-arm64-gnu-ebf67632c99c3ff8280c5ddafd603f0065138230",
+        "sha256": "abf63753ed57d1d3c11094533476f6424aad295fe6219e28ae4bbcb171f7493c",
+        "bytes": 4080922,
+        "entries": 73,
+        "expiresAt": "2027-01-02T17:04:52Z"
+      },
+      {
+        "id": 15751828474,
+        "name": "omni-release-registry-ebf67632c99c3ff8280c5ddafd603f0065138230",
+        "sha256": "4f4917c9b3a7622217486d93cd90391ce36eead8ed646754bbae7b4d2f1a57f7",
+        "bytes": 784,
+        "entries": 1,
+        "expiresAt": "2027-01-02T17:00:04Z"
+      },
+      {
+        "id": 15751003554,
+        "name": "omni-release-linux-arm64-musl-ebf67632c99c3ff8280c5ddafd603f0065138230",
+        "sha256": "d7be1c8fa59b6cc0b71cd3673c2c83bc019c1b749d43df184cf6ca770a899f5e",
+        "bytes": 4389516,
+        "entries": 63,
+        "expiresAt": "2027-01-02T16:59:57Z"
+      },
+      {
+        "id": 15750589777,
+        "name": "omni-release-linux-x64-musl-ebf67632c99c3ff8280c5ddafd603f0065138230",
+        "sha256": "8cd46414ae7ac0d2d650b2835e9b3456ba7a84a3be74c5a96b3d0d53dd8b2e6d",
+        "bytes": 4425934,
+        "entries": 63,
+        "expiresAt": "2027-01-02T17:05:46Z"
+      }
+    ],
+    "coverage": "The 255 unique non-directory archive entries are the disjoint union of 235 retained originals and 20 archive-only entries. All 235 retained destinations are unique and byte-identical to the corresponding ZIP entry. Every archive-only entry's size/hash matches its original ZIP bytes.",
+    "copiedOriginals": "Both decoded job logs and all seven derivedAnalyses entries are byte-identical to their corresponding scratch originals; their recorded lengths and SHA-256 values match.",
+    "exactDirectoryInventory": "246 files = 235 original mappings + 2 decoded job logs + 5 audit/metadata files + 2 failure-support files + 2 indexes. No extra or missing files.",
+    "archiveOnlyComposition": {
+      "productionBinaries": 12,
+      "qaAndFixtureBinaries": 2,
+      "tarballs": 6,
+      "total": 20
+    },
+    "archiveOnlyLimit": "Official artifact identities, entry hashes, ZIP digests and expiry dates are preserved. The 20 binary/tarball entries are not claimed as permanently retained Git bytes."
+  },
+  "releaseScope": {
+    "stageAccounting": {
+      "passed": 3,
+      "failed": 1,
+      "notReached": 47,
+      "total": 51
+    },
+    "originalLogSha256": "0e6d0fc6e6064f7e3aba0af94a1ad055e01f2911f7e691f546a986faf5e0fb47",
+    "hunkSidecarSha256": "3bda809d52a47ac7fb84e7e1b5f0cfb9d29c531aef6a09cae5f0ce37d7b53f13",
+    "hunkSidecarEqualsOriginalAudit": true,
+    "originalFailureObserved": "The decoded original log identifies only codec/frame_tests.rs:120, records rustfmt exit 1, and explicitly reports no release artifacts uploaded.",
+    "notRun": [
+      "Clippy in the canonical release lane",
+      "The five new omni-proto unit controls",
+      "Existing GNU/musl signal controls in the release lane",
+      "Original Rust and Node K4",
+      "K4 diagnostic",
+      "Release-lane x64 glibc pack/installed SDK and executed docs"
+    ],
+    "interpretation": "The audit PASS is an evidence-inspection result. This run has no release K4 performance measurement and no release artifact; passing independent lanes cannot change its release verdict."
+  },
+  "narrativeEvidence": {
+    "contractLanes": {
+      "sourceInputsPerVariant": 374,
+      "variants": 3,
+      "receipts": 16,
+      "runtimeIdentities": 13,
+      "uniqueLogs": 138,
+      "suites": 38,
+      "passedSuiteCases": 1206,
+      "contractScenarioExecutions": 491,
+      "scenarioCounting": "The two totals have different levels. Each Rust contract summary counts one wrapper; each corresponding receipt lists 37 scenarios. The text no longer describes 491 as a subset of the 1206 summary cases.",
+      "installedConsumers": 7,
+      "commonSdkCases": 35,
+      "nodeWorkerControls": 6,
+      "nodeGuideBlocks": 6,
+      "denoMusl": "N/A",
+      "newCodecUnitControls": "NOT_RUN in these contract lanes"
+    },
+    "fullQa": {
+      "sourceInputs": 79,
+      "outputs": 48,
+      "elapsedSecondsRounded": 531.94,
+      "invocations": 20,
+      "omniTasks": 1302,
+      "stdlibTasks": 1292,
+      "soakTasks": 2000,
+      "powershellMs": {
+        "rust": 5884,
+        "typescript": 764
+      },
+      "k3P95BeyondGraceMs": {
+        "rust": 15,
+        "typescript": 19
+      },
+      "hostRssGrowthKiB": {
+        "rust": 204,
+        "typescript": 2616
+      },
+      "descriptorDeltas": 0,
+      "omniDefects": 0
+    },
+    "negativeControl": {
+      "elapsedSecondsRounded": 163.687,
+      "intentionalOrphans": 10,
+      "otherOmniDefects": 0,
+      "rawVerdict": "fail",
+      "wrapperAndCleanupOracle": "pass",
+      "k3SurvivingTreeObservations": "The two observations correspond to the injected QA-B orphans."
+    },
+    "productionComparisonToR20": {
+      "changedSupervisorAndAddonBinaries": 8,
+      "unchangedServiceBinaries": 4,
+      "latencyConclusion": "None"
+    },
+    "auditReferences": {
+      "release": "runs/ebf67632/analysis/release-audit.json",
+      "contracts": "runs/ebf67632/analysis/contract-sdk-audit.json",
+      "fullQa": "runs/ebf67632/analysis/full-qa-audit.json"
+    },
+    "supplementalMetricsCrossCheck": {
+      "reviewer": "omni_qa_fixes",
+      "method": "The QA evidence owner separately checked the two root-authored narrative blocks against the original full/negative and contract receipts. This supplement is attributed separately from the exhaustive retention review.",
+      "result": "No P0/P1; one editorial counting ambiguity identified and corrected by root.",
+      "fullQaAuditSha256": "fe67d8f3e0deb3bd428f547fe60c226dc696906c81d10889442d2ee24ac21cbc",
+      "contractAuditSha256": "82d55d422f235b41d95e67b96112c3e908138b28862ed5ec239bf1b08ae93d3a"
+    }
+  },
+  "historyAndBoundaries": {
+    "readmeHistoricalBodyUnchanged": true,
+    "readmeHistoricalBodySha256": "331a4172578d5d952317025e81b39a5bc3ba2675f834dcebe187ae355e49cd13",
+    "historicalComparison": "All README content from Finite acceptance boundary through the end of Tenth run remains byte-identical to source ebf67632 after normalizing only the final separator newline. Only the header and new Eleventh section change.",
+    "planOnlyAuthorizedDecisionAndStateChanged": true,
+    "addedRelativeLinksChecked": 9,
+    "allAddedRelativeLinksExist": true,
+    "r19Pass": "Historical source 30b009ca and run 47144708713 remain source-pinned.",
+    "r20Fail": "Rust PID K4 failure at d9df4447 remains retained; not waived or replaced by r19.",
+    "sessions": "The historical 14-session evidence at 1a0139b is not promoted to this source.",
+    "publisher": "Nine public HTTP 404 observations at candidate version 0.1.0 do not verify publisher authority or name ownership.",
+    "auxiliary": "Successful guards/CLI/Atlas and expected native skip are scoped to r21. The recorded merge preview is explicitly pre-merge only and is neither canonical integration nor mirror proof.",
+    "remainingBoundary": "Exact final-head gates, canonical integration, mirror verification, non-Linux work, broader WP-H/W14/W21, qualified publication payloads, registry publication and tags retain their separate requirements. Relay is not promoted."
+  },
+  "resolvedEditorialFinding": {
+    "severity": "P2",
+    "reportedBy": "omni_qa_fixes",
+    "issue": "The original word 'including' conflated passed suite-summary cases with nested contract-scenario execution counts.",
+    "resolution": "Root separated the two totals and explained the 37 scenarios inside each Rust contract wrapper.",
+    "priorReadmeSha256": "327368e17b3d827bc0be517e9a8dee422f4b7eecd1a3c6463ffd455e30fb59a0",
+    "finalReadmeSha256": "d15aa3aecc05c7b68b96cbd244880d0b47dce68c44edbe560ea28e017e6d79a1",
+    "onlyThisEditorialDeltaSinceFreeze": true,
+    "proof": "Replacing the exact new counting sentence block with its previous wording reconstructs the prior frozen README SHA-256."
+  },
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "items": []
+  },
+  "independentFormatReview": {
+    "file": "reviews/resume-r21-format.json",
+    "reviewer": "omni_k4_analysis",
+    "sha256": "45637dfc5d712b33eb4a1db3ca3f324a5023dd026f5688cef00fd84eb5c1c111",
+    "role": "Separate review of this reviewer's hunk and five docs; no duplicate self-approval in the present receipt."
+  },
+  "limits": [
+    "PASS applies only to retention and the two root-authored narrative updates. The r21 release remains failed and K4 remains NOT_RUN.",
+    "Static data inspection cannot establish compilation, formatting, runtime correctness or improved performance of the next source.",
+    "The originals were retained without rewriting failed logs, receipts, results or the audit author's limits.",
+    "The retained auxiliary snapshot is historical pre-merge evidence; it does not prove a later merge or mirror state.",
+    "No product execution, source/doc edit, commit, push, workflow dispatch/rerun, PR mutation, publishing action or direct mirror write was performed for this review."
+  ]
+}

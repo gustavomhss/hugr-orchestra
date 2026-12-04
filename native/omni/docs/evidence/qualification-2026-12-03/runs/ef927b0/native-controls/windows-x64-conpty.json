@@ -1,0 +1,56 @@
+{
+  "schema": "hugr-omni-win20348-conpty-handle-control-v1",
+  "qualifying": false,
+  "windowsVersion": "10.0.20348.0",
+  "imageVersion": "20261129.381.1",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sha": "ed9ee419136c2b93d4d60c873556393764bc2beb",
+  "job": "conpty",
+  "run": "47220216768",
+  "attempt": "1",
+  "powershellVersion": "7.6.10",
+  "packageVersion": "1.25.261109001",
+  "packageSha256": "3d77f535df848e44225c2a8912ac844fecb23f3057732b639f3034b587496f09",
+  "attachedClientProcesses": 0,
+  "arms": [
+    {
+      "mode": "inbox",
+      "result": {
+        "Iterations": 200,
+        "StartHandles": 481,
+        "EndHandles": 681,
+        "HandleDelta": 200,
+        "SettledHandles": 681,
+        "ObservedHostPath": "C:\\Windows\\System32\\conhost.exe",
+        "RemainingHostProcesses": 0
+      },
+      "status": "completed"
+    },
+    {
+      "mode": "vendor",
+      "result": {
+        "Iterations": 200,
+        "StartHandles": 614,
+        "EndHandles": 614,
+        "HandleDelta": 0,
+        "SettledHandles": 614,
+        "ObservedHostPath": "D:\\a\\_temp\\omni-conpty-65a389227aed44eeaea8f3300a768c87\\OpenConsole.exe",
+        "RemainingHostProcesses": 0
+      },
+      "status": "completed"
+    }
+  ],
+  "packageUri": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.console.conpty/1.25.261109001/microsoft.windows.console.conpty.1.25.261109001.nupkg",
+  "vendor": {
+    "conpty.dll": {
+      "machine": "0x8664",
+      "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+      "signerSha256": "D33927E4DDA9B91DEF9F8ED282549A49217ED8CACF54577A690963CBC5EFF3ED"
+    },
+    "OpenConsole.exe": {
+      "machine": "0x8664",
+      "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+      "signerSha256": "D33927E4DDA9B91DEF9F8ED282549A49217ED8CACF54577A690963CBC5EFF3ED"
+    }
+  }
+}

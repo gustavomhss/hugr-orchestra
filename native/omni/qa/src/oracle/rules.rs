@@ -9,6 +9,8 @@ use serde::{Deserialize, Serialize};
 
 use super::{Probe, Proc, STAMP, Victim};
 
+mod console;
+
 /// What one check found for one task.
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Found {
@@ -177,6 +179,8 @@ pub struct History {
     by_pid: HashMap<u32, Vec<Id>>,
     host: Option<Id>,
     anchors: HashSet<Id>,
+    private_console: Option<(Id, Id)>,
+    console_generation_changed: bool,
 }
 
 impl History {
@@ -190,6 +194,14 @@ impl History {
             self.anchors.insert(pinned);
             let sup = supervisor(snap, host).filter(|s| s.created >= pinned.created);
             self.anchors.extend(sup.map(Id::of));
+            if let Some((expected, _)) = self.private_console {
+                self.console_generation_changed |= snap.iter().any(|p| {
+                    p.ppid == host
+                        && p.created >= pinned.created
+                        && p.name.starts_with("hugr-omni-sup")
+                        && Id::of(p) != expected
+                });
+            }
         }
         let alive: HashMap<u32, &Proc> = snap.iter().map(|p| (p.pid, p)).collect();
         for p in snap.iter().filter(|p| p.created >= start) {
@@ -243,7 +255,8 @@ enum Owner {
 /// parent links the history observed. A *root* is a process seen as the host's or its supervisor's child; the walk
 /// ends there. Proven = the root is one of the task's (its pid, created within its spawn window). Batch (only on the
 /// `last` check) = an omni root (the supervisor's child) that is no root a check of this batch named. Incomplete =
-/// the walk ends at a link nobody observed, whose parent pid is one of the task's roots. Anything else is not ours.
+/// the walk ends at a link nobody observed, whose parent pid is one of the task's roots and whose child was born
+/// at or after that root's earliest accepted birth. Anything else is not ours.
 pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, &BTreeSet<u32>)>, who: Who) -> Found {
     let host = hist.host;
     let sup = supervisor(snap, who.host)
@@ -254,7 +267,10 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
         .saturating_sub(STAMP);
     let own = probe.since.saturating_sub(STAMP);
     let (mut proven, mut incomplete, mut batch) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
-    for p in snap.iter().filter(|p| p.created >= since) {
+    for p in snap
+        .iter()
+        .filter(|p| p.created >= since && !hist.is_private_console(p))
+    {
         let mut cur = Id::of(p);
         let mut owner = Owner::Nobody;
         for _ in 0..=hist.seen.len() {
@@ -272,7 +288,11 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
                 }
                 Some(par) => cur = par,
                 None => {
-                    if probe.roots.iter().any(|r| r.pid == seen.ppid) {
+                    if probe
+                        .roots
+                        .iter()
+                        .any(|r| r.pid == seen.ppid && r.from.saturating_sub(STAMP) <= cur.created)
+                    {
                         owner = Owner::Incomplete;
                     }
                     break;
@@ -295,7 +315,7 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
 pub fn leftovers(snap: &[Proc], hist: &History, prefix: &str, who: Who, windows: bool) -> Vec<u32> {
     let mut found = BTreeSet::new();
     if windows {
-        for p in snap {
+        for p in snap.iter().filter(|p| !hist.is_private_console(p)) {
             let mut cur = Id::of(p);
             for _ in 0..=hist.seen.len() {
                 match hist.parent(cur) {

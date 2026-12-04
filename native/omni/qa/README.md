@@ -99,6 +99,58 @@ quiet-load threshold, so this wrapper invents none and never retries until it ob
 with observed contention is retained for diagnosis; it does not settle the quiet-CI release requirement. Isolate
 measurement on a fresh Linux runner if contention prevents a decisive result.
 
+### Linux full-workload qualification
+
+`node scripts/qa-ci.mjs` runs the existing full harness with `--full --no-k4 --lang rust,ts`, followed by the
+existing quick orphan-injection control. Both run sequentially on a Linux x64 GitHub Actions runner, once each,
+without retries. The normal harness budgets remain 30 minutes for full and six minutes for quick. Independent
+outer bounds of 45 and 12 minutes also cover builds and the initial pinned-workload fetch; a setup error, crash
+or outer timeout prevents qualification and does not count as the expected negative-control failure.
+
+Build the release workspace binaries, Node addon and QA executable, then the staged `linux-x64-gnu` distribution,
+before calling the wrapper. Run the QA crate's formatting, clippy, Rust tests, Node runner and terminal controls and
+`node --test scripts/qa-ci.test.mjs` in that CI job. Provision Bash, zsh, pwsh, Node and Python 3: this lane requires
+all five applicable Linux shells/REPLs, without skips.
+
+The private QA variables `HUGR_QA_SUPERVISOR` and `HUGR_QA_ADDON` let the wrapper select the staged distribution
+without changing normal `qa/run` behavior. The build receipt, source commit/trees and SHA-256 of the QA host,
+fixture, Node executable, staged binaries and harness inputs are verified before and after each phase. Rust
+measures the statically linked core with that supervisor; Node uses those staged binaries through the checkout
+JS binding. Clean installed-package qualification remains a separate proof.
+
+The wrapper retains `qa/out/qa-ci/receipt.json`, `full/` and `negative/` beneath that directory. Each phase holds
+its original `report.json`, `report.md`, runner `logs/`, stdout and stderr. The negative phase cannot overwrite the
+full report. `HUGR_QA_CI_OUT` selects another receipt directory; a previous receipt or ambiguous stale report is
+refused. A fresh private workload cache is used for the two phases, and the pinned repository commits and lockfiles
+are checked again after each. Fetch uses the network; measured tasks retain their existing offline policy.
+
+Full qualification requires the existing judge to pass and all 20 Rust/TS invocations to be complete: QA-A/D have
+their three repetitions, QA-B has ten rounds, QA-E has 600 commands per arm and K6 records 1000 measured tasks
+after its 50 warmups. The negative control must exit 1, retain valid oracle controls and show the injected orphan
+in each Omni QA-A..E invocation of both languages; an unrelated failure cannot stand in for those observations.
+K4 is explicitly not run here and retains its separate quiet release gate. Linux cannot establish K8 Windows
+parity, and this x64 glibc workload proof does not qualify other native targets.
+
+### Interactive terminal driver
+
+Each QA-C `spawn_pty` / `spawnPty` starts a private 100×30 cursor model before reading the first output.
+The driver treats terminal requests as part of the interaction: it tracks a bounded set of cursor controls and
+answers a cursor-position request only while that position is known. For the Windows Node REPL, it also observes
+fresh `> ` cells with a visible cursor in column 3 because ConPTY can position the cursor over the blank instead of
+emitting a space. An explicit output-loss report fails the interaction immediately, even in an empty chunk. Unknown
+character width or an unsupported cursor-affecting control prevents a fabricated response. The existing `Seen`
+matcher still receives the original decoded output and keeps its original markers.
+
+The same reader services queries while expecting output, writing commands and waiting for the root's exit.
+An exit command can itself cause another cursor request before the process exits. Waiting retains its original
+root-exit semantics; it does not additionally wait for a descendant to close the PTY. Query handling does not
+renew the existing absolute expect/wait deadline or retry a command write. Writes retain the task's original
+outer bound. Pipe tasks and the noninteractive PTY soak retain their existing paths.
+
+This harness behavior follows the [controlled r13 comparison](../docs/evidence/qualification-2026-12-03/README.md#direct-pty-comparison-and-cursor-response-intervention).
+That diagnostic is not a passing workload measurement. The frozen commands in `workloads/shells.json`,
+their computed-output assertions, Ctrl-C, exit checks and all original KPI thresholds remain the acceptance test.
+
 **Limits.** The measured part of a run (controls, runners, report; not the builds and the one-time fetch) has a
 budget: 6 minutes for `--quick` (the card's 5 plus a margin; 18 on Windows, where omni's `run()` tasks are checked
 one at a time and quick runs in CI), 30 for `--full` (on Windows with 200 agent commands instead of 600). Each runner

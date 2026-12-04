@@ -200,12 +200,14 @@ fn scratch_repo(ctx: &Ctx) -> Result<std::path::PathBuf, String> {
     std::fs::create_dir_all(&repo).map_err(|e| format!("{}: {e}", repo.display()))?;
     std::fs::write(repo.join("a.txt"), "a\n").map_err(|e| e.to_string())?;
     for args in [&["init", "-q"][..], &["add", "a.txt"]] {
-        let status = std::process::Command::new("git")
-            .args(args)
-            .current_dir(&repo)
-            .envs(git_env(&repo))
-            .status()
-            .map_err(|e| format!("git {args:?}: {e}"))?;
+        let mut git = std::process::Command::new("git");
+        git.args(args).current_dir(&repo).envs(git_env(&repo));
+        if cfg!(windows) {
+            // The setup's Git processes must not inherit the runner's oracle channels.
+            use std::process::Stdio;
+            git.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        }
+        let status = git.status().map_err(|e| format!("git {args:?}: {e}"))?;
         if !status.success() {
             return Err(format!("git {args:?}: {status}"));
         }

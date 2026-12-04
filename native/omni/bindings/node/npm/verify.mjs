@@ -19,6 +19,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { conptyMode, readConptyArtifact, verifyConptyFiles } from "../../../scripts/vendor-conpty.mjs";
 import { inspect, validateBinaries, validateRuntimeIdentity } from "./pack.mjs";
 
 /** The platform packages by id, with the `os`, `cpu` and (Linux) `libc` each declares. */
@@ -42,6 +43,7 @@ const id = Object.keys(PLATFORMS).find((k) => {
 });
 assert(id, `${process.platform}-${process.arch}${libc ? `-${libc}` : ""} is not a hugr-omni platform`);
 if (process.env.HUGR_PROOF_ID) assert.equal(id, process.env.HUGR_PROOF_ID, "verification host does not match requested target");
+const vendorStage = conptyMode(id) ? readConptyArtifact(id) : undefined;
 assert(!(runtime === "deno" && libc === "musl"), "Deno has no musl build: on musl, verify with node and bun only");
 const quickstart = join(dirname(fileURLToPath(import.meta.url)), "..", "examples", "quickstart.ts");
 
@@ -190,6 +192,16 @@ try {
   const service = join(dirname(addon), process.platform === "win32" ? "hugr-omni-service.exe" : "hugr-omni-service");
   assert(existsSync(supervisor), "the supervisor is not next to the addon");
   assert(existsSync(service), "the service is not next to the addon");
+  const measuredBinaries = [["hugr_omni.node", addon], [basename(supervisor), supervisor], [basename(service), service]];
+  const sha256 = {
+    ...Object.fromEntries(measuredBinaries.map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
+    ...(vendorStage && verifyConptyFiles(dirname(addon), id)),
+  };
+  if (vendorStage) {
+    for (const [name, digest] of Object.entries(sha256)) {
+      assert.equal(digest, vendorStage.proof.sha256[name], `installed ${name} differs from the Windows build`);
+    }
+  }
   const binaries = validateBinaries(id, addon, supervisor, service);
   const crtImports = {};
   if (process.platform === "win32") {
@@ -229,7 +241,8 @@ try {
   writeFileSync(join(proofs, `${id}-${runtime}.json`), JSON.stringify({
     id, identity, runtimeBinary, runtimeSha256: createHash("sha256").update(readFileSync(execPath)).digest("hex"), binaries, crtImports,
     mainFiles: Object.fromEntries(["index.js", "index.d.ts", "package.json"].map((name) => [name, createHash("sha256").update(readFileSync(join(dirname(main), name))).digest("hex")])),
-    sha256: Object.fromEntries([["hugr_omni.node", addon], [basename(supervisor), supervisor], [basename(service), service]].map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
+    sha256,
+    ...(vendorStage && { source: vendorStage.proof.source, vendorConpty: vendorStage.proof.checks.vendorConpty }),
     tarballs: entries.filter((e) => names.includes(e.json.name)).map((e) => ({ name: e.json.name, sha256: createHash("sha256").update(readFileSync(e.file)).digest("hex") })),
     installSeconds: installed.seconds, quickstartSeconds: hello.seconds, quickstart: hello.out,
   }, null, 2));

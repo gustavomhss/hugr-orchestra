@@ -42,8 +42,9 @@ The `omni-migrate` skill covers how to port `shell: true` call sites.
 ## Environment
 
 - Variable names are case-insensitive on Windows. Do not set both `Path` and `PATH` in `env`.
-- `inheritEnv: false` still passes `SystemRoot` from the host, unless `env` sets it or removes it with `null`. Many
-  programs cannot start without it. Nothing else is added, so PATH is gone and bare names are `NOT_FOUND`.
+- `inheritEnv: false` still passes `SystemRoot` from the host, unless `env` sets it or removes it with `null`. The
+  OS may supply `PROCESSOR_ARCHITECTURE=ARM64` on native Windows ARM64. PATH remains absent unless explicitly
+  supplied, so bare names are `NOT_FOUND`.
 
 ## Exit codes and signals
 

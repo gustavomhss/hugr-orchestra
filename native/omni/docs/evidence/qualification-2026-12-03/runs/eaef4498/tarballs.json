@@ -1,0 +1,307 @@
+{
+  "source": {
+    "head": "eaef44988c90092278da85c0a33ea86c9eb4946c",
+    "tree": "f1531fb225484dc52434ac6f37554075615a5e8e",
+    "omniTree": "0e2a5b0242c23e84725838a663503176a93fce81"
+  },
+  "runId": 47162167799,
+  "tarballs": [
+    {
+      "package": "hugr-omni",
+      "version": "0.1.0",
+      "file": "hugr-omni-0.1.0.tgz",
+      "bytes": 33942,
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+      "files": [
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "package/cli/client.cjs",
+          "mode": "0644",
+          "bytes": 3659,
+          "sha256": "3f22f2ae4c8f4b15bc5e64939251e16947e85c940ae4f9e0888eee4533fc4235"
+        },
+        {
+          "path": "package/cli/install.cjs",
+          "mode": "0644",
+          "bytes": 14474,
+          "sha256": "66df7bf0db2035b53d5257c0e93addcf4b2d78bb71cd5739f28d470ed277884a"
+        },
+        {
+          "path": "package/cli/main.cjs",
+          "mode": "0755",
+          "bytes": 13570,
+          "sha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d"
+        },
+        {
+          "path": "package/cli/paths.cjs",
+          "mode": "0644",
+          "bytes": 1405,
+          "sha256": "4dbd14b66c5d9ec2588d74b529f05ba81ba1cf6981649ba529deccb54d589816"
+        },
+        {
+          "path": "package/cli/resolve.cjs",
+          "mode": "0644",
+          "bytes": 2091,
+          "sha256": "3616b4511dea881f67ed93568015dcf3094820170985f1a3b4e1af5e60c7526f"
+        },
+        {
+          "path": "package/cli/sessions.cjs",
+          "mode": "0644",
+          "bytes": 6575,
+          "sha256": "483e5118210f697cc37f156ef37f5d2f00eec4a0bf89c27f9edcf3736bf20c3b"
+        },
+        {
+          "path": "package/cli/shell-files.cjs",
+          "mode": "0644",
+          "bytes": 7283,
+          "sha256": "0a9c886fe1dae25f4ac720687fab90fe6899bc8f1bf93d38831506ddd2ad23f0"
+        },
+        {
+          "path": "package/cli/shell.cjs",
+          "mode": "0644",
+          "bytes": 12580,
+          "sha256": "c770f56a05990cf0d12991da73938ab0756ab065ca58f50678c594b7db41e201"
+        },
+        {
+          "path": "package/cli/units.cjs",
+          "mode": "0644",
+          "bytes": 2246,
+          "sha256": "c97cfbcd20f1c4c7b62a9ec5f641b1391d7ae6026282cee568c8e4f46d582a17"
+        },
+        {
+          "path": "package/index.js",
+          "mode": "0644",
+          "bytes": 19964,
+          "sha256": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d"
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0644",
+          "bytes": 1410,
+          "sha256": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+        },
+        {
+          "path": "package/README.md",
+          "mode": "0644",
+          "bytes": 4687,
+          "sha256": "bb37c53dc476395258b62e4fa80ab508162655691f745858be3c885d8ca11a3c"
+        },
+        {
+          "path": "package/index.d.ts",
+          "mode": "0644",
+          "bytes": 10695,
+          "sha256": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc"
+        }
+      ],
+      "artifactIds": [
+        15756045021,
+        15755865485,
+        15755450327,
+        15755175884
+      ]
+    },
+    {
+      "package": "hugr-omni-linux-arm64-gnu",
+      "version": "0.1.0",
+      "file": "hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+      "bytes": 1978707,
+      "sha256": "d4ffe113edc634643e4fa656b0e6822727621bdadb6758db1101bd633102fda6",
+      "files": [
+        {
+          "path": "package/hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1383408,
+          "sha256": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+        },
+        {
+          "path": "package/hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1120968,
+          "sha256": "f0c0979600935cecb77f2e259fca38191fa53de981ad21db55755d0cb1d6a3c0"
+        },
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0644",
+          "bytes": 778,
+          "sha256": "dffe68b31a78372850c3e9450be65b723e7b5ed35e123900e76c9ff354719fdb"
+        },
+        {
+          "path": "package/hugr-omni.node",
+          "mode": "0755",
+          "bytes": 2150928,
+          "sha256": "83317c5125ae06c925fe5ec022c77bc3dd5f4d57cc0a194f813ac90114065109"
+        }
+      ],
+      "artifactIds": [
+        15755175884
+      ]
+    },
+    {
+      "package": "hugr-omni-linux-arm64-musl",
+      "version": "0.1.0",
+      "file": "hugr-omni-linux-arm64-musl-0.1.0.tgz",
+      "bytes": 2138441,
+      "sha256": "3e56d71518c36d63bb473985129a3ec6d6016325b97db5497ad0cc3e73697740",
+      "files": [
+        {
+          "path": "package/hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1383520,
+          "sha256": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388"
+        },
+        {
+          "path": "package/hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1120952,
+          "sha256": "4d0b1681711849f01b3d5ea795749757f427f6d94f153125079dc26487cf75e4"
+        },
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0644",
+          "bytes": 779,
+          "sha256": "e3d192c07a7d861b78dec23a6581b64c38b779695217b66a8030ccb5a544aa64"
+        },
+        {
+          "path": "package/hugr-omni.node",
+          "mode": "0755",
+          "bytes": 3202616,
+          "sha256": "f6fe1efeb8037d995e64d52b849b4d2f5bd086eff06d20f3ed793434516fb5ab"
+        }
+      ],
+      "artifactIds": [
+        15755450327
+      ]
+    },
+    {
+      "package": "hugr-omni-linux-x64-gnu",
+      "version": "0.1.0",
+      "file": "hugr-omni-linux-x64-gnu-0.1.0.tgz",
+      "bytes": 2023104,
+      "sha256": "e20964595a45aa93b3052e6de3d1f5ec6b8e10b6fb6b7a0a3857ac3e4f4dabc6",
+      "files": [
+        {
+          "path": "package/hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1354168,
+          "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+        },
+        {
+          "path": "package/hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1067536,
+          "sha256": "75128f5ce37046b46ef0399eaf0525232eccbdf025e614d895cacb0bcb39adc7"
+        },
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0644",
+          "bytes": 772,
+          "sha256": "1d0ff1b1e078ed45400aee1f75c31fb305b7d4b040dcb5f8d6cc612356252be8"
+        },
+        {
+          "path": "package/hugr-omni.node",
+          "mode": "0755",
+          "bytes": 2300088,
+          "sha256": "661fd97ea75d71790e55e65534ffb5f287f97945d179bf1f9e77f533a4cceee1"
+        }
+      ],
+      "artifactIds": [
+        15755865485
+      ]
+    },
+    {
+      "package": "hugr-omni-linux-x64-musl",
+      "version": "0.1.0",
+      "file": "hugr-omni-linux-x64-musl-0.1.0.tgz",
+      "bytes": 2156672,
+      "sha256": "a2a22dfb482418d20d3019d76ac15992b96fa93bbe299a5ca52d4f72ea12338b",
+      "files": [
+        {
+          "path": "package/hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1354016,
+          "sha256": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+        },
+        {
+          "path": "package/hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1067552,
+          "sha256": "4610fd0dc36df8177c0ec2c2375b9050da2b99528937e3fc0375fafeb9b93fc8"
+        },
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0644",
+          "bytes": 773,
+          "sha256": "6f2c1e744de8a0c1a5bc3cc8bcfb4114712bba4ae1368615bd319d5e8a200a96"
+        },
+        {
+          "path": "package/hugr-omni.node",
+          "mode": "0755",
+          "bytes": 3065680,
+          "sha256": "82de9e9f38d77391d97c14a506639d6724e1adf3f094695286ba307f98bcda26"
+        }
+      ],
+      "artifactIds": [
+        15756045021
+      ]
+    }
+  ]
+}

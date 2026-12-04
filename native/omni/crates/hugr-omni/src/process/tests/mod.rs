@@ -113,7 +113,7 @@ impl Started {
         let mut req = Request::new(binary("omni-fixture").into_os_string());
         req.args = steps.iter().map(Into::into).collect();
         let spec = spawn::prepare(&req).expect("prepare");
-        let Spawned { tree, stdio, .. } = client::spawn(&spec).expect("spawn");
+        let Spawned { tree, stdio, .. } = client::spawn(spec).expect("spawn");
         Started {
             life: Life::new(tree),
             log,

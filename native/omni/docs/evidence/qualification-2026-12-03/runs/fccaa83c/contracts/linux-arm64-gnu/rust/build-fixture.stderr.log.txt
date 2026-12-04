@@ -1,0 +1,3 @@
+   Compiling libc v0.2.189
+   Compiling omni-fixture v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.57s

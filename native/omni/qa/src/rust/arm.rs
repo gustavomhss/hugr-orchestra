@@ -12,7 +12,9 @@ use hugr_omni::{
 use super::Ctx;
 use super::stdlib::{self, StdProc};
 
+mod prompt;
 mod seen;
+mod terminal;
 
 pub use seen::Seen;
 
@@ -136,7 +138,11 @@ pub fn spawn(arm: Arm, spec: Spec, ctx: &Ctx) -> Result<Proc, String> {
 /// omni only: inside a 100 x 30 terminal. `None` when the program is not installed.
 pub fn spawn_pty(spec: Spec, ctx: &Ctx) -> Result<Option<Proc>, String> {
     let from = crate::oracle::filetime_now();
-    let child = match command(&spec).pty(PtySize { cols: 100, rows: 30 }).spawn_pty() {
+    let size = PtySize {
+        cols: terminal::COLS,
+        rows: terminal::ROWS,
+    };
+    let child = match command(&spec).pty(size).spawn_pty() {
         Ok(child) => child,
         Err(e) if e.code() == ErrorCode::NotFound => return Ok(None),
         Err(e) => return Err(e.to_string()),
@@ -237,19 +243,25 @@ pub struct OmniProc {
     child: OmniChild,
     out: Output,
     seen: Seen,
+    terminal: Option<Box<terminal::Terminal>>,
 }
 
 impl OmniProc {
     fn new(child: OmniChild, out: Output) -> OmniProc {
+        let terminal = matches!(&child, OmniChild::Pty(_)).then(|| Box::new(terminal::Terminal::new()));
         OmniProc {
             child,
             out,
             seen: Seen::default(),
+            terminal,
         }
     }
 
     /// One more chunk into `seen`; `false` at the end of the output.
     async fn more(&mut self, until: Instant) -> Result<bool, String> {
+        if let Some(terminal) = &mut self.terminal {
+            return terminal.more(&mut self.out, &self.child, &mut self.seen, until).await;
+        }
         match tokio::time::timeout_at(until.into(), self.out.next()).await {
             Err(_) => Err("timed out".into()),
             Ok(None) => Ok(false),
@@ -259,6 +271,37 @@ impl OmniProc {
                 Ok(true)
             }
         }
+    }
+
+    async fn write(&mut self, data: &str) -> Result<(), String> {
+        let writing = async { self.child.write(data).await.map_err(|e| e.to_string()) };
+        match &mut self.terminal {
+            Some(terminal) => {
+                terminal
+                    .during(&mut self.out, &self.child, &mut self.seen, writing, None)
+                    .await
+            }
+            None => writing.await,
+        }
+    }
+
+    async fn wait(&mut self, within: Duration) -> Result<Option<i64>, String> {
+        let waiting = async {
+            self.child
+                .wait()
+                .await
+                .map(|e| e.code.map(i64::from))
+                .map_err(|e| e.to_string())
+        };
+        if let Some(terminal) = &mut self.terminal {
+            let until = Instant::now() + within;
+            return terminal
+                .during(&mut self.out, &self.child, &mut self.seen, waiting, Some(until))
+                .await;
+        }
+        tokio::time::timeout(within, waiting)
+            .await
+            .map_err(|_| format!("no exit within {within:?}"))?
     }
 }
 
@@ -316,7 +359,7 @@ impl Proc {
 
     pub async fn write(&mut self, data: &str) -> Result<(), String> {
         match self {
-            Proc::Omni(p) => p.child.write(data).await.map_err(|e| e.to_string()),
+            Proc::Omni(p) => p.write(data).await,
             Proc::Std(p) => p.write(data.as_bytes()),
         }
     }
@@ -335,10 +378,7 @@ impl Proc {
     /// The root's exit code (`None`: ended by a signal), within `within`.
     pub async fn wait(&mut self, within: Duration) -> Result<Option<i64>, String> {
         match self {
-            Proc::Omni(p) => match tokio::time::timeout(within, p.child.wait()).await {
-                Ok(exit) => exit.map(|e| e.code.map(i64::from)).map_err(|e| e.to_string()),
-                Err(_) => Err(format!("no exit within {within:?}")),
-            },
+            Proc::Omni(p) => p.wait(within).await,
             Proc::Std(p) => p.wait(within).await,
         }
     }

@@ -1,7 +1,7 @@
 //! Starting things: the supervisor generation (lazily, and again after a death), its binary, and one
 //! tree (the `Spawn` request with its pipes).
 
-use std::ffi::{OsStr, OsString};
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
@@ -112,7 +112,7 @@ impl Attempt {
 
 /// One `Spawn` round trip on `sup`: creates the pipes, hands the child's ends over, and returns the
 /// host's ends with the tree (rolled back if the host cannot take its terminal ends).
-pub(super) fn spawn_on(sup: &Arc<Gen>, spec: &Spec) -> Result<Spawned, Error> {
+pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
     sup.home()?;
     let pty = match spec.mode {
         Mode::Pty(size) => Some((size.cols, size.rows)),
@@ -130,19 +130,25 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: &Spec) -> Result<Spawned, Error> {
             (host, handles, fds)
         }
     };
+    let program = spec.program;
     let frame = |req| {
+        // Transfer the prepared OS strings as raw Unix bytes or Windows WTF-8.
         Msg::Spawn(omni_proto::Spawn {
             req,
-            program: bytes(spec.program.as_os_str()),
-            argv: spec.argv.iter().map(|a| bytes(a)).collect(),
-            env: spec.env.iter().map(|(k, v)| (bytes(k), bytes(v))).collect(),
-            cwd: bytes(spec.cwd.as_os_str()),
+            program: program.as_os_str().as_encoded_bytes().to_vec(),
+            argv: spec.argv.into_iter().map(OsString::into_encoded_bytes).collect(),
+            env: spec
+                .env
+                .into_iter()
+                .map(|(name, value)| (name.into_encoded_bytes(), value.into_encoded_bytes()))
+                .collect(),
+            cwd: spec.cwd.into_os_string().into_encoded_bytes(),
             pty,
             stdin: if piped { Slot::Pipe } else { Slot::Null },
             stderr: if merged { Slot::Merge } else { Slot::Pipe },
             grace_ms: millis(spec.grace),
             handles,
-            verbatim: spec.verbatim.as_deref().map(bytes),
+            verbatim: spec.verbatim.map(OsString::into_encoded_bytes),
         })
     };
     let answer = sup
@@ -153,14 +159,13 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: &Spec) -> Result<Spawned, Error> {
                 sup.chan().reclaim(handles);
             }
         });
-    let program = spec.program.display().to_string();
     let (id, pid, ends, life) = match answer? {
         Answer::Spawned { id, pid, ends, life } => (id, pid, ends, life),
-        Answer::Failed { code, errno, msg } => return Err(failed(code, errno, &msg, &program)),
+        Answer::Failed { code, errno, msg } => return Err(failed(code, errno, &msg, &program.to_string_lossy())),
         _ => {
             return Err(Error::supervisor_refused(
                 "Spawn",
-                &program,
+                &program.to_string_lossy(),
                 "it sent an unexpected reply",
             ));
         }
@@ -198,11 +203,6 @@ fn pipes(piped: bool, merged: bool) -> std::io::Result<(Ends3, Ends3)> {
         false => sys::pipe().map(|(r, w)| (Some(r), Some(w)))?,
     };
     Ok(([in_host, Some(out_r), err_host], [in_child, Some(out_w), err_child]))
-}
-
-/// OS strings as protocol bytes: raw on Unix, WTF-8 on Windows (std's encoding of `OsStr`).
-fn bytes(s: &OsStr) -> Vec<u8> {
-    s.as_encoded_bytes().to_vec()
 }
 
 /// The error for a `SpawnFailed` reply about `program`.

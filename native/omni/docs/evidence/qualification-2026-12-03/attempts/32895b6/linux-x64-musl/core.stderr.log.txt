@@ -1,0 +1,28 @@
+K4 spawn round trip: p50 50.716µs (bare ping-pong 7.842µs, budget 5ms)
+
+thread 'process::tests::host::lost::lingering_ends_when_the_supervisor_is_lost' (2746) panicked at crates/hugr-omni/src/process/tests/host/lost.rs:125:5:
+lingering_role: ExitStatus(unix_wait_status(25856))
+kill: invalid number '--'
+
+thread 'process::tests::host::lost::lingering_role' (2748) panicked at crates/hugr-omni/src/process/tests/host.rs:179:5:
+kill -s KILL 2755: ExitStatus(unix_wait_status(256))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'process::tests::host::lost::run_keeps_what_it_collected_when_the_supervisor_dies' (2763) panicked at crates/hugr-omni/src/process/tests/host/lost.rs:125:5:
+lost_role: ExitStatus(unix_wait_status(25856))
+kill: invalid number '--'
+
+thread 'process::tests::host::lost::lost_role' (2765) panicked at crates/hugr-omni/src/process/tests/host.rs:179:5:
+kill -s KILL 2772: ExitStatus(unix_wait_status(256))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+kill: invalid number '--'
+
+thread 'process::tests::host::the_host_gets_ctrl_c' (2857) panicked at crates/hugr-omni/src/process/tests/host.rs:179:5:
+kill -s INT -2858: ExitStatus(unix_wait_status(256))
+kill: invalid number '--'
+
+thread 'process::tests::host::the_host_gets_sigterm' (2873) panicked at crates/hugr-omni/src/process/tests/host.rs:179:5:
+kill -s TERM 2874: ExitStatus(unix_wait_status(256))

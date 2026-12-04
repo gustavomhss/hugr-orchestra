@@ -19,6 +19,7 @@ const ACTIONS = {
   os: ["pids", "withinMs"],
 };
 const OSES = ["linux", "macos", "windows"];
+const ARCHES = ["x64", "arm64"];
 const LANGS = ["rust", "ts", "py"];
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
@@ -33,7 +34,7 @@ export function action(step) {
   return [name, step[name]];
 }
 
-/** A parsed, validated scenario: `json` is the file, `applies(os, lang)` whether it is meant for this OS and language. */
+/** A parsed, validated scenario. Applicability checks the OS, language and CPU architecture. */
 export class Scenario {
   /** Parses and validates `text`; `stem` is its file name without `.json`, which must equal the id. Throws a message. */
   constructor(text, stem) {
@@ -44,13 +45,13 @@ export class Scenario {
       throw new Error(`bad JSON: ${e.message}`);
     }
     if (!isObject(json)) throw new Error("bad JSON: a scenario is an object");
-    const stray = Object.keys(json).find((k) => !["id", "os", "langs", "files", "steps"].includes(k));
+    const stray = Object.keys(json).find((k) => !["id", "os", "arch", "langs", "files", "steps"].includes(k));
     if (stray !== undefined) throw new Error(`unknown key ${stray}`);
     if (typeof json.id !== "string") throw new Error("missing id");
     if (json.id !== stem || !pattern("^C-[A-Z]+-\\d\\d\\.[a-z0-9-]+$").test(json.id)) {
       throw new Error(`id ${JSON.stringify(json.id)} must be \`<item>.<name>\` and equal the file name`);
     }
-    for (const [key, allowed] of [["os", OSES], ["langs", LANGS]]) {
+    for (const [key, allowed] of [["os", OSES], ["arch", ARCHES], ["langs", LANGS]]) {
       const list = json[key];
       if (list === undefined) continue;
       if (!Array.isArray(list)) throw new Error(`${key} must be a list`);
@@ -74,9 +75,9 @@ export class Scenario {
     this.json = json;
   }
 
-  applies(os, lang) {
+  applies(os, lang, arch = process.arch) {
     const has = (key, me) => this.json[key] === undefined || this.json[key].includes(me);
-    return has("os", os) && has("langs", lang);
+    return has("os", os) && has("arch", arch) && has("langs", lang);
   }
 
   /** `files`: name -> text, created under `${TMP}` before the first step. */

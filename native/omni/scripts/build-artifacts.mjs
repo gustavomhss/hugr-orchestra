@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Builds one platform's shipped binaries, the addon and the supervisor, exactly as the npm packages carry them, and
+// Builds one platform's shipped binaries, exactly as the npm packages carry them, and
 // copies them out under one name per platform. The release workflow (.github/workflows/release.yml) and Orchestra's
 // omni-artifacts workflow both call it; packing and proving stay with bindings/node/npm/{pack,verify}.mjs.
 //
 //   node scripts/build-artifacts.mjs <id> [--out <dir>]      (default --out: dist/omni, under this repository)
 //
-// writes <out>/<id>/hugr_omni.node and <out>/<id>/hugr-omni-supervisor[.exe]. The Cargo outputs stay where pack.mjs
-// reads them: <CARGO_TARGET_DIR | ./target>/<triple>/release. Per id (the build column of bindings/node/npm/README.md):
+// writes the addon, supervisor, service and their proof under <out>/<id>. Windows also stages the signed ConPTY
+// binaries and license there. pack.mjs reads Windows files from the default stage and other platforms from
+// <CARGO_TARGET_DIR | ./target>/<triple>/release. Per id (the build column of bindings/node/npm/README.md):
 //   zig     glibc Linux: the addon at the glibc 2.17 floor (cargo zigbuild, floor checked with objdump), the supervisor
 //           static musl. Needs zig and cargo-zigbuild on the PATH.
 //   alpine  musl Linux, inside rust:1-alpine (Docker) on a host of that CPU: the supervisor static (the target's
@@ -23,6 +24,7 @@ import { machine } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inspect, PLATFORMS, validateBinaries } from "../bindings/node/npm/pack.mjs";
+import { checkoutSource, conptyFiles, conptyMode, verifyConptyArtifact } from "./vendor-conpty.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const target = process.env.CARGO_TARGET_DIR ?? join(root, "target");
@@ -47,6 +49,8 @@ const [id, ...extra] = args;
 assert(id && extra.length === 0, `usage: node scripts/build-artifacts.mjs <id> [--out <dir>] (id: one of ${Object.keys(PLATFORMS).join(", ")})`);
 const p = BUILDS[id];
 assert(p, `unknown platform ${id} (one of ${Object.keys(PLATFORMS).join(", ")})`);
+const windows = conptyMode(id);
+const dir = join(out, id);
 assert.equal(process.platform, PLATFORMS[id].os, `${id} requires its native OS`);
 assert.equal(process.arch, PLATFORMS[id].cpu, `${id} requires its native CPU`);
 assert(process.env.HUGR_BUILD_EXISTING_MUSL_GUEST === undefined || process.env.HUGR_BUILD_EXISTING_MUSL_GUEST === "1",
@@ -62,24 +66,29 @@ function run(cmd, cmdArgs, env = {}) {
 }
 /** The output of `cmd` run in this repository. */
 const read = (cmd, cmdArgs) => execFileSync(cmd, cmdArgs, { cwd: root, encoding: "utf8" });
-const prefix = read("git", ["rev-parse", "--show-prefix"]).trim().replace(/\/$/, "");
-const source = {
-  headSHA: read("git", ["rev-parse", "HEAD"]).trim(),
-  treeHash: read("git", ["rev-parse", "HEAD^{tree}"]).trim(),
-  omniTreeHash: read("git", ["rev-parse", prefix ? `HEAD:${prefix}` : "HEAD^{tree}"]).trim(),
-};
-if (process.env.HUGR_PROOF_HEAD) assert.equal(source.headSHA, process.env.HUGR_PROOF_HEAD, "checkout is not the current PR head");
+const source = checkoutSource();
 console.log(`source proof ${JSON.stringify(source)}`);
 const checks = {};
 const existingGuest = process.env.HUGR_BUILD_EXISTING_MUSL_GUEST === "1" ? verifyExistingMuslGuest(id) : undefined;
 
-const windows = id.startsWith("win32-");
 const lib = windows ? "hugr_omni_node.dll" : id.startsWith("darwin-") ? "libhugr_omni_node.dylib" : "libhugr_omni_node.so";
 const exe = `hugr-omni-supervisor${windows ? ".exe" : ""}`;
 const serviceExe = `hugr-omni-service${windows ? ".exe" : ""}`;
-const addon = join(target, p.addon, "release", lib);
-const supervisor = join(target, p.supervisor, "release", exe);
-const service = join(target, p.supervisor, "release", serviceExe);
+// Keep the Windows distribution feature separate from ordinary Cargo builds.
+const buildTarget = windows ? resolve(root, target, "vendor-conpty") : target;
+const addon = join(buildTarget, p.addon, "release", lib);
+const supervisor = join(buildTarget, p.supervisor, "release", exe);
+const service = join(buildTarget, p.supervisor, "release", serviceExe);
+
+if (windows) {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const report = execFileSync("pwsh", ["-NoLogo", "-NoProfile", "-NonInteractive", "-File", join(root, "scripts/vendor-conpty.ps1"),
+    "-Cpu", process.arch, "-Destination", dir], { cwd: root, encoding: "utf8", timeout: 240_000 });
+  const lines = report.trimEnd().split(/\r?\n/);
+  checks.vendorConpty = JSON.parse(lines.pop());
+  console.log(lines.join("\n"));
+}
 
 if (p.build !== "alpine") {
   // The toolchain rust-toolchain.toml names, with the targets this platform needs (the musl rows install theirs in Alpine).
@@ -119,7 +128,8 @@ if (p.build === "zig") {
   console.log(dynamic);
   assert.match(dynamic, /NEEDED.*\[(libc\.musl-[^\]]*|libc\.so)\]/, "the addon does not link musl dynamically");
 } else {
-  run("cargo", ["build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.addon]);
+  run("cargo", ["build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.addon,
+    ...(windows ? ["--locked", "--target-dir", buildTarget, "--features", "omni-supervisor/vendor-conpty"] : [])]);
   if (windows) {
     // H5: a static C runtime, so no Visual C++ Redistributable is needed (verify.mjs checks the installed files the
     // same way). KERNEL32 is the positive control: an import table read as empty would otherwise pass.
@@ -136,19 +146,23 @@ if (p.build === "zig") {
 }
 
 // The artifact carries the addon, the managed-child supervisor and the independent inventory service.
-const dir = join(out, id);
 const binaries = validateBinaries(id, addon, supervisor, service);
-rmSync(dir, { recursive: true, force: true });
-mkdirSync(dir, { recursive: true });
+if (!windows) {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+}
 copyFileSync(addon, join(dir, "hugr_omni.node"));
 copyFileSync(supervisor, join(dir, exe));
 copyFileSync(service, join(dir, serviceExe));
 if (!windows) for (const name of [exe, serviceExe]) chmodSync(join(dir, name), 0o755);
-writeFileSync(join(dir, "proof.json"), JSON.stringify({
+const files = ["hugr_omni.node", exe, serviceExe, ...(windows ? conptyFiles : [])];
+const proof = {
   id, source, host: { os: process.platform, cpu: process.arch }, binaries, checks,
-  sha256: Object.fromEntries(["hugr_omni.node", exe, serviceExe].map((name) => [name, createHash("sha256").update(readFileSync(join(dir, name))).digest("hex")])),
+  sha256: Object.fromEntries(files.map((name) => [name, createHash("sha256").update(readFileSync(join(dir, name))).digest("hex")])),
   deno: p.build === "alpine" ? "N/A: Deno has no musl build" : "required clean-install proof",
-}, null, 2));
+};
+if (windows) verifyConptyArtifact(dir, id, proof, source);
+writeFileSync(join(dir, "proof.json"), JSON.stringify(proof, null, 2));
 console.log(`built ${id}: ${join(dir, "hugr_omni.node")} ${join(dir, exe)} ${join(dir, serviceExe)}`);
 
 function verifyExistingMuslGuest(id) {

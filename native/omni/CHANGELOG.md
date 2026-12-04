@@ -41,8 +41,8 @@ activation is unavailable. The SDK's platform claims follow their own receipts. 
 [Linux session baseline](docs/evidence/session-2026-12-02/README.md) names its qualified source and artifacts;
 it does not requalify a later candidate or the other native targets.
 
-The upcoming Linux candidate lane reuses the existing builder, packer and installer and adds installed SDK
-acceptance plus product K4 receipts. Those paths are described in [RELEASING.md](RELEASING.md). Until their
-completed evidence is retained, they remain qualification work rather than a PASS claim. Full release-matrix,
-registry/publisher and owner-publication requirements remain separate. Python and crates.io packages are planned
+The Linux candidate at `eaef4498` passed the release and original K4 gate, four installed SDK targets,
+and full x64 glibc workloads in [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799). See the
+[qualification report](docs/evidence/qualification-2026-12-03/README.md) for exact receipts and scope.
+Full release-matrix, registry/publisher and owner-publication requirements remain open. Python and crates.io packages are planned
 for v0.2.

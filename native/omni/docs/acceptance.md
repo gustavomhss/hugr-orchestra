@@ -4,7 +4,12 @@ Two layers. The **contract** (C-*) is a small set of deterministic promises, wri
 scenarios and run through every language. The **KPIs** (K*) are measured by using the library for real
 (see PLAN §4.2) and decide the release. Management items (G0/UX/REL/...) are judged by people.
 
-"3 OS" = Windows, macOS, Linux. "5 targets" = win-x64, darwin-arm64, darwin-x64, linux-x64, linux-arm64.
+"3 OS" = Windows, macOS, Linux. The current npm distribution has eight native targets: Windows x64/arm64,
+macOS x64/arm64, and Linux x64/arm64 with glibc or musl. The main package retains all eight optional packages;
+the exact names and applicable installed runtimes are in [RELEASING.md](../RELEASING.md).
+Version 0.1 distributes the TypeScript/npm package on the Rust core. Python and published Rust packages belong
+to v0.2, following the [signed G0 decision](decisions/G0.md) and current W14/W21 cards in [PLAN.md](../PLAN.md).
+This matrix states required coverage, not a claim that every row has current qualification receipts.
 Owner = the work package that turns the item green. Contract tests are read-only for implementers. The API they exercise is frozen in `docs/api-contract.md`.
 
 ## Contract (36)
@@ -16,7 +21,7 @@ Owner = the work package that turns the item green. Contract tests are read-only
 | C-SPAWN-03 | A relative program path with a separator resolves against `cwd` (host cwd if none); a relative `cwd` resolves against the host cwd — identically on 3 OS | W03 |
 | C-ERR-01 | Errors per `docs/api-contract.md` §8 outcome table. Missing program → `NOT_FOUND`; not executable → `NOT_EXECUTABLE`; bad cwd → `INVALID_CWD`; every message names the value and the fix, identical text in all languages | W03 |
 | C-ERR-02 | Invalid inputs (negative/NaN durations, bad PTY size, negative limits, NUL bytes) → `INVALID_ARGUMENT` naming the field, before any process exists | W03 |
-| C-ENV-01 | `env` merges over the inherited env; `null` removes; clean-env gives only what was passed (+ documented OS-required vars on Windows); `PATH`/`Path` case-insensitive on Windows; non-ASCII round-trips | W03 |
+| C-ENV-01 | `env` merges over the inherited env; `null` removes; clean-env gives only what was passed plus the Windows entries documented in [API contract §3](api-contract.md#3-starting-a-process); `PATH`/`Path` case-insensitive on Windows; non-ASCII round-trips | W03 |
 | C-IO-01 | stdout/stderr are separate live streams (delivered before exit); `mergeStderr` gives one OS-level chronological stream; UTF-8 split across chunks decodes correctly; invalid UTF-8 → U+FFFD; bytes mode is exact; `lines()` splits, keeps the final unterminated line, and marks pieces of >1 MiB lines with `continues` | W10 |
 | C-IO-02 | The child never blocks on output: up to 16 MiB/stream buffered for an attached consumer, 1 MiB with none, the rest dropped and counted in `droppedBytes`; loss is reported in order (`lostBefore`, incl. a final item before EOF) with decoding/line assembly restarting at gaps; single consumer (second claim → `INVALID_ARGUMENT`), break detaches; `wait()`/`stop()` complete with a paused consumer and 50 MB unread | W10 |
 | C-IO-03 | `write` resolves when the pipe accepted the bytes, in call order; `closeStdin` flushes then closes, idempotent; spawn stdin is closed by default (`write` → `INVALID_ARGUMENT`); writing after close/exit → `CLOSED`, host never crashes; pending writes settle on exit/stop/timeout/cancel | W10 |
@@ -32,21 +37,21 @@ Owner = the work package that turns the item green. Contract tests are read-only
 | C-TMO-02 | Cancellation (AbortSignal / task cancel / KeyboardInterrupt / CancellationToken) kills the tree, reason `aborted`; an already-cancelled request runs nothing (`ABORTED`) | W09 |
 | C-HOST-01 | Rust host: main return, `process::exit`, uncaught panic, SIGINT/SIGTERM and hard kill leave trees as GUARANTEES declares per OS | W09 |
 | C-RS-01 | Rust idioms: `#[non_exhaustive]` `Error` with `code()`, `CancellationToken`, drop kills, the tokio executor is never blocked | W09 |
-| C-RS-02 | Every contract scenario passes through the Rust API on 5 targets | W09 |
+| C-RS-02 | Every contract scenario passes through the Rust core on the applicable native targets of the current release matrix | W09 |
 | C-PTY-01 | With `pty` the child sees a terminal of the requested size (default 80x24); `resize` (PtyChild only) updates it; invalid size → `INVALID_ARGUMENT`; resize after exit → `CLOSED`; `run()` with `pty` + `input` → `INVALID_ARGUMENT`; in `run()` pty output lands in `stdout`, `stderr` empty | W12 |
 | C-PTY-02 | Interactive exchange works (prompt → typed answer → reply) and `\x03` interrupts the foreground program on 3 OS | W12 |
 | C-PTY-03 | PTY output is UTF-8 safe, nothing printed before exit is lost, and the stream ends when the child exits — no hang, incl. Windows ConPTY | W12 |
 | C-PTY-04 | `stop()` on a PTY process ends its whole tree on 3 OS | W12 |
 | C-TS-01 | TS idioms and host: `for await`, `await using` (awaits `stop()`), `AbortSignal`, `OmniError.code`, `PipeChild`/`PtyChild` overloads, zero `any` in the d.ts; a live Child keeps the event loop alive; GC never kills a child; normal end / `process.exit()` / uncaught exception / SIGINT / SIGTERM / hard kill behave per GUARANTEES on Node, Bun, Deno | W13 |
-| C-TS-02 | Every contract scenario passes through TS on Node 22/24 (5 targets), Bun and Deno (3 OS) | W13 |
+| C-TS-02 | Every contract scenario passes through TS on Node 22/24, Bun and Deno for the current native release matrix; Deno is N/A on musl | W13 |
 | C-PY-01 (v0.2) | Python idioms and host: `with`/`async with`, KeyboardInterrupt and task cancel kill and re-raise, `CommandNotFoundError` is a `FileNotFoundError`, `.pyi` clean under `pyright --strict`, waits release the GIL; normal end / `sys.exit()` / uncaught exception / SIGINT / SIGTERM / hard kill behave per GUARANTEES | W15 |
 | C-PY-02 (v0.2) | Every contract scenario passes through Python sync and asyncio on CPython 3.10 and 3.14, 5 targets | W15 |
 | C-PAR-01 (v0.2) | The glossary (`docs/api-contract.md` §2) has ≤ 15 concepts and none of the excluded capabilities; every public function, option and result field of each language maps to it, and each concept exists in all 3 languages; CI fails on drift | W18 |
 | C-ARC-01 | All process semantics live in the Rust core; TS loads it via Node-API, Python via a CPython extension; binding sources never spawn/signal processes or implement timeouts | W18 |
 | C-GUA-01 | Every GUARANTEES row has per-OS status and links the scenario or KPI that proves it; CI fails on a missing link | W18 |
-| C-DOC-01 | The root README and guide lead with TypeScript (Python and Rust as equals); each language quickstart ≤ 10 lines; every portable README code block runs in CI on 3 OS. The closed Linux/systemd Bash service recipes run verbatim in Linux installed acceptance with exact source/package/block/command receipts and confirmed restoration; they are N/A only on macOS/Windows. Release qualification requires both; unknown or mixed recipes fail | W18 |
-| C-PKG-01 | Clean install with no compiler on 5 targets runs the hello example (= K9): npm / bun / deno in v0.1; pip / uv / cargo in v0.2 | W14 |
-| C-REL-01 | One tag publishes npm, PyPI and crates.io at the same version; post-publish smoke passes on 5 targets; CHANGELOG and SemVer 0.x policy published | W21 |
+| C-DOC-01 | The root README and guide lead with TypeScript in v0.1; Python and Rust package quickstarts belong to v0.2. Each language quickstart ≤ 10 lines; every portable README code block runs in CI on 3 OS. The closed Linux/systemd Bash service recipes run verbatim in Linux installed acceptance with exact source/package/block/command receipts and confirmed restoration; they are N/A only on macOS/Windows. Release qualification requires both; unknown or mixed recipes fail | W18 |
+| C-PKG-01 | Clean install without a compiler on all eight native targets runs the hello example (= K9) in applicable Node/Bun/Deno runtimes; Deno is N/A on musl. Main plus eight native npm packages share one version in v0.1; pip/uv/cargo distribution belongs to v0.2 | W14 |
+| C-REL-01 | The approved v0.1 release publishes eight native npm packages before the main package, all at one version, through verified trusted publishing; authorized registry smoke covers the applicable eight-target runtime matrix. The canonical Orchestra tag is mirrored; CHANGELOG and SemVer 0.x policy are published. PyPI and crates.io belong to v0.2; see RELEASING.md | W21 |
 
 Promises the deterministic scenarios cannot express are proven elsewhere, never dropped:
 - leaving scope (C-SCOPE-01): idiom tests;
@@ -107,5 +112,5 @@ Sandbox (phases 2–3):
 | PROTO-01 | Host↔supervisor channel suite (ADR-0005 R1, R2, R6, R7) | W04 |
 | SUP-U / SUP-W | Supervisor suites on Unix (incl. static musl) / Windows (ADR-0005 R3–R5, R8, R10) | W05 / W06 |
 | PTYSYS-U / PTYSYS-W | `pty` seam suite green on Unix / Windows | W12 / W12w |
-| QA-01 | QA harness runs workloads A–E in 3 languages vs stdlib and reports K1–K8 per OS | Q1 |
+| QA-01 | QA harness runs workloads A–E in Rust and TypeScript vs their standard libraries in v0.1, and reports the applicable K1–K8 per OS; Python joins in v0.2 | Q1 |
 | SBX-00 | Sandbox ADR + threat model — judged | S4 |

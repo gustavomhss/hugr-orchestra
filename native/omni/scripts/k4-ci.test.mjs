@@ -1,7 +1,7 @@
 // Validation controls for the release gate, using synthetic protocol records. The benchmark stays in qa/.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { judge, parseRecords, verifyArtifact } from "./k4-ci.mjs";
+import { artifactTarget, judge, parseRecords, verifyArtifact } from "./k4-ci.mjs";
 
 const record = (arm, pid, rt = pid) => ({ kind: "k4", workload: "K4", name: "spawn-exit", arm,
   pid_p50_us: pid, rt_p50_us: rt, samples: 1000 });
@@ -76,4 +76,35 @@ test("K4 refuses distribution artifacts from another source or with different bi
   }
   assert.throws(() => verifyArtifact({ ...proof, sha256: {} }, source, files));
   assert.throws(() => verifyArtifact({ ...proof, id: "linux-arm64-gnu" }, source, files));
+});
+
+test("native target selection refuses an unknown target or a different OS or CPU", () => {
+  assert.deepEqual(artifactTarget("darwin-arm64", "darwin", "arm64"),
+    { id: "darwin-arm64", host: { os: "darwin", cpu: "arm64" }, suffix: "" });
+  assert.equal(artifactTarget("win32-arm64-msvc", "win32", "arm64").suffix, ".exe");
+  assert.throws(() => artifactTarget("constructor", "linux", "x64"), /unsupported/);
+  assert.throws(() => artifactTarget("win32-arm64-msvc", "win32", "x64"), /executing host/);
+  assert.throws(() => artifactTarget("darwin-arm64", "linux", "arm64"), /executing host/);
+});
+
+test("Windows ARM64 proof binds installed executable hashes to the native build and exact source", () => {
+  const source = { head: "1".repeat(40), tree: "2".repeat(40), omniTree: "3".repeat(40) };
+  const files = { addon: { sha256: "a".repeat(64) }, supervisor: { sha256: "b".repeat(64) }, service: { sha256: "c".repeat(64) },
+    conpty: { sha256: "d".repeat(64) }, openConsole: { sha256: "e".repeat(64) }, conptyLicense: { sha256: "f".repeat(64) } };
+  const proof = { id: "win32-arm64-msvc", host: { os: "win32", cpu: "arm64" },
+    source: { headSHA: source.head, treeHash: source.tree, omniTreeHash: source.omniTree },
+    checks: { vendorConpty: { scope: "windows-distribution", cpu: "arm64", version: "1.25.261109001" } },
+    sha256: { "hugr_omni.node": files.addon.sha256, "hugr-omni-supervisor.exe": files.supervisor.sha256,
+      "hugr-omni-service.exe": files.service.sha256, "conpty.dll": files.conpty.sha256,
+      "OpenConsole.exe": files.openConsole.sha256, "LICENSE-Microsoft-ConPTY.txt": files.conptyLicense.sha256 } };
+  const packed = { id: proof.id, identity: { ...proof.host, runtime: "node" }, sha256: { ...proof.sha256 },
+    source: proof.source, vendorConpty: proof.checks.vendorConpty };
+  assert.doesNotThrow(() => verifyArtifact(proof, source, files, proof.id, packed));
+  assert.throws(() => verifyArtifact(proof, source, files, proof.id, null), /invalid installed package receipt/);
+  assert.throws(() => verifyArtifact(proof, source, files, proof.id, { ...packed, source: {} }), /installed package source/);
+  assert.throws(() => verifyArtifact(proof, source, files, proof.id, { ...packed, vendorConpty: {} }), /provenance/);
+  assert.throws(() => verifyArtifact(proof, source, { ...files, conpty: undefined }, proof.id, packed), /conpty\.dll differs/);
+  packed.sha256["hugr-omni-service.exe"] = "e".repeat(64);
+  assert.throws(() => verifyArtifact(proof, source, files, proof.id, packed), /installed package receipt/);
+  assert.throws(() => verifyArtifact(proof, source, { ...files, service: undefined }, proof.id), /build-artifacts receipt/);
 });

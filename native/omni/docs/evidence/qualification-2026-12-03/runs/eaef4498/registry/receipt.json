@@ -1,0 +1,98 @@
+{
+  "schema": "hugr-omni-public-registry-v1",
+  "candidate": "0.1.0",
+  "head": "eaef44988c90092278da85c0a33ea86c9eb4946c",
+  "started": "2026-12-03T17:26:33.155Z",
+  "manifestSha256": "5631782251b4af3d425d347d254b145bb5c19e1cfe60cd62e241f2440d94f664",
+  "registry": "https://registry.npmjs.org",
+  "authenticated": false,
+  "publisherAuthority": "NOT_VERIFIED",
+  "nameOwnership": "NOT_VERIFIED",
+  "meaning": "404 means no public metadata at the observed time; it does not reserve a name or prove publication permission.",
+  "packages": [
+    {
+      "name": "hugr-omni",
+      "url": "https://registry.npmjs.org/hugr-omni",
+      "observed": "2026-12-03T17:26:33.155Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-win32-x64-msvc",
+      "url": "https://registry.npmjs.org/hugr-omni-win32-x64-msvc",
+      "observed": "2026-12-03T17:26:33.245Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-win32-arm64-msvc",
+      "url": "https://registry.npmjs.org/hugr-omni-win32-arm64-msvc",
+      "observed": "2026-12-03T17:26:33.246Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-darwin-arm64",
+      "url": "https://registry.npmjs.org/hugr-omni-darwin-arm64",
+      "observed": "2026-12-03T17:26:33.246Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-darwin-x64",
+      "url": "https://registry.npmjs.org/hugr-omni-darwin-x64",
+      "observed": "2026-12-03T17:26:33.247Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-x64-gnu",
+      "observed": "2026-12-03T17:26:33.248Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-linux-arm64-gnu",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-arm64-gnu",
+      "observed": "2026-12-03T17:26:33.249Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-linux-x64-musl",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-x64-musl",
+      "observed": "2026-12-03T17:26:33.249Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    },
+    {
+      "name": "hugr-omni-linux-arm64-musl",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-arm64-musl",
+      "observed": "2026-12-03T17:26:33.250Z",
+      "httpStatus": 404,
+      "registryDate": "Thu, 03 Dec 2026 17:26:33 GMT",
+      "status": "PUBLIC_METADATA_ABSENT",
+      "candidatePublished": false
+    }
+  ],
+  "finished": "2026-12-03T17:26:33.445Z",
+  "status": "COMPLETE",
+  "existingCandidateNames": []
+}

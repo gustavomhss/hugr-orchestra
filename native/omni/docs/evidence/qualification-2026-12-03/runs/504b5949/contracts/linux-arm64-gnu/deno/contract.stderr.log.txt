@@ -1,0 +1,2 @@
+[0m[33mWarning[0m "overrides" field can only be specified in the workspace root package.json file.
+    at file:///home/runner/work/hugr-orchestra/hugr-orchestra/packages/core/package.json

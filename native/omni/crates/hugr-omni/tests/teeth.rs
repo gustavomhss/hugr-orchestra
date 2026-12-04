@@ -39,6 +39,28 @@ fn ledger_teeth() {
 /// those after a first step that fails as a product failure (`late-*`): a scenario is validated whole, at load.
 #[test]
 fn harness_failures_are_never_pending() {
+    let load = |arch: &str| {
+        let json = format!(r#"{{"id":"C-ENV-01.scope",{arch}"steps":[{{"run":["x"]}}]}}"#);
+        runner::Scenario::load(&json, "C-ENV-01.scope")
+    };
+    assert!(load("").unwrap().applies());
+    assert_eq!(
+        load(r#""arch":["x64"],"#).unwrap().applies(),
+        cfg!(target_arch = "x86_64")
+    );
+    assert_eq!(
+        load(r#""arch":["arm64"],"#).unwrap().applies(),
+        cfg!(target_arch = "aarch64")
+    );
+    for invalid in [
+        r#""arch":"x64","#,
+        r#""arch":[],"#,
+        r#""arch":["x86_64"],"#,
+        r#""arch":[null],"#,
+    ] {
+        assert!(load(invalid).err().is_some_and(|error| error.starts_with("arch")));
+    }
+
     let dir = std::env::temp_dir().join(format!("omni-teeth-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();

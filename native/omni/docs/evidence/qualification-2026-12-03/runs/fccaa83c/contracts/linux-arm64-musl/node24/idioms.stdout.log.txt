@@ -1,0 +1,20 @@
+ok      for await reads `output` chunk by chunk until the child ends
+ok      leaving a for await loop detaches the single consumer for good (lines() and output are one consumer)
+ok      await using: disposal is `stop()`, and the whole tree is gone when it resolves
+ok      AbortSignal: one already aborted throws or rejects ABORTED, and nothing runs
+ok      AbortSignal: aborting a launched child stops its tree and `wait()` reports `aborted`
+ok      AbortSignal: aborting a `run` rejects it with ABORTED
+ok      OmniError: an Error with a `code`, thrown synchronously by spawn and rejecting run
+ok      PipeChild and PtyChild: only a pipe child has closeStdin, only a terminal child has resize
+ok      a value index.d.ts does not allow is INVALID_ARGUMENT naming the field and the value: thrown by spawn, rejected by run and the methods
+ok      zero `any` in index.d.ts
+ok      host: when it ends normally, with nothing left to wait for, its whole tree is gone within 5000 ms
+ok      host: when it calls process.exit(), its whole tree is gone within 5000 ms
+ok      host: when it dies of an uncaught exception, its whole tree is gone within 5000 ms
+ok      host: when it is sent SIGINT, its whole tree is gone within 5000 ms
+ok      host: when it is sent SIGTERM, its whole tree is gone within 5000 ms
+ok      host: when it is hard killed (SIGKILL; TerminateProcess on Windows), its whole tree is gone within 5000 ms
+ok      a live Child keeps the event loop alive: a host that spawns and never awaits runs until the child ends, then ends by itself
+ok      GC never kills a child: every reference dropped and a collection forced, the child still runs, until the host dies
+ok      GC never kills a child after its root exited: the collected Child's live descendant still runs, until the host dies
+idioms: 19 passed, 0 failed (19 tests on linux/ts-node)

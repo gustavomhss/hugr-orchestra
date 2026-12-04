@@ -1,0 +1,30 @@
+ok      positive control: a correct library passes a scenario that uses every kind of step and matcher
+ok      every wrong expectation about a result is a product failure, whatever the matcher
+ok      a value of another type never matches: a number is not `true`, not "", not a string matcher's text
+ok      mutant: a wrong exit code is a product failure naming the step and expected vs got
+ok      mutant: a field that is undefined, not null is a product failure naming the step and expected vs got
+ok      mutant: an error that never comes is a product failure naming the step and expected vs got
+ok      mutant: the wrong error code is a product failure naming the step and expected vs got
+ok      mutant: a message without the fix is a product failure naming the step and expected vs got
+ok      mutant: an error that is not an OmniError is a product failure naming the step and expected vs got
+ok      mutant: output that ends before the marker is a product failure naming the step and expected vs got
+ok      mutant: a marker found in half a line is a product failure naming the step and expected vs got
+ok      mutant: a process list with the wrong parent is a product failure naming the step and expected vs got
+ok      mutant: an extra process in the list is a product failure naming the step and expected vs got
+ok      mutant: one process matched by two entries is a product failure naming the step and expected vs got
+ok      mutant: a process list with the wrong pids is a product failure naming the step and expected vs got
+ok      mutant: a read that saw another chunk count is a product failure naming the step and expected vs got
+ok      mutant: lines with a wrong piece flag is a product failure naming the step and expected vs got
+ok      mutant: a process the OS says is alive is a product failure naming the step and expected vs got
+ok      mutant: an error nobody expected is a product failure naming the step and expected vs got
+ok      mutant: a wait that never ends is a product failure naming the step and expected vs got
+ok      a read keeps the consumer between steps, and only `detach` lets go of it
+ok      a refused claim leaves the old consumer in place, and a gap ends the partial line
+ok      harness failures are never pending: every scenario mistake fails the suite, wherever it is
+ok      the ledger: a pending item that passes, an unknown ID, a repeated ID and a malformed line fail the suite
+ok      the regex table check can fail, and the engine is the subset (JS `u` flag, by code point)
+ok      the OS oracle tells a live process from a gone one
+ok      the OS oracle's reading of /proc, ps and tasklist: gone or a zombie is dead, anything unclear is unknown
+ok      a host marker is read from complete lines only, with exactly the pids it promises
+ok      the host learns its tree only once READY and every level have been seen, and then leaves the loop
+teeth: 29 passed, 0 failed (29 tests on linux/ts-node)

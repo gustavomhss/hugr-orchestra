@@ -177,8 +177,9 @@ try {
 
 ## 5. Environment and working directory
 
-`env` is merged over your own environment, and a `null` value removes a variable. `inheritEnv: false` starts from
-nothing: only `env` reaches the program (on Windows, plus `SystemRoot`, which most programs cannot start without).
+`env` merges over your own environment, and a `null` value removes a variable. With `inheritEnv: false`, Omni
+passes only `env` and, on Windows, `SystemRoot` unless explicitly set or removed. Native Windows ARM64 may also
+supply `PROCESSOR_ARCHITECTURE=ARM64`. See [the environment contract](../api-contract.md#3-starting-a-process).
 
 ```ts
 import { run } from "hugr-omni";
@@ -190,7 +191,7 @@ console.log(added.stdout.trim()); // hello true: your environment, plus GREETING
 
 // A clean environment has no PATH either, so the program is given by its full path...
 const clean = await run(process.execPath, ["-e", show], { inheritEnv: false, env: { GREETING: "hello" } });
-console.log(clean.stdout.trim()); // hello false: only GREETING
+console.log(clean.stdout.trim()); // hello false: GREETING is set and PATH is absent
 
 // ...or the PATH is passed on, and "node" is found by name again.
 const withPath = await run("node", ["-e", show], { inheritEnv: false, env: { GREETING: "hello", PATH: process.env.PATH ?? "" } });

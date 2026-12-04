@@ -1,0 +1,46 @@
+{
+  "id": "linux-arm64-gnu",
+  "source": {
+    "headSHA": "30b009cae572990ed495694f2a442b30eadec45e",
+    "treeHash": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+    "omniTreeHash": "484eac05dd99036bcf30f7b26de493dc50624b94"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "arm64"
+  },
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "libpthread.so.0",
+        "libdl.so.2"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "checks": {
+    "glibcFloor": "GLIBC_2.17"
+  },
+  "sha256": {
+    "hugr_omni.node": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a",
+    "hugr-omni-supervisor": "11080fb2ead0bffa961d7263cd2dea7e999637aab3bc643aa4b1452370c0f3cd",
+    "hugr-omni-service": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+  },
+  "deno": "required clean-install proof"
+}

@@ -1,11 +1,34 @@
-//! Little-endian primitives of a frame body.
+//! Little-endian frame primitives and private owned frame storage.
 
-use crate::ProtoError;
+use crate::{MAX_FRAME, Msg, ProtoError};
 
-#[derive(Default)]
 pub(super) struct Writer(Vec<u8>);
 
 impl Writer {
+    pub(super) fn new(msg: &Msg) -> Self {
+        let capacity = match msg {
+            Msg::Spawn(s) => {
+                // 65 fixed body bytes and the four-byte prefix. This hint never validates a message.
+                let size = 69usize
+                    .saturating_add(s.program.len())
+                    .saturating_add(s.cwd.len())
+                    .saturating_add(s.verbatim.as_ref().map_or(0, Vec::len));
+                let size = s
+                    .argv
+                    .iter()
+                    .fold(size, |n, a| n.saturating_add(4).saturating_add(a.len()));
+                s.env.iter().fold(size, |n, (k, v)| {
+                    n.saturating_add(8).saturating_add(k.len()).saturating_add(v.len())
+                })
+            }
+            _ => 64,
+        }
+        .min(MAX_FRAME + 4);
+        let mut bytes = Vec::with_capacity(capacity);
+        bytes.resize(4, 0);
+        Writer(bytes)
+    }
+
     pub(super) fn u8(&mut self, x: u8) -> &mut Self {
         self.0.push(x);
         self
@@ -35,8 +58,19 @@ impl Writer {
         self.0.extend_from_slice(b);
         Ok(self)
     }
-    pub(super) fn finish(self) -> Vec<u8> {
-        self.0
+    pub(super) fn finish(mut self, out: &mut Vec<u8>) -> Result<(), ProtoError> {
+        let size = self.0.len() - 4;
+        if size > MAX_FRAME {
+            return Err(ProtoError(format!("frame of {size} bytes is over the 1 MiB limit")));
+        }
+        // `new` reserves the prefix; only a completely validated frame changes the caller's bytes.
+        self.0[..4].copy_from_slice(&super::len(size)?.to_le_bytes());
+        if out.is_empty() {
+            *out = self.0;
+        } else {
+            out.extend_from_slice(&self.0);
+        }
+        Ok(())
     }
 }
 

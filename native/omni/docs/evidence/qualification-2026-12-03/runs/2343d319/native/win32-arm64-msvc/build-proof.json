@@ -1,0 +1,74 @@
+{
+  "id": "win32-arm64-msvc",
+  "source": {
+    "headSHA": "2343d319927cfc3f1ab6a00ef71d476e338f0736",
+    "treeHash": "47c2649dbde778b7bba2854ed526d5a124f318c1",
+    "omniTreeHash": "9b99ae6bef89adc609067cbae946ca40d9b30b47"
+  },
+  "host": {
+    "os": "win32",
+    "cpu": "arm64"
+  },
+  "binaries": {
+    "addon": {
+      "format": "pe",
+      "cpu": "arm64"
+    },
+    "supervisor": {
+      "format": "pe",
+      "cpu": "arm64"
+    },
+    "service": {
+      "format": "pe",
+      "cpu": "arm64"
+    }
+  },
+  "checks": {
+    "crtImports": {
+      "addon": [
+        "kernel32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "pdh.dll",
+        "powrprof.dll",
+        "advapi32.dll",
+        "ntdll.dll",
+        "psapi.dll",
+        "shell32.dll",
+        "oleaut32.dll",
+        "bcryptprimitives.dll",
+        "KERNEL32.dll"
+      ],
+      "supervisor": [
+        "kernel32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ws2_32.dll",
+        "advapi32.dll",
+        "userenv.dll",
+        "api-ms-win-security-base-l1-2-2.dll",
+        "bcryptprimitives.dll",
+        "KERNEL32.dll",
+        "ntdll.dll",
+        "WS2_32.dll"
+      ],
+      "service": [
+        "pdh.dll",
+        "kernel32.dll",
+        "powrprof.dll",
+        "advapi32.dll",
+        "ntdll.dll",
+        "psapi.dll",
+        "shell32.dll",
+        "oleaut32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "bcryptprimitives.dll",
+        "KERNEL32.dll"
+      ]
+    }
+  },
+  "sha256": {
+    "hugr_omni.node": "361f48d572b1fa14bcc70e9fec85733382e41dd5011174a3c58c6772fe038a96",
+    "hugr-omni-supervisor.exe": "68fac48a5b9281f772942f848f1a1707d8d7cca2b5878fd75ba8c0fe14e0bab8",
+    "hugr-omni-service.exe": "10ab89555cc0b4eae7307681fb605f077dcdd16f6abbea38276e377a8f7da187"
+  },
+  "deno": "required clean-install proof"
+}

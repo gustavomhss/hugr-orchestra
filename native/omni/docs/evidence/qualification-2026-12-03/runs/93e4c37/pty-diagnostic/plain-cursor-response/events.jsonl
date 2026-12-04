@@ -1,0 +1,103 @@
+{"elapsedMs": 93.93, "step": "prompt", "type": "ready", "pid": 57556, "transport": "os-pty"}
+{"elapsedMs": 738.352, "step": "prompt", "type": "output", "offset": 0, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 738.437, "step": "prompt", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 1, "responseHex": "1b5b313b3152", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 738.461, "step": "prompt", "type": "input-request", "id": 1, "cause": "cursor-response-intervention", "offset": 0, "hex": "1b5b313b3152"}
+{"elapsedMs": 738.885, "step": "prompt", "type": "ack", "id": 1, "bytes": 6}
+{"elapsedMs": 743.003, "step": "prompt", "type": "output", "offset": 4, "hex": "51413e20", "lostBefore": 0}
+{"elapsedMs": 743.064, "step": "say", "type": "input-request", "id": 2, "cause": "say", "offset": 6, "hex": "57726974652d4f7574707574202827514127202b202834302b3229290d"}
+{"elapsedMs": 743.373, "step": "say", "type": "output", "offset": 8, "hex": "1b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 743.833, "step": "say", "type": "ack", "id": 2, "bytes": 29}
+{"elapsedMs": 817.447, "step": "said", "type": "output", "offset": 13, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 817.541, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": "1b5b313b3552", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 817.573, "step": "said", "type": "input-request", "id": 3, "cause": "cursor-response-intervention", "offset": 35, "hex": "1b5b313b3552"}
+{"elapsedMs": 817.938, "step": "said", "type": "ack", "id": 3, "bytes": 6}
+{"elapsedMs": 840.603, "step": "said", "type": "output", "offset": 17, "hex": "1b5b306d1b5b39336d57", "lostBefore": 0}
+{"elapsedMs": 841.398, "step": "said", "type": "output", "offset": 27, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 850.463, "step": "said", "type": "output", "offset": 39, "hex": "1b5b39316d", "lostBefore": 0}
+{"elapsedMs": 850.797, "step": "said", "type": "output", "offset": 44, "hex": "3e201b5b306d1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 851.195, "step": "said", "type": "output", "offset": 128, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 851.836, "step": "said", "type": "output", "offset": 132, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b", "lostBefore": 0}
+{"elapsedMs": 852.095, "step": "said", "type": "output", "offset": 212, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 852.59, "step": "said", "type": "output", "offset": 224, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 852.873, "step": "said", "type": "output", "offset": 325, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 853.446, "step": "said", "type": "output", "offset": 329, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d28", "lostBefore": 0}
+{"elapsedMs": 853.746, "step": "said", "type": "output", "offset": 432, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 855.691, "step": "said", "type": "output", "offset": 444, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34", "lostBefore": 0}
+{"elapsedMs": 855.948, "step": "said", "type": "output", "offset": 557, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 856.475, "step": "said", "type": "output", "offset": 569, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d3430", "lostBefore": 0}
+{"elapsedMs": 856.735, "step": "said", "type": "output", "offset": 683, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 857.201, "step": "said", "type": "output", "offset": 695, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b", "lostBefore": 0}
+{"elapsedMs": 857.417, "step": "said", "type": "output", "offset": 819, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 857.868, "step": "said", "type": "output", "offset": 831, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b1b5b306d1b5b39376d32", "lostBefore": 0}
+{"elapsedMs": 858.131, "step": "said", "type": "output", "offset": 965, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 858.583, "step": "said", "type": "output", "offset": 977, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b1b5b306d1b5b39376d321b5b306d1b5b33376d291b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 858.828, "step": "said", "type": "output", "offset": 1129, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 859.331, "step": "said", "type": "output", "offset": 1133, "hex": "1b5b33393b34396d3e20", "lostBefore": 0}
+{"elapsedMs": 859.617, "step": "said", "type": "output", "offset": 1143, "hex": "1b5b306d1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d275141271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b39376d34301b5b306d1b5b39306d2b1b5b306d1b5b39376d321b5b306d1b5b33376d29291b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 859.879, "step": "said", "type": "output", "offset": 1300, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 861.521, "step": "said", "type": "output", "offset": 1304, "hex": "0d0a", "lostBefore": 0}
+{"elapsedMs": 878.151, "step": "said", "type": "output", "offset": 1306, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 1983.343, "step": "said", "type": "output", "offset": 1311, "hex": "514134320d0a", "lostBefore": 0}
+{"elapsedMs": 1984.189, "step": "prompt-after-say", "type": "output", "offset": 1317, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 1984.246, "step": "prompt-after-say", "type": "cursor-query", "requestHex": "1b5b366e", "row": 5, "col": 1, "responseHex": "1b5b353b3152", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 1984.268, "step": "prompt-after-say", "type": "input-request", "id": 4, "cause": "cursor-response-intervention", "offset": 41, "hex": "1b5b353b3152"}
+{"elapsedMs": 1984.617, "step": "prompt-after-say", "type": "ack", "id": 4, "bytes": 6}
+{"elapsedMs": 1986.325, "step": "prompt-after-say", "type": "output", "offset": 1321, "hex": "51413e201b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 1986.379, "step": "long", "type": "input-request", "id": 5, "cause": "long", "offset": 47, "hex": "57726974652d4f75747075742028274c4f27202b20274e4727293b2053746172742d536c6565702033300d"}
+{"elapsedMs": 1986.768, "step": "long", "type": "ack", "id": 5, "bytes": 43}
+{"elapsedMs": 1987.866, "step": "longing", "type": "output", "offset": 1330, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 1987.906, "step": "longing", "type": "cursor-query", "requestHex": "1b5b366e", "row": 5, "col": 5, "responseHex": "1b5b353b3552", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 1987.936, "step": "longing", "type": "input-request", "id": 6, "cause": "cursor-response-intervention", "offset": 90, "hex": "1b5b353b3552"}
+{"elapsedMs": 1988.274, "step": "longing", "type": "ack", "id": 6, "bytes": 6}
+{"elapsedMs": 1999.647, "step": "longing", "type": "output", "offset": 1334, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172741b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 1999.914, "step": "longing", "type": "output", "offset": 1486, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2000.274, "step": "longing", "type": "output", "offset": 1490, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 2000.525, "step": "longing", "type": "output", "offset": 1643, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2000.919, "step": "longing", "type": "output", "offset": 1647, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d531b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 2001.18, "step": "longing", "type": "output", "offset": 1801, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2001.628, "step": "longing", "type": "output", "offset": 1805, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c", "lostBefore": 0}
+{"elapsedMs": 2001.906, "step": "longing", "type": "output", "offset": 1952, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2002.302, "step": "longing", "type": "output", "offset": 1964, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c651b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 2002.58, "step": "longing", "type": "output", "offset": 2120, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2002.972, "step": "longing", "type": "output", "offset": 2124, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565", "lostBefore": 0}
+{"elapsedMs": 2003.228, "step": "longing", "type": "output", "offset": 2273, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2003.735, "step": "longing", "type": "output", "offset": 2285, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c656570", "lostBefore": 0}
+{"elapsedMs": 2003.985, "step": "longing", "type": "output", "offset": 2435, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2004.375, "step": "longing", "type": "output", "offset": 2447, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565701b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 2004.647, "step": "longing", "type": "output", "offset": 2610, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2005.194, "step": "longing", "type": "output", "offset": 2622, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565701b5b306d1b5b33393b34396d201b5b306d1b5b39376d33", "lostBefore": 0}
+{"elapsedMs": 2005.445, "step": "longing", "type": "output", "offset": 2795, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2005.941, "step": "longing", "type": "output", "offset": 2807, "hex": "1b5b306d1b5b39336d57726974652d4f75747075741b5b306d1b5b33393b34396d201b5b306d1b5b33376d281b5b306d1b5b33366d274c4f271b5b306d1b5b33393b34396d201b5b306d1b5b39306d2b1b5b306d1b5b33393b34396d201b5b306d1b5b33366d274e47271b5b306d1b5b33376d293b1b5b306d1b5b33393b34396d201b5b306d1b5b39336d53746172742d536c6565701b5b306d1b5b33393b34396d201b5b306d1b5b39376d33301b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 2006.197, "step": "longing", "type": "output", "offset": 2989, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2006.567, "step": "longing", "type": "output", "offset": 2993, "hex": "0d0a", "lostBefore": 0}
+{"elapsedMs": 2008.822, "step": "longing", "type": "output", "offset": 2995, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 2011.751, "step": "longing", "type": "output", "offset": 3000, "hex": "4c4f4e470d0a", "lostBefore": 0}
+{"elapsedMs": 2011.804, "step": "ctrl-c", "type": "input-request", "id": 7, "cause": "ctrl-c", "offset": 96, "hex": "03"}
+{"elapsedMs": 2012.146, "step": "ctrl-c", "type": "ack", "id": 7, "bytes": 1}
+{"elapsedMs": 2168.64, "step": "prompt-after-ctrl-c", "type": "output", "offset": 3006, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 2168.735, "step": "prompt-after-ctrl-c", "type": "cursor-query", "requestHex": "1b5b366e", "row": 10, "col": 1, "responseHex": "1b5b31303b3152", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 2168.757, "step": "prompt-after-ctrl-c", "type": "input-request", "id": 8, "cause": "cursor-response-intervention", "offset": 97, "hex": "1b5b31303b3152"}
+{"elapsedMs": 2169.093, "step": "prompt-after-ctrl-c", "type": "ack", "id": 8, "bytes": 7}
+{"elapsedMs": 2170.99, "step": "prompt-after-ctrl-c", "type": "output", "offset": 3010, "hex": "51413e201b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 2171.055, "step": "exit", "type": "input-request", "id": 9, "cause": "exit", "offset": 104, "hex": "6578697420300d"}
+{"elapsedMs": 2171.43, "step": "exit", "type": "ack", "id": 9, "bytes": 7}
+{"elapsedMs": 2172.431, "step": "exited", "type": "output", "offset": 3019, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 2172.479, "step": "exited", "type": "cursor-query", "requestHex": "1b5b366e", "row": 10, "col": 5, "responseHex": "1b5b31303b3552", "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 2172.504, "step": "exited", "type": "input-request", "id": 10, "cause": "cursor-response-intervention", "offset": 111, "hex": "1b5b31303b3552"}
+{"elapsedMs": 2172.886, "step": "exited", "type": "ack", "id": 10, "bytes": 7}
+{"elapsedMs": 2174.104, "step": "exited", "type": "output", "offset": 3023, "hex": "1b5b306d1b5b39336d651b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 2174.352, "step": "exited", "type": "output", "offset": 3041, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2174.741, "step": "exited", "type": "output", "offset": 3045, "hex": "1b5b306d1b5b39336d6578", "lostBefore": 0}
+{"elapsedMs": 2174.989, "step": "exited", "type": "output", "offset": 3056, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2175.384, "step": "exited", "type": "output", "offset": 3068, "hex": "1b5b306d1b5b39336d657869", "lostBefore": 0}
+{"elapsedMs": 2175.639, "step": "exited", "type": "output", "offset": 3080, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2176.267, "step": "exited", "type": "output", "offset": 3092, "hex": "1b5b306d1b5b39326d657869741b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 2176.502, "step": "exited", "type": "output", "offset": 3113, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2177.145, "step": "exited", "type": "output", "offset": 3117, "hex": "1b5b306d1b5b39326d657869741b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 2177.39, "step": "exited", "type": "output", "offset": 3143, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2177.807, "step": "exited", "type": "output", "offset": 3155, "hex": "1b5b306d1b5b39326d657869741b5b306d1b5b33393b34396d201b5b306d1b5b39376d30", "lostBefore": 0}
+{"elapsedMs": 2178.048, "step": "exited", "type": "output", "offset": 3191, "hex": "1b5b33393b34396d1b5b306d", "lostBefore": 0}
+{"elapsedMs": 2178.608, "step": "exited", "type": "output", "offset": 3203, "hex": "0d0a", "lostBefore": 0}
+{"elapsedMs": 2180.528, "step": "exited", "type": "output", "offset": 3205, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 3236.522, "step": "exited", "type": "eof"}
+{"elapsedMs": 3337.388, "step": "exited", "type": "exit", "code": 0}

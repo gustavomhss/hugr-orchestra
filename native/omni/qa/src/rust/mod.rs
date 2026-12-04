@@ -50,6 +50,11 @@ pub fn main(args: &[String]) -> ExitCode {
     };
     let mut runner = Runner::new(setup, arm);
     let done = rt.block_on(async {
+        if oracle::prepares_console(workload, arm.name()) {
+            tokio::time::timeout(oracle::CONSOLE_SETUP_WITHIN, prepare_console(&runner))
+                .await
+                .map_err(|_| "the supervisor console handshake timed out".to_owned())??;
+        }
         match workload.as_str() {
             "QA-A" => suites::tests(&mut runner).await,
             "QA-B" => suites::dev_server(&mut runner).await,
@@ -73,6 +78,28 @@ pub fn main(args: &[String]) -> ExitCode {
             ExitCode::from(3)
         }
     }
+}
+
+async fn prepare_console(runner: &Runner) -> Result<(), String> {
+    let ctx = runner.context(format!("{}-console-", runner.setup.run));
+    let mut spec = ctx.fixture(&["ready", "read-line", "exit=0"]);
+    spec.stdin_pipe = true;
+    let mut child = arm::spawn(Arm::Omni, spec, &ctx)?;
+    let probe = ctx.probe();
+    let [fixture] = probe.roots.as_slice() else {
+        return Err("the console handshake did not record exactly one fixture identity".into());
+    };
+    let within = Duration::from_secs(5);
+    child.expect("READY\n", within).await?;
+    runner
+        .oracle
+        .pin_console(*fixture, oracle::CONSOLE_SETUP_WITHIN)
+        .await?;
+    child.write("release\n").await?;
+    if child.wait(within).await? != Some(0) {
+        return Err("the console handshake fixture did not exit successfully".into());
+    }
+    Ok(())
 }
 
 /// One task's context: its marker (in the environment of everything it starts), the roots it started, and its start.
@@ -164,8 +191,12 @@ impl Runner {
     /// A fresh task context.
     pub fn ctx(&mut self) -> Ctx {
         self.next += 1;
+        self.context(format!("{}-{}-{}-", self.setup.run, self.arm.name(), self.next))
+    }
+
+    fn context(&self, tag: String) -> Ctx {
         Ctx {
-            tag: format!("{}-{}-{}-", self.setup.run, self.arm.name(), self.next),
+            tag,
             setup: self.setup.clone(),
             roots: Arc::default(),
             since: oracle::filetime_now(),

@@ -25,6 +25,10 @@ use super::create::create;
 use super::{cmdline, job};
 use crate::pty_windows::{self, ConPty, ConPtyEnds};
 
+mod env;
+
+pub(super) use env::EnvMemo;
+
 /// A started root; dropping it before it is recorded ends it (KILL_ON_JOB_CLOSE).
 pub(super) struct Root {
     pub pid: u32,
@@ -63,14 +67,19 @@ fn os_failure(what: &str, e: &io::Error) -> Failure {
 }
 
 fn text(bytes: &[u8], what: &str) -> Result<Vec<u16>, Failure> {
-    cmdline::wide(bytes).ok_or_else(|| invalid(format!("{what} is not valid WTF-8 or contains NUL")))
+    cmdline::wide(bytes).ok_or_else(|| bad_text(what))
+}
+
+fn bad_text(what: &str) -> Failure {
+    invalid(format!("{what} is not valid WTF-8 or contains NUL"))
 }
 
 /// Starts `s`. `channel` is the host pipe, which a transferred handle may never be. `watch` sees the Job
 /// before any process exists in it.
 pub(super) fn spawn(
-    s: &Spawn,
+    s: &mut Spawn,
     channel: RawHandle,
+    env_memo: &mut EnvMemo,
     watch: impl FnOnce(&OwnedHandle) -> io::Result<()>,
 ) -> Result<Root, Failure> {
     let stdio = take_stdio(s, channel)?;
@@ -143,7 +152,7 @@ pub(super) fn spawn(
     };
     let mut line = line.map_err(invalid)?;
     line.push(0);
-    let env = env_block(&s.env)?;
+    let env = env_memo.get(&mut s.env)?;
     let job = job::create().map_err(|e| os_failure("job", &e))?;
     watch(&job).map_err(|e| os_failure("job completion port", &e))?;
     // A terminal root: the ConPTY path is laid out step by step in `pty_windows`; `create` below is its step 5.
@@ -155,7 +164,7 @@ pub(super) fn spawn(
         None => None,
     };
     let pc = pty.as_ref().map(|(p, _)| p.handle());
-    match create(&app, &mut line, &env, &cwd, &job, stdio.as_ref(), pc) {
+    match create(&app, &mut line, env, &cwd, &job, stdio.as_ref(), pc) {
         Ok((pid, process)) => Ok(Root { pid, process, job, pty }),
         Err(e) => {
             if let Some((p, _)) = pty {
@@ -258,34 +267,4 @@ fn cmd_exe() -> io::Result<Vec<u16>> {
         }
         buf.resize(n, 0);
     }
-}
-
-/// `KEY=VALUE\0...\0`, sorted by name ignoring ASCII case (the order Windows documents for the block).
-fn env_block(env: &[(Vec<u8>, Vec<u8>)]) -> Result<Vec<u16>, Failure> {
-    let mut vars = Vec::with_capacity(env.len());
-    for (k, v) in env {
-        let key = text(k, "environment name")?;
-        // A leading `=` is legal (the hidden per-drive `=C:` variables); one anywhere else is not.
-        if key.is_empty() || key.iter().skip(1).any(|&c| c == u16::from(b'=')) {
-            return Err(invalid(format!(
-                "environment name {:?} is empty or contains `=`",
-                String::from_utf16_lossy(&key)
-            )));
-        }
-        vars.push((key, text(v, "environment value")?));
-    }
-    let upper = |c: &u16| if (97..=122).contains(c) { c - 32 } else { *c };
-    vars.sort_by(|a, b| a.0.iter().map(upper).cmp(b.0.iter().map(upper)));
-    let mut block = Vec::new();
-    for (k, v) in vars {
-        block.extend(k);
-        block.push(u16::from(b'='));
-        block.extend(v);
-        block.push(0);
-    }
-    if block.is_empty() {
-        block.push(0);
-    }
-    block.push(0);
-    Ok(block)
 }

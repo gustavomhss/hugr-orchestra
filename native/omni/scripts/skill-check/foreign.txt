@@ -24,6 +24,7 @@ READY                      # fixture marker
 
 # Environment variables and constants
 PATH                       # environment variable
+PROCESSOR_ARCHITECTURE     # built-in Windows environment variable
 PS1                        # bash prompt variable
 TEST_FILTER                # scripts/ci.mjs input
 RELEASE                    # scripts/ci.mjs input
