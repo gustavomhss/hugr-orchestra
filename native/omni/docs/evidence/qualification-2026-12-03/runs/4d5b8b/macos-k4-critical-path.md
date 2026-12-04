@@ -57,6 +57,19 @@ attribute it to CPU time or a particular scheduler event.
 [arm64 raw trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47239245437/artifacts/15791465480)
 · [x64 raw trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47239245437/artifacts/15790352796)
 
+The table below subtracts the union of full-inventory spans overlapping the entire observed host
+PID window from each total latency, then recomputes the median of the same 40 pairs. Negative
+residual means below the same trace's comparison limit. No inventory overlapped the post-dispatch
+part of the window. Some overlapped host preparation before send, so the arithmetic removes elapsed
+time that also contains host work and represents an optimistic bound.
+
+| Target and host | Median before subtraction | Median after subtraction | Comparison limit | Residual |
+| --- | ---: | ---: | ---: | ---: |
+| ARM64 Rust | 896.126 µs | 697.334 µs | 732.604 µs | −35.271 µs |
+| Intel Rust | 3,909.451 µs | 3,449.284 µs | 3,564.648 µs | −115.364 µs |
+| ARM64 Node | 1,112.938 µs | 1,091.480 µs | 1,087.687 µs | +3.793 µs |
+| Intel Node | 3,995.777 µs | 3,995.777 µs | 4,160.521 µs | −164.745 µs |
+
 The same-host paired comparison reduced the number of inventory calls with passive coalescing but
 left roughly half of the steady Rust ingress spans overlapping inventory. The separate native action
 diagnostic found no semantics-preserving launch action that recovers the historical deficits.
