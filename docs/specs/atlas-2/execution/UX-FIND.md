@@ -306,3 +306,10 @@ revisão também corrigiu a origem da Biblioteca Genesis, o estado de navegaçã
 fora do mapa, as descrições do mapa derivadas de candidatos, a autoridade
 ausente em Fatos e a apresentação dos alertas governantes em Ownership.
 Criticidade do território e autoridade sobre fatos têm rótulos próprios.
+
+No Desktop isolado, a fonte `bac4b36322` abriu Memória no agente padrão,
+manteve a aba de tarefas ao trocar de agente e mostrou em Atividade as quatro
+entradas reais do diário de entregas. A regressão Playwright cobre dois
+agentes com regras diferentes e verifica que a tarefa de um não aparece no
+outro. O snapshot Linux `d193ecb3c4ba7e37d1590cdc345572087bde58fd` foi enviado
+ao GitHub. O launcher expirou enquanto aguardava o início do workflow.
