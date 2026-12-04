@@ -207,9 +207,7 @@ fn scratch_repo(ctx: &Ctx) -> Result<std::path::PathBuf, String> {
             use std::process::Stdio;
             git.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
         }
-        let status = git
-            .status()
-            .map_err(|e| format!("git {args:?}: {e}"))?;
+        let status = git.status().map_err(|e| format!("git {args:?}: {e}"))?;
         if !status.success() {
             return Err(format!("git {args:?}: {status}"));
         }

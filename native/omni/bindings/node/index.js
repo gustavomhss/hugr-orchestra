@@ -137,11 +137,8 @@ class OmniError extends Error {
     if (result != null) this.result = result;
   }
 }
-/**
- * `inheritEnv` (default `true`) inherits the environment JS sees, `process.env` (WP-H): under Bun, writes to it reach
- * neither the C environment nor a child otherwise. The addon gets `inheritEnv: false` with that environment merged under
- * `env`; names are compared ignoring case on Windows, so `Path` and `PATH` never both reach the child (H8). Anything
- * index.d.ts does not allow is passed through unchanged, for the addon to refuse with its usual message.
+/** Snapshot the calling JS runtime's `process.env`, including worker-local changes (WP-H).
+ * Merge Windows names case-insensitively and forward unsupported options for the addon's usual validation.
  */
 function withEnv(options = {}) {
   if (options === null || typeof options !== "object" || (options.inheritEnv !== undefined && options.inheritEnv !== true)) return options;
@@ -150,15 +147,10 @@ function withEnv(options = {}) {
   const env = {};
   const spelled = process.platform === "win32" ? new Map() : undefined;
   const put = (name, value) => {
-    if (spelled === undefined) {
-      // Explicit overrides still move an inherited key to its assignment position.
-      delete env[name];
-    } else {
-      const key = name.toUpperCase();
-      const before = spelled.get(key);
-      if (before !== undefined) delete env[before];
-      spelled.set(key, name);
-    }
+    const key = spelled === undefined ? name : name.toUpperCase();
+    const before = spelled === undefined ? name : spelled.get(key);
+    if (before !== undefined) delete env[before];
+    spelled?.set(key, name);
     env[name] = value;
   };
   for (const [name, value] of Object.entries(process.env)) {
