@@ -6,12 +6,20 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
-- O candidato `ef927b0` passou os seis jobs Linux, incluindo o K4 original. As quatro lanes nativas
-  tinham K9 verde com um único pacote principal POSIX. A integração continua bloqueada pelos gates nativos.
-  Os hashes e vereditos estão no [recibo atual](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md).
+- O K4 nativo original no checkout `2343d319` passou nas quatro métricas nos dois macOS.
+  No Windows, só Rust até PID falhou em cada arquitetura. x64 registrou 1.161,900 µs ante 980,700 µs.
+  ARM64 registrou 1.870,900 µs ante 1.859,125 µs. O mesmo checkout encerrou o gate Linux com quatro
+  jobs verdes e duas falhas de rustfmt. K4 Linux, full QA e negativo ficaram NOT_RUN.
+  [Recibos e hashes das duas execuções](docs/evidence/qualification-2026-12-03/runs/2343d319/README.md)
+- O owner aprovou o adendo C-ENV-01 limitado à entrada opcional `PROCESSOR_ARCHITECTURE=ARM64`
+  fornecida pelo SO no Windows ARM64 nativo e o uso do ConPTY Microsoft assinado `1.25.261109001`
+  no candidato de distribuição Windows x64 e ARM64. O registro separa essas duas decisões das fontes
+  medidas e da autorização necessária para publicar.
+- O baseline Linux `ef927b0` conserva seus seis jobs verdes, incluindo K4 original, QA completo e negativo.
+  Na rodada daquele SHA, as quatro lanes nativas passaram K9 com o mesmo main POSIX e falharam em etapas
+  posteriores da qualificação. [Baseline e recibos](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md)
 - Os [controles nativos de recuperação](docs/evidence/qualification-2026-12-03/runs/ef927b0/native-recovery.md)
-  vinculam o head isolado de cada check, os diagnósticos confirmados e as correções ainda pendentes de
-  QA/K4 completos. O PR #1843 permanece no head original enquanto os controles são executados.
+  vinculam cada diagnóstico e cada resultado do pacote de teste à própria fonte. A qualificação integrada segue aberta.
 - O owner autorizou os quatro runners macOS/Windows em 2026-12-03. A matriz inicial de pacote e K9
   [47206154107](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47206154107) usa o SHA r23.
   Contrato, QA e K4 nativos precisam de resultados próprios no candidato.
