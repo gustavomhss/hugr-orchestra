@@ -8,6 +8,8 @@ import { join } from "node:path";
 import { run, spawn, spawnPty } from "./arm.mjs";
 import { lost, setup } from "./runner.mjs";
 
+import { windowsPowerShellDiagnostic } from "./windows-ps-trace.mjs";
+
 const SLACK = 10_000;
 const tail = (text) => text.split("\n").slice(-8).join("\n");
 const ok = (r) => r.how === "exit" && r.code === 0;
@@ -68,7 +70,7 @@ export async function shells(runner) {
   if (runner.arm !== "omni") throw new Error("QA-C has no std arm: the stdlib has no terminal");
   const STEP = 20_000;
   const all = JSON.parse(readFileSync(join(setup.root, "qa/workloads/shells.json"), "utf8")).shells;
-  for (const shell of all.filter((s) => s.os.includes(setup.os))) {
+  for (const shell of all.filter((s) => s.os.includes(setup.os) && (!windowsPowerShellDiagnostic || s.name === "powershell"))) {
     const ctx = runner.ctx();
     const body = async () => {
       const sh = spawnPty(ctx.spec(shell.program, shell.args, { env: { ...ctx.env, ...shell.env } }), ctx);

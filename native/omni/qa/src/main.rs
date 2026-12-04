@@ -15,6 +15,7 @@ mod record;
 mod report;
 mod rust;
 mod setup;
+mod windows_ps_trace;
 
 use std::process::ExitCode;
 

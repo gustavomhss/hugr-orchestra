@@ -49,7 +49,8 @@ pub async fn shells(runner: &mut Runner) -> Result<(), String> {
     if runner.arm != Arm::Omni {
         return Err("QA-C has no std arm: the stdlib has no terminal".into());
     }
-    for shell in load(&runner.setup.root)? {
+    let diagnostic = crate::windows_ps_trace::enabled();
+    for shell in load(&runner.setup.root)?.into_iter().filter(|shell| !diagnostic || shell.name == "powershell") {
         let ctx = runner.ctx();
         let name = shell.name.clone();
         let body = Box::pin({

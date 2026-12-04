@@ -1,6 +1,7 @@
 // One terminal-output reader shared by expect, write and wait. A timeout never discards its pending work.
 import { StringDecoder } from "node:string_decoder";
 import { Terminal } from "./terminal.mjs";
+import { trace } from "./windows-ps-trace.mjs";
 
 export class TerminalStream {
   #items;
@@ -37,17 +38,22 @@ export class TerminalStream {
     this.#pending = undefined;
     this.#processing = (async () => {
       if (item.done) {
+        trace("eof", "");
         this.#ended = true;
         const tail = this.#decoder.end();
         this.#terminal.push(tail);
         this.consume(tail);
         return false;
       }
+      trace("output", item.value.data, item.value.lostBefore ?? 0);
       if (item.value.lostBefore > 0) throw new Error("QA terminal output bytes were lost");
       const text = typeof item.value.data === "string" ? item.value.data : this.#decoder.write(Buffer.from(item.value.data));
       const replies = this.#terminal.push(text, item.value.lostBefore ?? 0);
       // The chunk was acquired. Finish its replies before racing the operation again; never retry a write.
-      for (const reply of replies) await this.child.write(reply);
+      for (const reply of replies) {
+        trace("cpr", reply);
+        await this.child.write(reply);
+      }
       this.consume(text);
       return true;
     })();
@@ -70,6 +76,7 @@ export class TerminalStream {
   }
 
   write(data) {
+    trace("input", data);
     return this.#during(() => this.child.write(data), Infinity);
   }
 

@@ -3,9 +3,10 @@
 use std::future::Future;
 use std::time::Instant;
 
-use hugr_omni::{Child, Output};
+use hugr_omni::{Child, Data, Output};
 
 use super::{Seen, Terminal};
+use crate::windows_ps_trace as trace;
 
 #[cfg(test)]
 mod tests;
@@ -26,14 +27,18 @@ pub(super) trait Writer {
 
 impl Reader for Output {
     async fn next(&mut self) -> Option<Result<OutputChunk, String>> {
-        Output::next(self).await.map(|chunk| {
-            chunk
-                .map(|chunk| OutputChunk {
-                    text: chunk.data.to_string(),
-                    lost: chunk.lost_before.unwrap_or(0),
-                })
-                .map_err(|e| e.to_string())
-        })
+        match Output::next(self).await {
+            Some(Ok(chunk)) => {
+                let lost = chunk.lost_before.unwrap_or(0);
+                let text = match chunk.data {
+                    Data::Text(text) => text,
+                    Data::Bytes(bytes) => trace::read(&bytes, lost),
+                };
+                Some(Ok(OutputChunk { text, lost }))
+            }
+            Some(Err(error)) => Some(Err(error.to_string())),
+            None => trace::finish().map(|text| Ok(OutputChunk { text, lost: 0 })),
+        }
     }
 }
 
@@ -119,6 +124,7 @@ async fn consume(
     let replies = terminal.feed(&chunk.text, chunk.lost);
     seen.push(&chunk.text);
     for reply in replies? {
+        trace::record("cpr", reply.as_bytes(), 0);
         bounded(until, writer.write(&reply)).await?;
     }
     Ok(true)

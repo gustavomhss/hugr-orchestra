@@ -8,6 +8,7 @@
 import { spawn as cpSpawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { TerminalStream } from "./terminal-stream.mjs";
+import { windowsPowerShellDiagnostic } from "./windows-ps-trace.mjs";
 
 const windows = process.platform === "win32";
 const omni = createRequire(import.meta.url)("../../bindings/node/index.js");
@@ -40,7 +41,8 @@ export function spawnPty(spec, ctx) {
   const from = ctx.now();
   let child;
   try {
-    child = omni.spawn(spec.program, spec.args, { cwd: spec.cwd, env: spec.env, pty: { cols: 100, rows: 30 } });
+    child = omni.spawn(spec.program, spec.args, { cwd: spec.cwd, env: spec.env, pty: { cols: 100, rows: 30 },
+      ...(windowsPowerShellDiagnostic ? { text: false } : {}) });
   } catch (e) {
     if (e.code === "NOT_FOUND") return null;
     throw e;

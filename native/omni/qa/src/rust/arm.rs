@@ -142,7 +142,11 @@ pub fn spawn_pty(spec: Spec, ctx: &Ctx) -> Result<Option<Proc>, String> {
         cols: terminal::COLS,
         rows: terminal::ROWS,
     };
-    let child = match command(&spec).pty(size).spawn_pty() {
+    let mut cmd = command(&spec);
+    if crate::windows_ps_trace::enabled() {
+        cmd.text(false);
+    }
+    let child = match cmd.pty(size).spawn_pty() {
         Ok(child) => child,
         Err(e) if e.code() == ErrorCode::NotFound => return Ok(None),
         Err(e) => return Err(e.to_string()),
@@ -274,6 +278,9 @@ impl OmniProc {
     }
 
     async fn write(&mut self, data: &str) -> Result<(), String> {
+        if self.terminal.is_some() {
+            crate::windows_ps_trace::record("input", data.as_bytes(), 0);
+        }
         let writing = async { self.child.write(data).await.map_err(|e| e.to_string()) };
         match &mut self.terminal {
             Some(terminal) => {
