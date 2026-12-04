@@ -366,3 +366,23 @@ capítulo durante a atualização. As correções foram qualificadas na fonte
 Os resultados negativos continuam preservados. A amostra visual abriu 16 das
 299 capturas, com observações específicas para Memória e Ownership; essa
 qualificação não altera o estado de aceite humano ou do acabamento.
+
+## 14. Da evidência à próxima ação
+
+A [rodada seguinte](UX-EVIDENCE-ACTION.md) conserva a prioridade funcional
+antes do acabamento. O baseline acrescenta somente quatro specs ao produto
+`557a1e89` e reproduz sete falhas. A fonte corrigida `3b3662eb` mantém esses
+sete casos sem alteração e também executa as jornadas anteriores. Os recibos
+da rodada vinculam a prova à fonte, seleção, artefato e inspeção correspondente.
+O run `47262703348` passou **22/22**, sem skip, flaky ou retry. A amostra visual
+abriu 12 PNGs: dois diagnósticos anteriores e dez capturas corrigidas. A prévia
+de publicação Own ainda conserva título/etapas genéricos de contexto e entrega;
+essa pendência de significado está registrada, sem aceite global da UX.
+
+A busca de checkpoint deve levar ao registro encontrado, a origem deve distinguir
+registro de arquivo, Ownership deve oferecer suas ações e a próxima preparação
+deve corresponder ao contexto anunciado. Relações de Fatos conservam o manifesto
+de origem. Fechar e descartar têm efeitos diferentes e explícitos. Essas mudanças
+e as capturas de fixture não substituem a vinculação ao ambiente dos participantes
+ou a coleta humana. `sessions: []` permanece vazio: **0/5 / NOT_GRANTED**.
+Acabamento visual **NOT_ACCEPTED**, C05 fechado e performance encerrada permanecem.

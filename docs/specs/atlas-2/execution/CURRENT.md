@@ -45,3 +45,12 @@ de `650fe870`, com foco em Memória, Ownership, identidade das leituras e
 recuperação explícita. O responsável mantém o acabamento visual rejeitado e
 prioriza o funcionamento dos percursos. A qualificação desta rodada tem
 fonte e recibos próprios; não altera os encerramentos nem o aceite humano.
+
+A [continuidade da evidência à ação](UX-EVIDENCE-ACTION.md) parte de `557a1e89`.
+Ela reproduz sete falhas em novos cenários sobre o produto anterior e corrige
+busca e origem de Memória, ações de Ownership, relações de Fatos e fechamento/
+descarte de preparação. Fonte, execução, imagens e limites têm recibos próprios
+no PR #1869: **22/22 jornadas**, tipos de sete pacotes e guards aprovados na
+fonte `3b3662eb`. Foram inspecionados 12 PNGs, incluindo dois diagnósticos do
+baseline. A nomenclatura genérica da prévia Own segue registrada como pendência
+semântica; a qualificação permanece separada de uso humano e do aceite visual.
