@@ -109,7 +109,7 @@ export function AtlasDiscoveryWorkspace(props: AtlasViewProps & { active: boolea
                 />
               </label>
             </div>
-            <GenesisKnowledgeResults query={(props.route.query.genesisSearch ?? "").trim().toLowerCase()} />
+            <GenesisKnowledgeResults inline query={(props.route.query.genesisSearch ?? "").trim().toLowerCase()} />
           </Show>
           <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "unavailable"}>
             <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => atlas.refresh()} />

@@ -156,9 +156,7 @@ export async function queryPlanResultSave(h: CaptureHarness) {
     .getByRole("navigation", { name: "Navegação do Atlas", exact: true })
     .getByRole("link", { name: "Explorar", exact: true })
     .click()
-  await expect(
-    h.surface("explorer").locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`),
-  ).toBeEnabled()
+  await expect(h.page.getByRole("heading", { name: "Conhecimento", exact: true })).toBeVisible()
   await expect(query).toBeHidden()
   await h.page.goBack()
   await expect(h.page).toHaveURL(location)

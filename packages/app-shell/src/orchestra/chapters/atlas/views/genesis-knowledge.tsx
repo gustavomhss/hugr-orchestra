@@ -1,4 +1,4 @@
-import { createMemo, For, Show } from "solid-js"
+import { createMemo, createSignal, For, Show } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "../atlas-context"
@@ -61,7 +61,7 @@ export function GenesisKnowledgeNotice(props: { heading?: boolean } = {}) {
   )
 }
 
-export function GenesisKnowledgeResults(props: { query: string }) {
+export function GenesisKnowledgeResults(props: { query: string; inline?: boolean }) {
   const atlas = useAtlas()
   const language = useLanguage()
   const knowledge = () => {
@@ -84,109 +84,135 @@ export function GenesisKnowledgeResults(props: { query: string }) {
           ),
         ),
   )
-  const link = (patch: AtlasQueryPatch) => atlasHref("explore", "", { ...query(), corpus: "genesis", ...patch })
+  const link = (patch: AtlasQueryPatch) => atlasHref("explore", "", { ...query(), surface: "knowledge", corpus: "genesis", ...patch })
   const clearSelection = { gdoc: "", gsource: "", gitem: "", gsection: "", gexcerpt: "" }
   return (
     <Show when={knowledge()} keyed>
-      {(active) => (
-        <section class="atg-library-results">
-          <Show when={!selected()}>
-            <header class="atg-result-heading">
+      {(active) =>
+        props.inline ? (
+          <section class="at-panel">
+            <header class="at-panel-head">
               <h3>{language.t("orchestra.atlas.genesis.knowledge.count", { count: num(matches().length) })}</h3>
-              <Show when={index().observations}>
-                <span>
-                  {index().observations === 1
-                    ? language.t("orchestra.atlas.genesis.knowledge.singleObservation")
-                    : language.t("orchestra.atlas.genesis.knowledge.observations", { count: num(index().observations) })}
-                </span>
-              </Show>
             </header>
-            <nav class="at-typechips atg-scopes" aria-label={language.t("orchestra.atlas.genesis.knowledge.scopes")}>
-              <AtlasLink
-                class={query().gscope ? "at-typechip" : "at-typechip on"}
-                href={link({ ...clearSelection, gscope: "" })}
-                current={!query().gscope}
-              >
-                {language.t("orchestra.atlas.explore.group.all")}
-              </AtlasLink>
-              <For each={[...index().documentsByScope]}>
-                {([scope, documents]) => (
-                  <AtlasLink
-                    class={query().gscope === scope ? "at-typechip on" : "at-typechip"}
-                    href={link({ ...clearSelection, gscope: scope })}
-                    current={query().gscope === scope}
-                  >
-                    {language.t(scopeLabels[documents[0].document.scope])} <span>{num(documents.length)}</span>
-                  </AtlasLink>
-                )}
-              </For>
-            </nav>
-          </Show>
-          <Show when={selected()} keyed>
-            {(item) => (
-              <section class="atg-reader">
-                <header>
-                  <AtlasLink class="atg-back" href={link(clearSelection)}>
-                    <Icon name="back" />
-                    {language.t("orchestra.atlas.genesis.knowledge.back")}
-                  </AtlasLink>
-                  <span>{language.t(scopeLabels[item.document.scope])}</span>
-                  <h2
-                    tabindex="-1"
-                    ref={(heading) => queueMicrotask(() => {
-                      if (!heading.isConnected) return
-                      heading.focus({ preventScroll: true })
-                      heading.parentElement?.scrollIntoView({ block: "nearest" })
-                    })}
-                  >
-                    {item.document.title}
-                  </h2>
-                </header>
-                <GenesisDocumentNodes item={item} index={index()} />
-                <details class="at-reasoning">
-                  <summary>{language.t("orchestra.atlas.genesis.knowledge.origin")}</summary>
-                  <GenesisDocumentEvidence generation={active.generation} document={item.document} />
-                </details>
-              </section>
-            )}
-          </Show>
-          <Show when={!selected()}>
-            <Show when={observations().length}>
-              <h4>{language.t("orchestra.atlas.genesis.knowledge.matchingObservations")}</h4>
-              <Seven id="genesis-search-observations" rows={observations()} first={8}>
-                {({ document, source, item }) => (
-                  <AtlasLink
-                    class="atg-result"
-                    href={link({ ...clearSelection, gdoc: document.artifact, gsource: source.id, gitem: item.id })}
-                  >
-                    <Icon name="fact" />
-                    <span>
-                      <strong>{item.text}</strong>
-                      <small>{source.path}</small>
-                    </span>
-                  </AtlasLink>
-                )}
-              </Seven>
-            </Show>
-            <Show when={props.query && matches().length > 0}>
-              <h4>{language.t("orchestra.atlas.genesis.knowledge.documents")}</h4>
-            </Show>
             <Seven id="genesis-knowledge" rows={matches()} first={12}>
-              {({ document }) => (
-                <AtlasLink class="atg-result" href={link({ ...clearSelection, gdoc: document.artifact })}>
-                  <Icon name="fact" />
-                  <span>
-                    <strong>{document.title}</strong>
-                    <small>{language.t(scopeLabels[document.scope])}</small>
-                  </span>
-                </AtlasLink>
-              )}
+              {({ document }) => {
+                const [open, setOpen] = createSignal(false)
+                return (
+                  <details class="at-panel" onToggle={(event) => setOpen(event.currentTarget.open)}>
+                    <summary>{document.title} · <code>{document.key}</code></summary>
+                    <Show when={open()}>
+                      <div class="at-reasoning" style={{ "overflow-wrap": "anywhere" }}>
+                        <GenesisDocumentEvidence generation={active.generation} document={document} />
+                      </div>
+                    </Show>
+                  </details>
+                )
+              }}
             </Seven>
             <Show when={matches().length === 0}>
               <div class="at-band-empty">{language.t("orchestra.atlas.explore.nothing")}</div>
             </Show>
-          </Show>
-        </section>
+          </section>
+        ) : (
+          <section class="atg-library-results">
+            <Show when={!selected()}>
+              <header class="atg-result-heading">
+                <h3>{language.t("orchestra.atlas.genesis.knowledge.count", { count: num(matches().length) })}</h3>
+                <Show when={index().observations}>
+                  <span>
+                    {index().observations === 1
+                      ? language.t("orchestra.atlas.genesis.knowledge.singleObservation")
+                      : language.t("orchestra.atlas.genesis.knowledge.observations", { count: num(index().observations) })}
+                  </span>
+                </Show>
+              </header>
+              <nav class="at-typechips atg-scopes" aria-label={language.t("orchestra.atlas.genesis.knowledge.scopes")}>
+                <AtlasLink
+                  class={query().gscope ? "at-typechip" : "at-typechip on"}
+                  href={link({ ...clearSelection, gscope: "" })}
+                  current={!query().gscope}
+                >
+                  {language.t("orchestra.atlas.explore.group.all")}
+                </AtlasLink>
+                <For each={[...index().documentsByScope]}>
+                  {([scope, documents]) => (
+                    <AtlasLink
+                      class={query().gscope === scope ? "at-typechip on" : "at-typechip"}
+                      href={link({ ...clearSelection, gscope: scope })}
+                      current={query().gscope === scope}
+                    >
+                      {language.t(scopeLabels[documents[0].document.scope])} <span>{num(documents.length)}</span>
+                    </AtlasLink>
+                    )
+      }
+                </For>
+              </nav>
+            </Show>
+            <Show when={selected()} keyed>
+              {(item) => (
+                <section class="atg-reader">
+                  <header>
+                    <AtlasLink class="atg-back" href={link(clearSelection)}>
+                      <Icon name="back" />
+                      {language.t("orchestra.atlas.genesis.knowledge.back")}
+                    </AtlasLink>
+                    <span>{language.t(scopeLabels[item.document.scope])}</span>
+                    <h2
+                      tabindex="-1"
+                      ref={(heading) => queueMicrotask(() => {
+                        if (!heading.isConnected) return
+                        heading.focus({ preventScroll: true })
+                        heading.parentElement?.scrollIntoView({ block: "nearest" })
+                      })}
+                    >
+                      {item.document.title}
+                    </h2>
+                  </header>
+                  <GenesisDocumentNodes item={item} index={index()} />
+                  <details class="at-reasoning">
+                    <summary>{language.t("orchestra.atlas.genesis.knowledge.origin")}</summary>
+                    <GenesisDocumentEvidence generation={active.generation} document={item.document} />
+                  </details>
+                </section>
+              )}
+            </Show>
+            <Show when={!selected()}>
+              <Show when={observations().length}>
+                <h4>{language.t("orchestra.atlas.genesis.knowledge.matchingObservations")}</h4>
+                <Seven id="genesis-search-observations" rows={observations()} first={8}>
+                  {({ document, source, item }) => (
+                    <AtlasLink
+                      class="atg-result"
+                      href={link({ ...clearSelection, gdoc: document.artifact, gsource: source.id, gitem: item.id })}
+                    >
+                      <Icon name="fact" />
+                      <span>
+                        <strong>{item.text}</strong>
+                        <small>{source.path}</small>
+                      </span>
+                    </AtlasLink>
+                  )}
+                </Seven>
+              </Show>
+              <Show when={props.query && matches().length > 0}>
+                <h4>{language.t("orchestra.atlas.genesis.knowledge.documents")}</h4>
+              </Show>
+              <Seven id="genesis-knowledge" rows={matches()} first={12}>
+                {({ document }) => (
+                  <AtlasLink class="atg-result" href={link({ ...clearSelection, gdoc: document.artifact })}>
+                    <Icon name="fact" />
+                    <span>
+                      <strong>{document.title}</strong>
+                      <small>{language.t(scopeLabels[document.scope])}</small>
+                    </span>
+                  </AtlasLink>
+                )}
+              </Seven>
+              <Show when={matches().length === 0}>
+                <div class="at-band-empty">{language.t("orchestra.atlas.explore.nothing")}</div>
+              </Show>
+            </Show>
+          </section>
       )}
     </Show>
   )
@@ -268,7 +294,7 @@ function GenesisDocumentNodes(props: { item: IndexedGenesisDocument; index: Inde
   const atlas = useAtlas()
   const language = useLanguage()
   const query = () => atlas.route().query
-  const link = (patch: AtlasQueryPatch) => atlasHref("explore", "", { ...query(), corpus: "genesis", ...patch })
+  const link = (patch: AtlasQueryPatch) => atlasHref("explore", "", { ...query(), surface: "knowledge", corpus: "genesis", ...patch })
   const source = () => props.item.sources.find((source) => source.id === query().gsource)
   const item = () => source()?.observations.find((observation) => observation.id === query().gitem)
   const section = () => props.item.sections.find((section) => section.id === query().gsection)
