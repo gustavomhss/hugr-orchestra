@@ -63,8 +63,8 @@ def retry_fixture():
     original_validation_observation = encoded({"sourceManifestSHA256": old_manifest})
     original_c6 = encoded({"sourceManifestSHA256": old_manifest})
     prior_qualification = encoded({"sourceManifestSHA256": old_manifest})
-    first_observation = {"inspection": asset(inspection), "attempt": asset(first_attempt),
-                         "attemptSHA256": sha(first_attempt)}
+    first_observation = {"inspection": asset(inspection), "attempt": asset(retry_attempt),
+                         "attemptSHA256": sha(retry_attempt)}
     first_preparation = {"previousPreparation": asset(encoded({"preparation": "first"})),
                          "terminalObservation": asset(encoded({"observation": "first"})),
                          "previousAttempt": asset(first_attempt), "previousResponse": asset(previous_response),
@@ -139,7 +139,7 @@ def upgrade_fixture():
         "native-bridge": "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5",
         "tail": "d7019af6a6f1f796cb745c5438c95e324f24609bd66a8c01f0efc7d0ebdcd4ea",
         "final": "1a09ba0f3c0428473f5e145d609fdf65bba1e117081e0c0dc5f6038c72cd505b",
-        "getter": "d65770b50b2975067a2d8a4d634a70e5a96a47b0d4163d70534cc67016ba1c82"}
+        "getter": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82"}
     # The helper treats current manifests as independent qualified pins.
     pins = {**old, "native-bridge": "1" * 64, "tail": "2" * 64, "final": "3" * 64}
     host = {"runID": 1001, "jobID": 2002, "attempt": 1,

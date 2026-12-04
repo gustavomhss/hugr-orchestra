@@ -119,8 +119,8 @@
     },
     {
       "path": "test_handoff_retry_r15.py",
-      "bytes": 3183,
-      "sha256": "cd7281ff4523ce39c5e4cc160485cde9f8f4fd1e9ef1bf6bafc6cfb34316a641"
+      "bytes": 3170,
+      "sha256": "d3de35768103035ce9fd8d0d855ca58afbdaadc0ec4d007108a2af1c55cd38ca"
     },
     {
       "path": "test_native_bridge_r15.py",
@@ -134,8 +134,8 @@
     },
     {
       "path": "test_review_retry_runtime_r15.py",
-      "bytes": 16298,
-      "sha256": "07266befced28b67329c39ba71608899bd0ad198d44945af5e2ed1f80bb5cdf8"
+      "bytes": 16359,
+      "sha256": "ef0cbfda8d234181692ef75e1d71759654e04de0b3f7695ef3620884ab02ef00"
     }
   ],
   "additiveC2ManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",

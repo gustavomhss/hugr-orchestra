@@ -154,7 +154,9 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.assertEqual(self.package["dependencies"]["c2SourceManifestSHA256"], C2.C2_MANIFEST_SHA256)
         self.assertEqual(self.handoff["activeReviewPath"],
             self.H.active_review_path(self.hf.bound["state"], self.fixture.env))
-        self.assertEqual(self.package["dependencies"]["nativeSourceManifestSHA256"], E.NATIVE_MANIFEST)
+        self.assertEqual(self.package["dependencies"]["nativeSourceManifestSHA256"],
+                         E.sha(self.package["nativeEnv"]["manifestRaw"]))
+        self.assertEqual(self.package["nativeEnv"]["manifest"]["priorPolicyManifestSHA256"], E.NATIVE_MANIFEST)
         legacy = self.package["nativeEnv"]["external"]["legacyRestorer"][1]
         self.assertEqual(legacy["expectedTestCount"], 42)
         self.assertEqual(E.roster_paths(legacy), [row["file"] for row in legacy["files"]])

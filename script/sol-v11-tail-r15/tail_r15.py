@@ -167,7 +167,7 @@ def authority_context(package, authority_bundle, *, live=False):
 def runtime_path(package, authority_bundle, phase):
     """Select the existing Serve binary from current credential/process proof; no restart."""
     env = package["nativeEnv"]
-    bound = package["handoffModule"].reconstruct(authority_bundle, env, package["dependencies"]["nativeSourceManifestSHA256"])
+    bound = package["handoffModule"].reconstruct(authority_bundle, env, env["manifestSHA256"])
     renewal = bound["state"].get("credentialRenewal")
     current, credential = env["guard"].current_credential(bound["campaign"], env,
         require_valid=phase in ("code-admit", "continuation-admit"), renewal=renewal)

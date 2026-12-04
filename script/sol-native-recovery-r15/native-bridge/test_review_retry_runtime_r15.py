@@ -57,7 +57,8 @@ class RetryRuntimeTests(unittest.TestCase):
             'phaseBindings': {'call': call}, 'events': [call, failed_call]}
         self.prepared = {
             'campaign': b.asset(self.campaign_raw),
-            'policyPreparation': {'phase': 'review', 'state': {'workCardID': b.CARD},
+            'policyPreparation': {'phase': 'review',
+                                  'state': {'workCardID': runtime.p.additive.SUCCESSOR_CARD},
                                   'expectedSequence': 7798},
             'previousAttempt': b.asset(self.original_attempt),
             'previousResponse': b.asset(self.original_response),

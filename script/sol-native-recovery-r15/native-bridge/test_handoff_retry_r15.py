@@ -45,10 +45,10 @@ class RetryHandoffTests(unittest.TestCase):
             handoff.phase_directory({'phase': 'validation', 'state': state}, self.env))
         return state
 
-    def test_ordinary_current_valid_still_rejects_retry_policy_as_its_source(self):
+    def test_unbound_additive_valid_rejects_retry_policy_as_its_source(self):
         state = copy.deepcopy(self.fixture.authority['state'])
         state['r15SourceManifestSHA256'] = retry.POLICY
-        with self.assertRaisesRegex(ValueError, 'original card must use its own qualified validation source'):
+        with self.assertRaisesRegex(ValueError, 'additive card must preserve its exact prior refusal'):
             handoff.checked_current_state(state, self.env, self.manifest)
 
     def test_original_valid_source_is_allowed_only_after_retry_authority_binding(self):

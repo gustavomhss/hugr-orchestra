@@ -160,7 +160,8 @@ def load_package(directory, expected, paths, dependencies):
                 td / "additive_tail.py")
     context = gr.load_source(gd, getter["manifestSHA256"], cd)
     need(context["files"] == getter["files"] and te.GETTER_MANIFEST == getter["manifestSHA256"]
-         and te.NATIVE_MANIFEST == native["manifestSHA256"]
+         and (te.NATIVE_MANIFEST == native["manifestSHA256"]
+              or native["manifest"].get("priorPolicyManifestSHA256") == te.NATIVE_MANIFEST)
          and tail["manifest"]["externalDependencies"] == {
             "nativeSourceManifestSHA256": native["manifestSHA256"],
             "historicalTailManifestSHA256": HISTORICAL_TAIL, "c2SourceManifestSHA256": C2_MANIFEST,
