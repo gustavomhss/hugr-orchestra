@@ -130,8 +130,21 @@ fn plan(args: &[String]) -> Result<bool, String> {
     std::fs::create_dir_all(&logs).map_err(|e| format!("{}: {e}", logs.display()))?;
     let mut invocations = Vec::new();
     if control.is_ok() {
+        // The Node soak reserves more of the remaining phase than the stdlib Vite check.
+        // Swap the independent runners so both fit inside the same Intel Mac negative phase.
+        let early_node_soak = cfg!(all(target_os = "macos", target_arch = "x86_64"))
+            && mode == Mode::Quick
+            && inject
+            && no_k4
+            && langs.iter().map(String::as_str).eq(LANGS);
         for lang in &langs {
-            for (workload, arm) in INVOCATIONS.into_iter().filter(|(w, _)| !(no_k4 && *w == "K4")) {
+            let early_soak = early_node_soak && lang == "ts";
+            let order = INVOCATIONS.into_iter().map(|invocation| match invocation {
+                ("QA-B", "std") if early_soak => ("K6", "omni"),
+                ("K6", "omni") if early_soak => ("QA-B", "std"),
+                other => other,
+            });
+            for (workload, arm) in order.filter(|(w, _)| !(no_k4 && *w == "K4")) {
                 let left = deadline
                     .saturating_duration_since(Instant::now())
                     .saturating_sub(RESERVE + AFTER);

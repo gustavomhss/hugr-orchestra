@@ -104,7 +104,14 @@ export function qualify(report, status, source, plans, negative = false, host = 
   assert(Array.isArray(plans.agent.commands) && plans.agent.commands.length > 0, "agent workload is empty");
   const shells = plans.shells.filter((shell) => shell.os.includes(os)).map((shell) => shell.name);
   assert.deepEqual(shells, SHELLS[os], "the supported native shells must be represented");
-  const expected = LANGS.flatMap((lang) => INVOCATIONS.map(([workload, arm]) => [lang, workload, arm]));
+  const intelMacNegative = negative && os === "macos" && arch === "x86_64";
+  const expected = LANGS.flatMap((lang) => INVOCATIONS.map(([workload, arm]) => {
+    if (intelMacNegative && lang === "ts") {
+      if (workload === "QA-B" && arm === "std") return [lang, "K6", "omni"];
+      if (workload === "K6" && arm === "omni") return [lang, "QA-B", "std"];
+    }
+    return [lang, workload, arm];
+  }));
   assert.deepEqual(report.invocations.map((item) => [item.lang, item.workload, item.arm]), expected, "missing, duplicate or reordered invocation");
   const orphanStops = { rust: 0, ts: 0 };
   const coverage = report.invocations.map((item) => {
