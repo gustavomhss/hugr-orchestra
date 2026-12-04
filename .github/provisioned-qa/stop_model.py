@@ -103,6 +103,14 @@ def wait_for_start(executable, args, count):
     expected = "/usr/bin/" + executable + " " + " ".join(args)
     while time.monotonic() < deadline:
         png, words, screen = g.capture("stop-task-" + executable)
+        failed = g.locate(words, "process_control Failed", area=g.panel)
+        if failed:
+            # Expand the normal error card so evidence contains the raw UI message.
+            g.click_xy(*failed)
+            time.sleep(0.6)
+            detail_png, _, detail = g.capture("stop-process-control-expanded-error")
+            g.record(CASE, "Read expanded process_control error", "fail", detail[-5500:], detail_png)
+            raise g.Blocked(f"process_control failed before creating {executable} ({detail_png}).")
         confirmation = g.locate(words, "Allow once", area=g.panel)
         if confirmation:
             # Match the exact requested command under the permission prompt. A mention in the
