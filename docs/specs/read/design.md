@@ -1,6 +1,6 @@
 # Read evolution: capabilities with a small model interface
 
-Status: **WP01, WP02 text/directory foundations and WP03 structural reading implemented; qualified within their declared deterministic scopes; model evaluation NOT_RUN**. Scope approved by the owner on 2026-12-03. The exact public spelling remains subject to the finite evaluation in [model-evaluation.md](model-evaluation.md).
+Status: **WP01–WP06 implemented; final integration and actual-model qualification in progress**. Scope approved by the owner on 2026-12-03. The five-field contract is frozen for the finite evaluation in [model-evaluation.md](model-evaluation.md); qualification results are recorded separately.
 
 ## Goal
 
@@ -44,15 +44,15 @@ Acquisition also needs a running cap when a small file grows after stat. A separ
 
 ## Implemented foundation
 
-The current runtime exposes `read({ path, offset?, limit?, select? })` and `read({ ref })`, with exactly one source form. A ref is used alone, and select cannot combine with offset. Select is a closed choice of symbol, heading, JSON Pointer or explicit outline. Completed ordinary text remains unchanged; structural parsers and language-server work run only after an explicit structural request. Ordinary paging, prepared continuations, retained replay and final coverage continue to use WP02's canonical settlement.
+The current runtime exposes `read({ path, offset?, limit?, select? })` and `read({ ref })`, with exactly one source form. A ref is used alone, and select cannot combine with offset. Select is a closed choice of symbol, heading, JSON Pointer, outline, retained comparison, CSV rows, XLSX cells, PDF pages, log tail or immutable Git path. Ordinary text remains content-first; a retained comparison ID is added only when available within budget. Structural parsers and language-server work run only after an explicit structural request. Ordinary paging, prepared continuations, retained replay and final coverage continue to use WP02's canonical settlement.
 
 WP03 connects literal structural spans and generated outline navigation to those receipts. `scope` identifies the entire selected UTF-16 source span; `delivered.complete` identifies completeness of this invocation's rendered page, so `more:true` can still require continuation. Generated outline/candidate labels do not claim literal source bytes. Ready candidate refs identify their actual selector when known and always retain exact source bounds.
 
-The broader candidate below remains a roadmap: `since`, page/cell adapters, cross-session evidence and the inspection UI are not implemented. The fifth field's actual-model task benefit and provider-token cost remain unmeasured. See [wp02-evidence.md](wp02-evidence.md) and [wp03-evidence.md](wp03-evidence.md) for pinned sources, limits and CI.
+WP04 adds explicit scoped baselines and comparisons, WP05 adds all five bounded format adapters, and WP06 adds deliberate Task reference handoff plus lazy inspection cards. Automatic context-dependent reuse remains disabled. The model evaluation must establish the public surface's actual task benefit and provider-token cost. Pinned implementation and CI receipts are recorded in the increment evidence files.
 
-## Public interface candidate
+## Public interface
 
-Compare a corrected current surface, a reference-led surface and a surface with direct structural selection. The recommended initial candidate has five top-level fields:
+Compare a corrected current surface, a reference-led surface and a surface with direct structural selection. The implemented C2 candidate has five top-level fields:
 
 | Field | Role |
 |---|---|
@@ -71,14 +71,19 @@ read({ ref })
 
 Exactly one of path/ref is allowed. A ref is used alone and fixes the requested operation, expected source revision, representation, position and maximum requested budget. Current permission and output limits still apply and may reduce the effective budget. Any reduction must be reflected in final emitted coverage and, when data remains, in a prepared continuation. Offset cannot be combined with select. Limit may cap a textual selected response without changing selection units. Unsupported combinations fail with a short valid example; there is no hidden precedence.
 
-The initial select candidate is a closed union with exactly one variant:
+The selector is a closed union with exactly one variant:
 
 ```ts
 { symbol: string }
 | { heading: string }
 | { pointer: string }   // JSON Pointer only
 | { outline: true }
-| { since: ReadReceiptID }
+| { since: string }     // actual supplied readbase_… ID
+| { rows: { from: number, to?: number } }
+| { cells: { sheet: string, range: string } } // bounded A1 rectangle
+| { pages: { from: number, to?: number } }
+| { log: { tail: number } }
+| { git: { revision: string, path?: string } }
 ```
 
 Outline and changes are explicit entry points; omitting them would make the reference-only design incomplete. The pointer string is not a language for page, sheet, symbol, query or command expressions. Do not move an unbounded option set into select merely to keep the top-level count at five.
@@ -110,11 +115,11 @@ Outline and changes are explicit entry points; omitting them would make the refe
 ```
 
 ```json
-{ "path": "src/tool/read.ts", "select": { "since": "read_42" } }
+{ "path": "src/tool/read.ts", "select": { "since": "readbase_…" } }
 ```
 
 ```json
-{ "ref": "continue_42" }
+{ "ref": "readref_…" }
 ```
 
 Identifiers above are illustrative. Models use actual supplied identifiers, never construct them. A read receipt identifies the observed baseline; a prepared reference identifies a ready operation. Keep these roles explicit in schema and output.
@@ -133,17 +138,11 @@ Explicit outlines are paginated. A long file does not automatically receive its 
 
 Prepared refs handle continuation and common navigation without growing the global schema. They do not by themselves solve known page/cell/time ranges. Every adapter must have a complete, efficient selection path before claiming support.
 
-Candidate direct extensions to evaluate when page/cell adapters ship:
+The adapter selectors above are implemented. Pages and CSV data rows use one-based inclusive ranges. Cells carry an explicitly named sheet and bounded A1 rectangle. Logs use an explicit tail count; timestamp interpretation is not guessed. Git uses a repository-root path, a commit-resolvable revision and an optional committed child path.
 
-```ts
-select: { pages: { from: number, to?: number } }
-select: { cells: string, sheet?: string }
-```
+XLSX/PDF defaults return a labeled preview or initial extracted page. Explicit outlines provide discovery; direct known ranges need no prior enumeration. Prepared operations handle pagination and navigation. Child Git source digests are unverified until the immutable child bytes are actually acquired; the parent tree digest is never mislabeled as the child's digest.
 
-These are proposed closed structural selectors: one-based inclusive pages and a bounded A1 cell rectangle with a separately named sheet. They are not part of the core candidate until their schema cost and actual task benefit are measured. Prefer these clear forms over a universal string parser if direct ranges are needed. Do not require the model to enumerate hundreds of pages to reach a known page.
-
-CSV/log time or row windows and immutable Git sources need similarly explicit adapter entry paths, using ready refs from existing search/Git/context surfaces where appropriate. Their exact invocation and access boundary must be recorded in their implementation increment. Never describe an internal-only capability as shipped model access.
-
+These paths are documented in the shipped tool description and [tools guide](../../guides/tools.md), with component and canonical-leaf regression coverage. The format-specific model tasks complement the common 180-episode surface pilot.
 An extra clear field or selector is allowed when evidence favors it. A new format does not automatically earn a new global option, tool alias or syntax branch.
 
 ## Correctness and representation

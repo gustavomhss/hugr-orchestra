@@ -126,10 +126,7 @@ export type Error =
   | PromptConflictError
   | PromptBlockedError
 
-/** Internal admission checkpoint; never serialized or inherited by Session execution. */
-export interface CommitOptions {
-  readonly beforeCommit?: Effect.Effect<void>
-}
+export type CommitOptions = SessionInput.CommitOptions
 
 /** Host-only placement for a new child at its parent's exact Location. */
 export interface CreateOptions extends CommitOptions {
@@ -185,7 +182,7 @@ export interface Interface {
     prompt: PromptInput.Prompt
     delivery?: SessionInput.Delivery
     resume?: boolean
-  }, options?: CommitOptions) => Effect.Effect<SessionInput.Admitted, NotFoundError | BusyError | PromptConflictError | PromptBlockedError>
+  }, options?: SessionInput.PromptCommitOptions) => Effect.Effect<SessionInput.Admitted, NotFoundError | BusyError | PromptConflictError | PromptBlockedError>
   /** Copies the history before `messageID` (and before a staged revert) into a new Session. */
   readonly fork: (input: {
     sessionID: SessionSchema.ID
@@ -585,6 +582,7 @@ const layer = Layer.effect(
             }))
             if (!SessionInput.equivalent(admitted, expected))
               return yield* new PromptConflictError({ sessionID: input.sessionID, messageID })
+            if (options?.afterCommit) yield* options.afterCommit(admitted)
             if (input.resume !== false) yield* execution.wake(admitted.sessionID)
             return admitted
           }),

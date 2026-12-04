@@ -204,7 +204,7 @@ const layer = Layer.effect(
         const file = yield* fs.open(artifact.path, { flag: "wx", mode: 0o600 })
         acquired.created = true
         if (retention) retention.artifact = artifact
-        yield* restore(file.writeAll(bytes))
+        if (bytes.length > 0) yield* restore(file.writeAll(bytes))
       }))).pipe(
         Effect.mapError((cause) => new StorageError({ operation: "write", cause })),
         Effect.onExit((exit) => Exit.isFailure(exit) && acquired.created

@@ -9,7 +9,7 @@ not-when: "Producer and consumer code, broker wiring, serializers or schema-regi
 
 ## Applicability
 
-The packet assigns typed message models (the payload types of Kafka topics or other event channels) generated from a local AsyncAPI document, names the output directory as part of the write paths, and supplies the target language with its package or namespace. The engine is the AsyncAPI Modelina CLI `5.10.1`, the same engine behind the AsyncAPI CLI's `generate models`, on a host-provided Node.js runtime and run only as `"$BACKEND_TOOLKIT_BIN/modelina"`.
+The packet assigns typed message models (the payload types of Kafka topics or other event channels) generated from a local AsyncAPI document, names the output directory as part of the write paths, and supplies the target language with its package or namespace. The toolkit pins `5.10.1+orchestra.cross-spawn.1`, based on the AsyncAPI Modelina CLI npm package `5.10.1` that provides `generate models`. It runs on a host-provided Node.js runtime only as `"$BACKEND_TOOLKIT_BIN/modelina"`.
 
 ## Non-trigger
 

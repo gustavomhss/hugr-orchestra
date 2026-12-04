@@ -32,6 +32,8 @@ import { SessionSchema } from "../session/schema"
 import { SessionStore } from "../session/store"
 import { SessionSubagentModels } from "../session/subagent-models"
 import { ToolRegistry } from "./registry"
+import { ReadReferences } from "./read-references"
+import { ReadSharing } from "./read-sharing"
 import { TaskBackground } from "./task-background"
 import { TaskGovernance } from "./task-governance"
 import { ToolText } from "./text"
@@ -87,6 +89,7 @@ const layer = Layer.effectDiscard(
     const permission = yield* PermissionV2.Service
     const sessions = yield* SessionV2.Service
     const store = yield* SessionStore.Service
+    const readReferences = yield* ReadReferences.Service
     const execution = yield* SessionExecution.Service
     const events = yield* EventV2.Service
     const policy = yield* SessionSubagentModels.Service
@@ -205,13 +208,32 @@ const layer = Layer.effectDiscard(
             const brief = yield* database.db.transaction((tx) => BoardThread.taskBrief(tx, {
               id: `bno_${promptID}`, sessionID: child.id, body: input.prompt,
             }), { behavior: "immediate" }).pipe(Effect.orDie)
-            const admitted = yield* sessions.prompt({
+            const promptInput = {
               id: promptID,
               sessionID: child.id,
               prompt: admission.prompt ?? { text: input.prompt },
               delivery: recordedInput?.delivery ?? "queue",
-              resume: false,
-            })
+              resume: false as const,
+            }
+            const admitted = yield* (ReadSharing.mentionsReference(promptInput.prompt.text)
+              ? Effect.gen(function* () {
+                  const handoff = ReadReferences.invocation({ sessionID: parent.id, callID: context.toolCallID }, "prompt-admission")
+                  const transfer = (text: string) => ReadSharing.transfer({
+                    references: readReferences, sessions: store, location, from: parent.id, to: child.id, text,
+                  }).pipe(Effect.provideService(ReadReferences.CurrentInvocation, handoff), Effect.asVoid)
+                  let staged = false
+                  // Register pending evidence inside the projection transaction. A listener can use the ref once this
+                  // call acknowledges the SQL commit, so observer delivery must not block that acknowledgement.
+                  return yield* EventV2.deferNotifications(sessions.prompt(promptInput, {
+                    beforeCommit: transfer(promptInput.prompt.text).pipe(Effect.tap(() => Effect.sync(() => { staged = true }))),
+                    afterCommit: (stored) => Effect.gen(function* () {
+                      // Exact retries can reconcile an existing input without the new-admission callback.
+                      if (!staged) yield* transfer(stored.prompt.text)
+                      yield* readReferences.finish(handoff, true)
+                    }),
+                  })).pipe(Effect.ensuring(readReferences.finish(handoff, false)))
+                })
+              : sessions.prompt(promptInput))
             const previous =
               admitted.promotedSeq === undefined
                 ? undefined
@@ -270,6 +292,10 @@ const layer = Layer.effectDiscard(
             if (reply.agent !== target.id)
               return yield* new ToolFailure({ message: `Task ${child.id} reply agent differs from the recorded child` })
             const settled = yield* governance.settle({ child, reply, admission, context })
+            yield* ReadSharing.transfer({
+              references: readReferences, sessions: store, location,
+              from: child.id, to: parent.id, text: settled.text,
+            })
             if (brief)
               yield* BoardThread.write(database.db, { id: `bno_${promptID}_r`, issue: brief.issue, kind: settled.blocked ? "question" : "return", author: target.id, body: settled.text, attempt: brief.attempt, sessionID: child.id }).pipe(Effect.orDie)
             return {
@@ -310,6 +336,7 @@ export const node: LayerNode.Node<never, never, typeof Node.tags.values.location
   layer,
   deps: [
     ToolRegistry.node,
+    ReadReferences.node,
     Location.node,
     AgentV2.node,
     Catalog.node,

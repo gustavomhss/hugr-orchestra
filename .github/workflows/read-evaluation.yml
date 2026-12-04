@@ -1,0 +1,202 @@
+name: read evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [read-evaluation-run]
+permissions:
+  contents: read
+concurrency:
+  group: read-evaluation-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+  ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require qualified source and single finite attempt
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_RUN_ATTEMPT" = 1 ] || { echo "A rerun requires an explicit new finite evaluation manifest"; exit 1; }
+          qualified=$(jq -r '.qualifiedSourceSha' docs/specs/read/evaluation/run.json)
+          [[ "$qualified" =~ ^[a-f0-9]{40}$ ]] || { echo "Product qualification is pending"; exit 1; }
+          git merge-base --is-ancestor "$qualified" "$GITHUB_SHA"
+          git diff --exit-code "$qualified" "$GITHUB_SHA" -- packages/core/src packages/llm/src packages/schema/src
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Freeze definitions, normalized bodies, exact fixtures and budget
+        run: |
+          bun packages/core/script/read-evaluation.ts freeze
+          bun packages/core/script/read-evaluation.ts validate-adapters
+      - name: Measure separate cold and warm structural timing
+        run: |
+          for sample in 0 1 2 3 4; do
+            bun packages/core/script/read-evaluation.ts timing "$sample"
+          done
+      - name: Retain frozen experiment
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: read-evaluation-frozen
+          path: .read-evaluation
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Share exact Omni binaries
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: read-evaluation-omni
+          path: |
+            native/omni/target/release/*hugr_omni_node.*
+            native/omni/target/release/hugr-omni-supervisor*
+          if-no-files-found: error
+          retention-days: 1
+
+  probes:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model: [gpt55, haiku45]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+        with:
+          artifact: read-evaluation-omni
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: read-evaluation-frozen
+          path: .read-evaluation
+      - name: Run existing accounting probes before task admission
+        env:
+          RECORD: "true"
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          READ_EVAL_MODEL: ${{ matrix.model }}
+        run: |
+          set -euo pipefail
+          [ -n "$OPENROUTER_API_KEY" ] || { echo "Evaluation provider key is unavailable"; exit 1; }
+          for variant in common C0 C1 C2; do
+            bun packages/core/script/read-evaluation.ts probe "$READ_EVAL_MODEL" "$variant"
+          done
+      - name: Retain probes and their original repetition-zero budget
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: read-evaluation-probes-${{ matrix.model }}
+          path: |
+            .read-evaluation/probes
+            .read-evaluation/ledgers
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+  episodes:
+    needs: [freeze, probes]
+    runs-on: ubuntu-24.04
+    # Each finite shard contains at most 35 episodes, independently capped at 120 seconds,
+    # plus dependency setup. The existing accounting probes are prerequisite jobs.
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        model: [gpt55, haiku45]
+        repetition: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+        with:
+          artifact: read-evaluation-omni
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: read-evaluation-frozen
+          path: .read-evaluation
+      - name: Restore this model's already charged probe ledger
+        if: matrix.repetition == 0
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: read-evaluation-probes-${{ matrix.model }}
+          path: .read-evaluation
+      - name: Run finite model shard in fresh episode processes
+        env:
+          RECORD: "true"
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          READ_EVAL_MODEL: ${{ matrix.model }}
+          READ_EVAL_REPETITION: ${{ matrix.repetition }}
+        run: |
+          set -euo pipefail
+          [ -n "$OPENROUTER_API_KEY" ] || { echo "Evaluation provider key is unavailable"; exit 1; }
+          jq -r --arg model "$READ_EVAL_MODEL" --argjson repetition "$READ_EVAL_REPETITION" \
+            '.episodes[] | select(.model == $model and .repetition == $repetition) | [.scenario,.variant] | @tsv' \
+            .read-evaluation/manifest.json > .read-evaluation/shard-plan.tsv
+          while IFS=$'\t' read -r scenario variant; do
+            bun packages/core/script/read-evaluation.ts episode "$READ_EVAL_MODEL" "$READ_EVAL_REPETITION" "$scenario" "$variant" || true
+          done < .read-evaluation/shard-plan.tsv
+      - name: Retain every episode, failure, request, response and budget reservation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: read-evaluation-shard-${{ matrix.model }}-${{ matrix.repetition }}
+          include-hidden-files: true
+          path: |
+            .read-evaluation/episodes
+            .read-evaluation/probes
+            .read-evaluation/ledgers
+          if-no-files-found: error
+          retention-days: 90
+
+  report:
+    if: always()
+    needs: [freeze, probes, episodes]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: read-evaluation-frozen
+          path: .read-evaluation
+      # Probe-only artifacts restore evidence even when task admission is blocked.
+      # Completed shard ledgers overwrite these earlier checkpoints in the next step.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: read-evaluation-probes-*
+          merge-multiple: true
+          path: .read-evaluation
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: read-evaluation-shard-*
+          merge-multiple: true
+          path: .read-evaluation
+      - name: Report paired outcomes, failures, measured usage and timing
+        run: bun packages/core/script/read-evaluation.ts report
+      - name: Retain full audited experiment
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: read-evaluation-complete
+          path: .read-evaluation
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

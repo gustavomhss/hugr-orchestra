@@ -1,0 +1,13 @@
+{
+  "model": "anthropic/claude-haiku-4.5",
+  "limit": 3.3333333333333335,
+  "charged": 0.013055,
+  "entries": [
+    {
+      "attempt": "haiku45-probe-common-http-0",
+      "reserved": 0.013055,
+      "charged": 0.013055,
+      "accounting": "reserved-upper-bound"
+    }
+  ]
+}

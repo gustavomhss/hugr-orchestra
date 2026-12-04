@@ -26,6 +26,8 @@ export interface BasicToolProps {
   icon: IconProps["name"]
   trigger: TriggerTitle | JSX.Element | ((open: Accessor<boolean>) => JSX.Element)
   children?: JSX.Element
+  /** Known content presence without evaluating a lazy child just to draw the disclosure arrow. */
+  hasContent?: boolean
   status?: string
   hideDetails?: boolean
   defaultOpen?: boolean
@@ -91,7 +93,7 @@ export function BasicTool(props: BasicToolProps) {
   const open = () => props.open ?? state.open
   const ready = () => state.ready
   const pending = () => props.status === "pending" || props.status === "running"
-  const hasChildren = () => (props.defer ? "children" in props : props.children)
+  const hasChildren = () => props.hasContent ?? (props.defer ? "children" in props : props.children)
   const dynamicTrigger = typeof props.trigger === "function" ? props.trigger(open) : undefined
 
   let cancelReady: (() => void) | undefined

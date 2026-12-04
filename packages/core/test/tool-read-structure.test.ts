@@ -81,7 +81,8 @@ describe("structural read through canonical settlement", () => {
       const source = "export function ordinary() { return 'unchanged'; }\n"
       yield* Effect.promise(() => Bun.write(path.join(root, "ordinary.ts"), source))
       const settled = yield* settleTool(registry, call({ path: "ordinary.ts" }, "ordinary"))
-      expect(nativeText(settled)).toBe(source)
+      expect(nativeText(settled)).toMatch(/^Baseline file: readbase_[a-f0-9]{32}\n/)
+      expect(nativeText(settled).slice(nativeText(settled).indexOf("\n") + 1)).toBe(source)
       expect(settled.outputPaths ?? []).toEqual([])
       expect(indexCalls).toEqual([])
     })),

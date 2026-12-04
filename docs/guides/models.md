@@ -31,7 +31,9 @@ Before approval, project provider declarations may change only provider/model na
 
 ## Native model variants
 
-The app and TUI check whether a model can run in the current Session before sending a prompt or known command. The check includes the selected agent, workspace and exact variant. Provider connection and agent settings changes refresh the check. A model can appear in the catalog while being unavailable in that context. Loading or a failed check keeps the draft unsent; shell commands keep their existing behavior.
+The app and TUI check whether a model can run in the current Session before sending a prompt or known command. The check includes the selected agent, workspace and exact variant. Provider connection and agent settings changes refresh the check. A model can appear in the catalog while being unavailable in that context. Loading or a failed check keeps the draft unsent.
+
+In the Desktop Chat, Shell mode runs a command in the Session directory and records its output. You can run a Shell command before connecting a model provider.
 
 After the TUI reconnects or a Session moves to another checkout, send a draft once the TUI refreshes that Session’s metadata. If you try to send during the refresh, your draft stays in the composer.
 

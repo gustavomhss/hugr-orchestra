@@ -1,6 +1,6 @@
 # Read evolution
 
-Status: **WP01–WP03 runtime increments are implemented and qualified within their declared deterministic scopes; later increments and actual-model evaluation remain pending**.
+Status: **WP01–WP06 implemented, deterministic Read checks passed and the owner accepted the local Terra evaluation. Final hosted integration is tracked in PR #1849.**
 
 On 2026-12-03 the owner approved the four corrective findings and the full evolution: structural reading, versioned references, incremental rereading, usable continuations, format adapters, shared evidence, and an inspectable UI. The owner added a release condition: the tool must remain easy for models to use.
 
@@ -13,6 +13,12 @@ On 2026-12-03 the owner approved the four corrective findings and the full evolu
 - [WP01 evidence](wp01-evidence.md): corrective source hashes, regression results and limits.
 - [WP02 evidence](wp02-evidence.md): versioned continuations, retained replay, final coverage, review and CI receipts.
 - [WP03 evidence](wp03-evidence.md): structural selections, source-bound symbols, pagination, independent review and CI receipts.
+- [WP04 evidence](wp04-evidence.md): explicit retained baselines, reconstructable changes and scope limits.
+- [WP05 evidence](wp05-evidence.md): five bounded adapters, source identity and canonical navigation.
+- [WP06 evidence](wp06-evidence.md): deliberate Task sharing and inspection UI.
+- [Evaluation runner](evaluation/README.md): finite manifest, raw artifacts, accounting and reproduction.
+- [Integration audit](integration-audit.md): full-suite failures, focused closure and actual baseline comparisons.
+- [WP07 delivery state](wp07-evidence.md): integrated sources, qualified resumption and the remaining release gates.
 
 Source baseline: **dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33** on dev.
 Plan PR: **#1838**, merged into dev at `eb5f5dd64983229b7f3bd57e9c76a7d2ebae6cc2`.
@@ -28,17 +34,17 @@ Runtime guidance also belongs in the shipped tool description or runtime surface
 
 | Item | State |
 |---|---|
-| Current implementation review | WP03 crossed implementation review and closure recorded in wp03-evidence.md |
+| Current implementation review | WP01–WP06 crossed implementation review; integration follow-ups recorded in review.md |
 | Owner scope authorization | Recorded |
 | Design and implementation breakdown | Prepared; independently reviewed with targeted corrections |
 | Corrective implementation | WP01 implemented and qualified; see wp01-evidence.md |
 | Revision/reference/coverage foundation | WP02 implemented for text and directories; see wp02-evidence.md |
-| Structural selection | Implemented; source and deterministic gate in wp03-evidence.md; T03.5 model comparison pending |
-| Deltas, adapters and UI | NOT_STARTED |
-| GitHub Actions regression tests | WP03 broad gate: 241 passing tests/24 files; final changed-file gate: 25 passing tests/2 files and full core typecheck passed |
-| Model usability comparison | NOT_RUN |
-| UI qualification | NOT_RUN |
-| Integration | PR #1839 records WP01; #1842 records WP02; #1845 records WP03 |
+| Structural selection | Implemented; source and deterministic gate in wp03-evidence.md; T03.5 covered by the local Terra comparison |
+| Deltas, adapters and UI | Implemented in integration PR #1849; increment evidence below |
+| GitHub Actions regression tests | Final combined Core gate: 147 passing tests/13 files, 4,040 assertions and full Core typecheck; prior increment gates retained |
+| Model usability comparison | Owner-approved Terra evaluation passed 35/35 with zero integrity violations. See [the measurements](model-evaluation.md#terra-local-pilot-2026-12-03). |
+| UI qualification | Nine decoder tests and seven actual DOM/benchmark tests passed; package/app typechecks passed |
+| Integration | PR #1839 records WP01; #1842 WP02; #1845 WP03; #1849 integrates the remaining approved increments |
 | Production release | NOT_DONE |
 
 Do not report the campaign complete from a documentation commit or a green subset.
@@ -56,8 +62,8 @@ Do not report the campaign complete from a documentation commit or a green subse
 
 WP00 fixtures and WP01 can progress without waiting for advanced formats. Later dependencies are recorded in work-packages.md. Preserve source SHAs, review findings and CI receipts for each implementation increment.
 
-## Next concrete action
+## Final integration
 
-Begin WP04 explicit baseline comparison with exact scope and retained content. Preserve the current five-field interface and do not enable automatic reuse without final-request context-presence proof. WP00/T03.5 actual-model evaluation, model selection and provider-token accounting remain pending. Future adapters must implement and qualify their own source anchors and reachable selectors; they are not delivered by the generic reference service.
+The [WP07 evidence](wp07-evidence.md) records deterministic CI and the choice to retain C2 after the local Terra benchmark. The original OpenRouter preflight and spending ledger remain archived. The runtime contract is five fields and a 177-word shipped description. Automatic context-dependent reuse remains disabled; explicit baseline comparison, all five adapters and authorized handoff are implemented.
 
 Tests run on GitHub Actions under repository instructions. Use Linux for scoped campaign tests. Static review is not runtime or model qualification.
