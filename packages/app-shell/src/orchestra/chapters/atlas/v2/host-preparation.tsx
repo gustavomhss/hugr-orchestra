@@ -57,13 +57,18 @@ export function AtlasHostPreparation(props: {
     preparing: false,
     executing: false,
     error: "",
+    errorAtAction: false,
     reason: "",
     details: [] as readonly string[],
     draft: undefined as AtlasHostDraft | undefined,
     uncertain: false,
     activeKey: "",
   })
-  const request = { controller: undefined as AbortController | undefined, active: true }
+  const request = {
+    controller: undefined as AbortController | undefined,
+    actions: undefined as HTMLDivElement | undefined,
+    active: true,
+  }
   const key = createMemo(() =>
     JSON.stringify(props.input.kind === "context" ? { ...props.input, member: state.member } : props.input),
   )
@@ -135,6 +140,7 @@ export function AtlasHostPreparation(props: {
     setState({
       activeKey: retained[0],
       error: draft?.rejection ? language.t("orchestra.atlas.host.executeBlocked") : "",
+      errorAtAction: false,
       reason: draft?.rejection?.reason ?? "",
       details: draft?.rejection?.details ?? [],
       preparing: false,
@@ -176,7 +182,7 @@ export function AtlasHostPreparation(props: {
     request.controller?.abort()
     const controller = new AbortController()
     request.controller = controller
-    setState({ preparing: true, error: "", reason: "", details: [] })
+    setState({ preparing: true, error: "", errorAtAction: false, reason: "", details: [] })
     try {
       const result = await props.api.prepare(input, controller.signal)
       if (controller.signal.aborted || !request.active || key() !== id) return
@@ -226,6 +232,21 @@ export function AtlasHostPreparation(props: {
       state.activeKey === id &&
       state.draft?.operationId === draft.operationId &&
       (!props.operationId || props.operationId === draft.operationId)
+    const revealFailure = () =>
+      queueMicrotask(() => {
+        const actions = request.actions
+        const body = actions?.closest<HTMLElement>(".atw-panel-body")
+        if (!visible() || !actions?.isConnected || !actions.getClientRects().length || !body) return
+        const area = body.getBoundingClientRect()
+        const bounds = actions.getBoundingClientRect()
+        const style = getComputedStyle(body)
+        const top = Math.max(area.top, 0) + (parseFloat(style.paddingTop) || 0)
+        const bottom = Math.min(area.bottom, window.innerHeight) - (parseFloat(style.paddingBottom) || 0)
+        if (bottom <= top) return
+        // Keep the refusal and its next action visible together, within this panel and without moving focus.
+        if (bounds.height > bottom - top || bounds.top < top) body.scrollTop += bounds.top - top
+        else if (bounds.bottom > bottom) body.scrollTop += bounds.bottom - bottom
+      })
     const intent = draft.intent ?? {
       operationId: draft.operationId,
       preparedDigest: draft.preview.preparedDigest,
@@ -251,7 +272,7 @@ export function AtlasHostPreparation(props: {
     props.drafts.set(id, pinned)
     replaceDraft(pinned)
     props.executions.start(draft.operationId)
-    setState({ executing: true, uncertain: true, error: "", reason: "", details: [] })
+    setState({ executing: true, uncertain: true, error: "", errorAtAction: true, reason: "", details: [] })
     props.onOperation?.(draft.operationId)
     try {
       const result = await props.api.execute(intent)
@@ -276,12 +297,14 @@ export function AtlasHostPreparation(props: {
           // The workspace releases this URL only if it still belongs to the rejected attempt.
           props.onOperation?.(undefined, draft.operationId)
         }
-        if (visible())
+        if (visible()) {
           setState({
             error: language.t("orchestra.atlas.host.executeBlocked"),
             reason: result.reason,
             details: result.state === "blocked" ? result.details : [],
           })
+          revealFailure()
+        }
         return
       }
       if (!matchesReceipt(intent, draft.preview, result.receipt))
@@ -300,12 +323,32 @@ export function AtlasHostPreparation(props: {
         if (known) {
           replaceDraft(known)
           setState("uncertain", false)
-        } else setState({ error: language.t("orchestra.atlas.host.uncertain"), uncertain: true })
+        } else {
+          setState({ error: language.t("orchestra.atlas.host.uncertain"), uncertain: true })
+          revealFailure()
+        }
       }
     } finally {
       props.executions.finish(draft.operationId)
       if (visible()) setState("executing", false)
     }
+  }
+
+  function Failure() {
+    return (
+      <Show when={state.error}>
+        <div class="ath-error" role="alert">
+          <p>{state.error}</p>
+          <Show when={state.reason}>
+            <details>
+              <summary>{language.t("orchestra.atlas.host.reason")}</summary>
+              <code>{state.reason}</code>
+              <For each={state.details}>{(detail) => <p>{detail}</p>}</For>
+            </details>
+          </Show>
+        </div>
+      </Show>
+    )
   }
 
   return (
@@ -410,17 +453,8 @@ export function AtlasHostPreparation(props: {
           <p>{language.t("orchestra.atlas.host.uncertain")}</p>
         </div>
       </Show>
-      <Show when={state.error}>
-        <div class="ath-error" role="alert">
-          <p>{state.error}</p>
-          <Show when={state.reason}>
-            <details>
-              <summary>{language.t("orchestra.atlas.host.reason")}</summary>
-              <code>{state.reason}</code>
-              <For each={state.details}>{(detail) => <p>{detail}</p>}</For>
-            </details>
-          </Show>
-        </div>
+      <Show when={!state.errorAtAction}>
+        <Failure />
       </Show>
       <Show
         when={state.draft}
@@ -601,37 +635,42 @@ export function AtlasHostPreparation(props: {
                   </label>
                 </Show>
               </Show>
-              <p class="ath-action-note">
-                {language.t(
-                  ownership()
-                    ? "orchestra.atlas.host.filesEffect"
-                    : state.start
-                      ? "orchestra.atlas.host.startEffect"
-                      : "orchestra.atlas.host.sessionEffect",
-                )}
-              </p>
-              <Btn
-                primary
-                icon={ownership() ? "fact" : "play"}
-                label={language.t(
-                  state.executing
-                    ? "orchestra.atlas.host.executing"
-                    : state.uncertain
-                      ? "orchestra.atlas.host.reconcile"
-                      : ownership()
-                        ? "orchestra.atlas.host.materialize"
-                        : state.start
-                          ? "orchestra.atlas.host.createAndStart"
-                          : "orchestra.atlas.host.createSession",
-                )}
-                disabled={
-                  state.executing ||
-                  draft().receipt?.state === "blocked" ||
-                  (!state.uncertain && stale()) ||
-                  (!draft().intent && state.start && !chosen())
-                }
-                onClick={() => void execute()}
-              />
+              <div class="ath-execution-actions" ref={(element) => { request.actions = element }}>
+                <Show when={state.errorAtAction}>
+                  <Failure />
+                </Show>
+                <p class="ath-action-note">
+                  {language.t(
+                    ownership()
+                      ? "orchestra.atlas.host.filesEffect"
+                      : state.start
+                        ? "orchestra.atlas.host.startEffect"
+                        : "orchestra.atlas.host.sessionEffect",
+                  )}
+                </p>
+                <Btn
+                  primary
+                  icon={ownership() ? "fact" : "play"}
+                  label={language.t(
+                    state.executing
+                      ? "orchestra.atlas.host.executing"
+                      : state.uncertain
+                        ? "orchestra.atlas.host.reconcile"
+                        : ownership()
+                          ? "orchestra.atlas.host.materialize"
+                          : state.start
+                            ? "orchestra.atlas.host.createAndStart"
+                            : "orchestra.atlas.host.createSession",
+                  )}
+                  disabled={
+                    state.executing ||
+                    draft().receipt?.state === "blocked" ||
+                    (!state.uncertain && stale()) ||
+                    (!draft().intent && state.start && !chosen())
+                  }
+                  onClick={() => void execute()}
+                />
+              </div>
             </Show>
             <Show when={draft().receipt}>
               {(receipt) => (
