@@ -1,0 +1,77 @@
+name: SOL Control Host R15 Qualification
+on:
+  push:
+    branches: [sol-control-adendo]
+    paths:
+      - script/sol-control-host-r15/**
+      - .github/workflows/sol-control-host-r15.yml
+permissions:
+  contents: read
+concurrency:
+  group: sol-control-host-r15-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Retain exact qualified control and host harness outside runtime
+        run: |
+          set -euo pipefail
+          cp -a script/sol-control-addendum-r15 "$RUNNER_TEMP/control-source"
+          cp -a script/sol-control-host-r15 "$RUNNER_TEMP/control-host-source"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import hashlib,json,os
+          for name,digest in [('control-source','c8005c66f59bca9a2bbb4ad63a2983ea867a86d77632228b9c448d644a8045e2'),('control-host-source','3fbf8984fc920ccdefd7bab8b6e34c56f7769988bf5950aa2aea2ea56f81dbd2')]:
+              directory=Path(os.environ['RUNNER_TEMP'])/name
+              raw=(directory/'source-manifest.json').read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest
+              value=json.loads(raw)
+              names=set()
+              for row in value['files']:
+                  p=directory/row['path'];data=p.read_bytes()
+                  assert p.resolve()==p and len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
+                  names.add(row['path'])
+              assert {p.relative_to(directory).as_posix() for p in directory.rglob('*') if p.is_file()}==names|{'source-manifest.json'}
+          PYTHON
+      - name: Checkout exact executing runtime, preserving its tracked files
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin 541ca9da4779a96a11eb6e0df36ec3c9aaf14127
+          git checkout --detach 541ca9da4779a96a11eb6e0df36ec3c9aaf14127
+          test "$(git rev-parse HEAD)" = 541ca9da4779a96a11eb6e0df36ec3c9aaf14127
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - uses: ./.github/actions/omni-binaries
+      - name: Provision existing Linux readonly sandbox
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Qualify actual GateShell, scoped-write denial and full guard composition
+        run: |
+          set -euo pipefail
+          mkdir -p script/sol-control-host-r15 "$RUNNER_TEMP/control-host-evidence"
+          cp "$RUNNER_TEMP/control-host-source/gate.ts" script/sol-control-host-r15/gate.ts
+          CI=true CONTROL_DIRECTORY="$RUNNER_TEMP/control-source" RUNTIME_CHECKOUT="$GITHUB_WORKSPACE" CONTROL_HOST_SOURCE="$RUNNER_TEMP/control-host-source" python3 "$RUNNER_TEMP/control-host-source/qualify.py" 2>&1 | tee "$RUNNER_TEMP/control-host-evidence/composition.log"
+      - name: Retain actual host composition output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-control-host-r15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/control-host-evidence/
+          if-no-files-found: warn
+          retention-days: 90

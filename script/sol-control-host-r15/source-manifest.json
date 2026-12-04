@@ -1,0 +1,18 @@
+{
+  "entrypoint": "qualify.py",
+  "files": [
+    {
+      "bytes": 2695,
+      "path": "qualify.py",
+      "sha256": "96ffc07f3306e2d2a4e1dceb7ff1cfa4142a85e39ceec71aab80f1149c14ca49"
+    },
+    {
+      "bytes": 3744,
+      "path": "gate.ts",
+      "sha256": "8f8c9b7eecaa051372426af70d3593cc3564e18c41a495a081acac44b1a9017b"
+    }
+  ],
+  "qualification": "actual-relay-check-bwrap-guard-synthetic-fixture",
+  "runtimeRequired": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "schema": "sol-control-host-source-r15"
+}
