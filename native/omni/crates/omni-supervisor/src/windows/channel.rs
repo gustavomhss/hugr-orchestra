@@ -18,6 +18,7 @@ use windows_sys::Win32::System::Pipes::GetNamedPipeServerProcessId;
 use windows_sys::Win32::System::Threading::CreateEventW;
 
 use super::queues::{Event, Inbox, Outbox};
+use crate::win_pid_trace as trace;
 
 /// Stack of every helper thread. Inventory allocates its buffers on the heap.
 pub(super) const STACK: usize = 64 * 1024;
@@ -73,10 +74,20 @@ pub(super) fn helper(name: &str, f: impl FnOnce() + Send + 'static) -> io::Resul
 
 fn read_requests(io: &Overlapped, inbox: &Inbox) {
     let (mut buf, mut start, mut chunk) = (Vec::new(), 0, vec![0u8; 64 * 1024]);
+    let mut received = None;
     loop {
+        let decoding = trace::stamp();
         match omni_proto::decode(buf.get(start..).unwrap_or_default()) {
             Ok(Some((msg, used))) => {
                 start += used;
+                if let Msg::Spawn(s) = &msg {
+                    trace::finish("supervisor-rx");
+                    if let (Some(received), Some(decoding)) = (received, decoding) {
+                        trace::mark_at("sup_read_end", s.req, 0, received);
+                        trace::mark_at("sup_decode_begin", s.req, 0, decoding);
+                        trace::mark("sup_decode_end", s.req, 0);
+                    }
+                }
                 let request = matches!(
                     msg,
                     Msg::Spawn(_)
@@ -100,7 +111,10 @@ fn read_requests(io: &Overlapped, inbox: &Inbox) {
                 buf.drain(..start);
                 start = 0;
                 match io.read(&mut chunk) {
-                    Ok(n) => buf.extend_from_slice(chunk.get(..n).unwrap_or_default()),
+                    Ok(n) => {
+                        received = trace::stamp();
+                        buf.extend_from_slice(chunk.get(..n).unwrap_or_default());
+                    }
                     Err(_) => break,
                 }
             }
@@ -112,6 +126,14 @@ fn read_requests(io: &Overlapped, inbox: &Inbox) {
 
 fn write_replies(io: &Overlapped, out: &Outbox, inbox: &Inbox) {
     while let Some(frames) = out.take() {
+        if trace::stamp().is_some() && trace::frame_requests(&frames, trace::SPAWNED).next().is_some() {
+            trace::finish("supervisor-tx");
+        }
+        if let Some(at) = trace::stamp() {
+            for req in trace::frame_requests(&frames, trace::SPAWNED) {
+                trace::mark_at("sup_write_begin", req, 0, at);
+            }
+        }
         let mut rest = frames.as_slice();
         while !rest.is_empty() {
             match io.write(rest) {
@@ -121,6 +143,11 @@ fn write_replies(io: &Overlapped, out: &Outbox, inbox: &Inbox) {
                     inbox.event(Event::HostGone);
                     return;
                 }
+            }
+        }
+        if let Some(at) = trace::stamp() {
+            for req in trace::frame_requests(&frames, trace::SPAWNED) {
+                trace::mark_at("sup_write_end", req, 0, at);
             }
         }
         out.written();

@@ -16,6 +16,8 @@ use tokio::sync::watch;
 use super::{Answer, Gen, Life, LifeTx, State, Waiter, Want, deliver};
 use crate::client::{Pipe, lock};
 use crate::error::Error;
+#[cfg(windows)]
+use crate::win_pid_trace::{Tape, finish_tape};
 
 const READ_CHUNK: usize = 64 * 1024;
 
@@ -81,8 +83,12 @@ impl Gen {
         accepted.map_err(|e| format!("its channel did not connect: {e}"))?;
         let mut chunk = vec![0; READ_CHUNK];
         let (mut buf, mut fds) = (Vec::new(), VecDeque::new());
+        #[cfg(windows)]
+        let mut trace = Tape::open();
         loop {
             let n = self.chan.recv(&mut chunk, &mut fds).await;
+            #[cfg(windows)]
+            let received = trace.as_ref().map(Tape::stamp);
             let n = n.map_err(|e| format!("reading its channel failed: {e}"))?;
             if n == 0 {
                 return Err(match buf.is_empty() {
@@ -92,11 +98,30 @@ impl Gen {
             }
             buf.extend_from_slice(chunk.get(..n).unwrap_or_default());
             let mut used = 0;
-            while let Some((msg, len)) =
-                decode(buf.get(used..).unwrap_or_default()).map_err(|e| format!("it sent a malformed frame ({e})"))?
-            {
+            loop {
+                #[cfg(windows)]
+                let decoding = trace.as_ref().map(Tape::stamp);
+                let Some((msg, len)) = decode(buf.get(used..).unwrap_or_default())
+                    .map_err(|e| format!("it sent a malformed frame ({e})"))?
+                else {
+                    break;
+                };
                 used += len;
-                self.dispatch(msg, &mut fds)?;
+                #[cfg(windows)]
+                if let Msg::Spawned { req, pid, .. } = &msg {
+                    finish_tape(&mut trace, "host-rx");
+                    if let (Some(tape), Some(received), Some(decoding)) = (&mut trace, received, decoding) {
+                        tape.mark_at("host_read_end", *req, *pid, received);
+                        tape.mark_at("host_decode_begin", *req, *pid, decoding);
+                        tape.mark("host_dispatch_begin", *req, *pid);
+                    }
+                }
+                self.dispatch(
+                    msg,
+                    &mut fds,
+                    #[cfg(windows)]
+                    trace.as_mut(),
+                )?;
             }
             buf.drain(..used.min(buf.len()));
             // A descriptor rides on the first byte of its frame: only a partial frame may own one.
@@ -106,7 +131,17 @@ impl Gen {
         }
     }
 
-    fn dispatch(&self, msg: Msg, fds: &mut VecDeque<Pipe>) -> Result<(), String> {
+    fn dispatch(
+        &self,
+        msg: Msg,
+        fds: &mut VecDeque<Pipe>,
+        #[cfg(windows)] trace: Option<&mut Tape>,
+    ) -> Result<(), String> {
+        #[cfg(windows)]
+        let spawned = match &msg {
+            Msg::Spawned { req, pid, .. } => Some((*req, *pid)),
+            _ => None,
+        };
         let (reply, event) = {
             let mut st = lock(&self.st);
             self.route(&mut st, msg, fds)?
@@ -126,6 +161,10 @@ impl Gen {
             None => {}
         }
         if let Some((to, answer)) = reply {
+            #[cfg(windows)]
+            if let (Some(tape), Some((req, pid))) = (trace, spawned) {
+                tape.mark("host_deliver_begin", req, pid);
+            }
             deliver(to, Ok(answer));
         }
         Ok(())

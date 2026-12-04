@@ -15,6 +15,8 @@ use std::time::Instant;
 
 use omni_proto::{Msg, ProcEntry};
 
+use crate::win_pid_trace as trace;
+
 /// Decoded requests waiting for the owner thread.
 const MAX_REQUESTS: usize = 64;
 /// Admission limit for frames not yet written, `Stop` waiters, and the pending observation.
@@ -81,6 +83,10 @@ impl Inbox {
 
     /// Blocks while the inbox is full; `false` once the host is gone.
     pub(super) fn request(&self, msg: Msg) -> bool {
+        let req = match &msg {
+            Msg::Spawn(s) => Some(s.req),
+            _ => None,
+        };
         let mut q = self.lock();
         while q.requests.len() >= MAX_REQUESTS && !q.closed {
             q = self.reader.wait(q).unwrap_or_else(PoisonError::into_inner);
@@ -89,6 +95,9 @@ impl Inbox {
             return false;
         }
         q.requests.push_back(msg);
+        if let Some(req) = req {
+            trace::mark("sup_inbox_enqueued", req, q.requests.len().try_into().unwrap_or(u32::MAX));
+        }
         self.owner.notify_one();
         true
     }
@@ -108,6 +117,9 @@ impl Inbox {
                 return Some(Item::Event(e));
             }
             if admit && let Some(m) = q.requests.pop_front() {
+                if let Msg::Spawn(s) = &m {
+                    trace::mark("sup_inbox_dequeued", s.req, q.requests.len().try_into().unwrap_or(u32::MAX));
+                }
                 self.reader.notify_one();
                 return Some(Item::Request(m));
             }
@@ -183,8 +195,18 @@ impl Outbox {
 
     /// Queues `msg`, never blocking. After `close` frames are dropped.
     pub(super) fn send(&self, msg: &Msg) -> Result<(), Refused> {
+        let req = match msg {
+            Msg::Spawned { req, .. } => Some(*req),
+            _ => None,
+        };
+        if let Some(req) = req {
+            trace::mark("sup_encode_begin", req, 0);
+        }
         let mut frame = Vec::new();
         omni_proto::encode(msg, &mut frame).map_err(|_| Refused::Unencodable)?;
+        if let Some(req) = req {
+            trace::mark("sup_encode_end", req, 0);
+        }
         let mut q = self.lock();
         if q.closed {
             return Ok(());
@@ -193,6 +215,9 @@ impl Outbox {
             return Err(Refused::Full);
         }
         q.frames.push_back(frame);
+        if let Some(req) = req {
+            trace::mark("sup_outbox_enqueued", req, q.frames.len().try_into().unwrap_or(u32::MAX));
+        }
         self.cv.notify_one();
         Ok(())
     }
@@ -218,6 +243,11 @@ impl Outbox {
                 return None;
             }
             if !q.frames.is_empty() {
+                if let Some(at) = trace::stamp() {
+                    for req in q.frames.iter().flat_map(|frame| trace::frame_requests(frame, trace::SPAWNED)) {
+                        trace::mark_at("sup_outbox_dequeued", req, q.frames.len().try_into().unwrap_or(u32::MAX), at);
+                    }
+                }
                 q.in_flight = q.frames.len();
                 return Some(q.frames.drain(..).flatten().collect());
             }

@@ -66,12 +66,22 @@ impl Gen {
         self.home()?;
         let req = self.next.fetch_add(1, Ordering::Relaxed);
         let msg = msg(req);
+        #[cfg(windows)]
+        let traced = matches!(want, Want::Spawn { pty: false });
         let budget = match &msg {
             Msg::Stop { grace_ms, .. } => self.bound + Duration::from_millis(u64::from(*grace_ms)),
             _ => self.bound,
         };
         let mut bytes = Vec::new();
+        #[cfg(windows)]
+        if traced {
+            crate::win_pid_trace::mark("host_encode_begin", req, 0);
+        }
         encode(&msg, &mut bytes).map_err(|e| Error::request_too_big(&e))?;
+        #[cfg(windows)]
+        if traced {
+            crate::win_pid_trace::mark("host_encode_end", req, bytes.len().try_into().unwrap_or(u32::MAX));
+        }
         let failed = {
             let mut st = lock(&self.st);
             if st.dead.is_some() {
@@ -130,7 +140,16 @@ impl Gen {
                     }
                 }
                 st.pending.insert(req, Pending { want, id, to, due });
-                self.send(&mut st, Out { bytes, sent: 0, fds }).err()
+                #[cfg(windows)]
+                if traced {
+                    crate::win_pid_trace::mark("host_send_begin", req, 0);
+                }
+                let sent = self.send(&mut st, Out { bytes, sent: 0, fds });
+                #[cfg(windows)]
+                if traced {
+                    crate::win_pid_trace::mark("host_send_end", req, u32::from(!st.out.is_empty()));
+                }
+                sent.err()
             }
         };
         match failed {
