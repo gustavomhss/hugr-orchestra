@@ -308,7 +308,8 @@ jobs:
       - name: Prime the original QA build recipes before recording x64 input identity
         if: inputs.scope == 'windows-x64-qa-fixed'
         run: |
-          test "$HUGR_PROOF_HEAD" = 2594e892d29aaae6db3f91cbd59d8e5da92dc871
+          test "$HUGR_PROOF_HEAD" = 57f94b8bc660c4e496a50e3e8f3b3b283719a98e
+          cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --bin omni-qa windows_ts_injection -- --nocapture
           cargo build --locked --release --workspace --bins --target-dir "${CARGO_TARGET_DIR:-target}"
           cargo build --locked --release -p hugr-omni-node --target-dir "${CARGO_TARGET_DIR:-target}"
 
