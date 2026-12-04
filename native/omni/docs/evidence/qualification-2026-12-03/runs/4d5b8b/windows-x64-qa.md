@@ -24,3 +24,23 @@ prebuilds the workspace bins and Node addon in the same target directory before 
 The original fixture identity assertion remains in force. The console-handshake failure is independent of
 that build setup defect.
 
+## Console handshake mechanism
+
+A fixed eight-sample diagnostic used fresh Node processes and the recorded x64 K4 stage. Four passed. In each
+other sample the oracle found the correct live fixture PID and its creation time exceeded the upper bound
+sent by Node. The failure happened before the console image verification. [Hosted diagnostic](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47250971888) ·
+[Original logs and result](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47250971888/artifacts/15801880789)
+
+| Sample | Fixture PID | Node upper bound (FILETIME) | Observed creation (FILETIME) | Excess |
+| --- | ---: | ---: | ---: | ---: |
+| 03 | 6264 | 134408247210940000 | 134408247210960640 | 2.064 ms |
+| 04 | 7416 | 134408247221350000 | 134408247221355970 | 0.597 ms |
+| 06 | 2484 | 134408247244730000 | 134408247244749320 | 1.932 ms |
+| 08 | 2964 | 134408247268090000 | 134408247268109820 | 1.982 ms |
+
+The diagnostic ZIP `15801880789` has SHA-256
+`56cc2d4031f78f619dc5c7e7018afa10ceb9aa487487cc648f427b917c520c7f` and nine members.
+The QA-A and K6 TypeScript runners send the same held-fixture `PinConsole` message. The scoped correction
+uses the native time when that message reaches the orchestrator, before CIM sampling. PID, lower bound,
+ancestry, conhost identity and the original deadlines still apply.
+
