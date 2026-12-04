@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.2",
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "sourceTree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+  "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "qualification": "PASS_SCOPED_TYPES_AND_FOCAL_UI_NOT_GLOBAL_ACCEPTANCE",
+  "types": {
+    "runId": 46806788690,
+    "snapshot": "2dce869159c490a0040b159e32bcbb79cabefd9c",
+    "passed": 1,
+    "failed": 0,
+    "filteredOut": 2,
+    "cleanup": "success"
+  },
+  "ui": {
+    "runId": 46806797591,
+    "snapshot": "a28d0b3a357b00ecd777509bc9887c6952ac9766",
+    "artifactId": 15569641308,
+    "passed": 1,
+    "failed": 0,
+    "retry": 0,
+    "workers": 1,
+    "repeatEach": 1,
+    "sourceFilesVerified": 137,
+    "outcome": {
+      "completed": true,
+      "primaryFailed": false,
+      "cleanupJoined": true
+    },
+    "pageErrors": [],
+    "cleanupErrors": []
+  },
+  "manifestId": "b40e0e47674e018147240c0549940ca5c8fa778b749be318762392f88f99d835",
+  "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+  "files": [
+    {
+      "path": "r25c-types-binding.json",
+      "bytes": 2131,
+      "sha256": "2b6c3d542563b9d79648c9ff18b23f71d28974a43349ea88cedfb327fe42ddd4"
+    },
+    {
+      "path": "r25c-types-review.json",
+      "bytes": 1566,
+      "sha256": "fe839b0b2e5c44933f6b4ba0ef38a65843fcea0ac71077009993aa807d310b8a"
+    },
+    {
+      "path": "r25c-ui-binding.json",
+      "bytes": 2182,
+      "sha256": "47cdf89640ae4d2a3a2dd624fe623d23caa16089c99f36449f23be9f0982a330"
+    },
+    {
+      "path": "r25c-ui-root-review.json",
+      "bytes": 7247,
+      "sha256": "8809d22a99d0643f03d29b7d3167fab7eb1043bb1f4fe429829aae5d1d655114"
+    },
+    {
+      "path": "r25c-ui-terminal-independent-review.json",
+      "bytes": 14772,
+      "sha256": "4b523947f7dfc25266b945237bf929f04a9888ccbeaf5c1fea4745a82b023a20"
+    },
+    {
+      "path": "r25c-ui-artifact-inventory.json",
+      "bytes": 4753,
+      "sha256": "8c6ed02a9f4900a55e8244404eacbfbd2ba85f1d49951e6b76a507d95bf8c0be"
+    },
+    {
+      "path": "r25c-qualification-terminal-api.json",
+      "bytes": 1082,
+      "sha256": "0500fac2ef43c2cc098536d8437e340891c17045e4e658b8b603e216e1c46700"
+    },
+    {
+      "path": "r25c-automatic-checks.json",
+      "bytes": 681,
+      "sha256": "f8f8c3dae0f02843442286476b90a9f7783f683f1016d8ce2107aabfb0710243"
+    },
+    {
+      "path": "r25c-performance-binding.json",
+      "bytes": 2285,
+      "sha256": "2c71f65abcde7d71a9775d88fb62417df2d2432c5450b9d274474b9e8e5065de"
+    }
+  ],
+  "compressedOriginals": [
+    {
+      "path": "r25c-types-job.log.gz",
+      "bytes": 17398,
+      "sha256": "d8b7d4e852fb5298f71ee681d88382615137d910fed3cc0b503f46cd2c58b422",
+      "originalBytes": 69272,
+      "originalSha256": "31d9af76d5085e3cf13ae361f8257a772612ad36970bb3340980ac814daa2159",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r25c-ui-job.log.gz",
+      "bytes": 23328,
+      "sha256": "33390633d7acf490303439401dec69051379b5b83254ff130221a7489a4ab9cf",
+      "originalBytes": 100990,
+      "originalSha256": "37f2a039579ed5bfbf8cffc4a060d38577e9a3da7b5e723547d11fdf10b7127d",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r25c-inspector-reading.json.gz",
+      "bytes": 26108,
+      "sha256": "8ddb2bfe8e4d646c26c21b2e91b5964459a898dfd6e1d815a437ab612ac4b866",
+      "originalBytes": 114045,
+      "originalSha256": "af56f09c16f75be953485bad27e7ba702aa5a0a6a6dd5d189a247eea3485bb7d",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r25c-ui-playwright-runtime.json.gz",
+      "bytes": 40237,
+      "sha256": "5e9516344bee32bb73cd5bbaf8c2115ac695313866fa054e92bba9403aff78be",
+      "originalBytes": 159598,
+      "originalSha256": "46833957da1f120f57174a154ce9e4187d3125a318c35895c292c3f3e048d182",
+      "encoding": "gzip-lossless"
+    }
+  ],
+  "bitmaps": [
+    {
+      "path": "r25c-bitmaps/1196050b5caad34c4674fe4db60c0b537f7e6b2e82fe2fb24b69c44f9a0a209a.png",
+      "bytes": 292977,
+      "sha256": "1196050b5caad34c4674fe4db60c0b537f7e6b2e82fe2fb24b69c44f9a0a209a",
+      "name": "selected",
+      "originalFile": "atlas-v2-inspector-selected.png",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 800
+        },
+        "manifestId": "b40e0e47674e018147240c0549940ca5c8fa778b749be318762392f88f99d835",
+        "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "contained": "false",
+        "main": {
+          "top": 133,
+          "bottom": 780,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 647,
+          "scrollTop": 80,
+          "clientHeight": 647,
+          "scrollHeight": 1304
+        },
+        "bar": {
+          "top": 133,
+          "bottom": 195,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 62
+        },
+        "map": {
+          "top": 306.96875,
+          "bottom": 1338.71875,
+          "left": 278,
+          "right": 1057.203125,
+          "width": 779.203125,
+          "height": 1031.75
+        },
+        "inspector": {
+          "top": 306.96875,
+          "bottom": 761.96875,
+          "left": 1073.203125,
+          "right": 1398,
+          "width": 324.796875,
+          "height": 455
+        },
+        "heading": {
+          "top": 346.96875,
+          "bottom": 481.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 135
+        },
+        "tabs": {
+          "top": 481.96875,
+          "bottom": 521.359375,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 39.390625
+        },
+        "actions": {
+          "top": 660.96875,
+          "bottom": 760.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 100
+        },
+        "body": {
+          "top": 521.359375,
+          "bottom": 660.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 139.609375,
+          "scrollTop": 0,
+          "clientHeight": 140,
+          "scrollHeight": 578
+        }
+      },
+      "rootVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS",
+      "independentVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS"
+    },
+    {
+      "path": "r25c-bitmaps/2fe1f7048df9679a6abc82ea9fa518d91e8179c6ce1ec0d1c280bdb4733e5b6d.png",
+      "bytes": 285811,
+      "sha256": "2fe1f7048df9679a6abc82ea9fa518d91e8179c6ce1ec0d1c280bdb4733e5b6d",
+      "name": "before-pin",
+      "originalFile": "atlas-v2-inspector-before-pin.png",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 800
+        },
+        "manifestId": "b40e0e47674e018147240c0549940ca5c8fa778b749be318762392f88f99d835",
+        "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "contained": "false",
+        "main": {
+          "top": 133,
+          "bottom": 780,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 647,
+          "scrollTop": 0,
+          "clientHeight": 647,
+          "scrollHeight": 1304
+        },
+        "bar": {
+          "top": 133,
+          "bottom": 195,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 62
+        },
+        "map": {
+          "top": 386.96875,
+          "bottom": 1418.71875,
+          "left": 278,
+          "right": 1057.203125,
+          "width": 779.203125,
+          "height": 1031.75
+        },
+        "inspector": {
+          "top": 386.96875,
+          "bottom": 761.96875,
+          "left": 1073.203125,
+          "right": 1398,
+          "width": 324.796875,
+          "height": 375
+        },
+        "heading": {
+          "top": 426.96875,
+          "bottom": 561.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 135
+        },
+        "tabs": {
+          "top": 561.96875,
+          "bottom": 601.359375,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 39.390625
+        },
+        "actions": {
+          "top": 660.96875,
+          "bottom": 760.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 100
+        },
+        "body": {
+          "top": 601.359375,
+          "bottom": 660.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 59.609375,
+          "scrollTop": 0,
+          "clientHeight": 60,
+          "scrollHeight": 578
+        }
+      },
+      "rootVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS",
+      "independentVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS"
+    },
+    {
+      "path": "r25c-bitmaps/a863bfd28e64efd0a806da62032333de29c48db9f8f91a7906b616a55ff90f2f.png",
+      "bytes": 298661,
+      "sha256": "a863bfd28e64efd0a806da62032333de29c48db9f8f91a7906b616a55ff90f2f",
+      "name": "scrolled-body",
+      "originalFile": "atlas-v2-inspector-scrolled-body.png",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 800
+        },
+        "manifestId": "b40e0e47674e018147240c0549940ca5c8fa778b749be318762392f88f99d835",
+        "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "contained": "false",
+        "main": {
+          "top": 133,
+          "bottom": 780,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 647,
+          "scrollTop": 324,
+          "clientHeight": 647,
+          "scrollHeight": 1304
+        },
+        "bar": {
+          "top": 133,
+          "bottom": 195,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 62
+        },
+        "map": {
+          "top": 62.96875,
+          "bottom": 1094.71875,
+          "left": 278,
+          "right": 1057.203125,
+          "width": 779.203125,
+          "height": 1031.75
+        },
+        "inspector": {
+          "top": 211,
+          "bottom": 762,
+          "left": 1073.203125,
+          "right": 1398,
+          "width": 324.796875,
+          "height": 551
+        },
+        "heading": {
+          "top": 251,
+          "bottom": 386,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 135
+        },
+        "tabs": {
+          "top": 386,
+          "bottom": 425.390625,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 39.390625
+        },
+        "actions": {
+          "top": 661,
+          "bottom": 761,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 100
+        },
+        "body": {
+          "top": 425.390625,
+          "bottom": 661,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 235.609375,
+          "scrollTop": 342,
+          "clientHeight": 236,
+          "scrollHeight": 578
+        }
+      },
+      "rootVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS",
+      "independentVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS"
+    },
+    {
+      "path": "r25c-bitmaps/9eb877ffe3a27d22328cd452a9c866b300c0541faf5776951ed852278dab6ca6.png",
+      "bytes": 187631,
+      "sha256": "9eb877ffe3a27d22328cd452a9c866b300c0541faf5776951ed852278dab6ca6",
+      "name": "responsive-1024",
+      "originalFile": "atlas-v2-inspector-responsive-1024.png",
+      "geometry": {
+        "viewport": {
+          "width": 1024,
+          "height": 800
+        },
+        "manifestId": "b40e0e47674e018147240c0549940ca5c8fa778b749be318762392f88f99d835",
+        "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "contained": "false",
+        "main": {
+          "top": 165,
+          "bottom": 780,
+          "left": 82,
+          "right": 1004,
+          "width": 922,
+          "height": 615,
+          "scrollTop": 318,
+          "clientHeight": 615,
+          "scrollHeight": 1930
+        },
+        "bar": {
+          "top": 165,
+          "bottom": 227,
+          "left": 82,
+          "right": 1004,
+          "width": 922,
+          "height": 62
+        },
+        "map": {
+          "top": 100.96875,
+          "bottom": 1758.71875,
+          "left": 104,
+          "right": 670,
+          "width": 566,
+          "height": 1657.75
+        },
+        "inspector": {
+          "top": 243,
+          "bottom": 762,
+          "left": 686,
+          "right": 982,
+          "width": 296,
+          "height": 519
+        },
+        "heading": {
+          "top": 283,
+          "bottom": 418,
+          "left": 687,
+          "right": 981,
+          "width": 294,
+          "height": 135
+        },
+        "tabs": {
+          "top": 418,
+          "bottom": 457.390625,
+          "left": 687,
+          "right": 981,
+          "width": 294,
+          "height": 39.390625
+        },
+        "actions": {
+          "top": 661,
+          "bottom": 761,
+          "left": 687,
+          "right": 981,
+          "width": 294,
+          "height": 100
+        },
+        "body": {
+          "top": 457.390625,
+          "bottom": 661,
+          "left": 687,
+          "right": 981,
+          "width": 294,
+          "height": 203.609375,
+          "scrollTop": 342,
+          "clientHeight": 204,
+          "scrollHeight": 600
+        }
+      },
+      "rootVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS",
+      "independentVisualReview": "PASS_FOCAL_WITH_RECORDED_LIMITATIONS"
+    }
+  ],
+  "limitations": [
+    "The 137-source derived native UI corpus does not replace the whole-checkout normal benchmark.",
+    "The before-pin body is only 60 CSS px and clips the paragraph inside its scroll region.",
+    "At 1024x800 the Fatos heading is visible but its message is partially clipped at the captured internal scroll offset.",
+    "All four investigation-bar heights are 62 CSS px; resizing does not prove a bar-height transition.",
+    "Historical R25 and R25.1 failures remain preserved at their original sources.",
+    "No performance certification, C05, human acceptance, merge or deployment follows from these scoped passes."
+  ],
+  "normalBenchmarkAtThisCutoff": {
+    "runId": 46808206719,
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "status": "DISPATCHED_NOT_CERTIFIED",
+    "results": null,
+    "protocolUnchanged": true
+  },
+  "localProductOrTestExecution": false
+}

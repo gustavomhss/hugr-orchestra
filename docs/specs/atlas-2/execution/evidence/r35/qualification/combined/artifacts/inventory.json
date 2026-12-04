@@ -1,0 +1,103 @@
+{
+  "artifact": {
+    "id": 15739180353,
+    "name": "playwright-ubuntu-24.04-1",
+    "size_in_bytes": 2039883,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15739180353",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15739180353/zip",
+    "expired": false,
+    "created_at": "2026-12-03T14:59:02Z",
+    "expires_at": "2026-12-10T14:59:01Z",
+    "updated_at": "2026-12-03T14:59:02Z",
+    "digest": "sha256:d9aafb8fd14c01690ab3c99eac51011e1c4ebbca9aed76bcffa97ead096b244e",
+    "workflow_run": {
+      "id": 47132394330,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "ci-run-linux-atlas-r35-page-final",
+      "head_sha": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420"
+    }
+  },
+  "local_path": "artifacts/atlas-r35-page-final.zip",
+  "bytes": 2039883,
+  "sha256": "d9aafb8fd14c01690ab3c99eac51011e1c4ebbca9aed76bcffa97ead096b244e",
+  "zip_crc_integrity": "PASS",
+  "members": [
+    {
+      "path": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "zip_crc32": "a3a6bf43"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 12348,
+      "sha256": "d5538fe3122604cfa30d8676a73131138d04356bef9854533c667d8241435a3c",
+      "zip_crc32": "37ba3184"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 2945,
+      "sha256": "90db62b33edd37132371371de2dc042fd5bfb1807b07db7942df9c67265bdc1b",
+      "zip_crc32": "01cec875"
+    },
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 303,
+      "sha256": "1a24887f2b906035b7cb411b2c866f319e33702c97a0de32bcb061e4867ce8c0",
+      "zip_crc32": "d3afb5c6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+      "bytes": 308489,
+      "sha256": "b8f0b6469867c8b7eb01fa409ffc9bed9d44e2fba375731a3beb496a66796223",
+      "zip_crc32": "de6c4bd3"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+      "bytes": 307796,
+      "sha256": "4484a19c1bb7ed6eecbb618dc6440dd943db9883e56aa3014cb7f9dcc754bec5",
+      "zip_crc32": "6553fb83"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-before-png-e6ef131f317ed05803d4eca4981be309dc144062.png",
+      "bytes": 307796,
+      "sha256": "4484a19c1bb7ed6eecbb618dc6440dd943db9883e56aa3014cb7f9dcc754bec5",
+      "zip_crc32": "6553fb83"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-after-identical-refresh-png-cf413b747d1b3307c18354e81b0dfd8f0ee674b2.png",
+      "bytes": 308489,
+      "sha256": "b8f0b6469867c8b7eb01fa409ffc9bed9d44e2fba375731a3beb496a66796223",
+      "zip_crc32": "de6c4bd3"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 649,
+      "sha256": "064533c7b7fe1dd56ee899a89c6fa92bdd932fd29fdcde54ad5e8f15e6c1f672",
+      "zip_crc32": "b8ae9163"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/267e9b946d1e4bc5c2a5c535d93a24972e68a4b5.png",
+      "bytes": 307796,
+      "sha256": "4484a19c1bb7ed6eecbb618dc6440dd943db9883e56aa3014cb7f9dcc754bec5",
+      "zip_crc32": "6553fb83"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/f141fc11ca4e957fc38866276b082c7ca8aff3ca.png",
+      "bytes": 308489,
+      "sha256": "b8f0b6469867c8b7eb01fa409ffc9bed9d44e2fba375731a3beb496a66796223",
+      "zip_crc32": "de6c4bd3"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 541344,
+      "sha256": "bcfe98997fdbb818fa72bae4f836045675110846c45e579a7637c35fec0873b9",
+      "zip_crc32": "2986910c"
+    }
+  ],
+  "receipt_extraction": "Exact base64 attachment body in test-ci-evidence/playwright-runtime.json.",
+  "original_png_member_count": 6,
+  "unique_png_sha256_count": 2,
+  "new_screenshots_captured": false
+}

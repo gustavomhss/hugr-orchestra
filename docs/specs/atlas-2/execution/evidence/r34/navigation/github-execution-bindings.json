@@ -1,0 +1,78 @@
+{
+  "repository": "gustavomhss/hugr-orchestra",
+  "retrieval": "Read-only GitHub MCP fetch/fetch_file; no GitHub mutation",
+  "observationPhase": "RUN_IN_PROGRESS_BEFORE_ARTIFACT",
+  "run": {
+    "id": 47120442714,
+    "run_attempt": 1,
+    "head_sha": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+    "head_branch": "ci-run-linux-atlas-r34-navigation",
+    "status": "in_progress",
+    "conclusion": null,
+    "event": "push",
+    "workflow_id": 375813162,
+    "created_at": "2026-12-03T13:53:07Z",
+    "run_started_at": "2026-12-03T13:53:07Z",
+    "updated_at": "2026-12-03T13:53:53Z",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47120442714"
+  },
+  "commits": [
+    {
+      "sha": "02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d",
+      "tree": "e7752ec7b5ecc672c1f48569cac2c3f991d57575",
+      "parents": [
+        "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0"
+      ],
+      "message": "test(atlas): profile native first map outside source checkout\n\nCapture three diagnostic navigations with the existing production performance configuration. Preserve exact response, CPU, trace and source bytes as gzip after native cleanup, without changing product, budgets or benchmark population.",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d",
+      "files": [
+        {
+          "path": "packages/app-shell/e2e/performance/atlas/atlas-navigation-profile.spec.ts",
+          "status": "added",
+          "gitBlob": "713986c317c729c243557f7a68f38133dfc5bb16"
+        }
+      ]
+    },
+    {
+      "sha": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+      "tree": "a133ff90aeadc1bfe9e2339a50baa883bbace7b1",
+      "parents": [
+        "02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d"
+      ],
+      "message": "test(atlas): capture R34 native navigation profiles on Linux",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+      "files": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "gitBlob": "f955a386c95df17ca7fb9ad8767efbdea773168a"
+        }
+      ]
+    }
+  ],
+  "verifiedFiles": [
+    {
+      "path": ".ci-run.json",
+      "ref": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+      "bytes": 335,
+      "sha256": "d2087889507c53c82120f577f7192ae743db3d53961b1d5b0205817b8bc02902",
+      "gitBlob": "f955a386c95df17ca7fb9ad8767efbdea773168a",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/da05126944a4f4a6cd1f19eebe0f24e20a2d37a0/.ci-run.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-navigation-profile.spec.ts",
+      "ref": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+      "bytes": 25574,
+      "sha256": "6d0a4302ed9cf208e786b685b31fbeae8eb7716b6e20ea490919f5911d5bc31d",
+      "gitBlob": "713986c317c729c243557f7a68f38133dfc5bb16",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/da05126944a4f4a6cd1f19eebe0f24e20a2d37a0/packages/app-shell/e2e/performance/atlas/atlas-navigation-profile.spec.ts"
+    }
+  ],
+  "historicalPreparationRequest": {
+    "path": "r34-ui-diagnostic/.ci-run.json",
+    "gitBlob": "f4a628cf7283cfafca7a0cf66cf161d0b8e0ff59",
+    "bytes": 285,
+    "sha256": "b6d0933146f06eccc1d1890f380406cd3c6039096509a655b02fea52712b6497",
+    "relationship": "Semantically identical request; historical preparation bytes preserved unchanged. Actual execution uses the separate335-byte blob f955a386c95df17ca7fb9ad8767efbdea773168a."
+  }
+}

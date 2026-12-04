@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "reviewType": "technical-visual-sample",
+  "reviewer": "assistant technical review; not a participant session",
+  "run": {
+    "id": "47245401859",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245401859",
+    "statusContext": "Parent informou 9 pass / 2 falhas Genesis por escopo de alerta; esta revisão não reexecuta nem recertifica os testes."
+  },
+  "method": "Inspeção direta de PNGs via view_image, com inventário rg --files e SHA-256 dos bytes originais. Sem editar produto, executar testes locais ou interagir com a instância instalada.",
+  "sample": {
+    "count": 20,
+    "selection": "Cinco superfícies: autoridade desconhecida, checkpoint, troca de agente, Ownership e Atividade; 1440x900 e 390x900, light/dark.",
+    "files": [
+      {
+        "id": "fact-authority-unknown-1440-light",
+        "sha256": "7125b56f514bce88cf63ab0573a71a03517c45c98338c144d5d3f062ad8de932",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "surface": "fact-authority-unknown",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-fact-authority-unknown-1440-light.png"
+      },
+      {
+        "id": "fact-authority-unknown-1440-dark",
+        "sha256": "78416c8ed8eb02a48cc5aaeb4e4798803f00d9d8837cd54e361b663fe4e1a868",
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "surface": "fact-authority-unknown",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-fact-authority-unknown-1440-dark.png"
+      },
+      {
+        "id": "fact-authority-unknown-390-light",
+        "sha256": "43883a737eebdec3053ecd02cb01c692ba90966976789aa68398c94e094dcd94",
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "surface": "fact-authority-unknown",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-fact-authority-unknown-390-light.png"
+      },
+      {
+        "id": "fact-authority-unknown-390-dark",
+        "sha256": "e10bb628f3d3fefddbff62894e87c40d4223495ac5ce0bb951e1701b478b04e6",
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "surface": "fact-authority-unknown",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-fact-authority-unknown-390-dark.png"
+      },
+      {
+        "id": "memory-checkpoint-1440-light",
+        "sha256": "2c285e77f7d73e171ca8d0ca2ec27ff01d19bc8f72e7b9a012364f32d5091e32",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "surface": "memory-checkpoint",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-light.png"
+      },
+      {
+        "id": "memory-checkpoint-1440-dark",
+        "sha256": "881269f1f3500886436bf8a84e5da6b271b199b5719b601e0e972257037c4814",
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "surface": "memory-checkpoint",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-dark.png"
+      },
+      {
+        "id": "memory-checkpoint-390-light",
+        "sha256": "2d86101066d08f73c2991438f5ed5c0263a4dd0b25eb9225f3b53f1728040566",
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "surface": "memory-checkpoint",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-390-light.png"
+      },
+      {
+        "id": "memory-checkpoint-390-dark",
+        "sha256": "4bdf23faac8ecacff10ea6c423db27a6c1e9ecfa615ca579c5f7ac896d55885f",
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "surface": "memory-checkpoint",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-390-dark.png"
+      },
+      {
+        "id": "memory-agent-switch-1440-light",
+        "sha256": "97dc1bfdaebe815a0984a7be3537d0a640dfbaf1fd70eeee5fba397b3542ce4c",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "surface": "memory-agent-switch",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-agent-switch-1440-light.png"
+      },
+      {
+        "id": "memory-agent-switch-1440-dark",
+        "sha256": "a3de86e9a888ad3b11ff1d7a9e84d77d130ed7ac7559857659fb83a0d5da7d72",
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "surface": "memory-agent-switch",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-agent-switch-1440-dark.png"
+      },
+      {
+        "id": "memory-agent-switch-390-light",
+        "sha256": "7f960391aed3ead52600c81ce027505c2132d401c5f58c0918731342bce0cd3e",
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "surface": "memory-agent-switch",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-agent-switch-390-light.png"
+      },
+      {
+        "id": "memory-agent-switch-390-dark",
+        "sha256": "f858059f01affddfe54a2cac196091d8fd650159e9e051da3b6a0f4de9d560dd",
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "surface": "memory-agent-switch",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-memory-agent-switch-390-dark.png"
+      },
+      {
+        "id": "ownership-1440-light",
+        "sha256": "3c90d99546d5e387b085d80aca90091099c42244d5003caf14716914ac94dbd4",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "surface": "ownership",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png"
+      },
+      {
+        "id": "ownership-1440-dark",
+        "sha256": "b83cc81e4bab8824f431416fcc31ec835cdbb4e8d2cc986a11ba6fe146d129ee",
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "surface": "ownership",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-dark.png"
+      },
+      {
+        "id": "ownership-390-light",
+        "sha256": "d5222fb4285bdaecd26a960f317adbe4617ae953b576a632d3187df587ce19e7",
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "surface": "ownership",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-light.png"
+      },
+      {
+        "id": "ownership-390-dark",
+        "sha256": "32c95a7bbad71e8565e9e067ca6b81e073fd2c9b84b3bbf909f583a8f052e4a1",
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "surface": "ownership",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-dark.png"
+      },
+      {
+        "id": "activity-1440-light",
+        "sha256": "a0d295b707c52acd6c649962d10e185aa6a73aedbcdb1dbfac559f6351f3558f",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "surface": "activity",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-activity-1440-light.png"
+      },
+      {
+        "id": "activity-1440-dark",
+        "sha256": "e6dddf4530e444ef8b474219fa4f33af42654eac0b49d005a595ee8afc17cf22",
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "surface": "activity",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-activity-1440-dark.png"
+      },
+      {
+        "id": "activity-390-light",
+        "sha256": "59595aed3c7c6a47bee0dbc07869c16e065e6cf6eb6ef55cc066fa1d3a24bfc8",
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "surface": "activity",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-activity-390-light.png"
+      },
+      {
+        "id": "activity-390-dark",
+        "sha256": "b7fba5be6bb0231bd3410b4314a2a4241442532ee3e198fe32f3a42280426c1e",
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "surface": "activity",
+        "visuallyInspected": true,
+        "archivePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-activity-390-dark.png"
+      }
+    ]
+  },
+  "evidenceClasses": {
+    "syntheticFixture": {
+      "inspectedImages": 20,
+      "description": "Todas as imagens desta amostra são atlas-v2-synthetic produzidas em CI Linux."
+    },
+    "archivedCorpus": {
+      "inspectedImages": 0
+    },
+    "liveData": {
+      "inspectedImages": 0
+    },
+    "humanUse": {
+      "sessions": 0,
+      "acceptance": "NOT_GRANTED"
+    }
+  },
+  "observations": [
+    {
+      "surface": "fact-authority-unknown",
+      "evidence": [
+        "fact-authority-unknown-1440-light",
+        "fact-authority-unknown-1440-dark",
+        "fact-authority-unknown-390-light",
+        "fact-authority-unknown-390-dark"
+      ],
+      "result": "O detalhe exibe Autoridade não registrada, separado de ADVISORY e Sem prova registrada. A afirmação e o caminho da âncora são legíveis e quebram linha em 390; Localizar no mapa e fechar permanecem visíveis. Não foi observado rótulo Governing no detalhe inspecionado."
+    },
+    {
+      "surface": "memory-checkpoint",
+      "evidence": [
+        "memory-checkpoint-1440-light",
+        "memory-checkpoint-1440-dark",
+        "memory-checkpoint-390-light",
+        "memory-checkpoint-390-dark"
+      ],
+      "result": "Hierarquia agente → Memória por tarefa → histórico de checkpoints reconhecível. O agente de id backend está selecionado. Em 1440, tarefa e conteúdo Pronto para revisão visual aparecem junto do aviso de que o registro não prova resultado ou execução posterior. Os caminhos de origem permanecem explícitos."
+    },
+    {
+      "surface": "memory-agent-switch",
+      "evidence": [
+        "memory-agent-switch-1440-light",
+        "memory-agent-switch-1440-dark",
+        "memory-agent-switch-390-light",
+        "memory-agent-switch-390-dark"
+      ],
+      "result": "O agente de id jimmy está selecionado, a aba Memória por tarefa permanece selecionada e o estado vazio informa Nenhum checkpoint para mostrar. A tarefa do agente backend e o painel de preparação anteriores não aparecem no estado final visível. Screenshot sozinho não comprova a limpeza dos parâmetros de URL ou a transição."
+    },
+    {
+      "surface": "ownership",
+      "evidence": [
+        "ownership-1440-light",
+        "ownership-1440-dark",
+        "ownership-390-light",
+        "ownership-390-dark"
+      ],
+      "result": "Responsabilidade declarada e Acesso pela política têm seções separadas, com origem TERRITORY-CATALOG.json / .atlas/own e policy.json / .atlas. O texto distingue declaração de concessão de acesso. Ambas as identidades e origens são legíveis nos dois temas; em 390 os blocos empilham sem sobreposição visível."
+    },
+    {
+      "surface": "activity",
+      "evidence": [
+        "activity-1440-light",
+        "activity-1440-dark",
+        "activity-390-light",
+        "activity-390-dark"
+      ],
+      "result": "Atividade tem título, filtros por integrante/tarefa/sessão e comprovantes de operações. Resultado não confirmado está legível nos dois tamanhos e temas. Em 1440, a mensagem explicita cenário sintético sem prova de entrega e oferece Reconciliar operação. Em 390, filtros empilham e o primeiro comprovante começa perto da dobra."
+    }
+  ],
+  "findings": [
+    {
+      "id": "VM-01",
+      "severity": "nonblocking-ux-observation",
+      "surface": "memory-checkpoint",
+      "evidence": [
+        "memory-checkpoint-390-light",
+        "memory-checkpoint-390-dark"
+      ],
+      "description": "Em 390x900, cards de agentes, abas e duas colunas de histórico com caminhos de origem longos ocupam a primeira dobra; o texto do checkpoint selecionado fica abaixo do limite da captura.",
+      "impact": "A leitura do conteúdo principal exige rolagem após blocos de metadados. Não foi observado corte horizontal; imagem estática não comprova que a rolagem alcança todo o conteúdo.",
+      "followUp": "Avaliar hierarquia e densidade do histórico em uso real de viewport estreito, preservando acesso à origem completa.",
+      "regressionStatus": "Não comparado com baseline anterior."
+    },
+    {
+      "id": "VM-02",
+      "severity": "nonblocking-ux-observation",
+      "surface": "ownership",
+      "evidence": [
+        "ownership-390-light",
+        "ownership-390-dark"
+      ],
+      "description": "Em 390, o seletor Arquivo mostra o prefixo packages/app-shell/src/orchestra/chapters/atl... e corta a cauda atlas-route.ts. O basename do arquivo selecionado não é legível na primeira dobra.",
+      "impact": "O usuário lê as origens da declaração e da política, mas não consegue confirmar visualmente o nome final do arquivo alvo nesta região da tela.",
+      "followUp": "Avaliar exibição do basename com caminho completo quebrável junto ao seletor. Não foi inspecionado comportamento do seletor aberto, tooltip ou conteúdo após rolagem.",
+      "regressionStatus": "Não comparado com baseline anterior."
+    }
+  ],
+  "visualBlockingDefectsObserved": [],
+  "limitations": [
+    "Amostra direcionada de screenshots estáticos; não é revisão completa de todas as capturas nem validação da instância Desktop instalada.",
+    "Nenhuma evidência de acervo arquivado, dados ao vivo ou uso humano foi examinada nesta revisão.",
+    "Transições de estado, parâmetros de URL, execução host e persistência precisam das asserções/recibos correspondentes; não se inferem de imagens finais.",
+    "Não foram medidos contraste numérico, navegação por teclado, leitor de tela, foco ou alvos de toque.",
+    "Detalhes abaixo da dobra e rolagem não foram inspecionados. As capturas Atividade mostram comprovantes, não o bloco diário de entregas; esta amostra não comprova visualmente sua localização.",
+    "O nome de diretório production-channel identifica o canal do teste; o conteúdo desta amostra continua sendo fixture sintética."
+  ],
+  "acceptance": {
+    "humanCompleted": 0,
+    "humanRequired": 5,
+    "status": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performance": "Frente encerrada; meta de 2 s pendente de aceite. Fora do escopo desta revisão."
+  },
+  "artifact": {
+    "id": 15792383065,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245401859/artifacts/15792383065",
+    "bytes": 166540611,
+    "sha256": "a30167b970318cac8b0dd713f6e97ee115f44a3e769135eddced6a2ff774bee2",
+    "expiresAt": "2026-12-11T01:46:17Z",
+    "preservation": "This report preserves archive member paths and byte hashes. PNG bytes remain in the expiring GitHub Actions artifact."
+  },
+  "source": {
+    "commit": "b6b304b1f9665be79c1e44f31a816ecdee5dcd8a",
+    "snapshot": "7d76a45fc60ac464dd250d3433b4324c7189bbe6",
+    "evidenceClass": "synthetic-ui-fixture"
+  },
+  "supplementalAutomatedEvidence": {
+    "sourceFile": "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+    "runId": 47245401859,
+    "cases": 6,
+    "assertions": [
+      "The project memory of one agent is absent after changing to the other agent.",
+      "Delivery text is absent from Memory and visible in Activity.",
+      "Changing checkpoint, returning to the list, reopening the task, and changing agent clear resume origin query parameters while preserving scope and target.",
+      "These navigation transitions do not issue a workspace execute request."
+    ],
+    "limit": "Automated fixture assertions, not conclusions inferred from these static screenshots and not live-store or human acceptance."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "source": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+  "executedSnapshot": "b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+  "currentCombinedCandidate": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "bindings": [
+    {
+      "ref": "ed4a63c0a9d8e60e83d202cf355261f62cce4843",
+      "files": [
+        {
+          "path": "packages/server/src/atlas-snapshot-response.ts",
+          "gitBlob": "6b9d250c58d58b113df93567db7c3a746702b3b0"
+        },
+        {
+          "path": "packages/server/test/atlas-snapshot-response.test.ts",
+          "gitBlob": "127f3bf4e67a2e95b78c50cfa858324b60237fa2"
+        }
+      ]
+    },
+    {
+      "ref": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "files": [
+        {
+          "path": "packages/server/src/atlas-snapshot-response.ts",
+          "gitBlob": "6b9d250c58d58b113df93567db7c3a746702b3b0"
+        },
+        {
+          "path": "packages/server/test/atlas-snapshot-response.test.ts",
+          "gitBlob": "127f3bf4e67a2e95b78c50cfa858324b60237fa2"
+        }
+      ]
+    },
+    {
+      "ref": "b7fc82597c8478ceafa006ff2b9dd1dfb12e1918",
+      "files": [
+        {
+          "path": "packages/server/src/atlas-snapshot-response.ts",
+          "gitBlob": "6b9d250c58d58b113df93567db7c3a746702b3b0"
+        },
+        {
+          "path": "packages/server/test/atlas-snapshot-response.test.ts",
+          "gitBlob": "127f3bf4e67a2e95b78c50cfa858324b60237fa2"
+        }
+      ]
+    }
+  ]
+}

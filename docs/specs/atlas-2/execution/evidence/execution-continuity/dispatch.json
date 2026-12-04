@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "base": "51b4ca993f6e5d5f03b7458d19ebd51168ff613b",
+  "baseline": {
+    "source": "edbb7006a4d35f3c54d0d8a79ea6130a12f7cc08",
+    "sourceTree": "043c64e6c62afd86bed62fb7cbaede46ce3d4b25",
+    "snapshot": "6888a377c8ae413b8f52aff4129ad5d95f12f609",
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-execution-continuity.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "branch": "ci-run-linux-atlas-continuity-baseline-edbb7006"
+  },
+  "initialSource": {
+    "sha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+    "tree": "c42c329bf46553e8c8340ee350a8e66216836b39",
+    "local": "d40814cde3a2fdf5b330d3e3718bf720579d4373",
+    "parent": "dc9baa3271410f917fecc7cd3417c1612caaf736",
+    "message": "test(atlas): retain file observations after historical recovery",
+    "paths": [
+      "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts"
+    ]
+  },
+  "initialRequests": [
+    {
+      "lane": "journeys",
+      "source": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "sourceTree": "c42c329bf46553e8c8340ee350a8e66216836b39",
+      "snapshot": "ef088a7e4839342686d7e933377f990f345856f0",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "e2e/orchestra/atlas-v2-coherence.spec.ts",
+          "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+          "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-race.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "branch": "ci-run-linux-atlas-continuity-journeys-1b5b4a1b"
+    },
+    {
+      "lane": "native",
+      "source": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "sourceTree": "c42c329bf46553e8c8340ee350a8e66216836b39",
+      "snapshot": "7ce5c5d3ec5ad6cb69aab80da4075ce2458f3b27",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-ownership-native.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "branch": "ci-run-linux-atlas-continuity-native-1b5b4a1b"
+    },
+    {
+      "lane": "types",
+      "source": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "sourceTree": "c42c329bf46553e8c8340ee350a8e66216836b39",
+      "snapshot": "5fa8d1b2a1b252cf7edf0cbdb1ba43e968a946c9",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "branch": "ci-run-linux-atlas-continuity-types-1b5b4a1b"
+    }
+  ],
+  "retestSource": {
+    "sha": "f9d88654e1e2c50127d1d3b69835912b5f5c2ec3",
+    "tree": "e2dcce953fa0e984027c6406bff17d033087c127",
+    "local": "05a02235c1780efc752500d54aec0870890773ec",
+    "parent": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+    "productChanges": false,
+    "paths": [
+      "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts"
+    ]
+  },
+  "retestRequests": [
+    {
+      "lane": "native",
+      "source": "f9d88654e1e2c50127d1d3b69835912b5f5c2ec3",
+      "sourceTree": "e2dcce953fa0e984027c6406bff17d033087c127",
+      "snapshot": "7bd3cf5614879ad48cf14077e73168ae75ff6bd1",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-ownership-native.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "branch": "ci-run-linux-atlas-continuity-native2-f9d88654",
+      "reason": "Native test-only navigation, export and readiness fixes; prior failures retained."
+    },
+    {
+      "lane": "types",
+      "source": "f9d88654e1e2c50127d1d3b69835912b5f5c2ec3",
+      "sourceTree": "e2dcce953fa0e984027c6406bff17d033087c127",
+      "snapshot": "38ad51c2210d59da1acc4364be6d3d3295d420cd",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "branch": "ci-run-linux-atlas-continuity-types2-f9d88654",
+      "reason": "Native test-only navigation, export and readiness fixes; prior failures retained."
+    }
+  ],
+  "dispatchPolicy": "One dispatch per snapshot. B2 repeated native/types after diagnosed test-runtime defects with UI30 source equality. Visual inspection then exposed hidden refusal feedback; the focal negative A2 and full UI31/native/types qualification of changed product B3 have their own requests. Static review of a disposed workspace then motivated observational baseline A3 and fresh full B4 gates after a three-line lifecycle guard. Each snapshot is dispatched once.",
+  "performance": "CLOSED / NOT_CERTIFIED",
+  "C05": "CLOSED",
+  "feedbackBaseline": {
+    "source": {
+      "sha": "f670b5483c4cb9c98f67836b696dabf875f7a955",
+      "tree": "6e196761e4462b10ee994580553e2aae983b50f2",
+      "local": "4eb55442c327dfcb426a593bbb4862144701a2a1",
+      "parent": "f9d88654e1e2c50127d1d3b69835912b5f5c2ec3",
+      "productChanges": false,
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+      "blob": "05ade2c5a4d75d6f3c1a99ab0ddeb5329b6a3478"
+    },
+    "ci": {
+      "source": "f670b5483c4cb9c98f67836b696dabf875f7a955",
+      "sourceTree": "6e196761e4462b10ee994580553e2aae983b50f2",
+      "snapshot": "dac5c847312ed45569be710ee3a6e7c5f0bf0ab1",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-execution-feedback.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "branch": "ci-run-linux-atlas-feedback-baseline-f670b548"
+    }
+  },
+  "feedbackQualification": {
+    "source": {
+      "sha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "tree": "4926baf0e463f0995024749a530efd1022d6dba5",
+      "local": "4801ec7417a18127a06f5051a298ccaa210941bf",
+      "parent": "f670b5483c4cb9c98f67836b696dabf875f7a955",
+      "productChanges": true,
+      "paths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx"
+      ]
+    },
+    "requests": [
+      {
+        "lane": "journeys",
+        "source": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+        "sourceTree": "4926baf0e463f0995024749a530efd1022d6dba5",
+        "snapshot": "aa2286cf325206921dac5dded6c89a0c69c86355",
+        "request": {
+          "package": "app",
+          "packageSelector": "packages/app",
+          "directory": "packages/app-shell",
+          "runner": "playwright",
+          "args": [
+            "e2e/orchestra/atlas-v2-capture.spec.ts",
+            "e2e/orchestra/atlas-v2-genesis.spec.ts",
+            "e2e/orchestra/atlas-v2-coherence.spec.ts",
+            "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+            "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-feedback.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "branch": "ci-run-linux-atlas-feedback-journeys-24b33e5b",
+        "reason": "Product feedback placement changed after visual inspection; full UI31, native journey and types require fresh qualification."
+      },
+      {
+        "lane": "native",
+        "source": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+        "sourceTree": "4926baf0e463f0995024749a530efd1022d6dba5",
+        "snapshot": "23ee733e34be44da49b9274518855e425124173e",
+        "request": {
+          "package": "app",
+          "packageSelector": "packages/app",
+          "directory": "packages/app-shell",
+          "runner": "playwright",
+          "args": [
+            "e2e/orchestra/atlas-ownership-native.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "branch": "ci-run-linux-atlas-feedback-native-24b33e5b",
+        "reason": "Product feedback placement changed after visual inspection; full UI31, native journey and types require fresh qualification."
+      },
+      {
+        "lane": "types",
+        "source": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+        "sourceTree": "4926baf0e463f0995024749a530efd1022d6dba5",
+        "snapshot": "d3f7dfbf8379c2df1c514c5c5784ebb4c5631794",
+        "request": {
+          "package": "app",
+          "packageSelector": "packages/app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./test-browser/lean-types.test.ts",
+            "--timeout",
+            "600000",
+            "-t",
+            "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-atlas-feedback-types-24b33e5b",
+        "reason": "Product feedback placement changed after visual inspection; full UI31, native journey and types require fresh qualification."
+      }
+    ]
+  },
+  "lifecycleBaseline": {
+    "source": {
+      "sha": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf",
+      "tree": "c84471018dead3dc48ab88f314fff1b4aad2153c"
+    },
+    "ci": {
+      "source": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf",
+      "sourceTree": "c84471018dead3dc48ab88f314fff1b4aad2153c",
+      "snapshot": "343bb4e62b1d5c41fc2336c884f68418ee97faaf",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "branch": "ci-run-linux-atlas-lifecycle-baseline-2c076eb2",
+      "expectedOutcome": "observe; do not count a negative until verified"
+    }
+  },
+  "lifecycleQualification": {
+    "source": {
+      "sha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "tree": "a639c021c696802283b8f99cec6427024aadaf60",
+      "parent": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf"
+    },
+    "requests": [
+      {
+        "lane": "journeys",
+        "source": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+        "sourceTree": "a639c021c696802283b8f99cec6427024aadaf60",
+        "snapshot": "4fe9c91933ef6249a2b5cc883ec4b34e2eaa3a69",
+        "request": {
+          "package": "app",
+          "packageSelector": "packages/app",
+          "directory": "packages/app-shell",
+          "runner": "playwright",
+          "args": [
+            "e2e/orchestra/atlas-v2-capture.spec.ts",
+            "e2e/orchestra/atlas-v2-genesis.spec.ts",
+            "e2e/orchestra/atlas-v2-coherence.spec.ts",
+            "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+            "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+            "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+            "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "branch": "ci-run-linux-atlas-lifecycle-journeys-1ab5f4e3",
+        "reason": "Workspace disposal guard changes product after static lifecycle review; B3 passes remain intermediate and full UI32/native/types have new exact-source gates."
+      },
+      {
+        "lane": "native",
+        "source": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+        "sourceTree": "a639c021c696802283b8f99cec6427024aadaf60",
+        "snapshot": "691da59fa9be0fa17515bd1dac15aacf4399a0ab",
+        "request": {
+          "package": "app",
+          "packageSelector": "packages/app",
+          "directory": "packages/app-shell",
+          "runner": "playwright",
+          "args": [
+            "e2e/orchestra/atlas-ownership-native.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "branch": "ci-run-linux-atlas-lifecycle-native-1ab5f4e3",
+        "reason": "Workspace disposal guard changes product after static lifecycle review; B3 passes remain intermediate and full UI32/native/types have new exact-source gates."
+      },
+      {
+        "lane": "types",
+        "source": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+        "sourceTree": "a639c021c696802283b8f99cec6427024aadaf60",
+        "snapshot": "fb83caf009e04ca3a6ddd7f685be329b9a9be199",
+        "request": {
+          "package": "app",
+          "packageSelector": "packages/app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./test-browser/lean-types.test.ts",
+            "--timeout",
+            "600000",
+            "-t",
+            "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+          ],
+          "env": {}
+        },
+        "branch": "ci-run-linux-atlas-lifecycle-types-1ab5f4e3",
+        "reason": "Workspace disposal guard changes product after static lifecycle review; B3 passes remain intermediate and full UI32/native/types have new exact-source gates."
+      }
+    ]
+  }
+}

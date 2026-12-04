@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "tree": "38c75487894a0e73c469f1ca06915cc4b5331231",
+  "base": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+  "status": "PASS",
+  "rules": 78,
+  "paths": 475,
+  "gates": 0,
+  "warnings": 18,
+  "errors": 0,
+  "log": {
+    "file": "r22-guards-integrated.log",
+    "bytes": 3319,
+    "sha256": "60bce572635fd0640da42e1601205c25173698ebb1e87ab392512262a3c09f2e"
+  },
+  "observedAt": "2026-12-02T01:01:14.065128+00:00",
+  "kind": "static-repository-guards",
+  "localProductTestsOrBuildExecuted": false
+}

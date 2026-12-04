@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-hierarchy-change-qualification",
+  "functionalQualification": "PASSED",
+  "latencyImprovement": "NOT_DEMONSTRATED",
+  "globalAtlasAcceptance": "NOT_GRANTED",
+  "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+  "isolatedFeature": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+  "atlasTree": "5a764da50094290cdf955e97ad2a296fe310c94f",
+  "scope": "Exact per-invocation hierarchy optimization and two official generated bundles. No cross-invocation cache or identity migration.",
+  "gates": {
+    "quality": 47026202566,
+    "officialProducer": 47026207763,
+    "installedConsumer": 47027399774,
+    "combinedTypes": 47027404734,
+    "http": 47027410022,
+    "mutationProof": 47028238950,
+    "nativeProfile": 47027414738,
+    "generalGuard": 47028713511,
+    "atlasDetector": 47028713502
+  },
+  "guardQualifications": {
+    "generalGuard": {
+      "rules": 78,
+      "paths": 749,
+      "gates": 0,
+      "warnings": 100,
+      "errors": 0
+    },
+    "atlasDetector": "detector passed; functional steps skipped, not another functional-suite pass"
+  },
+  "mutationCounts": {
+    "intactBefore": {
+      "passed": 3,
+      "failed": 0
+    },
+    "aliasedView": {
+      "passed": 2,
+      "failed": 1
+    },
+    "wrongDigest": {
+      "passed": 0,
+      "failed": 3
+    },
+    "staleAcrossBuilds": {
+      "passed": 2,
+      "failed": 1
+    },
+    "intactAfter": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "priorMutationAttempt": {
+    "run": 47027668874,
+    "conclusion": "failure",
+    "qualified": false,
+    "retained": true
+  },
+  "nativeComparison": {
+    "before": {
+      "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
+      "snapshot": "03b11c772287c63a12ead4a4812274f37dadf2fa",
+      "run": 47023001124,
+      "handlerElapsedMs": 27904.936943000008,
+      "clientWallMs": 28461.252372999967,
+      "processCpuMicroseconds": {
+        "user": 31536134,
+        "system": 2157373
+      },
+      "stackSamples": 5357,
+      "foldInclusiveSamples": 2521,
+      "foldOuterBuildCallSites": 2,
+      "indexBytes": 463671145,
+      "indexedDocuments": 10679
+    },
+    "after": {
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "snapshot": "4fef0be8cbdbd30310a59fa314c3b1d0b561bbcc",
+      "run": 47027414738,
+      "handlerElapsedMs": 29878.48258099996,
+      "clientWallMs": 30541.81163100002,
+      "processCpuMicroseconds": {
+        "user": 34028739,
+        "system": 2229708
+      },
+      "stackSamples": 5472,
+      "foldInclusiveSamples": 1444,
+      "foldOuterBuildCallSites": 1,
+      "territoryHierarchyInclusiveSamples": 2,
+      "indexBytes": 469762726,
+      "indexedDocuments": 10772
+    },
+    "sameResponse": {
+      "status": 200,
+      "bytes": 7322,
+      "sha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16"
+    },
+    "interpretation": "Source, official bundle bytes and sampled call sites establish removal of the repeated hierarchy hash pass. Total latency improvement is not established and was not observed in this after run. Counts remain inclusive; sources/corpora differ."
+  },
+  "remainingMeasuredWork": [
+    "SCIP decode occurs in 2468/5472 traces (45.10%) for a 469762726-byte index.",
+    "Two symbolReverse builds remain; 672/5472 inclusive traces (12.28%)."
+  ],
+  "futureBoundariesNotImplemented": [
+    "Share a read-only symbolReverse within one composition with the exact same SCIP projection and indexer identity.",
+    "A bounded compact derived-code cache would need validated captured source identity, policy/indexer inputs where applicable, live code edits and current index artifacts. HEAD or size/mtime alone is insufficient.",
+    "Mutable knowledge, projection, provenance/policy checks and replay must be re-read/re-proved. Do not cache Own output or retain the raw SCIP protobuf strongly."
+  ],
+  "linkedExistingEvidence": {
+    "originalProfileArchive": {
+      "bytes": 405863,
+      "sha256": "75ff1b4f836406f675e7d0ddd6b666ba3dd415a00ff94673ef83de426f430a61",
+      "publishedByParentIn": "826b59ca903938d7b8733424d52e540f2a60bf99"
+    },
+    "officialProducerZip": {
+      "artifactId": 15681132365,
+      "sha256": "4a1e7d469059b0d575dfe5b1fc70488530b72796790ef4b1b46ba9d9b5fe9cdd",
+      "includedAgain": false
+    }
+  },
+  "limits": [
+    "Raw stack counts are statistical inclusive observations, not exact stage time or exclusive handler CPU.",
+    "CPU deltas cover the process; GC, JIT and other threads may overlap. No isolated GC duration was captured.",
+    "The post-change handler/client duration is longer than the earlier profiled observation; an end-to-end latency improvement was not observed.",
+    "Checkout and index differ between these single cold observations with profiling overhead; no causal before/after speedup or regression is established.",
+    "The direct HTTP diagnostic does not certify UI performance, p95, historical knowledge or human acceptance."
+  ],
+  "localProductExecution": false,
+  "remoteMutationsByThisAgent": false,
+  "rawProfiles": {
+    "before": {
+      "path": "native/atlas-own-profile.json",
+      "bytes": 34906704,
+      "sha256": "e36829c97fd99519ba30c375ed472ec16f21436180cd3a7b550bac739f5de0dc"
+    },
+    "after": {
+      "path": "native-after/atlas-own-profile.json",
+      "bytes": 33752481,
+      "sha256": "867b0494d662c4c7905a60a1d8806046d1991616a577871cce773f6a97335027"
+    }
+  },
+  "historicalReviewQualification": "native-profile-review.json preserves its original pending-validation status; this qualification JSON supersedes that state."
+}

@@ -1,0 +1,14 @@
+{
+  "artifactId": 15591397624,
+  "runId": 46854466868,
+  "snapshot": "ddb34f4161b018403871a092f97b26b3c0bfd12b",
+  "archivePath": "/workspace/scratch/5df92a90bc75/atlas-r27-profile.zip",
+  "archiveBytes": 20068276,
+  "archiveSha256": "741029da07ce3adfc231570cc4cc10ac01be67b3b23a2c17bfc3b6bbb5968c15",
+  "officialSizeMatches": true,
+  "officialDigestMatches": true,
+  "crc": "PASS",
+  "members": 25,
+  "uncompressedBytes": 1514286400,
+  "extractedRoot": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts"
+}

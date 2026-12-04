@@ -1,0 +1,3163 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r33-current-snapshot-profile-analysis",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "runId": 47101549099,
+  "artifactId": 15715119448,
+  "sourceRevision": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+  "archive": {
+    "path": "inputs/atlas-r33-snapshot.zip",
+    "bytes": 18038880,
+    "sha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+    "metadataDigestVerified": true,
+    "zipCRC": "PASS"
+  },
+  "receipt": {
+    "path": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json",
+    "bytes": 21168,
+    "sha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+    "state": "completed"
+  },
+  "scenario": {
+    "preparations": 1,
+    "warmReads": 3,
+    "retries": 0,
+    "benchmarkSamples": 0,
+    "responseBytes": 21541294,
+    "manifestId": "f02472a25ad80b3979f856253aed617eb919bbec769a4b9f1f6621ba165c47fc",
+    "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+    "catalogObjects": 21510,
+    "catalogEdges": 70789,
+    "indexedDocuments": 8851
+  },
+  "bodies": [
+    {
+      "sequence": 0,
+      "file": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+      "bytes": 21541294,
+      "sha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "gzipBytes": 1750945,
+      "gzipSha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "sameBytesAsPreparation": true
+    },
+    {
+      "sequence": 1,
+      "file": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "bytes": 21541294,
+      "sha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "gzipBytes": 1767843,
+      "gzipSha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "sameBytesAsPreparation": true
+    },
+    {
+      "sequence": 2,
+      "file": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-2.json.gz",
+      "bytes": 21541294,
+      "sha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "gzipBytes": 1767843,
+      "gzipSha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "sameBytesAsPreparation": true
+    },
+    {
+      "sequence": 3,
+      "file": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-3.json.gz",
+      "bytes": 21541294,
+      "sha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "gzipBytes": 1767843,
+      "gzipSha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "sameBytesAsPreparation": true
+    }
+  ],
+  "profiles": [
+    {
+      "sequence": 1,
+      "file": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "rawBytes": 845855,
+      "sha256": "1021658134adbf6c3039ac8d0a3844186c2ecbc5469c10cc5be1178325a09dff",
+      "gzipBytes": 20122,
+      "gzipSha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "handlerElapsedMs": 1069.391610999999,
+      "profileWindowMs": 1078.0389490000089,
+      "processCpuMicroseconds": {
+        "user": 1265678,
+        "system": 132004
+      },
+      "memoryBefore": {
+        "rss": 10355986432,
+        "heapUsed": 375854219
+      },
+      "memoryAfter": {
+        "rss": 10412154880,
+        "heapUsed": 818496138
+      },
+      "samplingIntervalMicroseconds": 5000,
+      "functionReportSamples": 198,
+      "bytecodeReportSamples": 198,
+      "rawStackTraceCount": 198,
+      "exclusiveGroups": {
+        "other": 7,
+        "nativeCapturedSnapshot": 131,
+        "inputEligibility": 24,
+        "fullInputEquality": 36
+      },
+      "nativeExclusiveStages": {
+        "readCatalogCode": 13,
+        "readCatalogIndex": 40,
+        "readMemoryState": 1,
+        "langCounts": 2,
+        "otherNative": 1,
+        "childrenOf": 11,
+        "readCatalogCodeWitness": 7,
+        "snapshotReadManifest": 24,
+        "structuralCatalog": 32
+      },
+      "readDigestInclusiveDecomposition": {
+        "allReadDigest": 33,
+        "otherReadDigest": 2,
+        "kernelHash": 18,
+        "tupleConstruction": 9,
+        "kernelCanonicalSerialization": 4
+      },
+      "structuralCatalogInclusiveDecomposition": {
+        "allStructuralCatalog": 32,
+        "otherStructuralCatalog": 15,
+        "parentPathConstruction": 10,
+        "nodeIdentityHash": 7
+      },
+      "topSelfFrames": [
+        {
+          "name": "update",
+          "source": "",
+          "stacks": 39,
+          "shareOfRawStacksPercent": 19.696969696969695
+        },
+        {
+          "name": "sameData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 29,
+          "shareOfRawStacksPercent": 14.646464646464647
+        },
+        {
+          "name": "compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 16,
+          "shareOfRawStacksPercent": 8.080808080808081
+        },
+        {
+          "name": "",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 5.555555555555555
+        },
+        {
+          "name": "sort",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.545454545454546
+        },
+        {
+          "name": "stringSplitFast",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.545454545454546
+        },
+        {
+          "name": "getOwnPropertyDescriptor",
+          "source": "",
+          "stacks": 8,
+          "shareOfRawStacksPercent": 4.040404040404041
+        },
+        {
+          "name": "plainData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 8,
+          "shareOfRawStacksPercent": 4.040404040404041
+        },
+        {
+          "name": "map",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.5353535353535355
+        },
+        {
+          "name": "spawnSync",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "basename",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "Buffer",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "encode",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "Set",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "join",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "ownKeys",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "filter",
+          "source": "",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.5151515151515151
+        },
+        {
+          "name": "every",
+          "source": "",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.5151515151515151
+        },
+        {
+          "name": "stringify",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 1.0101010101010102
+        },
+        {
+          "name": "fromBig",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 1.0101010101010102
+        },
+        {
+          "name": "",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "readFileSync",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "toString",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "serialize",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "b2Compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "flatIntoArray",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "toHex",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "update",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "slice",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "subarray",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "keys",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "Response",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        }
+      ],
+      "topInclusiveFrames": [
+        {
+          "name": "processTicksAndRejections",
+          "source": "",
+          "stacks": 198,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "",
+          "stacks": 198,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "runLoop",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 197,
+          "shareOfRawStacksPercent": 99.4949494949495
+        },
+        {
+          "name": "",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 197,
+          "shareOfRawStacksPercent": 99.4949494949495
+        },
+        {
+          "name": "",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpEffect.js",
+          "stacks": 197,
+          "shareOfRawStacksPercent": 99.4949494949495
+        },
+        {
+          "name": "Promise",
+          "source": "",
+          "stacks": 197,
+          "shareOfRawStacksPercent": 99.4949494949495
+        },
+        {
+          "name": "evaluate",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 197,
+          "shareOfRawStacksPercent": 99.4949494949495
+        },
+        {
+          "name": "",
+          "source": "packages/app-shell/e2e/performance/atlas/atlas-snapshot-profile.ts",
+          "stacks": 197,
+          "shareOfRawStacksPercent": 99.4949494949495
+        },
+        {
+          "name": "capturedSnapshot",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 131,
+          "shareOfRawStacksPercent": 66.16161616161617
+        },
+        {
+          "name": "snapshot",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 131,
+          "shareOfRawStacksPercent": 66.16161616161617
+        },
+        {
+          "name": "~effect/Utils/internal",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/Utils.js",
+          "stacks": 131,
+          "shareOfRawStacksPercent": 66.16161616161617
+        },
+        {
+          "name": "~effect/Effect/successCont",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 65,
+          "shareOfRawStacksPercent": 32.82828282828283
+        },
+        {
+          "name": "generatorResume",
+          "source": "",
+          "stacks": 64,
+          "shareOfRawStacksPercent": 32.323232323232325
+        },
+        {
+          "name": "",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 64,
+          "shareOfRawStacksPercent": 32.323232323232325
+        },
+        {
+          "name": "every",
+          "source": "",
+          "stacks": 63,
+          "shareOfRawStacksPercent": 31.818181818181817
+        },
+        {
+          "name": "read",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 40,
+          "shareOfRawStacksPercent": 20.2020202020202
+        },
+        {
+          "name": "readArtifact",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 40,
+          "shareOfRawStacksPercent": 20.2020202020202
+        },
+        {
+          "name": "readCatalogIndex",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 40,
+          "shareOfRawStacksPercent": 20.2020202020202
+        },
+        {
+          "name": "update",
+          "source": "",
+          "stacks": 39,
+          "shareOfRawStacksPercent": 19.696969696969695
+        },
+        {
+          "name": "artifactDigest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 39,
+          "shareOfRawStacksPercent": 19.696969696969695
+        },
+        {
+          "name": "sameData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 36,
+          "shareOfRawStacksPercent": 18.181818181818183
+        },
+        {
+          "name": "readDigest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 33,
+          "shareOfRawStacksPercent": 16.666666666666668
+        },
+        {
+          "name": "",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 32,
+          "shareOfRawStacksPercent": 16.161616161616163
+        },
+        {
+          "name": "structuralCatalog",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 32,
+          "shareOfRawStacksPercent": 16.161616161616163
+        },
+        {
+          "name": "id",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 31,
+          "shareOfRawStacksPercent": 15.656565656565656
+        },
+        {
+          "name": "map",
+          "source": "",
+          "stacks": 28,
+          "shareOfRawStacksPercent": 14.141414141414142
+        },
+        {
+          "name": "snapshotReadManifest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 24,
+          "shareOfRawStacksPercent": 12.121212121212121
+        },
+        {
+          "name": "plainData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 24,
+          "shareOfRawStacksPercent": 12.121212121212121
+        },
+        {
+          "name": "eligibleInput",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 24,
+          "shareOfRawStacksPercent": 12.121212121212121
+        },
+        {
+          "name": "hash",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 23,
+          "shareOfRawStacksPercent": 11.616161616161616
+        },
+        {
+          "name": "hashC",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 22,
+          "shareOfRawStacksPercent": 11.11111111111111
+        },
+        {
+          "name": "update",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 20,
+          "shareOfRawStacksPercent": 10.1010101010101
+        },
+        {
+          "name": "compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 18,
+          "shareOfRawStacksPercent": 9.090909090909092
+        },
+        {
+          "name": "b2Compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 18,
+          "shareOfRawStacksPercent": 9.090909090909092
+        },
+        {
+          "name": "readCatalogCode",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 13,
+          "shareOfRawStacksPercent": 6.565656565656566
+        },
+        {
+          "name": "flatIntoArrayWithCallback",
+          "source": "",
+          "stacks": 12,
+          "shareOfRawStacksPercent": 6.0606060606060606
+        },
+        {
+          "name": "childrenOf",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 5.555555555555555
+        },
+        {
+          "name": "parents",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 10,
+          "shareOfRawStacksPercent": 5.05050505050505
+        },
+        {
+          "name": "sort",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.545454545454546
+        },
+        {
+          "name": "stringSplitFast",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.545454545454546
+        },
+        {
+          "name": "tuples",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.545454545454546
+        },
+        {
+          "name": "getOwnPropertyDescriptor",
+          "source": "",
+          "stacks": 8,
+          "shareOfRawStacksPercent": 4.040404040404041
+        },
+        {
+          "name": "filter",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.5353535353535355
+        },
+        {
+          "name": "readCatalogCodeWitness",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.5353535353535355
+        },
+        {
+          "name": "node",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.5353535353535355
+        },
+        {
+          "name": "nodeHashOfPath",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.5353535353535355
+        },
+        {
+          "name": "gitRead",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "execFileSync",
+          "source": "node:child_process",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "spawnSync",
+          "source": "node:child_process",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "spawnSync",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "basename",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "forEach",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "Buffer",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 3.0303030303030303
+        },
+        {
+          "name": "bound basename",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.525252525252525
+        },
+        {
+          "name": "canonicalForm",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.525252525252525
+        },
+        {
+          "name": "serialize",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.525252525252525
+        },
+        {
+          "name": "encode",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "Set",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "join",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "ownKeys",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 2.0202020202020203
+        },
+        {
+          "name": "langCounts",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 1.0101010101010102
+        },
+        {
+          "name": "stringify",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 1.0101010101010102
+        },
+        {
+          "name": "fromBig",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 1.0101010101010102
+        },
+        {
+          "name": "some",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 1.0101010101010102
+        },
+        {
+          "name": "readFileSync",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "display",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "readMemoryState",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "reduce",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "toString",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "flatIntoArray",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "toHex",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "BLAKE3",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "slice",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "writeInto",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        },
+        {
+          "name": "digest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.5050505050505051
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "file": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "rawBytes": 1034314,
+      "sha256": "cb73ef33b79869028854fbeb8780a7c480e97fe8882e47e56f917b0f4eabf881",
+      "gzipBytes": 23910,
+      "gzipSha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "handlerElapsedMs": 1480.4680039999657,
+      "profileWindowMs": 1491.9847060000175,
+      "processCpuMicroseconds": {
+        "user": 1142709,
+        "system": 632958
+      },
+      "memoryBefore": {
+        "rss": 10253336576,
+        "heapUsed": 803702641
+      },
+      "memoryAfter": {
+        "rss": 10091429888,
+        "heapUsed": 1312928949
+      },
+      "samplingIntervalMicroseconds": 5000,
+      "functionReportSamples": 221,
+      "bytecodeReportSamples": 221,
+      "rawStackTraceCount": 221,
+      "exclusiveGroups": {
+        "nativeCapturedSnapshot": 162,
+        "inputEligibility": 23,
+        "fullInputEquality": 32,
+        "other": 4
+      },
+      "nativeExclusiveStages": {
+        "readCatalogCode": 17,
+        "readCatalogIndex": 45,
+        "otherNative": 1,
+        "childrenOf": 12,
+        "readCatalogCodeWitness": 9,
+        "snapshotReadManifest": 43,
+        "structuralCatalog": 35
+      },
+      "readDigestInclusiveDecomposition": {
+        "allReadDigest": 57,
+        "otherReadDigest": 3,
+        "kernelHash": 22,
+        "tupleConstruction": 11,
+        "kernelCanonicalSerialization": 21
+      },
+      "structuralCatalogInclusiveDecomposition": {
+        "allStructuralCatalog": 35,
+        "parentPathConstruction": 9,
+        "otherStructuralCatalog": 21,
+        "nodeIdentityHash": 5
+      },
+      "topSelfFrames": [
+        {
+          "name": "update",
+          "source": "",
+          "stacks": 44,
+          "shareOfRawStacksPercent": 19.90950226244344
+        },
+        {
+          "name": "sameData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 20,
+          "shareOfRawStacksPercent": 9.049773755656108
+        },
+        {
+          "name": "stringify",
+          "source": "",
+          "stacks": 19,
+          "shareOfRawStacksPercent": 8.597285067873303
+        },
+        {
+          "name": "compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 14,
+          "shareOfRawStacksPercent": 6.334841628959276
+        },
+        {
+          "name": "getOwnPropertyDescriptor",
+          "source": "",
+          "stacks": 10,
+          "shareOfRawStacksPercent": 4.524886877828054
+        },
+        {
+          "name": "",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.072398190045249
+        },
+        {
+          "name": "plainData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 8,
+          "shareOfRawStacksPercent": 3.6199095022624435
+        },
+        {
+          "name": "sort",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.167420814479638
+        },
+        {
+          "name": "",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.167420814479638
+        },
+        {
+          "name": "spawnSync",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.7149321266968327
+        },
+        {
+          "name": "Set",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.7149321266968327
+        },
+        {
+          "name": "join",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.7149321266968327
+        },
+        {
+          "name": "stringSplitFast",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "encode",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "Buffer",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "ownKeys",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "toString",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.8099547511312217
+        },
+        {
+          "name": "b2Compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.8099547511312217
+        },
+        {
+          "name": "filter",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.8099547511312217
+        },
+        {
+          "name": "basename",
+          "source": "",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.3574660633484164
+        },
+        {
+          "name": "BLAKE3",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.3574660633484164
+        },
+        {
+          "name": "every",
+          "source": "",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.3574660633484164
+        },
+        {
+          "name": "fromBig",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "dirname",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "update",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "flatIntoArrayWithCallback",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "get buffer",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "node",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "Response",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "readFileSync",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        },
+        {
+          "name": "slice",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        },
+        {
+          "name": "forEach",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        },
+        {
+          "name": "compare2",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        },
+        {
+          "name": "normalize",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        },
+        {
+          "name": "BigInt",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        }
+      ],
+      "topInclusiveFrames": [
+        {
+          "name": "",
+          "source": "",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "runLoop",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpEffect.js",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "Promise",
+          "source": "",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "evaluate",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "packages/app-shell/e2e/performance/atlas/atlas-snapshot-profile.ts",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "processTicksAndRejections",
+          "source": "",
+          "stacks": 221,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "capturedSnapshot",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 162,
+          "shareOfRawStacksPercent": 73.30316742081448
+        },
+        {
+          "name": "snapshot",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 162,
+          "shareOfRawStacksPercent": 73.30316742081448
+        },
+        {
+          "name": "~effect/Utils/internal",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/Utils.js",
+          "stacks": 162,
+          "shareOfRawStacksPercent": 73.30316742081448
+        },
+        {
+          "name": "readDigest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 57,
+          "shareOfRawStacksPercent": 25.79185520361991
+        },
+        {
+          "name": "generatorResume",
+          "source": "",
+          "stacks": 57,
+          "shareOfRawStacksPercent": 25.79185520361991
+        },
+        {
+          "name": "~effect/Effect/successCont",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 57,
+          "shareOfRawStacksPercent": 25.79185520361991
+        },
+        {
+          "name": "",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 56,
+          "shareOfRawStacksPercent": 25.339366515837103
+        },
+        {
+          "name": "every",
+          "source": "",
+          "stacks": 55,
+          "shareOfRawStacksPercent": 24.8868778280543
+        },
+        {
+          "name": "",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 55,
+          "shareOfRawStacksPercent": 24.8868778280543
+        },
+        {
+          "name": "map",
+          "source": "",
+          "stacks": 47,
+          "shareOfRawStacksPercent": 21.266968325791854
+        },
+        {
+          "name": "read",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 45,
+          "shareOfRawStacksPercent": 20.361990950226243
+        },
+        {
+          "name": "readArtifact",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 45,
+          "shareOfRawStacksPercent": 20.361990950226243
+        },
+        {
+          "name": "readCatalogIndex",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 45,
+          "shareOfRawStacksPercent": 20.361990950226243
+        },
+        {
+          "name": "update",
+          "source": "",
+          "stacks": 44,
+          "shareOfRawStacksPercent": 19.90950226244344
+        },
+        {
+          "name": "artifactDigest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 44,
+          "shareOfRawStacksPercent": 19.90950226244344
+        },
+        {
+          "name": "snapshotReadManifest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 43,
+          "shareOfRawStacksPercent": 19.457013574660632
+        },
+        {
+          "name": "structuralCatalog",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 35,
+          "shareOfRawStacksPercent": 15.83710407239819
+        },
+        {
+          "name": "sameData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 32,
+          "shareOfRawStacksPercent": 14.479638009049774
+        },
+        {
+          "name": "id",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 29,
+          "shareOfRawStacksPercent": 13.122171945701357
+        },
+        {
+          "name": "hash",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 28,
+          "shareOfRawStacksPercent": 12.669683257918551
+        },
+        {
+          "name": "hashC",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 28,
+          "shareOfRawStacksPercent": 12.669683257918551
+        },
+        {
+          "name": "update",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 23,
+          "shareOfRawStacksPercent": 10.407239819004525
+        },
+        {
+          "name": "plainData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 23,
+          "shareOfRawStacksPercent": 10.407239819004525
+        },
+        {
+          "name": "eligibleInput",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 23,
+          "shareOfRawStacksPercent": 10.407239819004525
+        },
+        {
+          "name": "compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 21,
+          "shareOfRawStacksPercent": 9.502262443438914
+        },
+        {
+          "name": "b2Compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 21,
+          "shareOfRawStacksPercent": 9.502262443438914
+        },
+        {
+          "name": "canonicalForm",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 21,
+          "shareOfRawStacksPercent": 9.502262443438914
+        },
+        {
+          "name": "serialize",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 21,
+          "shareOfRawStacksPercent": 9.502262443438914
+        },
+        {
+          "name": "stringify",
+          "source": "",
+          "stacks": 19,
+          "shareOfRawStacksPercent": 8.597285067873303
+        },
+        {
+          "name": "readCatalogCode",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 17,
+          "shareOfRawStacksPercent": 7.6923076923076925
+        },
+        {
+          "name": "childrenOf",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 12,
+          "shareOfRawStacksPercent": 5.429864253393665
+        },
+        {
+          "name": "tuples",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 4.97737556561086
+        },
+        {
+          "name": "flatIntoArrayWithCallback",
+          "source": "",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 4.97737556561086
+        },
+        {
+          "name": "getOwnPropertyDescriptor",
+          "source": "",
+          "stacks": 10,
+          "shareOfRawStacksPercent": 4.524886877828054
+        },
+        {
+          "name": "sort",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.072398190045249
+        },
+        {
+          "name": "forEach",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.072398190045249
+        },
+        {
+          "name": "readCatalogCodeWitness",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.072398190045249
+        },
+        {
+          "name": "parents",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.072398190045249
+        },
+        {
+          "name": "node",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.072398190045249
+        },
+        {
+          "name": "execFileSync",
+          "source": "node:child_process",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.167420814479638
+        },
+        {
+          "name": "spawnSync",
+          "source": "node:child_process",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.167420814479638
+        },
+        {
+          "name": "Set",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.167420814479638
+        },
+        {
+          "name": "filter",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.167420814479638
+        },
+        {
+          "name": "gitRead",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.7149321266968327
+        },
+        {
+          "name": "spawnSync",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.7149321266968327
+        },
+        {
+          "name": "join",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.7149321266968327
+        },
+        {
+          "name": "stringSplitFast",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "encode",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "Buffer",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "BLAKE3",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "nodeHashOfPath",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "ownKeys",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.262443438914027
+        },
+        {
+          "name": "toString",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.8099547511312217
+        },
+        {
+          "name": "basename",
+          "source": "",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.3574660633484164
+        },
+        {
+          "name": "fromBig",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "dirname",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "bound dirname",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "bound basename",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "u32",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "BLAKE2",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "get buffer",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "text",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpBody.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "text",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpServerResponse.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "toWeb",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpServerResponse.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "Response",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9049773755656109
+        },
+        {
+          "name": "readFileSync",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        },
+        {
+          "name": "trackedStore",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.45248868778280543
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "file": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "rawBytes": 893269,
+      "sha256": "f32f68486495650e5752a678d9ced1414f7b3b0c11fc6d140cd8ed0d981b414b",
+      "gzipBytes": 21388,
+      "gzipSha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "handlerElapsedMs": 1114.114763999998,
+      "profileWindowMs": 1124.83176000003,
+      "processCpuMicroseconds": {
+        "user": 1173099,
+        "system": 210320
+      },
+      "memoryBefore": {
+        "rss": 9958100992,
+        "heapUsed": 285935637
+      },
+      "memoryAfter": {
+        "rss": 9442586624,
+        "heapUsed": 728459858
+      },
+      "samplingIntervalMicroseconds": 5000,
+      "functionReportSamples": 201,
+      "bytecodeReportSamples": 201,
+      "rawStackTraceCount": 201,
+      "exclusiveGroups": {
+        "nativeCapturedSnapshot": 139,
+        "inputEligibility": 28,
+        "fullInputEquality": 29,
+        "other": 5
+      },
+      "nativeExclusiveStages": {
+        "readCatalogCode": 17,
+        "readCatalogIndex": 40,
+        "otherNative": 8,
+        "langCounts": 3,
+        "childrenOf": 9,
+        "readCatalogCodeWitness": 8,
+        "snapshotReadManifest": 22,
+        "structuralCatalog": 32
+      },
+      "readDigestInclusiveDecomposition": {
+        "allReadDigest": 38,
+        "kernelHash": 18,
+        "tupleConstruction": 15,
+        "kernelCanonicalSerialization": 4,
+        "otherReadDigest": 1
+      },
+      "structuralCatalogInclusiveDecomposition": {
+        "allStructuralCatalog": 32,
+        "otherStructuralCatalog": 15,
+        "parentPathConstruction": 11,
+        "nodeIdentityHash": 6
+      },
+      "topSelfFrames": [
+        {
+          "name": "update",
+          "source": "",
+          "stacks": 39,
+          "shareOfRawStacksPercent": 19.402985074626866
+        },
+        {
+          "name": "sameData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 22,
+          "shareOfRawStacksPercent": 10.945273631840797
+        },
+        {
+          "name": "Buffer",
+          "source": "",
+          "stacks": 12,
+          "shareOfRawStacksPercent": 5.970149253731344
+        },
+        {
+          "name": "sort",
+          "source": "",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 5.472636815920398
+        },
+        {
+          "name": "compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 5.472636815920398
+        },
+        {
+          "name": "",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 10,
+          "shareOfRawStacksPercent": 4.975124378109452
+        },
+        {
+          "name": "map",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.477611940298507
+        },
+        {
+          "name": "plainData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 8,
+          "shareOfRawStacksPercent": 3.9800995024875623
+        },
+        {
+          "name": "",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.482587064676617
+        },
+        {
+          "name": "getOwnPropertyDescriptor",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.482587064676617
+        },
+        {
+          "name": "spawnSync",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.985074626865672
+        },
+        {
+          "name": "Set",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.985074626865672
+        },
+        {
+          "name": "every",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.985074626865672
+        },
+        {
+          "name": "join",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.487562189054726
+        },
+        {
+          "name": "fromBig",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "encode",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "stringSplitFast",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "ownKeys",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "b2Compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.492537313432836
+        },
+        {
+          "name": "dirname",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "get buffer",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "node",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "Response",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "normalizeSpawnArguments",
+          "source": "node:child_process",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "filter",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "slice",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "readFileSync",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "extname",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "bound basename",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "fromEntries",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "BigInt",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "stringify",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "flatIntoArray",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "arrayIteratorNextHelper",
+          "source": "",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        },
+        {
+          "name": "parents",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 1,
+          "shareOfRawStacksPercent": 0.4975124378109453
+        }
+      ],
+      "topInclusiveFrames": [
+        {
+          "name": "runLoop",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpEffect.js",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "Promise",
+          "source": "",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "",
+          "source": "packages/app-shell/e2e/performance/atlas/atlas-snapshot-profile.ts",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "evaluate",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "processTicksAndRejections",
+          "source": "",
+          "stacks": 201,
+          "shareOfRawStacksPercent": 100.0
+        },
+        {
+          "name": "capturedSnapshot",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 139,
+          "shareOfRawStacksPercent": 69.1542288557214
+        },
+        {
+          "name": "snapshot",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 139,
+          "shareOfRawStacksPercent": 69.1542288557214
+        },
+        {
+          "name": "~effect/Utils/internal",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/Utils.js",
+          "stacks": 139,
+          "shareOfRawStacksPercent": 69.1542288557214
+        },
+        {
+          "name": "generatorResume",
+          "source": "",
+          "stacks": 60,
+          "shareOfRawStacksPercent": 29.850746268656717
+        },
+        {
+          "name": "~effect/Effect/successCont",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+          "stacks": 60,
+          "shareOfRawStacksPercent": 29.850746268656717
+        },
+        {
+          "name": "every",
+          "source": "",
+          "stacks": 57,
+          "shareOfRawStacksPercent": 28.35820895522388
+        },
+        {
+          "name": "",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 57,
+          "shareOfRawStacksPercent": 28.35820895522388
+        },
+        {
+          "name": "",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 42,
+          "shareOfRawStacksPercent": 20.895522388059703
+        },
+        {
+          "name": "read",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 40,
+          "shareOfRawStacksPercent": 19.90049751243781
+        },
+        {
+          "name": "readArtifact",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 40,
+          "shareOfRawStacksPercent": 19.90049751243781
+        },
+        {
+          "name": "readCatalogIndex",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 40,
+          "shareOfRawStacksPercent": 19.90049751243781
+        },
+        {
+          "name": "update",
+          "source": "",
+          "stacks": 39,
+          "shareOfRawStacksPercent": 19.402985074626866
+        },
+        {
+          "name": "artifactDigest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 39,
+          "shareOfRawStacksPercent": 19.402985074626866
+        },
+        {
+          "name": "readDigest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 38,
+          "shareOfRawStacksPercent": 18.90547263681592
+        },
+        {
+          "name": "map",
+          "source": "",
+          "stacks": 36,
+          "shareOfRawStacksPercent": 17.91044776119403
+        },
+        {
+          "name": "structuralCatalog",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 32,
+          "shareOfRawStacksPercent": 15.92039800995025
+        },
+        {
+          "name": "sameData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 29,
+          "shareOfRawStacksPercent": 14.427860696517413
+        },
+        {
+          "name": "plainData",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 28,
+          "shareOfRawStacksPercent": 13.930348258706468
+        },
+        {
+          "name": "eligibleInput",
+          "source": "packages/server/src/atlas-snapshot-response.ts",
+          "stacks": 28,
+          "shareOfRawStacksPercent": 13.930348258706468
+        },
+        {
+          "name": "hash",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 23,
+          "shareOfRawStacksPercent": 11.442786069651742
+        },
+        {
+          "name": "snapshotReadManifest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 22,
+          "shareOfRawStacksPercent": 10.945273631840797
+        },
+        {
+          "name": "hashC",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 21,
+          "shareOfRawStacksPercent": 10.447761194029852
+        },
+        {
+          "name": "compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 20,
+          "shareOfRawStacksPercent": 9.950248756218905
+        },
+        {
+          "name": "update",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 19,
+          "shareOfRawStacksPercent": 9.45273631840796
+        },
+        {
+          "name": "readCatalogCode",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 17,
+          "shareOfRawStacksPercent": 8.457711442786069
+        },
+        {
+          "name": "b2Compress",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 16,
+          "shareOfRawStacksPercent": 7.960199004975125
+        },
+        {
+          "name": "tuples",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 15,
+          "shareOfRawStacksPercent": 7.462686567164179
+        },
+        {
+          "name": "Buffer",
+          "source": "",
+          "stacks": 12,
+          "shareOfRawStacksPercent": 5.970149253731344
+        },
+        {
+          "name": "sort",
+          "source": "",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 5.472636815920398
+        },
+        {
+          "name": "id",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 5.472636815920398
+        },
+        {
+          "name": "parents",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 11,
+          "shareOfRawStacksPercent": 5.472636815920398
+        },
+        {
+          "name": "flatIntoArrayWithCallback",
+          "source": "",
+          "stacks": 10,
+          "shareOfRawStacksPercent": 4.975124378109452
+        },
+        {
+          "name": "childrenOf",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.477611940298507
+        },
+        {
+          "name": "forEach",
+          "source": "",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.477611940298507
+        },
+        {
+          "name": "node",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 9,
+          "shareOfRawStacksPercent": 4.477611940298507
+        },
+        {
+          "name": "readCatalogCodeWitness",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 8,
+          "shareOfRawStacksPercent": 3.9800995024875623
+        },
+        {
+          "name": "execFileSync",
+          "source": "node:child_process",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.482587064676617
+        },
+        {
+          "name": "spawnSync",
+          "source": "node:child_process",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.482587064676617
+        },
+        {
+          "name": "Set",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.482587064676617
+        },
+        {
+          "name": "getOwnPropertyDescriptor",
+          "source": "",
+          "stacks": 7,
+          "shareOfRawStacksPercent": 3.482587064676617
+        },
+        {
+          "name": "gitRead",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.985074626865672
+        },
+        {
+          "name": "spawnSync",
+          "source": "",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.985074626865672
+        },
+        {
+          "name": "identifyReadManifest",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.985074626865672
+        },
+        {
+          "name": "nodeHashOfPath",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 6,
+          "shareOfRawStacksPercent": 2.985074626865672
+        },
+        {
+          "name": "filter",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.487562189054726
+        },
+        {
+          "name": "join",
+          "source": "",
+          "stacks": 5,
+          "shareOfRawStacksPercent": 2.487562189054726
+        },
+        {
+          "name": "fromBig",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "canonicalForm",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "serialize",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "encode",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "stringSplitFast",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "ownKeys",
+          "source": "",
+          "stacks": 4,
+          "shareOfRawStacksPercent": 1.9900497512437811
+        },
+        {
+          "name": "langCounts",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 3,
+          "shareOfRawStacksPercent": 1.492537313432836
+        },
+        {
+          "name": "dirname",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "bound dirname",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "u32",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "BLAKE2",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "BLAKE3",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "get buffer",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "writeInto",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "finish",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "b2CompressOut",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "digestInto",
+          "source": "modules/atlas/boundary/src/generated/surface.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "text",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpBody.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "text",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpServerResponse.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "toWeb",
+          "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpServerResponse.js",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        },
+        {
+          "name": "Response",
+          "source": "",
+          "stacks": 2,
+          "shareOfRawStacksPercent": 0.9950248756218906
+        }
+      ]
+    }
+  ],
+  "httpReads": [
+    {
+      "sequence": 1,
+      "status": 200,
+      "url": "http://127.0.0.1:37533/api/atlas/snapshot?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra",
+      "contentType": "application/json",
+      "headersMs": 1097.9605640000082,
+      "clientToBodyMs": 1199.9706119999755,
+      "bytes": 21541294,
+      "sha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "file": "atlas-snapshot-body-1.json.gz",
+      "sameBytesAsPreparation": true,
+      "manifestId": "f02472a25ad80b3979f856253aed617eb919bbec769a4b9f1f6621ba165c47fc",
+      "catalogObjects": 21510,
+      "catalogEdges": 70789
+    },
+    {
+      "sequence": 2,
+      "status": 200,
+      "url": "http://127.0.0.1:37533/api/atlas/snapshot?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra",
+      "contentType": "application/json",
+      "headersMs": 1498.0607600000221,
+      "clientToBodyMs": 1560.0299520000117,
+      "bytes": 21541294,
+      "sha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "file": "atlas-snapshot-body-2.json.gz",
+      "sameBytesAsPreparation": true,
+      "manifestId": "f02472a25ad80b3979f856253aed617eb919bbec769a4b9f1f6621ba165c47fc",
+      "catalogObjects": 21510,
+      "catalogEdges": 70789
+    },
+    {
+      "sequence": 3,
+      "status": 200,
+      "url": "http://127.0.0.1:37533/api/atlas/snapshot?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra",
+      "contentType": "application/json",
+      "headersMs": 1139.062488000025,
+      "clientToBodyMs": 1197.0155950000044,
+      "bytes": 21541294,
+      "sha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "file": "atlas-snapshot-body-3.json.gz",
+      "sameBytesAsPreparation": true,
+      "manifestId": "f02472a25ad80b3979f856253aed617eb919bbec769a4b9f1f6621ba165c47fc",
+      "catalogObjects": 21510,
+      "catalogEdges": 70789
+    }
+  ],
+  "pooled": {
+    "rawStackTraces": 620,
+    "exclusiveGroups": [
+      {
+        "name": "nativeCapturedSnapshot",
+        "stacks": 432,
+        "shareOfRawStacksPercent": 69.6774193548387
+      },
+      {
+        "name": "fullInputEquality",
+        "stacks": 97,
+        "shareOfRawStacksPercent": 15.64516129032258
+      },
+      {
+        "name": "inputEligibility",
+        "stacks": 75,
+        "shareOfRawStacksPercent": 12.096774193548388
+      },
+      {
+        "name": "other",
+        "stacks": 16,
+        "shareOfRawStacksPercent": 2.5806451612903225
+      }
+    ],
+    "nativeExclusiveStages": [
+      {
+        "name": "readCatalogIndex",
+        "stacks": 125,
+        "shareOfRawStacksPercent": 20.161290322580644
+      },
+      {
+        "name": "structuralCatalog",
+        "stacks": 99,
+        "shareOfRawStacksPercent": 15.96774193548387
+      },
+      {
+        "name": "snapshotReadManifest",
+        "stacks": 89,
+        "shareOfRawStacksPercent": 14.35483870967742
+      },
+      {
+        "name": "readCatalogCode",
+        "stacks": 47,
+        "shareOfRawStacksPercent": 7.580645161290323
+      },
+      {
+        "name": "childrenOf",
+        "stacks": 32,
+        "shareOfRawStacksPercent": 5.161290322580645
+      },
+      {
+        "name": "readCatalogCodeWitness",
+        "stacks": 24,
+        "shareOfRawStacksPercent": 3.870967741935484
+      },
+      {
+        "name": "otherNative",
+        "stacks": 10,
+        "shareOfRawStacksPercent": 1.6129032258064515
+      },
+      {
+        "name": "langCounts",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "readMemoryState",
+        "stacks": 1,
+        "shareOfRawStacksPercent": 0.16129032258064516
+      }
+    ],
+    "readDigestInclusiveDecomposition": [
+      {
+        "name": "allReadDigest",
+        "stacks": 128,
+        "shareOfRawStacksPercent": 20.64516129032258
+      },
+      {
+        "name": "kernelHash",
+        "stacks": 58,
+        "shareOfRawStacksPercent": 9.35483870967742
+      },
+      {
+        "name": "tupleConstruction",
+        "stacks": 35,
+        "shareOfRawStacksPercent": 5.645161290322581
+      },
+      {
+        "name": "kernelCanonicalSerialization",
+        "stacks": 29,
+        "shareOfRawStacksPercent": 4.67741935483871
+      },
+      {
+        "name": "otherReadDigest",
+        "stacks": 6,
+        "shareOfRawStacksPercent": 0.967741935483871
+      }
+    ],
+    "structuralCatalogInclusiveDecomposition": [
+      {
+        "name": "allStructuralCatalog",
+        "stacks": 99,
+        "shareOfRawStacksPercent": 15.96774193548387
+      },
+      {
+        "name": "otherStructuralCatalog",
+        "stacks": 51,
+        "shareOfRawStacksPercent": 8.225806451612904
+      },
+      {
+        "name": "parentPathConstruction",
+        "stacks": 30,
+        "shareOfRawStacksPercent": 4.838709677419355
+      },
+      {
+        "name": "nodeIdentityHash",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      }
+    ],
+    "topSelfFrames": [
+      {
+        "name": "update",
+        "source": "",
+        "stacks": 122,
+        "shareOfRawStacksPercent": 19.677419354838708
+      },
+      {
+        "name": "sameData",
+        "source": "packages/server/src/atlas-snapshot-response.ts",
+        "stacks": 71,
+        "shareOfRawStacksPercent": 11.451612903225806
+      },
+      {
+        "name": "compress",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 41,
+        "shareOfRawStacksPercent": 6.612903225806452
+      },
+      {
+        "name": "",
+        "source": "packages/server/src/atlas-snapshot-response.ts",
+        "stacks": 30,
+        "shareOfRawStacksPercent": 4.838709677419355
+      },
+      {
+        "name": "sort",
+        "source": "",
+        "stacks": 27,
+        "shareOfRawStacksPercent": 4.354838709677419
+      },
+      {
+        "name": "getOwnPropertyDescriptor",
+        "source": "",
+        "stacks": 25,
+        "shareOfRawStacksPercent": 4.032258064516129
+      },
+      {
+        "name": "plainData",
+        "source": "packages/server/src/atlas-snapshot-response.ts",
+        "stacks": 24,
+        "shareOfRawStacksPercent": 3.870967741935484
+      },
+      {
+        "name": "Buffer",
+        "source": "",
+        "stacks": 23,
+        "shareOfRawStacksPercent": 3.7096774193548385
+      },
+      {
+        "name": "stringify",
+        "source": "",
+        "stacks": 22,
+        "shareOfRawStacksPercent": 3.5483870967741935
+      },
+      {
+        "name": "",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 20,
+        "shareOfRawStacksPercent": 3.225806451612903
+      },
+      {
+        "name": "spawnSync",
+        "source": "",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      },
+      {
+        "name": "stringSplitFast",
+        "source": "",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      },
+      {
+        "name": "map",
+        "source": "",
+        "stacks": 16,
+        "shareOfRawStacksPercent": 2.5806451612903225
+      },
+      {
+        "name": "Set",
+        "source": "",
+        "stacks": 16,
+        "shareOfRawStacksPercent": 2.5806451612903225
+      },
+      {
+        "name": "join",
+        "source": "",
+        "stacks": 15,
+        "shareOfRawStacksPercent": 2.4193548387096775
+      },
+      {
+        "name": "encode",
+        "source": "",
+        "stacks": 13,
+        "shareOfRawStacksPercent": 2.096774193548387
+      },
+      {
+        "name": "ownKeys",
+        "source": "",
+        "stacks": 13,
+        "shareOfRawStacksPercent": 2.096774193548387
+      },
+      {
+        "name": "every",
+        "source": "",
+        "stacks": 12,
+        "shareOfRawStacksPercent": 1.935483870967742
+      },
+      {
+        "name": "basename",
+        "source": "",
+        "stacks": 10,
+        "shareOfRawStacksPercent": 1.6129032258064515
+      },
+      {
+        "name": "filter",
+        "source": "",
+        "stacks": 8,
+        "shareOfRawStacksPercent": 1.2903225806451613
+      },
+      {
+        "name": "b2Compress",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 8,
+        "shareOfRawStacksPercent": 1.2903225806451613
+      },
+      {
+        "name": "fromBig",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 8,
+        "shareOfRawStacksPercent": 1.2903225806451613
+      },
+      {
+        "name": "toString",
+        "source": "",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "Response",
+        "source": "",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "dirname",
+        "source": "",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "get buffer",
+        "source": "",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "node",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "readFileSync",
+        "source": "",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "flatIntoArray",
+        "source": "",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "update",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "slice",
+        "source": "",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "BLAKE3",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "BigInt",
+        "source": "",
+        "stacks": 2,
+        "shareOfRawStacksPercent": 0.3225806451612903
+      },
+      {
+        "name": "parents",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 2,
+        "shareOfRawStacksPercent": 0.3225806451612903
+      },
+      {
+        "name": "arrayIteratorNextHelper",
+        "source": "",
+        "stacks": 2,
+        "shareOfRawStacksPercent": 0.3225806451612903
+      },
+      {
+        "name": "flatIntoArrayWithCallback",
+        "source": "",
+        "stacks": 2,
+        "shareOfRawStacksPercent": 0.3225806451612903
+      },
+      {
+        "name": "",
+        "source": "",
+        "stacks": 1,
+        "shareOfRawStacksPercent": 0.16129032258064516
+      },
+      {
+        "name": "serialize",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 1,
+        "shareOfRawStacksPercent": 0.16129032258064516
+      },
+      {
+        "name": "toHex",
+        "source": "",
+        "stacks": 1,
+        "shareOfRawStacksPercent": 0.16129032258064516
+      },
+      {
+        "name": "subarray",
+        "source": "",
+        "stacks": 1,
+        "shareOfRawStacksPercent": 0.16129032258064516
+      }
+    ],
+    "topInclusiveFrames": [
+      {
+        "name": "processTicksAndRejections",
+        "source": "",
+        "stacks": 620,
+        "shareOfRawStacksPercent": 100.0
+      },
+      {
+        "name": "",
+        "source": "",
+        "stacks": 620,
+        "shareOfRawStacksPercent": 100.0
+      },
+      {
+        "name": "runLoop",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+        "stacks": 619,
+        "shareOfRawStacksPercent": 99.83870967741936
+      },
+      {
+        "name": "",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+        "stacks": 619,
+        "shareOfRawStacksPercent": 99.83870967741936
+      },
+      {
+        "name": "",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpEffect.js",
+        "stacks": 619,
+        "shareOfRawStacksPercent": 99.83870967741936
+      },
+      {
+        "name": "Promise",
+        "source": "",
+        "stacks": 619,
+        "shareOfRawStacksPercent": 99.83870967741936
+      },
+      {
+        "name": "evaluate",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+        "stacks": 619,
+        "shareOfRawStacksPercent": 99.83870967741936
+      },
+      {
+        "name": "",
+        "source": "packages/app-shell/e2e/performance/atlas/atlas-snapshot-profile.ts",
+        "stacks": 619,
+        "shareOfRawStacksPercent": 99.83870967741936
+      },
+      {
+        "name": "capturedSnapshot",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 432,
+        "shareOfRawStacksPercent": 69.6774193548387
+      },
+      {
+        "name": "snapshot",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 432,
+        "shareOfRawStacksPercent": 69.6774193548387
+      },
+      {
+        "name": "~effect/Utils/internal",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/Utils.js",
+        "stacks": 432,
+        "shareOfRawStacksPercent": 69.6774193548387
+      },
+      {
+        "name": "~effect/Effect/successCont",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/internal/effect.js",
+        "stacks": 182,
+        "shareOfRawStacksPercent": 29.35483870967742
+      },
+      {
+        "name": "generatorResume",
+        "source": "",
+        "stacks": 181,
+        "shareOfRawStacksPercent": 29.193548387096776
+      },
+      {
+        "name": "",
+        "source": "packages/server/src/atlas-snapshot-response.ts",
+        "stacks": 176,
+        "shareOfRawStacksPercent": 28.387096774193548
+      },
+      {
+        "name": "every",
+        "source": "",
+        "stacks": 175,
+        "shareOfRawStacksPercent": 28.225806451612904
+      },
+      {
+        "name": "",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 130,
+        "shareOfRawStacksPercent": 20.967741935483872
+      },
+      {
+        "name": "readDigest",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 128,
+        "shareOfRawStacksPercent": 20.64516129032258
+      },
+      {
+        "name": "read",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 125,
+        "shareOfRawStacksPercent": 20.161290322580644
+      },
+      {
+        "name": "readArtifact",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 125,
+        "shareOfRawStacksPercent": 20.161290322580644
+      },
+      {
+        "name": "readCatalogIndex",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 125,
+        "shareOfRawStacksPercent": 20.161290322580644
+      },
+      {
+        "name": "update",
+        "source": "",
+        "stacks": 122,
+        "shareOfRawStacksPercent": 19.677419354838708
+      },
+      {
+        "name": "artifactDigest",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 122,
+        "shareOfRawStacksPercent": 19.677419354838708
+      },
+      {
+        "name": "map",
+        "source": "",
+        "stacks": 111,
+        "shareOfRawStacksPercent": 17.903225806451612
+      },
+      {
+        "name": "structuralCatalog",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 99,
+        "shareOfRawStacksPercent": 15.96774193548387
+      },
+      {
+        "name": "sameData",
+        "source": "packages/server/src/atlas-snapshot-response.ts",
+        "stacks": 97,
+        "shareOfRawStacksPercent": 15.64516129032258
+      },
+      {
+        "name": "snapshotReadManifest",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 89,
+        "shareOfRawStacksPercent": 14.35483870967742
+      },
+      {
+        "name": "plainData",
+        "source": "packages/server/src/atlas-snapshot-response.ts",
+        "stacks": 75,
+        "shareOfRawStacksPercent": 12.096774193548388
+      },
+      {
+        "name": "eligibleInput",
+        "source": "packages/server/src/atlas-snapshot-response.ts",
+        "stacks": 75,
+        "shareOfRawStacksPercent": 12.096774193548388
+      },
+      {
+        "name": "hash",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 74,
+        "shareOfRawStacksPercent": 11.935483870967742
+      },
+      {
+        "name": "id",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 71,
+        "shareOfRawStacksPercent": 11.451612903225806
+      },
+      {
+        "name": "hashC",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 71,
+        "shareOfRawStacksPercent": 11.451612903225806
+      },
+      {
+        "name": "update",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 62,
+        "shareOfRawStacksPercent": 10.0
+      },
+      {
+        "name": "compress",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 59,
+        "shareOfRawStacksPercent": 9.516129032258064
+      },
+      {
+        "name": "b2Compress",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 55,
+        "shareOfRawStacksPercent": 8.870967741935484
+      },
+      {
+        "name": "readCatalogCode",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 47,
+        "shareOfRawStacksPercent": 7.580645161290323
+      },
+      {
+        "name": "tuples",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 35,
+        "shareOfRawStacksPercent": 5.645161290322581
+      },
+      {
+        "name": "flatIntoArrayWithCallback",
+        "source": "",
+        "stacks": 33,
+        "shareOfRawStacksPercent": 5.32258064516129
+      },
+      {
+        "name": "childrenOf",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 32,
+        "shareOfRawStacksPercent": 5.161290322580645
+      },
+      {
+        "name": "canonicalForm",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 30,
+        "shareOfRawStacksPercent": 4.838709677419355
+      },
+      {
+        "name": "serialize",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 30,
+        "shareOfRawStacksPercent": 4.838709677419355
+      },
+      {
+        "name": "parents",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 30,
+        "shareOfRawStacksPercent": 4.838709677419355
+      },
+      {
+        "name": "sort",
+        "source": "",
+        "stacks": 29,
+        "shareOfRawStacksPercent": 4.67741935483871
+      },
+      {
+        "name": "node",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 25,
+        "shareOfRawStacksPercent": 4.032258064516129
+      },
+      {
+        "name": "getOwnPropertyDescriptor",
+        "source": "",
+        "stacks": 25,
+        "shareOfRawStacksPercent": 4.032258064516129
+      },
+      {
+        "name": "forEach",
+        "source": "",
+        "stacks": 24,
+        "shareOfRawStacksPercent": 3.870967741935484
+      },
+      {
+        "name": "readCatalogCodeWitness",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 24,
+        "shareOfRawStacksPercent": 3.870967741935484
+      },
+      {
+        "name": "Buffer",
+        "source": "",
+        "stacks": 23,
+        "shareOfRawStacksPercent": 3.7096774193548385
+      },
+      {
+        "name": "stringify",
+        "source": "",
+        "stacks": 22,
+        "shareOfRawStacksPercent": 3.5483870967741935
+      },
+      {
+        "name": "execFileSync",
+        "source": "node:child_process",
+        "stacks": 20,
+        "shareOfRawStacksPercent": 3.225806451612903
+      },
+      {
+        "name": "spawnSync",
+        "source": "node:child_process",
+        "stacks": 20,
+        "shareOfRawStacksPercent": 3.225806451612903
+      },
+      {
+        "name": "filter",
+        "source": "",
+        "stacks": 19,
+        "shareOfRawStacksPercent": 3.064516129032258
+      },
+      {
+        "name": "gitRead",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      },
+      {
+        "name": "spawnSync",
+        "source": "",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      },
+      {
+        "name": "stringSplitFast",
+        "source": "",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      },
+      {
+        "name": "Set",
+        "source": "",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      },
+      {
+        "name": "nodeHashOfPath",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 18,
+        "shareOfRawStacksPercent": 2.903225806451613
+      },
+      {
+        "name": "join",
+        "source": "",
+        "stacks": 15,
+        "shareOfRawStacksPercent": 2.4193548387096775
+      },
+      {
+        "name": "encode",
+        "source": "",
+        "stacks": 13,
+        "shareOfRawStacksPercent": 2.096774193548387
+      },
+      {
+        "name": "ownKeys",
+        "source": "",
+        "stacks": 13,
+        "shareOfRawStacksPercent": 2.096774193548387
+      },
+      {
+        "name": "basename",
+        "source": "",
+        "stacks": 10,
+        "shareOfRawStacksPercent": 1.6129032258064515
+      },
+      {
+        "name": "bound basename",
+        "source": "",
+        "stacks": 8,
+        "shareOfRawStacksPercent": 1.2903225806451613
+      },
+      {
+        "name": "fromBig",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 8,
+        "shareOfRawStacksPercent": 1.2903225806451613
+      },
+      {
+        "name": "BLAKE3",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 8,
+        "shareOfRawStacksPercent": 1.2903225806451613
+      },
+      {
+        "name": "identifyReadManifest",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 6,
+        "shareOfRawStacksPercent": 0.967741935483871
+      },
+      {
+        "name": "langCounts",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "toString",
+        "source": "",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "text",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpBody.js",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "text",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpServerResponse.js",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "toWeb",
+        "source": "node_modules/.bun/effect@4.0.0-beta.83/node_modules/effect/dist/unstable/http/HttpServerResponse.js",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "Response",
+        "source": "",
+        "stacks": 5,
+        "shareOfRawStacksPercent": 0.8064516129032258
+      },
+      {
+        "name": "dirname",
+        "source": "",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "bound dirname",
+        "source": "",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "u32",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "BLAKE2",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "get buffer",
+        "source": "",
+        "stacks": 4,
+        "shareOfRawStacksPercent": 0.6451612903225806
+      },
+      {
+        "name": "readFileSync",
+        "source": "",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "some",
+        "source": "",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "flatIntoArray",
+        "source": "",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "slice",
+        "source": "",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "writeInto",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "finish",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "b2CompressOut",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "digestInto",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 3,
+        "shareOfRawStacksPercent": 0.4838709677419355
+      },
+      {
+        "name": "trackedStore",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 2,
+        "shareOfRawStacksPercent": 0.3225806451612903
+      },
+      {
+        "name": "gitOut",
+        "source": "modules/atlas/boundary/src/generated/surface.js",
+        "stacks": 2,
+        "shareOfRawStacksPercent": 0.3225806451612903
+      }
+    ]
+  },
+  "nativeCleanup": {
+    "originalStorePreserved": true,
+    "trackedSourcesPreserved": true,
+    "onlyGeneratedIndexRemoved": true
+  },
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "method": [
+    "Each raw trace counts once per exclusive outer group and once per inclusive function/source pair.",
+    "Native stage membership uses exact function names in the installed generated surface source.",
+    "Equality and eligibility use exact names in packages/server/src/atlas-snapshot-response.ts.",
+    "Self counts use frames[0]; recursive appearances do not multiply inclusive counts.",
+    "No profile or response was filtered; gzip is decompressed losslessly and hashes checked against receipts."
+  ],
+  "limitations": [
+    "Three warm reads from one preparation, not independent benchmark repetitions or a p95 population.",
+    "Profile includes process/thread background work and instrumentation overhead; stack shares are not elapsed-time shares.",
+    "Nested native, digest and catalog breakdowns overlap parent groups and must not be summed with them.",
+    "No measured speedup follows from this profile; proposed changes require their own functional and native qualification.",
+    "Equal bytes alone do not prove cache reuse; sampled server paths support actual comparison rather than canonical re-encoding."
+  ]
+}

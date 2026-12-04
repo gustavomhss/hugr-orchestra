@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "round": "R11",
+  "createdAt": "2026-12-01T15:17:51.670956+00:00",
+  "statusAtCreation": "PREPARED_NOT_DISPATCHED",
+  "base": "ec3e6cbaf7759952ba5748e9524877e5140bd6b1",
+  "objective": "Recover complete source-bound whole-checkout evidence using the unchanged official Linux performance profile after concrete fixture lifecycle and retention corrections.",
+  "previousWholeQualification": "INCOMPLETE",
+  "previousCancellationCause": "UNKNOWN",
+  "changes": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "sha256": "876b72368261c7074e6125864d302ddc31de89010acc5b70ed9e79b7af26a385",
+      "reason": "The old SIGTERM spawn timeout could be handled without exit; direct exit could also leave inherited pipes open. One absolute 1500000ms failure deadline now covers process and stdio closure. Normal EOF cleanup drains normally; expiry kills a still-live direct child and cuts its parent streams. Exit/deadline receipts preserve source, repeat, last milestone and signal. Recording failures propagate, and cutoff runs in finally."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "reason": "Write every collected sample, request and error to a NOT_CERTIFIED partial receipt before native.close. Keep the final receipt and scenario assertions intact. The partial receipt never certifies cleanup, store preservation, bitmap usefulness or budgets."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "reason": "Stop the performance runner after its first failed repeat (maxFailures=1), allowing normal evidence upload instead of starting another long failed attempt. Successful qualification still requires distinct complete repeats 0/1/2, all306 samples and independent bitmap review. Remaining tests after a failure are NOT_RUN and cannot qualify."
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/whole_ci_recovery",
+    "implementation": "/root/whole_diagnostic_review",
+    "coordinator": "/root",
+    "result": "PASS_STATIC_SCOPE",
+    "resolvedFindings": [
+      "Absolute lifetime also covers code0 exit with descendant-held pipes.",
+      "Evidence write failures cannot prevent forced pipe cutoff.",
+      "Deadline expiry and partial receipts remain unqualified."
+    ]
+  },
+  "preservedInputs": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "gitBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "unchangedFrom": "ec3e6cbaf7759952ba5748e9524877e5140bd6b1"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "gitBlob": "34f571b51869b039d0504605960549032bc84877",
+      "unchangedFrom": "ec3e6cbaf7759952ba5748e9524877e5140bd6b1"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "sha256": "b796c4e5ccfda5d3cdb56ea63addddb2cf8bd31ed81b132d955c6350e5eddb8e",
+      "gitBlob": "155dfeb67e0cbd4dcdd30503ceb605e4998d7e86",
+      "unchangedFrom": "ec3e6cbaf7759952ba5748e9524877e5140bd6b1"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sha256": "e7ed01d4491be532acc83b85dc7ebf63aa5042a8cd42673ea029973dccf2ec18",
+      "gitBlob": "5e90ff48870360f5f5121162c44284660f0d9a0e",
+      "unchangedFrom": "ec3e6cbaf7759952ba5748e9524877e5140bd6b1"
+    }
+  ],
+  "unchangedRequirements": {
+    "repeats": 3,
+    "samplesPerOperationPerRepeat": 34,
+    "totalSamples": 306,
+    "warmupSelections": 6,
+    "warmupCachedScope": 4,
+    "workers": 1,
+    "retries": 0,
+    "deadlinePerRepeatMs": 1500000,
+    "jobDeadlineMinutes": 45,
+    "budgetsMs": {
+      "indexedFirstUsefulMap": 2000,
+      "localSelection": 100,
+      "cachedScope": 500
+    },
+    "corpus": "entire unchanged CI checkout",
+    "productionCodeChanged": false,
+    "workflowChanged": false,
+    "protocolChanged": false
+  },
+  "localVerification": {
+    "testsRun": false,
+    "e2eTypecheck": "INCOMPLETE_SIGKILL_WITHOUT_COMPILER_DIAGNOSTICS",
+    "typecheckAttempts": [
+      "bun typecheck (stopped in its first typecheck:e2e phase)",
+      "bun run typecheck:e2e on final fixture bytes"
+    ],
+    "typecheckCause": "UNKNOWN",
+    "guards": {
+      "rules": 78,
+      "gates": 0,
+      "warnings": 10,
+      "errors": 0,
+      "base": "a3ad9b80e5797d62729a4b4a59274d17b331b184"
+    },
+    "godfile": {
+      "sources": 6698,
+      "warnings": 354,
+      "errors": 0
+    },
+    "spawnImports": {
+      "sources": 4554,
+      "allowlistedSites": 66
+    },
+    "logs": [
+      {
+        "file": "r11-local-app-types.log",
+        "sha256": "4f9f6e18295ed2b024208e557693bd48d3d816b7862dda4dc8cb3a5d14fce0c1"
+      },
+      {
+        "file": "r11-local-e2e-final.log",
+        "sha256": "14868ad845eb152b39d2aa1e38010f651502d5190c6c647044c84fd3a344c124"
+      },
+      {
+        "file": "r11-guards-final.log",
+        "sha256": "6d21fee4ddfd54edd1335ce78ec3196cdda27a8bf824b34d7d265ae0f15ed9b8"
+      },
+      {
+        "file": "r11-godfile-final.log",
+        "sha256": "6d8c1181f3adb7fb84a43712277aa99aac5752af8ffd6db293b8f418e8dd6923"
+      },
+      {
+        "file": "r11-spawn-imports-final.log",
+        "sha256": "6b152f049e9595f84ad5dba5384da9f0944ef98c154fddfa944c0e414108ae25"
+      }
+    ]
+  },
+  "ciSequence": [
+    {
+      "lane": "e2e-types",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^app e2e types, including the Lean visual capture spec$",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "requiredBeforeWhole": true
+    },
+    {
+      "lane": "whole-checkout",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/atlas/atlas-performance.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "sameRequestBlobAsR2C22R4": "69ddcdc4bd8b48a9c39142eac09874a5eaef1f33",
+      "requiredPreviousGate": "e2e-types PASS"
+    }
+  ],
+  "recoveredPriorEvidence": {
+    "file": "recovered-r2-c22-source-bindings.json",
+    "sha256": "c5b61d5103748ae9911e92ae6188e79211c124c7e17019b3ac01e09c5af0b8e7",
+    "result": "Supported job log endpoints recovered R2/C22 SIGTERM143 and runner shutdown, with no native milestone. No cancellation cause established; R4 blocked log/check-run paths not retried."
+  },
+  "limitations": [
+    "A hard worker or runner loss can still prevent local checkpoints or later artifact upload.",
+    "SIGKILL of the direct child does not prove descendant termination or native-store preservation.",
+    "The same25min test and native deadlines may interrupt before receipt completion; any missing evidence remains incomplete.",
+    "No whole-checkout p95 or C01-C06/C05 preparation is certified before actual receipts are recovered and independently reviewed.",
+    "Human UX remains0/5; current UX kit is complete, but needs a live candidate/corpus binding and five real participants."
+  ],
+  "acceptance": "NOT_GRANTED"
+}

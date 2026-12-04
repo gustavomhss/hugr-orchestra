@@ -1,0 +1,56 @@
+{
+  "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+  "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "visualReceipt": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/evidence/r10-visual-review.json",
+  "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907",
+  "files": [
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/evidence/criteria-audit-r10.json",
+      "beforeSha256": "6d4201fa0ad8149327e8bbc6d725d59039133c3b0d0b6d6d287ce4fa09a1c2ac",
+      "afterSha256": "99ea94706ca08dd2633533abf9fc5efd81ddd9698d9a04b4c9bc63ebb14a3016"
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "beforeSha256": "b1a531a353cfebb2813bccc08bfb900ec645deafae85f8e9dc94132c9f2fb1f0",
+      "afterSha256": "98d4c5c3fef989d0cdc5ca4704517896f670cd1ec985c7ecf56e403478098f59"
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "beforeSha256": "0fc7e64101f88578f1091bca5098a610d73f3288ebd727b642a8799a942ab88c",
+      "afterSha256": "ca3dd61cb009ffdbf67ec6a00c577d9f133ebf6c1b9994079ffa2b843caaddc3"
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/work-packages/impact.json",
+      "beforeSha256": "974809734c1172e1059feb27c09c1584cac62080ca348506b31fac87bcf9b064",
+      "afterSha256": "a606de7608e9c976f98ce7696e2525ff19ee5a784babdbf5cf1c32995b5bcdb9"
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "beforeSha256": "a4630fbf57a20aabb55cbd0a0cbb68476fff740b1478013d31f3a7e338277612",
+      "afterSha256": "24306ba83795f26bdc5b6a3f838247ed2617e7373bcf07f13241db822c9b3fe4"
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/work-packages/integration.json",
+      "beforeSha256": "6dc2c1f1b8dc16cede7c96f4cf992255e65803e38ac40c229aa734e13b555c39",
+      "afterSha256": "99aa685e63825dd8ad13b54ad032b5743a40421ec6b9d0036a63cde8f689821d"
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-resume/docs/specs/atlas-2/execution/work-packages/product.json",
+      "beforeSha256": "7b2d079e9904a422b1fdfcacfe7a7bcb11301b7143ce942ac271df126d6c3a36",
+      "afterSha256": "488f91ed122122371b4a7681e6fff6aef689539a5746f1df8d6dc286f10e4ffd"
+    }
+  ],
+  "historicalR9Sha256": "86244a7f5c494f23a52ea022d6df46dadc606c953b32c14de1455d608a2d254b",
+  "historicalR9Unchanged": true,
+  "preserved": [
+    "Frozen criteria and BASE",
+    "All historical FAIL and INCOMPLETE results",
+    "Whole-checkout INCOMPLETE",
+    "UX-FIND 0/5",
+    "Campaign NOT_GRANTED",
+    "R9 framing-gap audit"
+  ],
+  "testsExecuted": false,
+  "newReviewPerformed": false,
+  "newEvidenceReferencesResolved": true
+}

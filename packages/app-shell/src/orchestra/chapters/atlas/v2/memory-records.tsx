@@ -1,0 +1,77 @@
+import { For, Show } from "solid-js"
+import { useLanguage } from "@/context/language"
+import type { AtlasMemoryPr, AtlasMemoryRule } from "../atlas-model"
+import { Icon } from "../kit/chips"
+
+export function AtlasMemoryPullRequests(props: { records: readonly AtlasMemoryPr[] }) {
+  const language = useLanguage()
+  return (
+    <section class="atk-pr-history">
+      <div class="atk-section-title">
+        <h2>{language.t("orchestra.atlas.knowledge.prHistory")}</h2>
+        <span>{props.records.length}</span>
+      </div>
+      <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.prHistoryNote")}</p>
+      <For
+        each={props.records.toReversed()}
+        fallback={<p class="atk-inline-empty">{language.t("orchestra.atlas.knowledge.prHistoryEmpty")}</p>}
+      >
+        {(record) => (
+          <details class="atk-pr-record">
+            <summary>
+              <Icon name="branch" />
+              <strong>{record.title || record.prId}</strong>
+              <Show when={record.title}>
+                <code>{record.prId}</code>
+              </Show>
+              <Icon name="chev" />
+            </summary>
+            <div>
+              <h3>{language.t("orchestra.atlas.knowledge.prDecisions")}</h3>
+              <For
+                each={record.decisions}
+                fallback={<p class="atv-muted">{language.t("orchestra.atlas.knowledge.recordNoText")}</p>}
+              >
+                {(line) => <p>{line}</p>}
+              </For>
+              <h3>{language.t("orchestra.atlas.knowledge.prOutcomes")}</h3>
+              <For
+                each={record.reviewOutcomes}
+                fallback={<p class="atv-muted">{language.t("orchestra.atlas.knowledge.recordNoText")}</p>}
+              >
+                {(line) => <p>{line}</p>}
+              </For>
+            </div>
+          </details>
+        )}
+      </For>
+    </section>
+  )
+}
+
+export function AtlasMemoryOtherRules(props: { rules: readonly AtlasMemoryRule[] }) {
+  const language = useLanguage()
+  return (
+    <Show when={props.rules.length}>
+      <details class="atk-other-rules">
+        <summary>
+          {language.t("orchestra.atlas.knowledge.otherRules")}
+          <span>{props.rules.length}</span>
+          <Icon name="chev" />
+        </summary>
+        <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.otherRulesNote")}</p>
+        <For each={props.rules}>
+          {(rule) => (
+            <div class="atk-memory-rule">
+              <p>{rule.rule}</p>
+              <code>{rule.scope}</code>
+              <Show when={rule.grounding}>
+                <small>{rule.grounding}</small>
+              </Show>
+            </div>
+          )}
+        </For>
+      </details>
+    </Show>
+  )
+}

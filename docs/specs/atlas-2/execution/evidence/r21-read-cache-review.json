@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-read-cache-implementation-static-review",
+  "status": "IMPLEMENTED_STATIC_REVIEW_PASS_RUNTIME_CI_PENDING",
+  "observedAt": "2026-12-02T00:43:15.283267+00:00",
+  "baseSource": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+  "preCacheIntegratedTree": "aec0b328ce287bee55844fa19560938f1814287c",
+  "files": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "bytes": 6370,
+      "sha256": "9d53386a8bc88daabccacb2d7191465c04b5b30e5b616746c65266e3353ed35d",
+      "linesIncludingTrailingEmpty": 143
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "bytes": 9150,
+      "sha256": "a1efe4627a38f95bf9fe04958f8f8ece14a1d3579eb36792881b0e77f3a03128",
+      "linesIncludingTrailingEmpty": 188
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "bytes": 15896,
+      "sha256": "fba04e59eed1bb608cf3571f97bf09a676bd5024f9998108add3936557ccb1f4",
+      "linesIncludingTrailingEmpty": 351
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-index.test.ts",
+      "bytes": 10433,
+      "sha256": "3e60844828026c4bf020e3da6497de7c5d9b1289029d9017fa4185835ca4d218",
+      "linesIncludingTrailingEmpty": 214
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
+      "bytes": 5989,
+      "sha256": "137fdeb1ee42e78566a40abd8b5154218dd84646ba2b95626c7f939ba3e7187a",
+      "linesIncludingTrailingEmpty": 98
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/2d1e0de37a31/atlas-read-cache.diff",
+    "sha256": "7466f28b2a56ddd6f05a66f89446e0e4cc35f11dbdb5a24fdde9e50a6cd43315",
+    "bytes": 25710
+  },
+  "authorization": "Root approved only the three adapter-io surface source files and focused tests; no local tests/typechecks or local boundary generation.",
+  "instructionsRead": [
+    "/workspace/scratch/2d1e0de37a31/repo/AGENTS.md"
+  ],
+  "nestedAtlasAgentsFound": false,
+  "design": {
+    "artifactDigest": {
+      "capacity": 32,
+      "scope": "Global LRU of artifact path keys isolated by normalized absolute repository root.",
+      "capture": "Stat and read the current regular file before looking up a private raw byte fingerprint.",
+      "fingerprint": "String(defaultEncoder.hash(currentBytes)) through the existing public kernel seam; private, ephemeral, not an artifact identity.",
+      "miss": "Keep exactly String(id({bytes: currentBytes.toString(\"hex\")})).",
+      "retention": "Only root/path keys, byte counts, fingerprints and canonical digests. No captured buffer, hex or canonical preimage."
+    },
+    "catalog": {
+      "capacity": 1,
+      "scope": "One compact immutable generation globally.",
+      "key": "Fresh captured index artifacts and their states/digests/sizes, repository root, directory enumeration failure, ordered legacy/dump paths and normalized dump root associations.",
+      "retention": "Source/extractor metadata, files, dependency edges/counts/maps, failures/discard/identity-conflict counters; no captured sources, raw protobuf or occurrence documents.",
+      "miss": "Evict prior generation; keep the existing native decode/build derivation. Only available source with no discarded documents or identity conflicts is memoized.",
+      "hit": "Return the deeply frozen compact result after every current artifact has been captured. No mutable reference can contaminate another capture."
+    },
+    "verification": {
+      "summaryType": "CatalogIndexRead",
+      "fullType": "CatalogIndexVerificationRead extends CatalogIndexRead with real documents",
+      "snapshot": "Requests summary explicitly.",
+      "verifyRead": "Requests full capture and derives documents from the same captured buffers as its manifest. Never uses an empty documents array as a fabricated full index.",
+      "publicAPI": "No change to Core/Server API, AtlasSurface or public manifest/identity schema."
+    },
+    "freshDomains": "Git before/after, store, policy, Own, Memory, orientation, territories, access context and final ReadManifest remain read/recomposed each capture."
+  },
+  "coverageChanges": [
+    "A repeated real summary reuses frozen edges/dependents; mutation via Reflect.set is refused and the prior generation remains intact.",
+    "Full verification read after a summary hit returns actual documents with the original indexer, symbol and definition/reference roles.",
+    "Repository switching isolates equal contents and demonstrates single-generation eviction without changing public source digest.",
+    "Roots replacement at exactly equal size and mtime changes root projection/digest; ordered legacy/dump enumeration, rename and removal are observed.",
+    "Corruption, non-regular and missing artifacts do not replay a prior success; restoration returns the correct original identity and derivation.",
+    "Partially corrupt dumps, invalid roots and directory enumeration failure preserve states and recover after repair.",
+    "Existing native verification tests now warm summary twice before equal-stat replacement and corruption; verdict and canonical artifact digest remain bound to current bytes."
+  ],
+  "independentReview": {
+    "reviewer": "/root/atlas_genesis_route/genesis_contract",
+    "status": "PASS_STATIC_NO_BLOCKERS",
+    "reviewed": "The three source files and both test files, including fixed representable roots timestamp plus exact mtime assertion.",
+    "execution": "No tests/typechecks/product execution."
+  },
+  "staticVerification": {
+    "gitDiffCheck": {
+      "exitCode": 0,
+      "output": ""
+    },
+    "actualRuntimeTests": false,
+    "actualTypecheck": false
+  },
+  "ci": {
+    "nativeQualityRequest": {
+      "package": "core",
+      "directory": "packages/core",
+      "runner": "bun",
+      "args": [
+        "./test/atlas-quality.test.ts",
+        "--timeout",
+        "900000"
+      ],
+      "env": {}
+    },
+    "nativeQualityScope": "Existing wrapper installs standalone Atlas, runs typecheck, thirteen guards and Vitest. Includes the focused changed tests plus existing ReadManifest, multi-dump, encoder and identity goldens. No wrapper/config/budget changes.",
+    "generationRequest": {
+      "package": "core",
+      "directory": "packages/core",
+      "runner": "bun",
+      "args": [
+        "./test/atlas-generated-artifact.test.ts",
+        "--timeout",
+        "900000"
+      ],
+      "env": {}
+    },
+    "generationScope": "Existing official wrapper generates twice, requires identical hashes, checks generated files, verifies installed native Memory and exports all 24 generated files plus provenance.",
+    "artifactRoot": "test-ci-evidence/atlas-generated",
+    "promotion": "Validate source hashes, both generation vectors, check-generated, installed result and artifact hashes against the exact candidate before promoting generated files. Then bind combined types/consumer UI/performance to the final candidate that contains those generated bytes.",
+    "dispatchedByThisAgent": false
+  },
+  "limits": [
+    "The first miss still reads, fingerprints, computes the original canonical digest, decodes and derives. The optimization targets repeated work; no p95 improvement is yet measured.",
+    "The pure-JS default Encoder still hashes every newly captured byte. Its residual cost must be measured rather than assumed.",
+    "Digest eviction can require canonical recomputation; compact generation eviction can require decode/derivation. Eviction changes cost, not identity or correctness.",
+    "The global cache retains a compact graph whose size depends on the actual corpus, but never a history of graphs or raw occurrence documents.",
+    "No claim attributes the prior SIGTERM to OOM or snapshot cost. R20 failure and prior native observations remain separate evidence.",
+    "No fixtures are artificially warmed, no stores imported, and no corpus, metric, budget, sample count, repeat, retry or deadline changed.",
+    "C05, external human sessions, frozen contract/BASE and final integration acceptance are unchanged."
+  ],
+  "repoDocsEdited": false,
+  "boundaryGeneratedLocally": false,
+  "commitCreated": false,
+  "published": false,
+  "localTestsExecuted": false
+}

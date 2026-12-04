@@ -141,9 +141,16 @@ manifest is unavailable or the predecessor has changed.
 
 ## Browse approved Genesis knowledge in Desktop
 
-**Atlas → Home** shows the approved document count. In **Explore**, search by title, artifact key,
-source path or wording from the original documents. Expand a result to see its original text,
-evidence limits, source versions, manifest, receipt and reviewer provenance.
+Open **Atlas → Library** and search by title, source path, observation or artifact key.
+Open an observation to inspect its source record and the preserved excerpts. Document links let you follow
+references to other approved results. **Code map** opens the repository structure. **Facts** reads the
+workspace fact projection and **Memory** shows project rules and task checkpoints for the selected agent. **Activity** shows the project delivery log.
+
+The Library reads its configured Genesis corpus independently of the workspace fact projection. If the projection
+is unavailable, approved Genesis documents can still be read with their original generation, source and approval
+receipts. Facts and the code map still depend on the project projection and report its failures separately.
+If Genesis itself cannot be verified, the Library reports that failure and lets you retry; an unavailable source
+never means an empty verified corpus.
 
 Set `ORCHESTRA_ATLAS_GENESIS_CONFIG` to the absolute path of a JSON file in the environment of the Desktop
 process. If Desktop connects to a separately managed server, set it in that server's environment. The config

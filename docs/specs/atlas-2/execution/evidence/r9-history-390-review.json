@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "round": "R9",
+  "reviewer": "/root/atlas_native_finish",
+  "reviewedAt": "2026-12-01T09:06:50.065655+00:00",
+  "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+  "snapshot": "f8d86db2e2b1da621ac71676e17498384b5967ae",
+  "runId": 46611561490,
+  "artifactId": 15468258427,
+  "scope": "Eight historical-impact states at 390 x 900 in light and dark themes. Synthetic UI captures from the official R9 Actions artifact; no repository edit or local test.",
+  "result": "NO_BLOCKING_VISUAL_DEFECT_OBSERVED_IN_16_CAPTURED_REGIONS",
+  "actualImagesViewedThisRound": 16,
+  "reusedWithoutReinspection": 0,
+  "matrixQualification": "This receipt qualifies only the named captured regions. Full visual-matrix qualification belongs to the combined review and independent runtime receipt; campaign, human UX and whole-checkout acceptance remain separate.",
+  "artifactAudit": {
+    "path": "artifact-audit.json",
+    "sha256": "ed4ffc3d4847e871a5868c6d119734f29ae6ddf84ce975e1a60ed0fadad751b9",
+    "observedRuntimeExpected": 7,
+    "observedRuntimeUnexpected": 0,
+    "observedRuntimeSkipped": 0,
+    "note": "Runtime counts are read from the artifact audit, not inferred from screenshots or newly executed by this reviewer."
+  },
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-390-light.png",
+      "state": "impact-history-unreported",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "40fa19dc422cad7539086611ad035ead22be53fa961a860b054e027f65045877",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Both orientation and context history cards explicitly say that an unrecorded historical read does not establish an empty history. Cards, labels, counts and visible actions remain legible within the captured width.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-390-light.png",
+      "state": "impact-orientation",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "9145a0d59251bad1dcd243e001b7b6aa2bdcdeee5229800b0f238ec09c3b6623",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Own identity and Verified badge are legible together with the limitation to the recorded revision. Full artifact/version and revision values wrap inside the panel. Earlier witness content and later details extend outside this scrolled capture.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-390-light.png",
+      "state": "impact-orientation-source",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "ccf3bfab74ad1d1cb0f4c4af1cf7c1830b1527afbdcf6b7103d024790771b80d",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Recorded source reference panel fits within the viewport. SKILL.md, source path, recorded revision, close control, read-identity section and Read current file action are visible. The action label distinguishes a current read from the recorded source reference.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-390-light.png",
+      "state": "impact-delivery",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "86a6f5117878c1bec780db011fb1fe0498547ef895595af9fbb59dad650bb4db",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Recorded delivery state and explanatory note distinguish admission/receipt from model execution. Operation, session, message, digest and timestamp are legible; recorded start request is explicitly worded as a request. Source-read and original-delivery manifests remain separate. Open recorded operation is visible; a later inspect-reading control extends below the captured edge.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-390-light.png",
+      "state": "impact-historical-intent",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "b15908474a0e8789962418e1cdaf546f5b927a5c43af8e72e3dbea718efa7422",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Only the trailing portion of the Own association row is visible: the end of its path, synthetic-own-unit and its Evidence action. The full Own type label and the memory/session association rows are above or obscured by the fixed-header viewport boundary, so this PNG does not visually qualify all three historical subject labels. Below it, two code rows are visible and one exposes Code diff separately. Wrapped visible paths/actions fit the width. The explicit note says association alone does not confirm a test or acceptance. The later reason field is partially below the viewport.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-390-light.png",
+      "state": "impact-history-empty",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "58d8f5ce8e514f2b831826e7d5bd14745bf3ab90bf1bc975ca37d1b7e3022d49",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Orientation shows an enumerated empty history with 0 examined and 0 linked. Context says no confirmed delivery was recorded while explicitly allowing other operation records; it shows 3 examined and 0 linked. This visibly preserves the distinction between an empty orientation inventory and no delivered receipt among operations.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-390-light.png",
+      "state": "impact-history-partial",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "3c63c2155fae515b336638db2b8630e9cc37c7e031d4b618dfb412eaf99e6fa1",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "The partial-read card explicitly denies a complete historical inventory. Examined count is Not recorded, linked count is 0 and enumeration is Not completed. Read identity, source-read actions and the reading-limits disclosure remain legible without presenting the partial result as verified absence.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-390-light.png",
+      "state": "impact-history-unmatched",
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "e974205f8705586f974a28a1a2abd678637e294bce33ec92270fe6078e62dda2",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Available history is distinguished from an empty source: 2 examined, 0 linked and completed enumeration. The explanation explicitly says no match does not mean the historical sources are empty. Source identities and inspect-reading actions fit the card.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-390-dark.png",
+      "state": "impact-history-unreported",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "e7853ad5743785ff9c3b8aaa0f9de0965a863728b93d64e4c10fa68b3717430c",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Both orientation and context history cards explicitly say that an unrecorded historical read does not establish an empty history. Cards, labels, counts and visible actions remain legible within the captured width.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-390-dark.png",
+      "state": "impact-orientation",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "5495163761aaf73d663fcbc93debecd3f4e8c2f632f666e5c487fc6f40ba799d",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Own identity and Verified badge are legible together with the limitation to the recorded revision. Full artifact/version and revision values wrap inside the panel. Earlier witness content and later details extend outside this scrolled capture.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-390-dark.png",
+      "state": "impact-orientation-source",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "a63ce2639091728c85c89fbd8f42897e3e9dbf3c7641e6d9e8eadf583bc463fd",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Recorded source reference panel fits within the viewport. SKILL.md, source path, recorded revision, close control, read-identity section and Read current file action are visible. The action label distinguishes a current read from the recorded source reference.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-390-dark.png",
+      "state": "impact-delivery",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "0608176b1523512728884df25eef9a157fed5786c5f41388e82cc25c1d2cc245",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Recorded delivery state and explanatory note distinguish admission/receipt from model execution. Operation, session, message, digest and timestamp are legible; recorded start request is explicitly worded as a request. Source-read and original-delivery manifests remain separate. Open recorded operation is visible; a later inspect-reading control extends below the captured edge.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-390-dark.png",
+      "state": "impact-historical-intent",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "af75c502e072ac8509e89cf4386a997a5d7bc7edf8d7af89e9c541843e12f748",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Only the trailing portion of the Own association row is visible: the end of its path, synthetic-own-unit and its Evidence action. The full Own type label and the memory/session association rows are above or obscured by the fixed-header viewport boundary, so this PNG does not visually qualify all three historical subject labels. Below it, two code rows are visible and one exposes Code diff separately. Wrapped visible paths/actions fit the width. The explicit note says association alone does not confirm a test or acceptance. The later reason field is partially below the viewport.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-390-dark.png",
+      "state": "impact-history-empty",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "a47f1e85d1d3e44fb03a97ac02119f69812be66a3551944fd175bf825522d55e",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Orientation shows an enumerated empty history with 0 examined and 0 linked. Context says no confirmed delivery was recorded while explicitly allowing other operation records; it shows 3 examined and 0 linked. This visibly preserves the distinction between an empty orientation inventory and no delivered receipt among operations.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-390-dark.png",
+      "state": "impact-history-partial",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "09d12546e14e6d9c4df95fdd3917d70f5ffb99b81edc101c1984fe334f2e8d6e",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "The partial-read card explicitly denies a complete historical inventory. Examined count is Not recorded, linked count is 0 and enumeration is Not completed. Read identity, source-read actions and the reading-limits disclosure remain legible without presenting the partial result as verified absence.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-390-dark.png",
+      "state": "impact-history-unmatched",
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sha256": "f005b6345ede6ef34dfd4e298269bff0f70253f6e74974d11283ba73e6d14d7c",
+      "actuallyViewedThisRound": true,
+      "method": "tools.view_image; full returned image visually inspected",
+      "observation": "Available history is distinguished from an empty source: 2 examined, 0 linked and completed enumeration. The explanation explicitly says no match does not mean the historical sources are empty. Source identities and inspect-reading actions fit the card.",
+      "blockingVisualDefectObserved": false
+    }
+  ],
+  "crossThemeObservation": "All eight states remain legible in both observed themes. Long identifiers and paths wrap inside the captured panels. No new horizontal truncation, obscured primary action or status confusion was observed in these regions.",
+  "limits": [
+    "All 16 listed images were actually displayed and inspected in this round, including four dark images byte-identical to R8; no hash-only reuse was counted as a new view.",
+    "Several captures begin or end mid-section because they show scrolled regions. Content outside the viewport was not visually certified.",
+    "Static screenshots do not establish click, focus, scrolling, keyboard, accessibility-name or backend behavior; those need their own execution evidence.",
+    "The synthetic captures are visual state evidence and do not establish real Session admission, model execution, human UX success or whole-checkout performance.",
+    "This reviewer did not inspect the 1440/1024 captures in R9; they are assigned to the other reviewers.",
+    "In impact-historical-intent at both mobile themes, only the tail of the Own row is visible; memory/session rows and the full Own label are outside the reviewed region. Their functional assertions cannot substitute for visual inspection of those labels. This is a capture-coverage limit, not an inferred runtime defect."
+  ]
+}

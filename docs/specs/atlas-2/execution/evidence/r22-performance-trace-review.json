@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r22-performance-trace-audit",
+  "traceZip": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+    "bytes": 1095748,
+    "sha256": "9e56870001a084c2d1d19ecab9d9cf67dc59f9c45374e03f10411507f3458577"
+  },
+  "extractedDirectory": "/workspace/scratch/2d1e0de37a31/r22-performance-trace-evidence",
+  "networkEntryCount": 47,
+  "networkStatusCounts": {
+    "200": 41,
+    "-1": 6
+  },
+  "pendingAtlasRequests": [
+    {
+      "pageref": "page@92b96358f981efae5d6a064f22d586d1",
+      "startedDateTime": "2026-12-02T01:14:44.558Z",
+      "time": -1,
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:46259/api/atlas/snapshot?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra",
+        "httpVersion": "HTTP/1.1",
+        "cookies": [],
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Referer",
+            "value": "http://127.0.0.1:46259/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\""
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US"
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          }
+        ],
+        "queryString": [
+          {
+            "name": "location[directory]",
+            "value": "/home/runner/work/hugr-orchestra/hugr-orchestra"
+          }
+        ],
+        "headersSize": -1,
+        "bodySize": 0
+      },
+      "response": {
+        "status": -1,
+        "statusText": "",
+        "httpVersion": "HTTP/1.1",
+        "cookies": [],
+        "headers": [],
+        "content": {
+          "size": -1,
+          "mimeType": "x-unknown"
+        },
+        "headersSize": -1,
+        "bodySize": -1,
+        "redirectURL": "",
+        "_transferSize": -1
+      },
+      "cache": {},
+      "timings": {
+        "send": -1,
+        "wait": -1,
+        "receive": -1
+      },
+      "_frameref": "frame@7d6dd13c27edab06b5fc60d5c2e5ded1",
+      "_monotonicTime": 523227.692
+    },
+    {
+      "pageref": "page@92b96358f981efae5d6a064f22d586d1",
+      "startedDateTime": "2026-12-02T01:14:44.558Z",
+      "time": -1,
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:46259/api/atlas/review?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra",
+        "httpVersion": "HTTP/1.1",
+        "cookies": [],
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Referer",
+            "value": "http://127.0.0.1:46259/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\""
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US"
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          }
+        ],
+        "queryString": [
+          {
+            "name": "location[directory]",
+            "value": "/home/runner/work/hugr-orchestra/hugr-orchestra"
+          }
+        ],
+        "headersSize": -1,
+        "bodySize": 0
+      },
+      "response": {
+        "status": -1,
+        "statusText": "",
+        "httpVersion": "HTTP/1.1",
+        "cookies": [],
+        "headers": [],
+        "content": {
+          "size": -1,
+          "mimeType": "x-unknown"
+        },
+        "headersSize": -1,
+        "bodySize": -1,
+        "redirectURL": "",
+        "_transferSize": -1
+      },
+      "cache": {},
+      "timings": {
+        "send": -1,
+        "wait": -1,
+        "receive": -1
+      },
+      "_frameref": "frame@7d6dd13c27edab06b5fc60d5c2e5ded1",
+      "_monotonicTime": 523227.834
+    }
+  ],
+  "expectation": {
+    "before": {
+      "type": "before",
+      "callId": "call@21",
+      "startTime": 522277.176,
+      "title": "Expect \"toHaveAttribute\"",
+      "class": "Frame",
+      "method": "expect",
+      "params": {
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"]",
+        "expression": "to.have.attribute.value",
+        "expressionArg": "data-manifest-id",
+        "expectedText": [
+          {
+            "string": "ac5f2de121547e742a9748b3a65385b6c040e4bd45c62d2f48eea09e245336ea"
+          }
+        ],
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 10000
+      },
+      "stepId": "expect@39",
+      "pageId": "page@92b96358f981efae5d6a064f22d586d1",
+      "beforeSnapshot": "before@call@21"
+    },
+    "after": {
+      "type": "after",
+      "callId": "call@21",
+      "endTime": 532287.487,
+      "error": {
+        "name": "Expect",
+        "message": "Expect failed"
+      },
+      "result": {
+        "matches": false,
+        "log": [
+          "  - Expect \"toHaveAttribute\" with timeout 10000ms",
+          "  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]')"
+        ],
+        "errorMessage": "Error: element(s) not found",
+        "timedOut": true
+      },
+      "afterSnapshot": "after@call@21"
+    },
+    "elapsedMs": 10010.310999999987
+  },
+  "contextClose": {
+    "startTime": 532729.689,
+    "endTime": 532736.855
+  },
+  "publishedSourceResources": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "traceResource": "resources/b74171374c1b3b80cd2886a9e2acfed9589df589",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "exactPublishedSourceBytes": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "traceResource": "resources/src@6e8c068030479c0f771768ad190900b657bf93bf.txt",
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "exactPublishedSourceBytes": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "traceResource": "resources/src@ad2800278081de0d7fabffe29c894508f78eea34.txt",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "exactPublishedSourceBytes": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "traceResource": "resources/src@1c5bb9e4e430fdce895476722f5d350e51ba9ccc.txt",
+      "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "exactPublishedSourceBytes": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/benchmark.ts",
+      "traceResource": "resources/src@d631a6b20eb7b1fd4a3ffc93d0329a9fbc622b1f.txt",
+      "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+      "exactPublishedSourceBytes": true
+    }
+  ],
+  "browserContext": {
+    "version": 8,
+    "type": "context-options",
+    "origin": "library",
+    "browserName": "chromium",
+    "playwrightVersion": "1.59.1",
+    "options": {
+      "noDefaultViewport": false,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "ignoreHTTPSErrors": false,
+      "javaScriptEnabled": true,
+      "bypassCSP": false,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Safari/537.36",
+      "locale": "en-US",
+      "offline": false,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "colorScheme": "light",
+      "acceptDownloads": "accept",
+      "baseURL": "http://127.0.0.1:3000",
+      "serviceWorkers": "allow",
+      "selectorEngines": [],
+      "testIdAttributeName": "data-testid"
+    },
+    "platform": "linux",
+    "wallTime": 1796174083125,
+    "monotonicTime": 521794.992,
+    "sdkLanguage": "javascript",
+    "testIdAttributeName": "data-testid",
+    "contextId": "browser-context@71efd4426e32d2c6a5cefe0fa1822ef3",
+    "title": "atlas/atlas-performance.spec.ts:29 › records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel"
+  },
+  "viewportSetBeforeNavigation": {
+    "type": "before",
+    "callId": "call@8",
+    "startTime": 522061.243,
+    "class": "Page",
+    "method": "setViewportSize",
+    "params": {
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "stepId": "pw:api@34",
+    "pageId": "page@92b96358f981efae5d6a064f22d586d1",
+    "beforeSnapshot": "before@call@8"
+  },
+  "mediaSetBeforeNavigation": {
+    "type": "before",
+    "callId": "call@10",
+    "startTime": 522078.923,
+    "class": "Page",
+    "method": "emulateMedia",
+    "params": {
+      "colorScheme": "light",
+      "reducedMotion": "no-preference"
+    },
+    "stepId": "pw:api@35",
+    "pageId": "page@92b96358f981efae5d6a064f22d586d1",
+    "beforeSnapshot": "before@call@10"
+  },
+  "interpretation": "The browser trace ends with snapshot/review responses unobserved (status -1, no response headers/body). This establishes incomplete browser requests at capture closure, not exact server completion times or the function causing their delay. Native final receipt later records HTTP 200 for both paths."
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "sourceTree": "182c8a7849932b72cfdc9e8eed8a0de2442bfef1",
+  "observedAt": "2026-12-01T15:34:45.986455+00:00",
+  "previousTechnicalSource": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "changedNonDocumentationPaths": [
+    "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+    "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+    "packages/app-shell/e2e/performance/playwright.config.ts"
+  ],
+  "runtimeChanged": false,
+  "exactScopes": [
+    {
+      "path": "modules/atlas",
+      "r8Object": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+      "r10Object": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+      "r11Object": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/schema",
+      "r8Object": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "r10Object": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "r11Object": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/core",
+      "r8Object": "7eec5c343a3102548b8f8935acd7ea9a56adae5f",
+      "r10Object": "7eec5c343a3102548b8f8935acd7ea9a56adae5f",
+      "r11Object": "7eec5c343a3102548b8f8935acd7ea9a56adae5f",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/client",
+      "r8Object": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "r10Object": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "r11Object": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/protocol",
+      "r8Object": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "r10Object": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "r11Object": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/server",
+      "r8Object": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "r10Object": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "r11Object": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/src",
+      "r8Object": "914bdf72047c9cece527657e76be6c6d65f5d14a",
+      "r10Object": "914bdf72047c9cece527657e76be6c6d65f5d14a",
+      "r11Object": "914bdf72047c9cece527657e76be6c6d65f5d14a",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/test-browser",
+      "r8Object": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+      "r10Object": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+      "r11Object": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/session-ui",
+      "r8Object": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "r10Object": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "r11Object": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/ui",
+      "r8Object": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "r10Object": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "r11Object": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "byteIdentical": true
+    },
+    {
+      "path": "bun.lock",
+      "r8Object": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "r10Object": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "r11Object": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts",
+      "r8Object": "af5c602cac8baf71d1cb9f31d07feba495b26b50",
+      "r10Object": "af5c602cac8baf71d1cb9f31d07feba495b26b50",
+      "r11Object": "af5c602cac8baf71d1cb9f31d07feba495b26b50",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts",
+      "r8Object": "b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9",
+      "r10Object": "b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9",
+      "r11Object": "b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "r8Object": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a",
+      "r10Object": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a",
+      "r11Object": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts",
+      "r8Object": "1dffb28f396487863c6848a2d06cd998d268d8e3",
+      "r10Object": "1dffb28f396487863c6848a2d06cd998d268d8e3",
+      "r11Object": "1dffb28f396487863c6848a2d06cd998d268d8e3",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "r8Object": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "r10Object": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "r11Object": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.impact.ts",
+      "r8Object": "6a47e35e70eeccd63f37fae684ffb658989f1f08",
+      "r10Object": "6a47e35e70eeccd63f37fae684ffb658989f1f08",
+      "r11Object": "6a47e35e70eeccd63f37fae684ffb658989f1f08",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.workspace.ts",
+      "r8Object": "1a9693934ff2b59662eb44574282cc64d2736f3d",
+      "r10Object": "1a9693934ff2b59662eb44574282cc64d2736f3d",
+      "r11Object": "1a9693934ff2b59662eb44574282cc64d2736f3d",
+      "byteIdentical": true
+    }
+  ],
+  "visualScope": {
+    "path": "packages/app-shell/e2e/orchestra",
+    "r10Object": "bac8a9353fc73afbf823addfa713710804272fa8",
+    "r11Object": "bac8a9353fc73afbf823addfa713710804272fa8",
+    "byteIdentical": true
+  },
+  "budgetCorpusReverification": {
+    "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+    "files": 137,
+    "allSizesSha256AndGitBlobsEqual": true,
+    "reference": "r8-budget-receipt.json",
+    "mismatches": []
+  },
+  "reusedEvidence": [
+    "r10-qualification.json",
+    "r10-visual-review.json",
+    "r8-types-results.json",
+    "r8-budgets-review.json"
+  ],
+  "newRequiredEvidence": [
+    "r11-e2e-types-results.json",
+    "R11 whole-checkout result and independent artifact review"
+  ],
+  "limits": [
+    "R8 remains the measured source for the137-file budget profile.",
+    "R10 remains the actually reviewed source for the visual matrix.",
+    "The new whole-checkout run is not certified by either earlier profile.",
+    "Human sessions remain zero."
+  ]
+}

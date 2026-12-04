@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r17-independent-terminal-review",
+  "source": {
+    "runId": 46766673359,
+    "jobId": 143069103121,
+    "headSha": "2e597ab96c1fa88a2de22fe49779a8a6cdf92072",
+    "declaredSourceParent": "9f523863c063170e945119211398e6694cb45d40",
+    "runConclusion": "failure",
+    "jobLogCharacters": 1484610,
+    "method": "Full decoded GitHub job log; structured native progress events"
+  },
+  "artifact": {
+    "id": 15549958341,
+    "bytes": 1078620,
+    "sha256": "6761c070ef7bf38dc2580e3f441ec5a22150b38366c558a4b131665480dcf7ad",
+    "status": "HASH_VERIFIED_AND_RECEIPTS_REVIEWED",
+    "observedSha256": "6761c070ef7bf38dc2580e3f441ec5a22150b38366c558a4b131665480dcf7ad"
+  },
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "benchmarkSamples": 0,
+  "performanceMetrics": null,
+  "repeats": {
+    "selected": 3,
+    "workers": 1,
+    "failed": 1,
+    "didNotRun": 2,
+    "passed": 0,
+    "executedRepeatEachIndex": 0
+  },
+  "confirmedCause": {
+    "execution": "R17 only",
+    "kind": "NODE_JAVASCRIPT_HEAP_EXHAUSTION",
+    "signals": [
+      "SIGABRT"
+    ],
+    "literal": "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory",
+    "signalMatchCount": 1,
+    "causeNodesVisited": 6,
+    "causeUnavailableReads": 0,
+    "causeTraversalLimited": false,
+    "operationElapsedMs": 422017.380469
+  },
+  "output": {
+    "source": "stdout-and-stderr-unattributed",
+    "observedBytes": 4600,
+    "observedChunks": 237,
+    "retainedTailBytes": 4600,
+    "tailTruncated": false,
+    "captureFailures": 0,
+    "heapFatalMatches": 1
+  },
+  "events": {
+    "structuredCount": 1498,
+    "fullObservations": 212,
+    "processReadings": 423
+  },
+  "metrics": {
+    "processes": [
+      {
+        "pid": 4185,
+        "readings": 212,
+        "min": {
+          "observation": 201,
+          "at": "2026-12-01T23:16:44.643Z",
+          "pid": 4185,
+          "rss": 524980224,
+          "parentPid": 4134,
+          "startTicks": "14938",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "R"
+        },
+        "max": {
+          "observation": 1,
+          "at": "2026-12-01T23:10:03.897Z",
+          "pid": 4185,
+          "rss": 564678656,
+          "parentPid": 4134,
+          "startTicks": "14938",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "R"
+        },
+        "first": {
+          "observation": 1,
+          "at": "2026-12-01T23:10:03.897Z",
+          "pid": 4185,
+          "rss": 564678656,
+          "parentPid": 4134,
+          "startTicks": "14938",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "R"
+        },
+        "last": {
+          "observation": 212,
+          "at": "2026-12-01T23:17:05.902Z",
+          "pid": 4185,
+          "rss": 526389248,
+          "parentPid": 4134,
+          "startTicks": "14938",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "R"
+        }
+      },
+      {
+        "pid": 4285,
+        "readings": 210,
+        "min": {
+          "observation": 2,
+          "at": "2026-12-01T23:10:05.900Z",
+          "pid": 4285,
+          "rss": 359731200,
+          "parentPid": 4234,
+          "startTicks": "18040",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "R"
+        },
+        "max": {
+          "observation": 171,
+          "at": "2026-12-01T23:15:44.583Z",
+          "pid": 4285,
+          "rss": 8600408064,
+          "parentPid": 4234,
+          "startTicks": "18040",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "R"
+        },
+        "first": {
+          "observation": 2,
+          "at": "2026-12-01T23:10:05.900Z",
+          "pid": 4285,
+          "rss": 359731200,
+          "parentPid": 4234,
+          "startTicks": "18040",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "R"
+        },
+        "last": {
+          "observation": 211,
+          "at": "2026-12-01T23:17:04.650Z",
+          "pid": 4285,
+          "rss": 8600326144,
+          "parentPid": 4234,
+          "startTicks": "18040",
+          "identity": "stable-during-read-not-bound-to-ledger-start",
+          "state": "S"
+        }
+      }
+    ],
+    "host": {
+      "readings": 212,
+      "min": {
+        "at": "2026-12-01T23:16:24.636Z",
+        "observation": 191,
+        "available": 6152613888,
+        "oomKill": 0
+      },
+      "max": {
+        "at": "2026-12-01T23:17:05.902Z",
+        "observation": 212,
+        "available": 14590324736,
+        "oomKill": 0
+      },
+      "first": {
+        "at": "2026-12-01T23:10:03.897Z",
+        "observation": 1,
+        "available": 14186426368,
+        "oomKill": 0
+      },
+      "last": {
+        "at": "2026-12-01T23:17:05.902Z",
+        "observation": 212,
+        "available": 14590324736,
+        "oomKill": 0
+      }
+    },
+    "cgroup": {
+      "readings": 212,
+      "min": {
+        "at": "2026-12-01T23:17:05.902Z",
+        "observation": 212,
+        "current": 2289225728,
+        "max": "max",
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "localEvents": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "max": {
+        "at": "2026-12-01T23:14:48.497Z",
+        "observation": 143,
+        "current": 15675789312,
+        "max": "max",
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "localEvents": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "first": {
+        "at": "2026-12-01T23:10:03.897Z",
+        "observation": 1,
+        "current": 7346077696,
+        "max": "max",
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "localEvents": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "last": {
+        "at": "2026-12-01T23:17:05.902Z",
+        "observation": 212,
+        "current": 2289225728,
+        "max": "max",
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "localEvents": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    }
+  },
+  "allObservedHostAndCgroupOomCountersZero": true,
+  "indexing": {
+    "ran": true,
+    "exitCode": -1,
+    "partialDocuments": 6644,
+    "complete": false
+  },
+  "cleanup": {
+    "status": "CONFIRMED_BY_NATIVE_RECEIPT",
+    "originalStorePreserved": true,
+    "trackedSourcesPreserved": true,
+    "onlyGeneratedIndexRemoved": true,
+    "originalStoreMatchesSource": [
+      {
+        "path": ".atlas/members/orch/memory/logbook.jsonl",
+        "sha256": "dba1dbc2dbd3232efed9e217b3f6e42d4718a08702778429aecc5de638a0364f",
+        "matchesSource": true
+      },
+      {
+        "path": ".atlas/project/board.jsonl",
+        "sha256": "419ad67ce04d007da30d4e52b09b8ad3a8eeffce8027a337127ed0dbd0547525",
+        "matchesSource": true
+      },
+      {
+        "path": ".atlas/project/orientation.jsonl",
+        "sha256": "342608b17792d34508639a92f4b9b886bd56bc209f921d20d50cff51d5d9648d",
+        "matchesSource": true
+      }
+    ]
+  },
+  "limits": [
+    "RSS is not a measurement of the JavaScript heap limit.",
+    "No retrospective reclassification of R13/R14/R15.",
+    "The first diagnostic repeat failed; zero qualified benchmark samples or repeats.",
+    "The cgroup reading covers more than the indexer process.",
+    "runtime.node in the fixture receipt is its controller environment; the indexer command separately identifies managed Node 22.23.2."
+  ],
+  "localTestsExecuted": false,
+  "repositoryFilesChanged": false,
+  "reviewedAt": "2026-12-01T23:31:50.387232+00:00",
+  "reviewer": "/root/atlas_r18_review",
+  "fixtureExit": {
+    "code": 1,
+    "signal": null,
+    "stdioCutoff": false,
+    "elapsedMs": 482071.725604,
+    "deadlineMs": 1500000
+  },
+  "receipts": [
+    {
+      "path": "atlas-native-receipt.json",
+      "bytes": 5162,
+      "sha256": "a4516aefefbe6b9dfb6ca4ed1a5ef20578c82eb3d1a95ef35435f10f76f0515e"
+    },
+    {
+      "path": "atlas-native-process-exit.json",
+      "bytes": 781,
+      "sha256": "79e525d618ee8ac9c96b37aec01fd8176f64dde05fdd292d15cba46b821281ef"
+    },
+    {
+      "path": "atlas-index-diagnostic-receipt.json",
+      "bytes": 924,
+      "sha256": "76700ed190c09cb1becdc23070233150dad9d10129654409b8f8fdfc3ccb8ce0"
+    }
+  ],
+  "decision": "RECEIPTS_AND_DIAGNOSTIC_CAUSE_CONFIRMED_NOT_CERTIFIED",
+  "reviewComposition": {
+    "priorLogReview": "r17-review.json",
+    "priorLogReviewer": "/root/atlas_diagnostic_review",
+    "currentReview": "Fresh archive hash, extracted receipts, source-store hashes, cleanup implementation and snapshot/protocol bindings; no repeat job-log fetch",
+    "reviewer": "/root/atlas_r18_review"
+  }
+}

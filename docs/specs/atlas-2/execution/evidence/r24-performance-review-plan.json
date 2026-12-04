@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-performance-independent-review-plan",
+  "preparedAt": "2026-12-02T02:19:30.241182+00:00",
+  "reviewer": "/root/atlas_r18_review",
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+  "snapshotTree": "f1d59e85d7d50c0b6c70bec006f40d55a85ec582",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "runId": 46793990336,
+  "jobId": 143163356606,
+  "inputsReadAtSource": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "unchangedFromR22": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 8902,
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "unchangedFromR22": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "bytes": 13895,
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "unchangedFromR22": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "bytes": 9263,
+      "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "unchangedFromR22": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/benchmark.ts",
+      "bytes": 4917,
+      "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+      "unchangedFromR22": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "unchangedFromR22": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "bytes": 21115,
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "unchangedFromR22": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "bytes": 21996,
+      "sha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64",
+      "unchangedFromR22": true
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "bytes": 17084,
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "unchangedFromR22": true
+    }
+  ],
+  "sampling": {
+    "repeatEachIndex": [
+      0,
+      1,
+      2
+    ],
+    "retries": 0,
+    "workers": 1,
+    "perOperationPerRepeat": 34,
+    "perOperationAggregate": 102,
+    "totalPlannedSamples": 306,
+    "warmupCachedScopeChanges": 4,
+    "warmupLocalSelections": 6,
+    "firstOpeningWarmup": 0,
+    "discardsAllowed": false
+  },
+  "percentiles": {
+    "method": "nearest rank sorted[ceil(0.95*n)-1]",
+    "perRepeatRankOneBased": 33,
+    "perOperationAggregateRankOneBased": 97,
+    "reportPerRepeatAndPooledPerOperation": true,
+    "neverPoolDifferentOperations": true,
+    "incompleteGroups": "Report available observations and all failure/missing counts, but do not certify from a favorable partial percentile.",
+    "perRepeatAndAggregateInterpretation": "Preserve and report both without silently choosing the more favorable result; this review does not introduce an unstated per-repeat acceptance threshold beyond the fixed protocol."
+  },
+  "budgetsMs": {
+    "indexedFirstUsefulMap": 2000,
+    "localSelection": 100,
+    "cachedScope": 500
+  },
+  "clockReview": [
+    "Navigation starts at zero in its own fresh document time origin; not mixed with input clocks.",
+    "Input requires isTrusted true, same timeOrigin through before/after/receipt, and eventTimeStamp <= handlerObservedAt.",
+    "Recompute domReadyObservationMs and usefulBitmapReceiptMs from before.now/after.now minus event timestamp or zero; retain full floating values.",
+    "Reject missing/non-finite/negative or inconsistent metric observations; report them, do not discard.",
+    "Verify declared expected scope/card/selection/manifest before and after capture, loaded fonts, map presentation, viewport1440x900 and DPR1."
+  ],
+  "bitmapReview": [
+    "Resolve each recorded absolute CI path under its corresponding extracted repeat directory; do not match only a repeated basename.",
+    "Check every PNG signature, dimensions, byte length and SHA256 against sample.bitmap.",
+    "Preserve every sample; group byte-identical PNGs by SHA256 only to make visual inspection efficient.",
+    "Review distinct bitmap states for visible expected scope/card/selection, readable content and useful map/inspector; inspect full-size images when contact sheets are ambiguous.",
+    "DOM readiness plus a PNG hash does not itself certify visible usefulness; numerical support and visual review remain separate."
+  ],
+  "nativeReview": [
+    "Require three final receipts with indices0/1/2, source snapshot, index exit0, native readiness and full declared corpus metadata.",
+    "Compare final native copy with standalone native receipt; verify original store hashes against source and all three cleanup flags.",
+    "Require fixture exit0, signalnull, stdioCutofffalse and no deadline receipt.",
+    "Compare runner selection/runtime receipts and protocol hashes; distinguish worker project.repeatEach from effective CLI repeats.",
+    "Inspect HTTP failures, pageerror, console.error and requestfailed collected during callbacks; do not reinterpret intentional post-observer teardown cancellation as measured failure.",
+    "Compare partial checkpoint with final samples while keeping partial cleanup status unconfirmed."
+  ],
+  "profile": {
+    "platform": "Linux",
+    "renderer": "production",
+    "network": "loopback",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "applicationLocale": "pt-BR",
+    "browserLocale": "Default fresh context, observed per sample",
+    "reducedMotion": "no-preference",
+    "motionBasis": "prepareAtlasPage explicitly calls page.emulateMedia; do not reuse prior R8 reduced-motion description.",
+    "cache": "Indexed resident backend; fresh context for each first-map sample and warmed scopes/selections for input samples."
+  },
+  "interpretation": [
+    "usefulBitmapReceiptMs is a conservative receipt bound including automation, semantic assertions and screenshot response; not pure paint, INP, compositor presentation or physical screen latency.",
+    "An over-target receipt bound is NOT_CERTIFIED; it is not automatically proof that actual paint exceeded the target.",
+    "Scenario PASS and complete collection do not certify budgets or bitmap usefulness.",
+    "Source is R24; earlier diagnostic and benchmark counts are informative history, not fixed expected corpus counts for this changed source.",
+    "C05 and human UX acceptance remain separate."
+  ],
+  "actions": {
+    "localProductTests": false,
+    "repositoryEdits": false,
+    "newRunsByReviewer": false,
+    "publicationByReviewer": false
+  },
+  "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "requestIdenticalToR20": true,
+  "bindingReview": "r24-performance-binding.json",
+  "sourceChangeContext": [
+    "R23 native quality passed with4594 tests plus17 skipped and3 todo; its private fingerprint and lazy review graph are not performance qualification.",
+    "R24 promotes the exact generated24-file artifact; its subsequent committed build/read gate passed6 cases/203 assertions.",
+    "All nine benchmark protocol/helper/spec/fixture/runtime/config/workflow/driver/request-rule inputs are byte-identical to R22."
+  ],
+  "requestIdenticalToR22": true,
+  "originalStoreHashesIndependentlyReadAtR24": "r24-source-original-store-hashes.json"
+}

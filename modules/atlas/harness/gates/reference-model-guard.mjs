@@ -18,7 +18,7 @@
 // forces the classification to be DECLARED rather than discovered by the next reviewer.
 //
 // ── DECLARED COUNTS (gate-checked; a drift here FAILS this gate) ────────────────────────────────────────
-//   declared-modules: 37 · dead-value-exports: 114 · type-reachable: 4
+//   declared-modules: 38 · dead-value-exports: 115 · type-reachable: 4
 //   These three are read back from THIS file and asserted against the measured tree at the foot of the run
 //   (see "THE HEADER STATES COUNTS, AND THIS CHECKS THEM"). No count is QUOTED anywhere else in this
 //   header — a quoted integer that nothing checks is exactly what rotted here (task #143); this one cannot.
@@ -139,6 +139,11 @@ const BUILTIN_LEDGER = {
   // Orchestra Core calls both Genesis readers through the bundled `./genesis-knowledge` boundary.
   "packages/adapter-io/src/genesis-knowledge.ts": { values: 2, shipped: "boundary/script/build.ts", banner: false },
   "packages/adapter-io/src/poke-file.ts": { values: 3, shipped: null, banner: true }, // the third transport; nothing constructs it (task #36)
+  // Atlas 2 host adapters are real consumers outside this analyser's packages/*/src subtree. The installed
+  // boundary ./surface entry exposes prepareWorkspaceOwn to Orchestra packages/core/src/atlas-host.ts and
+  // compareWorkspaceImpact to packages/core/src/atlas-impact.ts. No internal no-op caller is manufactured.
+  "packages/adapter-io/src/surface/workspace-own.ts": { values: 1, shipped: "boundary/script/build.ts", banner: false },
+  "packages/adapter-io/src/surface/workspace-impact.ts": { values: 1, shipped: "boundary/script/build.ts", banner: false },
   // The committed card tree's writers (repo-layout design §3, §8 step 5): the public-or-private answer that decides
   // redaction. Its caller is the merge-queue host, which is not built yet. `card-log.ts` and `transcript-blobs.ts`
   // are GONE from this ledger: `atlas respawn` (`respawn-brief.ts`) reads attempts and checks committed transcripts,
@@ -270,7 +275,8 @@ const BUILTIN_LEDGER = {
   "packages/index/src/compose.ts": { values: 1, shipped: "packages/adapter-io/src/wire.ts", banner: false },
   "packages/index/src/coverage.ts": { values: 2, shipped: null, banner: false },
   "packages/index/src/ownership.ts": { values: 2, shipped: null, banner: false },
-  "packages/index/src/own-impact.ts": { values: 1, shipped: null, banner: false },
+  // AT2-INV-IMPACT: own-impact.ts moved to live. adapter-io/src/surface/impact-report.ts invokes ownImpact
+  // on revision-specific native Axes; it is no longer a zero-caller model and has no ledger row.
 
   // ── @atlas/knowledge — PARTLY wired: currentNodes / deriveSameAs / deriveSubsumes reach wire.ts, and ──
   //    the ratify + write legs are reached by the governed doors. The lifecycle facet is not.

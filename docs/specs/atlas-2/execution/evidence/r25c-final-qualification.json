@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.2",
+  "recordedAt": "2026-12-02T04:42:49.781038+00:00",
+  "status": "SCOPED_GATES_PASS_NORMAL_BLOCKED_PREPARATION",
+  "globalAcceptance": "NOT_GRANTED",
+  "campaignAcceptance": "IN_PROGRESS",
+  "campaignAcceptanceGranted": false,
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "sourceTree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+  "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "publication": {
+    "kind": "DOCUMENTARY_CONSOLIDATION_OF_IDENTIFIED_SOURCE",
+    "commitIdentity": "The containing Git commit is the documentary publication; it is not substituted for C59 or its executed snapshots."
+  },
+  "sourceComposition": "r25c-source-composition-review.json",
+  "sourceCompositionTiming": "The immutable composition proof was prepared while the normal run was in progress. This terminal record supplies the later failure and documentary publication state without rewriting that cutoff.",
+  "normal": {
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+    "runId": 46808206719,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719",
+    "status": "FINAL_BLOCKED_PREPARATION_ENOBUFS",
+    "qualification": "NOT_CERTIFIED",
+    "runConclusion": "failure",
+    "plannedSamples": 306,
+    "attemptedSamples": 0,
+    "observedSamples": 0,
+    "failedSamples": 0,
+    "notAttemptedSamples": 306,
+    "completedSampleRepeats": 0,
+    "formalSummary": {
+      "passed": 0,
+      "failed": 1,
+      "didNotRun": 2,
+      "flaky": 0,
+      "retries": 0
+    },
+    "p95": null,
+    "terminalReviewCompleted": true,
+    "recordState": "TERMINAL_REVIEWED",
+    "workflowCleanup": "success",
+    "nativeCleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "limit": "The native snapshot completed, but git ls-files -z exceeded the preparatory pipe capture capacity before READY. No Atlas page, browser-clock sample or measurement bitmap was collected. The standalone native receipt proves cleanup; the final benchmark receipt only embeds receiptPath because setup rejected. No performance target or human acceptance is certified.",
+    "record": "r25c-performance-terminal-independent-review.json",
+    "rootReview": "r25c-performance-root-review.json",
+    "binding": "r25c-performance-binding.json",
+    "rawEvidence": "r25c-performance-evidence-index.json"
+  },
+  "types": {
+    "passed": 1,
+    "failed": 0,
+    "filteredOut": 2,
+    "runId": 46806788690,
+    "record": "r25c-types-review.json",
+    "scope": "Fresh complete E2E program; unchanged non-E2E program scopes retain R25 execution, not a fresh aggregate three-wrapper run."
+  },
+  "focalUI": {
+    "passed": 1,
+    "failed": 0,
+    "retries": 0,
+    "runId": 46806797591,
+    "sourceTuplesVerified": 137,
+    "reviewedPNGs": 4,
+    "record": "r25c-ui-root-review.json",
+    "independentReview": "r25c-ui-terminal-independent-review.json",
+    "evidence": "r25c-scoped-evidence-index.json",
+    "scope": "Derived native desktop inspector scenario only, including close/reselect/close. The short initial body and partially clipped Fatos message at1024 remain recorded."
+  },
+  "retained": {
+    "nativeR23": "r23-native-quality-review.json",
+    "producerR23": "r23-generated-review.json",
+    "boundaryR24": "r24-boundary-review.json",
+    "typesR25": "r25-types-review.json",
+    "unitR25": "r25-appUnit-review.json",
+    "helperR25": "r25-ui-terminal-independent-review.json",
+    "identityProof": "c59-native-boundary-source-reuse-proof.json"
+  },
+  "residues": [
+    {
+      "id": "RES-01",
+      "dispositionInThisReport": "SCOPED_TECHNICAL_COMPOSITION",
+      "limit": "Native R23, producer R23 and boundary R24 retain exact source/artifact scopes. R25 type subprograms compose with the current C59 E2E type PASS; this is not a new aggregate three-case run.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/0"
+    },
+    {
+      "id": "RES-02",
+      "dispositionInThisReport": "HISTORICAL_JOURNEYS_PLUS_CURRENT_FOCAL_UI_AND_R25_HELPER",
+      "limit": "R25 helper1PASS and C59 focal inspector1PASS/four reviewed PNGs qualify their own cases. R25/R25.1 failures remain. Older R10/R22 screenshots are not exact-source evidence for the five changed App files; no new full UI matrix.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/1"
+    },
+    {
+      "id": "RES-03",
+      "dispositionInThisReport": "REPRESENTATIVE_MIGRATION_HISTORY_RETAINED",
+      "limit": "Persisted/public native contracts and the previous representative Genesis/legacy evidence remain in their executed scopes. Shared workspace code changed; no new complete migration UI run or all-stores qualification is inferred.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/2"
+    },
+    {
+      "id": "RES-04",
+      "dispositionInThisReport": "FOCAL_INSPECTOR_READING_PASS_WITH_PRIOR_ACCESSIBILITY_SCOPES",
+      "limit": "C59 focal case covers viewport, useful control placement, scrolling and close/reselection under reduced motion; it is not a fresh general accessibility or human-findability audit. Historical scope remains limited.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/3"
+    },
+    {
+      "id": "RES-05",
+      "dispositionInThisReport": "NORMAL_C59_BLOCKED_PREPARATION_ENOBUFS_NOT_CERTIFIED",
+      "limit": "The native snapshot completed, but git ls-files -z exceeded the preparatory pipe capture capacity before READY. No Atlas page, browser-clock sample or measurement bitmap was collected. The standalone native receipt proves cleanup; the final benchmark receipt only embeds receiptPath because setup rejected. No performance target or human acceptance is certified.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/4",
+      "status": "NORMAL_C59_BLOCKED_PREPARATION_ENOBUFS_NOT_CERTIFIED"
+    },
+    {
+      "id": "RES-06",
+      "dispositionInThisReport": "CURRENT_RECEIPTS_CONSOLIDATED_IN_THIS_PUBLICATION",
+      "limit": "The seven active qualification/work-package documents and campaign now contain the C59 scoped passes and terminal normal failure. This closes documentary consolidation only, not performance, C05, human acceptance or destination merge.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/5",
+      "status": "CURRENT_RECEIPTS_CONSOLIDATED_IN_THIS_PUBLICATION"
+    },
+    {
+      "id": "RES-07",
+      "dispositionInThisReport": "SOURCE_INTEGRATION_ONLY_DESTINATION_MERGE_PENDING",
+      "limit": "The source retains the integrated dev ancestry. Scoped gates do not establish an actual merge into the destination or deployment; neither is performed or asserted here.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/6"
+    }
+  ],
+  "external": {
+    "C05": "NOT_VERIFIABLE",
+    "currentRunFindabilityObservation": "NOT_EMITTED_BEFORE_SETUP_FAILURE",
+    "humanParticipants": 0,
+    "requiredParticipants": 5,
+    "sourceDiscovery": "mac-store-source-search.json",
+    "repeatDiscoveryUploadRequired": false
+  },
+  "history": {
+    "R24": "r24-final-qualification.json",
+    "R25FirstUI": "r25-ui-terminal-independent-review.json",
+    "R25SecondUI": "r25b-ui-terminal-independent-review.json"
+  },
+  "destinationMerge": "NOT_PERFORMED_NOT_AUTHORIZED",
+  "deploy": false,
+  "localProductOrTestExecution": false
+}

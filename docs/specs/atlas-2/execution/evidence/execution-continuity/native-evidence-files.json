@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "source": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+  "snapshot": "691da59fa9be0fa17515bd1dac15aacf4399a0ab",
+  "runId": 47281658134,
+  "files": [
+    {
+      "path": "atlas-native-host-47281658134.zip",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/atlas-native-host-47281658134.zip",
+      "bytes": 4467584,
+      "sha256": "454555ec041cac6c5ef7dacff7b7aa03ee7aad3d9bbf403cd4bcd94bced88205",
+      "origin": "downloaded workflow artifact ZIP"
+    },
+    {
+      "path": "native-summary.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/native-summary.json",
+      "bytes": 86830,
+      "sha256": "2107bd8e231c4210f8c6e16fefa91dbbefffeedcc9c91dcda9ed169bc06fa4b1",
+      "origin": "analysis or GitHub metadata sidecar"
+    },
+    {
+      "path": "native-capture-inventory.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/native-capture-inventory.json",
+      "bytes": 4637,
+      "sha256": "0f7175c2e9fec272dd84fb1078d3881d818dfe97d38ab07d0c2327c1f9753cbc",
+      "origin": "analysis or GitHub metadata sidecar"
+    },
+    {
+      "path": "native-visual-review.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/native-visual-review.json",
+      "bytes": 15559,
+      "sha256": "6c2471e174d98094614b01cbf726bfc7ec486c008bd5436fa271e57a4bd4ebb5",
+      "origin": "analysis or GitHub metadata sidecar"
+    },
+    {
+      "path": "artifact-integrity.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/artifact-integrity.json",
+      "bytes": 715,
+      "sha256": "56a4210d8116dd8e7d2bec579ec6e816bdf7fdef133961a5ecca928783070248",
+      "origin": "analysis or GitHub metadata sidecar"
+    },
+    {
+      "path": "git-lineage.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/git-lineage.json",
+      "bytes": 2421,
+      "sha256": "edd9977af838fc5ba54be8671516804c4f139479093265d7db387133aa9a677e",
+      "origin": "analysis or GitHub metadata sidecar"
+    },
+    {
+      "path": "github-final.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/github-final.json",
+      "bytes": 6852,
+      "sha256": "91580cc055078d9f308bb310290cf70c0e510f0451134eb5bb561a1989e6479e",
+      "origin": "analysis or GitHub metadata sidecar"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+      "bytes": 30356,
+      "sha256": "6db4b8dd211759ddd625ac55a1566fe4a25a950b13cd40aab32e71ce72806591",
+      "origin": "workflow-artifact raw member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+      "bytes": 42755,
+      "sha256": "d17cde28eac73d49f76f097ce6f35977c175a69615633721a6c85f8e73388edd",
+      "origin": "workflow-artifact raw member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+      "bytes": 132,
+      "sha256": "adf6d9179762a2424570e70663616c77b0e0a375c477daf17e87d7ad15a80e3b",
+      "origin": "workflow-artifact raw member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "bytes": 372147,
+      "sha256": "bc8381c08a4ff34f9eef1858dfaeac116142358b65dc0695846ca3e771794086",
+      "origin": "workflow-artifact raw member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "bytes": 372316,
+      "sha256": "2dbd196efc484fbc45730d03e40e8f08b56039cd42e2f5a3ce724059bd216f75",
+      "origin": "workflow-artifact raw member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "bytes": 303652,
+      "sha256": "97531e5a02bbc14b5dbff2d624934096ceaf051d3e89a74d34f1624350668edd",
+      "origin": "workflow-artifact raw member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "bytes": 377399,
+      "sha256": "4968a835a44cbe347dbff4f260eefa59bb19019c024bcf7db9cc0baf1d69d51f",
+      "origin": "workflow-artifact raw member"
+    }
+  ]
+}

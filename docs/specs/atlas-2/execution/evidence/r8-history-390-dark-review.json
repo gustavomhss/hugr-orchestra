@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01T09:00:12.971429+00:00",
+  "reviewer": "/root/atlas_native_finish",
+  "round": "R8",
+  "scope": "Independent visual inspection of four captured historical-impact regions, 390 px dark theme; synthetic visual fixtures. No local test or repository edit.",
+  "result": "NO_BLOCKING_VISUAL_DEFECT_OBSERVED_IN_FOUR_CAPTURED_REGIONS",
+  "matrixQualification": "NOT_GRANTED; existing visual matrix FAIL remains unchanged",
+  "files": [
+    {
+      "path": "r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-390-dark.png",
+      "sha256": "e7853ad5743785ff9c3b8aaa0f9de0965a863728b93d64e4c10fa68b3717430c",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedWith": "tools.view_image",
+      "observation": "Both historical read cards visibly state that absent fields do not establish an empty history. Text, dropdown, counts and export button fit the captured width. Lower content continues outside the screenshot.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-390-dark.png",
+      "sha256": "5495163761aaf73d663fcbc93debecd3f4e8c2f632f666e5c487fc6f40ba799d",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedWith": "tools.view_image",
+      "observation": "Own heading, Verified badge and the explicit limitation to the recorded revision are legible. Native identity, captured/origin revisions, manifest and artifact values wrap inside the panel without horizontal truncation. This screenshot is a scrolled evidence region; earlier witness content and later details are not fully visible.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-390-dark.png",
+      "sha256": "a63ce2639091728c85c89fbd8f42897e3e9dbf3c7641e6d9e8eadf583bc463fd",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedWith": "tools.view_image",
+      "observation": "The source reference panel fits inside the viewport. Title SKILL.md, recorded source path/revision, close control, read-identity section and Read current file action are visible. The current-file action is explicitly distinguished by its label from the captured historical revision.",
+      "blockingVisualDefectObserved": false
+    },
+    {
+      "path": "r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-390-dark.png",
+      "sha256": "0608176b1523512728884df25eef9a157fed5786c5f41388e82cc25c1d2cc245",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedWith": "tools.view_image",
+      "observation": "Recorded delivery heading and note explicitly distinguish admission/receipt from model execution. Operation, prepared digest, session/message IDs, timestamp, requested-start sentence and Open recorded operation action are legible. Source-read and original-delivery manifests appear as separate fields. A later inspect-reading control is partly below the bottom edge; its unseen remainder was not audited.",
+      "blockingVisualDefectObserved": false
+    }
+  ],
+  "limits": [
+    "Only these four actual PNGs were viewed; no claim for the remaining matrix.",
+    "Static captures do not establish keyboard, focus, scrolling, click, accessibility-name or real-backend behavior.",
+    "Some content extends below the captured viewport; unseen content was not certified.",
+    "Hashes bind the images viewed; the review is based on displayed pixels, not hashes alone.",
+    "Synthetic historical states are visual fixtures, not proof of actual model execution or human UX completion."
+  ]
+}

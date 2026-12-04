@@ -3,7 +3,7 @@ import { AtlasAPIError, isAtlasEmpty, type AtlasTransport } from "./atlas-api"
 import { unwrap } from "solid-js/store"
 import { createAtlasController, createAtlasWarm, FOCUS_REFRESH_MS } from "./atlas-controller"
 import { atlasFixture } from "./atlas-model.fixture"
-import type { AtlasInput, AtlasOutput } from "./atlas-types"
+import type { AtlasInput, AtlasOutput, AtlasSnapshot } from "./atlas-types"
 
 const review = {
   state: "ok",
@@ -53,6 +53,22 @@ const describeError = (error: unknown) =>
     ? { message: "unavailable", unavailable: error.reason === "unsupported" }
     : { message: error instanceof Error ? error.message : "unknown" }
 const owner = (transport: AtlasTransport) => ({ server: "local", directory: "/repo", transport })
+
+function reading(manifestId: string, generation: number): AtlasSnapshot {
+  return {
+    ...atlasFixture(), gen: generation,
+    readManifest: {
+      schemaVersion: 1, canonicalization: "atlas-read-tuples-v1", manifestId, projectId: "controller-test",
+      observationDigest: `observation-${generation}`,
+      consistency: { state: "mixed", sources: ["knowledge"], limitations: [] },
+      knowledge: {
+        projection: { path: ".atlas/projection.json", state: "available", digest: `projection-${generation}`, bytes: 1, generation, sourceRevision: "same-revision" },
+        staging: { path: ".atlas/staging.json", state: "missing", digest: null, bytes: null, generation: null, sourceRevision: null },
+        casDigest: `cas-${generation}`, casArtifacts: [], readMode: "inspection",
+      },
+    },
+  }
+}
 
 describe("atlas controller", () => {
   test("loads the snapshot of the selected owner", async () => {
@@ -132,6 +148,168 @@ describe("atlas controller", () => {
     await controller.own("packages/a")
     expect(source.calls).toEqual(["snapshot", "review", "reasoning:r1", "own:packages/a"])
     expect(Object.keys(controller.state.reasoning)).toEqual(["r1"])
+  })
+
+  test("new knowledge at the same HEAD invalidates cached Own and reasoning", async () => {
+    const snapshots = [reading("read-a", 3), reading("read-b", 4)]
+    expect(snapshots[0].head).toBe(snapshots[1].head)
+    const source = fake({ snapshot: async () => snapshots.shift()! })
+    const controller = createAtlasController(describeError, { warm: createAtlasWarm() })
+    await controller.select(owner(source.transport))
+    await controller.own("packages/a")
+    await controller.reasoning("r1")
+    await controller.refresh()
+    expect(controller.state.snapshot?.readManifest?.manifestId).toBe("read-b")
+    expect(Object.keys(controller.state.own)).toEqual([])
+    expect(Object.keys(controller.state.reasoning)).toEqual([])
+    await controller.own("packages/a")
+    await controller.reasoning("r1")
+    expect(source.calls.filter((call) => call === "own:packages/a")).toHaveLength(2)
+    expect(source.calls.filter((call) => call === "reasoning:r1")).toHaveLength(2)
+    controller.dispose()
+  })
+
+  test("late Own and reasoning responses cannot repopulate a newer reading's cache", async () => {
+    const snapshots = [reading("read-a", 3), reading("read-b", 4)]
+    const oldOwn = Promise.withResolvers<AtlasOutput<"own">>()
+    const oldReasoning = Promise.withResolvers<AtlasOutput<"reasoning">>()
+    const nextOwn: AtlasOutput<"own"> = { state: "ok", scope: "packages/a", tool: "own_a", pack: { unit: "new-reading" }, readRefusal: null }
+    const nextReasoning: AtlasOutput<"reasoning"> = { state: "missing", id: "r1" }
+    const calls = { own: 0, reasoning: 0 }
+    const source = fake({
+      snapshot: async () => snapshots.shift()!,
+      own: () => ++calls.own === 1 ? oldOwn.promise : Promise.resolve(nextOwn),
+      reasoning: () => ++calls.reasoning === 1 ? oldReasoning.promise : Promise.resolve(nextReasoning),
+    })
+    const controller = createAtlasController(describeError, { warm: createAtlasWarm() })
+    await controller.select(owner(source.transport))
+    const pendingOwn = controller.own("packages/a")
+    const pendingReasoning = controller.reasoning("r1")
+    await controller.refresh()
+    await controller.own("packages/a")
+    await controller.reasoning("r1")
+    oldOwn.resolve({ ...nextOwn, pack: { unit: "old-reading" } })
+    oldReasoning.resolve({ state: "missing", id: "stale-r1" })
+    expect(await pendingOwn).toBeUndefined()
+    expect(await pendingReasoning).toBeUndefined()
+    expect(unwrap(controller.state.own["packages/a"])).toEqual(nextOwn)
+    expect(unwrap(controller.state.reasoning.r1)).toEqual(nextReasoning)
+    controller.dispose()
+  })
+
+  test("a stale resolved snapshot is not published after switching owners while review is pending", async () => {
+    const staleReview = Promise.withResolvers<AtlasOutput<"review">>()
+    const newSnapshot = Promise.withResolvers<AtlasOutput<"snapshot">>()
+    const oldSnapshot = { ...atlasFixture(), project: "old-project" }
+    const freshSnapshot = { ...atlasFixture(), project: "new-project" }
+    const first = fake({
+      snapshot: async () => oldSnapshot,
+      review: () => staleReview.promise,
+    })
+    const second = fake({
+      snapshot: () => newSnapshot.promise,
+    })
+    const warm = createAtlasWarm()
+    const controller = createAtlasController(describeError, { warm })
+    const selectingOld = controller.select(owner(first.transport))
+    // Let the old snapshot settle but keep the matching review unresolved.
+    await Promise.resolve()
+    await Promise.resolve()
+    const selectingNew = controller.select({ server: "local", directory: "/other-repo", transport: second.transport })
+    staleReview.resolve(review)
+    await selectingOld
+    expect(controller.state.key).toContain("/other-repo")
+    expect(controller.state.snapshot?.project).not.toBe("old-project")
+    expect(warm.read(controller.state.key!)).toBeUndefined()
+    expect(controller.state.loading).toBe(true)
+    newSnapshot.resolve(freshSnapshot)
+    await selectingNew
+    expect(controller.state.snapshot?.project).toBe("new-project")
+    expect(warm.read(controller.state.key!)?.snapshot).toBe(freshSnapshot)
+    expect(controller.state.loading).toBe(false)
+    controller.dispose()
+  })
+
+  test("a superseded refresh preserves the owner's accepted snapshot while the newer refresh loads", async () => {
+    const warm = createAtlasWarm()
+    const supersededReview = Promise.withResolvers<AtlasOutput<"review">>()
+    const latestSnapshot = Promise.withResolvers<AtlasOutput<"snapshot">>()
+    const initial = atlasFixture()
+    const superseded = { ...initial, project: "superseded" }
+    const latest = { ...initial, project: "latest" }
+    const snapshots = [Promise.resolve(initial), Promise.resolve(superseded), latestSnapshot.promise]
+    const reviews = [Promise.resolve(review), supersededReview.promise, Promise.resolve(review)]
+    const reviewSignals: AbortSignal[] = []
+    const source = fake({
+      snapshot: () => snapshots.shift()!,
+      review: (signal) => {
+        if (signal) reviewSignals.push(signal)
+        return reviews.shift()!
+      },
+    })
+    const controller = createAtlasController(describeError, { warm })
+    await controller.select(owner(source.transport))
+    const pending = controller.refresh()
+    // Retain the superseded snapshot in the aggregate while its review is still pending.
+    await Promise.resolve()
+    const current = controller.refresh()
+    expect(reviewSignals[1]?.aborted).toBe(true)
+    expect(reviewSignals[2]?.aborted).toBe(false)
+    supersededReview.reject(new AtlasAPIError("unsupported"))
+    await pending
+    expect(controller.state.snapshot).toBe(initial)
+    expect(warm.read(controller.state.key!)?.snapshot).toBe(initial)
+    expect(controller.state.loading).toBe(true)
+    expect(controller.state.unavailable).toBe(false)
+    expect(controller.state.error).toBeUndefined()
+    latestSnapshot.resolve(latest)
+    await current
+    expect(controller.state.snapshot).toBe(latest)
+    expect(warm.read(controller.state.key!)?.snapshot).toBe(latest)
+    expect(controller.state.loading).toBe(false)
+    controller.dispose()
+  })
+
+  test("an unsupported review prevents a settled snapshot from populating the unavailable owner", async () => {
+    const warm = createAtlasWarm()
+    const pendingReview = Promise.withResolvers<AtlasOutput<"review">>()
+    const source = fake({
+      snapshot: () => Promise.resolve(atlasFixture()),
+      review: () => pendingReview.promise,
+    })
+    const controller = createAtlasController(describeError, { warm })
+    const selecting = controller.select(owner(source.transport))
+    await Promise.resolve()
+    pendingReview.reject(new AtlasAPIError("unsupported"))
+    await selecting
+    expect(controller.state.unavailable).toBe(true)
+    expect(controller.state.snapshot).toBeUndefined()
+    expect(controller.state.review).toBeUndefined()
+    expect(warm.read(controller.state.key!)).toBeUndefined()
+    expect(controller.state.loading).toBe(false)
+    controller.dispose()
+  })
+
+  test("disposal aborts a pending review after its paired snapshot settles", async () => {
+    const warm = createAtlasWarm()
+    const pendingReview = Promise.withResolvers<AtlasOutput<"review">>()
+    const observed = { aborted: false }
+    const source = fake({
+      snapshot: () => Promise.resolve(atlasFixture()),
+      review: (signal) => {
+        signal?.addEventListener("abort", () => { observed.aborted = true }, { once: true })
+        return pendingReview.promise
+      },
+    })
+    const controller = createAtlasController(describeError, { warm })
+    const selecting = controller.select(owner(source.transport))
+    await Promise.resolve()
+    controller.dispose()
+    pendingReview.resolve(review)
+    await selecting
+    expect(observed.aborted).toBe(true)
+    expect(controller.state.snapshot).toBeUndefined()
+    expect(warm.read(controller.state.key!)).toBeUndefined()
   })
 
   test("a disposed controller asks nothing", async () => {

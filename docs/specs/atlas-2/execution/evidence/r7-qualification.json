@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-continuation-ci-qualification",
+  "round": "resume-r7",
+  "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+  "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+  "status": "3_PASS_2_NOT_DISPATCHED",
+  "campaignAcceptance": "NOT_GRANTED",
+  "linuxOnly": true,
+  "localTestsExecuted": false,
+  "lanes": [
+    {
+      "name": "client-generated",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/client-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "reason": "The actual Protocol success now shares a pre-transport schema with Client wire.ts; qualify exact official outputs and existing Promise/Effect/codegen tests.",
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+      "requestContent": "{\"package\":\"core\",\"directory\":\"packages/core\",\"packageSelector\":\"packages/core\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/client-generated-artifact.test.ts\",\"--timeout\",\"900000\"]}",
+      "requestBlob": "74bd9821d2f82c4dcd32695a739c0a428f49766b",
+      "snapshotTree": "0fc4f839003c5bd4fc0aa7ae46483afb8fd6b8fd",
+      "branch": "ci-run-linux-atlas-2f80ba6-client-generated",
+      "state": "DISPATCHED",
+      "snapshot": "94f1846a1bde79333c277d5fb6c9e6568a72af34",
+      "dispatchedAt": "2026-12-01 08:27:22 UTC",
+      "queueObservation": {
+        "observedAt": "2026-12-01 08:27:22 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "runId": 46607100219,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46607100219",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r7-client-generated.json",
+      "testsPassed": 1,
+      "testsFailed": 0
+    },
+    {
+      "name": "client-conformance",
+      "request": {
+        "package": "client",
+        "directory": "packages/client",
+        "packageSelector": "packages/client",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/type-conformance.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "reason": "Execute unchanged independent structural equivalence against the actual endpoint, preventing unknown/Json/never widening of the public wire contract.",
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+      "requestContent": "{\"package\":\"client\",\"directory\":\"packages/client\",\"packageSelector\":\"packages/client\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/type-conformance.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "c3fedf6cb39a71f0ed8e8b3cc226e5b362f953c9",
+      "snapshotTree": "0e17e4a0c7d9825eb2c64b998ac162e1ea827498",
+      "branch": "ci-run-linux-atlas-2f80ba6-client-conformance",
+      "state": "DISPATCHED",
+      "snapshot": "f27427502982da18827449f905efd2400f32efd2",
+      "dispatchedAt": "2026-12-01 08:27:24 UTC",
+      "queueObservation": {
+        "observedAt": "2026-12-01 08:27:24 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "runId": 46607104277,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46607104277",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r7-client-conformance.json",
+      "testsPassed": 1,
+      "testsFailed": 0
+    },
+    {
+      "name": "types",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "reason": "Qualify all R5 type corrections; the combined wrapper now explicitly checks Schema/Core/Client/Server/app-shell/session-ui/ui, plus App/Lean and E2E.",
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test-browser/lean-types.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "dadf4845843127a08966171b4e821b2b4bfb8fee",
+      "snapshotTree": "b7fe343473e3341300411ad4258ff457630c2b67",
+      "branch": "ci-run-linux-atlas-2f80ba6-types",
+      "state": "DISPATCHED",
+      "snapshot": "1aab56a43db206d988b6de50dfa1209fcf065863",
+      "dispatchedAt": "2026-12-01 08:27:27 UTC",
+      "queueObservation": {
+        "observedAt": "2026-12-01 08:27:27 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "runId": 46607109461,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46607109461",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r7-types-results.json",
+      "testsPassed": 3,
+      "testsFailed": 0
+    },
+    {
+      "name": "visual",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "reason": "Requalify corrected historical subject association, explicit evidence clicks and one added intent capture per variant; keep original native/C23/navigation/history assertions.",
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-capture.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "62a33bf15cd93fbdf27fb66e4d887ba3a6cbdb8c",
+      "snapshotTree": "413b6d12ca88650e13760789694b9f666852518c",
+      "branch": "ci-run-linux-atlas-2f80ba6-visual",
+      "state": "NOT_DISPATCHED_SUPERSEDED",
+      "snapshot": "a5e5a620ea9be164e3bb49ec5039fe657411bfe3",
+      "originalPreparationState": "SNAPSHOT_CREATED_NOT_DISPATCHED",
+      "status": "not_dispatched",
+      "conclusion": null,
+      "qualification": "NOT_EXECUTED",
+      "supersededBy": "R8 final UI qualification"
+    },
+    {
+      "name": "budgets",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "reason": "The changed association resolver/presentation alters runtime and copied source bytes; requalify all100samples without changing corpus selector or thresholds.",
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-budgets.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "ebddabb9aacbfe3aa74378de062f350237424603",
+      "snapshotTree": "447112e32d36d713c2a3bf2c9db3847cb485eaf0",
+      "branch": "ci-run-linux-atlas-2f80ba6-budgets",
+      "state": "NOT_DISPATCHED_SUPERSEDED",
+      "snapshot": "e14e79d0df8feb657095499793f80d02824ad50d",
+      "originalPreparationState": "SNAPSHOT_CREATED_NOT_DISPATCHED",
+      "status": "not_dispatched",
+      "conclusion": null,
+      "qualification": "NOT_EXECUTED",
+      "supersededBy": "R8 final UI qualification"
+    }
+  ],
+  "rationale": {
+    "product": "Protocol and Client share the exact response schema before the Effect JSON transport wrapper. The route still uses the same Location.response(AtlasImpactResult) schema; no hand-written response copy or type escape was added.",
+    "conformance": "The byte-identical structural test that failed in R6 passes in R7; it compares the public Client alias and independently emitted actual-endpoint type in both directions.",
+    "types": "All three programs pass, including explicit Schema/Core/Client/Server/app-shell/session-ui/ui, App/Lean and E2E. Official generation preserves all 74 generated outputs.",
+    "notExecuted": "Visual and budget snapshots were prepared but not dispatched; R8 changes the reason select accessible name and receives final UI qualification."
+  },
+  "limits": [
+    "Passing results qualify only their immutable source and the explicitly audited unchanged scopes.",
+    "Client generation, structural conformance and whole-package type programs are separate proofs.",
+    "Whole-checkout remains INCOMPLETE; zero human UX-FIND sessions. BASE and AT2-R1 are unchanged."
+  ]
+}

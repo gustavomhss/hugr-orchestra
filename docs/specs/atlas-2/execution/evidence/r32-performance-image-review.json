@@ -1,0 +1,223 @@
+{
+  "kind": "independent-ai-bitmap-review",
+  "uniqueImagesReviewed": 12,
+  "bitmapReferencesCovered": 306,
+  "method": "Exact SHA-256 groups; all twelve unique 1440×900 PNGs opened and inspected individually, with receipt identities checked for every reference.",
+  "images": [
+    {
+      "sha256": "26f861d582519f31c0ebbbe2f6d256f726567056a58de9e76a6d5cd84df7dcb6",
+      "bytes": 353758,
+      "references": 1,
+      "operations": {
+        "localSelection": 1
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "2cd7df57f6be8397607e8d8d6f0a68e9f2939a622d46c25ee152b48050645687",
+      "bytes": 313547,
+      "references": 2,
+      "operations": {
+        "cachedScope": 2
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2"
+      ],
+      "selections": [],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map, expected scope and native object cards visible; no object inspector. Partial coverage shown explicitly.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "84dc7a600ff86ce9cbbb901f89610b2706703907424406c4fe6580f565d1744e",
+      "bytes": 355857,
+      "references": 6,
+      "operations": {
+        "localSelection": 6
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "89941e71d9b688184fb9cf0781d06321b9e8268c2d407e242cdd34c194af6513",
+      "bytes": 353762,
+      "references": 2,
+      "operations": {
+        "localSelection": 2
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "8cc55ca18ee6b77555edb7b014264e24c8d5ee56857a8e7056d7daf37310bc70",
+      "bytes": 353758,
+      "references": 40,
+      "operations": {
+        "localSelection": 40
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "a0f8b4d8e6f40fa7e2459c143c49c689b812395a44e906d360c45b08113d957a",
+      "bytes": 313536,
+      "references": 49,
+      "operations": {
+        "cachedScope": 49
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2"
+      ],
+      "selections": [],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map, expected scope and native object cards visible; no object inspector. Partial coverage shown explicitly.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "a88476540e14231116748a8737b523e640ab33da2f7e07a1775b788b1c51dfde",
+      "bytes": 353758,
+      "references": 1,
+      "operations": {
+        "localSelection": 1
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "b226cd5347816427ba0227f83f93d6c2f6381ef129bd144ba10eb2b3298fa12b",
+      "bytes": 315528,
+      "references": 153,
+      "operations": {
+        "indexedFirstUsefulMap": 102,
+        "cachedScope": 51
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map, expected scope and native object cards visible; no object inspector. Partial coverage shown explicitly.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "c924f1fc696471a9ddf5dadcbd32a96e8efedf5a90840b094b31bf2d564c6fd5",
+      "bytes": 353763,
+      "references": 7,
+      "operations": {
+        "localSelection": 7
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "cd1f02dcc1901ef87bf136d2ded15dc5ee22aa8302cbd08c908ab290e0ba29b3",
+      "bytes": 355828,
+      "references": 1,
+      "operations": {
+        "localSelection": 1
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "ed9fa74d82c888051b357535ecd6dc4b31719a07e4a0d33ee9275b2d904fac85",
+      "bytes": 355834,
+      "references": 1,
+      "operations": {
+        "localSelection": 1
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    },
+    {
+      "sha256": "f3e2e3f2f464551137a2e5710b908744b659a78baff9f329c2e541649ecb5b4c",
+      "bytes": 355825,
+      "references": 43,
+      "operations": {
+        "localSelection": 43
+      },
+      "scopes": [
+        "packages/app-shell/src/orchestra/chapters/atlas"
+      ],
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "review": "AI_VISUALLY_REVIEWED_USEFUL_FOR_RECORDED_EXPECTATION",
+      "observation": "Native map and expected scope visible; selected card and matching inspector title/path visible.",
+      "defectsObserved": [],
+      "humanAcceptance": "NOT_PERFORMED"
+    }
+  ],
+  "limitations": [
+    "This is an assistant visual evidence review, not a human study, final asynchronous frame measurement, or UX-FIND acceptance.",
+    "Raw receipts remain unchanged, including their original PENDING bitmap-review marker."
+  ]
+}

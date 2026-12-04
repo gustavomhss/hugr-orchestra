@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "atlas-r26-performance.zip",
+      "bytes": 3790785,
+      "sha256": "4e70132cef2fca1a21d8c2ce102b1915e20c7ea73c674832048d6501f68bebdb",
+      "gitBlob": "c8de79247dc621fbb8de0dd36429badaa786298e"
+    },
+    {
+      "path": "atlas-r27-producer.zip",
+      "bytes": 439954,
+      "sha256": "36810b2aadcdfdc8faf4541b1643f416c3420f5c2bbc2c1d1991ce60c5cf5bd0",
+      "gitBlob": "3fcab477c369ecf606f37e4a916538455db9a698"
+    },
+    {
+      "path": "r26-performance-artifact-inventory.json",
+      "bytes": 10163,
+      "sha256": "26b616bb3b5f5b4e4063509c475d5d5075702d6b1b2e6dd87df701ace0e1eb31",
+      "gitBlob": "8976776cf0265abe7bd8ce0148dae9e322f92b76"
+    },
+    {
+      "path": "r26-performance-api-terminal.json",
+      "bytes": 21803,
+      "sha256": "d5f6aa0894956639d63a3b3dcc6ffb6f7b0a7a201882e147f3ceedf237424481",
+      "gitBlob": "70320fb201b56c244beeee50463038b22c4ead46"
+    },
+    {
+      "path": "r26-performance-job.log.gz",
+      "bytes": 28271,
+      "sha256": "ca9542c9957ed051078796f02721d4d3cf46ba14d715d7227ae8cc91b3993c41",
+      "gitBlob": "3387053dd5e0a3c75d1558fd01b5fd18d219fd76",
+      "originalBytes": 122484,
+      "originalSha256": "04f1d04827ebacfac61480a54433b5b0e066b5002d6aba23222150919575516b",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-quality.log.gz",
+      "bytes": 52507,
+      "sha256": "4115742488bdc45046d2a3c24d9a3b54e1b22b990617b677e38c004907d20bf5",
+      "gitBlob": "9c392f39d2ec5cd3b49dffbcc742460cff1ca03e",
+      "originalBytes": 423740,
+      "originalSha256": "5fae561cc07daf2e3a7f8dee9dd0960f2ec0039276c74d4fbe11e447de6cce30",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-producer.log.gz",
+      "bytes": 18028,
+      "sha256": "11edfe89896d23fc98ddfa9b2c94fa0594defd0dfba43c01253c981c2c8db42d",
+      "gitBlob": "920c836ea7b1031c53d0fcc33c301b726ccf252e",
+      "originalBytes": 72256,
+      "originalSha256": "ef38e6c83232e94aa13e55480059187dd92b70d1a2debc26312d0f13aa0984a1",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-transport.log.gz",
+      "bytes": 17552,
+      "sha256": "4d29a3253f8f01cdaa945cb8f2d929087ccc4587eeb5ae921a7f8a4e0e2b570e",
+      "gitBlob": "8dcab36ad64ddf80bd269e8f0085bc4b11fc9200",
+      "originalBytes": 69927,
+      "originalSha256": "cc05b8291291c24696a14c51b9fafcf9b99ce6f058072e20191f0be03d4683a1",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-types.log.gz",
+      "bytes": 17704,
+      "sha256": "ea9c8d2b397caec18de56c3a86daaba0edaf95f78af598bed5b6341dbfced611",
+      "gitBlob": "9830b0c8db72535efe26191d7e46037dc97de10a",
+      "originalBytes": 70440,
+      "originalSha256": "910fd16df0aaf8f7b7bdd7c6806cd4b0893825b731f0b91470f6fea2762edfa1",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-boundary.log.gz",
+      "bytes": 17636,
+      "sha256": "a716498cbb05c211ca71be25f1b9f01bfa3928a4db607b59bf30292b52199457",
+      "gitBlob": "487e63f126e06dac39cc9cdbb75d8d9c9ce056dc",
+      "originalBytes": 69839,
+      "originalSha256": "28ac1339345fb70934ed29b8abdc7bc52787bec0262378b23ba22d00519a4e8e",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r26-terminal-independent-review.json",
+      "bytes": 9888,
+      "sha256": "89214644ff8b51c7c28f736e0756d6c2134c8657780d39ef30ab3da042207d03"
+    }
+  ],
+  "kind": "atlas-r26-terminal-and-r27-source-originals",
+  "limits": [
+    "Contains terminal R26 originals and R27 source-gate originals; normal R27 benchmark and diagnostic have separate receipts.",
+    "ZIP files preserve complete original archive bytes; .gz files losslessly preserve complete original log bytes."
+  ],
+  "originalPathResolution": [
+    {
+      "review": "r26-terminal-independent-review.json",
+      "original": "r26-performance-job.log",
+      "preserved": "r26-performance-job.log.gz",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "review": "r26-terminal-independent-review.json",
+      "originalPrefix": "r26-performance-artifacts/",
+      "archive": "atlas-r26-performance.zip",
+      "entry": "Remove only originalPrefix to locate the unchanged ZIP entry."
+    }
+  ]
+}

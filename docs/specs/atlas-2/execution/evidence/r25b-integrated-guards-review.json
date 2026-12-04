@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.1",
+  "status": "PASS",
+  "checkedAt": "2026-12-02T03:39:20.112988+00:00",
+  "command": "bun run script/guards/run.ts --base origin/dev",
+  "rules": 78,
+  "changedPaths": 574,
+  "gates": 0,
+  "warnings": 31,
+  "errors": 0,
+  "logSha256": "1b6ac2de01bb4fedf4b3595ea289f0386bb3f84c689031f2fe748aac116663a0",
+  "warningReview": "Five new gzip files preserve exact terminal R25 logs/runtime/failed-reading bytes; each roundtrip/hash checked. Remaining26 warnings are unchanged R25 evidence/dependency/timeout findings. No product/budget/timeout modification or suppression.",
+  "scope": "One focal spec with exactly two height literal changes and a comment; source-bound R25 terminal evidence and resume checkpoint."
+}

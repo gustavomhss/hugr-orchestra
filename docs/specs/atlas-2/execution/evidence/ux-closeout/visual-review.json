@@ -1,0 +1,2560 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/atlas_completion_scope",
+  "reviewType": "Implementing-agent visual review; not independent human acceptance",
+  "reviewedOnClientDate": "2026-12-04",
+  "verdict": "PASS_AGENT_REVIEW",
+  "scope": "Exactly 20 original PNGs opened with view_image: 11 matched baseline, 5 Library, 4 English default.",
+  "sourceCommit": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+  "snapshotCommit": "6ed6558337de6d5be3fbc2bd9ace1710c0eec812",
+  "run": {
+    "id": 47364920885,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47364920885",
+    "result": "41/41 passed without retry",
+    "resultProvenance": "Coordinator supplied final CI result"
+  },
+  "artifact": {
+    "path": "atlas-final-ui-47364920885.zip",
+    "bytes": 208722650,
+    "sha256": "4c9480bee9012c7c6d660722330a18a196fc04283073ae67de6c9f64cbb6865c",
+    "verifiedBytes": 208722650,
+    "verifiedSha256": "4c9480bee9012c7c6d660722330a18a196fc04283073ae67de6c9f64cbb6865c"
+  },
+  "baseline": {
+    "sourceCommit": "0879adac6b0d6b8b4483a8461bb5add5e9e39067",
+    "artifactId": 15831322103,
+    "artifactSha256": "c2e867c059f3c00c0e0263ceb54cdedb3ba3539567ca9c5af97dbcc09a66742c",
+    "inspectionManifest": "polish-baseline-inspection.json"
+  },
+  "evidenceKind": "All 20 selected PNGs are production UI over declared synthetic fixtures. This sample is not native-store, installed Desktop or human evidence.",
+  "decisions": [
+    {
+      "id": "VIS-OWN-01",
+      "baseline": "CONFIRMED_DEFECT",
+      "verdict": "PASS_AGENT_REVIEW",
+      "result": "The preparation panel no longer compresses the Ownership scope/select; actions move below within the narrower content column."
+    },
+    {
+      "id": "VIS-MEM-01",
+      "baseline": "REFINEMENT",
+      "verdict": "PASS_AGENT_REVIEW",
+      "result": "Agent/tab hierarchy, checkpoint reading and long origin fields are legible across the planned light/dark, wide/narrow samples."
+    },
+    {
+      "id": "VIS-PRE-01",
+      "baseline": "REFINEMENT",
+      "verdict": "PASS_AGENT_REVIEW",
+      "result": "Stages, long targets, source disclosures and restored outcomes remain readable within usable panels."
+    },
+    {
+      "id": "VIS-ACT-01",
+      "baseline": "REFINEMENT",
+      "verdict": "PASS_AGENT_REVIEW",
+      "result": "States, actions and identity disclosure are distinguishable without changing outcome semantics."
+    },
+    {
+      "id": "VIS-ACT-OLD",
+      "baseline": "CLOSED_IN_BASELINE",
+      "verdict": "CLOSED_IN_BASELINE",
+      "regressionCheck": "PASS_AGENT_REVIEW",
+      "result": "Existing separation of the materialized receipt and its action remains intact; this patch does not reclaim the old fix."
+    },
+    {
+      "id": "VIS-LIB-01",
+      "baseline": "EVIDENCE_MISSING",
+      "verdict": "PASS_AGENT_REVIEW",
+      "result": "The five new Library originals close the inspection gap. Genesis expanded remains classified as Operation. No speculative Library styling was needed."
+    },
+    {
+      "id": "EN-DEFAULT",
+      "baseline": "EVIDENCE_MISSING",
+      "verdict": "PASS_AGENT_REVIEW",
+      "result": "Four dark English-default originals are legible; the fixture leaves locale unset while the browser locale is pt-BR, with html=en asserted by the passed journey."
+    }
+  ],
+  "codeChangesAfterInspection": [],
+  "limitations": [
+    "This verdict is restricted to the planned sample; it does not claim review of every PNG in the artifact.",
+    "DOM geometry is serialized for the 13 harness PNGs. Seven Genesis/Library PNGs have direct visual inspection and passed journey assertions but no per-PNG serialized layout manifest.",
+    "Original artifact independentVisualReview/humanFormativeEvidence fields are preserved; this report does not rewrite those fields.",
+    "No installed-user Desktop, five-person human study or owner visual acceptance is certified.",
+    "No performance target is newly accepted or reopened; no C05 work is reopened."
+  ],
+  "files": [
+    {
+      "index": 1,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-1440-light.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-MEM-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Agente selecionado, abas e resultado de tarefa têm grupos distintos; busca, título e status legíveis em 1440/light.",
+      "bytes": 231747,
+      "sha256": "86b9f2add82a696e73332ba5b36fb9d946ea2c1f766a941ffc2ba2f2eba47e13",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "db3fb6d573eb3c2479f8e188e5fff78b99997e1525d156767a3a037362424572",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-memory-1440-light.png",
+        "surface": "memory",
+        "sha256": "86b9f2add82a696e73332ba5b36fb9d946ea2c1f766a941ffc2ba2f2eba47e13",
+        "url": "/orchestra/atlas/memory/backend?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memoryTab=tasks&memorySearch=synthetic-task-navigation",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "memoryTab": "tasks",
+          "memorySearch": "synthetic-task-navigation"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Memória",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "Memória por tarefa",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "memory-workspace",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "memory"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-1440-light.png",
+        "sha256": "5ce8eb7be67a77cb639cf1f1211df64ff5f5e5130e8617021cc02fa93b84d082",
+        "bytes": 230920
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-memory-1440-light.png"
+    },
+    {
+      "index": 2,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-MEM-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Checkpoint dark mantém título/foco, histórico fechado e alinhamento rótulo/conteúdo; não há sobreposição nos campos visíveis.",
+      "bytes": 234625,
+      "sha256": "40ae360e53245b7cb7cf6676a95061f062f61c712fee1522751216ba4d0cc953",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "4a1ed50feef377f8e57cace8cd13f867f77b9ba4612d658965667a657d09a550",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+        "surface": "memory-checkpoint",
+        "sha256": "40ae360e53245b7cb7cf6676a95061f062f61c712fee1522751216ba4d0cc953",
+        "url": "/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "memorySearch": "synthetic-task-navigation"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Memória",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "synthetic-task-navigation",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "20px",
+              "weight": "550",
+              "lineHeight": "28px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "memory-workspace",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "memory"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+        "sha256": "c53977a87f915c6c80e271fb754cfd4549c6c4386dbdaf5bd9c34a76c29d902e",
+        "bytes": 232501
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-memory-checkpoint-1440-dark.png"
+    },
+    {
+      "index": 3,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-OWN-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Ownership largo mantém caminho completo, seletor amplo, ações e responsabilidade/política distintos.",
+      "bytes": 281091,
+      "sha256": "487ce6e74b7a19a8f15dbf520cfcc7477691ed9cde7dd79bdf27904e4646bbd1",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "db3fb6d573eb3c2479f8e188e5fff78b99997e1525d156767a3a037362424572",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-ownership-1440-light.png",
+        "surface": "ownership",
+        "sha256": "487ce6e74b7a19a8f15dbf520cfcc7477691ed9cde7dd79bdf27904e4646bbd1",
+        "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "mapMode": "map",
+          "surface": "map",
+          "own": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Atlas · cenário sintético de interface",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "21px"
+            },
+            {
+              "text": "Ownership",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "atlas-route.ts",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "600",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Responsabilidade declarada",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Acesso pela política",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Documento de ownership",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "31.2px"
+            },
+            {
+              "text": "Relações do escopo",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Evidências do documento",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "ownership-document",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "ownership"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+        "sha256": "ab58e609b65170b3914a7efa19838a465b1db60947fea2411d5a8af32b6d0a35",
+        "bytes": 283996
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-ownership-1440-light.png"
+    },
+    {
+      "index": 4,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-dark.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-OWN-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Em 390/dark, caminho quebra em linhas e ações ficam abaixo do seletor; o valor longo do select é compacto, com caminho completo logo acima.",
+      "bytes": 72475,
+      "sha256": "7f0ade9798ffabbc23c91663c5fcf94c5b0849d2358402726f01384396d884a9",
+      "imageDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "b833e7ec2bc719de27b59ea51e06fbc60469f07b72e2d6ca0dd7c19433c5303e",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-ownership-390-dark.png",
+        "surface": "ownership",
+        "sha256": "7f0ade9798ffabbc23c91663c5fcf94c5b0849d2358402726f01384396d884a9",
+        "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "theme": "dark"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "mapMode": "map",
+          "surface": "map",
+          "own": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        },
+        "layout": {
+          "viewport": 390,
+          "documentWidth": 390,
+          "workspace": {
+            "left": 9,
+            "right": 381
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Ownership",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "28.8px"
+            },
+            {
+              "text": "atlas-route.ts",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "600",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Responsabilidade declarada",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Acesso pela política",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Documento de ownership",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "31.2px"
+            },
+            {
+              "text": "Relações do escopo",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Evidências do documento",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 372,
+              "scrollWidth": 372,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "ownership-document",
+              "width": 372,
+              "scrollWidth": 372,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "ownership"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-dark.png",
+        "sha256": "6d19925764d216c18ce50c2bdc310dec4fe5493e97447682c6569b510112879d",
+        "bytes": 73197
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-ownership-390-dark.png"
+    },
+    {
+      "index": 5,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-ACT-01",
+        "VIS-ACT-OLD"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Estado desconhecido e materializado aparecem com ações separadas; o recibo aberto tem bloco de identidade delimitado. A antiga separação já existente não regrediu.",
+      "bytes": 279567,
+      "sha256": "b7cdce514baca2d1f1e91b2afd70f26cd840fdc8072222e1e5a99b24551cb93d",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "1694169e409e0df25ca708f2c5e9f8d46572b1f7e8ce65c7169fdd6d7a460151",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+        "surface": "activity-materialized-state-action",
+        "sha256": "b7cdce514baca2d1f1e91b2afd70f26cd840fdc8072222e1e5a99b24551cb93d",
+        "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=operation%3A160c727b-8b5a-4f78-b1e8-1e1dbfd12346&preparedRead=synthetic-ui-manifest-head&surface=map&hostOperation=160c727b-8b5a-4f78-b1e8-1e1dbfd12346",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "prepare": "operation:160c727b-8b5a-4f78-b1e8-1e1dbfd12346",
+          "preparedRead": "synthetic-ui-manifest-head",
+          "surface": "map",
+          "hostOperation": "160c727b-8b5a-4f78-b1e8-1e1dbfd12346"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Atlas · cenário sintético de interface",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "21px"
+            },
+            {
+              "text": "Atividade",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "Comprovantes de operações",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            },
+            {
+              "text": "Preparação de contexto",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Arquivos locais de Ownership",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Memória registrada",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            },
+            {
+              "text": "Alterações vinculadas a fatos",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "activity-workspace",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "activity"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+        "sha256": "b2fc4fd2034b98ce2a888af8e066f7e2e2c02c2fef935a957311c5a2b0461184",
+        "bytes": 278892
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png"
+    },
+    {
+      "index": 6,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-dark.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-PRE-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Prévia de contexto em 1024/dark tem cabeçalho/fechar visíveis, três etapas distintas e alvo longo com quebra dentro do painel.",
+      "bytes": 226905,
+      "sha256": "9f3f814998ea3189728b44ad5122a4befb6086063980245363490979f19d1422",
+      "imageDimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "1263c936198898d4c9077eb2feac2125a294cfac605e923559be2d14b314c6d1",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-context-preview-1024-dark.png",
+        "surface": "context-preview",
+        "sha256": "9f3f814998ea3189728b44ad5122a4befb6086063980245363490979f19d1422",
+        "url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "viewport": {
+          "width": 1024,
+          "height": 900,
+          "theme": "dark"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "surface": "proposals",
+          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "proposal": "synthetic-proposal-context",
+          "dataContext": "compare",
+          "prepare": "packages/app-shell/src/orchestra/chapters/atlas",
+          "preparedRead": "synthetic-ui-manifest-head",
+          "preparationOpen": "1"
+        },
+        "layout": {
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "workspace": {
+            "left": 82,
+            "right": 1004
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Atlas · cenário sintético de interface",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "21px"
+            },
+            {
+              "text": "Contexto claro antes da execução · exemplo sintético",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "28.8px"
+            },
+            {
+              "text": "Navegação com contexto preservado",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "500",
+              "lineHeight": "31.2px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 582,
+              "scrollWidth": 582,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "proposal-workspace",
+              "width": 582,
+              "scrollWidth": 582,
+              "overflowX": "visible",
+              "containerName": "atlas-v2 atlas-narrative",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-inspector",
+              "width": 318,
+              "scrollWidth": 318,
+              "overflowX": "hidden",
+              "containerName": "atlas-panel",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-panel-body",
+              "width": 318,
+              "scrollWidth": 318,
+              "overflowX": "auto",
+              "containerName": "none",
+              "readingSurface": true
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "proposals"
+            ]
+          },
+          "perspectiveNavigation": {
+            "left": 82,
+            "right": 664,
+            "scrollLeft": 0,
+            "options": [
+              "screens",
+              "flows",
+              "changes",
+              "proposals"
+            ],
+            "active": [
+              {
+                "id": "proposals",
+                "left": 346.125,
+                "right": 413.6875
+              }
+            ]
+          }
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [
+        {
+          "phase": "capture:context-preview",
+          "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+          "measurement": {
+            "area": {
+              "top": 181,
+              "bottom": 880
+            },
+            "mainScrollTop": 0,
+            "header": {
+              "top": 208,
+              "bottom": 262,
+              "left": 665,
+              "right": 983,
+              "usable": true
+            },
+            "close": {
+              "top": 218.5,
+              "bottom": 250.5,
+              "left": 935,
+              "right": 967,
+              "usable": true
+            }
+          }
+        }
+      ],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-dark.png",
+        "sha256": "eaef5781a4e494317f4ab7bcc74f09152c260e21763c82b07dda48b71bfc6c97",
+        "bytes": 229971
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-context-preview-1024-dark.png"
+    },
+    {
+      "index": 7,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-1440.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-LIB-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Comparação de Operação/Genesis, não Biblioteca: identidades, parecer, limites e trecho original continuam legíveis em 1440.",
+      "bytes": 275994,
+      "sha256": "dbacc4a9ea24f3064592132c90a67b7c942d3003b3f9f9d521c6713c45ca5570",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": null,
+      "serializedDomMeasurements": "not recorded by this spec",
+      "scenario": {
+        "spec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "theme": "light",
+        "locale": "pt-BR",
+        "fixture": "declared synthetic Genesis knowledge"
+      },
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-1440.png",
+        "sha256": "84ff95ce39d37ae8c2cfa19a51316572c58fbd3ad038eb65fa1c9a335dcb74e0",
+        "bytes": 277717
+      },
+      "savedPath": "screenshots/atlas-v2-genesis-expanded-1440.png"
+    },
+    {
+      "index": 8,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-390.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-LIB-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Comparação de Operação/Genesis em 390: digests e texto longo quebram dentro do bloco; conteúdo vertical segue a rolagem.",
+      "bytes": 68127,
+      "sha256": "03b29adc6b353b89e619a74088a13b82d2a630c0c72e922e90925cd50cb8d19c",
+      "imageDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sourceManifest": null,
+      "serializedDomMeasurements": "not recorded by this spec",
+      "scenario": {
+        "spec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "theme": "light",
+        "locale": "pt-BR",
+        "fixture": "declared synthetic Genesis knowledge"
+      },
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-390.png",
+        "sha256": "b1ba70f2d848054737486f0188c88c995df182e99408f55d71a77570d2b8fac9",
+        "bytes": 67817
+      },
+      "savedPath": "screenshots/atlas-v2-genesis-expanded-390.png"
+    },
+    {
+      "index": 9,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-MEM-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Origem do checkpoint em 390/light distingue agente, tarefa, evento, manifesto, digest, referência e coleção; caminhos completos quebram sem escape horizontal.",
+      "bytes": 59343,
+      "sha256": "c9624eb42b25a667626760444a01ceeb1f86e3a5414c0bcdcf0965f2a12abe34",
+      "imageDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "4a5b12617b991433989fe9db705366e0b9bbb786b48c87aac61a61f167cc971d",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+        "surface": "memory-checkpoint-origin",
+        "sha256": "c9624eb42b25a667626760444a01ceeb1f86e3a5414c0bcdcf0965f2a12abe34",
+        "url": "/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation&checkpoint=synthetic-checkpoint-1",
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "memorySearch": "synthetic-task-navigation",
+          "checkpoint": "synthetic-checkpoint-1"
+        },
+        "layout": {
+          "viewport": 390,
+          "documentWidth": 390,
+          "workspace": {
+            "left": 9,
+            "right": 381
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Memória",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "28.8px"
+            },
+            {
+              "text": "synthetic-task-navigation",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "20px",
+              "weight": "550",
+              "lineHeight": "28px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 372,
+              "scrollWidth": 372,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "memory-workspace",
+              "width": 372,
+              "scrollWidth": 372,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "memory"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+        "sha256": "02ed724c8f79b37bd5ce44c31bb434c11eec3482043c6b4be973566d06fcb6f1",
+        "bytes": 58525
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png"
+    },
+    {
+      "index": 10,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-OWN-01",
+        "VIS-PRE-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Defeito do baseline corrigido: com painel aberto, escopo/seletor usam a largura disponível e ações ficam abaixo. Etapas e conteúdo local têm hierarquia clara.",
+      "bytes": 325412,
+      "sha256": "3c50ef9e2fb1412ab08a25915ec7dc01324d5b22a7cf12f1be40052615da8f85",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "918c2cc7c61d0676692f039c2082296c63272cd42bcd17a36893d8c4591a3028",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+        "surface": "ownership-files-reviewed",
+        "sha256": "3c50ef9e2fb1412ab08a25915ec7dc01324d5b22a7cf12f1be40052615da8f85",
+        "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "own": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "hostKind": "ownership",
+          "prepare": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "preparedRead": "synthetic-ui-manifest-head",
+          "preparationOpen": "1"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Atlas · cenário sintético de interface",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "21px"
+            },
+            {
+              "text": "Ownership",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "atlas-route.ts",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "600",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Responsabilidade declarada",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Acesso pela política",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Documento de ownership",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "31.2px"
+            },
+            {
+              "text": "Relações do escopo",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Evidências do documento",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 768,
+              "scrollWidth": 768,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "ownership-document",
+              "width": 768,
+              "scrollWidth": 768,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-inspector",
+              "width": 370,
+              "scrollWidth": 370,
+              "overflowX": "hidden",
+              "containerName": "atlas-panel",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-panel-body",
+              "width": 370,
+              "scrollWidth": 370,
+              "overflowX": "auto",
+              "containerName": "none",
+              "readingSurface": true
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "ownership"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [
+        {
+          "phase": "capture:ownership-files-reviewed",
+          "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+          "measurement": {
+            "area": {
+              "top": 181,
+              "bottom": 880
+            },
+            "mainScrollTop": 0,
+            "header": {
+              "top": 208,
+              "bottom": 262,
+              "left": 1025.25,
+              "right": 1395,
+              "usable": true
+            },
+            "close": {
+              "top": 218.5,
+              "bottom": 250.5,
+              "left": 1347,
+              "right": 1379,
+              "usable": true
+            }
+          }
+        }
+      ],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+        "sha256": "28926ce08e947931f450eac851b496462c469b06cc48b400210a9ca3db18900f",
+        "bytes": 330242
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png"
+    },
+    {
+      "index": 11,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+      "baselineMatch": true,
+      "decisionIds": [
+        "VIS-PRE-01",
+        "VIS-ACT-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Resultado confirmado restaurado conserva conteúdo original, limites e cartão de entrega; cabeçalho/fechar ficam acessíveis com corpo do painel rolado.",
+      "bytes": 328198,
+      "sha256": "8747cfa8c4a4df01c7306439e337c40cfe168493dc99712f3a614d191069acad",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "597cd4386bc5b23fcac793108ff5a68dfe70547683a4e49eb2fc9425248cc377",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+        "surface": "operation-lookup-retry-restores-confirmed-receipt",
+        "sha256": "8747cfa8c4a4df01c7306439e337c40cfe168493dc99712f3a614d191069acad",
+        "url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&hostOperation=55693c15-c9db-4444-a680-70e45e13eac1&preparationOpen=1",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "surface": "map",
+          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "prepare": "packages/app-shell/src/orchestra/chapters/atlas",
+          "preparedRead": "synthetic-ui-manifest-head",
+          "hostOperation": "55693c15-c9db-4444-a680-70e45e13eac1",
+          "preparationOpen": "1"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Atlas · cenário sintético de interface",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "21px"
+            },
+            {
+              "text": "atlas",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "32.4px"
+            },
+            {
+              "text": "Consumidores",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "600",
+              "lineHeight": "20.3px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 768,
+              "scrollWidth": 768,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "explorer",
+              "width": 768,
+              "scrollWidth": 768,
+              "overflowX": "hidden",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-inspector",
+              "width": 370,
+              "scrollWidth": 370,
+              "overflowX": "hidden",
+              "containerName": "atlas-panel",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-panel-body",
+              "width": 370,
+              "scrollWidth": 370,
+              "overflowX": "auto",
+              "containerName": "none",
+              "readingSurface": true
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "code-map"
+            ]
+          },
+          "perspectiveNavigation": {
+            "left": 256,
+            "right": 1024,
+            "scrollLeft": 0,
+            "options": [
+              "screens",
+              "flows",
+              "changes",
+              "proposals"
+            ],
+            "active": []
+          }
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [
+        {
+          "phase": "capture:operation-lookup-retry-restores-confirmed-receipt",
+          "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&hostOperation=55693c15-c9db-4444-a680-70e45e13eac1&preparationOpen=1",
+          "measurement": {
+            "area": {
+              "top": 181,
+              "bottom": 880
+            },
+            "mainScrollTop": 0,
+            "header": {
+              "top": 208,
+              "bottom": 262,
+              "left": 1025.25,
+              "right": 1395,
+              "usable": true
+            },
+            "close": {
+              "top": 218.5,
+              "bottom": 250.5,
+              "left": 1347,
+              "right": 1379,
+              "usable": true
+            }
+          }
+        }
+      ],
+      "baseline": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+        "sha256": "46432a1a4624b82861ce0a92c627ae05eea65f9fea84a69ecff49864d8864e1d",
+        "bytes": 326087
+      },
+      "savedPath": "screenshots/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png"
+    },
+    {
+      "index": 12,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-overview-1440.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-LIB-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Biblioteca real em 1440 tem título, busca, temas e abas claros; observação e caminho da fonte aparecem na lista.",
+      "bytes": 226914,
+      "sha256": "1f2d4cd3c9d8ea8e7d8ca867cd317b6b6017cbcdba9153f248612067b55c6c26",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": null,
+      "serializedDomMeasurements": "not recorded by this spec",
+      "scenario": {
+        "spec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "theme": "light",
+        "locale": "pt-BR",
+        "fixture": "declared synthetic Genesis knowledge"
+      },
+      "savedPath": "screenshots/atlas-v2-library-overview-1440.png"
+    },
+    {
+      "index": 13,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-results-1440.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-LIB-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Pesquisa conserva termo e foco; contadores/resultados filtrados e observação continuam legíveis.",
+      "bytes": 226548,
+      "sha256": "f2dc5d2176c529d0b5b37c62f108dd6e2f42e2d850a81265df3b0a272c0b7c77",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": null,
+      "serializedDomMeasurements": "not recorded by this spec",
+      "scenario": {
+        "spec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "theme": "light",
+        "locale": "pt-BR",
+        "fixture": "declared synthetic Genesis knowledge"
+      },
+      "savedPath": "screenshots/atlas-v2-library-results-1440.png"
+    },
+    {
+      "index": 14,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-observation-1440.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-LIB-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Observação mostra título, documento de origem, trecho com arquivo/linha e ressalva de vínculo ao registro completo; hierarquia legível.",
+      "bytes": 228059,
+      "sha256": "793c5340c56b1b513e4aaaae49a40242fda68e4e1d585c7df7f742c90156ce8a",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": null,
+      "serializedDomMeasurements": "not recorded by this spec",
+      "scenario": {
+        "spec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "theme": "light",
+        "locale": "pt-BR",
+        "fixture": "declared synthetic Genesis knowledge"
+      },
+      "savedPath": "screenshots/atlas-v2-library-observation-1440.png"
+    },
+    {
+      "index": 15,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-source-1440.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-LIB-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Fonte em 1440 mostra evidence.ts, src/evidence.ts:18–18, trecho original e ressalva de origem sem corte.",
+      "bytes": 222772,
+      "sha256": "a44441a4f49e1928fad2c3a43ee591dfadf1f58a5c6c7e9a6b44795fa00722fc",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": null,
+      "serializedDomMeasurements": "not recorded by this spec",
+      "scenario": {
+        "spec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "theme": "light",
+        "locale": "pt-BR",
+        "fixture": "declared synthetic Genesis knowledge"
+      },
+      "savedPath": "screenshots/atlas-v2-library-source-1440.png"
+    },
+    {
+      "index": 16,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-source-390.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-LIB-01"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Fonte em 390 conserva navegação, arquivo/linha, trecho e ressalva; código quebra dentro do cartão sem escape horizontal.",
+      "bytes": 40618,
+      "sha256": "929f5383f7c219fc6c872c6503704bcc7f67bcf3bab09739ef5c8a5693a148f0",
+      "imageDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sourceManifest": null,
+      "serializedDomMeasurements": "not recorded by this spec",
+      "scenario": {
+        "spec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "theme": "light",
+        "locale": "pt-BR",
+        "fixture": "declared synthetic Genesis knowledge"
+      },
+      "savedPath": "screenshots/atlas-v2-library-source-390.png"
+    },
+    {
+      "index": 17,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-memory-1440-dark.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-MEM-01",
+        "EN-DEFAULT"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "EN/default mostra agente e Project memory selecionados, regra original em português e labels do produto em inglês; sem colisão.",
+      "bytes": 226321,
+      "sha256": "d2e52ac688b5e1adc6c4836e3838783007efd6c460fac0b42cf9b880182984c5",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "89058a9f818edfb83d5224ff5df731bc8066509cd319938ee6c1e22ab7122ec6",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-english-default-memory-1440-dark.png",
+        "surface": "english-default-memory",
+        "sha256": "d2e52ac688b5e1adc6c4836e3838783007efd6c460fac0b42cf9b880182984c5",
+        "url": "/orchestra/atlas/memory/backend?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "locale": "en"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Memory",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "Indexed",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            },
+            {
+              "text": "Pull request memory",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "memory-workspace",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "memory"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-memory-1440-dark.png"
+    },
+    {
+      "index": 18,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-MEM-01",
+        "EN-DEFAULT"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Checkpoint EN/default preserva evento/tarefa e texto gravado, com labels e histórico em inglês e leitura alinhada.",
+      "bytes": 225989,
+      "sha256": "6d3c1c3d67f14db3e9618e841c9d11c59e66394cf375f3a22c067616666c16ac",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "89058a9f818edfb83d5224ff5df731bc8066509cd319938ee6c1e22ab7122ec6",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png",
+        "surface": "english-default-memory-checkpoint",
+        "sha256": "6d3c1c3d67f14db3e9618e841c9d11c59e66394cf375f3a22c067616666c16ac",
+        "url": "/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "locale": "en"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "memorySearch": "synthetic-task-navigation"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Memory",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "synthetic-task-navigation",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "20px",
+              "weight": "550",
+              "lineHeight": "28px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "memory-workspace",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "memory"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png"
+    },
+    {
+      "index": 19,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-OWN-01",
+        "VIS-PRE-01",
+        "EN-DEFAULT"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Prévia Ownership EN/default tem escopo completo, ações abaixo, etapas Prepare/Review/Write files e distinção explícita de arquivos locais e Git.",
+      "bytes": 302992,
+      "sha256": "db1562e1d949e59c1a2f38c0a6406c56b11bd318450c7bfff24f3a76d58961a2",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "89058a9f818edfb83d5224ff5df731bc8066509cd319938ee6c1e22ab7122ec6",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+        "surface": "english-default-ownership-preview",
+        "sha256": "db1562e1d949e59c1a2f38c0a6406c56b11bd318450c7bfff24f3a76d58961a2",
+        "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "locale": "en"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "own": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "hostKind": "ownership",
+          "prepare": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "preparedRead": "synthetic-ui-manifest-head",
+          "preparationOpen": "1"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Atlas · cenário sintético de interface",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "21px"
+            },
+            {
+              "text": "Ownership",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "atlas-route.ts",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "600",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Declared responsibility",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Policy access",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Ownership document",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "24px",
+              "weight": "600",
+              "lineHeight": "31.2px"
+            },
+            {
+              "text": "Scope relationships",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            },
+            {
+              "text": "Document evidence",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "13px",
+              "weight": "600",
+              "lineHeight": "20.8px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 768,
+              "scrollWidth": 768,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "ownership-document",
+              "width": 768,
+              "scrollWidth": 768,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-inspector",
+              "width": 370,
+              "scrollWidth": 370,
+              "overflowX": "hidden",
+              "containerName": "atlas-panel",
+              "readingSurface": false
+            },
+            {
+              "name": "atw-panel-body",
+              "width": 370,
+              "scrollWidth": 370,
+              "overflowX": "auto",
+              "containerName": "none",
+              "readingSurface": true
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "ownership"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [
+        {
+          "phase": "capture:english-default-ownership-preview",
+          "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+          "measurement": {
+            "area": {
+              "top": 181,
+              "bottom": 880
+            },
+            "mainScrollTop": 0,
+            "header": {
+              "top": 208,
+              "bottom": 262,
+              "left": 1025.25,
+              "right": 1395,
+              "usable": true
+            },
+            "close": {
+              "top": 218.5,
+              "bottom": 250.5,
+              "left": 1347,
+              "right": 1379,
+              "usable": true
+            }
+          }
+        }
+      ],
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png"
+    },
+    {
+      "index": 20,
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-activity-1440-dark.png",
+      "baselineMatch": false,
+      "decisionIds": [
+        "VIS-ACT-01",
+        "EN-DEFAULT"
+      ],
+      "openedOriginal": true,
+      "inspectionMethod": "view_image on original PNG, no contact sheet or derivative",
+      "verdict": "PASS_AGENT_REVIEW",
+      "observation": "Atividade EN/default mantém Outcome not confirmed + Reconcile operation, razão original e identidades em bloco separado.",
+      "bytes": 251764,
+      "sha256": "dda505240d79120426c5eb64e032f77c391ef7678ed12244e0c48738488b5fb9",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceManifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceManifestSha256": "89058a9f818edfb83d5224ff5df731bc8066509cd319938ee6c1e22ab7122ec6",
+      "manifestCaptureSha256Matches": true,
+      "captureRecord": {
+        "file": "atlas-v2-synthetic-english-default-activity-1440-dark.png",
+        "surface": "english-default-activity",
+        "sha256": "dda505240d79120426c5eb64e032f77c391ef7678ed12244e0c48738488b5fb9",
+        "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "locale": "en"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "Atlas · cenário sintético de interface",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "21px"
+            },
+            {
+              "text": "Activity",
+              "family": "\"Mx Inter Medium\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "30px",
+              "weight": "600",
+              "lineHeight": "36px"
+            },
+            {
+              "text": "Operation receipts",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            },
+            {
+              "text": "Context preparation",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Context preparation",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "14px",
+              "weight": "500",
+              "lineHeight": "22.4px"
+            },
+            {
+              "text": "Recorded memory",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            },
+            {
+              "text": "Changes linked to facts",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "550",
+              "lineHeight": "23.2px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "activity-workspace",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "activity"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      "panelReadinessAtCapture": [],
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-activity-1440-dark.png"
+    }
+  ],
+  "manifestSummaries": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [
+        {
+          "type": "console",
+          "message": "Atlas investigation label update refused conflict"
+        }
+      ],
+      "expectedConsoleErrors": {
+        "Atlas investigation label update refused conflict": 1
+      },
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {},
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {},
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {},
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "dark"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {},
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {},
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {},
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "br",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        },
+        {
+          "type": "console",
+          "message": "Atlas host result could not be confirmed {error: Synthetic execution response unavailable; no receipt was observed by the client.}"
+        },
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        },
+        {
+          "type": "console",
+          "message": "Atlas operation could not be restored {error: Synthetic operation lookup unavailable.}"
+        }
+      ],
+      "expectedConsoleErrors": {
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)": 2,
+        "Atlas host result could not be confirmed {error: Synthetic execution response unavailable; no receipt was observed by the client.}": 1,
+        "Atlas operation could not be restored {error: Synthetic operation lookup unavailable.}": 1
+      },
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "automation": "COMPLETED",
+      "bundle": "production",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "locale": "en"
+      },
+      "provenance": {
+        "kind": "synthetic-ui-fixture",
+        "productionStore": false,
+        "nativeEvidence": false,
+        "localePreference": "unset",
+        "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+        "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+        "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+      },
+      "geometryViolations": [],
+      "unexpectedEndpoints": [],
+      "browserErrors": [],
+      "expectedConsoleErrors": {},
+      "expectedConsoleCountsMatch": true,
+      "unexpectedBrowserErrors": [],
+      "preservedIndependentVisualReview": "PENDING",
+      "preservedHumanFormativeEvidence": "EXTERNAL_PENDING",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    }
+  ],
+  "measurementSummary": {
+    "originalsInspected": 20,
+    "baselineMatches": 11,
+    "capturesWithSerializedGeometry": 13,
+    "capturesWithoutSerializedGeometry": 7,
+    "sourceManifestsRead": 9,
+    "sha256MatchesCaptureManifest": 13,
+    "maxDocumentOverflowPx": 0,
+    "maxMeasuredContainerOverflowPx": 0,
+    "selectedCaptureGeometryViolations": 0,
+    "selectedCapturePanelReadinessCount": 4,
+    "selectedCapturePanelHeaderAndCloseUsable": true,
+    "fontsLoadedInMeasuredCaptures": true,
+    "unexpectedBrowserErrorsInSourceManifests": 0,
+    "expectedConsoleCountsMatch": true,
+    "englishLocalePreference": "unset",
+    "englishVariant": {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "locale": "en"
+    },
+    "englishExecuteRequests": 0,
+    "englishPreparationRequests": [
+      {
+        "method": "POST",
+        "path": "/api/atlas/workspace/prepare",
+        "body": {
+          "request": {
+            "kind": "ownership",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "expectedManifestId": "synthetic-ui-manifest-head"
+          }
+        },
+        "responseDigest": "ac6bfbcc72c2ebbd9adde90b8b7e51b1ffb7d9ecf8b6fd072081ce140b8ddf50"
+      }
+    ]
+  },
+  "coordinatorReview": {
+    "reviewer": "/root",
+    "method": "Independent direct opening of five original PNGs already counted in the 20; no additional unique images claimed",
+    "verdict": "PASS_IN_REVIEWED_SAMPLE",
+    "files": [
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-1440-light.png",
+        "sha256": "86b9f2add82a696e73332ba5b36fb9d946ea2c1f766a941ffc2ba2f2eba47e13",
+        "savedPath": "screenshots/atlas-v2-synthetic-memory-1440-light.png"
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+        "sha256": "3c50ef9e2fb1412ab08a25915ec7dc01324d5b22a7cf12f1be40052615da8f85",
+        "savedPath": "screenshots/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png"
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-overview-1440.png",
+        "sha256": "1f2d4cd3c9d8ea8e7d8ca867cd317b6b6017cbcdba9153f248612067b55c6c26",
+        "savedPath": "screenshots/atlas-v2-library-overview-1440.png"
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-source-390.png",
+        "sha256": "929f5383f7c219fc6c872c6503704bcc7f67bcf3bab09739ef5c8a5693a148f0",
+        "savedPath": "screenshots/atlas-v2-library-source-390.png"
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png",
+        "sha256": "6d3c1c3d67f14db3e9618e841c9d11c59e66394cf375f3a22c067616666c16ac",
+        "savedPath": "screenshots/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png"
+      }
+    ],
+    "observations": [
+      "Memory agent, tabs and task hierarchy are clear",
+      "Ownership scope and actions have space beside the preparation panel",
+      "English checkpoint labels and original recorded content remain distinct",
+      "Library source is legible at 390px; explicitly scrolled test state",
+      "Library overview is readable; no product styling changed in Library"
+    ]
+  }
+}

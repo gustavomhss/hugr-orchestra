@@ -1,0 +1,191 @@
+.atg-library {
+  box-sizing: border-box;
+  max-inline-size: var(--atw-page-width, 1240px);
+  margin-inline: auto;
+  padding: 28px var(--atw-gutter, 30px) 48px;
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-lg) / 1.55 var(--mx-sans);
+}
+.atg-library-header {
+  margin-block-end: var(--atw-section-gap, 24px);
+}
+.atg-library-header h1 {
+  margin: 0;
+  font: 600 var(--orchestra-font-size-4xl) / 1.2 var(--mx-emphasis);
+}
+.atg-library-header p {
+  margin-block: 8px 0;
+  color: var(--mx-dim);
+}
+.atg-library .atg-search {
+  display: block;
+  max-inline-size: none;
+  min-inline-size: 0;
+  margin-block-end: 22px;
+}
+.atg-library .atg-search input {
+  block-size: 44px;
+  padding-inline-start: 38px;
+  font-size: inherit;
+}
+.atg-library .atg-search > .wf-ic {
+  inline-size: 16px;
+  block-size: 16px;
+  inset-block-start: 14px;
+  inset-inline-start: 13px;
+}
+.atg-library-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+}
+.atg-library-status p {
+  margin: 0;
+}
+.atg-result-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-block: 12px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.atg-result-heading h3 {
+  margin: 0;
+  color: var(--mx-strong);
+  font-size: inherit;
+}
+.atg-result-heading span,
+.atg-reader > header > span {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atg-scope-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+}
+.atg-scope-filter select {
+  min-block-size: 36px;
+  max-inline-size: 100%;
+  padding-inline: 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+  color: var(--mx-strong);
+  font: inherit;
+}
+.atg-scope-filter select:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+}
+.atg-library a.atg-result {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 8px;
+  border-block-start: 1px solid var(--mx-line);
+  color: var(--mx-strong);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.atg-result:hover,
+.atg-result:focus-visible {
+  background: var(--mx-soft);
+}
+.atg-result > .wf-ic {
+  flex: none;
+  margin-block-start: 3px;
+  color: var(--mx-blue);
+}
+.atg-result strong {
+  font-weight: 550;
+}
+.atg-result small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--mx-dim);
+}
+.atg-reader > header {
+  padding-block: 4px 22px;
+}
+.atg-reader h2 {
+  margin-block: 4px 0;
+  font: 600 var(--orchestra-font-size-2xl) / 1.35 var(--mx-emphasis);
+  overflow-wrap: anywhere;
+}
+.atg-library .atg-back {
+  display: flex;
+  inline-size: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 16px;
+}
+.atg-reader-body {
+  overflow-wrap: anywhere;
+}
+.atg-evidence {
+  padding: clamp(14px, 3vw, 22px);
+  margin-block-end: 24px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+}
+.atg-evidence > small,
+.atg-evidence > p {
+  color: var(--mx-dim);
+}
+.atg-evidence h3 {
+  margin-block: 4px 12px;
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
+}
+.atg-evidence ul {
+  display: grid;
+  gap: 4px;
+  margin-block: 12px;
+  padding: 0;
+  list-style: none;
+}
+.atg-evidence li a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-blue);
+  font-family: var(--mx-mono);
+  font-size: var(--orchestra-font-size-sm);
+  text-decoration: none;
+}
+.atg-evidence li a:is(:hover, [aria-current="true"]) {
+  background: var(--mx-soft);
+  text-decoration: underline;
+}
+.atg-quote {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.atg-quote figcaption {
+  color: var(--mx-blue);
+  font: var(--orchestra-font-size-sm) / 1.6 var(--mx-mono);
+  overflow-wrap: anywhere;
+}
+.atg-quote pre {
+  max-block-size: min(38dvh, 22rem);
+  margin-block: 8px 0;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--mx-line);
+  overflow: auto;
+  white-space: pre-wrap;
+  font: var(--orchestra-font-size-md) / 1.65 var(--mx-mono);
+}

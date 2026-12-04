@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "source": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "method": "GitHub commit parent and complete files list read through GitHub MCP. Each CI snapshot has the qualified composition as its only parent and .ci-run.json as its only changed path.",
+  "bindings": [
+    {
+      "sha": "09d7ed18d5fa8ee66c168960c04dd986232dd8a4",
+      "tree": "5baee1608b35097ed11c1b93302b2ee36e854488",
+      "parents": [
+        "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0"
+      ],
+      "files": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "blob": "72170eaaa33e2c6963adee2486f5d9d50deba380",
+          "patch": "@@ -0,0 +1,12 @@\n+{\n+  \"package\": \"app\",\n+  \"directory\": \"packages/app-shell\",\n+  \"packageSelector\": \"packages/app\",\n+  \"runner\": \"bun\",\n+  \"args\": [\n+    \"./test-browser/lean-types.test.ts\",\n+    \"-t\",\n+    \"^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$\"\n+  ],\n+  \"env\": {}\n+}"
+        }
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/09d7ed18d5fa8ee66c168960c04dd986232dd8a4"
+    },
+    {
+      "sha": "5d2020f1f91d782eef268259bf23682ec7fd6a05",
+      "tree": "3f0981777f9bb41eae04496a69492b5222e440fa",
+      "parents": [
+        "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0"
+      ],
+      "files": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "blob": "74b4bb114b97c359cf76f2d66e348a613cb899a7",
+          "patch": "@@ -0,0 +1,13 @@\n+{\n+  \"package\": \"core\",\n+  \"directory\": \"packages/core\",\n+  \"packageSelector\": \"packages/core\",\n+  \"runner\": \"bun\",\n+  \"args\": [\n+    \"./test/atlas-host-execution.test.ts\",\n+    \"./test/atlas-host-publication.test.ts\",\n+    \"--timeout\",\n+    \"120000\"\n+  ],\n+  \"env\": {}\n+}"
+        }
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/5d2020f1f91d782eef268259bf23682ec7fd6a05"
+    },
+    {
+      "sha": "3596babc24cc28a94372d4940ed5f32dccc612ee",
+      "tree": "fb4f107aff1ab5b24065d3f8debc4e2e2337a9d2",
+      "parents": [
+        "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0"
+      ],
+      "files": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "blob": "ede43b6c7ff626a296ba1ba57e76cd8446978516",
+          "patch": "@@ -0,0 +1,13 @@\n+{\n+  \"package\": \"atlas-boundary\",\n+  \"directory\": \"modules/atlas/boundary\",\n+  \"packageSelector\": \"atlas-boundary\",\n+  \"runner\": \"bun\",\n+  \"args\": [\n+    \"./test/build.test.ts\",\n+    \"./test/surface.test.ts\",\n+    \"--timeout\",\n+    \"900000\"\n+  ],\n+  \"env\": {}\n+}"
+        }
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/3596babc24cc28a94372d4940ed5f32dccc612ee"
+    }
+  ]
+}

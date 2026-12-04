@@ -1,0 +1,88 @@
+{
+  "source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+  "platform": "GitHub Actions Linux",
+  "runs": {
+    "final-ui": {
+      "snapshot": "cbb28b71ced89d0e8b52eb850dda2404b8c8f5cf",
+      "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47198387065",
+      "jobs": {
+        "test (ubuntu-24.04)": {
+          "id": 144582823136,
+          "conclusion": "success"
+        },
+        "cleanup": {
+          "id": 144583860230,
+          "conclusion": "success"
+        }
+      }
+    },
+    "final-types": {
+      "snapshot": "a37ca0664f29c61729784263a78c82265ed083ff",
+      "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47198387265",
+      "jobs": {
+        "test (ubuntu-24.04)": {
+          "id": 144582823806,
+          "conclusion": "success"
+        },
+        "cleanup": {
+          "id": 144584966591,
+          "conclusion": "success"
+        }
+      }
+    },
+    "final-server": {
+      "snapshot": "586572ec2d90f90e1290111c0f668fdb7e20e130",
+      "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47198388211",
+      "jobs": {
+        "test (ubuntu-24.04)": {
+          "id": 144582826928,
+          "conclusion": "success"
+        },
+        "cleanup": {
+          "id": 144584323006,
+          "conclusion": "success"
+        }
+      }
+    },
+    "final-page": {
+      "snapshot": "6d7fca0553b3a070cd546e84577c9989b3d910b3",
+      "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47198388315",
+      "jobs": {
+        "test (ubuntu-24.04)": {
+          "id": 144582827858,
+          "conclusion": "success"
+        },
+        "cleanup": {
+          "id": 144584807974,
+          "conclusion": "success"
+        }
+      }
+    },
+    "final-atlas": {
+      "snapshot": "a82620df2a558f35ad047742ea70ffdcb82415af",
+      "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47198385752",
+      "jobs": {
+        "test (ubuntu-24.04)": {
+          "id": 144582817767,
+          "conclusion": "success"
+        },
+        "cleanup": {
+          "id": 144587325121,
+          "conclusion": "success"
+        }
+      }
+    },
+    "witness-artifact": {
+      "source": "22f91ecb01",
+      "snapshot": "160b9611c9ea40a91df299ee9a9aca06d98bd5dd",
+      "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47197574672",
+      "generated": [
+        {
+          "path": "src/generated/surface.js",
+          "sha256": "514634ff185a0ae6f80882d77de23c8c34f511866c53fda3883c98fb9d9e6c02",
+          "bytes": 638178
+        }
+      ]
+    }
+  }
+}

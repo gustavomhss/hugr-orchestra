@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "source": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+  "sourceTree": "1fc05a1cf49258671f0c35f0b37d8d734e63b538",
+  "snapshot": "553eb4cab1756b7a0d5fdb186f676a71465f22bc",
+  "snapshotTree": "d575429d30f56a55e6c57a2cab6189beb581cbb6",
+  "runId": 46852824691,
+  "jobId": 143361653063,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "requestBlob": "0244aaa826addf58860689d37a160e8164205124",
+  "requestIdenticalToR26": true,
+  "createdAt": "2026-12-02T09:42:06.326798+00:00",
+  "protocol": {
+    "schemaVersion": 1,
+    "id": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+    "status": "PROTOCOL_FIXED_BEFORE_EXECUTION",
+    "contractRevision": "AT2-R1",
+    "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "planSections": [
+      "15",
+      "22"
+    ],
+    "workPackages": [
+      "AT2-EXP-CATALOG",
+      "AT2-END-MIGRATE"
+    ],
+    "owner": "Coordenação e validação",
+    "executor": "/root/atlas_native_finish",
+    "reviewer": "/root",
+    "bindingRequired": true,
+    "objective": "Measure the fixed Atlas interaction budgets on the entire ephemeral Orchestra CI checkout through the shipped Server/HttpApi and production renderer.",
+    "bootstrap": {
+      "bundle": "Official performance config builds apps/web with VITE_ORCHESTRA_SERVER_HOST/PORT empty, selecting the application's existing same-origin production behavior. Server.createRoutes serves that unchanged dist through webRoot beside the real HttpApi; navigation uses the native listener origin.",
+      "existingBenchmarks": "The standard preview origin remains http://127.0.0.1:3000 (or the configured preview port), and PLAYWRIGHT_SERVER_PORT still names that port for existing mocks. Their default UI/API origin is unchanged. No browser request interception, response mocking, bundle patch or production/workflow change is introduced by this Atlas benchmark.",
+      "eventStream": "The fixture disables Bun's idle timer only for actual text/event-stream responses, preserving the real EventHandler's 15-second heartbeat; ordinary requests retain the listener default."
+    },
+    "format_change": "none; test-only receipt and bitmap artifacts",
+    "inputs": [
+      "CI checkout and its existing tracked compiler configuration",
+      "native Atlas.open.index plan",
+      "production Chromium benchmark runner"
+    ],
+    "dependsOn": [
+      {
+        "wp": "AT2-BASE-READ",
+        "output": "read-contract",
+        "stage": "qualification"
+      },
+      {
+        "wp": "AT2-EXP-CATALOG",
+        "output": "catalog",
+        "stage": "qualification"
+      }
+    ],
+    "outputs": [
+      "raw per-operation browser-clock observations",
+      "nearest-rank p95 and fixed-budget evaluation",
+      "actual bitmap digests and semantic identities",
+      "native indexing and HTTP provenance"
+    ],
+    "gates": [
+      "budget certification for the declared checkout/runner profile only"
+    ],
+    "invariants": [
+      "No source, authority or edge is synthesized",
+      "Preexisting native bytes remain unchanged",
+      "One sample retains its source identity, operation and browser clock",
+      "Failed or incomplete observations cannot certify a target"
+    ],
+    "qualityStandards": [
+      "Official serial production benchmark infrastructure",
+      "No production or workflow changes",
+      "No local tests; Actions-only execution coordinated by root",
+      "Raw bitmap and measurement evidence retained for independent review"
+    ],
+    "definitionOfDone": [
+      "all three operations collected without dropping failed samples",
+      "source/index identity and environment recorded",
+      "independent review distinguishes observation from pure paint and product-wide certification"
+    ],
+    "corpus": {
+      "kind": "entire GITHUB_WORKSPACE checkout",
+      "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+      "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+      "selection": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "configuration": "Use the existing native index plan and compiler files unchanged. Do not substitute a smaller source corpus, create a compiler profile or synthesize edges.",
+      "isolation": "Require CI and exact checkout root. Preserve the existing versioned .atlas store byte for byte; do not install, seed, replace or remove it. Require absent .atlas/index.scip and .atlas/index.d before the native index port runs. Global/Database paths are temporary. Verify the original store and tracked source bytes at teardown; remove only the previously absent index.scip output created by this fixture."
+    },
+    "profile": {
+      "os": "linux",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "theme": "light",
+      "applicationLocale": "pt-BR",
+      "browserLocale": "default fresh context; navigator.language/languages and Intl locale observed in each sample",
+      "renderer": "production",
+      "network": "loopback; no artificial throttle",
+      "workers": 1,
+      "retries": 0,
+      "runnerRepeats": 3,
+      "isolation": "Temporary Global/Database/credentials; project config, file watchers and remote model fetch disabled; no API response mocks",
+      "deadlines": "25 minutes per attempted repeat; existing Actions job deadline remains 45 minutes for all three repeats and setup. Deadline exhaustion is incomplete evidence, not a retry or target change."
+    },
+    "sampling": {
+      "samplesPerOperationPerRepeat": 34,
+      "totalSamplesPerOperationAcrossOfficialRepeats": 102,
+      "repeatEvidence": "Qualify exactly three completed receipts with distinct repeatEachIndex 0/1/2 against the official test-ci-evidence/playwright-selection.json and playwright-runtime.json config.projects[].repeatEach=3. Worker project.repeatEach is recorded as the base configuration, not the effective CLI repeat count. An absent, duplicated or failed repeat leaves the aggregate NOT_CERTIFIED.",
+      "warmupLocalSelections": 6,
+      "warmupCachedScopeChanges": 4,
+      "firstOpeningWarmup": 0,
+      "percentile": "nearest rank: sorted[ceil(0.95*n)-1], report each repeat and preserve all raw samples for combined review",
+      "outliers": "Never discard or replace outliers, failures or incomplete samples; a missing sample prevents certification."
+    },
+    "operations": {
+      "localSelection": {
+        "budgetP95ms": 100,
+        "start": "trusted click event timestamp",
+        "cache": "already loaded snapshot and warmed selections",
+        "ready": "expected pressed card and inspector object under the same scope and manifest"
+      },
+      "cachedScope": {
+        "budgetP95ms": 500,
+        "start": "trusted click event timestamp",
+        "cache": "both declared scopes visited before collection; snapshot retained",
+        "ready": "expected scope heading, native child card and map under the same manifest"
+      },
+      "indexedFirstUsefulMap": {
+        "budgetP95ms": 2000,
+        "start": "browser navigation time origin",
+        "cache": "fresh browser context per sample; indexed backend remains resident, so server/disk cache is explicitly warm",
+        "ready": "declared scope, source manifest, map and actual native child cards; indexing and server startup excluded"
+      }
+    },
+    "measurement": {
+      "primary": "usefulBitmapReceiptMs",
+      "method": "After semantic readiness, capture the real Chromium surface bitmap through Page.captureScreenshot; revalidate identity and take performance.now in the same page after the bitmap response. Subtract the browser event timestamp or navigation origin.",
+      "clockBinding": "Input samples require a trusted click and unchanged performance.timeOrigin through the final receipt. Navigation samples use their own fresh document time origin and are never mixed with input samples.",
+      "bitmapReview": "Preserve every PNG and its semantic identities. DOM readiness plus a bitmap digest alone does not prove useful visible content; independent bitmap review remains PENDING even when the numerical upper bound is within target.",
+      "readiness": "Exact manifest/scope/selection, loaded fonts, map, and at least 50% of the expected card and selected inspector in the viewport; clipping and visual usefulness require review of the preserved PNG.",
+      "failureObservation": "Collect pageerror, console.error, native HTTP status >=400 and native requestfailed during each page's collection callback. Detach before the official context teardown so shutdown cancellation of open streams is outside the measurement window.",
+      "interpretation": "Conservative upper bound on obtaining the useful rendered bitmap under this instrumented profile. Includes browser/automation round trips, assertion and bitmap capture costs. It is not pure paint, compositor presentation time, INP or physical display latency.",
+      "secondary": "DOM readiness observation in the same browser clock, separately labelled; never substituted for presentation.",
+      "forbidden": [
+        "inferring paint from requestAnimationFrame",
+        "ranking from Node envelopes as renderer times",
+        "relabeling an over-budget upper bound as a proven paint failure",
+        "reducing corpus or changing thresholds after results"
+      ]
+    },
+    "acceptance": "The official benchmark asserts scenario and collection, not machine-dependent budgets. The receipt evaluates each unchanged target. A complete upper-bound p95 within budget is numerical support only, pending independent bitmap review for the declared profile; a higher bound or incomplete collection is NOT_CERTIFIED, with raw evidence retained. Production-wide, cold-backend and other topology coverage remain separate.",
+    "stopCondition": "Existing native indexing cannot index the unchanged checkout, a source is mutated, the real HTTP composition fails, or required bitmap/identity evidence is unavailable. Emit a concrete blocked/partial receipt; do not fall back to synthetic data.",
+    "resumeCondition": "The concrete native/runtime barrier is fixed in its owning work package and the same predeclared profile can execute.",
+    "localExecution": "forbidden; root coordinates GitHub Actions dispatch only",
+    "instrumentationCorrection": {
+      "observedRun": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584401464",
+      "reason": "Playwright 1.59.1 workers report base project.repeatEach=1 while the official runner applies --repeat-each=3. The original worker assertion blocked all three repeats before native bootstrap.",
+      "change": "Record the worker value and validate the effective count in the official runner receipts during aggregation; keep 34 samples per operation per repeat, three repeats, all budgets, clocks, corpus and warmup unchanged.",
+      "priorResult": "0/3 passed; zero native bootstraps and samples; no performance or store-preservation claim."
+    }
+  },
+  "protocolSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+  "inputs": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "unchangedFromR26": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 8902,
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "unchangedFromR26": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "bytes": 13895,
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "unchangedFromR26": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "bytes": 9263,
+      "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "unchangedFromR26": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/benchmark.ts",
+      "bytes": 4917,
+      "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+      "unchangedFromR26": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "unchangedFromR26": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "bytes": 21115,
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "unchangedFromR26": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "bytes": 22540,
+      "sha256": "45161ecfe33ede0df1d330604fc509deb8ab708376dea63aaff20d6697dfb253",
+      "unchangedFromR26": true
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "bytes": 17084,
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "unchangedFromR26": true
+    }
+  ],
+  "originalStore": [
+    {
+      "path": ".atlas/members/orch/memory/logbook.jsonl",
+      "kind": "file",
+      "bytes": 1908,
+      "sha256": "dba1dbc2dbd3232efed9e217b3f6e42d4718a08702778429aecc5de638a0364f",
+      "gitBlob": "06c5367191e1152715e6712393e54e48439a932a"
+    },
+    {
+      "path": ".atlas/project/board.jsonl",
+      "kind": "file",
+      "bytes": 57364,
+      "sha256": "419ad67ce04d007da30d4e52b09b8ad3a8eeffce8027a337127ed0dbd0547525",
+      "gitBlob": "f9a3f49ca801090e16c871b99383797679e2640b"
+    },
+    {
+      "path": ".atlas/project/orientation.jsonl",
+      "kind": "file",
+      "bytes": 2592,
+      "sha256": "342608b17792d34508639a92f4b9b886bd56bc209f921d20d50cff51d5d9648d",
+      "gitBlob": "3396235bb7e04fad7a72fecfbd3b4cce5379695e"
+    }
+  ],
+  "expectedTrackedFiles": 17584,
+  "trackedFileBasis": "Exact immutable R27 source tree paths plus the sole .ci-run.json snapshot addition, independently verified by Git tree and API commit delta.",
+  "expectedFindabilityObjects": [
+    {
+      "caseId": "C01",
+      "path": "packages/server/src/handlers/atlas.ts",
+      "purpose": "Atender chamadas Atlas no Location do projeto.",
+      "caseType": "nome técnico",
+      "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+      "basis": "Accepted BASE corpus; runtime binding pending"
+    },
+    {
+      "caseId": "C02",
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "purpose": "Compor a superfície de leitura e escrita Atlas.",
+      "caseType": "homônimo index.ts 1",
+      "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+      "basis": "Accepted BASE corpus; runtime binding pending"
+    },
+    {
+      "caseId": "C03",
+      "path": "modules/atlas/packages/index/src/index.ts",
+      "purpose": "Exportar a superfície pública do índice Atlas.",
+      "caseType": "homônimo index.ts 2",
+      "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+      "basis": "Accepted BASE corpus; runtime binding pending"
+    },
+    {
+      "caseId": "C04",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+      "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
+      "caseType": "componente compartilhado",
+      "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+      "basis": "Accepted BASE corpus; runtime binding pending"
+    },
+    {
+      "caseId": "C05",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+      "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+      "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+      "basis": "Accepted BASE corpus; runtime binding pending"
+    },
+    {
+      "caseId": "C06",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "purpose": "Permitir começar pelo documento de ownership.",
+      "caseType": "entrada por tela",
+      "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+      "basis": "C06-2026-12-01 technical adaptation"
+    }
+  ],
+  "findabilityTemplateSha256": "7c0354ace54654a95e4a2335be99229143005c7fe18ac4148176852b2dff2dce",
+  "proofScope": "Offline immutable-source baseline reconstructed before terminal artifact review; no product/test/build execution."
+}

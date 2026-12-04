@@ -1,0 +1,40 @@
+{
+  "commit": {
+    "sha": "898be25800d67d8dd6e788142b756c175dc45af0",
+    "message": "test(atlas): qualify combined-ui first-map candidate on Linux",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/898be25800d67d8dd6e788142b756c175dc45af0",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/898be25800d67d8dd6e788142b756c175dc45af0",
+    "diff": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"src/orchestra/chapters/atlas/atlas-controller.test.ts\",\"src/orchestra/chapters/atlas/atlas-model.test.ts\",\"src/orchestra/chapters/atlas/v2/model.test.ts\",\"./test-browser/atlas-snapshot-model.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}\n\\ No newline at end of file",
+    "files": [
+      {
+        "filename": ".ci-run.json",
+        "patch": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"src/orchestra/chapters/atlas/atlas-controller.test.ts\",\"src/orchestra/chapters/atlas/atlas-model.test.ts\",\"src/orchestra/chapters/atlas/v2/model.test.ts\",\"./test-browser/atlas-snapshot-model.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}\n\\ No newline at end of file"
+      }
+    ],
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "comments": null,
+    "author": {
+      "login": "gustavomhss",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "id": 228147811
+    },
+    "committer": {
+      "login": "gustavomhss",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "id": 228147811
+    },
+    "created_at": "2026-12-03T14:55:38Z",
+    "git_author_email": null,
+    "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/898be25800d67d8dd6e788142b756c175dc45af0",
+    "display_title": "test(atlas): qualify combined-ui first-map candidate on Linux"
+  },
+  "url": "https://github.com/gustavomhss/hugr-orchestra/commit/898be25800d67d8dd6e788142b756c175dc45af0",
+  "title": "test(atlas): qualify combined-ui first-map candidate on Linux",
+  "diff": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"src/orchestra/chapters/atlas/atlas-controller.test.ts\",\"src/orchestra/chapters/atlas/atlas-model.test.ts\",\"src/orchestra/chapters/atlas/v2/model.test.ts\",\"./test-browser/atlas-snapshot-model.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}\n\\ No newline at end of file",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/898be25800d67d8dd6e788142b756c175dc45af0",
+  "display_title": "test(atlas): qualify combined-ui first-map candidate on Linux"
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-native-process-exit",
+  "revision": "e48e713dc14d37a2117e22294d578e6f0358db68",
+  "repeatEachIndex": 0,
+  "at": "2026-12-02T02:33:12.563Z",
+  "elapsedMs": 769376.213442,
+  "deadlineMs": 1500000,
+  "deadlineSignal": "SIGKILL",
+  "code": 0,
+  "signal": null,
+  "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-02T02:33:12.074Z\",\"elapsedMs\":768676.2884559999,\"rssBytes\":3611312128,\"heapUsedBytes\":2431312341,\"availableMemoryBytes\":11660906496,\"state\":\"completed\"}",
+  "stdioCutoff": false,
+  "qualification": "NOT_CERTIFIED",
+  "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+}

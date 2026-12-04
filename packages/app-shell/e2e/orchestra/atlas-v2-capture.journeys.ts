@@ -1,0 +1,418 @@
+import { expect } from "@playwright/test"
+import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import type { CaptureHarness } from "./atlas-v2-capture.helpers"
+
+export async function exploreFactSource(h: CaptureHarness) {
+  const { page } = h
+  await h.go("explore", { surface: "map", impact: SYNTHETIC.anchor })
+  const explorer = h.surface("explorer")
+  const select = explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
+  await expect(select).toBeEnabled()
+  await select.focus()
+  await page.keyboard.press("Enter")
+  const inspector = h.surface("inspector")
+  await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+  h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
+  await h.capture("map-selection", explorer)
+  const presentation = explorer.getByRole("group", { name: "Apresentação", exact: true })
+  await presentation.getByRole("button", { name: "Lista", exact: true }).click()
+  await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
+  await expect(select).toHaveAttribute("aria-pressed", "true")
+  await h.capture("map-list", explorer)
+  await presentation.getByRole("button", { name: "Mapa", exact: true }).click()
+  await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "map")
+  await expect(select).toBeInViewport({ ratio: 1 })
+  // The focusable SVG relation is a <g>, with separate hit and visible paths.
+  const relation = explorer
+    .locator("svg.atv-connectors g[data-relation-id]")
+    .filter({ has: page.locator("path.atv-relation-line") })
+    .and(explorer.getByRole("button", { name: /atlas\.tsx.*atlas-route\.ts/ }))
+  // Reveal the other endpoint through actual scrolling before asserting the
+  // connector. The selected card already had to fit fully; scrolling may not
+  // alter its identity or turn clipped relations into missing graph knowledge.
+  await explorer
+    .locator(`article[data-node-id="${SYNTHETIC.component}"] button.atv-node-select`)
+    .scrollIntoViewIfNeeded()
+  await expect(select).toHaveAttribute("aria-pressed", "true")
+  h.identities({
+    scope: SYNTHETIC.scope,
+    object: SYNTHETIC.anchor,
+    target: SYNTHETIC.scope,
+    impact: SYNTHETIC.anchor,
+  })
+  await expect(relation).toHaveCount(1)
+  await relation.focus()
+  await page.keyboard.press("Enter")
+  await expect(h.surface("relation-inspector")).toHaveAttribute(
+    "data-selected-relation",
+    (await relation.getAttribute("data-relation-id")) ?? "",
+  )
+  await h.capture("map-relation", h.surface("relation-inspector"))
+  await select.click()
+  await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+  await inspector.getByRole("button", { name: /^Fatos/ }).click()
+  const panel = h.workspace.locator(".atw-inspector")
+  const noAuthority = inspector.locator(`button[data-fact-key="${SYNTHETIC.noAuthority}"]`)
+  await expect(noAuthority).toContainText("Autoridade não registrada")
+  await expect(noAuthority).not.toContainText("Governante")
+  await expect(inspector.locator(`button[data-fact-key="${SYNTHETIC.staleNoDiff}"]`)).toContainText("Código alterado")
+  await noAuthority.click()
+  const unclassifiedDetail = panel.locator(`[data-fact-detail="${SYNTHETIC.noAuthority}"]`)
+  await expect(unclassifiedDetail).toContainText("Autoridade não registrada")
+  await expect(unclassifiedDetail).not.toContainText("Governante")
+  await expect(
+    unclassifiedDetail.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true }),
+  ).toBeEnabled()
+  h.identities({ fact: SYNTHETIC.noAuthority, factRead: SYNTHETIC.manifest })
+  await h.capture("fact-authority-unknown", unclassifiedDetail)
+  await h.closePanel()
+  await inspector.getByRole("button", { name: /^Fatos/ }).click()
+  await inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`).click()
+  const fact = panel.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+  await expect(fact.getByRole("heading", { level: 2 })).toContainText("A navegação preserva")
+  h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, scope: SYNTHETIC.scope, object: SYNTHETIC.anchor })
+  await h.panelChrome("fact-open-before-capture")
+  await expect(panel.locator(".atw-panel-head strong")).toBeFocused()
+  await expect(fact.getByRole("heading", { level: 2 })).toBeInViewport({ ratio: 1 })
+  await h.capture("fact-detail", fact)
+  await page.keyboard.press("Escape")
+  await expect(panel).toHaveCount(0)
+  await h.returnedFocus()
+  h.identities({ fact: null, scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope })
+  await inspector.getByRole("button", { name: /^Fatos/ }).click()
+  await inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`).click()
+  await h.panelChrome("fact-reopen-before-capture")
+  await fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true }).click()
+  await expect(panel.locator("code[data-source-path]")).toHaveText(SYNTHETIC.anchor)
+  await h.panelChrome("source-open-before-capture")
+  await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBe(0)
+  h.identities({
+    source: SYNTHETIC.fact,
+    sourcePath: SYNTHETIC.anchor,
+    sourceKind: "knowledge",
+    sourceRead: SYNTHETIC.manifest,
+    sourceRevision: SYNTHETIC.head,
+  })
+  await page.goBack()
+  await expect(fact).toBeVisible()
+  await h.panelChrome("history-back-fact-before-capture")
+  await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBe(0)
+  await expect(fact.getByRole("heading", { level: 2 })).toBeInViewport({ ratio: 1 })
+  await page.goForward()
+  await expect(panel.locator("code[data-source-path]")).toHaveText(SYNTHETIC.anchor)
+  await h.panelChrome("history-forward-source-before-capture")
+  await panel.getByRole("button", { name: "Ler arquivo atual", exact: true }).click()
+  await expect(panel.locator("pre.atw-code")).toContainText("CURRENT SYNTHETIC WORKING-TREE CONTENT")
+  await expect(panel.getByRole("heading", { name: "Arquivo atual do projeto", exact: true })).toBeVisible()
+  h.identities({ sourceRevision: SYNTHETIC.head, sourceRead: SYNTHETIC.manifest, target: SYNTHETIC.scope })
+  await h.capture("source-current-file", panel)
+  await h.closePanel()
+  await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+  await inspector.getByRole("button", { name: "Resumo", exact: true }).click()
+  await inspector.getByRole("button", { name: "Ler ownership", exact: true }).click()
+  const ownership = h.surface("ownership-document")
+  await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+  const ownershipTitle = ownership.locator(".atv-ownership-target").getByRole("heading", {
+    level: 2,
+    name: "atlas-route.ts",
+    exact: true,
+  })
+  await expect(ownershipTitle).toBeInViewport({ ratio: 1 })
+  await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+  const ownershipScope = ownership.getByRole("combobox", { name: "Escopo", exact: true })
+  await ownershipScope.selectOption(SYNTHETIC.scope)
+  await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
+  await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.scope)
+  await ownershipScope.selectOption(SYNTHETIC.anchor)
+  await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+  await expect(ownershipTitle).toBeInViewport({ ratio: 1 })
+  h.identities({
+    own: SYNTHETIC.anchor,
+    scope: SYNTHETIC.scope,
+    object: SYNTHETIC.anchor,
+    target: SYNTHETIC.scope,
+    impact: SYNTHETIC.anchor,
+  })
+  await expect(ownership).toContainText("atlas-ui-reviewer")
+  await expect(ownership.getByText(SYNTHETIC.governingWarning, { exact: true })).toBeVisible()
+  await expect(ownership.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "unknown")
+  await expect(ownership.locator(".atv-evidence-row[data-state='unknown']")).toHaveCount(2)
+  await h.capture("ownership", ownership)
+  for (const source of [
+    { section: ".atk-ownership-responsibility", kind: "ownership", path: ".atlas/own/TERRITORY-CATALOG.json" },
+    { section: ".atk-ownership-policy", kind: "policy", path: ".atlas/policy.json" },
+  ]) {
+    await ownership.locator(source.section).getByRole("button", { name: /^Abrir fonte:/ }).click()
+    await expect(panel.locator("code[data-source-path]")).toHaveText(source.path)
+    h.identities({
+      sourceKind: source.kind,
+      sourcePath: source.path,
+      sourceRead: SYNTHETIC.manifest,
+      own: SYNTHETIC.anchor,
+      scope: SYNTHETIC.scope,
+      target: SYNTHETIC.scope,
+    })
+    await h.closePanel()
+    await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+  }
+  await ownership.getByRole("button", { name: "Voltar à exploração", exact: true }).click()
+  await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+  await expect(select).toHaveAttribute("aria-pressed", "true")
+  h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
+  h.journeys.push("explore-fact-source-history")
+}
+
+export async function knowledgeSurfaces(h: CaptureHarness) {
+  await h.go("facts")
+  const facts = h.surface("knowledge-library")
+  await expect(facts.locator(`[data-fact-key="${SYNTHETIC.fact}"]`)).toBeVisible()
+  await h.capture("facts", facts)
+  await h.go("review")
+  const review = h.surface("review-workspace")
+  await expect(review.locator('[data-fact-key="synthetic-fact-drifted"]')).toBeVisible()
+  await h.capture("review-changed", review)
+  await review.locator("#atk-review-mined").click()
+  await expect(review.locator('[data-fact-key="synthetic-candidate"]')).toBeVisible()
+  await h.capture("review-candidate", review)
+  await h.go("memory", {}, "backend")
+  const memory = h.surface("memory-workspace")
+  const backend = memory.locator('[data-memory-seat="backend"]')
+  const otherAgent = memory.locator('[data-memory-seat="jimmy"]')
+  const byTask = memory.getByRole("button", { name: "Memória por tarefa", exact: true })
+  await expect(backend).toHaveAttribute("aria-pressed", "true")
+  await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
+  await expect(memory.getByText(SYNTHETIC.delivery, { exact: true })).toHaveCount(0)
+  await otherAgent.click()
+  await expect(memory.getByText(SYNTHETIC.otherProjectRule, { exact: true })).toBeVisible()
+  await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toHaveCount(0)
+  await byTask.click()
+  await expect(memory.getByRole("button", { name: new RegExp(SYNTHETIC.task) })).toHaveCount(0)
+  await backend.click()
+  await expect(byTask).toHaveAttribute("aria-pressed", "true")
+  const taskRow = memory.locator(`[data-memory-task="${SYNTHETIC.task}"]`)
+  const taskSearch = memory.getByRole("searchbox", { name: "Pesquisar tarefas e checkpoints", exact: true })
+  await taskSearch.fill(SYNTHETIC.task)
+  await expect(taskRow).toBeEnabled()
+  await h.capture("memory", memory)
+  await taskRow.focus()
+  await h.page.keyboard.press("Enter")
+  const taskTitle = memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })
+  const checkpointHistory = memory.locator(".atk-checkpoint-history")
+  const checkpointSummary = checkpointHistory.locator(":scope > summary")
+  const checkpointRecord = memory.locator(".atk-memory-record")
+  await expect(taskTitle).toBeFocused()
+  await expect(checkpointHistory).toHaveJSProperty("open", false)
+  await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
+  // Assert the content reached through the real task action before capture()
+  // repositions a heading for a screenshot.
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toBeInViewport({ ratio: 1 })
+  await h.capture("memory-checkpoint", memory)
+  const panel = h.workspace.locator(".atw-inspector")
+  const beforeExecutions = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").length
+  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
+  h.identities({
+    hostKind: "resume",
+    resumeMember: "backend",
+    resumeTask: SYNTHETIC.task,
+    resumeEvent: "synthetic-checkpoint-2",
+    resumeSession: "synthetic-session-2",
+  })
+  await checkpointSummary.focus()
+  await h.page.keyboard.press("Enter")
+  await expect(checkpointHistory).toHaveJSProperty("open", true)
+  await expect(memory.locator('[data-memory-checkpoint="synthetic-checkpoint-2"]')).toHaveAttribute("aria-pressed", "true")
+  await memory.locator('[data-memory-checkpoint="synthetic-checkpoint-1"]').focus()
+  await h.page.keyboard.press("Enter")
+  await expect(panel).toHaveCount(0)
+  await expect(checkpointHistory).toHaveJSProperty("open", false)
+  await expect(taskTitle).toBeFocused()
+  await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Aguardar revisão do contrato")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toBeInViewport({ ratio: 1 })
+  h.identities({
+    checkpoint: "synthetic-checkpoint-1",
+    prepare: null,
+    preparedRead: null,
+    preparationOpen: null,
+    hostKind: null,
+    hostOperation: null,
+    resumeMode: null,
+    resumeMember: null,
+    resumeTask: null,
+    resumeEvent: null,
+    resumeSession: null,
+    scope: SYNTHETIC.scope,
+    target: SYNTHETIC.scope,
+  })
+  const checkpointOrigin = checkpointRecord.locator(".atk-record-origin")
+  await checkpointOrigin.locator(":scope > summary").click()
+  for (const [field, value] of Object.entries({
+    member: "backend",
+    task: SYNTHETIC.task,
+    event: "synthetic-checkpoint-1",
+    manifest: SYNTHETIC.manifest,
+    digest: "synthetic-memory",
+    reference: SYNTHETIC.anchor,
+    locator: ".atlas/members/backend/memory/task/",
+  }))
+    await expect(checkpointOrigin.locator(`[data-memory-origin-field="${field}"] code`)).toHaveText(value)
+  await h.capture("memory-checkpoint-origin", checkpointOrigin)
+  await checkpointOrigin.locator(":scope > summary").click()
+  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
+  h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1" })
+  await memory.getByRole("button", { name: "Voltar", exact: true }).click()
+  await expect(panel).toHaveCount(0)
+  await expect(byTask).toHaveAttribute("aria-pressed", "true")
+  await expect(taskSearch).toHaveValue(SYNTHETIC.task)
+  await expect(taskRow).toBeFocused()
+  h.identities({ checkpoint: null, prepare: null, hostKind: null, resumeEvent: null, resumeSession: null })
+  await h.page.keyboard.press("Enter")
+  await expect(taskTitle).toBeFocused()
+  await expect(checkpointHistory).toHaveJSProperty("open", false)
+  await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
+  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
+  h.identities({ resumeEvent: "synthetic-checkpoint-2", resumeSession: "synthetic-session-2" })
+  await otherAgent.click()
+  await expect(otherAgent).toHaveAttribute("aria-pressed", "true")
+  await expect(byTask).toHaveAttribute("aria-pressed", "true")
+  await expect(panel).toHaveCount(0)
+  await expect(memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })).toHaveCount(0)
+  h.identities({
+    memoryTab: "tasks",
+    checkpoint: null,
+    prepare: null,
+    preparedRead: null,
+    preparationOpen: null,
+    hostKind: null,
+    hostOperation: null,
+    resumeMode: null,
+    resumeMember: null,
+    resumeTask: null,
+    resumeEvent: null,
+    resumeSession: null,
+    scope: SYNTHETIC.scope,
+    target: SYNTHETIC.scope,
+  })
+  expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(
+    beforeExecutions,
+  )
+  await h.capture("memory-agent-switch", memory)
+  await h.go("activity")
+  const activity = h.surface("activity-workspace")
+  await expect(activity.locator('[data-operation-id="synthetic-recorded-operation"]')).toBeVisible()
+  await expect(activity.getByText(SYNTHETIC.delivery, { exact: true })).toBeVisible()
+  await h.capture("activity", activity)
+  await h.go("genesis")
+  const operations = h.surface("operations-workspace")
+  await expect(operations).toContainText("synthetic-reviewer@example.invalid")
+  await h.capture("operations-health", operations)
+  await operations.getByRole("button", { name: "Descoberta", exact: true }).click()
+  const discovery = h.surface("discovery-workspace")
+  await expect(discovery.locator(".atd-empty")).toBeVisible()
+  await expect(discovery.locator("[data-question-id]")).toHaveCount(0)
+  h.identities({ operationTab: "discovery" })
+  await h.capture("discovery-empty", discovery)
+}
+
+export async function queryPlanResultSave(h: CaptureHarness) {
+  await h.go("queries")
+  const query = h.surface("queries-workspace")
+  const answer = query.locator(".atv-answer")
+  await expect(query.getByRole("button", { name: "Executar leitura", exact: true })).toBeEnabled()
+  await h.capture("query-composer", query)
+  await query.getByRole("button", { name: "Fazer uma pergunta", exact: true }).click()
+  const question = "Quais fatos explicam a navegação deste escopo?"
+  const prompt = query.getByLabel("Sua pergunta", { exact: true })
+  await prompt.fill(question)
+  const before = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query").length
+  const location = h.page.url()
+  // An unsaved question must survive a first visit to another area in this SPA.
+  await h.page
+    .getByRole("navigation", { name: "Navegação do Atlas", exact: true })
+    .getByRole("link", { name: "Biblioteca", exact: true })
+    .click()
+  await expect(h.page.getByRole("heading", { name: "Biblioteca Genesis", exact: true })).toBeVisible()
+  await expect(query).toBeHidden()
+  await h.page.goBack()
+  await expect(h.page).toHaveURL(location)
+  await expect(prompt).toBeVisible()
+  await expect(prompt).toHaveValue(question)
+  await query.getByRole("button", { name: "Interpretar pergunta", exact: true }).click()
+  await expect(query.locator(".atq-plan")).toContainText("Plano sintético")
+  expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(before)
+  await h.capture("query-plan", query)
+  await query.getByRole("button", { name: "Usar esta consulta", exact: true }).click()
+  await expect(query.locator(".atq-plan")).toHaveCount(0)
+  expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(before)
+  await query.getByRole("button", { name: "Executar leitura", exact: true }).click()
+  await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
+  await expect(answer.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`)).toBeVisible()
+  await expect(answer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
+  await h.capture("query-result", query)
+  await query.getByRole("button", { name: "Salvar investigação", exact: true }).click()
+  const dialog = h.page.getByRole("dialog", { name: "Salvar investigação", exact: true })
+  await expect(dialog.getByLabel("Título", { exact: true })).toBeEditable()
+  await dialog.getByLabel("Título", { exact: true }).fill("Navegação preservada · leitura sintética")
+  await h.capture("query-save-dialog", dialog)
+  await dialog.getByRole("button", { name: "Salvar investigação", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(query.getByRole("button", { name: "Investigação salva", exact: true })).toBeDisabled()
+  await expect(h.page).toHaveURL(/saved=synthetic-saved-/)
+  const saved = new URL(h.page.url()).searchParams.get("saved")
+  expect(saved).toBeTruthy()
+  expect(new URL(h.page.url()).searchParams.has("execution")).toBe(false)
+  await query.getByRole("button", { name: "Investigações salvas", exact: true }).click()
+  await query.getByRole("button", { name: /^Navegação preservada · leitura sintética/ }).click()
+  await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
+  expect(new URL(h.page.url()).searchParams.get("saved")).toBe(saved)
+  const write = h.fixture.requests.find(
+    (request) => request.path === "/api/atlas/workspace/artifacts" && request.method === "POST",
+  )
+  expect(write?.body).toMatchObject({
+    kind: "investigation",
+    manifestRefs: [SYNTHETIC.manifest],
+    payload: {
+      schemaVersion: 2,
+      question: "Quais fatos explicam a navegação deste escopo?",
+      previous: null,
+      result: { manifest: { manifestId: SYNTHETIC.manifest }, operation: { text: "", scope: SYNTHETIC.scope } },
+    },
+  })
+  const count = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query").length
+  await h.page.reload()
+  await h.ready()
+  await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
+  h.identities({ saved })
+  expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(count)
+  await h.capture("query-restored", query)
+  h.journeys.push("query-plan-result-save")
+}
+
+export async function screensAndFlows(h: CaptureHarness) {
+  await h.go("explore", { surface: "screens" })
+  const screens = h.surface("screen-workspace")
+  const chapters = screens.getByRole("navigation", { name: "Por tela", exact: true })
+  await expect(chapters.getByRole("button", { name: /Atlas/ })).toBeEnabled()
+  await chapters.getByRole("button", { name: /Atlas/ }).click()
+  h.identities({ screen: "orchestra:chapter:atlas" })
+  await expect(screens.locator(".ats-component code")).toHaveText(SYNTHETIC.component)
+  await h.capture("screens", screens)
+  await h.go("explore", { surface: "flows" })
+  const flows = h.surface("flow-workspace")
+  await flows.getByRole("button", { name: /Da navegação à fonte · exemplo sintético/ }).click()
+  await expect(flows.getByRole("heading", { name: "Preservar a intenção da leitura", exact: true })).toBeVisible()
+  await h.capture("flow-step-one", flows)
+  await flows.getByRole("button", { name: "Próximo passo", exact: true }).click()
+  await expect(flows.getByRole("heading", { name: "Abrir o contexto e suas fontes", exact: true })).toBeVisible()
+  h.identities({ flow: SYNTHETIC.flow, step: "workspace" })
+  await h.page.goBack()
+  await expect(flows.getByRole("heading", { name: "Preservar a intenção da leitura", exact: true })).toBeVisible()
+  await h.page.goForward()
+  await expect(flows.getByRole("heading", { name: "Abrir o contexto e suas fontes", exact: true })).toBeVisible()
+  await h.capture("flow-step-two", flows)
+}

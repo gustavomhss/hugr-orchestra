@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-peixe34-resumed-checkpoint",
+  "createdAt": "2026-12-02 17:15:34 UTC",
+  "session": "peixe34",
+  "reviewer": "/root",
+  "state": "CONTINUATION_IMPLEMENTED_AND_VERIFIED_CHECKPOINT_WITH_REMAINING_ACCEPTANCE_GATES",
+  "featureSource": {
+    "commit": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+    "tree": "ac260868f0f809146649031dfe790207e5cf8f68",
+    "branch": "atlas-foundation",
+    "sourceTrackedFiles": 17628,
+    "identityRole": "Measured feature source before this documentary checkpoint"
+  },
+  "pr": {
+    "number": 1784,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
+    "draft": true,
+    "base": "atlas-contract-r1",
+    "baseCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+  },
+  "authorization": {
+    "sameDraftPrAndScopedLinuxActions": true,
+    "mergeToDev": false,
+    "deploy": false,
+    "localProductOrRepositoryTestsExecuted": false,
+    "oldDirtyWorktreesReset": false,
+    "ownerApplicationRestarted": false
+  },
+  "changes": {
+    "runtimeFixSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+    "summary": [
+      "Adapt snapshot response encoding to public Effect 4 beta.83 APIs and narrow endpoint/policy types correctly.",
+      "Preserve ordered record keys in validation-equivalent byte reuse.",
+      "Keep every native read fresh, retention bounded, captured inputs independent/frozen, and stale concurrent generations unable to replace newer entries."
+    ],
+    "publicProtocolChangedByR28Fix": false
+  },
+  "sourceGates": [
+    {
+      "kind": "HTTP",
+      "runId": 46906741978,
+      "passed": 11,
+      "assertions": 357
+    },
+    {
+      "kind": "combinedTypesSevenPackages",
+      "runId": 46906751349
+    },
+    {
+      "kind": "guards",
+      "runId": 46906738085
+    },
+    {
+      "kind": "atlasGuard",
+      "runId": 46906738424
+    }
+  ],
+  "normalBenchmark": {
+    "state": "COMPLETE_REVIEWED",
+    "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+    "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+    "snapshotTree": "eaded8cb26a166e2caa1d99587a0f95891d3d4f4",
+    "runId": 46907535052,
+    "runAttempt": 1,
+    "jobId": 143553722406,
+    "cleanupJobId": 143580618389,
+    "plannedSamples": 306,
+    "observedSamples": 306,
+    "repeats": 3,
+    "samplesPerOperation": 102,
+    "samplesPerOperationPerRepeat": 34,
+    "failedSamples": 0,
+    "missingSamples": 0,
+    "retries": 0,
+    "integrityGaps": 0,
+    "sourceTrackedFiles": 17628,
+    "snapshotTrackedFiles": 17629,
+    "uniqueRgbaGroups": 14,
+    "all14FullSizeRepresentativesReviewedBeforeExecutorLoss": true,
+    "all306ObservationIdentitiesCovered": true,
+    "percentileMethod": "Nearest rank: n102/rank97 pooled, n34/rank33 by repeat; no excluded/replaced samples.",
+    "p95ms": {
+      "indexedFirstUsefulMap": {
+        "budget": 2000,
+        "bitmapReceipt": 4205.2,
+        "domObservation": 4015.9
+      },
+      "cachedScope": {
+        "budget": 500,
+        "bitmapReceipt": 494.9,
+        "domObservation": 257.4,
+        "repeatBitmapReceipt": [
+          513.6,
+          505.9,
+          442.6
+        ],
+        "samplesAbove500": 5
+      },
+      "localSelection": {
+        "budget": 100,
+        "bitmapReceipt": 536.8,
+        "domObservation": 326.7
+      }
+    },
+    "qualification": "NOT_CERTIFIED",
+    "scope": "Bitmap receipt and DOM clocks include automation; neither isolates physical presentation, pure paint or INP. The pooled scope bound is within target, but two repeat p95s and five samples exceed500ms. First-map and selection remain over their receipt budgets.",
+    "nativeCleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true,
+      "allNativeExitsZero": true
+    },
+    "numericalAudit": "r28-performance-audit.json.gz",
+    "bitmapGroups": "r28-performance-bitmap-groups.json.gz",
+    "originalArchive": "r28-normal.zip.xz"
+  },
+  "captureDiagnostic": {
+    "state": "COMPLETE_REVIEWED",
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "source": "35b571e4205c3d1a07c203d43b61467a7cffb0b3",
+    "snapshot": "bfcb5d8ba1b821aec9a9affbfc0c81dcbb027df7",
+    "runId": 46907049039,
+    "observations": 108,
+    "repeats": 3,
+    "failed": 0,
+    "missing": 0,
+    "retries": 0,
+    "integrityGaps": 0,
+    "encodedPngGroups": 18,
+    "rgbaGroupsReviewedFullSize": 12,
+    "sourceTrackedFiles": 17599,
+    "snapshotTrackedFiles": 17600,
+    "p95ms": {
+      "current": {
+        "cachedScope": 516,
+        "localSelection": 598.6
+      },
+      "fast-png": {
+        "cachedScope": 556,
+        "localSelection": 503
+      },
+      "fast-png-input": {
+        "cachedScope": 444.4,
+        "localSelection": 483
+      }
+    },
+    "scope": "18 values per variant/operation, so nearest-rank p95 is maximum. Separate R27-equivalent product; no first-map population, uniform improvement, theoretical floor, pure-paint claim or substitution for normal R28.",
+    "originalArchive": "r28-capture-diagnostic.zip.xz"
+  },
+  "integration": {
+    "state": "ISOLATED_SCOPED_GATES_PASS_NOT_PROMOTED",
+    "source": "5dc26004211423564f1c95012de39ca209654f6a",
+    "tree": "b1a425bd1be82aadf80e1c994292d5b84ee4a8a8",
+    "parents": [
+      "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "d59098158cfdfaa44188fb6281691a42ebe73575"
+    ],
+    "branch": "atlas-r28-integration",
+    "trackedFiles": 17691,
+    "gates": [
+      {
+        "kind": "canonicalClientGenerator",
+        "runId": 46910471103,
+        "passed": 1,
+        "assertions": 63,
+        "outputsCompared": 74,
+        "noGeneratedDelta": true
+      },
+      {
+        "kind": "script",
+        "runId": 46910484124,
+        "passed": 28,
+        "assertions": 383
+      },
+      {
+        "kind": "combinedTypes",
+        "runId": 46911719488
+      },
+      {
+        "kind": "HTTP",
+        "runId": 46911729500,
+        "passed": 22,
+        "assertions": 357
+      }
+    ],
+    "promotedToFeatureBranch": false,
+    "destinationMerge": false,
+    "deploy": false,
+    "destinationBaseGuards": "PENDING_AT_AUTHORIZED_LANDING",
+    "performanceQualificationTransferred": false
+  },
+  "frameInstrumentation": {
+    "source": "7464f71618b101fdaba8e0a2653edf2903ccd47f",
+    "tree": "3a7c85ecfc6c675e483e6d4fadba6a661abaa906",
+    "initialFailedSource": "4cefb8f73c088557e84068a88f64e65228da7249",
+    "branch": "atlas-frame-probe",
+    "correctnessRun": 46917302912,
+    "correctnessPassed": 2,
+    "e2eTypesRun": 46917314080,
+    "e2eTypesPassed": 1,
+    "e2eTypesFiltered": 2,
+    "pngsDecoded": 31,
+    "rgbaGroupsReviewedFullSize": 24,
+    "usefulWitnessesAccepted": 4,
+    "qualification": "INSTRUMENTATION_ONLY",
+    "fixture": "synthetic UI",
+    "clockDisposition": "ACCEPT_UNDER_STATED_ASSUMPTION",
+    "clockPolicy": "CHROMIUM-147-LINUX-STABLE-WALL-v1",
+    "limits": [
+      "Finite probes cannot exclude an unobserved wall-clock step and reversal.",
+      "Captured-pixel availability upper bounds are not physical presentation, swap timestamps or INP.",
+      "Empty and transitional early frames were preserved and rejected as useful witnesses."
+    ]
+  },
+  "nativeFrameExperiment": {
+    "runId": 46920971834,
+    "runAttempt": 1,
+    "jobId": 143601989125,
+    "source": "7464f71618b101fdaba8e0a2653edf2903ccd47f",
+    "snapshot": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+    "snapshotTree": "2108aed4f2ba20b9de4bad920bdc06f07d1f3430",
+    "observationTime": "2026-12-02 17:15:34 UTC",
+    "providerStatus": "completed",
+    "providerConclusion": "cancelled",
+    "executionStepConclusion": "failure",
+    "artifactUploadConclusion": "skipped",
+    "availableArtifacts": 0,
+    "logs": "HTTP 404 BlobNotFound; no log bytes available at the recorded query.",
+    "lastLogQueryUTC": "2026-12-02T17:15:35.6748438Z",
+    "plannedSamples": 306,
+    "plannedRepeats": 3,
+    "sourceTrackedFiles": 17696,
+    "snapshotExpectedTrackedFiles": 17697,
+    "observedSamples": null,
+    "attemptedSamples": null,
+    "failedSamples": null,
+    "p95": null,
+    "nativeCleanup": null,
+    "cause": "UNKNOWN",
+    "phaseReachedInsideTest": "UNKNOWN",
+    "qualification": "NOT_CERTIFIED",
+    "scope": "The final workflow conclusion is cancelled after a failed Run tests step. No full-native frame result is accepted. Planned sample counts do not establish actual execution counts; cancellation cause and native cleanup are unknown.",
+    "providerRecord": "r28-recovery-frame-provider.json",
+    "providerUpdatedAt": "2026-12-02T16:52:53Z",
+    "executionJobConclusion": "cancelled",
+    "cleanupJobId": 143633658376,
+    "cleanupJobConclusion": "success",
+    "cleanupScope": "Deletion of temporary CI snapshot branch only; native in-test cleanup remains unknown.",
+    "earlierProviderRecord": "r28-recovery-frame-provider-1649.json",
+    "checkAnnotations": {
+      "count": 1,
+      "contentsRead": false,
+      "officialUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/143601989125/annotations",
+      "accessLimitation": "Connector rejected this endpoint with HTTP 400 INVALID_ARGUMENT (path not allowed). This does not establish absence of a documented cause.",
+      "cancellationActor": "UNKNOWN"
+    }
+  },
+  "nativeCacheDiagnostic": {
+    "state": "COMPLETE_REVIEWED",
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "productCacheSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+    "source": "86e71ebfbd55bb7f1b7a5dc9690065cf82124fd1",
+    "sourceTree": "4c4a0fb5f607f61eb574e481ce6f545fd4189af8",
+    "snapshot": "d11d9fda8bb032ad656fc4dadba6ef88b3d251f0",
+    "snapshotTree": "35b987e2f1f119da7073d3c7749a37dff017621a",
+    "runId": 46926471479,
+    "jobId": 143622581379,
+    "cleanupJobId": 143629430874,
+    "sourceTrackedFiles": 17630,
+    "snapshotTrackedFiles": 17631,
+    "indexedDocuments": 8743,
+    "freshNativeReads": 3,
+    "serializeCalls": 1,
+    "serializeDeltas": [
+      1,
+      0,
+      0
+    ],
+    "admissions": 1,
+    "hits": 2,
+    "fallbacks": 0,
+    "canonicalReferenceRequests": 3,
+    "canonicalResponsesByteEqual": 3,
+    "responseUtf8Bytes": 21215578,
+    "responseSha256": "d1774e123c6824b17fd868bd734c7f151ebcf431d863ba582ebc87830576d6c0",
+    "logicalInputWeight": 61059680,
+    "inputMembers": 641977,
+    "inputMaximumDepth": 6,
+    "catalogObjects": 21188,
+    "catalogEdges": 69740,
+    "verifiedZipMembers": 29,
+    "verifiedAttachments": 8,
+    "integrityGaps": 0,
+    "cleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true,
+      "bothHandlersDisposed": true
+    },
+    "requestNormalization": {
+      "onlyChangedPath": ".ci-run.json",
+      "change": "Official CI minification, no semantic change.",
+      "exactDiffSha256": "35ab4ca144c93cd520ad94ed46203a46e260f89a063689c9dbd5e60be450e583",
+      "gitIndexAbbreviation": 8,
+      "preservedByCleanup": true
+    },
+    "initialTypes": {
+      "runId": 46926461239,
+      "source": "86e71ebfbd55bb7f1b7a5dc9690065cf82124fd1",
+      "result": "FAILURE",
+      "error": "TS6307"
+    },
+    "correctedTypes": {
+      "source": "8909c5a8c527c1ccd6f8ae88daee0c0d587b8eea",
+      "snapshot": "3e8fc9b8a020280d574a25791cf63da8f6e790c2",
+      "runId": 46927996446,
+      "jobId": 143628301095,
+      "cleanupJobId": 143629210722,
+      "result": "SUCCESS",
+      "passed": 1,
+      "filtered": 2,
+      "failed": 0,
+      "change": "One private-cache file added to E2E tsconfig include; runtime/diagnostic bytes unchanged.",
+      "nativeRerun": false
+    },
+    "scope": "One separate private factory over actual native payloads. Does not count the product AtlasHandler instance, reconstruct normal985 hits, establish a representative hit rate or attribute latency changes. Logical weight is not heap bytes.",
+    "performanceMetrics": null,
+    "originalArchive": "r28-cache-native.zip.xz"
+  },
+  "acceptance": {
+    "contract": "AT2-R1",
+    "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "criteriaChanged": false,
+    "global": "NOT_GRANTED",
+    "campaign": "IN_PROGRESS",
+    "performance": "NOT_CERTIFIED",
+    "C05": {
+      "state": "NOT_VERIFIABLE",
+      "factCount": null,
+      "scope": "The current-project readable/enumerated projection remains unavailable. Genesis190 and legacy596 do not establish it."
+    },
+    "humanFinding": {
+      "gate": "AT2-UX-FIND",
+      "recordedParticipants": 0,
+      "requiredParticipants": 5,
+      "tasks": 2,
+      "successRequirementPerTask": "At least 4/5 participants in at most 240 seconds without help.",
+      "automatedSubstitution": false
+    }
+  },
+  "preservationIndex": "r28-preserved-evidence-index.json",
+  "publicationScope": {
+    "runtimeChangedByThisCheckpoint": false,
+    "wholeCheckoutCorpusChanges": true,
+    "automaticPerformanceTransfer": false,
+    "complete47FileRegistryDraftPublished": false,
+    "completeSupportBundlePublished": false,
+    "priorCampaignAndWorkPackageRegistryReconciliationPending": true,
+    "explanation": "The original executor workspace became unavailable after the 47-file draft was built but before its full independent review and publication. A later executor connection had neither original work directory. This is a separately authored remote checkpoint with exact already-uploaded blobs. It is not the original R3 payload and does not claim its unfinished review. The prior RESUME text is retained byte for byte as history."
+  },
+  "remaining": [
+    "Resolve the concrete full-native frame failure when provider logs/receipts become available before repeating a full collection.",
+    "Continue the unmet normal performance targets without relaxing budgets or transferring results across sources.",
+    "Complete the campaign/work-package registry reconciliation and the full support bundle when workspace access is restored or artifacts can be reconstructed.",
+    "C05 technical evidence and five real human sessions remain separate acceptance gates.",
+    "Destination/PR-stack reconciliation and any merge/deploy need the authorization already defined in the recovered session."
+  ],
+  "preservedLogs": {
+    "normal": "r28-recovery-normal-terminal.log",
+    "nativeCache": "r28-recovery-cache-terminal.log",
+    "initialCacheTypes": "r28-recovery-cache-types-initial.log",
+    "correctedCacheTypes": "r28-recovery-cache-types-terminal.log"
+  },
+  "preservedApi": {
+    "cacheTerminal": "r28-recovery-cache-terminal-api.json",
+    "cacheTypesTerminal": "r28-recovery-cache-types-terminal-api.json",
+    "frameTerminal": "r28-recovery-frame-provider.json",
+    "frameEarlier": "r28-recovery-frame-provider-1649.json",
+    "selectedSuccessfulRuns": "r28-recovery-runs.json"
+  }
+}

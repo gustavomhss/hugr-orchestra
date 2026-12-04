@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "round": "R27",
+  "kind": "atlas-native-witness-source-qualification",
+  "status": "FIVE_SOURCE_GATES_PASS",
+  "source": {
+    "sha": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1",
+    "tree": "b0d763ba3c26e106911385fb298cf86f4a8399b5",
+    "previous": "82135595c8695df22dc422cc26e79ab479f4e9de"
+  },
+  "installed": {
+    "sha": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+    "tree": "1fc05a1cf49258671f0c35f0b37d8d734e63b538",
+    "parent": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1"
+  },
+  "gates": [
+    {
+      "kind": "quality",
+      "source": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1",
+      "sourceTree": "b0d763ba3c26e106911385fb298cf86f4a8399b5",
+      "snapshot": "18b8d186e259a315a29e363e53215225022aef54",
+      "snapshotTree": "a44acb8815b54e27baebcebb1f6141b7f70bfede",
+      "runId": 46850974601,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850974601",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-quality.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "snapshotBinding": "Direct child of source; only .ci-run.json differs.",
+      "jobs": [
+        {
+          "id": 143355278998,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143359522388,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "result": {
+        "passed": 4597,
+        "failed": 0,
+        "skipped": 17,
+        "todo": 3,
+        "filesPassed": 596,
+        "filesSkipped": 2,
+        "wrapperPassed": 1,
+        "wrapperAssertions": 80,
+        "omniSpawns": 21,
+        "nativeTypecheck": "PASS",
+        "nativeGuards": 13,
+        "note": "The reporter counts the complete native suite; it does not print the three new case names individually."
+      },
+      "log": {
+        "bytes": 423740,
+        "sha256": "5fae561cc07daf2e3a7f8dee9dd0960f2ec0039276c74d4fbe11e447de6cce30",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850974601/job/143355278998",
+        "preservedGzip": "r27-quality.log.gz"
+      }
+    },
+    {
+      "kind": "producer",
+      "source": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1",
+      "sourceTree": "b0d763ba3c26e106911385fb298cf86f4a8399b5",
+      "snapshot": "d391ed7c31666a3b1dcd3a3a57e79ffd0a105b09",
+      "snapshotTree": "0ce8d420cb77e867849e94736ced7e6963b8798e",
+      "runId": 46850981878,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850981878",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "snapshotBinding": "Direct child of source; only .ci-run.json differs.",
+      "jobs": [
+        {
+          "id": 143355303316,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143356694274,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "result": {
+        "passed": 1,
+        "failed": 0,
+        "assertions": 68,
+        "omniSpawns": 7
+      },
+      "log": {
+        "bytes": 72256,
+        "sha256": "ef38e6c83232e94aa13e55480059187dd92b70d1a2debc26312d0f13aa0984a1",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850981878/job/143355303316",
+        "preservedGzip": "r27-producer.log.gz"
+      }
+    },
+    {
+      "kind": "transport",
+      "source": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1",
+      "sourceTree": "b0d763ba3c26e106911385fb298cf86f4a8399b5",
+      "snapshot": "8ee6904e0f0b9c1a585282855ebb6d815e05718c",
+      "snapshotTree": "51d3067534b29a40a9f577f55eaae8715cdebaeb",
+      "runId": 46850988930,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850988930",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./e2e/performance/unit/persistent-event-stream.test.ts",
+          "./e2e/performance/unit/atlas-native-git.test.ts"
+        ]
+      },
+      "snapshotBinding": "Direct child of source; only .ci-run.json differs.",
+      "jobs": [
+        {
+          "id": 143355328036,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143356081182,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "result": {
+        "passed": 4,
+        "failed": 0,
+        "assertions": 23
+      },
+      "log": {
+        "bytes": 69927,
+        "sha256": "cc05b8291291c24696a14c51b9fafcf9b99ce6f058072e20191f0be03d4683a1",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850988930/job/143355328036",
+        "preservedGzip": "r27-transport.log.gz"
+      }
+    },
+    {
+      "kind": "types",
+      "source": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1",
+      "sourceTree": "b0d763ba3c26e106911385fb298cf86f4a8399b5",
+      "snapshot": "d589bae49772b8f3240f898f19181c18f8efa529",
+      "snapshotTree": "3a4b9e5cbb6ccd32ff6ceec19048a72c813ace67",
+      "runId": 46850997032,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850997032",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^app e2e types, including the Lean visual capture spec$"
+        ]
+      },
+      "snapshotBinding": "Direct child of source; only .ci-run.json differs.",
+      "jobs": [
+        {
+          "id": 143355355924,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143356581264,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "result": {
+        "passed": 1,
+        "failed": 0,
+        "filtered": 2,
+        "scope": "Full app E2E TypeScript program through the repository wrapper."
+      },
+      "log": {
+        "bytes": 70440,
+        "sha256": "910fd16df0aaf8f7b7bdd7c6806cd4b0893825b731f0b91470f6fea2762edfa1",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850997032/job/143355355924",
+        "preservedGzip": "r27-types.log.gz"
+      }
+    },
+    {
+      "kind": "boundary",
+      "source": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+      "sourceTree": "1fc05a1cf49258671f0c35f0b37d8d734e63b538",
+      "snapshot": "755e1f5ffbd02c144666323637120607098c357f",
+      "snapshotTree": "d04337bfa47cb2a08a50729e7421eaeead65aba5",
+      "runId": 46852109716,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852109716",
+      "request": {
+        "package": "atlas-boundary",
+        "directory": "modules/atlas/boundary",
+        "packageSelector": "atlas-boundary",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/build.test.ts",
+          "./test/read-manifest.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "snapshotBinding": "Direct child of source; only .ci-run.json differs.",
+      "jobs": [
+        {
+          "id": 143359194751,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143361182272,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "result": {
+        "passed": 6,
+        "failed": 0,
+        "assertions": 203,
+        "scope": "Official generator reproduces committed bytes plus five installed read-contract tests."
+      },
+      "log": {
+        "bytes": 69839,
+        "sha256": "28ac1339345fb70934ed29b8abdc7bc52787bec0262378b23ba22d00519a4e8e",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852109716/job/143359194751",
+        "preservedGzip": "r27-boundary.log.gz"
+      }
+    }
+  ],
+  "generated": {
+    "artifactId": 15587649182,
+    "runId": 46850981878,
+    "archiveSHA256": "36810b2aadcdfdc8faf4541b1643f416c3420f5c2bbc2c1d1991ce60c5cf5bd0",
+    "archiveBytes": 439954,
+    "provenance": "r27-generated-provenance.json",
+    "sourceFilesVerified": 374,
+    "lockFilesVerified": 2,
+    "generatedOutputsVerified": 24,
+    "publicDeclarationsUnchanged": 14,
+    "changedOutput": {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "bytes": 637510,
+      "sha256": "e86a2f5557c0145079f39ba06122e5298c64e62a5dec6fc694337c9820d59919",
+      "gitBlob": "50bec73e4608171b1afeb5278bc5428a4ccda3fb"
+    },
+    "doubleGenerationIdentical": true,
+    "checkGenerated": "PASS",
+    "priorBytesRecoveredByReversingOnlyWitnessDelta": true,
+    "promotedFromActionsBytes": true,
+    "archive": "atlas-r27-producer.zip"
+  },
+  "limits": {
+    "normalBenchmark": "Separate execution and qualification; source gate PASS is not a performance PASS.",
+    "performanceGainClaimed": false,
+    "C05": "NOT_VERIFIABLE",
+    "humanParticipants": 0,
+    "humanAcceptance": false,
+    "globalAcceptance": "NOT_GRANTED",
+    "localProductExecution": false,
+    "mergeDeploy": "NOT_PERFORMED"
+  },
+  "integratedGuards": [
+    {
+      "source": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1",
+      "runId": 46850888439,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850888439",
+      "jobs": [
+        {
+          "id": 143354982161,
+          "name": "guards",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "source": "5cf698c077f8d3209052c8a1d76b39c5af2c80e1",
+      "runId": 46850888466,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850888466",
+      "jobs": [
+        {
+          "id": 143354981651,
+          "name": "atlas own-snapshot guard",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "source": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+      "runId": 46852113804,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852113804",
+      "jobs": [
+        {
+          "id": 143359207401,
+          "name": "guards",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "source": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+      "runId": 46852113855,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852113855",
+      "jobs": [
+        {
+          "id": 143359207449,
+          "name": "atlas own-snapshot guard",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "originals": "r27-preserved-evidence-index.json"
+}

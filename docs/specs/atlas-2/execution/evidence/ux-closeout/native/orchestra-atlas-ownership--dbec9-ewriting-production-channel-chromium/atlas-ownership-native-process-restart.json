@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "phase": "restart",
+  "processId": 4572,
+  "deadlineExpired": false,
+  "exit": {
+    "code": 0,
+    "signal": null
+  }
+}

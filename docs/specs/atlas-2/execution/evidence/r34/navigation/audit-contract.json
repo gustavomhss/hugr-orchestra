@@ -1,0 +1,134 @@
+{
+  "schema": "atlas-r34-navigation-audit-contract-v1",
+  "runId": 47120442714,
+  "repository": "gustavomhss/hugr-orchestra",
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47120442714",
+  "source": "02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d",
+  "snapshot": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+  "snapshotTree": "a133ff90aeadc1bfe9e2339a50baa883bbace7b1",
+  "base": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "atlasQualifiedBase": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "sourceBinding": [
+    {
+      "sha": "02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d",
+      "tree": "e7752ec7b5ecc672c1f48569cac2c3f991d57575",
+      "parents": [
+        "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0"
+      ],
+      "files": [
+        {
+          "path": "packages/app-shell/e2e/performance/atlas/atlas-navigation-profile.spec.ts",
+          "status": "added",
+          "gitBlob": "713986c317c729c243557f7a68f38133dfc5bb16"
+        }
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d"
+    },
+    {
+      "sha": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+      "tree": "a133ff90aeadc1bfe9e2339a50baa883bbace7b1",
+      "parents": [
+        "02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d"
+      ],
+      "files": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "gitBlob": "f955a386c95df17ca7fb9ad8767efbdea773168a"
+        }
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/da05126944a4f4a6cd1f19eebe0f24e20a2d37a0"
+    }
+  ],
+  "harness": {
+    "path": "packages/app-shell/e2e/performance/atlas/atlas-navigation-profile.spec.ts",
+    "gitBlob": "713986c317c729c243557f7a68f38133dfc5bb16",
+    "sha256": "6d0a4302ed9cf208e786b685b31fbeae8eb7716b6e20ea490919f5911d5bc31d",
+    "bytes": 25574
+  },
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-navigation-profile.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "protocols": {
+    "performance-protocol.json": {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "gitBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "bytes": 10139,
+      "id": "AT2-PERF-ORCHESTRA-CHECKOUT-v1"
+    },
+    "native-event-timing-protocol.json": {
+      "path": "docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json",
+      "gitBlob": "8e2997da389c5058c044709689208451b87c0704",
+      "sha256": "6a6a8d8d134477f2c8723956f326961e4fa29562dc7d75bf6680fa7ef2b358be",
+      "bytes": 3447,
+      "id": "AT2-NATIVE-EVENT-TIMING-v1"
+    }
+  },
+  "repeatIndices": [
+    0,
+    1,
+    2
+  ],
+  "plannedSamplesPerRepeat": 1,
+  "budgetP95ms": {
+    "localSelection": 100,
+    "cachedScope": 500,
+    "indexedFirstUsefulMap": 2000
+  },
+  "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+  "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+  "selections": [
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+  ],
+  "indexPlan": {
+    "lang": "ts",
+    "tool": "scip-typescript",
+    "args": [
+      "index",
+      "--output",
+      ".atlas/index.scip"
+    ],
+    "version": "0.4.0"
+  },
+  "qualification": "DIAGNOSTIC_INTEGRITY_ONLY_NO_LATENCY_OR_ACCEPTANCE_CERTIFICATION",
+  "exactCorpusComparisons": [
+    "data.readManifest raw JSON bytes, every field retained",
+    "data.catalog raw JSON bytes including coverage, nodes and edges",
+    "data.catalog.nodes and data.catalog.edges raw JSON bytes, original order",
+    "native.indexArtifact raw JSON (raw index SHA256 plus bytes)",
+    "native.indexing.documents and native.ready.indexedDocuments",
+    "native.originalStore raw JSON",
+    "native.originalTrackedDiffSha256",
+    "native.readManifest and native.coverage raw JSON",
+    "native.binding including exact checkout revision/tree/directory"
+  ],
+  "metadataPolicy": "No field is edited, dropped, sorted or normalized within a compared subtree. Distinct receipt ports, profile clocks, request arrays and output paths are preserved separately; they are never normalized to claim whole-receipt equality.",
+  "cleanupEvidencePolicy": "Observer detached, stagingRemoved, native cleanup and native process exit are explicit evidence. Main CDP detach and browser context close have no separate booleans in this harness; successful collected state plus empty failures is control-flow evidence only.",
+  "executionBindings": {
+    "file": "github-execution-bindings.json",
+    "sha256": "f5471af492440a1550a972804708c71deb2a1f8e6c476a500383c2c428df19b9",
+    "bytes": 3500
+  },
+  "executionRequest": {
+    "path": ".ci-run.json",
+    "ref": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+    "bytes": 335,
+    "sha256": "d2087889507c53c82120f577f7192ae743db3d53961b1d5b0205817b8bc02902",
+    "gitBlob": "f955a386c95df17ca7fb9ad8767efbdea773168a",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/da05126944a4f4a6cd1f19eebe0f24e20a2d37a0/.ci-run.json",
+    "localFile": "execution-ci-run.json"
+  }
+}

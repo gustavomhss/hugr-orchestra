@@ -143,14 +143,20 @@ function scipState(scipPath: string): ScipState {
  * a measurement. Ascending `LangId` order keeps two runs on one tree byte-identical.
  */
 export function reportIndexPlan(repoPath: string): IndexPlanReport {
-  const counts = tallyLangs(walkFileTree(repoPath))
-  const langs = [...counts.keys()].sort()
-  const present = planIndexers(langs, basename(repoPath)).map((plan) => ({ plan, files: counts.get(plan.lang) ?? 0 }))
   return {
     scipRel: SCIP_INDEX_REL,
     scip: scipState(join(repoPath, SCIP_INDEX_REL)),
     ...dumpReports(join(repoPath, SCIP_INDEX_REL)),
     siteRules: siteFilterRules(repoPath),
+    ...planTreeIndexers(walkFileTree(repoPath), basename(repoPath)),
+  }
+}
+
+/** The same native language census over retained revision bytes, without opening mutable index artifacts. */
+export function planTreeIndexers(tree: FileTree, projectName: string): Pick<IndexPlanReport, "configured" | "holes"> {
+  const counts = tallyLangs(tree)
+  const present = planIndexers([...counts.keys()].sort(), projectName).map((plan) => ({ plan, files: counts.get(plan.lang) ?? 0 }))
+  return {
     configured: present.filter((p) => p.plan.tool !== HONEST_HOLE),
     holes: present.filter((p) => p.plan.tool === HONEST_HOLE),
   }

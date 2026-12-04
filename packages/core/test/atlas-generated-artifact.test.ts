@@ -16,8 +16,11 @@ import { expectSpawn } from "./fixture/omni-expect"
 const root = path.resolve(import.meta.dir, "../../..")
 const boundary = path.join(root, "modules/atlas/boundary")
 const artifact = path.join(root, "test-ci-evidence/atlas-generated")
-const generated = ["boundary", "materialize", "native-header", "native-memory", "surface", "mine", "context", "record", "record-log"]
-  .flatMap((name) => [`src/generated/${name}.js`, `src/generated/${name}.d.ts`]).sort()
+const generated = [
+  ...["boundary", "materialize", "native-header", "native-memory", "surface", "mine", "genesis-knowledge", "context", "record", "record-log"]
+    .flatMap((name) => [`src/generated/${name}.js`, `src/generated/${name}.d.ts`]),
+  ...["read", "workspace", "impact", "host"].map((group) => `src/generated/surface-${group}.d.ts`),
+].sort()
 const request = readRequest()
 
 type FileHash = { path: string; sha256: string; bytes: number }
@@ -131,13 +134,15 @@ test.skipIf(!isAtlasGeneratedRequest(request))("official Atlas producer and inst
     expect(proof.runtimes.nodeCLI).toMatch(/^v[0-9]+\.[0-9]+\.[0-9]+$/)
     const tracked = yield* command("source-manifest", "git", ["ls-files", "-z", "--", "modules/atlas/packages"], root, 15_000)
     const sourceFiles = [...tracked.stdout.toString("utf8").split("\0").filter((file) => file.includes("/src/")),
-      "modules/atlas/boundary/script/build.ts", "modules/atlas/boundary/script/tsconfig.json", "modules/atlas/boundary/package.json"].sort()
+      "modules/atlas/boundary/script/build.ts", "modules/atlas/boundary/script/split-surface-declarations.ts",
+      "modules/atlas/boundary/script/tsconfig.json", "modules/atlas/boundary/package.json"].sort()
     expect(sourceFiles.length).toBeGreaterThan(100)
     proof.sources = yield* Effect.promise(() => hashes(root, sourceFiles))
     proof.generatorSHA256 = proof.sources.find((file) => file.path === "modules/atlas/boundary/script/build.ts")!.sha256
     const lockFiles = ["bun.lock", "modules/atlas/package-lock.json"]
     proof.locks = yield* Effect.promise(() => hashes(root, lockFiles))
     proof.before = yield* Effect.promise(() => hashes(boundary, generated))
+    expect(proof.before).toHaveLength(24)
     yield* command("generate-first", process.execPath, ["run", "generate"], boundary)
     proof.first = yield* Effect.promise(() => hashes(boundary, generated))
     yield* Effect.promise(persist)

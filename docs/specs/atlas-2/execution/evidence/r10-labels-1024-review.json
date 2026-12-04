@@ -1,0 +1,242 @@
+{
+  "reviewer": "/root/atlas_checkpoint",
+  "reviewedAt": "2026-12-01T09:36:55.529069+00:00",
+  "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "snapshot": "1c6a799dd50a72eecf6b10cc92c9384e7c55a8fd",
+  "runId": 46616228606,
+  "artifactId": 15469714889,
+  "sourceProvenance": "Source/run/artifact mapping supplied by the coordinating visual audit; runtime snapshot cross-checked against artifact-audit.json. This scoped review did not re-query GitHub.",
+  "status": "PASS_SCOPED_VISUAL_REVIEW",
+  "actualImagesViewed": 8,
+  "newHistoricalLabelCapturesViewed": 6,
+  "changedPreviouslyReviewedCapturesViewed": 2,
+  "independentlyVerifiedPngHashes": 8,
+  "pngHashMismatches": 0,
+  "blockingVisualDefects": [],
+  "coverageConclusion": "The former historical-intent label/icon/native-identity/Evidências framing gap is closed for 1024/light and 1024/dark by these six actual new captures. This finding is scoped to these variants; the other variants and full R10 qualification belong to the consolidated review.",
+  "auditReferences": [
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/artifact-audit.json",
+      "sha256": "e33a47b550cc44854cdbadcbc202bebbda5811e8ddcdf4ea2613c929c44db9ce"
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/visual-comparison.json",
+      "sha256": "3484c3c0f38da919b7e666e554e31558925ad45296019229cd70b6492349af1b"
+    }
+  ],
+  "images": [
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-memory-1024-dark.png",
+      "surface": "impact-historical-intent-memory",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "979fde57c627f0a1c6b75810e274298479a40e1615ac3e4d39684a8815eef4fa",
+      "historical": true,
+      "sha256IndependentlyRecomputed": "979fde57c627f0a1c6b75810e274298479a40e1615ac3e4d39684a8815eef4fa",
+      "manifestHashMatches": true,
+      "bytes": 203637,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "label": "Registro de memória",
+        "icon": "brain/memory",
+        "nativeIdentity": "synthetic-memory-event",
+        "finding": "The complete Registro de memória label, memory icon, source path, separate native identity synthetic-memory-event and Evidências action are visible together. The target row is fully framed below the fixed header; adjacent Own and session rows remain distinct. Partial content at the outer scroll edges does not obscure the target."
+      },
+      "targetLabelIconIdentityAndEvidenceFullyVisible": true,
+      "captureLimit": "Static visual inspection of the captured target row; no additional interaction or numerical contrast measurement was performed."
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-own-1024-dark.png",
+      "surface": "impact-historical-intent-own",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "6bfb4a8a1c0107d35f27784d866de60c533658ba67cd726ba3aa392c5f04a87c",
+      "historical": true,
+      "sha256IndependentlyRecomputed": "6bfb4a8a1c0107d35f27784d866de60c533658ba67cd726ba3aa392c5f04a87c",
+      "manifestHashMatches": true,
+      "bytes": 197011,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "label": "Pacote Own",
+        "icon": "stack/layers",
+        "nativeIdentity": "synthetic-own-unit",
+        "finding": "The complete Pacote Own label, stack icon, source path, separate native identity synthetic-own-unit and Evidências action are visible together. The target row is centered below the fixed header with no overlap, clipping or truncation of the identity. The distinct Sessão and Registro de memória rows are also readable."
+      },
+      "targetLabelIconIdentityAndEvidenceFullyVisible": true,
+      "captureLimit": "Static visual inspection of the captured target row; no additional interaction or numerical contrast measurement was performed."
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-session-1024-dark.png",
+      "surface": "impact-historical-intent-session",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "3590af2eed091e7ba2d8ff0fedb65ae831919a4bd1ec187f40962ac1c0f78d62",
+      "historical": true,
+      "sha256IndependentlyRecomputed": "3590af2eed091e7ba2d8ff0fedb65ae831919a4bd1ec187f40962ac1c0f78d62",
+      "manifestHashMatches": true,
+      "bytes": 203930,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "label": "Sessão",
+        "icon": "speech bubble",
+        "nativeIdentity": "synthetic-impact-context-session",
+        "finding": "The complete Sessão label, speech-bubble icon, source path, separate native identity synthetic-impact-context-session and Evidências action are visible together. No target element is hidden by the fixed header or another panel. The following memory and Own entries have distinct labels, icons and identities."
+      },
+      "targetLabelIconIdentityAndEvidenceFullyVisible": true,
+      "captureLimit": "Static visual inspection of the captured target row; no additional interaction or numerical contrast measurement was performed."
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-light.png",
+      "surface": "context-preview",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "8f82bef832e01f8b6af0b52321bc23a3dfdb4f2f83c8269cd66dc2b88e812fa0",
+      "historical": false,
+      "sha256IndependentlyRecomputed": "8f82bef832e01f8b6af0b52321bc23a3dfdb4f2f83c8269cd66dc2b88e812fa0",
+      "manifestHashMatches": true,
+      "bytes": 242834,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "finding": "The right-hand Preparação de contexto panel is visible and contained. Its title and close action, all three stages Preparar/Validar/Entregar, ready-for-review state, wrapped target path, backend identity, delivery explanation, Fontes e identidade and Contexto a entregar sections are readable. The proposal title/actions on the left remain legible and do not overlap the panel.",
+        "captureLimit": "The lower part of the context body continues below the viewport and is not qualified by this image. This image alone does not prove subsequent validation, delivery or a complete interaction sequence."
+      },
+      "previousCapture": {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-light.png",
+        "sha256": "b02fb822be6f8166b5184b7ecbdcee0baee408a6550b41e309e41ff6ae189b3b",
+        "hashChanged": true,
+        "comparisonSource": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/visual-comparison.json",
+        "priorImageReopenedInThisReview": false
+      }
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-memory-1024-light.png",
+      "surface": "impact-historical-intent-memory",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "3eaeff622afde6174845d1c78228aef232f0651820d6e6e2dcd634e51b54803b",
+      "historical": true,
+      "sha256IndependentlyRecomputed": "3eaeff622afde6174845d1c78228aef232f0651820d6e6e2dcd634e51b54803b",
+      "manifestHashMatches": true,
+      "bytes": 211551,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "label": "Registro de memória",
+        "icon": "brain/memory",
+        "nativeIdentity": "synthetic-memory-event",
+        "finding": "The complete Registro de memória label, memory icon, source path, separate native identity synthetic-memory-event and Evidências action are visible together. The target row is fully framed below the fixed header; adjacent Own and session rows remain distinct. Partial content at the outer scroll edges does not obscure the target."
+      },
+      "targetLabelIconIdentityAndEvidenceFullyVisible": true,
+      "captureLimit": "Static visual inspection of the captured target row; no additional interaction or numerical contrast measurement was performed."
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-own-1024-light.png",
+      "surface": "impact-historical-intent-own",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "dafb138df028230b5f4bcfeed3ad3db5fdbc60ce5c3453908fb2e590d3ee9cd4",
+      "historical": true,
+      "sha256IndependentlyRecomputed": "dafb138df028230b5f4bcfeed3ad3db5fdbc60ce5c3453908fb2e590d3ee9cd4",
+      "manifestHashMatches": true,
+      "bytes": 204708,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "label": "Pacote Own",
+        "icon": "stack/layers",
+        "nativeIdentity": "synthetic-own-unit",
+        "finding": "The complete Pacote Own label, stack icon, source path, separate native identity synthetic-own-unit and Evidências action are visible together. The target row is centered below the fixed header with no overlap, clipping or truncation of the identity. The distinct Sessão and Registro de memória rows are also readable."
+      },
+      "targetLabelIconIdentityAndEvidenceFullyVisible": true,
+      "captureLimit": "Static visual inspection of the captured target row; no additional interaction or numerical contrast measurement was performed."
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-session-1024-light.png",
+      "surface": "impact-historical-intent-session",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "882750ebcfa33f2c7bca25b108faad03b2e83c58b2cd23f31790707d651c1106",
+      "historical": true,
+      "sha256IndependentlyRecomputed": "882750ebcfa33f2c7bca25b108faad03b2e83c58b2cd23f31790707d651c1106",
+      "manifestHashMatches": true,
+      "bytes": 212068,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "label": "Sessão",
+        "icon": "speech bubble",
+        "nativeIdentity": "synthetic-impact-context-session",
+        "finding": "The complete Sessão label, speech-bubble icon, source path, separate native identity synthetic-impact-context-session and Evidências action are visible together. No target element is hidden by the fixed header or another panel. The following memory and Own entries have distinct labels, icons and identities."
+      },
+      "targetLabelIconIdentityAndEvidenceFullyVisible": true,
+      "captureLimit": "Static visual inspection of the captured target row; no additional interaction or numerical contrast measurement was performed."
+    },
+    {
+      "path": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1024-light.png",
+      "surface": "impact-orientation",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "396a6500e4216c5a58df3edc2fa80cb7ccb572e3e3da58f372f97bb5d240aadd",
+      "historical": true,
+      "sha256IndependentlyRecomputed": "396a6500e4216c5a58df3edc2fa80cb7ccb572e3e3da58f372f97bb5d240aadd",
+      "manifestHashMatches": true,
+      "bytes": 202697,
+      "imageSize": [
+        1024,
+        900
+      ],
+      "actuallyViewed": true,
+      "reviewStatus": "PASS_VISIBLE_SCOPE",
+      "observed": {
+        "finding": "The captured Own evidence body is legible: Pacote Own, Verificado, the qualification that verification concerns the recorded revision rather than the current working tree, native identity, version digest, captured/source revisions, read identity and recorded SKILL.md artifact are visible. Columns and long digests fit the captured width; no new objective defect is visible in this body.",
+        "captureLimit": "This is a scrolled detail body: its top inspector heading/close control are outside this image. The artifact action label is visible at the lower scroll edge; the complete lower border and below-fold content are not separately qualified by this crop."
+      },
+      "previousCapture": {
+        "path": "/workspace/scratch/3e440060a569/atlas-ci/r9-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1024-light.png",
+        "sha256": "b52aadbb5ba84a1092d63a1e4a197f21ebfac7cc55b9361ca0cec72e28a53c05",
+        "hashChanged": true,
+        "comparisonSource": "/workspace/scratch/3e440060a569/atlas-ci/r10-visual/visual-comparison.json",
+        "priorImageReopenedInThisReview": false
+      }
+    }
+  ],
+  "limits": [
+    "Eight actual PNGs were viewed, not the entire 275-image artifact.",
+    "No product test, browser session, CI dispatch, code edit or repository edit was performed for this review.",
+    "Runtime pass counts and other agents' reviews are not substituted for actual pixels outside these eight images.",
+    "No UX-FIND session, whole-checkout benchmark or campaign-wide acceptance is inferred.",
+    "Numerical accessibility contrast and behavior outside the captured viewport were not measured."
+  ]
+}

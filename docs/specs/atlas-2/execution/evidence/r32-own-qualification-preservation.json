@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-own-hierarchy-qualification-archive",
+  "path": "/workspace/scratch/e5f14cf0a24f/atlas-r32-own/own-hierarchy-qualification.tar.gz",
+  "bytes": 1076333,
+  "sha256": "8ef752de059c7cb6be11289249f1b0bbae935a78cbc8631d38007caebf656c2e",
+  "compression": "gzip level 9, mtime 0; USTAR regular members, sorted paths, uid/gid 0, mtime 0, mode 0644",
+  "membersCount": 64,
+  "uncompressedMemberBytes": 70294342,
+  "members": [
+    {
+      "path": "atlas-r32-own/MANIFEST.json",
+      "bytes": 13286,
+      "sha256": "a145aee33d16b191c9a352d0bac72795a51d044f01b909747933c7096ef406e4"
+    },
+    {
+      "path": "atlas-r32-own/fix-manifest.json",
+      "bytes": 972,
+      "sha256": "f27e56c329f7b9a1f2fbbdc78eb10db1971efdb1c2e345be91f2488798631495"
+    },
+    {
+      "path": "atlas-r32-own/hierarchy-mutation-protocol.md",
+      "bytes": 4371,
+      "sha256": "ffc5714d8f5eb0118863195a6f9277f2ffca51282dc1a60ad26d82a2c7e321bd"
+    },
+    {
+      "path": "atlas-r32-own/hierarchyMutations.ci-run.json",
+      "bytes": 176,
+      "sha256": "702688488c75c9a3d1485bae8d2d22d6e700456b684361291088508138a47b82"
+    },
+    {
+      "path": "atlas-r32-own/inspect_own_profile.py",
+      "bytes": 3323,
+      "sha256": "fbe8c56be6fea6c63d3b5602537c4f58497e9c5f278c14206ac796bd4be33383"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/atlasGuard.log",
+      "bytes": 148563,
+      "sha256": "de77832292f2c4aa8f16185208ce373e9b14e40dd16940a697980cf5ebd6879f"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/atlasHttp.log",
+      "bytes": 94509,
+      "sha256": "dd04a353abbdea2f7c517079897097ec59d1625c406b1fa9b819a215e05c38c7"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/boundaryConsumer.log",
+      "bytes": 69885,
+      "sha256": "8f0e98b03d3fbf05e3aa9b572e32a8073704f9d1458922d0fc276f30ca4136f6"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/combinedTypes.log",
+      "bytes": 70342,
+      "sha256": "5498ec4a343a9a2b39e683fe3b85c2ff59bf6c44cd845be2be38bf0d8f213898"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/destination-guard-logs-manifest.json",
+      "bytes": 749,
+      "sha256": "8568734a657f1245eea45ce934a88039f6338e03dc9be5ea4864abe01d33df99"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/destination-guard-review.json",
+      "bytes": 557,
+      "sha256": "a4b3bff52ca10f707ab9c540c240845c9db367fffb244d7b1dcb03e9f3b7f5e6"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/guards.log",
+      "bytes": 185099,
+      "sha256": "223ce73bb5fd9db44558c0c4ada342749abf7582a633e0d62b5099773c3e8480"
+    },
+    {
+      "path": "atlas-r32-own/installed-gates/review.json",
+      "bytes": 4522,
+      "sha256": "afc23fa67acb931ffa3aa612c2f76994005fbc3ff71458a73748e8a6d145f04f"
+    },
+    {
+      "path": "atlas-r32-own/module-equivalence.json",
+      "bytes": 2000,
+      "sha256": "53c493c39c9689765b87efa7482ff4a0d2c342bf6f2ef9b0fa84bf8f284ce58e"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/aliased-view.json",
+      "bytes": 3180,
+      "sha256": "c657e553758959b6021d0217d983ae6cbaa0b76819e8e4cfeae21187ce059485"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/atlas-hierarchy-mutation.test.ts",
+      "bytes": 15253,
+      "sha256": "f6cf62a0072b20bd4e65dff92086467fd163125e4792ef96c79150d6b1f29866"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/intact-after.json",
+      "bytes": 2043,
+      "sha256": "7b2ae4f0124b519995b244130b9eaaf3b5181a67cf1fb5f390dc20274ede9d27"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/intact-before.json",
+      "bytes": 2042,
+      "sha256": "283823c1a61ac8fccfe470755c61feff54a26c4832c0b5cac046f136e63e3494"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/receipt.json",
+      "bytes": 2082,
+      "sha256": "9b5aad03e20e0a053bdcb29b095a72198c6077372fcbb1e90aef7739b862b9e3"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/review.json",
+      "bytes": 3759,
+      "sha256": "d8175d846bdf3e7641c124f3c226d34097f7e5be249e3fbf3134a7c51454e6a1"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/stale-across-builds.json",
+      "bytes": 3218,
+      "sha256": "79166563e47047eaf2338ceb296dcd956875e7b3cbfc74f839684a74ad4e3fe0"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/workflow.log.gz",
+      "bytes": 20704,
+      "sha256": "3bb7c1ace86ad1db01f46a4bb831a17521b85e3b4d4f863631506558d2e8aef0"
+    },
+    {
+      "path": "atlas-r32-own/mutation-final/wrong-digest.json",
+      "bytes": 5401,
+      "sha256": "775e935b64c0445628c017d5aaaaadb052dc7237a02f89d8520e587d913f2ab6"
+    },
+    {
+      "path": "atlas-r32-own/mutation-first/aliased-view.json",
+      "bytes": 3189,
+      "sha256": "275ed17e08a949c654866f64282b765f425d910f6e38221545cc5f1ed194bbe2"
+    },
+    {
+      "path": "atlas-r32-own/mutation-first/atlas-hierarchy-mutation.test.ts",
+      "bytes": 15246,
+      "sha256": "0e3ed39c8bdae7ad3998c654737368372b7402fe7809d626bf4fbbbdb9f89f1c"
+    },
+    {
+      "path": "atlas-r32-own/mutation-first/intact-before.json",
+      "bytes": 2042,
+      "sha256": "e136fe23776611ea76c5d6a5449509ccc3dbec5a58d3ad69d2928a01cfd50ddb"
+    },
+    {
+      "path": "atlas-r32-own/mutation-first/receipt.json",
+      "bytes": 1464,
+      "sha256": "748739e43fc13870fdfed9a7d3b5b9de9932d2e4337ee1a283e18a06eacc177c"
+    },
+    {
+      "path": "atlas-r32-own/mutation-first/review.json",
+      "bytes": 1814,
+      "sha256": "e7fb55d6b94ca9f9ef8ee411653dad9f5e7c3418c287fcf15356990d7137c3ea"
+    },
+    {
+      "path": "atlas-r32-own/mutation-first/workflow.log.gz",
+      "bytes": 20368,
+      "sha256": "d971fd90bfe29e203f79eb5fb5b4d0277705f63654b0924ac6f2c2f9fd3a2000"
+    },
+    {
+      "path": "atlas-r32-own/mutation-first/wrong-digest.json",
+      "bytes": 5401,
+      "sha256": "a9f2c1c462cbcb9d02b11968830c2c2fdca517cdae56fd9e6d9e2aff22b151c2"
+    },
+    {
+      "path": "atlas-r32-own/mutation-manifest-first.json",
+      "bytes": 881,
+      "sha256": "f756a30c4552279a8317f198b5d656a203d543d567f1a20b5922b7f3a8a3f484"
+    },
+    {
+      "path": "atlas-r32-own/mutation-manifest.json",
+      "bytes": 1180,
+      "sha256": "dd3770fa6e114962da5cad766294fc86afa4591ba2f11f4c66cd548fd9c06981"
+    },
+    {
+      "path": "atlas-r32-own/native-after/atlas-native-preparation-receipt.json",
+      "bytes": 14714,
+      "sha256": "9b96b6abc1acb24eb441ba83ec60323757927f2ed609bf528e0206ce23749248"
+    },
+    {
+      "path": "atlas-r32-own/native-after/atlas-native-process-exit.json",
+      "bytes": 783,
+      "sha256": "a4e53508b89c2c5286a61bd5338c054ee04b5e363e97bf2a0a13e53246d6481c"
+    },
+    {
+      "path": "atlas-r32-own/native-after/atlas-native-receipt.json",
+      "bytes": 14937,
+      "sha256": "58d912f9a23e47c6f6e642dabdbda60bec8ae1afbf2c1509252a8e3a2149cca2"
+    },
+    {
+      "path": "atlas-r32-own/native-after/atlas-native.log",
+      "bytes": 9304,
+      "sha256": "ab512e3f990da63e4df7819a01ca1c8852cc5bf0aa1b19680b36bb48847e0751"
+    },
+    {
+      "path": "atlas-r32-own/native-after/atlas-own-http-profile-receipt.json",
+      "bytes": 4498,
+      "sha256": "504d60b217aa29eb470b21eaa8077473880e5202bdf8c74c7338527bd99b488d"
+    },
+    {
+      "path": "atlas-r32-own/native-after/atlas-own-profile-response.json",
+      "bytes": 7322,
+      "sha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16"
+    },
+    {
+      "path": "atlas-r32-own/native-after/atlas-own-profile.json",
+      "bytes": 33752481,
+      "sha256": "867b0494d662c4c7905a60a1d8806046d1991616a577871cce773f6a97335027"
+    },
+    {
+      "path": "atlas-r32-own/native-after/extraction-manifest.json",
+      "bytes": 2150,
+      "sha256": "4908a32f87145b0d4a4e4ea03a06bf90c36e309b8019a7ca66578ecf02ddb2ab"
+    },
+    {
+      "path": "atlas-r32-own/native-after/profile-analysis.json",
+      "bytes": 12354,
+      "sha256": "d104b8cf43d6896a7b533f5d290d664ac8008deae4e44a600959fdf589b3c2e7"
+    },
+    {
+      "path": "atlas-r32-own/native-after/review.json",
+      "bytes": 5290,
+      "sha256": "d4969918bcd9ca1087f759aaa10ffd07224e1966e70589803e38f84274ef8a45"
+    },
+    {
+      "path": "atlas-r32-own/native-after/workflow-job.log",
+      "bytes": 114112,
+      "sha256": "6e316b91b8c7a82f1afa37f34f01743cf1caff9cf703faea0504247ea874dfac"
+    },
+    {
+      "path": "atlas-r32-own/native-profile-review.json",
+      "bytes": 5301,
+      "sha256": "7678992be0f4a8aef41c7a1f3a3f3826d9249b64756df5eb06f76bea3dee2375"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-native-preparation-receipt.json",
+      "bytes": 14714,
+      "sha256": "bfb1d1cea9fddd891cd1bb1243c1a5cbf420c830149b11f2424c2f70561507f6"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-native-process-exit.json",
+      "bytes": 778,
+      "sha256": "79f3e4d2f01e4eaaedcd06616017a30cc4b9b7c5fe3daa22c571273d8fe418fb"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-native-receipt.json",
+      "bytes": 14937,
+      "sha256": "f6b04dbc81d72b659b51803373fa1181a837a2668edf8e0ee3a5a71e8c208105"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-native.log",
+      "bytes": 9265,
+      "sha256": "2b23cd60a34668468456e97a8561d0dc80c6fefa6393bbb79ebae7c90d385354"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-own-http-profile-receipt.json",
+      "bytes": 4500,
+      "sha256": "ed0748e00e83e2fcde893cfeba9b3ecc57f613879df6f07d2539b342de76083d"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-own-profile-response.json",
+      "bytes": 7322,
+      "sha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16"
+    },
+    {
+      "path": "atlas-r32-own/native/atlas-own-profile.json",
+      "bytes": 34906704,
+      "sha256": "e36829c97fd99519ba30c375ed472ec16f21436180cd3a7b550bac739f5de0dc"
+    },
+    {
+      "path": "atlas-r32-own/native/callsite-analysis.json",
+      "bytes": 1473,
+      "sha256": "905149a8cb459daea6d451378dbd5a472356102bb977ce6ed9d9d71b008816ef"
+    },
+    {
+      "path": "atlas-r32-own/native/extraction-manifest.json",
+      "bytes": 2185,
+      "sha256": "25e13b4fde9552f9aebb7d43d7d84a5f508fb48b98daf6b79429f20e41d143e5"
+    },
+    {
+      "path": "atlas-r32-own/native/profile-analysis.json",
+      "bytes": 12345,
+      "sha256": "7d4159683942468efd823d3b22681c4b2c0458cb62c20b8245afb45baa9b04ee"
+    },
+    {
+      "path": "atlas-r32-own/native/workflow-job.log",
+      "bytes": 112567,
+      "sha256": "19a8b6900c8b0ec0343eb1b082743ebd3da61c90a6825ecf6c44149fb0706bf6"
+    },
+    {
+      "path": "atlas-r32-own/nativeOwnProfile.ci-run.json",
+      "bytes": 238,
+      "sha256": "61cce6380e96f27c9e1dff4b483d18cfee1e256699f054a96fe39f9246e90b14"
+    },
+    {
+      "path": "atlas-r32-own/nativeOwnProfileAfter.ci-run.json",
+      "bytes": 238,
+      "sha256": "61cce6380e96f27c9e1dff4b483d18cfee1e256699f054a96fe39f9246e90b14"
+    },
+    {
+      "path": "atlas-r32-own/official-boundary-review.json",
+      "bytes": 9030,
+      "sha256": "eccd40582d93d7c53cb69371de3d43fc9c5b14e339d14c822b1139069020ecd9"
+    },
+    {
+      "path": "atlas-r32-own/official-boundary/provenance.json",
+      "bytes": 91856,
+      "sha256": "98e9e719ebf3b15ad26d555d2ec7e3bf1fc0b4e74615c8a31c726286fd6fc48d"
+    },
+    {
+      "path": "atlas-r32-own/own-hierarchy-fix.patch",
+      "bytes": 7209,
+      "sha256": "40a686d90027517199515ae781607b63fa9fa7df261968df6d4235da26421695"
+    },
+    {
+      "path": "atlas-r32-own/own-hierarchy-qualification.json",
+      "bytes": 5567,
+      "sha256": "44d2bd5d62b2f513d8567c8fdc0ca2f9a6ffe534969ce4c51ea7ecbf5fefb817"
+    },
+    {
+      "path": "atlas-r32-own/own-hierarchy-qualification.md",
+      "bytes": 13721,
+      "sha256": "b5eb3325624996a59552f764653e8a8bd2a44005aa1a3de3592600abbecd7ca6"
+    },
+    {
+      "path": "atlas-r32-own/quality-review.json",
+      "bytes": 3419,
+      "sha256": "8546593470fbc4ef3a41366e62dab1d363194cd69555a05bfc000871eb923d37"
+    },
+    {
+      "path": "atlas-r32-own/quality-workflow.log",
+      "bytes": 425407,
+      "sha256": "ee8b442ecb96455a5f8d47cde10a0820aba68a3715da6d63c174a6554777fc0b"
+    }
+  ],
+  "excludedLinkedEvidence": {
+    "officialProducerZip": {
+      "artifactId": 15681132365,
+      "bytes": 440178,
+      "sha256": "4a1e7d469059b0d575dfe5b1fc70488530b72796790ef4b1b46ba9d9b5fe9cdd",
+      "reason": "Already published durably; exact provenance and all hashes included, ZIP and generated bundles not duplicated"
+    },
+    "beforeNativeZip": {
+      "artifactId": 15680666791,
+      "bytes": 1410846,
+      "sha256": "07956994c82e30881a9fa92c4ddf5a22ad6f7e8dc9b6776a73027745cd1f1e0a",
+      "reason": "Selected original raw evidence, including entire profile, included directly"
+    },
+    "afterNativeZip": {
+      "artifactId": 15682227221,
+      "bytes": 1434246,
+      "sha256": "dfb233a2b472a31fa07d3f7f7a38abb62e120ed4012819770b602f52798e0f99",
+      "reason": "Selected original raw evidence, including entire profile, included directly"
+    },
+    "originalProfileTarGz": {
+      "bytes": 405863,
+      "sha256": "75ff1b4f836406f675e7d0ddd6b666ba3dd415a00ff94673ef83de426f430a61",
+      "publishedIn": "826b59ca903938d7b8733424d52e540f2a60bf99",
+      "reason": "Raw members represented directly, not nested"
+    },
+    "duplicateTransportPayloads": {
+      "reason": "Decoded JSON log transport payloads omitted after verifying exact UTF-8 log content; each full workflow log included once"
+    }
+  },
+  "verified": "Entire archive reopened; exact member set and every original byte verified; raw profile hashes, body hashes, mutation report hashes and lossless workflow decompression checked",
+  "functionalQualification": "PASSED",
+  "latencyImprovement": "NOT_DEMONSTRATED",
+  "globalAtlasAcceptance": "NOT_GRANTED",
+  "localProductExecution": false,
+  "remoteMutationsByThisAgent": false
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01T06:34:46.695605+00:00",
+  "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+  "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+  "snapshot": "dabc75eb5901cc33cf243a1a4bf48b3b33197dc1",
+  "snapshotTree": "dcd00861bdf8a6733f13f960f6ff5aed82b4bf4a",
+  "runId": 46587162824,
+  "jobId": 142435741041,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587162824",
+  "sourceValidation": {
+    "parent": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+    "rootTreeDifferences": [
+      ".ci-run.json"
+    ],
+    "method": "GitHub Git commit and root tree APIs; compared snapshot to product source"
+  },
+  "artifactId": 15458585281,
+  "archive": "review-workspace:r2-visual.zip",
+  "archiveSha256": "b01cc610bca154f1b6ee520d78146bdb8badcce59100bfc18ccc8ef3c5a9ce0a",
+  "runtime": {
+    "path": "test-ci-evidence/playwright-runtime.json",
+    "sha256": "2e5c77921c9ac5ead20caaf7e0b55bce8d0723efb6d654af20b2e3957284dbdc",
+    "stats": {
+      "startTime": "2026-12-01T06:02:09.266Z",
+      "duration": 216321.97,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "projects": [
+      {
+        "name": "chromium",
+        "retries": 0,
+        "repeatEach": 1
+      }
+    ]
+  },
+  "integrity": {
+    "pngHashesChecked": 209,
+    "pngHashMismatches": [],
+    "navigationCapturesChecked": 0,
+    "navigationViolations": [],
+    "geometryViolations": [],
+    "unexpectedEndpoints": [],
+    "unexpectedBrowserErrors": [],
+    "expectedConsoleErrorsObserved": [
+      {
+        "manifest": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "type": "console",
+        "message": "Atlas investigation label update refused conflict"
+      }
+    ]
+  },
+  "manifests": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "ce0b570bb4667189162cda0c58a4d9cc91b2a4eea94bf925c00ddfd4904cceb1",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "f6f94624760ffe5d9b860312d1ea0f98b22718262ea7708b7ac32b5410486b72",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 40,
+      "panels": 0,
+      "browserErrors": [
+        {
+          "type": "console",
+          "message": "Atlas investigation label update refused conflict"
+        }
+      ],
+      "expectedConsoleErrors": {
+        "Atlas investigation label update refused conflict": 1
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "ce9e4d05062f669aa79ec66f7d6973121255faf05b6a628b5d1f2a90f7aa918d",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "3a51bf6d4cde9454481cd3cc7a10f19681690cc69fee39407cd5ce648000184e",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "sha256": "7e6f497f73a47396514580bbb8ee984f3cd1879b579577213038d65fcdc2a2c8",
+      "variant": null,
+      "automation": "PASS",
+      "captures": 12,
+      "panels": 2,
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "47f9cb9299009d7656ac80709bed40bdf4f4937346b7f3cec36d14b7415b5cf3",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "adde1bdbca3817badf93f0ae6508992a06e920f8e0d22346442a981bf2872b68",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "expectedConsoleErrors": {}
+    }
+  ],
+  "reviewedPngs": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-source-current-file-1024-light.png",
+      "surface": "source-current-file",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "e9234b6803bd23d09fc3225f7979086b5ab5416df95fe1d56afb0c9bde47d785",
+      "perspectiveNavigation": null
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-source-current-file-1024-dark.png",
+      "surface": "source-current-file",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "b8ef3367b5d98f7594a504fde3d8c10b3d63a5cbe7b54877d9fadff44e69785e",
+      "perspectiveNavigation": null
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-390-light.png",
+      "surface": "flow-step-one",
+      "width": 390,
+      "theme": "light",
+      "sha256": "f4838d5b46e3a712295bd5cdbe5d381ca1a2e48c754d18ac2fdee7ce79d3b570",
+      "perspectiveNavigation": null
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-390-dark.png",
+      "surface": "flow-step-one",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "ab717a365d26223b5a9aa6896bd590b754e285ce547f6f75cbe4a3b5b5790f22",
+      "perspectiveNavigation": null
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-context-recovery-pending-1440-light.png",
+      "surface": "context-recovery-pending",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "e8194afb774d7d9b04b8f7be8779298f5c0c11138fd5118cfbd62343e44b7fd7",
+      "perspectiveNavigation": null
+    }
+  ],
+  "technicalVisualReview": "No new objective issue found in the specifically reviewed PNGs",
+  "humanFormativeAcceptance": false,
+  "codeChangesDuringReview": [],
+  "limits": [
+    "Visual review is limited to the PNGs explicitly listed; 209-image hash verification is not a claim of visually reviewing every image.",
+    "Synthetic UI fixtures establish layout and declared interaction evidence, not native authority or production service correctness.",
+    "The original manifests retain their separate human acceptance status.",
+    "R1 and R2 retain their own immutable sources and are not reattributed to this source."
+  ],
+  "findings": [
+    "Source-current-file 1024 light/dark: notice and long revision hash wrap within the source panel; controls and close action remain contained.",
+    "Flow-step-one 390 light/dark: reading layout, step controls and Save/Export actions remain within available width.",
+    "Context-recovery-pending 1440/light: the preparation panel shows its loading state without an operation retry action while loading.",
+    "This source predates the active-tab reveal change and its five-option geometry checks. That later behavior is qualified by C22, not retroactively by R2."
+  ],
+  "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587162824/artifacts/15458585281",
+  "pathConvention": "PNG, runtime and manifest paths are relative to the identified Actions artifact. review-workspace references identify review-only intermediate files, not claimed artifact members."
+}

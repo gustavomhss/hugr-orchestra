@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "repository": "gustavomhss/hugr-orchestra",
+  "canonicalPath": "docs/specs/atlas-2",
+  "contractCommit": null,
+  "contractCommitResolution": "Resolver pelo Git o commit publicado que contém PLAN.md, CONTRACTS.md e acceptance.json de AT2-R1; não inserir autoSHA nestes arquivos.",
+  "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+  "sourcePlan": "PLAN.md",
+  "scope": {
+    "purpose": "Registro das correções R01–R10 e de suas provas futuras.",
+    "campaignContinuesAt": "PLAN.md §16",
+    "executionStatus": "PENDING",
+    "implementationClaimed": false,
+    "executionStarted": false,
+    "note": "Os 17 WPs deste registro não substituem os demais pacotes da campanha."
+  },
+  "authority": {
+    "canonical": "Documentos desta revisão no commit imutável do GitHub.",
+    "pages": "Apresentação com ligação ao commit canônico.",
+    "acceptanceChain": [
+      "critério versionado",
+      "WP",
+      "commit de implementação",
+      "evidência"
+    ],
+    "changeRule": "Nova revisão lista os WPs afetados e só passa a regê-los por adoção explícita; mudança editorial não invalida aceite."
+  },
+  "workPackageRules": {
+    "bindingRequiredBeforeStart": [
+      "executor",
+      "reviewer",
+      "contractCommit"
+    ],
+    "bindingMeaning": "owner identifica responsabilidade funcional; executor/reviewer null não representam sessão ou atribuição iniciada.",
+    "entryCriteria": [
+      "Vincular executor e revisor concretos.",
+      "Resolver contractCommit e conferir o delta do commit de partida sem reabrir toda a campanha."
+    ],
+    "dependencySemantics": "dependsOn aponta uma saída e a fase em que ela é consumida, não exige encerrar o WP produtor inteiro. Protótipos necessários a BASE podem avançar; multiplicação da solução requer B01–B08 aprovados.",
+    "outputIdentifiers": "Rótulos de entregáveis de planejamento; não afirmam a existência de APIs.",
+    "qualityStandards": [
+      "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+      "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+      "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+    ],
+    "DoD": [
+      "Entregas e critérios do WP satisfeitos.",
+      "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+      "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+      "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+    ],
+    "formatChangeRule": "Antes da escrita, declarar none ou os formatos alterados; null significa declaração de execução ainda pendente.",
+    "blockedRule": "Dependência externa indisponível gera BLOCKED com motivo e condição concreta de retomada.",
+    "contractBinding": {
+      "contractRevision": "AT2-R1",
+      "contractCommit": null,
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "resolution": "Todos os WPs herdam esta revisão/base; resolver e vincular o commit canônico antes do início, sem autoSHA."
+    },
+    "invariants": [
+      "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+      "O aceite documental não é evidência de execução."
+    ]
+  },
+  "findings": [
+    {"id":"R01","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Gate único BASE e fatia visual real","planSections":["16","20"],"workPackages":["AT2-BASE-GATE"],"gates":["B01","B02","B03","B04","B05","B06","B07","B08"],"evidence":[]},
+    {"id":"R02","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"ReadManifest, identidade composta e cache por operação","planSections":["9","14"],"workPackages":["AT2-BASE-READ"],"gates":["AT2-G01"],"evidence":[]},
+    {"id":"R03","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Cobertura por universo, extração, travessia e apresentação","planSections":["6","14"],"workPackages":["AT2-BASE-READ","AT2-INV-IMPACT"],"gates":["AT2-G02"],"evidence":[]},
+    {"id":"R04","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Causa e testemunho por revisão de cada inclusão","planSections":["6"],"workPackages":["AT2-INV-IMPACT"],"gates":["AT2-G03"],"evidence":[]},
+    {"id":"R05","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Retomada origin-bound, current-memory explícito e idempotência","planSections":["12"],"workPackages":["AT2-ORQ-RESUME"],"gates":["AT2-G04"],"evidence":[]},
+    {"id":"R06","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Produtores, persistência, autoridade e portas novas","planSections":["21"],"workPackages":["AT2-BASE-CAP"],"gates":["B02","B04"],"evidence":[]},
+    {"id":"R07","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Encontrabilidade por finalidade e tela em corpus heterogêneo","planSections":["18","21"],"workPackages":["AT2-EXP-FIND","AT2-NAR-SCREEN"],"gates":["AT2-UX-FIND"],"evidence":[]},
+    {"id":"R08","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Barra da investigação e preparationTarget independente","planSections":["3","12","14"],"workPackages":["AT2-BASE-UX","AT2-ORQ-CONTEXT"],"gates":["AT2-UX-TARGET"],"evidence":[]},
+    {"id":"R09","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Contrato canônico GitHub e Pages como apresentação","planSections":["17"],"workPackages":["AT2-BASE-GATE"],"gates":["B07"],"evidence":[]},
+    {"id":"R10","planningStatus":"RESOLVED_IN_PLAN","executionStatus":"PENDING","resolution":"Compatibilidade após escrita e reversão por formato","planSections":["17"],"workPackages":["AT2-END-MIGRATE"],"gates":["AT2-MIG-WRITE"],"evidence":[]}
+  ],
+  "baseExit": {
+    "status": "PENDING",
+    "rule": "Um único gate: todos os itens B01–B08 passam com a evidência exigida; aprovação documental não os aprova.",
+    "items": [
+      {
+        "id": "B01",
+        "title": "Perfil de lançamento fechado",
+        "status": "PENDING",
+        "owner": "Coordenação",
+        "criterion": "Perfil e fronteiras do host confrontados com o commit de partida.",
+        "evidence": [],
+        "remaining_work": "Conferir Orchestra, fontes, relações, granularidades e extratores."
+      },
+      {
+        "id": "B02",
+        "title": "Capacidades inventariadas",
+        "status": "PENDING",
+        "owner": "Contratos",
+        "criterion": "Onze rotas, dezoito ações e capacidades novas com porta, classificação, WP e responsável.",
+        "evidence": [],
+        "remaining_work": "Confrontar inventário com as capacidades reais."
+      },
+      {
+        "id": "B03",
+        "title": "Leitura coerente",
+        "status": "PENDING",
+        "owner": "Dados",
+        "criterion": "ReadManifest, IDs e cobertura contratados; objeto real coerente; AT2-G01 aprovado na leitura.",
+        "evidence": [],
+        "remaining_work": "Implementar e provar a fronteira de leitura."
+      },
+      {
+        "id": "B04",
+        "title": "Escrita e persistência delimitadas",
+        "status": "PENDING",
+        "owner": "Contratos",
+        "criterion": "Produtor, armazenamento, autoridade, revisão esperada, resultado e compatibilidade de cada escrita documentados.",
+        "evidence": [],
+        "remaining_work": "Conferir contratos existentes e registrar adaptações delimitadas."
+      },
+      {
+        "id": "B05",
+        "title": "Host contratado",
+        "status": "PENDING",
+        "owner": "Integração do host",
+        "criterion": "Preparação, validação, publicação e retomada com entradas/saídas, autorização, recibo e reconciliação; lacunas atribuídas.",
+        "evidence": [],
+        "remaining_work": "Confrontar portas e atribuir integração futura; não exige antecipá-la."
+      },
+      {
+        "id": "B06",
+        "title": "Layout e orçamento decididos",
+        "status": "PENDING",
+        "owner": "Exploração",
+        "criterion": "Baseline medido no corpus/ambiente declarado, orçamento fixado e experimento de layout encerrado.",
+        "evidence": [],
+        "remaining_work": "Medir custos e registrar escolha; metas propostas não são resultados."
+      },
+      {
+        "id": "B07",
+        "title": "Aceite congelado",
+        "status": "PENDING",
+        "owner": "Validação",
+        "criterion": "Doze jornadas, quatro percursos, casos adversos, metas, referências visuais e gates do repositório ligados à revisão.",
+        "evidence": [],
+        "remaining_work": "Fixar corpus/protocolo e registrar vínculos do aceite."
+      },
+      {
+        "id": "B08",
+        "title": "Fatia vertical real aceita",
+        "status": "PENDING",
+        "owner": "UX e exploração",
+        "criterion": "Unidade → nó → inspector → fato/ownership → evidência → retorno; três referências visuais verificadas.",
+        "evidence": [],
+        "remaining_work": "Produzir seis capturas principais em 1440/1024 px, verificação transversal no segundo tema e aceite independente."
+      }
+    ]
+  },
+  "gates": [
+    {"id":"AT2-G01","status":"PENDING","owner":"Dados","planSections":["9","14"],"workPackages":["AT2-BASE-READ","AT2-INV-QUERY","AT2-INV-ARTIFACT"],"fixtures":[{"id":"manifest-fixed-head","spec":"Mesmo HEAD; alterar conhecimento/Own consumidos e depois somente o índice. Manter resultado salvo anterior e operações normalizadas identificadas."}],"expected":["manifestId muda quando uma fonte consumida muda; horário/apresentação não definem identidade.","Cache distingue manifesto e operação; não usa apenas Git HEAD ou OwnSnapshot.","Resultado salvo anterior é preservado; reexecução produz outro registro."],"evidence":[],"result":null},
+    {"id":"AT2-G02","status":"PENDING","owner":"Dados e grafo","planSections":["6"],"workPackages":["AT2-BASE-READ","AT2-INV-IMPACT"],"fixtures":[{"id":"coverage-gaps","spec":"Referência de alvo desconhecido fora da closure conhecida capaz de esconder consumidor, região não extraída e intermediário oculto apenas por filtro visual."}],"expected":["Universo, extração, travessia e apresentação são informados separadamente.","Lacuna que pode esconder consumidor impede complete; primitiveCoverage continua identificado como sinal da primitiva.","Ocultar intermediário, paginar ou agregar não altera o alcance analítico; caminhos continuam justificáveis."],"evidence":[],"result":null},
+    {"id":"AT2-G03","status":"PENDING","owner":"Grafo","planSections":["6"],"workPackages":["AT2-INV-IMPACT"],"fixtures":[{"id":"cross-revision-path","spec":"A → B somente na base; B → C somente no destino; incluir também ancestral de composição, consumidor de código e caso afetado somente por conhecimento."}],"expected":["Nenhum testemunho declara A → B → C como caminho observado.","Cada ImpactInclusion identifica causa, camada, manifesto, lado da revisão, testemunho e cobertura.","Composição, dependência de código e conhecimento permanecem causas distintas; deduplicação visual conserva explicações."],"evidence":[],"result":null},
+    {"id":"AT2-G04","status":"PENDING","owner":"Integração do host","planSections":["12"],"workPackages":["AT2-ORQ-RESUME"],"fixtures":[{"id":"origin-bound-attempts","spec":"Duas tentativas da mesma tarefa e seat com folds/contextos distintos, memória posterior, origem ausente ou ambígua e repetição/reconciliação do mesmo operationId."}],"expected":["origin-bound entrega o fold/contexto anunciado da tentativa escolhida; governança atual aparece separada.","current-memory exige escolha explícita; vínculo ausente ou ambíguo impede origin-bound.","Recibo liga nova sessão e entrega ao operationId; repetição/reconciliação não cria segunda sessão."],"evidence":[],"result":null},
+    {"id":"AT2-UX-FIND","status":"PENDING","owner":"UX e catálogo","planSections":["18"],"workPackages":["AT2-EXP-FIND","AT2-NAR-SCREEN"],"fixtures":[{"id":"findability-corpus","spec":"Seis objetos reais: nome técnico, dois arquivos homônimos, componente compartilhado e objeto sem fatos; corpus/protocolo fixados em BASE."}],"protocol":{"plannedSessions":5,"taskSpecs":["Encontrar uma parte pela finalidade de produto.","Partir de uma tela reconhecível até a implementação."],"providedHints":"Sem caminho, ID ou unidade; pessoas não conhecem os caminhos escolhidos.","sessions":[]},"expected":["Em cada tarefa, pelo menos quatro de cinco pessoas encontram objeto e evidência corretos em até 240 segundos, sem orientação.","Registrar tempo, intervenções e confusões; resultado é formativo, não estatística universal.","Meta só muda por revisão explícita anterior à avaliação."],"evidence":[],"result":null},
+    {"id":"AT2-UX-TARGET","status":"PENDING","owner":"UX e integração do host","planSections":["3","12","14"],"workPackages":["AT2-BASE-UX","AT2-ORQ-CONTEXT"],"fixtures":[{"id":"target-after-inspection","spec":"Investigar impacto de A; selecionar B; abrir fato/ownership; preparar contexto e voltar. Incluir mudança de escopo/revisão com rascunho aberto."}],"expected":["scope, selection, impactOrigin e preparationTarget permanecem distintos.","Seleção de B não altera origem A nem preparationTarget; a prévia explicita o alvo e permite escolha deliberada.","Rascunho preserva origem; atualização de composição é explícita; retorno restaura contexto sem reexecutar automaticamente.","Alvo anunciado corresponde ao pacote e ao recibo de entrega."],"evidence":[],"result":null},
+    {"id":"AT2-MIG-WRITE","status":"PENDING","owner":"Integração e validação","planSections":["17"],"workPackages":["AT2-END-MIGRATE"],"fixtures":[{"id":"write-then-rollback","spec":"Um caso representativo por formato persistido alterado: escrita válida pela porta autoritativa, retorno à interface anterior e leitura/navegação. Sem alteração, caso representativo da porta afetada."}],"expected":["IDs, navegação e dados são preservados, sem repetir efeitos ou duplicar eventos.","Formato novo sem consumidor anterior permanece preservado e é ignorado com segurança.","Formato existente alterado tem leitura compatível, adaptador ou recuperação executável antes da ativação.","Uma prova pode atender várias telas do mesmo formato; não se desfazem eventos imutáveis."],"evidence":[],"result":null}
+  ],
+  "workPackages": [
+    {"id":"AT2-BASE-GATE","status":"PENDING","owner":"Coordenação e UX","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Encerrar BASE por B01–B08 e vincular o aceite à autoridade canônica.","inputs":["PLAN.md §§15–20 e 22","Contrato AT2-R1 e commit de partida"],"outputs":{"base-exit":"Registro único B01–B08 com evidências.","baseline-layout":"Corpus, ambiente, orçamento e decisão limitada de layout.","vertical-slice":"Fatia real e três referências visuais verificadas."},"dependsOn":[{"wp":"AT2-BASE-READ","output":"read-proof","stage":"final_acceptance"},{"wp":"AT2-BASE-CAP","output":"capability-contracts","stage":"final_acceptance"},{"wp":"AT2-BASE-UX","output":"interaction-contract","stage":"integration"},{"wp":"AT2-EXP-CATALOG","output":"vertical-catalog","stage":"integration"}],"criteria":{"completeness":["B01–B08 completos; executor/revisor e vínculo de contrato registrados."],"success":["Fatia real preserva identidade/contexto; seis capturas principais aceitas; baseline observado."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"B01","obligation":"execute"},{"id":"B02","obligation":"execute"},{"id":"B03","obligation":"execute"},{"id":"B04","obligation":"execute"},{"id":"B05","obligation":"execute"},{"id":"B06","obligation":"execute"},{"id":"B07","obligation":"execute"},{"id":"B08","obligation":"execute"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["16","17","20"]},
+    {"id":"AT2-BASE-READ","status":"PENDING","owner":"Dados","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Implementar a fronteira ReadManifest e contratar cobertura por operação.","inputs":["PLAN.md §§6 e 14","IDs e primitivas autoritativas existentes"],"outputs":{"read-contract":"ReadManifest v1, identidade/cache e cobertura por operação.","read-proof":"Objeto real coerente e prova AT2-G01 da fronteira."},"dependsOn":[],"criteria":{"completeness":["Campos de fontes consumidas, consistência e operação normalizada disponíveis."],"success":["Mudanças consumidas sem mudança de HEAD não colidem; operações incompatíveis recusam manifesto mixed."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"B03","obligation":"execute"},{"id":"AT2-G01","obligation":"execute"},{"id":"AT2-G02","obligation":"define_contract"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["6","14"]},
+    {"id":"AT2-BASE-CAP","status":"PENDING","owner":"Contratos","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Fechar produtores, portas, escrita e persistência do inventário existente e novo.","inputs":["PLAN.md §§12 e 21","Onze rotas, dezoito ações e oito capacidades novas"],"outputs":{"capability-contracts":"Matriz de capacidade, classificação, porta, produtor, autoridade, persistência e WP.","host-contracts":"Entradas/saídas, autorização, recibo e reconciliação do host."},"dependsOn":[],"criteria":{"completeness":["Cada linha tem responsável e trabalho faltante delimitado."],"success":["Reutilização e novas adaptações são distinguíveis; nenhum produtor/armazenamento fica implícito."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"B02","obligation":"execute"},{"id":"B04","obligation":"execute"},{"id":"B05","obligation":"execute"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["12","21"]},
+    {"id":"AT2-BASE-UX","status":"PENDING","owner":"UX","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Fixar transições da investigação, preparationTarget e protocolo visual/de encontrabilidade.","inputs":["PLAN.md §§3, 18 e 20","ReadManifest e catálogo tipado"],"outputs":{"interaction-contract":"Transições de scope, selection, impactOrigin, preparationTarget e rascunho.","evaluation-protocol":"Corpus/protocolo de orientação e referências visuais de BASE."},"dependsOn":[{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"}],"criteria":{"completeness":["Barra estável, estados de navegação e proteção de rascunho especificados."],"success":["Inspeção incidental não altera alvo; corpus e metas existem antes da avaliação."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"B07","obligation":"contribute"},{"id":"B08","obligation":"define_criteria"},{"id":"AT2-UX-TARGET","obligation":"define_contract"},{"id":"AT2-UX-FIND","obligation":"define_protocol"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["3","18","20"]},
+    {"id":"AT2-EXP-CATALOG","status":"PENDING","owner":"Catálogo e exploração","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Conectar catálogo real, IDs e finalidade sem depender da existência de fatos.","inputs":["PLAN.md §§4–5 e 21","Índice, fontes suportadas e declarações de finalidade"],"outputs":{"vertical-catalog":"Unidade real com arquivo, fato/ownership relacionados e referências para a fatia.","catalog":"Catálogo por escopo com IDs, origem/revisão, finalidade e fallback."},"dependsOn":[{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"},{"wp":"AT2-BASE-CAP","output":"capability-contracts","stage":"integration"}],"criteria":{"completeness":["Itens sem fatos, módulos e agrupamentos têm tratamento explícito."],"success":["Objeto conserva identidade entre perspectivas; nome/finalidade não substituem ID."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"B08","obligation":"contribute"},{"id":"AT2-UX-FIND","obligation":"provide_corpus"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["4","5","21"]},
+    {"id":"AT2-EXP-FIND","status":"PENDING","owner":"UX e catálogo","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Demonstrar encontrabilidade por finalidade de produto.","inputs":["PLAN.md §18","Seis objetos reais e protocolo formativo"],"outputs":{"purpose-findability":"Resultados formativos da tarefa por finalidade, com objeto/evidência, tempo e intervenções."},"dependsOn":[{"wp":"AT2-EXP-CATALOG","output":"catalog","stage":"integration"},{"wp":"AT2-BASE-UX","output":"evaluation-protocol","stage":"integration"},{"wp":"AT2-BASE-GATE","output":"base-exit","stage":"final_acceptance"}],"criteria":{"completeness":["Executar a tarefa por finalidade nas cinco sessões previstas."],"success":["Pelo menos quatro de cinco concluem em até quatro minutos sem orientação."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-UX-FIND","obligation":"execute_purpose_task"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["18"]},
+    {"id":"AT2-INV-IMPACT","status":"PENDING","owner":"Dados e grafo","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Expor impacto com cobertura multidimensional e testemunhos por revisão.","inputs":["PLAN.md §6","ownImpact, índices base/destino e deltas de conhecimento"],"outputs":{"impact-report":"Relatório por camada com ImpactInclusion, cobertura e caminhos verificáveis."},"dependsOn":[{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"},{"wp":"AT2-EXP-CATALOG","output":"catalog","stage":"integration"}],"criteria":{"completeness":["Causas de alteração, remoção, dependência, conhecimento e composição representadas."],"success":["AT2-G02 e AT2-G03 passam; filtros visuais não alteram alcance."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-G02","obligation":"execute"},{"id":"AT2-G03","obligation":"execute"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["6"]},
+    {"id":"AT2-INV-QUERY","status":"PENDING","owner":"Consultas e dados","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Conectar operações determinísticas e explicação com referências verificadas.","inputs":["PLAN.md §§9 e 14","Operação normalizada, manifesto e mecanismos Atlas"],"outputs":{"query-envelope":"Resultado com objetos, relações, afirmações referenciadas, cobertura, estado e duração."},"dependsOn":[{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"},{"wp":"AT2-INV-IMPACT","output":"impact-report","stage":"integration"}],"criteria":{"completeness":["Intenções suportadas, cancelamento isolado e modo sem provedor integrados."],"success":["Conclusão corresponde a tipo, revisão e quantificadores da operação; erro distingue-se de abstain."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-G01","obligation":"verify_consumer"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["9","14"]},
+    {"id":"AT2-INV-ARTIFACT","status":"PENDING","owner":"Adaptadores e dados","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Persistir e exportar investigações imutáveis no armazenamento local definido.","inputs":["PLAN.md §§9 e 21","Envelope validado, manifesto e contexto de acesso"],"outputs":{"artifact-port":"I/O atlas-ui/v1 com objetos por digest, índices/rótulos atômicos e revisão esperada.","saved-investigation":"Salvar, reabrir, reexecutar e exportar com conteúdo e fontes preservados."},"dependsOn":[{"wp":"AT2-BASE-CAP","output":"capability-contracts","stage":"integration"},{"wp":"AT2-INV-QUERY","output":"query-envelope","stage":"integration"}],"criteria":{"completeness":["Reexecução cria outro ID; rótulo não reescreve resultado histórico."],"success":["Resultado anterior reabre sem depender de recomputação; indisponibilidade de fonte é visível."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-G01","obligation":"verify_saved_result"},{"id":"AT2-MIG-WRITE","obligation":"contribute_format"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["9","21"]},
+    {"id":"AT2-NAR-FLOW","status":"PENDING","owner":"Narrativas e dados","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Salvar e percorrer narrativas sobre investigações e fontes reais.","inputs":["PLAN.md §§10 e 21","Quatro percursos, referências e recibos disponíveis"],"outputs":{"saved-flow":"Documento de fluxo e navegação pausa/inspeção/retorno.","real-paths":"Quatro percursos com origem e classificação correta."},"dependsOn":[{"wp":"AT2-INV-ARTIFACT","output":"artifact-port","stage":"integration"},{"wp":"AT2-INV-IMPACT","output":"impact-report","stage":"final_acceptance"},{"wp":"AT2-ORQ-PUBLISH","output":"publication-receipt","stage":"final_acceptance"},{"wp":"AT2-ORQ-RESUME","output":"resume-receipt","stage":"final_acceptance"}],"criteria":{"completeness":["Cada passo tem objeto, fonte, explicação e ligação; os quatro percursos previstos fecham."],"success":["Reabrir conserva a origem; execução registrada aparece somente com recibo."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-MIG-WRITE","obligation":"contribute_format"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["10","21"]},
+    {"id":"AT2-NAR-SCREEN","status":"PENDING","owner":"UX e catálogo","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Mapear telas do Orchestra e demonstrar entrada por tela reconhecível.","inputs":["PLAN.md §§10, 18 e 21","Extrator suportado, declarações e corpus formativo"],"outputs":{"screen-map":"Associações tela/implementação com origem, manifesto e lacunas.","screen-findability":"Resultados formativos da tarefa por tela."},"dependsOn":[{"wp":"AT2-EXP-CATALOG","output":"catalog","stage":"integration"},{"wp":"AT2-BASE-UX","output":"evaluation-protocol","stage":"integration"},{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"}],"criteria":{"completeness":["Telas apontam a objetos canônicos sem duplicar componente compartilhado."],"success":["Pelo menos quatro de cinco pessoas concluem a tarefa por tela em até quatro minutos sem orientação."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-UX-FIND","obligation":"execute_screen_task"},{"id":"AT2-MIG-WRITE","obligation":"contribute_format"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["10","18","21"]},
+    {"id":"AT2-NAR-PLAN","status":"PENDING","owner":"Propostas e contratos","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Versionar proposta e correspondências explícitas com implementação.","inputs":["PLAN.md §§11 e 21","Um plano real pequeno do Atlas e fontes observadas"],"outputs":{"proposal-comparison":"Documento de proposta, correspondências aceitas e comparação com código."},"dependsOn":[{"wp":"AT2-INV-ARTIFACT","output":"artifact-port","stage":"integration"},{"wp":"AT2-EXP-CATALOG","output":"catalog","stage":"integration"},{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"}],"criteria":{"completeness":["Proposta guarda origem, versão, responsável e pressupostos; aceitação identifica ator e referências."],"success":["Comparação do plano pequeno distingue proposto, correspondência sugerida e implementação evidenciada."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-MIG-WRITE","obligation":"contribute_format"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["11","21"]},
+    {"id":"AT2-NAR-CHANGE","status":"PENDING","owner":"Narrativas e dados","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Relacionar intenção autorizada à mudança e ao conhecimento afetado.","inputs":["PLAN.md §§11 e 21","Campanha, WP, PR e diff autorizados"],"outputs":{"intent-change":"Visão por intenção com referências ao delta, impacto, justificativas e validação."},"dependsOn":[{"wp":"AT2-INV-IMPACT","output":"impact-report","stage":"integration"},{"wp":"AT2-EXP-CATALOG","output":"catalog","stage":"integration"},{"wp":"AT2-BASE-CAP","output":"capability-contracts","stage":"integration"}],"criteria":{"completeness":["Base/destino, removidos, relações e intenção continuam rastreáveis."],"success":["Resumo permite chegar ao diff e às fontes; renomeação incerta não ganha continuidade falsa."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-G03","obligation":"verify_consumer"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["11","21"]},
+    {"id":"AT2-ORQ-CONTEXT","status":"PENDING","owner":"UX e integração do host","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Preparar e entregar contexto com alvo explícito e investigação preservada.","inputs":["PLAN.md §§3 e 12","preparationTarget, manifesto, regras, fatos e impacto conhecido"],"outputs":{"context-package":"Prévia/pacote com alvo, composição, omissões e manifesto.","context-delivery":"Entrega identificada com correspondência entre alvo anunciado e recebido."},"dependsOn":[{"wp":"AT2-BASE-UX","output":"interaction-contract","stage":"integration"},{"wp":"AT2-BASE-CAP","output":"host-contracts","stage":"integration"},{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"},{"wp":"AT2-INV-IMPACT","output":"impact-report","stage":"integration"}],"criteria":{"completeness":["Preparar, validar, disponibilizar/publicar e entregar têm estados e resultados distintos."],"success":["AT2-UX-TARGET passa incluindo navegação, rascunho e recibo real."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-UX-TARGET","obligation":"execute"},{"id":"AT2-MIG-WRITE","obligation":"contribute_format"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["3","12"]},
+    {"id":"AT2-ORQ-PUBLISH","status":"PENDING","owner":"Integração do host","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Conectar preparação Own à publicação autorizada e verificável.","inputs":["PLAN.md §§7 e 12","Preparação Own, verificação de contexto e capacidades reais do host"],"outputs":{"publication-receipt":"Resultado por etapa e recibo de publicação/reconciliação."},"dependsOn":[{"wp":"AT2-BASE-CAP","output":"host-contracts","stage":"integration"},{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"}],"criteria":{"completeness":["Prévia mostra escopo, revisão, alterações, precondições e efeitos separados."],"success":["Publicação tem resultado real; resultado incerto é reconciliado antes de repetir."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-MIG-WRITE","obligation":"contribute_format"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["7","12"]},
+    {"id":"AT2-ORQ-RESUME","status":"PENDING","owner":"Integração do host","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Implementar retomada vinculada à origem e alternativa explícita de memória atual.","inputs":["PLAN.md §12","respawnBrief, origem, fold/contexto, governança atual e host"],"outputs":{"resume-request":"Pedido com operationId, mode, origin, manifestos e preparedDigest.","resume-receipt":"Recibo que liga sessão e entrega ao operationId sem duplicação."},"dependsOn":[{"wp":"AT2-BASE-CAP","output":"host-contracts","stage":"integration"},{"wp":"AT2-BASE-READ","output":"read-contract","stage":"integration"}],"criteria":{"completeness":["Origem distingue tentativa; ausência/ambiguidade é explícita; modos têm prévias distintas."],"success":["AT2-G04 passa; reconciliação não duplica sessão."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-G04","obligation":"execute"},{"id":"AT2-MIG-WRITE","obligation":"contribute_format"}],"writes":true,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["12"]},
+    {"id":"AT2-END-MIGRATE","status":"PENDING","owner":"Integração e validação","executor":null,"reviewer":null,"bindingRequired":true,"objective":"Encerrar migração com compatibilidade após escrita e destino correto do inventário.","inputs":["PLAN.md §§17, 19 e 21","Formatos declarados, interfaces anterior/nova e candidato final"],"outputs":{"migration-proof":"Provas representativas por formato/porta e compatibilidade dos links.","migration-closeout":"Inventário de rotas/ações e remoção do caminho antigo coberto."},"dependsOn":[{"wp":"AT2-BASE-CAP","output":"capability-contracts","stage":"integration"},{"wp":"AT2-INV-ARTIFACT","output":"artifact-port","stage":"final_acceptance"},{"wp":"AT2-NAR-FLOW","output":"saved-flow","stage":"final_acceptance"},{"wp":"AT2-NAR-PLAN","output":"proposal-comparison","stage":"final_acceptance"},{"wp":"AT2-ORQ-PUBLISH","output":"publication-receipt","stage":"final_acceptance"},{"wp":"AT2-ORQ-RESUME","output":"resume-receipt","stage":"final_acceptance"},{"wp":"AT2-ORQ-CONTEXT","output":"context-delivery","stage":"final_acceptance"}],"criteria":{"completeness":["Onze rotas e dezoito ações têm destino; formatos afetados e portas sem alteração têm prova aplicável."],"success":["AT2-MIG-WRITE passa sem perda de dados, IDs, navegação ou repetição de efeitos."],"sharedRef":"workPackageRules","planRef":"PLAN.md"},"gates":[{"id":"AT2-MIG-WRITE","obligation":"execute"}],"writes":false,"formatChange":null,"evidenceRefs":[],"implementationCommits":[],"planSections":["17","19","21"]}
+  ],
+  "storageContract": {
+    "source": "PLAN.md §21",
+    "location": "Diretório de dados do projeto resolvido pelo host / atlas-ui/v1",
+    "objects": "Imutáveis em objects, por digest de conteúdo.",
+    "mutableIndexes": "Índices/rótulos com revisão esperada e atualização atômica.",
+    "derivedData": "Cache reconstruível por manifesto; resultados salvos preservam conteúdo.",
+    "gitPublication": "Nenhum artefato de sessão entra automaticamente no Git. Declarações de arquitetura podem ser publicadas explicitamente em .orchestra/atlas-design com diff revisável.",
+    "access": "Leitura/exportação respeitam acesso às fontes; persistir referência não concede acesso.",
+    "availability": "Capacidade nova a implementar; não representa API existente."
+  },
+  "newCapabilities": [
+    {"id":"query-result","name":"Resultado de consulta","status":"PENDING","producer":"Operações Atlas; modelo organiza explicação.","persistence":"Efêmero até salvar.","authority":"Autoridade da fonte de cada conclusão.","port":"Adaptador de consultas","workPackages":["AT2-INV-QUERY"]},
+    {"id":"saved-investigation","name":"Investigação e exportação","status":"PENDING","producer":"Envelope validado, operação e manifesto.","persistence":"Documento local imutável em atlas-ui/v1; nova execução cria outro ID.","authority":"Fontes e manifesto; exportação explícita respeita acesso.","port":"I/O de artefatos","workPackages":["AT2-INV-ARTIFACT"]},
+    {"id":"saved-flow","name":"Fluxo salvo","status":"PENDING","producer":"Passos de investigação com referências validadas.","persistence":"Variante do documento local em atlas-ui/v1.","authority":"Fontes dos passos; execução observada exige recibo.","port":"I/O de artefatos","workPackages":["AT2-NAR-FLOW"]},
+    {"id":"screen-map","name":"Tela e implementação","status":"PENDING","producer":"Extrator suportado e declaração explícita.","persistence":"Cache por manifesto; declarações versionadas quando publicadas.","authority":"Código/declaração identificada; sugestão continua proposta.","port":"Catálogo","workPackages":["AT2-NAR-SCREEN"]},
+    {"id":"proposal-map","name":"Proposta e correspondência","status":"PENDING","producer":"Plano identificado/importado e decisão explícita.","persistence":"Documento local versionado; aceitação registra ator, versão e referências.","authority":"Plano e responsável pela aceitação; implementação exige fontes observadas.","port":"Adaptador de propostas","workPackages":["AT2-NAR-PLAN"]},
+    {"id":"change-intent","name":"Mudança por intenção","status":"PENDING","producer":"Campanha, WP, PR e diff autorizados.","persistence":"Referências às fontes e cache local.","authority":"Sistemas de origem.","port":"Adaptador de mudanças","workPackages":["AT2-NAR-CHANGE"]},
+    {"id":"object-purpose","name":"Finalidade de objetos","status":"PENDING","producer":"Declaração curada ou descrição existente com fonte.","persistence":"Catálogo com origem/revisão e fallback explícito.","authority":"Fonte da declaração; rótulo não muda ID.","port":"Catálogo","workPackages":["AT2-EXP-CATALOG"]},
+    {"id":"host-effects","name":"Publicação e retomada","status":"PENDING","producer":"Preparação Atlas e efeitos do host.","persistence":"Recibos vinculados à operação no mecanismo operacional existente.","authority":"Atlas para preparação/elegibilidade; host para os efeitos.","port":"Ponte do host","workPackages":["AT2-ORQ-PUBLISH","AT2-ORQ-RESUME"]}
+  ],
+  "migrationInventory": {
+    "source": "PLAN.md §21",
+    "routeCount": 11,
+    "actionSurfaceCount": 18
+  },
+  "evidence": []
+}

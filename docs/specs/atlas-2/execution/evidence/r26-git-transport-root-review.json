@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "round": "R26",
+  "status": "PASS_STATIC_IMPLEMENTATION_REVIEW_CI_PENDING",
+  "reviewer": "root",
+  "parent": "c831172f5210d61185c089f33840b48b457fbe13",
+  "baseQualifiedSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "patchSha256": "72a6b78f5aee40bae06fa6ed55e0e1ed5d375288e92117cdb68dd463366d6519",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "oldBytes": 21996,
+      "oldSha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64",
+      "draftBytes": 22540,
+      "draftSha256": "45161ecfe33ede0df1d330604fc509deb8ab708376dea63aaff20d6697dfb253"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native-git.test.ts",
+      "oldBytes": 0,
+      "oldSha256": null,
+      "draftBytes": 2623,
+      "draftSha256": "148ff105651535ac4fa7c8448a95e98979d8d39c7a788bcf195ef4e23f5b3521"
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "oldBytes": 4441,
+      "oldSha256": "cdf55c785266063d70303f800c765898f6d56f3b102885a2fc9df13e33415cee",
+      "draftBytes": 4490,
+      "draftSha256": "eff53943d2cfbfb8d8b8585e5de6ef13cb730cdbf9851ecb3f69848dc3afd8c7"
+    }
+  ],
+  "checks": [
+    "Applied bytes match all three independently reviewed proposal hashes.",
+    "Only test:benchmark-transport changes in package.json; all other parsed fields remain equal.",
+    "Eight of nine bound measurement inputs remain exact; only the pre-measurement/cleanup Git capture helper changes in runtime.",
+    "Seven calls to this Git helper are confined to preparation, corpus auditing and cleanup, outside browser sample collection.",
+    "import.meta.main continues to guard native setup; importing the actual helper in its regression does not start the indexer/server.",
+    "Descriptor closes before full UTF8 read; owned temporary directory is removed on success and thrown Git error. Commands, cwd, env, ignored stdin, stderr and trim behavior are preserved.",
+    "Two Linux Git regressions plus the two existing SSE cases are wired into the existing package transport test command. E2E type program already includes the new file."
+  ],
+  "limitations": [
+    "No CI result or performance improvement is inferred from static review.",
+    "Error status/stderr remain the supported failure behavior; error.stdout is not byte-identical after fd redirection.",
+    "No NATIVE-1 optimization, production App/native change, generated change, retry, timeout or benchmark criterion change is included."
+  ],
+  "authorization": "Existing same-PR correction and official Linux qualification authorization; no additional permission or merge/deploy inferred.",
+  "localProductOrTestExecution": false,
+  "proposalPatchArchive": {
+    "path": "r25c-git-transport-proposed.patch.gz",
+    "encoding": "gzip-lossless",
+    "originalBytes": 5560,
+    "originalSha256": "72a6b78f5aee40bae06fa6ed55e0e1ed5d375288e92117cdb68dd463366d6519",
+    "archiveBytes": 1894,
+    "archiveSha256": "0a482489c9c2b0567f928affdbde57501506719e30886e30f5b5a660113b051f",
+    "reason": "Preserve original unified-diff bytes, including context blank-line prefixes, without introducing a trailing-whitespace failure in a newly tracked text artifact."
+  }
+}

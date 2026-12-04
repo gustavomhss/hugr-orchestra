@@ -1,0 +1,110 @@
+# Atlas 2.0 — estado atual R36 e redesenho Desktop
+
+## Fechamento técnico do redesenho em 2026-12-04
+
+A [rodada de fechamento](UX-CLOSEOUT.md) qualifica a fonte `e3c461cf`:
+**41/41 jornadas de UI**, **dois percursos UI → HttpApi nativos** e tipos de
+sete pacotes passaram em GitHub Actions Linux. O incremento corrige a origem
+de retomadas históricas, conclui o acabamento delimitado de leitura e acrescenta
+provas de reinício normal de host isolado, troca de projeto/servidor e inglês
+padrão. A inspeção direta de 20 capturas finais não encontrou defeito novo
+no recorte revisado; isso não concede aceite visual do responsável.
+
+O candidato já contém o `dev` observado em `ac4f726c`, o produto R36 e o
+antigo HEAD de #1836. Os guards passaram também contra `dev`. O draft de
+integração [#1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836)
+foi atualizado por fast-forward para representar essa composição. Não houve
+merge em `dev`, release ou deploy.
+
+Faltam validação no Desktop instalado, aceite visual do responsável, as
+sessões humanas previstas e autorização explícita de integração. A tentativa
+atual no Desktop retornou `ERR_CONNECTION_REFUSED`; a instância foi preservada.
+Humanos **0/5**, aceite global **NOT_GRANTED**, C05 **CLOSED**, engenharia de
+performance **CLOSED / NOT_CERTIFIED** e meta de 2 s **PENDING_ACCEPTANCE**.
+O [recibo atual](evidence/ux-closeout/qualification.json) distingue as fontes,
+os resultados, a inspeção de agentes e os limites. O encerramento histórico
+R36 abaixo permanece como registro de sua própria fonte.
+
+## Encerramento histórico R36
+
+Contrato **AT2-R1**. **Execução técnica R33–R36 encerrada em 2026-12-03.** Aceite da campanha **NOT_GRANTED**. Performance **NOT_CERTIFIED**. **RES-05 pendente de aceite**. **C05 CLOSED**. **AT2-UX-FIND 0/5**.
+
+O encerramento cobre a campanha R33–R36 do [handoff](https://github.com/gustavomhss/hugr-orchestra/blob/95f9bffce8ede2c5958e160e67da0c76331e5485/docs/specs/atlas-2/execution/HANDOFF-CODEX-R36.md). O [checkpoint R35 imutável](https://github.com/gustavomhss/hugr-orchestra/blob/6520c28842e705d4909fa76c96a21d2831e941e5/docs/specs/atlas-2/execution/CURRENT.md) documenta o baseline de 306 observações e o histórico anterior.
+
+## Funcional e integração
+
+O [baseline Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191108603) reproduziu a publicação indevida do snapshot antigo durante troca de owner. [R36](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191108912) passou 17 testes, e os [tipos](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191109061) passaram. A composição acrescenta proteção para review indisponível, abortos, e trocas acionadas reentrantemente no início e fim de refresh. O [gate de UI](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47192823501) passou 41 testes unitários e quatro testes de Solid real.
+
+Os três conflitos do [PR principal #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) foram resolvidos na composição `7754950fd5cf523824c581afa77915756bd62f2d` contra `dev` em `d0ba856b5a3d6c467f1c5dc916cbd5906b746f25`. [Geração e paridade do boundary](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191514115), [Atlas quality](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191514565) e revisão independente passaram nesse delta. O [incremental #1858](https://github.com/gustavomhss/hugr-orchestra/pull/1858) foi incorporado por ancestralidade na branch do draft #1836. O GitHub confirmou o draft sem conflito contra esse `dev`.
+
+## Medições encerradas
+
+A [coleta curta R36](evidence/r36/performance/) passou em GitHub Actions Linux. As três amostras aquecidas mostram 932–950 ms de leitura nativa, incluindo 436–448 ms para captura fresca do índice. Os caches de índice e resposta acertaram em todas. A elegibilidade e a comparação da resposta custaram 275–306 ms por amostra. JSON.parse levou 39–48 ms e o modelo, 0,6 ms. O review assentou antes do snapshot.
+
+Os deltas qualificados evitam recalcular o digest da testemunha Git após duas capturas frescas idênticas, simplificam a prova de arrays densos e eliminam uma construção duplicada do índice reverso de Ownership da mesma leitura. Os bytes gerados são vinculados ao produtor no [ledger R36](evidence/r36/). O perfil de Ownership fria é separado das metas do mapa, escopo em cache e seleção.
+
+A qualificação funcional do produto `3244dda728aba49cdc33338450d74ed4404ea0ac` passou em Linux. Foram 45 testes de UI, 17 do Server com 580 asserções, tipos combinados, E2E de produção e Atlas quality. As revisões independentes cobriram a troca de owner, a composição, as provas imutáveis e os recibos. A branch do PR incluiu apenas documentação adicional depois da fonte qualificada.
+
+A [coleta representativa R36](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47199861725) passou as três repetições, com 306 observações. O p95 primário de bitmap foi **3.459,1 ms** no mapa já indexado, **342,7 ms** no escopo em cache e **402,1 ms** na seleção. O escopo cumpriu 500 ms. Mapa e seleção ficaram acima de 2.000 e 100 ms. A revisão visual abriu os 16 representantes das 306 imagens, vinculadas por igualdade integral. O Event Timing da seleção ficou em 84–92 ms no p95 suplementar. A [comparação com R35](evidence/r36/performance/) preserva os limites de CPU, corpus e relógios.
+
+## Decisão e pendências de aceite
+
+| Item | Estado no encerramento |
+| --- | --- |
+| **RES-05 — desempenho** | Em 2026-12-03 o responsável encerrou novos ajustes e medições de desempenho nesta campanha. O primeiro mapa já indexado permanece com **meta de p95 de 2.000 ms pendente de aceite**. A seleção também está fora da meta primária de 100 ms. O escopo em cache está dentro dos 500 ms. Os limites, o protocolo e o resultado **NOT_CERTIFIED** seguem vigentes. |
+| **RES-06 — documentação e evidências** | O [recibo de continuação](evidence/continuation-qualification.json), o [registro da campanha](campaign-status.json) e o [registro de retomada](RESUME.md) vinculam as fontes, os testes e seus limites. O [inventário das 12 jornadas, 11 rotas e 18 ações](evidence/r22-source-reuse-audit.json) preserva o escopo das provas históricas de navegador, migração e acessibilidade. |
+| **AT2-UX-FIND — avaliação humana** | **0/5 sessões**. A [preparação técnica](UX-FIND.md) está registrada. Falta vincular o ambiente dos participantes e conduzir as duas tarefas com cinco pessoas, com pelo menos quatro sucessos por tarefa em até 240 s sem orientação e com objeto e evidência corretos. A busca histórica de C05 segue encerrada. |
+| **RES-07 — integração** | [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) aberto em draft, com #1858 incorporado na branch do PR. Composição qualificada sobre `d0ba856b5a3d6c467f1c5dc916cbd5906b746f25`. A verificação estática contra o `dev` observado em `4a5ffc84410a08639fa39fb1b00f293790d53d3b` ficou sem conflito. A qualificação Linux se refere à composição registrada. Merge em dev, release e deploy permanecem pendentes de autorização explícita. |
+
+A [comparação local do Explorador](https://github.com/gustavomhss/hugr-orchestra/tree/a21b32dd267b1a7c37ef1ef6e4cc32a68d3abe3f/docs/specs/atlas-2/execution/evidence/r36/map-local) foi preservada na branch `atlas-map-latency`. A mediana após a resposta caiu de 2.609,8 para 2.181,3 ms, com cinco dos seis pares melhores. O candidato local `8b3c24b9b15d64366b02c217539aca5f572b124a` ficou na branch experimental. A referência de aceite continua a coleta representativa do produto já qualificado em Linux.
+
+## Continuidade do redesenho Desktop
+
+A [retomada das jornadas](ASTRA-DESKTOP-CONTINUATION.md) parte do handoff
+`8f3d8c2499af7cd9537a062a05cd9a7a0887f105` em `atlas-ux-redesign`. Ela registra
+a reconciliação dos três runs anteriores, os conflitos de origem e autoridade,
+o bloqueio concreto de acesso ao Desktop atual e a qualificação própria do
+incremento. O encerramento R36, C05 fechado e os critérios de aceite acima
+permanecem. A nova fonte não herda automaticamente os passes de R36.
+
+A [rodada de coerência de uso](UX-COHERENCE-CONTINUATION.md) continua a partir
+de `650fe870`, com foco em Memória, Ownership, identidade das leituras e
+recuperação explícita. O responsável mantém o acabamento visual rejeitado e
+prioriza o funcionamento dos percursos. A qualificação desta rodada tem
+fonte e recibos próprios; não altera os encerramentos nem o aceite humano.
+
+A [continuidade da evidência à ação](UX-EVIDENCE-ACTION.md) parte de `557a1e89`.
+Ela reproduz sete falhas em novos cenários sobre o produto anterior e corrige
+busca e origem de Memória, ações de Ownership, relações de Fatos e fechamento/
+descarte de preparação. Fonte, execução, imagens e limites têm recibos próprios
+no PR #1869: **22/22 jornadas**, tipos de sete pacotes e guards aprovados na
+fonte `3b3662eb`. Foram inspecionados 12 PNGs, incluindo dois diagnósticos do
+baseline. A nomenclatura genérica da prévia Own ficou registrada como pendência
+semântica; a qualificação permanece separada de uso humano e do aceite visual.
+
+A [rodada de arquivos locais de Ownership](UX-OWNERSHIP-FILES.md) parte de
+`740bcf88` e resolve essa pendência na fonte `96897fba`: entrada, título,
+etapas e recibos distinguem gravação local, publicação e entrega. O baseline
+reproduziu três falhas; a composição corrigida passou **25/25 jornadas**,
+tipos de sete pacotes e um teste de materialização nativa isolada, com 30
+asserções e nove spawns efetivos. O PR #1870 conserva fontes e recibos
+separados para UI com fixture, corpus de leitura e backend nativo. A tentativa
+de acesso pelo navegador retornou `ERR_CONNECTION_REFUSED` em
+`http://localhost:3000`; não houve nova jornada no Desktop instalado. Visual
+**NOT_ACCEPTED**, humanos **0/5**, C05 e performance mantêm seus estados.
+
+A [continuidade da execução e integração nativa](UX-EXECUTION-CONTINUITY.md)
+parte de `51b4ca99` e qualifica o produto `1ab5f4e3`. Seis falhas de UX foram
+reproduzidas em baselines próprios: foco/rolagem ao executar, recuperação de
+uma admissão recusada, instruções contraditórias em contexto e retomada
+incertos, aviso fora do viewport e navegação por resposta tardia de um
+workspace descartado. A composição final passou **32/32 jornadas** (31 com
+fixture sintética e uma leitura nativa sobre corpus derivado), **uma jornada
+UI → HttpApi nativa isolada** e tipos de sete pacotes. A prova nativa gravou
+três arquivos uma única vez, recuperou o recibo em novo contexto de navegador
+e preservou uma edição posterior; não certifica reinício do host. O PR #1871
+preserva negativos de produto e da prova, fontes intermediárias, capturas e
+uma errata explícita de classificação do corpus. Permanece dívida visual de
+espaçamento em Atividade; acabamento **NOT_ACCEPTED**, uso humano **0/5** e
+nenhuma nova jornada no Desktop instalado. C05 e performance continuam
+encerrados, com a meta de 2 s pendente de aceite.

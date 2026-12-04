@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r29-interrupted-performance-attempt",
+  "qualification": "NO_RETAINED_MEASUREMENT_RESULT",
+  "run": {
+    "id": 46965271682,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46965271682",
+    "jobId": 143764318827,
+    "status": "completed",
+    "conclusion": "failure",
+    "createdAt": "2026-12-02T20:36:50Z",
+    "updatedAt": "2026-12-02T20:46:03Z",
+    "source": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "snapshot": "528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb"
+  },
+  "result": {
+    "retainedQualifiedSamples": 0,
+    "plannedSamples": 306,
+    "artifacts": [],
+    "artifactUpload": "skipped",
+    "termination": "SIGTERM; exit code 143; runner shutdown signal",
+    "cause": "NOT_ESTABLISHED",
+    "memoryInterpretation": "Near-capacity preparation is observed. The log does not establish an OOM kill, and the preceding R28 successful run reached comparable memory on the byte-identical native runtime.",
+    "nativeCleanup": "NOT_VERIFIABLE_NO_ARTIFACTS",
+    "originalStorePreservation": "NOT_VERIFIABLE_NO_ARTIFACTS",
+    "branchCleanup": {
+      "jobId": 143770473644,
+      "conclusion": "success"
+    }
+  },
+  "progress": [
+    {
+      "logTimestamp": "2026-12-02T20:39:21.6081793Z",
+      "schemaVersion": 1,
+      "phase": "preparation-start",
+      "at": "2026-12-02T20:39:21.606Z",
+      "elapsedMs": 0.1878759999999886,
+      "rssBytes": 116973568,
+      "heapUsedBytes": 1755986,
+      "availableMemoryBytes": 14654320640
+    },
+    {
+      "logTimestamp": "2026-12-02T20:39:37.1152536Z",
+      "schemaVersion": 1,
+      "phase": "preparation-complete",
+      "at": "2026-12-02T20:39:37.114Z",
+      "elapsedMs": 15507.757882,
+      "rssBytes": 1597358080,
+      "heapUsedBytes": 1215791597,
+      "availableMemoryBytes": 13082558464
+    },
+    {
+      "logTimestamp": "2026-12-02T20:39:37.1154715Z",
+      "schemaVersion": 1,
+      "phase": "indexing-start",
+      "at": "2026-12-02T20:39:37.114Z",
+      "elapsedMs": 15507.836234999999,
+      "rssBytes": 1597358080,
+      "heapUsedBytes": 1215791597,
+      "availableMemoryBytes": 13082558464,
+      "tool": "scip-typescript",
+      "version": "0.4.0"
+    },
+    {
+      "logTimestamp": "2026-12-02T20:39:51.8914766Z",
+      "schemaVersion": 1,
+      "phase": "index-package-resolution-start",
+      "at": "2026-12-02T20:39:51.890Z",
+      "elapsedMs": 30284.318992,
+      "rssBytes": 807383040,
+      "heapUsedBytes": 178187886,
+      "availableMemoryBytes": 13945520128
+    },
+    {
+      "logTimestamp": "2026-12-02T20:39:52.8576414Z",
+      "schemaVersion": 1,
+      "phase": "index-package-resolution-complete",
+      "at": "2026-12-02T20:39:52.856Z",
+      "elapsedMs": 31250.439845,
+      "rssBytes": 549310464,
+      "heapUsedBytes": 115537661,
+      "availableMemoryBytes": 14263209984,
+      "operationElapsedMs": 966.2076180000004,
+      "outcome": "success",
+      "resolved": true
+    },
+    {
+      "logTimestamp": "2026-12-02T20:39:52.8578685Z",
+      "schemaVersion": 1,
+      "phase": "index-process-start",
+      "at": "2026-12-02T20:39:52.856Z",
+      "elapsedMs": 31250.676608,
+      "rssBytes": 549310464,
+      "heapUsedBytes": 115537661,
+      "availableMemoryBytes": 14263209984
+    },
+    {
+      "logTimestamp": "2026-12-02T20:44:58.4980694Z",
+      "schemaVersion": 1,
+      "phase": "index-process-complete",
+      "at": "2026-12-02T20:44:58.496Z",
+      "elapsedMs": 336890.279115,
+      "rssBytes": 365842432,
+      "heapUsedBytes": 73595382,
+      "availableMemoryBytes": 14729244672,
+      "operationElapsedMs": 305639.403004,
+      "outcome": "success",
+      "exitCode": 0,
+      "stdoutBytes": 1298,
+      "stderrBytes": 1942,
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:25.8423684Z",
+      "schemaVersion": 1,
+      "phase": "indexing-complete",
+      "at": "2026-12-02T20:45:25.841Z",
+      "elapsedMs": 364234.999523,
+      "rssBytes": 8281837568,
+      "heapUsedBytes": 4101025194,
+      "availableMemoryBytes": 6847225856,
+      "state": "ok",
+      "exitCode": 0,
+      "documents": 8741
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:25.8476844Z",
+      "schemaVersion": 1,
+      "phase": "store-audit-start",
+      "at": "2026-12-02T20:45:25.846Z",
+      "elapsedMs": 364240.413778,
+      "rssBytes": 8282230784,
+      "heapUsedBytes": 4101025194,
+      "availableMemoryBytes": 6845218816
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:26.2472294Z",
+      "schemaVersion": 1,
+      "phase": "store-audit-complete",
+      "at": "2026-12-02T20:45:26.246Z",
+      "elapsedMs": 364639.938983,
+      "rssBytes": 8704872448,
+      "heapUsedBytes": 4101025194,
+      "availableMemoryBytes": 6455992320
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:26.2473641Z",
+      "schemaVersion": 1,
+      "phase": "http-start",
+      "at": "2026-12-02T20:45:26.246Z",
+      "elapsedMs": 364640.02379199996,
+      "rssBytes": 8704872448,
+      "heapUsedBytes": 4101025194,
+      "availableMemoryBytes": 6455992320
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:26.6327718Z",
+      "schemaVersion": 1,
+      "phase": "http-ready",
+      "at": "2026-12-02T20:45:26.623Z",
+      "elapsedMs": 365017.49730399996,
+      "rssBytes": 8766038016,
+      "heapUsedBytes": 4738099033,
+      "availableMemoryBytes": 6376079360
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:26.6387153Z",
+      "schemaVersion": 1,
+      "phase": "snapshot-start",
+      "at": "2026-12-02T20:45:26.623Z",
+      "elapsedMs": 365017.642742,
+      "rssBytes": 8766038016,
+      "heapUsedBytes": 4738099033,
+      "availableMemoryBytes": 6376079360
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:51.0709825Z",
+      "schemaVersion": 1,
+      "phase": "snapshot-complete",
+      "at": "2026-12-02T20:45:51.008Z",
+      "elapsedMs": 389403.66213,
+      "rssBytes": 15110365184,
+      "heapUsedBytes": 8088187980,
+      "availableMemoryBytes": 125087744,
+      "manifestId": "a1730af565813d9ae918f9f8c606cac54b1872a222a42e0ded8a5f7907bba50e"
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:51.0711472Z",
+      "schemaVersion": 1,
+      "phase": "corpus-audit-start",
+      "at": "2026-12-02T20:45:51.025Z",
+      "elapsedMs": 389421.605807,
+      "rssBytes": 15109210112,
+      "heapUsedBytes": 8088187980,
+      "availableMemoryBytes": 125915136
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:51.1572493Z",
+      "schemaVersion": 1,
+      "phase": "corpus-audit-complete",
+      "at": "2026-12-02T20:45:51.154Z",
+      "elapsedMs": 389548.25620299997,
+      "rssBytes": 14883819520,
+      "heapUsedBytes": 8088187980,
+      "availableMemoryBytes": 322830336,
+      "qualification": "TECHNICAL_CORPUS_PREPARATION_ONLY",
+      "receiptState": "ready",
+      "preparationReceiptSha256": "297195f929b46aa6dfdd7d6b9bf451967675185eb08c13f089272a44dbeb368f",
+      "templateSha256": "7c0354ace54654a95e4a2335be99229143005c7fe18ac4148176852b2dff2dce",
+      "manifestId": "a1730af565813d9ae918f9f8c606cac54b1872a222a42e0ded8a5f7907bba50e",
+      "codeRevision": "528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb",
+      "projectionReadable": false,
+      "projectionEnumerated": false,
+      "consistency": "mixed",
+      "objects": [
+        {
+          "caseId": "C01",
+          "path": "packages/server/src/handlers/atlas.ts",
+          "objectId": "packages/server/src/handlers/atlas.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C02",
+          "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+          "objectId": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C03",
+          "path": "modules/atlas/packages/index/src/index.ts",
+          "objectId": "modules/atlas/packages/index/src/index.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C04",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C05",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C06",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        }
+      ]
+    },
+    {
+      "logTimestamp": "2026-12-02T20:45:51.1580739Z",
+      "schemaVersion": 1,
+      "phase": "ready",
+      "at": "2026-12-02T20:45:51.154Z",
+      "elapsedMs": 389548.35055,
+      "rssBytes": 14883954688,
+      "heapUsedBytes": 8088187980,
+      "availableMemoryBytes": 322629632,
+      "manifestId": "a1730af565813d9ae918f9f8c606cac54b1872a222a42e0ded8a5f7907bba50e"
+    }
+  ],
+  "terminalLogLines": [
+    "2026-12-02T20:45:52.9178998Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)",
+    "2026-12-02T20:45:52.9245792Z ##[error]Process completed with exit code 143.",
+    "2026-12-02T20:45:52.9246086Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.",
+    "2026-12-02T20:45:52.9465282Z Cleaning up orphan processes",
+    "2026-12-02T20:45:52.9752713Z Terminate orphan process: pid (3988) (bun)",
+    "2026-12-02T20:45:52.9826146Z Terminate orphan process: pid (4008) (MainThread)",
+    "2026-12-02T20:45:52.9848398Z Terminate orphan process: pid (4021) (chrome-headless-shell)",
+    "2026-12-02T20:45:52.9888230Z Terminate orphan process: pid (4128) (hugr-omni-supervisor)"
+  ],
+  "retry": {
+    "limit": 1,
+    "reason": "A runner shutdown ended the attempt before qualified measurements were retained.",
+    "snapshotUnchanged": true,
+    "sourceUnchanged": true,
+    "protocolUnchanged": true,
+    "corpusUnchanged": true,
+    "branch": "ci-run-linux-mx6ln3r6-528b4d1",
+    "run": 46967616971
+  },
+  "limitations": [
+    "No new p95 can be computed from this attempt.",
+    "The successful temporary-branch cleanup does not establish native fixture cleanup or original-store preservation.",
+    "No completed bitmap receipt, screenshot set, or whole-checkout result is claimed."
+  ]
+}
+

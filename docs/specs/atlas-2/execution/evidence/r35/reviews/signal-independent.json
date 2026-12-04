@@ -1,0 +1,40 @@
+{
+  "schema": "atlas-snapshot-signal-independent-review-v1",
+  "reviewer": "r33_recovery_review",
+  "sourceCommit": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "scope": "Independent static review of the two-file signal adoption delta against 3cacd3d; no source changes or local execution",
+  "verdict": "NO_CONCRETE_REGRESSION_FOUND_IN_SIGNAL_DELTA",
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+      "baseBlob": "2e28b1d1426645ceea93b35a8473c0467a41a848",
+      "gitBlob": "d2700fced12935478a7137c38ca1efb91c5d4625",
+      "sha256": "c62d35ea9f905dc8642290e201b66b40801e4e2f2763b73d84e1e6fa92e7326a",
+      "bytes": 11470
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-snapshot-model.test.ts",
+      "gitBlob": "edc7b272c76722086fb0fbf0ecd08ad9b68d7ca4",
+      "sha256": "6577bc34076d61be8e0dcf617af2b10a5de5514451c33265499fdc3b8ee6b0c1",
+      "bytes": 10077
+    }
+  ],
+  "fileBinding": "Recomputed bytes, SHA-256 and Git blobs locally; changed-files and r35-final-files copies are byte-identical and match the supplied final source metadata.",
+  "findingsIntroducedByDelta": [],
+  "reviewed": [
+    "All four snapshot publications are inside batch with their paired review and relevant flags/cache updates: unavailable, empty, accepted refresh, and owner warm restoration. The delta introduces no await inside publication.",
+    "The public snapshot accessor reads the signal; no setState patch writes the snapshot accessor. Whole-snapshot replacement and the existing unwrap-based model handoff remain. Identical refreshes avoid setSnapshot and preserve current model identities.",
+    "Content equality, warm keys and capacity, sequence/accepted checks, active-owner checks, cancellation and readVersion checks are unchanged. Preservation of those checks is not a proof that all pre-existing stale-response cases are safe.",
+    "The added createComputed observes the selected model label, paired review and empty flag together. Its exact four-tuples assertion detects intermediate mismatched reactive publications on initial acceptance, changed refresh and empty transition; it uses real controller/store/model code rather than a duplicated implementation."
+  ],
+  "limits": [
+    "Static review only. Gates 47132373967, 47132383743 and 47132394330 were reported SUCCESS by the coordinator; this reviewer did not execute or independently re-fetch them.",
+    "The new atomicity test does not exercise delayed old-owner response pairs, warm-owner restoration atomicity or unavailable-transition atomicity. Existing tests do check the final empty/unavailable and replacement-owner states.",
+    "batch groups reactive publication; it is not a transaction that makes intermediate values inaccessible to synchronous code deliberately reading inside the batch.",
+    "snapshot is now an always-present accessor. Key presence, descriptors and enumeration/JSON key ordering can differ from the old optional data property; no affected ordinary value consumer was identified in this delta review.",
+    "No latency improvement, p95, human acceptance, merge or deployment conclusion follows from this review."
+  ],
+  "preexistingConcurrencyReview": "preexisting-stale-owner-review.json",
+  "localProductTestBuildTypecheckRuns": 0,
+  "githubMutations": 0
+}

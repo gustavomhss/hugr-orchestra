@@ -1,0 +1,159 @@
+{
+  "schema": "atlas-r34-audit-baseline-reconciliation-v1",
+  "runId": 47120442714,
+  "snapshot": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+  "qualification": "DIAGNOSTIC_BASELINE_FINDING_EXPLAINED_NOT_PERFORMANCE_CERTIFICATION",
+  "originalAudit": {
+    "path": "independent-audit.json.gz",
+    "bytes": 55224,
+    "sha256": "05e2f7daaefb717a24fccd116a41c39e6d7fef7a78c88d22a3bfa46800d0ad88",
+    "gitBlob": "8407073b82e651fd00011adc64c28048fac1aa4e",
+    "summaryUnchanged": {
+      "checks": 2719,
+      "passed": 2716,
+      "failed": 3,
+      "dataAudit": "FAIL_OR_INCOMPLETE",
+      "performanceVerdict": "NOT_EVALUATED_DIAGNOSTIC_ONLY",
+      "visualReview": "SEPARATE"
+    }
+  },
+  "originalFindingsUnchanged": [
+    {
+      "id": "repeat.1.original_diff_empty",
+      "result": "FAIL",
+      "observed": "107c618dd3d7d9df3dac1476d3ddcfd76657c89ff00cf8846e4f5b72d21bd9fd",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "repeat.2.original_diff_empty",
+      "result": "FAIL",
+      "observed": "107c618dd3d7d9df3dac1476d3ddcfd76657c89ff00cf8846e4f5b72d21bd9fd",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "repeat.0.original_diff_empty",
+      "result": "FAIL",
+      "observed": "107c618dd3d7d9df3dac1476d3ddcfd76657c89ff00cf8846e4f5b72d21bd9fd",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "explanation": "The original audit expected an empty tracked diff before native preparation. The existing CI Read request step rewrites .ci-run.json to compact JSON. The preserved baseline diff contains exactly this one path; its exact SHA256 matches all three originalTrackedDiffSha256 observations. No product source mutation is established by those three findings.",
+  "runnerSource": {
+    "path": ".github/workflows/test-ci.yml",
+    "ref": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+    "gitBlob": "40f4c467cdb84713b855f4241200bb250f7578ea",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/da05126944a4f4a6cd1f19eebe0f24e20a2d37a0/.github/workflows/test-ci.yml",
+    "step": "Read request",
+    "statement": "writeFileSync('.ci-run.json', JSON.stringify(request))",
+    "verification": "Read directly through GitHub MCP at the executed snapshot during recovery; source statement observed at line73."
+  },
+  "baselineDiff": {
+    "path": "runner-request-baseline.diff",
+    "bytes": 788,
+    "sha256": "107c618dd3d7d9df3dac1476d3ddcfd76657c89ff00cf8846e4f5b72d21bd9fd",
+    "gitBlob": "f1a10defa5b19f26e560ff45e96e6eff98bcd4b4"
+  },
+  "originalRequest": {
+    "path": "execution-ci-run.json",
+    "bytes": 335,
+    "sha256": "d2087889507c53c82120f577f7192ae743db3d53961b1d5b0205817b8bc02902",
+    "gitBlob": "f955a386c95df17ca7fb9ad8767efbdea773168a"
+  },
+  "runnerRequest": {
+    "path": "runner-ci-run.compact.json",
+    "bytes": 284,
+    "sha256": "2882cf1cb1e85eece02a04f9ccf09e78795ae73bb74ee7de867a7d846c96395c",
+    "gitBlob": "f747fd7734730e2133be3f0f1888397e09b8a428"
+  },
+  "requestSemanticEquality": true,
+  "compactBytesReproducedWithoutExecutingRunner": true,
+  "cleanupEvidence": [
+    {
+      "repeatIndex": 0,
+      "snapshotObserverDetached": true,
+      "stagingRemoved": true,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "nativeExit": {
+        "schemaVersion": 1,
+        "kind": "atlas-native-process-exit",
+        "revision": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+        "repeatEachIndex": 0,
+        "at": "2026-12-03T14:03:26.536Z",
+        "elapsedMs": 422428.75735200004,
+        "deadlineMs": 1500000,
+        "deadlineSignal": "SIGKILL",
+        "code": 0,
+        "signal": null,
+        "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T14:03:26.231Z\",\"elapsedMs\":421961.355041,\"rssBytes\":5176393728,\"heapUsedBytes\":351226338,\"availableMemoryBytes\":9061965824,\"state\":\"completed\"}",
+        "stdioCutoff": false,
+        "qualification": "NOT_CERTIFIED",
+        "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+      },
+      "mainCdpAndContextClose": "CONTROL_FLOW_EVIDENCE_COLLECTED_WITH_NO_FAILURES; no separate closure booleans were emitted"
+    },
+    {
+      "repeatIndex": 1,
+      "snapshotObserverDetached": true,
+      "stagingRemoved": true,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "nativeExit": {
+        "schemaVersion": 1,
+        "kind": "atlas-native-process-exit",
+        "revision": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+        "repeatEachIndex": 1,
+        "at": "2026-12-03T14:10:39.048Z",
+        "elapsedMs": 431827.42687,
+        "deadlineMs": 1500000,
+        "deadlineSignal": "SIGKILL",
+        "code": 0,
+        "signal": null,
+        "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T14:10:38.747Z\",\"elapsedMs\":431375.96441200003,\"rssBytes\":5170520064,\"heapUsedBytes\":352534584,\"availableMemoryBytes\":9269207040,\"state\":\"completed\"}",
+        "stdioCutoff": false,
+        "qualification": "NOT_CERTIFIED",
+        "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+      },
+      "mainCdpAndContextClose": "CONTROL_FLOW_EVIDENCE_COLLECTED_WITH_NO_FAILURES; no separate closure booleans were emitted"
+    },
+    {
+      "repeatIndex": 2,
+      "snapshotObserverDetached": true,
+      "stagingRemoved": true,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "nativeExit": {
+        "schemaVersion": 1,
+        "kind": "atlas-native-process-exit",
+        "revision": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+        "repeatEachIndex": 2,
+        "at": "2026-12-03T14:18:03.802Z",
+        "elapsedMs": 444099.402472,
+        "deadlineMs": 1500000,
+        "deadlineSignal": "SIGKILL",
+        "code": 0,
+        "signal": null,
+        "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T14:18:03.441Z\",\"elapsedMs\":443552.878359,\"rssBytes\":6450704384,\"heapUsedBytes\":350124004,\"availableMemoryBytes\":7896465408,\"state\":\"completed\"}",
+        "stdioCutoff": false,
+        "qualification": "NOT_CERTIFIED",
+        "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+      },
+      "mainCdpAndContextClose": "CONTROL_FLOW_EVIDENCE_COLLECTED_WITH_NO_FAILURES; no separate closure booleans were emitted"
+    }
+  ],
+  "limits": [
+    "The original audit and all three FAIL records remain byte-preserved; this supplement does not relabel them as PASS.",
+    "The nonempty baseline is disclosed. No claim of pristine working-tree baseline is made.",
+    "Native receipts separately assert tracked sources preserved, original store preserved and only generated index removed.",
+    "The three navigations remain diagnostic observations, not a p95 population, causal speedup or acceptance."
+  ]
+}

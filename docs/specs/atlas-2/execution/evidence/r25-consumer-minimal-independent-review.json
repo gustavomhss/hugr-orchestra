@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_STATIC_ONLY",
+  "reviewer": "/root/atlas_genesis_route",
+  "author": "/root/atlas_genesis_route/genesis_contract",
+  "base": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+  "at": "2026-12-02T03:20:47.493934+00:00",
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "bytes": 6490,
+      "beforeSha256": "fdec66e3937f3a1a6b950be90d5b6a8d95c3cccdac57ff444d9678c34b159408",
+      "sha256": "062e003ff15a02042d2704e7577b93dda98a5434de6f5b63ffbf18b30b19ef5e",
+      "matchesFrozenChildHash": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "bytes": 25833,
+      "beforeSha256": "1d50ef4f6d78f53188b90f2982318c6c8721df11d927216b1af2160c83fac9ef",
+      "sha256": "5a2a0f33662095119433d2534e991ee85bd14e16ad389be47c2c7b25e5bd4de0",
+      "matchesFrozenChildHash": true
+    }
+  ],
+  "diffSha256": "dbe672276761e26c32e6baf8511dc2427ba6ef6e68ad2850a27da17052969df8",
+  "independence": "Reviewed the exact worktree diff against published source, immutable prior source, relation tests, model construction/refusal, route-context derivation, framework version/patch and official memo semantics. No edits by reviewer to these two files.",
+  "findings": [],
+  "groupingReview": {
+    "change": "Per-call mutable group accumulator with one push per accepted link; public return explicitly exposes ExplorerRelation[] whose links remain readonly.",
+    "invariants": [
+      {
+        "name": "input isolation",
+        "verdict": "PASS_STATIC",
+        "reason": "visible is still copied before sorting; native and fallback arrays and each input link object are not written. Each invocation allocates a fresh Map and fresh group arrays."
+      },
+      {
+        "name": "identity and deduplication",
+        "verdict": "PASS_STATIC",
+        "reason": "The same JSON tuple [relation,from,to,source] still deduplicates native records; displayed relation identity still uses [relation,projectedFrom,projectedTo]. Distinct source provenance remains retained."
+      },
+      {
+        "name": "membership and direction",
+        "verdict": "PASS_STATIC",
+        "reason": "Scope boundary predicate, direct containment filter and longest visible-prefix projection are unchanged. Reverse links remain separate groups."
+      },
+      {
+        "name": "order and provenance",
+        "verdict": "PASS_STATIC",
+        "reason": "Groups still return in relation-id locale order. Native links append in first-accepted input order. The same original link references and their source fields are retained."
+      },
+      {
+        "name": "counts",
+        "verdict": "PASS_STATIC",
+        "reason": "All omitted/collapsed branches remain before grouping and are unchanged. Internal depends-on links increment collapsed; out-of-projection links increment omitted exactly as before."
+      },
+      {
+        "name": "absent versus empty native read",
+        "verdict": "PASS_STATIC",
+        "reason": "The !native fallback is untouched; undefined native input retains unverified fallback, while [] remains an explicit empty native projection."
+      },
+      {
+        "name": "readonly public surface",
+        "verdict": "PASS_STATIC",
+        "reason": "ExplorerRelation.links remains readonly ExplorerNativeRelation[]. The mutable type exists only inside the per-call builder; explicit function return prevents inferred mutability from widening the public output."
+      },
+      {
+        "name": "cross-call lifetime",
+        "verdict": "PASS_STATIC",
+        "reason": "No cache/global container is introduced. A later call cannot mutate the group arrays returned by an earlier call through this implementation."
+      }
+    ],
+    "costQualification": "Eliminates repeated array-prefix copies inside each group, reducing that accumulation from quadratic to linear in accepted links. The unchanged candidate search, tuple construction and final sort remain; no claim that the whole projection is O(n), and no measured latency improvement."
+  },
+  "memoReview": {
+    "change": "Add createMemo(() => context().scope) and have spatial read model()?.spatial(scope()).",
+    "invariants": [
+      {
+        "name": "scope equality boundary",
+        "verdict": "PASS_STATIC",
+        "reason": "investigationState returns a new context object on route changes. The added intermediate memo returns a primitive string, so equal scope values stop propagation to spatial while other context readers remain unchanged."
+      },
+      {
+        "name": "model and manifest invalidation",
+        "verdict": "PASS_STATIC",
+        "reason": "spatial still directly reads model(). A new valid workspace model object invalidates it even if scope/HEAD is unchanged. createWorkspaceModel still binds its catalog/manifest from current props and rejects mismatched manifest IDs."
+      },
+      {
+        "name": "real scope navigation",
+        "verdict": "PASS_STATIC",
+        "reason": "A different context.scope changes the primitive memo and recomputes spatial against the current model; no per-scope result cache or retained old model is added."
+      },
+      {
+        "name": "unavailable model",
+        "verdict": "PASS_STATIC",
+        "reason": "Optional chaining remains. If model becomes undefined, spatial remains undefined; a later valid model triggers a new read of the latest scope, preserving initialization/refusal behavior."
+      },
+      {
+        "name": "other investigation state",
+        "verdict": "PASS_STATIC",
+        "reason": "Selection, target, read/revision, own requests, host preparation and remaining context readers were not modified."
+      }
+    ],
+    "frameworkEvidence": {
+      "repoVersion": "solid-js1.9.10",
+      "versionSource": "package.json catalog and bun.lock",
+      "localPatch": "patches/solid-js@1.9.10.patch inspected; initial transition committed value and cleanup handling only, no equality-comparator override",
+      "primaryDocumentation": "https://docs.solidjs.com/tutorial/memos/",
+      "documentationClaim": "Equal memo results do not notify readers.",
+      "runtimeExecuted": false
+    }
+  },
+  "existingCoverageRead": {
+    "exploration.test.ts": [
+      "aggregation retains native links/source/direction",
+      "internal child dependencies and collapsed count",
+      "cycles and duplicate records",
+      "direct containment separate from dependencies",
+      "similarly prefixed paths excluded",
+      "missing versus explicitly empty native input",
+      "separator-safe identity and label-independent links"
+    ],
+    "model.test.ts": [
+      "catalog native identities and source-bound read projection",
+      "unmapped source keeps partial coverage",
+      "catalog/read-manifest mismatch refuses workspace"
+    ],
+    "qualification": "These cases were read, not rerun. No previous result is promoted to current candidate PASS. Applicable scoped Actions qualification remains with root; no new matrix requested."
+  },
+  "scopeCheck": {
+    "gitDiffCheckExitCode": 0,
+    "controllerChangedByThisDiff": false,
+    "inspectorProductOrSpecChangedByChildDiff": false,
+    "backendOrNativeBoundaryChanged": false,
+    "protocolHelperBudgetsConfigChanged": false,
+    "publicReadonlyLinksChanged": false,
+    "localTests": false,
+    "typecheck": false,
+    "build": false,
+    "benchmark": false,
+    "commitOrPublish": false
+  },
+  "scientificLimits": [
+    "Static review supports behavioral equivalence and removal of unnecessary work, not performance qualification.",
+    "R24 normal benchmark FAILURE remains preserved; its incomplete samples are not accepted as a full PASS.",
+    "C05 remains NOT_VERIFIABLE, human evaluations0/5, campaign acceptance IN_PROGRESS.",
+    "The first-map HTTP cost identified separately is not solved or attributed by these two UI changes."
+  ],
+  "relatedReports": [
+    "r24-consumer-latency-static-review.json",
+    "r25-consumer-minimal-change-receipt.json",
+    "r25-inspector-implementation-review.json",
+    "r25-inspector-regression-independent-review.json"
+  ]
+}

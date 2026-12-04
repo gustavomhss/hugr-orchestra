@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+    "tree": "ec034d7d076fefaf6472be2bb7c1f74ace131090",
+    "parent": "ab6f87c464d0d91849a03dadc180be34ac92a077",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+    "productChanges": true,
+    "newSpecsUnchangedFromBaseline": true
+  },
+  "baselineSource": {
+    "sha": "ab6f87c464d0d91849a03dadc180be34ac92a077",
+    "tree": "16c58937c6ed13e0979ac4763fb163364b2b645f",
+    "parent": "557a1e89a96f6f62232cf2e1d690380507e4783a",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/ab6f87c464d0d91849a03dadc180be34ac92a077",
+    "productChanges": false,
+    "testSpecsAdded": 4
+  },
+  "publicationRule": "The final evidence commit must have source B as parent and change documentation/evidence only. Functional qualification belongs to B; final guards are reconciled separately on the publication commit.",
+  "baseline": {
+    "runId": 47262031311,
+    "result": "failed",
+    "admitted": false,
+    "executed": 7,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 7,
+    "unapproved": [],
+    "passed": 0,
+    "failed": 7,
+    "receipt": "baseline.json",
+    "diagnosticAnalysis": "baseline-failure-analysis.json"
+  },
+  "journeys": {
+    "runId": 47262703348,
+    "result": "clean",
+    "admitted": true,
+    "executed": 22,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 22,
+    "unapproved": [],
+    "passed": 22,
+    "failed": 0,
+    "caseGroups": {
+      "native-corpus": 1,
+      "matrix": 6,
+      "coherence": 4,
+      "fact-relations": 2,
+      "genesis": 4,
+      "memory-flow": 2,
+      "ownership-flow": 1,
+      "recovery-flow": 2
+    },
+    "receipt": "journeys.json"
+  },
+  "types": {
+    "runId": 47262446212,
+    "results": {
+      "pass": 1,
+      "fail": 0,
+      "filteredOut": 2,
+      "selectedTest": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "selectedTestDurationMs": 86604,
+      "suiteDurationSeconds": 86.82,
+      "packages": [
+        "schema",
+        "core",
+        "client",
+        "server",
+        "app-shell",
+        "session-ui",
+        "ui"
+      ],
+      "appE2ETypesIncluded": true,
+      "appTypecheckCommand": "bun run typecheck:e2e && tsgo -b",
+      "appE2ETypecheckCommand": "tsgo -p e2e/tsconfig.json",
+      "testPassTimestampUTC": "2026-12-04T03:55:55.5732667Z",
+      "proofLimit": "Typechecks only; this gate does not execute UI journeys or build the Desktop package.",
+      "gateSource": "https://github.com/gustavomhss/hugr-orchestra/blob/3b3662ebc3c4ff71d1d9123bd2c1843ace32e704/packages/app-shell/test-browser/lean-types.test.ts"
+    },
+    "receipt": "types.json"
+  },
+  "sourceGuards": {
+    "runId": 47262369906,
+    "runAttempt": 1,
+    "jobId": 144804670537,
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47262369906/job/144804670537",
+    "status": "completed",
+    "conclusion": "success",
+    "baseRef": "origin/atlas-ux-redesign",
+    "baseSha": "557a1e89a96f6f62232cf2e1d690380507e4783a",
+    "headSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+    "checkoutMerge": "3ae45a2f7400ee00cfb89c7b88b15f1389af30b7",
+    "runner": {
+      "os": "Ubuntu",
+      "version": "26.04.1 LTS",
+      "image": "ubuntu-26.04",
+      "imageVersion": "20261129.15.1"
+    },
+    "summary": {
+      "rules": 78,
+      "changedPaths": 15,
+      "gateFindings": 0,
+      "warnFindings": 0,
+      "errors": 0
+    },
+    "summaryTimestampUTC": "2026-12-04T03:52:52.4543347Z",
+    "logFile": "atlas-context-guards-144804670537.log"
+  },
+  "sourceOwnGuard": {
+    "runId": 47262369901,
+    "runAttempt": 1,
+    "jobId": 144804670030,
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47262369901/job/144804670030",
+    "status": "completed",
+    "conclusion": "success",
+    "baseSha": "557a1e89a96f6f62232cf2e1d690380507e4783a",
+    "headSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+    "runner": {
+      "os": "Ubuntu",
+      "version": "26.04.1 LTS",
+      "image": "ubuntu-26.04",
+      "imageVersion": "20261129.15.1"
+    },
+    "effectiveCheck": "No-op: no Own-anchored path changed",
+    "build": "skipped",
+    "contractGuard": "skipped",
+    "summaryTimestampUTC": "2026-12-04T03:52:47.6343022Z",
+    "logFile": "atlas-context-own-144804670030.log",
+    "qualification": "This workflow did not build or verify an Own snapshot."
+  },
+  "captures": {
+    "declaredCount": 308,
+    "allHashesMatch": true,
+    "groups": {
+      "matrix": 279,
+      "coherence": 4,
+      "fact-relations": 2,
+      "memory-flow": 3,
+      "ownership-flow": 2,
+      "recovery-flow": 2,
+      "native-corpus": 14,
+      "genesis": 2
+    },
+    "inventory": "capture-inventory.json",
+    "visuallyInspectedCorrected": 10,
+    "visuallyInspectedBaselineDiagnostics": 2,
+    "visualReceipt": "visual-review.json",
+    "preservedPngs": 5
+  },
+  "evidenceClasses": {
+    "syntheticFixture": {
+      "cases": 21,
+      "newCases": 7,
+      "newCaseExecuteRequests": 0,
+      "allFixturePrepareRequests": 11,
+      "allFixtureExecuteRequests": 1,
+      "executeLimit": "Existing fixture session case only; destination=session, start=false. Recovery delivered receipt is a declared synthetic precondition. Ownership preview has files=[]; no native export or delivery is proved."
+    },
+    "isolatedNativeCorpus": {
+      "cases": 1,
+      "sourceFiles": 11,
+      "productionStore": false,
+      "ownReadManifest": null,
+      "publicationVerification": "not-performed",
+      "agentDeliveryProven": false
+    },
+    "archivedCorpus": {
+      "newReplay": false
+    },
+    "liveAtlas": {
+      "newRead": false,
+      "githubMetadataIsAtlasData": false
+    },
+    "humanUse": {
+      "sessions": 0,
+      "target": 5,
+      "acceptance": "NOT_GRANTED"
+    }
+  },
+  "limits": {
+    "visual": "NOT_ACCEPTED",
+    "C05": "CLOSED",
+    "performance": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "installedDesktopChanged": false,
+    "localTestsOrBuilds": false,
+    "devMergeReleaseDeploy": false,
+    "omniSpawnCertified": false
+  }
+}

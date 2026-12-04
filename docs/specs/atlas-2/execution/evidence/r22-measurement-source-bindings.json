@@ -1,0 +1,66 @@
+{
+  "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "sourceTree": "38c75487894a0e73c469f1ca06915cc4b5331231",
+  "sourceParents": [
+    "07e703e7126dd068eef618360f0d9e2280cf28ee"
+  ],
+  "snapshot": "bbc3fca3566b930efa488750f1d192f343131215",
+  "snapshotTree": "d4d2cfc65425462d5b8ce71792deb6664829fdfd",
+  "snapshotParents": [
+    "3c831c77f1c52e7d12a291abb4804c78a9a6e444"
+  ],
+  "delta": [
+    "A\t.ci-run.json"
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-measurement.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "inputs": [
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-measurement.spec.ts",
+      "bytes": 3472,
+      "sha256": "b3da77c66c7fd43c7205074075ec32c912d7708ff51f6213433abdf726f9f6cd",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 8902,
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
+      "bytes": 17187,
+      "sha256": "ae380fe11506962472d1cf2207ffcd2914fc5a7908f1de09a68eaefbb6eaf015",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.data.ts",
+      "bytes": 13005,
+      "sha256": "12ef4d08bf8f8ed25f9883fa8669eccba92999bc36a4ad59b0bebc8cc6ea63c9",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "bytes": 1166,
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "bytes": 21115,
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "sourceSnapshotSame": true
+    }
+  ]
+}

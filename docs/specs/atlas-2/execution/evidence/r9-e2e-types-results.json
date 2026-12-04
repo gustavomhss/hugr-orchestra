@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "name": "e2e-types",
+  "status": "PASS",
+  "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+  "sourceTree": "dce327e30990c145b800b435782299935efb7bca",
+  "snapshot": "a9c40218de4a665dcd4869573e9faeebc0703aba",
+  "snapshotTree": "43d8e4cd79065e128ddfca3cd6e83b27bed2cd7c",
+  "runId": 46611565425,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611565425",
+  "jobId": 142517842540,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "-t",
+      "^app e2e types, including the Lean visual capture spec$",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "provenance": {
+    "parentVerified": "4905f01b3e535129894834ba5c9b7aad880d997d",
+    "onlyDelta": ".ci-run.json",
+    "requestBlob": "4cb2fe068d13e066b587e21cd1389ce722f7bc66"
+  },
+  "testsPassed": 1,
+  "testsFailed": 0,
+  "testsFilteredOut": 2,
+  "durationSeconds": 36.81,
+  "actualResults": [
+    "2026-12-01T08:58:05.6537781Z (pass) app e2e types, including the Lean visual capture spec [36486.03ms]"
+  ],
+  "diagnostics": [],
+  "scope": "The single selected existing test compiles the complete App E2E program including the changed historical association helper. The other two wrapper tests are filtered, not skipped or newly qualified; R8 full production/Lean/combined package types are reused only through r9-source-reuse.json.",
+  "log": {
+    "path": "r9-e2e-types.log",
+    "sha256": "44cd6854c1f4b4b02e9a60cb3e1835caf8297798c07193cec4194dd8f8f44a95",
+    "bytes": 70897
+  },
+  "linuxOnly": true,
+  "noLocalTests": true
+}

@@ -1,0 +1,1262 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": "Atlas UX coherence, full 15-case regression of three production-channel Playwright specs",
+  "source": {
+    "sha": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "tree": "e7a82f1826db4dd3ec4ce5f075e59fbeccf94bc8",
+    "parents": [
+      "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7"
+    ]
+  },
+  "snapshot": {
+    "sha": "3bcd473d6af46e32835ddec7a207295d0b60e502",
+    "tree": "d8850274a7e4f74013eb6f0fa6b3c3347e9201a9",
+    "parents": [
+      "bc38eb08e4ee419b751c3b2074201c219dacf58b"
+    ],
+    "ref": "ci-run-linux-atlas-coherence-journeys-3bcd473d",
+    "changeFromSource": [
+      {
+        "filename": ".ci-run.json",
+        "status": "added",
+        "sha": "f8504c51186abbc659c7f63dc9c96025d827f913"
+      }
+    ]
+  },
+  "request": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "3bcd473d6af46e32835ddec7a207295d0b60e502"
+  },
+  "run": {
+    "id": 47256291799,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256291799",
+    "headSha": "3bcd473d6af46e32835ddec7a207295d0b60e502",
+    "branch": "ci-run-linux-atlas-coherence-journeys-3bcd473d",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "event": "push",
+    "createdAt": "2026-12-04T03:03:37Z",
+    "startedAt": "2026-12-04T03:03:37Z",
+    "updatedAt": "2026-12-04T03:09:56Z"
+  },
+  "jobs": [
+    {
+      "id": 144784290368,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "startedAt": "2026-12-04T03:03:39Z",
+      "completedAt": "2026-12-04T03:09:47Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T03:03:39Z",
+          "completed_at": "2026-12-04T03:03:42Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T03:03:42Z",
+          "completed_at": "2026-12-04T03:03:54Z"
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-12-04T03:03:54Z",
+          "completed_at": "2026-12-04T03:03:54Z"
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-04T03:03:54Z",
+          "completed_at": "2026-12-04T03:03:54Z"
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T03:03:54Z",
+          "completed_at": "2026-12-04T03:03:57Z"
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T03:03:57Z",
+          "completed_at": "2026-12-04T03:03:58Z"
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-04T03:03:58Z",
+          "completed_at": "2026-12-04T03:03:58Z"
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-04T03:03:58Z",
+          "completed_at": "2026-12-04T03:03:58Z"
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T03:03:58Z",
+          "completed_at": "2026-12-04T03:04:44Z"
+        },
+        {
+          "name": "Setup Go for the Lean native CLI proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-04T03:04:44Z",
+          "completed_at": "2026-12-04T03:04:44Z"
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T03:04:44Z",
+          "completed_at": "2026-12-04T03:04:45Z"
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T03:04:45Z",
+          "completed_at": "2026-12-04T03:04:45Z"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-04T03:04:45Z",
+          "completed_at": "2026-12-04T03:05:42Z"
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-04T03:05:42Z",
+          "completed_at": "2026-12-04T03:05:45Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-04T03:05:45Z",
+          "completed_at": "2026-12-04T03:05:45Z"
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-12-04T03:05:45Z",
+          "completed_at": "2026-12-04T03:05:45Z"
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T03:05:45Z",
+          "completed_at": "2026-12-04T03:05:45Z"
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T03:05:45Z",
+          "completed_at": "2026-12-04T03:05:45Z"
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T03:05:45Z",
+          "completed_at": "2026-12-04T03:05:46Z"
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20,
+          "started_at": "2026-12-04T03:05:46Z",
+          "completed_at": "2026-12-04T03:05:46Z"
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T03:05:46Z",
+          "completed_at": "2026-12-04T03:05:46Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T03:05:46Z",
+          "completed_at": "2026-12-04T03:09:39Z"
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-12-04T03:09:39Z",
+          "completed_at": "2026-12-04T03:09:39Z"
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-12-04T03:09:39Z",
+          "completed_at": "2026-12-04T03:09:39Z"
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-12-04T03:09:39Z",
+          "completed_at": "2026-12-04T03:09:39Z"
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26,
+          "started_at": "2026-12-04T03:09:39Z",
+          "completed_at": "2026-12-04T03:09:39Z"
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-04T03:09:39Z",
+          "completed_at": "2026-12-04T03:09:45Z"
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-04T03:09:45Z",
+          "completed_at": "2026-12-04T03:09:45Z"
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-12-04T03:09:45Z",
+          "completed_at": "2026-12-04T03:09:45Z"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-12-04T03:09:45Z",
+          "completed_at": "2026-12-04T03:09:45Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54,
+          "started_at": "2026-12-04T03:09:45Z",
+          "completed_at": "2026-12-04T03:09:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55,
+          "started_at": "2026-12-04T03:09:45Z",
+          "completed_at": "2026-12-04T03:09:45Z"
+        }
+      ]
+    },
+    {
+      "id": 144786960002,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "startedAt": "2026-12-04T03:09:49Z",
+      "completedAt": "2026-12-04T03:09:56Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T03:09:49Z",
+          "completed_at": "2026-12-04T03:09:49Z"
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T03:09:49Z",
+          "completed_at": "2026-12-04T03:09:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T03:09:54Z",
+          "completed_at": "2026-12-04T03:09:54Z"
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "artifactId": 15804751347,
+    "runId": 47256291799,
+    "sizeBytes": 165675833,
+    "sha256": "f5d57967e351859890f57a96509956bf491c0240815b238b6c0cea0408f31778",
+    "archiveEntries": 934,
+    "expiresAt": "2026-12-11T03:09:39Z",
+    "name": "playwright-ubuntu-24.04-1",
+    "githubDigest": "sha256:f5d57967e351859890f57a96509956bf491c0240815b238b6c0cea0408f31778",
+    "downloadCalls": 1,
+    "materializationCalls": 1,
+    "sha256MatchesGitHub": true,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256291799/artifacts/15804751347"
+  },
+  "outcome": {
+    "result": "clean",
+    "admitted": true,
+    "executed": 15,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 15,
+    "unapproved": [],
+    "passed": 15,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "id": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "29293f73aac3a65f2e93-add0c9a6525d2ce0ac95",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "29293f73aac3a65f2e93-299b0d76f8f1f26644a8",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "29293f73aac3a65f2e93-568fbddc8a01d52a5e26",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "29293f73aac3a65f2e93-c62e193902a204966c15",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "29293f73aac3a65f2e93-61a1a8b28ff57e1740b0",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "29293f73aac3a65f2e93-5f5eb6116ecea4adb7be",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-9a5f92d4ae96f8a8c349",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: current @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-a4ca04619de55d00332b",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: unavailable-read @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-8e5b7f5d5dd22e2d6af4",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: missing-key @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-772cd7b1c75bea89882c",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 refreshes the delivery log and host receipts together @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ec0125db72492b5683bb-38410acbbbcbc3234130",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ec0125db72492b5683bb-07760dc89f1cdbabc6d0",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ec0125db72492b5683bb-e5e194e59e7286313365",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 503 @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "id": "ec0125db72492b5683bb-0f9a03d9315eebd09cbf",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 501 @production-channel",
+      "expectedStatus": "passed",
+      "outcome": "expected",
+      "attempts": 1,
+      "actualStatuses": [
+        "passed"
+      ]
+    }
+  ],
+  "failures": [],
+  "syntheticEvidence": {
+    "manifestCount": 10,
+    "matrixVariants": 6,
+    "matrixCaptures": 279,
+    "coherenceCaptures": 4,
+    "automationCounts": {
+      "COMPLETED": 10
+    },
+    "browserErrors": 1,
+    "expectedConsoleErrors": 1,
+    "expectedConsoleCountsMatch": true,
+    "unexpectedBrowserErrors": 0,
+    "unexpectedEndpoints": 0,
+    "recordedGeometryViolations": 0,
+    "executeRequests": 1,
+    "manifests": [
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 390,
+          "height": 900,
+          "theme": "light"
+        },
+        "group": "matrix",
+        "automation": "COMPLETED",
+        "captures": 45,
+        "surfaces": [
+          "home",
+          "map-selection",
+          "map-list",
+          "map-relation",
+          "fact-authority-unknown",
+          "fact-detail",
+          "source-current-file",
+          "ownership",
+          "facts",
+          "review-changed",
+          "review-candidate",
+          "memory",
+          "memory-checkpoint",
+          "memory-checkpoint-origin",
+          "memory-agent-switch",
+          "activity",
+          "operations-health",
+          "discovery-empty",
+          "query-composer",
+          "query-plan",
+          "query-result",
+          "query-save-dialog",
+          "query-restored",
+          "screens",
+          "flow-step-one",
+          "flow-step-two",
+          "impact",
+          "impact-base-path",
+          "impact-removed-diff",
+          "impact-change-diff",
+          "impact-declared-intent",
+          "impact-history-unreported",
+          "impact-orientation",
+          "impact-orientation-source",
+          "impact-delivery",
+          "impact-historical-intent-own",
+          "impact-historical-intent-memory",
+          "impact-historical-intent-session",
+          "impact-historical-intent",
+          "impact-history-empty",
+          "impact-history-partial",
+          "impact-history-unmatched",
+          "proposal",
+          "proposal-comparison",
+          "context-preview"
+        ],
+        "journeys": [
+          "explore-fact-source-history",
+          "query-plan-result-save",
+          "impact-witness-diff-source-history",
+          "proposal-context-preview"
+        ],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 61,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "group": "matrix",
+        "automation": "COMPLETED",
+        "captures": 54,
+        "surfaces": [
+          "home",
+          "map-selection",
+          "map-list",
+          "map-relation",
+          "fact-authority-unknown",
+          "fact-detail",
+          "source-current-file",
+          "ownership",
+          "facts",
+          "review-changed",
+          "review-candidate",
+          "memory",
+          "memory-checkpoint",
+          "memory-checkpoint-origin",
+          "memory-agent-switch",
+          "activity",
+          "operations-health",
+          "discovery-empty",
+          "review-mixed-receipt",
+          "query-composer",
+          "query-plan",
+          "query-result",
+          "query-save-dialog",
+          "query-restored",
+          "query-rename-conflict",
+          "query-linked-rerun",
+          "query-saved-as-explanation",
+          "screens",
+          "flow-step-one",
+          "flow-step-two",
+          "impact",
+          "impact-base-path",
+          "impact-removed-diff",
+          "impact-change-diff",
+          "impact-declared-intent",
+          "impact-history-unreported",
+          "impact-orientation",
+          "impact-orientation-source",
+          "impact-delivery",
+          "impact-historical-intent-own",
+          "impact-historical-intent-memory",
+          "impact-historical-intent-session",
+          "impact-historical-intent",
+          "impact-history-empty",
+          "impact-history-partial",
+          "impact-history-unmatched",
+          "proposal",
+          "proposal-comparison",
+          "context-preview",
+          "proposal-manual-review",
+          "proposal-review-restored",
+          "context-operation-pending",
+          "context-operation-reopened-pending",
+          "context-recovery-pending"
+        ],
+        "journeys": [
+          "explore-fact-source-history",
+          "review-mixed-promotion-receipt",
+          "query-plan-result-save",
+          "query-label-conflict-linked-rerun-flow",
+          "impact-witness-diff-source-history",
+          "proposal-context-preview",
+          "proposal-inspect-accept-save-reopen",
+          "host-operation-lifetime-and-stale-recovery"
+        ],
+        "browserErrors": 1,
+        "expectedConsoleErrors": {
+          "Atlas investigation label update refused conflict": 1
+        },
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 105,
+        "executeRequests": 1,
+        "executeRequestRecords": [
+          {
+            "method": "POST",
+            "path": "/api/atlas/workspace/execute",
+            "body": {
+              "operationId": "8c539c5d-e461-4af2-8be0-718a9a3e24f8",
+              "preparedDigest": "synthetic-prepared-context",
+              "destination": "session",
+              "start": false
+            },
+            "responseDigest": "6778da7c297947aba038e8fd427a8975f3dd70cb618defdbf2f85cf4c826cf2a"
+          }
+        ]
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark"
+        },
+        "group": "matrix",
+        "automation": "COMPLETED",
+        "captures": 45,
+        "surfaces": [
+          "home",
+          "map-selection",
+          "map-list",
+          "map-relation",
+          "fact-authority-unknown",
+          "fact-detail",
+          "source-current-file",
+          "ownership",
+          "facts",
+          "review-changed",
+          "review-candidate",
+          "memory",
+          "memory-checkpoint",
+          "memory-checkpoint-origin",
+          "memory-agent-switch",
+          "activity",
+          "operations-health",
+          "discovery-empty",
+          "query-composer",
+          "query-plan",
+          "query-result",
+          "query-save-dialog",
+          "query-restored",
+          "screens",
+          "flow-step-one",
+          "flow-step-two",
+          "impact",
+          "impact-base-path",
+          "impact-removed-diff",
+          "impact-change-diff",
+          "impact-declared-intent",
+          "impact-history-unreported",
+          "impact-orientation",
+          "impact-orientation-source",
+          "impact-delivery",
+          "impact-historical-intent-own",
+          "impact-historical-intent-memory",
+          "impact-historical-intent-session",
+          "impact-historical-intent",
+          "impact-history-empty",
+          "impact-history-partial",
+          "impact-history-unmatched",
+          "proposal",
+          "proposal-comparison",
+          "context-preview"
+        ],
+        "journeys": [
+          "explore-fact-source-history",
+          "query-plan-result-save",
+          "impact-witness-diff-source-history",
+          "proposal-context-preview"
+        ],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 61,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 390,
+          "height": 900,
+          "theme": "dark"
+        },
+        "group": "matrix",
+        "automation": "COMPLETED",
+        "captures": 45,
+        "surfaces": [
+          "home",
+          "map-selection",
+          "map-list",
+          "map-relation",
+          "fact-authority-unknown",
+          "fact-detail",
+          "source-current-file",
+          "ownership",
+          "facts",
+          "review-changed",
+          "review-candidate",
+          "memory",
+          "memory-checkpoint",
+          "memory-checkpoint-origin",
+          "memory-agent-switch",
+          "activity",
+          "operations-health",
+          "discovery-empty",
+          "query-composer",
+          "query-plan",
+          "query-result",
+          "query-save-dialog",
+          "query-restored",
+          "screens",
+          "flow-step-one",
+          "flow-step-two",
+          "impact",
+          "impact-base-path",
+          "impact-removed-diff",
+          "impact-change-diff",
+          "impact-declared-intent",
+          "impact-history-unreported",
+          "impact-orientation",
+          "impact-orientation-source",
+          "impact-delivery",
+          "impact-historical-intent-own",
+          "impact-historical-intent-memory",
+          "impact-historical-intent-session",
+          "impact-historical-intent",
+          "impact-history-empty",
+          "impact-history-partial",
+          "impact-history-unmatched",
+          "proposal",
+          "proposal-comparison",
+          "context-preview"
+        ],
+        "journeys": [
+          "explore-fact-source-history",
+          "query-plan-result-save",
+          "impact-witness-diff-source-history",
+          "proposal-context-preview"
+        ],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 61,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1024,
+          "height": 900,
+          "theme": "dark"
+        },
+        "group": "matrix",
+        "automation": "COMPLETED",
+        "captures": 45,
+        "surfaces": [
+          "home",
+          "map-selection",
+          "map-list",
+          "map-relation",
+          "fact-authority-unknown",
+          "fact-detail",
+          "source-current-file",
+          "ownership",
+          "facts",
+          "review-changed",
+          "review-candidate",
+          "memory",
+          "memory-checkpoint",
+          "memory-checkpoint-origin",
+          "memory-agent-switch",
+          "activity",
+          "operations-health",
+          "discovery-empty",
+          "query-composer",
+          "query-plan",
+          "query-result",
+          "query-save-dialog",
+          "query-restored",
+          "screens",
+          "flow-step-one",
+          "flow-step-two",
+          "impact",
+          "impact-base-path",
+          "impact-removed-diff",
+          "impact-change-diff",
+          "impact-declared-intent",
+          "impact-history-unreported",
+          "impact-orientation",
+          "impact-orientation-source",
+          "impact-delivery",
+          "impact-historical-intent-own",
+          "impact-historical-intent-memory",
+          "impact-historical-intent-session",
+          "impact-historical-intent",
+          "impact-history-empty",
+          "impact-history-partial",
+          "impact-history-unmatched",
+          "proposal",
+          "proposal-comparison",
+          "context-preview"
+        ],
+        "journeys": [
+          "explore-fact-source-history",
+          "query-plan-result-save",
+          "impact-witness-diff-source-history",
+          "proposal-context-preview"
+        ],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 61,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1024,
+          "height": 900,
+          "theme": "light"
+        },
+        "group": "matrix",
+        "automation": "COMPLETED",
+        "captures": 45,
+        "surfaces": [
+          "home",
+          "map-selection",
+          "map-list",
+          "map-relation",
+          "fact-authority-unknown",
+          "fact-detail",
+          "source-current-file",
+          "ownership",
+          "facts",
+          "review-changed",
+          "review-candidate",
+          "memory",
+          "memory-checkpoint",
+          "memory-checkpoint-origin",
+          "memory-agent-switch",
+          "activity",
+          "operations-health",
+          "discovery-empty",
+          "query-composer",
+          "query-plan",
+          "query-result",
+          "query-save-dialog",
+          "query-restored",
+          "screens",
+          "flow-step-one",
+          "flow-step-two",
+          "impact",
+          "impact-base-path",
+          "impact-removed-diff",
+          "impact-change-diff",
+          "impact-declared-intent",
+          "impact-history-unreported",
+          "impact-orientation",
+          "impact-orientation-source",
+          "impact-delivery",
+          "impact-historical-intent-own",
+          "impact-historical-intent-memory",
+          "impact-historical-intent-session",
+          "impact-historical-intent",
+          "impact-history-empty",
+          "impact-history-partial",
+          "impact-history-unmatched",
+          "proposal",
+          "proposal-comparison",
+          "context-preview"
+        ],
+        "journeys": [
+          "explore-fact-source-history",
+          "query-plan-result-save",
+          "impact-witness-diff-source-history",
+          "proposal-context-preview"
+        ],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 61,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-1ddda-sing-key-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "group": "coherence",
+        "automation": "COMPLETED",
+        "captures": 1,
+        "surfaces": [
+          "fact-link-missing-key"
+        ],
+        "journeys": [],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 3,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-23cd7--current-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "group": "coherence",
+        "automation": "COMPLETED",
+        "captures": 1,
+        "surfaces": [
+          "fact-link-current"
+        ],
+        "journeys": [],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 3,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-4cb1f-ble-read-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "group": "coherence",
+        "automation": "COMPLETED",
+        "captures": 1,
+        "surfaces": [
+          "fact-link-unavailable-read"
+        ],
+        "journeys": [],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 3,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      },
+      {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-a33df-together-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "group": "coherence",
+        "automation": "COMPLETED",
+        "captures": 1,
+        "surfaces": [
+          "activity-refreshed-delivery"
+        ],
+        "journeys": [],
+        "browserErrors": 0,
+        "expectedConsoleErrors": {},
+        "expectedConsoleCountsMatch": true,
+        "unexpectedBrowserErrors": 0,
+        "unexpectedEndpoints": 0,
+        "geometryViolations": 0,
+        "requests": 8,
+        "executeRequests": 0,
+        "executeRequestRecords": []
+      }
+    ],
+    "executeLimit": "Recorded execute requests are fulfilled by synthetic UI fixtures; they are not evidence of real host execution, agent delivery or publication.",
+    "limits": "Automated fixture coverage and recorded geometric checks; no human-use or aesthetic acceptance is inferred."
+  },
+  "nativeEvidence": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "kind": "native-integration-on-derived-source-corpus",
+      "captures": 12,
+      "panelCaptures": 2,
+      "sourceFiles": 11,
+      "productionStore": false,
+      "declaredTestAuthority": {
+        "actor": "atlas-ci@example.invalid",
+        "owner": "atlas-integration-reviewer",
+        "tier": "T2",
+        "productionAuthority": false
+      },
+      "ownReadManifest": null,
+      "ownReadLimit": "Current native briefing is not bound to the catalog snapshot manifest; UI must show unknown coverage and unverified publication/delivery",
+      "nativeHttpRequests": 20,
+      "browserErrors": 0,
+      "publicationVerification": "not-performed",
+      "agentDeliveryProven": false,
+      "limits": "Controlled derived corpus and native HTTP bridge; does not certify installed Desktop, owner live store, publication or full repository coverage."
+    }
+  ],
+  "execution": {
+    "platform": "linux",
+    "arch": "x64",
+    "bundle": "production",
+    "ciCommitHash": "3bcd473d6af46e32835ddec7a207295d0b60e502",
+    "workers": 1,
+    "projects": [
+      {
+        "name": "chromium",
+        "retries": 0,
+        "repeatEach": 1
+      }
+    ],
+    "webServer": {
+      "command": "bun run build && bun run serve -- --host 0.0.0.0 --port 3000 --strictPort",
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/web",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "VITE_ORCHESTRA_SERVER_HOST": "127.0.0.1",
+        "VITE_ORCHESTRA_SERVER_PORT": "4096"
+      }
+    },
+    "runtimeStats": {
+      "startTime": "2026-12-04T03:05:49.459Z",
+      "duration": 229298.866,
+      "expected": 15,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "desktopPackageBuild": false,
+    "installedDesktopSession": false
+  },
+  "omni": {
+    "environmentScope": "suite",
+    "nonceObserved": true,
+    "positiveControlResultLines": [],
+    "spawnCertification": false,
+    "limits": "Binaries, environment and nonce are separate from application spawn certification; inspect actual positive-control verdicts before any promotion.",
+    "noncePresent": true,
+    "nonceRedacted": true
+  },
+  "evidenceFiles": [
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 414,
+      "sha256": "c18819e25ccf72dd8bfff8b77c0b7f09340d56391d202acb8431b965435e6490",
+      "origin": "workflow-artifact member"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 204525,
+      "sha256": "7b893e89bf95015827d9fe880fe6f32403793274056397c6f5bfb4c749616d2a",
+      "origin": "workflow-artifact member"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 14594,
+      "sha256": "1b171f67a2ff13582c379d7741474e9ee7ebaca90297f4ab561a5e8c82ece1f3",
+      "origin": "workflow-artifact member"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 4927,
+      "sha256": "3758db840285d0a9a38f9c34266ded410bcf14fcf92859e070e7223737c160e6",
+      "origin": "workflow-artifact member"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 1271312,
+      "sha256": "dc1e2652ff378e5b2008048ceb7dd2c9d883ac79e61b37cef4801c47ba604d3d",
+      "origin": "workflow-artifact member"
+    },
+    {
+      "path": "job-144784290368.log",
+      "bytes": 106233,
+      "sha256": "4b1ec0fe9b3f8494f8ee27d986a9f614ca3f39b78ea95edc09d79f84be7406a4",
+      "origin": "GitHub Actions job logs; decoded connector response saved as a separate sidecar",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256291799/job/144784290368"
+    }
+  ],
+  "limits": {
+    "visualInspectionByThisAgent": false,
+    "humanSessionsPerformed": 0,
+    "newArchivedReplay": false,
+    "newLiveDesktopEvidence": false,
+    "localTestsBuildsTypechecks": false,
+    "C05": "CLOSED",
+    "performanceWork": "CLOSED",
+    "performanceAcceptance": "NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE"
+  },
+  "previousFailedRun": 47254244578,
+  "recordScope": "Full retest of corrected source bc38eb08. First run remains in journeys-initial.json; this is one green fifteen-case run, not a sum of the two executions."
+}

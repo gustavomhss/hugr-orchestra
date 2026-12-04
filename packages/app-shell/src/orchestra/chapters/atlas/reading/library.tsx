@@ -1,0 +1,212 @@
+import { createMemo, For, Match, Show, Switch } from "solid-js"
+import { useLanguage } from "@/context/language"
+import { useAtlas } from "../atlas-context"
+import { Btn, Seven } from "../kit/controls"
+import { Icon } from "../kit/chips"
+import { AtlasLink } from "../kit/text"
+import { indexGenesis, type IndexedGenesis } from "../views/genesis-index"
+import { AtlasDocumentReader } from "./reader"
+import { topicLabels, useReadingNavigation, type ReadingNavigation } from "./navigation"
+import "./reading.css"
+
+export function AtlasReadingLibrary() {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const nav = useReadingNavigation()
+  const result = () =>
+    atlas.genesisKnowledge.loading || atlas.genesisKnowledge.error ? undefined : atlas.genesisKnowledge()
+  const active = () => {
+    const value = result()
+    return value?.kind === "knowledge" ? value : undefined
+  }
+  const index = createMemo(() => indexGenesis(active()?.documents ?? []))
+  return (
+    <section class="atr-library" data-atlas-reading="library" aria-busy={atlas.genesisKnowledge.loading}>
+      <Show
+        when={active()}
+        keyed
+        fallback={
+          <div class="atr-status">
+            <h1>{language.t("orchestra.atlas.reading.title")}</h1>
+            <Switch
+              fallback={
+                <>
+                  <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
+                  <Btn label={language.t("orchestra.atlas.v2.retry")} icon="refresh" onClick={atlas.refresh} />
+                </>
+              }
+            >
+              <Match when={atlas.genesisKnowledge.loading}>
+                <p role="status">{language.t("orchestra.atlas.genesis.knowledge.loading")}</p>
+              </Match>
+              <Match when={result()?.kind === "not-configured"}>
+                <p role="status">{language.t("orchestra.atlas.genesis.knowledge.notConfigured")}</p>
+              </Match>
+            </Switch>
+          </div>
+        }
+      >
+        {(knowledge) => (
+          <div ref={nav.bindFocus}>
+            <Show when={nav.query().gdoc} fallback={<LibraryIndex index={index()} nav={nav} />}>
+              <AtlasDocumentReader index={index()} generation={knowledge.generation} nav={nav} />
+            </Show>
+          </div>
+        )}
+      </Show>
+    </section>
+  )
+}
+
+function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const nav = props.nav
+  const number = (value: number) => value.toLocaleString(language.intl())
+  const term = () => nav.query().q?.trim().toLowerCase() ?? ""
+  const topic = () => nav.query().gscope ?? ""
+  const documents = createMemo(() => {
+    const items = topic() ? (props.index.documentsByScope.get(topic()) ?? []) : props.index.indexed
+    return items.filter((item) => item.search.includes(term()))
+  })
+  const observations = createMemo(() =>
+    documents().flatMap(({ document, sources }) =>
+      sources.flatMap((source) =>
+        source.observations
+          .filter((item) => !term() || [item.text, source.path].some((value) => value.toLowerCase().includes(term())))
+          .map((item) => ({ document, source, item })),
+      ),
+    ),
+  )
+  const collection = () => {
+    const list = nav.query().glist
+    if (list === "documents" || list === "observations") return list
+    return observations().length ? "observations" : "documents"
+  }
+  const topics = () => [...props.index.documentsByScope]
+  const clearPages = { "n-reading-observations": "", "n-reading-documents": "" }
+  const topicHref = (gscope: string) => nav.href({ ...nav.clear, ...clearPages, gscope })
+  const tabs = [
+    { id: "observations", label: "orchestra.atlas.reading.observations", size: () => observations().length },
+    { id: "documents", label: "orchestra.atlas.genesis.knowledge.documents", size: () => documents().length },
+  ] as const
+  return (
+    <div class="atr-index">
+      <header class="atr-intro">
+        <h1>{language.t("orchestra.atlas.reading.title")}</h1>
+        <p class="atr-meta">
+          <span>
+            {props.index.indexed.length === 1
+              ? language.t("orchestra.atlas.reading.singleDocument")
+              : language.t("orchestra.atlas.genesis.knowledge.count", { count: number(props.index.indexed.length) })}
+          </span>
+          <span>
+            {props.index.observations === 1
+              ? language.t("orchestra.atlas.genesis.knowledge.singleObservation")
+              : language.t("orchestra.atlas.genesis.knowledge.observations", {
+                  count: number(props.index.observations),
+                })}
+          </span>
+        </p>
+        <label class="atr-search">
+          <Icon name="search" />
+          <input
+            type="search"
+            id="list-search"
+            value={nav.query().q ?? ""}
+            aria-label={language.t("orchestra.atlas.genesis.knowledge.search")}
+            placeholder={language.t("orchestra.atlas.genesis.knowledge.search")}
+            onInput={(event) => atlas.setQuery({ ...clearPages, glist: "", q: event.currentTarget.value }, true)}
+          />
+        </label>
+      </header>
+      <div class="atr-columns">
+        <aside class="atr-topics">
+          <h2>{language.t("orchestra.atlas.reading.topics")}</h2>
+          <nav aria-label={language.t("orchestra.atlas.reading.topics")}>
+            <AtlasLink href={topicHref("")} current={!topic()}>
+              <span>{language.t("orchestra.atlas.reading.allTopics")}</span>
+            </AtlasLink>
+            <For each={topics()}>
+              {([key, items]) => (
+                <AtlasLink href={topicHref(key)} current={topic() === key}>
+                  <span>{language.t(topicLabels[items[0].document.scope])}</span>
+                </AtlasLink>
+              )}
+            </For>
+          </nav>
+          <select
+            aria-label={language.t("orchestra.atlas.reading.topics")}
+            value={topic()}
+            onChange={(event) => atlas.go(topicHref(event.currentTarget.value))}
+          >
+            <option value="">{language.t("orchestra.atlas.reading.allTopics")}</option>
+            <For each={topics()}>
+              {([key, items]) => (
+                <option value={key}>
+                  {language.t(topicLabels[items[0].document.scope])}
+                </option>
+              )}
+            </For>
+          </select>
+        </aside>
+        <div class="atr-collection">
+          <nav class="atr-tabs" aria-label={language.t("orchestra.atlas.reading.title")}>
+            <For each={tabs}>
+              {(tab) => (
+                <AtlasLink href={nav.href({ ...nav.clear, glist: tab.id })} current={collection() === tab.id}>
+                  {language.t(tab.label)} <small>{number(tab.size())}</small>
+                </AtlasLink>
+              )}
+            </For>
+          </nav>
+          <Show
+            when={collection() === "observations"}
+            fallback={
+              <Seven id="reading-documents" first={10} rows={documents()}>
+                {({ document }) => (
+                  <AtlasLink class="atr-row atr-forward" href={nav.href({ ...nav.clear, gdoc: document.artifact })}>
+                    <span class="atr-row-body">
+                      <strong>{document.title}</strong>
+                      <small>{language.t(topicLabels[document.scope])}</small>
+                    </span>
+                    <Icon name="chev" />
+                  </AtlasLink>
+                )}
+              </Seven>
+            }
+          >
+            <Seven id="reading-observations" first={8} rows={observations()}>
+              {({ document, source, item }) => (
+                <AtlasLink
+                  class="atr-row atr-forward"
+                  href={nav.href({
+                    ...nav.clear,
+                    gdoc: document.artifact,
+                    gsource: source.id,
+                    gitem: item.id,
+                    gfrom: "results",
+                  })}
+                >
+                  <span class="atr-row-body">
+                    <strong>{item.text}</strong>
+                    <small>
+                      {language.t(`orchestra.atlas.genesis.knowledge.kind.${item.kind}`)}
+                      <i /> <code>{source.path}</code>
+                    </small>
+                  </span>
+                  <Icon name="chev" />
+                </AtlasLink>
+              )}
+            </Seven>
+          </Show>
+          <Show when={collection() === "observations" ? !observations().length : !documents().length}>
+            <p class="atr-empty" role="status">
+              {language.t("orchestra.atlas.explore.nothing")}
+            </p>
+          </Show>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -192,6 +192,7 @@
         "@types/node": "catalog:",
         "@typescript/native-preview": "catalog:",
         "dts-bundle-generator": "9.5.1",
+        "typescript": "catalog:",
       },
     },
     "modules/capability-assets": {
@@ -318,6 +319,9 @@
     "native/omni/bindings/node": {
       "name": "hugr-omni",
       "version": "0.1.0",
+      "bin": {
+        "omni": "cli/main.cjs",
+      },
       "optionalDependencies": {
         "hugr-omni-darwin-arm64": "0.1.0",
         "hugr-omni-darwin-x64": "0.1.0",
@@ -396,6 +400,7 @@
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "20.12.0",
+        "@orchestra/atlas-boundary": "workspace:*",
         "@orchestra/protocol": "workspace:*",
         "@orchestra/relay": "workspace:*",
         "@orchestra/script": "workspace:*",

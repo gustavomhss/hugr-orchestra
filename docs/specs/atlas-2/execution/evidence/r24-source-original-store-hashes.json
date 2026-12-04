@@ -1,0 +1,28 @@
+{
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+  "basis": "Exact bytes from immutable local Git object, with source tree independently confirmed by GitHub commit API.",
+  "files": [
+    {
+      "path": ".atlas/members/orch/memory/logbook.jsonl",
+      "bytes": 1908,
+      "sha256": "dba1dbc2dbd3232efed9e217b3f6e42d4718a08702778429aecc5de638a0364f",
+      "gitBlobSha": "06c5367191e1152715e6712393e54e48439a932a",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d"
+    },
+    {
+      "path": ".atlas/project/board.jsonl",
+      "bytes": 57364,
+      "sha256": "419ad67ce04d007da30d4e52b09b8ad3a8eeffce8027a337127ed0dbd0547525",
+      "gitBlobSha": "f9a3f49ca801090e16c871b99383797679e2640b",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d"
+    },
+    {
+      "path": ".atlas/project/orientation.jsonl",
+      "bytes": 2592,
+      "sha256": "342608b17792d34508639a92f4b9b886bd56bc209f921d20d50cff51d5d9648d",
+      "gitBlobSha": "3396235bb7e04fad7a72fecfbd3b4cce5379695e",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d"
+    }
+  ]
+}

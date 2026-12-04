@@ -1,0 +1,17 @@
+{
+  "run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47199861725",
+  "artifactID": 15772484790,
+  "source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+  "snapshot": "ef550cb82671dbe34aaf9e1b49adaff63a6c865f",
+  "original": {
+    "bytes": 102739016,
+    "sha256": "a1207995de2d14de24a713bea507a1c388fa5d9a7e1cbdffe5f06838dc38baf1",
+    "members": 354
+  },
+  "preserved": {
+    "name": "representative-original.zip.xz",
+    "bytes": 9504820,
+    "sha256": "dc4dda90440fd31698461480180d0f9a221b6dc216a4c6505886305a42909840",
+    "restoredOriginalExactly": true
+  }
+}

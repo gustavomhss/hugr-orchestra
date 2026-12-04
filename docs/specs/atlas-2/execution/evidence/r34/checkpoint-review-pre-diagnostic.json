@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r34-final-staging-static-review",
+  "reviewer": "r34_closure_review",
+  "observedAtUTC": "2026-12-03T14:09:41.107961+00:00",
+  "scope": "Read-only review of final R34 staging source/gate assertions, RES-05 limits, new relative links and literal RESUME suffix. Pending diagnostic blocks excluded from outcome review; historical RESUME content retained, not re-audited as current state.",
+  "result": "NO_SOURCE_GATE_OR_ACCEPTANCE_CONTRADICTION_FOUND_OUTSIDE_PENDING_BLOCKS",
+  "source": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "inputs": [
+    {
+      "path": "docs/specs/atlas-2/execution/CURRENT.md",
+      "bytes": 8405,
+      "sha256": "9f54251016d31453a5898cf06b416b65fcd55092ca27dce99a12fc7d97c6e596"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/RESUME.md",
+      "bytes": 110019,
+      "sha256": "d51995fa075a07c5b41d143729cfac417593ce57cfa9323f2d5f4a4b2e83a765"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+      "bytes": 7772,
+      "sha256": "ac49d6e18bca15c6ab4ea9206ba83f0b6c861e246b3be39b7d9f115846217d9e"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+      "bytes": 2067,
+      "sha256": "ed019869d03c82cd8b03de640caa5312a86d8543b4058e27049c9c5239a78142"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+      "bytes": 3121,
+      "sha256": "d834b7b07f44d0a1a2fdc2fdcdf86595c5ebdc7f28d9e76a38ed4cd9be76bbec"
+    }
+  ],
+  "relativeLinks": {
+    "checked": 24,
+    "staged": 22,
+    "existingR33": 2,
+    "missing": [],
+    "method": "Resolve every Markdown relative file link in new text against the staging subtree, then unchanged R33 baseline; exclude external URLs and fragment-only links.",
+    "bindings": [
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "RESUME.md",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/integration-review.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/qualification/source-bindings.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/README.md",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/qualification/gates.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/RESUME.md",
+        "target": "evidence/r34/integration-review.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/RESUME.md",
+        "target": "evidence/r34/README.md",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "integration-review.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/source-bindings.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/gates.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/types-metadata.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/types-workflow.log.gz",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/core-metadata.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/core-workflow.log.gz",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/consumer-metadata.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/consumer-workflow.log.gz",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "../r33/performance/README.md",
+        "status": "EXISTING_R33"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "target": "review.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "target": "source-bindings.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "target": "analyze_native.py",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "resource-waits.json.gz",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "preservation.json",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "resource-waits.py",
+        "status": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "../../r33/performance/r33-performance-originals.tar.xz",
+        "status": "EXISTING_R33"
+      }
+    ]
+  },
+  "resumePreservation": {
+    "originalBytes": 105677,
+    "originalSHA256": "443bd97c6e6e759c6d715c4f730f0d281fe04624c3bfa6b3985363d9ff1e0292",
+    "originalGitBlob": "5944eff3fb6edb9915fff6fcf9001df0157a9a44",
+    "prefixBytes": 4342,
+    "literalSuffixEqual": true
+  },
+  "claimsReviewed": {
+    "composition": "148 paths, two overlaps, 146 upstream-identical blobs; five complete Atlas/frontend/Client/Protocol/Server trees preserved.",
+    "gates": "Types 1 pass; Core 4 pass/80 assertions/25 Omni spawns; consumers 3 pass/61 assertions. Sources remain1dd975 plus CI request only.",
+    "performance": "R33 source/population retained; RES-05 open, NOT_CERTIFIED, no causal transfer or physical-paint claim.",
+    "humanGate": "0/5, real environment unbound; external acceptance separated from executable technical work.",
+    "history": "CURRENT links the immutable R33 checkpoint; complete older RESUME remains literal."
+  },
+  "findings": [
+    {
+      "id": "LOCK_LINE_COUNT",
+      "severity": "documentation_precision",
+      "finding": "The initial lineCount4895 counted the empty trailing split entry. Both locks have4894 newline-terminated lines, with two changed lines.",
+      "resolution": "Original integration-readiness-review.json corrected only lineCountBefore and lineCountAfter to4894 at root request. Root will use whole-rest-of-lock wording and update final staging copy.",
+      "correctedReviewSHA256": "8b8ebbdf90b49c5aca1b54a9ac78eea9341906368ca92f723ce0704ce3ed9103",
+      "correctedReviewBytes": 140306
+    },
+    {
+      "id": "NEW_EVIDENCE_INDEX",
+      "severity": "documentation_discoverability",
+      "finding": "At initial review, main R34 README had no links to native-review, resource-analysis or navigation.",
+      "resolution": "Root will add three entries when diagnostic outcome is known; no staging edit made by reviewer."
+    }
+  ],
+  "pendingRootUpdates": [
+    "Replace three diagnostic PENDING blocks only with actual run/source/artifact/review outcome.",
+    "Identify final HEAD guards without transferring R33 guards or skipped Own steps."
+  ],
+  "localOperations": "Read-only file/JSON/gzip/hash inspection of final staging. Only two requested numeric fields in the original reviewer report and this small review record were written. No staging changes, GitHub mutations, product/tests/builds/typechecks/generator execution."
+}

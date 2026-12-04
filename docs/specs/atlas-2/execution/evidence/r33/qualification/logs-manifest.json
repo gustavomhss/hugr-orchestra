@@ -1,0 +1,58 @@
+[
+  {
+    "file": "consumer-attempt1-workflow.log.gz",
+    "decodedConnectorTextBytes": 23056,
+    "decodedConnectorTextSHA256": "1cbc3334c2ec9541108b5e6b171fd8a8122e65df08cdc5f08c7425be33bebadb",
+    "bytes": 5976,
+    "sha256": "bc15bad5d44576c9c3ad85436bacf67167884bdc8f321de841f9767217d2a255"
+  },
+  {
+    "file": "consumer-attempt2-cleanup.log.gz",
+    "decodedConnectorTextBytes": 2529,
+    "decodedConnectorTextSHA256": "ae16d0b026c68f063845a052c034f30220c6d387abf4cd4446a54dacb68fabfb",
+    "bytes": 1029,
+    "sha256": "4609d2347809dba3c18bc9dcd6d973d3951d385cc6f0f0639dfa3a7e9347a93c"
+  },
+  {
+    "file": "consumer-attempt2-workflow.log.gz",
+    "decodedConnectorTextBytes": 69704,
+    "decodedConnectorTextSHA256": "670fc37a690988e2c96419cc125c84c71aab149af0b6daaa54f4bc5de20ef2a9",
+    "bytes": 17468,
+    "sha256": "dc5a6890c172e5050e893b5c8c8746f4f7833c1982ce7a9d06988d08b3091203"
+  },
+  {
+    "file": "e2e-types-cleanup.log.gz",
+    "decodedConnectorTextBytes": 2297,
+    "decodedConnectorTextSHA256": "2d55340a2d9bcd994bc992b31959d6dc2cde7502b4cc18e8044035d1e58eeb76",
+    "bytes": 928,
+    "sha256": "860a89ffed6f4929b2285bdf32dec8adcdba7cb5e8491f07c009e9871ff37884"
+  },
+  {
+    "file": "e2e-types-workflow.log.gz",
+    "decodedConnectorTextBytes": 72108,
+    "decodedConnectorTextSHA256": "a577dfe912e12d021aa40c8bc00eb8ca0200acfe0292a3d6e2339a0899487e4d",
+    "bytes": 18068,
+    "sha256": "8c34a2400281c0198b9cc60fc28122c5416537fc50391957073f423da9860846"
+  },
+  {
+    "file": "producer-workflow.log.gz",
+    "decodedConnectorTextBytes": 72427,
+    "decodedConnectorTextSHA256": "c6ff1e45e812fe0aae022cdc5bca0f078556a4a6b4ca4cb9d7651f7369a6d4e9",
+    "bytes": 18080,
+    "sha256": "6cc42cd8ee3bdc272b62003d8f9e5bf9c70ac6bdaeff2d05d6b4ac861caeb4fb"
+  },
+  {
+    "file": "quality-workflow.log.gz",
+    "decodedConnectorTextBytes": 424465,
+    "decodedConnectorTextSHA256": "7117ab3e098bcac83e7afe753b3b66a579603d28dd811d990d7e910481599cec",
+    "bytes": 52946,
+    "sha256": "7e3972c65c983c387c5423cf6dfe253acd63b9cec8f4cb6af38ffc7689e0ba34"
+  },
+  {
+    "file": "checkpoint-guard-attempt1.log.gz",
+    "decodedConnectorTextBytes": 200047,
+    "decodedConnectorTextSHA256": "8342689e64b26a26c5bca45585b5ddece7f8ca44f5fb0bdde3de77c525496416",
+    "bytes": 28262,
+    "sha256": "f6c700e6786ef1764b0f53d656534c390e2a28fea102679bbfb42827d3a9cfa4"
+  }
+]

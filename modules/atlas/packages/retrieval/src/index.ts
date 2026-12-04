@@ -24,4 +24,5 @@ export * from "./offatlas.js" // WP-6.18.RETR — RETR-13 per-territory off-atla
 
 // R4 (D22) — the territory-catalog door `atlas territory` writes through (adapter-io/src/territory-write.ts). Named,
 // not `export *`: host-context.ts is the installed host entry and re-exports `OWN_CAP`, which own.js already exports.
-export { publishTerritoryCatalog, territoryCatalog } from "./host-context.js"
+export { publishTerritoryCatalog, territoryCatalog, inspectOwnSnapshot, verifyHostContext } from "./host-context.js"
+export type { VerifiedHostContext } from "./host-context.js"

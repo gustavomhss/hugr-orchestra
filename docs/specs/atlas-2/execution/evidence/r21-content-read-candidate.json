@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r21-content-read-candidate",
+  "observedAt": "2026-12-02T00:43:00.055700+00:00",
+  "status": "PREPARED_NOT_CI_QUALIFIED",
+  "parents": {
+    "implementation": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+    "integrationDev": "03b2c8e3ee52d21ba9867ed759a3928492c494c7"
+  },
+  "integration": {
+    "reviewedMergeTree": "aec0b328ce287bee55844fa19560938f1814287c",
+    "importedPaths": 52,
+    "conflicts": 0,
+    "review": "r20-integration-review.json",
+    "mergeOrDeployPerformed": false
+  },
+  "reason": {
+    "performanceSource": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+    "runId": 46777064001,
+    "snapshotReadMs": 30904.791995,
+    "fixtureRssAtSnapshotCompleteBytes": 14454431744,
+    "observedSamples": 0,
+    "runnerShutdownCause": "UNKNOWN",
+    "selectorDefect": "The generic experience marker matches both the frame and the workspace; only the workspace carries data-manifest-id."
+  },
+  "changes": {
+    "artifactDigests": "Fresh captured bytes are fingerprinted through the existing defaultEncoder. At most 32 entries retain short identities only; the public canonical id({bytes:hex}) is unchanged.",
+    "catalog": "One deeply frozen compact generation across repositories. Cache identity includes actual captured artifact bytes/states, root, ordered dumps and roots mapping, and directory failure. No Buffer, raw protobuf or occurrence documents retained.",
+    "verification": "Explicit complete path decodes real documents from the same captured bytes; summary hits never supply an empty verification document list.",
+    "measurement": "Exactly two selectors now target .atw-workspace[data-atlas-experience=\"2\"]. All assertions, clocks, sample loop, budgets and protocol are unchanged.",
+    "producer": "Inventory expands from 22 to all 24 existing generated outputs, including genesis-knowledge.js/d.ts; two-generation equality and check:generated are retained."
+  },
+  "review": {
+    "cache": "PASS_STATIC_INDEPENDENT_REVIEW",
+    "cacheReviewer": "/root/atlas_genesis_route/genesis_contract",
+    "rootSourceReview": "PASS_STATIC",
+    "measurement": "PASS_STATIC_INDEPENDENT_REVIEW",
+    "runtimeOrPerformanceQualification": "PENDING_CI"
+  },
+  "files": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "bytes": 6370,
+      "sha256": "9d53386a8bc88daabccacb2d7191465c04b5b30e5b616746c65266e3353ed35d",
+      "gitBlob": "d17bbff91803b591d0bc1c45a34f5fa1ff73494f"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "bytes": 9150,
+      "sha256": "a1efe4627a38f95bf9fe04958f8f8ece14a1d3579eb36792881b0e77f3a03128",
+      "gitBlob": "19ed77008e13fa7f3ced93479c52c9132193b808"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "bytes": 15896,
+      "sha256": "fba04e59eed1bb608cf3571f97bf09a676bd5024f9998108add3936557ccb1f4",
+      "gitBlob": "8f890d85665afc91cb590edad9fe8e779dbcfbc7"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-index.test.ts",
+      "bytes": 10433,
+      "sha256": "3e60844828026c4bf020e3da6497de7c5d9b1289029d9017fa4185835ca4d218",
+      "gitBlob": "96abb6bfe28de9c4380984d20f928643279658de"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
+      "bytes": 5989,
+      "sha256": "137fdeb1ee42e78566a40abd8b5154218dd84646ba2b95626c7f939ba3e7187a",
+      "gitBlob": "d766875e1624d8a17fa97a6172eca92b08933204"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 8902,
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "gitBlob": "175e8550d6865920db558b1bf40beeae37c73092"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-measurement.spec.ts",
+      "bytes": 3472,
+      "sha256": "b3da77c66c7fd43c7205074075ec32c912d7708ff51f6213433abdf726f9f6cd",
+      "gitBlob": "f3f310e185a8290ebc2bff9d4c6d14a39950970c"
+    },
+    {
+      "path": "packages/core/test/atlas-generated-artifact.test.ts",
+      "bytes": 17053,
+      "sha256": "a57a1450b0748595de2e3b6cf1c56a3597161b5bc7559125f68119b708f3f500",
+      "gitBlob": "584b93445bfb702c863d06df972d85898cad44f3"
+    }
+  ],
+  "controlsUnchangedFromR20": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "gitBlob": "edd828074bffae1db760b42215ea70b7a6240681"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "bytes": 13895,
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "gitBlob": "9b1a9e29e4d9fee3eb016775959b12d1da48914a"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "bytes": 9263,
+      "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "gitBlob": "0d7d748ee91869e78c049af5c0a995df7ed9a67b"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "bytes": 21996,
+      "sha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64",
+      "gitBlob": "3f9b3c2355cf131a65ae82d5c2ebdc34b34a2e24"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts",
+      "bytes": 17845,
+      "sha256": "d4f7a7965d967a4bea050a54021a094419555c82c260111e146b9f172dc1c0de",
+      "gitBlob": "480315c33e2311f02b84d3e56f8eb4f6b8a78844"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "gitBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "bytes": 21115,
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "gitBlob": "34f571b51869b039d0504605960549032bc84877"
+    },
+    {
+      "path": "packages/core/src/atlas.ts",
+      "bytes": 19480,
+      "sha256": "2dc1f5d5d39917abed65f2f904c7d78fe4c675fdcbd82f8328aaf6b9d985572f",
+      "gitBlob": "ce5cc4ac7fc82d09d3bf0d275d4947bce52665c2"
+    }
+  ],
+  "contractAndBase": [
+    {
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "bytes": 71304,
+      "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "gitBlob": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+      "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "identical": true
+    },
+    {
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "bytes": 15497,
+      "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "gitBlob": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+      "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "identical": true
+    },
+    {
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "bytes": 37882,
+      "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "gitBlob": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+      "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "identical": true
+    },
+    {
+      "path": "docs/specs/atlas-2/README.md",
+      "bytes": 2085,
+      "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+      "gitBlob": "a8424036d91f45faa8468ea481264420bc69403a",
+      "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "identical": true
+    },
+    {
+      "path": "docs/specs/atlas-2/REVIEW.md",
+      "bytes": 23900,
+      "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+      "gitBlob": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+      "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "identical": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/BASE.md",
+      "bytes": 51144,
+      "sha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1",
+      "gitBlob": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+      "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "identical": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/base-status.json",
+      "bytes": 60946,
+      "sha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+      "gitBlob": "9393838032a34aab135d05a24ec96581009bbd6d",
+      "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "identical": true
+    }
+  ],
+  "requests": {
+    "nativeQuality": {
+      "package": "core",
+      "directory": "packages/core",
+      "packageSelector": "packages/core",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./test/atlas-quality.test.ts",
+        "--timeout",
+        "900000"
+      ]
+    },
+    "generated": {
+      "package": "core",
+      "directory": "packages/core",
+      "packageSelector": "packages/core",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./test/atlas-generated-artifact.test.ts",
+        "--timeout",
+        "900000"
+      ]
+    },
+    "boundary": {
+      "package": "atlas-boundary",
+      "directory": "modules/atlas/boundary",
+      "packageSelector": "atlas-boundary",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./test/build.test.ts",
+        "./test/read-manifest.test.ts",
+        "--timeout",
+        "900000"
+      ]
+    },
+    "types": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts"
+      ],
+      "env": {}
+    },
+    "measurement": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-measurement.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "performance": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    }
+  },
+  "sequence": [
+    "native quality + complete generated artifact on this source",
+    "verify producer source/lock hashes, deterministic 24 output files and installed result; promote exact artifact bytes",
+    "qualify promoted 24-file build and real read-manifest boundary, full types and focused measurement binding",
+    "run the identical whole-checkout normal benchmark; inspect actual receipts, bitmaps and p95"
+  ],
+  "limits": [
+    "Cold misses still canonicalize/decode/derive. Fresh fingerprints remain O(N); no time or RSS promise.",
+    "No claim that either corrected issue caused SIGTERM 143.",
+    "C05 remains NOT_VERIFIABLE without the real project knowledge projection; no empty projection is manufactured.",
+    "AT2-UX-FIND remains 0/5 human sessions; automated proof is separate.",
+    "No PR merge, deployment or owner runtime restart."
+  ],
+  "localTestsOrTypechecksExecuted": false
+}

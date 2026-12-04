@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r23-native-quality-root-review",
+  "recordedAt": "2026-12-02T01:40:21.878341+00:00",
+  "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+  "sourceTree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
+  "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+  "runId": 46787827795,
+  "jobId": 143142263893,
+  "status": "PASS",
+  "nativePassed": 4594,
+  "nativeFailed": 0,
+  "nativeSkipped": 17,
+  "nativeTodo": 3,
+  "filesPassed": 596,
+  "filesSkipped": 2,
+  "nativeTypecheck": "PASS",
+  "nativeGuards": {
+    "godfile-guard": "PASS",
+    "layer-guard": "PASS",
+    "reference-model-guard": "PASS",
+    "spec-conformance-guard": "PASS",
+    "id-integrity": "PASS",
+    "command-doc-guard": "PASS",
+    "wiring-guard": "PASS",
+    "adr-citation-guard": "PASS",
+    "req-clause-guard": "PASS",
+    "ears-coamend-guard": "PASS",
+    "doc-transcript-guard": "PASS",
+    "service-gate-guard": "PASS",
+    "own-snapshot-guard": "PASS"
+  },
+  "wrapper": {
+    "passed": 1,
+    "failed": 0,
+    "assertions": 80
+  },
+  "omni": {
+    "verdict": "pass",
+    "declaredTests": 1,
+    "spawns": 21,
+    "delegated": 0,
+    "nonce": "38ac214e99210c44f6b28a379296de2d"
+  },
+  "logBytes": 423368,
+  "logSha256": "6c1ea4bc7bf2ccbfa903ef5fbf0575e10ccd56df3a3dcb1017ebd6a557c4b02e",
+  "testGranularity": "Dot reporter exposes aggregate totals, not individual per-case verdict lines. The unfiltered source-bound suite includes the one added ranking/freshness regression.",
+  "localExecution": false
+}

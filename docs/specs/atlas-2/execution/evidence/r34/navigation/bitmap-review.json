@@ -1,0 +1,92 @@
+{
+  "schema": "atlas-r34-navigation-bitmap-review-v1",
+  "runId": 47120442714,
+  "artifactId": 15729494693,
+  "snapshot": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+  "reviewType": "assistant visual inspection of original repeat-0 PNG, extended to repeats1/2 by full byte equality",
+  "result": "PASS_FOR_DIAGNOSTIC_FIRST_USEFUL_MAP",
+  "directlyViewedRepeat": 0,
+  "bytesComparedEqualRepeats": [
+    0,
+    1,
+    2
+  ],
+  "images": [
+    {
+      "repeatIndex": 0,
+      "receipt": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-navigation-receipt.json",
+      "image": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 313853,
+      "sha256": "6c991b33f2a864533aa2fcf4680ee497c6c2b2f3a534e9df496edd102e286fcf",
+      "originalReviewFieldUnchanged": "PENDING",
+      "expected": {
+        "manifestId": "edf70312134bdb09ef12c36286562e413b836e92bdfd8e090c9150bc6c41ca28",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "state": "observed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "devicePixelRatio": 1,
+      "fonts": "loaded"
+    },
+    {
+      "repeatIndex": 1,
+      "receipt": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-navigation-receipt.json",
+      "image": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/indexedFirstUsefulMap-000.png",
+      "bytes": 313853,
+      "sha256": "6c991b33f2a864533aa2fcf4680ee497c6c2b2f3a534e9df496edd102e286fcf",
+      "originalReviewFieldUnchanged": "PENDING",
+      "expected": {
+        "manifestId": "edf70312134bdb09ef12c36286562e413b836e92bdfd8e090c9150bc6c41ca28",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "state": "observed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "devicePixelRatio": 1,
+      "fonts": "loaded"
+    },
+    {
+      "repeatIndex": 2,
+      "receipt": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-navigation-receipt.json",
+      "image": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/indexedFirstUsefulMap-000.png",
+      "bytes": 313853,
+      "sha256": "6c991b33f2a864533aa2fcf4680ee497c6c2b2f3a534e9df496edd102e286fcf",
+      "originalReviewFieldUnchanged": "PENDING",
+      "expected": {
+        "manifestId": "edf70312134bdb09ef12c36286562e413b836e92bdfd8e090c9150bc6c41ca28",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "state": "observed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "devicePixelRatio": 1,
+      "fonts": "loaded"
+    }
+  ],
+  "observations": [
+    "Atlas exploration page renders the requested atlas scope in map presentation.",
+    "The kit target card is legible and inside the viewport; sheets, v2 and views cards are also visible.",
+    "Consumer and dependency columns and relation lines are visible.",
+    "No selection inspector, loading placeholder or error overlay is present in the captured viewport.",
+    "The partial-coverage indicator remains visible; it is not represented as full coverage."
+  ],
+  "limits": [
+    "Screenshot review is not a human AT2-UX-FIND session or a usability acceptance.",
+    "No physical presentation timing is inferred from PNG bytes.",
+    "Original receipt bitmap.review=PENDING fields remain untouched.",
+    "All original PNGs and receipts are preserved in the lossless archive; first-map.png is an extra exact preview copy."
+  ]
+}

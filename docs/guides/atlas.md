@@ -15,19 +15,62 @@ Atlas also renders the merge queue's pull request bodies and record commits. Abo
 
 ## The graph
 
-The Explore view draws what Atlas knows.
+Atlas 2's **Explore** workspace presents the structural catalogue as a map or list. Repository, directory and file objects retain canonical identities even when they have no facts. The map separates consumers, the current scope and dependencies; an arrow points toward what its origin depends on. Containment remains distinct from code dependency.
 
-- Each circle is a unit Atlas serves knowledge for: a folder under `packages/`, `docs/` or `harness/`, or the repository root.
-- Arrows come from the code index and point to what a unit depends on.
-- A unit whose code moved since its facts were checked is marked, so drift is visible before anyone asks.
-- The same snapshot is also shown as a Map and a List.
+Select an object to read its purpose, ownership, facts and sources. The relationship inspector preserves the original links behind an aggregate, while the impact view follows known consumers with revision-specific witnesses and explicit coverage. Missing extraction is visible rather than interpreted as an empty dependency graph.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/readme/atlas-graph-dark.png">
-  <img src="../images/readme/atlas-graph-light.png" alt="The Atlas graph run on Atlas's own repository: 29 units (15 code, 10 docs, 3 harness, 1 root) as circles such as kernel, knowledge, adapter-io, retrieval and memory, linked by dependency arrows; a legend for holds, code moved, depends on and depends on the selection; and Graph, Map and List views.">
-</picture>
+See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impact](atlas-impact.md) for blast radius and comparisons.
 
-The picture is Atlas run on its own repository: 29 units, 596 facts, 74 dependency links.
+### Read agent memory and fact authority
+
+In **Memory**, choose an agent, then open **Project memory** or **Task memory**. Switching agents keeps that tab
+and clears the previous task and checkpoint. Choosing a different agent, task or checkpoint also closes the
+previous resume preparation. Choose **Resume from this checkpoint** again to prepare the newly selected origin;
+existing host receipts remain available in **Activity**, alongside the project delivery log.
+
+Opening a task normally shows its latest stored checkpoint. Search by task ID to keep that behavior, or search
+the loaded checkpoint content to find an earlier stopping point, lesson, attempt or failure. A content result
+shows the matching text and opens that checkpoint; if several records in the task match, it uses the latest
+matching record in the native fold order. The search uses only the selected agent's loaded records. An older
+record without a unique event identity remains visible as a search result with its limitation, but cannot open
+as another checkpoint. Expand **Checkpoint history** to select another record; the history closes after selection
+so the selected content stays in view. Keyboard focus follows the selected task heading, and **Back** returns to
+the task in the list with the search filter preserved.
+
+**Recorded origin** exposes the agent, task and native event identity, the Atlas read manifest, the memory read
+digest, and the grounding reference separately. The memory collection path locates the agent's records; it does
+not identify a file for that checkpoint, so it is not offered as a file-reading action. The manifest and digest
+identify the loaded reading, not a Git revision or a receipt of delivery to a session.
+
+Following a related fact preserves the reading of the displayed fact. Facts already loaded from a saved
+investigation can be inspected in that same reading. If the related fact is unavailable in the retained data,
+Atlas shows its key and read identity instead of substituting a fact from the current projection. Navigating
+browser Back and Forward preserves these identities; this does not retrieve additional historical data.
+
+**Close** hides a preparation and preserves it for reopening, including during operation recovery without a
+catalog. **Discard preview**, when available, removes its preparation binding and returns keyboard focus to
+the opening control in the workspace. It does not undo an already recorded delivery or remove other receipts.
+The next **Prepare context** uses the current context target and reading, without inheriting a discarded
+checkpoint or publication type.
+
+Fact lists and details preserve the same authority and lifecycle labels. An absent or unrecognized authority tier
+is shown as **Authority not recorded**. Candidates, superseded facts and records with stale sources keep their
+recorded state when opened from the map, a query or an ownership briefing.
+
+A direct fact link keeps the identity of its recorded reading. If that reading or fact is unavailable, Atlas
+shows the requested fact key and reading identity; **Facts** opens the available collection. Closing a source
+inspector on the fact page keeps the fact's reading identity.
+
+In **Activity**, **Refresh reading** updates both the delivery log and the host operation receipts. The delivery
+log remains in Activity. The previous reading stays visible while refreshing, with loading feedback and the
+refresh action disabled until both reads finish. A closed operation reference does not open recovery over the Library; explicitly
+opening a recorded operation can still recover its receipt when the current project catalogue is unavailable.
+
+### Indexing TypeScript repositories
+
+Atlas runs its pinned TypeScript indexer with a private Node runtime managed by Orchestra. Orchestra downloads and verifies that runtime on first use, then reuses the cached installation; you do not need to install Node separately. Indexing reports if the host is unsupported or the runtime cannot be prepared. The indexer follows the repository's configuration and has ten minutes to finish once started.
+
+For TypeScript indexing, Atlas sets V8's old-space heap budget to 75% of the memory capacity or limit detected by Node at startup. This percentage is not based on currently free RAM, does not guarantee a reserve for other processes and does not cap resident memory (RSS). Python indexing uses Orchestra's bundled Bun.
 
 ## Versioned by git
 

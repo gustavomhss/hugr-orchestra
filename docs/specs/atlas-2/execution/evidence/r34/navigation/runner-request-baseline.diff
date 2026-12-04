@@ -1,0 +1,21 @@
+diff --git a/.ci-run.json b/.ci-run.json
+index f955a386..f747fd77 100644
+--- a/.ci-run.json
++++ b/.ci-run.json
+@@ -1,14 +1 @@
+-{
+-  "package": "app",
+-  "directory": "packages/app-shell",
+-  "packageSelector": "packages/app",
+-  "runner": "playwright",
+-  "args": [
+-    "e2e/performance/atlas/atlas-navigation-profile.spec.ts"
+-  ],
+-  "env": {
+-    "ORCHESTRA_CHANNEL": "prod"
+-  },
+-  "config": "e2e/performance/playwright.config.ts",
+-  "benchmarkRenderer": "current"
+-}
++{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"playwright","args":["e2e/performance/atlas/atlas-navigation-profile.spec.ts"],"env":{"ORCHESTRA_CHANNEL":"prod"},"config":"e2e/performance/playwright.config.ts","benchmarkRenderer":"current"}
+\ No newline at end of file

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+    "bytes": 372147,
+    "sha256": "bc8381c08a4ff34f9eef1858dfaeac116142358b65dc0695846ca3e771794086",
+    "source": "workflow-artifact member",
+    "declaredSha256": "bc8381c08a4ff34f9eef1858dfaeac116142358b65dc0695846ca3e771794086",
+    "digestMatched": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=6cbb13f348e64c22802b5cb830d696511338c67b54456b1d1e7908fcbefd8262&preparationOpen=1",
+    "geometryChecks": "NOT_COLLECTED",
+    "visualInspection": "NOT_PERFORMED_BY_ANALYZER"
+  },
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+    "bytes": 372316,
+    "sha256": "2dbd196efc484fbc45730d03e40e8f08b56039cd42e2f5a3ce724059bd216f75",
+    "source": "workflow-artifact member",
+    "declaredSha256": "2dbd196efc484fbc45730d03e40e8f08b56039cd42e2f5a3ce724059bd216f75",
+    "digestMatched": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=6cbb13f348e64c22802b5cb830d696511338c67b54456b1d1e7908fcbefd8262&preparationOpen=1&hostOperation=5bb69e70-0854-4482-b3c7-c77125f4c8c5",
+    "geometryChecks": "NOT_COLLECTED",
+    "visualInspection": "NOT_PERFORMED_BY_ANALYZER"
+  },
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+    "bytes": 303652,
+    "sha256": "97531e5a02bbc14b5dbff2d624934096ceaf051d3e89a74d34f1624350668edd",
+    "source": "workflow-artifact member",
+    "declaredSha256": "97531e5a02bbc14b5dbff2d624934096ceaf051d3e89a74d34f1624350668edd",
+    "digestMatched": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=6cbb13f348e64c22802b5cb830d696511338c67b54456b1d1e7908fcbefd8262&hostKind=ownership&hostOperation=5bb69e70-0854-4482-b3c7-c77125f4c8c5",
+    "geometryChecks": "NOT_COLLECTED",
+    "visualInspection": "NOT_PERFORMED_BY_ANALYZER"
+  },
+  {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+    "bytes": 377399,
+    "sha256": "4968a835a44cbe347dbff4f260eefa59bb19019c024bcf7db9cc0baf1d69d51f",
+    "source": "workflow-artifact member",
+    "declaredSha256": "4968a835a44cbe347dbff4f260eefa59bb19019c024bcf7db9cc0baf1d69d51f",
+    "digestMatched": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostOperation=5bb69e70-0854-4482-b3c7-c77125f4c8c5&prepare=operation%3A5bb69e70-0854-4482-b3c7-c77125f4c8c5&preparationOpen=1",
+    "geometryChecks": "NOT_COLLECTED",
+    "visualInspection": "NOT_PERFORMED_BY_ANALYZER"
+  }
+]

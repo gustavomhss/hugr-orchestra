@@ -1,0 +1,281 @@
+{
+  "schema": "atlas-r35-independent-audit-execution-manifest-v1",
+  "runId": 47133493251,
+  "sourceRevision": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "executedSnapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "status": "OFFLINE_NUMERIC_AUDIT_COMPLETE_ASSIGNED_VISUAL_SUBSET_COMPLETE",
+  "originalNumericReviewUnmodified": true,
+  "numericReviewSha256": "6b14185b90a65db35758d2ffb9f182c44cd7d2206488a03b897e9dee223fdbca",
+  "checks": {
+    "total": 4181,
+    "passed": 4181,
+    "failed": 0
+  },
+  "population": {
+    "planned": 306,
+    "attempted": 306,
+    "observed": 306,
+    "eventTimingPlanned": 204,
+    "eventTimingRecords": 204,
+    "eventTimingQualified": 204,
+    "eventTimingInconclusive": 0,
+    "bitmapReferences": 306,
+    "uniquePngs": 11
+  },
+  "globalPerformance": "NOT_CERTIFIED",
+  "humanAcceptance": "NOT_PERFORMED",
+  "globalVisualAggregation": "PENDING_COORDINATOR",
+  "independentVisualReview": {
+    "path": "/workspace/scratch/3059f8fa30dc/r35-image-review/results/independent-visual-review.json",
+    "bytes": 23133,
+    "sha256": "040bb7809b60a6845d035175f0d66a4252fad061f21068b79d5deda2381f732c",
+    "directViews": 8,
+    "directClasses": 8,
+    "mappedClassReferences": 103
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7972,
+      "sha256": "29c33e61ece4a68458d61b53dea7790209158bd8e135dbc2914d0554fbbe4f7c"
+    },
+    {
+      "path": "README.preparation.md",
+      "bytes": 6729,
+      "sha256": "079c4c234ee86c8bc42e78eae5fc72915d792064296d1ac27d8b0cc3aad59f0d"
+    },
+    {
+      "path": "analyze_performance.py",
+      "bytes": 50377,
+      "sha256": "c6fc4d6f7a065692e1eb0df776b88f6bdc2a59816890c328552a84df6ce6cb93"
+    },
+    {
+      "path": "archive-binding.json",
+      "bytes": 114611,
+      "sha256": "12131afd297a3df408d66399f6bda025c331eedec4f54e2018ef4328a108fbf6"
+    },
+    {
+      "path": "atlas-native.fixture.ts.r33-to-r35.patch",
+      "bytes": 1482,
+      "sha256": "9e097b6e150e068e85f7b2081837249ca4d3201eb1ced7f55ff46a04fc58c98f"
+    },
+    {
+      "path": "atlas-native.runtime.ts.r33-to-r35.patch",
+      "bytes": 4864,
+      "sha256": "c61a4e2e42459e88546ee9e948039a61902f9ab9e357c56e785ebe882041df0b"
+    },
+    {
+      "path": "auditor-r33-to-r35.patch",
+      "bytes": 1562,
+      "sha256": "cf25813b458afce50c3b00ad43361532eda65148da0520183066f4eff1a69c30"
+    },
+    {
+      "path": "baseline-r33/analyze_performance.py",
+      "bytes": 50377,
+      "sha256": "71282db26e8762e5f852a16e8303291c53d1f7cd6835aeb499003aa2383151ea"
+    },
+    {
+      "path": "baseline-r33/contract.json",
+      "bytes": 6114,
+      "sha256": "f73db15ae6f4effafaee93b99cdd33af913378329ce9548f1b1e6ff4d491b639"
+    },
+    {
+      "path": "baseline-r33/performance-review.json",
+      "bytes": 526385,
+      "sha256": "9d167ee37f683b3df5ff085c2fe1a29f2ec82d2f0ff78bea19b7a5e595b1b30f"
+    },
+    {
+      "path": "baseline-r33/source/docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json",
+      "bytes": 3447,
+      "sha256": "6a6a8d8d134477f2c8723956f326961e4fa29562dc7d75bf6680fa7ef2b358be"
+    },
+    {
+      "path": "baseline-r33/source/docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa"
+    },
+    {
+      "path": "baseline-r33/source/docs/specs/atlas-2/execution/evidence/r32-performance-receipt-verification.json",
+      "bytes": 33484,
+      "sha256": "134107b1bd797d6fc8ff2a17a7aa1c83f8fd068632e22e795c8c13e44a25f6b6"
+    },
+    {
+      "path": "baseline-r33/source/docs/specs/atlas-2/execution/evidence/r32-performance-review.json",
+      "bytes": 15708,
+      "sha256": "a4d3fba998da76b850cbdeb22af2edcdb0814dbfe0162a5c5fee7a95aceb39c3"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "bytes": 11614,
+      "sha256": "b2f7f6de10f8b37f2fdaf574204f3492b33af25c6d16e3a9e85b6094ccb36871"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 9435,
+      "sha256": "321cce90ee798a1551af621806b708c2ef27eec60ed51070aadb731adb533540"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "bytes": 9657,
+      "sha256": "92718df43ddf159f4c78e79f55f754e431c9fe8a6420589f24a60be76182dac5"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "bytes": 24556,
+      "sha256": "63af88ff02bcd8532e0226c0661cab06682feac4ba1515a05b0554ec3fc6e6c1"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "bytes": 16103,
+      "sha256": "98374fc47e0f97898e7cbec1ecac5aebf66afed12033a959c6e4fed0fbe48116"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/benchmark.ts",
+      "bytes": 4917,
+      "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/page-resources.ts",
+      "bytes": 776,
+      "sha256": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41"
+    },
+    {
+      "path": "baseline-r33/source/packages/app-shell/e2e/performance/playwright.config.ts",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22"
+    },
+    {
+      "path": "baseline-r33/source-manifest.json",
+      "bytes": 2965,
+      "sha256": "a5d4dd58c4eb5012cc66a0006edfcff38e48265466c021c99f5a4d254c48acf3"
+    },
+    {
+      "path": "comparison-r33-r35.json",
+      "bytes": 12432,
+      "sha256": "6606f0d03a63d56f3d0c34bc14622936ee184275f0f3de519f960c522a710510"
+    },
+    {
+      "path": "contract.json",
+      "bytes": 6737,
+      "sha256": "1b387318b0c9879eef3096290e7dd7bde76fb6f83686119126c405f9aa65022b"
+    },
+    {
+      "path": "contract.pre-artifact.json",
+      "bytes": 4918,
+      "sha256": "a87ea0753c27f28eacafff2db32b2b421d0e7915967aa244eed3b358acafce2f"
+    },
+    {
+      "path": "exact-source-provenance.json",
+      "bytes": 4741,
+      "sha256": "f8e24b0c5b0159ce2a124b71addff0513eed86bfede2f170238580fc7e132a0f"
+    },
+    {
+      "path": "execution-request.json",
+      "bytes": 277,
+      "sha256": "50da888e6ab18105d97815153bd883cf1a18ac4e5cd01c9531fa8dfd95bbaa1f"
+    },
+    {
+      "path": "github-observed-metadata.json",
+      "bytes": 1704,
+      "sha256": "bd7441d8f755c466801a8e2fa11c1d5e954dd98d9da44f62c5e00ac892c1e88d"
+    },
+    {
+      "path": "github-source-payload.json",
+      "bytes": 160763,
+      "sha256": "d1d91f975752837e0fa0bdc45193eb28e8dc49637e4bbfa7873b740c41889896"
+    },
+    {
+      "path": "preparation-manifest.json",
+      "bytes": 8071,
+      "sha256": "96ff4d6de72bc072cf7f5d9575a612f670e53f6947cc9e6f82380c1aa5837f85"
+    },
+    {
+      "path": "preparation-status.json",
+      "bytes": 2845,
+      "sha256": "c3205bcf7749b923f291e69102dd529b7511a08ac795da9f7fa1d7b481932480"
+    },
+    {
+      "path": "r33-comparison-baseline.json",
+      "bytes": 19372,
+      "sha256": "f8a43d55199dbf34b1dc16c22a70c8e9d29ec7a4bfd8246686aa32b436f63e9f"
+    },
+    {
+      "path": "review.initial.json",
+      "bytes": 526294,
+      "sha256": "6b14185b90a65db35758d2ffb9f182c44cd7d2206488a03b897e9dee223fdbca"
+    },
+    {
+      "path": "source/docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json",
+      "bytes": 3447,
+      "sha256": "6a6a8d8d134477f2c8723956f326961e4fa29562dc7d75bf6680fa7ef2b358be"
+    },
+    {
+      "path": "source/docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa"
+    },
+    {
+      "path": "source/docs/specs/atlas-2/execution/evidence/r32-performance-receipt-verification.json",
+      "bytes": 33484,
+      "sha256": "134107b1bd797d6fc8ff2a17a7aa1c83f8fd068632e22e795c8c13e44a25f6b6"
+    },
+    {
+      "path": "source/docs/specs/atlas-2/execution/evidence/r32-performance-review.json",
+      "bytes": 15708,
+      "sha256": "a4d3fba998da76b850cbdeb22af2edcdb0814dbfe0162a5c5fee7a95aceb39c3"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "bytes": 11614,
+      "sha256": "b2f7f6de10f8b37f2fdaf574204f3492b33af25c6d16e3a9e85b6094ccb36871"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 9435,
+      "sha256": "321cce90ee798a1551af621806b708c2ef27eec60ed51070aadb731adb533540"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "bytes": 9563,
+      "sha256": "9769688eafa0282b79ad4d2e9f7e3d72d99a6c356c385ad51ebf372dee227371"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "bytes": 23131,
+      "sha256": "d55f2334ed66dcf296a2ead0ee07ad83c8d147937f27e5daf7c8758fbe245361"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "bytes": 16103,
+      "sha256": "98374fc47e0f97898e7cbec1ecac5aebf66afed12033a959c6e4fed0fbe48116"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/benchmark.ts",
+      "bytes": 4917,
+      "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/page-resources.ts",
+      "bytes": 776,
+      "sha256": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41"
+    },
+    {
+      "path": "source/packages/app-shell/e2e/performance/playwright.config.ts",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22"
+    },
+    {
+      "path": "source-binding-verification.json",
+      "bytes": 6612,
+      "sha256": "e6c6222a00ab0a1ef65d1162aaf801eb7d27536f1357cd069ed426100ed6afe5"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 2965,
+      "sha256": "303b4ce3c7aa92c092110f5862d85d2091a886876e715dca3b324cf3f45f201a"
+    }
+  ],
+  "totalBytes": 1811900,
+  "productTestBuildTypecheckRuns": 0,
+  "githubMutations": 0
+}

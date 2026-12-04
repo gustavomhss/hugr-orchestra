@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-evidence-preservation-source-manifest",
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+  "entries": [
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/atlas-r24-performance-review.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-independent-review.json",
+      "encoding": "identity",
+      "originalBytes": 34264,
+      "originalSha256": "6f303c85f5b2644b81a991c68d6dceecea2b2cd7a55968b3a742707e692ea5cf"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/atlas-r24-performance-review-plan.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-review-plan.json",
+      "encoding": "identity",
+      "originalBytes": 8189,
+      "originalSha256": "e8218a57b5b3faac4b74ec7c30dc34e7369fecd0d951ecfb107d22022177c485"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-binding.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-binding.json",
+      "encoding": "identity",
+      "originalBytes": 20754,
+      "originalSha256": "b94c9d575c745bf99d67b69f03ef08380b62249b70f73e85ea285a59289d2460"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-source-original-store-hashes.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-source-original-store-hashes.json",
+      "encoding": "identity",
+      "originalBytes": 1134,
+      "originalSha256": "ee2b5cfa9a2d210b12e3fe5ed6b15d2c89fcc99d2fda6d12d6d203d22f718217"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-sample-audit.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-sample-audit.json",
+      "encoding": "identity",
+      "originalBytes": 71824,
+      "originalSha256": "21d1827933f3c988b343aa6616574c739c809a1080b27cac6e63f4e5952980e8"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-additional-integrity.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-additional-integrity.json",
+      "encoding": "identity",
+      "originalBytes": 898,
+      "originalSha256": "63291427ca90d1b95837ed122f250f84cec74d9396be11d238e20f250b3093a9"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-bitmap-groups.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-bitmap-observation-map.json",
+      "encoding": "identity",
+      "originalBytes": 48103,
+      "originalSha256": "574a02781cd691af589f8eb83a7f0f80e4509d8a3042b07f9927329e4cfb9bcf"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-bitmap-root-review.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-bitmap-root-review.json",
+      "encoding": "identity",
+      "originalBytes": 4496,
+      "originalSha256": "9bdb0dc989ea9975fbb737375aa081b64ebfb6a7fb7e7e4736c049c2fbe93faa"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-progress.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-native-progress.json",
+      "encoding": "identity",
+      "originalBytes": 13999,
+      "originalSha256": "9b2bbf186921df44e453b0567fb3a646f6abd367b3ab20b5954aec7f25dce8cd"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-trace-review.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-trace-review.json",
+      "encoding": "identity",
+      "originalBytes": 128057,
+      "originalSha256": "a2953303803b25cd2f37580b75f10439ea3d7af1744ad2d322093cc9e02d1501"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifact-inventory.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-artifact-inventory.json",
+      "encoding": "identity",
+      "originalBytes": 38601,
+      "originalSha256": "83b0542a11e1c195d84f0bc4ac2eb986084b26d462c4c932e80cb4125057a0d4"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifact-metadata.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-artifact-metadata.json",
+      "encoding": "identity",
+      "originalBytes": 1026,
+      "originalSha256": "6fddcb6c2d788c73f1f9949051525b8c8c82e66faaa1537e6c2d5556854f5802"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-receipt.json.gz",
+      "encoding": "gzip-lossless",
+      "originalBytes": 1751421,
+      "originalSha256": "4c2d29ff5909e57de464a6f747dc89b191a1b0ec726a4cc3828886927a09a439"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-partial-receipt.json.gz",
+      "encoding": "gzip-lossless",
+      "originalBytes": 1560066,
+      "originalSha256": "224dcb7d56adc53fea7afa78b3af6582a73525a67e65e3dbce814d0977199c96"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-native-receipt.json",
+      "encoding": "identity",
+      "originalBytes": 173488,
+      "originalSha256": "16ad1a51cb6ed518455929d60c393e08db25b13f6569223b452facb4e04ab813"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-process-exit.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-native-process-exit.json",
+      "encoding": "identity",
+      "originalBytes": 783,
+      "originalSha256": "aee194012e90138b4ec7cba18fb7d51adb27681c57df6d22b42fc8f1a77f790d"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-native-preparation-receipt.json",
+      "encoding": "identity",
+      "originalBytes": 14155,
+      "originalSha256": "57622c0221c2e73501c0ee727f632281bb1115410ef45f0edce631d17b580ff9"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-job.log",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-performance-job.log.gz",
+      "encoding": "gzip-lossless",
+      "originalBytes": 189248,
+      "originalSha256": "c9f5ac91c05d9c1f4c27742abdea1bb9b73ae025ee88b0772fb362dd5ff9cb77"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/test-ci-evidence/playwright-selection.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-playwright-selection.json",
+      "encoding": "identity",
+      "originalBytes": 4248,
+      "originalSha256": "cd02ccaf3b176c98194b8fa2f7fe6eea86b17286d70b59257541bdefb88da520"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/test-ci-evidence/playwright-runtime.json",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-playwright-runtime.json.gz",
+      "encoding": "gzip-lossless",
+      "originalBytes": 97636,
+      "originalSha256": "ee33d5cce48d18ffedeaf9e1416d84cc5899beadd233f0881a600627c61396da"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-bitmaps/79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c.png",
+      "encoding": "identity",
+      "originalBytes": 315196,
+      "originalSha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-bitmaps/6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd.png",
+      "encoding": "identity",
+      "originalBytes": 313117,
+      "originalSha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-016.png",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-bitmaps/6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f.png",
+      "encoding": "identity",
+      "originalBytes": 313128,
+      "originalSha256": "6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f"
+    },
+    {
+      "sourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/test-failed-35.png",
+      "recommendedRelativeDestination": "docs/specs/atlas-2/execution/evidence/r24-bitmaps/c0b5ff1cfde5b587fa596b3c25d8a922a78bbe204809a83bc6a3b543c3926b58.png",
+      "encoding": "identity",
+      "originalBytes": 351225,
+      "originalSha256": "c0b5ff1cfde5b587fa596b3c25d8a922a78bbe204809a83bc6a3b543c3926b58"
+    }
+  ],
+  "notes": [
+    "Recommended lossless copies only; root owns persistence and publication.",
+    "Record compressed size and SHA256 in the final index and verify decompression bytes equal original hashes.",
+    "All68 sample observations and the warmup failure remain represented; exact SHA256 grouping only.",
+    "Full trace ZIP stays in scratch by default; derived trace receipt contains relevant timings/assertions/source hashes without HTTP headers or cookies.",
+    "No source header/cookie/body payload is copied into the derived trace receipt."
+  ]
+}

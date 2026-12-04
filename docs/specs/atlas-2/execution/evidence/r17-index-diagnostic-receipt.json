@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-index-preparation-diagnostic",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "revision": "2e597ab96c1fa88a2de22fe49779a8a6cdf92072",
+  "repeatEachIndex": 0,
+  "retry": 0,
+  "state": "blocked",
+  "benchmarkSamples": 0,
+  "performanceMetrics": null,
+  "browserVersion": "147.0.7727.15",
+  "limitation": "Diagnostic readiness and cleanup only; no benchmark samples, p95 qualification or human UX acceptance.",
+  "runnerRepeats": 3,
+  "runnerSelectionSha256": "b1dd3f18ddb5d16b4a53268a7f06194dfc27c078fe2b0151fce949a0073ece11",
+  "protocolSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+  "error": "Native benchmark setup failed",
+  "nativeReceiptPath": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance/atlas-atlas-index-diagnost-00153-fication-production-channel-chromium/atlas-native-receipt.json"
+}

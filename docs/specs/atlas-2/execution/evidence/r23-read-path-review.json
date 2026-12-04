@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r23-lazy-review-and-private-fingerprint-change-review",
+  "status": "PASS_STATIC_REVIEW_PENDING_HOSTED_QUALIFICATION",
+  "observedAt": "2026-12-02T01:29:27.950251+00:00",
+  "baseSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "publishedSourceBinding": {
+    "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+    "tree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
+    "allFourPublishedBlobsMatchReviewedHashes": true,
+    "checkedAt": "2026-12-02T01:31:39.160123+00:00",
+    "method": "Read-only git show of each published source blob; byte count and SHA-256 matched the frozen static review. No repo mutation."
+  },
+  "diagnosis": {
+    "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-read-path-diagnosis.json",
+    "bytes": 12878,
+    "sha256": "99c9fb235ee7f4866f5d1331e93cd7546b7f2a7a7804c2ac2def00309be9a066"
+  },
+  "files": [
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "bytes": 5188,
+      "sha256": "5c2e7d6835b67e6a15e6606b7c1a9b5b360851699676df9aa3f8da04a2292861",
+      "repositoryPath": "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "author": "atlas_genesis_route"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/modules/atlas/packages/adapter-io/test/open-questions-source.test.ts",
+      "bytes": 4595,
+      "sha256": "95ae57ed08ba82a4f21aa0ed8f11186a41f2d81bb4df7fa4054ab2385c48d715",
+      "repositoryPath": "modules/atlas/packages/adapter-io/test/open-questions-source.test.ts",
+      "author": "atlas_genesis_route"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "bytes": 6517,
+      "sha256": "be4a971de6765d490dfe19bab8cc7b5819fc0c90a44014a33ecb7c502f01e47d",
+      "repositoryPath": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "author": "root"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/repo/modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "bytes": 13128,
+      "sha256": "9006982178bf64ac952907502167aab12f5c59644e14402320cbcca312e82ebf",
+      "repositoryPath": "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "author": "root"
+    }
+  ],
+  "authorScope": [
+    "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+    "modules/atlas/packages/adapter-io/test/open-questions-source.test.ts"
+  ],
+  "rootScope": [
+    "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+    "modules/atlas/packages/adapter-io/src/surface/review.ts"
+  ],
+  "changes": [
+    "Depgraph is lazily materialized on first blast call, at most once per openQuestionsOf invocation; no persistent review graph cache.",
+    "One focused test reuses makeFixRepo/makeFixScip: empty facts, real app-to-util dependency ranks util3/app0, interviewOf equivalence, then index removal giving ranks0/0 with IDs preserved.",
+    "Root substitutes native SHA-256 only in the private artifact fingerprint and updates the review cost comment."
+  ],
+  "preserved": [
+    "Public canonical digest expression exactly unchanged.",
+    "Fresh regular-file byte capture and repository/path binding unchanged.",
+    "Digest memo stays limited to32 short entries with no captured Buffer, hex or canonical preimage retained.",
+    "Single frozen compact catalog generation and real verification documents unchanged.",
+    "Question rules, identifiers, owners, tier weights, ordering and answer handling unchanged.",
+    "No Protocol/Core/Server/UI/benchmark/profile/budget/timeout/corpus changes."
+  ],
+  "staticValidation": {
+    "diffCheck": "PASS",
+    "canonicalExpressionUnchanged": true,
+    "privateShaOnly": true,
+    "noTestsOrTypecheckExecutedLocally": true
+  },
+  "independentReview": {
+    "reviewer": "/root/atlas_genesis_route/genesis_contract",
+    "currentTwoFileDiff": "PASS",
+    "rootPrivateShaProposal": "PASS_INVARIANTS",
+    "blockers": [],
+    "limit": "Avoided empty-fact graph construction is established by control-flow inspection, not a timer in the regression. The test protects ranking and per-read freshness."
+  },
+  "parentReview": "Root reviewed current lazy diff/test without blockers and froze files for R23 publication.",
+  "ci": "Use the existing native quality and official producer lanes unchanged. Root owns dispatch, artifact review/promotion and subsequent generated-consumer/normal-performance qualification.",
+  "noFurtherEditsInProgress": true,
+  "noLocalRuntimeOrTests": true,
+  "noCommitOrPublicationByThisAgent": true
+}

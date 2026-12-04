@@ -1,0 +1,35 @@
+{
+  "sha": "ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+  "node_id": "C_kwDOU78kOtoAKGFjNGE1MjY5NWVmMTI1MTNjNmZjODk4ODYyN2U0ZTU2YzQyMGE5ZWM",
+  "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+  "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+  "author": {
+    "name": "gustavomhss",
+    "email": "gmhelmold@gmail.com",
+    "date": "2026-12-03T14:55:40Z"
+  },
+  "committer": {
+    "name": "gustavomhss",
+    "email": "gmhelmold@gmail.com",
+    "date": "2026-12-03T14:55:40Z"
+  },
+  "tree": {
+    "sha": "99915d44e61512592efd37ba8db8e0c342c96eab",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/99915d44e61512592efd37ba8db8e0c342c96eab"
+  },
+  "message": "test(atlas): qualify combined-types first-map candidate on Linux",
+  "parents": [
+    {
+      "sha": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/b96c055f5f416b246773cc05c07f6239d888f9e0"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

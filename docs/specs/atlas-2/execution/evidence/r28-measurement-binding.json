@@ -1,0 +1,474 @@
+{
+  "qualification": "INSTRUMENTATION_REGRESSION_ONLY_NOT_PERFORMANCE",
+  "provenance": {
+    "kind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+    "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+    "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+  },
+  "bundle": "production",
+  "samples": [
+    {
+      "operation": "indexedFirstUsefulMap",
+      "index": 0,
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "selection": null
+      },
+      "state": "observed",
+      "before": {
+        "timeOrigin": 1796236311310,
+        "now": 896.3999999999942,
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2",
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "selection": null,
+        "inspectorText": null,
+        "presentation": "map",
+        "devicePixelRatio": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "browserLocale": {
+          "language": "pt-BR",
+          "languages": [
+            "pt-BR"
+          ],
+          "intl": "pt-BR"
+        },
+        "fonts": "loaded",
+        "cards": [
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "text": "v2Diretório2 fatos4 arquivosEntrar no escopo",
+            "x": 645.578125,
+            "y": 584.734375,
+            "width": 229.125,
+            "height": 122.375,
+            "pressed": false
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "text": "atlas-route.tsArquivo3 fatos",
+            "x": 884.703125,
+            "y": 584.734375,
+            "width": 229.140625,
+            "height": 122.375,
+            "pressed": false
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "text": "atlas.tsxO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Arquivo1 fato",
+            "x": 1123.84375,
+            "y": 584.734375,
+            "width": 229.140625,
+            "height": 122.375,
+            "pressed": false
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 396.19999999998254,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.39999999999417923,
+          "domainLookupStart": 7.399999999994179,
+          "domainLookupEnd": 7.399999999994179,
+          "connectStart": 7.399999999994179,
+          "secureConnectionStart": 0,
+          "connectEnd": 7.600000000005821,
+          "requestStart": 7.699999999982538,
+          "responseStart": 13.10000000000582,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 13.10000000000582,
+          "responseEnd": 13.799999999988358,
+          "transferSize": 2376,
+          "encodedBodySize": 2076,
+          "decodedBodySize": 9095,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 21.10000000000582,
+          "domContentLoadedEventStart": 258.69999999998254,
+          "domContentLoadedEventEnd": 259,
+          "domComplete": 396.19999999998254,
+          "loadEventStart": 396.19999999998254,
+          "loadEventEnd": 396.19999999998254,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        }
+      },
+      "timeOrigin": 1796236311310,
+      "domReadyObservationMs": 896.3999999999942,
+      "bitmap": {
+        "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+        "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00",
+        "bytes": 282937,
+        "review": "PENDING"
+      },
+      "after": {
+        "timeOrigin": 1796236311310,
+        "now": 1041.6999999999825,
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2",
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "selection": null,
+        "inspectorText": null,
+        "presentation": "map",
+        "devicePixelRatio": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "browserLocale": {
+          "language": "pt-BR",
+          "languages": [
+            "pt-BR"
+          ],
+          "intl": "pt-BR"
+        },
+        "fonts": "loaded",
+        "cards": [
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "text": "v2Diretório2 fatos4 arquivosEntrar no escopo",
+            "x": 645.578125,
+            "y": 584.734375,
+            "width": 229.125,
+            "height": 122.375,
+            "pressed": false
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "text": "atlas-route.tsArquivo3 fatos",
+            "x": 884.703125,
+            "y": 584.734375,
+            "width": 229.140625,
+            "height": 122.375,
+            "pressed": false
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "text": "atlas.tsxO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Arquivo1 fato",
+            "x": 1123.84375,
+            "y": 584.734375,
+            "width": 229.140625,
+            "height": 122.375,
+            "pressed": false
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 396.19999999998254,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.39999999999417923,
+          "domainLookupStart": 7.399999999994179,
+          "domainLookupEnd": 7.399999999994179,
+          "connectStart": 7.399999999994179,
+          "secureConnectionStart": 0,
+          "connectEnd": 7.600000000005821,
+          "requestStart": 7.699999999982538,
+          "responseStart": 13.10000000000582,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 13.10000000000582,
+          "responseEnd": 13.799999999988358,
+          "transferSize": 2376,
+          "encodedBodySize": 2076,
+          "decodedBodySize": 9095,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 21.10000000000582,
+          "domContentLoadedEventStart": 258.69999999998254,
+          "domContentLoadedEventEnd": 259,
+          "domComplete": 396.19999999998254,
+          "loadEventStart": 396.19999999998254,
+          "loadEventEnd": 396.19999999998254,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        }
+      },
+      "usefulBitmapReceiptMs": 1041.6999999999825
+    },
+    {
+      "operation": "localSelection",
+      "index": 0,
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+      },
+      "state": "observed",
+      "before": {
+        "timeOrigin": 1796236311310,
+        "now": 1292.6999999999825,
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "inspectorText": "Detalhes do objetoArquivoatlas-route.tspackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsResumoFatos3FontesFinalidadeEsta leitura não retornou uma declaração de finalidade para o objeto.OwnershipResponsável declaradoatlas-ui-reviewerPolítica de autoridadeatlas-ui-reviewerUm responsável declarado, por si só, não estabelece permissão de escrita.Ler ownershipRelações2Consumidoresatlas.tspackages/server/src/handlers/atlas.tsConsumidoresatlas.tsxpackages/app-shell/src/orchestra/chapters/atlas/atlas.tsxFatosVer todos os fatosT1GovernanteA navegação preserva escopo, seleção e leitura como identidades independentes.packages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsT2AdvisoryA rota de origem precisa ser revisada quando o contrato de navegação muda.packages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsDrift da fonte registradoImpactoConsultarUsar como alvo do contexto",
+        "presentation": "map",
+        "devicePixelRatio": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "browserLocale": {
+          "language": "pt-BR",
+          "languages": [
+            "pt-BR"
+          ],
+          "intl": "pt-BR"
+        },
+        "fonts": "loaded",
+        "cards": [
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "text": "v2Diretório2 fatos4 arquivosEntrar no escopo",
+            "x": 546.171875,
+            "y": 584.734375,
+            "width": 228.015625,
+            "height": 106,
+            "pressed": false
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "text": "atlas-route.tsArquivo3 fatos",
+            "x": 784.1875,
+            "y": 584.734375,
+            "width": 228.015625,
+            "height": 106,
+            "pressed": true
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "text": "atlas.tsxO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Arquivo1 fato",
+            "x": 546.171875,
+            "y": 700.734375,
+            "width": 228.015625,
+            "height": 122.375,
+            "pressed": false
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 396.19999999998254,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.39999999999417923,
+          "domainLookupStart": 7.399999999994179,
+          "domainLookupEnd": 7.399999999994179,
+          "connectStart": 7.399999999994179,
+          "secureConnectionStart": 0,
+          "connectEnd": 7.600000000005821,
+          "requestStart": 7.699999999982538,
+          "responseStart": 13.10000000000582,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 13.10000000000582,
+          "responseEnd": 13.799999999988358,
+          "transferSize": 2376,
+          "encodedBodySize": 2076,
+          "decodedBodySize": 9095,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 21.10000000000582,
+          "domContentLoadedEventStart": 258.69999999998254,
+          "domContentLoadedEventEnd": 259,
+          "domComplete": 396.19999999998254,
+          "loadEventStart": 396.19999999998254,
+          "loadEventEnd": 396.19999999998254,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        }
+      },
+      "input": {
+        "timeOrigin": 1796236311310,
+        "eventTimeStamp": 1122,
+        "handlerObservedAt": 1124,
+        "isTrusted": true
+      },
+      "timeOrigin": 1796236311310,
+      "domReadyObservationMs": 170.69999999998254,
+      "bitmap": {
+        "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+        "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6",
+        "bytes": 310614,
+        "review": "PENDING"
+      },
+      "after": {
+        "timeOrigin": 1796236311310,
+        "now": 1434.1000000000058,
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "inspectorText": "Detalhes do objetoArquivoatlas-route.tspackages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsResumoFatos3FontesFinalidadeEsta leitura não retornou uma declaração de finalidade para o objeto.OwnershipResponsável declaradoatlas-ui-reviewerPolítica de autoridadeatlas-ui-reviewerUm responsável declarado, por si só, não estabelece permissão de escrita.Ler ownershipRelações2Consumidoresatlas.tspackages/server/src/handlers/atlas.tsConsumidoresatlas.tsxpackages/app-shell/src/orchestra/chapters/atlas/atlas.tsxFatosVer todos os fatosT1GovernanteA navegação preserva escopo, seleção e leitura como identidades independentes.packages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsT2AdvisoryA rota de origem precisa ser revisada quando o contrato de navegação muda.packages/app-shell/src/orchestra/chapters/atlas/atlas-route.tsDrift da fonte registradoImpactoConsultarUsar como alvo do contexto",
+        "presentation": "map",
+        "devicePixelRatio": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "browserLocale": {
+          "language": "pt-BR",
+          "languages": [
+            "pt-BR"
+          ],
+          "intl": "pt-BR"
+        },
+        "fonts": "loaded",
+        "cards": [
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "text": "v2Diretório2 fatos4 arquivosEntrar no escopo",
+            "x": 546.171875,
+            "y": 584.734375,
+            "width": 228.015625,
+            "height": 106,
+            "pressed": false
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "text": "atlas-route.tsArquivo3 fatos",
+            "x": 784.1875,
+            "y": 584.734375,
+            "width": 228.015625,
+            "height": 106,
+            "pressed": true
+          },
+          {
+            "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "text": "atlas.tsxO Atlas conecta o mapa de código às fontes de conhecimento e às decisões.Arquivo1 fato",
+            "x": 546.171875,
+            "y": 700.734375,
+            "width": 228.015625,
+            "height": 122.375,
+            "pressed": false
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 396.19999999998254,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.39999999999417923,
+          "domainLookupStart": 7.399999999994179,
+          "domainLookupEnd": 7.399999999994179,
+          "connectStart": 7.399999999994179,
+          "secureConnectionStart": 0,
+          "connectEnd": 7.600000000005821,
+          "requestStart": 7.699999999982538,
+          "responseStart": 13.10000000000582,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 13.10000000000582,
+          "responseEnd": 13.799999999988358,
+          "transferSize": 2376,
+          "encodedBodySize": 2076,
+          "decodedBodySize": 9095,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 21.10000000000582,
+          "domContentLoadedEventStart": 258.69999999998254,
+          "domContentLoadedEventEnd": 259,
+          "domComplete": 396.19999999998254,
+          "loadEventStart": 396.19999999998254,
+          "loadEventEnd": 396.19999999998254,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        }
+      },
+      "usefulBitmapReceiptMs": 312.1000000000058
+    }
+  ],
+  "unexpected": [],
+  "pageErrors": []
+}

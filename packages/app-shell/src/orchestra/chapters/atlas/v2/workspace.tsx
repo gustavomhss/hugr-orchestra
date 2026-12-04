@@ -1,0 +1,739 @@
+import { createEffect, createMemo, createResource, onCleanup, Show } from "solid-js"
+import { createStore } from "solid-js/store"
+import { useLanguage } from "@/context/language"
+import { useSDK } from "@/context/sdk"
+import { useServerSDK } from "@/context/server-sdk"
+import { ServerConnection } from "@/context/server"
+import { sessionHref } from "@/utils/session-route"
+import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
+import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
+import { useAtlas } from "../atlas-context"
+import { Btn } from "../kit/controls"
+import { Icon } from "../kit/chips"
+import type { AtlasFact, AtlasModel } from "../atlas-model"
+import type { AtlasViewProps } from "../views"
+import { atlasSheetState, closeAtlasSheet } from "../sheets/state"
+import { createAtlasWorkspaceAPI } from "./workspace-api"
+import type { ExplorerViewport } from "./exploration"
+import type { AtlasResumeSelection } from "./memory-workspace"
+import { AtlasHostPreparation } from "./host-preparation"
+import type { AtlasHostState } from "./host-execution-state"
+
+import { AtlasFactDetail } from "./fact-detail"
+import { restoredPreparation } from "./host-restore"
+import { AtlasSourceInspector } from "./source-inspector"
+import { createWorkspaceModel, nativeOwnershipDocument } from "./model"
+import { investigationHref, investigationState, prepareContext } from "./state"
+import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
+import { AtlasWorkspaceContent } from "./workspace-content"
+import { queryFacts } from "./query-data"
+import { createWorkspacePanelFocus, createWorkspacePanelFocusState } from "./workspace-panel-focus"
+import "./workspace.css"
+import "./perspectives.css"
+
+export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolean; host: AtlasHostState }) {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const sdk = useSDK()
+  const serverSDK = useServerSDK()
+  const workspaceAPI = createAtlasWorkspaceAPI(sdk(), serverSDK().orchestra)
+  const viewportCache = new Map<string, ExplorerViewport>()
+  const retainedFacts = new Map<string, AtlasFact>()
+  const model = createMemo(() => createWorkspaceModel(props.model, language.t))
+  const context = createMemo(() => investigationState(props.route))
+  const scope = createMemo(() => context().scope)
+  const targetLabel = () =>
+    context().preparationTarget === "."
+      ? props.model.R.project
+      : context().preparationTarget.split("/").filter(Boolean).at(-1) || context().preparationTarget
+  const preparationLabel = () =>
+    language.t(props.route.query.prepare ? "orchestra.atlas.workspace.preparationReopen" : "orchestra.atlas.v2.prepare")
+  const spatial = createMemo(() => model()?.spatial(scope()))
+  const exploring = () => ["explore", "unit", "how", "architecture"].includes(props.route.view)
+  const surface = () =>
+    props.route.view === "how"
+      ? "flows"
+      : props.route.view === "architecture"
+        ? "flows"
+        : ["map", "knowledge", "screens", "flows", "changes", "proposals"].includes(props.route.query.surface)
+          ? props.route.query.surface
+          : props.route.query.corpus === "genesis"
+            ? "knowledge"
+            : "map"
+  const selectInMap = (id: string) =>
+    atlas.go(investigationHref(props.route, "explore", { surface: "map", object: id }))
+  const ownId = () => props.route.query.own ?? context().scope
+  const ownScope = () => (props.route.view === "ownership" ? ownId() : undefined)
+  const ownRequest = createMemo(() => {
+    const scope = ownScope()
+    return scope && model()?.nodes.has(scope) ? `${model()?.manifest.manifestId}\0${scope}` : undefined
+  })
+  const readOwn = async (key: string) => {
+    const scope = key.slice(key.indexOf("\0") + 1)
+    const result = await atlas.controller.own(scope === "." ? "" : scope)
+    if (!result || result.state !== "ok") {
+      const error = new Error(language.t("orchestra.atlas.workspace.ownError"))
+      console.error("Atlas ownership reading failed", error)
+      throw error
+    }
+    return result
+  }
+  const [own, { refetch: refreshOwn }] = createResource(ownRequest, readOwn)
+  const drafts = props.host.drafts
+  const hostExecutions = props.host.executions
+  const [hostActivity, { refetch: refreshHostActivity }] = createResource(
+    () => props.active !== false && props.route.view === "activity",
+    async () => {
+      try {
+        return await workspaceAPI.activity()
+      } catch (error) {
+        console.error("Atlas host activity unavailable", error)
+        throw error
+      }
+    },
+  )
+  const openSession = (id: string) => atlas.go(sessionHref(ServerConnection.key(serverSDK().server), id))
+  const operationReads = { generation: 0 }
+  const [operationObservation, setOperationObservation] = createStore({ id: "", generation: 0, pendingAtStart: false })
+  const [operation, { refetch: refreshOperation }] = createResource(
+    () => (props.route.query.preparationOpen === "1" ? props.route.query.hostOperation : undefined),
+    async (id) => {
+      const generation = ++operationReads.generation
+      const pendingAtStart = hostExecutions.pending(id)
+      try {
+        const cached = [...drafts.values()].find((draft) => draft.operationId === id && draft.intent)
+        if (cached?.intent && (cached.receipt?.state === "delivered" || cached.receipt?.state === "materialized"))
+          return { state: "ok" as const, request: cached.intent, preview: cached.preview, receipt: cached.receipt }
+        const value = await workspaceAPI.operation(id)
+        const input = restoredPreparation(id, value)
+        if (value.state === "ok" && input) {
+          if (
+            cached?.intent &&
+            (cached.preview.preparedDigest !== value.preview.preparedDigest ||
+              cached.intent.destination !== value.request.destination ||
+              cached.intent.start !== value.request.start ||
+              cached.intent.model?.providerID !== value.request.model?.providerID ||
+              cached.intent.model?.id !== value.request.model?.id)
+          ) throw new Error("Atlas restored operation differs from its retained intent")
+          const known = [...drafts.values()].find(
+            (draft) =>
+              draft.operationId === id &&
+              draft.preview.preparedDigest === value.preview.preparedDigest &&
+              (draft.receipt?.state === "delivered" || draft.receipt?.state === "materialized"),
+          )
+          drafts.set(
+            id,
+            known ?? { input, preview: value.preview, receipt: value.receipt, intent: value.request, operationId: id },
+          )
+          hostExecutions.changed()
+        }
+        return value
+      } catch (error) {
+        console.error("Atlas operation could not be restored", error)
+        throw error
+      } finally {
+        // Only the active fetch may describe its result. A previous operation or retry cannot change
+        // whether the current observation began before the host had admitted its execution.
+        if (generation === operationReads.generation) setOperationObservation({ id, generation, pendingAtStart })
+      }
+    },
+  )
+  const retainedOperationUnavailable = () => {
+    hostExecutions.version()
+    const id = props.route.query.hostOperation
+    const draft = id ? drafts.get(id) : undefined
+    // A pending admission and a local refusal have no host receipt to recover. A later failed read cannot
+    // downgrade a success that arrived through the execution response while that read was in flight.
+    if (
+      !id || !draft?.intent || draft.rejection || hostExecutions.pending(id) || operation.loading ||
+      operationObservation.id !== id || operationObservation.generation !== operationReads.generation ||
+      operationObservation.pendingAtStart ||
+      draft.receipt?.state === "delivered" || draft.receipt?.state === "materialized"
+    ) return false
+    if (operation.error) return true
+    const value = operation()
+    return !!value && !restoredPreparation(id, value)
+  }
+  const preparationInput = (): AtlasHostPrepareInput | undefined => {
+    const query = props.route.query
+    if (query.hostOperation) {
+      const cached = drafts.get(query.hostOperation)
+      // Browser history can retain the ID of an attempt rejected while another operation was open.
+      // Its local preview and refusal remain usable even though no host receipt was persisted.
+      if (cached?.intent || cached?.rejection) return cached.input
+      if (operation.error || operation.loading) return
+      const stored = operation()
+      return stored ? restoredPreparation(query.hostOperation, stored) : undefined
+    }
+    const expectedManifestId = query.preparedRead ?? "unavailable"
+    if (query.hostKind === "ownership") return { kind: "ownership", scope: query.prepare ?? ".", expectedManifestId }
+    if (query.hostKind === "resume" && query.resumeMember && query.resumeTask)
+      return {
+        kind: "resume",
+        mode: query.resumeMode === "current-memory" ? "current-memory" : "origin-bound",
+        member: query.resumeMember,
+        taskId: query.resumeTask,
+        expectedManifestId,
+        eventId: query.resumeEvent,
+        previousSessionId: query.resumeSession,
+      }
+    if (query.hostKind === "resume") return
+    return { kind: "context", scope: query.prepare ?? ".", member: "backend", expectedManifestId }
+  }
+  const preparationTitle = () => {
+    // A restored operation owns its type; hostKind may still describe an earlier URL selection.
+    const input = preparationInput()
+    return input?.kind === "ownership"
+      ? "orchestra.atlas.knowledge.operationOwnership"
+      : input
+        ? "orchestra.atlas.workspace.preparation"
+        : "orchestra.atlas.host.openOperation"
+  }
+  const resume = (selection: AtlasResumeSelection) => {
+    rememberPanelOrigin()
+    atlas.setQuery({
+      hostKind: "resume",
+      hostOperation: undefined,
+      resumeMode: selection.mode,
+      resumeMember: selection.member,
+      resumeTask: selection.taskId,
+      resumeEvent: selection.record?.eventId,
+      resumeSession: selection.record?.previousSessionId,
+      prepare: selection.taskId || selection.member,
+      preparedRead: model()?.manifest.manifestId,
+      preparationOpen: "1",
+      source: undefined,
+      fact: undefined,
+    })
+  }
+  const publishOwnership = () => {
+    rememberPanelOrigin()
+    atlas.setQuery({
+      hostKind: "ownership",
+      hostOperation: undefined,
+      prepare: ownId(),
+      preparedRead: model()?.manifest.manifestId,
+      preparationOpen: "1",
+      source: undefined,
+      fact: undefined,
+    })
+  }
+  const reading = {
+    sequence: 0,
+    factModel: undefined as AtlasModel | undefined,
+  }
+  const manifests = new Map<string, AtlasReadManifest>()
+  const focus = createWorkspacePanelFocusState()
+  const lifecycle = { active: true }
+  onCleanup(() => {
+    lifecycle.active = false
+    reading.sequence++
+    focus.sequence++
+  })
+  createEffect(() => {
+    const manifest = model()?.manifest
+    if (!manifest) return
+    manifests.set(manifest.manifestId, manifest)
+    if (manifests.size > 8) manifests.delete(manifests.keys().next().value!)
+  })
+  createEffect(() => {
+    if (props.active === false) return
+    const labels = {
+      overview: "orchestra.atlas.v2.nav.home",
+      explore: surface() === "knowledge" ? "orchestra.atlas.reading.nav" : "orchestra.atlas.v2.explore",
+      unit: "orchestra.atlas.v2.explore",
+      fact: "orchestra.atlas.workspace.facts",
+      facts: "orchestra.atlas.workspace.facts",
+      ownership: "orchestra.atlas.v2.ownership",
+      queries: "orchestra.atlas.v2.queries",
+      review: "orchestra.atlas.v2.nav.review",
+      memory: "orchestra.atlas.v2.nav.memory",
+      activity: "orchestra.atlas.v2.nav.activity",
+      genesis: "orchestra.atlas.workspace.operations",
+      how: "orchestra.atlas.narrative.surface.flows",
+      architecture: "orchestra.atlas.narrative.surface.flows",
+    } as const
+    atlas.crumbs([language.t(labels[props.route.view]), ...(context().scope === "." ? [] : [context().scope])])
+  })
+  const selectedFactModel = () => {
+    const id = props.route.query.factRead
+    if (reading.factModel && reading.factModel.R.readManifest?.manifestId === id) return reading.factModel
+    return !id || id === props.model.R.readManifest?.manifestId ? props.model : undefined
+  }
+  const selectedFact = () =>
+    props.route.query.fact
+      ? (retainedFacts.get(`${props.route.query.factRead}\0${props.route.query.fact}`) ??
+        selectedFactModel()?.byKey[props.route.query.fact])
+      : undefined
+  const selectedSource = (): AtlasSourceReference | undefined => {
+    const query = props.route.query
+    if (!query.source) return
+    const kind = ["code", "knowledge", "ownership", "policy", "manifest"].find((value) => value === query.sourceKind)
+    return {
+      id: query.source,
+      label: query.sourceLabel ?? query.sourcePath ?? query.source,
+      path: query.sourcePath,
+      revision: query.sourceRevision,
+      manifestId: query.sourceRead,
+      kind: kind as AtlasSourceReference["kind"],
+    }
+  }
+  const selectedManifest = () => manifests.get(selectedSource()?.manifestId ?? "")
+  const preparationOpen = () => props.route.query.preparationOpen === "1" && !!props.route.query.prepare
+  const panelIdentity = createMemo(() => {
+    const query = props.route.query
+    if (query.fact) return JSON.stringify(["fact", query.fact, query.factRead])
+    const source = selectedSource()
+    if (source)
+      return JSON.stringify(["source", source.id, source.path, source.kind, source.manifestId, source.revision])
+    if (preparationOpen()) return preparationPanelIdentity(query)
+  })
+  const panel = () => !!panelIdentity()
+  const panelPlace = () =>
+    JSON.stringify([
+      props.route.view,
+      props.route.param,
+      props.route.query.scope,
+      props.route.query.own,
+      props.route.query.surface,
+    ])
+  const { rememberPanelOrigin, bindPanel } = createWorkspacePanelFocus(focus, {
+    active: () => props.active !== false,
+    identity: panelIdentity,
+    panel,
+    place: panelPlace,
+    selectedId: () => context().selectedId,
+  })
+  const retainOperation = (id: string | undefined, expectedOperationId?: string) => {
+    if (!lifecycle.active) return
+    const query = props.route.query
+    if (expectedOperationId && query.hostOperation !== expectedOperationId) return
+    if (query.hostOperation === id) return
+    const identity = panelIdentity()
+    if (props.active !== false && preparationOpen() && identity && identity === preparationPanelIdentity(query))
+      // This exact URL transition continues the displayed preparation. Opening another operation still focuses it.
+      focus.continuation = { from: identity, to: preparationPanelIdentity({ ...query, hostOperation: id }) }
+    atlas.setQuery({ hostOperation: id }, true)
+  }
+  const openFact = (key: string, observed = props.model) => {
+    rememberPanelOrigin()
+    reading.factModel = observed
+    atlas.setQuery({
+      fact: key,
+      factRead: observed.R.readManifest?.manifestId,
+      source: undefined,
+      preparationOpen: undefined,
+    })
+  }
+  const openRelatedFact = (key: string) => {
+    // A relationship belongs to the displayed reading, including retained query results.
+    // Missing related content must not be substituted from the current projection.
+    atlas.setQuery({
+      fact: key,
+      factRead: props.route.query.factRead ?? props.model.R.readManifest?.manifestId,
+      source: undefined,
+      preparationOpen: undefined,
+    })
+  }
+  const openSource = (source: AtlasSourceReference) => {
+    rememberPanelOrigin()
+    atlas.setQuery({
+      source: source.id,
+      sourceLabel: source.label,
+      sourcePath: source.path,
+      sourceRevision: source.revision,
+      sourceRead: source.manifestId,
+      sourceKind: source.kind,
+      fact: undefined,
+      preparationOpen: undefined,
+    })
+  }
+  const closePanel = () => {
+    focus.restore = true
+    atlas.setQuery({
+      source: undefined,
+      sourceLabel: undefined,
+      sourcePath: undefined,
+      sourceRevision: undefined,
+      sourceRead: undefined,
+      sourceKind: undefined,
+      fact: undefined,
+      // A direct fact page owns this reading even when its source inspector closes.
+      factRead: props.route.view === "fact" ? props.route.query.factRead : undefined,
+      preparationOpen: undefined,
+    })
+  }
+  const back = () => atlas.go(investigationHref(props.route, "explore"))
+  const openOwnership = (id: string) => atlas.go(investigationHref(props.route, "ownership", { own: id }))
+  const prepare = () => {
+    rememberPanelOrigin()
+    atlas.go(prepareContext(props.route, model()?.manifest.manifestId))
+  }
+  const openOperation = (id: string) => {
+    rememberPanelOrigin()
+    atlas.setQuery({
+      hostOperation: id,
+      prepare: `operation:${id}`,
+      preparationOpen: "1",
+      source: undefined,
+      fact: undefined,
+    })
+  }
+  const ask = (id: string, mode: AtlasReadMode = "facts") =>
+    atlas.go(
+      investigationHref(props.route, "queries", {
+        queryScope: id,
+        mode,
+        saved: undefined,
+        execution: undefined,
+        ...(mode === "dependents" ? { impact: id } : {}),
+      }),
+    )
+  createEffect(() => {
+    if (props.active === false) return
+    const sheet = atlasSheetState.sheet
+    if (!sheet) return
+    if (sheet.kind === "republish") {
+      closeAtlasSheet()
+      publishOwnership()
+    }
+    if (sheet.kind === "respawn") {
+      closeAtlasSheet()
+      atlas.go(investigationHref(props.route, "memory", {}, sheet.member + "/task/" + sheet.unit))
+    }
+    if (sheet.kind === "verify") {
+      closeAtlasSheet()
+      ask(sheet.scope || ".", "verify")
+    }
+    if (sheet.kind === "promote-all") {
+      closeAtlasSheet()
+      atlas.go(investigationHref(props.route, "review", { tab: "promote" }))
+    }
+  })
+  const currentDocument = createMemo(() => {
+    if (own.error || own.loading) return
+    const result = own()
+    if (result?.scope !== (ownId() === "." ? "" : ownId())) return
+    return nativeOwnershipDocument(result, props.model)
+  })
+  const ownRead = (): AtlasReadView => ({
+    consistency: "unknown",
+    coverage: { classification: "unknown", summary: language.t("orchestra.atlas.workspace.ownUnbound"), details: [] },
+    sources: currentDocument()?.source ? [currentDocument()!.source!] : [],
+  })
+
+  return (
+    <Show
+      when={model()}
+      fallback={
+        <section class="atw-unavailable" role="status">
+          <Icon name="atlas" />
+          <h1>{language.t("orchestra.atlas.v2.explore")}</h1>
+          <p>{language.t("orchestra.atlas.workspace.noCatalog")}</p>
+          <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => atlas.refresh()} />
+        </section>
+      }
+    >
+      {(current) => (
+        <div
+          ref={(element) => (focus.workspace = element)}
+          class="atw-workspace"
+          data-atlas-experience="2"
+          data-manifest-id={current().manifest.manifestId}
+        >
+          <Show
+            when={
+              !(exploring() && surface() === "knowledge") &&
+              !["fact", "facts", "memory"].includes(props.route.view)
+            }
+          >
+            <header class="atw-investigation-bar">
+              <div class="atw-project">
+                <Icon name="atlas" />
+                <strong title={props.model.R.project}>{props.model.R.project}</strong>
+                <span class="atw-divider" />
+                <code title={current().manifest.code?.revision ?? undefined}>
+                  {current().manifest.code?.revision?.slice(0, 8) ?? language.t("orchestra.atlas.workspace.unknown")}
+                </code>
+              </div>
+              <div class="atw-target">
+                <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                <code title={context().preparationTarget}>
+                  {context().preparationTarget === "." ? props.model.R.project : context().preparationTarget}
+                </code>
+              </div>
+              <details
+                class="atw-context-compact"
+                onFocusOut={(event) => {
+                  if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return
+                  event.currentTarget.open = false
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape") return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  event.currentTarget.open = false
+                  event.currentTarget.querySelector("summary")?.focus()
+                }}
+              >
+                <summary>
+                  <span class="atw-context-labels">
+                    <strong>{props.model.R.project}</strong>
+                    <span class="atw-context-target">
+                      <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                      <code>{targetLabel()}</code>
+                    </span>
+                  </span>
+                  <Icon name="chev" />
+                </summary>
+                <dl class="atw-context-details" tabindex="0">
+                  <div>
+                    <dt>{language.t("command.category.project")}</dt>
+                    <dd>{props.model.R.project}</dd>
+                  </div>
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.scope")}</dt>
+                    <dd>
+                      <code>{context().scope}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.prepare.target")}</dt>
+                    <dd>
+                      <code>{context().preparationTarget}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
+                    <dd>
+                      <code>{current().manifest.code?.revision ?? language.t("orchestra.atlas.workspace.unknown")}</code>
+                    </dd>
+                  </div>
+                </dl>
+              </details>
+              <button
+                type="button"
+                class="mx-btn primary atw-prepare"
+                aria-label={preparationLabel()}
+                title={
+                  props.route.query.prepare
+                    ? preparationLabel()
+                    : language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })
+                }
+                disabled={!current().nodes.has(context().preparationTarget)}
+                onClick={prepare}
+              >
+                <Icon name="stack" />
+                <span class="atw-prepare-label">{preparationLabel()}</span>
+                <span class="atw-prepare-label-compact" aria-hidden="true">
+                  {language.t(
+                    props.route.query.prepare
+                      ? "orchestra.atlas.workspace.preparationReopen"
+                      : "orchestra.atlas.host.stage.prepare",
+                  )}
+                </span>
+              </button>
+              <Show when={props.route.query.flow && !(exploring() && surface() === "flows")}>
+                <Btn
+                  icon="workflow"
+                  label={language.t("orchestra.atlas.narrative.resumeFlow")}
+                  onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "flows" }))}
+                />
+              </Show>
+            </header>
+          </Show>
+          <div class="atw-layout" classList={{ "has-panel": panel() }}>
+            <AtlasWorkspaceContent
+              model={props.model}
+              route={props.route}
+              active={props.active}
+              current={current}
+              context={context}
+              spatial={spatial}
+              exploring={exploring}
+              surface={surface}
+              ownId={ownId}
+              currentDocument={currentDocument}
+              ownRead={ownRead}
+              panel={panel}
+              own={own}
+              hostActivity={hostActivity}
+              api={workspaceAPI}
+              viewportCache={viewportCache}
+              onSelect={selectInMap}
+              onOpenSource={openSource}
+              onOpenFact={openFact}
+              onOpenOperation={openOperation}
+              onOpenOwnership={openOwnership}
+              onOpenSession={openSession}
+              onAsk={ask}
+              onPublishOwnership={publishOwnership}
+              onResume={resume}
+              preparation={preparationInput()}
+              onPrepare={prepare}
+              onRefreshOwn={() => void refreshOwn()}
+              onRefreshHostActivity={() => void refreshHostActivity()}
+              onBack={back}
+              onRead={(manifest) => manifests.set(manifest.manifestId, manifest)}
+              onOpenQueryFact={(fact, result) => {
+                rememberPanelOrigin()
+                for (const related of queryFacts(result).slice(-199)) {
+                  const key = `${result.manifest.manifestId}\0${related.key}`
+                  retainedFacts.delete(key)
+                  retainedFacts.set(key, related)
+                }
+                retainedFacts.delete(`${result.manifest.manifestId}\0${fact.key}`)
+                retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
+                while (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
+                atlas.setQuery({
+                  fact: fact.key,
+                  factRead: result.manifest.manifestId,
+                  source: undefined,
+                  preparationOpen: undefined,
+                })
+              }}
+            />
+            <Show when={panel()}>
+              <aside
+                ref={bindPanel}
+                class="atw-inspector"
+                aria-label={language.t("orchestra.atlas.v2.inspector")}
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape") return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  closePanel()
+                }}
+              >
+                <header class="atw-panel-head">
+                  <strong ref={(element) => (focus.heading = element)} tabindex="-1">
+                    {language.t(
+                      preparationOpen()
+                        ? preparationTitle()
+                        : props.route.query.fact
+                          ? "orchestra.atlas.workspace.facts"
+                          : "orchestra.atlas.workspace.source",
+                    )}
+                  </strong>
+                  <Btn icon="close" ariaLabel={language.t("orchestra.atlas.workspace.close")} onClick={closePanel} />
+                </header>
+                <div class="atw-panel-body">
+                  <Show when={props.route.query.fact}>
+                    <Show
+                      when={selectedFact()}
+                      fallback={
+                        <div>
+                          <p class="atw-note" role="status">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>
+                          <dl class="atw-source-data">
+                            <dt>{language.t("orchestra.atlas.workspace.factIdentity")}</dt>
+                            <dd><code>{props.route.query.fact}</code></dd>
+                            <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
+                            <dd><code>{props.route.query.factRead ?? current().manifest.manifestId}</code></dd>
+                          </dl>
+                        </div>
+                      }
+                    >
+                      {(fact) => (
+                        <AtlasFactDetail
+                          fact={fact()}
+                          onOpenFact={openRelatedFact}
+                          manifestId={props.route.query.factRead ?? current().manifest.manifestId}
+                          onOpenSource={openSource}
+                          onOpenObject={selectInMap}
+                        />
+                      )}
+                    </Show>
+                  </Show>
+                  <Show when={selectedSource()}>
+                    {(source) => <AtlasSourceInspector source={source()} manifest={selectedManifest()} />}
+                  </Show>
+                  <Show when={preparationOpen() && props.route.query.prepare}>
+                    <Show
+                      when={preparationInput()}
+                      fallback={
+                        <div class="ath-notice">
+                          <p role="status">
+                            {language.t(
+                              operation.loading
+                                ? "orchestra.atlas.v2.read.loading"
+                                : "orchestra.atlas.host.operationUnavailable",
+                            )}
+                          </p>
+                          <Show when={props.route.query.hostOperation && !operation.loading}>
+                            <Btn
+                              label={language.t("orchestra.atlas.v2.retry")}
+                              onClick={() => void refreshOperation()}
+                            />
+                          </Show>
+                        </div>
+                      }
+                    >
+                      {(input) => (
+                        <div class="ath-preparation">
+                          <Show when={retainedOperationUnavailable()}>
+                            <div class="ath-error" role="alert">
+                              <p>{language.t("orchestra.atlas.host.operationUnavailable")}</p>
+                              <Btn
+                                label={language.t("orchestra.atlas.v2.retry")}
+                                onClick={() => void refreshOperation()}
+                              />
+                            </div>
+                          </Show>
+                          <AtlasHostPreparation
+                            input={input()}
+                            operationId={props.route.query.hostOperation}
+                            currentManifestId={current().manifest.manifestId}
+                            drafts={drafts}
+                            executions={hostExecutions}
+                            api={workspaceAPI}
+                            onOpenSession={openSession}
+                            onOperation={retainOperation}
+                            onRefreshReading={() => atlas.setQuery({ preparedRead: current().manifest.manifestId })}
+                            onExecuted={() => {
+                              if (props.route.view === "activity") void refreshHostActivity()
+                              atlas.refresh()
+                            }}
+                            onDiscard={() => {
+                              focus.restore = true
+                              atlas.setQuery({
+                                prepare: undefined,
+                                preparedRead: undefined,
+                                preparationOpen: undefined,
+                                hostKind: undefined,
+                                hostOperation: undefined,
+                                resumeMode: undefined,
+                                resumeMember: undefined,
+                                resumeTask: undefined,
+                                resumeEvent: undefined,
+                                resumeSession: undefined,
+                              })
+                            }}
+                          />
+                        </div>
+                      )}
+                    </Show>
+                  </Show>
+                </div>
+              </aside>
+            </Show>
+          </div>
+        </div>
+      )}
+    </Show>
+  )
+}
+
+function preparationPanelIdentity(query: Record<string, string | undefined>) {
+  return JSON.stringify([
+    "preparation",
+    query.prepare,
+    query.preparedRead,
+    query.hostKind,
+    query.hostOperation,
+    query.resumeMode,
+    query.resumeMember,
+    query.resumeTask,
+    query.resumeEvent,
+    query.resumeSession,
+  ])
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r29-t2-qualification",
+  "candidateState": "ISOLATED_NOT_ADOPTED",
+  "qualification": {
+    "nativeUi": "UNQUALIFIED",
+    "exactCandidateTypes": "PASS",
+    "t2Proof": "NOT_ESTABLISHED",
+    "performance": "NOT_MEASURED_BY_T2",
+    "sourcePerformanceGains": "NOT_ESTABLISHED",
+    "C05": "NOT_VERIFIABLE",
+    "humanSessionsCompleted": 0,
+    "humanAcceptance": "NOT_GRANTED",
+    "globalAcceptance": "NOT_GRANTED"
+  },
+  "adoptedRuntime": {
+    "source": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "branch": "atlas-foundation",
+    "scope": "The T2 test candidate remains separate from the adopted runtime and the documentation checkpoint."
+  },
+  "firstCandidate": {
+    "source": "50cbcba00e7829f7e49a5f4cbeb5b09e97591572",
+    "snapshot": "77a2a4cb46407132003852915a804f5377c1b6a7",
+    "runId": 46967425955,
+    "reviewRecord": "r29-t2-first-review.json",
+    "result": "BLOCKED_NOT_QUALIFIED",
+    "retainedFinding": "The global layout seed did not select a directory under the native server scope. Zero browser Atlas/fs requests, sources, traversed edges or task captures were retained; the actual 25-minute native deadline ended in SIGKILL and final native cleanup was not verifiable."
+  },
+  "scopedCandidate": {
+    "source": "a4b3a353a71af8bb88275e453f81e4b51a8f07de",
+    "tree": "e66d5cb579ffd2f8d895ae4742dca72c8ed0e648",
+    "scope": "Test-only scoped layout initialization and bounded response waiters.",
+    "uiResult": "RUNNER_SHUTDOWN_WITHOUT_RETAINED_UI_RESULT",
+    "typesResult": "FAIL_TS6307",
+    "bootstrapFixUiQualification": "NOT_ESTABLISHED"
+  },
+  "interruptedUi": {
+    "runId": 46974183448,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46974183448",
+    "snapshot": "6b527b50088a2318f02ffb6139f21d7d42edfbad",
+    "snapshotTree": "ee456d9505c18be81e0a32b09b3249293ee79158",
+    "branch": "ci-run-linux-mx6mxc2r-6b527b5",
+    "createdAt": "2026-12-02T21:25:34Z",
+    "updatedAt": "2026-12-02T21:35:09Z",
+    "job": {"id":143796923470,"status":"completed","conclusion":"failure"},
+    "artifacts": [],
+    "retainedUiObservations": 0,
+    "attemptedUiAssertions": "NOT_ESTABLISHED_WITHOUT_ARTIFACTS",
+    "nativeCleanup": "NOT_VERIFIABLE_NO_ARTIFACTS",
+    "originalStoreAndTrackedSourcePreservation": "NOT_VERIFIABLE_NO_ARTIFACTS",
+    "branchCleanup": {"id":143803080182,"conclusion":"success","provesNativeCleanup":false},
+    "observedTermination": "SIGTERM, exit code 143, runner shutdown signal",
+    "cause": "NOT_ESTABLISHED",
+    "memoryInterpretation": "The last native readiness milestone records very little available machine memory. This is observed pressure, not proof of OOM, a regression in the scoped layout correction, or any particular reason for the runner shutdown.",
+    "terminalLines": ["2026-12-02T21:35:01.1736947Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)","2026-12-02T21:35:01.1814222Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.","2026-12-02T21:35:01.1817505Z ##[error]Process completed with exit code 143."],
+    "lastReady": {"schemaVersion":1,"phase":"ready","at":"2026-12-02T21:34:59.601Z","elapsedMs":432705.95584199997,"rssBytes":14905307136,"heapUsedBytes":8020040663,"availableMemoryBytes":262254592,"manifestId":"41fbc7b5f54f6fd8173133d4c1056c5906c7e29cedc3ce4b9b3875a388a4bd58"},
+    "indexedDocuments": 8742,
+    "qualificationLimit": "Native readiness precedes browser qualification. This run retained no UI artifact or cleanup receipt and cannot prove that scoped layout initialization passed."
+  },
+  "scopedCandidateTypes": {
+    "runId": 46974192752,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46974192752",
+    "snapshot": "ed5b9a6515882dece7c828481b27bc5d721a6b99",
+    "job": {"id":143796958797,"conclusion":"failure"},
+    "branchCleanup": {"id":143797975525,"conclusion":"success"},
+    "diagnostic": "TS6307",
+    "mechanism": "The test's app helper imports reached src/context/server.tsx and its type dependency graph outside the E2E project's enumerated include set.",
+    "selectedDiagnostics": ["2026-12-02T21:27:10.3676199Z ##[error]e2e/orchestra/atlas-native-finding.spec.ts(7,39): error TS6307: File '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/src/context/server.tsx' is not listed within the file list of project '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/tsconfig.json'. Projects must list all files or use an 'include' pattern.","2026-12-02T21:27:10.3687268Z ##[error]src/context/server.tsx(4,36): error TS6307: File '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/src/utils/persist.ts' is not listed within the file list of project '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/tsconfig.json'. Projects must list all files or use an 'include' pattern.","2026-12-02T21:27:10.3691030Z ##[error]src/utils/persist.ts(1,39): error TS6307: File '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/src/context/platform.tsx' is not listed within the file list of project '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/tsconfig.json'. Projects must list all files or use an 'include' pattern."],
+    "result": "FAIL"
+  },
+  "finalCandidate": {
+    "source": "cb7573ec5513ea1610bb14355b44925fce3f6588",
+    "tree": "fb47440e1e286204c827304dff206097f05a4f0b",
+    "parent": "a4b3a353a71af8bb88275e453f81e4b51a8f07de",
+    "branch": "atlas-finding-proof",
+    "state": "ISOLATED_NOT_ADOPTED",
+    "file": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+    "scope": "Removes app helper imports; uses the equivalent native HTTP origin plus NUL-scoped layout key and validates the native HTTP origin in the spec.",
+    "staticIndependentReview": "PASS_STATIC_ONLY",
+    "productChanges": false,
+    "nativeUi": "UNQUALIFIED",
+    "exactSourceNativeUiRun": null,
+    "limit": "Source review and successful typechecking do not establish a browser bootstrap, T2 traversal, source read, source-byte match or cleanup result."
+  },
+  "exactCandidateTypes": {
+    "runId": 46975744887,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46975744887",
+    "snapshot": "ec6a22225b3c32ee37517048fdf55b58f80297c9",
+    "snapshotTree": "55deb12033be34354f74ba4aff651b14c39cea09",
+    "branch": "ci-run-linux-mx6n8ila-ec6a222",
+    "updatedAt": "2026-12-02T21:36:17Z",
+    "job": {"id":143802562881,"status":"completed","conclusion":"success"},
+    "combinedTypecheckResult": {"passed":1,"filtered":2,"failed":0},
+    "selectedTerminalLines": ["2026-12-02T21:36:08.9009139Z  1 pass","2026-12-02T21:36:08.9010197Z  0 fail"],
+    "branchCleanup": {"id":143803847769,"conclusion":"success"},
+    "qualification": "PASS_TYPES_ONLY_NO_UI_CLAIM"
+  },
+  "continuation": {
+    "furtherNativeUiOrPerformanceRepeats": "STOPPED_PENDING_CAPACITY_DIAGNOSIS",
+    "nextTarget": "Diagnose native preparation capacity and runner lifetime before another native UI or performance repeat.",
+    "productOrProtocolChangeAuthorizedByThisRecord": false,
+    "newAcceptanceGate": false,
+    "laterUiPassClaimed": false
+  },
+  "provenanceLimits": [
+    "The raw CI evidence directly attests each snapshot; source and tree relationships use the existing test-ci snapshot mapping supplied by the coordinator.",
+    "No environment dump or nonce is included; only selected lifecycle, terminal and typecheck evidence is retained here.",
+    "Branch cleanup success is separate from native process cleanup and store preservation.",
+    "The adopted runtime's earlier functional validation and incomplete performance records are not replaced by this isolated test candidate."
+  ],
+  "reviewExecution": "Read-only GitHub run/job/artifact metadata and selected logs were inspected; this JSON is the only file written for this task. No local repository tests, build, typecheck, generator or product execution ran."
+}

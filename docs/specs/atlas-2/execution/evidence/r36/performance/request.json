@@ -1,0 +1,1 @@
+{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"playwright","args":["e2e/performance/atlas/atlas-r36-diagnostics.spec.ts"],"env":{"ORCHESTRA_CHANNEL":"prod"},"config":"e2e/performance/playwright.config.ts","benchmarkRenderer":"current"}

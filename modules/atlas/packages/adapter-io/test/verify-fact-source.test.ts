@@ -9,8 +9,9 @@
 // malformed argument is an `ok:false` verdict, never a throw.
 
 import { describe, it, expect } from "vitest"
+import { createSymbolReverse } from "@atlas/index"
 import type { ScipOutput } from "@atlas/index"
-import { createVerifyFactLeg, verifyFactVerdict } from "../src/verify-fact-source.js"
+import { bindVerifyFactLeg, createVerifyFactLeg, verifyFactVerdict } from "../src/verify-fact-source.js"
 
 // Global (non-`local`) SCIP symbols. GREET is defined in def.ts and referenced in a.ts + b.ts (⇒ 2 callers).
 // NEVER is defined but referenced nowhere. UNKNOWN is referenced (in c.ts) but never defined ⇒ an unresolved
@@ -120,6 +121,29 @@ describe("verify-fact-source — the PROVEN family feed + shared verdict", () =>
       // src/def.ts defines NEVER, references nothing unresolved, and no doc references NEVER ⇒ closed & empty.
       const v = verifyFactVerdict(leg, "negation", NEVER, { scope: "src/def.ts" })
       expect(v.data?.verdict).toBe("proven")
+    })
+
+    it("reuses the composed reverse view without losing indexer-specific scope coverage", () => {
+      const indexed: ScipOutput = {
+        documents: [
+          ...scip.documents,
+          { relativePath: "ts/app.ts", occurrences: [{ symbol: "local 7", role: "reference" }] },
+          {
+            relativePath: "rust/lib.rs",
+            indexer: "rust-analyzer",
+            occurrences: [{ symbol: "local 7", role: "reference" }],
+          },
+        ],
+      }
+      const options = { indexerName: "scip-typescript" }
+      const shared = bindVerifyFactLeg(indexed, createSymbolReverse(indexed, options))
+      const standalone = createVerifyFactLeg(indexed, options)
+      const inTypescript = verifyFactVerdict(shared, "negation", NEVER, { scope: "ts" })
+      const inRust = verifyFactVerdict(shared, "negation", NEVER, { scope: "rust" })
+      expect(inTypescript.data).toMatchObject({ verdict: "abstain", reason: "scope-open" })
+      expect(inRust.data?.verdict).toBe("proven")
+      expect(inTypescript).toEqual(verifyFactVerdict(standalone, "negation", NEVER, { scope: "ts" }))
+      expect(inRust).toEqual(verifyFactVerdict(standalone, "negation", NEVER, { scope: "rust" }))
     })
   })
 

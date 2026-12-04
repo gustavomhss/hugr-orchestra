@@ -1,0 +1,253 @@
+{
+  "snapshot": "ef550cb82671dbe34aaf9e1b49adaff63a6c865f",
+  "repeats": [
+    {
+      "index": 0,
+      "receiptSha256": "649f5aaf1429bc248c4b87afeeed03d156e4685cf21529d6c391cf409b3ce0a1",
+      "manifestId": "13e9f30de58c8f4686512efbb1c821e705cea5269c3036bf648eb7bace67ed81",
+      "nodes": 21913,
+      "edges": 71421,
+      "indexedDocuments": 8881,
+      "indexBytes": 434506884,
+      "indexSha256": "0a5ffd9ee3c445544bf84a16f8e7800433b35da724b7db72417bad8ee81dd31d",
+      "consistency": "mixed"
+    },
+    {
+      "index": 1,
+      "receiptSha256": "ec51bf0a57af90bf8a5fc7d594dec39d9c6982f816af6e1038f99e971d5cc831",
+      "manifestId": "13e9f30de58c8f4686512efbb1c821e705cea5269c3036bf648eb7bace67ed81",
+      "nodes": 21913,
+      "edges": 71421,
+      "indexedDocuments": 8881,
+      "indexBytes": 434506884,
+      "indexSha256": "0a5ffd9ee3c445544bf84a16f8e7800433b35da724b7db72417bad8ee81dd31d",
+      "consistency": "mixed"
+    },
+    {
+      "index": 2,
+      "receiptSha256": "e8033d12a7f2444cad6d66761fa1337becdca1f8e1d7b9e860ca787e8062173b",
+      "manifestId": "13e9f30de58c8f4686512efbb1c821e705cea5269c3036bf648eb7bace67ed81",
+      "nodes": 21913,
+      "edges": 71421,
+      "indexedDocuments": 8881,
+      "indexBytes": 434506884,
+      "indexSha256": "0a5ffd9ee3c445544bf84a16f8e7800433b35da724b7db72417bad8ee81dd31d",
+      "consistency": "mixed"
+    }
+  ],
+  "operations": {
+    "indexedFirstUsefulMap": {
+      "observations": 102,
+      "targetMs": 2000,
+      "bitmapP95Ms": 3459.0999999999767,
+      "domP95Ms": 3321.9000000000233,
+      "meetsNumericBitmapTarget": false,
+      "minimumBitmapMs": 2355.1999999999534
+    },
+    "cachedScope": {
+      "observations": 102,
+      "targetMs": 500,
+      "bitmapP95Ms": 342.69999999995343,
+      "domP95Ms": 151.60000000009313,
+      "meetsNumericBitmapTarget": true,
+      "minimumBitmapMs": 256.0999999999767,
+      "eventTimingIntervalsObserved": 102,
+      "eventTimingP95Ms": {
+        "lower": 116,
+        "upper": 124
+      }
+    },
+    "localSelection": {
+      "observations": 102,
+      "targetMs": 100,
+      "bitmapP95Ms": 402.10000000009313,
+      "domP95Ms": 190.30000000004657,
+      "meetsNumericBitmapTarget": false,
+      "minimumBitmapMs": 308.5999999999767,
+      "eventTimingIntervalsObserved": 102,
+      "eventTimingP95Ms": {
+        "lower": 84,
+        "upper": 92
+      }
+    }
+  },
+  "bitmapClasses": {
+    "68b3b534e4febebe8f913b4f8ee8427ec010b9a259563ac96eb7ea41b4334467": {
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "operations": [
+        "cachedScope",
+        "indexedFirstUsefulMap"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "n": 147
+    },
+    "5bfc7203df3ad61d0da670365f9731a7804ff20447a9d4ae7beb49b94e4406ca": {
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "operations": [
+        "indexedFirstUsefulMap"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-020.png",
+      "n": 6
+    },
+    "e163211af02f347542eecc32331a3626da272ad12fe4042012be66aa4a9e6927": {
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "operations": [
+        "cachedScope"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "n": 50
+    },
+    "283d0e7b0c35ea96658a6d11a473fa32b3f1bc5fd5100ed6c4eaa31b730ae091": {
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "n": 31
+    },
+    "1b68ad7c0760d1d208fac6f5d84dc7b9d5b03f31f4968e36578d3cd00f21453a": {
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+      "n": 15
+    },
+    "92b45593abfcf1872a1769890004d50b4cde5145c838a5c4f9c66c0a8426db75": {
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-002.png",
+      "n": 15
+    },
+    "0a83ceee93b2f22645a8e56c0a22ff67defafd7347e2968d08766a7871140195": {
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-003.png",
+      "n": 28
+    },
+    "786bc5d02e8dd0dc4b0370ec3238756e63917758e59688d3732d3f5ec6d1d02b": {
+      "repeats": [
+        0
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-028.png",
+      "n": 1
+    },
+    "abc18bc7469f76fa38ae82aa4841a022467209fd265b0669027edabb5f99799f": {
+      "repeats": [
+        1
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-013.png",
+      "n": 2
+    },
+    "cfa96f155a92a77279be45befa03c78dda8bd360f6a249f0feedbccce670661a": {
+      "repeats": [
+        1,
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-029.png",
+      "n": 2
+    },
+    "eb39e60b92439773f50a4e1a3e3602df499f3a68f7fd850a2e558f43ec7a7504": {
+      "repeats": [
+        2
+      ],
+      "operations": [
+        "cachedScope"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-002.png",
+      "n": 1
+    },
+    "ce1b186376cc71d1b4803d96d0a9034af176c1ef2acb635e013df7256b6267b6": {
+      "repeats": [
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-003.png",
+      "n": 1
+    },
+    "7ebc32bde7cb41dc37a5c3a9085967b54735ddc5954d9027ee0b64e183ff7ec5": {
+      "repeats": [
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-004.png",
+      "n": 2
+    },
+    "a9c925c4f398a6e9629a07d3269220591fca18e32ddffc78e8a9d28009480406": {
+      "repeats": [
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-005.png",
+      "n": 3
+    },
+    "284366fe7253017c51497f324eae04c0f0a83e4c73767842df3eac958e7fa72e": {
+      "repeats": [
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-008.png",
+      "n": 1
+    },
+    "36258ef59bbf5df8d6c2fcfa4f2f39cdcee88da80393cdaecd14f4b4da448e53": {
+      "repeats": [
+        2
+      ],
+      "operations": [
+        "localSelection"
+      ],
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-010.png",
+      "n": 1
+    }
+  },
+  "qualification": "NUMERIC_ONLY_PENDING_VISUAL_REVIEW"
+}

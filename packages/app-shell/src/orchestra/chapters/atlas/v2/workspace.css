@@ -1,0 +1,1142 @@
+/* Investigation frame. Existing Orchestra tokens remain authoritative in every theme. */
+.atlas-scope.atlas-workbench.atw-frame {
+  --atw-body: var(--orchestra-font-size-xl);
+  --atw-control: var(--orchestra-font-size-lg);
+  --atw-meta: var(--orchestra-font-size-sm);
+  --atw-line: var(--mx-line);
+  --atw-line-strong: color-mix(in srgb, var(--mx-strong) 24%, transparent);
+  --atw-paper: var(--mx-modal);
+  --atw-gutter: clamp(16px, 3cqi, 32px);
+  --atw-page-width: 1240px;
+  --atw-section-gap: 24px;
+  --atw-control-gap: 12px;
+  --atw-content-padding: 20px;
+  --atw-compact-padding: 16px;
+  --atw-detail-label-width: 112px;
+  --atw-status-mark-size: 6px;
+  container: atlas-frame / inline-size;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.atlas-scope.atw-frame .atlas-main.atw-main {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mx-line) transparent;
+}
+
+.atw-navigation,
+.atw-workspace,
+.atw-unavailable {
+  box-sizing: border-box;
+}
+.atw-navigation *,
+.atw-workspace *,
+.atw-unavailable * {
+  box-sizing: border-box;
+}
+.atw-navigation {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  flex: none;
+  gap: 18px;
+  min-block-size: 54px;
+  padding: 7px var(--atw-gutter);
+  border-block-end: 1px solid var(--atw-line, var(--mx-line));
+  background: color-mix(in srgb, var(--mx-modal) 92%, transparent);
+  font-family: var(--mx-sans);
+}
+.atw-navigation a {
+  color: var(--mx-dim);
+  text-decoration: none;
+}
+.atw-navigation .wf-ic,
+.atw-workspace > .atw-investigation-bar .wf-ic,
+.atw-panel .wf-ic,
+.atw-inspector .wf-ic,
+.atw-unavailable .wf-ic {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.atw-navigation :is(a, summary):focus-visible,
+.atw-workspace :is(button, summary, a):focus-visible,
+.atw-unavailable :is(button, a):focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 3px;
+}
+.atw-nav-primary,
+.atw-nav-secondary {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-inline-size: 0;
+}
+.atw-nav-secondary {
+  gap: 5px;
+  margin-inline-start: auto;
+}
+.atw-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-block-size: 38px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atw-nav-link:hover {
+  color: var(--mx-strong);
+  background: var(--mx-soft);
+}
+.atw-nav-link[aria-current="page"] {
+  border-color: var(--mx-line);
+  background: var(--mx-enabled);
+  color: var(--mx-strong);
+  font-weight: 500;
+}
+.atw-nav-link[aria-current="page"] > .wf-ic {
+  color: var(--mx-blue);
+}
+.atw-nav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 20px;
+  min-block-size: 20px;
+  padding-inline: 4px;
+  border-radius: var(--orchestra-radius-xs);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-sm) / 1.4 var(--mx-mono);
+}
+.atw-nav-help {
+  position: relative;
+}
+.atw-nav-help > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding-inline: 10px;
+  font-size: var(--orchestra-font-size-lg);
+  border: 1px solid transparent;
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-dim);
+  cursor: pointer;
+  list-style: none;
+}
+.atw-nav-help > summary::-webkit-details-marker {
+  display: none;
+}
+.atw-nav-help > summary:hover,
+.atw-nav-help[open] > summary,
+.atw-nav-help[data-active] > summary {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.atw-nav-help-content {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 3px;
+  inline-size: 240px;
+  padding: 10px;
+  border: 1px solid var(--atw-line-strong, var(--mx-line));
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+}
+.atw-nav-help-content > span {
+  padding: 6px 10px 9px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
+.atw-nav-help-content .atw-nav-link {
+  justify-content: flex-start;
+}
+
+/* The investigation bar owns project, revision and the explicit preparation target. */
+.atw-workspace {
+  container: atlas-workspace / inline-size;
+  min-inline-size: 0;
+  min-block-size: 100%;
+  font: 400 var(--orchestra-font-size-xl) / 1.65 var(--mx-sans);
+  color: var(--mx-strong);
+}
+.atw-investigation-bar {
+  position: sticky;
+  z-index: 10;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-block-size: 62px;
+  padding: 12px 30px;
+  border-block-end: 1px solid var(--mx-line);
+  background: var(--mx-modal);
+}
+.atw-project {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-inline-size: 0;
+}
+.atw-project > .wf-ic {
+  color: var(--mx-dim);
+}
+.atw-project strong {
+  max-inline-size: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.atw-divider {
+  inline-size: 1px;
+  block-size: 15px;
+  flex: none;
+  margin-inline: 4px;
+  background: var(--mx-line);
+}
+.atw-project code {
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-sm) / 1.6 var(--mx-mono);
+}
+.atw-target {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 9px;
+  min-inline-size: 0;
+  margin-inline-start: auto;
+}
+.atw-target > span {
+  flex: none;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
+.atw-target > code {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 350px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) / 1.6 var(--mx-mono);
+}
+.atw-investigation-bar > .mx-btn {
+  flex: none;
+  min-block-size: 36px;
+  padding: 7px 12px;
+  gap: 8px;
+  border-radius: var(--orchestra-radius-sm);
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: none;
+}
+.atw-context-compact,
+.atw-prepare-label-compact {
+  display: none;
+}
+.atw-context-compact > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-block: 2px;
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-strong);
+  cursor: pointer;
+  list-style: none;
+}
+.atw-context-compact > summary::-webkit-details-marker {
+  display: none;
+}
+.atw-context-labels {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+.atw-context-labels > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 var(--orchestra-font-size-lg) / 1.45 var(--mx-sans);
+}
+.atw-context-target {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-xs) / 1.45 var(--mx-sans);
+}
+.atw-context-target > span {
+  flex: none;
+}
+.atw-context-target > code {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mx-strong);
+  font: 400 var(--orchestra-font-size-sm) / 1.45 var(--mx-mono);
+}
+.atw-context-compact > summary > .wf-ic {
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--mx-dim);
+}
+.atw-context-compact[open] > summary > .wf-ic {
+  transform: rotate(90deg);
+}
+.atw-context-details {
+  position: absolute;
+  z-index: 15;
+  inset-block-start: calc(100% - 1px);
+  inset-inline: 12px;
+  display: grid;
+  gap: 16px;
+  max-block-size: clamp(120px, calc(100dvh - 240px), 420px);
+  overflow: auto;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--atw-line-strong);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+}
+.atw-context-details > div {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.atw-context-details:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -3px;
+}
+.atw-context-details dt {
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+}
+.atw-context-details dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+}
+.atw-context-details code {
+  font: 400 var(--orchestra-font-size-sm) / 1.7 var(--mx-mono);
+}
+.atw-workspace .atv-preparation {
+  display: none;
+}
+
+.atw-layout,
+.atw-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-inline-size: 0;
+}
+.atw-layout.has-panel,
+.atw-panels.has-panel {
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 34%, 440px);
+}
+.atw-content,
+.atw-surface {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.atw-content > .atw-status,
+.atw-content > .atw-error,
+.atw-surface > .atw-status,
+.atw-surface > .atw-error {
+  margin-inline: 30px;
+  margin-block-start: 22px;
+}
+.atw-page-heading {
+  margin-block-end: 26px;
+}
+.atw-eyebrow {
+  display: block;
+  margin-block-end: 6px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.atw-page-heading h1 {
+  margin: 0;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-4xl) / 1.25 var(--mx-emphasis);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.atw-page-heading p {
+  max-inline-size: 70ch;
+  margin-block: 12px 0;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.7;
+}
+.atw-facts {
+  max-inline-size: 1180px;
+  margin-inline: auto;
+}
+.atw-facts > .atv-fact-list {
+  max-inline-size: 960px;
+}
+.atw-facts > .atv-read-context {
+  margin-block-start: 26px;
+}
+
+/* Fact, source and preparation are contextual panels with their own reading rhythm. */
+.atw-panel,
+.atw-inspector {
+  container: atlas-panel / inline-size;
+  position: sticky;
+  inset-block-start: 82px;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  max-block-size: min(900px, calc(100dvh - 208px));
+  margin: 26px 24px 26px 0;
+  border: 1px solid var(--atw-line-strong, var(--mx-line));
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-card-shadow);
+  overflow: hidden;
+}
+.atw-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex: none;
+  min-block-size: 54px;
+  padding: 10px 16px 10px 20px;
+  border-block-end: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
+.atw-panel-head > strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.atw-panel-head .mx-btn.icon {
+  flex: none;
+  inline-size: 32px;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  padding: 7px;
+  border-radius: var(--orchestra-radius-sm);
+}
+.atw-panel-body {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  max-block-size: var(--atw-panel-body-limit, none);
+  padding: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mx-line) transparent;
+}
+.atw-panel-body > h2 {
+  margin-block: 8px 18px;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-2xl) / 1.45 var(--mx-emphasis);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.atw-panel-body > h3 {
+  margin-block: 24px 10px;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  font-weight: 600;
+}
+.atw-panel-body > p {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.75;
+}
+.atw-panel-body > .atw-note {
+  overflow-wrap: anywhere;
+}
+.atw-panel-body > p + p,
+.atw-panel-body > p + .mx-btn,
+.atw-panel-body > .mx-btn + p {
+  margin-block-start: 16px;
+}
+.atw-panel-body .mx-btn {
+  min-block-size: 36px;
+  padding: 8px 11px;
+  gap: 8px;
+  border-radius: var(--orchestra-radius-sm);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.45;
+  box-shadow: none;
+}
+.atw-panel-body .mx-btn:disabled {
+  opacity: 0.48;
+}
+.atw-panel-body code {
+  color: inherit;
+  font: var(--orchestra-font-size-sm) / 1.65 var(--mx-mono);
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.atw-note {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.75;
+}
+.atw-source-data {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-block: 20px 24px;
+  padding-block: 17px;
+  border-block: 1px solid var(--mx-line);
+}
+.atw-source-data dt {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.atw-source-data dt:not(:first-child) {
+  margin-block-start: 13px;
+}
+.atw-source-data dd {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--mx-strong);
+}
+.atw-source-data code {
+  overflow-wrap: anywhere;
+}
+.atw-panel-body > .atw-source-title {
+  margin-block: 8px 9px;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.atw-source-path {
+  display: block;
+  color: var(--mx-dim);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.atw-source-data.atw-source-revision {
+  margin-block: 20px 0;
+  padding-block: 16px;
+  border-block-end: 0;
+}
+.atw-source-identity {
+  margin-block-end: 24px;
+  border-block: 1px solid var(--mx-line);
+}
+.atw-source-identity > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 44px;
+  padding-block: 12px;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+.atw-source-identity > summary::-webkit-details-marker {
+  display: none;
+}
+.atw-source-identity > summary .wf-ic {
+  flex: none;
+  color: var(--mx-dim);
+}
+.atw-source-identity[open] > summary .wf-ic {
+  transform: rotate(180deg);
+}
+.atw-source-identity > .atw-source-data {
+  margin: 0;
+  padding-block: 0 16px;
+  border: 0;
+}
+.atw-source-identity code {
+  user-select: all;
+}
+.atw-source-identity > .atw-code {
+  margin-block-start: 0;
+}
+.atw-code {
+  max-inline-size: 100%;
+  max-block-size: 520px;
+  margin-block: 18px;
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: color-mix(in srgb, var(--mx-strong) 3%, var(--mx-modal));
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) / 1.8 var(--mx-mono);
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+.atw-raw {
+  margin-block: 24px;
+  border-block: 1px solid var(--mx-line);
+}
+.atw-raw > summary {
+  position: relative;
+  padding: 15px 24px 15px 0;
+  color: var(--mx-strong);
+  cursor: pointer;
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.atw-raw > .atw-code {
+  margin-block: 0 18px;
+}
+.atw-limit {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-block: 24px 0;
+  padding: 15px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.75;
+}
+.atw-limit > .wf-ic {
+  margin-block-start: 3px;
+}
+
+/* The fact reading is already inside the panel gutter. Its native values stay readable. */
+.atlas-v2.atw-fact-detail {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0;
+}
+.atw-fact-detail > h2 {
+  margin: 8px 0 16px;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-xl) / 1.8 var(--mx-emphasis);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.atw-fact-detail > .atv-fact-heading {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-block-end: 24px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.atw-fact-detail .atv-fact-authority {
+  padding: 2px 6px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-xs);
+  color: var(--mx-strong);
+}
+.atw-fact-detail > section {
+  min-inline-size: 0;
+  margin-block-start: 24px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.atw-fact-detail > section > h3 {
+  margin-block: 0 12px;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.atw-fact-detail > section > code {
+  display: block;
+  max-inline-size: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) / 1.8 var(--mx-mono);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.atw-fact-detail > section > .mx-btn {
+  max-inline-size: 100%;
+  margin-block-start: 14px;
+  white-space: normal;
+  text-align: start;
+}
+.atw-fact-detail .atw-source-data {
+  margin-block: 14px 0;
+  padding-block: 16px 0;
+  border-block-end: 0;
+}
+.atw-fact-detail .atw-source-data dd {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.atw-fact-detail > .atw-raw {
+  margin-block: 24px 0;
+}
+.atw-fact-detail > .atw-raw .atw-source-data {
+  margin-block: 0 20px;
+  padding-block: 3px 0;
+  border: 0;
+}
+
+/* Returned advisory text remains separate from a fact with a resolved identity. */
+.atw-unlinked-advisory {
+  display: grid;
+  min-inline-size: 0;
+  gap: 10px;
+  margin-block-start: 12px;
+  padding: 17px 18px;
+  border: 1px solid var(--mx-line);
+  border-inline-start: 2px solid var(--atw-line-strong, var(--mx-line));
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+.atw-unlinked-advisory > p:first-child {
+  margin: 0;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-xl);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.atw-unlinked-advisory > .atv-note {
+  margin: 0;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.75;
+}
+.atw-unlinked-advisory > code {
+  display: block;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-sm) / 1.7 var(--mx-mono);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* An impact object and its ordered native witness form one disclosure. */
+.atw-impact-result {
+  align-self: start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid var(--atw-line-strong, var(--mx-line));
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-modal);
+  overflow: clip;
+}
+.atv-answer-objects > .atw-impact-result + .atw-impact-result {
+  margin-block-start: 12px;
+}
+.atw-impact-result > .atv-node {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.atw-impact-result > .atv-node:hover {
+  background: var(--mx-soft);
+}
+.atw-impact-result:focus-within {
+  border-color: var(--mx-blue);
+}
+.atw-dependency-path {
+  border-block-start: 1px solid var(--mx-line);
+}
+.atw-dependency-path > summary {
+  min-block-size: 42px;
+  padding: 12px 15px;
+  color: var(--mx-dim);
+  cursor: pointer;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  list-style-position: inside;
+}
+.atw-dependency-path > summary:hover,
+.atw-dependency-path[open] > summary {
+  color: var(--mx-strong);
+}
+.atw-dependency-path > summary:focus-visible {
+  outline-offset: -3px;
+}
+.atw-dependency-path > ol {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 4px 18px 18px 40px;
+  list-style-type: decimal;
+}
+.atw-dependency-path li {
+  min-inline-size: 0;
+  padding-inline-start: 3px;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-sm) / 1.8 var(--mx-mono);
+}
+.atw-dependency-path li + li {
+  margin-block-start: 12px;
+}
+.atw-dependency-path li::marker {
+  color: var(--mx-dim);
+}
+.atw-dependency-path li > code {
+  display: block;
+  max-inline-size: 100%;
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) / 1.8 var(--mx-mono);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The real fact body is reused. Only its type scale and spacing change in this frame. */
+.atlas-scope .atw-panel-body .ins-claim {
+  margin: 0 0 18px;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-2xl) / 1.65 var(--mx-emphasis);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.atlas-scope .atw-panel-body .ins-states {
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 22px;
+}
+.atlas-scope .atw-panel-body .ins-meta {
+  flex-basis: 100%;
+  margin-block-start: 3px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.65;
+}
+.atlas-scope .atw-panel-body :is(.at-state, .at-tier-chip, .at-origin) {
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
+.atlas-scope .atw-panel-body .ins-acc > summary {
+  gap: 9px;
+  padding-block: 16px;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.6;
+  font-weight: 500;
+}
+.atlas-scope .atw-panel-body .ins-acc-body {
+  padding-block: 3px 20px;
+}
+.atlas-scope .atw-panel-body .ins-acc-body h5 {
+  margin-block: 17px 9px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.atlas-scope .atw-panel-body .ins-sub,
+.atlas-scope .atw-panel-body .at-reasoning {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.75;
+}
+.atlas-scope .atw-panel-body .ins-tech {
+  margin-block-start: 24px;
+  padding-block-start: 16px;
+}
+.atlas-scope .atw-panel-body .ins-tech summary {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.6;
+}
+.atlas-scope .atw-panel-body .ins-tech .at-kv {
+  grid-template-columns: minmax(85px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  margin-block-start: 18px;
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.7;
+}
+.atlas-scope .atw-panel-body .at-kv dd code {
+  font-size: var(--orchestra-font-size-sm);
+}
+.atlas-scope .atw-panel-body .at-fileline {
+  align-items: flex-start;
+  padding-block: 10px;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.7;
+}
+.atlas-scope .atw-panel-body .at-fileline > .wf-ic {
+  margin-block-start: 4px;
+}
+.atlas-scope .atw-panel-body .at-tl-body > strong {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.6;
+}
+.atlas-scope .atw-panel-body .at-tl-body > small,
+.atlas-scope .atw-panel-body .mx-note {
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.75;
+}
+.atlas-scope .atw-panel-body .at-linkrow {
+  padding-block: 10px;
+}
+.atlas-scope .atw-panel-body .at-linkrow .at-mono {
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.7;
+}
+
+/* Unavailable is a reading state, never an empty success or a decorative warning. */
+.atw-unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  max-inline-size: 680px;
+  min-block-size: 360px;
+  margin-inline: auto;
+  padding: 48px 36px;
+  color: var(--mx-dim);
+  font-family: var(--mx-sans);
+}
+.atw-unavailable > .wf-ic {
+  inline-size: 30px;
+  block-size: 30px;
+  color: var(--mx-dim);
+}
+.atw-unavailable h1 {
+  margin: 0;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-3xl) / 1.4 var(--mx-emphasis);
+  letter-spacing: -0.025em;
+}
+.atw-unavailable p {
+  max-inline-size: 58ch;
+  margin: 0;
+  font-size: var(--orchestra-font-size-xl);
+  line-height: 1.8;
+}
+.atw-unavailable .mx-btn {
+  min-block-size: 38px;
+  margin-block-start: 4px;
+  padding: 8px 12px;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+}
+.atw-status,
+.atw-error {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.7;
+}
+.atw-error {
+  border-color: color-mix(in srgb, var(--mx-bad) 35%, transparent);
+  background: color-mix(in srgb, var(--mx-bad) 5%, transparent);
+  color: var(--mx-strong);
+}
+.atw-error > .mx-btn {
+  margin-inline-start: auto;
+}
+
+@container atlas-frame (max-width: 1060px) {
+  .atw-navigation {
+    gap: 12px;
+  }
+  .atw-nav-primary .atw-nav-link > .wf-ic {
+    display: none;
+  }
+  .atw-panel,
+  .atw-inspector {
+    max-block-size: calc(100dvh - 250px);
+  }
+}
+@container atlas-frame (max-width: 580px) {
+  .atw-navigation {
+    gap: 6px;
+    padding: 6px var(--atw-gutter);
+  }
+  .atw-nav-primary {
+    flex-wrap: wrap;
+    gap: 0 3px;
+  }
+  .atw-nav-primary .atw-nav-link {
+    min-block-size: 32px;
+    padding: 5px 7px;
+    font-size: var(--orchestra-font-size-md);
+  }
+}
+@container atlas-workspace (max-width: 1050px) {
+  .atw-investigation-bar {
+    gap: 16px;
+    padding-inline: 22px;
+  }
+  .atw-target {
+    gap: 7px;
+  }
+  .atw-target > code {
+    max-inline-size: 230px;
+  }
+  .atw-project strong {
+    max-inline-size: 180px;
+  }
+  .atw-layout.has-panel,
+  .atw-panels.has-panel {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .atw-panel,
+  .atw-inspector {
+    margin-inline-end: 20px;
+  }
+  .atw-panel-body {
+    padding: 21px;
+  }
+  .atw-content > .atw-status,
+  .atw-content > .atw-error,
+  .atw-surface > .atw-status,
+  .atw-surface > .atw-error {
+    margin-inline: 22px;
+  }
+}
+@container atlas-workspace (max-width: 800px) {
+  .atw-investigation-bar {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .atw-project {
+    flex: 1;
+  }
+  .atw-project strong {
+    max-inline-size: 240px;
+  }
+  .atw-target {
+    order: 1;
+    justify-content: flex-start;
+    inline-size: 100%;
+    margin-inline-start: 0;
+  }
+  .atw-target > code {
+    max-inline-size: none;
+  }
+  .atw-panel,
+  .atw-inspector {
+    inset-block-start: 106px;
+    max-block-size: calc(100dvh - 280px);
+  }
+}
+@container atlas-workspace (max-width: 700px) {
+  .atw-layout.has-panel,
+  .atw-panels.has-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atw-panel,
+  .atw-inspector {
+    position: static;
+    max-block-size: none;
+    margin: 0 20px 28px;
+  }
+  .atw-panel-body {
+    max-block-size: min(70dvh, var(--atw-panel-body-limit, 70dvh));
+  }
+  .atw-investigation-bar {
+    gap: 8px 12px;
+    min-block-size: 60px;
+    padding: 8px 16px;
+  }
+  .atw-investigation-bar > .atw-project,
+  .atw-investigation-bar > .atw-target {
+    display: none;
+  }
+  .atw-context-compact {
+    display: block;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .atw-prepare-label {
+    display: none;
+  }
+  .atw-prepare-label-compact {
+    display: inline;
+  }
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary {
+    min-block-size: 40px;
+    padding-inline: 11px;
+    border: 1px solid var(--mx-rim);
+    background: var(--mx-soft);
+    color: var(--mx-strong);
+  }
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary:hover:not(:disabled) {
+    border-color: var(--mx-blue);
+    background: var(--mx-enabled);
+  }
+  .atw-prepare > .wf-ic {
+    color: var(--mx-blue);
+  }
+  .atw-page-heading h1 {
+    font-size: var(--orchestra-font-size-3xl);
+  }
+  .atw-unavailable {
+    padding: 36px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atw-navigation,
+  .atw-workspace {
+    scroll-behavior: auto;
+  }
+}
+
+@container atlas-v2 (max-width: 760px) {
+  .atv-answer-objects > .atw-impact-result + .atw-impact-result {
+    margin-block-start: 0;
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r21-native-quality-root-review",
+  "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+  "snapshot": "2e1b57e20b88e35d92ab289cca8a215f21428f4f",
+  "runId": 46781689424,
+  "status": "PASS",
+  "observedAt": "2026-12-02T00:56:34.381020+00:00",
+  "nativeTests": {
+    "passed": 4593,
+    "failed": 0,
+    "skipped": 17,
+    "todo": 3,
+    "total": 4613
+  },
+  "nativeFiles": {
+    "passed": 596,
+    "failed": 0,
+    "skipped": 2,
+    "total": 598
+  },
+  "wrapper": {
+    "passed": 1,
+    "failed": 0
+  },
+  "nativeTypecheck": "PASS",
+  "guards": [
+    "godfile-guard",
+    "layer-guard",
+    "reference-model-guard",
+    "spec-conformance-guard",
+    "id-integrity",
+    "command-doc-guard",
+    "wiring-guard",
+    "adr-citation-guard",
+    "req-clause-guard",
+    "ears-coamend-guard",
+    "doc-transcript-guard",
+    "service-gate-guard",
+    "own-snapshot-guard"
+  ],
+  "guardFailures": 0,
+  "omni": {
+    "declaredTests": 1,
+    "spawns": 21,
+    "delegated": 0,
+    "verdict": "pass"
+  },
+  "log": {
+    "file": "r21-native-quality-job.log",
+    "bytes": 423911,
+    "sha256": "1c95fc08473394c9a3a0b0592b586c5d621722bef3e6b5697dde14fa44b106e6"
+  },
+  "basis": "Independent extraction of the complete terminal log plus the immutable closed quality wrapper, which requires the typecheck, all 13 guard exits and Vitest to pass. No local tests or product execution.",
+  "limit": "Native source qualification does not replace the promoted boundary consumer, final types, UI measurement helper or whole-checkout performance gates."
+}

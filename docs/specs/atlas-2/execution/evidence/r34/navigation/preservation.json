@@ -1,0 +1,1630 @@
+{
+  "schema": "atlas-r34-navigation-original-preservation-v1",
+  "runId": 47120442714,
+  "artifactId": 15729494693,
+  "source": "02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d",
+  "snapshot": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+  "productBase": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "sourceZipBytes": 22530727,
+  "sourceZipSha256": "046a28c8aba588e5f30dd03b68fae996ddc6261b607d10f08c284c6af15c3dfa",
+  "githubDigestMatched": true,
+  "zipCRC": "PASS",
+  "archive": "r34-navigation-originals.tar.xz",
+  "archiveBytes": 9295960,
+  "archiveSha256": "afdfd2d8962c705a0baeb4bd358a15acc13f09962c39262a89bd821a1faee1ae",
+  "parts": [
+    {
+      "path": "r34-navigation-originals.tar.xz.part01",
+      "bytes": 8388606,
+      "sha256": "d641acf7d16ebc6a193d23018b314efe6f5e12f52f6402f485ab2b9ae00f12eb"
+    },
+    {
+      "path": "r34-navigation-originals.tar.xz.part02",
+      "bytes": 907354,
+      "sha256": "fcbc13da57e54850c04856d6f54b42f5fd3bdccf9eaee1eed4299858212b1f6c"
+    }
+  ],
+  "scope": "Every original member of the GitHub Actions ZIP, unchanged bytes and relative path; no exclusions or deduplication. Tar header metadata normalized for deterministic packaging.",
+  "restoration": "Concatenate ordered parts if present; unpack xz-compressed tar. Every restored member was compared byte-for-byte with the original ZIP member.",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_A_PERFORMANCE_VERDICT",
+  "memberCount": 319,
+  "memberBytes": 26204772,
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/041c4c7897e528ecc665e1d2040412b379a786e0.log",
+      "bytes": 8685,
+      "sha256": "5f990095e3e0ab8879d5dabcadff2b417478fd6d9c6ee5f36b2851211ffac1a0"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/1eaeadd0f94c197725394b9919ebfea8bb12b74a.json",
+      "bytes": 782,
+      "sha256": "acc4b3f4b8787fc174f6ff6151359a1b7e00dc45042e4d21e0843c6b35a167f5"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/430c00f417d89c3f40f051b3c65a441373bb7762.json",
+      "bytes": 777,
+      "sha256": "2c1324172c2f8612fbbc89b65d86108fa81c109700777c7de5259d1c63ad78ef"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/4b93e58b1146201f11ad2cc75081551903710104.json",
+      "bytes": 19892,
+      "sha256": "093671752f7905dcda0f1a7ceec420f243f1f01921b67dda7e5ffb644031fe3f"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/55dd28e38dabc60c8b2034da395efb870befc77b.json",
+      "bytes": 781,
+      "sha256": "dfd9a6b808bf6ebc804d136f5f53c1aaa66e56f19bb35c1e84c67064e27213d6"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/6d6b103dc08e119f39bb7feb5389fa02fb673eb2.json",
+      "bytes": 366527,
+      "sha256": "c6a2905b7d3f666d384163bf67c28fcb91519b0e35b832a0b79e8867c4a0f863"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/723f69804ba82ee897f96de42ebc237f4e26b01f.json",
+      "bytes": 19892,
+      "sha256": "3dce2e886fa2f66888c77b3034bee79cf81e9e066342f5594d3882f5e581c736"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/73e4777fcdf4a09bedbea68045d37a3de653bf94.json",
+      "bytes": 364959,
+      "sha256": "7691c81db48cdcb08a613bb105d83e378b684e6d328973ded1c28e08db8d4271"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/973aa9b78f1062776c2ce2605dac63c2eb3721e4.log",
+      "bytes": 8674,
+      "sha256": "4b81ff1c25e532c75488541b60b0c8bf92c3987e51c249a7725a7e35525ab7d2"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/b7277cfa7afeaa8d52bce240652bd3871547c749.json",
+      "bytes": 370978,
+      "sha256": "71fafeb1d06c2b9b75f17bf4916d717bf1a06fb3594de081ce0dfa61da1062be"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/dc3d159011ea2f2be7ace9d8c43db14553f3ad83.json",
+      "bytes": 19892,
+      "sha256": "0777aa9aa19065a120362f3644685ce95398d8f260c9e30565207c97118bbcbd"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/fb22c952c1d0b48323d3df3e1bf627d21133bd91.log",
+      "bytes": 8698,
+      "sha256": "56a2654bfa88c7e6b35975dc4ceacb50484fbd7a5bb39b4587b9f712fbd97dbf"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 549248,
+      "sha256": "604e028f71f51299c4a38c3bffe5f8739a89f8b1000acaa4408718e598c98643"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-navigation-receipt.json",
+      "bytes": 366527,
+      "sha256": "c6a2905b7d3f666d384163bf67c28fcb91519b0e35b832a0b79e8867c4a0f863"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-navigation-scripts.json.gz",
+      "bytes": 5817,
+      "sha256": "fb79591c84baf9a0a750b3f2b6b3333de28583f68ac107f766051785b61de6ee"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-navigation-trace.json.gz",
+      "bytes": 751024,
+      "sha256": "2550f3237406d835a305d859aaa233d2b4180cd2964ffa8cc04ed0e4316fb47b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-navigation.cpuprofile.gz",
+      "bytes": 200445,
+      "sha256": "db679f78dcfbf54e22912383531f5fdb579e0bfc4812610824ba050536e2a8a3"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-profile-snapshot.json.gz",
+      "bytes": 1776176,
+      "sha256": "ccba0c56c843042c918b40dbbdd5a349643683d026f55128bef69bd840c0d0ee"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-105.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-106.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-107.js.gz",
+      "bytes": 2877,
+      "sha256": "64b686f078239096e26152334f48bc4e7ae1d9e567bdb83dc8bde107b1639b87"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-11.js.gz",
+      "bytes": 101,
+      "sha256": "c4908c40c2a6ea2ff4091aef8ccffd87b76deb52da3f493d71aab756db6b379a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-115.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-116.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-12.js.gz",
+      "bytes": 941,
+      "sha256": "c89676e7954ece1075ced3280956897c4ffffcd3eb8d7b02a026e613b207ec55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-123.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-124.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-125.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-126.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-13.js.gz",
+      "bytes": 937762,
+      "sha256": "f53d6bba5c6876de1ae17e36240e6842cafd1c38bf1a5480d55dfd55a8f47e79"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-13.map.gz",
+      "bytes": 2690339,
+      "sha256": "717225469d2d1872820b0fc89c24f2176dea91ac268c42463274dd152e962df1"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-133.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-134.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-135.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-136.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-14.js.gz",
+      "bytes": 16613,
+      "sha256": "eab81b4883ec79f1e1f02776faf22e9ea1bb3d6f2b45b4e33a7515b8c3b6c447"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-14.map.gz",
+      "bytes": 21695,
+      "sha256": "9b9a6794fede219b92129729d2587ef6f5edcbbd301e84c802fc86f5d97a164f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-143.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-144.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-145.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-146.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-15.js.gz",
+      "bytes": 8958,
+      "sha256": "b61c80c6155fa5843fff6c1dc8dd173265b1cc1241c310dde315244b0b34face"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-15.map.gz",
+      "bytes": 9537,
+      "sha256": "cf132730e4cfcb73d5451675c889bf735dea80d5783202a031928be776298a88"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-153.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-154.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-155.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-156.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-16.js.gz",
+      "bytes": 3518,
+      "sha256": "4900f1a27ec99e973a5f2ccfff34db1edb5ea36f8abf585be7a9a27a3c043ef8"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-16.map.gz",
+      "bytes": 4853,
+      "sha256": "b215070d8a2bb735b6718d72cca623f1b796d809d0b791ed87459381eefe44d5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-165.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-166.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-17.js.gz",
+      "bytes": 1279,
+      "sha256": "6540eace8f0632b241b9831e7b71b65f4c6b1506498cc5c87ac3d0e1210e6093"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-17.map.gz",
+      "bytes": 1758,
+      "sha256": "39c676091dabf44fa72d03b11703f3c9022be229e7e9fc075430d05ca87c845c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-173.js.gz",
+      "bytes": 948,
+      "sha256": "d1ed9ba23c9bb40c5afc60caf545efafe8e37b6e2151bb9318769b310c286c7a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-174.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-175.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-18.js.gz",
+      "bytes": 2877,
+      "sha256": "64b686f078239096e26152334f48bc4e7ae1d9e567bdb83dc8bde107b1639b87"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-181.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-182.js.gz",
+      "bytes": 948,
+      "sha256": "d1ed9ba23c9bb40c5afc60caf545efafe8e37b6e2151bb9318769b310c286c7a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-183.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-184.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-190.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-191.js.gz",
+      "bytes": 162,
+      "sha256": "652c1ff575f468400b4d13e43621e851873112658db12f785349f3e37939060d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-192.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-193.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-199.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-201.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-24.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-33.js.gz",
+      "bytes": 44665,
+      "sha256": "fd39e1c2c07ab04bc01744a74766b74f6be7b91bd44144f780ab3a8b516caa23"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-33.map.gz",
+      "bytes": 129221,
+      "sha256": "3ecab0a189b725adefcfa0ea43b5f0746a6b910a9e3461e46b09f8642264649a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-34.js.gz",
+      "bytes": 1050,
+      "sha256": "349a90d79e0c2e283074967c62cf295df67b014f2836e455eb273ca3ec1a5be7"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-34.map.gz",
+      "bytes": 3487,
+      "sha256": "20afacda56eefb604e177ac788d14adeba7a75709cf6c22ca206c61640c0dd90"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-35.js.gz",
+      "bytes": 264,
+      "sha256": "0db04ca4fb52a7f2953cfa3d2c0a50702a0d26feb412613bce0c768e958b4401"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-35.map.gz",
+      "bytes": 989,
+      "sha256": "c8e60f80e762f12db73b1cec2148c216781350156a85f72ae5208bf80d3317a8"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-36.js.gz",
+      "bytes": 80414,
+      "sha256": "48383c8081c1d6208958b9444bc8b445a46c98eade020db1d74e8b5f4e8bb64f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-36.map.gz",
+      "bytes": 220956,
+      "sha256": "712859b9733ef8fc2a972345617c0ab16a23a8f3fb04be85339c3a4d96f2c4cd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-37.js.gz",
+      "bytes": 432,
+      "sha256": "32b5a43fe2c65b9a9ac8ade4d1eaad4f1cb3d5c7df3925c28dfad11b3298fb2f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-37.map.gz",
+      "bytes": 1215,
+      "sha256": "570b392e0897dca3b9cfea8e7439f8de01de538e6dd437de6e85d6ff28e16ddc"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-38.js.gz",
+      "bytes": 109,
+      "sha256": "379bf6aa03eaa0b0f3c162f721db9c9375bf9343575e2902e50a83f18c322387"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-39.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-40.js.gz",
+      "bytes": 61888,
+      "sha256": "5538d4fc3ebe6863062b7f2060b43ea3ef2e806d00bde478ea6820c709f62705"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-47.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-48.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-55.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-56.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-63.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-64.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-65.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-66.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-73.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-74.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-75.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-76.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-8.js.gz",
+      "bytes": 4639,
+      "sha256": "a394b988cd259ee42461430b5ea7266ea914cd15ba1c1825b51b35b90a371175"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-83.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-84.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-85.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-86.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-9.js.gz",
+      "bytes": 658,
+      "sha256": "130a09ec20dc6529701ad1c604dbc291da2e83740531f8d67a984d1c06471164"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-93.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-94.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-95.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-browser-script-96.js.gz",
+      "bytes": 109,
+      "sha256": "d0da94a228d3089953b834c5e2c14328bf0e5646be49a34d3ea1667b5c7b8d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-native-preparation-receipt.json",
+      "bytes": 14157,
+      "sha256": "650429d5c70028923d1d334336ed146a75e458e95302f0d27b6b3528372d0de1"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-native-process-exit.json",
+      "bytes": 781,
+      "sha256": "dfd9a6b808bf6ebc804d136f5f53c1aaa66e56f19bb35c1e84c67064e27213d6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-native-receipt.json",
+      "bytes": 19892,
+      "sha256": "3dce2e886fa2f66888c77b3034bee79cf81e9e066342f5594d3882f5e581c736"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/atlas-native.log",
+      "bytes": 8685,
+      "sha256": "5f990095e3e0ab8879d5dabcadff2b417478fd6d9c6ee5f36b2851211ffac1a0"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/attachments/atlas-browser-navigation-receipt-932803eafdc44001bcbb811793cc881d83e0ca67.json",
+      "bytes": 366527,
+      "sha256": "c6a2905b7d3f666d384163bf67c28fcb91519b0e35b832a0b79e8867c4a0f863"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/attachments/atlas-native-log-d2a034e8fd0d0164b8cd9781e69d96d47c5f1e14.log",
+      "bytes": 8685,
+      "sha256": "5f990095e3e0ab8879d5dabcadff2b417478fd6d9c6ee5f36b2851211ffac1a0"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/attachments/atlas-native-process-exit-a4a4236fb783a4ac4b1d4478becb0b143dfaa9d9.json",
+      "bytes": 781,
+      "sha256": "dfd9a6b808bf6ebc804d136f5f53c1aaa66e56f19bb35c1e84c67064e27213d6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/attachments/atlas-native-receipt-92669e894660f2aa5c229ad28d6817572598f12f.json",
+      "bytes": 19892,
+      "sha256": "3dce2e886fa2f66888c77b3034bee79cf81e9e066342f5594d3882f5e581c736"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat1/indexedFirstUsefulMap-000.png",
+      "bytes": 313853,
+      "sha256": "6c991b33f2a864533aa2fcf4680ee497c6c2b2f3a534e9df496edd102e286fcf"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-navigation-receipt.json",
+      "bytes": 370978,
+      "sha256": "71fafeb1d06c2b9b75f17bf4916d717bf1a06fb3594de081ce0dfa61da1062be"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-navigation-scripts.json.gz",
+      "bytes": 5941,
+      "sha256": "73fc5c11616302dce614554411f53e4b68ee1d585898786bf0a42bb1b8a013b6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-navigation-trace.json.gz",
+      "bytes": 778480,
+      "sha256": "152133cf919ea214bd0e7c0e0d3b0f0f0f36e501e9cc566ad95cbe39c520fec4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-navigation.cpuprofile.gz",
+      "bytes": 212087,
+      "sha256": "6fc03068d177fce62506ac64b467416a74568752a60a5eefb28d4c0ce1d789a9"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-profile-snapshot.json.gz",
+      "bytes": 1776176,
+      "sha256": "ccba0c56c843042c918b40dbbdd5a349643683d026f55128bef69bd840c0d0ee"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-103.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-104.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-105.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-106.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-107.js.gz",
+      "bytes": 2877,
+      "sha256": "64b686f078239096e26152334f48bc4e7ae1d9e567bdb83dc8bde107b1639b87"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-11.js.gz",
+      "bytes": 101,
+      "sha256": "c4908c40c2a6ea2ff4091aef8ccffd87b76deb52da3f493d71aab756db6b379a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-113.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-115.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-116.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-12.js.gz",
+      "bytes": 941,
+      "sha256": "c89676e7954ece1075ced3280956897c4ffffcd3eb8d7b02a026e613b207ec55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-123.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-124.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-125.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-126.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-13.js.gz",
+      "bytes": 937762,
+      "sha256": "f53d6bba5c6876de1ae17e36240e6842cafd1c38bf1a5480d55dfd55a8f47e79"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-13.map.gz",
+      "bytes": 2690339,
+      "sha256": "717225469d2d1872820b0fc89c24f2176dea91ac268c42463274dd152e962df1"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-133.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-134.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-135.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-136.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-14.js.gz",
+      "bytes": 8958,
+      "sha256": "b61c80c6155fa5843fff6c1dc8dd173265b1cc1241c310dde315244b0b34face"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-14.map.gz",
+      "bytes": 9537,
+      "sha256": "cf132730e4cfcb73d5451675c889bf735dea80d5783202a031928be776298a88"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-143.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-144.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-145.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-146.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-15.js.gz",
+      "bytes": 16613,
+      "sha256": "eab81b4883ec79f1e1f02776faf22e9ea1bb3d6f2b45b4e33a7515b8c3b6c447"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-15.map.gz",
+      "bytes": 21695,
+      "sha256": "9b9a6794fede219b92129729d2587ef6f5edcbbd301e84c802fc86f5d97a164f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-153.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-154.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-155.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-156.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-16.js.gz",
+      "bytes": 1279,
+      "sha256": "6540eace8f0632b241b9831e7b71b65f4c6b1506498cc5c87ac3d0e1210e6093"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-16.map.gz",
+      "bytes": 1758,
+      "sha256": "39c676091dabf44fa72d03b11703f3c9022be229e7e9fc075430d05ca87c845c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-163.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-164.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-165.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-166.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-17.js.gz",
+      "bytes": 3518,
+      "sha256": "4900f1a27ec99e973a5f2ccfff34db1edb5ea36f8abf585be7a9a27a3c043ef8"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-17.map.gz",
+      "bytes": 4853,
+      "sha256": "b215070d8a2bb735b6718d72cca623f1b796d809d0b791ed87459381eefe44d5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-173.js.gz",
+      "bytes": 948,
+      "sha256": "d1ed9ba23c9bb40c5afc60caf545efafe8e37b6e2151bb9318769b310c286c7a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-174.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-175.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-18.js.gz",
+      "bytes": 2877,
+      "sha256": "64b686f078239096e26152334f48bc4e7ae1d9e567bdb83dc8bde107b1639b87"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-181.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-183.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-184.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-190.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-191.js.gz",
+      "bytes": 162,
+      "sha256": "652c1ff575f468400b4d13e43621e851873112658db12f785349f3e37939060d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-192.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-193.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-199.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-200.js.gz",
+      "bytes": 89,
+      "sha256": "1c24052d6d57e3430c1a27ce81c31d2b0655f3d7cb7997d084c5c55525b86cca"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-201.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-24.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-25.js.gz",
+      "bytes": 117,
+      "sha256": "b14ab4c8c22e114cf6ffa8aa40442b8227fd71e94448dcf3cff4aa0d7b302d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-33.js.gz",
+      "bytes": 44665,
+      "sha256": "fd39e1c2c07ab04bc01744a74766b74f6be7b91bd44144f780ab3a8b516caa23"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-33.map.gz",
+      "bytes": 129221,
+      "sha256": "3ecab0a189b725adefcfa0ea43b5f0746a6b910a9e3461e46b09f8642264649a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-34.js.gz",
+      "bytes": 1050,
+      "sha256": "349a90d79e0c2e283074967c62cf295df67b014f2836e455eb273ca3ec1a5be7"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-34.map.gz",
+      "bytes": 3487,
+      "sha256": "20afacda56eefb604e177ac788d14adeba7a75709cf6c22ca206c61640c0dd90"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-35.js.gz",
+      "bytes": 264,
+      "sha256": "0db04ca4fb52a7f2953cfa3d2c0a50702a0d26feb412613bce0c768e958b4401"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-35.map.gz",
+      "bytes": 989,
+      "sha256": "c8e60f80e762f12db73b1cec2148c216781350156a85f72ae5208bf80d3317a8"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-36.js.gz",
+      "bytes": 432,
+      "sha256": "32b5a43fe2c65b9a9ac8ade4d1eaad4f1cb3d5c7df3925c28dfad11b3298fb2f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-36.map.gz",
+      "bytes": 1215,
+      "sha256": "570b392e0897dca3b9cfea8e7439f8de01de538e6dd437de6e85d6ff28e16ddc"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-37.js.gz",
+      "bytes": 80414,
+      "sha256": "48383c8081c1d6208958b9444bc8b445a46c98eade020db1d74e8b5f4e8bb64f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-37.map.gz",
+      "bytes": 220956,
+      "sha256": "712859b9733ef8fc2a972345617c0ab16a23a8f3fb04be85339c3a4d96f2c4cd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-38.js.gz",
+      "bytes": 108,
+      "sha256": "f4f30f8c60402a74c2fac8fcbf7205d0bfc5fa4326f88edd9c748621bb57f338"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-39.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-40.js.gz",
+      "bytes": 61888,
+      "sha256": "5538d4fc3ebe6863062b7f2060b43ea3ef2e806d00bde478ea6820c709f62705"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-47.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-48.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-63.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-64.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-65.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-66.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-73.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-74.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-75.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-76.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-8.js.gz",
+      "bytes": 4636,
+      "sha256": "f53c68c6d3fb976771821ce8a9e1a531502d7d3a6ecc5fab33dd5de421af64fe"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-83.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-84.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-85.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-86.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-93.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-94.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-95.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-browser-script-96.js.gz",
+      "bytes": 108,
+      "sha256": "fe690c8e7741dfe772c291a3be47328178a7e3618a68ad824287c74efaa3d77a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-native-preparation-receipt.json",
+      "bytes": 14157,
+      "sha256": "9f5443ebf18ba66d928823d7a5cafd429603c51b23ca49920c5ef914d8f8e87e"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-native-process-exit.json",
+      "bytes": 777,
+      "sha256": "2c1324172c2f8612fbbc89b65d86108fa81c109700777c7de5259d1c63ad78ef"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-native-receipt.json",
+      "bytes": 19892,
+      "sha256": "093671752f7905dcda0f1a7ceec420f243f1f01921b67dda7e5ffb644031fe3f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/atlas-native.log",
+      "bytes": 8698,
+      "sha256": "56a2654bfa88c7e6b35975dc4ceacb50484fbd7a5bb39b4587b9f712fbd97dbf"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/attachments/atlas-browser-navigation-receipt-070def321ca47326f6e9741a52530b151b3a44ac.json",
+      "bytes": 370978,
+      "sha256": "71fafeb1d06c2b9b75f17bf4916d717bf1a06fb3594de081ce0dfa61da1062be"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/attachments/atlas-native-log-ce543cfc268b49e562382204c29d8f50e4b8a156.log",
+      "bytes": 8698,
+      "sha256": "56a2654bfa88c7e6b35975dc4ceacb50484fbd7a5bb39b4587b9f712fbd97dbf"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/attachments/atlas-native-process-exit-dbb0164e08a9cbeff68dc602ab12a7df008c1890.json",
+      "bytes": 777,
+      "sha256": "2c1324172c2f8612fbbc89b65d86108fa81c109700777c7de5259d1c63ad78ef"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/attachments/atlas-native-receipt-7ca479dcde24a9145df2329b24ea4af1246ecf85.json",
+      "bytes": 19892,
+      "sha256": "093671752f7905dcda0f1a7ceec420f243f1f01921b67dda7e5ffb644031fe3f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium-repeat2/indexedFirstUsefulMap-000.png",
+      "bytes": 313853,
+      "sha256": "6c991b33f2a864533aa2fcf4680ee497c6c2b2f3a534e9df496edd102e286fcf"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-navigation-receipt.json",
+      "bytes": 364959,
+      "sha256": "7691c81db48cdcb08a613bb105d83e378b684e6d328973ded1c28e08db8d4271"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-navigation-scripts.json.gz",
+      "bytes": 5804,
+      "sha256": "6252f4b0726671d3bc950372eb21416008408f8d039865495fa65bec216fea54"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-navigation-trace.json.gz",
+      "bytes": 742929,
+      "sha256": "bfbdbce2eadf569a512af641b76ea4cb49d08d26898cc9296ae6aa5191f84210"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-navigation.cpuprofile.gz",
+      "bytes": 231965,
+      "sha256": "b71511f745944059a054ddbb64c99493665a302df5cbc7ba46ec9f14e3dacc63"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-profile-snapshot.json.gz",
+      "bytes": 1776176,
+      "sha256": "ccba0c56c843042c918b40dbbdd5a349643683d026f55128bef69bd840c0d0ee"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-107.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-108.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-11.js.gz",
+      "bytes": 101,
+      "sha256": "c4908c40c2a6ea2ff4091aef8ccffd87b76deb52da3f493d71aab756db6b379a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-115.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-116.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-117.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-118.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-12.js.gz",
+      "bytes": 941,
+      "sha256": "c89676e7954ece1075ced3280956897c4ffffcd3eb8d7b02a026e613b207ec55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-125.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-126.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-127.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-128.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-13.js.gz",
+      "bytes": 937762,
+      "sha256": "f53d6bba5c6876de1ae17e36240e6842cafd1c38bf1a5480d55dfd55a8f47e79"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-13.map.gz",
+      "bytes": 2690339,
+      "sha256": "717225469d2d1872820b0fc89c24f2176dea91ac268c42463274dd152e962df1"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-135.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-136.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-137.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-138.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-14.js.gz",
+      "bytes": 8958,
+      "sha256": "b61c80c6155fa5843fff6c1dc8dd173265b1cc1241c310dde315244b0b34face"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-14.map.gz",
+      "bytes": 9537,
+      "sha256": "cf132730e4cfcb73d5451675c889bf735dea80d5783202a031928be776298a88"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-145.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-146.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-147.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-148.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-15.js.gz",
+      "bytes": 16613,
+      "sha256": "eab81b4883ec79f1e1f02776faf22e9ea1bb3d6f2b45b4e33a7515b8c3b6c447"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-15.map.gz",
+      "bytes": 21695,
+      "sha256": "9b9a6794fede219b92129729d2587ef6f5edcbbd301e84c802fc86f5d97a164f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-155.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-156.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-157.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-158.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-16.js.gz",
+      "bytes": 1279,
+      "sha256": "6540eace8f0632b241b9831e7b71b65f4c6b1506498cc5c87ac3d0e1210e6093"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-16.map.gz",
+      "bytes": 1758,
+      "sha256": "39c676091dabf44fa72d03b11703f3c9022be229e7e9fc075430d05ca87c845c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-164.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-165.js.gz",
+      "bytes": 948,
+      "sha256": "d1ed9ba23c9bb40c5afc60caf545efafe8e37b6e2151bb9318769b310c286c7a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-166.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-167.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-17.js.gz",
+      "bytes": 3518,
+      "sha256": "4900f1a27ec99e973a5f2ccfff34db1edb5ea36f8abf585be7a9a27a3c043ef8"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-17.map.gz",
+      "bytes": 4853,
+      "sha256": "b215070d8a2bb735b6718d72cca623f1b796d809d0b791ed87459381eefe44d5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-173.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-175.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-176.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-18.js.gz",
+      "bytes": 2877,
+      "sha256": "64b686f078239096e26152334f48bc4e7ae1d9e567bdb83dc8bde107b1639b87"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-182.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-183.js.gz",
+      "bytes": 162,
+      "sha256": "652c1ff575f468400b4d13e43621e851873112658db12f785349f3e37939060d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-184.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-185.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-191.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-193.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-24.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-25.js.gz",
+      "bytes": 117,
+      "sha256": "b14ab4c8c22e114cf6ffa8aa40442b8227fd71e94448dcf3cff4aa0d7b302d08"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-33.js.gz",
+      "bytes": 44665,
+      "sha256": "fd39e1c2c07ab04bc01744a74766b74f6be7b91bd44144f780ab3a8b516caa23"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-33.map.gz",
+      "bytes": 129221,
+      "sha256": "3ecab0a189b725adefcfa0ea43b5f0746a6b910a9e3461e46b09f8642264649a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-34.js.gz",
+      "bytes": 1050,
+      "sha256": "349a90d79e0c2e283074967c62cf295df67b014f2836e455eb273ca3ec1a5be7"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-34.map.gz",
+      "bytes": 3487,
+      "sha256": "20afacda56eefb604e177ac788d14adeba7a75709cf6c22ca206c61640c0dd90"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-35.js.gz",
+      "bytes": 264,
+      "sha256": "0db04ca4fb52a7f2953cfa3d2c0a50702a0d26feb412613bce0c768e958b4401"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-35.map.gz",
+      "bytes": 989,
+      "sha256": "c8e60f80e762f12db73b1cec2148c216781350156a85f72ae5208bf80d3317a8"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-36.js.gz",
+      "bytes": 108,
+      "sha256": "8ce1372e00f9aa5245eda470d8bdb12527232d9a0de990e2de49df07717780d2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-37.js.gz",
+      "bytes": 432,
+      "sha256": "32b5a43fe2c65b9a9ac8ade4d1eaad4f1cb3d5c7df3925c28dfad11b3298fb2f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-37.map.gz",
+      "bytes": 1215,
+      "sha256": "570b392e0897dca3b9cfea8e7439f8de01de538e6dd437de6e85d6ff28e16ddc"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-38.js.gz",
+      "bytes": 80414,
+      "sha256": "48383c8081c1d6208958b9444bc8b445a46c98eade020db1d74e8b5f4e8bb64f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-38.map.gz",
+      "bytes": 220956,
+      "sha256": "712859b9733ef8fc2a972345617c0ab16a23a8f3fb04be85339c3a4d96f2c4cd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-39.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-40.js.gz",
+      "bytes": 61888,
+      "sha256": "5538d4fc3ebe6863062b7f2060b43ea3ef2e806d00bde478ea6820c709f62705"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-47.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-48.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-55.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-56.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-57.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-58.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-65.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-66.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-67.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-68.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-75.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-76.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-77.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-78.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-8.js.gz",
+      "bytes": 4637,
+      "sha256": "a0e7472c31a87ba934158f3e9478743b9f10f019fc4d7c274fb0dc114f851817"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-85.js.gz",
+      "bytes": 64,
+      "sha256": "6e4c72064f9668d079334d366f22a47699a320fe8083c8b94f83038d0f10824d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-86.js.gz",
+      "bytes": 414,
+      "sha256": "e25c54c869bb866a739d06bd1e8f1aafad7b3bc7fcaa0bad1003ca15591b61f2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-87.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-88.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-9.js.gz",
+      "bytes": 657,
+      "sha256": "4d6271f11962c1e96cecafceb18a9579df57aa6ce164cdc91834c4b89c4c63f4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-97.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-98.js.gz",
+      "bytes": 109,
+      "sha256": "5f09dbaed41947e5041efa1f811730292af13744b22bedc0f4ed33bbf35c6e4d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-browser-script-99.js.gz",
+      "bytes": 2877,
+      "sha256": "64b686f078239096e26152334f48bc4e7ae1d9e567bdb83dc8bde107b1639b87"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "bytes": 14157,
+      "sha256": "b903835154ea7a84c4973a71b53e030184d3b1f17dd1007f96c279947e1e0f37"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 782,
+      "sha256": "acc4b3f4b8787fc174f6ff6151359a1b7e00dc45042e4d21e0843c6b35a167f5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 19892,
+      "sha256": "0777aa9aa19065a120362f3644685ce95398d8f260c9e30565207c97118bbcbd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/atlas-native.log",
+      "bytes": 8674,
+      "sha256": "4b81ff1c25e532c75488541b60b0c8bf92c3987e51c249a7725a7e35525ab7d2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/attachments/atlas-browser-navigation-receipt-47520f7b1ea4a8760ef03a8973bfcb5757189ecf.json",
+      "bytes": 364959,
+      "sha256": "7691c81db48cdcb08a613bb105d83e378b684e6d328973ded1c28e08db8d4271"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/attachments/atlas-native-log-56f30a7b6644bd0790824b8550e7943167bdfd7f.log",
+      "bytes": 8674,
+      "sha256": "4b81ff1c25e532c75488541b60b0c8bf92c3987e51c249a7725a7e35525ab7d2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/attachments/atlas-native-process-exit-949ec36fbdee96f3c00ed23ad4da984311fdcac1.json",
+      "bytes": 782,
+      "sha256": "acc4b3f4b8787fc174f6ff6151359a1b7e00dc45042e4d21e0843c6b35a167f5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/attachments/atlas-native-receipt-e60e56e76ef65816289ad8337ac11d5f52566852.json",
+      "bytes": 19892,
+      "sha256": "0777aa9aa19065a120362f3644685ce95398d8f260c9e30565207c97118bbcbd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-navigation-pro-d90da-p-helper-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 313853,
+      "sha256": "6c991b33f2a864533aa2fcf4680ee497c6c2b2f3a534e9df496edd102e286fcf"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 1271,
+      "sha256": "b280de7c00767dc0ed2cc6d79387d5a52dcc269139225b2a878a706ed266c95a"
+    },
+    {
+      "path": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 106,
+      "sha256": "16fce4004090d9d6a0addaa320370165c75054ef67218bdf3f56ad8896944e7c"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 42106,
+      "sha256": "fdd9e353a7d1edc607bd87cc23fa173ea3ecb1178ccc791e14fd512f16362b2a"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 4289,
+      "sha256": "f937804c68efcac20ff4e03000ca7df748203558ae15399105538258ff68182b"
+    },
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 377,
+      "sha256": "4f973e80238233a980459fb1c917854ff977d2a64ff5122d9d22bf1babf828df"
+    }
+  ],
+  "analysisScriptSha256": "bf144df6539d766a1d9022386bfebb674c181138d9e3fe29a4b1cf1d0d4f2b37"
+}

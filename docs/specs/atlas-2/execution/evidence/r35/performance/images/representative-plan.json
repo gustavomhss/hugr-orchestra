@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r35-full-resolution-review-plan",
+  "runId": 47133493251,
+  "status": "PENDING_DIRECT_REVIEW",
+  "integrityResult": "INTEGRITY_PASS_VISUAL_REVIEW_PENDING",
+  "plannedFiles": 13,
+  "plannedDistinctByteClasses": 11,
+  "plannedDistinctRGBClasses": 11,
+  "additionalMembersOfAlreadyRepresentedByteClasses": 2,
+  "plannedOperationRepeatCells": [
+    "cachedScope:0",
+    "cachedScope:1",
+    "cachedScope:2",
+    "indexedFirstUsefulMap:0",
+    "indexedFirstUsefulMap:1",
+    "indexedFirstUsefulMap:2",
+    "localSelection:0",
+    "localSelection:1",
+    "localSelection:2"
+  ],
+  "directlyViewedFiles": 0,
+  "queue": [
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-008.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/cachedScope-008.png",
+      "repeat": 1,
+      "operation": "cachedScope",
+      "sampleIndex": 8,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selection": null
+      },
+      "sha256": "95217a3caa54f43336be397dc88c1f15e64ee944e145e91b45f546b727cc93a2",
+      "bytes": 312778,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "5614376e79e116c2233f7859984586cd6640318530991b3a09cb6bdb77886eb5",
+      "decodedRGBASHA256": "c43ec100e21a048ba8eaf089d098bdb43212325826164982b52cd6270b15962c",
+      "rgbClassKey": "1440x900:5614376e79e116c2233f7859984586cd6640318530991b3a09cb6bdb77886eb5",
+      "visualIdentityKey": "1440x900:5614376e79e116c2233f7859984586cd6640318530991b3a09cb6bdb77886eb5:c43ec100e21a048ba8eaf089d098bdb43212325826164982b52cd6270b15962c:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 1,
+      "rgbClassMemberCount": 1,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-014.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-014.png",
+      "repeat": 2,
+      "operation": "localSelection",
+      "sampleIndex": 14,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      },
+      "sha256": "b5e4fdc0f7a38c4b2b0f9ad4b770647709d84410303471fd0c4d66fd63105caf",
+      "bytes": 356893,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "fec41221a361ed00f4701a7249bf8a5498fa0b4c35afbb3869a6b16176ee95a9",
+      "decodedRGBASHA256": "7654f5bab471d7f8ed8082df369207690bb39a15e09843a8cf69850bacbc132f",
+      "rgbClassKey": "1440x900:fec41221a361ed00f4701a7249bf8a5498fa0b4c35afbb3869a6b16176ee95a9",
+      "visualIdentityKey": "1440x900:fec41221a361ed00f4701a7249bf8a5498fa0b4c35afbb3869a6b16176ee95a9:7654f5bab471d7f8ed8082df369207690bb39a15e09843a8cf69850bacbc132f:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 1,
+      "rgbClassMemberCount": 1,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-020.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-020.png",
+      "repeat": 0,
+      "operation": "indexedFirstUsefulMap",
+      "sampleIndex": 20,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "sha256": "b60fe648ff2de03ead36ea75b6cf2f17a3d8978627bf5f7279cfc1b7caa36af6",
+      "bytes": 313138,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "5563ed37e330289d3bebc1197e89aafa3c5d0505b92dc6f321e5b199d0efbce2",
+      "decodedRGBASHA256": "cf889aff68cf5eddd8b82bfdeffa883b4816f5b7b2636c2c969b72a3f9939b22",
+      "rgbClassKey": "1440x900:5563ed37e330289d3bebc1197e89aafa3c5d0505b92dc6f321e5b199d0efbce2",
+      "visualIdentityKey": "1440x900:5563ed37e330289d3bebc1197e89aafa3c5d0505b92dc6f321e5b199d0efbce2:cf889aff68cf5eddd8b82bfdeffa883b4816f5b7b2636c2c969b72a3f9939b22:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 1,
+      "rgbClassMemberCount": 1,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-023.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-023.png",
+      "repeat": 1,
+      "operation": "localSelection",
+      "sampleIndex": 23,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "sha256": "c5e572940fdc5dce8ab78c500c0310e370275c6544b8d778578ad04dbc7376f3",
+      "bytes": 358980,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "d0ffd88a2e5c86ded6449c569d285cc0db3908d425b86c39c8ed51e4d927255d",
+      "decodedRGBASHA256": "7cf14fb186260ec5c51d83f94dca7931373bd50bd9ef051cd280a55044b62e94",
+      "rgbClassKey": "1440x900:d0ffd88a2e5c86ded6449c569d285cc0db3908d425b86c39c8ed51e4d927255d",
+      "visualIdentityKey": "1440x900:d0ffd88a2e5c86ded6449c569d285cc0db3908d425b86c39c8ed51e4d927255d:7cf14fb186260ec5c51d83f94dca7931373bd50bd9ef051cd280a55044b62e94:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 1,
+      "rgbClassMemberCount": 1,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-002.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-002.png",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 2,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      },
+      "sha256": "5561ceed05ed8e5473847dd4854a7111582df87a7eeca8d21e9cab887b3f44b9",
+      "bytes": 356892,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "425727628749933a0dcf5824fab49fa777c832ccd2e92b49c822f69d260c3c4a",
+      "decodedRGBASHA256": "86d72829e85415ec681740036d31e245992d01e8837e2358d2026d8b480c212a",
+      "rgbClassKey": "1440x900:425727628749933a0dcf5824fab49fa777c832ccd2e92b49c822f69d260c3c4a",
+      "visualIdentityKey": "1440x900:425727628749933a0dcf5824fab49fa777c832ccd2e92b49c822f69d260c3c4a:86d72829e85415ec681740036d31e245992d01e8837e2358d2026d8b480c212a:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 2,
+      "rgbClassMemberCount": 2,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-031.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-031.png",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 31,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "sha256": "63d90dafa674c8f89c74b947af91344052f566b25df6b2e5b80bb171ad95cebc",
+      "bytes": 359046,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "6e2c4f4daedaa47e08cf78e9f1efee990ba465c8c1a93322e6767ee55063916c",
+      "decodedRGBASHA256": "0c47fd922b72058d81bb75b52f0edf4b0899a0f1bb323de2758bf69627d7322d",
+      "rgbClassKey": "1440x900:6e2c4f4daedaa47e08cf78e9f1efee990ba465c8c1a93322e6767ee55063916c",
+      "visualIdentityKey": "1440x900:6e2c4f4daedaa47e08cf78e9f1efee990ba465c8c1a93322e6767ee55063916c:0c47fd922b72058d81bb75b52f0edf4b0899a0f1bb323de2758bf69627d7322d:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 2,
+      "rgbClassMemberCount": 2,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 1,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "sha256": "ca7b1711a9b0b338f0970b56e086c89b52cbb0c5eecc7510f75e60814ba1e41b",
+      "bytes": 359049,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "f0bb020546cceec43f55159f74caa9659cf8a57dc6eeba371308e25ef30ede95",
+      "decodedRGBASHA256": "45e3d926b897c15fbeb2bdd47c180974c0b9d9b464cc6cf6961c30861428a4b8",
+      "rgbClassKey": "1440x900:f0bb020546cceec43f55159f74caa9659cf8a57dc6eeba371308e25ef30ede95",
+      "visualIdentityKey": "1440x900:f0bb020546cceec43f55159f74caa9659cf8a57dc6eeba371308e25ef30ede95:45e3d926b897c15fbeb2bdd47c180974c0b9d9b464cc6cf6961c30861428a4b8:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 2,
+      "rgbClassMemberCount": 2,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-005.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-005.png",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 5,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      },
+      "sha256": "de44b1579284320272fb480861b24bdedb9693172275cd8e715169399f6379c1",
+      "bytes": 359049,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "b1dee4488e3c13515a5c80a20c551ae4e06902793952ede42fe8874d37c7584e",
+      "decodedRGBASHA256": "938656acc027be2898e03c9a5a970b2aaaf572e6bfc50d01f354f098973714ce",
+      "rgbClassKey": "1440x900:b1dee4488e3c13515a5c80a20c551ae4e06902793952ede42fe8874d37c7584e",
+      "visualIdentityKey": "1440x900:b1dee4488e3c13515a5c80a20c551ae4e06902793952ede42fe8874d37c7584e:938656acc027be2898e03c9a5a970b2aaaf572e6bfc50d01f354f098973714ce:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 46,
+      "rgbClassMemberCount": 46,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "repeat": 0,
+      "operation": "localSelection",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+      },
+      "sha256": "670bae3a41e9a0a9e2ccf095760cca423b8f8e4cc897a958fde8917b63314ff2",
+      "bytes": 356891,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "45510844df680262e7206b9787afb44b167dfc442d229391189a74e9fbcb4c00",
+      "decodedRGBASHA256": "3069394e85910c2b9872c1c902976d0cec47c0a2568635a91e90dc0dbaa67b27",
+      "rgbClassKey": "1440x900:45510844df680262e7206b9787afb44b167dfc442d229391189a74e9fbcb4c00",
+      "visualIdentityKey": "1440x900:45510844df680262e7206b9787afb44b167dfc442d229391189a74e9fbcb4c00:3069394e85910c2b9872c1c902976d0cec47c0a2568635a91e90dc0dbaa67b27:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 48,
+      "rgbClassMemberCount": 48,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "repeat": 0,
+      "operation": "cachedScope",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selection": null
+      },
+      "sha256": "a8e7bcf15830363c65b4d1709077d08e0c841f37f1849bc76f8af3d3ec5eedaa",
+      "bytes": 312768,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "9b46dfdeb68d5eccf5941f6ed7d23b0ae269e6fe1be0a994c4b0c9a4cd5e5b70",
+      "decodedRGBASHA256": "287911a79e3c9cb7925182d63ec3ad58917ff4071b473f93800c9b18f949fa7a",
+      "rgbClassKey": "1440x900:9b46dfdeb68d5eccf5941f6ed7d23b0ae269e6fe1be0a994c4b0c9a4cd5e5b70",
+      "visualIdentityKey": "1440x900:9b46dfdeb68d5eccf5941f6ed7d23b0ae269e6fe1be0a994c4b0c9a4cd5e5b70:287911a79e3c9cb7925182d63ec3ad58917ff4071b473f93800c9b18f949fa7a:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 50,
+      "rgbClassMemberCount": 50,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-001.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-001.png",
+      "repeat": 2,
+      "operation": "cachedScope",
+      "sampleIndex": 1,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "selection": null
+      },
+      "sha256": "381a60419cb5324d00eacb79ea572651650255e1e5f83f7f225513738d1d7253",
+      "bytes": 313140,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a",
+      "decodedRGBASHA256": "2bec671153d17bec87f6ff000570e209a90f7065dbc7a9d31fa47295cf639601",
+      "rgbClassKey": "1440x900:1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a",
+      "visualIdentityKey": "1440x900:1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a:2bec671153d17bec87f6ff000570e209a90f7065dbc7a9d31fa47295cf639601:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Representative of a distinct complete-PNG-byte class"
+      ],
+      "byteClassMemberCount": 152,
+      "rgbClassMemberCount": 152,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-000.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/indexedFirstUsefulMap-000.png",
+      "repeat": 1,
+      "operation": "indexedFirstUsefulMap",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "sha256": "381a60419cb5324d00eacb79ea572651650255e1e5f83f7f225513738d1d7253",
+      "bytes": 313140,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a",
+      "decodedRGBASHA256": "2bec671153d17bec87f6ff000570e209a90f7065dbc7a9d31fa47295cf639601",
+      "rgbClassKey": "1440x900:1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a",
+      "visualIdentityKey": "1440x900:1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a:2bec671153d17bec87f6ff000570e209a90f7065dbc7a9d31fa47295cf639601:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Additional member needed to cover an operation/repeat cell or expected-state variant"
+      ],
+      "byteClassMemberCount": 152,
+      "rgbClassMemberCount": 152,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-000.png",
+      "absolutePath": "/workspace/scratch/3059f8fa30dc/r35-performance-evidence/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/indexedFirstUsefulMap-000.png",
+      "repeat": 2,
+      "operation": "indexedFirstUsefulMap",
+      "sampleIndex": 0,
+      "expected": {
+        "manifestId": "09100f42c6a44538f81a7a0cdfe2b155d6c26ffe47797d7bb247edaee937e479",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "selection": null
+      },
+      "sha256": "381a60419cb5324d00eacb79ea572651650255e1e5f83f7f225513738d1d7253",
+      "bytes": 313140,
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "decodedRGBSHA256": "1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a",
+      "decodedRGBASHA256": "2bec671153d17bec87f6ff000570e209a90f7065dbc7a9d31fa47295cf639601",
+      "rgbClassKey": "1440x900:1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a",
+      "visualIdentityKey": "1440x900:1023d39e7936f0a236e38f645812c5fb1b952db14a238931b1aae2f805c26b3a:2bec671153d17bec87f6ff000570e209a90f7065dbc7a9d31fa47295cf639601:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectionReasons": [
+        "Additional member needed to cover an operation/repeat cell or expected-state variant"
+      ],
+      "byteClassMemberCount": 152,
+      "rgbClassMemberCount": 152,
+      "directlyViewed": false,
+      "visualReview": "PENDING"
+    }
+  ],
+  "instruction": "Open the original paths at full resolution. Record actual viewed paths and observations separately; mark only those files directlyViewed. Equality may map other members to a reviewed representative but must not increase the direct-view count. Do not modify original receipts or PNGs.",
+  "priorReviewReferences": {
+    "r33": "/workspace/scratch/1d6e890bded1/r33-evidence-publish/docs/specs/atlas-2/execution/evidence/r33/performance/image-review.json",
+    "focalE2E": "/workspace/scratch/3059f8fa30dc/execution/page-visual-review.json"
+  },
+  "priorReviewsApplyToThisArtifact": false
+}

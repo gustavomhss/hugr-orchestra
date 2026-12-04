@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r20-performance-log-extraction",
+  "sourceLog": {
+    "path": "/workspace/scratch/2d1e0de37a31/r20-performance-job.log",
+    "bytes": 103613,
+    "sha256": "19a23b3359b92a5bd770bdd60706cd60e1d076ac4171d2acac64f1ff225f677d"
+  },
+  "records": [
+    {
+      "line": 1058,
+      "at": "2026-12-02T00:15:57.8408738Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "preparation-start",
+        "at": "2026-12-02T00:15:57.838Z",
+        "elapsedMs": 0.24112400000001344,
+        "rssBytes": 116838400,
+        "heapUsedBytes": 1749872,
+        "availableMemoryBytes": 14804779008
+      }
+    },
+    {
+      "line": 1060,
+      "at": "2026-12-02T00:16:08.1836496Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "preparation-complete",
+        "at": "2026-12-02T00:16:08.182Z",
+        "elapsedMs": 10343.646143000002,
+        "rssBytes": 1344548864,
+        "heapUsedBytes": 966849276,
+        "availableMemoryBytes": 13768175616
+      }
+    },
+    {
+      "line": 1062,
+      "at": "2026-12-02T00:16:08.1859100Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "indexing-start",
+        "at": "2026-12-02T00:16:08.182Z",
+        "elapsedMs": 10343.807897,
+        "rssBytes": 1344548864,
+        "heapUsedBytes": 966849276,
+        "availableMemoryBytes": 13768175616,
+        "tool": "scip-typescript",
+        "version": "0.4.0"
+      }
+    },
+    {
+      "line": 1064,
+      "at": "2026-12-02T00:16:18.7344002Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-start",
+        "at": "2026-12-02T00:16:18.733Z",
+        "elapsedMs": 20894.760092,
+        "rssBytes": 677089280,
+        "heapUsedBytes": 178186691,
+        "availableMemoryBytes": 14278328320
+      }
+    },
+    {
+      "line": 1066,
+      "at": "2026-12-02T00:16:19.6736078Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-complete",
+        "at": "2026-12-02T00:16:19.672Z",
+        "elapsedMs": 21833.924735,
+        "rssBytes": 585437184,
+        "heapUsedBytes": 306683903,
+        "availableMemoryBytes": 14305153024,
+        "operationElapsedMs": 939.2568520000023,
+        "outcome": "success",
+        "resolved": true
+      }
+    },
+    {
+      "line": 1068,
+      "at": "2026-12-02T00:16:19.6737985Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "index-process-start",
+        "at": "2026-12-02T00:16:19.672Z",
+        "elapsedMs": 21834.142744,
+        "rssBytes": 585437184,
+        "heapUsedBytes": 306683903,
+        "availableMemoryBytes": 14305153024
+      }
+    },
+    {
+      "line": 1070,
+      "at": "2026-12-02T00:22:11.3209979Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "index-process-complete",
+        "at": "2026-12-02T00:22:11.319Z",
+        "elapsedMs": 373480.611219,
+        "rssBytes": 522559488,
+        "heapUsedBytes": 307811710,
+        "availableMemoryBytes": 14866079744,
+        "operationElapsedMs": 351646.28696,
+        "outcome": "success",
+        "exitCode": 0,
+        "stdoutBytes": 1326,
+        "stderrBytes": 1960,
+        "stdoutTruncated": false,
+        "stderrTruncated": false
+      }
+    },
+    {
+      "line": 1072,
+      "at": "2026-12-02T00:22:40.2675737Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "indexing-complete",
+        "at": "2026-12-02T00:22:40.266Z",
+        "elapsedMs": 402427.460467,
+        "rssBytes": 7062831104,
+        "heapUsedBytes": 3898239629,
+        "availableMemoryBytes": 7948242944,
+        "state": "ok",
+        "exitCode": 0,
+        "documents": 8724
+      }
+    },
+    {
+      "line": 1074,
+      "at": "2026-12-02T00:22:40.2748484Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "store-audit-start",
+        "at": "2026-12-02T00:22:40.273Z",
+        "elapsedMs": 402435.122335,
+        "rssBytes": 7063224320,
+        "heapUsedBytes": 3898239629,
+        "availableMemoryBytes": 7948500992
+      }
+    },
+    {
+      "line": 1076,
+      "at": "2026-12-02T00:22:41.1905715Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "store-audit-complete",
+        "at": "2026-12-02T00:22:41.189Z",
+        "elapsedMs": 403350.521703,
+        "rssBytes": 7462739968,
+        "heapUsedBytes": 3898239629,
+        "availableMemoryBytes": 7565045760
+      }
+    },
+    {
+      "line": 1078,
+      "at": "2026-12-02T00:22:41.1928691Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "http-start",
+        "at": "2026-12-02T00:22:41.189Z",
+        "elapsedMs": 403350.63378300006,
+        "rssBytes": 7462739968,
+        "heapUsedBytes": 3898239629,
+        "availableMemoryBytes": 7565045760
+      }
+    },
+    {
+      "line": 1080,
+      "at": "2026-12-02T00:22:41.4183654Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "http-ready",
+        "at": "2026-12-02T00:22:41.415Z",
+        "elapsedMs": 403576.82321,
+        "rssBytes": 7593967616,
+        "heapUsedBytes": 4423598479,
+        "availableMemoryBytes": 7529205760
+      }
+    },
+    {
+      "line": 1082,
+      "at": "2026-12-02T00:22:41.4226285Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "snapshot-start",
+        "at": "2026-12-02T00:22:41.416Z",
+        "elapsedMs": 403577.48380900006,
+        "rssBytes": 7593967616,
+        "heapUsedBytes": 4423598479,
+        "availableMemoryBytes": 7529205760
+      }
+    },
+    {
+      "line": 1084,
+      "at": "2026-12-02T00:23:12.4475700Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "snapshot-complete",
+        "at": "2026-12-02T00:23:12.320Z",
+        "elapsedMs": 434482.27580400003,
+        "rssBytes": 14454431744,
+        "heapUsedBytes": 7999555023,
+        "availableMemoryBytes": 1331351552,
+        "manifestId": "97c382c0c2c9f1d7893cc3cca5f1940a41fdffd52a4d444e8780b0a86e10107c"
+      }
+    },
+    {
+      "line": 1086,
+      "at": "2026-12-02T00:23:12.4492516Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "corpus-audit-start",
+        "at": "2026-12-02T00:23:12.323Z",
+        "elapsedMs": 434484.766207,
+        "rssBytes": 14449057792,
+        "heapUsedBytes": 7999555023,
+        "availableMemoryBytes": 1335566336
+      }
+    },
+    {
+      "line": 1088,
+      "at": "2026-12-02T00:23:12.4524510Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "corpus-audit-complete",
+        "at": "2026-12-02T00:23:12.363Z",
+        "elapsedMs": 434524.96966,
+        "rssBytes": 14447271936,
+        "heapUsedBytes": 7999555023,
+        "availableMemoryBytes": 1336987648,
+        "qualification": "TECHNICAL_CORPUS_PREPARATION_ONLY",
+        "receiptState": "ready",
+        "preparationReceiptSha256": "ecd2043b31205b9021cc8322086c532b61af6ed652c46eb5ddcebbf3aa40bace",
+        "templateSha256": "7c0354ace54654a95e4a2335be99229143005c7fe18ac4148176852b2dff2dce",
+        "manifestId": "97c382c0c2c9f1d7893cc3cca5f1940a41fdffd52a4d444e8780b0a86e10107c",
+        "codeRevision": "939003e2592ed0090a0838ef4ec06dafddd17d91",
+        "projectionReadable": false,
+        "projectionEnumerated": false,
+        "consistency": "mixed",
+        "objects": [
+          {
+            "caseId": "C01",
+            "path": "packages/server/src/handlers/atlas.ts",
+            "objectId": "packages/server/src/handlers/atlas.ts",
+            "present": true,
+            "indexed": true,
+            "factCount": null,
+            "zeroFactState": "NOT_VERIFIABLE"
+          },
+          {
+            "caseId": "C02",
+            "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+            "objectId": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+            "present": true,
+            "indexed": true,
+            "factCount": null,
+            "zeroFactState": "NOT_VERIFIABLE"
+          },
+          {
+            "caseId": "C03",
+            "path": "modules/atlas/packages/index/src/index.ts",
+            "objectId": "modules/atlas/packages/index/src/index.ts",
+            "present": true,
+            "indexed": true,
+            "factCount": null,
+            "zeroFactState": "NOT_VERIFIABLE"
+          },
+          {
+            "caseId": "C04",
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+            "objectId": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+            "present": true,
+            "indexed": true,
+            "factCount": null,
+            "zeroFactState": "NOT_VERIFIABLE"
+          },
+          {
+            "caseId": "C05",
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+            "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+            "present": true,
+            "indexed": true,
+            "factCount": null,
+            "zeroFactState": "NOT_VERIFIABLE"
+          },
+          {
+            "caseId": "C06",
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+            "objectId": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+            "present": true,
+            "indexed": true,
+            "factCount": null,
+            "zeroFactState": "NOT_VERIFIABLE"
+          }
+        ]
+      }
+    },
+    {
+      "line": 1090,
+      "at": "2026-12-02T00:23:12.4539378Z",
+      "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+      "payload": {
+        "schemaVersion": 1,
+        "phase": "ready",
+        "at": "2026-12-02T00:23:12.364Z",
+        "elapsedMs": 434525.36428800004,
+        "rssBytes": 14447271936,
+        "heapUsedBytes": 7999555023,
+        "availableMemoryBytes": 1336987648,
+        "manifestId": "97c382c0c2c9f1d7893cc3cca5f1940a41fdffd52a4d444e8780b0a86e10107c"
+      }
+    },
+    {
+      "line": 1092,
+      "at": "2026-12-02T00:23:24.1348979Z",
+      "marker": "BENCHMARK_PAGE",
+      "payload": {
+        "schemaVersion": 2,
+        "runID": "2026-12-02T00-15-22-974Z-3884",
+        "name": "atlas-first-map-0",
+        "test": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+        "retry": 0,
+        "repeatEachIndex": 0,
+        "context": {
+          "platform": "linux",
+          "selectorTrace": false
+        },
+        "navigations": [
+          "http://127.0.0.1:45973/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+          "http://127.0.0.1:45973/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas"
+        ]
+      }
+    },
+    {
+      "line": 1094,
+      "at": "2026-12-02T00:23:24.2281148Z",
+      "marker": "ATLAS_PERFORMANCE_PARTIAL",
+      "payload": {
+        "revision": "939003e2592ed0090a0838ef4ec06dafddd17d91",
+        "repeatEachIndex": 0,
+        "state": "cleanup-pending",
+        "qualification": "NOT_CERTIFIED",
+        "sha256": "ac81bcaf27d65d8b8b7b623239436ceb60e0110e0b21a6720f42ad6fd7d0abd9",
+        "samples": 1,
+        "observed": 0
+      }
+    }
+  ],
+  "terminalLines": [
+    {
+      "line": 1056,
+      "text": "2026-12-02T00:15:57.5132836Z [1/3] [chromium] › e2e/performance/atlas/atlas-performance.spec.ts:29:1 › records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel"
+    },
+    {
+      "line": 1096,
+      "text": "2026-12-02T00:23:56.4274808Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)"
+    },
+    {
+      "line": 1097,
+      "text": "2026-12-02T00:23:56.5390447Z ##[error]Process completed with exit code 143."
+    },
+    {
+      "line": 1098,
+      "text": "2026-12-02T00:23:56.5398523Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+    }
+  ],
+  "counts": {
+    "ATLAS_PERFORMANCE_NATIVE_PROGRESS": 17,
+    "ATLAS_PERFORMANCE_PARTIAL": 1,
+    "ATLAS_PERFORMANCE_NATIVE_EXIT": 0,
+    "BENCHMARK_PAGE": 1,
+    "BENCHMARK": 0
+  },
+  "extraction": "Anchored marker immediately after the GitHub log timestamp, with ANSI control sequences removed. Original log is preserved."
+}

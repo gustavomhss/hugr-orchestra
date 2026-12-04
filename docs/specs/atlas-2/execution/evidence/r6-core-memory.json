@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lane": "core-memory",
+  "reviewedAt": "2026-12-01T08:17:12.776237+00:00",
+  "status": "PASS",
+  "qualified": true,
+  "localTestsExecuted": false,
+  "source": "db94622239185da85b1edf32bc2379ee6d793138",
+  "sourceTree": "08074fc07307432d6a63e5b500d22d2206052f8b",
+  "snapshot": "a09bd539e81ed3defa52d82aaf9b291d45c901ca",
+  "snapshotTree": "746cfe7f257f19e966bcdf74ef777611500efb93",
+  "runID": 46605221048,
+  "jobID": 142496187261,
+  "runAttempt": 1,
+  "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46605221048",
+  "jobURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46605221048/job/142496187261",
+  "runConclusion": "success",
+  "jobConclusion": "success",
+  "testStepConclusion": "success",
+  "snapshotIdentity": {
+    "singleExpectedParent": true,
+    "onlyRequestChanged": true
+  },
+  "counts": {
+    "pass": 4,
+    "fail": 0,
+    "assertions": 36,
+    "tests": 4,
+    "files": 1
+  },
+  "namedCaseResults": [
+    "2026-12-01T08:16:18.4992005Z (pass) two attempts preserve distinct checkpoint folds and contexts after later memory [50.05ms]",
+    "2026-12-01T08:16:18.5114445Z (pass) origin mode blocks absent and ambiguous links without switching memory modes [12.48ms]",
+    "2026-12-01T08:16:18.5223417Z (pass) a historical checkpoint excludes later archive ranges in the same session [10.64ms]",
+    "2026-12-01T08:16:18.7823268Z (pass) captured native memory links the selected origin and current records while old folds remain limited [260.17ms]"
+  ],
+  "log": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r6-core-memory.log",
+    "sha256": "00da2d8353ad723d3147d1251bab97ac622b18944cf3fa5fc9cf1486b736497b",
+    "excerpt": [
+      "2026-12-01T08:16:18.4992005Z (pass) two attempts preserve distinct checkpoint folds and contexts after later memory [50.05ms]",
+      "2026-12-01T08:16:18.5114445Z (pass) origin mode blocks absent and ambiguous links without switching memory modes [12.48ms]",
+      "2026-12-01T08:16:18.5223417Z (pass) a historical checkpoint excludes later archive ranges in the same session [10.64ms]",
+      "2026-12-01T08:16:18.7823268Z (pass) captured native memory links the selected origin and current records while old folds remain limited [260.17ms]",
+      "2026-12-01T08:16:18.7826842Z  4 pass",
+      "2026-12-01T08:16:18.7827021Z  0 fail",
+      "2026-12-01T08:16:18.7827209Z  36 expect() calls",
+      "2026-12-01T08:16:18.7827467Z Ran 4 tests across 1 file. [531.00ms]"
+    ]
+  },
+  "limits": [
+    "These four cases run on Linux and prove actual native memory producer/preparation and captured history linkage; the scanner is controlled.",
+    "The cross-producer memory case uses a controlled durable delivered receipt; actual SQLite admission is a separate Own integration proof outside this four-case lane.",
+    "Structural memory anchors are declared and not reverified for freshness; legacy folds without record remain explicitly limited."
+  ]
+}

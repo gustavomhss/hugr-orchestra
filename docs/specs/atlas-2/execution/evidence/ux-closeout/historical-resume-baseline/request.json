@@ -1,0 +1,1 @@
+{"request":{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"playwright","args":["e2e/orchestra/atlas-v2-historical-resume.spec.ts"],"env":{"ORCHESTRA_CHANNEL":"prod"},"config":"e2e/playwright.production.config.ts"},"platform":"linux","arch":"x64","sha":"46b7f3edef1fd5fe88b25ae66fa9f6930f1c5c9e"}

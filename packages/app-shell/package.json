@@ -24,7 +24,7 @@
     "typecheck:e2e": "tsgo -p e2e/tsconfig.json",
     "test": "bun run test:unit && bun run test:benchmark-transport && bun run test:browser",
     "test:unit": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
-    "test:benchmark-transport": "bun test ./e2e/performance/unit/persistent-event-stream.test.ts",
+    "test:benchmark-transport": "bun test ./e2e/performance/unit/persistent-event-stream.test.ts ./e2e/performance/unit/atlas-native-git.test.ts",
     "test:browser": "bun run ../../script/test-browser.ts ./test-browser",
     "test:unit:watch": "bun test --conditions=solid --watch --preload ./happydom.ts ./src",
     "test:e2e": "playwright test",
@@ -38,6 +38,7 @@
   "license": "MIT",
   "devDependencies": {
     "@happy-dom/global-registrator": "20.12.0",
+    "@orchestra/atlas-boundary": "workspace:*",
     "@orchestra/protocol": "workspace:*",
     "@orchestra/relay": "workspace:*",
     "@orchestra/script": "workspace:*",

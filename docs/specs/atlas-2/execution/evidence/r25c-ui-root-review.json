@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.2",
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "sourceTree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+  "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "snapshot": "a28d0b3a357b00ecd777509bc9887c6952ac9766",
+  "runId": 46806797591,
+  "jobId": 143206735222,
+  "cleanupJobId": 143207985276,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46806797591",
+  "status": "PASS_FOCAL_PRODUCTION_UI_READING",
+  "nominal": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retry": 0,
+    "workers": 1,
+    "repeatEach": 1,
+    "testDurationMs": 12313,
+    "playwrightDurationMs": 47956.595
+  },
+  "outcome": {
+    "completed": true,
+    "primaryFailed": false,
+    "cleanupJoined": true
+  },
+  "sourceTupleAudit": {
+    "matched": 137,
+    "errors": [],
+    "scope": "Exact path/size/SHA256/Git blob against C59 for all declared native UI source-corpus inputs."
+  },
+  "manifestId": "b40e0e47674e018147240c0549940ca5c8fa778b749be318762392f88f99d835",
+  "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+  "captures": [
+    {
+      "name": "selected",
+      "file": "atlas-v2-inspector-selected.png",
+      "bytes": 292977,
+      "sha256": "1196050b5caad34c4674fe4db60c0b537f7e6b2e82fe2fb24b69c44f9a0a209a",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "inspector": {
+        "top": 306.96875,
+        "bottom": 761.96875,
+        "left": 1073.203125,
+        "right": 1398,
+        "width": 324.796875,
+        "height": 455
+      },
+      "body": {
+        "top": 521.359375,
+        "bottom": 660.96875,
+        "left": 1074.203125,
+        "right": 1397,
+        "width": 322.796875,
+        "height": 139.609375,
+        "scrollTop": 0,
+        "clientHeight": 140,
+        "scrollHeight": 578
+      },
+      "mainScrollTop": 80,
+      "bar": {
+        "top": 133,
+        "bottom": 195,
+        "left": 256,
+        "right": 1420,
+        "width": 1164,
+        "height": 62
+      }
+    },
+    {
+      "name": "before-pin",
+      "file": "atlas-v2-inspector-before-pin.png",
+      "bytes": 285811,
+      "sha256": "2fe1f7048df9679a6abc82ea9fa518d91e8179c6ce1ec0d1c280bdb4733e5b6d",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "inspector": {
+        "top": 386.96875,
+        "bottom": 761.96875,
+        "left": 1073.203125,
+        "right": 1398,
+        "width": 324.796875,
+        "height": 375
+      },
+      "body": {
+        "top": 601.359375,
+        "bottom": 660.96875,
+        "left": 1074.203125,
+        "right": 1397,
+        "width": 322.796875,
+        "height": 59.609375,
+        "scrollTop": 0,
+        "clientHeight": 60,
+        "scrollHeight": 578
+      },
+      "mainScrollTop": 0,
+      "bar": {
+        "top": 133,
+        "bottom": 195,
+        "left": 256,
+        "right": 1420,
+        "width": 1164,
+        "height": 62
+      }
+    },
+    {
+      "name": "scrolled-body",
+      "file": "atlas-v2-inspector-scrolled-body.png",
+      "bytes": 298661,
+      "sha256": "a863bfd28e64efd0a806da62032333de29c48db9f8f91a7906b616a55ff90f2f",
+      "viewport": {
+        "width": 1440,
+        "height": 800
+      },
+      "inspector": {
+        "top": 211,
+        "bottom": 762,
+        "left": 1073.203125,
+        "right": 1398,
+        "width": 324.796875,
+        "height": 551
+      },
+      "body": {
+        "top": 425.390625,
+        "bottom": 661,
+        "left": 1074.203125,
+        "right": 1397,
+        "width": 322.796875,
+        "height": 235.609375,
+        "scrollTop": 342,
+        "clientHeight": 236,
+        "scrollHeight": 578
+      },
+      "mainScrollTop": 324,
+      "bar": {
+        "top": 133,
+        "bottom": 195,
+        "left": 256,
+        "right": 1420,
+        "width": 1164,
+        "height": 62
+      }
+    },
+    {
+      "name": "responsive-1024",
+      "file": "atlas-v2-inspector-responsive-1024.png",
+      "bytes": 187631,
+      "sha256": "9eb877ffe3a27d22328cd452a9c866b300c0541faf5776951ed852278dab6ca6",
+      "viewport": {
+        "width": 1024,
+        "height": 800
+      },
+      "inspector": {
+        "top": 243,
+        "bottom": 762,
+        "left": 686,
+        "right": 982,
+        "width": 296,
+        "height": 519
+      },
+      "body": {
+        "top": 457.390625,
+        "bottom": 661,
+        "left": 687,
+        "right": 981,
+        "width": 294,
+        "height": 203.609375,
+        "scrollTop": 342,
+        "clientHeight": 204,
+        "scrollHeight": 600
+      },
+      "mainScrollTop": 318,
+      "bar": {
+        "top": 165,
+        "bottom": 227,
+        "left": 82,
+        "right": 1004,
+        "width": 922,
+        "height": 62
+      }
+    }
+  ],
+  "rootVisualReview": {
+    "status": "PASS_FOUR_FULL_SIZE_PNGS_REVIEWED",
+    "reviewer": "root",
+    "observations": [
+      "Selected: Finalidade and its text are visible along with object identity, tabs, close and actions.",
+      "Before-pin: heading, tabs, close and actions remain visible; body is only 60 CSS px and clips the paragraph inside its scroll region. This limitation is retained.",
+      "Scrolled-body: the inspector is pinned below the bar, body scroll reaches Fatos with its message readable while main scroll stays fixed.",
+      "Responsive1024: object identity, tabs, close and actions are visible after resize; body remains scrollable. Fatos heading is visible; its message is clipped at the current body offset and was not claimed fully visible in this frame."
+    ],
+    "limitations": [
+      "Focal derived native source corpus (137 inputs), not whole-checkout performance nor production-store/human acceptance.",
+      "No claim of changing investigation-bar height: all four observed bar heights are 62 CSS px.",
+      "Complete nominal PASS also covers close/reselect/close and final exact manifest/scope checks after the fourth capture. These interactions have no separate screenshot."
+    ]
+  },
+  "nativeHttpRequests": [
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "scope": null,
+      "status": 200,
+      "responseSha256": "ea190a4d8621c7205bb8b3612a63f7ffe1ac728929ba284195be6b6825a72c40"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/review",
+      "scope": null,
+      "status": 200,
+      "responseSha256": "6b432f9bb3badd60331253b66cb1e0b1708b36623c91177efcbd48fb29f32ef9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/genesis/knowledge",
+      "scope": null,
+      "status": 501,
+      "responseSha256": "af0a0db1b29e5ceadf80d227ca7d5b1aabdeedc1ed040afb9cdc696657f727d6"
+    }
+  ],
+  "pageErrors": [],
+  "cleanupErrors": [],
+  "log": {
+    "file": "r25c-ui-job.log",
+    "bytes": 100990,
+    "sha256": "37f2a039579ed5bfbf8cffc4a060d38577e9a3da7b5e723547d11fdf10b7127d"
+  },
+  "rawReading": {
+    "file": "r25c-ui-atlas-v2-inspector-reading.json",
+    "bytes": 114045,
+    "sha256": "af56f09c16f75be953485bad27e7ba702aa5a0a6a6dd5d189a247eea3485bb7d"
+  },
+  "artifact": {
+    "bytes": 3436059,
+    "sha256": "2ecc53e9a09a2093e3e44f887747147dc52aa20ec983a4b099fbb806efa84472"
+  },
+  "performanceQualification": false,
+  "humanAcceptance": false,
+  "localExecution": false
+}

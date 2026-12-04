@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "runId": 47276480764,
+  "sourceSha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+  "snapshotSha": "7ce5c5d3ec5ad6cb69aab80da4075ce2458f3b27",
+  "qualification": "FAILED_INCOMPLETE_JOURNEY",
+  "rootCauses": [
+    {
+      "id": "test-navigation-scope",
+      "category": "test-harness",
+      "file": "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+      "line": 163,
+      "observation": "The test searches for Atlas navigation inside .atw-workspace; the shipped navigation is outside that element. The menu click never executes and the host sees zero Activity requests. The pending response wait also times out.",
+      "runtimeEvidence": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"navigation\"] details > summary')\u001b[22m\n\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts:163:79",
+      "serverActivityRequests": 0,
+      "staticEvidence": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx:205 renders AtlasNavigation",
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx:286 renders AtlasWorkspace separately"
+      ],
+      "proposedChange": "Locate [data-atlas-v2=\"navigation\"] from page, then scope its menu/link within that navigation; keep the response wait before the click."
+    },
+    {
+      "id": "fixture-unexported-subpath",
+      "category": "test-harness-cleanup",
+      "file": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "line": 219,
+      "observation": "ResolveMessage: Cannot find module '@orchestra/core/atlas-workspace' from '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts'",
+      "staticEvidence": [
+        "packages/core/package.json exports ./atlas, not ./atlas-workspace",
+        "packages/core/src/atlas.ts exports AtlasWorkspace from ./atlas-workspace"
+      ],
+      "proposedChange": "Import AtlasWorkspace from the existing public @orchestra/core/atlas export; do not change production exports."
+    }
+  ],
+  "positivePartialEvidence": {
+    "origin": "actual production HttpApi over a temporary derived source corpus",
+    "syntheticApiResponses": false,
+    "counts": {
+      "prepare": 1,
+      "execute": 1,
+      "operationReads": 1,
+      "activityReads": 0,
+      "sessionMutations": 0
+    },
+    "original": {
+      "intent": {
+        "operationId": "0075db8f-a02d-4ade-b37b-e90354aa62ea",
+        "preparedDigest": "c3862637243f7badc7f1510c933fcca0f3ffcbf4816bd106772e970fe829de04",
+        "destination": "worktree",
+        "start": false
+      },
+      "receipt": {
+        "operationId": "0075db8f-a02d-4ade-b37b-e90354aa62ea",
+        "preparedDigest": "c3862637243f7badc7f1510c933fcca0f3ffcbf4816bd106772e970fe829de04",
+        "kind": "ownership",
+        "state": "materialized",
+        "sessionId": null,
+        "messageId": null,
+        "started": false,
+        "paths": [
+          ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+          ".orchestra/skills/own/OWN-COVERAGE.json",
+          "OWN-SNAPSHOT.json"
+        ],
+        "reason": null,
+        "recordedAt": "2026-12-04T05:49:57.630Z"
+      },
+      "manifestId": "7556560669807457f2dd2e6b625c402d94189f0983c4e80cfe01c0bb99073d70",
+      "governanceManifestId": "cd405311bba597eec5b6bd96a0672dba6a9414f5464c8a0858a2f193ce99d64f",
+      "afterWrite": [
+        {
+          "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+          "bytes": 1334,
+          "sha256": "fcbf19b2f3f6129b135d0cd84cc3748081d97083d02ae587a61ec7a9dd2e5110",
+          "inode": 9699349,
+          "modifiedMs": 1796363397617.3733
+        },
+        {
+          "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+          "bytes": 226,
+          "sha256": "b1d37094578f2d921224b3b16c7223d8e2c29e49f569c4cac63a2afc6a1e7a5a",
+          "inode": 9699350,
+          "modifiedMs": 1796363397618.602
+        },
+        {
+          "path": "OWN-SNAPSHOT.json",
+          "bytes": 1713,
+          "sha256": "bac681196752aaaa31f1bdbff78a5d7fb709259c49b3ef7720906ae772fe39aa",
+          "inode": 9446831,
+          "modifiedMs": 1796363397619.602
+        }
+      ],
+      "readback": {
+        "state": "ready",
+        "sourceRevision": "9a5e643797c5155c125f8986a30d1c8382ee098f",
+        "units": [
+          {
+            "unit": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+            "sha256": "fcbf19b2f3f6129b135d0cd84cc3748081d97083d02ae587a61ec7a9dd2e5110"
+          }
+        ]
+      }
+    },
+    "actualFileCount": 3,
+    "readback": {
+      "state": "ready",
+      "sourceRevision": "9a5e643797c5155c125f8986a30d1c8382ee098f",
+      "units": [
+        {
+          "unit": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+          "sha256": "fcbf19b2f3f6129b135d0cd84cc3748081d97083d02ae587a61ec7a9dd2e5110",
+          "bytes": 1334,
+          "drillUnits": []
+        }
+      ]
+    },
+    "sessionsBefore": {
+      "count": 0,
+      "status": 200
+    },
+    "sessionsAfter": {
+      "count": 0,
+      "status": 200
+    },
+    "pageErrors": [],
+    "uiResponses": [
+      {
+        "action": "UI prepare click",
+        "method": "POST",
+        "path": "/api/atlas/workspace/prepare",
+        "status": 200,
+        "sha256": "2f8e0b16f9a9bb80c5d70f5ef0588bfbe3ea9e37c70fab183bbec2d0877f97d1"
+      },
+      {
+        "action": "UI local file write click",
+        "method": "POST",
+        "path": "/api/atlas/workspace/execute",
+        "status": 200,
+        "sha256": "ecba3ca11b42bbb5534d1db51567589aaade513121cbf935f23cb2dcf94b29ee"
+      }
+    ],
+    "limits": "These observations establish the reached prepare/write/readback segment only. They do not turn this failed test into a qualified complete journey."
+  },
+  "notReached": [
+    "Activity receipt navigation",
+    "fresh browser recovery",
+    "explicit later edit",
+    "preservation after fresh recovery",
+    "host journal inventory",
+    "final Git HEAD check"
+  ],
+  "cleanup": {
+    "temporaryRemoved": true,
+    "deadlineExpired": false,
+    "processExit": {
+      "code": 1,
+      "signal": null
+    },
+    "serverClosedRecorded": null,
+    "limit": "Temporary-directory removal was observed; successful host exit and completed server-cleanup receipt were not observed."
+  },
+  "captures": {
+    "declared": 2,
+    "allDeclaredHashesVerified": true,
+    "visualInspectionByThisAnalysis": false,
+    "geometryChecks": "NOT_COLLECTED"
+  },
+  "traceEvents": [
+    {
+      "type": "before",
+      "callId": "pw:api@118",
+      "stepId": "pw:api@118",
+      "startTime": 51533.746,
+      "class": "Test",
+      "method": "pw:api",
+      "title": "Wait for event \"response\"",
+      "params": {
+        "info": "Object"
+      },
+      "stack": [
+        {
+          "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+          "line": 162,
+          "column": 35
+        }
+      ]
+    },
+    {
+      "type": "before",
+      "callId": "pw:api@119",
+      "stepId": "pw:api@119",
+      "startTime": 51535.731,
+      "class": "Test",
+      "method": "pw:api",
+      "title": "Click locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"navigation\"] details > summary')",
+      "params": {
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"navigation\"] details > summary",
+        "strict": "true",
+        "timeout": "30000"
+      },
+      "stack": [
+        {
+          "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+          "line": 163,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "type": "after",
+      "callId": "pw:api@118",
+      "endTime": 81534.761,
+      "annotations": [],
+      "error": {
+        "name": "",
+        "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+        "stack": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts:162:35"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "pw:api@119",
+      "endTime": 81547.033,
+      "annotations": [],
+      "error": {
+        "name": "",
+        "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"navigation\"] details > summary')\u001b[22m\n",
+        "stack": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"navigation\"] details > summary')\u001b[22m\n\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts:163:79"
+      }
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+      "bytes": 6272,
+      "sha256": "07f16f759746a24c424469a1e8b479df435a77356cebd3ea0b2c68d1c329dfce"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+      "bytes": 24099,
+      "sha256": "df303f69d04d1c34552b00463686493b3fa243dba881fc21db80cbb15d009b76"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-host.log",
+      "bytes": 2536,
+      "sha256": "745d8bd7b7342529d8756bbcf76dca72453136ce217d286bca624791236938d5"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+      "bytes": 132,
+      "sha256": "872e35ef9daff9375752b828d0764d01c550cfa2ae4f8fc96119d28a6e2983a4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/error-context.md",
+      "bytes": 34281,
+      "sha256": "80c52ba0bcb7defd488504bd77ed12fc3534df91d54eaeb8ee6e2939030a5506"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/trace.zip",
+      "bytes": 3188672,
+      "sha256": "7456b9ec549dd9c049101e51742559ebdcf17f71d29297053d43331b531d5f58"
+    }
+  ],
+  "actions": {
+    "redispatchesByThisAgent": 0,
+    "repositoryChangesDuringDiagnosis": false,
+    "productDefectProvenByTheseFailures": false
+  }
+}

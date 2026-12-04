@@ -1,0 +1,79 @@
+{
+  "runId": 47278941962,
+  "source": "f670b5483c4cb9c98f67836b696dabf875f7a955",
+  "snapshot": "dac5c847312ed45569be710ee3a6e7c5f0bf0ab1",
+  "testFile": "orchestra/atlas-v2-execution-feedback.spec.ts",
+  "failureLine": 101,
+  "expectedViewportRatio": 1,
+  "receivedViewportRatio": 0,
+  "automation": "INCOMPLETE",
+  "prepareRequests": 1,
+  "executeRequests": 1,
+  "retryWasReached": false,
+  "trace": {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/trace.zip",
+    "bytes": 3425794,
+    "sha256": "2b6c8af4c223940a4d020d982c55c14fc5fa6e1c9385e17fd29c065b2959ce5f",
+    "source": "workflow-artifact member",
+    "case": {
+      "id": "54a33da79ce44cffc125-9778c3a8696d5480938d",
+      "file": "orchestra/atlas-v2-execution-feedback.spec.ts",
+      "title": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+      "group": "execution-feedback",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "actualStatuses": [
+        "failed"
+      ]
+    },
+    "entries": 74,
+    "traceFiles": [
+      "test.trace",
+      "0-trace.trace"
+    ],
+    "networkFiles": [
+      "0-trace.network"
+    ]
+  },
+  "interactionBasis": {
+    "traceEntry": "0-trace.trace",
+    "executeKeyPress": {
+      "callId": "call@192",
+      "startTime": 48448.691,
+      "params": {
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"host-preparation\"] >> internal:role=button[name=\"Criar sess\u00e3o com contexto\"s]",
+        "strict": true,
+        "key": "Enter",
+        "timeout": 0
+      }
+    },
+    "visibilityAssertion": {
+      "callId": "call@255",
+      "startTime": 49181.719,
+      "params": {
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"host-preparation\"] >> internal:role=alert",
+        "expression": "to.be.in.viewport",
+        "expectedNumber": 1,
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 10000
+      }
+    },
+    "explicitLocatorInteractionsBetweenExecuteAndAssertion": [],
+    "screenshotsBetweenExecuteAndAssertion": [
+      {
+        "callId": "call@253",
+        "startTime": 48832.334
+      }
+    ],
+    "limit": "Read-only trace analysis. Existing capture helper returns early for an inspector instead of repairing its scroll; no rendered screenshot was visually inspected by this script."
+  },
+  "captureInventory": "capture-inventory.json",
+  "baselineIsQualification": false
+}

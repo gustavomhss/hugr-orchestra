@@ -1,0 +1,341 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 144349219530,
+      "run_id": 47133493251,
+      "workflow_name": "test-ci",
+      "head_branch": "ci-run-linux-atlas-r35-performance",
+      "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47133493251",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU78kOs8AAAAhm-JKyg",
+      "head_sha": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/144349219530",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47133493251/job/144349219530",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T15:01:18Z",
+      "started_at": "2026-12-03T15:01:21Z",
+      "completed_at": "2026-12-03T15:33:17Z",
+      "name": "test (ubuntu-24.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T15:01:22Z",
+          "completed_at": "2026-12-03T15:01:26Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T15:01:26Z",
+          "completed_at": "2026-12-03T15:01:43Z"
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-12-03T15:01:43Z",
+          "completed_at": "2026-12-03T15:01:43Z"
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-03T15:01:43Z",
+          "completed_at": "2026-12-03T15:01:43Z"
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T15:01:43Z",
+          "completed_at": "2026-12-03T15:01:47Z"
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T15:01:47Z",
+          "completed_at": "2026-12-03T15:01:48Z"
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-03T15:01:48Z",
+          "completed_at": "2026-12-03T15:01:48Z"
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-03T15:01:48Z",
+          "completed_at": "2026-12-03T15:01:48Z"
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T15:01:48Z",
+          "completed_at": "2026-12-03T15:02:58Z"
+        },
+        {
+          "name": "Setup Go for the Lean native CLI proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-03T15:02:58Z",
+          "completed_at": "2026-12-03T15:02:58Z"
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T15:02:58Z",
+          "completed_at": "2026-12-03T15:03:00Z"
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T15:03:00Z",
+          "completed_at": "2026-12-03T15:03:00Z"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T15:03:00Z",
+          "completed_at": "2026-12-03T15:03:50Z"
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-03T15:03:50Z",
+          "completed_at": "2026-12-03T15:03:54Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-03T15:03:54Z",
+          "completed_at": "2026-12-03T15:03:54Z"
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-12-03T15:03:54Z",
+          "completed_at": "2026-12-03T15:03:54Z"
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T15:03:54Z",
+          "completed_at": "2026-12-03T15:03:54Z"
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T15:03:54Z",
+          "completed_at": "2026-12-03T15:03:54Z"
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T15:03:54Z",
+          "completed_at": "2026-12-03T15:03:57Z"
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20,
+          "started_at": "2026-12-03T15:03:57Z",
+          "completed_at": "2026-12-03T15:03:57Z"
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T15:03:57Z",
+          "completed_at": "2026-12-03T15:03:57Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T15:03:57Z",
+          "completed_at": "2026-12-03T15:33:07Z"
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-12-03T15:33:07Z",
+          "completed_at": "2026-12-03T15:33:07Z"
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-12-03T15:33:07Z",
+          "completed_at": "2026-12-03T15:33:07Z"
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-12-03T15:33:07Z",
+          "completed_at": "2026-12-03T15:33:07Z"
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26,
+          "started_at": "2026-12-03T15:33:07Z",
+          "completed_at": "2026-12-03T15:33:07Z"
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-03T15:33:07Z",
+          "completed_at": "2026-12-03T15:33:12Z"
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-03T15:33:12Z",
+          "completed_at": "2026-12-03T15:33:12Z"
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-12-03T15:33:12Z",
+          "completed_at": "2026-12-03T15:33:13Z"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-12-03T15:33:13Z",
+          "completed_at": "2026-12-03T15:33:13Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54,
+          "started_at": "2026-12-03T15:33:13Z",
+          "completed_at": "2026-12-03T15:33:13Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55,
+          "started_at": "2026-12-03T15:33:13Z",
+          "completed_at": "2026-12-03T15:33:13Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/144349219530",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000090364,
+      "runner_name": "GitHub Actions 1000090364",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144372319163,
+      "run_id": 47133493251,
+      "workflow_name": "test-ci",
+      "head_branch": "ci-run-linux-atlas-r35-performance",
+      "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47133493251",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU78kOs8AAAAhnULDuw",
+      "head_sha": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/144372319163",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47133493251/job/144372319163",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T15:33:17Z",
+      "started_at": "2026-12-03T15:33:19Z",
+      "completed_at": "2026-12-03T15:33:22Z",
+      "name": "cleanup",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T15:33:19Z",
+          "completed_at": "2026-12-03T15:33:20Z"
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T15:33:20Z",
+          "completed_at": "2026-12-03T15:33:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T15:33:20Z",
+          "completed_at": "2026-12-03T15:33:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/144372319163",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000090455,
+      "runner_name": "GitHub Actions 1000090455",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

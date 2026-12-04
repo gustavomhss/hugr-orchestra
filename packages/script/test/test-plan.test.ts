@@ -215,7 +215,7 @@ describe("test shard planner", () => {
     expect(workflow).toContain('bun turbo test --concurrency="$concurrency" --continue=dependencies-successful "${only[@]}" "${filters[@]}"')
   })
 
-  test("Windows Boundary partitions all discovered files and retained 74-case evidence exactly once", () => {
+  test("Windows Boundary partitions all current files once and retains historical 74-case evidence", () => {
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const directory = "modules/atlas/boundary"
     const files = [...new Bun.Glob("**/*.test.ts").scanSync({ cwd: fileURLToPath(new URL("../../../modules/atlas/boundary/test/", import.meta.url)), onlyFiles: true })]
@@ -230,10 +230,15 @@ describe("test shard planner", () => {
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
     expect(plannedBins(timings, directory, "windows")).toEqual(bins)
     const evidence: { platforms: { windows: { observedCases: Record<string, number> } } } = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")).provenance[directory]
-    expect(Object.keys(evidence.platforms.windows.observedCases)).toHaveLength(7)
-    expect(Object.keys(evidence.platforms.windows.observedCases).every((file) => files.includes(file))).toBe(true)
-    // Newly discovered files add no retained measurement evidence until a real run records them.
-    expect(bins.map((bin) => bin.names.reduce((sum, file) => sum + (evidence.platforms.windows.observedCases[file] ?? 0), 0))).toEqual([1, 73])
+    // The retained receipt measured seven files. New files must still be scheduled exactly once above,
+    // without inventing observed cases or treating the historical inventory as the current discovery.
+    const observed = evidence.platforms.windows.observedCases
+    const observedFiles = Object.keys(observed).toSorted()
+    expect(observedFiles).toHaveLength(7)
+    expect(observedFiles.filter((file) => files.includes(file))).toEqual(observedFiles)
+    expect(Object.values(observed).reduce((sum, count) => sum + count, 0)).toBe(74)
+    expect(bins.map((bin) => bin.names.filter((file) => Object.hasOwn(observed, file))
+      .reduce((sum, file) => sum + observed[file]!, 0))).toEqual([1, 73])
     const pkg = JSON.parse(readFileSync(new URL("../../../modules/atlas/boundary/package.json", import.meta.url), "utf8"))
     expect(pkg.scripts.test).toBe("bun test --timeout 30000")
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; boundaryShard?: string; hosted?: boolean; rollback?: boolean; turbo?: boolean; budget?: number }[]

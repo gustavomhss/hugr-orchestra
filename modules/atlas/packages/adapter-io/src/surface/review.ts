@@ -11,7 +11,8 @@
 // `--by`): its authority is the ratify token. A memory decision writes the rule as the PROPOSAL's member, never as
 // this actor (`decideProjectRule`), so the binding built here carries only the storage root.
 //
-// COST, STATED: `review()` and `answer` build the code index once (`openQuestionsOf`), like `atlas interview`;
+// COST, STATED: `review()` and `answer` build the code index at most once, when a question needs blast
+// (`openQuestionsOf`), like `atlas interview`;
 // `decide` composes the runtime only for a ratification.
 
 import { basename, resolve } from "node:path"
@@ -137,7 +138,10 @@ export function decide(repoPath: string, input: AtlasDecideInput): ReviewWrite {
   if (by === "") return refused(NO_ACTOR)
   const out = decideProposal(
     repoPath,
-    { proposalId: input.proposalId, verdict: input.verdict, reason: input.reason, by, at: now() },
+    {
+      proposalId: input.proposalId, verdict: input.verdict, reason: input.reason, by, at: now(),
+      ...(input.expectedHash === undefined ? {} : { expectedHash: input.expectedHash }),
+    },
     (fact) =>
       emitOutcomeOf(composeWith(repoPath, input.token).handler.handle("atlas-emit", { node: fact, at: headSha(repoPath) ?? "" })),
   )

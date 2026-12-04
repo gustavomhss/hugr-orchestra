@@ -1,0 +1,829 @@
+{
+  "scope": "Entire PR at d38334b against Guards base b2437db; incremental attribution is candidate b96 + checkpoint 5e7d relative to 1dd9750.",
+  "count": 151,
+  "countsByRule": {
+    "binary-added": 111,
+    "dep-new-added": 2,
+    "large-file": 25,
+    "test-timeout-raised": 13
+  },
+  "incrementalPaths": 54,
+  "incrementalSourcePaths": 7,
+  "incrementalDocsPaths": 47,
+  "incrementalSourceFindings": [],
+  "incrementalDocsFindings": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/e2e-types-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/independent-audit.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part01",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part02",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/consumer-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/core-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/types-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/resource-waits.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part01",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    }
+  ],
+  "all": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/atlas-r26-performance.zip",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/atlas-r27-performance.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/atlas-r27-producer.zip",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/atlas-r27-profile.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/audit_r27_performance.py.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/collect_r27_performance_artifact.py.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/frame-initial.zip",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r13-resource-observations.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r14-resource-observations.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r15-resource-observations.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r16-resource-observations.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r17-resource-observations.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r18-resource-observations.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r20-performance-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r22-performance-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r23-native-quality-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-boundary-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-performance-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-performance-partial-receipt.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-performance-receipt.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-playwright-runtime.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-appUnit-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-inspector-first-reading.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-types-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-ui-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-ui-playwright-runtime.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25b-inspector-reading.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25b-types-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25b-ui-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25b-ui-playwright-runtime.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25c-git-transport-proposed.patch.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25c-inspector-reading.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25c-performance-artifacts.zip",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25c-performance-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25c-types-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25c-ui-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25c-ui-playwright-runtime.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r26-performance-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-boundary.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-performance-cleanup.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-performance-independent-audit.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-performance-independent-bitmap-groups.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-performance-job.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-producer.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-profile-analysis-0.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-profile-analysis-1.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-profile-cleanup.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-profile-types-cleanup.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-profile-types.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-profile.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-quality.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-transport.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r27-types.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-cache-native.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-capture-diagnostic.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-measurement-helper.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-measurement-types-cleanup.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-measurement-types.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-normal.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-performance-audit.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-performance-bitmap-groups.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-terminal.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-initial.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-cache-types-terminal.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-normal-terminal.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r29-performance-retry.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r29-t2-first.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r29-ui.zip.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r30-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r31-native-attempt2-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r31-native-final-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r31-timing-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-browser-profile-failure.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-integration-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-native-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-native-integrated-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-official-boundary.zip",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-profile-evidence.tar.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-qualification-evidence.tar.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-quality-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-performance-evidence.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/browser-profile/r32-browser-profile-originals.tar.xz.part01",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/browser-profile/r32-browser-profile-originals.tar.xz.part02",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/browser-profile/r32-browser-profile-originals.tar.xz.part03",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/performance/r33-performance-auditor.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/performance/r33-performance-originals.tar.xz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/performance/workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/checkpoint-guard-attempt1.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/consumer-attempt1-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/consumer-attempt2-cleanup.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/consumer-attempt2-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/e2e-types-cleanup.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/e2e-types-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/official-generated-artifact.zip",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/producer-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/qualification/quality-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/e2e-types-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/independent-audit.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part01",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part02",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/consumer-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/core-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/qualification/types-workflow.log.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/resource-waits.json.gz",
+      "rule": "binary-added",
+      "message": "Binary file added outside the usual media and fixture locations. Check it belongs in git."
+    },
+    {
+      "path": "modules/atlas/boundary/package.json:66",
+      "rule": "dep-new-added",
+      "message": "New dependency. Check that the package exists, is the one you mean (not a look-alike name), and is needed; then say why in the PR."
+    },
+    {
+      "path": "packages/app-shell/package.json:41",
+      "rule": "dep-new-added",
+      "message": "New dependency. Check that the package exists, is the one you mean (not a look-alike name), and is needed; then say why in the PR."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/atlas-r26-performance.zip",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/atlas-r27-performance.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/atlas-r27-profile.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/frame-initial.zip",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-cache-native.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-capture-diagnostic.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r28-normal.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r29-performance-retry.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r29-t2-first.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r29-ui.zip.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r30-evidence.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r31-native-attempt2-evidence.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r31-native-final-evidence.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-browser-profile-failure.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-native-evidence.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-native-integrated-evidence.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-qualification-evidence.tar.gz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-performance-evidence.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/browser-profile/r32-browser-profile-originals.tar.xz.part01",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/browser-profile/r32-browser-profile-originals.tar.xz.part02",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/browser-profile/r32-browser-profile-originals.tar.xz.part03",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/performance/r33-performance-originals.tar.xz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r34/navigation/r34-navigation-originals.tar.xz.part01",
+      "rule": "large-file",
+      "message": "Large file added (over 1 MB). Check it belongs in git; generated data and media usually do not."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts:32",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-own-profile.spec.ts:12",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts:14",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:60",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:86",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:440",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts:23",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.spec.ts:17",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.spec.ts:36",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-migration.spec.ts:17",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts:9",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts:33",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    },
+    {
+      "path": "packages/script/test/atlas-c05-new-store.node-smoke.mjs:38",
+      "rule": "test-timeout-raised",
+      "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer."
+    }
+  ],
+  "runnerInfrastructureWarnings": [
+    {
+      "message": "Node.js 20 is deprecated; actions/checkout ran on Node.js 24.",
+      "classification": "not a Guards rule finding"
+    }
+  ]
+}

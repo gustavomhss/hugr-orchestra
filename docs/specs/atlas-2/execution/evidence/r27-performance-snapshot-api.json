@@ -1,0 +1,17 @@
+{
+  "sha": "553eb4cab1756b7a0d5fdb186f676a71465f22bc",
+  "tree": "d575429d30f56a55e6c57a2cab6189beb581cbb6",
+  "parents": [
+    "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436"
+  ],
+  "files": [
+    {
+      "filename": ".ci-run.json",
+      "status": "added",
+      "sha": "0244aaa826addf58860689d37a160e8164205124",
+      "additions": 1,
+      "deletions": 0,
+      "patch": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"args\":[\"e2e/performance/atlas/atlas-performance.spec.ts\"],\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"config\":\"e2e/performance/playwright.config.ts\",\"benchmarkRenderer\":\"current\"}\n\\ No newline at end of file"
+    }
+  ]
+}

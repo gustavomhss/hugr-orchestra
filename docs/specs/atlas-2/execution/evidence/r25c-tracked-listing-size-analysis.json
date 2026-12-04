@@ -1,0 +1,41 @@
+{
+  "method": "Read only immutable Git tree names with NUL delimiters; the sole snapshot addition is .ci-run.json. This is source-size analysis, not product/test execution or a full equivalence claim for future unmerged index stages.",
+  "rows": [
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "sourceTrackedPaths": 17453,
+      "nulSeparatedPathBytes": 1042144,
+      "withSnapshotRequestPathBytes": 1042157,
+      "bytesRelativeTo1MiB": -6419,
+      "sha256": "740c9432c4f7cbc7c46bff4a3483389abcd0d3f4ae39cc6e0ecd23395df01278"
+    },
+    {
+      "round": "R25",
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "sourceTrackedPaths": 17500,
+      "nulSeparatedPathBytes": 1045654,
+      "withSnapshotRequestPathBytes": 1045667,
+      "bytesRelativeTo1MiB": -2909,
+      "sha256": "8d185eaad83cdddd266e5d54d368bef838c32728698e51804e0048518770569d"
+    },
+    {
+      "round": "R25.1",
+      "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+      "sourceTrackedPaths": 17522,
+      "nulSeparatedPathBytes": 1047259,
+      "withSnapshotRequestPathBytes": 1047272,
+      "bytesRelativeTo1MiB": -1304,
+      "sha256": "aac6053f855da8da78a7b65bd50317caaf4214c0d7bff87e2d0d5e51fb928abc"
+    },
+    {
+      "round": "R25.2",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "sourceTrackedPaths": 17540,
+      "nulSeparatedPathBytes": 1048659,
+      "withSnapshotRequestPathBytes": 1048672,
+      "bytesRelativeTo1MiB": 96,
+      "sha256": "5b354a63a162af6741ebfcc89be5a698675c8caad09aa875761dfacd9916e28c"
+    }
+  ]
+}

@@ -83,7 +83,11 @@ export function createVerifyFactLeg(
 ): VerifyFactLeg {
   // #99 F1 — thread the indexer identity into the symbol-reverse feed so the collapsed-local gate
   // (`opaqueRefSources`) is trusted ONLY under the supported indexer. Absent ⇒ heuristic OFF (fail-closed).
-  const reverse: SymbolReverseApi = createSymbolReverse(scip, opts)
+  return bindVerifyFactLeg(scip, createSymbolReverse(scip, opts))
+}
+
+/** Bind the verifier to a reverse view already built from this composition's SCIP projection and indexer. */
+export function bindVerifyFactLeg(scip: ScipOutput, reverse: SymbolReverseApi): VerifyFactLeg {
   // The minimal-but-complete hash→path table the oracles' headers specify: exactly the documents
   // `createSymbolReverse` mints a `nodeHashOfPath(relativePath)` for, keyed by the string form of that hash.
   const pathByHash = new Map<string, string>()

@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "source": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+  "snapshot": "6ed6558337de6d5be3fbc2bd9ace1710c0eec812",
+  "run": 47364920885,
+  "job": 145151991435,
+  "cleanupJob": 145156720387,
+  "summary": {
+    "stats": {
+      "startTime": "2026-12-04T15:28:29.397Z",
+      "duration": 326780.26,
+      "expected": 41,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "workers": 1,
+    "tests": 41,
+    "statuses": {
+      "expected": 41
+    },
+    "attemptCounts": {
+      "1": 41
+    },
+    "resultStatuses": {
+      "passed": 41
+    },
+    "retries": {
+      "0": 41
+    },
+    "stability": {
+      "schemaVersion": 1,
+      "result": "clean",
+      "admitted": true,
+      "executed": 41,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 41,
+      "unapproved": [],
+      "sourceSha": "6ed6558337de6d5be3fbc2bd9ace1710c0eec812",
+      "runId": 47364920885,
+      "runAttempt": 1,
+      "shard": "local"
+    }
+  },
+  "cases": [
+    {
+      "file": "orchestra/atlas-v2-activity-intent.spec.ts",
+      "title": "Atlas 2 preserves a requested start when Activity cannot confirm its outcome @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-admission-read.spec.ts",
+      "title": "Atlas 2 does not turn a pre-admission lookup into a restoration failure after an uncertain receipt @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: current @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: unavailable-read @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: missing-key @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 refreshes the delivery log and host receipts together @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-english.spec.ts",
+      "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 keeps the same preparation in place while recording and rejecting a first execution @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 reopens a locally retained preview after its first admission was rejected while closed @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 reconciles uncertain context against its original intent after the reading changed @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 reconciles uncertain resume against its original intent after the reading changed @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-execution-feedback.spec.ts",
+      "title": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-execution-lifecycle.spec.ts",
+      "title": "Atlas 2 preserves the reopened chapter when its previous instance receives a late admission rejection @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-execution-race.spec.ts",
+      "title": "Atlas 2 keeps the historical operation open when another first admission is rejected late @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-fact-relations.spec.ts",
+      "title": "Atlas 2 related facts retain their originating read: retained @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-fact-relations.spec.ts",
+      "title": "Atlas 2 related facts retain their originating read: unavailable @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 503 @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 501 @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-historical-resume.spec.ts",
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with absent URL origin @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-historical-resume.spec.ts",
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with stale URL origin @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "title": "Atlas 2 memory search opens the checkpoint whose content matched @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "title": "Atlas 2 memory origin identifies its record without offering a directory as a file @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-memory-navigation.spec.ts",
+      "title": "Atlas 2 opens an Activity checkpoint without retaining another checkpoint's resume @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-memory-navigation.spec.ts",
+      "title": "Atlas 2 preserves memory search through Activity and browser history @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-ownership-flow.spec.ts",
+      "title": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "title": "Atlas 2 reports a failed operation lookup without losing its uncertain local intent @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "title": "Atlas 2 refreshes an uncertain operation from its host record after Activity reports delivery @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-recovery-flow.spec.ts",
+      "title": "Atlas 2 closes recovery without discarding and clears its origin before new context @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "file": "orchestra/atlas-v2-recovery-flow.spec.ts",
+      "title": "Atlas 2 returns keyboard focus after discarding a context preview @production-channel",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 15856644141,
+    "bytes": 208722650,
+    "sha256": "4c9480bee9012c7c6d660722330a18a196fc04283073ae67de6c9f64cbb6865c"
+  },
+  "limits": [
+    "40 synthetic UI cases and one native read on a derived corpus",
+    "No installed Desktop or human acceptance",
+    "Selection report is not an execution result; runtime and stability used for counts"
+  ]
+}

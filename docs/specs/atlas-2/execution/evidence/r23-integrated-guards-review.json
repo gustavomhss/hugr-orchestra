@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r23-integrated-static-guards",
+  "status": "PASS",
+  "base": "origin/dev",
+  "baseCommit": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+  "productTestsTypechecksOrBuilds": false,
+  "recordedAt": "2026-12-02T01:29:33.339252+00:00",
+  "rules": 78,
+  "changedPaths": 496,
+  "gateFindings": 0,
+  "warnings": 19,
+  "errors": 0,
+  "logSha256": "6c4f0d8ca470e39545fb801c3c0ed4ac0ef150be444ef0ec200edb910dee2dc4",
+  "warningsDisposition": "Eight lossless evidence archives intentionally retained; historical dependency and fixed timeout warnings retain their existing rationale. No suppression, limit increase or approval label."
+}

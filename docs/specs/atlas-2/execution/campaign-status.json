@@ -1,0 +1,1696 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+  "status": "IN_PROGRESS",
+  "baseAcceptance": "base-status.json",
+  "workPackages": [
+    "work-packages/exploration.json",
+    "work-packages/knowledge.json",
+    "work-packages/impact.json",
+    "work-packages/change-intent.json",
+    "work-packages/integration.json",
+    "work-packages/product.json"
+  ],
+  "requiredExternalEvidence": [
+    {
+      "gate": "AT2-UX-FIND",
+      "status": "PENDING",
+      "requirement": "Five human formative sessions on the fixed purpose and screen tasks. Agent or browser automation is not evidence of human task success."
+    }
+  ],
+  "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
+  "sourceBoundQualification": "evidence/continuation-qualification.json",
+  "criteriaAudit": "evidence/r28-registry-reconciliation.json#/criteriaPreservation",
+  "currentPublishedCandidate": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+  "remainingWork": [
+    {
+      "kind": "performance",
+      "status": "PENDING_ACCEPTANCE",
+      "qualification": "NOT_CERTIFIED",
+      "engineeringWork": "CLOSED_BY_OWNER_DIRECTION",
+      "item": "First useful map p95 of 2000 ms and primary selection p95 of 100 ms.",
+      "latestFullCollection": "evidence/r36/performance/README.md",
+      "decision": "evidence/continuation-qualification.json#/r36TechnicalCloseout/performance"
+    },
+    {
+      "kind": "ux-find",
+      "status": "TECHNICAL_PREPARATION_COMPLETE_PARTICIPANT_ENVIRONMENT_AND_FIVE_HUMANS_PENDING",
+      "item": "Bind a real participant environment and apply the existing two-task five-person round",
+      "completedSessions": 0,
+      "requiredSessions": 5,
+      "condition": "Candidate, actual read manifest/projection/corpus and recognizable reviewed T2 reference must be bound to the participant environment; at least4/5 independently per task within240s with correct object/evidence and no guidance.",
+      "technicalPreparation": "evidence/r32-ux-preparation-summary.json",
+      "participantEnvironmentBound": false,
+      "t1Limit": "The automated Atlas search used5908results and18page advances to a known C01 with no declared purpose. It establishes neither human discoverability nor a240s success.",
+      "historicalSourceDiscovery": "CLOSED_BY_OWNER_CONFIRMATION"
+    },
+    {
+      "kind": "integration",
+      "status": "PENDING_MERGE_AUTHORIZATION",
+      "item": "Draft composition ready for review. Landing in dev requires explicit authorization.",
+      "source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+      "qualifiedDevBase": "d0ba856b5a3d6c467f1c5dc916cbd5906b746f25",
+      "observedDev": "4a5ffc84410a08639fa39fb1b00f293790d53d3b",
+      "pullRequest": 1836,
+      "draft": true,
+      "mergedIntoDev": false,
+      "deployed": false
+    }
+  ],
+  "candidateKind": "R36 source-scoped Linux-qualified composition from draft PR 1836.",
+  "currentSourceTree": "d5572d48ba79ee3f4d961089cdc7fab60f347331",
+  "technicalProfileStatus": "R36_FOCAL_CORRECTNESS_QUALIFIED_PERFORMANCE_NOT_CERTIFIED",
+  "currentQualification": "evidence/continuation-qualification.json#/r36TechnicalCloseout",
+  "completedWork": [
+    {
+      "item": "PLAN §6/§19 four-layer historical impact",
+      "status": "IMPLEMENTED_WITH_SOURCE_BOUND_NATIVE_CORE_SCHEMA_CLIENT_AND_TYPE_PROOFS",
+      "evidence": "evidence/r5-historical-impact-contract-review.json"
+    },
+    {
+      "item": "Historical change-intent association by explicit same-side evidence",
+      "status": "PASS",
+      "evidence": "evidence/r6-change-intent-results.json"
+    },
+    {
+      "item": "Precise public response schema before JSON transport",
+      "status": "PASS",
+      "evidence": "evidence/r7-client-conformance.json"
+    },
+    {
+      "item": "Final product types and declared-corpus budgets",
+      "status": "PASS_WITH_EXACT_R12_SOURCE_REUSE",
+      "evidence": "evidence/r12-source-reuse.json"
+    },
+    {
+      "item": "R12 complete App E2E type program",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r12-e2e-types-results.json",
+      "runId": 46683743087,
+      "jobId": 142771871271,
+      "passed": 1,
+      "failed": 0,
+      "filteredOut": 2
+    },
+    {
+      "item": "R13 complete App E2E type program",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r13-qualification.json",
+      "runId": 46749885453,
+      "jobId": 143009726448,
+      "passed": 1,
+      "failed": 0,
+      "filteredOut": 2
+    },
+    {
+      "item": "R14 complete App/product/E2E type programs",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r14-memory-candidate.json",
+      "runId": 46755020284,
+      "jobId": 143028123924,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "item": "R15 complete App/product/E2E type programs",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r15-managed-node-candidate.json",
+      "runId": 46758345649,
+      "jobId": 143039960671,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "item": "R16 corrected complete App E2E type program",
+      "status": "PASS_AFTER_RECORDED_TYPE_CORRECTION",
+      "evidence": "evidence/r16-index-failure-diagnostic-plan.json",
+      "runId": 46763294803,
+      "jobId": 143057230788,
+      "passed": 1,
+      "failed": 0,
+      "filteredOut": 2
+    },
+    {
+      "item": "R20 complete App/product/E2E type programs",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r20-types-review.json",
+      "runId": 46776168281,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "item": "Genesis in default Atlas v2 discovery",
+      "status": "PASS_FUNCTIONAL_AND_FOCUSED_VISUAL",
+      "evidence": "evidence/r20-ui-review.json",
+      "runId": 46776179043,
+      "passed": 2,
+      "failed": 0,
+      "limit": "Synthetic production UI proof; does not establish native Genesis corpus consumption or C05."
+    },
+    {
+      "item": "R21 deterministic producer and artifact identity",
+      "status": "PASS_COMPLETE_24_FILE_ARTIFACT",
+      "evidence": "evidence/r21-generated-review.json",
+      "runId": 46781699368,
+      "passed": 1,
+      "failed": 0,
+      "outputsVerified": 24,
+      "limit": "Producer/installed Memory proof, not yet final cache or performance qualification."
+    },
+    {
+      "item": "R21 native read cache quality",
+      "status": "PASS",
+      "evidence": "evidence/r21-native-quality-root-review.json",
+      "runId": 46781689424,
+      "passed": 4593,
+      "skipped": 17,
+      "todo": 3,
+      "nativeTypecheck": "PASS",
+      "nativeGuardsPassed": 13
+    },
+    {
+      "round": "R22",
+      "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "evidence": "evidence/r22-final-qualification.json",
+      "status": "QUALIFICATION_RECORDED_WITH_PERFORMANCE_FAILURE_AND_LIMITS"
+    },
+    {
+      "round": "R23",
+      "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "kind": "official-generated-artifact",
+      "runId": 46787838274,
+      "status": "PASS",
+      "evidence": "evidence/r23-generated-root-review.json"
+    },
+    {
+      "round": "R23",
+      "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "kind": "native-quality",
+      "runId": 46787827795,
+      "status": "PASS",
+      "nativePassed": 4594,
+      "evidence": "evidence/r23-native-quality-root-review.json"
+    },
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "kind": "installed-boundary",
+      "runId": 46789404634,
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "assertions": 203,
+      "evidence": "evidence/r24-boundary-review.json"
+    },
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "kind": "normal-benchmark-terminal-review",
+      "runId": 46793990336,
+      "status": "FINAL_INCOMPLETE",
+      "qualification": "NOT_CERTIFIED",
+      "evidence": "evidence/r24-performance-review.json",
+      "limit": "The useful bitmap receipt is a conservative upper bound including automation, assertions and screenshot receipt. It is not physical paint latency; an over-target bound is not by itself a measured paint violation."
+    },
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "kind": "source-bound-documentation-consolidation",
+      "status": "PUBLISHED",
+      "evidence": "evidence/r24-final-qualification.json",
+      "scope": "Continuation, 22 work-package entries in six files, campaign, RESUME, terminal evidence and PR; does not grant campaign acceptance."
+    },
+    {
+      "item": "R25 five-file App source qualification",
+      "status": "PASS_SCOPED_TYPES_AND_UNITS",
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "evidence": [
+        "evidence/r25-types-review.json",
+        "evidence/r25-appUnit-review.json"
+      ],
+      "limit": "Original three type wrappers and17unit cases; current E2E mutation is covered separately."
+    },
+    {
+      "item": "R25 measurement-helper regression",
+      "status": "PASS_SYNTHETIC_INSTRUMENTATION_ONLY",
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "evidence": "evidence/r25-ui-terminal-independent-review.json",
+      "limit": "One helper case and two reviewed PNGs; containing UI lane failure remains preserved."
+    },
+    {
+      "item": "R25.2 focal desktop inspector reading",
+      "status": "PASS_FOCAL_PRODUCTION_UI_READING",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "evidence": [
+        "evidence/r25c-ui-root-review.json",
+        "evidence/r25c-ui-terminal-independent-review.json"
+      ],
+      "limit": "One case,137derived native inputs,four reviewed PNGs,explicit clipping limits; no full UI/performance/human qualification."
+    },
+    {
+      "item": "R25.2 complete E2E type program",
+      "status": "PASS",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "evidence": "evidence/r25c-types-review.json",
+      "limit": "One selected wrapper PASS,twofiltered. Non-E2E program scopes compose with R25; no fresh aggregate three-wrapper result."
+    },
+    {
+      "kind": "documentation",
+      "item": "R25.2 scoped and terminal evidence consolidated",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "evidence": "evidence/r25c-final-qualification.json",
+      "limit": "RES06 documentary closure only; no performance, C05, human or global acceptance."
+    },
+    {
+      "item": "R28 feature-source scoped HTTP/types/guards",
+      "status": "SCOPED_GATES_PASS",
+      "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "evidence": "evidence/r28-recovery-checkpoint.json#/sourceGates",
+      "limit": "Only the linked source, executed scope and recorded limits apply; no campaign acceptance or result transfer."
+    },
+    {
+      "item": "R28 normal collection and reviewed bitmaps",
+      "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+      "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "evidence": "evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+      "limit": "Only the linked source, executed scope and recorded limits apply; no campaign acceptance or result transfer."
+    },
+    {
+      "item": "Capture variants on a separate R27-equivalent product",
+      "status": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+      "source": "35b571e4205c3d1a07c203d43b61467a7cffb0b3",
+      "evidence": "evidence/r28-recovery-checkpoint.json#/captureDiagnostic",
+      "limit": "Only the linked source, executed scope and recorded limits apply; no campaign acceptance or result transfer."
+    },
+    {
+      "item": "Isolated integration scoped gates",
+      "status": "PASS_NOT_PROMOTED",
+      "source": "5dc26004211423564f1c95012de39ca209654f6a",
+      "evidence": "evidence/r28-recovery-checkpoint.json#/integration",
+      "limit": "Only the linked source, executed scope and recorded limits apply; no campaign acceptance or result transfer."
+    },
+    {
+      "item": "Synthetic frame instrumentation",
+      "status": "INSTRUMENTATION_ONLY",
+      "source": "7464f71618b101fdaba8e0a2653edf2903ccd47f",
+      "evidence": "evidence/r28-recovery-checkpoint.json#/frameInstrumentation",
+      "limit": "Only the linked source, executed scope and recorded limits apply; no campaign acceptance or result transfer."
+    },
+    {
+      "item": "Actual-native-payload private cache diagnostic",
+      "status": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+      "source": "86e71ebfbd55bb7f1b7a5dc9690065cf82124fd1",
+      "evidence": "evidence/r28-recovery-checkpoint.json#/nativeCacheDiagnostic",
+      "limit": "Only the linked source, executed scope and recorded limits apply; no campaign acceptance or result transfer."
+    },
+    {
+      "item": "R30 terminal 306-sample collection and exact selected evidence preservation",
+      "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+      "source": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+      "runId": 46995945971,
+      "evidence": "evidence/r30-performance-review.json"
+    },
+    {
+      "item": "R31 new evaluation projection, public direct consumer and six real objects",
+      "status": "PASS_NEW_EVALUATION_STORE_ONLY",
+      "source": "d319e06241278ff0ccac79a66220a7886a6e7dc7",
+      "runId": 47008145365,
+      "evidence": "evidence/r31-c05-review.json",
+      "limit": "C05 zero only in the new enumerated projection; historical count remains null, with no HTTP/UI or humans asserted by this direct-consumer run."
+    },
+    {
+      "item": "R31 four-action browser Event Timing instrument",
+      "status": "PASS_SYNTHETIC_INSTRUMENTATION_ONLY",
+      "source": "034690d8113eeed7cbd07761dce888d9e0b74b75",
+      "runId": 47008819675,
+      "typesRunId": 47008849962,
+      "evidence": "evidence/r31-timing-review.json",
+      "limit": "Four individual synthetic values, no p95 or budget verdict; native performance remains NOT_CERTIFIED."
+    },
+    {
+      "item": "R32 native T1/T2 technical preparation and reviewed T2 reference",
+      "status": "PASS_TECHNICAL_PREPARATION_ONLY",
+      "source": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "runId": 47024733630,
+      "evidence": "evidence/r32-ux-preparation-summary.json",
+      "limit": "No human acceptance or participant environment; T1 purpose discovery remains unproven."
+    },
+    {
+      "item": "R32 complete306observation native browser collection with204event bindings",
+      "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+      "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
+      "runId": 47023015198,
+      "evidence": "evidence/r32-performance-review.json"
+    },
+    {
+      "item": "R32 current-dev isolated composition, official lock/Client and five scoped gates",
+      "status": "QUALIFIED_ISOLATED_INTEGRATION_NOT_LANDING",
+      "source": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "evidence": "evidence/r32-integration-final-review.json"
+    },
+    {
+      "item": "R32 same-build hierarchy hashes and official runtime bundles",
+      "status": "PASS_FUNCTIONAL_AND_MUTATION_QUALIFICATION_NO_LATENCY_GAIN_CLAIM",
+      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "evidence": "evidence/r32-own-optimization-review.json"
+    }
+  ],
+  "technicalProfileScope": "R36 focal Linux gates and representative collection are source-bound. The R32 source bindings below are historical.",
+  "updatedAt": "2026-12-03",
+  "currentCandidateStatus": "R36_TECHNICAL_CLOSEOUT_RECORDED_ACCEPTANCE_PENDING",
+  "latestDiagnostic": "evidence/r36/performance/README.md",
+  "previouslyQualifiedProductSource": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "sourceReuseAudit": "evidence/r32-own-module-equivalence.json",
+  "integrationPreflight": "evidence/r32-integrated-optimization-review.json",
+  "historicalCampaignCheckpoints": [
+    {
+      "preservedAt": "2026-12-02T01:25:13.358675+00:00",
+      "checkpoint": {
+        "currentPublishedCandidate": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+        "currentSourceTree": "efd6bc844bd46e34037a05b9e897d6036907d410",
+        "currentCandidateStatus": "R21_NATIVE_QUALITY_PRODUCER_PASS_R22_PROMOTED_PENDING_FINAL_GATES",
+        "candidateKind": "R21 integrated content-identified read cache and measurement correction; R22 promotes the exact CI-generated surface.js bytes and carries completed provenance.",
+        "technicalProfileStatus": "R21_NATIVE_QUALITY_AND_PRODUCER_PASS_FINAL_BENCHMARK_PENDING",
+        "technicalProfileScope": "R20 full type harness passed 3 cases; Genesis UI passed 2 cases with independent 1440/390 viewport review. Normal performance reached an 8724-document native index and snapshot readiness, then recorded one attempted/unobserved sample before SIGTERM 143 and runner shutdown. No artifacts or final cleanup receipt were recovered. Cause remains unknown. R18 diagnostic success and historical declared-corpus metrics retain their original source scope. C05 remains NOT_VERIFIABLE and human sessions remain 0/5.",
+        "currentQualification": "evidence/r22-promoted-candidate.json",
+        "criteriaAudit": "evidence/criteria-audit-r12.json",
+        "sourceReuseAudit": "evidence/r20-source-reuse-audit.json",
+        "remainingWork": [
+          {
+            "kind": "experiment",
+            "item": "Whole-checkout performance and technical C05/corpus evidence",
+            "status": "INCOMPLETE_CAUSE_UNKNOWN",
+            "evidence": "evidence/r12-whole-checkout-results.json",
+            "samplesRecovered": 0,
+            "qualifiedRepetitions": 0,
+            "lastObservedPhase": "index-process-start",
+            "diagnosticEvidence": "evidence/r12-debug-postcompletion-archive-review.json",
+            "diagnostic": {
+              "kind": "RUNNER_DEBUG_DIAGNOSTIC",
+              "status": "VALID_ARCHIVE_CLEANUP_ONLY_BENCHMARK_DIAGNOSTICS_ABSENT",
+              "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+              "source": "915147eca83465d7168913b249b9e9298235fc9b",
+              "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+              "runId": 46684565340,
+              "attempt": 2,
+              "jobId": 142783736996,
+              "originalAttempt": 1,
+              "originalJobId": 142774864251,
+              "enableDebugLogging": true,
+              "route": "GitHub browser UI: Re-run this job; Enable debug logging checked",
+              "sourceChange": false,
+              "requestChange": false,
+              "workflowChange": false,
+              "budgetChange": false,
+              "result": "NOT_CERTIFIED",
+              "evidence": "evidence/r12-debug-postcompletion-archive-review.json",
+              "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
+              "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+              "limit": "The final provider cancellation is a confirmed job timeout; its 45m0s annotation does not explain the earlier SIGTERM/143 in the failed test step. The original attachment is a valid empty ZIP. The post-completion attachment has been inspected, including its nested ZIP: it binds to this run, attempt and snapshot but contains only cleanup job 142823739953. No benchmark runner/worker logs, full shutdown chain, OS child creation or benchmark qualification were recovered.",
+              "jobStatus": "completed",
+              "jobConclusion": "cancelled",
+              "jobTerminal": true,
+              "lastProviderObservationAt": "2026-12-01T20:30:38.887Z",
+              "testStepConclusion": "failure",
+              "testStepCompletedAt": "2026-12-01T16:13:33Z",
+              "playwrightEvidenceUploadConclusion": "skipped",
+              "artifactApiCount": 0,
+              "cause": "UNKNOWN",
+              "browserLogExcerpt": {
+                "packageResolutionOutcome": "success",
+                "packageResolutionElapsedMs": 2462,
+                "lastObservedPhase": "index-process-start",
+                "indexProcessStartAt": "2026-12-01T16:11:59.810Z",
+                "signal": "SIGTERM",
+                "exitCode": 143,
+                "nativeProcessReceiptRecovered": false,
+                "fullDebugLogRead": false,
+                "scope": "Only the browser-rendered benchmark excerpt was recovered. Both attachments were inspected: the original is empty and the post-completion archive contains only the separate cleanup job.",
+                "osChildSpawnVerified": false
+              },
+              "runnerDiagnosticUpload": {
+                "reportedCompleteByUI": true,
+                "reportedScope": "Worker and runner diagnostic upload inside Complete job",
+                "archiveContentsVerified": false,
+                "limit": "The benchmark UI upload report did not establish retained benchmark diagnostic content. The post-completion archive contains runner/worker logs for cleanup only."
+              },
+              "archive": {
+                "fileName": "logs_126263201817.zip",
+                "downloadStatus": "ATTACHED_AND_INSPECTED",
+                "accessibleToLinuxExecutor": true,
+                "contentsInspected": true,
+                "status": "VALID_EMPTY_ZIP_NO_DIAGNOSTICS",
+                "bytes": 22,
+                "entryCount": 0,
+                "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+                "runBindingRecoveredFromContents": false
+              },
+              "nextAction": "Validate the opt-in R13 index-process diagnostic with the E2E types gate on GitHub Actions/Linux, then run atlas-index-diagnostic.spec.ts through the existing performance configuration. Capture actual PID through ActivityMonitor and /proc, process/cgroup memory, EOF/exit and SIGTERM/SIGINT observations. State PREPARED_NOT_DISPATCHED: no new SHA, run or result is claimed. The frozen whole-checkout protocol and acceptance criteria remain unchanged.",
+              "historicalEvidence": "evidence/r12-runner-debug-results.json",
+              "independentArchiveReview": "evidence/r12-debug-archive-independent-review.json",
+              "jobCompletedAt": "2026-12-01T17:00:55Z",
+              "runStatus": "completed",
+              "runConclusion": "cancelled",
+              "runUpdatedAt": "2026-12-01T17:01:15Z",
+              "terminalReason": "FINAL_PROVIDER_JOB_TIMEOUT_CONFIRMED",
+              "providerAnnotation": "The job has exceeded the maximum execution time of 45m0s",
+              "earlyTerminationStatus": "EARLY_SIGTERM_CAUSE_UNKNOWN",
+              "causeScope": "Earlier SIGTERM only; final provider cancellation is explained separately.",
+              "finalStepPayload": {
+                "name": "Complete job",
+                "status": "in_progress",
+                "conclusion": null,
+                "completedAt": null,
+                "limit": "Retained final step payload; the job and run are terminal."
+              },
+              "freshArchive": {
+                "fileName": "logs_126263201817 (1).zip",
+                "downloadStatus": "ATTACHED_AND_INSPECTED",
+                "accessibleToLinuxExecutor": true,
+                "contentsInspected": true,
+                "status": "VALID_ARCHIVE_CLEANUP_ONLY_BENCHMARK_DIAGNOSTICS_ABSENT",
+                "bytes": 13112,
+                "entryCount": 3,
+                "sha256": "6f8a8f56de048ee8418ca48dea390a9404178c702748eda336ce754b56d387fd",
+                "nestedZipInspected": true,
+                "nestedDiagnosticLogCount": 2,
+                "runBindingRecoveredFromContents": true,
+                "boundRunId": 46684565340,
+                "boundAttempt": 2,
+                "boundSnapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+                "boundJobId": 142823739953,
+                "boundJobName": "cleanup",
+                "boundRunnerId": 1000086977,
+                "benchmarkJobId": 142783736996,
+                "benchmarkDiagnosticsPresent": false,
+                "accessLimit": "Resolved by the user attachment; the earlier browser Downloads-page restriction remains historical."
+              },
+              "cleanupJob": {
+                "jobId": 142823739953,
+                "conclusion": "success",
+                "completedAt": "2026-12-01T17:01:14Z"
+              },
+              "providerTerminalEvidence": "evidence/r12-debug-archive-recovery.json",
+              "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
+            },
+            "nextAction": "After R20 types and UI review, dispatch the unchanged ordinary benchmark on the final candidate; R18 diagnosis is not a benchmark.",
+            "actionableBlock": "ORDINARY_BENCHMARK_PENDING_FINAL_UI_TYPES",
+            "nextDiagnostic": {
+              "round": "R18",
+              "status": "PASS",
+              "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+              "plan": "evidence/r18-node-heap-candidate.json",
+              "previousResult": "evidence/r17-node-heap-candidate.json",
+              "localTestsAllowed": false,
+              "measurementBudgetsChanged": false,
+              "runtimeHeapPolicyChanged": true,
+              "deadlinesChanged": false,
+              "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+              "types": {
+                "schemaVersion": 1,
+                "kind": "atlas-r18-types-independent-review",
+                "reviewer": "/root/atlas_r18_review",
+                "observedAt": "2026-12-01T23:38:54.715Z",
+                "status": "PASS",
+                "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+                "sourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
+                "snapshot": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+                "snapshotTree": "94843c11b8e9f7baaea7cfa9e66734df647f4e56",
+                "snapshotDirectParentVerified": true,
+                "snapshotChangedPaths": [
+                  ".ci-run.json"
+                ],
+                "runId": 46771051234,
+                "jobId": 143084335693,
+                "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771051234",
+                "request": {
+                  "package": "app",
+                  "directory": "packages/app-shell",
+                  "packageSelector": "packages/app",
+                  "runner": "bun",
+                  "args": [
+                    "./test-browser/lean-types.test.ts"
+                  ],
+                  "env": {}
+                },
+                "runHeadMatchesSnapshot": true,
+                "programs": [
+                  {
+                    "name": "actual app and every Lean browser test file typecheck in one program",
+                    "result": "PASS"
+                  },
+                  {
+                    "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+                    "result": "PASS"
+                  },
+                  {
+                    "name": "app e2e types, including the Lean visual capture spec",
+                    "result": "PASS"
+                  }
+                ],
+                "pass": 3,
+                "fail": 0,
+                "localTestsOrTypechecksExecuted": false,
+                "diagnosticDispatchedByReviewer": false,
+                "runStatus": "completed",
+                "runConclusion": "success",
+                "jobConclusion": "success",
+                "filtered": 0,
+                "terminalLogCharacters": 71199,
+                "terminalEvidenceLines": [
+                  "2026-12-01T23:36:38.3906138Z (pass) actual app and every Lean browser test file typecheck in one program [33105.45ms]",
+                  "2026-12-01T23:37:44.8116343Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [66421.04ms]",
+                  "2026-12-01T23:37:45.9136927Z (pass) app e2e types, including the Lean visual capture spec [1101.60ms]",
+                  "2026-12-01T23:37:46.0220635Z  3 pass",
+                  "2026-12-01T23:37:46.0220937Z  0 fail"
+                ],
+                "terminalCheckoutSha": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+                "checkoutEvidenceLine": "2026-12-01T23:34:38.0074161Z 6c090c52e73d34c97f3622667d27c8780698bf1d"
+              },
+              "runId": 46771710215,
+              "conclusion": "success",
+              "snapshot": "5574749d3a531ee95e6980444784eac8684ea456",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215",
+              "independentReview": "evidence/r18-native-independent-review.json",
+              "completedRepeats": 3,
+              "cleanupVerified": true
+            }
+          },
+          {
+            "kind": "external",
+            "item": "AT2-UX-FIND five people/two tasks",
+            "status": "ZERO_SESSIONS",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "technicalPreparation": "C05 requires a readable enumerated real knowledge projection. Missing gitignored projection alone is not proof of unavailable data: native health replays tracked knowledge logs. This CI checkout has no knowledge log rows, so replay does not materialize a projection. Confirm C05 in a completed native receipt; bind a real evaluation store, ownership stimulus, screen-to-component navigation and collection environment for human sessions.",
+            "operationalKit": "Existing UX-FIND.md and UX-FIND.sessions.template.json are complete; no duplicate kit or extra approval gate",
+            "recoveredStoreInventory": {
+              "status": "KNOWLEDGE_STORE_NOT_PRESENT_IN_RECOVERED_WORKSPACE",
+              "reviewer": "/root/atlas_acceptance",
+              "scope": [
+                "original atlas-resume/.atlas including gitignored files",
+                "Atlas-specific receipts and archives under atlas-ci, runtime and upload"
+              ],
+              "operationalLogFiles": 3,
+              "operationalLogLines": 109,
+              "operationalLogBytes": 61864,
+              "knowledgeLogFiles": 0,
+              "projectionFiles": 0,
+              "limitation": "Does not establish absence on the original owner computer or in environments outside the bounded recovered workspace."
+            },
+            "sourceDiscovery": {
+              "status": "GENESIS_AND_LEGACY_SOURCES_LOCATED_C05_NOT_QUALIFIED",
+              "receipt": "evidence/mac-store-source-search.json",
+              "knowledgeDocumentsGenesis": 190,
+              "legacyProjectionRows": 596,
+              "macSearchReadOnly": true,
+              "userUploadNotRequired": true,
+              "nextAction": "Use the source-channel review to bind a compatible real project projection and evaluation stimulus; retain zero human sessions."
+            }
+          },
+          {
+            "kind": "fix",
+            "item": "Genesis documents and read states in the default v2 Operations/Discovery surface",
+            "status": "R19_FUNCTIONAL_PASS_TYPES_FAIL_VISUAL_MOBILE_INCOMPLETE",
+            "plan": "evidence/r19-genesis-v2-plan.json",
+            "findingSource": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+            "priorProofScopesUnchanged": true,
+            "newContractGateAdded": false,
+            "source": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+            "typesReceipt": "evidence/r19-types-review.json",
+            "uiReceipt": "evidence/r19-ui-review.json",
+            "nextAction": "Qualify the R20 test-only correction and inspect real viewport captures.",
+            "followupPlan": "evidence/r20-genesis-ci-correction.json"
+          },
+          {
+            "kind": "experiment",
+            "item": "R20 normal whole-checkout performance",
+            "status": "INCOMPLETE_CAUSE_UNKNOWN",
+            "evidence": "evidence/r20-performance-review.json",
+            "observedSamples": 0,
+            "nativeIndexedDocuments": 8724,
+            "next": "R21 corrects the demonstrated workspace selector defect and repeated snapshot work; budgets, corpus, sample count and deadlines remain unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "checkpoint": "R24_PROMOTION_PUBLICATION_BEFORE_BOUNDARY_AND_NORMAL_TERMINAL",
+      "publishedAtSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "previousActiveFields": {
+        "criteriaAudit": "evidence/r22-source-reuse-audit.json",
+        "currentPublishedCandidate": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+        "currentSourceTree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
+        "currentCandidateStatus": "R23_NATIVE_QUALITY_PRODUCER_PASS_R24_PROMOTED_PENDING_BOUNDARY_AND_BENCHMARK",
+        "currentQualification": "evidence/r24-promoted-candidate.json",
+        "candidateKind": "R24 promotes the exact 24 official R23 generated outputs; only surface.js differs. Native quality is PASS; installed boundary and normal performance remain to execute.",
+        "technicalProfileStatus": "R23_NATIVE_QUALITY_AND_PRODUCER_PASS_PROMOTED_BOUNDARY_PENDING",
+        "technicalProfileScope": "R21 native 4593 PASS / 0 FAIL / 17 SKIP / 3 TODO applies to identical R22 native scopes. R22 boundary 6 PASS, types 3 PASS, measurement 1 PASS with two reviewed synthetic PNGs. Normal benchmark collected 0 observed samples; repeat 0 native exit 0 and all cleanup controls passed. Internal request latency cause is not localized. Historical R8 metrics stay historical.",
+        "sourceReuseAudit": "evidence/r22-source-reuse-audit.json",
+        "integrationPreflight": "evidence/r20-integration-review.json",
+        "nextCandidate": "evidence/r24-promoted-candidate.json",
+        "remainingWork": [
+          {
+            "kind": "qualification",
+            "item": "R24 installed boundary and normal benchmark",
+            "status": "PENDING",
+            "evidence": "evidence/r24-promoted-candidate.json"
+          },
+          {
+            "kind": "experiment",
+            "item": "Normal whole-checkout performance",
+            "status": "INCOMPLETE_NOT_CERTIFIED",
+            "evidence": "evidence/r22-performance-review.json",
+            "observedSamples": 0,
+            "nextAction": "Qualify the minimal native corrections, promote the official generated artifact, then run the unchanged normal protocol."
+          },
+          {
+            "kind": "external",
+            "item": "C05 and AT2-UX-FIND five human sessions",
+            "status": "C05_NOT_VERIFIABLE_ZERO_HUMAN_SESSIONS",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "sourceDiscovery": "evidence/mac-store-source-search.json",
+            "userUploadRequired": false,
+            "limit": "Real Genesis and legacy sources were located. They do not establish a readable, enumerated, compatible current-project zero-fact corpus. Existing UX-FIND kit is retained; no extra approval gate."
+          },
+          {
+            "kind": "integration",
+            "item": "Final applicable benchmark, evidence consolidation and final target merge",
+            "status": "PENDING",
+            "limit": "dev 03b2c8e3 is integrated into the candidate; no merge/deploy has been authorized or performed."
+          }
+        ],
+        "updatedAt": "2026-12-02T01:40:21.878341+00:00"
+      }
+    },
+    {
+      "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "checkpoint": {
+        "sourceBoundQualification": "evidence/continuation-qualification.json",
+        "criteriaAudit": "evidence/r24-source-reuse-audit.json",
+        "currentPublishedCandidate": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "remainingWork": [
+          {
+            "kind": "qualification",
+            "item": "Normal whole-checkout performance",
+            "status": "NOT_CERTIFIED",
+            "evidence": "evidence/r24-performance-review.json",
+            "runId": 46793990336,
+            "summary": "R24 terminou FINAL_INCOMPLETE / NOT_CERTIFIED: 1 teste com falha e 2 não executados; 68 observações de 306 previstas, 0 falhas entre as amostras medidas e 238 não tentadas. O primeiro aquecimento de seleção de atlas-api.ts falhou na visibilidade do inspector (0,3390847; mínimo 0,5). Na repetição 0, 34 aberturas tiveram p95 do recibo de bitmap 6.873,2 ms e 34 trocas de escopo 741,3 ms; não houve seleção medida. Os 68 relógios/PNGs foram verificados, os mapas observados são úteis e o cleanup nativo passou para repeat 0. Esses limites superiores parciais não certificam a campanha nem provam violação do paint real.",
+            "limit": "The useful bitmap receipt is a conservative upper bound including automation, assertions and screenshot receipt. It is not physical paint latency; an over-target bound is not by itself a measured paint violation."
+          },
+          {
+            "kind": "external",
+            "item": "C05 and AT2-UX-FIND five human sessions",
+            "status": "C05_NOT_VERIFIABLE_ZERO_HUMAN_SESSIONS",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "sourceDiscovery": "evidence/mac-store-source-search.json",
+            "userUploadRequiredForRepeatedDiscovery": false,
+            "limit": "Real Genesis and legacy sources were located. They do not establish the readable, enumerated, compatible current-project projection and required zero-fact object. The existing UX-FIND kit and fixed tasks remain in force; agents cannot supply human outcomes."
+          },
+          {
+            "kind": "integration",
+            "item": "Final destination merge",
+            "status": "PENDING_NOT_AUTHORIZED",
+            "evidence": "evidence/r24-integration-preflight.json",
+            "limit": "dev 03b2c8e3 is an ancestor and both PR heads were inspected. Current authorization covers correction publication and Linux qualification, not merge/deploy."
+          }
+        ],
+        "candidateKind": "R24 product source: minimal native read corrections, exact official generated artifact and current installed boundary. This evidence-only consolidation does not change product, tests, configuration or the measured snapshot.",
+        "currentSourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+        "technicalProfileStatus": "NATIVE_PRODUCER_BOUNDARY_PASS_NORMAL_FINAL_INCOMPLETE",
+        "currentQualification": "evidence/r24-final-qualification.json",
+        "completedWork": [
+          {
+            "item": "PLAN §6/§19 four-layer historical impact",
+            "status": "IMPLEMENTED_WITH_SOURCE_BOUND_NATIVE_CORE_SCHEMA_CLIENT_AND_TYPE_PROOFS",
+            "evidence": "evidence/r5-historical-impact-contract-review.json"
+          },
+          {
+            "item": "Historical change-intent association by explicit same-side evidence",
+            "status": "PASS",
+            "evidence": "evidence/r6-change-intent-results.json"
+          },
+          {
+            "item": "Precise public response schema before JSON transport",
+            "status": "PASS",
+            "evidence": "evidence/r7-client-conformance.json"
+          },
+          {
+            "item": "Final product types and declared-corpus budgets",
+            "status": "PASS_WITH_EXACT_R12_SOURCE_REUSE",
+            "evidence": "evidence/r12-source-reuse.json"
+          },
+          {
+            "item": "R12 complete App E2E type program",
+            "status": "PASS_SEPARATELY_EXECUTED",
+            "evidence": "evidence/r12-e2e-types-results.json",
+            "runId": 46683743087,
+            "jobId": 142771871271,
+            "passed": 1,
+            "failed": 0,
+            "filteredOut": 2
+          },
+          {
+            "item": "R13 complete App E2E type program",
+            "status": "PASS_SEPARATELY_EXECUTED",
+            "evidence": "evidence/r13-qualification.json",
+            "runId": 46749885453,
+            "jobId": 143009726448,
+            "passed": 1,
+            "failed": 0,
+            "filteredOut": 2
+          },
+          {
+            "item": "R14 complete App/product/E2E type programs",
+            "status": "PASS_SEPARATELY_EXECUTED",
+            "evidence": "evidence/r14-memory-candidate.json",
+            "runId": 46755020284,
+            "jobId": 143028123924,
+            "passed": 3,
+            "failed": 0
+          },
+          {
+            "item": "R15 complete App/product/E2E type programs",
+            "status": "PASS_SEPARATELY_EXECUTED",
+            "evidence": "evidence/r15-managed-node-candidate.json",
+            "runId": 46758345649,
+            "jobId": 143039960671,
+            "passed": 3,
+            "failed": 0
+          },
+          {
+            "item": "R16 corrected complete App E2E type program",
+            "status": "PASS_AFTER_RECORDED_TYPE_CORRECTION",
+            "evidence": "evidence/r16-index-failure-diagnostic-plan.json",
+            "runId": 46763294803,
+            "jobId": 143057230788,
+            "passed": 1,
+            "failed": 0,
+            "filteredOut": 2
+          },
+          {
+            "item": "R20 complete App/product/E2E type programs",
+            "status": "PASS_SEPARATELY_EXECUTED",
+            "evidence": "evidence/r20-types-review.json",
+            "runId": 46776168281,
+            "passed": 3,
+            "failed": 0
+          },
+          {
+            "item": "Genesis in default Atlas v2 discovery",
+            "status": "PASS_FUNCTIONAL_AND_FOCUSED_VISUAL",
+            "evidence": "evidence/r20-ui-review.json",
+            "runId": 46776179043,
+            "passed": 2,
+            "failed": 0,
+            "limit": "Synthetic production UI proof; does not establish native Genesis corpus consumption or C05."
+          },
+          {
+            "item": "R21 deterministic producer and artifact identity",
+            "status": "PASS_COMPLETE_24_FILE_ARTIFACT",
+            "evidence": "evidence/r21-generated-review.json",
+            "runId": 46781699368,
+            "passed": 1,
+            "failed": 0,
+            "outputsVerified": 24,
+            "limit": "Producer/installed Memory proof, not yet final cache or performance qualification."
+          },
+          {
+            "item": "R21 native read cache quality",
+            "status": "PASS",
+            "evidence": "evidence/r21-native-quality-root-review.json",
+            "runId": 46781689424,
+            "passed": 4593,
+            "skipped": 17,
+            "todo": 3,
+            "nativeTypecheck": "PASS",
+            "nativeGuardsPassed": 13
+          },
+          {
+            "round": "R22",
+            "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+            "evidence": "evidence/r22-final-qualification.json",
+            "status": "QUALIFICATION_RECORDED_WITH_PERFORMANCE_FAILURE_AND_LIMITS"
+          },
+          {
+            "round": "R23",
+            "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+            "kind": "official-generated-artifact",
+            "runId": 46787838274,
+            "status": "PASS",
+            "evidence": "evidence/r23-generated-root-review.json"
+          },
+          {
+            "round": "R23",
+            "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+            "kind": "native-quality",
+            "runId": 46787827795,
+            "status": "PASS",
+            "nativePassed": 4594,
+            "evidence": "evidence/r23-native-quality-root-review.json"
+          },
+          {
+            "round": "R24",
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "kind": "installed-boundary",
+            "runId": 46789404634,
+            "status": "PASS",
+            "passed": 6,
+            "failed": 0,
+            "assertions": 203,
+            "evidence": "evidence/r24-boundary-review.json"
+          },
+          {
+            "round": "R24",
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "kind": "normal-benchmark-terminal-review",
+            "runId": 46793990336,
+            "status": "FINAL_INCOMPLETE",
+            "qualification": "NOT_CERTIFIED",
+            "evidence": "evidence/r24-performance-review.json",
+            "limit": "The useful bitmap receipt is a conservative upper bound including automation, assertions and screenshot receipt. It is not physical paint latency; an over-target bound is not by itself a measured paint violation."
+          },
+          {
+            "round": "R24",
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "kind": "source-bound-documentation-consolidation",
+            "status": "PUBLISHED",
+            "evidence": "evidence/r24-final-qualification.json",
+            "scope": "Continuation, 22 work-package entries in six files, campaign, RESUME, terminal evidence and PR; does not grant campaign acceptance."
+          }
+        ],
+        "technicalProfileScope": "Native R23 4594 PASS / 0 FAIL / 17 SKIP / 3 TODO applies to the identical R24 native tree. R24 boundary 6 PASS / 203 assertions. R22 consumer types 3 PASS and synthetic measurement 1 PASS retain exact input scopes, including 14 unchanged public declarations. R24 terminou FINAL_INCOMPLETE / NOT_CERTIFIED: 1 teste com falha e 2 não executados; 68 observações de 306 previstas, 0 falhas entre as amostras medidas e 238 não tentadas. O primeiro aquecimento de seleção de atlas-api.ts falhou na visibilidade do inspector (0,3390847; mínimo 0,5). Na repetição 0, 34 aberturas tiveram p95 do recibo de bitmap 6.873,2 ms e 34 trocas de escopo 741,3 ms; não houve seleção medida. Os 68 relógios/PNGs foram verificados, os mapas observados são úteis e o cleanup nativo passou para repeat 0. Esses limites superiores parciais não certificam a campanha nem provam violação do paint real.",
+        "updatedAt": "2026-12-02T02:47:52.708931+00:00",
+        "currentCandidateStatus": "NATIVE_PRODUCER_BOUNDARY_PASS_NORMAL_FINAL_INCOMPLETE",
+        "latestDiagnostic": "evidence/r18-node-heap-candidate.json",
+        "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sourceReuseAudit": "evidence/r24-source-reuse-audit.json",
+        "integrationPreflight": "evidence/r24-integration-preflight.json",
+        "evidencePublication": {
+          "kind": "DOCUMENTATION_ONLY_DESCENDANT_OF_QUALIFIED_PRODUCT_SOURCE",
+          "productSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "state": "PUBLISHED_SOURCE_BOUND_RECORD",
+          "limit": "The execution source remains R24 even when the evidence-only publication has a newer commit."
+        },
+        "documentState": "PUBLISHED_SOURCE_BOUND_RECORD"
+      }
+    },
+    {
+      "checkpoint": "R28-current-fields-before-R30-closeout",
+      "sourceRecord": "f32688674151b63dda0aa85588907dd2a8989480:docs/specs/atlas-2/execution/campaign-status.json",
+      "fields": {
+        "currentPublishedCandidate": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "currentSourceTree": "ac260868f0f809146649031dfe790207e5cf8f68",
+        "currentQualification": "evidence/r28-recovery-checkpoint.json",
+        "currentCandidateStatus": "PUBLISHED_PRODUCT_SOURCE_WITH_SOURCE_SCOPED_RESULTS_NOT_CERTIFIED",
+        "documentState": "NEW_R28_REGISTRY_RECONCILIATION_RECORD",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "currentQualificationState": "SOURCE_SCOPED_RESULTS_RECORDED_NOT_CAMPAIGN_ACCEPTANCE",
+        "currentNormalBenchmark": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP. The containing documentary tree is not the measured checkout.",
+          "snapshotTree": "eaded8cb26a166e2caa1d99587a0f95891d3d4f4",
+          "sourceTrackedFiles": 17628,
+          "snapshotTrackedFiles": 17629,
+          "p95ms": {
+            "indexedFirstUsefulMap": {
+              "budget": 2000,
+              "bitmapReceipt": 4205.2,
+              "domObservation": 4015.9
+            },
+            "cachedScope": {
+              "budget": 500,
+              "bitmapReceipt": 494.9,
+              "domObservation": 257.4,
+              "repeatBitmapReceipt": [
+                513.6,
+                505.9,
+                442.6
+              ],
+              "samplesAbove500": 5
+            },
+            "localSelection": {
+              "budget": 100,
+              "bitmapReceipt": 536.8,
+              "domObservation": 326.7
+            }
+          },
+          "failedSamples": 0,
+          "missingSamples": 0,
+          "retries": 0,
+          "integrityGaps": 0
+        },
+        "remainingWork": [
+          {
+            "kind": "qualification",
+            "item": "Normal whole-checkout performance",
+            "status": "COMPLETE_COLLECTION_TARGETS_UNMET_NOT_CERTIFIED",
+            "record": "evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+            "scope": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP."
+          },
+          {
+            "kind": "supplemental-diagnostic",
+            "item": "Full native frame experiment follow-up",
+            "acceptanceGate": false,
+            "status": "JOB_TIMEOUT_NO_ACCEPTED_FULL_NATIVE_RESULT",
+            "record": "evidence/r28-frame-timeout-followup.json",
+            "historicalProviderObservation": "evidence/r28-recovery-checkpoint.json#/nativeFrameExperiment",
+            "scope": "Supplemental experiment, not an added AT2 acceptance gate.306 was the planned population; accepted observed counts, native cleanup and p95 remain unavailable. Any repeat needs a concrete diagnostic purpose; no repeat is required merely to publish evidence."
+          },
+          {
+            "kind": "external",
+            "item": "C05 and AT2-UX-FIND five human sessions",
+            "status": "C05_NOT_VERIFIABLE_ZERO_HUMAN_SESSIONS",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "sourceDiscovery": "evidence/mac-store-source-search.json",
+            "userUploadRequiredForRepeatedDiscovery": false,
+            "limit": "Real Genesis and legacy sources were located. They do not establish the readable, enumerated, compatible current-project projection and required zero-fact object. The existing UX-FIND kit and fixed tasks remain in force; agents cannot supply human outcomes."
+          },
+          {
+            "kind": "integration",
+            "item": "Final destination merge",
+            "status": "PENDING_NOT_PERFORMED",
+            "record": "evidence/r28-recovery-checkpoint.json#/integration",
+            "scope": "Isolated integration and source-scoped gates do not authorize or establish destination merge/deploy. Destination-base guards remain a landing requirement."
+          },
+          {
+            "kind": "preservation",
+            "item": "Complete support bundle",
+            "status": "PENDING",
+            "record": "evidence/r28-preserved-evidence-index.json",
+            "scope": "Six exact preserved blobs and published checkpoint/API/log records are available. The lost 47-file draft and complete support bundle are not claimed recovered; this registry candidate is new."
+          }
+        ],
+        "technicalProfileStatus": "R28_SCOPED_GATES_AND_NORMAL_COLLECTION_COMPLETE_NOT_CERTIFIED",
+        "updatedAt": "2026-12-02",
+        "candidateKind": "Measured R28 feature source; the containing documentary candidate has a different checkout corpus.",
+        "technicalProfileScope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "draftConsolidation": {
+          "status": "NEW_DOCUMENTARY_RECONCILIATION_RECORD",
+          "basis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+          "record": "evidence/r28-registry-reconciliation.json",
+          "scope": "Eight JSON registries and a RESUME preface reconciled to the published checkpoint; no recovery or publication claim for the lost 47-file draft or the complete support bundle.",
+          "publication": "The containing commit records this candidate; branch adoption and PR state are not asserted here.",
+          "remaining": "Unmet performance and external acceptance, full support-bundle restoration, and separately authorized destination integration remain open."
+        },
+        "evidencePublication": {
+          "basis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+          "checkpoint": "evidence/r28-recovery-checkpoint.json",
+          "preservationIndex": "evidence/r28-preserved-evidence-index.json",
+          "containingRecord": "evidence/r28-registry-reconciliation.json",
+          "complete47FileDraftPublished": false,
+          "completeSupportBundlePublished": false,
+          "branchAdoption": "NOT_ASSERTED_BY_THIS_RECORD"
+        },
+        "latestDiagnostic": "evidence/r28-recovery-checkpoint.json#/nativeCacheDiagnostic",
+        "sourceReuseAudit": "evidence/r28-registry-reconciliation.json#/sourceBindings"
+      }
+    },
+    {
+      "preservedAt": "2026-12-02",
+      "checkpointName": "R30-before-R31-preparation",
+      "checkpoint": {
+        "currentPublishedCandidate": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+        "currentSourceTree": "d18d3dba97de1389cbb46b8dae220cf5fa3602ea",
+        "candidateKind": "Measured R30 product source with separately composed documentary evidence; the measured checkout remains pinned to e70e50e.",
+        "technicalProfileStatus": "R30_SCOPED_GATES_AND_FULL_COLLECTION_REVIEWED_NOT_CERTIFIED",
+        "currentQualification": "evidence/r30-performance-review.json",
+        "technicalProfileScope": "R30 collection is bound to d2a9be8 and snapshot e70e50e. All 306 observations and their useful images were reviewed. Scope meets its receipt target; selection and first map remain NOT_CERTIFIED. Historical source-scoped qualifications remain preserved, without claiming a fresh measurement of this containing documentary tree.",
+        "currentCandidateStatus": "R30_PRODUCT_SOURCE_AND_SELECTED_EXACT_EVIDENCE_COMPOSED_NOT_CAMPAIGN_ACCEPTANCE",
+        "latestDiagnostic": "evidence/r30-performance-review.json#/method",
+        "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b",
+        "sourceReuseAudit": "evidence/r30-performance-review.json#/runtimeSourceProof",
+        "integrationPreflight": "evidence/r28-recovery-checkpoint.json#/integration",
+        "evidencePublication": {
+          "checkpoint": "evidence/r30-performance-review.json",
+          "selectedExactBundle": "evidence/r30-evidence.tar.xz",
+          "originalMembersRestorable": 321,
+          "wholeOriginalZipPreserved": false,
+          "scope": "Selected exact canonical receipts, runner metadata and all 306 PNGs. Historical R28 publication fields remain in historicalCampaignCheckpoints."
+        },
+        "documentState": "CURRENT_R30_SUMMARY_WITH_HISTORICAL_FIELDS_PRESERVED",
+        "currentQualificationState": "R30_COLLECTION_COMPLETE_NOT_CERTIFIED",
+        "integrationPreflightScope": "Isolated source5dc combines source985 and identified dev d590. Its scoped gates passed; it was not promoted to atlas-foundation, merged into the destination, or deployed. No performance result is transferred.",
+        "draftConsolidation": {
+          "status": "R30_CURRENT_SUMMARY_PUBLISHED_WITH_PRIOR_FIELDS_PRESERVED",
+          "record": "CURRENT.md",
+          "scope": "Current source, evidence and finite remaining work are reconciled here. Historical lost-draft and support-bundle gaps remain in their checkpoint, not as additional campaign gates.",
+          "remaining": "Only the four entries in remainingWork define the current closure queue."
+        },
+        "remainingWork": [
+          {
+            "kind": "qualification",
+            "item": "Representative product performance",
+            "status": "NOT_CERTIFIED",
+            "record": "CURRENT.md",
+            "scope": "Preserve the v1 results and 100/500/2000 ms targets. Qualify the correspondence between product timing and instrument before speculative optimization or another full collection."
+          },
+          {
+            "kind": "technical-preparation",
+            "item": "C05/C06 evaluation corpus binding",
+            "status": "C05_NOT_VERIFIABLE_IN_R30",
+            "record": "UX-FIND.md",
+            "sourceDiscoveryClosed": true,
+            "factCount": null,
+            "scope": "Owner confirmed historical source absent. New officially produced evaluation source must declare new provenance and pass readable/enumerated binding before human evaluation."
+          },
+          {
+            "kind": "external",
+            "item": "AT2-UX-FIND formative evaluation",
+            "status": "PENDING",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "record": "UX-FIND.md",
+            "scope": "Two tasks, at least four of five people per task within 240 seconds without guidance, with correct object and evidence. Agents cannot supply human outcomes."
+          },
+          {
+            "kind": "integration",
+            "item": "Final destination merge",
+            "status": "PENDING_NOT_PERFORMED",
+            "record": "CURRENT.md",
+            "scope": "Compose with current dev and qualify destination gates; no merge/deploy performed."
+          }
+        ]
+      }
+    },
+    {
+      "preservedAt": "2026-12-02",
+      "checkpointName": "R31-before-R32-qualification",
+      "checkpoint": {
+        "currentPublishedCandidate": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+        "currentSourceTree": "8b19a4f1872e8b79389c428d58265a88a9f21a36",
+        "candidateKind": "R30 product runtime plus R31 test-only preparation and separately composed documentary evidence. Executed snapshots are individually pinned.",
+        "technicalProfileStatus": "R31_SCOPED_PREPARATION_WITH_R30_PERFORMANCE_NOT_CERTIFIED",
+        "currentQualification": "evidence/r31-continuation-review.json",
+        "technicalProfileScope": "R30 product remains unchanged. Direct C05 proof and four-action synthetic Event Timing are independently qualified in their recorded scopes. Native preparation is reported in currentEvaluationPreparation. No human or global acceptance is inferred.",
+        "currentCandidateStatus": "R31_SOURCE_SCOPED_PREPARATION_AND_EVIDENCE_COMPOSED_NOT_CAMPAIGN_ACCEPTANCE",
+        "latestDiagnostic": "evidence/r31-timing-review.json",
+        "previouslyQualifiedProductSource": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+        "sourceReuseAudit": "evidence/r31-continuation-review.json#/sourceProof",
+        "integrationPreflight": "evidence/r31-integration-preflight.json",
+        "evidencePublication": {
+          "checkpoint": "evidence/r31-continuation-review.json",
+          "selectedExactBundles": {
+            "r30": {
+              "record": "r30-performance-review.json",
+              "bundle": "r30-evidence.tar.xz",
+              "sha256": "5026c91eeacce4b5c9561931fb5d7cfc65e72622075cd6c5e752297726025eb4",
+              "originalMembersRestorable": 321
+            },
+            "eventTiming": {
+              "bundle": "r31-timing-evidence.tar.xz",
+              "bytes": 961508,
+              "sha256": "0ba6e2ca2b222a3ec42d5fb4aeef00b8381f454f9b276ee0ed79c3e29c1e7cb4",
+              "gitBlob": "e8dd7a03d7c72a94fc4723283fc74a46a79842d3",
+              "members": 10,
+              "exactReceiptAndFourUniquePNGs": true,
+              "wholeOriginalZip": false
+            },
+            "note": "Absolute scratch paths inside original reviews identify extraction provenance; durable evidence is the repository JSON files and selected exact archives linked here.",
+            "nativeAttempt2": {
+              "bundle": "r31-native-attempt2-evidence.tar.xz",
+              "bytes": 1875128,
+              "sha256": "01ab4789547d1ff6c92321ff2c35e7e18d127ae70c141af9e50774dc8e6e1765",
+              "gitBlob": "0cff179557d009d0700d74b19308a9709693252c",
+              "members": 27,
+              "fullReplayArchive": false,
+              "exactSelectedTraceAndHTTPBodies": true,
+              "includesInitialFailureLogs": true
+            },
+            "nativeFinalPartial": {
+              "bundle": "r31-native-final-evidence.tar.xz",
+              "bytes": 1864456,
+              "sha256": "8240a10d09da3fc7d9be77545af508c659353746527001dfaed82bd0643d8897",
+              "gitBlob": "1a68a6310598c1431202ce3e67613cd31b5d11a5",
+              "members": 23,
+              "fullReplayArchive": false,
+              "exactSelectedTraceAndHTTPBodies": true,
+              "includesPreviousFailureFiles": false,
+              "result": "BLOCKED_OR_PARTIAL"
+            }
+          },
+          "containingCommitChecks": "Use the current PR checks; this document does not embed a future result of its own containing commit."
+        },
+        "documentState": "CURRENT_R31_SUMMARY_WITH_HISTORICAL_FIELDS_PRESERVED",
+        "productCodeSource": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+        "currentQualificationState": "SOURCE_SCOPED_EVIDENCE_ONLY_GLOBAL_ACCEPTANCE_NOT_GRANTED",
+        "integrationPreflightScope": "Read-only current refs and stack mergeability; no final source/dev composition or destination gate is claimed.",
+        "draftConsolidation": {
+          "status": "R31_CURRENT_SUMMARY_WITH_FINITE_CLOSURE_QUEUE",
+          "record": "CURRENT.md",
+          "scope": "Three fronts preserve all prior four-front requirements by including C05/C06 preparation within the existing UX-FIND round. No acceptance criterion or population is removed.",
+          "remaining": "Only the three entries in remainingWork define the closure queue, including their explicit preparation and destination conditions."
+        },
+        "remainingWork": [
+          {
+            "kind": "performance",
+            "status": "NOT_CERTIFIED",
+            "item": "Representative product latency, including first useful map",
+            "condition": "Qualify the instrument against the original requirement, measure the fixed native corpus, resolve demonstrated violations; preserve 100/500/2000 ms, population and v1 evidence.",
+            "observedColdRead": "Investigate the observed 50.4s Ownership response separately; no root cause or product fix is asserted."
+          },
+          {
+            "kind": "ux-find",
+            "status": "FINAL_PREPARATION_COLLECTION_AND_FIVE_HUMANS_PENDING",
+            "item": "C05/C06 preparation, participant environment and the existing five-session round",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "condition": "Bind the new evaluation profile and candidate in the actual participant environment, freeze a reviewed recognizable stimulus without paths/IDs/unit names, then obtain correct object+evidence within 240s without guidance from at least4/5 independently for each of two tasks.",
+            "nextTechnicalStep": "Run the corrected native preparation once on the declared candidate, complete the source/relationship journey and capture/review the stimulus; the current native result is partial. Then bind the actual participant environment and apply the existing five sessions."
+          },
+          {
+            "kind": "integration",
+            "status": "PENDING",
+            "item": "Final composition and landing into current dev",
+            "condition": "Reconcile the actual source/destination delta and qualify the resulting source against destination gates; no assumed reuse of stale integration success."
+          }
+        ],
+        "currentNormalBenchmark": {
+          "source": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+          "snapshot": "e70e50ebcbf3c84318c2c12cfaba7e8638ff3d36",
+          "runId": 46995945971,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "evidence/r30-performance-review.json",
+          "protocol": "evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "p95ms": {
+            "localSelection": {
+              "budget": 100,
+              "bitmapReceipt": 532,
+              "domObservation": 290.3
+            },
+            "cachedScope": {
+              "budget": 500,
+              "bitmapReceipt": 452,
+              "domObservation": 238.8
+            },
+            "indexedFirstUsefulMap": {
+              "budget": 2000,
+              "bitmapReceipt": 3696.9,
+              "domObservation": 3534.1
+            }
+          },
+          "failedSamples": 0,
+          "missingSamples": 0,
+          "retries": 0,
+          "integrityGaps": 0,
+          "scope": "Cached scope meets its measured upper-bound target. First map and selection remain unqualified; receipt/DOM overhead prevents attribution to pure product paint. This documentary checkout is not the measured snapshot."
+        },
+        "currentEvaluationPreparation": {
+          "directPublicConsumer": {
+            "record": "r31-c05-review.json",
+            "receipt": "r31-c05-receipt.json",
+            "runId": 47008145365,
+            "source": "d319e06241278ff0ccac79a66220a7886a6e7dc7",
+            "snapshot": "254ec0c7acfcfbe16b531eee99407c1d1ace461e",
+            "status": "PASS_NEW_EVALUATION_STORE_ONLY",
+            "historicalStoreRecovered": false,
+            "historicalC05FactCount": null,
+            "newEvaluationC05FactCount": 0,
+            "hostRuntimeBound": false,
+            "cleanup": "PASS"
+          },
+          "nativeHttpUI": {
+            "state": "BLOCKED_OR_PARTIAL",
+            "conclusion": "failure",
+            "source": "d1fa9895ca21a8682c41dd530c70cbaaeea9c6bf",
+            "runId": 47014378424,
+            "snapshot": "f0bfe31d5563f766a610e4f5401d2275ce796662",
+            "record": "r31-native-final-evidence-review.json",
+            "receipt": "r31-native-final-ui-receipt-canonical.json",
+            "hostRuntimeBound": true,
+            "bindingScope": "OBSERVED_IN_ISOLATED_ACTIONS_NATIVE_HTTP",
+            "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+            "manifestId": "bd93f03a629501cb67559e5febce93a7a99c491c1174729acfcb5962d06eca9e",
+            "sixCorpusObjectsBound": true,
+            "c05Qualification": "VERIFIED_ZERO_IN_NEW_EVALUATION_STORE_ONLY",
+            "newEvaluationC05FactCount": 0,
+            "historicalC05FactCount": null,
+            "ownershipResponse": {
+              "state": "ok",
+              "status": 200,
+              "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+              "readRefusal": null,
+              "elapsedMs": 37682.514,
+              "screenRendered": true
+            },
+            "cleanup": {
+              "native": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "newStore": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyNewProjectionRemoved": true
+              },
+              "processExit": {
+                "code": 0,
+                "signal": null,
+                "stdioCutoff": false
+              }
+            },
+            "incomplete": {
+              "plannedRawSourceCaptures": 5,
+              "actualRawSourceCaptures": 1,
+              "plannedFacilitatorCapturesCompleted": 0,
+              "traversedImplementationRelations": 0,
+              "ownershipToExploreTransitionExecuted": false,
+              "maskedStimulusCreated": false,
+              "humanEvaluationReady": false,
+              "humanSessions": 0,
+              "humanAcceptance": "NOT_GRANTED"
+            },
+            "failure": "Strict locator resolved outer frame and inner workspace; expected manifest is present in inner workspace, but the full preparation did not complete.",
+            "correctedCandidate": {
+              "source": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+              "nativeScenarioExecution": "PREPARED_NOT_RERUN",
+              "equalityAssertionPreserved": true,
+              "firstOrNthUsed": false
+            },
+            "participantEnvironmentBound": false,
+            "humanEvaluationReady": false
+          },
+          "participantEnvironmentBound": false,
+          "humanEvaluationReady": false,
+          "historicalSourceDiscovery": "CLOSED_BY_OWNER_CONFIRMATION"
+        },
+        "currentInteractionInstrumentation": {
+          "record": "r31-timing-review.json",
+          "receipt": "r31-timing-receipt.json",
+          "source": "034690d8113eeed7cbd07761dce888d9e0b74b75",
+          "uiRunId": 47008819675,
+          "uiSnapshot": "5086226cfcfff25b7d56007ea4ab73faf62ad720",
+          "typesRunId": 47008849962,
+          "typesSnapshot": "e4d149fbe96cb72fee264bea971e2fc85d4c5074",
+          "status": "PASS_FOUR_SYNTHETIC_ACTION_BINDINGS_ONLY",
+          "samples": 4,
+          "observedDurationsMs": [
+            88,
+            72,
+            96,
+            104
+          ],
+          "p95": null,
+          "budgetVerdict": "NOT_EVALUATED",
+          "nativeCorpus": false,
+          "cleanup": "PASS",
+          "screenshotsReviewed": 4,
+          "limit": "This qualifies the instrument in four synthetic synchronous UI actions only. It does not establish native product latency, initial useful-map timing, physical display presentation, human success or global acceptance."
+        }
+      }
+    }
+  ],
+  "evidencePublication": {
+    "checkpoint": "evidence/r32-continuation-review.json",
+    "selectedExactBundles": {
+      "r30": {
+        "record": "r30-performance-review.json",
+        "bundle": "r30-evidence.tar.xz",
+        "sha256": "5026c91eeacce4b5c9561931fb5d7cfc65e72622075cd6c5e752297726025eb4",
+        "originalMembersRestorable": 321
+      },
+      "eventTiming": {
+        "bundle": "r31-timing-evidence.tar.xz",
+        "bytes": 961508,
+        "sha256": "0ba6e2ca2b222a3ec42d5fb4aeef00b8381f454f9b276ee0ed79c3e29c1e7cb4",
+        "gitBlob": "e8dd7a03d7c72a94fc4723283fc74a46a79842d3",
+        "members": 10,
+        "exactReceiptAndFourUniquePNGs": true,
+        "wholeOriginalZip": false
+      },
+      "note": "Absolute scratch paths inside original reviews identify extraction provenance; durable evidence is the repository JSON files and selected exact archives linked here.",
+      "nativeAttempt2": {
+        "bundle": "r31-native-attempt2-evidence.tar.xz",
+        "bytes": 1875128,
+        "sha256": "01ab4789547d1ff6c92321ff2c35e7e18d127ae70c141af9e50774dc8e6e1765",
+        "gitBlob": "0cff179557d009d0700d74b19308a9709693252c",
+        "members": 27,
+        "fullReplayArchive": false,
+        "exactSelectedTraceAndHTTPBodies": true,
+        "includesInitialFailureLogs": true
+      },
+      "nativeFinalPartial": {
+        "bundle": "r31-native-final-evidence.tar.xz",
+        "bytes": 1864456,
+        "sha256": "8240a10d09da3fc7d9be77545af508c659353746527001dfaed82bd0643d8897",
+        "gitBlob": "1a68a6310598c1431202ce3e67613cd31b5d11a5",
+        "members": 23,
+        "fullReplayArchive": false,
+        "exactSelectedTraceAndHTTPBodies": true,
+        "includesPreviousFailureFiles": false,
+        "result": "BLOCKED_OR_PARTIAL"
+      },
+      "r32NativeFirst": {
+        "bundle": "r32-native-evidence.tar.xz",
+        "bytes": 3022216,
+        "sha256": "dde8b2f912553983e7afa4609491bcb916a9ddcf7dc9898ef50e6ab527d67193",
+        "gitBlob": "8833058c61c0e78a40f27f874586d14df6f75d5d",
+        "stimulus": "REJECTED_PRESERVED"
+      },
+      "r32NativeIntegrated": {
+        "bundle": "r32-native-integrated-evidence.tar.xz",
+        "bytes": 3821220,
+        "sha256": "e7c297ef4d12030af2148c9c637d6ad44c2bff69a0acc3dd539466eece0b1ba4",
+        "gitBlob": "67d116ca8cf4a962cfd80ade1c7b693c8dfcaf8d",
+        "members": 35
+      },
+      "r32Performance": {
+        "bundle": "r32-performance-evidence.tar.xz",
+        "bytes": 2850412,
+        "sha256": "7ec971a8e3e34e3669bd6f5cb3311f69c845c334b341cf1aed4f027fc2ba9840",
+        "gitBlob": "2c3599eca7097fa09d9b0511700b7a54fe456b4c",
+        "originalFilesRestorable": 354,
+        "pngsRestorable": 306,
+        "allOriginalMemberBytesPreserved": true,
+        "wholeOriginalZipByteStream": false
+      },
+      "r32Integration": {
+        "bundle": "r32-integration-evidence.tar.xz",
+        "bytes": 444036,
+        "sha256": "e9f1006332aac5830a51412c9db31ebce3a7ba905b2286b4c2445076dcedb05f",
+        "gitBlob": "baabae14490a36a6f8a5e921a7a607ec89f99886"
+      },
+      "r32OwnBefore": {
+        "bundle": "r32-own-profile-evidence.tar.gz",
+        "bytes": 405863,
+        "sha256": "75ff1b4f836406f675e7d0ddd6b666ba3dd415a00ff94673ef83de426f430a61",
+        "gitBlob": "87f6b50f965dc52eca47cf43f5869d65dd6dd090",
+        "rawProfileBytes": 34906704
+      },
+      "r32OwnQualification": {
+        "bundle": "r32-own-qualification-evidence.tar.gz",
+        "bytes": 1076333,
+        "sha256": "8ef752de059c7cb6be11289249f1b0bbae935a78cbc8631d38007caebf656c2e",
+        "gitBlob": "f83f29652ad810da8da2b57e3f0604d76f2815a4",
+        "members": 64,
+        "originalMemberBytes": 70294342,
+        "bothRawProfilesPreserved": true
+      },
+      "r32BrowserProfileFailure": {
+        "bundle": "r32-browser-profile-failure.tar.xz",
+        "bytes": 2160788,
+        "sha256": "aa447d97de917dbc5e9975ac289725af96b9ba605e0be95bc837a793625310c9",
+        "gitBlob": "5dfc7bebb5dfe066c93440f0870627e6837d37dd",
+        "originalFilesRestorable": 42,
+        "wholeOriginalMemberBytesPreserved": true,
+        "sampleCount": 0,
+        "latencyValue": null
+      }
+    },
+    "containingCommitChecks": "Use the current PR checks; this document does not embed a future result of its own containing commit.",
+    "priorR31Checkpoint": "evidence/r31-continuation-review.json"
+  },
+  "documentState": "CURRENT_R36_CLOSEOUT_WITH_HISTORICAL_FIELDS_PRESERVED",
+  "productCodeSource": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+  "currentQualificationState": "SOURCE_SCOPED_EVIDENCE_ONLY_GLOBAL_ACCEPTANCE_NOT_GRANTED",
+  "integrationPreflightScope": "The R36 receipt records the qualified composition and the later clean static integration check. The R32 integrationPreflight field is historical.",
+  "draftConsolidation": {
+    "status": "R36_TECHNICAL_CLOSEOUT_RECORDED_ACCEPTANCE_PENDING",
+    "record": "CURRENT.md",
+    "scope": "R33–R36 technical closeout. The R36 continuation receipt records current source bindings and the entries in remainingWork record the pending decisions."
+  },
+  "globalAcceptance": "NOT_GRANTED",
+  "campaignAcceptanceGranted": false,
+  "currentNormalBenchmark": {
+    "source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+    "snapshot": "ef550cb82671dbe34aaf9e1b49adaff63a6c865f",
+    "runId": 47199861725,
+    "plannedSamples": 306,
+    "observedSamples": 306,
+    "repeats": 3,
+    "qualification": "NOT_CERTIFIED",
+    "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+    "record": "evidence/r36/performance/README.md",
+    "protocol": "evidence/performance-protocol.json",
+    "supplement": "evidence/native-event-timing-protocol.json",
+    "protocolChanged": false,
+    "budgetsChanged": false,
+    "p95ms": {
+      "localSelection": {
+        "budget": 100,
+        "bitmapReceipt": 402.1,
+        "domObservation": 190.3,
+        "eventTimingLower": 84,
+        "eventTimingUpper": 92
+      },
+      "cachedScope": {
+        "budget": 500,
+        "bitmapReceipt": 342.7,
+        "domObservation": 151.6,
+        "eventTimingLower": 116,
+        "eventTimingUpper": 124
+      },
+      "indexedFirstUsefulMap": {
+        "budget": 2000,
+        "bitmapReceipt": 3459.1,
+        "domObservation": 3321.9
+      }
+    },
+    "failedSamples": 0,
+    "missingSamples": 0,
+    "retries": 0,
+    "scope": "Current representative Linux collection on the R36 product source. The local map experiment is separate."
+  },
+  "nativeFrameFollowup": "evidence/r28-frame-timeout-followup.json",
+  "currentSummary": "CURRENT.md",
+  "currentEvaluationPreparation": {
+    "directPublicConsumer": {
+      "record": "r31-c05-review.json",
+      "receipt": "r31-c05-receipt.json",
+      "runId": 47008145365,
+      "source": "d319e06241278ff0ccac79a66220a7886a6e7dc7",
+      "snapshot": "254ec0c7acfcfbe16b531eee99407c1d1ace461e",
+      "status": "PASS_NEW_EVALUATION_STORE_ONLY",
+      "historicalStoreRecovered": false,
+      "historicalC05FactCount": null,
+      "newEvaluationC05FactCount": 0,
+      "hostRuntimeBound": false,
+      "cleanup": "PASS"
+    },
+    "nativeHttpUI": {
+      "state": "TECHNICAL_T1_T2_PROOF_COLLECTED_STIMULUS_VISUALLY_ACCEPTABLE",
+      "source": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "snapshot": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+      "runId": 47024733630,
+      "conclusion": "success",
+      "record": "r32-native-integrated-evidence-review.json",
+      "receipt": "r32-native-integrated-ui-receipt-canonical.json",
+      "summary": "r32-ux-preparation-summary.json",
+      "hostRuntimeBound": true,
+      "bindingScope": "OBSERVED_IN_ISOLATED_ACTIONS_NATIVE_HTTP_ONLY",
+      "manifestId": "34d49c0dd9988547c0b8a818e65889412e4754251da40c717162218ae2c6e971",
+      "sixCorpusObjectsBound": true,
+      "newEvaluationC05FactCount": 0,
+      "historicalC05FactCount": null,
+      "sourcesT1": 1,
+      "sourcesT2": 5,
+      "relationsT2": 3,
+      "imagesReviewed": 8,
+      "stimulusStatus": "PASS_FOR_T2_REFERENCE_IMAGE_ONLY",
+      "purposePreparation": {
+        "query": "Atlas",
+        "initialScope": ".",
+        "initialStateClean": true,
+        "resultCount": 5908,
+        "pageAdvances": 18,
+        "selectedResultPage": "217–228 de 5908",
+        "purposeDeclaration": "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE",
+        "fallback": "Esta leitura não retornou uma declaração de finalidade para o objeto.",
+        "factsInvented": false,
+        "selectionMethod": "Facilitator oracle; no human discovery or time-to-success claim",
+        "humanPurposeFindability": "NOT_DEMONSTRATED",
+        "sourceBytes": 10123,
+        "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+        "sourceMatchesCurrentGitHub": true,
+        "humanSessions": 0,
+        "within240Seconds": null
+      },
+      "ownershipResponse": {
+        "httpStatus": 200,
+        "requestToResponseEndMs": 34731.653,
+        "bodyBytes": 7322,
+        "bodySha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16",
+        "ownProfilerEnabled": false,
+        "interpretation": "One cold native preparation request on integrated 705/06ab. Not p95, causal attribution, speedup comparison, or budget acceptance. The later proposed Own hierarchy fix is outside this source binding."
+      },
+      "cleanup": {
+        "native": {
+          "originalStorePreserved": true,
+          "trackedSourcesPreserved": true,
+          "onlyGeneratedIndexRemoved": true
+        },
+        "newStore": {
+          "originalStorePreserved": true,
+          "trackedSourcesPreserved": true,
+          "onlyNewProjectionRemoved": true
+        },
+        "exit": {
+          "schemaVersion": 1,
+          "kind": "atlas-native-process-exit",
+          "revision": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+          "repeatEachIndex": 0,
+          "at": "2026-12-03T03:14:46.664Z",
+          "elapsedMs": 510759.405114,
+          "deadlineMs": 1500000,
+          "deadlineSignal": "SIGKILL",
+          "code": 0,
+          "signal": null,
+          "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T03:14:46.032Z\",\"elapsedMs\":509972.923439,\"rssBytes\":4884828160,\"heapUsedBytes\":4139675277,\"availableMemoryBytes\":9171038208,\"state\":\"completed\"}",
+          "stdioCutoff": false,
+          "qualification": "NOT_CERTIFIED",
+          "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+        }
+      },
+      "participantEnvironmentBound": false,
+      "humanEvaluationReady": false,
+      "humanSessions": 0,
+      "humanAcceptance": "NOT_GRANTED"
+    },
+    "participantEnvironmentBound": false,
+    "humanEvaluationReady": false,
+    "historicalSourceDiscovery": "CLOSED_BY_OWNER_CONFIRMATION"
+  },
+  "currentInteractionInstrumentation": {
+    "status": "NATIVE_204_ACTION_BINDINGS_QUALIFIED_PERFORMANCE_NOT_CERTIFIED",
+    "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
+    "snapshot": "9253bc4d8dd914ca6509eb1834ff505623846509",
+    "runId": 47023015198,
+    "record": "r32-performance-review.json",
+    "nativeCorpus": true,
+    "samples": 204,
+    "plannedPerOperation": 102,
+    "qualifiedPerOperation": 102,
+    "missing": 0,
+    "inconclusive": 0,
+    "p95IntervalsMs": {
+      "localSelection": [
+        188,
+        196
+      ],
+      "cachedScope": [
+        212,
+        220
+      ]
+    },
+    "qualification": "NOT_CERTIFIED",
+    "scope": "Selection exceeds100ms with synchronous probe overhead included; cached scope within500ms. No first-map/physical-display/INP or final asynchronous-frame claim."
+  },
+  "currentOwnOptimization": {
+    "featureSource": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+    "integrationSource": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "moduleTree": "5a764da50094290cdf955e97ad2a296fe310c94f",
+    "qualityRunId": 47026202566,
+    "producerRunId": 47026207763,
+    "consumerRunId": 47027399774,
+    "combinedTypesRunId": 47027404734,
+    "httpRunId": 47027410022,
+    "mutationProofRunId": 47028238950,
+    "beforeProfileRunId": 47023001124,
+    "afterProfileRunId": 47027414738,
+    "reusedAcrossBuilds": false,
+    "strongRawScipCacheIntroduced": false,
+    "functionalQualification": "PASS_SOURCE_SCOPED",
+    "performanceGain": "NOT_DEMONSTRATED",
+    "coldReadStatus": "OPEN_DECODER_HOTSPOT_RECORDED"
+  },
+  "currentBrowserDiagnostic": {
+    "source": "4f2bca05159a43401bcce28e06b3fa33c09fa09d",
+    "snapshot": "4e1905d3d6ed7b7f09ed30ed596c5226ea1befa7",
+    "runId": 47031238748,
+    "state": "IN_PROGRESS",
+    "typesRunId": 47031243561,
+    "typesConclusion": "success",
+    "repeats": 3,
+    "plannedSelections": 36,
+    "plannedNavigations": 3,
+    "qualification": "DIAGNOSTIC_ONLY_NOT_A_PERFORMANCE_VERDICT",
+    "productSource": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "productChanges": false,
+    "candidatePatchApplied": false,
+    "previousFailure": {
+      "source": "21d883d9e09202ae7f69154dc3a6b1cad43580b0",
+      "snapshot": "d8f82bee9b4daefd840930a427e5344a63b478a8",
+      "runId": 47028665980,
+      "state": "FAILED_BEFORE_SAMPLING",
+      "samples": 0,
+      "cpuProfiles": 0,
+      "receiptErrors": 37,
+      "cleanup": "PASS",
+      "review": "evidence/r32-browser-profile-failure-review.json",
+      "bundle": "evidence/r32-browser-profile-failure.tar.xz",
+      "countsAreNotLatency": true
+    },
+    "repairScope": "Only diagnostic entry move/observer; global production/performance configs, allowlists, product runtime and original306protocol unchanged."
+  },
+  "historicalR32NormalBenchmark": {
+    "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
+    "snapshot": "9253bc4d8dd914ca6509eb1834ff505623846509",
+    "runId": 47023015198,
+    "plannedSamples": 306,
+    "observedSamples": 306,
+    "repeats": 3,
+    "qualification": "NOT_CERTIFIED",
+    "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+    "record": "evidence/r32-performance-review.json",
+    "protocol": "evidence/performance-protocol.json",
+    "supplement": "evidence/native-event-timing-protocol.json",
+    "protocolChanged": false,
+    "budgetsChanged": false,
+    "additionalInstrumentation": true,
+    "eventTimingQualifiedSamples": 204,
+    "eventTimingMissing": 0,
+    "eventTimingInconclusive": 0,
+    "p95ms": {
+      "localSelection": {
+        "budget": 100,
+        "bitmapReceipt": 510.9,
+        "domObservation": 275.7,
+        "eventTimingLower": 188,
+        "eventTimingUpper": 196
+      },
+      "cachedScope": {
+        "budget": 500,
+        "bitmapReceipt": 462.2,
+        "domObservation": 241.9,
+        "eventTimingLower": 212,
+        "eventTimingUpper": 220
+      },
+      "indexedFirstUsefulMap": {
+        "budget": 2000,
+        "bitmapReceipt": 3574.9,
+        "domObservation": 3412.6
+      }
+    },
+    "failedSamples": 0,
+    "missingSamples": 0,
+    "retries": 0,
+    "integrityGaps": 0,
+    "scope": "The measured source7a predates the hierarchy optimization. Browser durations include the unchanged synchronous semantic probe but exclude screenshot delivery. First map still has receipt/DOM bounds. No causal speedup, physical-display, INP, human or containing-checkout acceptance."
+  }
+}

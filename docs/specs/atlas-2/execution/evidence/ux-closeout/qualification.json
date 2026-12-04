@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-desktop-closeout",
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "state": "TECHNICAL_QUALIFICATION_COMPLETE",
+  "source": {
+    "sha": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+    "tree": "8be199835a70451ec90258b6b8a485b7f0871ef9",
+    "localSha": "e727742bbce8bbbbb8f639b9fd8634ab86b58bdc",
+    "publication": "Git tree identity verified before moving refs; no force-push"
+  },
+  "snapshots": [
+    {
+      "kind": "ui",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "e2e/orchestra/atlas-v2-coherence.spec.ts",
+          "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+          "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+          "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+          "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+          "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+          "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+          "e2e/orchestra/atlas-v2-admission-read.spec.ts",
+          "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+          "e2e/orchestra/atlas-v2-english.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "sha": "6ed6558337de6d5be3fbc2bd9ace1710c0eec812",
+      "tree": "1a330121d04106c3a753a3134ffdc8b79567f7b7",
+      "branch": "ci-run-linux-atlas-final-ui-6ed65583",
+      "parent": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+      "delta": [
+        ".ci-run.json"
+      ]
+    },
+    {
+      "kind": "native",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-ownership-native.spec.ts",
+          "e2e/orchestra/atlas-native-project-switch.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "sha": "9de648a563e035bcd78160aacfdff95cc655f83f",
+      "tree": "8e716e28197601fd805bfa2fe5cb06858933a6ec",
+      "branch": "ci-run-linux-atlas-final-native-9de648a5",
+      "parent": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+      "delta": [
+        ".ci-run.json"
+      ]
+    },
+    {
+      "kind": "types",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "sha": "e6c1913f18b5193d659e7849ae41b2258973da45",
+      "tree": "908628664fc139704d4e13d8a79582338eb75733",
+      "branch": "ci-run-linux-atlas-final-types-e6c1913f",
+      "parent": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+      "delta": [
+        ".ci-run.json"
+      ]
+    }
+  ],
+  "runs": {
+    "ui": 47364920885,
+    "native": 47364927756,
+    "types": 47364935554
+  },
+  "limits": {
+    "installedDesktop": "ERR_CONNECTION_REFUSED at http://localhost:3000; installed app untouched",
+    "ownerVisualAcceptance": "NOT_ACCEPTED",
+    "humanSessions": 0,
+    "humanTarget": 5,
+    "globalAcceptance": "NOT_GRANTED",
+    "historicalC05": "CLOSED",
+    "performanceEngineering": "CLOSED",
+    "performanceResult": "NOT_CERTIFIED",
+    "mapTarget": "PENDING_ACCEPTANCE",
+    "devMerge": "NOT_AUTHORIZED",
+    "release": "NOT_AUTHORIZED",
+    "deploy": "NOT_AUTHORIZED"
+  },
+  "visualAgentReview": "PASS_AGENT_REVIEW",
+  "ownerVisualAcceptance": "NOT_ACCEPTED",
+  "results": {
+    "ui": {
+      "state": "PASS",
+      "passed": 41,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "job": 145151991435,
+      "cleanupJob": 145156720387,
+      "receipt": "ui-result.json"
+    },
+    "native": {
+      "state": "PASS",
+      "passed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "job": 145152018776,
+      "cleanupJob": 145154164499,
+      "receipt": "native-review.json"
+    },
+    "types": {
+      "state": "PASS",
+      "packages": 7,
+      "includesE2eTypes": true,
+      "receipt": "types-guards.json"
+    },
+    "guards": {
+      "incremental": "PASS",
+      "devBase": "PASS",
+      "atlasOwn": "NO_OP_DETECTION_ONLY",
+      "receipt": "types-guards.json"
+    },
+    "visual": {
+      "originals": 20,
+      "additionalUniqueFromCoordinator": 0,
+      "coordinatorOpenedSubset": 5,
+      "serializedGeometryCaptures": 13,
+      "withoutSerializedGeometryCaptures": 7,
+      "receipt": "visual-review.json"
+    }
+  },
+  "evidenceIndex": "saved-records.json",
+  "integrationProof": "integration.json",
+  "independentDocumentReview": {
+    "reviewer": "/root/atlas_ci_status",
+    "verdict": "PASS",
+    "scope": "Source identity, CI scope, reuse, negative baseline limits and remaining acceptance; no additional UI/native collection"
+  },
+  "documentationGuardCorrection": {
+    "initialCheckpoint": "38d16a3e405390b0ab81840cb1c6a4979b3473e4",
+    "negativeRuns": [
+      47368469913,
+      47368485938
+    ],
+    "finding": "agent-scratch",
+    "file": "historical-resume-baseline.log",
+    "resolution": "Removed raw tool-output log; retained the existing curated regression receipt and original job URL",
+    "ruleChanges": false,
+    "approvalLabels": false,
+    "productChanges": false
+  }
+}

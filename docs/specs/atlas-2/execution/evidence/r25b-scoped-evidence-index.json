@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.1",
+  "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+  "snapshot": "4163a2626b2edb2e362785cd95094347b145b9b4",
+  "runId": 46804356397,
+  "jobId": 143198496564,
+  "cleanupJobId": 143201889048,
+  "status": "FAILED",
+  "failure": "After resizing to1024x800 the bar remained62px; the spec incorrectly required it to grow beyond62px.",
+  "captures": [
+    {
+      "capture": "selected",
+      "durableFile": "r25b-bitmaps/dbf7105f3da8a5f6213dd0e8e49b901c98f20eaa7a89600b4d8d82bf8366d169.png",
+      "sha256": "dbf7105f3da8a5f6213dd0e8e49b901c98f20eaa7a89600b4d8d82bf8366d169",
+      "bytes": 292884,
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 800
+        },
+        "manifestId": "5422635ad46cc7ad55259dfa8051817069fa136525eaa453f93855fcfbff7b5b",
+        "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "contained": "false",
+        "main": {
+          "top": 133,
+          "bottom": 780,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 647,
+          "scrollTop": 80,
+          "clientHeight": 647,
+          "scrollHeight": 1304
+        },
+        "bar": {
+          "top": 133,
+          "bottom": 195,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 62
+        },
+        "map": {
+          "top": 306.96875,
+          "bottom": 1338.71875,
+          "left": 278,
+          "right": 1057.203125,
+          "width": 779.203125,
+          "height": 1031.75
+        },
+        "inspector": {
+          "top": 306.96875,
+          "bottom": 761.96875,
+          "left": 1073.203125,
+          "right": 1398,
+          "width": 324.796875,
+          "height": 455
+        },
+        "heading": {
+          "top": 346.96875,
+          "bottom": 481.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 135
+        },
+        "tabs": {
+          "top": 481.96875,
+          "bottom": 521.359375,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 39.390625
+        },
+        "actions": {
+          "top": 660.96875,
+          "bottom": 760.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 100
+        },
+        "body": {
+          "top": 521.359375,
+          "bottom": 660.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 139.609375,
+          "scrollTop": 0,
+          "clientHeight": 140,
+          "scrollHeight": 578
+        }
+      },
+      "rootVisualReview": "REVIEWED_FULL_SIZE"
+    },
+    {
+      "capture": "before-pin",
+      "durableFile": "r25b-bitmaps/4786f8e3e38a62e2d5eb2e838c38a089601d2c1b75d7fbde8f479a778d9f931f.png",
+      "sha256": "4786f8e3e38a62e2d5eb2e838c38a089601d2c1b75d7fbde8f479a778d9f931f",
+      "bytes": 285819,
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 800
+        },
+        "manifestId": "5422635ad46cc7ad55259dfa8051817069fa136525eaa453f93855fcfbff7b5b",
+        "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "contained": "false",
+        "main": {
+          "top": 133,
+          "bottom": 780,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 647,
+          "scrollTop": 0,
+          "clientHeight": 647,
+          "scrollHeight": 1304
+        },
+        "bar": {
+          "top": 133,
+          "bottom": 195,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 62
+        },
+        "map": {
+          "top": 386.96875,
+          "bottom": 1418.71875,
+          "left": 278,
+          "right": 1057.203125,
+          "width": 779.203125,
+          "height": 1031.75
+        },
+        "inspector": {
+          "top": 386.96875,
+          "bottom": 761.96875,
+          "left": 1073.203125,
+          "right": 1398,
+          "width": 324.796875,
+          "height": 375
+        },
+        "heading": {
+          "top": 426.96875,
+          "bottom": 561.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 135
+        },
+        "tabs": {
+          "top": 561.96875,
+          "bottom": 601.359375,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 39.390625
+        },
+        "actions": {
+          "top": 660.96875,
+          "bottom": 760.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 100
+        },
+        "body": {
+          "top": 601.359375,
+          "bottom": 660.96875,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 59.609375,
+          "scrollTop": 0,
+          "clientHeight": 60,
+          "scrollHeight": 578
+        }
+      },
+      "rootVisualReview": "REVIEWED_FULL_SIZE"
+    },
+    {
+      "capture": "scrolled-body",
+      "durableFile": "r25b-bitmaps/2ba32ab82db7bc05329e148e55db8307989be85ce0121fba20c4f322343f7b3c.png",
+      "sha256": "2ba32ab82db7bc05329e148e55db8307989be85ce0121fba20c4f322343f7b3c",
+      "bytes": 298628,
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 800
+        },
+        "manifestId": "5422635ad46cc7ad55259dfa8051817069fa136525eaa453f93855fcfbff7b5b",
+        "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "contained": "false",
+        "main": {
+          "top": 133,
+          "bottom": 780,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 647,
+          "scrollTop": 324,
+          "clientHeight": 647,
+          "scrollHeight": 1304
+        },
+        "bar": {
+          "top": 133,
+          "bottom": 195,
+          "left": 256,
+          "right": 1420,
+          "width": 1164,
+          "height": 62
+        },
+        "map": {
+          "top": 62.96875,
+          "bottom": 1094.71875,
+          "left": 278,
+          "right": 1057.203125,
+          "width": 779.203125,
+          "height": 1031.75
+        },
+        "inspector": {
+          "top": 211,
+          "bottom": 762,
+          "left": 1073.203125,
+          "right": 1398,
+          "width": 324.796875,
+          "height": 551
+        },
+        "heading": {
+          "top": 251,
+          "bottom": 386,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 135
+        },
+        "tabs": {
+          "top": 386,
+          "bottom": 425.390625,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 39.390625
+        },
+        "actions": {
+          "top": 661,
+          "bottom": 761,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 100
+        },
+        "body": {
+          "top": 425.390625,
+          "bottom": 661,
+          "left": 1074.203125,
+          "right": 1397,
+          "width": 322.796875,
+          "height": 235.609375,
+          "scrollTop": 342,
+          "clientHeight": 236,
+          "scrollHeight": 578
+        }
+      },
+      "rootVisualReview": "REVIEWED_FULL_SIZE"
+    }
+  ],
+  "outcome": {
+    "completed": false,
+    "primaryFailed": true,
+    "cleanupJoined": true
+  },
+  "pageErrors": [],
+  "cleanupErrors": [],
+  "archives": [
+    {
+      "source": "r25b-types-job.log",
+      "bytes": 68869,
+      "sha256": "4186d91c0025785c65fd85619a169f72d72ce3c90f5fa1c6a3000b9c4ad75942",
+      "durableFile": "r25b-types-job.log.gz",
+      "compressedBytes": 17295,
+      "compressedSha256": "78a91ac4a5f789ab68e1855a82ba1f4d4a9ef13461e3783cf8e75369ac63d47b",
+      "losslessRoundtrip": true
+    },
+    {
+      "source": "r25b-ui-job.log",
+      "bytes": 105209,
+      "sha256": "62fd4dbbb96ac5a00443d21870b18bca054f4d78c91b98bb770cd15655b38b43",
+      "durableFile": "r25b-ui-job.log.gz",
+      "compressedBytes": 24102,
+      "compressedSha256": "dfd9e6313dc7478b4f68e0157abd84878553d8e9f7f978cc1a45d82cd8465821",
+      "losslessRoundtrip": true
+    },
+    {
+      "source": "r25b-ui-artifacts/test-ci-evidence/playwright-runtime.json",
+      "bytes": 160897,
+      "sha256": "516956c02fd6e4ef649a8edffaf0698849b16968b967fc213cd5c888cd4331dc",
+      "durableFile": "r25b-ui-playwright-runtime.json.gz",
+      "compressedBytes": 40830,
+      "compressedSha256": "d54e8c97c8e1bbe7dc896e34ac7cb7bd470c93ea168ff5a3b2cc18ef6773f241",
+      "losslessRoundtrip": true
+    },
+    {
+      "source": "r25b-ui-atlas-v2-inspector-reading.json",
+      "bytes": 111659,
+      "sha256": "3f6fcbb04912501564561257c5a3ebf2cd6aa2ff310425f4e8e06523502c2416",
+      "durableFile": "r25b-inspector-reading.json.gz",
+      "compressedBytes": 25873,
+      "compressedSha256": "0becdea2e9603445d6b02a5ce43f4b5f50bef8121c8a82b9f3c9aa4fc2c2f72c",
+      "losslessRoundtrip": true
+    }
+  ],
+  "artifact": {
+    "id": 15568761211,
+    "zipBytes": 10582080,
+    "zipSha256": "271b88fe0a994e3ae0d51a5e3e3c056f409f8ef283bbe88c265418ee2dd94dac"
+  },
+  "limits": [
+    "Three rendered states validated before failure; the fourth capture and final close/reselection sequence were not reached.",
+    "The before-pin reading body is only60px high in this deliberately shorter window; text is clipped within the scroll area. This is retained, not declared full human UX acceptance.",
+    "No normal performance/C05/human/BASE acceptance."
+  ]
+}

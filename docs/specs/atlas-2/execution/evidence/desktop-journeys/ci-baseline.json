@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "atlas-ux-redesign",
+  "observedHead": "8f3d8c2499af7cd9537a062a05cd9a7a0887f105",
+  "lastProductCommit": "bac4b36322d684e22dcd742b322583d129d20f1e",
+  "sourceHandoff": "https://github.com/gustavomhss/hugr-orchestra/blob/8f3d8c2499af7cd9537a062a05cd9a7a0887f105/docs/specs/atlas-2/execution/HANDOFF-ASTRA-DESKTOP.md",
+  "constraints": {
+    "humanSessions": "0/5",
+    "acceptance": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performance": "NOT_CERTIFIED",
+    "firstMap2Seconds": "PENDING_ACCEPTANCE",
+    "performanceWork": "CLOSED_BY_OWNER",
+    "localTestsBuildsTypechecks": "NOT_RUN",
+    "githubMutations": "NONE"
+  },
+  "pullRequests": [
+    {
+      "number": 1836,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1836",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "head": "atlas-integration-r32",
+      "headSha": "b612c570fe8fd4127f2d81c2f6334eefd5a0313d",
+      "base": "dev",
+      "baseSha": "d0ba856b5a3d6c467f1c5dc916cbd5906b746f25"
+    },
+    {
+      "number": 1858,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1858",
+      "state": "closed",
+      "merged": true,
+      "base": "atlas-integration-r32",
+      "headSha": "0a86e5176ae273fdb4448cc2563e50a21562d0ff",
+      "mergeCommit": "7754950fd5cf523824c581afa77915756bd62f2d"
+    }
+  ],
+  "runs": [
+    {
+      "id": 47239059521,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47239059521",
+      "sha": "e2f20b0836b7a2ed02f561f6fbcb70e810bc221d",
+      "ref": "ci-run-linux-mx89hov9-e2f20b0",
+      "conclusion": "failure",
+      "testJob": 144725593886,
+      "cleanupJob": 144727796943,
+      "cleanupConclusion": "success",
+      "counts": {
+        "passed": 3,
+        "failed": 6
+      },
+      "observedFailure": "All six synthetic capture variants fail at atlas-v2-capture.helpers.ts:246: actual perspective-navigation options include knowledge, while expected options omit it.",
+      "passingReach": "Native isolated corpus test and two synthetic Genesis tests passed; these are not live Desktop or human evidence.",
+      "artifact": {
+        "id": 15789981854,
+        "bytes": 45052055,
+        "sha256": "2896e8c9a47db80408d25896be49726279264ee3401ef7cab8504f7bef2ddfc7"
+      }
+    },
+    {
+      "id": 47240171036,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47240171036",
+      "sha": "9626e618677f3f5dd5a9745b3f25581869bb95dc",
+      "parent": "6a242454962b12b6ca0f3a556012f53884e21d39",
+      "ref": "ci-run-linux-mx89rfbz-9626e61",
+      "conclusion": "failure",
+      "testJob": 144729398976,
+      "cleanupJob": 144731959836,
+      "cleanupConclusion": "success",
+      "counts": {
+        "passed": 3,
+        "failed": 6
+      },
+      "observedFailure": "All six synthetic capture variants fail at atlas-v2-capture.helpers.ts:246: expected options include map, while actual options are screens/flows/changes/proposals. Map is now a primary destination.",
+      "passingReach": "Native isolated corpus test and two synthetic Genesis tests passed; these are not live Desktop or human evidence.",
+      "artifact": {
+        "id": 15791561144,
+        "bytes": 45311183,
+        "sha256": "761ca43a073de4c26a2eb544949bfaf72c5cd2c335fbe75473a783be28746211"
+      }
+    },
+    {
+      "id": 47242045645,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47242045645",
+      "sha": "d193ecb3c4ba7e37d1590cdc345572087bde58fd",
+      "parent": "bac4b36322d684e22dcd742b322583d129d20f1e",
+      "onlySnapshotDelta": ".ci-run.json",
+      "ref": "ci-run-linux-mx8aciih-d193ecb",
+      "event": "push",
+      "attempt": 1,
+      "conclusion": "failure",
+      "testJob": 144735188871,
+      "cleanupJob": 144736477875,
+      "cleanupConclusion": "success",
+      "observedFailure": "The Playwright --list --reporter=json subprocess exits 1 before test execution. The workflow exception prints stderr but omits stdout, so its log does not disclose the internal collection error.",
+      "testsExecuted": false,
+      "artifact": {
+        "id": 15790704446,
+        "bytes": 590,
+        "files": 2,
+        "sha256": "e701ec730dcc6cd91c2a5a1cd3b8853b98e07dc4da3e5d37579fb0c7b2e3ba18"
+      },
+      "deduplication": "Located existing run after the launcher start timeout; no replacement run dispatched."
+    }
+  ],
+  "staticFindings": [
+    {
+      "severity": "blocking",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.data.ts",
+      "finding": "The newly added syntheticSnapshot.memory.orch[0] delivery record omits scope.",
+      "contractPath": "packages/schema/src/atlas-screen.ts",
+      "contract": "AtlasMemoryRecord.scope is required Schema.NullOr(Schema.String).",
+      "implication": "The top-level Schema.decodeUnknownSync(AtlasSnapshot) can abort Playwright collection for both imported specs.",
+      "classification": "STATIC_INFERENCE_NOT_EXECUTED_DIAGNOSIS",
+      "proposedFix": "Add scope: null to the repository logbook fixture, then confirm on Linux."
+    },
+    {
+      "severity": "blocking",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.helpers.ts",
+      "finding": "Perspective-navigation geometry helper still asserts the historical five-item secondary navigation.",
+      "proposedFix": "Validate the primary Code map destination and current four-item investigation navigation separately; preserve reachability, current-state, focus and geometry checks.",
+      "limit": "Do not blindly add knowledge or remove navigation assertions just to make the gate green."
+    }
+  ],
+  "launcher": {
+    "source": "script/test-ci.ts",
+    "workflow": ".github/workflows/test-ci.yml",
+    "trigger": "push to ci-run-linux-*",
+    "runner": "ubuntu-24.04",
+    "exactCommand": "bun run test:ci app e2e/orchestra/atlas-v2-capture.spec.ts e2e/orchestra/atlas-v2-genesis.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux --env ORCHESTRA_CHANNEL=prod",
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-genesis.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "behavior": "Creates an isolated tree snapshot plus .ci-run.json, verifies GitHub tree SHA equals local tree SHA, creates temporary commit/ref, binds run by branch and SHA, validates requested test selection, preserves Playwright artifacts, cleans up temporary ref.",
+    "linuxTypecheckRequest": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "typecheckSourceSnapshot": "a37ca0664f29c61729784263a78c82265ed083ff",
+    "unitTargets": [
+      "src/orchestra/chapters/atlas/v2/model.test.ts"
+    ],
+    "diagnosticGap": "Playwright selection stdout is written only after a successful selection; failed selection JSON is absent from the 590-byte final artifact."
+  },
+  "accessNotes": [
+    "Run-jobs collection endpoints timed out repeatedly. Commit check-runs endpoints supplied exact job IDs; individual job log reads succeeded.",
+    "No browser, Desktop Commander, native Desktop, live Genesis, production activation, merge or deployment was used."
+  ]
+}

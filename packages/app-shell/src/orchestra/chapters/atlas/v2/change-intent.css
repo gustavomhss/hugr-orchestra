@@ -1,0 +1,217 @@
+.ati-intent {
+  margin-block: 28px 8px;
+  border-block: 1px solid var(--mx-line);
+  padding-block: 24px;
+}
+.ati-intent > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.ati-intent h2 {
+  margin-block: 8px;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
+}
+.ati-intent p {
+  margin: 0;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.75;
+  max-inline-size: 80ch;
+}
+.ati-intent > header > .mx-btn {
+  flex-shrink: 0;
+}
+.ati-intent-declaration > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: 20px;
+  padding-block: 14px;
+  border-block-start: 1px solid var(--mx-line);
+  color: var(--mx-strong);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--orchestra-font-size-sm);
+}
+.ati-intent-declaration > summary::-webkit-details-marker {
+  display: none;
+}
+.ati-intent-declaration > summary > code {
+  margin-inline-start: auto;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+}
+.ati-intent-declaration > summary > .wf-ic {
+  color: var(--mx-dim);
+  flex-shrink: 0;
+}
+.ati-intent-declaration[open] > summary > .wf-ic {
+  transform: rotate(180deg);
+}
+.ati-intent-source {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  margin-block: 24px 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.ati-intent-source > .wf-ic {
+  color: var(--mx-dim);
+  margin-block-start: 3px;
+  flex-shrink: 0;
+}
+.ati-intent-source > div {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  min-inline-size: 0;
+}
+.ati-intent-source strong {
+  color: var(--mx-strong);
+  font-weight: 500;
+  font-size: var(--orchestra-font-size-sm);
+}
+.ati-intent-source code {
+  font: 400 var(--orchestra-font-size-xs) / 1.6 var(--mx-mono);
+  overflow-wrap: anywhere;
+  color: var(--mx-dim);
+}
+.ati-intent-source details {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+}
+.ati-intent-source summary {
+  cursor: pointer;
+}
+.ati-intent-source details code {
+  display: block;
+  margin-block-start: 8px;
+}
+.ati-intent-packages {
+  display: grid;
+  margin-block-start: 20px;
+}
+.ati-intent-packages > details {
+  border-block-start: 1px solid var(--mx-line);
+}
+.ati-intent-packages > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 17px;
+  cursor: pointer;
+  list-style: none;
+}
+.ati-intent-packages > details > summary::-webkit-details-marker {
+  display: none;
+}
+.ati-intent-packages > details > summary > span {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-inline-size: 0;
+}
+.ati-intent-packages > details > summary strong {
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
+}
+.ati-intent-packages > details > summary :is(code, small) {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.6;
+}
+.ati-intent-packages > details > summary code {
+  font-family: var(--mx-mono);
+}
+.ati-intent-packages > details > summary > .wf-ic {
+  color: var(--mx-dim);
+  flex-shrink: 0;
+}
+.ati-intent-packages > details[open] > summary > .wf-ic {
+  transform: rotate(180deg);
+}
+.ati-intent-package-body {
+  padding-block: 0 22px;
+}
+.ati-intent-package-body > ul {
+  display: grid;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.ati-intent-package-body li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+}
+.ati-intent-package-body li > .wf-ic {
+  flex-shrink: 0;
+  color: var(--mx-dim);
+}
+.ati-intent-package-body li > div {
+  display: grid;
+  gap: 5px;
+  min-inline-size: 0;
+  flex: 1;
+}
+.ati-intent-package-body li code {
+  color: var(--mx-strong);
+  font: 400 var(--orchestra-font-size-xs) / 1.7 var(--mx-mono);
+  overflow-wrap: anywhere;
+}
+.ati-intent-package-body li small {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  overflow-wrap: anywhere;
+}
+.ati-intent nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 16px;
+}
+.ati-intent footer {
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: 20px;
+}
+.ati-intent .ati-intent-error {
+  color: var(--mx-bad);
+  margin-block-start: 18px;
+}
+@container atlas-narrative (max-width: 700px) {
+  .ati-intent > header {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ati-intent-source {
+    flex-wrap: wrap;
+  }
+  .ati-intent-source > div {
+    flex-basis: calc(100% - 36px);
+  }
+  .ati-intent-packages > details > summary {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ati-intent-packages > details > summary > span {
+    flex-basis: calc(100% - 36px);
+  }
+  .ati-intent-packages > details > summary > small {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .ati-intent-package-body li {
+    flex-wrap: wrap;
+  }
+  .ati-intent-package-body li > div {
+    flex-basis: calc(100% - 36px);
+  }
+}

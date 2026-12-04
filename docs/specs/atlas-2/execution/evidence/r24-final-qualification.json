@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-final-qualification",
+  "documentState": "PUBLISHED_SOURCE_BOUND_RECORD",
+  "recordedAt": "2026-12-02T02:46:52.677345+00:00",
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+  "status": "NATIVE_PRODUCER_BOUNDARY_PASS_NORMAL_FINAL_INCOMPLETE",
+  "campaignAcceptance": "NOT_GRANTED",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+  "nativeQuality": {
+    "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+    "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+    "runId": 46787827795,
+    "status": "PASS",
+    "counts": {
+      "nativeFiles": {
+        "passed": 596,
+        "skipped": 2,
+        "failed": 0,
+        "total": 598
+      },
+      "nativeTests": {
+        "passed": 4594,
+        "skipped": 17,
+        "todo": 3,
+        "failed": 0,
+        "total": 4614
+      },
+      "outerBun": {
+        "passed": 1,
+        "failed": 0,
+        "assertions": 80,
+        "tests": 1,
+        "files": 1
+      }
+    },
+    "nativeTypecheck": "PASS",
+    "nativeGuardsPassed": 13,
+    "receipt": "r23-native-quality-review.json",
+    "reuse": "R23 native source and R24 native source are identical; the R24 source audit proves this scope."
+  },
+  "producer": {
+    "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+    "snapshot": "e295dd2d9cbf9b37c058d54c1b8fbe7dd3aa6192",
+    "runId": 46787838274,
+    "artifactId": 15560268560,
+    "status": "PASS",
+    "sourceInputs": 374,
+    "locks": 2,
+    "promotedOutputs": 24,
+    "changedOutputs": [
+      "modules/atlas/boundary/src/generated/surface.js"
+    ],
+    "unchangedPublicDeclarations": 14,
+    "receipt": "r23-generated-review.json",
+    "independentReview": "r23-generated-independent-review.json",
+    "rootReview": "r23-generated-root-review.json",
+    "provenance": "r23-generated-provenance.json"
+  },
+  "boundary": {
+    "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "snapshot": "dafe0209d646be431c500281fe510c55208647d7",
+    "runId": 46789404634,
+    "status": "PASS",
+    "counts": {
+      "passed": 6,
+      "failed": 0,
+      "assertions": 203,
+      "tests": 6,
+      "files": 2
+    },
+    "cleanup": "PASS",
+    "receipt": "r24-boundary-review.json",
+    "independentReview": "r24-boundary-independent-review.json"
+  },
+  "types": {
+    "executedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+    "runId": 46783378877,
+    "status": "PASS_WITH_EXACT_INPUT_REUSE",
+    "passed": 3,
+    "failed": 0,
+    "filtered": 0,
+    "receipt": "r22-types-review.json",
+    "limit": "Consumer source/configuration scopes and all 14 native public declarations remain byte-identical; changed native implementation has its own R23 suite."
+  },
+  "measurement": {
+    "executedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+    "runId": 46783388474,
+    "status": "PASS_INSTRUMENTATION_ONLY_WITH_EXACT_INPUT_REUSE",
+    "passed": 1,
+    "failed": 0,
+    "retries": 0,
+    "actualPngsReviewed": 2,
+    "nativeEvidence": false,
+    "productionStore": false,
+    "performanceQualification": false,
+    "receipt": "r22-measurement-review.json",
+    "rootReview": "r22-measurement-root-review.json"
+  },
+  "wholeCheckout": {
+    "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+    "runId": 46793990336,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+    "status": "FINAL_INCOMPLETE",
+    "qualification": "NOT_CERTIFIED",
+    "plannedObservations": 306,
+    "observedObservations": 68,
+    "p95": {
+      "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+      "repeatEachIndex": 0,
+      "indexedFirstUsefulMap": {
+        "observed": 34,
+        "budgetP95ms": 2000,
+        "usefulBitmapReceiptP95ms": 6873.20000000007
+      },
+      "cachedScope": {
+        "observed": 34,
+        "budgetP95ms": 500,
+        "usefulBitmapReceiptP95ms": 741.3000000000466
+      },
+      "localSelection": {
+        "observed": 0,
+        "budgetP95ms": 100,
+        "usefulBitmapReceiptP95ms": null
+      },
+      "qualification": "NOT_CERTIFIED"
+    },
+    "receipt": "r24-performance-review.json",
+    "protocolChanged": false,
+    "measurementMeaning": "The useful bitmap receipt is a conservative upper bound including automation, assertions and screenshot receipt. It is not physical paint latency; an over-target bound is not by itself a measured paint violation.",
+    "runConclusion": "failure",
+    "plannedSamples": 306,
+    "attemptedSamples": 68,
+    "observedSamples": 68,
+    "failedSamples": 0,
+    "notAttemptedSamples": 238,
+    "formalSummary": {
+      "passed": 0,
+      "failed": 1,
+      "didNotRun": 2,
+      "flaky": 0
+    },
+    "completedSampleRepeats": 0,
+    "attemptedRepeatIndices": [
+      0
+    ],
+    "terminalReviewCompleted": true,
+    "recordState": "TERMINAL_REVIEWED_DRAFT_UNPUBLISHED",
+    "firstWarmupFailure": {
+      "stage": "first local-selection warmup, before any measured selection sample",
+      "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "assertion": "inspector.toBeInViewport({ratio:0.5})",
+      "expectedMinimumRatio": 0.5,
+      "observedInspectorRatio": 0.3390847146511078,
+      "selectedCardRatio": 0.9952256679534912,
+      "timeoutMs": 10000,
+      "cssCauseEstablishedByThisReceipt": false
+    },
+    "partialP95": {
+      "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+      "repeatEachIndex": 0,
+      "indexedFirstUsefulMap": {
+        "observed": 34,
+        "budgetP95ms": 2000,
+        "usefulBitmapReceiptP95ms": 6873.20000000007
+      },
+      "cachedScope": {
+        "observed": 34,
+        "budgetP95ms": 500,
+        "usefulBitmapReceiptP95ms": 741.3000000000466
+      },
+      "localSelection": {
+        "observed": 0,
+        "budgetP95ms": 100,
+        "usefulBitmapReceiptP95ms": null
+      },
+      "qualification": "NOT_CERTIFIED"
+    },
+    "nativeCleanupConfirmedRepeatIndices": [
+      0
+    ],
+    "cleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "sourceStoreHashesVerified": true,
+    "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+    "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION",
+    "budgetsChanged": false,
+    "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+    "attemptedObservations": 68,
+    "failedMeasuredObservations": 0,
+    "notAttemptedObservations": 238,
+    "summaryPortuguese": "R24 terminou FINAL_INCOMPLETE / NOT_CERTIFIED: 1 teste com falha e 2 não executados; 68 observações de 306 previstas, 0 falhas entre as amostras medidas e 238 não tentadas. O primeiro aquecimento de seleção de atlas-api.ts falhou na visibilidade do inspector (0,3390847; mínimo 0,5). Na repetição 0, 34 aberturas tiveram p95 do recibo de bitmap 6.873,2 ms e 34 trocas de escopo 741,3 ms; não houve seleção medida. Os 68 relógios/PNGs foram verificados, os mapas observados são úteis e o cleanup nativo passou para repeat 0. Esses limites superiores parciais não certificam a campanha nem provam violação do paint real.",
+    "evidenceIndex": "r24-performance-evidence-index.json",
+    "bitmapReview": "r24-bitmap-root-review.json"
+  },
+  "reuse": {
+    "audit": "r24-source-reuse-audit.json",
+    "proof": "r24-source-scope-proof.json",
+    "previousAudit": "r22-source-reuse-audit.json",
+    "scope": "Incremental composition over the exact R24 source; previous runtime failures and metrics remain attributed to their executed sources."
+  },
+  "integration": {
+    "preflight": "r24-integration-preflight.json",
+    "devIntegrated": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+    "mergeOrDeployPerformed": false
+  },
+  "external": {
+    "C05": "NOT_VERIFIABLE",
+    "humanSessions": {
+      "completed": 0,
+      "required": 5
+    },
+    "sourceDiscovery": "mac-store-source-search.json",
+    "userUploadRequiredForRepeatedDiscovery": false,
+    "limit": "Located Genesis and legacy stores do not establish a compatible readable, enumerated current-project projection with the required zero-fact object."
+  },
+  "preservedEvidence": [
+    {
+      "path": "r23-native-quality-review.json",
+      "bytes": 16954,
+      "sha256": "6407067d9cb7bf8d7d71394878b7060a04717f66a66af24c4d8e47875811420b"
+    },
+    {
+      "path": "r24-boundary-review.json",
+      "bytes": 14612,
+      "sha256": "2422633baf60c6a151992a35d17a55c6ef2d4895e0d41fa2139e08869cd9cd0b"
+    },
+    {
+      "path": "r24-boundary-independent-review.json",
+      "bytes": 4053,
+      "sha256": "108a229d77e70a6f4df9d3efb95eb42f8dd6f10def9c50206c113ea37481db17"
+    },
+    {
+      "path": "r24-source-reuse-audit.json",
+      "bytes": 23670,
+      "sha256": "da8bc5f71b44e8d40244c8864121528474e8d99bb13e35a831113236e5bef59d"
+    },
+    {
+      "path": "r24-source-scope-proof.json",
+      "bytes": 16774,
+      "sha256": "a41690721400badc790c4a5f871f04e84798a05e248da42e4596e555a84d0f64"
+    },
+    {
+      "path": "r24-performance-review.json",
+      "bytes": 34264,
+      "sha256": "6f303c85f5b2644b81a991c68d6dceecea2b2cd7a55968b3a742707e692ea5cf"
+    },
+    {
+      "path": "r24-performance-review-plan.json",
+      "bytes": 8189,
+      "sha256": "e8218a57b5b3faac4b74ec7c30dc34e7369fecd0d951ecfb107d22022177c485"
+    },
+    {
+      "path": "r24-performance-binding.json",
+      "bytes": 20754,
+      "sha256": "b94c9d575c745bf99d67b69f03ef08380b62249b70f73e85ea285a59289d2460"
+    },
+    {
+      "path": "r24-source-original-store-hashes.json",
+      "bytes": 1134,
+      "sha256": "ee2b5cfa9a2d210b12e3fe5ed6b15d2c89fcc99d2fda6d12d6d203d22f718217"
+    },
+    {
+      "path": "r24-sample-audit.json",
+      "bytes": 71824,
+      "sha256": "21d1827933f3c988b343aa6616574c739c809a1080b27cac6e63f4e5952980e8"
+    },
+    {
+      "path": "r24-performance-additional-integrity.json",
+      "bytes": 898,
+      "sha256": "63291427ca90d1b95837ed122f250f84cec74d9396be11d238e20f250b3093a9"
+    },
+    {
+      "path": "r24-bitmap-observation-map.json",
+      "bytes": 48103,
+      "sha256": "574a02781cd691af589f8eb83a7f0f80e4509d8a3042b07f9927329e4cfb9bcf"
+    },
+    {
+      "path": "r24-bitmap-root-review.json",
+      "bytes": 4496,
+      "sha256": "9bdb0dc989ea9975fbb737375aa081b64ebfb6a7fb7e7e4736c049c2fbe93faa"
+    },
+    {
+      "path": "r24-native-progress.json",
+      "bytes": 13999,
+      "sha256": "9b2bbf186921df44e453b0567fb3a646f6abd367b3ab20b5954aec7f25dce8cd"
+    },
+    {
+      "path": "r24-performance-trace-review.json",
+      "bytes": 128057,
+      "sha256": "a2953303803b25cd2f37580b75f10439ea3d7af1744ad2d322093cc9e02d1501"
+    },
+    {
+      "path": "r24-performance-artifact-inventory.json",
+      "bytes": 38601,
+      "sha256": "83b0542a11e1c195d84f0bc4ac2eb986084b26d462c4c932e80cb4125057a0d4"
+    },
+    {
+      "path": "r24-performance-artifact-metadata.json",
+      "bytes": 1026,
+      "sha256": "6fddcb6c2d788c73f1f9949051525b8c8c82e66faaa1537e6c2d5556854f5802"
+    },
+    {
+      "path": "r24-performance-receipt.json.gz",
+      "bytes": 45124,
+      "sha256": "573f14d8b3dc6599a2f6dafc247e908a11fa2556da3deea9a3a69dedb91a1cf9"
+    },
+    {
+      "path": "r24-performance-partial-receipt.json.gz",
+      "bytes": 38318,
+      "sha256": "cf006b28eaea1a3eef56471db386bbb04a942c1b43fe4af33cc133bd21b2532a"
+    },
+    {
+      "path": "r24-native-receipt.json",
+      "bytes": 173488,
+      "sha256": "16ad1a51cb6ed518455929d60c393e08db25b13f6569223b452facb4e04ab813"
+    },
+    {
+      "path": "r24-native-process-exit.json",
+      "bytes": 783,
+      "sha256": "aee194012e90138b4ec7cba18fb7d51adb27681c57df6d22b42fc8f1a77f790d"
+    },
+    {
+      "path": "r24-native-preparation-receipt.json",
+      "bytes": 14155,
+      "sha256": "57622c0221c2e73501c0ee727f632281bb1115410ef45f0edce631d17b580ff9"
+    },
+    {
+      "path": "r24-performance-job.log.gz",
+      "bytes": 31357,
+      "sha256": "63f6beb1d76e2b07d86adbd69fb03127a3da87001e32e8c3bb67a1c7a7236ef0"
+    },
+    {
+      "path": "r24-playwright-selection.json",
+      "bytes": 4248,
+      "sha256": "cd02ccaf3b176c98194b8fa2f7fe6eea86b17286d70b59257541bdefb88da520"
+    },
+    {
+      "path": "r24-playwright-runtime.json.gz",
+      "bytes": 13032,
+      "sha256": "d678c826392cf9fcbcbf752ff4890c4509c654708cd826ff4994a256bc27993e"
+    },
+    {
+      "path": "r24-bitmaps/79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c.png",
+      "bytes": 315196,
+      "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c"
+    },
+    {
+      "path": "r24-bitmaps/6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd.png",
+      "bytes": 313117,
+      "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd"
+    },
+    {
+      "path": "r24-bitmaps/6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f.png",
+      "bytes": 313128,
+      "sha256": "6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f"
+    },
+    {
+      "path": "r24-bitmaps/c0b5ff1cfde5b587fa596b3c25d8a922a78bbe204809a83bc6a3b543c3926b58.png",
+      "bytes": 351225,
+      "sha256": "c0b5ff1cfde5b587fa596b3c25d8a922a78bbe204809a83bc6a3b543c3926b58"
+    },
+    {
+      "path": "r24-evidence-source-manifest.json",
+      "bytes": 11082,
+      "sha256": "ccb3f941ab910116a36463eb6881ca68f11f3816664215c0e1ea52ef197029b1"
+    },
+    {
+      "path": "r24-performance-api-terminal.json",
+      "bytes": 21977,
+      "sha256": "cceb5074ec921a84b76e2295ebd47c4a23fad915c587a1255bc093e00ca450fb"
+    }
+  ],
+  "losslessJobLogs": [
+    {
+      "compressed": {
+        "path": "r23-native-quality-job.log.gz",
+        "bytes": 52811,
+        "sha256": "822a4e21690a316c6471998a1f425dc72f28ca7b46f2a3e9f00e7f341537a490"
+      },
+      "uncompressed": {
+        "path": "r23-native-quality-job.log",
+        "bytes": 423368,
+        "sha256": "6c1ea4bc7bf2ccbfa903ef5fbf0575e10ccd56df3a3dcb1017ebd6a557c4b02e"
+      }
+    },
+    {
+      "compressed": {
+        "path": "r24-boundary-job.log.gz",
+        "bytes": 18084,
+        "sha256": "c6db7b35bca71ed7e3b7473dff0021990534550c49a3466bdf720f5dab5436d0"
+      },
+      "uncompressed": {
+        "path": "r24-boundary-job.log",
+        "bytes": 71602,
+        "sha256": "38788b7ed03aea23a68e573edaea7264df5e82ea7fb16130741a8028f0ab7309"
+      }
+    },
+    {
+      "compressed": {
+        "path": "r24-performance-job.log.gz",
+        "bytes": 31357,
+        "sha256": "63f6beb1d76e2b07d86adbd69fb03127a3da87001e32e8c3bb67a1c7a7236ef0"
+      },
+      "uncompressed": {
+        "logicalName": "r24-performance-job.log",
+        "bytes": 189248,
+        "sha256": "c9f5ac91c05d9c1f4c27742abdea1bb9b73ae025ee88b0772fb362dd5ff9cb77"
+      },
+      "roundTripVerified": true
+    }
+  ],
+  "localTestsTypechecksOrProductBuilds": false,
+  "campaignState": "IN_PROGRESS",
+  "performanceEvidenceIndex": {
+    "path": "r24-performance-evidence-index.json",
+    "bytes": 26411,
+    "sha256": "d7cf45f9bf668fc8d5a9b6394b09331c10b39d223e633244b3d91bd976f58da9"
+  },
+  "losslessEvidence": [
+    {
+      "compressed": {
+        "path": "r24-performance-receipt.json.gz",
+        "bytes": 45124,
+        "sha256": "573f14d8b3dc6599a2f6dafc247e908a11fa2556da3deea9a3a69dedb91a1cf9"
+      },
+      "uncompressed": {
+        "logicalName": "atlas-performance-receipt.json",
+        "bytes": 1751421,
+        "sha256": "4c2d29ff5909e57de464a6f747dc89b191a1b0ec726a4cc3828886927a09a439"
+      },
+      "roundTripVerified": true
+    },
+    {
+      "compressed": {
+        "path": "r24-performance-partial-receipt.json.gz",
+        "bytes": 38318,
+        "sha256": "cf006b28eaea1a3eef56471db386bbb04a942c1b43fe4af33cc133bd21b2532a"
+      },
+      "uncompressed": {
+        "logicalName": "atlas-performance-partial-receipt.json",
+        "bytes": 1560066,
+        "sha256": "224dcb7d56adc53fea7afa78b3af6582a73525a67e65e3dbce814d0977199c96"
+      },
+      "roundTripVerified": true
+    },
+    {
+      "compressed": {
+        "path": "r24-performance-job.log.gz",
+        "bytes": 31357,
+        "sha256": "63f6beb1d76e2b07d86adbd69fb03127a3da87001e32e8c3bb67a1c7a7236ef0"
+      },
+      "uncompressed": {
+        "logicalName": "r24-performance-job.log",
+        "bytes": 189248,
+        "sha256": "c9f5ac91c05d9c1f4c27742abdea1bb9b73ae025ee88b0772fb362dd5ff9cb77"
+      },
+      "roundTripVerified": true
+    },
+    {
+      "compressed": {
+        "path": "r24-playwright-runtime.json.gz",
+        "bytes": 13032,
+        "sha256": "d678c826392cf9fcbcbf752ff4890c4509c654708cd826ff4994a256bc27993e"
+      },
+      "uncompressed": {
+        "logicalName": "playwright-runtime.json",
+        "bytes": 97636,
+        "sha256": "ee33d5cce48d18ffedeaf9e1416d84cc5899beadd233f0881a600627c61396da"
+      },
+      "roundTripVerified": true
+    }
+  ],
+  "preservationLimits": [
+    "All copies preserve original bytes or verify lossless gzip decompression against original SHA256.",
+    "Only the independent review destination is renamed to the canonical r24-performance-review.json already required by current documents.",
+    "Immutable receipts retain their original scratch/CI source names; this index maps those sources to durable destinations.",
+    "The artifact ZIP and full trace ZIP are not added to the publication draft. Their hashes and derived timing/assertion evidence remain recorded.",
+    "Existing bitmap index/root review and all 4 content-addressed PNGs are retained without rewriting their bytes."
+  ],
+  "documentationConsolidation": {
+    "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+    "productSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "scope": "Continuation, six work-package files, campaign, RESUME and durable reviewed receipts; no product/test/configuration changes.",
+    "review": "r24-document-consolidation-review.json",
+    "staticGuards": "r24-document-consolidation-guards.json"
+  }
+}

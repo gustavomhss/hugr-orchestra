@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-runner-debug-archive-recovery",
+  "recordedAt": "2026-12-01T20:30:38.887Z",
+  "status": "RECEIVED_ARCHIVE_EMPTY_DIAGNOSTIC_CONTENT_PENDING",
+  "source": "915147eca83465d7168913b249b9e9298235fc9b",
+  "priorEvidenceCommit": "507fdd193c004ba41ece0791235e64507dc98edf",
+  "historicalObservation": "r12-runner-debug-results.json",
+  "expectedRun": {
+    "runId": 46684565340,
+    "attempt": 2,
+    "jobId": 142783736996,
+    "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996"
+  },
+  "uploadedArchive": {
+    "name": "logs_126263201817.zip",
+    "bytes": 22,
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+    "validZipStructure": true,
+    "entryCount": 0,
+    "uncompressedBytes": 0,
+    "eocdHex": "504b0506000000000000000000000000000000000000",
+    "crcResult": "NO_ENTRIES_TO_CHECK",
+    "status": "VALID_EMPTY_ZIP_NO_DIAGNOSTICS",
+    "contentsRead": true,
+    "runnerLogs": 0,
+    "workerLogs": 0,
+    "nestedArchives": 0,
+    "runBindingRecoveredFromContents": false,
+    "bindingLimit": "The filename and task history identify the expected download, but the empty bytes cannot independently attest run, attempt, job or snapshot."
+  },
+  "providerFinalState": {
+    "runStatus": "completed",
+    "runConclusion": "cancelled",
+    "runUpdatedAt": "2026-12-01T17:01:15Z",
+    "jobStatus": "completed",
+    "jobConclusion": "cancelled",
+    "jobStartedAt": "2026-12-01T16:05:55Z",
+    "jobCompletedAt": "2026-12-01T17:00:55Z",
+    "jobDurationSeconds": 3300,
+    "testStep": {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 21,
+      "started_at": "2026-12-01T16:11:01Z",
+      "completed_at": "2026-12-01T16:13:33Z"
+    },
+    "uploadStep": {
+      "name": "Upload Playwright evidence",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 26,
+      "started_at": "2026-12-01T16:13:33Z",
+      "completed_at": "2026-12-01T16:13:33Z"
+    },
+    "lastPublishedCompleteJobStep": {
+      "name": "Complete job",
+      "status": "in_progress",
+      "conclusion": null,
+      "number": 53,
+      "started_at": "2026-12-01T16:13:33Z",
+      "completed_at": null
+    },
+    "cleanupJob": {
+      "id": 142823739953,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T17:01:14Z"
+    },
+    "uiAnnotation": {
+      "jobId": 142783736996,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+      "text": "The job has exceeded the maximum execution time of 45m0s",
+      "retrieval": "Expanded Open job annotations through the official GitHub job UI"
+    },
+    "terminalReason": "FINAL_PROVIDER_JOB_TIMEOUT_CONFIRMED",
+    "stepStateLimit": "The terminal job is cancelled; its retained Complete job step payload remains in_progress. That field does not mean the completed job is still active."
+  },
+  "causalAssessment": {
+    "terminalCancellation": "GitHub explicitly reports exceeding the45-minute maximum execution time. The job API reports55minutes total duration; no unsupported cause is inferred from the extra duration.",
+    "earlierTestSIGTERM": "UNKNOWN",
+    "distinction": "Run tests ended with failure at16:13:33Z, before the final cancellation at17:00:55Z. The later maximum-time annotation does not establish what caused the earlier SIGTERM/143 or the missing process return.",
+    "nativeOSProcessCreation": "NOT_VERIFIED",
+    "resourceExhaustion": "NOT_ESTABLISHED",
+    "humanCancellation": "NOT_ESTABLISHED"
+  },
+  "artifacts": {
+    "totalCount": 0,
+    "benchmarkSamplesRecovered": 0,
+    "qualifiedRepetitions": 0,
+    "C05ZeroFacts": null,
+    "nativeStorePreservation": "NOT_VERIFIED"
+  },
+  "freshPostCompletionDownload": {
+    "fileName": "logs_126263201817 (1).zip",
+    "route": "Native Browser download event from the same attempt2 archive link after terminal cancellation",
+    "reportedDownloaded": true,
+    "contentsRead": false,
+    "sha256": null,
+    "size": null
+  },
+  "retrievalLimitations": {
+    "finalJobLogConnector": "Transport closed",
+    "downloadInspection": "Browser URL policy blocked the internal Downloads page protocol; no workaround attempted."
+  },
+  "independentReview": {
+    "record": "r12-debug-archive-independent-review.json",
+    "sha256": "f92d54a148555a1825b988f780a174e5053358f64d45155f5014538f03d858f7"
+  },
+  "nextRequiredInput": {
+    "kind": "ATTACH_FRESH_POST_COMPLETION_ARCHIVE",
+    "fileName": "logs_126263201817 (1).zip",
+    "reason": "Fresh download was reported by the browser after job completion. Its bytes are outside the executor and remain uninspected. The original attached archive was successfully inspected but contains no diagnostic content.",
+    "permissionRequested": false
+  },
+  "actions": {
+    "localTests": false,
+    "newCiDispatched": false,
+    "workflowChanged": false,
+    "productChanged": false,
+    "thresholdsChanged": false,
+    "policyWorkaroundAttempted": false
+  },
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "campaignAcceptance": "NOT_GRANTED",
+  "retrievalControl": {
+    "jobId": 142823739953,
+    "scope": "Same attempt cleanup job only",
+    "status": "LOG_AVAILABLE",
+    "bytes": 6624,
+    "sha256": "9859d6659eb6fafe1c0f70eb4b9a55399c83590d8fa0329eeb3c3cbc3bcc6470",
+    "limit": "The connector recovered cleanup logs; it still failed for the benchmark job. These different-runner cleanup diagnostics do not establish the benchmark shutdown cause."
+  }
+}

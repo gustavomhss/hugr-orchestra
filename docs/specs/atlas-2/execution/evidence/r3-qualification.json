@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "round": "resume-r3",
+  "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+  "sourceTree": "71e6f8b97088db40080e7c1c31166a63c774f1c5",
+  "lanes": [
+    {
+      "name": "budgets",
+      "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "sourceTree": "71e6f8b97088db40080e7c1c31166a63c774f1c5",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-budgets.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "ebddabb9aacbfe3aa74378de062f350237424603",
+      "snapshotTree": "2fc9294cd137362e6a9e1ad35c796dcee9b05e5f",
+      "branch": "ci-run-linux-atlas-f6d98e0-budgets",
+      "state": "DISPATCHED",
+      "snapshot": "4fe6d7141b42b36b1286763a1545cdab20d7e2c8",
+      "runId": 46589112026,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46589112026",
+      "status": "completed",
+      "conclusion": "failure",
+      "qualification": "FAIL_FIXED_INITIAL_BUDGET",
+      "jobId": 142442237434,
+      "evidence": "r3-budgets-review.json",
+      "results": [
+        {
+          "kind": "initial",
+          "count": 20,
+          "p95Ms": 2114.093,
+          "budgetMs": 2000,
+          "qualified": false
+        },
+        {
+          "kind": "selection",
+          "count": 40,
+          "p95Ms": 93.204,
+          "budgetMs": 100,
+          "qualified": true
+        },
+        {
+          "kind": "cachedScope",
+          "count": 40,
+          "p95Ms": 52.764,
+          "budgetMs": 500,
+          "qualified": true
+        }
+      ]
+    }
+  ],
+  "existingRuns": [
+    {
+      "name": "visual",
+      "runId": 46588667026,
+      "snapshot": "4118a758e8e9b0c0656d5f5ab30e886f4f948823",
+      "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "snapshotTree": "d8d577aac2aebb144f19b8c9e06ee343f14258c7",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "testsPassed": 7,
+      "review": "r3-visual-review.json",
+      "reviewedPngs": 16,
+      "pngHashesChecked": 209
+    },
+    {
+      "name": "whole-checkout",
+      "runId": 46588673535,
+      "snapshot": "71d87a0ad444ee20ac28da589c82406c10cab128",
+      "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "snapshotTree": "ab1cd8d3f5ec6b314ce842f622f54d46bd4ebe28",
+      "status": "completed",
+      "conclusion": "failure",
+      "qualification": "INCOMPLETE_RUNNER_SHUTDOWN",
+      "evidence": "r3-whole-checkout-results.json",
+      "samplesRecovered": 0
+    }
+  ],
+  "reusedCore": {
+    "source": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+    "runId": 46587764063,
+    "snapshot": "464f125d1184fdd93456737b7e8e566301687874",
+    "testsPassed": 14,
+    "assertions": 147,
+    "reason": "Current source differs only in visual capture helper; all Core production and test bytes identical"
+  },
+  "reusedTypes": {
+    "source": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+    "runId": 46588172675,
+    "snapshot": "4ef0d00e95e98842c123caec5fce19fd31582736",
+    "testsPassed": 3,
+    "reason": "Current delta is one selector literal in E2E capture helper"
+  },
+  "kind": "atlas-continuation-ci-qualification",
+  "status": "BUDGET_FAIL_WHOLE_CHECKOUT_INCOMPLETE",
+  "campaignAcceptance": "NOT_GRANTED",
+  "limits": [
+    "The slower runner changed CPU model relative to R2; correlation is not a causal allocation to hardware or one source edit.",
+    "The fixed initial budget failed with all100 samples retained; no outlier removal or changed threshold.",
+    "Core/types reuse refers to c2dd with unchanged Core/type-relevant bytes at f6.",
+    "No human sessions were collected."
+  ]
+}

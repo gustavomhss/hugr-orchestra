@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "status": "TERMINAL_REVIEW_COMPLETE_FOCAL_FAIL_PRESERVED",
+  "createdAtUtc": "2026-12-02T03:57:31.114186+00:00",
+  "reviewer": "atlas_r18_review",
+  "round": "R25.1",
+  "binding": {
+    "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+    "snapshot": "4163a2626b2edb2e362785cd95094347b145b9b4",
+    "snapshotTree": "ab2fa00fa364e9a100f252589899f841b6704d9f",
+    "runId": 46804356397,
+    "jobId": 143198496564,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46804356397",
+    "oneCommitAheadOfSource": true,
+    "onlySnapshotDelta": [
+      ".ci-run.json"
+    ],
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-inspector.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "artifactAndRuntimeBindingMatch": true,
+    "workers": 1,
+    "repeatEach": 1,
+    "retries": 0,
+    "bundle": "production",
+    "apiEvidence": {
+      "path": "r25b-ui-binding-api.json",
+      "bytes": 4076,
+      "sha256": "e3ed54c6aebded3b8034155fe32f1a491700c8f5242c79ce9080dc3121fec036"
+    }
+  },
+  "result": {
+    "pass": 0,
+    "fail": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "durationMs": 21711,
+    "runtimeStats": {
+      "startTime": "2026-12-02T03:48:10.878Z",
+      "duration": 56320.255,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "failure": {
+      "file": "orchestra/atlas-v2-inspector.spec.ts",
+      "line": 127,
+      "assertion": "bar.height > scrolled.bar.height",
+      "expected": ">62",
+      "received": 62,
+      "timeoutMs": 10000,
+      "interpretation": "The viewport resize completed, but the test assumption that the investigation bar must become taller was not satisfied. This case remains FAIL; the fourth capture and subsequent close/switch interactions were not reached."
+    }
+  },
+  "captures": [
+    {
+      "name": "selected",
+      "bitmap": {
+        "path": "r25b-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-selected.png",
+        "bytes": 292884,
+        "sha256": "dbf7105f3da8a5f6213dd0e8e49b901c98f20eaa7a89600b4d8d82bf8366d169"
+      },
+      "dimensions": [
+        1440,
+        800
+      ],
+      "manifestId": "5422635ad46cc7ad55259dfa8051817069fa136525eaa453f93855fcfbff7b5b",
+      "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "contained": "false",
+      "mainScrollTop": 80,
+      "barHeight": 62,
+      "inspectorHeight": 455,
+      "inspectorTop": 306.96875,
+      "inspectorBottom": 761.96875,
+      "bodyClientHeight": 140,
+      "bodyScrollHeight": 578,
+      "bodyScrollTop": 0,
+      "chromeBoundsValidated": true
+    },
+    {
+      "name": "before-pin",
+      "bitmap": {
+        "path": "r25b-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-before-pin.png",
+        "bytes": 285819,
+        "sha256": "4786f8e3e38a62e2d5eb2e838c38a089601d2c1b75d7fbde8f479a778d9f931f"
+      },
+      "dimensions": [
+        1440,
+        800
+      ],
+      "manifestId": "5422635ad46cc7ad55259dfa8051817069fa136525eaa453f93855fcfbff7b5b",
+      "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "contained": "false",
+      "mainScrollTop": 0,
+      "barHeight": 62,
+      "inspectorHeight": 375,
+      "inspectorTop": 386.96875,
+      "inspectorBottom": 761.96875,
+      "bodyClientHeight": 60,
+      "bodyScrollHeight": 578,
+      "bodyScrollTop": 0,
+      "chromeBoundsValidated": true
+    },
+    {
+      "name": "scrolled-body",
+      "bitmap": {
+        "path": "r25b-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-scrolled-body.png",
+        "bytes": 298628,
+        "sha256": "2ba32ab82db7bc05329e148e55db8307989be85ce0121fba20c4f322343f7b3c"
+      },
+      "dimensions": [
+        1440,
+        800
+      ],
+      "manifestId": "5422635ad46cc7ad55259dfa8051817069fa136525eaa453f93855fcfbff7b5b",
+      "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "contained": "false",
+      "mainScrollTop": 324,
+      "barHeight": 62,
+      "inspectorHeight": 551,
+      "inspectorTop": 211,
+      "inspectorBottom": 762,
+      "bodyClientHeight": 236,
+      "bodyScrollHeight": 578,
+      "bodyScrollTop": 342,
+      "chromeBoundsValidated": true
+    }
+  ],
+  "visualReview": {
+    "framesViewed": 3,
+    "selected": "atlas-api.ts is selected and the matching inspector title, purpose text, tabs, close and footer actions are visible. The long map continues below the viewport.",
+    "beforePin": "Title, tabs, close and footer remain visible; the body is only 60 CSS px high. Finalidade is visible but the paragraph is clipped inside the scrollable body. This frame is preserved and is not characterized as a fully expanded reading.",
+    "scrolledBody": "Inspector is pinned below the bar; body is 236 CSS px high. Relationships and Fatos with its empty-state text are visible, together with the selected object and footer controls.",
+    "limits": "Visual observations cover the three 1440x800 frames only, not a completed 1024x800 capture, general UX acceptance or performance."
+  },
+  "geometry": {
+    "identitiesStable": true,
+    "containedFalseInAllThreeCaptures": true,
+    "inspectorHeightBeforePin": 375,
+    "inspectorHeightAfterOuterScroll": 551,
+    "mainScrollAfterOuterScroll": 324,
+    "bodyScrollAfterInternalScroll": 342,
+    "mainUnchangedByInternalScroll": "The test reached scrolled-body after its unchanged-mainScroll assertion; this is execution-order evidence, not a new independent scroll action.",
+    "chromeBoundsVerifiedFromRawGeometry": true,
+    "resizeEvidence": {
+      "requested": {
+        "width": 1024,
+        "height": 800
+      },
+      "completed": true,
+      "observedFrameViewport": {
+        "width": 1024,
+        "height": 800
+      },
+      "callStartTime": 46125.907,
+      "callEndTime": 46151.813,
+      "frameTimestamp": 46196.352
+    },
+    "responsiveCaptureProduced": false,
+    "subsequentCloseSwitchReached": false
+  },
+  "corpus": {
+    "profile": "atlas-ui-source-tree",
+    "productionStore": false,
+    "sourceWorkingTreeChanges": [],
+    "sourceFiles": 137,
+    "sourceTuplesEqualPriorIndependentlyVerifiedB84Corpus": true,
+    "priorReview": "r25-ui-terminal-independent-review.json",
+    "indexResult": {
+      "state": "ok",
+      "ran": true,
+      "tool": "scip-typescript",
+      "exitCode": 0,
+      "documents": 137,
+      "message": null
+    },
+    "manifestId": "5422635ad46cc7ad55259dfa8051817069fa136525eaa453f93855fcfbff7b5b",
+    "codeRevision": "79b292323c572e23ee2eada77c16bedc996e89f1",
+    "corpusRevision": "79b292323c572e23ee2eada77c16bedc996e89f1",
+    "nativeSnapshotManifestMatchesReceipt": true,
+    "requests": [
+      {
+        "path": "/api/atlas/snapshot",
+        "status": 200,
+        "bytes": 340363,
+        "sha256": "28c0d0a9c601bc8e5f56e9c412cc2e6cf8297aaf8eac1ae2da09c01eb9d7a5c4",
+        "matchesReceipt": true
+      },
+      {
+        "path": "/api/atlas/review",
+        "status": 200,
+        "bytes": 1042,
+        "sha256": "d32b27ce70258bd7eaafbbbea8671d7b07dfa020de898ee17290bc51dfa8db90",
+        "matchesReceipt": true
+      },
+      {
+        "path": "/api/atlas/genesis/knowledge",
+        "status": 501
+      }
+    ],
+    "limitations": [
+      "No live owner store",
+      "Only the copied source corpus is indexed; dependency coverage remains partial and source revision unattested",
+      "No publication verification",
+      "No agent delivery",
+      "Host HttpApi/auth/session integration and optional Genesis service are outside this bridge"
+    ]
+  },
+  "cleanup": {
+    "outcome": {
+      "completed": false,
+      "primaryFailed": true,
+      "cleanupJoined": true
+    },
+    "cleanupErrors": [],
+    "pageErrors": [],
+    "scope": "Joined page/corpus disposal reported no errors. No independent post-disposal filesystem observation is recorded."
+  },
+  "proposedCorrectionOpinion": {
+    "status": "SUPPORTED_FOCAL_TEST_CORRECTION_RUNTIME_PENDING",
+    "change": "Replace the unrequired bar-height growth condition with exact viewport 1024x800, then call the original capture helper with all identity, reading-space, viewport and visible-control assertions intact. Remove the now-unused scrolled variable and correct the comment only.",
+    "basis": [
+      "The trace proves the intended viewport resize completed while the assertion observed a 62px bar.",
+      "workspace.css declares a flex bar with minimum height62 and container-width responsive rules; a 1024px browser window does not itself guarantee a taller bar.",
+      "The original capture helper directly checks the user-visible reading contract in the resized window."
+    ],
+    "coverageLimit": "This tests readable inspector controls at the narrower desktop viewport; it does not prove a change in investigation-bar height or independently exercise that change.",
+    "originalFailureStatusUnchanged": true,
+    "productOrBenchmarkChangeRequired": false
+  },
+  "integrity": {
+    "artifactId": 15568761211,
+    "zip": {
+      "path": "atlas-r25b-ui.zip",
+      "bytes": 10582080,
+      "sha256": "271b88fe0a994e3ae0d51a5e3e3c056f409f8ef283bbe88c265418ee2dd94dac"
+    },
+    "extractedFilesVerified": 37,
+    "allHashesAndByteCountsMatch": true,
+    "rawReceipt": {
+      "path": "r25b-ui-atlas-v2-inspector-reading.json",
+      "bytes": 111659,
+      "sha256": "3f6fcbb04912501564561257c5a3ebf2cd6aa2ff310425f4e8e06523502c2416"
+    },
+    "inlineAttachmentByteExact": true,
+    "inventory": {
+      "path": "r25b-ui-artifact-inventory.json",
+      "bytes": 8598,
+      "sha256": "ca1671a9572a550443d6666432084736e521aa1f61089576a63a64bb8213be16"
+    },
+    "runtime": {
+      "path": "r25b-ui-artifacts/test-ci-evidence/playwright-runtime.json",
+      "bytes": 160897,
+      "sha256": "516956c02fd6e4ef649a8edffaf0698849b16968b967fc213cd5c888cd4331dc"
+    },
+    "trace": {
+      "path": "r25b-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/trace.zip",
+      "bytes": 3237506,
+      "sha256": "4ca0c51bdb0a928cb717780664c82bab99bb85f5317960386c99be8a459495ca"
+    },
+    "log": {
+      "path": "r25b-ui-job.log",
+      "bytes": 105209,
+      "sha256": "62fd4dbbb96ac5a00443d21870b18bca054f4d78c91b98bb770cd15655b38b43"
+    }
+  },
+  "limits": [
+    "Partial observed reading evidence is not a passing focal case.",
+    "No fourth capture or close/switch outcome is inferred.",
+    "No local product/test/build/typecheck, repository edit, CI dispatch/retry/cancel or protocol mutation by this reviewer.",
+    "No native whole-checkout performance, p95, C05, human UX, RES05, BASE or merge qualification."
+  ]
+}

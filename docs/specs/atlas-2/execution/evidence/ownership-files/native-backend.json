@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-own-semantics-source-b-native-backend",
+  "capturedAtUtc": "2026-12-04 05:09:46 UTC",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "tree": "cc3cebaa6dac8cd52d16700472bf04952056176c",
+    "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "base": "740bcf88449c46bbc2eabfc8697460000afa8c43"
+  },
+  "evidenceClass": "Native backend composition with an isolated synthetic source corpus on GitHub Actions Linux",
+  "snapshot": {
+    "sha": "f2ae1430840fbacb8d45c874e7ea5d0844cccfcc",
+    "tree": "c23ca042efeb7cab33f9bcb7749ed48df4811707",
+    "parent": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "ref": "ci-run-linux-atlas-own-native-f2ae1430",
+    "requestBlob": "c293a18e19ececc7ee794e80524402f9d5413ab7",
+    "request": {
+      "package": "core",
+      "packageSelector": "packages/core",
+      "directory": "packages/core",
+      "runner": "bun",
+      "args": [
+        "./test/atlas-host-publication.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "githubCommitParentAndTreeMatch": true,
+    "githubCompare": {
+      "aheadBy": 1,
+      "behindBy": 0,
+      "paths": [
+        ".ci-run.json"
+      ]
+    },
+    "publishedRequestMatchesSelection": true,
+    "productDiffFromSource": []
+  },
+  "run": {
+    "id": 47271381542,
+    "number": 9773,
+    "attempt": 1,
+    "event": "push",
+    "headSha": "f2ae1430840fbacb8d45c874e7ea5d0844cccfcc",
+    "branch": "ci-run-linux-atlas-own-native-f2ae1430",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47271381542",
+    "jobId": 144834544539,
+    "jobName": "test (ubuntu-24.04)",
+    "jobConclusion": "success",
+    "runTestsConclusion": "success",
+    "checkoutObserved": "f2ae1430840fbacb8d45c874e7ea5d0844cccfcc",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "runnerImage": "ubuntu-24.04",
+    "runnerImageVersion": "20261129.29.1",
+    "bun": "1.3.14 (0d9b296a)",
+    "startedAt": "2026-12-04T05:06:24Z",
+    "updatedAt": "2026-12-04T05:07:41Z"
+  },
+  "tests": {
+    "selection": [
+      "test/atlas-host-publication.test.ts"
+    ],
+    "testName": "native ownership publication writes its reviewed preview and reopens one historical receipt without replaying the effect",
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "filtered": 0,
+    "files": 1,
+    "expectCalls": 30,
+    "testDurationMs": 459.31,
+    "suiteDurationMs": 697,
+    "passTimestamp": "2026-12-04T05:07:32.7806374Z"
+  },
+  "omni": {
+    "scope": "declared",
+    "nonceEmissions": 1,
+    "envNonces": 1,
+    "nonceBoundVerdicts": 1,
+    "totalVerdicts": 1,
+    "envMatchesEmission": true,
+    "verdict": "pass (declared: 1 test(s) in test/atlas-host-publication.test.ts); 9 omni spawn(s), 0 delegated.",
+    "nonceRedacted": true,
+    "status": "pass",
+    "declaredTests": 1,
+    "spawns": 9,
+    "delegations": 0,
+    "verdictTimestamp": "2026-12-04T05:07:32.7809742Z",
+    "notApplicableAccepted": false
+  },
+  "setupObserved": {
+    "dependenciesInstalled": 2927,
+    "dependencyInstallSeconds": 19.24,
+    "frozenLockfile": true,
+    "ripgrepCacheHit": true,
+    "omniCacheHit": true,
+    "addonAndSupervisorExported": true,
+    "corePreloads": [
+      "../../script/test-guard.ts",
+      "../../script/test-omni-control.ts",
+      "./test/preload.ts"
+    ],
+    "sessionServicesForbiddenByTest": true
+  },
+  "proof": {
+    "testSource": "https://github.com/gustavomhss/hugr-orchestra/blob/96897fbaadc441c4e0a5cace681de00bd9d48677/packages/core/test/atlas-host-publication.test.ts",
+    "existingTestUnchangedFromBase": true,
+    "checkedAssertions": [
+      "Creates a temporary Git checkout and separate temporary Atlas data directory.",
+      "Installs the native surface, admits an advisory fact, and prepares Ownership from the actual native snapshot.",
+      "Prepares at least five output files with OWN-SNAPSHOT.json last and no pre-existing target file.",
+      "Executes worktree-only start=false intent with Session services forbidden.",
+      "Requires a materialized receipt with exact paths, no Session/message identifiers, and started=false.",
+      "Reads each actual written file and compares all bytes with the reviewed preview content.",
+      "Performs native prepareWorkspaceOwn readback, checking source revision, unit/drill references, and selected content.",
+      "Checks that Git HEAD remains at the source revision.",
+      "Reopens the exact recorded operation and receipt.",
+      "Edits a generated file, reopens with native source access forbidden, and reconciles without replaying the effect or replacing that edit.",
+      "Checks that Activity retains the historical receipt."
+    ]
+  },
+  "cleanup": {
+    "jobId": 144835018520,
+    "conclusion": "success",
+    "step": "Delete the snapshot branch",
+    "stepConclusion": "success",
+    "logHasDeletionCommand": true,
+    "logHasReportedDeletionError": false,
+    "note": "The workflow cleanup uses || true; step success alone is not asserted as independent proof that a remote ref is absent.",
+    "logSidecar": {
+      "path": "atlas-own-native-cleanup-144835018520.log",
+      "bytes": 2301,
+      "sha256": "7a5351bacbea43217e0c24d6620dac9b976998f13e236903c477fc8420953937",
+      "zipMember": false,
+      "ansiRemoved": true
+    }
+  },
+  "artifacts": {
+    "githubArtifactCount": 0,
+    "downloadedZip": false,
+    "logSidecar": {
+      "path": "atlas-own-native-144834544539.log",
+      "bytes": 68003,
+      "sha256": "2c6c889c4a0bad125e64070a5f62d0237f6b641989fbf9615cfaa6e6bd82cba2",
+      "zipMember": false,
+      "omniNonceRedacted": true,
+      "ansiRemoved": true
+    }
+  },
+  "limits": {
+    "fixtureUi": "Separate UI evidence; this gate does not exercise a browser or Desktop UI.",
+    "archivedCorpus": "Not exercised by this gate.",
+    "liveData": "Not exercised; no live owner store or installed Desktop instance.",
+    "humanUse": "Not exercised; human 0/5 remains NOT_GRANTED.",
+    "gitPublication": "Not proved; test checks unchanged Git HEAD.",
+    "agentDelivery": "Not proved; Session services are forbidden.",
+    "ownerAuthority": "Synthetic fixture territory/advisory fact; no human ratification.",
+    "historicalReceipt": "Records the prior effect; reopening does not attest the current bytes after user edits.",
+    "visualAcceptance": "Unchanged: NOT_ACCEPTED.",
+    "performance": "Unchanged: CLOSED / NOT_CERTIFIED; 2 s PENDING_ACCEPTANCE.",
+    "C05": "CLOSED"
+  },
+  "reviewerActions": {
+    "newDispatches": 0,
+    "refMutations": 0,
+    "localTestsBuildsServers": 0
+  }
+}

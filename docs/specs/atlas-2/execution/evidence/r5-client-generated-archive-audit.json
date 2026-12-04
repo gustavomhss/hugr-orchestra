@@ -1,0 +1,454 @@
+{
+  "artifactID": 15463764199,
+  "archiveBytes": 170456,
+  "archiveSha256": "f2f90771698cc1ae9320be65b0d3018dd456e8952088cc24553064a6203e5f6f",
+  "hashMatchesGitHub": true,
+  "safePaths": true,
+  "inventoryMatches": true,
+  "files": [
+    {
+      "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+      "bytes": 346,
+      "sha256": "295e1aafa18f26d118427a95df3d4c3898c8c6f167ee4ac929c3e80f83297182",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsBindings.ts",
+      "bytes": 6912,
+      "sha256": "a8930f6988faa01fc0202dab418537d61163066a4b7cf5fe1b04d06e9f314c35",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsJobs.ts",
+      "bytes": 4060,
+      "sha256": "12746c4556bcd6859667768a0541989449b425e2995f1a1c1e04b0477c1488f6",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsOperations.ts",
+      "bytes": 3234,
+      "sha256": "8f53ac9753456464c607eb0a9905d09fe6284a6747d31cfd4a5a5f0c1b3f5687",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsPipelines.ts",
+      "bytes": 2246,
+      "sha256": "545095e2daffdf951dbc1fb7b94035b8bc51877ecde574ea45a871520b9d1b75",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsResources.ts",
+      "bytes": 3166,
+      "sha256": "f4012e9b771e187db3d23dd333ce8da74861ac8665a666d76ed45b00fc720869",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsRuns.ts",
+      "bytes": 10321,
+      "sha256": "45a2151028cda3bc03a74e6b49b51214c865d14934d8308470734ff4b1b8c8ae",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsSource.ts",
+      "bytes": 3983,
+      "sha256": "874d6fab7ebd07adca74372d815bf1850e734b6e2c542d846c85f992f6f33ca5",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsTransfers.ts",
+      "bytes": 1638,
+      "sha256": "53ce6a48b098b06815bacf3a4f0cafaccface6d052e7ce3c70d72123e45231d9",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/actionsWorkflows.ts",
+      "bytes": 5290,
+      "sha256": "745474b0b03d05a2bbb0a2ef5f7e1d245949d3ee105d75b3af72abd2210ee126",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/activity.ts",
+      "bytes": 3647,
+      "sha256": "0194301270ba238f79332d4e4dbed709b4b205f34005f2aba5c12bef74ab65e7",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/atlas.ts",
+      "bytes": 24789,
+      "sha256": "d00d792e4498fe7bef43b77a06a82e180c33d503ecf3d207c64c54fd2011cfd3",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/client-error.ts",
+      "bytes": 453,
+      "sha256": "0c1c3247f7e0661251a5b2ea1bbf3492cf78fa4a0728b486eba2781e6ce85969",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/client.ts",
+      "bytes": 191588,
+      "sha256": "c2b206c2500c701d46eb4ea3356fc1b47415397479faca6b7315dbdfdcf4fce3",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/index.ts",
+      "bytes": 83,
+      "sha256": "3611805287e43bfc7d5c8e14e6b0ca54e74f15f41fd61de3a9422541d13049a8",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/models.ts",
+      "bytes": 2110,
+      "sha256": "37355b8ff512eab2eac856b82189d976a5fb1edbd59990b82e86e6f878e837ce",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/research.ts",
+      "bytes": 1124,
+      "sha256": "2bf96a59fae6ca1ec6c27d770c88a0bbea8d02b60d803a4bdd2683234f6c5c89",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated-effect/schedules.ts",
+      "bytes": 4895,
+      "sha256": "f415cf95e868eb13d6b0d3ffd49c4228feeccf71e82ed1ab2f85f76be44887ac",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/.httpapi-codegen.json",
+      "bytes": 1445,
+      "sha256": "f76d26c34fbc7f0341c4f40f9d7ce983e320721740d384877c81d0e3a1366a07",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsBindings-types.ts",
+      "bytes": 10187,
+      "sha256": "8ab9f920be75176aa5c3c3cf5f45fbb805f7f7b37122e51e56bcf2fa3d45aa16",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsBindings.ts",
+      "bytes": 4975,
+      "sha256": "ea8edb79c9e961dc0e5c6868f70b54bb180e7507b939b9e20c6c0932bd6e5409",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsJobs-types-part-1.ts",
+      "bytes": 8864,
+      "sha256": "5b1cdda59961fd39b05f7d40f9dcec0e70d7b83de08a6861afb7bfe176f0d94e",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsJobs-types-part-2.ts",
+      "bytes": 6732,
+      "sha256": "a9b6ff65d55cbdb4a979dbdeda13871cdd465a0e197b34503ab7c91e78a7fdb9",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsJobs-types.ts",
+      "bytes": 297,
+      "sha256": "8359acb6710ffa922f9dc148e037d4d3ec93b813a1a3694698b18abd538394d3",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsJobs.ts",
+      "bytes": 2748,
+      "sha256": "e2435113e7808e67099a9f72a1da9114608ddafc2d357cf518b32982652c981f",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsOperations-types-part-1.ts",
+      "bytes": 9387,
+      "sha256": "62dc3e78818508d63f100f3cab6543c97afed51b18e2bd88929b8857d5991d0a",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsOperations-types-part-2.ts",
+      "bytes": 8228,
+      "sha256": "8287e38e01381c106f36b3aed8e043663cbd00bc3ba0c94e1fa32acb9ac3608b",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsOperations-types.ts",
+      "bytes": 306,
+      "sha256": "640447b8efa9e672f6318ad9d9f6944b536542117e61b2d7e4d1a264704e7487",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsOperations.ts",
+      "bytes": 2277,
+      "sha256": "9a05a244e9c3f3bda6ebf2160aa0559869b250fa5969661decf8ec74f1f05fce",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsPipelines-types.ts",
+      "bytes": 7919,
+      "sha256": "41e1635479059529e171ede4fb00f821e7b2d75491e18061a68bf403e2fb4823",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsPipelines.ts",
+      "bytes": 1638,
+      "sha256": "27a9db18d54875dfbc94b736f26724c515195c3fde747d872fc324561c012dd6",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsResources-types-part-1.ts",
+      "bytes": 8777,
+      "sha256": "989430fa1bef056cd28b6997acad86427ae43e62f521cffe772b4ab7500774da",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsResources-types-part-2.ts",
+      "bytes": 4985,
+      "sha256": "5baf7fd4573bdb1ee46f9fc2b76e1b78b2399a4af549bf75f282525167c21ed7",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsResources-types.ts",
+      "bytes": 224,
+      "sha256": "5d935135d074ffbf8fefde88c9565b3eb7093597354d7d3ee2a663034be86c0f",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsResources.ts",
+      "bytes": 1870,
+      "sha256": "d6874c37a1268af76a2238db0697009d562152f3986f51017b49bc7baaf6ee71",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsRuns-types-part-1.ts",
+      "bytes": 14076,
+      "sha256": "01be8e6e80654c1b785b4a824399e2fbfb29fdbe62a197ad21e046e9fdc2fb04",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsRuns-types-part-2.ts",
+      "bytes": 11416,
+      "sha256": "86f90db3010b81523cef371015048bc3344caddae4d4bdf29b5113388b8a417d",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsRuns-types-part-3.ts",
+      "bytes": 11377,
+      "sha256": "ac4f4e4d928ba031828784c41acf94239cca59b62ea27dc987005a0b1511ab98",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsRuns-types-part-4.ts",
+      "bytes": 2972,
+      "sha256": "00aa00ff23f2aea92e36cfa6e1851216415775c7efa4d66e260da5dfb270a2da",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsRuns-types.ts",
+      "bytes": 678,
+      "sha256": "5efab1bdfa458cd5a41c9addbf5051d6902f70b2684f71a9a7f893eb295cdeef",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsRuns.ts",
+      "bytes": 6243,
+      "sha256": "e4760d1d17d5da2d802441d1297f0c62ac2ef5dc7a8223a2cfd7f754e6b2f541",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsSource-types.ts",
+      "bytes": 10688,
+      "sha256": "065a6c05ef4ebf1600a4be794b2f7948867ea69496a962228a230921c67df25f",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsSource.ts",
+      "bytes": 2746,
+      "sha256": "5a56961dc51b645395a47d72750e0d5be5646d8a10bcc9e98e12d7eb4b9eb372",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsTransfers-types.ts",
+      "bytes": 3281,
+      "sha256": "82b04be1f9fe032b384a22ce176f6e04aec563d3097ecf0662b8c441e48ba15f",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsTransfers.ts",
+      "bytes": 1084,
+      "sha256": "bccd76823dbd86410d974dce23bc6dde3e34013bc7f296fbce009fa0aa2a4386",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsWorkflows-types-part-1.ts",
+      "bytes": 9667,
+      "sha256": "60f0176a54d6705a1a63cdd623eb7b31dae58fee614d61cb5dbbbb0fe396d04b",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsWorkflows-types-part-2.ts",
+      "bytes": 6832,
+      "sha256": "e20241eab451c6c7644fe3d4119a55d39130a4c9b65a60bd2bb24943334c29e8",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsWorkflows-types.ts",
+      "bytes": 421,
+      "sha256": "3bdf87a035b025f8e824da87fff07b89ee6c8da5cda455b2ec4c288db4ff0bc3",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/actionsWorkflows.ts",
+      "bytes": 3466,
+      "sha256": "e6a5816c53eabb6b58896bde50589ef5a69103848a6f475cd408f19f664d3e0a",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/activity-types-part-1.ts",
+      "bytes": 10799,
+      "sha256": "ae1e85289ab5eaa587d681fddc1263bad2b4c02f7b81657f1095ce009b9bbf0a",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/activity-types-part-2.ts",
+      "bytes": 2881,
+      "sha256": "3ed33ac5be6706af80342221cbf14848cd08b0a5715270cbddf31838555f19b2",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/activity-types.ts",
+      "bytes": 563,
+      "sha256": "bf621da8c0c62546c449839c8bcab998fe608ae524be32f791dddcacf5f39984",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/activity.ts",
+      "bytes": 4775,
+      "sha256": "f7502c2bff10f3f9c915da1a4787b40a05d367a952f47a8f8631cdf422f803a0",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-1.ts",
+      "bytes": 13740,
+      "sha256": "b5b5700568db56aad2fdd6c2bef72b5bec08e4b2fd9e712643dcf7ca83a56d90",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-2.ts",
+      "bytes": 9729,
+      "sha256": "09f16344c12cd9288514703e9f7af2285996357610e62a6d41460f5ccfd6e835",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-3.ts",
+      "bytes": 10728,
+      "sha256": "6f4119b27ea023512c9a0c9606491b9264c750e44c1fdc4151ccdd6859230422",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-4.ts",
+      "bytes": 10477,
+      "sha256": "912387b2b9d90166ec9a93446506da6ac9b54bdb993525cdd56ef7c22d28d518",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-5.ts",
+      "bytes": 11209,
+      "sha256": "8f67d13d10faa6c352232caa04e465027c93441179b765105834fc20790e9a9b",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-6.ts",
+      "bytes": 12790,
+      "sha256": "c635f0058e9435435c05e631090f1f1aeef3a1f8faa17b508cd9778dddefa302",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-7.ts",
+      "bytes": 6961,
+      "sha256": "7d3600b901fdc06053cb1b797850415e5096388a156bd5a671b9bec7cb3fc29f",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types.ts",
+      "bytes": 1890,
+      "sha256": "de3fa9315261b425e94d4dc7243b949cf34ed1424f8dc29b90157a8c18ec9b9c",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/atlas.ts",
+      "bytes": 18145,
+      "sha256": "47ed3094bd9236c8ef2bc5151da54f7d34c58b7d772bb2267fc46be37decad18",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/client-error.ts",
+      "bytes": 319,
+      "sha256": "d331e1f34f073b6c6b701a1085f90f4a880970efd53e53f21849df78f2d11211",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/client.ts",
+      "bytes": 160218,
+      "sha256": "866c6a4c73ee9f4c8c56507a72f527c76ed623f1725e9152391b9a668ff8b94b",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/errors.ts",
+      "bytes": 11216,
+      "sha256": "6559b802b422f536f59e9bbecb8879bddfab9fd9719eccf2fc8910a780f3f510",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/index.ts",
+      "bytes": 131,
+      "sha256": "b15118bc04aeca6ea1c8b40ee5e4074d69ce3805073073daa1b250f40b9f1b88",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/models-types.ts",
+      "bytes": 13933,
+      "sha256": "b133ea1cb91a183c021acf595bcd41cefab341f1b886884870d2e2f3ad0d7181",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/models.ts",
+      "bytes": 1725,
+      "sha256": "92d3ef36f61d63e0606fa8b9147019448b9a7db70315fa05c92c5e4eb60c69bf",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/request.ts",
+      "bytes": 341,
+      "sha256": "cdc383a3c83224f8949f1401a30f9139361868551d1bcf84ee0a1e72f39da941",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/research-types.ts",
+      "bytes": 3830,
+      "sha256": "99074fb1e8854d7aca41a96606bdf96c001fed845e8e06e7fe713ec55ed5f85a",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/research.ts",
+      "bytes": 906,
+      "sha256": "92a3e3189f27f472bcba0df0187983d73bc3344c785d5c2de01a8650bcce8804",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/schedules-types.ts",
+      "bytes": 9431,
+      "sha256": "61bb70a4e201367b669b11ee67865def1303103fff52be10e6106bab771571e3",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/schedules.ts",
+      "bytes": 3207,
+      "sha256": "2543a203dd3a4cf928eae72e189336e7fc3dafc4da6d7926c68d87d2ce1e6786",
+      "matches": true
+    },
+    {
+      "path": "packages/client/src/generated/types.ts",
+      "bytes": 485507,
+      "sha256": "4db281fbb4ffb31e17407f2f8559debcc1462aaecef4953f34d6ac58e8f7472f",
+      "matches": true
+    }
+  ]
+}

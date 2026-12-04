@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-completed-evidence-preservation-checkpoint",
+  "featureBase": "e4701ac62504294d2515bfb17df8112aa031186c",
+  "integratedSource": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+  "installedOwnOptimizationSource": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+  "scope": "Completed source-scoped evidence preserved while subsequent diagnostics and qualification continue. This checkpoint does not grant global acceptance or imply a measured containing checkout.",
+  "completed": [
+    "T1/T2 native preparation with eight reviewed images and a T2-only reference stimulus",
+    "Five initial current-dev integration gates and destination guards",
+    "Native Own CPU hotspot profile and official hierarchy bundle production",
+    "Standalone Atlas typecheck, thirteen guards and 4602 passing tests; skips/todos retained"
+  ],
+  "currentConstraints": {
+    "globalAcceptance": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "humanSessions": 0,
+    "participantEnvironmentBound": false,
+    "mergedIntoDev": false,
+    "deployed": false
+  },
+  "pending": [
+    "Review and preserve native browser benchmark and its measured misses",
+    "Complete installed Own consumer/type/HTTP qualification and post-fix profile",
+    "Complete semantic mutation probes; preserve the initial harness-format assertion failure",
+    "Diagnose measured local-selection latency without attributing probe overhead to product",
+    "Bind an actual participant environment and obtain the existing five human sessions"
+  ],
+  "binaryEvidence": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-profile-evidence.tar.gz",
+      "gitBlob": "87f6b50f965dc52eca47cf43f5869d65dd6dd090"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-quality-workflow.log.gz",
+      "gitBlob": "263508627b294494d7b09970f72160c58acb042e"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-native-integrated/atlas-t2-stimulus-candidate.png",
+      "gitBlob": "0bc4fafc950d788ba1d6e881f6d46dbdd7054a2c"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-own-official-boundary.zip",
+      "gitBlob": "0f1de22ff148d1c156b504cf9dfc87024278ebb8"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-native-evidence.tar.xz",
+      "gitBlob": "8833058c61c0e78a40f27f874586d14df6f75d5d"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-native-integrated-evidence.tar.xz",
+      "gitBlob": "67d116ca8cf4a962cfd80ade1c7b693c8dfcaf8d"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-integration-evidence.tar.xz",
+      "gitBlob": "baabae14490a36a6f8a5e921a7a607ec89f99886"
+    }
+  ]
+}
