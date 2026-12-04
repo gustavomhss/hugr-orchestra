@@ -481,8 +481,9 @@ jobs:
           command -v pwsh
           rustup set default-host x86_64-pc-windows-msvc
           rustup toolchain install --no-self-update
-          cargo build --locked --release -p omni-fixture
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
+          cargo build --locked --release --workspace --bins --target-dir target
+          cargo build --locked --release -p hugr-omni-node --target-dir target
           node -e '
             const assert = require("node:assert/strict");
             const { createHash } = require("node:crypto");
