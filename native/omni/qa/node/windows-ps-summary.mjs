@@ -10,6 +10,20 @@ const marker = Buffer.from(workload.said);
 const summary = {};
 let available = true;
 
+function readlineBoundary(lang) {
+  const raw = readFileSync(dir + "/" + lang + ".readline", "utf8");
+  if (raw === "") return { phase: "unobserved" };
+  if (raw === "OMNI_QA_PSREADLINE unavailable\n") return { phase: "unavailable" };
+  const armed = "OMNI_QA_PSREADLINE armed\n";
+  if (raw === armed) return { phase: "armed" };
+  const entered = armed + "OMNI_QA_PSREADLINE entered\n";
+  if (raw === entered) return { phase: "entered" };
+  const value = raw.startsWith(entered)
+    && /^OMNI_QA_PSREADLINE returned length=(-1|\d+) equal=(True|False)\n$/.exec(raw.slice(entered.length));
+  if (!value) return { phase: "invalid" };
+  return { phase: "returned", length: Number(value[1]), matchesExpected: value[2] === "True" };
+}
+
 for (const lang of ["rust", "ts"]) {
   let events;
   try {
@@ -46,6 +60,7 @@ for (const lang of ["rust", "ts"]) {
     lostBytes,
     truncated: events.some(({ truncated }) => truncated),
     eofObserved: events.some(({ kind }) => kind === "eof"),
+    readline: readlineBoundary(lang),
   };
   if (events.length === 0) available = false;
 }

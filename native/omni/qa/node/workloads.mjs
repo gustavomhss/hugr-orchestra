@@ -71,6 +71,10 @@ export async function shells(runner) {
   const STEP = 20_000;
   const all = JSON.parse(readFileSync(join(setup.root, "qa/workloads/shells.json"), "utf8")).shells;
   for (const shell of all.filter((s) => s.os.includes(setup.os) && (!windowsPowerShellDiagnostic || s.name === "powershell"))) {
+    if (windowsPowerShellDiagnostic) {
+      const startup = readFileSync(join(setup.root, "qa/workloads/windows-powershell-readline-probe.ps1"), "utf8");
+      shell.args[shell.args.length - 1] += ";\n" + startup;
+    }
     const ctx = runner.ctx();
     const body = async () => {
       const sh = spawnPty(ctx.spec(shell.program, shell.args, { env: { ...ctx.env, ...shell.env } }), ctx);

@@ -203,8 +203,11 @@ fn diagnose_windows_powershell() -> Result<bool, String> {
     for lang in LANGS {
         let setup = Setup { root: root.clone(), fixture: me.with_file_name("omni-fixture.exe"), cache: out.join("cache"),
             mode: Mode::Quick, run: format!("q-{}i0", oracle::token()), inject: false };
+        let sideband = out.join(format!("{lang}.readline"));
+        std::fs::write(&sideband, "").map_err(|e| e.to_string())?;
         let mut cmd = runner(lang, &me, &root, "QA-C", "omni");
         cmd.envs(setup.to_env()).env("HUGR_QA_POWERSHELL_DIAGNOSTIC", "1")
+            .env("HUGR_QA_PSREADLINE_TRACE", &sideband)
             .env("HUGR_OMNI_SUPERVISOR", &supervisor).env("HUGR_OMNI_ADDON", &addon);
         let prefix = format!("{}-", setup.run);
         let log = out.join(format!("{lang}.log"));

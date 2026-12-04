@@ -50,7 +50,12 @@ pub async fn shells(runner: &mut Runner) -> Result<(), String> {
         return Err("QA-C has no std arm: the stdlib has no terminal".into());
     }
     let diagnostic = crate::windows_ps_trace::enabled();
-    for shell in load(&runner.setup.root)?.into_iter().filter(|shell| !diagnostic || shell.name == "powershell") {
+    for mut shell in load(&runner.setup.root)?.into_iter().filter(|shell| !diagnostic || shell.name == "powershell") {
+        if diagnostic {
+            let startup = shell.args.last_mut().ok_or("missing PowerShell startup command")?;
+            startup.push_str(";\n");
+            startup.push_str(include_str!("../../workloads/windows-powershell-readline-probe.ps1"));
+        }
         let ctx = runner.ctx();
         let name = shell.name.clone();
         let body = Box::pin({
