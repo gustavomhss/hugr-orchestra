@@ -19,6 +19,7 @@ on:
           - macos-qa
           - windows-qa
           - windows-qualification
+          - windows-k4
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -33,7 +34,7 @@ permissions:
 jobs:
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: (inputs.scope == 'macos-qa' || inputs.scope == 'windows-qa' || inputs.scope == 'windows-qualification') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: contains(fromJSON('["macos-qa","windows-qa","windows-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -69,7 +70,7 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: (inputs.scope == 'macos-qa' || inputs.scope == 'windows-qa' || inputs.scope == 'windows-qualification') && needs.canonical-main.result == 'success'
+    if: contains(fromJSON('["macos-qa","windows-qa","windows-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
     strategy:
       fail-fast: false
       matrix:
@@ -206,11 +207,11 @@ jobs:
 
       - name: Original K4 with the staged release binaries (Rust and Node)
         id: k4
-        if: inputs.scope == 'windows-qualification'
+        if: inputs.scope == 'windows-qualification' || inputs.scope == 'windows-k4'
         run: node scripts/k4-ci.mjs
 
       - name: Retain K4 before full QA begins
-        if: inputs.scope == 'windows-qualification' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        if: (inputs.scope == 'windows-qualification' || inputs.scope == 'windows-k4') && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: omni-windows-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
@@ -219,11 +220,11 @@ jobs:
           retention-days: 30
 
       - name: Full native workloads and real orphan control (Rust and Node)
-        if: ${{ !cancelled() && steps.qa_build.outcome == 'success' }}
+        if: ${{ inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening
-        if: ${{ !cancelled() && steps.native_tools.outcome == 'success' }}
+        if: ${{ inputs.scope != 'windows-k4' && !cancelled() && steps.native_tools.outcome == 'success' }}
         run: |
           HUGR_NATIVE_CPU="$(node -p 'process.arch')"
           export HUGR_NATIVE_CPU
