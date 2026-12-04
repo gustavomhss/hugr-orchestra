@@ -129,6 +129,8 @@ export class Terminal {
     const final = sequence.at(-1);
     const body = sequence.slice(0, -1);
     if (final === "m" && /^\d*(?:[;:]\d*)*$/.test(body)) return;
+    // XTWINOPS 1 restores the window without changing its cells or cursor.
+    if (this.#promptScreen && sequence === "1t") return;
     if (this.#promptScreen && final === "q" && /^[0-6]? $/.test(body)) return;
     if ("hl".includes(final)) {
       if (this.#promptScreen && /^\?(?:1|12|25|1004|2004|9001)(?:;(?:1|12|25|1004|2004|9001))*$/.test(body)) {

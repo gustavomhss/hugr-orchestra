@@ -262,6 +262,10 @@ impl Terminal {
         if final_byte == 'm' && body.bytes().all(|b| b.is_ascii_digit() || matches!(b, b';' | b':')) {
             return Ok(None);
         }
+        // XTWINOPS 1 restores the window without changing its cells or cursor.
+        if self.prompt_screen.is_some() && final_byte == 't' && body == "1" {
+            return Ok(None);
+        }
         if self.prompt_screen.is_some()
             && final_byte == 'q'
             && matches!(body, " " | "0 " | "1 " | "2 " | "3 " | "4 " | "5 " | "6 ")

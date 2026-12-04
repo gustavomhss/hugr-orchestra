@@ -11,6 +11,7 @@ fn rendered_node_prompt_requires_fresh_cells_and_the_active_cursor() -> Result<(
         "\u{1b}]0;> \u{7}\u{1b}[1;3H",
         "\u{1b}[?25l>\u{1b}[1;3H",
         ">\u{1b}[1;3H\u{1b}[2J",
+        "\u{1b}[1t\u{1b}[1;3H",
     ] {
         let mut terminal = Terminal::new();
         terminal.track_node_prompt();
@@ -20,7 +21,10 @@ fn rendered_node_prompt_requires_fresh_cells_and_the_active_cursor() -> Result<(
 
     let mut terminal = Terminal::new();
     terminal.track_node_prompt();
-    let redraw = "\u{1b}[2J\u{1b}[3;1H\u{1b}[?25l>\u{1b}[K\r\n\u{1b}[K\r\n\u{1b}[3;3H\u{1b}[?25h";
+    let redraw = concat!(
+        "\u{1b}[1t\u{1b}[2J\u{1b}[3;1H\u{1b}[?25l>\u{1b}[K\r\n",
+        "\u{1b}[K\r\n\u{1b}[3;3H\u{1b}[?25h\u{1b}[1t"
+    );
     for byte in redraw.as_bytes().chunks(1) {
         terminal.feed(std::str::from_utf8(byte).map_err(|error| error.to_string())?, 0)?;
     }
@@ -30,6 +34,14 @@ fn rendered_node_prompt_requires_fresh_cells_and_the_active_cursor() -> Result<(
     assert!(!terminal.node_prompt(after)?);
     terminal.feed("\u{1b}[30;1H>\u{1b}[K\r\n\u{1b}[29;3H", 0)?;
     assert!(terminal.node_prompt(after)?);
+
+    for unsupported in ["\u{1b}[2t", "\u{1b}[8;24;80t", "\u{1b}[1;0t", "\u{1b}[?1t"] {
+        let mut terminal = Terminal::new();
+        terminal.track_node_prompt();
+        terminal.feed("> ", 0)?;
+        terminal.feed(unsupported, 0)?;
+        assert!(terminal.node_prompt(0).is_err(), "{unsupported:?}");
+    }
     Ok(())
 }
 
