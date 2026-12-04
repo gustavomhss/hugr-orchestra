@@ -183,6 +183,33 @@ fn windows_proves_links_observed_while_alive_and_nothing_through_a_reused_pid() 
     assert_eq!(last, found(&[11, 12, 14], &[13], &[16]));
 }
 
+#[test]
+fn windows_missing_parent_birth_must_allow_the_unresolved_child() {
+    let from = 3 * STAMP;
+    let floor = from - STAMP;
+    let snap = [
+        proc(WHO.host, 1, 0, 1, None),
+        proc(10, WHO.host, 0, from, None), // the same PID now belongs to a proven root
+        proc(11, 10, 0, floor - 1, None),
+        proc(12, 11, 0, floor + 1, None), // after the floor, but attached to the older 11
+        proc(13, 10, 0, floor, None),
+    ];
+    let mut hist = History::default();
+    hist.record(&snap, 1, from + 10, WHO.host);
+    let mut task = probe("a", &[10], from);
+    task.since = from - 2; // every candidate is recent enough for the task-wide filter
+    assert_eq!(rules::windows(&snap, &hist, &task, None, WHO), found(&[10], &[13], &[]));
+
+    // Another window for this PID is early enough, even though the later window still rules out the edge.
+    task.roots.push(Root {
+        pid: 10,
+        from: from - 1,
+        to: from - 1,
+    });
+    let expected = found(&[10], &[11, 12, 13], &[]);
+    assert_eq!(rules::windows(&snap, &hist, &task, None, WHO), expected);
+}
+
 /// Windows, a `run()` task as a batch of its own (how the omni arm runs them there): its root (the supervisor's child)
 /// leaves a short-lived descendant and exits. Checked at once, on the task's return, the chain observed while the
 /// root lived proves it; a check that waited for a longer task of the same batch would find nothing left to count.
