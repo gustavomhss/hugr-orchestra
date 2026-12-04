@@ -24,7 +24,8 @@ from synthetic_bridge_r15 import bootstrap_for_tests, BridgeFixture
 def own_qualification(env):
     b = env['common']; manifest = env['manifest']; pin = env['manifestSHA256']; count = manifest['testCount']
     run = {'id': 99010001, 'run_attempt': 1, 'head_sha': 'c' * 40, 'status': 'completed',
-           'conclusion': 'success', 'path': H.WORKFLOW, 'head_branch': 'sol-v11-operators',
+           'conclusion': 'success', 'path': H.WORKFLOW,
+           'head_branch': 'sol-control-adendo' if 'controlAddendumSourceManifestSHA256' in manifest else 'sol-v11-operators',
            'repository': {'full_name': 'gustavomhss/hugr-orchestra'}}
     job = {'id': 99010002, 'run_id': run['id'], 'run_attempt': 1, 'head_sha': run['head_sha'],
            'status': 'completed', 'conclusion': 'success', 'labels': ['ubuntu-24.04']}

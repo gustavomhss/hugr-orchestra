@@ -168,6 +168,11 @@ class C6ControlAddendumTests(unittest.TestCase):
 
         changed = copy.deepcopy(adapter)
         changed["metadata"]["runtimeHead"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "C6 adapter receipt is not reversible"):
+            M.reverse_c6_adapter(changed)
+
+        changed = copy.deepcopy(adapter)
+        changed["metadata"]["publication"]["planRevisionID"] = "evt_maestro_plan_revision_" + "9" * 64
         with self.assertRaisesRegex(ValueError, "adapter receipt digest differs"):
             M.reverse_c6_adapter(changed)
 

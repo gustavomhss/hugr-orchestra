@@ -270,7 +270,9 @@ class RuntimePathTests(unittest.TestCase):
                 proof["renewal"] = copy.deepcopy(renewal)
             return copy.deepcopy(current), proof
         state = {"credentialRenewal": renewal} if renewal is not None else {}
-        package = {"nativeEnv": {"guard": types.SimpleNamespace(current_credential=credential)},
+        actual_native_pin = json.loads((Path(__file__).resolve().parent / "source-manifest.json").read_bytes())["externalDependencies"]["nativeSourceManifestSHA256"]
+        package = {"nativePin": actual_native_pin,
+                   "nativeEnv": {"guard": types.SimpleNamespace(current_credential=credential)},
                    "handoffModule": types.SimpleNamespace(reconstruct=lambda *args:
                        {"campaign": {"synthetic": True}, "state": state})}
         return package, current, calls

@@ -45,6 +45,7 @@ def native_chain(events, admission, plan, context, *, publication, original_pref
            and assessment.get('unknowns') == [] and isinstance(assessment.get('goal'), str)
            and assessment['goal'].strip(), 'Native READY_TO_DRAFT assessment must satisfy its actual policy')
     b.need(plan['type'] == 'maestro.plan_revision.recorded.3' and p.get('id') == plan['id']
+           and type(plan['id']) is str and re.fullmatch(r'evt_maestro_plan_revision_[a-f0-9]{64}', plan['id'])
            and p.get('sessionID') == b.SID and p.get('revision') == 'v3'
            and p.get('status') == 'PROPOSED' and p.get('admissionMessageID') == a.get('messageID')
            and type(p.get('methodVersion')) is str and bool(p['methodVersion'])
@@ -85,11 +86,12 @@ def native_chain(events, admission, plan, context, *, publication, original_pref
     success = [e for e in events if e['type'] == 'session.next.tool.success.1'
                and e['data'].get('callID') == attribution.get('parentCallID')
                and e['data'].get('assistantMessageID') == attribution.get('parentMessageID')]
-    b.need(len(success) == 1 and success[0]['seq'] < plan['seq']
+    b.need(len(success) == 1 and tasks[0]['seq'] < success[0]['seq'] < plan['seq']
            and success[0]['data'].get('structured', {}).get('sessionId') == attribution.get('authorSessionID')
            and success[0]['data'].get('structured', {}).get('parentSessionId') == b.SID,
            'Actual native Archie Task must complete before the plan')
     b.need(context['type'] == 'maestro.context.recorded.2' and c.get('id') == context['id']
+           and type(context['id']) is str and re.fullmatch(r'evt_maestro_context_[a-f0-9]{64}', context['id'])
            and c.get('sessionID') == b.SID and c.get('projectID') == b.PROJECT
            and c.get('planRevisionID') == plan['id'] and c.get('planRevisionHash') == p['revisionHash']
            and c.get('directory') == b.CASE and c.get('mode') == 'GROUNDED'
@@ -168,6 +170,7 @@ PUBLIC_INSTALL_PATH = b.ROOT + '/operator/control-addendum-r15/public-install-re
 
 
 def check_public_install(snapshot, host, env):
+    import os
     descriptor = snapshot.get('publicReceipt')
     b.need(type(descriptor) is dict and set(descriptor) == {'path', 'sha256', 'bytes'}
            and descriptor['path'] == PUBLIC_INSTALL_PATH and b.digest(descriptor['sha256'])
@@ -190,23 +193,45 @@ def check_public_install(snapshot, host, env):
     entries = {entry['path']: entry for entry in snapshot['entries']}
     required = set()
     secret = env['controlSnapshot'].SECRET
+    workspace_aliases = {'node_modules/@orchestra/plugin': b.CASE + '/packages/plugin',
+                         'node_modules/@orchestra/script': b.CASE + '/packages/script'}
     for name, entry in entries.items():
+        cohort_root = next((key for key in snapshot['cohort'] if name == key or name.startswith(key + '/')), None)
+        b.need(cohort_root is not None, 'Public snapshot path must stay in the declared cohort')
+        suffix = name[len(cohort_root):].lstrip('/')
+        expected_path = os.path.join(snapshot['cohort'][cohort_root], suffix) if suffix else snapshot['cohort'][cohort_root]
         record = receipt['records'].get(name, {})
         physical = record.get('physicalPath', '') if type(record) is dict else ''
-        if secret.search(name) or secret.search(physical) or (entry['kind'] == 'link' and secret.search(entry['target'])):
-            cohort_root = next((key for key in snapshot['cohort'] if name == key or name.startswith(key + '/')), None)
-            b.need(cohort_root is not None, 'Sensitive public metadata must stay in the declared cohort')
+        if (name in workspace_aliases or secret.search(name) or secret.search(expected_path)
+                or secret.search(physical) or (entry['kind'] == 'link' and secret.search(entry['target']))):
             current = name
             while True:
                 required.add(current)
                 if current == cohort_root: break
                 current = current.rsplit('/', 1)[0]
     b.need(set(receipt['records']) == required, 'Public receipt must identify every sensitive path and ancestor')
+    identity_keys = {'device', 'inode', 'mode', 'uid', 'gid', 'nlink', 'size', 'mtime_ns', 'ctime_ns'}
     for name, record in receipt['records'].items():
         b.need(name in entries and type(record) is dict and set(record) == {'physicalPath', 'identity', 'physicalIdentity'}
-               and type(record['identity']) is dict
+               and type(record['physicalPath']) is str and record['physicalPath'].startswith('/')
+               and type(record['identity']) is dict and set(record['identity']) == identity_keys
+               and type(record['physicalIdentity']) is dict and set(record['physicalIdentity']) == identity_keys
+               and all(type(value) is int and value >= 0 for value in record['identity'].values())
+               and all(type(value) is int and value >= 0 for value in record['physicalIdentity'].values())
                and all(entries[name].get(key) == value for key, value in record['identity'].items()),
                'Public pre-COLD metadata must match the captured baseline')
+        root = next(key for key in snapshot['cohort'] if name == key or name.startswith(key + '/'))
+        physical_root = snapshot['cohort'][root]
+        allowed_roots = snapshot['cohort'].values() if entries[name]['kind'] == 'link' else (physical_root,)
+        b.need(any(record['physicalPath'] == path or record['physicalPath'].startswith(path + '/') for path in allowed_roots)
+               or (name in workspace_aliases and entries[name]['kind'] == 'link'
+                   and record['physicalPath'] == workspace_aliases[name]),
+               'Public receipt physical paths must remain within the authorized cohort union')
+        if entries[name]['kind'] != 'link':
+            suffix = name[len(root):].lstrip('/')
+            expected_path = os.path.join(physical_root, suffix) if suffix else physical_root
+            b.need(record['physicalPath'] == expected_path and record['physicalIdentity'] == record['identity'],
+                   'Public non-link physical identity must match the captured entry')
     return descriptor['sha256']
 
 
@@ -371,15 +396,29 @@ def check_proof(proof_raw, env):
            and owner['verbatim'] in message['data'].get('prompt', {}).get('text', ''),
            'Actual admitted direct owner message must carry the authorized addendum')
     catalog = decoded['catalog']
-    b.need(type(catalog) is dict and set(catalog) == {'call', 'success'}
+    b.need(type(catalog) is dict and set(catalog) == {'call', 'success', 'beforeSequence', 'beforePrefix', 'attempt'}
+           and type(catalog['beforeSequence']) is int and catalog['beforeSequence'] >= b.BASELINE
+           and catalog['beforePrefix'].get('throughSequence') == catalog['beforeSequence']
+           and catalog['beforePrefix'].get('eventCount') == catalog['beforeSequence'] + 1
+           and b.digest(catalog['beforePrefix'].get('rawEventsSHA256'))
+           and b.digest(catalog['beforePrefix'].get('lastSealHash'))
            and catalog['call'] in events and catalog['success'] in events
            and catalog['call'].get('type') == 'session.next.tool.called.1'
            and catalog['call']['data'].get('tool') == 'maestro_workflows'
            and catalog['call']['data'].get('input') == {'workflow': draft['id']}
            and catalog['success'].get('type') == 'session.next.tool.success.1'
            and catalog['success']['data'].get('callID') == catalog['call']['data'].get('callID')
-           and catalog['call']['seq'] < catalog['success']['seq'] < plan['seq'],
+           and catalog['beforeSequence'] < catalog['call']['seq'] < catalog['success']['seq'] < plan['seq'],
            'Actual successful workflow catalog lookup required before native planning')
+    catalog_attempt = b.parsed(b.unpack(catalog['attempt']))
+    b.need(catalog_attempt.get('schema') == 'sol-native-control-plan-phase-r15-attempt'
+           and catalog_attempt.get('phase') == 'catalog' and catalog_attempt.get('state') == 'attempted'
+           and catalog_attempt.get('executionHost') == host
+           and catalog_attempt.get('sourceManifestSHA256') == env['manifestSHA256']
+           and catalog_attempt.get('beforeSequence') == catalog['beforeSequence']
+           and catalog_attempt.get('before', {}).get('prefix') == catalog['beforePrefix']
+           and catalog_attempt.get('automaticRetryAllowed') is False,
+           'Actual exclusive catalog attempt and its pre-admission prefix required')
     content = catalog['success']['data'].get('content', [])
     b.need(type(content) is list and len(content) == 1 and content[0].get('type') == 'text',
            'Actual catalog response text required')
@@ -396,6 +435,7 @@ def check_proof(proof_raw, env):
             'qualificationSHA256': b.sha(raws['sourceQualification']), 'documentID': draft['id'],
             'publishedVersionID': version['versionId'], 'publication': publication,
             'authoredSprintSHA256': authored_sprint_sha, 'materialization': materialization,
+            'catalogAfterSeq': catalog['beforeSequence'], 'catalogCallEventID': catalog['call']['id'],
             'publicInstallSHA256': public_install_sha, **bindings}
 
 
@@ -410,7 +450,7 @@ def live_guard(proof_raw, transport, env, *, expected=None, idle=True, admission
     checked = env['checkControlAddendumProof'](proof_raw)
     proof = b.parsed(proof_raw)
     values = {name: json.loads(b.unpack(proof[name])) for name in
-              ('proposal', 'plan', 'context', 'parentEvents', 'childEvents', 'originalPrefix', 'currentPrefix')}
+              ('proposal', 'plan', 'context', 'parentEvents', 'childEvents', 'originalPrefix', 'currentPrefix', 'catalog')}
     binding = values['proposal']['binding']
     b.need(binding['sourceDirectory'] == str(env['controlSource']['directory']), 'Installed control source location differs')
     env['controlSource']['support'].recheck(env['controlSource']['records'])
@@ -436,6 +476,10 @@ def live_guard(proof_raw, transport, env, *, expected=None, idle=True, admission
         preserved = helper.verify_preserved_prefixes(db, current['binding'])
         check_live_records(db, values['parentEvents'], values['childEvents'], values['plan'], values['context'],
                            values['originalPrefix'], values['currentPrefix'], g)
+        b.need(g.prefix(db, values['catalog']['beforeSequence']) == values['catalog']['beforePrefix'],
+               'Actual native catalog admission prefix differs')
+        b.need(g.regular(Path(b.ROOT) / 'operator/native-control-addendum-r15/catalog/attempt.json', mode=0o600)
+               == b.unpack(values['catalog']['attempt']), 'Actual exclusive catalog attempt changed')
         head = db.execute('SELECT max(seq) FROM event WHERE aggregate_id=?', (b.SID,)).fetchone()[0]
         b.need(type(head) is int and (expected is None or head == expected)
                and db.execute('SELECT seq FROM event_sequence WHERE aggregate_id=?', (b.SID,)).fetchone() == (head,),
@@ -682,6 +726,8 @@ def stage_c6_adapter(proof_raw, transport, env, *, expected):
     from pathlib import Path
     b.need(env.get('controlInstalled') is True, 'Installed qualified control source required')
     checked = env['checkControlAddendumProof'](proof_raw)
+    b.need(expected == b.parsed(b.unpack(b.parsed(proof_raw)['currentPrefix']))['throughSequence'],
+           'C6 stage must begin at the exact observed control terminal prefix')
     before = live_guard(proof_raw, transport, env, expected=expected, idle=True, admission=True)
     runtime = Path(b.ROOT) / 'runtime'
     b.need(runtime.resolve(strict=True) == runtime, 'Canonical exact runtime required')
@@ -740,7 +786,7 @@ def bind_c6_readback(readback_raw, proof_raw, originals, adapter_metadata, env):
     bindings = {'sessionID': b.SID, 'projectID': b.PROJECT, 'runtimeRevision': b.RUNTIME,
                 'planRevisionID': checked['planRevisionID'], 'contextRecordID': checked['contextRecordID'],
                 'revisionHash': checked['revisionHash'], 'contextHash': checked['contextHash'],
-                'catalogAfterSeq': b.CATALOG_BASELINE, 'catalogCallEventID': catalog['call']['id'],
+                'catalogAfterSeq': checked['catalogAfterSeq'], 'catalogCallEventID': catalog['call']['id'],
                 'catalogSuccessEventID': catalog['success']['id'], 'c6ReadbackSHA256': b.sha(readback_raw),
                 'hostRun': host['runID'], 'hostJob': host['jobID'], 'hostAttempt': host['attempt']}
     original = env['nativeModules']['c6_evidence_v5']
@@ -763,6 +809,8 @@ def bind_c6_readback(readback_raw, proof_raw, originals, adapter_metadata, env):
 
 
 def c6_launch(proof_raw, transport, env, *, expected):
+    b.need(expected == b.parsed(b.unpack(b.parsed(proof_raw)['currentPrefix']))['throughSequence'],
+           'C6 launch must begin at the exact observed control terminal prefix')
     before = live_guard(proof_raw, transport, env, expected=expected, idle=True, admission=True)
     process = before['credentialCurrent']['process']
     identity = {key: process[key] for key in env['launch'].IDENTITY}
@@ -776,11 +824,14 @@ def execute_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
     """Execute the qualified derived C6 at most once and retain both live guards."""
     import json
     import os
+    import signal
     import stat
     import subprocess
     from pathlib import Path
     b.need(env.get('controlInstalled') is True, 'Installed source required')
     checked = env['checkControlAddendumProof'](proof_raw); stage = b.parsed(stage_raw)
+    b.need(expected == b.parsed(b.unpack(b.parsed(proof_raw)['currentPrefix']))['throughSequence'],
+           'C6 must execute at the exact observed control terminal prefix')
     b.need(stage.get('schema') == 'sol-control-addendum-c6-adapter-stage-r15'
            and stage.get('proofSHA256') == checked['proofSHA256']
            and stage.get('sourceManifestSHA256') == env['manifestSHA256']
@@ -798,6 +849,12 @@ def execute_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
            and bundle['adapterSHA256'] == stage['adapterSHA256'], 'Derived adapter no longer matches its stage')
     for name, raw in bundle['files'].items():
         b.need(env['guard'].regular(fixture / name, mode=0o400) == raw, 'Derived C6 fixture changed')
+    adapter_root = Path(b.ROOT) / 'operator/native-control-addendum-r15/c6-adapter'
+    links = ((adapter_root / 'modules/maestro/coordination/src', runtime / 'modules/maestro/coordination/src'),
+             (adapter_root / 'node_modules', runtime / 'node_modules'))
+    for link, destination in links:
+        b.need(link.is_symlink() and os.readlink(link) == str(destination)
+               and destination.resolve(strict=True) == destination, 'Exact runtime adapter link required')
     manifest_path = Path(b.ROOT) / 'operator/native-control-addendum-r15/c6-adapter/case-manifest.json'
     b.need(env['guard'].regular(manifest_path, mode=0o400) == env['nativeFiles']['historical-c6-manifest-v11.json']
            and b.sha(env['nativeFiles']['historical-c6-manifest-v11.json']) == stage['caseManifestSHA256'],
@@ -835,21 +892,29 @@ def execute_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
         'controlProofSHA256': checked['proofSHA256'], 'adapterStageSHA256': b.sha(stage_raw),
         'adapterSHA256': bundle['adapterSHA256'], 'wrapperSHA256': b.sha(env['files']['run_c6_control_addendum_r15.sh']),
         'launchSHA256': b.sha(launch_raw), 'planRevisionID': checked['planRevisionID'],
-        'catalogCallEventID': catalog['call']['id'], 'catalogAfterSeq': b.CATALOG_BASELINE,
+        'catalogCallEventID': catalog['call']['id'], 'catalogAfterSeq': checked['catalogAfterSeq'],
         'beforeSequence': expected, 'before': before_again,
         'automaticRetryAllowed': False}
     exclusive('attempt.json', b.encoded(attempt))
+    process = None
     try:
-        result = subprocess.run(['bash', str(wrapper), b.ROOT, checked['planRevisionID'], catalog['call']['id'],
-             str(fixture), bundle['sha256']['verify-sol-materialization-case.sh'], stage['caseManifestSHA256']],
-             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=900, env=launch_env)
-    except Exception as error:
+        process = subprocess.Popen(['bash', str(wrapper), b.ROOT, checked['planRevisionID'], catalog['call']['id'],
+             str(fixture), bundle['sha256']['verify-sol-materialization-case.sh'], stage['caseManifestSHA256'],
+             str(checked['catalogAfterSeq'])], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+             env=launch_env, start_new_session=True)
+        stdout, stderr = process.communicate(timeout=900)
+        result = subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
+    except BaseException as error:
+        if process is not None:
+            try: os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError: pass
+            process.communicate(timeout=10)
         result = None
         exclusive('finished.json', b.encoded(dict(attempt, state='uncertain', errorType=type(error).__name__)))
     if result is None:
         return dict(attempt, state='uncertain', executionAuthorityCreated=False)
     exclusive('stdout.private.json', result.stdout); exclusive('stderr.private.log', result.stderr)
-    finished = dict(attempt, state='passed' if result.returncode == 0 else 'failed',
+    finished = dict(attempt, state='driver-exit-success' if result.returncode == 0 else 'failed',
                     returnCode=result.returncode, endedAt=env['guard'].now())
     exclusive('finished.json', b.encoded(finished))
     if result.returncode != 0:
@@ -864,8 +929,12 @@ def execute_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
            and output.get('catalogCallEventID') == catalog['call']['id']
            and output.get('readbackSHA256') == b.sha(readback), 'Actual C6 output differs')
     bound = bind_c6_readback(readback, proof_raw, originals, stage['metadata'], env)
+    for link, destination in links:
+        b.need(link.is_symlink() and os.readlink(link) == str(destination)
+               and destination.resolve(strict=True) == destination, 'Runtime adapter link changed during C6')
     delivery = stage_c6_delivery(readback_path, folder / 'finished.json', bound['bindings'],
                                  bundle['sha256'], expected, env)
+    control_delivery = stage_control_reviewer(proof_raw, env)
     after = live_guard(proof_raw, transport, env, expected=expected, idle=True, admission=True)
     b.need(after['credentialCurrent']['process'] == before_again['credentialCurrent']['process'],
            'Actual current process changed during C6')
@@ -876,6 +945,7 @@ def execute_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
         'launchSHA256': b.sha(launch_raw), 'parentHead': expected, 'readback': b.asset(readback), 'binding': bound,
         'c2Delivery': c2_delivery,
         'delivery': b.asset(b.encoded(delivery)), 'finished': b.asset(b.encoded(finished)),
+        'controlReviewerDelivery': control_delivery,
         'attempt': b.asset(b.encoded(attempt)), 'adapterStage': b.asset(stage_raw),
         'launchEnvironment': b.asset(launch_raw), 'stdout': b.asset(result.stdout),
         'originalFixtures': {name: b.asset(raw) for name, raw in originals.items()},
@@ -934,6 +1004,9 @@ def check_c6_response(response_raw, proof_raw, env):
            and attempt.get('wrapperSHA256') == b.sha(env['files']['run_c6_control_addendum_r15.sh'])
            and attempt.get('launchSHA256') == value['launchSHA256']
            and attempt.get('planRevisionID') == checked['planRevisionID']
+           and attempt.get('catalogAfterSeq') == checked['catalogAfterSeq']
+           and attempt.get('catalogCallEventID') == checked['catalogCallEventID']
+           and attempt.get('beforeSequence') == b.parsed(b.unpack(b.parsed(proof_raw)['currentPrefix']))['throughSequence']
            and value.get('parentHead') == attempt.get('beforeSequence')
            and attempt.get('before') == value['beforeAttempt'], 'Actual exclusive C6 attempt bindings differ')
     b.need(launch.get('schema') == 'sol-c6-launch-environment-r14'
@@ -964,7 +1037,7 @@ def check_c6_response(response_raw, proof_raw, env):
     b.need(rebound == value['binding'] and rebound['adapterSHA256'] == value['adapterSHA256'],
            'C6 readback and reversed source adapter differ')
     finished = b.parsed(b.unpack(value['finished'])); delivery = b.parsed(b.unpack(value['delivery']))
-    b.need(finished.get('state') == 'passed' and finished.get('returnCode') == 0
+    b.need(finished.get('state') == 'driver-exit-success' and finished.get('returnCode') == 0
            and all(finished.get(key) == item for key, item in attempt.items() if key != 'state')
            and type(finished.get('endedAt')) is str, 'Actual completed C6 attempt differs')
     original_raw = env['external']['historicalHandoff'][2]['qualified/c6_evidence_v5.py']
@@ -974,6 +1047,7 @@ def check_c6_response(response_raw, proof_raw, env):
          "fixture = ROOT / 'operator/native-control-addendum-r15/c6-adapter/modules/maestro/coordination/test/fixture'"),
         ("'operator/c6-evidence-stage.lock'", "'operator/control-c6-evidence-stage.lock'"),
         ("prefix = 'sol-c6-'", "prefix = 'sol-c6-control-'"),
+        ("attempt.get('state') == 'passed'", "attempt.get('state') == 'driver-exit-success'"),
         ("Exact existing driver output and source copies; not a new native review or qualification receipt.",
          "Exact derived control driver output and source copies; not a native review or qualification receipt."),
     )
@@ -998,6 +1072,7 @@ def check_c6_response(response_raw, proof_raw, env):
     namespace['checked_stage'](delivery['stage'], readback, bindings, head, tree)
     env['nativeModules']['c6_readable_v11'].checked_c6_readable(
         b.encoded(delivery['readable']), bindings, readback)
+    check_control_reviewer(value['controlReviewerDelivery'], proof_raw, env)
     return rebound
 
 
@@ -1014,6 +1089,7 @@ def stage_c6_delivery(readback_path, finished_path, bindings, adapter_hashes, ex
          "fixture = ROOT / 'operator/native-control-addendum-r15/c6-adapter/modules/maestro/coordination/test/fixture'"),
         ("'operator/c6-evidence-stage.lock'", "'operator/control-c6-evidence-stage.lock'"),
         ("prefix = 'sol-c6-'", "prefix = 'sol-c6-control-'"),
+        ("attempt.get('state') == 'passed'", "attempt.get('state') == 'driver-exit-success'"),
         ("Exact existing driver output and source copies; not a new native review or qualification receipt.",
          "Exact derived control driver output and source copies; not a native review or qualification receipt."),
     )
@@ -1079,7 +1155,7 @@ def prepare_control_plan(campaign_raw, proof_raw, env, manifest, expected):
     calls = [event for event in events if event['type'] == 'session.next.tool.called.1'
              and event['data'].get('tool') == 'maestro_record_plan_revision']
     b.need(len(calls) == 1 and checked['executionHost'] == campaign['restoration']['executionHost']
-           and type(expected) is int and expected >= b.parsed(b.unpack(proof['currentPrefix']))['throughSequence'],
+           and type(expected) is int and expected == b.parsed(b.unpack(proof['currentPrefix']))['throughSequence'],
            'Actual new control plan call and current executor required')
     current_input = calls[0]['data']['input']; historical_input = campaign['archivedPlan']['actualInput']
     for key in ('acceptance', 'scope', 'constraints'):
@@ -1103,7 +1179,7 @@ def bind_control_plan(plan, observed, env):
     return {'sessionID': b.SID, 'projectID': b.PROJECT, 'runtimeRevision': b.RUNTIME,
             'planRevisionID': checked['planRevisionID'], 'contextRecordID': checked['contextRecordID'],
             'revisionHash': checked['revisionHash'], 'contextHash': checked['contextHash'],
-            'catalogAfterSeq': b.CATALOG_BASELINE, 'catalogCallEventID': catalog['call']['id'],
+            'catalogAfterSeq': checked['catalogAfterSeq'], 'catalogCallEventID': catalog['call']['id'],
             'catalogSuccessEventID': catalog['success']['id'], 'hostRun': host['runID'],
             'hostJob': host['jobID'], 'hostAttempt': host['attempt']}
 
@@ -1112,10 +1188,13 @@ def control_check_c6(report, plan, observed, modules, env):
     import types
     proof_raw = b.unpack(plan['sources']['controlProof'])
     b.need(b.encoded(observed) == proof_raw, 'C6 must use the actual new-plan evidence')
-    check_c6_response(b.encoded(report), proof_raw, env)
+    verified = check_c6_response(b.encoded(report), proof_raw, env)
     delivery = b.parsed(b.unpack(report['delivery'])); bindings = delivery['bindings']
     original = env['nativeModules']['c6_evidence_v5']; namespace = dict(vars(original))
-    hashes = report['binding']['derivedSourceSHA256']
+    hashes = verified['derivedSourceSHA256']
+    b.need(report['adapterSHA256'] == verified['adapterSHA256']
+           and report['binding']['derivedSourceSHA256'] == hashes,
+           'C6 derived source pins must be rebuilt from the checked proof and original fixtures')
     namespace['SOURCE_PINS'] = {name: (field, hashes[name]) for name, (field, _) in original.SOURCE_PINS.items()}
     for name in ('validate_readback', 'checked_stage'):
         function = getattr(original, name)
@@ -1147,6 +1226,8 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
         ("checked_observation(plan, observed, env)", "_control_validate_observation(plan, observed, env)"),
         ("bindings, delivery, readable, c6_text = check_c6(report, plan, observed, env['nativeModules'], env)",
          "bindings, delivery, readable, c6_text = _control_check_c6(report, plan, observed, env['nativeModules'], env)"),
+        ("card = env['documents'].card_text(documentary_plan(plan, env), bindings, c6_text, report['c2Delivery'])",
+         "card = env['documents'].card_text(documentary_plan(plan, env), bindings, c6_text, report['c2Delivery'])\n    b.need(card.count('exact afterSequence ' + str(b.CATALOG_BASELINE) + '.') == 1, 'Unique historical catalog text required')\n    card = card.replace('exact afterSequence ' + str(b.CATALOG_BASELINE) + '.', 'exact afterSequence ' + str(bindings['catalogAfterSeq']) + '.', 1)"),
         ("'The original plan and grounded CURRENT were recorded on Actions '",
          "'The historical plan and grounded CURRENT were recorded on Actions '"),
         ("planCurrentOrigin=dict(b.PLAN_SOURCE_HOST),", "planCurrentOrigin=dict(plan['executionHost']),"),
@@ -1170,6 +1251,9 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
         b.need(rebuilt == plan, 'New control plan evidence differs')
         return plan
     checked = env['checkControlAddendumProof'](proof_raw); proof = b.parsed(proof_raw)
+    checked_delivery = check_control_reviewer(b.parsed(c6_raw)['controlReviewerDelivery'], proof_raw, env)
+    reviewer_lines = ''.join('\n- ' + item['path'] + ' ; SHA-256 ' + item['sha256']
+                             + ' ; ' + str(item['bytes']) + ' bytes.' for item in checked_delivery['files'])
     card_text = ('\n\n## Current control addendum and independent review\n\n'
         'The active native plan ' + checked['planRevisionID'] + ' and grounded CURRENT ' + checked['contextRecordID']
         + ' bind separately published Relay document ' + checked['documentID'] + ' version '
@@ -1179,7 +1263,8 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
         'The baseline SHA-256 is ' + proof['baseline']['sha256'] + '; the qualified control source SHA-256 is '
         + checked['sourceManifestSHA256'] + '; public-install provenance SHA-256 is ' + checked['publicInstallSHA256']
         + '. The independent reviewer must assess the actual published graph, custody, fresh C6 and all retained '
-        'findings; no approval, Task execution or product result is implied by source qualification.\n')
+        'findings; no approval, Task execution or product result is implied by source qualification. '
+        'The following immutable files are available through the existing reviewer permissions:' + reviewer_lines + '\n')
     space.update(_control_validate_plan=valid_plan, _control_validate_observation=bind_control_plan,
                  _control_check_c6=control_check_c6, _control_card_text=card_text,
                  _control_method=checked['methodVersion'])
@@ -1212,6 +1297,7 @@ def validation_guard(prepared, context, env, *, expected=None, idle=False, admis
     b.need(g.regular(Path(b.ROOT) / 'operator/native-control-addendum-r15/c6/response.json', mode=0o600) == c6_raw,
            'Actual new control C6 receipt changed')
     check_c6_response(c6_raw, proof_raw, env)
+    reviewer_delivery = verify_control_reviewer_live(b.parsed(c6_raw)['controlReviewerDelivery'], proof_raw, env)
     if prepared['phase'] == 'review':
         b.need(g.regular(g.ROUND / p.phase_dir(validation) / 'prepared.json', mode=0o600) == b.encoded(validation),
                'Actual fresh control VALID preparation changed')
@@ -1227,5 +1313,132 @@ def validation_guard(prepared, context, env, *, expected=None, idle=False, admis
             'credentialCurrent': live['credentialCurrent'], 'credentialEvidence': live['credentialEvidence'],
             'active': live['active'], 'pendingInputs': live['pendingInputs'],
             'controlAddendumProofSHA256': checked['proofSHA256'], 'controlLiveGuard': live,
+            'controlReviewerDelivery': reviewer_delivery,
             'nativeInputSubmitted': False, 'canonicalIndexWritten': False,
             'historicalEvidenceRelabeled': False, 'executionAuthorityCreated': False}
+
+
+def control_reviewer_materials(proof_raw, env):
+    """Build nonsecret exact graph and public qualification material for the reviewer."""
+    checked = env['checkControlAddendumProof'](proof_raw); proof = b.parsed(proof_raw)
+    catalog = b.parsed(b.unpack(proof['catalog']))
+    source = env['controlSource']; support = source['support']
+    baseline_raw = env['readControlBaseline'](proof['baseline'])
+    b.need(len(baseline_raw) == proof['baseline']['bytes'] and b.sha(baseline_raw) == proof['baseline']['sha256'],
+           'Reviewer baseline summary source changed')
+    baseline = support.exact_json(baseline_raw)
+    public_raw = env['readControlPublicInstall'](baseline['snapshot']['publicReceipt'])
+    b.need(len(public_raw) == baseline['snapshot']['publicReceipt']['bytes']
+           and b.sha(public_raw) == baseline['snapshot']['publicReceipt']['sha256'],
+           'Reviewer public-install summary source changed')
+    public = support.exact_json(public_raw)
+    qualification_raw = b.unpack(proof['sourceQualification']); qualification = support.exact_json(qualification_raw)
+    qualification_proof = env['controlCoercion'].bound_qualification(source, qualification)
+    run = support.exact_json(b.unpack(qualification['run']))
+    jobs = support.exact_json(b.unpack(qualification['jobs']))
+    selected = [job for job in jobs['jobs'] if job.get('id') == qualification_proof['jobID']]
+    b.need(len(selected) == 1, 'Exact qualified Actions job required')
+    job = selected[0]
+    summary = {'schema': 'sol-control-addendum-reviewer-summary-r15', 'proofSHA256': checked['proofSHA256'],
+        'executionHost': checked['executionHost'], 'sourceManifestSHA256': checked['sourceManifestSHA256'],
+        'qualificationSHA256': checked['qualificationSHA256'], 'publicInstallSHA256': checked['publicInstallSHA256'],
+        'baseline': proof['baseline'], 'publication': checked['publication'],
+        'planRevisionID': checked['planRevisionID'], 'contextRecordID': checked['contextRecordID'],
+        'revisionHash': checked['revisionHash'], 'contextHash': checked['contextHash'],
+        'catalogAfterSeq': checked['catalogAfterSeq'], 'catalogCallEventID': checked['catalogCallEventID'],
+        'baselineEntryCount': len(baseline['snapshot']['entries']),
+        'baselineCohortCount': len(baseline['snapshot']['cohort']), 'publicMetadataCount': len(public['records']),
+        'caseCommit': public['caseCommit'], 'caseLockSHA256': public['lockfile']['sha256'],
+        'actualRun': {key: run[key] for key in ('id', 'run_attempt', 'head_sha', 'head_branch', 'path', 'status', 'conclusion')},
+        'actualJob': {key: job[key] for key in ('id', 'run_id', 'run_attempt', 'head_sha', 'status', 'conclusion', 'labels')},
+        'nativeApprovalCreated': False, 'productResultClaimed': False}
+    materials = {'proposal.json': b.unpack(proof['proposal']), 'initial-draft.json': b.unpack(proof['initialDraft']),
+        'published-draft.json': b.unpack(proof['draft']), 'publication.json': b.unpack(proof['publication']),
+        'preview.json': b.unpack(proof['preview']), 'plan.json': b.unpack(proof['plan']),
+        'context.json': b.unpack(proof['context']),
+        'catalog.json': b.encoded({'call': catalog['call'], 'success': catalog['success'],
+                                   'beforeSequence': catalog['beforeSequence'], 'beforePrefix': catalog['beforePrefix']}),
+        'qualification-readback.json': b.unpack(qualification['readback']), 'summary.json': b.encoded(summary),
+        'source-manifest.json': source['manifestRaw']}
+    for path, raw in source['files'].items():
+        name = 'source.' + path.replace('/', '__')
+        b.need(name not in materials, 'Distinct flattened control source filenames required')
+        materials[name] = raw
+    materials['delivery-manifest.json'] = b.encoded({'schema': 'sol-control-addendum-reviewer-roster-r15',
+        'proofSHA256': checked['proofSHA256'], 'files': [
+            {'file': name, 'sha256': b.sha(raw), 'bytes': len(raw)} for name, raw in sorted(materials.items())]})
+    return checked, materials
+
+
+def stage_control_reviewer(proof_raw, env):
+    """Install immutable copies only where the existing reviewer can already read them."""
+    import os
+    import stat
+    checked, materials = control_reviewer_materials(proof_raw, env)
+    original = env['nativeModules']['c6_evidence_v5']; parent, rules = original.registered_permissions()
+    b.need(str(parent) == b.ROOT + '/data/orchestra/tool-output', 'Existing reviewer output directory required')
+    directory = parent / 'native-control-addendum-r15'
+    parent_fd = original.destination_fd(parent)
+    try:
+        try: os.mkdir(directory.name, 0o700, dir_fd=parent_fd)
+        except FileExistsError: pass
+    finally: os.close(parent_fd)
+    info = directory.lstat()
+    b.need(stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700
+           and directory.resolve(strict=True) == directory, 'Private canonical reviewer delivery directory required')
+    prefix = 'sol-control-addendum-' + checked['proofSHA256'][:16] + '.'
+    names = {prefix + name: raw for name, raw in materials.items()}
+    for name in names:
+        path = str(directory / name)
+        b.need(original.effect(rules, 'read', path) == 'allow'
+               and original.effect(rules, 'external_directory', path) == 'allow',
+               'Existing reviewer permissions must already allow each control evidence file')
+    fd = original.destination_fd(directory)
+    try:
+        ordered = [name for name in names if not name.endswith('.delivery-manifest.json')]
+        ordered.extend(name for name in names if name.endswith('.delivery-manifest.json'))
+        rows = [{**original.install(fd, name, names[name]), 'path': str(directory / name), 'nlink': 1}
+                for name in ordered]
+        os.fsync(fd)
+    finally: os.close(fd)
+    return {'schema': 'sol-control-addendum-reviewer-delivery-r15', 'proofSHA256': checked['proofSHA256'],
+            'sourceManifestSHA256': checked['sourceManifestSHA256'], 'files': rows,
+            'permissionChanges': False, 'nativeEventsCreated': False}
+
+
+def check_control_reviewer(delivery, proof_raw, env):
+    checked, materials = control_reviewer_materials(proof_raw, env)
+    b.need(type(delivery) is dict and set(delivery) == {'schema', 'proofSHA256', 'sourceManifestSHA256',
+               'files', 'permissionChanges', 'nativeEventsCreated'}
+           and delivery['schema'] == 'sol-control-addendum-reviewer-delivery-r15'
+           and delivery['proofSHA256'] == checked['proofSHA256']
+           and delivery['sourceManifestSHA256'] == checked['sourceManifestSHA256']
+           and delivery['permissionChanges'] is False and delivery['nativeEventsCreated'] is False,
+           'Exact control reviewer delivery required')
+    prefix = 'sol-control-addendum-' + checked['proofSHA256'][:16] + '.'
+    rows = delivery['files']; b.need(type(rows) is list and len(rows) == len(materials), 'Complete reviewer evidence roster required')
+    by_name = {row['file']: row for row in rows}
+    b.need(len(by_name) == len(rows) and set(by_name) == {prefix + name for name in materials},
+           'Exact reviewer evidence filenames required')
+    for name, raw in materials.items():
+        item = by_name[prefix + name]
+        b.need(item.get('path') == b.ROOT + '/data/orchestra/tool-output/native-control-addendum-r15/' + prefix + name
+               and item.get('sha256') == b.sha(raw) and item.get('bytes') == len(raw)
+               and item.get('regular') is True and item.get('nlink') == 1 and item.get('mode') == '0400',
+               'Reviewer evidence bytes or metadata differ: ' + name)
+    return delivery
+
+
+def verify_control_reviewer_live(delivery, proof_raw, env):
+    checked = check_control_reviewer(delivery, proof_raw, env)
+    _, materials = control_reviewer_materials(proof_raw, env)
+    original = env['nativeModules']['c6_evidence_v5']; parent, rules = original.registered_permissions()
+    prefix = 'sol-control-addendum-' + checked['proofSHA256'][:16] + '.'
+    by_name = {item['file']: item for item in checked['files']}
+    for name, raw in materials.items():
+        item = by_name[prefix + name]
+        b.need(original.effect(rules, 'read', item['path']) == 'allow'
+               and original.effect(rules, 'external_directory', item['path']) == 'allow'
+               and env['guard'].regular(item['path'], mode=0o400) == raw,
+               'Actual reviewer-readable control evidence changed: ' + name)
+    return checked

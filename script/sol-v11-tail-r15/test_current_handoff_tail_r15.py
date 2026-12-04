@@ -53,6 +53,7 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.package["handoffModule"] = self.H
         # This fixture exercises the pre-addendum path; control-specific tests
         # supply an explicit synthetic source and authority below.
+        self.qualified_control_source = self.package["control"]
         self.package["control"] = None
         self.hfiles, self.hmodules = h.files, h.modules
         self.hf = types.SimpleNamespace(bundle=h.bundle, context=h.context, bound=h.bound, owner=h.owner,
@@ -190,6 +191,89 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.assertEqual(self.candidate["state"]["intentSHA256"], self.hf.c.INTENT_SHA)
         self.assertFalse(self.candidate["nativeAuthorityCreated"])
         self.assertIn("OPEN/P2", self.candidate["r15Provenance"]["c4Disposition"])
+
+    def test_qualified_control_source_refuses_legacy_state_without_new_authority(self):
+        # The legacy fixture remains synthetic and unchanged. Compose the actual
+        # new source at the unit seam and require the production addendum guard.
+        self.assertIsNotNone(self.qualified_control_source)
+        self.package["control"] = self.qualified_control_source
+        handoff, library = E.bridge(self.package, self.hf.bundle, self.hf.context)
+        with self.assertRaisesRegex(ValueError, "qualified control source requires accepted native addendum"):
+            library["prep"].build("candidate", self.links, self.hf.context, handoff, library["modules"],
+                                  self.package["tailFiles"], MANIFEST_SHA, self.operator)
+
+    def test_new_workflow_h3_boundary_preserves_frozen_candidate_predicates(self):
+        control = self.qualified_control_source
+        self.assertIsNotNone(control)
+        old_gate = self.package["c2Package"]["gate"]
+        held, _, attestation, _, _, _ = F.FIXTURE.synthetic_binding()
+        new_document = "11111111-2222-4333-8444-555555555555"
+        held["taskCall"]["data"]["input"]["workflow"]["documentID"] = new_document
+        full_host = {**{key: held["host"][key] for key in ("runID", "jobID", "attempt")},
+                     "workflowSource": "a" * 40, "branch": "synthetic-control-branch"}
+        held["executionHost"] = full_host
+        held["r15CurrentGuard"] = {"executionHost": full_host, "runtime": {"executionHost": full_host}}
+        raw = self.package["c2Package"]["support"].encoded(held)
+        attestation["heldObservationSHA256"] = E.sha(raw)
+        proof = {"proofSHA256": "a" * 64, "documentID": new_document,
+                 "publication": {"documentID": new_document, "activeVersionID": "synthetic-version",
+                                 "projectID": held["projectID"]},
+                 "executionHost": full_host,
+                 "planRevisionID": held["planRevisionID"], "contextRecordID": held["contextRecordID"],
+                 "contextHash": held["contextHash"]}
+        adapted, context, provenance = control["entry"].bind_control_context(control["context"], old_gate, proof)
+        original_source = control["context"]["frozen"]["files"]["candidate_gate_r14.py"]
+        with self.assertRaisesRegex(ValueError, "exact original C2 boundary source"):
+            control["context"]["boundaryAdapter"].bind_candidate_boundary(old_gate, original_source + b"\n", proof)
+        self.assertIs(context["gate"], adapted)
+        self.assertIs(context["getterContext"]["gate"], adapted)
+        c2_bound, getter_bound, control_bound = self.package["getter"]["adapter"].bind_control_contexts(
+            control, self.package["getter"], self.package["c2Package"], {"nativeProof": proof})
+        self.assertIs(c2_bound["gate"], getter_bound["context"]["gate"])
+        self.assertIs(c2_bound["gate"], control_bound["context"]["gate"])
+        self.assertIs(c2_bound["gate"], control_bound["context"]["getterContext"]["gate"])
+        self.assertIs(self.package["c2Package"]["gate"], old_gate)
+        self.assertEqual(adapted.native_boundary(held, attestation, E.sha(raw))["taskID"], held["taskID"])
+        self.assertEqual(provenance["controlProofSHA256"], proof["proofSHA256"])
+        with self.assertRaises(ValueError):
+            old_gate.native_boundary(held, attestation, E.sha(raw))
+        for kind in ("wrong-document", "old-plan", "wrong-context", "wrong-host", "wrong-branch", "wrong-workflow", "wrong-guard-host", "wrong-project", "wrong-write", "changed-frozen-N", "no-approve"):
+            changed = copy.deepcopy(held)
+            if kind == "wrong-document":
+                changed["taskCall"]["data"]["input"]["workflow"]["documentID"] = "22222222-2222-4222-8222-222222222222"
+            elif kind == "old-plan":
+                changed["planRevisionID"] = "different-plan"
+            elif kind == "wrong-context":
+                changed["contextHash"] = "b" * 64
+            elif kind == "wrong-host":
+                changed["host"]["jobID"] += 1
+            elif kind == "wrong-branch":
+                changed["executionHost"]["branch"] = "other-branch"
+            elif kind == "wrong-workflow":
+                changed["executionHost"]["workflowSource"] = "d" * 40
+            elif kind == "wrong-guard-host":
+                changed["r15CurrentGuard"]["executionHost"]["branch"] = "other-branch"
+            elif kind == "wrong-project":
+                changed["projectID"] = "other-project"
+            elif kind == "wrong-write":
+                changed["artifact"]["changedPaths"] = ["other"]
+            elif kind == "changed-frozen-N":
+                changed["files"][1]["sha256"] = "c" * 64
+            else:
+                changed["planReview"]["data"]["verdict"] = "FIX_FIRST"
+            changed_raw = self.package["c2Package"]["support"].encoded(changed)
+            changed_attestation = dict(attestation, heldObservationSHA256=E.sha(changed_raw))
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                adapted.native_boundary(changed, changed_attestation, E.sha(changed_raw))
+
+    def test_new_control_candidate_cannot_replace_live_receipts_with_source_qualification(self):
+        self.assertIsNotNone(self.qualified_control_source)
+        entry = self.qualified_control_source["entry"]
+        context = self.qualified_control_source["context"]
+        # Use the actual qualified verifier with no forged success stubs: a
+        # source-only/empty packet and an asserted PASS never establish a probe.
+        with self.assertRaises((ValueError, KeyError)):
+            entry.verify_probe(context, {"outcome": "PASS"}, b"{}", b"{}", b"{}", {}, b"{}", {})
 
     def test_an_old_card_or_swapped_current_authority_cannot_prepare_a_candidate(self):
         for variant in ("old-card", "authority"):
@@ -427,12 +511,14 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         getter_sidecar = {"candidateReceipt": entry.bound_assets(getter_receipt)}
         verified = {"outcome": "PASS", "syntheticTestOfComposition": True}
         control_entry = types.SimpleNamespace(verify_probe=lambda *_args: verified)
-        control = {"entry": control_entry, "context": {"support": support, "getter": entry}}
+        control = {"entry": control_entry, "context": {"support": support, "getter": entry},
+                   "boundaryProvenance": {"synthetic": "explicit adapter proof"}}
         sidecar = {"schema": adapter.CONTROL_PUBLICATION_SCHEMA,
             **{key: original[key] for key in ("payloadDigest", "envelopeSHA256", "envelopePath")},
             "qualificationSHA256": E.sha(qualification), "candidateReceipt": entry.bound_assets(receipt),
             "originalC2PublicationSHA256": E.sha(support.encoded(original)),
             "getterPublicationSHA256": E.sha(support.encoded(getter_sidecar)),
+            "boundaryProvenance": control["boundaryProvenance"],
             "gates": [adapter.control_gate_record(stage, original["gates"][index], verified, receipt, support)
                       for index, (stage, _) in enumerate(adapter.STAGES)]}
         with patch.object(control_entry, "verify_probe", return_value=verified) as replay:

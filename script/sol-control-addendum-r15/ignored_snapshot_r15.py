@@ -16,6 +16,8 @@ MAX_ENTRIES = 200_000
 MAX_FILE = 256 * 1024 * 1024
 MAX_TOTAL = 8 * 1024 * 1024 * 1024
 SCHEMA = 'sol-ignored-snapshot-r15'
+CASE_COMMIT = '3c199f8ba92a808da542b387ef869dacf73cf9a2'
+CASE_LOCK_SHA256 = '1bc72336a288b1f28dbe6c6e2ba5cc291ad8bca50563c44dfcb12141945bf4fa'
 SECRET = re.compile(r'(^|[./_-])(\.env|auth|credentials?|secrets?|tokens?|private[_-]?keys?)([./_-]|$)', re.I)
 
 
@@ -35,16 +37,128 @@ def _relative(name, allow_public=False):
     return name
 
 
-def snapshot(worktree: Path, cohort: dict[str, str], public_receipt=None) -> dict:
+def _public_hash_with_lease(fd, before, authorize):
+    # Kernel leases only exist on Linux; import lazily so offline inspection and
+    # compare remain usable on other platforms. No content is read without a lease.
+    import fcntl
+    import signal
+    import sys
+    if not sys.platform.startswith('linux') or not all(hasattr(fcntl, k) for k in ('F_SETLEASE', 'F_GETLEASE', 'F_RDLCK', 'F_UNLCK')) or not all(hasattr(signal, k) for k in ('SIGIO', 'pthread_sigmask', 'sigtimedwait')):
+        raise Hold('read lease unavailable')
+    def interrupted(_signum, _frame):
+        raise Hold('read lease break requested')
     try:
-        return _snapshot(worktree, cohort, public_receipt)
+        previous = signal.signal(signal.SIGIO, interrupted)
+    except (ValueError, OSError) as error:
+        raise Hold('read lease signal unavailable') from error
+    held = False
+    try:
+        try: fcntl.fcntl(fd, fcntl.F_SETLEASE, fcntl.F_RDLCK)
+        except OSError as error: raise Hold('read lease unavailable or writer active') from error
+        held = True
+        if fcntl.fcntl(fd, fcntl.F_GETLEASE) != fcntl.F_RDLCK: raise Hold('read lease not held')
+        authorize()
+        if _identity(os.fstat(fd)) != _identity(before): raise Hold('public file changed before read')
+        if fcntl.fcntl(fd, fcntl.F_GETLEASE) != fcntl.F_RDLCK: raise Hold('read lease not held')
+        digest = hashlib.sha256()
+        count = 0
+        while True:
+            data = os.read(fd, 1024 * 1024)
+            if not data: break
+            count += len(data)
+            if count > before.st_size: raise Hold('file grew')
+            digest.update(data)
+        if count != before.st_size or _identity(os.fstat(fd)) != _identity(before): raise Hold('public file changed during read')
+        if fcntl.fcntl(fd, fcntl.F_GETLEASE) != fcntl.F_RDLCK: raise Hold('read lease lost')
+        authorize()
+        return digest.hexdigest()
+    finally:
+        old_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGIO})
+        try:
+            if held:
+                fcntl.fcntl(fd, fcntl.F_SETLEASE, fcntl.F_UNLCK)
+            while signal.sigtimedwait({signal.SIGIO}, 0) is not None:
+                pass
+        finally:
+            signal.signal(signal.SIGIO, previous)
+            signal.pthread_sigmask(signal.SIG_SETMASK, old_mask)
+
+
+def _workspace_alias(root, name, resolved, case_commit):
+    allowed = {'node_modules/@orchestra/plugin': ('packages/plugin', '@orchestra/plugin'),
+               'node_modules/@orchestra/script': ('packages/script', '@orchestra/script')}
+    if name not in allowed: return False
+    relative, package_name = allowed[name]
+    target = os.path.join(root, relative)
+    if resolved != target or os.path.realpath(target, strict=True) != target or not os.path.isdir(target):
+        raise Hold('workspace alias target mismatch')
+    env = {'PATH': os.defpath, 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1',
+           'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_OPTIONAL_LOCKS': '0', 'LC_ALL': 'C'}
+    manifests = ['package.json', relative + '/package.json']
+    subprocess.run(['git', '--no-replace-objects', '-C', root, 'ls-files', '--error-unmatch', '--', *manifests],
+                   check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env)
+    parsed = []
+    for name in manifests:
+        size = subprocess.run(['git', '--no-replace-objects', '-C', root, 'cat-file', '-s', case_commit + ':' + name],
+                              check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env).stdout
+        if not size.strip().isdigit() or int(size) > 1024 * 1024: raise Hold('workspace manifest unavailable')
+        raw = subprocess.run(['git', '--no-replace-objects', '-C', root, 'show', case_commit + ':' + name],
+                             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env).stdout
+        path = os.path.join(root, name)
+        if os.path.realpath(path, strict=True) != path: raise Hold('workspace manifest symlink')
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_NOATIME', 0))
+        try:
+            before = os.fstat(fd)
+            current = b''
+            while len(current) <= 1024 * 1024:
+                part = os.read(fd, 65536)
+                if not part: break
+                current += part
+            if not stat.S_ISREG(before.st_mode) or _identity(os.fstat(fd)) != _identity(before) or current != raw or len(raw) != int(size):
+                raise Hold('workspace manifest drift')
+        finally: os.close(fd)
+        parsed.append(json.loads(raw))
+    workspaces = parsed[0].get('workspaces', {})
+    if not isinstance(workspaces, dict) or not isinstance(workspaces.get('packages'), list) or 'packages/*' not in workspaces['packages'] or parsed[1].get('name') != package_name:
+        raise Hold('workspace alias declaration mismatch')
+    return True
+
+
+def _verify_case_lock(root, receipt, case_commit, case_lock_sha256):
+    if receipt.get('caseCommit') != case_commit or receipt.get('lockfile') != {'path': 'bun.lock', 'sha256': case_lock_sha256}:
+        raise Hold('public receipt case lock binding mismatch')
+    env = {'PATH': os.defpath, 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1',
+           'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_OPTIONAL_LOCKS': '0', 'LC_ALL': 'C'}
+    size = subprocess.run(['git', '--no-replace-objects', '-C', root, 'cat-file', '-s', case_commit + ':bun.lock'],
+                          check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env).stdout
+    if not size.strip().isdigit() or int(size) > 128 * 1024 * 1024: raise Hold('case lock blob unavailable')
+    locked = subprocess.run(['git', '--no-replace-objects', '-C', root, 'show', case_commit + ':bun.lock'],
+                            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env).stdout
+    if len(locked) != int(size) or hashlib.sha256(locked).hexdigest() != case_lock_sha256: raise Hold('case lock blob mismatch')
+    fd = os.open(os.path.join(root, 'bun.lock'), os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_NOATIME', 0))
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > 128 * 1024 * 1024: raise Hold('current lockfile invalid')
+        digest = hashlib.sha256()
+        while True:
+            data = os.read(fd, 1024 * 1024)
+            if not data: break
+            digest.update(data)
+        if _identity(os.fstat(fd)) != _identity(info) or digest.hexdigest() != case_lock_sha256:
+            raise Hold('current lockfile drift')
+    finally: os.close(fd)
+
+
+def snapshot(worktree: Path, cohort: dict[str, str], public_receipt=None, *, case_commit=None, case_lock_sha256=None) -> dict:
+    try:
+        return _snapshot(worktree, cohort, public_receipt, case_commit or CASE_COMMIT, case_lock_sha256 or CASE_LOCK_SHA256)
     except Hold:
         raise
     except (OSError, UnicodeError, subprocess.SubprocessError, ValueError) as error:
         raise Hold('inventory unavailable') from error
 
 
-def _snapshot(worktree, cohort, public_receipt):
+def _snapshot(worktree, cohort, public_receipt, case_commit, case_lock_sha256):
     if not isinstance(cohort, dict) or not isinstance(worktree, Path):
         raise Hold('invalid input')
     root = os.path.realpath(worktree, strict=True)
@@ -78,6 +192,7 @@ def _snapshot(worktree, cohort, public_receipt):
             raise Hold('invalid public receipt schema')
         if receipt['worktree'] != {'path': root, 'device': root_before.st_dev, 'inode': root_before.st_ino} or receipt['cohort'] != cohort or not isinstance(receipt['records'], dict):
             raise Hold('public receipt identity mismatch')
+        _verify_case_lock(root, receipt, case_commit, case_lock_sha256)
     normalized = {}
     for name, destination in cohort.items():
         _relative(name, receipt is not None)
@@ -189,8 +304,10 @@ def _snapshot(worktree, cohort, public_receipt):
             if receipt is None and (SECRET.search(target) or SECRET.search(resolved)): raise Hold('credential-shaped link')
             if root_link:
                 if resolved != normalized[name]: raise Hold('unapproved symbolic link')
-            elif os.path.commonpath((resolved, allowed)) != allowed:
-                raise Hold('unapproved symbolic link: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
+            elif not any(os.path.commonpath((resolved, target)) == target for target in normalized.values()):
+                if not _workspace_alias(root, name, resolved, case_commit):
+                    raise Hold('unapproved symbolic link: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
+                authorized(name)
             entry.update(kind='link', target=target)
             entries.append(entry)
             if _identity(os.lstat(path)) != _identity(before):
@@ -216,22 +333,26 @@ def _snapshot(worktree, cohort, public_receipt):
         try:
             if _identity(os.fstat(fd)) != _identity(before):
                 raise Hold('file changed before read')
-            if sensitive: authorized(name)
-            digest = hashlib.sha256()
-            read = 0
-            while True:
-                data = os.read(fd, 1024 * 1024)
-                if not data:
-                    break
-                read += len(data)
-                if read > before.st_size:
-                    raise Hold('file grew')
-                digest.update(data)
-            if read != before.st_size or _identity(os.fstat(fd)) != _identity(before) or _identity(os.lstat(path)) != _identity(before):
-                raise Hold('file changed during read')
+            if sensitive:
+                file_sha256 = _public_hash_with_lease(fd, before, lambda: authorized(name))
+            else:
+                digest = hashlib.sha256()
+                read = 0
+                while True:
+                    data = os.read(fd, 1024 * 1024)
+                    if not data:
+                        break
+                    read += len(data)
+                    if read > before.st_size:
+                        raise Hold('file grew')
+                    digest.update(data)
+                if read != before.st_size or _identity(os.fstat(fd)) != _identity(before):
+                    raise Hold('file changed during read')
+                file_sha256 = digest.hexdigest()
+            if _identity(os.lstat(path)) != _identity(before): raise Hold('file changed during read')
         finally:
             os.close(fd)
-        entry.update(kind='file', sha256=digest.hexdigest())
+        entry.update(kind='file', sha256=file_sha256)
         entries.append(entry)
 
     def walk(path, prefix, allowed):

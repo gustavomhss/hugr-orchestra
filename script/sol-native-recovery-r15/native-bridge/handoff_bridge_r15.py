@@ -188,7 +188,7 @@ def checked_current_state(state, env, manifest_sha):
              'New control state must name the actual current executor and source')
     for key, wanted in (('sessionID', b.SID), ('projectID', b.PROJECT), ('runtimeRevision', b.RUNTIME),
                          ('methodVersion', b.METHOD),
-                         ('catalogAfterSeq', b.CATALOG_BASELINE),
+                         ('catalogAfterSeq', control['catalogAfterSeq'] if control else b.CATALOG_BASELINE),
                          ('planRevisionID', control['planRevisionID'] if control else b.SOURCE_PLAN_ID),
                          ('contextRecordID', control['contextRecordID'] if control else b.SOURCE_CONTEXT_ID),
                          ('planCurrentOrigin', control['executionHost'] if control else b.PLAN_SOURCE_HOST)):
@@ -456,7 +456,17 @@ def verify_c6_files(bound, reader):
     return {'schema': 'sol-native-handoff-current-c6-files-r15', 'members': 9,
             'readbackSHA256': state['c6ReadbackSHA256'], 'files': rows, 'c6Reexecuted': False}
 
-def native_preservation(db, context, payload, bound, env, modules):
+def predispatch_control_tasks(current_events, control):
+    authorized = [event for event in b.parsed(b.unpack(control['parentEvents']))
+                  if event['type'] == 'session.next.tool.called.1'
+                  and event['data'].get('tool') in ('task', 'Task')]
+    actual = [event for event in current_events if event['type'] == 'session.next.tool.called.1'
+              and event['data'].get('tool') in ('task', 'Task')]
+    need(len(authorized) == 1 and actual == authorized,
+         'Before dispatch only the verified completed Archie authoring Task is permitted')
+
+
+def native_preservation(db, context, payload, bound, env, modules, *, pre_dispatch=None):
     """Only the restored prefixes plus captured new authority; Task is separately checked."""
     g = env['guard']; value = bound['authority']; state = bound['state']
     preserved = env['restore'].verify_preserved_prefixes(db, context['binding'])
@@ -479,6 +489,10 @@ def native_preservation(db, context, payload, bound, env, modules):
             b.parsed(b.unpack(control['childEvents'])), bound['records']['native-plan.json'],
             bound['records']['native-context.json'], b.parsed(b.unpack(control['originalPrefix'])),
             b.parsed(b.unpack(control['currentPrefix'])), g)
+        catalog = b.parsed(b.unpack(control['catalog']))
+        need(g.prefix(db, catalog['beforeSequence']) == catalog['beforePrefix']
+             and g.regular(Path(b.ROOT) / 'operator/native-control-addendum-r15/catalog/attempt.json', mode=0o600)
+                 == b.unpack(catalog['attempt']), 'Actual control catalog attempt or prefix changed')
     else:
         need(g.regular(plan_dir / 'prepared.json', mode=0o600) == bound['planPreparationRaw']
              and g.regular(plan_dir / 'source-readback.json', mode=0o600) == bound['planObservationRaw'],
@@ -501,6 +515,10 @@ def native_preservation(db, context, payload, bound, env, modules):
                if control else Path(ROUND_DIRECTORY) / 'c6/response.json')
     need(g.regular(c6_path, mode=0o600) ==
          b.unpack(bound['validation']['sources']['c6']), 'Actual new-host C6 changed')
+    if control:
+        c6 = b.parsed(b.unpack(bound['validation']['sources']['c6']))
+        env['controlAddendum'].verify_control_reviewer_live(c6['controlReviewerDelivery'],
+                                                            b.unpack(state['controlAddendum']), env)
     for name in ('native-plan.json', 'native-context.json', 'native-validation.json'):
         event = bound['records'][name]
         latest = db.execute('SELECT id FROM event WHERE aggregate_id=? AND type=? ORDER BY seq DESC LIMIT 1',
@@ -514,6 +532,8 @@ def native_preservation(db, context, payload, bound, env, modules):
         actual = [event for event in current_events if event['type'] == 'session.next.tool.called.1'
                   and event['data'].get('tool') in ('maestro_record_plan_revision', 'maestro_record_context')]
         need(actual == permitted, 'Only the exact verified control plan and CURRENT calls are allowed')
+        if pre_dispatch is True or (pre_dispatch is None and payload.get('firstDispatch') is None):
+            predispatch_control_tasks(current_events, control)
     else:
         need(not any(event['type'] == 'session.next.tool.called.1'
                  and event['data'].get('tool') in ('maestro_record_plan_revision', 'maestro_record_context')
@@ -585,7 +605,18 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
         restoration = {'proof': proof, 'postTaskProtectedCohort': filesystem,
                        'preTaskCleanCaseClaimed': False}
     else:
-        restoration = g.verified_restoration(context, env, idle=require_idle)
+        if 'controlAddendum' in state:
+            helper = env['restore']
+            fresh = helper.load_context(Path(b.ROOT) / 'operator/transport-r15', proof['transportPins'])
+            need(fresh['proof'] == proof and fresh['binding'] == context['binding'],
+                 'Current control transport and restored host differ')
+            helper._filesystem.host_readback(helper, fresh['binding'])
+            with g.database() as db:
+                boundary = helper.verify_preserved_prefixes(db, fresh['binding'])
+            restoration = {'proof': fresh['proof'], 'currentState': helper.state(fresh['binding'], False),
+                           'filesystem': helper.verify_cohort_files(fresh['binding']), 'nativeBoundary': boundary}
+        else:
+            restoration = g.verified_restoration(context, env, idle=require_idle)
         need(restoration['proof'] == proof, 'Current pre-Task restoration differs')
         case = restoration['currentState']
         filesystem = {'preTaskCurrentRestoration': restoration, 'excludedCurrentTaskPaths': []}
@@ -605,7 +636,7 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
                  'Current readonly handoff source changed: ' + name)
     c6_files = verify_c6_files(bound, g.regular)
     with g.database() as db:
-        preservation = native_preservation(db, context, payload, bound, env, modules)
+        preservation = native_preservation(db, context, payload, bound, env, modules, pre_dispatch=not post_task)
         head = db.execute('SELECT max(seq) FROM event WHERE aggregate_id=?', (b.SID,)).fetchone()[0]
         if expected_head is not None:
             need(type(expected_head) is int and head == expected_head, 'Explicit current parent head changed')

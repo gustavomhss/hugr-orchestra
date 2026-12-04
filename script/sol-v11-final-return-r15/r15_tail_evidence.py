@@ -88,40 +88,48 @@ def check(package, links, evidence, observation, completion, host, pins,
     sidecar = evidence.json(refs["c2Publication"])
     publication = evidence.json(links["candidate"]["publication"])
     original_held_raw = evidence.raw[evidence.require(refs["heldObservation"])]
+    addition = "controlAddendum" in state
+    V.need(("controlAddendum" in refs) == addition and (package.tailPackage.get("control") is not None) == addition,
+           "Native control authority, qualified source and indexed evidence must agree")
+    getter_source = package.tailPackage["getter"]
+    c2_source = package.tailPackage["c2Package"]
+    control_source = package.tailPackage.get("control")
+    checked = None
+    if addition:
+        control_refs = refs["controlAddendum"]
+        V.need(isinstance(control_refs, dict) and set(control_refs) == {"nativeProof", "qualification", "publication", "baseline", "publicInstall"},
+               "Actual indexed native proof, baseline, public install, qualification and publication are required")
+        native_raw = evidence.raw[evidence.require(control_refs["nativeProof"])]
+        V.need(native_raw == control_source["context"]["getter"].unasset(state["controlAddendum"]),
+               "Indexed native control proof differs from accepted state")
+        control_qualification_raw = evidence.raw[evidence.require(control_refs["qualification"])]
+        getter_qualification_raw = evidence.raw[evidence.require(refs["getterQualification"])]
+        getter_qualified = getter_source["adapter"].qualified(state, getter_qualification_raw,
+                                                               getter_source["context"], getter_source["entry"])
+        resolver = package.control_addendum_evidence.indexed_baseline(V, evidence, control_refs["baseline"])
+        public_resolver = package.control_addendum_evidence.indexed_public_install(V, evidence, control_refs["publicInstall"])
+        checked = getter_source["adapter"].qualified_control(state, control_qualification_raw, control_source,
+            package.handoffBridge, getter_qualified, read_baseline=resolver, read_public_install=public_resolver)
+        V.need(checked["nativeProof"].get("publicInstallSHA256") == evidence.hash(control_refs["publicInstall"]),
+               "Native public install proof differs from indexed evidence")
+        c2_source, getter_source, control_source = getter_source["adapter"].bind_control_contexts(
+            control_source, getter_source, c2_source, checked)
     replay = tc.check_publication(sidecar, publication, original_held_raw, qualification_raw,
-                                   package.c2Support, package.c2Gate)
-    attestation_raw = tc.unasset(replay["evidence"]["attestation"], package.c2Support)
+                                   c2_source["support"], c2_source["gate"])
+    attestation_raw = tc.unasset(replay["evidence"]["attestation"], c2_source["support"])
     V.need(attestation_raw == evidence.raw[evidence.require(links["candidate"]["attestation"])],
            "Supplemental C2 gates used another attested candidate")
     V.need(replay["envelopeSHA256"] == completion["cEnvelopeSHA256"],
            "Supplemental C2 gates do not bind the envelope consumed by native completion")
     getter = check_getter_publication(package, refs, evidence, state, publication, original_held_raw,
-                                      sidecar, completion["cEnvelopeSHA256"])
-    addition = "controlAddendum" in state
-    V.need(("controlAddendum" in refs) == addition and (package.tailPackage.get("control") is not None) == addition,
-           "Native control authority, qualified source and indexed evidence must agree")
+                                      sidecar, completion["cEnvelopeSHA256"], getter_source=getter_source)
     control = None
     if addition:
-        control_refs = refs["controlAddendum"]
-        V.need(isinstance(control_refs, dict) and set(control_refs) == {"nativeProof", "qualification", "publication", "baseline", "publicInstall"},
-               "Actual indexed native proof, baseline, public install, qualification and publication are required")
-        control_source = package.tailPackage["control"]
-        native_raw = evidence.raw[evidence.require(control_refs["nativeProof"])]
-        V.need(native_raw == control_source["context"]["getter"].unasset(state["controlAddendum"]),
-               "Indexed native control proof differs from accepted state")
-        qualification_raw = evidence.raw[evidence.require(control_refs["qualification"])]
-        resolver = package.control_addendum_evidence.indexed_baseline(V, evidence, control_refs["baseline"])
-        public_resolver = package.control_addendum_evidence.indexed_public_install(V, evidence, control_refs["publicInstall"])
-        checked = package.tailPackage["getter"]["adapter"].qualified_control(state, qualification_raw, control_source,
-            package.handoffBridge, getter["sourceQualification"] if getter is not None else None,
-            read_baseline=resolver, read_public_install=public_resolver)
-        V.need(checked["nativeProof"].get("publicInstallSHA256") == evidence.hash(control_refs["publicInstall"]),
-               "Native public install proof differs from indexed evidence")
         control = package.control_addendum_evidence.check(package, links, evidence, publication, original_held_raw,
             sidecar, evidence.json(refs["getterAddendumPublication"]), completion["cEnvelopeSHA256"], control_source)
         V.need(control["sourceQualification"] == checked["sourceQualification"], "Native control qualification differs")
         for gate in evidence.json(control_refs["publication"])["gates"]:
-            package.tailPackage["getter"]["adapter"].match_control_boundary(gate["coercionProof"], checked["nativeProof"])
+            getter_source["adapter"].match_control_boundary(gate["coercionProof"], checked["nativeProof"])
         control["nativeProof"] = checked["nativeProof"]
     return {"sourceManifestSHA256": tail_policy["manifest"], "operatorSourceSHA256": tail_operator,
             "operationSourceSHA256": proof["operationSourceSHA256"], **output_hashes,
@@ -140,7 +148,8 @@ def check(package, links, evidence, observation, completion, host, pins,
             "c4ResolvedByThisAdapter": False}
 
 
-def check_getter_publication(package, refs, evidence, state, publication, held_raw, first_sidecar, completion_sha):
+def check_getter_publication(package, refs, evidence, state, publication, held_raw, first_sidecar, completion_sha,
+                             *, getter_source=None):
     V = package.historical.support.base
     names = {"getterQualification", "getterAddendumPublication"}
     required = "additiveC2" in state
@@ -148,7 +157,7 @@ def check_getter_publication(package, refs, evidence, state, publication, held_r
            "The approved work card and retained TypeError candidate evidence must agree")
     if not required:
         return None
-    getter = package.tailPackage["getter"]
+    getter = package.tailPackage["getter"] if getter_source is None else getter_source
     adapter, context, entry = getter["adapter"], getter["context"], getter["entry"]
     qualification_raw = evidence.raw[evidence.require(refs["getterQualification"])]
     qualified = adapter.qualified(state, qualification_raw, context, entry)

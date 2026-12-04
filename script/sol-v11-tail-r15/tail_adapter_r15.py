@@ -152,6 +152,10 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "    if control_proof is not None:\n"
         "        need(control_proof['nativeProof']['executionHost'] == context['mapping']['executionHost'],\n"
         "             'Control addendum must bind this actual execution host')\n"
+        "    bound_c2, bound_getter, bound_control = _r14_c2_package, _getter, _control\n"
+        "    if control_proof is not None:\n"
+        "        bound_c2, bound_getter, bound_control = _getter['adapter'].bind_control_contexts(\n"
+        "            _control, _getter, _r14_c2_package, control_proof)\n"
         "    if kind != 'candidate':\n"
         "        wrapper = json.loads(raw_values['publicationResult'])\n"
         "        _owner_reference.check_operation(links['ownerPreparation'], wrapper)\n"
@@ -160,17 +164,17 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "        publication = wrapper['observation']['result']\n"
         "        original = wrapper['r14C2Publication']\n"
         "        _r14_c2.check_publication(original, publication, held_raw, raw_values['c2Qualification'],\n"
-        "            _r14_c2_package['support'], _r14_c2_package['gate'])\n"
+        "            bound_c2['support'], bound_c2['gate'])\n"
         "        need(('getterAddendumPublication' in wrapper) == (getter_proof is not None),\n"
         "             'Getter publication evidence must match the accepted work card')\n"
         "        if getter_proof is not None:\n"
         "            _getter['adapter'].check_publication(wrapper['getterAddendumPublication'], publication, held_raw,\n"
-        "                getter_raw, original, _getter['context'], _getter['entry'], _r14_c2)\n"
+        "                getter_raw, original, bound_getter['context'], bound_getter['entry'], _r14_c2)\n"
         "        need(('controlAddendumPublication' in wrapper) == (control_proof is not None),\n"
         "             'Control publication evidence must match accepted addendum')\n"
         "        if control_proof is not None:\n"
         "            _getter['adapter'].check_control_publication(wrapper['controlAddendumPublication'], publication, held_raw,\n"
-        "                control_raw, original, wrapper['getterAddendumPublication'], getter_raw, _control, _r14_c2)\n",
+        "                control_raw, original, wrapper['getterAddendumPublication'], getter_raw, bound_control, _r14_c2)\n",
         "replay original and additive C2 gates before code or continuation preparation")
     prep_text = replace(prep_text, "'executionHost': host, 'state': state, 'r13Provenance': proof,",
         "'executionHost': host, 'state': state, 'r13Provenance': proof,\n"
@@ -235,19 +239,24 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "                   '_r13_guard': handoff['guard'], '_r15_tail_report': handoff['report_readback']}\n"
         "    if is_candidate:\n"
         "        qualification_raw, _ = prep.unpack(prepared['links'], 'c2Qualification')\n"
-        "        environment['_r14_c2_runtime'] = _r14_c2.CandidateC2(_r14_c2_package['context'],\n"
-        "            _r14_c2_package['support'], _r14_c2_package['gate'], qualification_raw,\n"
+        "        control_proof = prepared.get('controlSourceQualification')\n"
+        "        bound_c2, bound_getter, bound_control = _r14_c2_package, _getter, _control\n"
+        "        if control_proof is not None:\n"
+        "            bound_c2, bound_getter, bound_control = _getter['adapter'].bind_control_contexts(\n"
+        "                _control, _getter, _r14_c2_package, control_proof)\n"
+        "        environment['_r14_c2_runtime'] = _r14_c2.CandidateC2(bound_c2['context'],\n"
+        "            bound_c2['support'], bound_c2['gate'], qualification_raw,\n"
         "            lambda: verify_custody_parent(handoff['io'].regular))\n"
         "        getter_proof = prepared['getterSourceQualification']\n"
         "        if getter_proof is not None:\n"
         "            getter_raw, _ = prep.unpack(prepared['links'], 'getterQualification')\n"
         "            environment['_r14_c2_runtime'] = _getter['adapter'].CandidateC2WithGetter(\n"
-        "                environment['_r14_c2_runtime'], _getter, getter_raw, getter_proof, _r14_c2)\n"
+        "                environment['_r14_c2_runtime'], bound_getter, getter_raw, getter_proof, _r14_c2)\n"
         "        control_proof = prepared.get('controlSourceQualification')\n"
         "        if control_proof is not None:\n"
         "            control_raw, _ = prep.unpack(prepared['links'], 'controlQualification')\n"
         "            environment['_r14_c2_runtime'] = _getter['adapter'].CandidateC2WithControl(\n"
-        "                environment['_r14_c2_runtime'], _control, control_raw, control_proof, _r14_c2)\n",
+        "                environment['_r14_c2_runtime'], bound_control, control_raw, control_proof, _r14_c2)\n",
         "qualified candidate runtime and both custody gates")
     runtime_text = replace(runtime_text,
         "    if custody is not None:\n        result['custody'] = custody\n",

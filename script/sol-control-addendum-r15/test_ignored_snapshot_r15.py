@@ -1,6 +1,7 @@
 """Behavioral tests for the fail-closed ignored dependency snapshot."""
 import copy
 import hashlib
+import json
 import os
 from pathlib import Path
 import stat
@@ -52,6 +53,34 @@ class IgnoredSnapshotTests(unittest.TestCase):
         descriptor = public_install.capture(self.worktree, cohort or self.cohort, host_root,
                                             self.host, commit, self.lock_sha256, output)
         return descriptor, host_root, output
+
+    def snapshot_public(self, descriptor, cohort=None):
+        commit = self.git('rev-parse', '--verify', 'HEAD^{commit}').stdout.decode('ascii').strip()
+        return snapshots.snapshot(self.worktree, cohort or self.cohort, descriptor,
+                                  case_commit=commit, case_lock_sha256=self.lock_sha256)
+
+    def add_workspace_aliases(self, bad_plugin_target=False):
+        (self.dependency / 'payload.bin').unlink()
+        self.dependency.rmdir()
+        (self.worktree / '.gitignore').write_text('node_modules\n*.rogue\n')
+        root_manifest = {'name': 'synthetic-workspaces', 'private': True,
+                         'workspaces': {'packages': ['packages/*']}}
+        packages = self.worktree / 'packages'
+        plugin = packages / 'plugin'
+        script = packages / 'script'
+        plugin.mkdir(parents=True)
+        script.mkdir(parents=True)
+        (self.worktree / 'package.json').write_text(json.dumps(root_manifest, sort_keys=True))
+        (plugin / 'package.json').write_text(json.dumps({'name': '@orchestra/plugin'}, sort_keys=True))
+        (script / 'package.json').write_text(json.dumps({'name': '@orchestra/script'}, sort_keys=True))
+        self.git('add', '.gitignore', 'package.json', 'packages/plugin/package.json', 'packages/script/package.json')
+        self.git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'declare workspace packages')
+        aliases = self.worktree / 'node_modules' / '@orchestra'
+        aliases.mkdir(parents=True)
+        (aliases / 'plugin').symlink_to('../../packages/script' if bad_plugin_target else '../../packages/plugin')
+        (aliases / 'script').symlink_to('../../packages/script')
+        node_modules = self.worktree / 'node_modules'
+        return {'node_modules': str(node_modules.resolve(strict=True))}
 
     def add_sensitive_public_files(self):
         env_file = self.dependency / '.env'
@@ -218,10 +247,10 @@ class IgnoredSnapshotTests(unittest.TestCase):
         self.assertFalse((host_root / 'orchestra.pid').exists())
         self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
         self.assertEqual(auth_file.stat().st_atime_ns, 1_000_000_000)
-        baseline = snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        baseline = self.snapshot_public(descriptor)
         self.assertIn('vendor-cache/.env', [entry['path'] for entry in baseline['entries']])
         self.assertIn('vendor-cache/auth.ts', [entry['path'] for entry in baseline['entries']])
-        snapshots.compare(baseline, snapshots.snapshot(self.worktree, self.cohort, descriptor))
+        snapshots.compare(baseline, self.snapshot_public(descriptor))
 
     def test_pre_cold_capture_holds_if_any_runtime_marker_already_exists(self):
         self.add_sensitive_public_files()
@@ -245,7 +274,7 @@ class IgnoredSnapshotTests(unittest.TestCase):
         env_file.write_bytes(b'changed synthetic content')
         os.utime(env_file, ns=(1_000_000_000, env_file.stat().st_mtime_ns))
         with self.assertRaisesRegex(snapshots.Hold, 'public provenance mismatch'):
-            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+            self.snapshot_public(descriptor)
         self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
 
     def test_new_sensitive_path_is_refused_before_content_read(self):
@@ -255,7 +284,7 @@ class IgnoredSnapshotTests(unittest.TestCase):
         new_file.write_bytes(b'new synthetic content')
         os.utime(new_file, ns=(1_000_000_000, 1_000_000_000))
         with self.assertRaises(snapshots.Hold):
-            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+            self.snapshot_public(descriptor)
         self.assertEqual(new_file.stat().st_atime_ns, 1_000_000_000)
 
     def test_replaced_sensitive_path_is_refused_before_content_read(self):
@@ -267,7 +296,7 @@ class IgnoredSnapshotTests(unittest.TestCase):
         replacement.replace(env_file)
         os.utime(env_file, ns=(1_000_000_000, 1_000_000_000))
         with self.assertRaisesRegex(snapshots.Hold, 'public provenance mismatch'):
-            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+            self.snapshot_public(descriptor)
         self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
 
     def test_renamed_sensitive_path_is_refused_before_content_read(self):
@@ -277,7 +306,7 @@ class IgnoredSnapshotTests(unittest.TestCase):
         env_file.rename(renamed)
         os.utime(renamed, ns=(1_000_000_000, renamed.stat().st_mtime_ns))
         with self.assertRaises(snapshots.Hold):
-            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+            self.snapshot_public(descriptor)
         self.assertEqual(renamed.stat().st_atime_ns, 1_000_000_000)
 
     def test_sensitive_file_parent_drift_is_refused_before_content_read(self):
@@ -285,7 +314,7 @@ class IgnoredSnapshotTests(unittest.TestCase):
         descriptor, _, _ = self.capture_public_receipt()
         self.dependency.chmod(0o700)
         with self.assertRaisesRegex(snapshots.Hold, 'public provenance mismatch'):
-            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+            self.snapshot_public(descriptor)
         self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
 
     def test_secret_shaped_ignored_path_outside_cohort_is_refused(self):
@@ -295,8 +324,22 @@ class IgnoredSnapshotTests(unittest.TestCase):
         outside.write_bytes(b'outside synthetic content')
         os.utime(outside, ns=(1_000_000_000, 1_000_000_000))
         with self.assertRaisesRegex(snapshots.Hold, 'unknown ignored path'):
-            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+            self.snapshot_public(descriptor)
         self.assertEqual(outside.stat().st_atime_ns, 1_000_000_000)
+
+
+    def test_exact_tracked_workspace_alias_symlinks_are_accepted(self):
+        cohort = self.add_workspace_aliases()
+        descriptor, _, _ = self.capture_public_receipt(cohort)
+        baseline = self.snapshot_public(descriptor, cohort)
+        alias_paths = [entry['path'] for entry in baseline['entries'] if entry['path'].startswith('node_modules/@orchestra/')]
+        self.assertEqual(alias_paths, ['node_modules/@orchestra/plugin', 'node_modules/@orchestra/script'])
+        snapshots.compare(baseline, self.snapshot_public(descriptor, cohort))
+
+    def test_workspace_alias_to_wrong_tracked_package_is_refused(self):
+        cohort = self.add_workspace_aliases(bad_plugin_target=True)
+        with self.assertRaisesRegex(snapshots.Hold, 'workspace alias target mismatch'):
+            self.capture_public_receipt(cohort)
 
 
 if __name__ == '__main__':

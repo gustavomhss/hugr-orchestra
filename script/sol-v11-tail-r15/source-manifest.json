@@ -3,10 +3,10 @@
   "entrypoint": "tail_r15.py",
   "externalDependencies": {
     "c2SourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "controlSourceManifestSHA256": "998212360f7312d7d46ce1091ba72425e4c66b7ef76e63279eb0076801e9ba87",
+    "controlSourceManifestSHA256": "c8fb1c94afe35eb75bac6949d3ae3d72e04f5ef72d8a81ad4928553d48aa0e27",
     "getterSourceManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
-    "nativeSourceManifestSHA256": "afa6a073285ed2da76645b8051782889247ab3ba34badb9c66f851372a74617a"
+    "nativeSourceManifestSHA256": "a28aab32924908ea97280e687f3582e73621634dc95892349bf906427dde0fd0"
   },
   "files": [
     {
@@ -15,14 +15,14 @@
       "sha256": "463dced941241d4bc87bfe12895c1f8d4ba8f39853882dcf051c3ca8fca7ef0d"
     },
     {
-      "bytes": 22083,
+      "bytes": 22964,
       "path": "additive_tail.py",
-      "sha256": "85535797db42c105dd7b944b238eec2f10a88389ba30f854743b961f91faaece"
+      "sha256": "55d3356cfa7de24d9b2cc5a9e87ef7c5b9fd4987298aa2856c3cc29686ed2a53"
     },
     {
-      "bytes": 20873,
+      "bytes": 21586,
       "path": "tail_adapter_r15.py",
-      "sha256": "d8bc93daefedcad8f2a3083ae67115d57701c0b8c6618ed5aa3ae4555b8cf8ab"
+      "sha256": "1ad2615474c8414ac9799f6e7f80f0be1cabbdb19d0c762ee77ee2fe730d2b0a"
     },
     {
       "bytes": 18379,
@@ -35,25 +35,25 @@
       "sha256": "1cb4cda8402c21ec54ebde5d0865a12e084e8cc58fedb9e7ec57a5da02fe4574"
     },
     {
-      "bytes": 35721,
+      "bytes": 36076,
       "path": "tail_r15.py",
-      "sha256": "28216e5fcb09fe10ec2674a043b62045d13b5bafe85eb54c9266046093b6bfac"
+      "sha256": "431068cca5872deb1751df6f5b418d5476be6eec8ee82a6a5870fdb03627930a"
     },
     {
-      "bytes": 42770,
+      "bytes": 48737,
       "path": "test_current_handoff_tail_r15.py",
-      "sha256": "b269518b57ad8cfd6172786f86a4ed541fbf8f59494238dd2aff169799604f6e"
+      "sha256": "fd05f6b684a1684325566ecdd12a086c7b7249789a4d1604203cb04c9e4399b1"
     },
     {
-      "bytes": 21664,
+      "bytes": 21881,
       "path": "test_tail_c2_r15.py",
-      "sha256": "b06373174c0f65c31fe0c9902de48c52a3692a32553b729a8290c24526fdaa2e"
+      "sha256": "78c59242e65754e667a926688db5fea8769863bc827ac3dbe74e9e233f05780f"
     }
   ],
   "qualificationScope": "Current control-addendum synthetic integration, no live native authority claim",
   "revision": 7,
   "schema": "sol-native-tail-source-r15",
-  "testCount": 43,
+  "testCount": 46,
   "testPattern": "test_*.py",
   "workflow": ".github/workflows/sol-v11-tail-r15.yml"
 }

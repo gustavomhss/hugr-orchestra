@@ -43,34 +43,45 @@ def main():
     print(json.dumps({'schema': 'sol-control-host-ignored-name-audit-r15',
                       'matches': count, 'firstRelativePaths': hits, 'outsideLinks': external_count,
                       'firstOutsideLinks': external_links}, sort_keys=True), flush=True)
-    # Synthetic Case/host, actual installed runtime dependency cohort: capture
-    # metadata pre-COLD, then exercise the full receipt-aware census.
+    # CI-only qualification in the actual pinned 541 checkout. No native Task;
+    # the temporary owner root has no credential or runtime start markers.
     import public_install_r15
     import ignored_snapshot_r15
+    git_env = {'PATH': os.defpath, 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1',
+               'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_OPTIONAL_LOCKS': '0'}
+    def git(*args):
+        return subprocess.run(['git', '--no-replace-objects', '-C', str(runtime), *args], check=True, env=git_env,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30).stdout
+    commit = git('rev-parse', '--verify', 'HEAD^{commit}').decode('ascii').strip()
+    if commit != '541ca9da4779a96a11eb6e0df36ec3c9aaf14127': raise RuntimeError('runtime checkout pin mismatch')
+    lock = hashlib.sha256((runtime / 'bun.lock').read_bytes()).hexdigest()
+    root_manifest = json.loads((runtime / 'package.json').read_bytes())
+    patterns = root_manifest.get('workspaces', {}).get('packages', [])
+    if not isinstance(patterns, list) or not all(isinstance(p, str) for p in patterns):
+        raise RuntimeError('runtime workspaces unavailable')
+    tracked = git('ls-files', '-z', '--', '**/package.json').split(b'\0')
+    candidates = {'node_modules', 'native/omni/target'}
+    for raw in tracked:
+        if not raw: continue
+        package = Path(os.fsdecode(raw)).parent
+        if any(package.match(pattern) for pattern in patterns):
+            candidates.add((package / 'node_modules').as_posix())
+    cohort = {}
+    for name in sorted(candidates):
+        candidate = runtime / name
+        if candidate.exists():
+            cohort[name] = os.path.realpath(candidate, strict=True)
+    if 'node_modules' not in cohort: raise RuntimeError('runtime node_modules unavailable')
     with tempfile.TemporaryDirectory(prefix='sol-real-public-cohort-') as temporary:
         base = Path(temporary).resolve()
-        case = base / 'case'; case.mkdir()
         operator = base / 'operator' / 'control-addendum-r15'; operator.mkdir(parents=True)
-        (case / '.gitignore').write_text('node_modules\n')
-        (case / 'bun.lock').write_bytes(b'synthetic qualification lock\n')
-        git_env = {'PATH': os.defpath, 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1',
-                   'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_OPTIONAL_LOCKS': '0'}
-        def git(*args):
-            return subprocess.run(['git', '-C', str(case), *args], check=True, env=git_env,
-                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30).stdout
-        git('init', '-q'); git('add', '.gitignore', 'bun.lock')
-        git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'synthetic')
-        commit = git('rev-parse', '--verify', 'HEAD^{commit}').decode('ascii').strip()
-        physical = os.path.realpath(dependencies, strict=True)
-        (case / 'node_modules').symlink_to(physical, target_is_directory=True)
-        cohort = {'node_modules': physical}
         host = {'runID': 1, 'jobID': 1, 'attempt': 1, 'workflowSource': 'a' * 40, 'branch': 'synthetic'}
-        lock = hashlib.sha256((case / 'bun.lock').read_bytes()).hexdigest()
-        descriptor = public_install_r15.capture(case, cohort, base, host, commit, lock, operator / 'receipt.json')
-        snapshot = ignored_snapshot_r15.snapshot(case, cohort, descriptor)
-        ignored_snapshot_r15.compare(snapshot, ignored_snapshot_r15.snapshot(case, cohort, descriptor))
-        print(json.dumps({'schema': 'sol-control-host-real-public-cohort-r15', 'entries': len(snapshot['entries']),
-                          'result': 'pass', 'authority': 'synthetic-case-only'}, sort_keys=True), flush=True)
+        descriptor = public_install_r15.capture(runtime, cohort, base, host, commit, lock, operator / 'receipt.json')
+        snap = ignored_snapshot_r15.snapshot(runtime, cohort, descriptor, case_commit=commit, case_lock_sha256=lock)
+        ignored_snapshot_r15.compare(snap, ignored_snapshot_r15.snapshot(runtime, cohort, descriptor,
+                                                case_commit=commit, case_lock_sha256=lock))
+        print(json.dumps({'schema': 'sol-control-host-real-public-cohort-r15', 'entries': len(snap['entries']),
+                          'result': 'pass', 'authority': 'synthetic-ci-only'}, sort_keys=True), flush=True)
     spec = importlib.util.spec_from_file_location('qualified_guard_fixture', case_script)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

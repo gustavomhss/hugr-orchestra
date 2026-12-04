@@ -9,7 +9,7 @@ import stat
 import subprocess
 import sys
 
-from ignored_snapshot_r15 import Hold, SECRET, _identity
+from ignored_snapshot_r15 import Hold, SECRET, _identity, _workspace_alias
 
 SCHEMA = 'sol-public-install-r15'
 HOST_ROOT = '/home/runner/work/_temp/sol-native-recovery'
@@ -79,8 +79,10 @@ def _capture(worktree, cohort, host_root, host, case_commit, lock_sha256, output
         resolved = os.path.realpath(path, strict=True)
         if root_link:
             if resolved != allowed: raise Hold('cohort root mismatch')
-        elif os.path.commonpath((resolved, allowed)) != allowed:
-            raise Hold('cohort escape: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
+        elif not any(os.path.commonpath((resolved, target)) == target for target in normalized.values()):
+            if not stat.S_ISLNK(info.st_mode) or not _workspace_alias(root, name, resolved, case_commit):
+                raise Hold('cohort escape: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
+            sensitive.add(name)
         census[name] = {'physicalPath': resolved, 'identity': _identity(info),
                         'physicalIdentity': _identity(os.stat(resolved, follow_symlinks=False))}
         if SECRET.search(name) or SECRET.search(resolved) or (stat.S_ISLNK(info.st_mode) and SECRET.search(os.readlink(path))):
@@ -98,7 +100,9 @@ def _capture(worktree, cohort, host_root, host, case_commit, lock_sha256, output
         _path(name)
         if not isinstance(target, str) or target == '/' or not os.path.isabs(target) or os.path.realpath(target, strict=True) != target or not os.path.isdir(target): raise Hold('invalid cohort')
         if any(name == old or name.startswith(old + '/') or old.startswith(name + '/') for old in normalized): raise Hold('overlapping cohort')
+        if os.path.realpath(os.path.join(root, name), strict=True) != target: raise Hold('cohort root mismatch')
         normalized[name] = target
+    for name, target in normalized.items():
         visit(os.path.join(root, name), name, target, True)
     keep = set()
     for name in sensitive:

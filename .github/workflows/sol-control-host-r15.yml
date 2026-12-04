@@ -31,7 +31,7 @@ jobs:
           python3 - <<'PYTHON'
           from pathlib import Path
           import hashlib,json,os
-          for name,digest in [('control-source','a60f34516826e5168e04ecde645e61eafa1ba80e38c775e3300920a82047e228'),('control-host-source','98a601f1937c5202336ab469b68e6404b64581ff91af4f416b22275046726175')]:
+          for name,digest in [('control-source','c8fb1c94afe35eb75bac6949d3ae3d72e04f5ef72d8a81ad4928553d48aa0e27'),('control-host-source','3422bb6123c0748398b17ab88eb062c1c4aac97ebe2bf9ff4a384b7210f9591e')]:
               directory=Path(os.environ['RUNNER_TEMP'])/name
               raw=(directory/'source-manifest.json').read_bytes()
               assert hashlib.sha256(raw).hexdigest()==digest

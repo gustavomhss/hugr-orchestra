@@ -2,9 +2,9 @@
   "entrypoint": "qualify.py",
   "files": [
     {
-      "bytes": 6292,
+      "bytes": 6932,
       "path": "qualify.py",
-      "sha256": "0bab90242e7c78895a3ce76ac75604090b1ada12086c8ed0004ac243f35c2483"
+      "sha256": "556deebb82845b605b65aea456901421488614752a44a10509cdd3556e03d693"
     },
     {
       "bytes": 5393,

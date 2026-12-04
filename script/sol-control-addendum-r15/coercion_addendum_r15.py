@@ -100,7 +100,7 @@ def load_source(directory, expected, frozen_directory, getter_directory):
              and ".." not in relative.parts and str(relative) == name and name not in files
              and name != "source-manifest.json", "safe unique qualified source roster required")
         files[name], records["new:" + name] = support.read_regular(directory / name, row["sha256"], row["bytes"])
-    need({ENTRY, "coercion_oracle.ts"} <= set(files) and Path(__file__).resolve() == directory / ENTRY
+    need({ENTRY, "coercion_oracle.ts", "candidate_boundary_r15.py"} <= set(files) and Path(__file__).resolve() == directory / ENTRY
          and support.read_regular(directory / ENTRY, sha(files[ENTRY]))[0] == files[ENTRY],
          "running new qualified entry differs")
     anchor = b"    text = String(error)"
@@ -136,10 +136,20 @@ def load_source(directory, expected, frozen_directory, getter_directory):
              "mutation lineage differs from actual qualified sources: " + fixture)
     records["coercion_oracle.ts"] = records["new:coercion_oracle.ts"]
     runner, adapter = adapted_runner(support, old["frozen"]["files"]["c2_supplement_r14.py"])
+    boundary_adapter = module("qualified_control_candidate_boundary", directory / "candidate_boundary_r15.py",
+                              files["candidate_boundary_r15.py"])
     support.recheck(records)
     return {"directory": directory, "manifest": manifest, "manifestRaw": raw, "manifestSHA256": expected,
             "files": files, "records": records, "support": support, "gate": gate, "getter": getter,
-            "getterContext": old, "frozen": old["frozen"], "runOracle": runner, "adapter": adapter}
+            "getterContext": old, "frozen": old["frozen"], "runOracle": runner, "adapter": adapter,
+            "boundaryAdapter": boundary_adapter}
+
+
+def bind_control_context(context, original_gate, checked_control_proof):
+    gate, provenance = context["boundaryAdapter"].bind_candidate_boundary(
+        original_gate, context["frozen"]["files"]["candidate_gate_r14.py"], checked_control_proof)
+    getter_context = dict(context["getterContext"], gate=gate)
+    return gate, dict(context, gate=gate, getterContext=getter_context), provenance
 
 
 def qualified_case(result, return_code, fixture):

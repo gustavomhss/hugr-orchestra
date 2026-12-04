@@ -489,13 +489,17 @@ def main():
                     qualification_raw, _ = prep.unpack(prepared["links"], "c2Qualification")
                     publication = response["observation"]["result"]
                     original = response["r14C2Publication"]
+                    control_required = prepared.get("controlSourceQualification") is not None
+                    c2_package, getter, control = package["c2Package"], package["getter"], package["control"]
+                    if control_required:
+                        c2_package, getter, control = getter["adapter"].bind_control_contexts(
+                            control, getter, c2_package, prepared["controlSourceQualification"])
                     package["c2"].check_publication(original, publication, original_raw, qualification_raw,
-                        package["c2Package"]["support"], package["c2Package"]["gate"])
+                        c2_package["support"], c2_package["gate"])
                     need(("getterAddendumPublication" in response) == getter_required,
                          "Getter publication evidence must match the accepted work card")
                     if getter_required:
                         getter_raw, _ = prep.unpack(prepared["links"], "getterQualification")
-                        getter = package["getter"]
                         getter["adapter"].check_publication(response["getterAddendumPublication"], publication,
                             original_raw, getter_raw, original, getter["context"], getter["entry"], package["c2"])
                     control_required = prepared.get("controlSourceQualification") is not None
@@ -505,7 +509,7 @@ def main():
                         control_raw, _ = prep.unpack(prepared["links"], "controlQualification")
                         package["getter"]["adapter"].check_control_publication(
                             response["controlAddendumPublication"], publication, original_raw, control_raw, original,
-                            response["getterAddendumPublication"], getter_raw, package["control"], package["c2"])
+                            response["getterAddendumPublication"], getter_raw, control, package["c2"])
                 result = function(args, prepared, context, handoff, modules, files,
                                   args.source_manifest_sha256, operator_sha, prep)
                 if response["phase"] == "c-publish":

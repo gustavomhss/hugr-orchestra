@@ -188,6 +188,17 @@ def qualified_control(state, qualification_raw, control, handoff, getter_proof, 
     return {"nativeProof": checked, "sourceQualification": qualified}
 
 
+def bind_control_contexts(control, getter, c2_package, proof):
+    """Bind one isolated checked H3 boundary to all three proof consumers."""
+    need(control is not None and proof is not None, "qualified control proof required for H3 adaptation")
+    gate, control_context, provenance = control["entry"].bind_control_context(
+        control["context"], c2_package["gate"], proof["nativeProof"])
+    getter_context = dict(getter["context"], gate=gate)
+    need(control_context["getterContext"]["gate"] is gate, "getter and coercion must use the same H3 boundary")
+    return (dict(c2_package, gate=gate), dict(getter, context=getter_context),
+            dict(control, context=control_context, boundaryProvenance=provenance))
+
+
 def match_control_boundary(verified, native_proof):
     boundary = verified["boundary"]
     need(all(boundary.get(key) == native_proof.get(key) and boundary.get(key) is not None
@@ -215,7 +226,8 @@ def check_control_publication(value, publication, original_held_raw, qualificati
          and value["envelopePath"] == publication["envelopePath"] == original_sidecar["envelopePath"]
          and value["originalC2PublicationSHA256"] == support.sha(support.encoded(original_sidecar))
          and value["getterPublicationSHA256"] == support.sha(support.encoded(getter_sidecar))
-         and value["qualificationSHA256"] == support.sha(qualification_raw), "control publication binding differs")
+         and value["qualificationSHA256"] == support.sha(qualification_raw)
+         and value.get("boundaryProvenance") == control["boundaryProvenance"], "control publication binding differs")
     raw = getter.unasset(value["candidateReceipt"])
     receipt = support.exact_json(raw)
     getter_raw = getter.unasset(getter_sidecar["candidateReceipt"])
@@ -318,6 +330,7 @@ class CandidateC2WithControl:
                  "payloadDigest": publication["payloadDigest"], "envelopeSHA256": publication["envelopeSHA256"],
                  "envelopePath": publication["envelopePath"], "qualificationSHA256": self.support.sha(self.raw_qualification),
                  "originalC2PublicationSHA256": self.support.sha(self.support.encoded(original_sidecar)),
-                 "getterPublicationSHA256": self.support.sha(self.support.encoded(getter_sidecar)), "gates": self.records}
+                 "getterPublicationSHA256": self.support.sha(self.support.encoded(getter_sidecar)),
+                 "boundaryProvenance": self.control["boundaryProvenance"], "gates": self.records}
         return check_control_publication(value, publication, namespace["held_raw"], self.raw_qualification,
             original_sidecar, getter_sidecar, self.original.raw_qualification, self.control, self.legacy_c2)
