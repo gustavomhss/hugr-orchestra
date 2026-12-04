@@ -71,7 +71,7 @@ impl Diag {
 
 /// Runs `f` (a thread spawn: the new thread inherits the mask) with every signal blocked, then restores
 /// the control thread's mask; SIGCHLD arriving meanwhile stays pending and wakes the loop afterwards.
-fn with_signals_blocked<T>(f: impl FnOnce() -> std::io::Result<T>) -> std::io::Result<T> {
+pub(super) fn with_signals_blocked<T>(f: impl FnOnce() -> std::io::Result<T>) -> std::io::Result<T> {
     // SAFETY: sigset_t is plain old data; sigfillset/pthread_sigmask fill it.
     let (mut all, mut old): (libc::sigset_t, libc::sigset_t) = unsafe { (std::mem::zeroed(), std::mem::zeroed()) };
     // SAFETY: `all` and `old` are live locals of the expected type.

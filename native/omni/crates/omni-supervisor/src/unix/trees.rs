@@ -92,7 +92,7 @@ impl Trees {
             host_dead: None,
             reserve: Reserve::new(),
             #[cfg(target_os = "macos")]
-            inventory_pids: super::procs::PidBuffer::default(),
+            inventory_pids: super::procs::PidBuffer::for_sweeps(),
             complete: true,
             cap: MAX_TREES,
         }
