@@ -41,6 +41,13 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   diagnóstico e preserva o A/B anterior. Instalar a mesma instrumentação antes da leitura excedeu o prazo
   do prompt nas duas linguagens, antes do envio de QA42. O lookup isolado recebeu o comando, mas o
   marcador faltou. O breakpoint isolado começou a configuração sem completá-la no prazo.
+  O ConPTY nativo independente observou QA42 e um novo prompt. No mesmo runner, Omni stock e o controle
+  direto passaram, e o Omni stock também passou com o oráculo K1 ativo nas duas ordens. São provas do
+  diálogo inicial, com QA ARM64 completo em execução no artefato assinado de `57f94b8`.
+  [Win32 direto](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-conpty.md) ·
+  [Comparação de transportes](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-vs-omni.md) ·
+  [Controle K1](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-k1-observer-control.md) ·
+  [QA original ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47272481528) ·
   [Isolamento dos hooks](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-hook-isolation.md) · [Controle de comando](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-command-boundary.md) · [Controle de inicialização](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47263282579)
 - **macOS** · O controle Darwin mediu 864 chamadas e dez verificações por arquitetura. Nenhuma ação
   isolada gerou redução suficiente para o K4. As remoções de flags alteraram o comportamento do processo.
