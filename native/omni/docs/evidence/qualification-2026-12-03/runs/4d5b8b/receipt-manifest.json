@@ -1,0 +1,134 @@
+{
+  "schema": "omni-original-qualification-receipt-manifest-v1",
+  "source": {
+    "head": "4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29",
+    "tree": "7505f8581087f707d691ae76d67b7f2f9f0187f4",
+    "omniTree": "3e7e0648073e2c1b367ea954ef410ae4736e9dc4"
+  },
+  "runAttempt": 1,
+  "linux": {
+    "runId": 47246081541,
+    "conclusion": "success",
+    "successfulJobs": 6,
+    "eventSha": "e607b97e5e2ab98914f1f3bdd01d6b1f055dd6b6"
+  },
+  "windowsK4": {
+    "runId": 47245750688,
+    "workflowSha": "493cbd5d17020b48c9b7e6f07fac4f3fb5d7ecd5",
+    "conclusion": "failure",
+    "measurement": "pass",
+    "laterUpload": {
+      "status": 409,
+      "reason": "duplicate artifact name"
+    }
+  },
+  "archives": [
+    {
+      "scope": "linux-x64-gnu-release",
+      "jobId": 144749605577,
+      "artifactId": 15793994543,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541/artifacts/15793994543",
+      "sha256": "a0fb7da5748ed273cad7837162cf8656f5ce847d15136b626550a048ea13ed5d",
+      "memberCount": 25
+    },
+    {
+      "scope": "linux-arm64-gnu",
+      "jobId": 144749606095,
+      "artifactId": 15794950098,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541/artifacts/15794950098",
+      "sha256": "80d44299c2f81a8a5ffaad36b5c7b012d7360f57f54db57485e0aa21ffdb4d3c",
+      "memberCount": 73
+    },
+    {
+      "scope": "linux-x64-musl",
+      "jobId": 144749607389,
+      "artifactId": 15793184364,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541/artifacts/15793184364",
+      "sha256": "e892991297b3d87fc04e17d067c56900802a3f98f5bbe11eae6f25902ec4b5ac",
+      "memberCount": 63
+    },
+    {
+      "scope": "linux-arm64-musl",
+      "jobId": 144749606044,
+      "artifactId": 15793967201,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541/artifacts/15793967201",
+      "sha256": "4d565e99d75330055a64e8c69064865a05a120770dc78662d8f027e3562bb7e2",
+      "memberCount": 63
+    },
+    {
+      "scope": "linux-x64-gnu-full-and-negative-qa",
+      "jobId": 144749613670,
+      "artifactId": 15792863524,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541/artifacts/15792863524",
+      "sha256": "98d0844ef1c7c99b124a2c43f1d2b0eb3692522f9db3ef7657223de81bdd63ec",
+      "memberCount": 55
+    },
+    {
+      "scope": "public-registry-observation",
+      "jobId": 144749606046,
+      "artifactId": 15793777151,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541/artifacts/15793777151",
+      "sha256": "f959742d01a47c9b8cb2187398b6221f7386ee70caf21b92178c5d7397b319c3",
+      "memberCount": 1
+    },
+    {
+      "scope": "windows-x64-original-k4",
+      "jobId": 144748670344,
+      "artifactId": 15794388323,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245750688/artifacts/15794388323",
+      "sha256": "9a57de021405a99c5759fe1df389dd530c5ad92b5d85de1fbcb261a210775ca9",
+      "memberCount": 5
+    },
+    {
+      "scope": "windows-arm64-original-k4",
+      "jobId": 144748670587,
+      "artifactId": 15792568022,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245750688/artifacts/15792568022",
+      "sha256": "fad6f1102b5a7d16eaad20e39b625d734a962efb5aef9ebb0bf49c971feec1c0",
+      "memberCount": 5
+    }
+  ],
+  "receipts": {
+    "linuxK4": {
+      "artifactId": 15793994543,
+      "member": "qa/out/k4-ci/receipt.json",
+      "rawStdout": [
+        "qa/out/k4-ci/rust.stdout.jsonl",
+        "qa/out/k4-ci/node.stdout.jsonl"
+      ]
+    },
+    "linuxQa": {
+      "artifactId": 15792863524,
+      "member": "qa/out/qa-ci/receipt.json",
+      "reports": [
+        "qa/out/qa-ci/full/report.json",
+        "qa/out/qa-ci/negative/report.json"
+      ],
+      "matchedPhaseOutputHashes": 48,
+      "stableInputs": 90,
+      "matchedK4Identities": 7
+    },
+    "linuxSdk": {
+      "memberPattern": "dist/npm/proofs/<target>-<runtime>-sdk.json",
+      "passes": 10,
+      "commonMainTarballSha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12"
+    },
+    "windowsK4": {
+      "artifactIds": [
+        15794388323,
+        15792568022
+      ],
+      "member": "receipt.json",
+      "rawStdout": [
+        "rust.stdout.jsonl",
+        "node.stdout.jsonl"
+      ],
+      "stageArtifacts": [
+        15792532695,
+        15792189311
+      ],
+      "matchedFilesPerStage": 7,
+      "vendorConpty": "1.25.261109001"
+    }
+  }
+}
