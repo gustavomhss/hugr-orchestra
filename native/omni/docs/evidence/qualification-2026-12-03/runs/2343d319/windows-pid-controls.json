@@ -312,5 +312,139 @@
         }
       ]
     }
-  ]
+  ],
+  "transport": {
+    "qualifying": false,
+    "runId": 47234768441,
+    "jobId": 144710827596,
+    "workflowSource": "08c33800e45b55234d438b053cbc0fe687c4678b",
+    "measuredSource": "199c67eac81ce8d0930d25c38a072d4183ca6679",
+    "target": "win32-x64-msvc",
+    "samplesObserved": 48,
+    "warmupsExcluded": 8,
+    "measuredSamples": 40,
+    "unit": "microseconds",
+    "phaseMicroseconds": {
+      "wireResidual": {
+        "p10": 101.3,
+        "p50": 113.3,
+        "p90": 131.9,
+        "max": 137.5
+      },
+      "crossingResidual": {
+        "p10": 33.2,
+        "p50": 36.1,
+        "p90": 44.2,
+        "max": 48.7
+      },
+      "publicPid": {
+        "p10": 911.6,
+        "p50": 948.4,
+        "p90": 986.0,
+        "max": 1018.7
+      },
+      "wireInclusive": {
+        "p10": 746.6,
+        "p50": 781.6,
+        "p90": 824.5,
+        "max": 858.5
+      },
+      "hostAdmit": {
+        "p10": 0.2,
+        "p50": 0.2,
+        "p90": 0.3,
+        "max": 0.9
+      },
+      "hostEncode": {
+        "p10": 3.8,
+        "p50": 4.3,
+        "p90": 4.7,
+        "max": 7.3
+      },
+      "hostSendCall": {
+        "p10": 15.6,
+        "p50": 16.2,
+        "p90": 17.4,
+        "max": 18.2
+      },
+      "supervisorInboxWait": {
+        "p10": 11.2,
+        "p50": 11.9,
+        "p90": 16.8,
+        "max": 23.0
+      },
+      "supervisorDecode": {
+        "p10": 12.8,
+        "p50": 13.4,
+        "p90": 18.3,
+        "max": 20.6
+      },
+      "supervisorOutboxWait": {
+        "p10": 8.6,
+        "p50": 12.6,
+        "p90": 15.7,
+        "max": 26.7
+      },
+      "supervisorWriteCall": {
+        "p10": 8.8,
+        "p50": 10.0,
+        "p90": 12.9,
+        "max": 14.8
+      },
+      "hostCallerWake": {
+        "p10": 11.0,
+        "p50": 13.0,
+        "p90": 22.3,
+        "max": 23.9
+      }
+    },
+    "binarySha256": {
+      "omni-a/native/omni/target/release/examples/windows_pid_trace.exe": "442e036fb4cdd590f1686a5a8d0ad722663d6f7412b0692a00d6728c74450acf",
+      "omni-a/native/omni/target/release/hugr-omni-supervisor.exe": "1ca29a32e7d15501372fc384ae5310ac3d554606a319be7c90b309196e14de5a",
+      "omni-a/native/omni/target/release/omni-fixture.exe": "6b5863d5f895e768b346b532b6e260007a9d6739c366ab1f3dcb8ad41d0b5dd4"
+    },
+    "originalArchive": {
+      "id": 15788821661,
+      "bytes": 15254,
+      "sha256": "568fedb450e656edca8b323377551cc47c0e76efd28992341db52af8d8c6f60d",
+      "expiresAt": "2027-01-03T00:17:01Z",
+      "files": [
+        {
+          "entry": "a/host-6760.tsv",
+          "bytes": 25042,
+          "sha256": "47d56596bee599d451cb111a566ea63068054759e788ef1f7e98b88826ff534e"
+        },
+        {
+          "entry": "a/host-rx-6760.tsv",
+          "bytes": 7766,
+          "sha256": "9ec95e6dd5534d11694266742448d6593afa0fbb9050ce7eb2b1ca11e3e42be5"
+        },
+        {
+          "entry": "a/samples.tsv",
+          "bytes": 730,
+          "sha256": "944d33a498653ca90554f22d77863c7a2af0ad0c4b475e8f9527b0a53bc6f9de"
+        },
+        {
+          "entry": "a/supervisor-1708.tsv",
+          "bytes": 27563,
+          "sha256": "e983f101a3f5415e79b8d5b4962d721e6f49e8964476394a4cd7b9b2046646d9"
+        },
+        {
+          "entry": "a/supervisor-rx-1708.tsv",
+          "bytes": 6822,
+          "sha256": "1e2af254ad047654102e0bba6239e948700591a9bac228086375dfc20ba06ee8"
+        },
+        {
+          "entry": "a/supervisor-tx-1708.tsv",
+          "bytes": 5223,
+          "sha256": "eacf83c69f4ebb3ff2e031a379397eae439c8ca513505e679bcec4b7fc63777e"
+        },
+        {
+          "entry": "identity.txt",
+          "bytes": 464,
+          "sha256": "bf053bd355ee13dea8b252d6bad4cb189c5b76a4f839cbc7eba4a1336dda5b35"
+        }
+      ]
+    }
+  }
 }

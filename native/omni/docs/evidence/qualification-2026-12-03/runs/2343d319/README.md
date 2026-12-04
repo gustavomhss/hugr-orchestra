@@ -86,6 +86,14 @@ instrumented build pair. The phase deltas are nonqualifying and the original Win
 [Watcher run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232616309) ·
 [Environment run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47233997816)
 
+The separate x64 transport diagnostic validated 48 requests against their child PIDs, with 40 included in the
+summary after excluding eight warmups. Median time to PID was 948.4 µs. The wire interval outside supervisor
+request handling was 113.3 µs, with 36.1 µs attributed to the two crossings measured together. The remainder
+included queue waits, write and receive work, and caller wake-up. The instrumented result supported retaining
+the existing wire path for this candidate. The derived receipt holds the measured source, executable and member
+hashes. [Transport run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234768441) ·
+[Original ZIP](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234768441/artifacts/15788821661)
+
 ## Owner decisions
 
 - The approved C-ENV-01 amendment allows the OS to supply the single optional
