@@ -73,11 +73,11 @@ class RetryRuntimeTests(unittest.TestCase):
         self.env.update({'sourceManifestSHA256': self.fixture.manifest,
                          'campaign': self.fixture.campaign})
         self._install_readonly_source_graph()
+        original_family = [self.failed_child, self.review_lead] + [
+            'ses_lucy_review_synthetic_' + str(index) for index in range(7)]
         self.failure = {'guard': {'baselinePrefix': {'throughSequence': 7756}},
-                        'family': [self.failed_child] +
-                                  ['ses_lucy_review_synthetic_' + str(index) for index in range(8)],
-                        'childHeads': {child: 1 for child in [self.failed_child] +
-                                       ['ses_lucy_review_synthetic_' + str(index) for index in range(8)]},
+                        'family': original_family,
+                        'childHeads': {child: index + 1 for index, child in enumerate(original_family)},
                         'originalResponseSHA256': b.sha(self.original_response),
                         'originalMarkerSHA256': b.sha(self.original_attempt),
                         'childFailures': [], 'terminalPrefix': {'throughSequence': 7798}}
@@ -88,7 +88,7 @@ class RetryRuntimeTests(unittest.TestCase):
 
     @staticmethod
     def raw(value):
-        return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
+        return b.encoded(value)
 
     def _write_readonly_tree(self, folder, manifest_raw, files):
         folder.mkdir(parents=True)
@@ -238,7 +238,8 @@ class RetryRuntimeTests(unittest.TestCase):
         children = [(name,) for name in self.failure['family']]
         rows = []
         capacity = self.raw({'error': {'message':
-            'HTTP 429 resource-exhausted: model is currently at capacity'}}).decode()
+            'HTTP 429 resource-exhausted: model is currently at capacity'},
+            'timestamp': 105}).decode()
         interrupted = self.raw({'error': {'message': 'Provider turn interrupted'}}).decode()
         for index, (child,) in enumerate(children):
             rows.append((child, index + 1, 'session.next.step.failed.2',

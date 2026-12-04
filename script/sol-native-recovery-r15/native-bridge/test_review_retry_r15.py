@@ -21,6 +21,8 @@ class ReviewRetryPolicyTests(unittest.TestCase):
         self.source_upgrade_raw = b.encoded({'schema': 'sol-native-operator-upgrade-r15',
                                              'fixture': 'synthetic qualification boundary'})
         self.source_upgrade_sha = b.sha(self.source_upgrade_raw)
+        self.campaign_asset = b.asset(b.encoded({'schema': 'synthetic-retry-campaign'}))
+        self.prior_qualification_asset = b.asset(b.encoded({'schema': 'synthetic-prior-qualification'}))
         self.env = {
             'sourceUpgradeRaw': self.source_upgrade_raw,
             'sourceUpgradeSHA256': self.source_upgrade_sha,
@@ -66,6 +68,8 @@ class ReviewRetryPolicyTests(unittest.TestCase):
             'policySourceManifestSHA256': retry.POLICY,
             'retryOrdinal': 1,
             'sourceUpgradeSHA256': self.source_upgrade_sha,
+            'campaign': self.campaign_asset,
+            'priorQualification': self.prior_qualification_asset,
             'request': self.request,
             'input': self.input,
             'previousResponse': b.asset(self.previous_response_raw),
@@ -97,15 +101,16 @@ class ReviewRetryPolicyTests(unittest.TestCase):
             'inspectionSHA256': b.sha(inspection_raw), 'automaticRetryAllowed': False,
             'firstFailure': self.failure,
         })
+        view = self.view()
         self.observed = {
             'schema': retry.OBSERVATION_SCHEMA, 'executionHost': self.host,
             'sourceManifestSHA256': self.new_source, 'policySourceManifestSHA256': retry.POLICY,
             'retryOrdinal': 1, 'preparationSHA256': b.sha(b.encoded(self.prepared)),
             'requestSHA256': self.request['sha256'], 'attemptSHA256': b.sha(self.marker_raw),
             'inspection': b.asset(inspection_raw), 'attempt': b.asset(self.marker_raw),
-            'events': [], 'parentHead': 7798, 'eventPrefix': self.prefix,
-            'active': {}, 'pendingInputs': 0,
-            'policyObservation': self.view(),
+            **{key: view[key] for key in
+               ('events', 'parentHead', 'eventPrefix', 'active', 'pendingInputs')},
+            'policyObservation': view,
         }
 
     def guard(self):

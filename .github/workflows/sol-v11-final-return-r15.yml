@@ -29,7 +29,7 @@ jobs:
           source = Path("script/sol-v11-final-return-r15").resolve()
           evidence = Path("r15-final-return-evidence")
           evidence.mkdir()
-          expected = "085b93a2a3de2af7699ddacb667c4340ea819fa14f3d0d1323af1b422f3307b3"
+          expected = "5a0c1a38c85cc58e4775bb4c2279476a0f4cd38460e6c46443a35345aedcfd9b"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -49,8 +49,8 @@ jobs:
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-final-return-source-r15"
           assert manifest["testCount"] == 38
-          assert len(manifest["files"]) == 11
-          assert len({r["path"] for r in manifest["files"]}) == 11
+          assert len(manifest["files"]) == 12
+          assert len({r["path"] for r in manifest["files"]}) == 12
           rows = []
           for row in manifest["files"]:
               path = source / row["path"]
