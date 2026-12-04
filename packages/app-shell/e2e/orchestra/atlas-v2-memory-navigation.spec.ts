@@ -44,12 +44,17 @@ test("Atlas 2 opens an Activity checkpoint without retaining another checkpoint'
         previousSessionId: "synthetic-session-2",
       },
     })
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.task)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
     await preparation.locator(".ath-identities summary").click()
     await expect(preparation.locator(".ath-identities").getByText("synthetic-checkpoint-2", { exact: true })).toBeVisible()
     await expect(preparation.locator(".ath-identities").getByText("synthetic-session-2", { exact: true })).toBeVisible()
     const originalIdentity = await preparation.locator(".ath-identities dl").locator("dt, dd").allTextContents()
+    const contextContent = preparation.locator(".ath-prompt > summary", { hasText: /^Contexto a entregar$/ })
+    await contextContent.click()
+    await expect(preparation.locator(".ath-prompt pre")).toBeVisible()
     const originalPrompt = await preparation.locator(".ath-prompt pre").innerText()
+    expect(originalPrompt.trim(), "The reviewed context must not be empty").not.toBe("")
+    await contextContent.click()
     const memoryUrl = page.url()
     await h.capture("memory-resume-before-activity", preparation)
 
@@ -88,7 +93,7 @@ test("Atlas 2 opens an Activity checkpoint without retaining another checkpoint'
     await page.goBack()
     await expect(page).toHaveURL(activityUrl)
     await expect(activity.getByRole("heading", { name: "Atividade", exact: true })).toBeVisible()
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.task)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
     await expect(preparation.locator(".ath-identities dl").locator("dt, dd")).toHaveText(originalIdentity)
     await expect(preparation.locator(".ath-prompt pre")).toHaveText(originalPrompt)
     await page.goBack()

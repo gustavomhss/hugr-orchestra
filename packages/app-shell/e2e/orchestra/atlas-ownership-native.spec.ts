@@ -97,7 +97,7 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
       mode: null, manifestId: binding.manifestId, memoryManifestId: null })
     expect(preview.files.length).toBeGreaterThan(1)
     expect(preview.files.map((file) => file.path)).toContain("OWN-SNAPSHOT.json")
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(binding.anchor)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(binding.anchor)
     await expect(preparation.locator('.ath-stages li[aria-current="step"]')).toContainText("Revisar")
     for (const file of preview.files) {
       expect(resolve(binding.directory, file.path).startsWith(`${binding.directory}/`)).toBe(true)
@@ -108,10 +108,11 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
       }) })
       await expect(detail).toHaveCount(1)
       await expect(detail.locator("summary small")).toHaveText("Criar arquivo")
-      await detail.locator("summary").click()
+      await detail.locator(":scope > summary").click()
       await expect(detail.locator("pre")).toHaveText(file.content)
+      await detail.locator(".ath-file-identity > summary").click()
       await expect(detail.locator("dd code")).toHaveText(["∅", file.afterDigest])
-      await detail.locator("summary").click()
+      await detail.locator(":scope > summary").click()
     }
     await expect(preparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeEnabled()
     await expect(preparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)

@@ -25,6 +25,7 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
     await h.go("ownership", { own: SYNTHETIC.anchor, object: SYNTHETIC.anchor, impact: SYNTHETIC.anchor })
     const document = h.surface("ownership-document")
     await expect(document).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+    await expect(document.getByRole("heading", { name: "Documento de ownership", exact: true })).toBeInViewport({ ratio: 1 })
     await expect(document.locator(".atv-evidence-row")).toHaveCount(2)
     await expect(document.locator('.atv-evidence-row[data-state="unknown"]')).toHaveCount(2)
     await document.getByRole("button", { name: "Preparar arquivos locais", exact: true }).click()
@@ -39,11 +40,16 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
     expect((await requested).postDataJSON()).toEqual({
       request: { kind: "ownership", scope: SYNTHETIC.anchor, expectedManifestId: SYNTHETIC.manifest },
     })
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.anchor)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
+    await expect(preparation.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
     await assertStages(preparation, [true, false, false], "Revisar")
     const content = preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Conteúdo de Ownership$/ }) })
     await expect(content).toHaveCount(1)
+    await expect(content).toHaveJSProperty("open", false)
+    await content.locator("summary").click()
+    await expect(content.locator("pre")).toBeVisible()
     await expect(content.locator("pre")).toHaveText(own.preview.prompt)
+    await content.locator("summary").click()
     await expect(preparation.locator("summary", { hasText: /^Contexto a entregar$/ })).toHaveCount(0)
     await expect(preparation.locator(".ath-summary p")).toHaveText(
       "Esta prévia abrange arquivos locais. Commit, publicação da branch e pull request são ações separadas.",
@@ -55,10 +61,12 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
       const detail = preparation.locator("details.ath-prompt").filter({ has: page.locator("summary code", { hasText: file.path }) })
       await expect(detail).toHaveCount(1)
       await expect(detail.locator("summary small")).toHaveText(file.beforeDigest ? "Substituir arquivo existente" : "Criar arquivo")
-      await detail.locator("summary").click()
+      await detail.locator(":scope > summary").click()
       await expect(detail.locator("pre")).toHaveText(file.content)
+      await detail.locator(".ath-file-identity summary").click()
       await expect(detail.locator("dd code")).toHaveText([file.beforeDigest ?? "∅", file.afterDigest])
-      await detail.locator("summary").click()
+      await detail.locator(".ath-file-identity summary").click()
+      await detail.locator(":scope > summary").click()
     }
     await preparation.locator(".ath-identities summary").click()
     await expect(preparation.locator(".ath-identities")).toContainText(own.preview.manifestId)
@@ -121,7 +129,7 @@ test("Atlas 2 reopens an uncertain Ownership receipt from Activity and reconcile
     await h.go("activity", { hostKind: "context", prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
     const recorded = h.workspace.locator(`.atk-event[data-operation-id="${own.operationId}"]`)
     await expect(recorded).toHaveAttribute("data-outcome", "unknown")
-    await recorded.getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+    await recorded.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
     const preparation = h.surface("host-preparation")
     const receipt = preparation.locator('.ath-receipt[data-state="unknown"]')
     await expect(receipt).toContainText(own.operationId)
@@ -137,13 +145,16 @@ test("Atlas 2 reopens an uncertain Ownership receipt from Activity and reconcile
     await expect(preparation.getByRole("heading", { name: "Arquivos locais confirmados", exact: true })).toHaveCount(0)
     await h.capture("ownership-unknown-receipt", preparation)
     await h.closePanel()
-    await recorded.getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+    await recorded.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
     await expect(receipt).toContainText(own.operationId)
     await expect(receipt.locator("p")).toHaveText(
       "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
     )
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+    await expect(preparation.locator(".ath-action-note")).toHaveText(
+      "Reenvia a solicitação original com a mesma identidade. Recupera o resultado registrado ou tenta concluir o trabalho pendente após verificar novamente suas fontes.",
+    )
     const executed = page.waitForRequest(
       (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/execute",
     )
@@ -214,7 +225,7 @@ test("Atlas 2 keeps blocked Ownership recovery explicit without a current catalo
     h.identities({ hostOperation: own.operationId, preparationOpen: "1", hostKind: "context" })
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
-    await preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Conteúdo de Ownership$/ }) }).locator("summary").click()
+    await expect(preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Conteúdo de Ownership$/ }) })).toHaveJSProperty("open", false)
     await receipt.scrollIntoViewIfNeeded()
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // Recovery has no workspace. Retain its PNG without implying the workspace geometry checks ran.

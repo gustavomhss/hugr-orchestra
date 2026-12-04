@@ -1,6 +1,16 @@
 .atlas-v2.atv-ownership-page {
   --atv-body: var(--orchestra-font-size-lg);
   --atv-control: var(--orchestra-font-size-md);
+  --ato-hairline: 1px;
+  --ato-small: 8px;
+  --ato-gap: 12px;
+  --ato-padding: 20px;
+  --ato-section: 24px;
+  --ato-document-padding: 28px;
+  --ato-action-width: 320px;
+  --ato-context-width: 280px;
+  --ato-paper: color-mix(in srgb, var(--mx-modal) 94%, var(--mx-raised));
+  --ato-context: color-mix(in srgb, var(--mx-modal) 68%, var(--mx-soft));
   max-inline-size: var(--atw-page-width, 1240px);
   margin-inline: auto;
   padding: 28px var(--atw-gutter, 30px) 48px;
@@ -8,17 +18,23 @@
 
 .atv-ownership-page > .atv-page-head {
   align-items: flex-start;
+  gap: var(--ato-section);
+  margin-block-end: var(--ato-section);
 }
 
 .atv-ownership-page .atv-page-heading {
   flex: 1;
 }
 
-.atv-ownership-scope {
+.atv-ownership-scope,
+.atv-ownership-identity {
   display: grid;
-  gap: 10px;
+  gap: var(--ato-small);
   min-inline-size: 0;
-  margin-block-start: 12px;
+}
+
+.atv-ownership-scope {
+  margin-block-start: var(--ato-gap);
 }
 
 .atv-ownership-target {
@@ -37,17 +53,21 @@
 }
 
 .atv-ownership-path {
+  display: block;
   min-inline-size: 0;
   overflow-wrap: anywhere;
   white-space: normal;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   line-height: 1.6;
+  user-select: all;
 }
 
 .atv-ownership-picker {
   display: grid;
-  gap: 6px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ato-gap);
   min-inline-size: 0;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
@@ -69,30 +89,29 @@
 .atv-ownership-actions {
   display: flex;
   flex-wrap: wrap;
-  flex-shrink: 0;
-  justify-content: flex-end;
+  align-items: flex-start;
+  flex: 0 1 var(--ato-action-width);
   gap: 8px;
   max-inline-size: 100%;
   padding-block-start: calc(var(--atw-section-gap, 24px) + var(--atw-control-gap, 12px));
 }
 
+.atlas-v2 .atv-ownership-intro {
+  flex-basis: 100%;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.6;
+}
+
 .atv-ownership-overview {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--atw-section-gap, 24px);
-  max-inline-size: 1240px;
-  margin-inline: auto;
-  margin-block-end: 24px;
-  padding: var(--atw-content-padding, 20px) var(--atw-section-gap, 24px);
-  border: 1px solid var(--atv-line);
-  border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-raised);
-  box-shadow: var(--mx-card-shadow);
+  gap: var(--ato-section);
+  min-inline-size: 0;
 }
 
 .atv-ownership-overview > .atv-margin-section + .atv-margin-section {
-  padding: 0;
-  border: 0;
+  padding-block-start: var(--ato-section);
+  border-block-start: var(--ato-hairline) solid var(--atv-line);
 }
 
 .atv-ownership-overview > .atv-margin-section {
@@ -104,7 +123,84 @@
 }
 
 .atv-ownership-overview .atk-owner-declaration {
-  margin-block: 10px;
+  margin-block: var(--ato-gap) 0;
+}
+
+.atv-ownership-overview .atk-owner-declaration strong {
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 600;
+}
+
+.atv-ownership-page .atv-document-layout {
+  grid-template-columns: minmax(0, 1fr) var(--ato-context-width);
+  gap: var(--ato-section);
+}
+
+.atv-ownership-page .atv-document {
+  background: var(--ato-paper);
+  border-color: var(--atv-line);
+  box-shadow: var(--mx-card-shadow);
+}
+
+.atv-ownership-page .atv-document:focus-within {
+  border-color: var(--mx-rim);
+  box-shadow: var(--mx-pop-shadow);
+}
+
+.atv-ownership-page .atv-document-body {
+  padding: var(--ato-document-padding);
+}
+
+.atv-ownership-page .atv-document-title {
+  display: grid;
+  gap: var(--ato-small);
+  padding-block-end: var(--ato-padding);
+}
+
+.atlas-v2.atv-ownership-page .atv-document-title h2 {
+  margin: 0;
+  font: 600 var(--orchestra-font-size-2xl) / 1.4 var(--mx-emphasis);
+}
+
+.atv-ownership-page .atv-document-title .atv-note {
+  font-size: var(--atv-meta);
+}
+
+.atlas-v2.atv-ownership-page .atv-document-lead {
+  margin-block: var(--ato-padding) var(--ato-gap);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-xl);
+  line-height: 1.75;
+}
+
+.atv-ownership-page .atv-document-source {
+  margin-block: var(--ato-gap) var(--ato-section);
+  padding: var(--ato-small) var(--ato-gap);
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+
+.atv-ownership-page .atv-document-section {
+  margin-block-start: var(--ato-section);
+}
+
+.atv-ownership-page .atv-rule-tier {
+  font-family: var(--mx-sans);
+}
+
+.atv-ownership-page .atv-document-margin {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ato-section);
+  padding: var(--ato-padding);
+  border: var(--ato-hairline) solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--ato-context);
+}
+
+.atv-ownership-page .atv-document-margin > .atv-margin-section {
+  padding-block-start: var(--ato-section);
+  border-block-start: var(--ato-hairline) solid var(--atv-line);
 }
 
 .atv-ownership-status {
@@ -114,9 +210,11 @@
 
 .atv-ownership-evidence {
   max-inline-size: 1240px;
-  margin: 32px auto 0;
-  padding-block-start: 24px;
-  border-block-start: 1px solid var(--atv-line);
+  margin: var(--ato-section) auto 0;
+  padding: var(--ato-padding);
+  border: var(--ato-hairline) solid var(--atv-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--ato-context);
 }
 
 /* The side panel must not squeeze the scope between its full path and both actions. */
@@ -131,9 +229,21 @@
   }
 
   .atv-ownership-actions {
-    inline-size: 100%;
-    justify-content: flex-start;
+    flex-basis: 100%;
     padding-block-start: 0;
+  }
+
+  .atv-ownership-page .atv-document-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atv-ownership-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atv-ownership-overview > .atv-margin-section + .atv-margin-section {
+    padding: 0;
+    border: 0;
   }
 }
 
@@ -144,6 +254,14 @@
 
   .atv-ownership-overview {
     grid-template-columns: minmax(0, 1fr);
-    padding: 16px;
+  }
+
+  .atv-ownership-page .atv-document-body {
+    padding: var(--ato-padding);
+  }
+
+  .atv-ownership-overview > .atv-margin-section + .atv-margin-section {
+    padding-block-start: var(--ato-section);
+    border-block-start: var(--ato-hairline) solid var(--atv-line);
   }
 }

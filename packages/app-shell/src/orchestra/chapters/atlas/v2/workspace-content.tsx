@@ -238,6 +238,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
               </Show>
               <AtlasOwnershipDocument
                 loading={props.own.loading}
+                preparationOpen={props.panel() && props.route.query.preparationOpen === "1"}
                 scope={owned().scope}
                 scopeControl={
                   <select

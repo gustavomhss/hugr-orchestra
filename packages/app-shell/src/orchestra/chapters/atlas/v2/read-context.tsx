@@ -2,6 +2,7 @@ import { For, Show } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import type { AtlasFact } from "../atlas-model"
 import { knowledgeAuthorityLabel } from "./knowledge-data"
+import { FactConfidence } from "./fact-confidence"
 import { Icon } from "../kit/chips"
 import type { AtlasIconName } from "../kit/icons"
 import type { AtlasExplorerNode, AtlasOwnerDeclaration, AtlasReadView, AtlasSourceReference } from "./types"
@@ -129,6 +130,7 @@ export function ReadContext(props: {
         </span>
       </summary>
       <div class="atv-read-body">
+        <p class="atv-note">{language.t("orchestra.atlas.v2.read.explanation")}</p>
         <Show when={props.read.coverage.summary}>
           <p>{props.read.coverage.summary}</p>
         </Show>
@@ -270,6 +272,7 @@ export function FactList(props: { facts?: readonly AtlasFact[]; onOpen: (key: st
                   <Icon name="arrow" />
                 </span>
                 <span class="atv-fact-claim">{fact.claim}</span>
+                <FactConfidence fact={fact} compact />
                 <span class="atv-fact-source">
                   <Icon name="code" />
                   <code>{fact.file}</code>

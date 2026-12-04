@@ -21,12 +21,17 @@ Select an object to read its purpose, ownership, facts and sources. The relation
 
 See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impact](atlas-impact.md) for blast radius and comparisons.
 
-### Read agent memory and fact authority
+### Read agent memory
 
 In **Memory**, choose an agent, then open **Project memory** or **Task memory**. Switching agents keeps that tab
 and clears the previous task and checkpoint. Choosing a different agent, task or checkpoint also closes the
 previous resume preparation. Choose **Resume from this checkpoint** again to prepare the newly selected origin;
 existing host receipts remain available in **Activity**, alongside the project delivery log.
+
+Agent selection and the two memory views share one reading surface. In task memory, the task list sits beside
+the selected record when space permits. The record shows the agent, task and selected checkpoint, followed by
+**Stopped at** and the continuation actions. Attempts, failures and the lesson follow in their own groups.
+**Project memory** groups project rules, proposals and pull request history separately.
 
 Opening a task normally shows its latest stored checkpoint. Search by task ID to keep that behavior, or search
 the loaded checkpoint content to find an earlier stopping point, lesson, attempt or failure. A content result
@@ -35,17 +40,36 @@ matching record in the native fold order. The search uses only the selected agen
 record without a unique event identity remains visible as a search result with its limitation, but cannot open
 as another checkpoint. Expand **Checkpoint history** to select another record; the history closes after selection
 so the selected content stays in view. Keyboard focus follows the selected task heading, and **Back** returns to
-the task in the list with the search filter preserved.
+the task in the list, or to search if that task is no longer an available result, with the filter preserved. In a narrow window, the selected reader takes the list's
+place until you go back.
+
+An agent with no task checkpoints offers **View project memory** and the agent choices above. A search with no
+matching tasks or checkpoints offers **Clear search**. Unavailable task memory is identified separately from an
+empty collection; changing views does not create a checkpoint.
 
 **Recorded origin** exposes the agent, task and native event identity, the Atlas read manifest, the memory read
 digest, and the grounding reference separately. The memory collection path locates the agent's records; it does
 not identify a file for that checkpoint, so it is not offered as a file-reading action. The manifest and digest
 identify the loaded reading, not a Git revision or a receipt of delivery to a session.
 
+### Inspect facts and their authority
+
+Fact details label **Authority**, **Authoring state**, **Source freshness** and **Proof** separately. Fact rows
+keep the authority alongside compact freshness and proof labels. **Up to date** describes the source reading;
+it does not imply **Proof recorded**. A missing or unrecognized authority tier remains **Authority not recorded**.
+Candidates, superseded facts and records with stale sources keep their recorded state when opened from the map,
+a query or an ownership briefing.
+
 Following a related fact preserves the reading of the displayed fact. Facts already loaded from a saved
 investigation can be inspected in that same reading. If the related fact is unavailable in the retained data,
 Atlas shows its key and read identity instead of substituting a fact from the current projection. Navigating
 browser Back and Forward preserves these identities; this does not retrieve additional historical data.
+
+A direct fact link keeps the identity of its recorded reading. If that reading or fact is unavailable, Atlas
+shows the requested fact key and reading identity; **Facts** opens the available collection. Closing a source
+inspector on the fact page keeps the fact's reading identity.
+
+### Keep a preparation or inspect its outcome
 
 **Close** hides a preparation and preserves it for reopening, including during operation recovery without a
 catalog. **Discard preview**, when available, removes its preparation binding and returns keyboard focus to
@@ -53,13 +77,15 @@ the opening control in the workspace. It does not undo an already recorded deliv
 The next **Prepare context** uses the current context target and reading, without inheriting a discarded
 checkpoint or publication type.
 
-Fact lists and details preserve the same authority and lifecycle labels. An absent or unrecognized authority tier
-is shown as **Authority not recorded**. Candidates, superseded facts and records with stale sources keep their
-recorded state when opened from the map, a query or an ownership briefing.
+In **Activity**, each record groups its identity and time, result and reason, relevant scope/session/paths,
+available actions and expandable receipt or origin. Native delivery entries label recorded work, decisions,
+trade-offs, risks and open items when those fields were supplied. Separate streams retain their own order.
 
-A direct fact link keeps the identity of its recorded reading. If that reading or fact is unavailable, Atlas
-shows the requested fact key and reading identity; **Facts** opens the available collection. Closing a source
-inspector on the fact page keeps the fact's reading identity.
+**Open recorded operation** loads the original request and its recorded result. **Reconcile operation**, in the
+preparation panel, resends the original request with the same operation identity: it returns the recorded result
+or attempts the pending work after checking its sources again. Reading a record and reconciling it are separate
+actions. See [The Atlas screen](atlas-screen.md#prepare-context-and-resume-work) for the review sequence and
+[Read ownership](atlas-ownership.md) for local files.
 
 In **Activity**, **Refresh reading** updates both the delivery log and the host operation receipts. The delivery
 log remains in Activity. The previous reading stays visible while refreshing, with loading feedback and the

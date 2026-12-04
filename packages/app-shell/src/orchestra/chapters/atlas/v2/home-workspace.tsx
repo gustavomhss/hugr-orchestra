@@ -73,7 +73,7 @@ export function AtlasHomeWorkspace(props: {
         >
           <Icon name="search" />
           <input
-            aria-label={language.t("orchestra.atlas.home.search")}
+            aria-label={language.t(canSearchKnowledge() ? "orchestra.atlas.home.searchLibrary" : "orchestra.atlas.home.search")}
             aria-describedby={searchHintId}
             placeholder={language.t(
               canSearchKnowledge()
@@ -83,17 +83,34 @@ export function AtlasHomeWorkspace(props: {
             value={form.search}
             onInput={(event) => setForm("search", event.currentTarget.value)}
           />
-          <span id={searchHintId} class="sr-only">
-            {language.t(
-              canSearchKnowledge()
-                ? "orchestra.atlas.genesis.knowledge.search"
-                : "orchestra.atlas.home.searchPlaceholder",
-            )}
-          </span>
-          <button type="submit" disabled={!form.search.trim()} aria-label={language.t("orchestra.atlas.home.search")}>
+          <button
+            type="submit"
+            disabled={!form.search.trim()}
+            aria-label={language.t(canSearchKnowledge() ? "orchestra.atlas.home.searchLibrary" : "orchestra.atlas.home.search")}
+          >
             <Icon name="arrow" />
           </button>
         </form>
+        <p id={searchHintId} class="athome-search-hint">
+          {language.t(canSearchKnowledge() ? "orchestra.atlas.home.libraryHint" : "orchestra.atlas.home.codeHint")}
+        </p>
+        <div class="athome-start-actions">
+          <Btn
+            label={language.t("orchestra.atlas.home.ask")}
+            icon="search"
+            onClick={() => atlas.go(investigationHref(props.route, "queries", {
+              collection: undefined,
+              saved: undefined,
+              execution: undefined,
+              assistant: "1",
+            }))}
+          />
+          <Btn
+            label={language.t("orchestra.atlas.home.fromScreen")}
+            icon="dock"
+            onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "screens" }))}
+          />
+        </div>
       </header>
       <div class="athome-main">
         <section class="athome-intents">

@@ -1,5 +1,10 @@
 export const ATLAS_EXPLORATION_V2_COPY = {
   "orchestra.atlas.exploration.detail.label": "Map detail",
+  "orchestra.atlas.exploration.targetMatch": "This object is the context target.",
+  "orchestra.atlas.exploration.targetDifferent": "Inspecting this object keeps the current context target.",
+  "orchestra.atlas.exploration.factEntries": "Facts and candidates",
+  "orchestra.atlas.exploration.factCountNote": "Cards count non-retired facts. This list also includes candidates and retired records attached to the object or its descendants.",
+  "orchestra.atlas.exploration.relations.countNote": "Relationships include containment and dependencies. The side counts show consumer and dependency objects.",
   "orchestra.atlas.exploration.detail.less": "Show less detail",
   "orchestra.atlas.exploration.detail.more": "Show more detail",
   "orchestra.atlas.exploration.detail.overview": "Overview",
@@ -57,6 +62,11 @@ export const ATLAS_EXPLORATION_V2_COPY = {
 
 export const ATLAS_EXPLORATION_V2_COPY_BR = {
   "orchestra.atlas.exploration.detail.label": "Detalhe do mapa",
+  "orchestra.atlas.exploration.targetMatch": "Este objeto é o alvo do contexto.",
+  "orchestra.atlas.exploration.targetDifferent": "Inspecionar este objeto mantém o alvo atual do contexto.",
+  "orchestra.atlas.exploration.factEntries": "Fatos e candidatos",
+  "orchestra.atlas.exploration.factCountNote": "Os cards contam fatos não retirados. Esta lista também inclui candidatos e registros retirados ligados ao objeto ou a seus descendentes.",
+  "orchestra.atlas.exploration.relations.countNote": "As relações incluem contenção e dependências. As contagens laterais mostram objetos consumidores e dependências.",
   "orchestra.atlas.exploration.detail.less": "Mostrar menos detalhes",
   "orchestra.atlas.exploration.detail.more": "Mostrar mais detalhes",
   "orchestra.atlas.exploration.detail.overview": "Visão geral",

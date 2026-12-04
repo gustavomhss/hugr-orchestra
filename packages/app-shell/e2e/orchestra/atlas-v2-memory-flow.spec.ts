@@ -23,6 +23,8 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
     const row = memory.locator(`[data-memory-task="${SYNTHETIC.task}"]`)
     const record = memory.locator(".atk-memory-record")
     const title = memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })
+    const panel = h.workspace.locator(".atw-inspector")
+    const preparation = h.surface("host-preparation")
     const stopped = "Aguardar revisão do contrato"
     const lesson = "Preservar o contexto antes de retomar a implementação."
 
@@ -50,9 +52,7 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
     await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
     await expect(record.getByText(lesson, { exact: true })).toBeVisible()
     await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
-    await expect(
-      h.workspace.locator(".atw-inspector").getByRole("button", { name: "Preparar prévia", exact: true }),
-    ).toBeEnabled()
+    await expect(preparation.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
     h.identities({
       checkpoint: "synthetic-checkpoint-1",
       hostKind: "resume",
@@ -62,8 +62,68 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
       resumeSession: "synthetic-session-1",
     })
 
+    const requested = page.waitForRequest(
+      (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/prepare",
+    )
+    await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
+    expect((await requested).postDataJSON()).toEqual({
+      request: {
+        kind: "resume", mode: "origin-bound", member: "backend", taskId: SYNTHETIC.task,
+        expectedManifestId: SYNTHETIC.manifest, eventId: "synthetic-checkpoint-1", previousSessionId: "synthetic-session-1",
+      },
+    })
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
+    await preparation.locator(".ath-identities summary").click()
+    await expect(preparation.locator(".ath-identities").getByText("synthetic-checkpoint-1", { exact: true })).toBeVisible()
+    const originalIdentity = await preparation.locator(".ath-identities dl").locator("dt, dd").allTextContents()
+    const contextContent = preparation.locator(".ath-prompt > summary", { hasText: /^Contexto a entregar$/ })
+    await contextContent.click()
+    await expect(preparation.locator(".ath-prompt pre")).toBeVisible()
+    const originalPrompt = await preparation.locator(".ath-prompt pre").innerText()
+    expect(originalPrompt.trim(), "The reviewed context must not be empty").not.toBe("")
+    await contextContent.click()
+    await panel.getByRole("button", { name: "Fechar", exact: true }).click()
+    await expect(panel).toHaveCount(0)
+    await row.press("Enter")
+    await expect(title).toBeFocused()
+    h.identities({ resumeEvent: "synthetic-checkpoint-1", preparationOpen: null })
+
+    // The retained desktop row can select the latest checkpoint or a different search match in the same task.
+    for (const query of ["", "Pronto para revisão visual"]) {
+      await search.fill(query)
+      await expect(row.locator("p")).toHaveText("Pronto para revisão visual")
+      const originalUrl = page.url()
+      await row.press("Enter")
+      await expect(title).toBeFocused()
+      await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
+      await expect(record.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
+      await expect(panel).toHaveCount(0)
+      h.identities({
+        checkpoint: query ? "synthetic-checkpoint-2" : null,
+        prepare: null, preparedRead: null, preparationOpen: null, hostKind: null, hostOperation: null,
+        resumeMode: null, resumeMember: null, resumeTask: null, resumeEvent: null, resumeSession: null,
+        scope: SYNTHETIC.scope, target: SYNTHETIC.scope,
+      })
+
+      // History restores the original draft; reading another checkpoint must not delete or retarget it.
+      await page.goBack()
+      await expect(page).toHaveURL(originalUrl)
+      await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
+      h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1", preparationOpen: null })
+      // Memory reopens the retained draft through its checkpoint action; it has no global context bar.
+      await record.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+      await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
+      h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1", preparationOpen: "1" })
+      await preparation.locator(".ath-identities summary").click()
+      await expect(preparation.locator(".ath-identities dl").locator("dt, dd")).toHaveText(originalIdentity)
+      await expect(preparation.locator(".ath-prompt pre")).toHaveText(originalPrompt)
+      await panel.getByRole("button", { name: "Fechar", exact: true }).click()
+      await expect(panel).toHaveCount(0)
+    }
+
+    await search.fill("Preservar o contexto")
     await memory.getByRole("button", { name: "Voltar", exact: true }).click()
-    await expect(h.workspace.locator(".atw-inspector")).toHaveCount(0)
+    await expect(panel).toHaveCount(0)
     await expect(search).toHaveValue("Preservar o contexto")
     await expect(row).toBeFocused()
     await search.fill(SYNTHETIC.task)
@@ -79,7 +139,10 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
     await expect(search).toHaveValue("")
     await expect(row).toHaveCount(0)
     h.identities({ checkpoint: null, hostKind: null, resumeEvent: null, resumeSession: null })
-    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+    expect(fixture.requests.filter((request) => request.method === "POST").map((request) => request.path)).toEqual([
+      "/api/atlas/workspace/prepare",
+    ])
+    h.journeys.push("same-task-row-changes-checkpoint-detaches-resume-and-history-restores-original-draft")
     h.healthy(["memory-search-old-checkpoint", "memory-search-lesson-result"])
     completed = true
   } finally {
@@ -159,3 +222,84 @@ test("Atlas 2 memory origin identifies its record without offering a directory a
     }
   }
 })
+
+for (const width of [1440, 390])
+  test(`Atlas 2 memory offers a scoped continuation and preserves task reading at ${width}px @production-channel`, async ({ page }, testInfo) => {
+    if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+    expect(testInfo.config.metadata.bundle).toBe("production")
+    await page.setViewportSize({ width, height: 900 })
+    const fixture = await setupSyntheticAtlas(page, "light")
+    const h = createCaptureHarness(page, testInfo, fixture, { width, height: 900, theme: "light" })
+    let completed = false
+    try {
+      await h.go("memory", { memoryTab: "tasks" }, "jimmy")
+      const memory = h.surface("memory-workspace")
+      const member = memory.locator('[data-memory-seat="jimmy"]')
+      await expect(member).toHaveAttribute("aria-pressed", "true")
+      const name = await member.locator("strong").innerText()
+      await expect(memory.getByRole("heading", { name: `Nenhum checkpoint de tarefa de ${name}`, exact: true })).toBeVisible()
+      const project = memory.getByRole("button", { name: "Memória do projeto", exact: true })
+      const openProject = memory.getByRole("button", { name: "Ver memória do projeto", exact: true })
+      await expect(openProject).toBeEnabled()
+      await h.capture("memory-empty-continuation", memory)
+      await openProject.click()
+      await expect(project).toHaveAttribute("aria-pressed", "true")
+      await expect(project).toBeFocused()
+      await expect(memory.getByText(SYNTHETIC.otherProjectRule, { exact: true })).toBeVisible()
+      await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toHaveCount(0)
+      h.identities({ checkpoint: null, memoryTab: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope })
+
+      await memory.locator('[data-memory-seat="backend"]').click()
+      await memory.getByRole("button", { name: "Memória por tarefa", exact: true }).click()
+      const search = memory.getByRole("searchbox", { name: "Pesquisar tarefas e checkpoints", exact: true })
+      const row = memory.locator(`[data-memory-task="${SYNTHETIC.task}"]`)
+      await search.fill("synthetic-no-matching-checkpoint")
+      await expect(row).toHaveCount(0)
+      await memory.getByRole("button", { name: "Limpar busca", exact: true }).click()
+      await expect(search).toHaveValue("")
+      await expect(search).toBeFocused()
+      await expect(row).toBeEnabled()
+
+      const query = "Preservar o contexto"
+      await search.fill(query)
+      await expect(row.locator("p")).toHaveText("Preservar o contexto antes de retomar a implementação.")
+      await row.press("Enter")
+      const record = memory.getByRole("article", { name: SYNTHETIC.task, exact: true })
+      await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
+      await expect(record.getByRole("heading", { name: SYNTHETIC.task, exact: true })).toBeFocused()
+      await expect(record.locator("[data-memory-stopped]")).toHaveText("Aguardar revisão do contrato")
+      await expect(record.getByRole("button", { name: "Retomar deste checkpoint", exact: true })).toBeEnabled()
+      if (width === 390) {
+        await expect(row).toBeHidden()
+        await expect(search).toBeHidden()
+      }
+      if (width === 1440) {
+        await expect(row).toBeVisible()
+        await expect(search).toBeVisible()
+        await expect(row).toHaveAttribute("aria-current", "page")
+      }
+      await h.capture("memory-reader-refined", record)
+      const returnQuery = width === 1440 ? "synthetic-no-matching-checkpoint" : query
+      if (width === 1440) {
+        await search.fill(returnQuery)
+        await expect(row).toHaveCount(0)
+      }
+      await memory.getByRole("button", { name: "Voltar", exact: true }).click()
+      await expect(search).toHaveValue(returnQuery)
+      await expect(width === 1440 ? search : row).toBeFocused()
+      await expect(record).toHaveCount(0)
+      h.identities({ checkpoint: null, memoryTab: "tasks", scope: SYNTHETIC.scope, target: SYNTHETIC.scope })
+      await h.capture("memory-list-returned", memory)
+      expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
+      h.journeys.push("memory-empty-project-continuation-search-clear-selected-reader-and-return-preserve-agent-and-query")
+      h.healthy(["memory-empty-continuation", "memory-reader-refined", "memory-list-returned"])
+      completed = true
+    } finally {
+      try {
+        await h.finish(completed)
+      } finally {
+        await page.close()
+        await fixture.dispose()
+      }
+    }
+  })

@@ -6,12 +6,14 @@ import { Icon } from "../kit/chips"
 export function AtlasMemoryPullRequests(props: { records: readonly AtlasMemoryPr[] }) {
   const language = useLanguage()
   return (
-    <section class="atk-pr-history">
+    <section class="atk-pr-history" data-empty={!props.records.length}>
       <div class="atk-section-title">
         <h2>{language.t("orchestra.atlas.knowledge.prHistory")}</h2>
         <span>{props.records.length}</span>
       </div>
-      <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.prHistoryNote")}</p>
+      <Show when={props.records.length}>
+        <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.prHistoryNote")}</p>
+      </Show>
       <For
         each={props.records.toReversed()}
         fallback={<p class="atk-inline-empty">{language.t("orchestra.atlas.knowledge.prHistoryEmpty")}</p>}

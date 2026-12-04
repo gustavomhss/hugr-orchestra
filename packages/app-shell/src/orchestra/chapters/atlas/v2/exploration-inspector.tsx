@@ -18,6 +18,7 @@ export function ExplorerObjectInspector(props: {
   const language = useLanguage()
   const [view, setView] = createStore({ tab: "summary" as "summary" | "facts" | "sources" })
   const titleId = `atlas-inspector-${createUniqueId()}`
+  let heading: HTMLHeadingElement | undefined
   const node = () => props.detail.node
   const selectedId = createMemo(() => node().id)
   createEffect(() => {
@@ -50,10 +51,22 @@ export function ExplorerObjectInspector(props: {
       </header>
       <div class="atv-inspector-heading">
         <NodeKind node={node()} />
-        <h2 id={titleId} tabindex="-1" ref={props.registerHeading}>
+        <h2 id={titleId} tabindex="-1" ref={(element) => { heading = element; props.registerHeading(element) }}>
           {node().title}
         </h2>
         <code title={node().path || node().id}>{node().path || node().id}</code>
+        <div class="atv-selection-target" data-is-target={props.preparationTarget === node().id ? "true" : "false"}>
+          <span role="status">{language.t(props.preparationTarget === node().id ? "orchestra.atlas.exploration.targetMatch" : "orchestra.atlas.exploration.targetDifferent")}</span>
+          <Show when={props.explorer.onSetPreparationTarget && props.preparationTarget !== node().id}>
+            <button type="button" class="atv-text-action" onClick={() => {
+              props.explorer.onSetPreparationTarget?.(node().id)
+              queueMicrotask(() => heading?.isConnected && heading.focus())
+            }}>
+              <Icon name="pin" />
+              {language.t("orchestra.atlas.v2.prepare.use")}
+            </button>
+          </Show>
+        </div>
         <Show when={node().external}>
           <span class="atv-note">{language.t("orchestra.atlas.v2.external")}</span>
         </Show>
@@ -70,7 +83,7 @@ export function ExplorerObjectInspector(props: {
           {language.t("orchestra.atlas.v2.inspector.summary")}
         </button>
         <button type="button" aria-pressed={view.tab === "facts"} onClick={() => setView("tab", "facts")}>
-          {language.t("orchestra.atlas.v2.inspector.facts")}
+          {language.t("orchestra.atlas.exploration.factEntries")}
           <Show when={props.detail.facts}>
             <span>{props.detail.facts?.length}</span>
           </Show>
@@ -128,7 +141,8 @@ export function ExplorerObjectInspector(props: {
         </Show>
         <Show when={view.tab === "facts"}>
           <section class="atv-inspector-section">
-            <h3>{language.t("orchestra.atlas.v2.facts.attached")}</h3>
+            <h3>{language.t("orchestra.atlas.exploration.factEntries")}</h3>
+            <p class="atv-note">{language.t("orchestra.atlas.exploration.factCountNote")}</p>
             <p class="atv-note">{language.t("orchestra.atlas.v2.facts.note")}</p>
             <FactList facts={props.detail.facts} onOpen={props.explorer.onOpenFact} />
           </section>
@@ -156,16 +170,6 @@ export function ExplorerObjectInspector(props: {
           disabled={!props.explorer.onAsk}
           onClick={() => props.explorer.onAsk?.(node().id)}
         />
-        <Show when={props.explorer.onSetPreparationTarget && props.preparationTarget !== node().id}>
-          <button
-            type="button"
-            class="atv-text-action"
-            onClick={() => props.explorer.onSetPreparationTarget?.(node().id)}
-          >
-            <Icon name="pin" />
-            {language.t("orchestra.atlas.v2.prepare.use")}
-          </button>
-        </Show>
       </footer>
     </aside>
   )

@@ -353,6 +353,86 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Focus.** A visible ring in `--orchestra-accent` on every interactive element (`hit-areas.spec.ts` pins it).
 - **Clipping.** Anything cut off gets a fade mask, never a hard edge.
 
+### 7.1 Atlas reading and preparation
+
+This section records the implemented anatomy and local material vocabulary of the 2026-12-04 refinement.
+Visual approval by the owner and human task acceptance remain open; the
+[implementation checkpoint](../../../../docs/specs/atlas-2/execution/UX-IMPLEMENTATION.md) tracks those gates
+separately from the original first-use assessment.
+
+Atlas uses a calm canvas, a dense main reading surface, a quieter context well and recessed evidence. Apply
+`--mx-card-shadow` to the complete working object: Memory's frame, an Activity record, the Ownership document
+or the preparation decision. Interactive records can use `--mx-rim` and `--mx-pop-shadow` on focus-within.
+Keep shadows clear of adjacent content; internal metadata groups use fill, spacing and hairlines. These are
+local content treatments derived from existing tokens, with no additional backdrop filter or global palette.
+
+| Local tokens | Owner and concrete values | Material role |
+| --- | --- | --- |
+| `--atm-*` | `chapters/atlas/v2/knowledge-memory.css`: spacing 4/6/8/12/16/20/24px, 40px controls, 28px avatars, 288px task list, 248px minimum agent group and 600px maximum; 1px line, 2px focus with 3px offset. | `--atm-surface` mixes 90% `--mx-modal` with `--mx-raised`; `--atm-list-surface` mixes 64% modal with `--mx-soft`. One frame contains selection and reading. |
+| `--atk-*` | `chapters/atlas/v2/knowledge-operations.css`: 20px record padding, 16px between records, 28px between sections, 12/10/6px content/inline/tight gaps; 32px marks with 20px icons, 38px controls, 140px context labels and a 76ch reading limit. | `--atk-record-fill` mixes 94% modal with raised; `--atk-record-shadow` aliases the shared card shadow. Evidence and filters use `--mx-soft`. |
+| `--ato-*` | `chapters/atlas/v2/ownership.css`: 8/12px small/content gaps, 20px context padding, 24px section gaps, 28px document padding, 320px action and 280px context columns, 1px hairline. | `--ato-paper` mixes 94% modal with raised; `--ato-context` mixes 68% modal with soft. The document has the principal elevation. |
+| `--ath-*` | `chapters/atlas/v2/host-preparation.css`: 24px stage marks, 14px inset, 20px groups, 12/8/4px section/compact/small gaps, 36px controls, 1px hairline and 2px focus. | `--ath-content` mixes 92% modal with raised. Review disclosures are quiet; the decision has the card shadow. |
+| `--athome-*` | `chapters/atlas/v2/home.css`: 28px top/section spacing, 32px gutter, 12px gaps, 18px inset. | `--athome-surface` mixes 92% modal with raised for goals, guidance and reading context. |
+| `--atr-*` | `chapters/atlas/reading/reading.css`: 12px gaps, 18px inset, 24px sections, 36px orientation mark, 70ch reading limit and 1px hairline. | `--atr-surface` mixes 92% modal with raised. Orientation and document records remain distinct from source excerpts. |
+| `--atw-*` | `chapters/atlas/v2/workspace.css`: 16–32px responsive gutter, 1240px page maximum, 24px sections, 12px control gaps; context bar 54px minimum height, 8px inset, 14px gaps, 360px target label and 440px target disclosure maximum. | Workspace geometry, context identity and retained panel composition. The bar uses the existing modal fill; exact targets remain available in its disclosure. |
+| `--atv-*` refinement | `chapters/atlas/v2/atlas-v2.css`: 12px exploration gaps, 16px inset, 44px toolbar with 6px padding; confidence uses 12px gaps, 14px inset and 4px field gaps; selection outline is 1px. | Map nodes mix 96% modal with raised and share the card shadow. Authority, authoring, freshness and proof are distinct fields; record lifecycle remains visible beside the claim. |
+
+Keep these namespaces local to their surfaces. Reuse shared font, radius, color and motion roles; local
+geometry is not a new application-wide scale. Long paths and identifiers wrap or remain available in an
+explicit disclosure. A short display name never replaces an object's full identity.
+
+**Memory.** Agent selection and Project/Task choice share one control region above the reading. Desktop task
+memory pairs a list with the reader. The selected record leads with agent, task, checkpoint and **Stopped at**,
+then the historical-record explanation and continuation actions. The task heading uses 20px, the stopping
+point 16px, and supporting labels the existing metadata scale. Checkpoint history is a disclosure; attempted
+work, failures and lesson are named groups; Recorded origin follows the content. Preserve exact checkpoint
+selection and its native identity. Project memory separates rules, proposals and PR history. Empty task memory
+offers project memory or another agent; an empty filtered result offers Clear search. Neither promises to create
+a checkpoint. An empty PR history stays compact.
+
+**Activity.** Categories and filters share a tool area. Each record reads in this order: identity and time,
+result and reason, contextual session/paths/scope, available actions, then receipt or origin. Delivery records
+label recorded work, decisions, trade-offs, risks and open items only when supplied. Date presentation is
+localized with UTC stated; the original timestamp remains in the time element's title. Preserve each source's
+native ordering and sequence; do not manufacture a merged chronology across independent streams. The action
+that opens an operation only loads its recorded request and result. Reconciliation belongs to the preparation
+panel and can resend the original intent; its effect must be explained beside that action.
+
+**Ownership.** Lead with object type, short name, full path and scope selector, then document purpose and
+**Prepare local files**. The primary document uses a 20px title, 16px lead and 14px body. Declared responsibility,
+policy access and relations occupy a compact supporting column; document evidence follows below. Keep each
+source identifiable and reachable. Declared responsibility does not grant permission. Local materialization,
+Git publication and delivery to an agent retain separate labels, actions and evidence. Territory management
+keeps its existing permission condition. The workspace's context action is secondary on this view.
+
+**Preparation.** Show target and state before and after preview creation. Pair the short name with the exact
+path or task identity; show the receiving agent when a prepared context supplies one. Order the remainder as
+prepared content/files, reading limitations, then execution options, effect and action. Ownership files state
+Create or Replace before expansion; the filename precedes its complete path, and file contents precede their nested hash disclosure. The active stage has the strongest stage emphasis. The full raw prompt is
+closed initially, and Sources and identity follows the decision/result. These disclosures preserve exact
+content. Reading limits identify the source reading and disclose its original details; they are separate from the operation result. A completed stage requires its recorded outcome. Place refusal and uncertain-result feedback near
+the relevant action. Close preserves the retained draft; Discard preview remains a separate transition.
+
+**Entry, Library and facts.** The simple Atlas entry opens Library; Overview remains visible in the primary
+navigation, and the Library orientation link leads there and to the existing guided paths. Prepare context retains
+its full label in narrow windows and explains that it previews a new session's content; it is secondary on Overview
+and Ownership and while a preparation is open. The overview search describes its active corpus: text in Library documents,
+observations and source paths, or code names, paths and recorded purposes when Library knowledge is unavailable.
+Ask a question has its own action. An observation keeps its document title beside the text. Facts label authority,
+authoring state, source freshness and recorded proof separately; known authoring states have human labels with the
+original code visible below. Candidate lifecycle stays visible. Fresh sources do not imply proof. Map fact and
+relationship counts explain their respective populations. Selecting an object preserves the context target;
+the inspector and target disclosure state this distinction and expose the exact identities.
+
+**Narrow layouts and continuity.** At a Memory container width of 760px or below, selection shows the reader
+with Back to the filtered list; at 520px, agent choices and record groups stack further. Activity records become
+one column at 600px. Ownership moves its supporting context below the document at 940px and stacks those
+context sections at 620px. At workspace widths of 700px or below, an open preparation takes the content area
+while the underlying view remains mounted. Closing it restores that view. At panel widths of 400px or below,
+expanded prompt/file content has no nested maximum height. Preserve draft identity, pending outcomes and focus
+return when changing visibility. Review long documents and expanded evidence at 390px; breakpoint rules alone
+do not establish usability.
+
 ## 8. Content rules
 
 - Every visible string goes through i18n (about 40 locales).

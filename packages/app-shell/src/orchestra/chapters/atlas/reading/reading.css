@@ -1,4 +1,11 @@
 .atr-library {
+  --atr-gap: 12px;
+  --atr-inset: 18px;
+  --atr-section: 24px;
+  --atr-hairline: 1px;
+  --atr-mark-size: 36px;
+  --atr-measure: 70ch;
+  --atr-surface: color-mix(in srgb, var(--mx-modal) 92%, var(--mx-raised));
   container: atlas-reading / inline-size;
   min-inline-size: 0;
   color: var(--orchestra-body);
@@ -32,7 +39,41 @@
   font: 600 var(--orchestra-font-size-xl)/1.4 var(--mx-emphasis);
   letter-spacing: -.015em;
 }
-.atr-intro { margin-block-end: 36px; }
+.atr-intro { margin-block-end: var(--atr-section); }
+.atr-library .atr-intro-description {
+  max-inline-size: var(--atr-measure); margin-block-start: var(--atr-gap);
+  color: var(--mx-dim); font-size: var(--orchestra-font-size-md); line-height: 1.65;
+}
+.atr-orientation {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--atr-gap);
+  padding: var(--atr-inset); margin-block-start: var(--atr-section);
+  border: var(--atr-hairline) solid var(--mx-line); border-radius: var(--orchestra-radius-lg);
+  background: var(--atr-surface); box-shadow: var(--mx-card-shadow);
+}
+.atr-orientation-mark {
+  display: grid; place-items: center; inline-size: var(--atr-mark-size); block-size: var(--atr-mark-size);
+  border-radius: var(--orchestra-radius-md); background: var(--mx-soft); color: var(--mx-blue);
+}
+.atr-orientation > div { flex: 1; min-inline-size: 0; }
+.atr-orientation strong { color: var(--mx-strong); font-weight: 600; }
+.atr-orientation p { color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); }
+.atr-library .atr-orientation > a {
+  display: inline-flex; align-items: center; gap: var(--atr-gap);
+  color: var(--mx-blue); font-weight: 500; overflow-wrap: anywhere;
+}
+.atr-row-origin {
+  display: block; color: var(--mx-dim); font-size: var(--orchestra-font-size-sm);
+  margin-block-start: var(--atr-gap);
+}
+.atr-collection .atr-row {
+  margin-block-start: var(--atr-gap); padding: var(--atr-inset);
+  border: var(--atr-hairline) solid var(--mx-line); border-radius: var(--orchestra-radius-lg);
+  background: var(--atr-surface); box-shadow: var(--mx-card-shadow);
+}
+.atr-collection .atr-row:hover,
+.atr-collection .atr-row:focus-visible {
+  background: var(--atr-surface); border-color: var(--mx-rim); box-shadow: var(--mx-pop-shadow);
+}
 .atr-library .atr-meta {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px;
   margin-block-start: 6px;

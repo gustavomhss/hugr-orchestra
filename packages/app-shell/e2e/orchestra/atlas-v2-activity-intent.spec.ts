@@ -88,7 +88,7 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
       .getByRole("button", { name: "Preparar contexto", exact: true }).click()
     const preparation = h.surface("host-preparation")
     await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await expect(preparation.locator(".ath-prompt pre")).toHaveText(preview.prompt)
     const start = preparation.getByRole("checkbox", { name: /^Iniciar o agente após a entrega/ })
     await start.check()
@@ -119,6 +119,11 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
     const recorded = activity.locator(`article[data-operation-id="${intent.operationId}"]`)
     await expect(recorded).toHaveAttribute("data-outcome", "unknown")
     await expect(recorded.getByText("Resultado não confirmado", { exact: true })).toBeVisible()
+    await expect(recorded.getByText(
+      "Abre a solicitação original e o resultado registrado. A execução exige outra ação no painel.",
+      { exact: true },
+    )).toBeVisible()
+    await expect(recorded.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
     await expect(recorded.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
 
     // A document reload removes the SPA's retained draft. Recovery must read the original host-recorded intent.
@@ -132,10 +137,10 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
       (response) => response.request().method() === "GET" &&
         new URL(response.url()).pathname === `/api/atlas/workspace/operations/${intent.operationId}`,
     )
-    await recorded.getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+    await recorded.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
     await (await restored).finished()
     await expect(preparation.locator('.ath-receipt[data-state="unknown"]')).toContainText(intent.operationId)
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await expect(preparation.locator(".ath-prompt pre")).toHaveText(preview.prompt)
     await expect(start).toBeChecked()
     await expect(start).toBeDisabled()
@@ -157,10 +162,10 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
     await recorded.locator("details > summary").click()
     await expect(recorded.locator("details")).toContainText(intent.operationId)
     await expect(recorded.locator("details")).toContainText(preview.preparedDigest)
-    await expect(recorded.getByRole("button", { name: "Reconciliar operação", exact: true })).toBeEnabled()
+    await expect(recorded.getByRole("button", { name: "Abrir operação registrada", exact: true })).toBeEnabled()
     // Retain both states and their CTAs for direct visual review; no assertion prescribes CSS or a gap size.
     await recorded.scrollIntoViewIfNeeded()
-    await expect(recorded.getByRole("button", { name: "Reconciliar operação", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(recorded.getByRole("button", { name: "Abrir operação registrada", exact: true })).toBeInViewport({ ratio: 1 })
     await h.capture("activity-unknown-requested-start", recorded)
     const ownership = activity.locator(`article[data-operation-id="${materialized.operationId}"]`)
     await expect(ownership).toHaveAttribute("data-outcome", "materialized")
@@ -174,7 +179,7 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
     await expect(recorded.getByText("Esta operação não solicitou execução.", { exact: true }),
       "An unknown effect must not negate the user's original start request").toHaveCount(0)
 
-    await recorded.getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+    await recorded.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
     await expect(start).toBeChecked()
     await expect(start).toBeDisabled()
     const reconciled = page.waitForRequest(

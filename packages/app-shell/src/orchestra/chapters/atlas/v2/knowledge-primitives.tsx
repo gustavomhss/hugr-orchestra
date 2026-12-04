@@ -4,7 +4,8 @@ import type { AtlasFact } from "../atlas-model"
 import type { AtlasViewProps } from "../views"
 import { Icon } from "../kit/chips"
 import type { AtlasIconName } from "../kit/icons"
-import { knowledgeState } from "./knowledge-data"
+import { knowledgeAuthorityLabel, knowledgeState } from "./knowledge-data"
+import { FactConfidence } from "./fact-confidence"
 import type { AtlasSourceReference } from "./types"
 import "./atlas-v2.css"
 import "./knowledge.css"
@@ -14,14 +15,6 @@ export type AtlasKnowledgeViewProps = AtlasViewProps & {
   onOpenSource?: (source: AtlasSourceReference) => void
   onSelect?: (id: string) => void
 }
-
-const STATES = {
-  current: "orchestra.atlas.kit.state.fresh",
-  candidate: "orchestra.atlas.v2.fact.candidate",
-  drifted: "orchestra.atlas.kit.state.drifted",
-  retired: "orchestra.atlas.kit.state.retired",
-  unknown: "orchestra.atlas.workspace.unknown",
-} as const
 
 export function KnowledgeHeader(props: {
   eyebrow?: string
@@ -95,7 +88,7 @@ export function KnowledgeFactRow(props: {
           <span class="atk-fact-meta">
             <span class="atk-tier">{props.fact.tier || "—"}</span>
             <span class="atk-state" data-state={state()}>
-              {language.t(STATES[state()])}
+              {language.t(knowledgeAuthorityLabel(props.fact))}
             </span>
             <Show when={props.held}>
               <span class="atk-state" data-state="held">
@@ -105,6 +98,7 @@ export function KnowledgeFactRow(props: {
             </Show>
           </span>
           <strong>{props.fact.claim || language.t("orchestra.atlas.knowledge.noClaim")}</strong>
+          <FactConfidence fact={props.fact} compact />
           <span class="atk-fact-path">
             <Icon name="code" />
             <code>{props.fact.file || props.fact.anchor?.qualifiedPath || "—"}</code>

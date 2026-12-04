@@ -6,7 +6,7 @@ import { SourceLink } from "./read-context"
 import type { AtlasSourceReference } from "./types"
 import { AtlasFactActions } from "./knowledge-actions"
 import { AtlasFactReasoning } from "./fact-reasoning"
-import { knowledgeAuthorityLabel } from "./knowledge-data"
+import { FactConfidence } from "./fact-confidence"
 import "./knowledge.css"
 
 export function AtlasFactDetail(props: {
@@ -27,30 +27,12 @@ export function AtlasFactDetail(props: {
   })
   return (
     <article class="atlas-v2 atw-fact-detail" data-fact-detail={props.fact.key}>
-      <span class="atw-eyebrow">{language.t("orchestra.atlas.workspace.factContext")}</span>
+      <span class="atw-eyebrow">{language.t(
+        props.fact.kind === "candidate" ? "orchestra.atlas.v2.fact.candidate" : "orchestra.atlas.workspace.factContext",
+      )}</span>
       <h2>{props.fact.claim}</h2>
-      <div class="atv-fact-heading">
-        <Show when={props.fact.tier}>
-          <span class="atv-fact-authority">{props.fact.tier}</span>
-        </Show>
-        <span>{language.t(knowledgeAuthorityLabel(props.fact))}</span>
-      </div>
-      <div class="atk-fact-state-grid">
-        <div>
-          <span>{language.t("orchestra.atlas.knowledge.authoring")}</span>
-          <strong>{props.fact.authoring || language.t("orchestra.atlas.workspace.unknown")}</strong>
-        </div>
-        <div>
-          <span>{language.t("orchestra.atlas.knowledge.proof")}</span>
-          <strong>
-            {language.t(
-              props.fact.seal === "proven"
-                ? "orchestra.atlas.knowledge.proofRecorded"
-                : "orchestra.atlas.knowledge.noProof",
-            )}
-          </strong>
-        </div>
-      </div>
+      <FactConfidence fact={props.fact} />
+      <p class="atv-fact-confidence-note">{language.t("orchestra.atlas.workspace.factConfidenceNote")}</p>
       <Show when={props.fact.retired || props.fact.drift}>
         <p class="atk-notice">
           <span>

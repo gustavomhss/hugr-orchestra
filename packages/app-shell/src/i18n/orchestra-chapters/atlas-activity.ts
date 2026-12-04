@@ -25,6 +25,20 @@ export const ATLAS_ACTIVITY_COPY = {
   "orchestra.atlas.activity.event.catalog": "{{name}} read the unit catalog",
   "orchestra.atlas.activity.event.briefing": "{{name}} read the briefing for {{unit}}",
   "orchestra.atlas.activity.event.held": "{{name}} was held",
+  "orchestra.atlas.activity.agentActions": "Agent actions",
+  "orchestra.atlas.activity.openOperationHint":
+    "Opens the original request and its recorded result. Execution requires another action in the panel.",
+  "orchestra.atlas.activity.receiptSession": "Session in this receipt",
+  "orchestra.atlas.activity.receiptFiles": "Paths in this receipt",
+  "orchestra.atlas.activity.recordedScope": "Recorded scope",
+  "orchestra.atlas.activity.task": "Task",
+  "orchestra.atlas.activity.recordIdentity": "Record",
+  "orchestra.atlas.activity.recordReferences": "References",
+  "orchestra.atlas.activity.deliveryShipped": "Recorded work",
+  "orchestra.atlas.activity.deliveryDecisions": "Decisions",
+  "orchestra.atlas.activity.deliveryTradeoffs": "Trade-offs",
+  "orchestra.atlas.activity.deliveryRisks": "Risks",
+  "orchestra.atlas.activity.deliveryOpenThreads": "Open items",
 }
 
 export const ATLAS_ACTIVITY_COPY_BR: Record<keyof typeof ATLAS_ACTIVITY_COPY, string> = {
@@ -53,4 +67,18 @@ export const ATLAS_ACTIVITY_COPY_BR: Record<keyof typeof ATLAS_ACTIVITY_COPY, st
   "orchestra.atlas.activity.event.catalog": "{{name}} leu o catálogo de unidades",
   "orchestra.atlas.activity.event.briefing": "{{name}} leu o briefing de {{unit}}",
   "orchestra.atlas.activity.event.held": "{{name}} foi retido",
+  "orchestra.atlas.activity.agentActions": "Ações dos agentes",
+  "orchestra.atlas.activity.openOperationHint":
+    "Abre a solicitação original e o resultado registrado. A execução exige outra ação no painel.",
+  "orchestra.atlas.activity.receiptSession": "Sessão neste comprovante",
+  "orchestra.atlas.activity.receiptFiles": "Caminhos neste comprovante",
+  "orchestra.atlas.activity.recordedScope": "Escopo registrado",
+  "orchestra.atlas.activity.task": "Tarefa",
+  "orchestra.atlas.activity.recordIdentity": "Registro",
+  "orchestra.atlas.activity.recordReferences": "Referências",
+  "orchestra.atlas.activity.deliveryShipped": "Trabalho registrado",
+  "orchestra.atlas.activity.deliveryDecisions": "Decisões",
+  "orchestra.atlas.activity.deliveryTradeoffs": "Trade-offs",
+  "orchestra.atlas.activity.deliveryRisks": "Riscos",
+  "orchestra.atlas.activity.deliveryOpenThreads": "Pendências",
 }

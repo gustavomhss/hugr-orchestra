@@ -375,7 +375,7 @@ export async function proposalContextPreview(h: CaptureHarness) {
   const preview = h.surface("host-preparation")
   await expect(preview.getByLabel("Agente que receberá o contexto", { exact: true })).toHaveValue("backend")
   await preview.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-  await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+  await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
   await expect(preview.locator(".ath-prompt pre")).toContainText("Contexto sintético para revisão da interface")
   h.identities({
     object: SYNTHETIC.anchor,
@@ -397,7 +397,7 @@ export async function proposalContextPreview(h: CaptureHarness) {
     .locator(".atw-investigation-bar")
     .getByRole("button", { name: "Reabrir prévia", exact: true })
     .click()
-  await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+  await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
   expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
   await h.closePanel()
   h.journeys.push("proposal-context-preview")
@@ -453,7 +453,7 @@ export async function hostOperationLifetime(h: CaptureHarness) {
   const activity = h.surface("activity-workspace")
   await activity
     .locator('[data-operation-id="synthetic-recorded-operation"]')
-    .getByRole("button", { name: "Reconciliar operação", exact: true })
+    .getByRole("button", { name: "Abrir operação registrada", exact: true })
     .click()
   await expect(preview.locator(".ath-prompt pre")).toContainText("SYNTHETIC RECOVERY A:")
   await h.closePanel()
@@ -461,7 +461,7 @@ export async function hostOperationLifetime(h: CaptureHarness) {
   try {
     await activity
       .locator('[data-operation-id="synthetic-recorded-operation-b"]')
-      .getByRole("button", { name: "Reconciliar operação", exact: true })
+      .getByRole("button", { name: "Abrir operação registrada", exact: true })
       .click()
     await second.requested
     h.identities({ hostOperation: "synthetic-recorded-operation-b" })
@@ -472,7 +472,7 @@ export async function hostOperationLifetime(h: CaptureHarness) {
     second.release()
   }
   await expect(preview.locator(".ath-prompt pre")).toContainText("SYNTHETIC RECOVERY B:")
-  await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+  await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
   await expect(preview).not.toContainText("SYNTHETIC RECOVERY A:")
   h.journeys.push("host-operation-lifetime-and-stale-recovery")
 }

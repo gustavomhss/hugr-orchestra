@@ -1,6 +1,7 @@
 export const ATLAS_V2_COPY = {
   "orchestra.atlas.v2.nav.aria": "Atlas navigation",
   "orchestra.atlas.v2.nav.home": "Atlas overview",
+  "orchestra.atlas.v2.nav.overview": "Overview",
   "orchestra.atlas.v2.nav.investigate": "Investigate",
   "orchestra.atlas.v2.nav.operate": "Tools",
   "orchestra.atlas.v2.nav.review": "Review",
@@ -117,6 +118,7 @@ export const ATLAS_V2_COPY = {
   "orchestra.atlas.v2.read.details": "Reading and evidence",
   "orchestra.atlas.v2.read.identity": "Read identity",
   "orchestra.atlas.v2.read.manifest": "Read manifest",
+  "orchestra.atlas.v2.read.explanation": "A reading records the source versions Atlas used. Its manifest identifies that exact reading; coverage shows which parts were available.",
   "orchestra.atlas.v2.read.manifestMissing": "No manifest was returned.",
   "orchestra.atlas.v2.read.revision": "Source revision",
   "orchestra.atlas.v2.read.revisionMissing": "Revision unavailable",
@@ -191,6 +193,7 @@ export const ATLAS_V2_COPY = {
 export const ATLAS_V2_COPY_BR: Record<keyof typeof ATLAS_V2_COPY, string> = {
   "orchestra.atlas.v2.nav.aria": "Navegação do Atlas",
   "orchestra.atlas.v2.nav.home": "Visão geral do Atlas",
+  "orchestra.atlas.v2.nav.overview": "Visão geral",
   "orchestra.atlas.v2.nav.investigate": "Investigar",
   "orchestra.atlas.v2.nav.operate": "Ferramentas",
   "orchestra.atlas.v2.nav.review": "Revisão",
@@ -308,6 +311,7 @@ export const ATLAS_V2_COPY_BR: Record<keyof typeof ATLAS_V2_COPY, string> = {
   "orchestra.atlas.v2.read.details": "Leitura e evidências",
   "orchestra.atlas.v2.read.identity": "Identidade da leitura",
   "orchestra.atlas.v2.read.manifest": "Manifesto da leitura",
+  "orchestra.atlas.v2.read.explanation": "Uma leitura registra as versões das fontes usadas pelo Atlas. O manifesto identifica essa leitura exata; a cobertura mostra quais partes estavam disponíveis.",
   "orchestra.atlas.v2.read.manifestMissing": "Nenhum manifesto foi retornado.",
   "orchestra.atlas.v2.read.revision": "Revisão da fonte",
   "orchestra.atlas.v2.read.revisionMissing": "Revisão indisponível",

@@ -102,6 +102,7 @@ export function ExplorerRelations(props: {
                 </p>
               </Show>
               <p class="atv-note">{language.t("orchestra.atlas.exploration.relations.explanation")}</p>
+              <p class="atv-note">{language.t("orchestra.atlas.exploration.relations.countNote")}</p>
               <For
                 each={relations().items}
                 fallback={<p class="atv-muted">{language.t("orchestra.atlas.exploration.relations.empty")}</p>}

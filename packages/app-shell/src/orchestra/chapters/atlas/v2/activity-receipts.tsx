@@ -4,6 +4,7 @@ import { useLanguage } from "@/context/language"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import { KnowledgeEmpty } from "./knowledge-primitives"
+import { ActivityTime } from "./activity-time"
 
 export function AtlasOperationReceipts(props: {
   receipts: readonly AtlasHostReceipt[]
@@ -14,7 +15,7 @@ export function AtlasOperationReceipts(props: {
 }) {
   const language = useLanguage()
   return (
-    <section aria-label={language.t("orchestra.atlas.knowledge.operationReceipts")}>
+    <section class="atk-operation-receipts" aria-label={language.t("orchestra.atlas.knowledge.operationReceipts")}>
       <div class="atk-section-title">
         <h2>{language.t("orchestra.atlas.knowledge.operationReceipts")}</h2>
       </div>
@@ -47,7 +48,7 @@ export function AtlasOperationReceipts(props: {
                 </span>
                 <div class="atk-event-copy">
                   <header>
-                    <h2>
+                    <h3>
                       {language.t(
                         receipt.kind === "ownership"
                           ? "orchestra.atlas.knowledge.operationOwnership"
@@ -55,10 +56,10 @@ export function AtlasOperationReceipts(props: {
                             ? "orchestra.atlas.knowledge.operationResume"
                             : "orchestra.atlas.knowledge.operationContext",
                       )}
-                    </h2>
-                    <time>{receipt.recordedAt}</time>
+                    </h3>
+                    <ActivityTime value={receipt.recordedAt} />
                   </header>
-                  <div class="atk-actions">
+                  <div class="atk-event-result">
                     <span class="atk-receipt-state" data-state={receipt.state}>
                       {language.t(
                         receipt.state === "delivered"
@@ -70,37 +71,52 @@ export function AtlasOperationReceipts(props: {
                               : "orchestra.atlas.knowledge.receiptUnknown",
                       )}
                     </span>
-                    <Show when={props.onOpenOperation}>
-                      <Btn
-                        label={language.t(
-                          receipt.state === "unknown"
-                            ? "orchestra.atlas.host.reconcile"
-                            : "orchestra.atlas.host.openOperation",
-                        )}
-                        icon="eye"
-                        onClick={() => props.onOpenOperation?.(receipt.operationId)}
-                      />
+                    <Show when={receipt.reason}>
+                      <p class="atk-event-reason">{receipt.reason}</p>
                     </Show>
                   </div>
-                  <Show when={receipt.reason}>
-                    <p class="atk-event-reason">{receipt.reason}</p>
+                  <Show when={receipt.sessionId || receipt.paths.length}>
+                    <dl class="atk-event-context">
+                      <Show when={receipt.sessionId}>
+                        {(id) => (
+                          <div>
+                            <dt>{language.t("orchestra.atlas.activity.receiptSession")}</dt>
+                            <dd><code>{id()}</code></dd>
+                          </div>
+                        )}
+                      </Show>
+                      <Show when={receipt.paths.length}>
+                        <div>
+                          <dt>{language.t("orchestra.atlas.activity.receiptFiles")}</dt>
+                          <dd><For each={receipt.paths}>{(path) => <code>{path}</code>}</For></dd>
+                        </div>
+                      </Show>
+                    </dl>
                   </Show>
-                  <Show when={receipt.sessionId}>
-                    {(id) => (
+                  <Show when={props.onOpenOperation || (receipt.state === "delivered" && receipt.sessionId && props.onOpenSession)}>
+                    <div class="atk-event-actions">
                       <div class="atk-actions">
-                        <code>{id()}</code>
-                        <Show when={receipt.state === "delivered" && props.onOpenSession}>
+                        <Show when={props.onOpenOperation}>
+                          <Btn
+                            label={language.t("orchestra.atlas.host.openOperation")}
+                            icon="eye"
+                            onClick={() => props.onOpenOperation?.(receipt.operationId)}
+                          />
+                        </Show>
+                        <Show when={receipt.state === "delivered" && receipt.sessionId && props.onOpenSession}>
                           <Btn
                             label={language.t("orchestra.atlas.knowledge.openSession")}
                             icon="arrow"
-                            onClick={() => props.onOpenSession?.(id())}
+                            onClick={() => props.onOpenSession?.(receipt.sessionId!)}
                           />
                         </Show>
                       </div>
-                    )}
+                      <Show when={receipt.state === "unknown" && props.onOpenOperation}>
+                        <p class="atk-action-note">{language.t("orchestra.atlas.activity.openOperationHint")}</p>
+                      </Show>
+                    </div>
                   </Show>
-                  <For each={receipt.paths}>{(path) => <code>{path}</code>}</For>
-                  <details>
+                  <details class="atk-event-evidence">
                     <summary>
                       {language.t("orchestra.atlas.knowledge.receipt")}
                       <Icon name="chev" />

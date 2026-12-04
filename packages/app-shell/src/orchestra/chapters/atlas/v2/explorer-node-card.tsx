@@ -93,7 +93,7 @@ export function ExplorerNodeCard(props: {
         <span class="atv-node-meta">
           <NodeKind node={props.node} />
           <Show when={(props.node.factCount ?? 0) > 0}>
-            <span>
+            <span title={language.t("orchestra.atlas.exploration.factCountNote")}>
               {language.plural("orchestra.atlas.v2.facts", props.node.factCount ?? 0, { n: props.node.factCount ?? 0 })}
             </span>
           </Show>

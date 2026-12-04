@@ -57,7 +57,6 @@ export function AtlasQueryWorkspace(props: {
     result: undefined as CompletedAtlasQuery | undefined,
     question: "",
     error: "",
-    assistant: false,
     prompt: "",
     modelKey: "",
     planning: false,
@@ -75,6 +74,13 @@ export function AtlasQueryWorkspace(props: {
     plan: undefined as AbortController | undefined,
     saved: undefined as AbortController | undefined,
   }
+  let questionField: HTMLTextAreaElement | undefined
+  createEffect(on(
+    () => props.active && props.route.query.assistant === "1" && props.route.query.collection !== "saved",
+    (open) => {
+      if (open) queueMicrotask(() => questionField?.isConnected && questionField.focus())
+    },
+  ))
   const history = new Map<string, { document: AtlasInvestigation; artifactId: string }>()
   onCleanup(() => Object.values(request).forEach((controller) => controller?.abort()))
   createEffect(
@@ -174,11 +180,16 @@ export function AtlasQueryWorkspace(props: {
     setState("persistError", language.t("orchestra.atlas.query.artifact.previousUnavailable"))
   }
 
-  function changeQuery(patch: Partial<typeof state.query>) {
+  function changeQuery(patch: Partial<typeof state.query>, closeAssistant = false) {
     request.plan?.abort()
     setState("query", patch)
     setState({ planAccepted: false, plan: undefined, planning: false, error: "", cancelled: false })
-    atlas.setQuery({ queryScope: state.query.scopeId, mode: state.query.mode, queryText: state.query.text }, true)
+    atlas.setQuery({
+      queryScope: state.query.scopeId,
+      mode: state.query.mode,
+      queryText: state.query.text,
+      ...(closeAssistant ? { assistant: undefined } : {}),
+    }, true)
   }
 
   async function run(repeat = false) {
@@ -260,7 +271,6 @@ export function AtlasQueryWorkspace(props: {
         schemaVersion: 2,
         status: "ready",
         savedId: "",
-        assistant: false,
         planAccepted: false,
         query: {
           mode: operation.mode,
@@ -271,6 +281,7 @@ export function AtlasQueryWorkspace(props: {
         ...(operation.verification ? { verification: operation.verification } : {}),
       })
       atlas.setQuery({
+        assistant: undefined,
         execution: response.executionId,
         saved: undefined,
         collection: undefined,
@@ -352,8 +363,8 @@ export function AtlasQueryWorkspace(props: {
       mode: plan.operation.mode,
       scopeId: plan.operation.scope,
       text: plan.operation.verification?.target ?? plan.operation.text,
-    })
-    setState({ plan, maxDepth: plan.operation.maxDepth, planAccepted: true, assistant: false })
+    }, true)
+    setState({ plan, maxDepth: plan.operation.maxDepth, planAccepted: true })
     if (plan.operation.verification) setState("verification", plan.operation.verification)
   }
 
@@ -382,7 +393,6 @@ export function AtlasQueryWorkspace(props: {
         status: "ready",
         savedId: id,
         maxDepth: stored.result.operation.maxDepth,
-        assistant: false,
         query: {
           mode: stored.result.operation.mode,
           scopeId: stored.result.operation.scope,
@@ -392,6 +402,7 @@ export function AtlasQueryWorkspace(props: {
       if (stored.result.operation.verification) setState("verification", stored.result.operation.verification)
       atlas.setQuery(
         {
+          assistant: undefined,
           queryScope: stored.result.operation.scope,
           mode: stored.result.operation.mode,
           queryText: stored.result.operation.verification?.target ?? stored.result.operation.text,
@@ -437,7 +448,7 @@ export function AtlasQueryWorkspace(props: {
           <Btn
             icon="sparkle"
             label={language.t("orchestra.atlas.query.ask")}
-            onClick={() => setState("assistant", !state.assistant)}
+            onClick={() => atlas.setQuery({ assistant: props.route.query.assistant === "1" ? undefined : "1" })}
           />
         </Show>
       </div>
@@ -445,7 +456,7 @@ export function AtlasQueryWorkspace(props: {
         when={savedTab()}
         fallback={
           <>
-            <Show when={state.assistant}>
+            <Show when={props.route.query.assistant === "1"}>
               <section class="atq-assistant">
                 <div class="atq-assistant-heading">
                   <span class="atq-symbol">
@@ -459,6 +470,7 @@ export function AtlasQueryWorkspace(props: {
                 <label class="atv-field">
                   <span>{language.t("orchestra.atlas.query.question")}</span>
                   <textarea
+                    ref={questionField}
                     rows="3"
                     value={state.prompt}
                     placeholder={language.t("orchestra.atlas.query.questionPlaceholder")}

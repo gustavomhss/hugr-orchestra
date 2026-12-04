@@ -52,7 +52,7 @@ test("Atlas 2 keeps the same preparation in place while recording and rejecting 
     await expect(page).not.toHaveURL(/hostOperation=/)
     await expect(heading).not.toBeFocused()
     await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(before / 2)
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await expect(preparation.locator(".ath-receipt")).toHaveCount(0)
     h.identities({ prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest, hostOperation: null, preparationOpen: "1" })
     expect(scenario.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
@@ -94,7 +94,7 @@ test("Atlas 2 reopens a locally retained preview after its first admission was r
     scenario.release()
     await (await response).finished()
     await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await expect(preparation.locator(".ath-prompt pre")).toHaveText(scenario.preview.prompt)
     await expect(preparation.locator(".ath-error")).toContainText("A operação não foi confirmada.")
     await preparation.locator(".ath-error summary").click()
@@ -135,7 +135,7 @@ for (const kind of ["context", "resume"] as const) {
     try {
       await h.go("activity")
       await h.workspace.locator(`.atk-event[data-operation-id="${scenario.operationId}"]`)
-        .getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+        .getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
       const preparation = h.surface("host-preparation")
       await expect(preparation.locator('.ath-receipt[data-state="unknown"]')).toContainText(scenario.operationId)
       const changed = preparation.locator(".ath-notice").filter({ hasText: "A leitura atual mudou." })
@@ -157,7 +157,7 @@ for (const kind of ["context", "resume"] as const) {
       await h.capture(`uncertain-${kind}-changed-reading`, preparation)
       await h.closePanel()
       await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
-      await expect(preparation.locator(".ath-summary h3")).toHaveText(scenario.preview.target)
+      await expect(preparation.locator(".ath-target-path")).toHaveText(scenario.preview.target)
       await expect(changed).toContainText(/Reconcilie (?:a |esta )?mesma operação/)
       expect(scenario.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
       expect(scenario.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
@@ -192,7 +192,7 @@ async function openContext(h: CaptureHarness) {
   await h.workspace.locator(".atw-investigation-bar").getByRole("button", { name: "Preparar contexto", exact: true }).click()
   const preparation = h.surface("host-preparation")
   await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-  await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+  await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
   return preparation
 }
 
