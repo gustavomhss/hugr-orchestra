@@ -1,0 +1,257 @@
+{
+  "scope": "original Windows x64 full QA with the exact retained K4 stage",
+  "source": {
+    "head": "4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29",
+    "tree": "7505f8581087f707d691ae76d67b7f2f9f0187f4",
+    "omniTree": "3e7e0648073e2c1b367ea954ef410ae4736e9dc4",
+    "prefix": "native/omni"
+  },
+  "run": 47247384892,
+  "job": 144754009024,
+  "artifact": {
+    "id": 15797786239,
+    "zipBytes": 30373,
+    "zipSha256": "b58e9a006fcffa20f845c6e32a207d19e5ba640e2074d9a4dda2b2dcc752fa9a",
+    "members": {
+      "full/logs/rust-K6-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-A-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-A-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-B-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-B-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-C-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-D-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-D-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-E-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/rust-QA-E-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-K6-omni.log": {
+        "bytes": 759,
+        "sha256": "69c4a487e2fa53f5b8f5d8940f841145fc247072c810e345114c4b5b663e16ab"
+      },
+      "full/logs/ts-QA-A-omni.log": {
+        "bytes": 761,
+        "sha256": "735292d5389994fa0118e1e7870330176c9f5c481ce04add5f9af79d99dab5dd"
+      },
+      "full/logs/ts-QA-A-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-QA-B-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-QA-B-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-QA-C-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-QA-D-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-QA-D-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-QA-E-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/logs/ts-QA-E-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full/report.json": {
+        "bytes": 295163,
+        "sha256": "7379a00e40550ca5c25171067bbafe39557c9504f150d31b06827ebb6350ea4b"
+      },
+      "full/report.md": {
+        "bytes": 5440,
+        "sha256": "8c46e18c25c3f0501eb4c81dc2e038533a4e070d6e9dd0bd34bcc86913b53e80"
+      },
+      "full/stderr.log": {
+        "bytes": 8540,
+        "sha256": "2226237c0950a65dd98d7cf9b6041ec9ede0c1337ed6832883dc5f0b4ba41322"
+      },
+      "full/stdout.log": {
+        "bytes": 5441,
+        "sha256": "34ca69ad6ff18a75dd4b4da20167a89ae9b7f7282b7005a5dbaaaefb66a4d580"
+      },
+      "receipt.json": {
+        "bytes": 67060,
+        "sha256": "be246f21afab2287075cb36072c22713b7ea033c28370e71ad723e023bd3b63c"
+      }
+    }
+  },
+  "linkedOriginalK4": {
+    "run": 47245750688,
+    "artifact": 15794388323
+  },
+  "verdicts": {
+    "full": "FAIL",
+    "negative": "NOT_RUN",
+    "negativeBlock": "fixture SHA-256 changed in full phase",
+    "k8": "NOT_QUALIFIED_QA_FAILED"
+  },
+  "fixtureIdentityChange": {
+    "before": "925e5cbaae52bfd9ac00a37defbacd2c919fb0b70c3381de8e3140511a826d69",
+    "after": "68de1976981f1a3a9828847c94eba09b0f6a492bfcb4d6d61be6e5a7074a1e4a"
+  },
+  "stagedSha256": {
+    "hugr_omni.node": "16e028ea9728c9e1f3bbef99c6c9f05c426006e42577d226c0cf89d4c3dabb74",
+    "hugr-omni-supervisor.exe": "433e7acb2850881fa920a588eb7c834d138578fb3edd3b3dd397fe35a013fd59",
+    "hugr-omni-service.exe": "6a786f0945780ab04f96dea8775a54d382a95106280bb6c1e4371154d8f0cfac",
+    "conpty.dll": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+    "OpenConsole.exe": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+    "LICENSE-Microsoft-ConPTY.txt": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+  },
+  "elapsedMs": 893492.5092000001,
+  "reportedKpis": {
+    "rust": {
+      "omni": {
+        "failed": [],
+        "k1_incomplete": 0,
+        "k1_left_running": [],
+        "k1_orphans": 0,
+        "k1_tasks": 0,
+        "k1_unobserved": 0,
+        "k2_hung": 0,
+        "k3_p95_over_grace_ms": 18,
+        "k3_stops": 16,
+        "k3_trees_survived": 0,
+        "k4_pid_p50_us": null,
+        "k4_round_trip_p50_us": null,
+        "k5_lost_bytes": 0,
+        "k6_host_fds_delta": 0,
+        "k6_rss_growth_kb": 136,
+        "k6_supervisor_fds_delta": 0,
+        "k7_crashes": 0,
+        "skipped": [],
+        "tasks": 249
+      },
+      "std": {
+        "failed": [
+          "QA-A/npm-test-cut: no return within 13s",
+          "QA-A/npm-test-cut: no return within 13s",
+          "QA-A/npm-test-cut: no return within 13s",
+          "QA-B: left behind after the runner ended: [540, 1144, 1288, 1520, 1644, 1752, 1832, 2644, 2848, 3372, 3668, 3964, 4380, 4748, 5036, 5480, 5540, 5560, 5644, 5944, 6028, 6316, 6356, 6984, 7008, 7376, 7408, 7596, 7876, 7972]",
+          "QA-D/daemon: no return within 13.5s",
+          "QA-D/daemon: no return within 13.5s",
+          "QA-D/daemon: no return within 13.5s"
+        ],
+        "k1_incomplete": 12,
+        "k1_left_running": [
+          "QA-A: [5972, 812, 7944, 4760, 3808, 2480, 7728, 2196, 3192, 3924, 1884, 1608, 4452, 5572, 7832]",
+          "QA-B: [5540, 1288, 1144, 1644, 7972, 540, 7876, 1520, 7376, 6984, 7596, 6356, 6316, 2644, 3964, 1752, 4380, 1832, 5560, 3372, 5480, 6028, 7008, 5036, 5644, 4748, 7408, 2848, 3668, 5944]"
+        ],
+        "k1_orphans": 75,
+        "k1_tasks": 23,
+        "k1_unobserved": 0,
+        "k2_hung": 6,
+        "k3_p95_over_grace_ms": -485,
+        "k3_stops": 16,
+        "k3_trees_survived": 16,
+        "k4_pid_p50_us": null,
+        "k4_round_trip_p50_us": null,
+        "k5_lost_bytes": 0,
+        "k6_host_fds_delta": null,
+        "k6_rss_growth_kb": null,
+        "k6_supervisor_fds_delta": null,
+        "k7_crashes": 0,
+        "skipped": [],
+        "tasks": 246
+      }
+    },
+    "ts": {
+      "omni": {
+        "failed": [
+          "QA-A: the final observation failed: K1 not observed: the supervisor console handshake did not complete",
+          "QA-A: the runner reported an error (exit 3): D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-A-omni.log",
+          "K6: the final observation failed: K1 not observed: the supervisor console handshake did not complete",
+          "K6: the runner reported an error (exit 3): D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-K6-omni.log"
+        ],
+        "k1_incomplete": 0,
+        "k1_left_running": [],
+        "k1_orphans": 0,
+        "k1_tasks": 0,
+        "k1_unobserved": 2,
+        "k2_hung": 0,
+        "k3_p95_over_grace_ms": 16,
+        "k3_stops": 16,
+        "k3_trees_survived": 0,
+        "k4_pid_p50_us": null,
+        "k4_round_trip_p50_us": null,
+        "k5_lost_bytes": 0,
+        "k6_host_fds_delta": null,
+        "k6_rss_growth_kb": null,
+        "k6_supervisor_fds_delta": null,
+        "k7_crashes": 0,
+        "skipped": [],
+        "tasks": 237
+      },
+      "std": {
+        "failed": [
+          "QA-A/npm-test-cut: no return within 13000 ms",
+          "QA-A/npm-test-cut: no return within 13000 ms",
+          "QA-A/npm-test-cut: no return within 13000 ms",
+          "QA-B: left behind after the runner ended: [584, 720, 764, 1164, 1412, 1800, 1996, 2064, 2328, 2592, 2796, 2888, 3272, 3632, 3760, 4248, 4888, 5224, 5236, 5924, 6768, 7116, 7456, 7508, 7740, 7796, 7816, 7888, 8012, 8156, 8184, 8256, 8300, 8368, 8572, 8652, 8672, 8756, 9004, 9076]",
+          "QA-D/daemon: no return within 13500 ms",
+          "QA-D/daemon: no return within 13500 ms",
+          "QA-D/daemon: no return within 13500 ms"
+        ],
+        "k1_incomplete": 21,
+        "k1_left_running": [
+          "QA-B: [2592, 2796, 7796, 5236, 1800, 7456, 5924, 2328, 8184, 7740, 1996, 1412, 5224, 2064, 6768, 3760, 2888, 4248, 584, 4888, 720, 764, 3632, 1164, 7508, 3272, 8012, 8156, 8368, 8572, 8652, 8672, 9076, 7888, 8256, 8300, 8756, 9004, 7116, 7816]"
+        ],
+        "k1_orphans": 46,
+        "k1_tasks": 11,
+        "k1_unobserved": 0,
+        "k2_hung": 6,
+        "k3_p95_over_grace_ms": -499,
+        "k3_stops": 16,
+        "k3_trees_survived": 6,
+        "k4_pid_p50_us": null,
+        "k4_round_trip_p50_us": null,
+        "k5_lost_bytes": 0,
+        "k6_host_fds_delta": null,
+        "k6_rss_growth_kb": null,
+        "k6_supervisor_fds_delta": null,
+        "k7_crashes": 0,
+        "skipped": [],
+        "tasks": 246
+      }
+    }
+  }
+}

@@ -23,7 +23,9 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   não apareceram. Uma correção dentro do prazo existente segue em aberto. [Run 47247955116](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247955116) · [Recibo](docs/evidence/qualification-2026-12-03/runs/8fad11d/README.md)
 - **Contratos, hardening e K9** · Quatro jobs nativos de contratos e hardening passaram no fonte exato.
   São nove tarballs `0.1.0` com K9 aprovado nas 22 combinações aplicáveis. [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668) · [Matriz auditada](docs/evidence/qualification-2026-12-03/runs/4d5b8b/package-matrix.md)
-- **QA Windows x64** · QA completo e negativo com o pacote do K4 em execução. [QA x64 47247384892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247384892)
+- **QA Windows x64** · O QA completo reprovou em dois handshakes TypeScript do console. O harness recompilou a
+  fixture com o grafo completo depois do hash inicial e o controle negativo ficou sem execução. A preparação da
+  fixture foi corrigida no workflow manual. [Recibo do QA x64](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md)
 
 ### Rodadas anteriores
 

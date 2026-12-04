@@ -4,7 +4,7 @@ Current candidate `0.1.0` at `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29` passed i
 qualification, all 22 applicable installed SDK/runtime combinations and the four native macOS/Windows
 source contract and hardening jobs. Both Windows architectures passed every original K4 metric and retained
 their receipts before a duplicate final upload failed. The earlier native macOS K4 PID failures and the
-Windows ARM64 legacy PowerShell workload still block integration. [Candidate matrix][Q5] · [PR #1843][Q3]
+Windows x64 and ARM64 workloads still block integration. [Candidate matrix][Q5] · [PR #1843][Q3]
 
 Historical r23 recorded a Rust PID K4 failure of 492.515 µs against 467.452 µs on
 `27685c8ac3e9cc22296782bc61f603cfb3f410e3`. [Original r23 run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615)
@@ -130,7 +130,7 @@ Linux-candidate tarball hashes and ten consumers. The historical 14-session rece
 | --- | --- |
 | W14 and native matrix | All nine `0.1.0` tarballs are identified. Clean Node, Bun and Deno installed checks passed across the supported glibc, Darwin and Windows targets. Node and Bun passed on both musl targets. [Candidate matrix][Q5] |
 | WP-H | The native source contract and hardening workflow passed on both macOS and both Windows architectures. Candidate build proofs cover Windows PE validation, and contract scenarios cover native command lookup and environment case. [Candidate matrix][Q5] |
-| Workloads and KPIs | Linux x64 glibc full QA and original K4 passed. Both Windows original K4 lanes passed and retained receipts. Original macOS time-to-PID failures and Windows ARM64 legacy PowerShell QA-C remain open. Windows K8 needs the applicable full workload results. [Candidate evidence][Q6] |
+| Workloads and KPIs | Linux x64 glibc full QA and original K4 passed. Both Windows original K4 lanes passed and retained receipts. Original macOS time-to-PID failures, x64 TypeScript QA-A/K6 oracle handshakes and Windows ARM64 legacy PowerShell QA-C remain open. The x64 negative control was blocked by a QA-fixture rebuild. Windows K8 needs the applicable full workload results. [Candidate evidence][Q6] |
 | W21 prerequisites | Historical Q2/K10 has owner sign-off. REL-02/K11 design-partner evidence across at least two languages, full native gate results, npm publisher authority and per-name trusted publisher verification remain open. |
 
 A post-merge mirror proof requires the canonical merge commit, the matching root tree and the corresponding
