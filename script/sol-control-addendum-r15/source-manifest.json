@@ -94,9 +94,9 @@
       "sha256": "2bcdc185c944a484420cb3f9d72a5d7b5b684c73d24a2a87f556f2940273a382"
     },
     {
-      "bytes": 24065,
+      "bytes": 26156,
       "path": "ignored_snapshot_r15.py",
-      "sha256": "68e20de5000023e29399e034ba060a8f8841bbbde5c37938dd17daa7b0eab61d"
+      "sha256": "363d80289121f65e638d3763c1744fd96ab2a9f4c6d2e953067ab248d36a89d9"
     },
     {
       "bytes": 9917,
@@ -104,9 +104,9 @@
       "sha256": "992c3cf13011a734943e0c35d70339625015ce9de9ec7dc6a9917ed3fbfffe6d"
     },
     {
-      "bytes": 9188,
+      "bytes": 9230,
       "path": "public_install_r15.py",
-      "sha256": "ffba26a3b4f8fd2441ba91cc01fab1d2011b62ed6799a643f48ad463fdbccbf2"
+      "sha256": "5d833ef3454770b3126752e2cdf272633ac1e76e8cd9adaacf365759e83d5e4e"
     },
     {
       "bytes": 7893,
@@ -134,9 +134,9 @@
       "sha256": "888da6de7890646c3c8e285e02fd1a9f3f47ea98a751b87c9703039e4018d9b7"
     },
     {
-      "bytes": 18126,
+      "bytes": 21383,
       "path": "test_ignored_snapshot_r15.py",
-      "sha256": "41b8754ead477466aad6266d3994917adaf7cba01997d012aa0495b4912124fc"
+      "sha256": "483441cebef12af308b1fe9d2ec24081c1c107d7e62365722dae493063e019a1"
     },
     {
       "bytes": 11704,
@@ -147,6 +147,11 @@
       "bytes": 13617,
       "path": "workflow_addendum_r15.py",
       "sha256": "8546899871a6d016aa3419513cf908b24796c4f5370b3bced56e2dac8f7adc41"
+    },
+    {
+      "bytes": 9232,
+      "path": "workspace_catalog_3c.json",
+      "sha256": "7fdef53e6d3599d64a7f1a1a9c17582f8d5a0e21fba9b7602c9057610475e45f"
     }
   ],
   "frozenSourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
@@ -155,5 +160,5 @@
   "oracleCaseCount": 2,
   "qualificationWorkflow": ".github/workflows/sol-control-addendum-r15.yml",
   "schema": "sol-control-addendum-source-r15",
-  "testCount": 62
+  "testCount": 66
 }

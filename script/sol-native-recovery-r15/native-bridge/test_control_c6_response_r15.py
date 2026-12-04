@@ -54,6 +54,7 @@ def response_env(checked):
         "files": {"run_c6_control_addendum_r15.sh": wrapper},
         "prepare": mock.Mock(),
         "contract": mock.Mock(),
+        "campaign": {"raw": b.encoded({"synthetic": "campaign boundary"})},
     }
     env["prepare"].prepare_plan.return_value = {"synthetic": "archived plan"}
     env["prepare"].documentary_plan.return_value = {"synthetic": "documentary plan"}

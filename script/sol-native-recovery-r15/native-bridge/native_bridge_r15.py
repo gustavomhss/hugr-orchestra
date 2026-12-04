@@ -93,7 +93,7 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     need(manifest['schema'] == 'sol-native-recovery-bridge-source-r15'
          and manifest['entrypoint'] == 'native_bridge_r15.py'
          and read(Path(__file__).resolve()) == files['native_bridge_r15.py'], 'Running qualified R15 entrypoint differs')
-    control_members = {'bridge_control_addendum_r15.py', 'control_plan_phases_r15.py',
+    control_members = {'bridge_control_addendum_r15.py', 'control_plan_phases_r15.py', 'control_publish_r15.py',
                        'c6_control_addendum_r15.py', 'run_c6_control_addendum_r15.sh'}
     if control_members.intersection(files) or 'controlAddendumSourceManifestSHA256' in manifest:
         need(control_members <= set(files)
@@ -144,6 +144,9 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     if 'control_plan_phases_r15.py' in files:
         own['control_plan_phases_r15'] = load('control_plan_phases_r15', files['control_plan_phases_r15.py'],
                                               directory / 'control_plan_phases_r15.py')
+    if 'control_publish_r15.py' in files:
+        own['control_publish_r15'] = load('control_publish_r15', files['control_publish_r15.py'],
+                                         directory / 'control_publish_r15.py')
     env = {'files': files, 'ownFiles': files, 'manifestRaw': raw, 'manifest': manifest,
         'manifestSHA256': manifest_sha, 'sourceDirectory': directory,
         'dependencyPins': dict(pins), 'directories': directories, 'external': external,
@@ -165,6 +168,8 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
         env['controlC6Adapter'] = own['c6_control_addendum_r15']
     if 'control_plan_phases_r15' in own:
         env['controlPlanPhases'] = own['control_plan_phases_r15']
+    if 'control_publish_r15' in own:
+        env['controlPublication'] = own['control_publish_r15']
     composition = own['bridge_composition_r15']
     env['contract'] = composition.contract(env)
     env['documents'] = composition.documents(env, env['contract'])
@@ -193,7 +198,7 @@ def configure_control(env, control_directory, frozen_directory, getter_directory
     need(manifest.get('schema') == 'sol-control-addendum-source-r15'
          and manifest.get('entrypoint') == 'coercion_addendum_r15.py'
          and manifest.get('guardEntrypoint') == 'ignored_guard_r15.py'
-         and {'coercion_addendum_r15.py', 'workflow_addendum_r15.py', 'public_install_r15.py',
+         and {'coercion_addendum_r15.py', 'workflow_addendum_r15.py', 'public_install_r15.py', 'workspace_catalog_3c.json',
               'fixtures/original-relay-workflow.json'} <= set(files),
          'Exact separate control source package required')
     if require_installed:
@@ -327,6 +332,20 @@ def main():
     control_phase.add_argument('--inspection-sha256')
     control_phase.add_argument('--transport-directory', type=Path, required=True)
     control_phase.add_argument('--out', type=Path, required=True)
+    publish_prepare = commands.add_parser('prepare-control-publication')
+    input_args(publish_prepare, 'campaign', 'authoring_prepared', 'authoring_observation', 'initial_draft', 'child_events')
+    publish_prepare.add_argument('--phase', choices=('patch', 'preview', 'publish'), required=True)
+    publish_prepare.add_argument('--prior', type=Path)
+    publish_prepare.add_argument('--prior-sha256')
+    publish_prepare.add_argument('--expected-sequence', type=int, required=True)
+    publish_prepare.add_argument('--out', type=Path, required=True)
+    publish = commands.add_parser('control-publication')
+    input_args(publish, 'campaign', 'preparation')
+    publish.add_argument('--mode', choices=('inspect', 'admit', 'observe'), required=True)
+    publish.add_argument('--inspection', type=Path)
+    publish.add_argument('--inspection-sha256')
+    publish.add_argument('--transport-directory', type=Path, required=True)
+    publish.add_argument('--out', type=Path, required=True)
     for mode in ('control-inspect', 'control-observe'):
         operation = commands.add_parser(mode)
         input_args(operation, 'campaign', 'control_proof')
@@ -373,12 +392,38 @@ def main():
     need(not any(control_dirs) or all(control_dirs), 'Control source requires all three qualified directories')
     if all(control_dirs):
         configure_control(env, *control_dirs, require_installed=args.command in
-                          ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'stage-control-c6-adapter',
+                          ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'control-publication', 'stage-control-c6-adapter',
                            'capture-control-c6-launch', 'execute-control-c6'))
     b, p = env['common'], env['prepare']
-    if args.command in ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase',
+    if args.command in ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'control-publication',
                         'stage-control-c6-adapter', 'capture-control-c6-launch', 'execute-control-c6'):
         require_installed_sources(env, args.source_dir)
+    if args.command in ('prepare-control-publication', 'control-publication'):
+        need('checkControlAddendumProof' in env and 'controlPublication' in env,
+             'Qualified control and publication sources required')
+        campaign_raw = bound(args, 'campaign')
+        if args.command == 'prepare-control-publication':
+            need((args.prior is None) == (args.prior_sha256 is None)
+                 and (args.phase == 'patch') == (args.prior is None),
+                 'Patch requires no prior; preview/publish require exact prior evidence')
+            value = env['controlPublication'].prepare(args.phase, campaign_raw,
+                bound(args, 'authoring_prepared'), bound(args, 'authoring_observation'),
+                bound(args, 'initial_draft'), bound(args, 'child_events'),
+                bound(args, 'prior') if args.prior is not None else None,
+                env, args.source_manifest_sha256, args.expected_sequence)
+        else:
+            need((args.inspection is not None) == (args.inspection_sha256 is not None)
+                 and (args.mode == 'admit') == (args.inspection is not None),
+                 'Admit alone requires the exact original inspection')
+            value = env['controlPublication'].execute(args.mode, campaign_raw, bound(args, 'preparation'),
+                args.transport_directory, env, inspection_raw=bound(args, 'inspection')
+                if args.inspection is not None else None)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'operationState': value.get('state'), 'executionAuthorityCreated': False}))
+        if value.get('state') == 'response-uncertain':
+            raise SystemExit('Observe original attempt; never repeat an uncertain mutation')
+        return
     if args.command == 'prepare-control-validation':
         need('checkControlAddendumProof' in env and 'controlC6Adapter' in env,
              'Qualified control and C6 adapter sources required')

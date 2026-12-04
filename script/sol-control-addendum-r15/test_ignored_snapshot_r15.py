@@ -82,6 +82,27 @@ class IgnoredSnapshotTests(unittest.TestCase):
         node_modules = self.worktree / 'node_modules'
         return {'node_modules': str(node_modules.resolve(strict=True))}
 
+    def add_nested_app_dock_alias(self, *, declared=True, import_name='app-dock', target_name='@orchestra/app-dock'):
+        (self.dependency / 'payload.bin').unlink()
+        self.dependency.rmdir()
+        (self.worktree / '.gitignore').write_text('node_modules\n*.rogue\n')
+        package_parent = self.worktree / 'modules' if declared else self.worktree / 'modules' / 'nested'
+        package = package_parent / 'app-dock'
+        package.mkdir(parents=True)
+        root_manifest = {'name': 'synthetic-workspaces', 'private': True,
+                         'workspaces': {'packages': ['modules/*']}}
+        (self.worktree / 'package.json').write_text(json.dumps(root_manifest, sort_keys=True))
+        (package / 'package.json').write_text(json.dumps({'name': target_name}, sort_keys=True))
+        alias_parent = self.worktree / 'apps' / 'cli' / 'node_modules' / '@orchestra'
+        alias_parent.mkdir(parents=True)
+        link = alias_parent / import_name
+        relative_target = os.path.relpath(package, alias_parent)
+        link.symlink_to(relative_target, target_is_directory=True)
+        self.git('add', '.gitignore', 'package.json', str(package.relative_to(self.worktree) / 'package.json'))
+        self.git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'declare app dock workspace')
+        node_modules = self.worktree / 'apps' / 'cli' / 'node_modules'
+        return {'apps/cli/node_modules': str(node_modules.resolve(strict=True))}
+
     def add_sensitive_public_files(self):
         env_file = self.dependency / '.env'
         auth_file = self.dependency / 'auth.ts'
@@ -340,6 +361,37 @@ class IgnoredSnapshotTests(unittest.TestCase):
         cohort = self.add_workspace_aliases(bad_plugin_target=True)
         with self.assertRaisesRegex(snapshots.Hold, 'workspace alias target mismatch'):
             self.capture_public_receipt(cohort)
+
+
+    def test_nested_cli_app_dock_alias_to_declared_module_is_accepted(self):
+        cohort = self.add_nested_app_dock_alias()
+        descriptor, _, _ = self.capture_public_receipt(cohort)
+        baseline = self.snapshot_public(descriptor, cohort)
+        self.assertIn('apps/cli/node_modules/@orchestra/app-dock',
+                      [entry['path'] for entry in baseline['entries']])
+        self.assertNotIn('modules/app-dock/package.json',
+                         [entry['path'] for entry in baseline['entries']])
+        snapshots.compare(baseline, self.snapshot_public(descriptor, cohort))
+
+    def test_nested_alias_to_tracked_but_undeclared_module_is_refused(self):
+        cohort = self.add_nested_app_dock_alias(declared=False)
+        self.git('ls-files', '--error-unmatch', '--', 'modules/nested/app-dock/package.json')
+        with self.assertRaisesRegex(snapshots.Hold, 'cohort escape'):
+            self.capture_public_receipt(cohort)
+
+    def test_nested_alias_with_swapped_import_name_is_refused(self):
+        cohort = self.add_nested_app_dock_alias(import_name='renamed-app-dock')
+        with self.assertRaisesRegex(snapshots.Hold, 'cohort escape'):
+            self.capture_public_receipt(cohort)
+
+    def test_root_workspace_manifest_drift_after_receipt_is_refused(self):
+        cohort = self.add_nested_app_dock_alias()
+        descriptor, _, _ = self.capture_public_receipt(cohort)
+        (self.worktree / 'package.json').write_text(json.dumps(
+            {'name': 'synthetic-workspaces', 'private': True,
+             'workspaces': {'packages': ['modules/different-*']}}, sort_keys=True))
+        with self.assertRaisesRegex(snapshots.Hold, 'workspace manifest drift'):
+            self.snapshot_public(descriptor, cohort)
 
 
 if __name__ == '__main__':

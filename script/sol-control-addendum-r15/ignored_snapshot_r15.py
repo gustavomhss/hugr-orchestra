@@ -84,43 +84,78 @@ def _public_hash_with_lease(fd, before, authorize):
             signal.pthread_sigmask(signal.SIG_SETMASK, old_mask)
 
 
-def _workspace_alias(root, name, resolved, case_commit):
-    allowed = {'node_modules/@orchestra/plugin': ('packages/plugin', '@orchestra/plugin'),
-               'node_modules/@orchestra/script': ('packages/script', '@orchestra/script')}
-    if name not in allowed: return False
-    relative, package_name = allowed[name]
-    target = os.path.join(root, relative)
-    if resolved != target or os.path.realpath(target, strict=True) != target or not os.path.isdir(target):
-        raise Hold('workspace alias target mismatch')
+def _workspace_alias(root, name, resolved, case_commit, cache):
+    parts = name.split('/')
+    positions = [index for index, part in enumerate(parts) if part == 'node_modules']
+    if not positions: return False
+    package_name = '/'.join(parts[positions[-1] + 1:])
+    if not re.fullmatch(r'(?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+', package_name): return False
     env = {'PATH': os.defpath, 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1',
            'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_OPTIONAL_LOCKS': '0', 'LC_ALL': 'C'}
-    manifests = ['package.json', relative + '/package.json']
-    subprocess.run(['git', '--no-replace-objects', '-C', root, 'ls-files', '--error-unmatch', '--', *manifests],
-                   check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env)
-    parsed = []
-    for name in manifests:
-        size = subprocess.run(['git', '--no-replace-objects', '-C', root, 'cat-file', '-s', case_commit + ':' + name],
-                              check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env).stdout
-        if not size.strip().isdigit() or int(size) > 1024 * 1024: raise Hold('workspace manifest unavailable')
-        raw = subprocess.run(['git', '--no-replace-objects', '-C', root, 'show', case_commit + ':' + name],
-                             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env).stdout
+    def git(*args):
+        return subprocess.run(['git', '--no-replace-objects', '-C', root, *args], check=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, env=env).stdout
+    def current(name, expected):
         path = os.path.join(root, name)
         if os.path.realpath(path, strict=True) != path: raise Hold('workspace manifest symlink')
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_NOATIME', 0))
         try:
             before = os.fstat(fd)
-            current = b''
-            while len(current) <= 1024 * 1024:
+            data = bytearray()
+            while len(data) <= 1024 * 1024:
                 part = os.read(fd, 65536)
                 if not part: break
-                current += part
-            if not stat.S_ISREG(before.st_mode) or _identity(os.fstat(fd)) != _identity(before) or current != raw or len(raw) != int(size):
+                data.extend(part)
+            if not stat.S_ISREG(before.st_mode) or _identity(os.fstat(fd)) != _identity(before) or bytes(data) != expected:
                 raise Hold('workspace manifest drift')
         finally: os.close(fd)
-        parsed.append(json.loads(raw))
-    workspaces = parsed[0].get('workspaces', {})
-    if not isinstance(workspaces, dict) or not isinstance(workspaces.get('packages'), list) or 'packages/*' not in workspaces['packages'] or parsed[1].get('name') != package_name:
-        raise Hold('workspace alias declaration mismatch')
+    if 'mapping' not in cache:
+        tracked = {os.fsdecode(x) for x in git('ls-files', '-z', '--', 'package.json', '**/package.json').split(b'\0') if x}
+        frozen = {os.fsdecode(x) for x in git('ls-tree', '-r', '-z', '--name-only', case_commit, '--').split(b'\0') if x}
+        if 'package.json' not in tracked or 'package.json' not in frozen: raise Hold('workspace root not tracked')
+        root_bytes = git('show', case_commit + ':package.json')
+        if len(root_bytes) > 1024 * 1024: raise Hold('workspace root manifest oversized')
+        current('package.json', root_bytes)
+        root_manifest = json.loads(root_bytes)
+        workspaces = root_manifest.get('workspaces', {})
+        patterns = workspaces.get('packages') if isinstance(workspaces, dict) else None
+        if not isinstance(patterns, list) or not patterns: raise Hold('workspace declarations unavailable')
+        parsed_patterns = []
+        for pattern in patterns:
+            if not isinstance(pattern, str) or not pattern or pattern.startswith('/'):
+                raise Hold('invalid workspace declaration')
+            segments = pattern.split('/')
+            if any(not segment or segment in ('.', '..') or (segment != '*' and any(c in segment for c in '*?[]')) for segment in segments):
+                raise Hold('unsupported workspace declaration')
+            parsed_patterns.append(segments)
+        def declared(relative):
+            segments = relative.split('/')
+            return any(len(segments) == len(pattern) and all(p == '*' or p == s for p, s in zip(pattern, segments)) for pattern in parsed_patterns)
+        manifests = sorted(path for path in frozen if path.endswith('/package.json') and declared(path[:-len('/package.json')]))
+        if len(manifests) > 10000: raise Hold('workspace declaration limit')
+        mapping = {}
+        for path in manifests:
+            if path not in tracked: raise Hold('workspace package not tracked')
+            size = git('cat-file', '-s', case_commit + ':' + path)
+            if not size.strip().isdigit() or int(size) > 1024 * 1024: raise Hold('workspace manifest unavailable')
+            raw = git('show', case_commit + ':' + path)
+            if len(raw) != int(size): raise Hold('workspace manifest truncated')
+            current(path, raw)
+            item = json.loads(raw)
+            package = item.get('name') if isinstance(item, dict) else None
+            if not isinstance(package, str) or not re.fullmatch(r'(?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+', package):
+                raise Hold('workspace package name invalid')
+            if package in mapping: raise Hold('ambiguous workspace package name')
+            mapping[package] = (path[:-len('/package.json')], path, raw)
+        cache.update(mapping=mapping, root=root_bytes)
+    current('package.json', cache['root'])
+    item = cache['mapping'].get(package_name)
+    if item is None: return False
+    relative, manifest, raw = item
+    target = os.path.join(root, relative)
+    if resolved != target or os.path.realpath(target, strict=True) != target or not os.path.isdir(target):
+        raise Hold('workspace alias target mismatch')
+    current(manifest, raw)
     return True
 
 
@@ -260,6 +295,8 @@ def _snapshot(worktree, cohort, public_receipt, case_commit, case_lock_sha256):
     entries = []
     total = 0
 
+    workspace_cache = {}
+
     def authorized(name):
         if receipt is None: raise Hold('unsafe or credential-shaped path')
         key = next((key for key in normalized if name == key or name.startswith(key + '/')), None)
@@ -305,7 +342,7 @@ def _snapshot(worktree, cohort, public_receipt, case_commit, case_lock_sha256):
             if root_link:
                 if resolved != normalized[name]: raise Hold('unapproved symbolic link')
             elif not any(os.path.commonpath((resolved, target)) == target for target in normalized.values()):
-                if not _workspace_alias(root, name, resolved, case_commit):
+                if not _workspace_alias(root, name, resolved, case_commit, workspace_cache):
                     raise Hold('unapproved symbolic link: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
                 authorized(name)
             entry.update(kind='link', target=target)

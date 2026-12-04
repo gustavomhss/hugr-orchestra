@@ -1,0 +1,236 @@
+{
+  "caseCommit": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+  "packages": [
+    {
+      "manifestGitBlob": "48139604c70ec335147a18eb9ce35378d8e12368",
+      "manifestSHA256": "deb5bf4c4a85c4c4aa5889815645e5927a2c8a3185065faed0671ce2d237ba09",
+      "name": "@orchestra/app",
+      "path": "packages/app-shell"
+    },
+    {
+      "manifestGitBlob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+      "manifestSHA256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+      "name": "@orchestra/app-dock",
+      "path": "modules/app-dock"
+    },
+    {
+      "manifestGitBlob": "055b46b9d32d765c3c2dc54468137d031bb3de90",
+      "manifestSHA256": "66850f72af7afc962e030c3c5585a13c635507748cb43b9bbd4e2fe488d0f6bb",
+      "name": "@orchestra/atlas-boundary",
+      "path": "modules/atlas/boundary"
+    },
+    {
+      "manifestGitBlob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+      "manifestSHA256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+      "name": "@orchestra/capability-assets",
+      "path": "modules/capability-assets"
+    },
+    {
+      "manifestGitBlob": "c9c071a3db4543abab9f02dfd25a494881a23377",
+      "manifestSHA256": "6253dec9633f94e46d109db42ac556dad373faf9752cf1c8cb06702887f8d5a6",
+      "name": "@orchestra/cli",
+      "path": "apps/cli"
+    },
+    {
+      "manifestGitBlob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+      "manifestSHA256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+      "name": "@orchestra/client",
+      "path": "packages/client"
+    },
+    {
+      "manifestGitBlob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+      "manifestSHA256": "7d1b00d175303fad8ce43c2b04fd5f85c98c54c3ac38c8c2a9de387db0250796",
+      "name": "@orchestra/codemode",
+      "path": "packages/codemode"
+    },
+    {
+      "manifestGitBlob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+      "manifestSHA256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+      "name": "@orchestra/continuity",
+      "path": "modules/continuity"
+    },
+    {
+      "manifestGitBlob": "99e4c191d3fe7c25791b0ce7cb36665529b04691",
+      "manifestSHA256": "0a4e583c9e79d354e41c71c92832a2ccb74aba4ad8192d9da926fee7a708139c",
+      "name": "@orchestra/core",
+      "path": "packages/core"
+    },
+    {
+      "manifestGitBlob": "8ec01261f00a6a0057eae02d8e2a11dd9ec0f368",
+      "manifestSHA256": "ace7657d443a77c27ddf9da4efe5d72224f9439fbe6252e5ba13a6304654c9c3",
+      "name": "@orchestra/desktop",
+      "path": "apps/desktop"
+    },
+    {
+      "manifestGitBlob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+      "manifestSHA256": "1777b6c8010392f7e964422a5bbbc1b1f86f59dfadfb9fd04f2a45d85ab36ea4",
+      "name": "@orchestra/effect-drizzle-sqlite",
+      "path": "packages/effect-drizzle-sqlite"
+    },
+    {
+      "manifestGitBlob": "9d761d16b59bc62abaad776389c6fa02c18d72f9",
+      "manifestSHA256": "8873d26d9b98dee1304e5e3f36f6eae8f9e0987f0cae4a7485b956ab6da0c943",
+      "name": "@orchestra/effect-sqlite-node",
+      "path": "packages/effect-sqlite-node"
+    },
+    {
+      "manifestGitBlob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+      "manifestSHA256": "fa2b40749b2ade09c45ab27e426ea3cec6bbb9a38725b879ab7647f3ee5cc1eb",
+      "name": "@orchestra/engine-claude-code",
+      "path": "modules/engine-adapters/claude-code"
+    },
+    {
+      "manifestGitBlob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+      "manifestSHA256": "913278b6857c59b808ccedae530e0179cbf9869f008abd6ef8272965da4bb7dc",
+      "name": "@orchestra/http-recorder",
+      "path": "tooling/http-recorder"
+    },
+    {
+      "manifestGitBlob": "72c383d240c98fbc21e463cb60b3b3533fbd7553",
+      "manifestSHA256": "6f3d32f8c7c677ff31416438c83bb4df5c55a484fae0e8d463bde0d32565706d",
+      "name": "@orchestra/httpapi-codegen",
+      "path": "tooling/httpapi-codegen"
+    },
+    {
+      "manifestGitBlob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+      "manifestSHA256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+      "name": "@orchestra/janitor",
+      "path": "modules/janitor"
+    },
+    {
+      "manifestGitBlob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+      "manifestSHA256": "364c1e8f8e65c8efe8cd858b20c8af3b5f2f5125c12840b0417fc47f3603a254",
+      "name": "@orchestra/llm",
+      "path": "packages/llm"
+    },
+    {
+      "manifestGitBlob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+      "manifestSHA256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+      "name": "@orchestra/maestro",
+      "path": "modules/maestro/coordination"
+    },
+    {
+      "manifestGitBlob": "a50f9b80bcd1b29248857274d2a277141404156c",
+      "manifestSHA256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d",
+      "name": "@orchestra/maestro-arsenal",
+      "path": "modules/maestro/arsenal"
+    },
+    {
+      "manifestGitBlob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+      "manifestSHA256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+      "name": "@orchestra/omni-campaign",
+      "path": "native/omni/campaign"
+    },
+    {
+      "manifestGitBlob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+      "manifestSHA256": "d92a83145f3b57a3cf101267d6e45a96793c4cc0ab0d61552c2a9882d6b5c502",
+      "name": "@orchestra/plugin",
+      "path": "packages/plugin"
+    },
+    {
+      "manifestGitBlob": "5f420f74988cba05549e080743cc37b087501f7d",
+      "manifestSHA256": "9505a0731353f104ce139e560d54a6e701dfec9e209e452a3648f88f6f74b0f1",
+      "name": "@orchestra/protocol",
+      "path": "packages/protocol"
+    },
+    {
+      "manifestGitBlob": "f2cfc26cc9cabfc01c78160ea04ac6216733ff62",
+      "manifestSHA256": "07b99e3ef5b6d04707491e14185797902d0c1f6e34c773b2ca2d5fc52458d0f7",
+      "name": "@orchestra/rag-studio",
+      "path": "modules/rag-studio"
+    },
+    {
+      "manifestGitBlob": "c7145670d8f79d2db91eb8545af5361bc04549f1",
+      "manifestSHA256": "932b3b1432e0e8b210540025ac72fad4fce71c7f67185fa3c8c735af96fb3f1f",
+      "name": "@orchestra/relay",
+      "path": "modules/relay"
+    },
+    {
+      "manifestGitBlob": "2186832def36a9d20a054b781ee968ed340f0a9f",
+      "manifestSHA256": "63bc726359bb54765c7af5e917925a7b6b79321f52c44e96eca398e14faf7036",
+      "name": "@orchestra/schema",
+      "path": "packages/schema"
+    },
+    {
+      "manifestGitBlob": "8935faa38c46ceb6fa74a1c3f0474f7f1f850202",
+      "manifestSHA256": "dde2691eddbf083433d2abcb5f986a1bc3d86127fb0cf665214f5155ef463696",
+      "name": "@orchestra/script",
+      "path": "packages/script"
+    },
+    {
+      "manifestGitBlob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+      "manifestSHA256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+      "name": "@orchestra/sdk-next",
+      "path": "packages/sdk-next"
+    },
+    {
+      "manifestGitBlob": "65c7f94052dd7c94d6f6724a6c4e2d7575ec64d0",
+      "manifestSHA256": "b7dec00baa130cd094b17d5543f8ead80aee65a52eddbd775901e357b160e26e",
+      "name": "@orchestra/server",
+      "path": "packages/server"
+    },
+    {
+      "manifestGitBlob": "8ee2e7941a4ee1e053f97267ac1bf4db3fbfab83",
+      "manifestSHA256": "42b168226b976a8de78f1e02d8051328f66d377b9c64b249241c8435ad63b5ba",
+      "name": "@orchestra/session-ui",
+      "path": "packages/session-ui"
+    },
+    {
+      "manifestGitBlob": "61a8b2cfa27ff15cc6a5bf113273fa6cb67ae98c",
+      "manifestSHA256": "9d3733d450e5e381b5e81c61034f27be017a053389a89214a78784495d529ec3",
+      "name": "@orchestra/storybook",
+      "path": "apps/storybook"
+    },
+    {
+      "manifestGitBlob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+      "manifestSHA256": "d48cb7e9b8b40f7910e4abb62175ac425767b76f891fbd44b067fee0b0594f74",
+      "name": "@orchestra/tui",
+      "path": "packages/tui"
+    },
+    {
+      "manifestGitBlob": "15d012e5d16c1d7bd545e3b9e63a5ca41a8b771b",
+      "manifestSHA256": "fc3b68411a620337819460e2cd860a74781c9a1ea9e502eb81e20051d9dbffb7",
+      "name": "@orchestra/ui",
+      "path": "packages/ui"
+    },
+    {
+      "manifestGitBlob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+      "manifestSHA256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+      "name": "@orchestra/web",
+      "path": "apps/web"
+    },
+    {
+      "manifestGitBlob": "a06265315f503bfd74b8d3be60512f532ef11c0c",
+      "manifestSHA256": "46c899676f2da58f457e293caf1f519753b45f63dbc752068022864d56883bfb",
+      "name": "hugr-omni",
+      "path": "native/omni/bindings/node"
+    }
+  ],
+  "patterns": [
+    "packages/*",
+    "apps/cli",
+    "apps/desktop",
+    "apps/storybook",
+    "apps/web",
+    "modules/relay",
+    "modules/capability-assets",
+    "modules/maestro/arsenal",
+    "modules/maestro/coordination",
+    "modules/app-dock",
+    "modules/janitor",
+    "modules/continuity",
+    "modules/rag-studio",
+    "modules/engine-adapters/claude-code",
+    "tooling/httpapi-codegen",
+    "tooling/http-recorder",
+    "native/omni/bindings/node",
+    "native/omni/campaign",
+    "modules/atlas/boundary"
+  ],
+  "rootManifest": {
+    "gitBlob": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+    "path": "package.json",
+    "sha256": "27d5b09c94ed5948cefb4f3f995c02896bbc28ebac17967459bc4ccad519ed7b"
+  },
+  "schema": "sol-frozen-workspace-catalog-r15"
+}

@@ -79,7 +79,13 @@ class ControlAddendumFixture:
             },
         }
         self.baseline_raw = b.encoded(self.baseline)
-        self.proposal_document = {"documentID": "synthetic-draft", "nodes": []}
+        self.proposal_document = {
+            "documentID": "synthetic-draft",
+            "name": "Synthetic control addendum",
+            "description": "Synthetic authoring boundary fixture.",
+            "nodes": [],
+            "meta": {"relay": {"sprint": {"work_packages": []}}},
+        }
         self.binding = {
             "sourceDirectory": control.CONTROL_SOURCE_DIRECTORY,
             "sourceManifestSHA256": PIN,
@@ -115,7 +121,12 @@ class ControlAddendumFixture:
             "records": {},
             "support": types.SimpleNamespace(exact_json=lambda raw: json.loads(raw.decode("utf-8")),
                                               recheck=lambda records: None),
-            "files": {"fixtures/original-relay-workflow.json": b.encoded({"documentID": "synthetic-original"})},
+            "files": {
+                "fixtures/original-relay-workflow.json": b.encoded({"documentID": "synthetic-original"}),
+                "workspace_catalog_3c.json": (
+                    Path(__file__).parents[2] / "sol-control-addendum-r15" / "workspace_catalog_3c.json"
+                ).read_bytes(),
+            },
         }
         self.env = {
             "prepare": types.SimpleNamespace(
@@ -371,10 +382,17 @@ class ControlAddendumTests(unittest.TestCase):
             Path(self.temp.name) / "transport", self.env,
             inspection_raw=b.encoded(inspection) if inspection is not None else None)
 
+    @staticmethod
+    def native_prefix(events):
+        tail = events[-1]
+        return {"throughSequence": tail["seq"], "eventCount": tail["seq"] + 1,
+                "lastEventID": tail["id"], "lastSealHash": "d" * 64,
+                "rawEventsSHA256": "e" * 64}
+
     def test_handoff_native_chain_accepts_only_the_exact_verified_archie_authoring_task(self):
         events, admission, plan, context, publication = self.native_authoring_events()
         prefix = {"throughSequence": b.BASELINE}
-        current = {"throughSequence": events[-1]["seq"]}
+        current = self.native_prefix(events)
 
         result = control.native_chain(events, admission, plan, context, publication=publication,
                                       original_prefix=prefix, current_prefix=current)
@@ -389,7 +407,7 @@ class ControlAddendumTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "Only the exact native Archie authoring Task"):
             control.native_chain(events, admission, plan, context, publication=publication,
-                original_prefix={"throughSequence": b.BASELINE}, current_prefix={"throughSequence": events[-1]["seq"]})
+                original_prefix={"throughSequence": b.BASELINE}, current_prefix=self.native_prefix(events))
 
     def test_handoff_native_chain_rejects_archie_success_before_its_task_call(self):
         events, admission, plan, context, publication = self.native_authoring_events()
@@ -400,12 +418,12 @@ class ControlAddendumTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "Actual native Archie Task must complete before the plan"):
             control.native_chain(events, admission, plan, context, publication=publication,
-                original_prefix={"throughSequence": b.BASELINE}, current_prefix={"throughSequence": events[-1]["seq"]})
+                original_prefix={"throughSequence": b.BASELINE}, current_prefix=self.native_prefix(events))
 
     def test_handoff_predispatch_accepts_verified_archie_then_rejects_additional_product_task(self):
         events, admission, plan, context, publication = self.native_authoring_events()
         checked = control.native_chain(events, admission, plan, context, publication=publication,
-            original_prefix={"throughSequence": b.BASELINE}, current_prefix={"throughSequence": events[-1]["seq"]})
+            original_prefix={"throughSequence": b.BASELINE}, current_prefix=self.native_prefix(events))
         parent_events = b.asset(b.encoded(events))
         native_task = next(event for event in events if event["id"] == "evt_synthetic_archie_call")
         control_proof = {"parentEvents": parent_events}

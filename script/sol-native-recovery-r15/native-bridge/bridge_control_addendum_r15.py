@@ -171,6 +171,7 @@ PUBLIC_INSTALL_PATH = b.ROOT + '/operator/control-addendum-r15/public-install-re
 
 def check_public_install(snapshot, host, env):
     import os
+    import re
     descriptor = snapshot.get('publicReceipt')
     b.need(type(descriptor) is dict and set(descriptor) == {'path', 'sha256', 'bytes'}
            and descriptor['path'] == PUBLIC_INSTALL_PATH and b.digest(descriptor['sha256'])
@@ -193,8 +194,35 @@ def check_public_install(snapshot, host, env):
     entries = {entry['path']: entry for entry in snapshot['entries']}
     required = set()
     secret = env['controlSnapshot'].SECRET
-    workspace_aliases = {'node_modules/@orchestra/plugin': b.CASE + '/packages/plugin',
-                         'node_modules/@orchestra/script': b.CASE + '/packages/script'}
+    source_files = env['controlSource']['files']
+    catalog_raw = source_files['workspace_catalog_3c.json']
+    b.need(b.sha(catalog_raw) == '7fdef53e6d3599d64a7f1a1a9c17582f8d5a0e21fba9b7602c9057610475e45f',
+           'Exact qualified frozen workspace catalog required')
+    catalog = env['controlSource']['support'].exact_json(catalog_raw)
+    b.need(type(catalog) is dict and set(catalog) == {'schema', 'caseCommit', 'rootManifest', 'patterns', 'packages'}
+           and catalog['schema'] == 'sol-frozen-workspace-catalog-r15'
+           and catalog['caseCommit'] == '3c199f8ba92a808da542b387ef869dacf73cf9a2'
+           and type(catalog['patterns']) is list and type(catalog['packages']) is list,
+           'Exact frozen workspace catalog schema and commit required')
+    patterns = catalog['patterns']; packages = catalog['packages']
+    b.need(patterns and all(type(pattern) is str and pattern and not pattern.startswith('/')
+           and all(part not in ('', '.', '..') and ('*' not in part or part == '*') for part in pattern.split('/'))
+           for pattern in patterns), 'Only frozen one-segment workspace patterns are permitted')
+    workspace = {}
+    roots = set()
+    for package in packages:
+        b.need(type(package) is dict and set(package) == {'name', 'path', 'manifestGitBlob', 'manifestSHA256'}
+               and type(package['name']) is str and re.fullmatch(r'(?:@[A-Za-z0-9._-]+/)?[A-Za-z0-9._-]+', package['name'])
+               and type(package['path']) is str and not package['path'].startswith('/')
+               and all(part not in ('', '.', '..') for part in package['path'].split('/'))
+               and re.fullmatch(r'[a-f0-9]{40}', package['manifestGitBlob'])
+               and b.digest(package['manifestSHA256']) and package['name'] not in workspace and package['path'] not in roots,
+               'Unique frozen tracked workspace name and root required')
+        parts = package['path'].split('/')
+        b.need(any(len(parts) == len(pattern.split('/')) and
+                   all(want == '*' or want == got for want, got in zip(pattern.split('/'), parts))
+                   for pattern in patterns), 'Frozen workspace root must match a declared pattern')
+        workspace[package['name']] = b.CASE + '/' + package['path']; roots.add(package['path'])
     for name, entry in entries.items():
         cohort_root = next((key for key in snapshot['cohort'] if name == key or name.startswith(key + '/')), None)
         b.need(cohort_root is not None, 'Public snapshot path must stay in the declared cohort')
@@ -202,7 +230,20 @@ def check_public_install(snapshot, host, env):
         expected_path = os.path.join(snapshot['cohort'][cohort_root], suffix) if suffix else snapshot['cohort'][cohort_root]
         record = receipt['records'].get(name, {})
         physical = record.get('physicalPath', '') if type(record) is dict else ''
-        if (name in workspace_aliases or secret.search(name) or secret.search(expected_path)
+        alias_name = (name.rsplit('/node_modules/', 1)[1] if '/node_modules/' in name else
+                      name[len('node_modules/'):] if name.startswith('node_modules/') else '')
+        alias_path = workspace.get(alias_name)
+        link_target = (snapshot['cohort'][cohort_root] if entry['kind'] == 'link' and name == cohort_root else
+                       os.path.normpath(os.path.join(os.path.dirname(expected_path), entry['target']))
+                       if entry['kind'] == 'link' else '')
+        is_workspace_alias = bool(alias_path and link_target == alias_path
+                                  and not any(alias_path == root or alias_path.startswith(root + '/')
+                                              for root in snapshot['cohort'].values()))
+        if entry['kind'] == 'link':
+            b.need(is_workspace_alias or any(link_target == root or link_target.startswith(root + '/')
+                                             for root in snapshot['cohort'].values()),
+                   'A public link must stay within a declared cohort or match its frozen workspace name')
+        if (is_workspace_alias or secret.search(name) or secret.search(expected_path)
                 or secret.search(physical) or (entry['kind'] == 'link' and secret.search(entry['target']))):
             current = name
             while True:
@@ -223,9 +264,11 @@ def check_public_install(snapshot, host, env):
         root = next(key for key in snapshot['cohort'] if name == key or name.startswith(key + '/'))
         physical_root = snapshot['cohort'][root]
         allowed_roots = snapshot['cohort'].values() if entries[name]['kind'] == 'link' else (physical_root,)
+        alias_name = (name.rsplit('/node_modules/', 1)[1] if '/node_modules/' in name else
+                      name[len('node_modules/'):] if name.startswith('node_modules/') else '')
         b.need(any(record['physicalPath'] == path or record['physicalPath'].startswith(path + '/') for path in allowed_roots)
-               or (name in workspace_aliases and entries[name]['kind'] == 'link'
-                   and record['physicalPath'] == workspace_aliases[name]),
+               or (entries[name]['kind'] == 'link' and alias_name in workspace
+                   and record['physicalPath'] == workspace[alias_name]),
                'Public receipt physical paths must remain within the authorized cohort union')
         if entries[name]['kind'] != 'link':
             suffix = name[len(root):].lstrip('/')

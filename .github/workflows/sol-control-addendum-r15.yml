@@ -19,7 +19,7 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       GIT_OPTIONAL_LOCKS: "0"
-      SOL_CONTROL_MANIFEST: c8fb1c94afe35eb75bac6949d3ae3d72e04f5ef72d8a81ad4928553d48aa0e27
+      SOL_CONTROL_MANIFEST: 008ed23735d98f4df431c69c31ff0638b73f964f85878d651b3ecc25a143419e
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:

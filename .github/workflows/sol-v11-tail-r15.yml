@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "cebe7d230bde19364044df2d2ae2854d858e353643fe7baafe4be4c73dabcd90"
+          expected = "fbb2afa6a8998356da9353f9f7c63a34e4253a60741f29319806638d2eb419c8"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -74,7 +74,7 @@ jobs:
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "a28aab32924908ea97280e687f3582e73621634dc95892349bf906427dde0fd0"
+          assert dependencies["nativeSourceManifestSHA256"] == "cec68b0782b8e2ef4d11c0e96e206172295a48bd8a210486f77025215be4d946"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -108,7 +108,7 @@ jobs:
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 104
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 107
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}
@@ -128,77 +128,10 @@ jobs:
           print("Verified current members, every complete dependency and Python syntax; no native operation.")
           PY
       - name: Run synthetic qualification and retain every actual outcome
+        shell: bash
         run: |
-          python - <<'PY'
-          import collections, json, os, sys, time, unittest
-          from pathlib import Path
-          source = Path("script/sol-v11-tail-r15").resolve()
-          evidence = Path("r15-tail-evidence").resolve()
-          sys.path.insert(0, str(source))
-          assert sys.platform.startswith("linux"), "Qualification is Linux-only"
-          class Result(unittest.TextTestResult):
-              def __init__(self, *args, **kwargs):
-                  super().__init__(*args, **kwargs)
-                  self.observed = {}
-                  self.started = {}
-              def startTest(self, test):
-                  super().startTest(test)
-                  self.started[test.id()] = time.perf_counter()
-                  self.observed[test.id()] = {"id": test.id(), "status": "RUNNING"}
-              def mark(self, test, status):
-                  row = self.observed.setdefault(test.id(), {"id": test.id(), "status": "RUNNING",
-                                                             "durationSeconds": 0.0})
-                  row["status"] = status
-              def addSuccess(self, test):
-                  super().addSuccess(test); self.mark(test, "PASS")
-              def addFailure(self, test, error):
-                  super().addFailure(test, error); self.mark(test, "FAIL")
-              def addError(self, test, error):
-                  super().addError(test, error); self.mark(test, "ERROR")
-              def addSkip(self, test, reason):
-                  super().addSkip(test, reason); self.mark(test, "SKIP")
-              def addExpectedFailure(self, test, error):
-                  super().addExpectedFailure(test, error); self.mark(test, "EXPECTED_FAILURE")
-              def addUnexpectedSuccess(self, test):
-                  super().addUnexpectedSuccess(test); self.mark(test, "UNEXPECTED_SUCCESS")
-              def addSubTest(self, test, subtest, error):
-                  super().addSubTest(test, subtest, error)
-                  if error is not None:
-                      self.mark(test, "FAIL" if issubclass(error[0], test.failureException) else "ERROR")
-              def stopTest(self, test):
-                  started = self.started.get(test.id())
-                  row = self.observed.setdefault(test.id(), {"id": test.id(), "status": "RUNNING"})
-                  row["durationSeconds"] = time.perf_counter() - started if started is not None else 0.0
-                  super().stopTest(test)
-          suite = unittest.defaultTestLoader.discover(str(source), pattern="test_*.py", top_level_dir=str(source))
-          discovered = suite.countTestCases()
-          with (evidence / "tests.log").open("w") as stream:
-              result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
-          tests = list(result.observed.values())
-          counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 46
-                    and counts == {"PASS": 46} and not result.skipped
-                    and not result.expectedFailures and not result.unexpectedSuccesses)
-          report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 46, "discoveredTests": discovered,
-              "testsRun": result.testsRun, "successful": passed,
-              "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
-              "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],
-              "errors": [{"id": t.id(), "traceback": trace} for t, trace in result.errors],
-              "skipped": [{"id": t.id(), "reason": reason} for t, reason in result.skipped],
-              "expectedFailures": [{"id": t.id(), "traceback": trace} for t, trace in result.expectedFailures],
-              "unexpectedSuccesses": [t.id() for t in result.unexpectedSuccesses],
-              "nativeOperationPerformed": False,
-          }
-          (evidence / "test-results.json").write_text(json.dumps(report, indent=2) + "\n")
-          (evidence / "test-outcomes.json").write_text(json.dumps({
-              "schema": "sol-r13-unittest-outcomes", "tests": tests, "counts": counts,
-          }, indent=2) + "\n")
-          print((evidence / "tests.log").read_text())
-          print(json.dumps({"testsRun": result.testsRun, "successful": passed, "counts": counts}))
-          if not passed:
-              raise SystemExit(1)
-          PY
+          set -euo pipefail
+          python3 script/sol-parallel-unittest-r15.py --source script/sol-v11-tail-r15 --pattern 'test_*.py' --expected 46 --evidence r15-tail-evidence 2>&1 | tee r15-tail-evidence/tests.log
       - name: Retain source roster, actual outcomes and complete logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

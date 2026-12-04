@@ -20,11 +20,11 @@ jobs:
       matrix:
         include:
           - component: native-bridge
-            manifest: a28aab32924908ea97280e687f3582e73621634dc95892349bf906427dde0fd0
+            manifest: cec68b0782b8e2ef4d11c0e96e206172295a48bd8a210486f77025215be4d946
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
-            tests: 104
+            tests: 107
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       SOL_R15_SOURCE_DIR: script/sol-native-recovery-r15/${{ matrix.component }}
@@ -92,58 +92,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY' 2>&1 | tee r15-evidence/tests.log
-          import collections, json, os, sys, time, unittest
-          from pathlib import Path
-          root = Path(os.environ["SOL_R15_SOURCE_DIR"]).resolve()
-          out = Path("r15-evidence")
-          manifest = json.loads((root / "source-manifest.json").read_bytes())
-          expected = manifest["testCount"]
-          sys.path.insert(0, str(root))
-          suite = unittest.defaultTestLoader.discover(str(root), pattern=os.environ["SOL_R15_TEST_PATTERN"])
-          discovered = suite.countTestCases()
-          if discovered != expected:
-              raise SystemExit("Actual discovered test count differs from the frozen source contract")
-          class EvidenceResult(unittest.TextTestResult):
-              def __init__(self, *args, **kwargs):
-                  super().__init__(*args, **kwargs)
-                  self.started = {}
-                  self.outcomes = []
-              def startTest(self, test):
-                  self.started[test.id()] = time.monotonic()
-                  super().startTest(test)
-              def record(self, test, status):
-                  started = self.started.get(test.id())
-                  self.outcomes.append({"id": test.id(), "status": status,
-                                        "durationSeconds": time.monotonic() - started if started is not None else 0.0})
-              def addSuccess(self, test):
-                  super().addSuccess(test); self.record(test, "PASS")
-              def addFailure(self, test, err):
-                  super().addFailure(test, err); self.record(test, "FAIL")
-              def addError(self, test, err):
-                  super().addError(test, err); self.record(test, "ERROR")
-              def addSkip(self, test, reason):
-                  super().addSkip(test, reason); self.record(test, "SKIP")
-              def addExpectedFailure(self, test, err):
-                  super().addExpectedFailure(test, err); self.record(test, "EXPECTED_FAILURE")
-              def addUnexpectedSuccess(self, test):
-                  super().addUnexpectedSuccess(test); self.record(test, "UNEXPECTED_SUCCESS")
-          result = unittest.TextTestRunner(verbosity=2, stream=sys.stdout, resultclass=EvidenceResult).run(suite)
-          report = {"schema": "sol-r13-unittest-results", "expectedTests": expected,
-                    "discoveredTests": discovered, "testsRun": result.testsRun, "successful": result.wasSuccessful(),
-                    "failures": [{"id": test.id(), "traceback": detail} for test, detail in result.failures],
-                    "errors": [{"id": test.id(), "traceback": detail} for test, detail in result.errors],
-                    "skipped": [{"id": test.id(), "reason": detail} for test, detail in result.skipped],
-                    "expectedFailures": [{"id": test.id(), "traceback": detail} for test, detail in result.expectedFailures],
-                    "unexpectedSuccesses": [test.id() for test in result.unexpectedSuccesses]}
-          outcomes = {"schema": "sol-r13-unittest-outcomes", "tests": result.outcomes,
-                      "counts": dict(collections.Counter(item["status"] for item in result.outcomes))}
-          (out / "test-results.json").write_text(json.dumps(report, indent=2) + "\n")
-          (out / "test-outcomes.json").write_text(json.dumps(outcomes, indent=2) + "\n")
-          good = result.wasSuccessful() and result.testsRun == expected
-          good = good and not any(report[key] for key in ("failures", "errors", "skipped", "expectedFailures", "unexpectedSuccesses"))
-          raise SystemExit(0 if good else 1)
-          PY
+          python3 script/sol-parallel-unittest-r15.py --source "$SOL_R15_SOURCE_DIR" --pattern "$SOL_R15_TEST_PATTERN" --expected "$SOL_R15_TEST_COUNT" --evidence r15-evidence 2>&1 | tee r15-evidence/tests.log
       - name: Retain actual R15 component qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

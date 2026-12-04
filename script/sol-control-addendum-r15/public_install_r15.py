@@ -72,6 +72,7 @@ def _capture(worktree, cohort, host_root, host, case_commit, lock_sha256, output
     census = {}
     sensitive = set()
     normalized = {}
+    workspace_cache = {}
     def visit(path, name, allowed, root_link=False):
         _path(name)
         if len(census) >= MAX_ENTRIES: raise Hold('public cohort entry limit')
@@ -80,7 +81,7 @@ def _capture(worktree, cohort, host_root, host, case_commit, lock_sha256, output
         if root_link:
             if resolved != allowed: raise Hold('cohort root mismatch')
         elif not any(os.path.commonpath((resolved, target)) == target for target in normalized.values()):
-            if not stat.S_ISLNK(info.st_mode) or not _workspace_alias(root, name, resolved, case_commit):
+            if not stat.S_ISLNK(info.st_mode) or not _workspace_alias(root, name, resolved, case_commit, workspace_cache):
                 raise Hold('cohort escape: relative=' + json.dumps(name) + ' resolved=' + json.dumps(resolved))
             sensitive.add(name)
         census[name] = {'physicalPath': resolved, 'identity': _identity(info),
