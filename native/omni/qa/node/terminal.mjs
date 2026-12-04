@@ -114,6 +114,8 @@ export class Terminal {
   }
 
   #csi(sequence) {
+    // ConPTY's startup DA1: VT101 with no optional features. Independent of cursor state.
+    if (sequence === "c") return "\x1b[?1;0c";
     if (sequence === "6n" || sequence === "?6n") {
       if (this.#unknown) throw new Error("QA terminal cursor position unknown: " + this.#unknown);
       return `\x1b[${sequence[0] === "?" ? "?" : ""}${this.#row};${this.#col}R`;

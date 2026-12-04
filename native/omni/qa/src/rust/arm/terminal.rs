@@ -246,6 +246,10 @@ impl Terminal {
     }
 
     fn csi(&mut self, body: &str, final_byte: char) -> Result<Option<String>, String> {
+        if final_byte == 'c' && body.is_empty() {
+            // ConPTY's startup DA1: VT101 with no optional features. Independent of cursor state.
+            return Ok(Some("\u{1b}[?1;0c".into()));
+        }
         if final_byte == 'm' && body.bytes().all(|b| b.is_ascii_digit() || matches!(b, b';' | b':')) {
             return Ok(None);
         }
