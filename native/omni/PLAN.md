@@ -788,6 +788,14 @@ e seus resultados. RTT e os demais gates seguem obrigatórios. O PR permanece em
 qualificação e a publicação segue fora do escopo.
 [Medições de referência](docs/evidence/qualification-2026-12-03/runs/d2ba7be/README.md#original-k4)
 
+O candidato de integração `721b8df9660734ec2e1cf05439acc939053d3389` inclui as duas correções de QA
+Windows e o ajuste de formatação exigido pelo toolchain. Passou 6/6 no Linux. O K4 original no
+Windows x64 ficou 51,9 µs acima do limite para Rust até o PID. O owner aprovou exceção só para essa
+métrica nesse Windows e só para o PR #1843. As outras três métricas x64 passaram e os demais gates
+continuam obrigatórios.
+[Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371333043) ·
+[K4 Windows x64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371946118/artifacts/15858699054)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |

@@ -8,8 +8,14 @@ atualizado exclusivamente pelo workflow canônico existente.
 
 ### Checkpoint atual
 
-Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #1843 segue em draft.
-[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+Candidato `0.1.0` no checkout `721b8df9660734ec2e1cf05439acc939053d3389`. Os seis jobs Linux passaram
+no SHA exato, incluindo K4 original, QA completo e dez órfãos no controle negativo. O PR #1843 segue
+em draft enquanto os gates nativos terminam.
+[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843) ·
+[Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371333043) ·
+[Matriz nativa](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371946118)
+
+Os recibos abaixo em `4d5b8b0` preservam a identidade do candidato anterior.
 
 - **Linux** · 6/6 jobs passaram no checkout `4d5b8b0`, incluindo K4 original, SDK instalado, QA completo e
   controle negativo com dez órfãos deliberados. [Run 47246081541](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541) · [Recibos](docs/evidence/qualification-2026-12-03/runs/4d5b8b/README.md)
@@ -93,6 +99,12 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   ficam registrados. O RTT original e os demais gates seguem obrigatórios no candidato integrado.
   O PR permanece em draft até a qualificação e a publicação segue fora do escopo.
   [Medições de referência](docs/evidence/qualification-2026-12-03/runs/d2ba7be/README.md#original-k4)
+
+- **Windows x64, 2026-12-04** · O K4 original de `721b8df` registrou 955,5 µs no Rust até o PID
+  diante do limite de 903,6 µs. O RTT Rust e as duas métricas Node passaram. O owner autorizou a
+  exceção só para o PID Rust nesse Windows no PR #1843. O recibo conserva a reprovação de 51,9 µs
+  e vale a exigência de aprovação dos demais gates.
+  [K4 original](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371946118/artifacts/15858699054)
 
 ### Rodadas anteriores
 
