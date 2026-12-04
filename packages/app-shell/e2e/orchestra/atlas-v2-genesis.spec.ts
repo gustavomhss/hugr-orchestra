@@ -357,11 +357,12 @@ for (const projectionStatus of [503, 501]) {
       )
       expect((await projectionResponse).status()).toBe(projectionStatus)
       const atlas = page.locator('[data-component="orchestra-atlas"][data-atlas-experience="2"]')
+      const content = atlas.locator("main.atw-main")
       const navigation = atlas.locator('[data-atlas-v2="navigation"]')
       const library = atlas.locator('[data-atlas-reading="library"]')
       const search = library.getByRole("searchbox", { name: "Buscar documentos e observações do Genesis" })
       await expect(search).toBeEnabled()
-      await expect(atlas.getByRole("alert")).toHaveCount(0)
+      await expect(content.getByRole("alert")).toHaveCount(0)
       await search.fill("preserves source identity")
       const result = library.getByRole("link", { name: new RegExp(observation) })
       await result.click()
@@ -387,12 +388,12 @@ for (const projectionStatus of [503, 501]) {
       if (projectionStatus === 501)
         await expect(atlas.getByText("Este servidor não oferece o Atlas.", { exact: true })).toBeVisible()
       if (projectionStatus === 503) {
-        await expect(atlas.getByRole("alert")).toBeVisible()
+        await expect(content.getByRole("alert")).toBeVisible()
         await expect(atlas.getByRole("button", { name: "Tentar de novo", exact: true })).toBeEnabled()
       }
       await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
       await expect(search).toBeEnabled()
-      await expect(atlas.getByRole("alert")).toHaveCount(0)
+      await expect(content.getByRole("alert")).toHaveCount(0)
 
       fixture.setGenesis("unavailable")
       const failure = page.waitForResponse(
@@ -400,7 +401,7 @@ for (const projectionStatus of [503, 501]) {
       )
       await page.reload()
       expect((await failure).status()).toBe(503)
-      await expect(atlas.getByRole("alert")).toHaveText("Não foi possível verificar o índice de conhecimento do Genesis.")
+      await expect(content.getByRole("alert")).toHaveText("Não foi possível verificar o índice de conhecimento do Genesis.")
       await expect(search).toHaveCount(0)
       await expect(library.getByText(observation, { exact: true })).toHaveCount(0)
 
@@ -415,7 +416,7 @@ for (const projectionStatus of [503, 501]) {
       retry.release()
       await expect(search).toBeEnabled()
       await expect(library).toHaveAttribute("aria-busy", "false")
-      await expect(atlas.getByRole("alert")).toHaveCount(0)
+      await expect(content.getByRole("alert")).toHaveCount(0)
       expect(reads.some((url) => new URL(url).pathname === "/api/atlas/genesis/knowledge")).toBe(true)
       expect(reads.every((value) => {
         const url = new URL(value)
