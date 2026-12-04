@@ -15,6 +15,13 @@ em draft enquanto os gates nativos terminam.
 [Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371333043) ·
 [Matriz nativa](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371946118)
 
+- **Bloqueios do candidato integrado** · macOS ARM64 ficou sem runner nas duas imagens hospedadas.
+  No Mac Intel, o controle negativo esgotou a janela do K6 Node após o QA completo passar.
+  No Windows ARM64, o K4 original passou. O QA completo registrou duas observações K1 incompletas
+  no K6 Node e o negativo falhou no retorno do prompt do Node REPL após Ctrl-C no Rust.
+  O QA completo e o negativo do Windows x64 passaram.
+  [Matriz e recibos do candidato](docs/evidence/qualification-2026-12-03/runs/721b8df/README.md)
+
 Os recibos abaixo em `4d5b8b0` preservam a identidade do candidato anterior.
 
 - **Linux** · 6/6 jobs passaram no checkout `4d5b8b0`, incluindo K4 original, SDK instalado, QA completo e

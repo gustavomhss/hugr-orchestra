@@ -796,6 +796,12 @@ continuam obrigatórios.
 [Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371333043) ·
 [K4 Windows x64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371946118/artifacts/15858699054)
 
+O PR #1843 segue em draft. A janela do Node K6 acabou no controle negativo do Mac Intel. O QA
+Windows ARM64 ficou incompleto em K1 no completo e falhou no prompt Node REPL após Ctrl-C no
+negativo. O Mac ARM64 ficou sem runner nas duas imagens hospedadas. Essas três pendências são
+independentes das exceções de PID.
+[Matriz e recibos do candidato](docs/evidence/qualification-2026-12-03/runs/721b8df/README.md)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |
