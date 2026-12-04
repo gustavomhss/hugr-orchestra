@@ -39,7 +39,8 @@ export function AtlasMemoryWorkspace(
   const parts = () => props.route.param.split("/")
   const requestedMember = () => MEMBERS.find((id) => id === parts()[0])
   const unknownMember = () => !!parts()[0] && !requestedMember()
-  const member = () => requestedMember() ?? "backend"
+  // Route changes within one member must not reset that member's task search.
+  const member = createMemo(() => requestedMember() ?? "backend")
   const taskId = () => (parts()[1] === "task" ? parts().slice(2).join("/") : "")
   const memory = () => props.model.memory[member()]
   const memoryRead = () => props.model.R.readManifest?.memory

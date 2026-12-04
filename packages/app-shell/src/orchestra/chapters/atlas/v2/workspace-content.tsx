@@ -320,8 +320,8 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
         </Match>
         <Match when={props.route.view === "activity"}>
           <AtlasActivityWorkspace
-            receipts={!props.hostActivity.error ? props.hostActivity()?.receipts : undefined}
-            receiptsAvailable={!props.hostActivity.error && !!props.hostActivity()}
+            receipts={!props.hostActivity.error ? props.hostActivity.latest?.receipts : undefined}
+            receiptsAvailable={!props.hostActivity.error && !!props.hostActivity.latest}
             loading={props.hostActivity.loading}
             error={props.hostActivity.error ? language.t("orchestra.atlas.host.activityError") : undefined}
             onRetry={() => void props.onRefreshHostActivity()}

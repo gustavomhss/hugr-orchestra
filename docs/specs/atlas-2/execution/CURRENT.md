@@ -39,3 +39,9 @@ a reconciliação dos três runs anteriores, os conflitos de origem e autoridade
 o bloqueio concreto de acesso ao Desktop atual e a qualificação própria do
 incremento. O encerramento R36, C05 fechado e os critérios de aceite acima
 permanecem. A nova fonte não herda automaticamente os passes de R36.
+
+A [rodada de coerência de uso](UX-COHERENCE-CONTINUATION.md) continua a partir
+de `650fe870`, com foco em Memória, Ownership, identidade das leituras e
+recuperação explícita. O responsável mantém o acabamento visual rejeitado e
+prioriza o funcionamento dos percursos. A qualificação desta rodada tem
+fonte e recibos próprios; não altera os encerramentos nem o aceite humano.

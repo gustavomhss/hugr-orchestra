@@ -42,7 +42,8 @@ shows the requested fact key and reading identity; **Facts** opens the available
 inspector on the fact page keeps the fact's reading identity.
 
 In **Activity**, **Refresh reading** updates both the delivery log and the host operation receipts. The delivery
-log remains in Activity. A closed operation reference does not open recovery over the Library; explicitly
+log remains in Activity. The previous reading stays visible while refreshing, with loading feedback and the
+refresh action disabled until both reads finish. A closed operation reference does not open recovery over the Library; explicitly
 opening a recorded operation can still recover its receipt when the current project catalogue is unavailable.
 
 ### Indexing TypeScript repositories

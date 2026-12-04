@@ -74,7 +74,11 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
     props.onRetry?.()
   }
   return (
-    <section class="atlas-v2 atk-page" data-atlas-v2="activity-workspace">
+    <section
+      class="atlas-v2 atk-page"
+      data-atlas-v2="activity-workspace"
+      aria-busy={!!props.loading || atlas.controller.state.loading}
+    >
       <KnowledgeHeader
         eyebrow={language.t("orchestra.atlas.v2.nav.operations")}
         title={language.t("orchestra.atlas.activity.title")}
@@ -161,6 +165,11 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
       <Show when={props.loading}>
         <p class="atk-footnote" role="status">
           {language.t("orchestra.atlas.knowledge.loadingActivity")}
+        </p>
+      </Show>
+      <Show when={!props.loading && atlas.controller.state.loading}>
+        <p class="atk-footnote" role="status">
+          {language.t("orchestra.atlas.knowledge.loadingDeliveryLog")}
         </p>
       </Show>
       <Show when={filter() !== "code" && !member() && !task()}>

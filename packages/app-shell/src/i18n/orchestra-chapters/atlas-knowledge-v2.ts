@@ -186,6 +186,7 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
   "orchestra.atlas.knowledge.historyRule": "Project rule",
   "orchestra.atlas.knowledge.historyTask": "Task checkpoint",
   "orchestra.atlas.knowledge.loadingActivity": "Loading operation receipts…",
+  "orchestra.atlas.knowledge.loadingDeliveryLog": "Updating the project delivery log…",
   "orchestra.atlas.knowledge.loadingReasoning": "Loading derivation…",
   "orchestra.atlas.knowledge.memoryReadPartial":
     "The memory read rejected {{count}} records. The visible history may be incomplete.",
@@ -425,6 +426,7 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.historyRule": "Regra do projeto",
   "orchestra.atlas.knowledge.historyTask": "Checkpoint da tarefa",
   "orchestra.atlas.knowledge.loadingActivity": "Carregando comprovantes de operações…",
+  "orchestra.atlas.knowledge.loadingDeliveryLog": "Atualizando o diário de entregas do projeto…",
   "orchestra.atlas.knowledge.loadingReasoning": "Carregando derivação…",
   "orchestra.atlas.knowledge.memoryReadPartial":
     "A leitura da memória rejeitou {{count}} registros. O histórico visível pode estar incompleto.",

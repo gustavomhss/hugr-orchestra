@@ -344,3 +344,17 @@ o histórico desloca o conteúdo do checkpoint para abaixo da primeira dobra
 (VM-01), e o seletor de Ownership corta o nome final do arquivo (VM-02).
 Não houve comparação visual com baseline nem inspeção do seletor aberto.
 São observações para orientar o próximo percurso, não regressões confirmadas.
+
+## 13. Coerência funcional antes do acabamento
+
+O responsável reafirmou que a interface está sem acabamento, refino e
+sofisticação, e pediu funcionamento e coerência de UX como prioridade.
+O visual permanece **NOT_ACCEPTED**. A [rodada de coerência](UX-COHERENCE-CONTINUATION.md)
+parte das jornadas e das observações VM-01/VM-02: conteúdo do checkpoint,
+retorno à tarefa, identidade e reseleção do arquivo em Ownership, leitura
+histórica de Fatos, recuperação explícita e atualização do diário em Atividade.
+
+A validação técnica da nova fonte deve ser lida nos seus próprios recibos.
+Fixtures, corpus nativo isolado e inspeção de capturas não são sessões de
+participantes. `evaluationBinding` segue sem vínculo a um ambiente humano,
+`sessions: []` segue vazio e o resultado continua **0/5 / NOT_GRANTED**.
