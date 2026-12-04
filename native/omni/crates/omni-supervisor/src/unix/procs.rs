@@ -16,6 +16,9 @@ use std::io;
 #[cfg(target_os = "macos")]
 use std::os::unix::ffi::OsStrExt;
 
+#[cfg(target_os = "macos")]
+pub(super) mod inventory_trace;
+
 /// One process of a scanned session.
 #[derive(Debug, Clone)]
 pub(super) struct Member {
@@ -64,12 +67,25 @@ pub(super) fn scan_until(sids: &HashSet<i32>, names: bool, deadline: Option<std:
     if sids.is_empty() {
         return Some(inv);
     }
-    for pid in all_pids()? {
+    #[cfg(target_os = "macos")]
+    let mut profile = inventory_trace::Attempt::start();
+    let pids = all_pids();
+    #[cfg(target_os = "macos")]
+    profile.listed(pids.as_ref().map(Vec::len));
+    for pid in pids? {
         if deadline.is_some_and(|deadline| std::time::Instant::now() >= deadline) {
             return None;
         }
-        match inspect(pid, sids, names).ok()? {
-            Seen::Member(sid, member) => inv.members.entry(sid).or_default().push(member),
+        #[cfg(target_os = "linux")]
+        let inspected = inspect(pid, sids, names);
+        #[cfg(target_os = "macos")]
+        let inspected = inspect(pid, sids, names, &mut profile.fallbacks);
+        match inspected.ok()? {
+            Seen::Member(sid, member) => {
+                #[cfg(target_os = "macos")]
+                profile.matched();
+                inv.members.entry(sid).or_default().push(member);
+            }
             #[cfg(target_os = "macos")]
             Seen::Exiting(e) => inv.exiting.push(e),
             Seen::Other => {}
@@ -240,7 +256,7 @@ fn all_pids() -> Option<Vec<i32>> {
 }
 
 #[cfg(target_os = "macos")]
-fn inspect(pid: i32, sids: &HashSet<i32>, names: bool) -> io::Result<Seen> {
+fn inspect(pid: i32, sids: &HashSet<i32>, names: bool, fallbacks: &mut u64) -> io::Result<Seen> {
     if pid <= 0 {
         return Ok(Seen::Other);
     }
@@ -249,7 +265,7 @@ fn inspect(pid: i32, sids: &HashSet<i32>, names: bool) -> io::Result<Seen> {
     let sid = unsafe { libc::getsid(pid) };
     if sid == -1 {
         return if super::sys::errno() == libc::ESRCH {
-            exiting(pid)
+            exiting(pid, fallbacks)
         } else {
             Err(io::Error::last_os_error())
         };
@@ -264,7 +280,7 @@ fn inspect(pid: i32, sids: &HashSet<i32>, names: bool) -> io::Result<Seen> {
     let n = unsafe { libc::proc_pidinfo(pid, libc::PROC_PIDT_SHORTBSDINFO, 0, (&raw mut info).cast(), size) };
     if n != size {
         return if super::sys::errno() == libc::ESRCH {
-            exiting(pid)
+            exiting(pid, fallbacks)
         } else {
             Err(io::Error::last_os_error())
         };
@@ -272,7 +288,7 @@ fn inspect(pid: i32, sids: &HashSet<i32>, names: bool) -> io::Result<Seen> {
     let name = names.then(|| exe_name(pid).unwrap_or_else(|| comm(&info.pbsi_comm)));
     // The facts above must belong to the member: if the number changed hands meanwhile, it left the session.
     if !in_session(pid, sid)? {
-        return exiting(pid); // it started exiting meanwhile, or left the session (then it is not exiting)
+        return exiting(pid, fallbacks); // it started exiting meanwhile, or left the session
     }
     let ppid = i32::try_from(info.pbsi_ppid).unwrap_or(0);
     let pgid = i32::try_from(info.pbsi_pgid).unwrap_or(0);
@@ -292,7 +308,8 @@ fn inspect(pid: i32, sids: &HashSet<i32>, names: bool) -> io::Result<Seen> {
 /// A process `getsid`/`proc_pidinfo` no longer report: `Exiting` while the kernel still lists it and it is
 /// not a zombie; otherwise it is gone (or a zombie) and none of our business.
 #[cfg(target_os = "macos")]
-fn exiting(pid: i32) -> io::Result<Seen> {
+fn exiting(pid: i32, fallbacks: &mut u64) -> io::Result<Seen> {
+    *fallbacks += 1;
     Ok(match kinfo(pid)? {
         Some(k) if u32::from(k.stat) != libc::SZOMB => Seen::Exiting(Exiting {
             pid,

@@ -46,7 +46,14 @@ impl Trees {
         let sids: HashSet<i32> = ids.iter().filter_map(|id| Some(self.map.get(id)?.pid)).collect();
         #[cfg(target_os = "macos")]
         super::mac_pid_trace::mark("sup_inventory_begin", 0, sids.len().try_into().unwrap_or(u32::MAX));
+        #[cfg(target_os = "macos")]
+        let cpu_start = procs::inventory_trace::thread_cpu_ns();
         let inventory = self.inventory(&sids, false);
+        #[cfg(target_os = "macos")]
+        {
+            let cpu = cpu_start.and_then(|begin| procs::inventory_trace::thread_cpu_ns()?.checked_sub(begin));
+            super::mac_pid_trace::mark("sup_inventory_cpu", cpu.unwrap_or(0), u32::from(cpu.is_some()));
+        }
         #[cfg(target_os = "macos")]
         super::mac_pid_trace::mark("sup_inventory_end", 0, u32::from(inventory.is_some()));
         self.complete = inventory.is_some();
