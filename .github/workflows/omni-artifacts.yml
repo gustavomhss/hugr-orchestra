@@ -44,12 +44,96 @@ on:
           - macos-k4-candidate-comparison
           - macos-k4-rust-comparison
           - macos-k4-node-env-comparison
+          - macos-k4-node-phases
 
 permissions:
   contents: read
   actions: read
 
 jobs:
+  macos-k4-node-phases:
+    name: macOS ARM64 Node spawn phase diagnostic
+    if: inputs.scope == 'macos-k4-node-phases' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      BASELINE_SHA: 1abd2024c9d27f1060c5c887996e29eaf668f8e7
+      TRACE_SHA: ${{ inputs.ref }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.BASELINE_SHA }}
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 2
+          path: trace
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+          architecture: arm64
+      - name: Build the exact production baseline and diagnostic variant
+        run: |
+          test "$(uname -m)" = arm64
+          test "$(node -p process.arch)" = arm64
+          test "$(git rev-parse HEAD)" = "$BASELINE_SHA"
+          test "$(git -C trace rev-parse HEAD)" = "$TRACE_SHA"
+          test "$(git -C trace rev-parse HEAD^)" = "$BASELINE_SHA"
+          while IFS= read -r path; do
+            case "$path" in
+              native/omni/bindings/node/index.js|native/omni/bindings/node/src/child.rs|native/omni/bindings/node/src/convert.rs|\
+              native/omni/crates/hugr-omni/src/api/command.rs|native/omni/crates/hugr-omni/src/binding.rs|native/omni/crates/hugr-omni/src/process/child.rs|\
+              native/omni/crates/hugr-omni/src/client/mod.rs|native/omni/crates/hugr-omni/src/client/channel/request.rs|native/omni/crates/hugr-omni/src/client/channel/route.rs|\
+              native/omni/crates/omni-supervisor/src/unix/mod.rs|native/omni/crates/omni-supervisor/src/unix/spawn.rs|native/omni/crates/omni-supervisor/src/unix/start_child.rs|native/omni/crates/omni-supervisor/src/unix/sweep.rs|\
+              native/omni/scripts/diagnostics/macos-node-phases.mjs|native/omni/scripts/k4-macos-pid-trace.rs) ;;
+              *) printf 'Unexpected trace source: %s\n' "$path"; exit 2 ;;
+            esac
+          done < <(git -C trace diff --name-only "$BASELINE_SHA" HEAD)
+          (
+            cd native/omni
+            HUGR_PROOF_HEAD="$BASELINE_SHA" node scripts/build-artifacts.mjs darwin-arm64
+            cargo build --locked --release -p omni-fixture
+          )
+          (
+            cd trace/native/omni
+            HUGR_PROOF_HEAD="$TRACE_SHA" node scripts/build-artifacts.mjs darwin-arm64
+          )
+      - name: Measure paired spawn phases outside K4
+        run: |
+          base="$PWD/native/omni"
+          trace="$PWD/trace/native/omni"
+          out="$base/qa/out/macos-k4-node-phases"
+          mkdir -p "$out"
+          dist=dist/omni/darwin-arm64
+          fixture="$base/target/release/omni-fixture"
+          for source in "$base" "$trace"; do
+            shasum -a 256 "$source/$dist/hugr_omni.node" "$source/$dist/hugr-omni-supervisor" "$source/bindings/node/index.js"
+          done > "$out/inputs.sha256"
+          shasum -a 256 "$fixture" >> "$out/inputs.sha256"
+          {
+            printf 'baseline=%s\ntrace=%s\nworkflow=%s\n' "$BASELINE_SHA" "$TRACE_SHA" "$GITHUB_WORKFLOW_SHA"
+            sw_vers
+            node --version
+          } > "$out/host.txt"
+          cd "$trace"
+          node scripts/diagnostics/macos-node-phases.mjs "$base/bindings/node/index.js" \
+            "$base/$dist/hugr_omni.node" "$base/$dist/hugr-omni-supervisor" \
+            "$trace/$dist/hugr_omni.node" "$trace/$dist/hugr-omni-supervisor" \
+            "$fixture" "$out/measurements"
+          shasum -a 256 -c "$out/inputs.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-macos-k4-node-phases-${{ env.TRACE_SHA }}
+          path: native/omni/qa/out/macos-k4-node-phases/
+          if-no-files-found: error
+          retention-days: 30
+
   macos-k4-candidate-comparison:
     name: macOS ${{ matrix.cpu }} paired candidate measurements
     if: contains(fromJSON('["macos-k4-candidate-comparison","macos-k4-rust-comparison","macos-k4-node-env-comparison"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
