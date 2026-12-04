@@ -37,6 +37,23 @@ test("the rendered Node prompt requires fresh cells and the active cursor", () =
   }
 });
 
+test("ConPTY Primary Device Attributes replies in order without moving the prompt", () => {
+  const text = "\x1b]0;title\x1b[c\x07\x1b[1t\x1b[c> " + query;
+  for (let split = 0; split <= text.length; split++) {
+    const terminal = new Terminal();
+    terminal.trackNodePrompt();
+    assert.deepEqual([...terminal.push(text.slice(0, split)), ...terminal.push(text.slice(split))], ["\x1b[?1;0c", cpr(1, 3)]);
+    assert(terminal.nodePrompt(0));
+  }
+  for (const unmodeled of ["\x1b[>c", "\x1b[?c", "\x1b[1c", "\x1b[?1;0c"]) {
+    const terminal = new Terminal();
+    terminal.trackNodePrompt();
+    assert.deepEqual(terminal.push(unmodeled), []);
+    assert.deepEqual(terminal.push("\x1b[c> "), ["\x1b[?1;0c"]);
+    assert.throws(() => terminal.nodePrompt(0), /unknown CSI/);
+  }
+});
+
 test("the retained r13 PTY bytes yield the six observed CPR positions across chunk boundaries", () => {
   const raw = readFileSync(new URL("../../docs/evidence/qualification-2026-12-03/runs/93e4c37/pty-diagnostic/plain-cursor-response/output.bin", import.meta.url));
   assert.equal(createHash("sha256").update(raw).digest("hex"), "ebc6aa1308edd9073603fb11cadd6eb215cf35c669732f23cfb4ebfa642490c5");

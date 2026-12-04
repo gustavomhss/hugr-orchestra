@@ -46,6 +46,27 @@ fn rendered_node_prompt_requires_fresh_cells_and_the_active_cursor() -> Result<(
 }
 
 #[test]
+fn conpty_primary_device_attributes_replies_in_order_without_moving_the_prompt() -> Result<(), String> {
+    let text = "\u{1b}]0;title\u{1b}[c\u{7}\u{1b}[1t\u{1b}[c> \u{1b}[6n";
+    for split in 0..=text.len() {
+        let mut terminal = Terminal::new();
+        terminal.track_node_prompt();
+        let mut replies = terminal.feed(&text[..split], 0)?;
+        replies.extend(terminal.feed(&text[split..], 0)?);
+        assert_eq!(replies, ["\u{1b}[?1;0c", "\u{1b}[1;3R"]);
+        assert!(terminal.node_prompt(0)?);
+    }
+    for unmodeled in ["\u{1b}[>c", "\u{1b}[?c", "\u{1b}[1c", "\u{1b}[?1;0c"] {
+        let mut terminal = Terminal::new();
+        terminal.track_node_prompt();
+        assert!(terminal.feed(unmodeled, 0)?.is_empty());
+        assert_eq!(terminal.feed("\u{1b}[c> ", 0)?, ["\u{1b}[?1;0c"]);
+        assert!(terminal.node_prompt(0).is_err());
+    }
+    Ok(())
+}
+
+#[test]
 fn original_r13_transcript_has_the_same_six_replies_across_chunks() -> Result<(), String> {
     let raw = include_bytes!(concat!(
         "../../../../../docs/evidence/qualification-2026-12-03/runs/93e4c37/pty-diagnostic/",
