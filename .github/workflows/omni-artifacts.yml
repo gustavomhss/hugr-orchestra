@@ -22,6 +22,7 @@ on:
           - windows-x64-qa-fixed
           - windows-arm64-qa-fixed
           - windows-qualification
+          - final-qualification
           - windows-k4
           - windows-x64-qa-from-k4
           - windows-x64-console-identity
@@ -759,7 +760,7 @@ jobs:
 
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -795,12 +796,17 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
     strategy:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON((inputs.scope == 'macos-qa' || inputs.scope == 'macos-packages') &&
+          ${{ fromJSON(inputs.scope == 'final-qualification' &&
+            '[{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
+              {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
+              {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
+              {"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}]' ||
+            (inputs.scope == 'macos-qa' || inputs.scope == 'macos-packages') &&
             '[{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
               {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"}]' ||
             inputs.scope == 'windows-arm64-qa-fixed' &&
@@ -831,7 +837,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: ${{ (inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed') && '22.23.5' || '22' }}
+          node-version: ${{ (inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || inputs.scope == 'final-qualification') && '22.23.5' || '22' }}
           architecture: ${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
 
       - name: Artifact gate controls
@@ -935,27 +941,74 @@ jobs:
           cargo build --locked --release --workspace --bins
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
 
-      - name: Original K4 with the staged release binaries (Rust and Node)
-        id: k4
-        if: inputs.scope == 'windows-qualification' || inputs.scope == 'windows-k4'
-        run: node scripts/k4-ci.mjs
-
-      - name: Retain K4 before full QA begins
-        if: (inputs.scope == 'windows-qualification' || inputs.scope == 'windows-k4') && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: omni-windows-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/qa/out/k4-ci/
-          if-no-files-found: error
-          retention-days: 30
-
       - name: Prime the original QA build recipes before recording Windows input identity
-        if: inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed'
+        if: inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || (inputs.scope == 'final-qualification' && runner.os == 'Windows')
         run: |
           test "$HUGR_PROOF_HEAD" = 57f94b8bc660c4e496a50e3e8f3b3b283719a98e
           cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --bin omni-qa windows_ts_injection -- --nocapture
           cargo build --locked --release --workspace --bins --target-dir "${CARGO_TARGET_DIR:-target}"
           cargo build --locked --release -p hugr-omni-node --target-dir "${CARGO_TARGET_DIR:-target}"
+
+      - name: Original K4 with the staged release binaries (Rust and Node)
+        id: k4
+        if: inputs.scope == 'windows-qualification' || inputs.scope == 'windows-k4' || (inputs.scope == 'final-qualification' && runner.os == 'Windows')
+        run: node scripts/k4-ci.mjs
+
+      - name: Original macOS K4 and PR 1843 PID-only exception
+        id: k4_macos
+        if: inputs.scope == 'final-qualification' && runner.os == 'macOS'
+        run: |
+          test "$HUGR_PROOF_HEAD" = 57f94b8bc660c4e496a50e3e8f3b3b283719a98e
+          status=0
+          node scripts/k4-ci.mjs || status=$?
+          OMNI_K4_EXIT="$status" node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          import { judge, parseRecords } from "./scripts/k4-ci.mjs";
+
+          const out = "qa/out/k4-ci";
+          const read = (name) => readFileSync(out + "/" + name, "utf8");
+          const receipt = JSON.parse(read("receipt.json"));
+          assert.equal(receipt.schema, "hugr-omni-k4-ci-v1");
+          assert.equal(receipt.source.head, process.env.HUGR_PROOF_HEAD);
+          assert.equal(receipt.target, process.env.HUGR_PROOF_ID);
+          assert.equal(receipt.host.platform, "darwin");
+          assert.equal(receipt.github.runId, process.env.GITHUB_RUN_ID);
+          assert.equal(receipt.github.runAttempt, process.env.GITHUB_RUN_ATTEMPT);
+          assert.equal(receipt.error, undefined);
+          assert.equal(receipt.samplesPerArm, 1000);
+          assert.equal(receipt.warmupPerArm, 30);
+          assert.equal(receipt.scheduling.sequential, true);
+          assert.equal(receipt.scheduling.retries, 0);
+          assert.deepEqual(receipt.identityAfter, receipt.identityBefore);
+          assert.deepEqual(receipt.runs.map(({ name }) => name), ["rust", "node"]);
+          const waived = [];
+          for (const run of receipt.runs) {
+            assert.equal(run.status, 0);
+            assert.equal(run.signal, null);
+            assert.equal(run.error, undefined);
+            const result = judge(parseRecords(read(run.name + ".stdout.jsonl")));
+            assert.deepEqual(result, run.result);
+            assert.equal(result.metrics.rt_p50_us.pass, true, run.name + " round trip failed original K4");
+            if (!result.metrics.pid_p50_us.pass) waived.push(run.name);
+          }
+          const originalStatus = waived.length ? "fail" : "pass";
+          assert.equal(receipt.status, originalStatus);
+          assert.equal(process.env.OMNI_K4_EXIT, waived.length ? "1" : "0");
+          writeFileSync(out + "/pr-1843-pid-exception.json", JSON.stringify({
+            pr: 1843, source: receipt.source, target: receipt.target, github: receipt.github,
+            originalStatus, applicableMetric: "rt_p50_us", waivedMetric: "pid_p50_us", waived,
+          }, null, 2) + "\n", { flag: "wx" });
+          JS
+
+      - name: Retain K4 before full QA begins
+        if: ${{ !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure' || steps.k4_macos.outcome == 'success' || steps.k4_macos.outcome == 'failure') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-${{ inputs.scope == 'final-qualification' && 'candidate' || 'windows' }}-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          path: native/omni/qa/out/k4-ci/
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Full native workloads and real orphan control (Rust and Node)
         if: ${{ matrix.id != 'win32-arm64-msvc' && inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
@@ -966,6 +1019,29 @@ jobs:
         if: ${{ matrix.id == 'win32-arm64-msvc' && inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
         shell: pwsh
         run: node scripts/qa-ci.mjs
+
+      - name: Require the same staged inputs for K4, K9 and full QA
+        if: inputs.scope == 'final-qualification'
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+
+          const read = (phase) => JSON.parse(readFileSync("qa/out/" + phase + "/receipt.json", "utf8"));
+          const k4 = read("k4-ci");
+          const qa = read("qa-ci");
+          assert.equal(qa.status, "pass");
+          assert.deepEqual(qa.source, k4.source);
+          assert.deepEqual(qa.github, k4.github);
+          assert.equal(qa.target, k4.target);
+          assert.deepEqual(qa.artifact, k4.artifact);
+          assert.deepEqual(qa.packedArtifact, k4.packedArtifact);
+          assert.ok(k4.packedArtifact);
+          for (const input of ["qa", "fixture", "node", "addon", "supervisor", "service", "packedProof"]) {
+            assert.ok(k4.identityBefore[input], "missing measured input " + input);
+            assert.deepEqual(qa.identityBefore[input], k4.identityBefore[input]);
+          }
+          JS
 
       - name: Native source contracts, runtime idioms and hardening
         if: ${{ inputs.scope != 'windows-k4' && inputs.scope != 'windows-x64-qa-fixed' && inputs.scope != 'windows-arm64-qa-fixed' && inputs.scope != 'macos-packages' && !cancelled() && steps.native_tools.outcome == 'success' }}
