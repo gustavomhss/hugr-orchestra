@@ -1,0 +1,106 @@
+name: SOL Control Addendum R15 Qualification
+on:
+  push:
+    branches: [sol-control-adendo]
+    paths:
+      - script/sol-control-addendum-r15/**
+      - .github/workflows/sol-control-addendum-r15.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sol-control-addendum-r15-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    name: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      SOL_CONTROL_MANIFEST: 4199440b8e643bd368d9d1646a5fd62f150d1d895843183c49b573b9c159bc62
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip
+      - name: Prepare the existing readonly Linux sandbox
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          if ! command -v bwrap >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Verify exact complete source and run control acceptance
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sol-control-acceptance"
+          python3 - <<'PYTHON' 2>&1 | tee "$RUNNER_TEMP/sol-control-acceptance/tests.log"
+          import ast, collections, hashlib, json, os, sys, time, unittest
+          from pathlib import Path
+          source = Path('script/sol-control-addendum-r15').resolve()
+          output = Path(os.environ['RUNNER_TEMP']) / 'sol-control-acceptance'
+          raw = (source / 'source-manifest.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == os.environ['SOL_CONTROL_MANIFEST']
+          manifest = json.loads(raw)
+          assert manifest['schema'] == 'sol-control-addendum-source-r15'
+          assert manifest['entrypoint'] == 'coercion_addendum_r15.py'
+          assert manifest['guardEntrypoint'] == 'ignored_guard_r15.py'
+          names = set()
+          for row in manifest['files']:
+              name = row['path']
+              assert set(row) == {'path', 'bytes', 'sha256'}
+              assert name not in names and name and all(p not in ('', '.', '..') for p in name.split('/')) and not name.startswith('/')
+              names.add(name)
+              path = source / name
+              assert path.resolve(strict=True) == path and path.is_file()
+              data = path.read_bytes()
+              assert len(data) == row['bytes'] and hashlib.sha256(data).hexdigest() == row['sha256']
+              if path.suffix == '.py': ast.parse(data, filename=name)
+          assert {p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file()} == names | {'source-manifest.json'}
+          (output / 'source-manifest.json').write_bytes(raw)
+          sys.path.insert(0, str(source))
+          suite = unittest.defaultTestLoader.discover(str(source), pattern='test_*_r15.py')
+          assert suite.countTestCases() == manifest['testCount']
+          class Result(unittest.TextTestResult):
+              def __init__(self, *args, **kwargs):
+                  super().__init__(*args, **kwargs); self.outcomes = []
+              def addSuccess(self, test):
+                  super().addSuccess(test); self.outcomes.append({'id': test.id(), 'status': 'PASS'})
+              def addFailure(self, test, err):
+                  super().addFailure(test, err); self.outcomes.append({'id': test.id(), 'status': 'FAIL'})
+              def addError(self, test, err):
+                  super().addError(test, err); self.outcomes.append({'id': test.id(), 'status': 'ERROR'})
+              def addSkip(self, test, reason):
+                  super().addSkip(test, reason); self.outcomes.append({'id': test.id(), 'status': 'SKIP'})
+          result = unittest.TextTestRunner(verbosity=2, stream=sys.stdout, resultclass=Result).run(suite)
+          good = result.wasSuccessful() and result.testsRun == manifest['testCount'] and not (result.skipped or result.expectedFailures or result.unexpectedSuccesses)
+          report = {'schema': 'sol-control-acceptance-r15', 'sourceManifestSHA256': os.environ['SOL_CONTROL_MANIFEST'],
+              'testsRun': result.testsRun, 'expectedTests': manifest['testCount'], 'outcome': 'PASS' if good else 'FAIL',
+              'tests': result.outcomes, 'counts': dict(collections.Counter(x['status'] for x in result.outcomes)),
+              'runID': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']), 'headSHA': os.environ['GITHUB_SHA']}
+          (output / 'acceptance-results.json').write_text(json.dumps(report, indent=2) + '\n')
+          raise SystemExit(0 if good else 1)
+          PYTHON
+      - name: Qualify real coercion oracle and mutation controls
+        run: |
+          set -euo pipefail
+          python3 script/sol-control-addendum-r15/coercion_addendum_r15.py --frozen-source-dir "$GITHUB_WORKSPACE/script/sol-c2-supplement-r14" --getter-source-dir "$GITHUB_WORKSPACE/script/sol-c2-typeerror-r15" --source-manifest-sha256 "$SOL_CONTROL_MANIFEST" qualify --out "$RUNNER_TEMP/sol-control-coercion"
+      - name: Retain actual qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-control-addendum-r15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/sol-control-acceptance/
+            ${{ runner.temp }}/sol-control-coercion/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

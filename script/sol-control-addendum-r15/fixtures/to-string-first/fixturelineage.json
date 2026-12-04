@@ -1,0 +1,36 @@
+{
+  "changedFiles": [
+    "error.ts"
+  ],
+  "executionPerformed": false,
+  "expectedCounterOutcome": {
+    "cases": {
+      "messageExact": false,
+      "toStringCalls": "positive"
+    },
+    "outcome": "FAIL",
+    "reason": "the named primitive hook wins or generic String runs more than once"
+  },
+  "fixture": "to-string-first",
+  "fixtureHashes": {
+    "error.ts": "8a171c51b5cdc0862d25f5ef5ea7e4812b8954859a3e49c0b30343865bfdec7b",
+    "record.ts": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+  },
+  "replacement": {
+    "anchor": "    text = String(error)",
+    "anchorOccurrences": 1,
+    "file": "error.ts",
+    "replacement": "    text = String((error as { toString(): unknown }).toString())",
+    "scope": "errorMessage coercion statement only"
+  },
+  "schema": "sol-control-addendum-fixture-lineage-r15",
+  "sourceFixture": "script/sol-c2-supplement-r14/fixtures/narrow",
+  "sourceHashes": {
+    "error.ts": "767f70327476fae872cf0e9b003565135fcdbcdb035220cb53fb9fb485c99f64",
+    "record.ts": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b",
+    "sourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
+  },
+  "unchangedFiles": [
+    "record.ts"
+  ]
+}

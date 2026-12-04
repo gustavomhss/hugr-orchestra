@@ -1,0 +1,138 @@
+{
+  "coercionControlCount": 4,
+  "entrypoint": "coercion_addendum_r15.py",
+  "files": [
+    {
+      "bytes": 2136,
+      "path": "README.md",
+      "sha256": "7ae1dc294e2d02756b0ff6fc6eb0537959c86a4421a9b7d93c7034ab94de5494"
+    },
+    {
+      "bytes": 27043,
+      "path": "coercion_addendum_r15.py",
+      "sha256": "131d4abca5bcc8a3af71327cce7cae27836fb13ed1533c0ca5777200398642c9"
+    },
+    {
+      "bytes": 6443,
+      "path": "coercion_oracle.ts",
+      "sha256": "9cff5ae0773ef5a5bbc951b71dda447292b367ba7aae2d224116cbd126ee8299"
+    },
+    {
+      "bytes": 6438,
+      "path": "fixtures/double-string/error.ts",
+      "sha256": "853a543291c778be16e26e775631bf8195d263e2bc498af88d06fc6c195ca14d"
+    },
+    {
+      "bytes": 1219,
+      "path": "fixtures/double-string/fixturelineage.json",
+      "sha256": "d47ddb63d5999d92056f6b178f83885bf26ff23fde59c07ebfa7adcbcfff1801"
+    },
+    {
+      "bytes": 150,
+      "path": "fixtures/double-string/record.ts",
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "bytes": 6422,
+      "path": "fixtures/narrow/error.ts",
+      "sha256": "767f70327476fae872cf0e9b003565135fcdbcdb035220cb53fb9fb485c99f64"
+    },
+    {
+      "bytes": 1004,
+      "path": "fixtures/narrow/fixturelineage.json",
+      "sha256": "5dd4c51e9f22d1caca1de6b25cdf1c9c3a0ce7682e2ad10eb4d214dbf245f140"
+    },
+    {
+      "bytes": 150,
+      "path": "fixtures/narrow/record.ts",
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "bytes": 107571,
+      "path": "fixtures/original-relay-workflow.json",
+      "sha256": "66b0ad01bfe8f96e6747701f6013a1437eb1f3c38983d026009ba20bd08f99d2"
+    },
+    {
+      "bytes": 6462,
+      "path": "fixtures/to-string-first/error.ts",
+      "sha256": "8a171c51b5cdc0862d25f5ef5ea7e4812b8954859a3e49c0b30343865bfdec7b"
+    },
+    {
+      "bytes": 1239,
+      "path": "fixtures/to-string-first/fixturelineage.json",
+      "sha256": "05e0e9d26b53c0ba9f5e0fe4776719cd305abc1917ecc2e373e7991199271a1a"
+    },
+    {
+      "bytes": 150,
+      "path": "fixtures/to-string-first/record.ts",
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "bytes": 6460,
+      "path": "fixtures/value-of-first/error.ts",
+      "sha256": "a23863e9c852d2ba777c094c637a9e21dfd11edd67a55f2f0957b3a7d1776c53"
+    },
+    {
+      "bytes": 1235,
+      "path": "fixtures/value-of-first/fixturelineage.json",
+      "sha256": "33383959aabf879383fab6a7bc65cb9d976bbef6d85ad972104c7768597eba99"
+    },
+    {
+      "bytes": 150,
+      "path": "fixtures/value-of-first/record.ts",
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "bytes": 13669,
+      "path": "ignored_guard_r15.py",
+      "sha256": "d9cce3a2cd8b1a54eb8e7d610eb91c8d3e0dd6e9945c5aabb006d25252ba30de"
+    },
+    {
+      "bytes": 11784,
+      "path": "ignored_snapshot_r15.py",
+      "sha256": "6ee075d59ade6648bd1d0a2079619bbbed93da7ffcaf2ccde314cfd162345505"
+    },
+    {
+      "bytes": 9917,
+      "path": "ignored_watch_r15.py",
+      "sha256": "992c3cf13011a734943e0c35d70339625015ce9de9ec7dc6a9917ed3fbfffe6d"
+    },
+    {
+      "bytes": 7783,
+      "path": "test_coercion_addendum_r15.py",
+      "sha256": "7128aefa91d4639cbc15b918224ca705883467ea415df9e4210889c238ca985c"
+    },
+    {
+      "bytes": 4441,
+      "path": "test_gate_shell_r15.ts",
+      "sha256": "e6942f2be6de5c9876958323d7ec654e2793cc451a368e66455338a9ecdae78e"
+    },
+    {
+      "bytes": 10605,
+      "path": "test_ignored_guard_r15.py",
+      "sha256": "23c52117c39f82287924fb046f378dcd852d2675f7335d0be4be512871a8433d"
+    },
+    {
+      "bytes": 8489,
+      "path": "test_ignored_snapshot_r15.py",
+      "sha256": "8a6b8ba7772cc8d3f5a1e4e0c54d3651db9102d7139922ee3ba60d0b4880b351"
+    },
+    {
+      "bytes": 11683,
+      "path": "test_workflow_addendum_r15.py",
+      "sha256": "3ecabe875ca0242ca001638aaf1afb47fba7fa6fbea104f45807a2e5f3d53ddd"
+    },
+    {
+      "bytes": 13593,
+      "path": "workflow_addendum_r15.py",
+      "sha256": "98fa0726f54606a9bd32a2af5962e9a48620a8626d35cc3e0b9fcf39e55eb6f9"
+    }
+  ],
+  "frozenSourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
+  "getterSourceManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
+  "guardEntrypoint": "ignored_guard_r15.py",
+  "oracleCaseCount": 2,
+  "qualificationWorkflow": ".github/workflows/sol-control-addendum-r15.yml",
+  "schema": "sol-control-addendum-source-r15",
+  "testCount": 45
+}

@@ -1,0 +1,30 @@
+{
+  "changedFiles": [],
+  "executionPerformed": false,
+  "expectedCounterOutcome": {
+    "cases": {
+      "messageExact": true,
+      "symbolCalls": 1,
+      "toStringCalls": 0,
+      "valueOfCalls": 0
+    },
+    "outcome": "PASS",
+    "reason": "generic String invokes Symbol.toPrimitive exactly once"
+  },
+  "fixture": "narrow",
+  "fixtureHashes": {
+    "error.ts": "767f70327476fae872cf0e9b003565135fcdbcdb035220cb53fb9fb485c99f64",
+    "record.ts": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+  },
+  "replacement": null,
+  "schema": "sol-control-addendum-fixture-lineage-r15",
+  "sourceFixture": "script/sol-c2-supplement-r14/fixtures/narrow",
+  "sourceHashes": {
+    "error.ts": "767f70327476fae872cf0e9b003565135fcdbcdb035220cb53fb9fb485c99f64",
+    "record.ts": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b",
+    "sourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
+  },
+  "unchangedFiles": [
+    "record.ts"
+  ]
+}
