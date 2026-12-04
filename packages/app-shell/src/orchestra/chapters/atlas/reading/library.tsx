@@ -126,13 +126,11 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
           <nav aria-label={language.t("orchestra.atlas.reading.topics")}>
             <AtlasLink href={topicHref("")} current={!topic()}>
               <span>{language.t("orchestra.atlas.reading.allTopics")}</span>
-              <small>{number(props.index.indexed.length)}</small>
             </AtlasLink>
             <For each={topics()}>
               {([key, items]) => (
                 <AtlasLink href={topicHref(key)} current={topic() === key}>
                   <span>{language.t(topicLabels[items[0].document.scope])}</span>
-                  <small>{number(items.length)}</small>
                 </AtlasLink>
               )}
             </For>
@@ -146,7 +144,7 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
             <For each={topics()}>
               {([key, items]) => (
                 <option value={key}>
-                  {language.t(topicLabels[items[0].document.scope])} ({number(items.length)})
+                  {language.t(topicLabels[items[0].document.scope])}
                 </option>
               )}
             </For>

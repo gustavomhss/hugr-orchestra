@@ -295,3 +295,14 @@ As capturas permanecem locais. Identidades registradas para conferência:
 | Biblioteca escura, 860 px | `d9defbefc367d547210ceb5721ccfb62c41646a1af78e543e6df0c85ed4c290c` |
 | Trecho de fonte | `fc7cbdac19ce249c57b79dc0d713ef9b9d15836d6ac2f4053fc488adfbfc1c11` |
 | Memória do projeto | `44f817e60c7dc9bd19cced970784f06b74081273605b1406a2b1cd3584dd077a` |
+
+### Correção do modelo de Memória e de outros conflitos semânticos
+
+O responsável esclareceu que cada agente tem memória de projeto e memória por
+tarefa. A entrada de Memória passa a escolher o agente antes dessas duas
+leituras. Trocar de agente conserva a aba e limpa a tarefa e o checkpoint
+anteriores. O diário de entregas do repositório aparece em Atividade. A
+revisão também corrigiu a origem da Biblioteca Genesis, o estado de navegação
+fora do mapa, as descrições do mapa derivadas de candidatos, a autoridade
+ausente em Fatos e a apresentação dos alertas governantes em Ownership.
+Criticidade do território e autoridade sobre fatos têm rótulos próprios.

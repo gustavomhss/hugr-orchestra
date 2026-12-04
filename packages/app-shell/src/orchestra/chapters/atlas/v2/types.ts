@@ -108,6 +108,7 @@ export type AtlasOwnershipDocumentProps = {
     mode: "snapshot" | "current"
     summary?: string
     rules: readonly AtlasDocumentRule[]
+    gotchas?: readonly AtlasDocumentRule[]
     advisory: readonly AtlasFact[]
     unlinkedAdvisory?: readonly AtlasDocumentRule[]
     source?: AtlasSourceReference

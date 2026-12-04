@@ -1,6 +1,6 @@
 // Copy owned by the Atlas genesis view (A27). Keys: orchestra.atlas.genesis.<name>, English verbatim from specs/atlas-ui/mock.
 export const ATLAS_GENESIS_COPY = {
-  "orchestra.atlas.reading.title": "Knowledge library",
+  "orchestra.atlas.reading.title": "Genesis library",
   "orchestra.atlas.reading.allTopics": "All topics",
   "orchestra.atlas.reading.topics": "Topics",
   "orchestra.atlas.reading.observations": "Observations",
@@ -11,8 +11,6 @@ export const ATLAS_GENESIS_COPY = {
   "orchestra.atlas.reading.missing": "This item is unavailable in the current reading.",
   "orchestra.atlas.reading.singleDocument": "1 approved Genesis document",
   "orchestra.atlas.reading.nav": "Library",
-  "orchestra.atlas.reading.project": "Project",
-  "orchestra.atlas.reading.agents": "Agents",
   "orchestra.atlas.reading.deliveryEntry": "Pull request #{{id}}",
   "orchestra.atlas.genesis.knowledge.documents": "Documents",
   "orchestra.atlas.genesis.knowledge.topic": "Topic",
@@ -283,7 +281,7 @@ export const ATLAS_GENESIS_COPY = {
 
 
 export const ATLAS_GENESIS_COPY_BR: Record<keyof typeof ATLAS_GENESIS_COPY, string> = {
-  "orchestra.atlas.reading.title": "Biblioteca de conhecimento",
+  "orchestra.atlas.reading.title": "Biblioteca Genesis",
   "orchestra.atlas.reading.allTopics": "Todos os temas",
   "orchestra.atlas.reading.topics": "Temas",
   "orchestra.atlas.reading.observations": "Observações",
@@ -294,8 +292,6 @@ export const ATLAS_GENESIS_COPY_BR: Record<keyof typeof ATLAS_GENESIS_COPY, stri
   "orchestra.atlas.reading.missing": "Este item está indisponível na leitura atual.",
   "orchestra.atlas.reading.singleDocument": "1 documento aprovado do Genesis",
   "orchestra.atlas.reading.nav": "Biblioteca",
-  "orchestra.atlas.reading.project": "Projeto",
-  "orchestra.atlas.reading.agents": "Agentes",
   "orchestra.atlas.reading.deliveryEntry": "Pull request #{{id}}",
   "orchestra.atlas.genesis.knowledge.documents": "Documentos",
   "orchestra.atlas.genesis.knowledge.topic": "Tema",

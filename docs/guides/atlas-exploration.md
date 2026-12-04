@@ -44,8 +44,7 @@ Atlas opens the **Library**. Browse by topic or search for a document or observa
 its source and select an excerpt. **Back to results** returns to the search. The original approval and source
 record remain available from the document.
 
-Use **Code map** to investigate the repository structure. **Memory** lets you switch between the project logbook
-and agent checkpoints. **Facts** reads the project’s fact projection. In **Ownership**, choose a repository area
+Use **Code map** to investigate the repository structure. **Memory** opens the selected agent’s project rules or task checkpoints. **Activity** shows the project delivery log. **Facts** reads the project’s fact projection. In **Ownership**, choose a repository area
 to read its declared responsibility, policy and briefing. **Tools** contains
 queries, review, activity and operations. When the Genesis index cannot be verified, Knowledge shows its
 read status and offers a retry.

@@ -144,7 +144,7 @@ manifest is unavailable or the predecessor has changed.
 Open **Atlas → Library** and search by title, source path, observation or artifact key.
 Open an observation to inspect its source record and the preserved excerpts. Document links let you follow
 references to other approved results. **Code map** opens the repository structure. **Facts** reads the
-workspace fact projection and **Memory** includes the project logbook when records are available.
+workspace fact projection and **Memory** shows project rules and task checkpoints for the selected agent. **Activity** shows the project delivery log.
 
 Set `ORCHESTRA_ATLAS_GENESIS_CONFIG` to the absolute path of a JSON file in the environment of the Desktop
 process. If Desktop connects to a separately managed server, set it in that server's environment. The config

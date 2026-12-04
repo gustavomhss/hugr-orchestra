@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
+import { Option, Schema } from "effect"
 import { useLanguage } from "@/context/language"
 import type { AtlasModel } from "../atlas-model"
 import { Btn } from "../kit/controls"
@@ -7,6 +8,18 @@ import { Icon } from "../kit/chips"
 import { seatName } from "../kit/format"
 import { memoryTaskId, nativeHistory } from "./knowledge-data"
 import { KnowledgeEmpty } from "./knowledge-primitives"
+
+const deliveryEntry = Schema.decodeUnknownOption(
+  Schema.Struct({
+    prId: Schema.optional(Schema.String),
+    shipped: Schema.optional(Schema.String),
+    decisions: Schema.optional(Schema.String),
+    tradeoffs: Schema.optional(Schema.String),
+    risks: Schema.optional(Schema.String),
+    openThreads: Schema.optional(Schema.String),
+    links: Schema.optional(Schema.Array(Schema.String)),
+  }),
+)
 
 export function AtlasNativeHistory(props: {
   model: AtlasModel
@@ -64,53 +77,76 @@ export function AtlasNativeHistory(props: {
           {(stream) => (
             <section class="atk-history-stream" data-memory-member={stream.member}>
               <div class="atk-section-title">
-                <h3>{seatName(stream.member)}</h3>
+                <h3>
+                  {stream.member === "orch"
+                    ? language.t("orchestra.atlas.memory.projectLogbook")
+                    : seatName(stream.member)}
+                </h3>
                 <span>{language.t("orchestra.atlas.knowledge.recordCount", { count: stream.records.length })}</span>
               </div>
               <div class="atk-timeline">
                 <For each={stream.records.slice(0, page.count)}>
-                  {(record) => (
-                    <article class="atk-event" data-native-event={record.eventId}>
-                      <span class="atk-event-mark">
-                        <Icon name={record.kind === "task" ? "history" : "memory"} />
-                      </span>
-                      <div class="atk-event-copy">
-                        <header>
-                          <h3>{kind(record.kind)}</h3>
-                          <span class="atk-state">
-                            {language.t("orchestra.atlas.knowledge.sequence", { sequence: record.seq })}
-                          </span>
-                        </header>
-                        <Show when={memoryTaskId(record.entry)}>
-                          {(task) => (
-                            <button
-                              type="button"
-                              class="atk-history-task"
-                              onClick={() => props.onOpenTask(stream.member, task(), record.eventId)}
-                            >
-                              {task()}
-                              <Icon name="arrow" />
-                            </button>
-                          )}
-                        </Show>
-                        <p>{record.text || language.t("orchestra.atlas.knowledge.recordNoText")}</p>
-                        <Show when={record.scope}>
-                          <code>{record.scope}</code>
-                        </Show>
-                        <Show when={record.at}>
-                          <time>{record.at}</time>
-                        </Show>
-                        <details>
-                          <summary>
-                            {language.t("orchestra.atlas.knowledge.origin")}
-                            <Icon name="chev" />
-                          </summary>
-                          <code>{record.eventId}</code>
-                          <For each={record.refs}>{(ref) => <code>{ref}</code>}</For>
-                        </details>
-                      </div>
-                    </article>
-                  )}
+                  {(record) => {
+                    const delivery =
+                      record.kind === "logbook" ? Option.getOrUndefined(deliveryEntry(record.entry)) : undefined
+                    return (
+                      <article class="atk-event" data-native-event={record.eventId}>
+                        <span class="atk-event-mark">
+                          <Icon name={record.kind === "task" ? "history" : "memory"} />
+                        </span>
+                        <div class="atk-event-copy">
+                          <header>
+                            <h3>
+                              {delivery?.prId
+                                ? language.t("orchestra.atlas.reading.deliveryEntry", { id: delivery.prId })
+                                : kind(record.kind)}
+                            </h3>
+                            <span class="atk-state">
+                              {language.t("orchestra.atlas.knowledge.sequence", { sequence: record.seq })}
+                            </span>
+                          </header>
+                          <Show when={memoryTaskId(record.entry)}>
+                            {(task) => (
+                              <button
+                                type="button"
+                                class="atk-history-task"
+                                onClick={() => props.onOpenTask(stream.member, task(), record.eventId)}
+                              >
+                                {task()}
+                                <Icon name="arrow" />
+                              </button>
+                            )}
+                          </Show>
+                          <For
+                            each={[
+                              delivery?.shipped || record.text,
+                              delivery?.decisions,
+                              delivery?.tradeoffs,
+                              delivery?.risks,
+                              delivery?.openThreads,
+                            ].filter(Boolean)}
+                            fallback={<p>{language.t("orchestra.atlas.knowledge.recordNoText")}</p>}
+                          >
+                            {(text) => <p>{text}</p>}
+                          </For>
+                          <Show when={record.scope}>
+                            <code>{record.scope}</code>
+                          </Show>
+                          <Show when={record.at}>
+                            <time>{record.at}</time>
+                          </Show>
+                          <details>
+                            <summary>
+                              {language.t("orchestra.atlas.knowledge.origin")}
+                              <Icon name="chev" />
+                            </summary>
+                            <code>{record.eventId}</code>
+                            <For each={delivery?.links ?? record.refs}>{(ref) => <code>{ref}</code>}</For>
+                          </details>
+                        </div>
+                      </article>
+                    )
+                  }}
                 </For>
               </div>
               <Show when={stream.records.length > page.count}>

@@ -1,7 +1,7 @@
 // Copy owned by the Atlas memory view (A31). Keys: orchestra.atlas.memory.<name>, English verbatim from specs/atlas-ui/mock.
 export const ATLAS_MEMORY_COPY = {
   "orchestra.atlas.memory.eyebrow": "Atlas · Memory",
-  "orchestra.atlas.memory.projectLogbook": "Project logbook",
+  "orchestra.atlas.memory.projectLogbook": "Project delivery log",
   "orchestra.atlas.memory.role.backend": "Builds server and core",
   "orchestra.atlas.memory.role.jimmy": "Explores the codebase",
   "orchestra.atlas.memory.role.archie": "Plans the work",
@@ -41,6 +41,9 @@ export const ATLAS_MEMORY_COPY = {
   "orchestra.atlas.memory.status.paused": "Paused",
   "orchestra.atlas.memory.status.blocked": "Blocked",
   "orchestra.atlas.memory.project.title": "Project memory",
+  "orchestra.atlas.memory.agent.description": "Choose an agent to read the project rules and checkpoints recorded for that agent.",
+  "orchestra.atlas.memory.task.section": "Task memory",
+  "orchestra.atlas.memory.agent.unavailable": "This agent’s memory is unavailable.",
   "orchestra.atlas.memory.project.purpose": "What {{name}} carries into every request",
   "orchestra.atlas.memory.project.help":
     "Each member's header holds only its own rules, but memory is plain text in the worktree: anyone with the repository can read it.",
@@ -146,7 +149,7 @@ export const ATLAS_MEMORY_COPY = {
 
 export const ATLAS_MEMORY_COPY_BR: Record<keyof typeof ATLAS_MEMORY_COPY, string> = {
   "orchestra.atlas.memory.eyebrow": "Atlas · Memória",
-  "orchestra.atlas.memory.projectLogbook": "Diário do projeto",
+  "orchestra.atlas.memory.projectLogbook": "Diário de entregas do projeto",
   "orchestra.atlas.memory.role.backend": "Constrói servidor e core",
   "orchestra.atlas.memory.role.jimmy": "Explora a base de código",
   "orchestra.atlas.memory.role.archie": "Planeja o trabalho",
@@ -186,6 +189,9 @@ export const ATLAS_MEMORY_COPY_BR: Record<keyof typeof ATLAS_MEMORY_COPY, string
   "orchestra.atlas.memory.status.paused": "Pausadas",
   "orchestra.atlas.memory.status.blocked": "Bloqueadas",
   "orchestra.atlas.memory.project.title": "Memória do projeto",
+  "orchestra.atlas.memory.agent.description": "Escolha um agente para consultar as regras do projeto e os checkpoints registrados para ele.",
+  "orchestra.atlas.memory.task.section": "Memória por tarefa",
+  "orchestra.atlas.memory.agent.unavailable": "A memória deste agente está indisponível.",
   "orchestra.atlas.memory.project.purpose": "O que {{name}} leva para cada pedido",
   "orchestra.atlas.memory.project.help":
     "O cabeçalho de cada membro guarda só as próprias regras, mas a memória é texto simples no worktree: qualquer pessoa com o repositório pode lê-la.",

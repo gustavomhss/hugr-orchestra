@@ -1,74 +1,3 @@
-.atk-logbook {
-  padding: 16px var(--atw-section-gap, 24px) 4px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-raised);
-}
-.atk-logbook-entry {
-  border-block-start: 1px solid var(--mx-line);
-}
-.atk-logbook-entry > summary {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding-block: 12px;
-  list-style: none;
-  cursor: pointer;
-}
-.atk-logbook-entry > summary::-webkit-details-marker {
-  display: none;
-}
-.atk-logbook-entry > summary > span {
-  min-inline-size: 0;
-}
-.atk-logbook-entry > summary strong,
-.atlas-v2 .atk-logbook-entry > p {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.atk-logbook-entry > summary strong {
-  display: block;
-  font-size: var(--atv-control);
-  font-weight: 550;
-  line-height: 1.55;
-}
-.atk-logbook-entry:not([open]) > summary strong {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-.atk-logbook-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  color: var(--mx-dim);
-  font-size: var(--atv-meta);
-  overflow-wrap: anywhere;
-}
-.atlas-v2 .atk-logbook-entry > p {
-  margin-block-end: 12px;
-  font-size: var(--atv-control);
-}
-.atlas-v2 .atk-logbook-empty {
-  padding-block: 4px 16px;
-  color: var(--mx-dim);
-  font-size: var(--atv-control);
-}
-.atk-logbook-entry .atk-record-origin {
-  color: var(--mx-dim);
-}
-.atk-logbook-entry .atk-record-origin > summary {
-  font-size: var(--atv-meta);
-}
-.atk-logbook-entry[open] > summary > .wf-ic:last-child {
-  rotate: 180deg;
-}
-.atk-logbook-entry > summary > .wf-ic {
-  margin-block-start: 4px;
-  color: var(--mx-dim);
-}
 .atk-members {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -90,7 +19,7 @@
 .atk-members > button:hover {
   background: var(--mx-soft);
 }
-.atk-members > button[aria-current="page"] {
+.atk-members > button[aria-pressed="true"] {
   border-color: color-mix(in srgb, var(--mx-blue) 45%, var(--mx-line));
   background: var(--atv-selected);
 }
@@ -105,30 +34,10 @@
   color: var(--mx-dim);
   font-size: var(--atv-control);
 }
-.atk-members > button > span:nth-child(2) {
-  display: grid;
-  gap: 3px;
-  min-inline-size: 0;
-}
 .atk-members strong {
   font-size: var(--atv-control);
   font-weight: 550;
   overflow-wrap: anywhere;
-}
-.atk-members small {
-  color: var(--mx-dim);
-  font-size: var(--atv-meta);
-}
-.atk-member-count {
-  margin-inline-start: auto;
-  color: var(--mx-dim);
-  font-size: var(--atv-meta);
-}
-.atk-memory-overview {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
-  gap: 28px;
-  align-items: start;
 }
 .atk-memory-tasks > .atk-search {
   margin-block-end: 16px;
@@ -357,9 +266,6 @@
 @container atlas-v2 (max-width: 850px) {
   .atk-members {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .atk-memory-overview {
-    grid-template-columns: minmax(0, 1fr);
   }
   .atk-memory-detail {
     grid-template-columns: minmax(190px, 0.65fr) minmax(0, 1fr);

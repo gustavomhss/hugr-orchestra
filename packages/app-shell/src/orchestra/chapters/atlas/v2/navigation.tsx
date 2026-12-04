@@ -9,7 +9,9 @@ import { investigationHref } from "./state"
 import "./workspace.css"
 
 type CopyKey = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
-type DestinationId = AtlasViewId | "code-map"
+const INVESTIGATIONS = ["screens", "flows", "changes", "proposals"] as const
+type Investigation = (typeof INVESTIGATIONS)[number]
+type DestinationId = AtlasViewId | "code-map" | Investigation
 type Destination = { view: DestinationId; icon: AtlasIconName; label: CopyKey }
 
 const PRIMARY: readonly Destination[] = [
@@ -21,6 +23,10 @@ const PRIMARY: readonly Destination[] = [
 ]
 
 const TOOLS: readonly Destination[] = [
+  { view: "screens", icon: "dock", label: "orchestra.atlas.narrative.surface.screens" },
+  { view: "flows", icon: "workflow", label: "orchestra.atlas.narrative.surface.flows" },
+  { view: "changes", icon: "drift", label: "orchestra.atlas.narrative.surface.changes" },
+  { view: "proposals", icon: "stack", label: "orchestra.atlas.narrative.surface.proposals" },
   { view: "queries", icon: "search", label: "orchestra.atlas.v2.queries" },
   { view: "review", icon: "inbox", label: "orchestra.atlas.v2.nav.review" },
   { view: "activity", icon: "history", label: "orchestra.atlas.v2.nav.activity" },
@@ -38,7 +44,9 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
     props.route.view === "explore" &&
     (props.route.query.surface === "knowledge" || (!props.route.query.surface && props.route.query.corpus === "genesis"))
   const current = () => {
-    if (props.route.view === "unit" || (props.route.view === "explore" && !library())) return "code-map"
+    if (props.route.view === "explore" && !library())
+      return INVESTIGATIONS.find((surface) => surface === props.route.query.surface) ?? "code-map"
+    if (props.route.view === "unit") return "code-map"
     return props.route.view === "fact" ? "facts" : props.route.view
   }
   const pending = () => props.model?.curationCount() ?? 0
@@ -46,6 +54,8 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
   // A selected object is never converted into a destination's scope or filter.
   const href = (view: DestinationId) => {
     if (view === "code-map") return investigationHref(props.route, "explore", { surface: "map" })
+    if (view === "screens" || view === "flows" || view === "changes" || view === "proposals")
+      return investigationHref(props.route, "explore", { surface: view })
     if (view === "explore")
       return investigationHref(
         props.route,
@@ -55,7 +65,7 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
     return investigationHref(props.route, view)
   }
   const toolsActive = () =>
-    TOOLS.some((item) => item.view === props.route.view) || ["genesis", "how", "architecture"].includes(props.route.view)
+    TOOLS.some((item) => item.view === current()) || ["genesis", "how", "architecture"].includes(props.route.view)
 
   function navigate(event: MouseEvent, path: string) {
     if (

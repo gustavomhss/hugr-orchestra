@@ -83,7 +83,7 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
     await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
     const librarySearch = atlas.getByRole("searchbox", { name: "Buscar documentos e observações do Genesis" })
     await expect(librarySearch).toBeVisible()
-    await expect(atlas.getByRole("heading", { name: "Biblioteca de conhecimento", exact: true })).toBeVisible()
+    await expect(atlas.getByRole("heading", { name: "Biblioteca Genesis", exact: true })).toBeVisible()
     await expect(explorer).toBeHidden()
     await librarySearch.fill("recorded body")
     await atlas.getByRole("link", { name: new RegExp(approved.title) }).click()

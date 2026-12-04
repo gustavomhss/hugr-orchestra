@@ -3,7 +3,7 @@ import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
 import { FactList, NodeKind, ReadContext, SourceLink } from "./read-context"
-import type { AtlasExplorerNode, AtlasOwnershipDocumentProps, AtlasSourceReference } from "./types"
+import type { AtlasDocumentRule, AtlasExplorerNode, AtlasOwnershipDocumentProps, AtlasSourceReference } from "./types"
 import "./atlas-v2.css"
 import "./knowledge.css"
 import "./ownership.css"
@@ -77,6 +77,39 @@ export function AtlasOwnershipDocument(
     )
   }
 
+  function statements(rules: readonly AtlasDocumentRule[], title: string, empty: string) {
+    return (
+      <section class="atv-document-section">
+        <div class="atv-section-title">
+          <h3>{title}</h3>
+          <span>{rules.length}</span>
+        </div>
+        <ol class="atv-document-rules">
+          <For each={rules} fallback={<li class="atv-document-empty">{empty}</li>}>
+            {(rule) => (
+              <li>
+                <span class="atv-rule-tier">{rule.tier}</span>
+                <div>
+                  <Show when={rule.factKey} fallback={<p>{rule.claim}</p>}>
+                    {(key) => (
+                      <button type="button" class="atv-rule-link" onClick={() => props.onOpenFact(key())}>
+                        <span>{rule.claim}</span>
+                        <Icon name="arrow" />
+                      </button>
+                    )}
+                  </Show>
+                  <Show when={rule.source}>
+                    {(source) => <SourceLink source={source()} onOpen={props.onOpenSource} />}
+                  </Show>
+                </div>
+              </li>
+            )}
+          </For>
+        </ol>
+      </section>
+    )
+  }
+
   return (
     <div class="atlas-v2 atv-ownership-page" data-atlas-v2="ownership-document" data-scope-id={props.scope.id}>
       <header class="atv-page-head">
@@ -129,10 +162,7 @@ export function AtlasOwnershipDocument(
             {language.t("orchestra.atlas.knowledge.responsibility")}
           </h2>
           <p class="atv-note">{language.t("orchestra.atlas.knowledge.responsibilityNote")}</p>
-          <For
-            each={props.owners}
-            fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.owner.missing")}</p>}
-          >
+          <For each={props.owners} fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.owner.missing")}</p>}>
             {(owner) => (
               <div class="atk-owner-declaration">
                 <strong>{owner.name}</strong>
@@ -152,7 +182,7 @@ export function AtlasOwnershipDocument(
                 <dl>
                   <dt>{language.t("orchestra.atlas.knowledge.territory")}</dt>
                   <dd>{territory().name}</dd>
-                  <dt>{language.t("orchestra.atlas.knowledge.authority")}</dt>
+                  <dt>{language.t("orchestra.atlas.v2.territory.criticality")}</dt>
                   <dd>{territory().tier}</dd>
                 </dl>
                 <For each={territory().globs}>{(glob) => <code>{glob}</code>}</For>
@@ -222,39 +252,20 @@ export function AtlasOwnershipDocument(
                     )}
                   </Show>
 
-                  <section class="atv-document-section">
-                    <div class="atv-section-title">
-                      <h3>{language.t("orchestra.atlas.v2.document.rules")}</h3>
-                      <span>{document().rules.length}</span>
-                    </div>
-                    <ol class="atv-document-rules">
-                      <For
-                        each={document().rules}
-                        fallback={
-                          <li class="atv-document-empty">{language.t("orchestra.atlas.v2.document.noRules")}</li>
-                        }
-                      >
-                        {(rule) => (
-                          <li>
-                            <span class="atv-rule-tier">{rule.tier}</span>
-                            <div>
-                              <Show when={rule.factKey} fallback={<p>{rule.claim}</p>}>
-                                {(key) => (
-                                  <button type="button" class="atv-rule-link" onClick={() => props.onOpenFact(key())}>
-                                    <span>{rule.claim}</span>
-                                    <Icon name="arrow" />
-                                  </button>
-                                )}
-                              </Show>
-                              <Show when={rule.source}>
-                                {(source) => <SourceLink source={source()} onOpen={props.onOpenSource} />}
-                              </Show>
-                            </div>
-                          </li>
-                        )}
-                      </For>
-                    </ol>
-                  </section>
+                  {statements(
+                    document().rules,
+                    language.t("orchestra.atlas.v2.document.invariants"),
+                    language.t("orchestra.atlas.v2.document.noInvariants"),
+                  )}
+                  <Show when={document().gotchas}>
+                    {(gotchas) =>
+                      statements(
+                        gotchas(),
+                        language.t("orchestra.atlas.v2.document.gotchas"),
+                        language.t("orchestra.atlas.v2.document.noGotchas"),
+                      )
+                    }
+                  </Show>
 
                   <section class="atv-document-section">
                     <div class="atv-section-title">

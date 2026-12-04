@@ -10,6 +10,8 @@ import type {
   AtlasSourceReference,
 } from "./types"
 
+import { knowledgeState } from "./knowledge-data"
+
 type Translate = (key: keyof typeof ATLAS_WORKSPACE_COPY, values?: Record<string, string | number>) => string
 type Catalog = NonNullable<AtlasSnapshot["catalog"]>
 type CatalogNode = Catalog["nodes"][number]
@@ -78,8 +80,12 @@ export function createWorkspaceModel(model: AtlasModel, t: Translate) {
 
   function present(node: CatalogNode): AtlasExplorerNode {
     const attached = facts.get(node.id) ?? []
-    const definition = attached.find(
-      (fact) => fact.slot === "definition" && !fact.retired && (fact.file === node.path || fact.scope === node.path),
+    const admitted = attached.filter((fact) => fact.kind === "fact" && !fact.retired)
+    const definition = admitted.find(
+      (fact) =>
+        fact.slot === "definition" &&
+        knowledgeState(fact) === "current" &&
+        (fact.file === node.path || fact.scope === node.path),
     )
     return {
       id: node.id,
@@ -87,7 +93,7 @@ export function createWorkspaceModel(model: AtlasModel, t: Translate) {
       title: node.kind === "repo" ? model.R.project : node.label,
       kind: node.kind,
       fileCount: files.get(node.id) ?? 0,
-      factCount: knowledgeAvailable || attached.length ? attached.length : undefined,
+      factCount: knowledgeAvailable || admitted.length ? admitted.length : undefined,
       childCount: children.get(node.id)?.length ?? 0,
       indexed: node.indexed,
       ...(definition ? { purpose: { text: definition.claim, source: factSource(definition) } } : {}),
@@ -301,7 +307,7 @@ export function nativeOwnershipDocument(
   if (!result || result.state !== "ok" || result.readRefusal || !record(result.pack)) return
   const pack = result.pack
   if (typeof pack.unit !== "string" || !Array.isArray(pack.invariants) || !Array.isArray(pack.advisory)) return
-  const governing = pack.invariants.flatMap((item) => {
+  const governing = (items: unknown[]) => items.flatMap((item) => {
     if (
       !record(item) ||
       typeof item.nodeId !== "string" ||
@@ -343,7 +349,8 @@ export function nativeOwnershipDocument(
   return {
     mode: "current",
     summary: pack.unit,
-    rules: governing,
+    rules: governing(pack.invariants),
+    gotchas: Array.isArray(pack.gotchas) ? governing(pack.gotchas) : undefined,
     advisory,
     unlinkedAdvisory,
     source: { id: `own:${result.scope}`, label: result.tool, kind: "ownership" },

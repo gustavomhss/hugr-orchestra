@@ -63,6 +63,27 @@ describe("Atlas workspace catalogue projections", () => {
     expect(model!.detail("unknown/entry.rs")?.node.purpose).toBeUndefined()
   })
 
+  test("only a current admitted definition describes a code object", () => {
+    const snapshot = fixture()
+    const seed = atlasFixture().facts[0]
+    const file = "core/api.ts"
+    const stale = { ...seed, key: "stale", file, scope: file, slot: "definition", storedFreshness: "STALE" } as const
+    const candidate = { ...seed, key: "candidate", file, scope: file, slot: "definition", promoted: false } as const
+    const withoutDefinition = createWorkspaceModel(
+      createAtlasModel({ ...snapshot, facts: [stale], candidates: [candidate] }),
+      translate,
+    )
+    expect(withoutDefinition?.nodes.get(file)?.purpose).toBeUndefined()
+    expect(withoutDefinition?.nodes.get(file)?.factCount).toBe(1)
+    const current = { ...seed, key: "current", file, scope: file, slot: "definition", claim: "Admitted purpose" } as const
+    const published = createWorkspaceModel(
+      createAtlasModel({ ...snapshot, facts: [stale, current], candidates: [candidate] }),
+      translate,
+    )
+    expect(published?.nodes.get(file)?.purpose?.text).toBe("Admitted purpose")
+    expect(published?.nodes.get(file)?.factCount).toBe(2)
+  })
+
   test("known consumer paths use only returned dependency edges and retain partial coverage outside the closure", () => {
     const snapshot = fixture()
     const model = createWorkspaceModel(createAtlasModel(snapshot), translate)!
