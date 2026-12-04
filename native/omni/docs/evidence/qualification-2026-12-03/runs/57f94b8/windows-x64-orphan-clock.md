@@ -26,3 +26,5 @@ check for a unique root with the original PID and lower bound, in the Omni arm w
 An unmatched or ambiguous check consumes the registration. The exact original QA job for this correction
 was in progress when this note was recorded. The 16-sample control is diagnostic evidence.
 [Exact QA run 47262049639](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47262049639) · [x64 job 144803741817](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47262049639/job/144803741817)
+
+The original full and negative workloads passed on the correction. [Final QA and custody](windows-x64-qa.md)

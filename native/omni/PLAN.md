@@ -753,7 +753,7 @@ passou. O negativo observou sete dos dez órfãos injetados e reprovou.
 [Matriz de pacotes](docs/evidence/qualification-2026-12-03/runs/4d5b8b/package-matrix.md) · [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668) · [Recibo do QA x64](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md)
 
 O controle paralelo no Windows x64 confirma a janela de relógio na injeção TypeScript. A revisão
-`57f94b8` está no QA original. O controle ARM64 elaborado com Grok observou lookup, despacho e o marcador
+`57f94b8` passou no QA original, incluindo os dez órfãos do negativo. O controle ARM64 elaborado com Grok observou lookup, despacho e o marcador
 no shell instrumentado; o QA-C original segue aberto. O controle Darwin mantém o K4 do macOS bloqueado.
 [Registros e execuções](HANDOFF.md#controles-em-paralelo)
 

@@ -34,7 +34,8 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
 
 - **Windows x64** · O controle de relógio rejeitou 16/16 fixtures válidas pela janela original do Node. A
   criação nativa ficou 10,324–13,064 ms acima do limite superior. A correção de QA `57f94b8` usa o relógio
-  nativo só para o órfão injetado do teste TypeScript. [Controle e correção](docs/evidence/qualification-2026-12-03/runs/57f94b8/windows-x64-orphan-clock.md) · [QA original em execução](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47262049639)
+  nativo só para o órfão injetado do teste TypeScript. O QA original passou o positivo e o negativo com
+  dez de dez órfãos observados e nenhum restante. [Controle e correção](docs/evidence/qualification-2026-12-03/runs/57f94b8/windows-x64-orphan-clock.md) · [QA original](docs/evidence/qualification-2026-12-03/runs/57f94b8/windows-x64-qa.md)
 - **Windows ARM64** · O Grok propôs observar lookup e despacho dentro do PowerShell. O controle instrumentado
   capturou `QA42` e completou o cenário em Rust e TypeScript com as mesmas entradas e prazos. O resultado é
   diagnóstico e preserva o A/B anterior. Instalar a mesma instrumentação antes da leitura excedeu o prazo

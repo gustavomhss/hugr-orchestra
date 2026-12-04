@@ -1,0 +1,417 @@
+{
+  "source": {
+    "head": "57f94b8bc660c4e496a50e3e8f3b3b283719a98e",
+    "tree": "dc3dae9c3a05ba6dcedb53a937d820ba19d03b18",
+    "omniTree": "cdeb73c5d913ad7567e12ca4b4ed6b0b774ec6f8",
+    "prefix": "native/omni"
+  },
+  "run": 47262049639,
+  "job": 144803741817,
+  "artifact": {
+    "id": 15808337196,
+    "bytes": 5997762,
+    "sha256": "687ad84f6124768b23fe8b673193068bf253cd4e544f71eb61130eca87e25a3b",
+    "members": {
+      "dist/npm/proofs/win32-x64-msvc-bun.json": {
+        "bytes": 4770,
+        "sha256": "d1fa801ce7c837d1678430350f511f29269ad31a7a93204773842a4003e399ca"
+      },
+      "dist/npm/proofs/win32-x64-msvc-deno.json": {
+        "bytes": 4735,
+        "sha256": "187bbd8d176298b3d4c2a115e74a010c467cf3218c5bd970ff8d1f9fa70cb043"
+      },
+      "dist/npm/proofs/win32-x64-msvc-node.json": {
+        "bytes": 4731,
+        "sha256": "3691f778d7ebe1cb0d31a86926cc4930ce805e1f8019e625823d811a9653bbc6"
+      },
+      "dist/npm/tarballs/hugr-omni-0.1.0.tgz": {
+        "bytes": 33881,
+        "sha256": "cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12"
+      },
+      "dist/npm/tarballs/hugr-omni-win32-x64-msvc-0.1.0.tgz": {
+        "bytes": 2102922,
+        "sha256": "8dad63127b5860ada0d1a14108ca3131d42f8ee9748b0c8c50ccb2e7574df3fe"
+      },
+      "dist/omni/win32-x64-msvc/LICENSE-Microsoft-ConPTY.txt": {
+        "bytes": 1116,
+        "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+      },
+      "dist/omni/win32-x64-msvc/OpenConsole.exe": {
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      "dist/omni/win32-x64-msvc/conpty.dll": {
+        "bytes": 119608,
+        "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+      },
+      "dist/omni/win32-x64-msvc/hugr-omni-service.exe": {
+        "bytes": 360448,
+        "sha256": "b4598ba86eef8aef8592c0d74d076be7263e701cec1acf919c3e77944aaf3f16"
+      },
+      "dist/omni/win32-x64-msvc/hugr-omni-supervisor.exe": {
+        "bytes": 788480,
+        "sha256": "e97052931ed1273f9de0634a7c37013450a51be0cdd253773b449fc13a10d102"
+      },
+      "dist/omni/win32-x64-msvc/hugr_omni.node": {
+        "bytes": 2422272,
+        "sha256": "afea95f8b0e7147c06c163e7c0c8bb462a0199408c4845a2ade5bf7aef76ccb3"
+      },
+      "dist/omni/win32-x64-msvc/proof.json": {
+        "bytes": 3758,
+        "sha256": "dedfcbf1ad43b1f5472e154043b112a65c550e2915ca8720d19a0ae19defc615"
+      },
+      "qa/out/qa-ci/full/logs/rust-K6-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-A-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-A-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-B-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-B-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-C-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-D-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-D-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-E-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/rust-QA-E-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-K6-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-A-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-A-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-B-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-B-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-C-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-D-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-D-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-E-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/logs/ts-QA-E-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/full/report.json": {
+        "bytes": 299432,
+        "sha256": "b9e8511b0d49dc5876d076081346939eb43636461ef99f2542194a8b4b3a0fbc"
+      },
+      "qa/out/qa-ci/full/report.md": {
+        "bytes": 5040,
+        "sha256": "3c03d62dd4fa73ea3854efc165ee4518fc5de4d7b83ada50d14623dfdc3eb3fc"
+      },
+      "qa/out/qa-ci/full/stderr.log": {
+        "bytes": 6184,
+        "sha256": "20bd2ee3cc758fa1ca7a396a78784ec736b04440b3bd3a9592a5e4a1ea4861dd"
+      },
+      "qa/out/qa-ci/full/stdout.log": {
+        "bytes": 5041,
+        "sha256": "737cbed8edc93309c95b24dfb1082ac1f7003c1e6cae41da9c66f5bba293b0aa"
+      },
+      "qa/out/qa-ci/negative/logs/rust-K6-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-A-omni.log": {
+        "bytes": 46,
+        "sha256": "cc35c1a54a037ec1b9f2ba7927a919a931dbcb4fbf90517ac813cff4e3c5c61f"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-A-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-B-omni.log": {
+        "bytes": 46,
+        "sha256": "2872a34bb98c6231511fcda4134b8e5180e47ad3c50b5cb25555078e19e7c280"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-B-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-C-omni.log": {
+        "bytes": 46,
+        "sha256": "8faca130023f2467ba533dde1a43f3794096fabe4c9c1720c078064362bb0444"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-D-omni.log": {
+        "bytes": 46,
+        "sha256": "e6c90e6362d41071df1175c3b4e74748fbdf0ef2bb4f6273f46ea8095b588d03"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-D-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-E-omni.log": {
+        "bytes": 46,
+        "sha256": "9ed0dc4f01c5d4f66717699117cb67dd5c4a35378ee4680d6f2a4777e97b96c9"
+      },
+      "qa/out/qa-ci/negative/logs/rust-QA-E-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/ts-K6-omni.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-A-omni.log": {
+        "bytes": 41,
+        "sha256": "1c26c5326c473b64e4f261f8d29b20e3295d34045f4451288e16453d9705b9f0"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-A-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-B-omni.log": {
+        "bytes": 40,
+        "sha256": "282ab7f4638c1e6b0fe75aad39e9345cbe6810aa99853ae4b555b9970756a246"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-B-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-C-omni.log": {
+        "bytes": 41,
+        "sha256": "d5883586e6d45a4044e4a39432e52cfa981cb77c9ff97ec8573395dda7e21076"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-D-omni.log": {
+        "bytes": 40,
+        "sha256": "9bc6f9164c25c8e1b5f6eede651f9abdd76bb2875b5b17a3fd5e0adf06f9e320"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-D-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-E-omni.log": {
+        "bytes": 41,
+        "sha256": "d060aa714883ab83a909020cb237896bc93225715efa11a18e7957b46f088d15"
+      },
+      "qa/out/qa-ci/negative/logs/ts-QA-E-std.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "qa/out/qa-ci/negative/report.json": {
+        "bytes": 257096,
+        "sha256": "cd3e305da24dd30b4ae43b2d0e0763edd4f07e0bce16b3b75a5b1826f84e8726"
+      },
+      "qa/out/qa-ci/negative/report.md": {
+        "bytes": 3749,
+        "sha256": "276e7e96ac880d5d0c60f12c0065736f3921a4f9829338fa09ce7c737db6a5d3"
+      },
+      "qa/out/qa-ci/negative/stderr.log": {
+        "bytes": 4223,
+        "sha256": "247d63f7c92ad31a7152eacb37a69cfcc8264d76a728dc80ed6799152e91a544"
+      },
+      "qa/out/qa-ci/negative/stdout.log": {
+        "bytes": 3750,
+        "sha256": "14ea312cdc088a29af3cc35cbcf122d0128ee694a681c3822fcc4691ef40c9ba"
+      },
+      "qa/out/qa-ci/receipt.json": {
+        "bytes": 110299,
+        "sha256": "5f3c77ffeb34372b1b111dca0ce892d00f415ae8e60f45247624609022178ab6"
+      },
+      "target/release/omni-fixture.d": {
+        "bytes": 567,
+        "sha256": "813fb1dcae73285f99b525391035e501c252c7dba6345181a32b8553103cd180"
+      },
+      "target/release/omni-fixture.exe": {
+        "bytes": 459776,
+        "sha256": "82d3d22649dce252af75ff4d7d879714e90d9311bf27aa675c66e6893aab09a8"
+      },
+      "target/release/omni-qa.d": {
+        "bytes": 6620,
+        "sha256": "bdeeaffa94a2da92245964fff713df115413ef7dadd6ad181afd85591d90384c"
+      },
+      "target/release/omni-qa.exe": {
+        "bytes": 3812864,
+        "sha256": "340975c9122da4fb08d7b05d8ae06c44d69b859ea55bd93a86e55c9b8603b55f"
+      }
+    }
+  },
+  "phases": [
+    {
+      "name": "full",
+      "status": 0,
+      "elapsedMs": 1021248.1238000001,
+      "omniKpis": {
+        "rust": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 0,
+          "k1_tasks": 0,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 12,
+          "k3_stops": 16,
+          "k3_trees_survived": 0,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 132,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 249
+        },
+        "ts": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 0,
+          "k1_tasks": 0,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 15,
+          "k3_stops": 16,
+          "k3_trees_survived": 0,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 996,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 249
+        }
+      },
+      "soaks": [
+        {
+          "lang": "rust",
+          "workload": "K6",
+          "arm": "omni",
+          "records": 1,
+          "measuredSoakTasks": 1000,
+          "observedOrphans": 0
+        },
+        {
+          "lang": "ts",
+          "workload": "K6",
+          "arm": "omni",
+          "records": 1,
+          "measuredSoakTasks": 1000,
+          "observedOrphans": 0
+        }
+      ],
+      "verifiedOutputHashes": 24
+    },
+    {
+      "name": "negative",
+      "status": 1,
+      "elapsedMs": 575800.8351999999,
+      "omniKpis": {
+        "rust": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 5,
+          "k1_tasks": 5,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 13,
+          "k3_stops": 4,
+          "k3_trees_survived": 1,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 56,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 217
+        },
+        "ts": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 5,
+          "k1_tasks": 5,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 8,
+          "k3_stops": 4,
+          "k3_trees_survived": 1,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 856,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 217
+        }
+      },
+      "soaks": [
+        {
+          "lang": "rust",
+          "workload": "K6",
+          "arm": "omni",
+          "records": 1,
+          "measuredSoakTasks": 1000,
+          "observedOrphans": 0
+        },
+        {
+          "lang": "ts",
+          "workload": "K6",
+          "arm": "omni",
+          "records": 1,
+          "measuredSoakTasks": 1000,
+          "observedOrphans": 0
+        }
+      ],
+      "verifiedOutputHashes": 24
+    }
+  ],
+  "windowsK8": "PENDING_SEPARATE_K4",
+  "verifiedInvariantIdentities": 94
+}
