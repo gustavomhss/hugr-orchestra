@@ -54,13 +54,5 @@
     "Synthetic HTTP/SSE fixture",
     "No native write, installed Desktop or human acceptance is claimed"
   ],
-  "logExcerpt": {
-    "path": "historical-resume-baseline.log",
-    "transformations": [
-      "Selected test execution section",
-      "ANSI control sequences removed",
-      "Trailing whitespace removed"
-    ],
-    "originalJob": 145145063872
-  }
+  "originalJobLogUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362950587/job/145145063872"
 }

@@ -169,5 +169,18 @@
     "reviewer": "/root/atlas_ci_status",
     "verdict": "PASS",
     "scope": "Source identity, CI scope, reuse, negative baseline limits and remaining acceptance; no additional UI/native collection"
+  },
+  "documentationGuardCorrection": {
+    "initialCheckpoint": "38d16a3e405390b0ab81840cb1c6a4979b3473e4",
+    "negativeRuns": [
+      47368469913,
+      47368485938
+    ],
+    "finding": "agent-scratch",
+    "file": "historical-resume-baseline.log",
+    "resolution": "Removed raw tool-output log; retained the existing curated regression receipt and original job URL",
+    "ruleChanges": false,
+    "approvalLabels": false,
+    "productChanges": false
   }
 }

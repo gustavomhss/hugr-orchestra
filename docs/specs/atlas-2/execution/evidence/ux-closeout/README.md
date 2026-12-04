@@ -9,7 +9,7 @@ Fonte de produto: `e3c461cf1f5ccd40c8b4980f702664f4dec805a0`. O checkpoint que p
 - [Dois percursos nativos: revisão dos recibos e limites](native-review.json).
 - [Tipos e guards nas duas bases](types-guards.json).
 - [Composição com dev e identidade dos caminhos R36](integration.json).
-- [Baseline negativo da retomada histórica](historical-resume-baseline.json) e [trecho do log](historical-resume-baseline.log).
+- [Baseline negativo da retomada histórica](historical-resume-baseline.json) e [execução original](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362950587/job/145145063872).
 - [Revisão visual legível](VISUAL-REVIEW.md), [dados por imagem](visual-review.json) e [baseline visual](visual-baseline.json).
 - [Índice de originais preservados e hashes](saved-records.json).
 
