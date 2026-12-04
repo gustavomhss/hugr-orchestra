@@ -24,3 +24,17 @@ in-box control at the same package source still records four timeouts and remain
 The original diagnostic ZIP contains 12 members and 5,610 bytes. Its SHA-256 is
 `e3a8422785a3e6fca8243d55110d1f1c8a5f469d96f4c8f2ead09eed94cb4e8a`.
 [Original ZIP 15806713130](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47262419792/artifacts/15806713130)
+
+## Early hook setup control
+
+The follow-up moved the same hook and breakpoint before the first PSReadLine call. Legacy Windows PowerShell
+calibration completed. Both instrumented PTY workloads then reached the original 20-second initial prompt
+deadline without observing `QA> `. Neither runner sent the test command. Their raw traces have CPR with no
+PSReadLine or command-boundary observation. Rust counted zero task orphans and TypeScript counted two. Final
+leftovers were zero in both languages. [Hosted control](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47263282579)
+
+ZIP `15806459459` has ten CRC-valid members, 3,324 bytes and SHA-256
+`39ae872f27a901f7715fc3a714bb178454beb8dfb4ccf959e3997bd6a535fba9`.
+The early placement fails at readiness, so it supplies no command-dispatch comparison after the prompt.
+The original QA-C diagnosis and product correction remain open.
+[Artifact](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47263282579/artifacts/15806459459)
