@@ -11,7 +11,7 @@ const cpr = (row, col) => `\x1b[${row};${col}R`;
 
 test("the rendered Node prompt requires fresh cells and the active cursor", () => {
   for (const falsePrompt of [">\x1b[1;2H", ">\x1b[2;3H", "> different text\x1b[1;3H",
-    "\x1b]0;> \x07\x1b[1;3H", "\x1b[?25l>\x1b[1;3H", ">\x1b[1;3H\x1b[2J"]) {
+    "\x1b]0;> \x07\x1b[1;3H", "\x1b[?25l>\x1b[1;3H", ">\x1b[1;3H\x1b[2J", "\x1b[1t\x1b[1;3H"]) {
     const terminal = new Terminal();
     terminal.trackNodePrompt();
     terminal.push(falsePrompt);
@@ -20,7 +20,7 @@ test("the rendered Node prompt requires fresh cells and the active cursor", () =
 
   const terminal = new Terminal();
   terminal.trackNodePrompt();
-  const redraw = "\x1b[2J\x1b[3;1H\x1b[?25l>\x1b[K\r\n\x1b[K\r\n\x1b[3;3H\x1b[?25h";
+  const redraw = "\x1b[1t\x1b[2J\x1b[3;1H\x1b[?25l>\x1b[K\r\n\x1b[K\r\n\x1b[3;3H\x1b[?25h\x1b[1t";
   for (const byte of redraw) terminal.push(byte);
   assert(terminal.nodePrompt(0));
   const after = terminal.promptCheckpoint();
@@ -28,6 +28,13 @@ test("the rendered Node prompt requires fresh cells and the active cursor", () =
   assert(!terminal.nodePrompt(after));
   terminal.push("\x1b[30;1H>\x1b[K\r\n\x1b[29;3H");
   assert(terminal.nodePrompt(after));
+
+  for (const unsupported of ["\x1b[2t", "\x1b[8;24;80t", "\x1b[1;0t", "\x1b[?1t"]) {
+    const terminal = new Terminal();
+    terminal.trackNodePrompt();
+    terminal.push("> " + unsupported);
+    assert.throws(() => terminal.nodePrompt(0), /unknown CSI/, JSON.stringify(unsupported));
+  }
 });
 
 test("the retained r13 PTY bytes yield the six observed CPR positions across chunk boundaries", () => {
