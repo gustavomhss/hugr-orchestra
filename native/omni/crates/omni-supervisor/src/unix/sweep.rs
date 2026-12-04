@@ -31,7 +31,11 @@ impl Trees {
     }
 
     pub(super) fn sweep(&mut self, now: Instant, out: &mut Vec<Msg>) {
-        if now < self.next_scan {
+        #[cfg(target_os = "macos")]
+        let due = self.scan_due(now);
+        #[cfg(not(target_os = "macos"))]
+        let due = now >= self.next_scan;
+        if !due {
             return;
         }
         let ids: Vec<u64> = self
@@ -43,8 +47,16 @@ impl Trees {
         if ids.is_empty() {
             return;
         }
+        #[cfg(target_os = "macos")]
+        {
+            self.passive_scan_deferred = false;
+        }
         let sids: HashSet<i32> = ids.iter().filter_map(|id| Some(self.map.get(id)?.pid)).collect();
+        #[cfg(target_os = "macos")]
+        super::mac_pid_trace::mark("sup_inventory_begin", 0, sids.len().try_into().unwrap_or(u32::MAX));
         let inventory = self.inventory(&sids, false);
+        #[cfg(target_os = "macos")]
+        super::mac_pid_trace::mark("sup_inventory_end", 0, u32::from(inventory.is_some()));
         self.complete = inventory.is_some();
         let mut tx = Signals {
             pidfd: self.pidfd,

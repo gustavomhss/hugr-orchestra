@@ -1,6 +1,11 @@
 "use strict";
-const { existsSync, readFileSync } = require("node:fs");
+const { existsSync, readFileSync, writeFileSync } = require("node:fs");
 const { dirname, join } = require("node:path");
+
+const traceDir = process.platform === "darwin" && process.env.GITHUB_ACTIONS === "true"
+  ? process.env.HUGR_OMNI_MAC_PID_TRACE : undefined;
+const bindingTimes = [];
+if (traceDir) process.once("exit", () => writeFileSync(join(traceDir, `binding-${process.pid}.json`), JSON.stringify(bindingTimes), { flag: "wx" }));
 
 // The platform packages (ADR-0004) each hold the addon, supervisor and service for one OS/CPU/libc.
 const PLATFORMS = {
@@ -147,19 +152,25 @@ function withEnv(options = {}) {
   if (options === null || typeof options !== "object" || (options.inheritEnv !== undefined && options.inheritEnv !== true)) return options;
   const own = options.env;
   if (own !== undefined && own !== null && typeof own !== "object") return options;
-  const fold = process.platform === "win32" ? (name) => name.toUpperCase() : (name) => name;
   const env = {};
-  const spelled = new Map();
+  const spelled = process.platform === "win32" ? new Map() : undefined;
   const put = (name, value) => {
-    const key = fold(name);
-    const before = spelled.get(key);
-    if (before !== undefined) delete env[before];
-    spelled.set(key, name);
+    if (spelled === undefined) {
+      // Explicit overrides still move an inherited key to its assignment position.
+      delete env[name];
+    } else {
+      const key = name.toUpperCase();
+      const before = spelled.get(key);
+      if (before !== undefined) delete env[before];
+      spelled.set(key, name);
+    }
     env[name] = value;
   };
   for (const [name, value] of Object.entries(process.env)) {
     // Names the OS cannot carry as variables (Windows' per-drive `=C:`) stay out.
-    if (typeof value === "string" && name !== "" && !name.includes("=") && !name.includes("\0")) put(name, value);
+    if (typeof value !== "string" || name === "" || name.includes("=") || name.includes("\0")) continue;
+    if (spelled === undefined) env[name] = value;
+    else put(name, value);
   }
   for (const name of Object.keys(own ?? {})) {
     if (own[name] !== undefined) put(name, own[name]);
@@ -308,6 +319,15 @@ function start(method, command, args, options) {
   started = true;
   if (options != null && "memberIsolation" in Object(options) && native.supportsMemberIsolation?.() !== true) {
     throw refused("member isolation requires a compatible native addon");
+  }
+  if (traceDir && method === "spawn" && bindingTimes.length < 48) {
+    const begin = process.hrtime.bigint();
+    const inherited = withEnv(options);
+    const envDone = process.hrtime.bigint();
+    const child = native[method](command, args ?? [], inherited, cancelOf(options?.signal));
+    const nativeDone = process.hrtime.bigint();
+    bindingTimes.push({ envNs: Number(envDone - begin), nativeNs: Number(nativeDone - envDone) });
+    return child;
   }
   return native[method](command, args ?? [], withEnv(options), cancelOf(options?.signal));
 }

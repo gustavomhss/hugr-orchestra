@@ -110,6 +110,37 @@ fn p50(values: &mut [f64]) -> f64 {
     values.get(values.len() / 2).copied().unwrap_or(f64::NAN)
 }
 
+#[cfg(target_os = "macos")]
+pub(super) async fn mac_pid_phase(runner: &Runner) -> Result<(), String> {
+    if std::env::var("GITHUB_ACTIONS").as_deref() != Ok("true") || std::env::var_os("HUGR_OMNI_MAC_PID_TRACE").is_none() {
+        return Err("macOS hosted phase trace required".into());
+    }
+    let fixture = runner.setup.fixture.clone();
+    let rt = tokio::runtime::Handle::current();
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    std::thread::spawn(move || {
+        let result = (|| -> Result<_, String> {
+            let mut pairs = Vec::with_capacity(48);
+            for i in 0..48 {
+                let (omni, std) = if i % 2 == 0 {
+                    (rt.block_on(omni_once(&fixture))?, std_once(&fixture)?)
+                } else {
+                    let std = std_once(&fixture)?;
+                    (rt.block_on(omni_once(&fixture))?, std)
+                };
+                pairs.push(serde_json::json!({"omniNs": omni.0.as_nanos(), "stdNs": std.0.as_nanos()}));
+            }
+            rt.block_on(omni_once(&fixture))?; // Flush 48 caller samples outside the measured pairs.
+            Ok(pairs)
+        })();
+        let _ = tx.send(result);
+    });
+    let samples = tokio::time::timeout(Duration::from_secs(100), rx).await.map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())??;
+    println!("MAC_PID_PHASE={}", serde_json::json!({"pid": std::process::id(), "samples": samples}));
+    Ok(())
+}
+
 pub async fn soak(runner: &mut Runner) -> Result<(), String> {
     if runner.arm != Arm::Omni {
         return Err("K6 measures the library: omni only".into());

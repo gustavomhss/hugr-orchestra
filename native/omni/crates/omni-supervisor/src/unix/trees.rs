@@ -13,6 +13,9 @@ use super::exits::{exited_msg, wait_exit};
 use super::fork::{self, Held};
 use super::sys::Reserve;
 
+#[cfg(target_os = "macos")]
+mod macos;
+
 /// At most this many trees held, live or not yet released (ADR-0005 R1 admission limit, `docs/protocol.md`).
 pub(super) const MAX_TREES: usize = 4096;
 
@@ -66,6 +69,9 @@ pub(super) struct Trees {
     pub pidfd: bool,
     pub next_scan: Instant,
     pub pin_backoff: Duration,
+    /// An initial passive deadline that may be advanced to preserve admission headroom.
+    #[cfg(target_os = "macos")]
+    pub(super) passive_scan_deferred: bool,
     /// Set at host death: every tree, including one inserted later, is stopped with its grace from here.
     host_dead: Option<Instant>,
     pub reserve: Reserve,
@@ -87,6 +93,8 @@ impl Trees {
             pidfd,
             next_scan: Instant::now(),
             pin_backoff: PIN_MIN,
+            #[cfg(target_os = "macos")]
+            passive_scan_deferred: false,
             host_dead: None,
             reserve: Reserve::new(),
             complete: true,
@@ -163,6 +171,8 @@ impl Trees {
 
     /// Records root exits (without reaping) and sends `Exited` for roots that exec'd.
     pub(super) fn observe_exits(&mut self, out: &mut Vec<Msg>) {
+        #[cfg(target_os = "macos")]
+        let scheduled = self.next_wake();
         let mut changed = false;
         for (&id, t) in &mut self.map {
             if t.exit.is_none() && !t.gone {
@@ -175,6 +185,9 @@ impl Trees {
             exited_msg(id, t, out);
         }
         if changed {
+            #[cfg(target_os = "macos")]
+            self.schedule_exit_scan(scheduled, Instant::now());
+            #[cfg(not(target_os = "macos"))]
             self.scan_now();
         }
     }
@@ -182,6 +195,10 @@ impl Trees {
     pub(super) fn scan_now(&mut self) {
         self.next_scan = Instant::now();
         self.pin_backoff = PIN_MIN;
+        #[cfg(target_os = "macos")]
+        {
+            self.passive_scan_deferred = false;
+        }
     }
 
     /// Error pipes of roots whose exec result is pending.

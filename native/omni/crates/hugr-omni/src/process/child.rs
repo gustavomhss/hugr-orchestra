@@ -286,17 +286,30 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
+    #[cfg(target_os = "macos")]
+    {
+        client::mac_pid_trace::finish("host");
+        client::mac_pid_trace::mark("host_begin", 0, 0);
+    }
     let spec = spawn::prepare(req)?;
+    #[cfg(target_os = "macos")]
+    client::mac_pid_trace::mark("host_prepared", 0, spec.env.len().try_into().unwrap_or(u32::MAX));
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
     let grace = spec.grace;
     let spawned = client::spawn(spec)?;
+    #[cfg(target_os = "macos")]
+    client::mac_pid_trace::mark("host_reply", 0, spawned.pid);
     let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
+    #[cfg(target_os = "macos")]
+    client::mac_pid_trace::mark("host_readers_started", 0, child.pid);
     if opts.backpressure {
         child.inner.pumps.hold(); // before anyone can claim the output
     }
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
     memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);
+    #[cfg(target_os = "macos")]
+    client::mac_pid_trace::mark("host_ready", 0, child.pid);
     Ok(PipeChild { child })
 }
 
