@@ -52,6 +52,8 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
 - **macOS** · O controle Darwin mediu 864 chamadas e dez verificações por arquitetura. Nenhuma ação
   isolada gerou redução suficiente para o K4. As remoções de flags alteraram o comportamento do processo.
   A fila de resposta de PID custa cerca de 1–2 µs, e a limpeza ativa de descendentes continua obrigatória.
+  Os K4 históricos verde e vermelho usaram o mesmo supervisor e a mesma fixture em cada arquitetura.
+  As duas medianas Rust subiram entre rodadas, com preparação e hosts de QA diferentes.
   [Caminho crítico](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md) · [Atribuição Darwin](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-darwin-actions.md)
 
 ### Rodadas anteriores

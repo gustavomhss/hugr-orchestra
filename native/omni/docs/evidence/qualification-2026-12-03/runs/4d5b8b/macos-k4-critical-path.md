@@ -7,6 +7,27 @@ Rust PID by 110.542 µs on arm64 and 157.208 µs on x64. Node PID missed by 148.
 The review ran no original K4 and supplies no K4 verdict for `4d5b8b`.
 [Historical original K4](../d2ba7be/README.md#original-k4)
 
+## Comparison with the earlier passing run
+
+The two macOS architectures passed at `2343d319`. On each architecture, that run and `d2ba7be`
+used identical supervisor, fixture and service bytes, verified by SHA-256. The runner image,
+OS build and Rust version also matched. The Rust QA host and the Node addon had different hashes.
+Intel used Node 22.23.5 in the passing run and 22.23.2 in the failing run. ARM64 used the same
+Node binary in both runs. The `4d5b8b` installed package retained the `d2ba7be` supervisor bytes.
+[Passing receipts](../2343d319/README.md) · [Failing receipts](../d2ba7be/README.md) · [Installed packages](package-matrix.md)
+
+| Rust PID median | `2343d319` Omni | `d2ba7be` Omni | `2343d319` stdlib | `d2ba7be` stdlib |
+| --- | ---: | ---: | ---: | ---: |
+| ARM64 | 398.625 µs | 730.750 µs | 149.209 µs | 320.208 µs |
+| Intel | 2,449.206 µs | 3,321.769 µs | 1,976.666 µs | 2,531.649 µs |
+
+The passing run measured K4 after building the staged binaries, the QA host and the fixture. The
+failing run also ran installed Node, Bun and Deno verification and prepared the QA workspace before
+K4. Both arms became slower and the Omni overhead rose. The ARM64 one-minute load average was
+35.61 before Rust in the passing run and 16.38 in the failing run. The recorded load average alone
+cannot explain the increase, and the different preparation and client binaries prevent attribution
+to any one change. The passing verdict stays with `2343d319`.
+
 ## Retained trace bounds
 
 The phase diagnostic used instrumented checkout `379d9ea8be40c760697b6422043106cf757a3554`.
