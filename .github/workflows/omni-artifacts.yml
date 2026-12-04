@@ -283,7 +283,7 @@ jobs:
         run: |
           cargo build --locked --release -p omni-supervisor --no-default-features --bin hugr-omni-supervisor
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cargo build --locked --release -p hugr-omni-node
+          cargo build --locked --release -p hugr-omni-node -p omni-fixture
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item target/release/hugr_omni_node.dll target/release/hugr_omni.node
           if ((Test-Path target/release/conpty.dll) -or (Test-Path target/release/OpenConsole.exe)) { throw 'Unexpected vendor ConPTY sidecar' }
