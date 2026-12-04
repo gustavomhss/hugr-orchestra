@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "gate": "Seven-package combined types on workspace lifecycle product source B4",
+  "evidenceKind": "linux-typecheck",
+  "result": "PASS",
+  "admitted": true,
+  "sourceB4": {
+    "sha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "tree": "a639c021c696802283b8f99cec6427024aadaf60",
+    "parents": [
+      "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf"
+    ]
+  },
+  "snapshot": {
+    "sha": "fb83caf009e04ca3a6ddd7f685be329b9a9be199",
+    "tree": "448e469c80df6c750374b13234ef5076aeb93b64",
+    "parents": [
+      "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1"
+    ],
+    "checkedOutSha": "fb83caf009e04ca3a6ddd7f685be329b9a9be199",
+    "onlyDeltaFromSourceB4": [
+      ".ci-run.json"
+    ]
+  },
+  "request": {
+    "package": "app",
+    "packageSelector": "packages/app",
+    "directory": "packages/app-shell",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "--timeout",
+      "600000",
+      "-t",
+      "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+    ],
+    "env": {}
+  },
+  "requestSourceBytes": {
+    "bytes": 248,
+    "sha256": "9c7590b72a4e2dec8656b0b50427ba4e7057c368dc71fb34369832562f5c846c",
+    "gitBlob": "0fd4b79430e23c9629aad4ebca9633ddf02b1320"
+  },
+  "parsedRequestEqualsDispatch": true,
+  "run": {
+    "id": 47281664042,
+    "name": "test-ci",
+    "head_sha": "fb83caf009e04ca3a6ddd7f685be329b9a9be199",
+    "head_branch": "ci-run-linux-atlas-lifecycle-types-1ab5f4e3",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 9787,
+    "run_attempt": 1,
+    "created_at": "2026-12-04T06:29:05Z",
+    "updated_at": "2026-12-04T06:32:31Z",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47281664042",
+    "pull_requests": [],
+    "jobId": 144868505383,
+    "jobConclusion": "success",
+    "cleanupJobId": 144869915129,
+    "cleanupConclusion": "success",
+    "cleanupLimit": "Cleanup success alone does not prove snapshot ref absence; cleanup tolerates deletion errors."
+  },
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "os": "Ubuntu 24.04.5",
+    "runnerImage": "20261129.29.1",
+    "bun": "1.3.14 (0d9b296a)"
+  },
+  "counts": {
+    "selected": 1,
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "filteredOut": 2,
+    "testDurationMs": 97686.12,
+    "suiteDurationSeconds": 97.91,
+    "passedAt": "2026-12-04T06:32:19.3628717Z"
+  },
+  "packageCoverage": {
+    "completed": [
+      "schema",
+      "core",
+      "client",
+      "server",
+      "app-shell",
+      "session-ui",
+      "ui"
+    ],
+    "includesAppE2E": true,
+    "basis": "The selected combined test invokes each package typecheck sequentially; app-shell typecheck runs typecheck:e2e then tsgo -b. The entire selected case passed."
+  },
+  "qualificationReason": "B4 adds a workspace lifetime guard after the static review of late blocked callbacks. B3 passes remain intermediate. This fresh typecheck qualifies exact B4; UI32 and native UI/HttpApi require their separate B4 results.",
+  "priorEvidence": {
+    "B1Negative": {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b-evidence.json",
+      "bytes": 6926,
+      "sha256": "dc9b8093515e6c08dcba88417316702f8ebe36d101a4aba4e19ef648153d18f1"
+    },
+    "B3PassIntermediate": {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b3-evidence.json",
+      "bytes": 5212,
+      "sha256": "caa2a3e517e3158831897c84e54ea8eaa46eba096a3dfbcbadb8e5a79dfb28f8"
+    },
+    "retained": true
+  },
+  "omni": {
+    "nonceCount": 1,
+    "envOccurrences": 1,
+    "verdictCount": 1,
+    "nonceMatches": true,
+    "environmentMatches": true,
+    "verdict": [
+      {
+        "at": "2026-12-04T06:32:19.4678922Z",
+        "value": "not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni."
+      }
+    ],
+    "redactedOccurrences": 3,
+    "declaringTests": 0,
+    "spawns": 0,
+    "delegations": 0,
+    "applicable": false,
+    "nativeProof": false
+  },
+  "artifacts": [],
+  "sidecarsOutsideZip": [
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b4-144868505383.log",
+      "bytes": 67377,
+      "sha256": "987061d38e980c647464bdee27033740933bc29797592767e2ffad48fb585553"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b4-cleanup-144869915129.log",
+      "bytes": 2299,
+      "sha256": "f89b152a45af0e1ab6cfeb5c042705f8227f6f1e272ac7a3bbb27719ad720819"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-types-b4-metadata.json",
+      "bytes": 9097,
+      "sha256": "f2847ef958b408b46318c9f4d464a2b7b486df9115e2e8de8ce5227ca4c4e841"
+    }
+  ],
+  "limits": [
+    "This receipt is a type qualification of exact source B4, not UI/native/human acceptance.",
+    "Omni N/A with zero spawns provides no native positive-control proof.",
+    "UI32, the chapter-teardown regression and native UI/HttpApi retain their separate snapshots and receipts; typecheck alone proves none of their runtime outcomes.",
+    "No local tests/builds/servers or new CI dispatches were performed by this reviewer.",
+    "No live project or visual acceptance claim is supplied; performance and C05 remain closed, 2 s target pending acceptance, human sessions 0/5."
+  ]
+}

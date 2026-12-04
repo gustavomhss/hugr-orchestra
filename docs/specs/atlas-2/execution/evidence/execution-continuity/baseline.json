@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "gate": "Atlas execution continuity negative baseline",
+  "evidenceKind": "synthetic-ui-fixture",
+  "result": "EXPECTED_BASELINE_FAILURE",
+  "admitted": false,
+  "source": {
+    "productBaseline": "51b4ca993f6e5d5f03b7458d19ebd51168ff613b",
+    "sourceA": {
+      "sha": "edbb7006a4d35f3c54d0d8a79ea6130a12f7cc08",
+      "tree": "043c64e6c62afd86bed62fb7cbaede46ce3d4b25",
+      "parents": [
+        "51b4ca993f6e5d5f03b7458d19ebd51168ff613b"
+      ]
+    },
+    "sourceAChangedPaths": [
+      "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts"
+    ],
+    "productChanged": false,
+    "snapshot": {
+      "sha": "6888a377c8ae413b8f52aff4129ad5d95f12f609",
+      "tree": "1ad6693f0252b4e9d6d55c29b146ece5ba873611",
+      "parents": [
+        "edbb7006a4d35f3c54d0d8a79ea6130a12f7cc08"
+      ]
+    },
+    "snapshotChangedPaths": [
+      ".ci-run.json"
+    ],
+    "checkedOutSha": "6888a377c8ae413b8f52aff4129ad5d95f12f609",
+    "sourceProof": "GitHub commit parents, compare paths, main job checkout SHA and Playwright runtime metadata agree."
+  },
+  "run": {
+    "id": 47275556559,
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47275556559",
+    "head_sha": "6888a377c8ae413b8f52aff4129ad5d95f12f609",
+    "head_branch": "ci-run-linux-atlas-continuity-baseline-edbb7006",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-04T05:40:08Z",
+    "updated_at": "2026-12-04T05:43:32Z",
+    "run_number": 9774,
+    "run_attempt": 1,
+    "jobId": 144848337800,
+    "jobConclusion": "failure",
+    "cleanupJobId": 144849647180,
+    "cleanupConclusion": "success",
+    "cleanupLimit": "Cleanup step uses a tolerated failure; its success alone does not independently prove snapshot ref absence."
+  },
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "os": "Ubuntu 24.04.5",
+    "runnerImage": "20261129.29.1",
+    "browserProject": "chromium",
+    "playwrightVersion": "1.59.1",
+    "bundle": "production",
+    "workers": 1,
+    "retries": 0,
+    "repeatEach": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "locale": "pt-BR",
+    "colorScheme": "light"
+  },
+  "request": {
+    "package": "app",
+    "packageSelector": "packages/app",
+    "directory": "packages/app-shell",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-v2-execution-continuity.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "requestArtifact": {
+    "path": "test-ci-evidence/request.json",
+    "bytes": 343,
+    "sha256": "161d21f5d251b6ec3816a1857607297a7fa09e376069dd491c11c3b05b7b9bd3",
+    "parsedEqualsRemoteRequest": true,
+    "comparedField": "request",
+    "normalization": "test-ci-evidence/request.json is a validation envelope with request, platform, arch and sha; structural comparison of its request object with the remote .ci-run.json succeeds. Object key order differs (directory/packageSelector) without changing values.",
+    "envelope": {
+      "platform": "linux",
+      "arch": "x64",
+      "sha": "6888a377c8ae413b8f52aff4129ad5d95f12f609"
+    },
+    "gitBlobOfArtifactBytes": "bc9e8d7090e9059307c039c58c4107d3620f164e"
+  },
+  "execution": {
+    "selected": 4,
+    "executed": 4,
+    "passed": 0,
+    "failed": 4,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 4,
+    "durationMs": 101890.289,
+    "runErrors": [],
+    "setupAndBrowserStartup": "completed; all four tests reached their named UI assertions",
+    "buildEvidence": "Production config ran vite build then vite preview, and browser tests reached production UI. Bundler warnings were present; no build error."
+  },
+  "omni": {
+    "nonceCount": 1,
+    "verdictCount": 0,
+    "envOccurrenceCount": 2,
+    "verdicts": [],
+    "redactedOccurrences": 3,
+    "nativeProof": false,
+    "note": "Playwright lane produced no Omni positive-control verdict. Nonce generation alone is not native proof."
+  },
+  "artifact": {
+    "id": 15813725280,
+    "name": "playwright-ubuntu-24.04-1",
+    "githubDigest": "sha256:0082e69b864019a530988b5c6bf7ab992b9d065557dd6a51524ca9cd750642c1",
+    "expiredAtCollection": false,
+    "createdAt": "2026-12-04T05:43:23Z",
+    "expiresAt": "2026-12-11T05:43:22Z",
+    "path": "/workspace/scratch/a906f763ad4c/atlas-continuity-baseline-artifact.zip",
+    "bytes": 24737967,
+    "sha256": "0082e69b864019a530988b5c6bf7ab992b9d065557dd6a51524ca9cd750642c1",
+    "digestMatchesGitHub": true,
+    "members": 70,
+    "inventory": {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-continuity-baseline-artifact-inventory.json",
+      "bytes": 16117,
+      "sha256": "e072b6b928392dd2991e6166e683937b85b9bea2109fc482a94888e72798780b"
+    },
+    "directory": "/workspace/scratch/a906f763ad4c/atlas-continuity-baseline-artifact"
+  },
+  "cases": [
+    {
+      "title": "Atlas 2 keeps the same preparation in place while recording and rejecting a first execution @production-channel",
+      "testFile": "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "line": 17,
+      "status": "failed",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "startTime": "2026-12-04T05:42:24.482Z",
+      "durationMs": 13378,
+      "error": {
+        "message": "Error: expect(locator).not.toBeFocused() failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('.atw-panel-head strong')\nExpected: not focused\nReceived: focused\nTimeout:  10000ms\n\nCall log:\n  - Expect \"not toBeFocused\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('.atw-panel-head strong')\n    14 × locator resolved to <strong tabindex=\"-1\">Preparação de contexto</strong>\n       - unexpected value \"focused\"\n",
+        "line": 40,
+        "column": 31
+      },
+      "analysis": {
+        "finding": "Publishing the pending operation ID focuses the preparation heading.",
+        "reached": [
+          "Context preview prepared and execute activated from a visibly scrollable position.",
+          "URL contains the operation ID; preparation is busy; confirmation control is disabled."
+        ],
+        "stoppedAt": "Heading was focused, contrary to the continuity assertion at spec line 40.",
+        "notExecuted": [
+          "Scroll-position assertion after the operation ID update.",
+          "Blocked-admission response and URL-release assertions.",
+          "Positive captures and journey completion."
+        ]
+      },
+      "manifest": {
+        "automation": "INCOMPLETE",
+        "provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+        },
+        "positiveCaptures": 0,
+        "completedJourneys": 0,
+        "browserErrors": [],
+        "unexpectedEndpoints": [],
+        "requests": {
+          "GET /api/atlas/snapshot": 1,
+          "GET /api/atlas/review": 1,
+          "GET /api/atlas/genesis/knowledge": 1,
+          "POST /api/atlas/workspace/prepare": 1,
+          "POST /api/atlas/workspace/execute": 1,
+          "GET /api/atlas/workspace/operations/6f8c6af3-e6d4-4381-95d9-f8a0591a6252": 1
+        },
+        "executeResponseRecorded": [
+          false
+        ]
+      },
+      "artifactMembers": [
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+          "bytes": 2755,
+          "sha256": "5e3fce3e2f2d2f0e8d001a179eb4b48ef042029c259e7d62b046f31244876a44"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+          "bytes": 338523,
+          "sha256": "34a1a6eb3e45b3137bac26a73b3efdacc85e00fd2045b3d29a12792894ae47c4"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/error-context.md",
+          "bytes": 10785,
+          "sha256": "b0b0bda97a39cf45a8478a472678d4f8dcfc83d76516282ed07056a0b8227cc9"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/trace.zip",
+          "bytes": 2337833,
+          "sha256": "ca93416e4111d661abd59cf47ec31a20d62761f8db5f9e3d1536e06cd8dadc96"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/video.webm",
+          "bytes": 482805,
+          "sha256": "06d94d8854e4d0a52efe8fef03b2bba4bfd1a0ce6634c2bf7a539987136511dc"
+        }
+      ]
+    },
+    {
+      "title": "Atlas 2 reopens a locally retained preview after its first admission was rejected while closed @production-channel",
+      "testFile": "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "line": 75,
+      "status": "failed",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "startTime": "2026-12-04T05:42:39.428Z",
+      "durationMs": 13543,
+      "error": {
+        "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-summary h3')\nExpected: \"packages/app-shell/src/orchestra/chapters/atlas\"\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveText\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-summary h3')\n",
+        "line": 97,
+        "column": 58
+      },
+      "analysis": {
+        "finding": "Closing before first admission is rejected leaves a URL whose operation cannot restore the local preview.",
+        "reached": [
+          "Context preview prepared; execute requested with session destination and start=false.",
+          "Panel closed while pending; blocked response released and completed; Reabrir prévia clicked."
+        ],
+        "stoppedAt": "The expected preview summary was absent at spec line 97.",
+        "notExecuted": [
+          "Recovered prompt, error reason/details and available retry/discard assertions.",
+          "URL-release, absence-of-receipt and retained-identity assertions.",
+          "Positive capture and journey completion."
+        ]
+      },
+      "manifest": {
+        "automation": "INCOMPLETE",
+        "provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+        },
+        "positiveCaptures": 0,
+        "completedJourneys": 0,
+        "browserErrors": [],
+        "unexpectedEndpoints": [],
+        "requests": {
+          "GET /api/atlas/snapshot": 1,
+          "GET /api/atlas/review": 1,
+          "GET /api/atlas/genesis/knowledge": 1,
+          "POST /api/atlas/workspace/prepare": 1,
+          "POST /api/atlas/workspace/execute": 1,
+          "GET /api/atlas/workspace/operations/6497fd92-239c-439f-b8e5-da62057bd662": 2
+        },
+        "executeResponseRecorded": [
+          true
+        ]
+      },
+      "artifactMembers": [
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+          "bytes": 4048,
+          "sha256": "74237dca29384cbe90b20e8e894dd727a11431140364ff45c169395ec0b5d7a7"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+          "bytes": 295366,
+          "sha256": "061bea3cdf51cec37bfb28ba2ff5d22ff8fc6e4b44f0a9a654ef3350992e2dcc"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/error-context.md",
+          "bytes": 15186,
+          "sha256": "bd032c1867622a6aaf5718df34f3b20464a22bdf7f78b3e008722538d099269e"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/trace.zip",
+          "bytes": 2492548,
+          "sha256": "e85d1fea8e21aa418d896cbba6ed2fb39e527d3a89332a47493b16d8b2b129d0"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/video.webm",
+          "bytes": 417184,
+          "sha256": "9c6be12041c9615eb8bd3eead677875d49e76138a536b60934cdad3622a6c011"
+        }
+      ]
+    },
+    {
+      "title": "Atlas 2 reconciles uncertain context against its original intent after the reading changed @production-channel",
+      "testFile": "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "line": 129,
+      "status": "failed",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "startTime": "2026-12-04T05:42:54.350Z",
+      "durationMs": 12875,
+      "error": {
+        "message": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-notice').filter({ hasText: 'A leitura atual mudou.' })\nExpected pattern: /Reconcilie (?:a |esta )?mesma operação/\nReceived string:  \"A leitura atual mudou. Esta prévia conserva suas fontes de origem. Prepare outra prévia para usar a nova leitura.\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toContainText\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-notice').filter({ hasText: 'A leitura atual mudou.' })\n    14 × locator resolved to <div class=\"ath-notice\">…</div>\n       - unexpected value \"A leitura atual mudou. Esta prévia conserva suas fontes de origem. Prepare outra prévia para usar a nova leitura.\"\n",
+        "line": 143,
+        "column": 29
+      },
+      "analysis": {
+        "finding": "An uncertain context operation with changed reading is instructed to prepare another preview.",
+        "reached": [
+          "Activity entry opened the original operation and rendered its unknown receipt.",
+          "Exactly one changed-reading notice was present."
+        ],
+        "stoppedAt": "Notice said to prepare another preview instead of reconciling the same operation at spec line 143.",
+        "notExecuted": [
+          "Action enablement and pinned original-identity assertions.",
+          "Close/reopen and explicit reconciliation with the original intent.",
+          "Positive capture and journey completion."
+        ]
+      },
+      "manifest": {
+        "automation": "INCOMPLETE",
+        "provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+        },
+        "positiveCaptures": 0,
+        "completedJourneys": 0,
+        "browserErrors": [],
+        "unexpectedEndpoints": [],
+        "requests": {
+          "GET /api/atlas/snapshot": 1,
+          "GET /api/atlas/review": 1,
+          "GET /api/atlas/genesis/knowledge": 1,
+          "GET /api/atlas/workspace/activity": 1,
+          "GET /api/atlas/workspace/operations/synthetic-uncertain-old-reading-context": 1
+        },
+        "executeResponseRecorded": []
+      },
+      "artifactMembers": [
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+          "bytes": 2238,
+          "sha256": "10f118ee09f79405f21d08bc9098133dbee7bf75e35922d26cbbfbc5e3fab306"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+          "bytes": 330353,
+          "sha256": "67560e46bf1bb86a1a0a7e37eb9686687e83d52555dc3cc0acede46b89095146"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/error-context.md",
+          "bytes": 15779,
+          "sha256": "30824fb644f9985a6e95932011f5c09399ddaab3404fd0c95d0030b5ee1dd070"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/trace.zip",
+          "bytes": 1953120,
+          "sha256": "fc4c150c5f64a523ff37af0c1806ef6ed0c1926ad41ea24d55829d0e04285234"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/video.webm",
+          "bytes": 438743,
+          "sha256": "cbab3b6ea5eb503a594213df7a3c8be15efafd8f1bd4561c1c0b8df1ba8ee691"
+        }
+      ]
+    },
+    {
+      "title": "Atlas 2 reconciles uncertain resume against its original intent after the reading changed @production-channel",
+      "testFile": "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "line": 129,
+      "status": "failed",
+      "expectedStatus": "passed",
+      "outcome": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "startTime": "2026-12-04T05:43:08.633Z",
+      "durationMs": 12904,
+      "error": {
+        "message": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-notice').filter({ hasText: 'A leitura atual mudou.' })\nExpected pattern: /Reconcilie (?:a |esta )?mesma operação/\nReceived string:  \"A leitura atual mudou. Esta prévia conserva suas fontes de origem. Prepare outra prévia para usar a nova leitura.\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toContainText\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-notice').filter({ hasText: 'A leitura atual mudou.' })\n    14 × locator resolved to <div class=\"ath-notice\">…</div>\n       - unexpected value \"A leitura atual mudou. Esta prévia conserva suas fontes de origem. Prepare outra prévia para usar a nova leitura.\"\n",
+        "line": 143,
+        "column": 29
+      },
+      "analysis": {
+        "finding": "An uncertain resume operation with changed reading is instructed to prepare another preview.",
+        "reached": [
+          "Activity entry opened the original operation and rendered its unknown receipt.",
+          "Exactly one changed-reading notice was present."
+        ],
+        "stoppedAt": "Notice said to prepare another preview instead of reconciling the same operation at spec line 143.",
+        "notExecuted": [
+          "Action enablement, origin-session/checkpoint and pinned-identity assertions.",
+          "Close/reopen and explicit reconciliation with the original intent.",
+          "Positive capture and journey completion."
+        ]
+      },
+      "manifest": {
+        "automation": "INCOMPLETE",
+        "provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "d6ae19444edc12832670e7c9c460953ead0e6fbaffb43ae9a1aa305c6986c134"
+        },
+        "positiveCaptures": 0,
+        "completedJourneys": 0,
+        "browserErrors": [],
+        "unexpectedEndpoints": [],
+        "requests": {
+          "GET /api/atlas/snapshot": 1,
+          "GET /api/atlas/review": 1,
+          "GET /api/atlas/genesis/knowledge": 1,
+          "GET /api/atlas/workspace/activity": 1,
+          "GET /api/atlas/workspace/operations/synthetic-uncertain-old-reading-resume": 1
+        },
+        "executeResponseRecorded": []
+      },
+      "artifactMembers": [
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+          "bytes": 2237,
+          "sha256": "71d200d49775992b901cb0136dbbba45c6de07b93a8cd9258dc8365bdb2f07ad"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+          "bytes": 329933,
+          "sha256": "10867cd6e7a1846ca11ca4138171b1897b60b110b433af48ec979a34cc3b3a48"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/error-context.md",
+          "bytes": 15778,
+          "sha256": "ea0e8fcc50a04d9bf6be2e27be8150347a1a3abe2251f1db8af58595f35bb48e"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/trace.zip",
+          "bytes": 1883322,
+          "sha256": "4fa30db4c01e40f6515b8bbbb4d49d5a89e5cbb2143d5b3649f55b1588440000"
+        },
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/video.webm",
+          "bytes": 417377,
+          "sha256": "b91cfeab882af1f1950266f5dab8b964f1ec19a5b408c2990b4a9b4a907eb709"
+        }
+      ]
+    }
+  ],
+  "sidecarsOutsideZip": [
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-continuity-baseline-144848337800.log",
+      "bytes": 125610,
+      "sha256": "b1514bdbfdf93ff2bd8663daa30f412581e3cede9fa648df49053271210268dd"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-continuity-baseline-cleanup-144849647180.log",
+      "bytes": 2304,
+      "sha256": "cde365f5d47d044f2b0799d406e77032bf3b82f2943b2565999bc3f51c7fdf26"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-continuity-baseline-metadata.json",
+      "bytes": 10695,
+      "sha256": "2d736729e72e02f1788e7323c633b77cb9c14eb92d1139b6b0532163ac97bc35"
+    }
+  ],
+  "claimLimits": [
+    "Four negative synthetic UI observations; no completed positive journey in this run.",
+    "No host-native execution, file materialization, archived corpus, live project or human validation supplied by this baseline.",
+    "No native Omni verdict is present; nonce generation is not native proof.",
+    "The later A/B navigation race regression was added after source A and is not part of these four cases.",
+    "All test/build execution occurred in GitHub Actions Linux; only static review and artifact analysis occurred locally.",
+    "C05 remains closed; performance remains closed/not certified; 2 s target pending acceptance; human 0/5 and visual acceptance not granted."
+  ],
+  "sourceRequestBytes": {
+    "gitBlob": "2db2e26ebf556386480762ccd7481cadad54a391",
+    "sha256": "39e1a83323f858b3220ee1d4a1f254cd2b7a544e18842bc86de63fe44f621e86",
+    "bytes": 251,
+    "source": "GitHub contents API for .ci-run.json at snapshot 6888a377c8ae413b8f52aff4129ad5d95f12f609"
+  }
+}

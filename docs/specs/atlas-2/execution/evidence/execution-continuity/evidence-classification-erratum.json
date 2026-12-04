@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "recordType": "explicit-analysis-classification-erratum",
+  "affectedRun": 47276473760,
+  "source": {
+    "sha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+    "tree": "c42c329bf46553e8c8340ee350a8e66216836b39"
+  },
+  "snapshot": {
+    "sha": "ef088a7e4839342686d7e933377f990f345856f0",
+    "branch": "ci-run-linux-atlas-continuity-journeys-1b5b4a1b"
+  },
+  "affectedSummary": {
+    "path": "/workspace/scratch/a906f763ad4c/atlas-continuity-artifacts-47276473760/journeys-summary.json",
+    "bytes": 87374,
+    "sha256": "09b5bbf6f29fa46a13eac6fe87f84bf326ecc1a87dc0a4b799437293f16a8a77",
+    "modified": false
+  },
+  "incorrectField": {
+    "path": "limits.archivedCorpusReplayCases",
+    "recordedValue": 1
+  },
+  "correction": {
+    "archivedCorpusReplayCases": 0,
+    "derivedNativeReadingCorpusCases": 1,
+    "syntheticUiCases": 29,
+    "totalCases": 30
+  },
+  "reason": "The native UI reading case copied 11 files from the executed repository checkout into an isolated temporary integration corpus and used the generated native surface. It did not replay the archived Genesis collection. The four Genesis cases use synthetic-ui-fixture provenance. The earlier field conflated derived-source integration with archived-corpus replay.",
+  "supportingEvidence": {
+    "nativeManifest": {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "bytes": 109736,
+      "sha256": "812f18374b4f23f8256c22c33ebe06e61f73ae80e40b59d63d830eaa1db1beca",
+      "source": "workflow-artifact member",
+      "kind": "native-integration-on-derived-source-corpus",
+      "sourceFiles": 11,
+      "productionStore": false,
+      "ownReadManifest": null,
+      "ownReadLimit": "Current native briefing is not bound to the catalog snapshot manifest; UI must show unknown coverage and unverified publication/delivery",
+      "captures": 12,
+      "panelCaptures": 2,
+      "agentDeliveryProven": false,
+      "declaredTestAuthority": {
+        "actor": "atlas-ci@example.invalid",
+        "owner": "atlas-integration-reviewer",
+        "tier": "T2",
+        "productionAuthority": false
+      },
+      "browserErrors": [],
+      "publicationVerification": "not-performed"
+    },
+    "genesisProvenanceKinds": [
+      "synthetic-ui-fixture"
+    ],
+    "fixturePath": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+    "fixtureBlobAtExecutedSource": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a"
+  },
+  "runtimeOutcomeUnchanged": {
+    "result": "clean",
+    "admitted": true,
+    "executed": 30,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 30,
+    "unapproved": [],
+    "passed": 30,
+    "failed": 0
+  },
+  "rawArtifactAndLogsModified": false,
+  "scope": "Classification correction only. UI30 remains intermediate evidence and is not the final gate after the later feedback product fix. UI31 is independently executed on 24b33e5b/aa2286cf.",
+  "limitations": {
+    "newArchivedCorpusEvidence": false,
+    "liveInstalledDesktopEvidence": false,
+    "humanAcceptance": "NOT_GRANTED"
+  }
+}

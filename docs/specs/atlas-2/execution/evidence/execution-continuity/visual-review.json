@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPLETE_FOR_DECLARED_SCOPE",
+  "reviewer": "root assistant, direct image inspection",
+  "observations": [
+    {
+      "run": 47275556559,
+      "sourceSha": "edbb7006a4d35f3c54d0d8a79ea6130a12f7cc08",
+      "kind": "baseline-negative-diagnostic",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "file": "screenshots/baseline-focus-before.png",
+      "sha256": "34a1a6eb3e45b3137bac26a73b3efdacc85e00fd2045b3d29a12792894ae47c4",
+      "observed": "Focus outline remains on the heading during the pending attempt; the action below is no longer in view.",
+      "acceptance": false
+    },
+    {
+      "run": 47275556559,
+      "sourceSha": "edbb7006a4d35f3c54d0d8a79ea6130a12f7cc08",
+      "kind": "baseline-negative-diagnostic",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "file": "screenshots/baseline-rejected-reopen-before.png",
+      "sha256": "061bea3cdf51cec37bfb28ba2ff5d22ff8fc6e4b44f0a9a654ef3350992e2dcc",
+      "observed": "Reopening shows operation unavailable instead of the retained local preview.",
+      "acceptance": false
+    },
+    {
+      "run": 47276473760,
+      "sourceSha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "kind": "intermediate-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/atlas-v2-synthetic-uncertain-context-changed-reading-1440-light.png",
+      "file": "screenshots/intermediate-uncertain-context.png",
+      "sha256": "a09105d34ed8be3ca2c4b2ea6a487569f7fe46647dc5cca3bbb1201c1ce61c03",
+      "observed": "Changed-reading copy directs reconciliation of the same context; the uncertainty notice remains separate.",
+      "acceptance": false
+    },
+    {
+      "run": 47276473760,
+      "sourceSha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "kind": "intermediate-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/atlas-v2-synthetic-uncertain-resume-changed-reading-1440-light.png",
+      "file": "screenshots/intermediate-uncertain-resume.png",
+      "sha256": "2ddc04eaf3a3918975017b20fd4ef26143c334b5ac4ade0bf12b505f4cbd88a1",
+      "observed": "Changed-reading copy directs reconciliation of the same resume; origin-bound mode is visible.",
+      "acceptance": false
+    },
+    {
+      "run": 47276473760,
+      "sourceSha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "kind": "intermediate-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-execution-keeps-reading-position-1440-light.png",
+      "file": "screenshots/intermediate-execution-position.png",
+      "sha256": "2ac710f0aee05cb55da8778d29fa1b868d4a2e0da8e43a2c36f7477a89b83348",
+      "observed": "Pending action remains in the scrolled panel without a heading focus outline.",
+      "acceptance": false
+    },
+    {
+      "run": 47276473760,
+      "sourceSha": "1b5b4a1b2b56e9a357ab2bb945bd1e649919b6e4",
+      "kind": "intermediate-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-rejected-admission-keeps-reading-position-1440-light.png",
+      "file": "screenshots/intermediate-refusal-offscreen.png",
+      "sha256": "e6a08b62105b0c1c97b6c33166e63de146602be74b2550787510cb75496449ae",
+      "observed": "The rejected action is enabled again, but its alert is outside this captured viewport; this observation motivated the A2 negative and B3 fix.",
+      "acceptance": false
+    },
+    {
+      "run": 47278941962,
+      "sourceSha": "f670b5483c4cb9c98f67836b696dabf875f7a955",
+      "kind": "feedback-baseline-incomplete",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-execution-feedback-blocked-at-action-1440-light.png",
+      "file": "screenshots/baseline-feedback-offscreen.png",
+      "sha256": "734d7249a7cfb124e7f96696a31749a806a3473e0e732bb8ec25e966c2ee81a6",
+      "observed": "The refusal is absent from the visible panel although the retry is shown; the subsequent viewport assertion recorded ratio zero.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-execution-feedback-before-admission-1440-light.png",
+      "file": "screenshots/b3-ui-execution-feedback-before-admission.png",
+      "sha256": "c828344de7cf67c97c9ef5ede30c7aa27eb25b600f19889049b1c6006a0e9e00",
+      "observed": "The action is visible at the bottom of the long reviewed preparation before execution; the title is not the focused target.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-execution-feedback-blocked-at-action-1440-light.png",
+      "file": "screenshots/b3-ui-execution-feedback-blocked-at-action.png",
+      "sha256": "3b9997894241f161e677dc81de9a60ba96363426f8945b13e72474bbd9d5dcd5",
+      "observed": "The red refusal, reason disclosure and retry action are fully visible together. The screenshot was captured before any locator action on the alert; viewport assertions and keyboard/retry checks passed separately.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/atlas-v2-synthetic-uncertain-context-changed-reading-1440-light.png",
+      "file": "screenshots/b3-ui-uncertain-context-changed-reading.png",
+      "sha256": "a09105d34ed8be3ca2c4b2ea6a487569f7fe46647dc5cca3bbb1201c1ce61c03",
+      "observed": "Both current-reading-changed and uncertain-result messages instruct reconciliation of the same operation. The original scope and member remain visible.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/atlas-v2-synthetic-uncertain-resume-changed-reading-1440-light.png",
+      "file": "screenshots/b3-ui-uncertain-resume-changed-reading.png",
+      "sha256": "2ddc04eaf3a3918975017b20fd4ef26143c334b5ac4ade0bf12b505f4cbd88a1",
+      "observed": "The selected checkpoint and resume source remain visible; the changed-reading message directs reconciliation of the same operation.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-execution-keeps-reading-position-1440-light.png",
+      "file": "screenshots/b3-ui-execution-keeps-reading-position.png",
+      "sha256": "2ac710f0aee05cb55da8778d29fa1b868d4a2e0da8e43a2c36f7477a89b83348",
+      "observed": "The panel remains at the reviewed action while Confirmando operação is disabled; the heading has no focus outline.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-rejected-admission-keeps-reading-position-1440-light.png",
+      "file": "screenshots/b3-ui-rejected-admission-keeps-reading-position.png",
+      "sha256": "3b9997894241f161e677dc81de9a60ba96363426f8945b13e72474bbd9d5dcd5",
+      "observed": "Refusal is visible immediately above the next explicit action in the same scrolled panel; no success receipt appears in this frame.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/atlas-v2-synthetic-rejected-admission-reopened-preview-1440-light.png",
+      "file": "screenshots/b3-ui-rejected-admission-reopened-preview.png",
+      "sha256": "7326f9756d520965ec70ae9ff14c3f9b3fa1ac744d42818619b1cf67ff434bef",
+      "observed": "Reopened local preview shows its refusal and disclosed synthetic reason before the original scope/member. Full content and no receipt are established by E2E assertions.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-f6db4-ted-late-production-channel-chromium/atlas-v2-synthetic-late-rejection-preserves-other-operation-1440-light.png",
+      "file": "screenshots/b3-ui-late-rejection-preserves-other-operation.png",
+      "sha256": "516b2cf182001f26c5ad9b0239b57c750ed62efabb597b271eb8637d989650c5",
+      "observed": "The historical operation remains open over Activity with its own uncertain result and source disclosure; identity and no cross-overwrite are established by the request/DOM assertions.",
+      "acceptance": false
+    },
+    {
+      "run": 47279061036,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-f6db4-ted-late-production-channel-chromium/atlas-v2-synthetic-late-rejection-restored-from-history-1440-light.png",
+      "file": "screenshots/b3-ui-late-rejection-restored-from-history.png",
+      "sha256": "88bd9c1b5188570a4657546b5b453bde4353fe41660c174f6105f0e097075a99",
+      "observed": "Back navigation restored the locally retained preparation with its own refusal and reason; no persisted host receipt is claimed.",
+      "acceptance": false
+    },
+    {
+      "run": 47279067732,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "file": "screenshots/b3-atlas-own-native-reviewed-preview.png",
+      "sha256": "ccfc17cff25b9f8ca7459ecc200343f93e3b857fbae4041fc1d77dce2be7e45a",
+      "observed": [
+        "Ownership selecionado para atlas-route.ts, com responsabilidade declarada e acesso pela política em seções distintas.",
+        "Painel Arquivos locais de Ownership, etapas Preparar/Revisar/Gravar arquivos, estado Pronto para revisão e indicação de que commit, publicação de branch e pull request são separados.",
+        "Conteúdo nativo da prévia visível; nenhum texto de entrega a Session nesse enquadramento."
+      ],
+      "limits": [
+        "O botão Gravar arquivos revisados e os corpos dos três arquivos estão abaixo ou fora do enquadramento. A revisão dos bytes e a ação de gravação vêm das asserções/recibos do E2E.",
+        "A indicação de etapa não constitui revisão ou aceite humano."
+      ],
+      "controlledScrollTarget": ".ath-summary",
+      "acceptance": false
+    },
+    {
+      "run": 47279067732,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "file": "screenshots/b3-atlas-own-native-files-materialized.png",
+      "sha256": "d6a937661dad5b399efc25fa8487c26ec77251dda6f044cad6d55ee7be1bc1d5",
+      "observed": [
+        "Cabeçalho Arquivos locais de Ownership e recibo Arquivos locais confirmados.",
+        "Corpo do recibo confirma materialização local e separa publicação em Git.",
+        "Identidade da operação f2817110-ee57-484d-a105-fa12925311f8 e três caminhos de arquivo estão visíveis.",
+        "Limites da leitura histórica permanecem visíveis acima do recibo."
+      ],
+      "limits": [
+        "A captura é tomada após scroll explícito do teste; não demonstra posicionamento automático do recibo.",
+        "Bytes gravados e leitura nativa subsequente são demonstrados pelos recibos e pelo teste, não pela imagem."
+      ],
+      "controlledScrollTarget": ".ath-receipt[data-state=\"materialized\"]",
+      "acceptance": false
+    },
+    {
+      "run": 47279067732,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "file": "screenshots/b3-atlas-own-native-activity-receipt.png",
+      "sha256": "01b7ffcdb386ec02ea6a3bedcc4f859d047da1f804036979ae35fbdc03cdd321",
+      "observed": [
+        "Página Atividade com uma entrada Arquivos locais de Ownership, estado de gravação no worktree e três caminhos.",
+        "Ação Abrir operação registrada acessível no enquadramento.",
+        "Abaixo, Memória registrada conserva aviso de que esses registros não confirmam entrega a uma sessão."
+      ],
+      "limits": [
+        "Recibo da operação está recolhido; identidade e vínculo exato são demonstrados pela requisição real e pelo DOM/E2E.",
+        "Nenhuma alegação de que esse registro veio de dados ao vivo ou de trabalho humano."
+      ],
+      "controlledScrollTarget": "article[data-operation-id]",
+      "acceptance": false
+    },
+    {
+      "run": 47279067732,
+      "sourceSha": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+      "kind": "intermediate-b3-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "file": "screenshots/b3-atlas-own-native-historical-recovery.png",
+      "sha256": "8436602f334bfc06dde6ed1731646a0733d3e7bd2195a13097fc6bc0b2ffb358",
+      "observed": [
+        "Painel Arquivos locais de Ownership sobre a página Atividade.",
+        "Recibo local completo, mesma identidade de operação e os mesmos três caminhos de saída.",
+        "Ação Descartar prévia visível após o recibo; não há ação de sessão, gravação ou reconciliação neste enquadramento."
+      ],
+      "limits": [
+        "Preservação da edição posterior, ausência de nova escrita e contexto de navegador novo dependem dos recibos e asserções da jornada.",
+        "O processo Bun não foi reiniciado; a prova é de recuperação em novo contexto de navegador."
+      ],
+      "controlledScrollTarget": ".ath-receipt[data-state=\"materialized\"] no novo contexto do navegador",
+      "acceptance": false
+    },
+    {
+      "run": 47281496265,
+      "sourceSha": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf",
+      "kind": "baseline-lifecycle-incomplete",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/atlas-v2-synthetic-lifecycle-reopened-chapter-operation-before-late-rejection-1440-light.png",
+      "file": "screenshots/baseline-lifecycle-before.png",
+      "sha256": "e4d5a90e9ac346b8afa70bb41aea04ec36e6984eaab52c88d78df0a0e0465bbf",
+      "observed": "Before the late response, Activity and the historical B preparation are visible in the recreated Atlas chapter.",
+      "acceptance": false
+    },
+    {
+      "run": 47281496265,
+      "sourceSha": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf",
+      "kind": "baseline-lifecycle-incomplete",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "file": "screenshots/baseline-lifecycle-after.png",
+      "sha256": "87c4d048f9e2888eddca70820358c8c51df4d8c1136eca069e96b1ba177260e8",
+      "observed": "After the late response, the background and breadcrumb moved to Explore. The screenshot is diagnostic; URL failure and exact identity are recorded in the trace.",
+      "acceptance": false
+    },
+    {
+      "run": 47281658134,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "file": "screenshots/final-atlas-own-native-reviewed-preview.png",
+      "sha256": "bc8381c08a4ff34f9eef1858dfaeac116142358b65dc0695846ca3e771794086",
+      "observed": "The local-files Ownership preparation retains reviewed native content, source disclosure and separation of responsibility from access. The write action is below this frame.",
+      "geometryChecks": "NOT_COLLECTED",
+      "capturePositioning": "explicit scrollIntoViewIfNeeded before screenshot",
+      "acceptance": false
+    },
+    {
+      "run": 47281658134,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "file": "screenshots/final-atlas-own-native-files-materialized.png",
+      "sha256": "2dbd196efc484fbc45730d03e40e8f08b56039cd42e2f5a3ce724059bd216f75",
+      "observed": "The full local-files receipt shows the same native operation and three output paths, separating local materialization from Git publication.",
+      "geometryChecks": "NOT_COLLECTED",
+      "capturePositioning": "explicit scrollIntoViewIfNeeded before screenshot",
+      "acceptance": false
+    },
+    {
+      "run": 47281658134,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "file": "screenshots/final-atlas-own-native-activity-receipt.png",
+      "sha256": "97531e5a02bbc14b5dbff2d624934096ceaf051d3e89a74d34f1624350668edd",
+      "observed": "Activity exposes the recorded local-files operation and its open action. The state text still touches the adjacent button; spacing debt remains OPEN.",
+      "geometryChecks": "NOT_COLLECTED",
+      "capturePositioning": "explicit scrollIntoViewIfNeeded before screenshot",
+      "acceptance": false
+    },
+    {
+      "run": 47281658134,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-native-httpapi",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "file": "screenshots/final-atlas-own-native-historical-recovery.png",
+      "sha256": "4968a835a44cbe347dbff4f260eefa59bb19019c024bcf7db9cc0baf1d69d51f",
+      "observed": "The new browser context shows the same persisted local-files receipt over Activity. Later file-edit preservation is proved by native observations, not pixels.",
+      "geometryChecks": "NOT_COLLECTED",
+      "capturePositioning": "explicit scrollIntoViewIfNeeded before screenshot",
+      "acceptance": false
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-execution-feedback-before-admission-1440-light.png",
+      "file": "screenshots/final-ui-execution-feedback-before-admission.png",
+      "sha256": "af425da7bca2c68ee83c659f14128700f4304010eb5b9ac926fddeecdc7f6572",
+      "acceptance": false,
+      "reviewMethod": "direct functions.view_image opening of original PNG",
+      "observed": "The reviewed action is fully visible before admission, with the long prompt above and no title-focus reset."
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-execution-feedback-blocked-at-action-1440-light.png",
+      "file": "screenshots/final-ui-execution-feedback-blocked-at-action.png",
+      "sha256": "01e89a0eb35000a23715f571da8d7d72d7977f1fd3854cf2c683ef106295d81f",
+      "acceptance": false,
+      "reviewMethod": "direct functions.view_image opening of original PNG",
+      "observed": "Refusal, reason disclosure and retry action remain visible together, before any test locator action on the alert."
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-execution-keeps-reading-position-1440-light.png",
+      "file": "screenshots/final-ui-execution-keeps-reading-position.png",
+      "sha256": "301dd9dd0d659bb72787fe179551a223bddec9a37788269a8f915e8a073adb71",
+      "acceptance": false,
+      "reviewMethod": "direct functions.view_image opening of original PNG",
+      "observed": "The pending action stays in view while disabled, without moving focus to the heading."
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/atlas-v2-synthetic-rejected-admission-keeps-reading-position-1440-light.png",
+      "file": "screenshots/final-ui-rejected-admission-keeps-reading-position.png",
+      "sha256": "01e89a0eb35000a23715f571da8d7d72d7977f1fd3854cf2c683ef106295d81f",
+      "acceptance": false,
+      "reviewMethod": "direct functions.view_image opening of original PNG",
+      "observed": "The refused attempt keeps the reviewed panel position while revealing its explanation beside the next action."
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/atlas-v2-synthetic-lifecycle-reopened-chapter-operation-before-late-rejection-1440-light.png",
+      "file": "screenshots/final-ui-lifecycle-reopened-chapter-operation-before-late-rejection.png",
+      "sha256": "e4d5a90e9ac346b8afa70bb41aea04ec36e6984eaab52c88d78df0a0e0465bbf",
+      "acceptance": false,
+      "reviewMethod": "direct functions.view_image opening of original PNG",
+      "observed": "Activity and the newly opened historical operation B are visible before releasing the old workspace response."
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/atlas-v2-synthetic-lifecycle-reopened-chapter-operation-after-late-rejection-1440-light.png",
+      "file": "screenshots/final-ui-lifecycle-reopened-chapter-operation-after-late-rejection.png",
+      "sha256": "e4d5a90e9ac346b8afa70bb41aea04ec36e6984eaab52c88d78df0a0e0465bbf",
+      "acceptance": false,
+      "reviewMethod": "direct functions.view_image opening of original PNG",
+      "observed": "Activity and B remain visually unchanged after the old response. Exact identity, original content and no additional execution are verified by the completed E2E."
+    }
+  ],
+  "inspectedObservations": 32,
+  "uniqueInspectedPngs": 25,
+  "humanSessions": 0,
+  "visualAcceptance": "NOT_ACCEPTED",
+  "limits": "Direct assistant inspection of original CI PNGs. This is not human-task acceptance, live Desktop use or a complete geometry audit.",
+  "openVisualDebt": {
+    "id": "activity-state-action-spacing",
+    "state": "OPEN",
+    "observation": "Local-files state text touches the adjacent open-operation button border in both native Activity frames. Static markup supplies no explicit horizontal separation.",
+    "geometricOverlap": "NOT_MEASURED",
+    "clipping": "NOT_CONFIRMED",
+    "functionalJourneyBlocked": false,
+    "acceptance": "NOT_ACCEPTED"
+  },
+  "reusedObservations": [
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/atlas-v2-synthetic-uncertain-context-changed-reading-1440-light.png",
+      "file": "screenshots/final-ui-uncertain-context-changed-reading.png",
+      "sha256": "a09105d34ed8be3ca2c4b2ea6a487569f7fe46647dc5cca3bbb1201c1ce61c03",
+      "acceptance": false,
+      "reviewMethod": "exact original-PNG byte equality with a directly inspected B3 frame",
+      "previouslyInspectedFile": "screenshots/b3-ui-uncertain-context-changed-reading.png",
+      "previouslyInspectedRun": 47279061036,
+      "observed": "Both current-reading-changed and uncertain-result messages instruct reconciliation of the same operation. The original scope and member remain visible.",
+      "newDirectOpeningClaimed": false
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/atlas-v2-synthetic-uncertain-resume-changed-reading-1440-light.png",
+      "file": "screenshots/final-ui-uncertain-resume-changed-reading.png",
+      "sha256": "2ddc04eaf3a3918975017b20fd4ef26143c334b5ac4ade0bf12b505f4cbd88a1",
+      "acceptance": false,
+      "reviewMethod": "exact original-PNG byte equality with a directly inspected B3 frame",
+      "previouslyInspectedFile": "screenshots/b3-ui-uncertain-resume-changed-reading.png",
+      "previouslyInspectedRun": 47279061036,
+      "observed": "The selected checkpoint and resume source remain visible; the changed-reading message directs reconciliation of the same operation.",
+      "newDirectOpeningClaimed": false
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/atlas-v2-synthetic-rejected-admission-reopened-preview-1440-light.png",
+      "file": "screenshots/final-ui-rejected-admission-reopened-preview.png",
+      "sha256": "7326f9756d520965ec70ae9ff14c3f9b3fa1ac744d42818619b1cf67ff434bef",
+      "acceptance": false,
+      "reviewMethod": "exact original-PNG byte equality with a directly inspected B3 frame",
+      "previouslyInspectedFile": "screenshots/b3-ui-rejected-admission-reopened-preview.png",
+      "previouslyInspectedRun": 47279061036,
+      "observed": "Reopened local preview shows its refusal and disclosed synthetic reason before the original scope/member. Full content and no receipt are established by E2E assertions.",
+      "newDirectOpeningClaimed": false
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-f6db4-ted-late-production-channel-chromium/atlas-v2-synthetic-late-rejection-preserves-other-operation-1440-light.png",
+      "file": "screenshots/final-ui-late-rejection-preserves-other-operation.png",
+      "sha256": "516b2cf182001f26c5ad9b0239b57c750ed62efabb597b271eb8637d989650c5",
+      "acceptance": false,
+      "reviewMethod": "exact original-PNG byte equality with a directly inspected B3 frame",
+      "previouslyInspectedFile": "screenshots/b3-ui-late-rejection-preserves-other-operation.png",
+      "previouslyInspectedRun": 47279061036,
+      "observed": "The historical operation remains open over Activity with its own uncertain result and source disclosure; identity and no cross-overwrite are established by the request/DOM assertions.",
+      "newDirectOpeningClaimed": false
+    },
+    {
+      "run": 47281652081,
+      "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "kind": "final-synthetic-ui",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-f6db4-ted-late-production-channel-chromium/atlas-v2-synthetic-late-rejection-restored-from-history-1440-light.png",
+      "file": "screenshots/final-ui-late-rejection-restored-from-history.png",
+      "sha256": "88bd9c1b5188570a4657546b5b453bde4353fe41660c174f6105f0e097075a99",
+      "acceptance": false,
+      "reviewMethod": "exact original-PNG byte equality with a directly inspected B3 frame",
+      "previouslyInspectedFile": "screenshots/b3-ui-late-rejection-restored-from-history.png",
+      "previouslyInspectedRun": 47279061036,
+      "observed": "Back navigation restored the locally retained preparation with its own refusal and reason; no persisted host receipt is claimed.",
+      "newDirectOpeningClaimed": false
+    }
+  ],
+  "reusedByExactEquality": 5,
+  "coveredCaptureObservations": 37,
+  "finalSourceCoverage": {
+    "source": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "newJourneyFrames": 15,
+    "directlyOpenedOnFinalSource": 10,
+    "reusedViaExactPngEqualityWithDirectlyInspectedFrame": 5,
+    "uniqueFrameDigests": 13,
+    "all324UiFramesVisuallyInspected": false
+  }
+}

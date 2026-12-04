@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "pathResolution": "Internal paths in preserved receipts retain their original artifact or analysis-directory context. They are NOT implicitly relative to this publication directory. The companion inventory mapping below is authoritative per run; raw receipt bytes are not rewritten.",
+  "entries": [
+    {
+      "run": 47276473760,
+      "receipt": {
+        "file": "interim-ui.json",
+        "bytes": 87374,
+        "sha256": "09b5bbf6f29fa46a13eac6fe87f84bf326ecc1a87dc0a4b799437293f16a8a77"
+      },
+      "originalInventoryName": "capture-inventory.json",
+      "publishedInventory": {
+        "file": "interim-ui-capture-inventory.json",
+        "bytes": 257254,
+        "sha256": "d4c82c8426632a7d5cb751b20c4940fee6cfb0f5114339edc101ad8480c2ac0b"
+      }
+    },
+    {
+      "run": 47276480764,
+      "receipt": {
+        "file": "native-negative.json",
+        "bytes": 76125,
+        "sha256": "614e1cceb56aad5b809c3e9d03c81d8894f494bb94944934afd19e5bc378cadb"
+      },
+      "originalInventoryName": "native-capture-inventory.json",
+      "publishedInventory": {
+        "file": "native-negative-capture-inventory.json",
+        "bytes": 2446,
+        "sha256": "07ddaadd919cffee6573909d071842e5749d8e007a5ce6b2c1811a1f23a2bae9"
+      }
+    },
+    {
+      "run": 47277209295,
+      "receipt": {
+        "file": "interim-native.json",
+        "bytes": 84838,
+        "sha256": "dd281f0c8e0e7d8e3763d3bc89f8b20fa0c6ed93a5e0c8c11eb4da7dc25a89b7"
+      },
+      "originalInventoryName": "native-capture-inventory.json",
+      "publishedInventory": {
+        "file": "interim-native-capture-inventory.json",
+        "bytes": 4637,
+        "sha256": "1340670db763469bfb8cb6099c51a0c8fd7f12e7e0fed737302373c2172afa90"
+      }
+    },
+    {
+      "run": 47278941962,
+      "receipt": {
+        "file": "feedback-baseline.json",
+        "bytes": 39799,
+        "sha256": "fab074bf7b86f7d0c00193f0aaa4684d7c1c12349b39345961d0ff59b474187e"
+      },
+      "originalInventoryName": "capture-inventory.json",
+      "publishedInventory": {
+        "file": "feedback-baseline-capture-inventory.json",
+        "bytes": 2463,
+        "sha256": "4b16c887f2c6b37c1100ba80541034ac37d2cacf37ddeaf2ad4ecebb8e3a7c40"
+      }
+    },
+    {
+      "run": 47279061036,
+      "receipt": {
+        "file": "interim-b3-ui.json",
+        "bytes": 104210,
+        "sha256": "e4afdfa6ee1b876e45608a108aa0a5d285aadbb311d5df24bc804c100b403463"
+      },
+      "originalInventoryName": "capture-inventory.json",
+      "publishedInventory": {
+        "file": "interim-b3-ui-capture-inventory.json",
+        "bytes": 353750,
+        "sha256": "2424a94ca6702ad231685ae162420168775f35a4cc7cf727a2d8e75635049514"
+      }
+    },
+    {
+      "run": 47279067732,
+      "receipt": {
+        "file": "interim-b3-native.json",
+        "bytes": 85808,
+        "sha256": "e65ebceedeea77bb313f95bd68326169737990bd80597064ec358549efd1af67"
+      },
+      "originalInventoryName": "native-capture-inventory.json",
+      "publishedInventory": {
+        "file": "interim-b3-native-capture-inventory.json",
+        "bytes": 4637,
+        "sha256": "c191f8827cb136710ffeedfaa2b0e261770e2dac44b7ba44aea54d52851ab7b5"
+      }
+    },
+    {
+      "run": 47281496265,
+      "receipt": {
+        "file": "lifecycle-baseline.json",
+        "bytes": 40716,
+        "sha256": "2727f3173376ea15c166a46a8215dbe72a171b0c54d8ee962f1b4eb3a481a05c"
+      },
+      "originalInventoryName": "capture-inventory.json",
+      "publishedInventory": {
+        "file": "lifecycle-baseline-capture-inventory.json",
+        "bytes": 1294,
+        "sha256": "e2331798af95236b46c92a5afe71f4dbbb8a0085a1b060f79bb76c6bd691833c"
+      }
+    },
+    {
+      "run": 47281652081,
+      "receipt": {
+        "file": "journeys.json",
+        "bytes": 107740,
+        "sha256": "442ab5e125997cbf7f90fa61df2479095e9094ee22eb67c1c37d32f1dcafc880"
+      },
+      "originalInventoryName": "capture-inventory.json",
+      "publishedInventory": {
+        "file": "capture-inventory.json",
+        "bytes": 356326,
+        "sha256": "4d2697fbbfe9e7ce07fc90e1b60eb1b4882eec23d2d37c2829256623bfb76e37"
+      }
+    },
+    {
+      "run": 47281658134,
+      "receipt": {
+        "file": "native-journey.json",
+        "bytes": 86830,
+        "sha256": "2107bd8e231c4210f8c6e16fefa91dbbefffeedcc9c91dcda9ed169bc06fa4b1"
+      },
+      "originalInventoryName": "native-capture-inventory.json",
+      "publishedInventory": {
+        "file": "native-capture-inventory.json",
+        "bytes": 4637,
+        "sha256": "0f7175c2e9fec272dd84fb1078d3881d818dfe97d38ab07d0c2327c1f9753cbc"
+      }
+    }
+  ]
+}

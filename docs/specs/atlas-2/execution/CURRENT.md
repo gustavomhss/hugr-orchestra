@@ -65,3 +65,19 @@ separados para UI com fixture, corpus de leitura e backend nativo. A tentativa
 de acesso pelo navegador retornou `ERR_CONNECTION_REFUSED` em
 `http://localhost:3000`; não houve nova jornada no Desktop instalado. Visual
 **NOT_ACCEPTED**, humanos **0/5**, C05 e performance mantêm seus estados.
+
+A [continuidade da execução e integração nativa](UX-EXECUTION-CONTINUITY.md)
+parte de `51b4ca99` e qualifica o produto `1ab5f4e3`. Seis falhas de UX foram
+reproduzidas em baselines próprios: foco/rolagem ao executar, recuperação de
+uma admissão recusada, instruções contraditórias em contexto e retomada
+incertos, aviso fora do viewport e navegação por resposta tardia de um
+workspace descartado. A composição final passou **32/32 jornadas** (31 com
+fixture sintética e uma leitura nativa sobre corpus derivado), **uma jornada
+UI → HttpApi nativa isolada** e tipos de sete pacotes. A prova nativa gravou
+três arquivos uma única vez, recuperou o recibo em novo contexto de navegador
+e preservou uma edição posterior; não certifica reinício do host. O PR #1871
+preserva negativos de produto e da prova, fontes intermediárias, capturas e
+uma errata explícita de classificação do corpus. Permanece dívida visual de
+espaçamento em Atividade; acabamento **NOT_ACCEPTED**, uso humano **0/5** e
+nenhuma nova jornada no Desktop instalado. C05 e performance continuam
+encerrados, com a meta de 2 s pendente de aceite.
