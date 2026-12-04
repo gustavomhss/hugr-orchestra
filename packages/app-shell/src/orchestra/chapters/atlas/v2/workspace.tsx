@@ -512,11 +512,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               >
                 <summary>
                   <span class="atw-context-labels">
-                    <strong>{props.model.R.project}</strong>
-                    <span class="atw-context-target">
-                      <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
-                      <code>{targetLabel()}</code>
-                    </span>
+                    <span class="atw-context-target-label">{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                    <strong title={context().preparationTarget}>{targetLabel()}</strong>
                   </span>
                   <Icon name="chev" />
                 </summary>

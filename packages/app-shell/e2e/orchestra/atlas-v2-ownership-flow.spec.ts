@@ -50,7 +50,7 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     const context = h.workspace.getByRole("button", { name: "Preparar contexto", exact: true })
     await expect(context).toHaveCount(1)
     await expect(context).toBeEnabled()
-    await expect(h.workspace.locator(".atw-context-target code")).toHaveText("atlas")
+    await expect(h.workspace.locator(".atw-context-labels > strong")).toHaveText("atlas")
     await publication.scrollIntoViewIfNeeded()
     await expect(publication).toBeInViewport({ ratio: 1 })
     await expect(territory).toBeInViewport({ ratio: 1 })

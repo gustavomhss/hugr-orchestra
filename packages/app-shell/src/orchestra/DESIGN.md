@@ -355,8 +355,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 
 ### 7.1 Atlas reading and preparation
 
-The 2026-12-04 refinement is **IMPLEMENTED_PENDING_CI**. This section records the implemented anatomy and
-local material vocabulary. Visual approval by the owner and human task acceptance remain open; the
+This section records the implemented anatomy and local material vocabulary of the 2026-12-04 refinement.
+Visual approval by the owner and human task acceptance remain open; the
 [implementation checkpoint](../../../../docs/specs/atlas-2/execution/UX-IMPLEMENTATION.md) tracks those gates
 separately from the original first-use assessment.
 

@@ -24,6 +24,12 @@ for (const variant of [
       await expect(overview).toBeVisible()
       await expect(overview).toHaveAttribute("aria-current", "page")
       await expect(h.workspace.locator(".atw-prepare")).toContainText("Prévia para uma nova sessão")
+      if (variant.width === 390) {
+        const targetName = h.workspace.locator(".atw-context-labels > strong")
+        await expect(targetName).toHaveText("atlas")
+        await expect(targetName).toBeVisible()
+        expect(await targetName.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+      }
       const search = home.getByRole("textbox", { name: "Buscar código", exact: true })
       await expect(search).toBeEditable()
       await expect(home.locator(".athome-search-hint")).toHaveText("Busca texto em nomes de código, caminhos e finalidades registradas.")
@@ -64,6 +70,17 @@ for (const variant of [
       await expect(target).toHaveAttribute("data-is-target", "true")
       await expect(inspector.getByRole("heading", { level: 2, name: "atlas-route.ts", exact: true })).toBeFocused()
       h.identities({ object: SYNTHETIC.anchor, target: SYNTHETIC.anchor, scope: SYNTHETIC.scope })
+      if (variant.width === 390) {
+        const targetName = h.workspace.locator(".atw-context-labels > strong")
+        await expect(targetName).toHaveText("atlas-route.ts")
+        await expect(targetName).toBeVisible()
+        expect(await targetName.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+        const compact = h.workspace.locator(".atw-context-compact")
+        await compact.locator("summary").click()
+        await expect(compact.locator("dd code").filter({ hasText: new RegExp(`^${SYNTHETIC.anchor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) })).toBeVisible()
+        await compact.locator("summary").press("Escape")
+        await expect(compact).toHaveJSProperty("open", false)
+      }
       await h.capture("first-use-target", inspector)
 
       await inspector.getByRole("button", { name: /^Fatos e candidatos/ }).click()
