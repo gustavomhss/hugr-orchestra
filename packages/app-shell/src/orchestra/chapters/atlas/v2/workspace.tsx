@@ -125,7 +125,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const query = props.route.query
     if (query.hostOperation) {
       const cached = drafts.get(query.hostOperation)
-      if (cached?.intent) return cached.input
+      // Browser history can retain the ID of an attempt rejected while another operation was open.
+      // Its local preview and refusal remain usable even though no host receipt was persisted.
+      if (cached?.intent || cached?.rejection) return cached.input
       if (operation.error || operation.loading) return
       const stored = operation()
       return stored ? restoredPreparation(query.hostOperation, stored) : undefined
