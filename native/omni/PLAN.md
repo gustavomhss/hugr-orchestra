@@ -761,6 +761,11 @@ e o negativo ARM64 passaram. Os recibos do K4 Windows têm a identidade distinta
 O K4 do macOS segue aberto.
 [Registros e execuções](HANDOFF.md#controles-em-paralelo)
 
+Os rastros Darwin confirmaram trabalho de CPU do inventário na espera do despacho Rust. O controle
+de exclusão de processos anteriores à primeira sessão economizou apenas 12,104 µs no ARM64 e
+3,979 µs no Intel, sem qualificar K4. O sintoma Node ARM64 continua separado.
+[Atribuição e controles](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |

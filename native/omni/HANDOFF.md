@@ -61,6 +61,10 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   A fila de resposta de PID custa cerca de 1–2 µs, e a limpeza ativa de descendentes continua obrigatória.
   Os K4 históricos verde e vermelho usaram o mesmo supervisor e a mesma fixture em cada arquitetura.
   As duas medianas Rust subiram entre rodadas, com preparação e hosts de QA diferentes.
+  O diagnóstico seguinte confirmou que as varreduras que bloquearam o despacho Rust consumiram
+  99,6% do intervalo em CPU do supervisor nas duas arquiteturas. O controle que evitou 255 consultas
+  por varredura economizou 12,104 µs no ARM64 e 3,979 µs no Intel, na mediana dos pares. Não sustentou
+  uma alteração de produto. O K4 original permanece aberto, incluindo o Node ARM64.
   [Caminho crítico](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md) · [Atribuição Darwin](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-darwin-actions.md)
 
 ### Rodadas anteriores

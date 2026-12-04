@@ -76,6 +76,82 @@ diagnostic found no semantics-preserving launch action that recovers the histori
 [Paired inventory and Node environment diagnostic](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47241169128)
 · [Darwin action results](macos-darwin-actions.md)
 
+### Rust request order
+
+The original phase trace alternates `Omni, stdlib` and `stdlib, Omni`. From the last 40 pairs, the
+20 even Omni requests immediately follow another Omni request. The 20 odd Omni requests follow a
+stdlib request. The preceding Omni child's immediate cleanup can overlap the even request.
+An overlap below refers to a full inventory between send start and PID receipt. The median below
+is send start to supervisor dispatch, in microseconds.
+
+| Host | After Omni median | After Omni overlaps | After stdlib median | After stdlib overlaps |
+| --- | ---: | ---: | ---: | ---: |
+| ARM64 Rust | 324.917 | 19/20 | 117.146 | 0/20 |
+| Intel Rust | 810.890 | 20/20 | 158.243 | 0/20 |
+| ARM64 Node | 52.875 | 0/20 | 87.959 | 3/20 |
+| Intel Node | 138.365 | 0/20 | 154.718 | 0/20 |
+
+The median Rust inventory duration was 219.355 µs on ARM64 and 458.802 µs on Intel. The earlier
+diagnostic produced this pattern with the small fixture-only build and no installed-platform K9
+checks beforehand. The timing associates active cleanup with Rust's delay. It cannot predict the
+effect of a specific inventory change or explain the Node ARM64 deficit on its own.
+[ARM64 trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47239245437/artifacts/15791465480)
+· [Intel trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47239245437/artifacts/15790352796)
+
+### Measured startup-process exclusions
+
+The bounded C probe compares full `getsid` scans with scans that exclude still-watched process
+generations present before the target session was created. Both arms took a complete PID snapshot.
+The monitored arm drained `NOTE_REAP` notifications before considering exclusions. No PID was
+added to the exclusion set after the target session started. The probe did not make any product
+stop, signal, or reap decision.
+[Probe source](https://github.com/gustavomhss/hugr-orchestra/commit/6333b1251fee6a6eac0afd8d8f526564eb2382b3)
+· [Hosted diagnostic](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47310620428)
+
+| Target | Alternating pairs | `getsid` calls, full → monitored | Full p50 | Monitored p50 | Paired median saving | Registration time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ARM64 | 96 | 442 → 187 | 90.938 µs | 83.188 µs | 12.104 µs | 261.292 µs |
+| Intel | 96 | 450 → 195 | 191.661 µs | 194.593 µs | 3.979 µs | 388.983 µs |
+
+The median saving is the median of the 96 within-pair differences. The hosted controls recorded
+`NOTE_REAP` after a watched child executed a new image and exited, found both live process groups
+in a newly created session, and fell back to full inspection after the controller's kqueue closed.
+The probe measures steady inventory work for the planted session. It has no spawn-to-PID verdict.
+The small saving does not justify introducing deprecated `NOTE_REAP` or starting supervision with
+foreign-process watch registrations that can wait during the target's `exec`.
+[ARM64 CSV and controls](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47310620428/artifacts/15828611625)
+· [Intel CSV and controls](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47310620428/artifacts/15827473919)
+
+### CPU work in the real service loop
+
+The hosted trace used diagnostic commit `14060cf1` on `379d9ea8`, with the original 48 diagnostic
+pairs per language on each runner. The additional markers sample the supervisor's thread CPU
+clock around the complete scan and count per-PID work without per-PID trace writes. The wall time
+outside that thread's CPU clock includes blocking and scheduling delay. The table covers scans
+that overlapped the last 40 Rust send-to-dispatch windows. Each metric is a median across the
+selected scans, so differences of separately reported medians need not add up.
+[Successful phase trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47312080009)
+
+| Rust host | Overlapping scans | Inventory wall p50 | Thread CPU p50 | Wall minus CPU, paired p50 | PID listing p50 | PIDs p50 | Teardown lookups p50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ARM64 | 31 | 173.625 µs | 173.042 µs | 0.583 µs | 19.291 µs | 411 | 1 |
+| Intel | 40 | 354.039 µs | 349.461 µs | 1.190 µs | 60.898 µs | 446 | 1 |
+
+The counted Rust scans made one inspection pass apiece. The overlapping intervals spent 99.6% of
+their total wall time on the supervisor thread's CPU in both lanes. Rust again showed inventory
+overlap in 19/20 ARM64 and 20/20 Intel back-to-back Omni requests and in zero requests following
+stdlib. In Node, the inventory overlapped two of the 40 ARM64 dispatch windows and none in Intel.
+These results attribute the Rust stall to running the inventory on the request owner before
+dispatch. They do not identify the cause of the historical Node ARM64 failure. The baseline
+diagnostic uses the fixture-only preparation and the original release measurement still stands.
+
+The first hosted attempt stopped before collecting any pairs because the checkout omitted the
+diagnostic's required grandparent. The successful attempt changed checkout depth only. It reused
+the same diagnostic source. The original release K4 did not run in either attempt.
+[Setup error](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47311498357)
+· [ARM64 trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47312080009/artifacts/15828982826)
+· [Intel trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47312080009/artifacts/15828389924)
+
 ## Active cleanup and process identity
 
 Rust `wait()` reports root exit. Dropping the child still sends a detached zero-grace Stop while
