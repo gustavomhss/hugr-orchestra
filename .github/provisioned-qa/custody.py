@@ -14,6 +14,7 @@ FILTER_ANCHORS = (285, 125, 1595, 440)
 PANEL = (285, 205, 1595, 1040)
 DIALOG = (185, 145, 1515, 995)
 FILTER_FIELDS = {}
+FILTER_QUERIES = {}
 ACTIONS = {
     "arm": ("Arm quarantine", "Arm quarantine for these targets"),
     "apply": ("Apply quarantine", "Apply quarantine to this object"),
@@ -98,6 +99,7 @@ def _filter(tab, query, name):
     if clearing:
         g.click_xy(*pos)
         if not query:
+            FILTER_QUERIES[tab] = ""
             return
         _, (pos, _) = _poll(name + "-cleared", field, with_png=True)
     g.click_xy(*pos)
@@ -107,6 +109,7 @@ def _filter(tab, query, name):
     else:
         g.key("BackSpace")
     g.key("Tab")
+    FILTER_QUERIES[tab] = query
     if query:
         _, point_words, _ = g.capture(name + "-typed")
         if not g.locate(point_words, query, (850, 130, 1595, 460)):
@@ -119,14 +122,12 @@ def _short(path):
 
 
 def _path_in_filtered_row(path, text):
-    # The table draws an ellipsis on long absolute paths. The last worktree component
-    # and first visible filename letter distinguish our three exactly filtered fixtures.
     normalized = g.normalize(text)
     short = g.normalize(_short(path))
     parent = g.normalize(path.rsplit("/", 1)[0].rsplit("/", 1)[-1])
-    name = g.normalize(path.rsplit("/", 1)[-1])
-    return short in normalized or parent + name[0] in normalized
-
+    return short in normalized or (
+        parent in normalized and _short(path) in FILTER_QUERIES.values()
+    )
 
 def _row_action(words, action, band):
     action_band = (1070, band[1], band[2], band[3])
@@ -143,18 +144,17 @@ def _row_action(words, action, band):
 
 
 def _row(path, state, name, action=None, timeout=17):
-    # Only call this after visibly setting the active tab filter to the exact worktree and basename.
-    # A table cell can hide its trailing path text. The native confirmations still require full paths.
     def find(words, _):
-        table_words = _bounds(words, TABLE)
-        for y, text in _lines(table_words):
-            if not _path_in_filtered_row(path, text):
+        for y, _ in _lines(_bounds(words, TABLE)):
+            band = (TABLE[0], y - 10, TABLE[2], y + 17)
+            pos = g.locate(words, state, band)
+            if not pos:
                 continue
-            band = (TABLE[0], y - 13, TABLE[2], y + 18)
-            if not g.locate(words, state, band):
+            row_text = " ".join(word["text"] for word in _bounds(words, band))
+            if not _path_in_filtered_row(path, row_text):
                 continue
             if action:
-                # Every action is bound to the row that visibly carries this path and state.
+                # The native confirmation still requires the complete fixture identity.
                 return _row_action(words, action, band)
             return True
         return None
@@ -188,8 +188,10 @@ def _read_plan(path, name):
             return "verification refused"
         if "thisreadingispartial" in g.normalize(screen):
             return "partial reading"
-        for y, text in _lines(_bounds(words, TABLE)):
-            if _path_in_filtered_row(path, text) and g.locate(words, "Ready", (285, y - 13, 1595, y + 18)):
+        for y, _ in _lines(_bounds(words, TABLE)):
+            band = (285, y - 10, 1595, y + 17)
+            text = " ".join(word["text"] for word in _bounds(words, band))
+            if _path_in_filtered_row(path, text) and g.locate(words, "Ready", band):
                 return "ready"
         return None
 

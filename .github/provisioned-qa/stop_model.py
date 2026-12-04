@@ -1,7 +1,6 @@
 """Try to create the disposable Omni Stop targets through ordinary Desktop Chat."""
 
 import os
-import re
 import time
 
 import gui as g
@@ -100,12 +99,11 @@ def select_model():
 def wait_for_start(executable, args, count):
     deadline = time.monotonic() + 145
     approval_clicked = False
+    expected = "/usr/bin/" + executable + " " + " ".join(args)
     while time.monotonic() < deadline:
         png, words, screen = g.capture("stop-task-" + executable)
         confirmation = g.locate(words, "Allow once", area=g.panel)
         if confirmation:
-            formatted = "/usr/bin/" + executable + " " + " ".join(args)
-            expected = g.normalize(formatted)
             # Match the exact requested command under the permission prompt. A mention in the
             # user's chat message outside that section cannot authorize any tool execution.
             prompt = g.locate(words, "Requested", area=(
@@ -114,13 +112,12 @@ def wait_for_start(executable, args, count):
             ))
             lines = {}
             if prompt is not None:
-                for word in words:
-                    if prompt[1] + 7 < int(word["top"]) < confirmation[1] - 5 and (
-                        prompt[0] - 180 <= int(word["left"]) < confirmation[0] + 550
-                    ):
-                        line = tuple(word[key] for key in ("block_num", "par_num", "line_num"))
-                        lines.setdefault(line, []).append(word["text"])
-            commands = {g.normalize(" ".join(line)) for line in lines.values()}
+                command_area = (max(300, prompt[0] - 55), prompt[1] + 8,
+                                min(g.WIDTH, confirmation[0] + 32), confirmation[1] - 8)
+                for word in g.crop_words(png, command_area, scale=3, psm=6):
+                    line = tuple(word[key] for key in ("block_num", "par_num", "line_num"))
+                    lines.setdefault(line, []).append(word["text"])
+            commands = {" ".join(line) for line in lines.values()}
             if expected not in commands:
                 raise g.Blocked(f"An unexpected or unreadable permission request appeared for {executable} ({png}).")
             if not approval_clicked:
@@ -128,9 +125,19 @@ def wait_for_start(executable, args, count):
                 approval_clicked = True
             time.sleep(0.8)
             continue
-        running = re.search(r"\b" + str(count) + r"\s+running\b", screen, re.IGNORECASE)
-        if running and "processcontrol" in g.normalize(screen):
-            g.record(CASE, "Start " + executable + " from Chat", "observed", screen[-2400:], png)
+        header_area = (g.sidebar[2], 60, g.WIDTH, 220)
+        if running := g.locate(words, f"{count} running", area=header_area):
+            g.click_xy(*running)
+            g.observe(["Background processes"], "stop-chat-background-processes", timeout=12)
+            popover, words, _ = g.capture("stop-background-" + executable)
+            title = g.locate(words, "Background processes")
+            if title is None:
+                raise g.Blocked(f"The background processes list could not be located ({popover}).")
+            list_area = (max(0, title[0] - 130), title[1] + 10,
+                         min(g.WIDTH, title[0] + 400), title[1] + 170)
+            proof = g.visible(expected, "stop-background-command-" + executable, area=list_area, timeout=8)
+            g.record(CASE, "Start " + executable + " from Chat", "observed", expected, proof)
+            g.key("Escape")
             return
         # This is only an early failure and never a fallback to command execution via the driver.
         if "selectamodel" in g.normalize(screen) or "modelisunavailable" in g.normalize(screen):
