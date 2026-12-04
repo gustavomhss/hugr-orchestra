@@ -7,9 +7,9 @@
       "sha256": "8b9510265ef023c30164e0e25defe3be1298d98aa20f9845282322a74ded3c9e"
     },
     {
-      "bytes": 5393,
+      "bytes": 5630,
       "path": "gate.ts",
-      "sha256": "efd904080f5b68fe54aaf8b0d7c026cbf18ddd715d74aba6659cbb4a6fc44346"
+      "sha256": "56b49f956d853bac936ad3ddf5fe24ed0c45a1055c0bee5c5e932d8bfa4836db"
     }
   ],
   "qualification": "actual-relay-verify-bwrap-guard-synthetic-fixture",

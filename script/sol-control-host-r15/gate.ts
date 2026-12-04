@@ -51,10 +51,13 @@ const check = (relay: Relay.Interface, id: string, cmd: string, profile: ToolSaf
 const result = await Effect.runPromise(Effect.gen(function* () {
   const relay = yield* Relay.Service
   const plain = yield* check(relay, "default-guard", fixture.command, undefined)
+  console.log("watch-state-after-default", readFileSync(fixture.state, "utf8"))
   const ready = yield* ToolSafetySandboxRuntime.ready()
   console.log("gate-sandbox-ready", JSON.stringify(ready))
   if (!("directory" in ready) || !ready.directory) throw new Error(`sandbox not ready: ${ready.reason ?? "missing directory"}`)
+  console.log("watch-state-after-ready", readFileSync(fixture.state, "utf8"))
   const scoped = yield* check(relay, "scoped-guard", fixture.command, worker)
+  console.log("watch-state-after-scoped", readFileSync(fixture.state, "utf8"))
   if (scoped.verdict !== "pass") {
     // Synthetic fixture only: separate diagnostic, does not replace the recorded failed verdict.
     const diagnostic = yield* relay.trial({ command: fixture.command }).pipe(

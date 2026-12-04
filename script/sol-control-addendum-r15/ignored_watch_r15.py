@@ -147,7 +147,7 @@ def run(args):
                 state['events'] += 1
                 count += 1
                 if strict or name not in APPROVED or mask & ISDIR:
-                    raise Hold('unexpected filesystem event')
+                    raise Hold('unexpected filesystem event: ' + name + ' mask=' + hex(mask))
         return count
 
     def serve(connection):

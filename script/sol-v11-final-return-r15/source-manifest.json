@@ -3,7 +3,7 @@
   "entrypoint": "validate_final_return_r15.py",
   "externalDependencies": {
     "c2": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "controlAddendum": "0419ab38ebef39572082cc343ccf080a7a7cf5088ce0cc772aaa995f37e852e1",
+    "controlAddendum": "44346c752dd8b878f4b33003d1157839604cc3ca43d409e083532c35257dacd2",
     "credentialRenewal": "7937df78f081c1dc676321d288a2539c7cf8af7ed24ae06166e5b7b754aa231f",
     "credentials": "26f5b9c8c4fc507a9c37541f1457d6a0383ab22dda31a7732c275c1aac569e29",
     "getterC2": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
@@ -12,10 +12,10 @@
     "historicalHandoff": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
     "historicalTail": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
     "legacyRestorer": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab",
-    "nativeBridge": "b84ac6ea2e433d14067ddf51c55518438cfe76d74aaab0738efd6b0e82613c27",
+    "nativeBridge": "f4985c57ab707213807f6a06d54d137706b4519a38660bf052c31ea6a1c3ca4c",
     "nativeR6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
     "restorer": "aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc",
-    "tail": "cc3fff645851bc49d01be110a1392bec71eb72e7614ea067803196141907549b"
+    "tail": "be9a266adcc6f779a7ed5b3a78ff8b0e5684d2c9893deab2feac9dfb57d1f434"
   },
   "files": [
     {
