@@ -1,9 +1,11 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Current candidate `ef927b0` passed the original Linux qualification. Native blockers keep
-[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843) in draft.
-The [baseline](runs/ef927b0/README.md) and [follow-up controls](runs/ef927b0/native-recovery.md)
-record the exact sources and results.
+[Measured checkout `2343d319`](runs/2343d319/README.md) passed original K4 on both macOS targets.
+Both Windows targets failed Rust time to PID and passed the other three metrics. The Linux workflow on that checkout
+passed four jobs and stopped its x64 release and full-QA lanes at rustfmt before K4 and workloads. The
+[earlier Linux baseline `ef927b0`](runs/ef927b0/README.md) retains its six-job PASS. The
+[follow-up controls](runs/ef927b0/native-recovery.md) preserve the separate native diagnoses.
+The original measurements and the two owner decisions are recorded with their own source and scope.
 
 Historical status: **r23 Rust PID K4 FAIL.** The [original run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`
 recorded 492.515 µs against the 467.452 µs limit. Merge and post-merge mirror verification remain blocked.

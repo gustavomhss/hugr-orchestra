@@ -1,0 +1,228 @@
+{
+  "measuredSource": {
+    "head": "2343d319927cfc3f1ab6a00ef71d476e338f0736",
+    "tree": "47c2649dbde778b7bba2854ed526d5a124f318c1",
+    "omniTree": "9b99ae6bef89adc609067cbae946ca40d9b30b47",
+    "prefix": "native/omni"
+  },
+  "native": [
+    {
+      "target": "win32-x64-msvc",
+      "jobId": 144695762993,
+      "archiveId": 15786881445,
+      "archiveDigest": "sha256:23d0bf2998a84e5fcf617f434ad07ce174bea3568003a3341ea297a1957d19ad",
+      "expiresAt": "2027-01-02T23:50:29Z",
+      "files": [
+        {
+          "archiveEntry": "dist/omni/win32-x64-msvc/proof.json",
+          "file": "native/win32-x64-msvc/build-proof.json",
+          "bytes": 1814,
+          "sha256": "6dc8455b67ba560b4bae9afc5614a02985ca1b58b6472dcb35830461c73f8e4c"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stderr.log",
+          "file": "native/win32-x64-msvc/node.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stdout.jsonl",
+          "file": "native/win32-x64-msvc/node.stdout.jsonl",
+          "bytes": 293,
+          "sha256": "83eff4a9d9da3cb04263d45d0311a2a3cb675eb37f6cc4b281683be2045bab7c"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/receipt.json",
+          "file": "native/win32-x64-msvc/receipt.json",
+          "bytes": 17425,
+          "sha256": "7d126fe15583122a47c7154594e097b193b6e2823d0a4c65f29b2c42d0be8e63"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stderr.log",
+          "file": "native/win32-x64-msvc/rust.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stdout.jsonl",
+          "file": "native/win32-x64-msvc/rust.stdout.jsonl",
+          "bytes": 505,
+          "sha256": "7ce1de129e8468ddf516f7f68c97f591dc18e48a9d3f505dba0c0f1e81c69572"
+        }
+      ],
+      "jobLog": {
+        "file": "native/win32-x64-msvc/job.txt",
+        "bytes": 53211,
+        "sha256": "44fbdf3060a503d3c71139ea8136ac5eaafc5d97ebd10ef4f6fa9313505148f1"
+      },
+      "result": "fail"
+    },
+    {
+      "target": "darwin-arm64",
+      "jobId": 144695762729,
+      "archiveId": 15786621343,
+      "archiveDigest": "sha256:925f906d9c95c8eebd356d0d0e32eeb3689f727f05dc0bb17976cbf51a8e9381",
+      "expiresAt": "2027-01-02T23:49:09Z",
+      "files": [
+        {
+          "archiveEntry": "dist/omni/darwin-arm64/proof.json",
+          "file": "native/darwin-arm64/build-proof.json",
+          "bytes": 869,
+          "sha256": "a147cab9fdb3008f1adb58a8d22fad6a61d39095bf0b6091cef681120e773dd7"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stderr.log",
+          "file": "native/darwin-arm64/node.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stdout.jsonl",
+          "file": "native/darwin-arm64/node.stdout.jsonl",
+          "bytes": 293,
+          "sha256": "207c665a747245c0957fe196bd4c4dbdd4b0833c5ea75672f25552ce173af6af"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/receipt.json",
+          "file": "native/darwin-arm64/receipt.json",
+          "bytes": 16503,
+          "sha256": "3962dcbcec3768b2d0626e415dd3fccaaf3fb9d07ae79422724ccc995fbd5382"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stderr.log",
+          "file": "native/darwin-arm64/rust.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stdout.jsonl",
+          "file": "native/darwin-arm64/rust.stdout.jsonl",
+          "bytes": 510,
+          "sha256": "fa836c55ae644f3a57eac860ff57391a8c08f773751e79f632525fc1e525cd6e"
+        }
+      ],
+      "jobLog": {
+        "file": "native/darwin-arm64/job.txt",
+        "bytes": 47369,
+        "sha256": "69911d7d689313073c96224c643282da1d5368c087c704d6d1c752fe2915e682"
+      },
+      "result": "pass"
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "jobId": 144695762776,
+      "archiveId": 15786053048,
+      "archiveDigest": "sha256:e035681ab6947eae19b91d3c69a1c74b6d99065bb335ed0599e918adc8d1a3ac",
+      "expiresAt": "2027-01-02T23:50:17Z",
+      "files": [
+        {
+          "archiveEntry": "dist/omni/win32-arm64-msvc/proof.json",
+          "file": "native/win32-arm64-msvc/build-proof.json",
+          "bytes": 1824,
+          "sha256": "0ffcc7175563f2fd9312823d8f55fb881e5cb4710719d20087a72512a6812ffc"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stderr.log",
+          "file": "native/win32-arm64-msvc/node.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stdout.jsonl",
+          "file": "native/win32-arm64-msvc/node.stdout.jsonl",
+          "bytes": 294,
+          "sha256": "e346401abb4104c5a4cdc9d7cb4366759e3242bb70c3abaf6789d3d9b6d90f52"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/receipt.json",
+          "file": "native/win32-arm64-msvc/receipt.json",
+          "bytes": 17318,
+          "sha256": "1daca43f19923cbd06cf116ca51b0b8903091ceabba807854fd360525a16c082"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stderr.log",
+          "file": "native/win32-arm64-msvc/rust.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stdout.jsonl",
+          "file": "native/win32-arm64-msvc/rust.stdout.jsonl",
+          "bytes": 506,
+          "sha256": "f88e7a19a7379e4e9830a6125de9882179aa5eaf360ec423f5c9678ee715ddb5"
+        }
+      ],
+      "jobLog": {
+        "file": "native/win32-arm64-msvc/job.txt",
+        "bytes": 51868,
+        "sha256": "862632151aefcccb231db768076e46c6f9380aa44736c5c251a71ddcc631ddf8"
+      },
+      "result": "fail"
+    },
+    {
+      "target": "darwin-x64",
+      "jobId": 144695762324,
+      "archiveId": 15785188310,
+      "archiveDigest": "sha256:e6ab8dd063280e69b7e7e295f29607e3a0b73808d7a81a0356982fac0fe7d18a",
+      "expiresAt": "2027-01-02T23:50:13Z",
+      "files": [
+        {
+          "archiveEntry": "dist/omni/darwin-x64/proof.json",
+          "file": "native/darwin-x64/build-proof.json",
+          "bytes": 859,
+          "sha256": "a3bab13fadac6d77ea3289e4d9e3fb76eef9ac839aeae99b4a993887c544d982"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stderr.log",
+          "file": "native/darwin-x64/node.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/node.stdout.jsonl",
+          "file": "native/darwin-x64/node.stdout.jsonl",
+          "bytes": 293,
+          "sha256": "a2019a010077b90172cb81647c7acce6b45dc17fbc7ab70a30a0e83d74c51689"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/receipt.json",
+          "file": "native/darwin-x64/receipt.json",
+          "bytes": 16701,
+          "sha256": "f73fb76c30e7a7133cd150e48c3bf64a0297debab3da5ce28e3f6988523fa194"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stderr.log",
+          "file": "native/darwin-x64/rust.stderr.log.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "archiveEntry": "qa/out/k4-ci/rust.stdout.jsonl",
+          "file": "native/darwin-x64/rust.stdout.jsonl",
+          "bytes": 524,
+          "sha256": "0d0a2130e2a73c7d6a95fa13a8a3700a657586e12a292b5dba8cb0c14282b79d"
+        }
+      ],
+      "jobLog": {
+        "file": "native/darwin-x64/job.txt",
+        "bytes": 49516,
+        "sha256": "cce316ae8f984c8c7b316a941da7cd320b7891664ae4e7983d9b7204ee949bc7"
+      },
+      "result": "pass"
+    }
+  ],
+  "linuxLogs": [
+    {
+      "jobId": 144695285405,
+      "file": "linux/release-job.txt",
+      "bytes": 57110,
+      "sha256": "c54a6c92b2d06d26550ff275bc659fe420c4240e84c6aa2be85c0a6a32766641"
+    },
+    {
+      "jobId": 144695284961,
+      "file": "linux/full-qa-job.txt",
+      "bytes": 54687,
+      "sha256": "9b8bf37c7c3ae929528c900dac840b81c6fcd567d7df1a024b71c51fb5b363b6"
+    }
+  ]
+}
