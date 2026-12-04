@@ -29,7 +29,7 @@ jobs:
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 8
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.23.5"
