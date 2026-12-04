@@ -66,6 +66,7 @@ jobs:
           set -euo pipefail
           mkdir -p script/sol-control-host-r15 "$RUNNER_TEMP/control-host-evidence"
           cp "$RUNNER_TEMP/control-host-source/gate.ts" script/sol-control-host-r15/gate.ts
+          ln -s "$GITHUB_WORKSPACE/packages/core/node_modules" script/sol-control-host-r15/node_modules
           CI=true CONTROL_DIRECTORY="$RUNNER_TEMP/control-source" RUNTIME_CHECKOUT="$GITHUB_WORKSPACE" CONTROL_HOST_SOURCE="$RUNNER_TEMP/control-host-source" python3 "$RUNNER_TEMP/control-host-source/qualify.py" 2>&1 | tee "$RUNNER_TEMP/control-host-evidence/composition.log"
       - name: Retain actual host composition output
         if: always()
