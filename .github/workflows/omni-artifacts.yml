@@ -269,7 +269,13 @@ jobs:
           retention-days: 30
 
       - name: Full native workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        if: matrix.id != 'win32-arm64-msvc' && inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        run: node scripts/qa-ci.mjs
+
+      # Git Bash reproduces the legacy PowerShell QA-C timeout on Windows ARM64.
+      - name: Full Windows ARM64 workloads and real orphan control (Rust and Node)
+        if: matrix.id == 'win32-arm64-msvc' && inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        shell: pwsh
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening
