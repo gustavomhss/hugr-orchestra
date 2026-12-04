@@ -74,6 +74,34 @@ test("missing, duplicate and reordered invocations cannot hide behind a passing 
   }
 });
 
+test("only the Intel Mac negative control requires the earlier Node soak", () => {
+  const macIntel = { os: "darwin", cpu: "x64" };
+  const swapNodeSoakAndVite = (report) => {
+    const soak = report.invocations.findIndex(({ lang, workload }) => lang === "ts" && workload === "K6");
+    const vite = report.invocations.findIndex(({ lang, workload, arm }) => lang === "ts" && workload === "QA-B" && arm === "std");
+    [report.invocations[vite], report.invocations[soak]] = [report.invocations[soak], report.invocations[vite]];
+  };
+  const intel = complete(true, "macos");
+  assert.throws(() => qualify(intel, 1, source, plans, true, macIntel), /reordered invocation/);
+  swapNodeSoakAndVite(intel);
+  assert.equal(qualify(intel, 1, source, plans, true, macIntel).pass, true);
+  intel.invocations.reverse();
+  assert.throws(() => qualify(intel, 1, source, plans, true, macIntel), /reordered invocation/);
+
+  for (const [negative, os, arch, host] of [
+    [false, "macos", "x86_64", macIntel],
+    [true, "macos", "aarch64", { os: "darwin", cpu: "arm64" }],
+    [true, "linux", "x86_64", { os: "linux", cpu: "x64" }],
+    [true, "windows", "x86_64", { os: "win32", cpu: "x64" }],
+  ]) {
+    const report = complete(negative, os, arch);
+    const status = negative ? 1 : 0;
+    assert.equal(qualify(report, status, source, plans, negative, host).pass, true);
+    swapNodeSoakAndVite(report);
+    assert.throws(() => qualify(report, status, source, plans, negative, host), /reordered invocation/);
+  }
+});
+
 test("a shortened agent loop or replaced task does not qualify full coverage", () => {
   for (const corrupt of [
     (rows) => rows.splice(100, 400),
