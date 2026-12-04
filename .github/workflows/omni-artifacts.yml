@@ -23,6 +23,7 @@ on:
           - windows-arm64-qa-fixed
           - windows-qualification
           - final-qualification
+          - final-macos-arm64
           - windows-k4
           - windows-x64-qa-from-k4
           - windows-x64-console-identity
@@ -760,7 +761,7 @@ jobs:
 
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","final-macos-arm64","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -796,12 +797,14 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","final-macos-arm64","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
     strategy:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(inputs.scope == 'final-qualification' &&
+          ${{ fromJSON(inputs.scope == 'final-macos-arm64' &&
+            '[{"id":"darwin-arm64","os":"macos-26","build":"native","runtimes":"node bun deno"}]' ||
+            inputs.scope == 'final-qualification' &&
             '[{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
               {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
               {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
@@ -837,7 +840,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: ${{ (inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || inputs.scope == 'final-qualification') && '22.23.5' || '22' }}
+          node-version: ${{ (inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || startsWith(inputs.scope, 'final-')) && '22.23.5' || '22' }}
           architecture: ${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
 
       - name: Artifact gate controls
@@ -958,7 +961,7 @@ jobs:
 
       - name: Original macOS K4 and PR 1843 PID-only exception
         id: k4_macos
-        if: inputs.scope == 'final-qualification' && runner.os == 'macOS'
+        if: startsWith(inputs.scope, 'final-') && runner.os == 'macOS'
         run: |
           test "$HUGR_PROOF_HEAD" = 721b8df9660734ec2e1cf05439acc939053d3389
           status=0
@@ -1007,7 +1010,7 @@ jobs:
         if: ${{ !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure' || steps.k4_macos.outcome == 'success' || steps.k4_macos.outcome == 'failure') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: omni-${{ inputs.scope == 'final-qualification' && 'candidate' || 'windows' }}-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          name: omni-${{ startsWith(inputs.scope, 'final-') && 'candidate' || 'windows' }}-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: native/omni/qa/out/k4-ci/
           if-no-files-found: error
           retention-days: 30
@@ -1023,7 +1026,7 @@ jobs:
         run: node scripts/qa-ci.mjs
 
       - name: Require the same staged inputs for K4, K9 and full QA
-        if: inputs.scope == 'final-qualification'
+        if: startsWith(inputs.scope, 'final-')
         run: |
           node --input-type=module <<'JS'
           import assert from "node:assert/strict";
