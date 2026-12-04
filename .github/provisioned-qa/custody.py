@@ -388,9 +388,10 @@ def run():
     destination = f"{root}/quarantine"
 
     g.monitor(PLAN)
-    _arm(original, destination, "roundtrip", check_cancel=True)
-    _apply(original, destination, "roundtrip", check_cancel=True)
-    _restore(original, destination)
+    if os.environ.get("QA_CUSTODY_PHASE") != "batch":
+        _arm(original, destination, "roundtrip", check_cancel=True)
+        _apply(original, destination, "roundtrip", check_cancel=True)
+        _restore(original, destination)
     for index, path in enumerate((first, second)):
         g.select_tab(PLAN)
         _arm(path, destination, f"batch-{index + 1}", check_cancel=False)
