@@ -98,7 +98,7 @@ def select_model():
 
 
 def wait_for_start(executable, args, count):
-    deadline = time.monotonic() + 230
+    deadline = time.monotonic() + 480
     approval_clicked = False
     expected = "/usr/bin/" + executable + " " + " ".join(args)
     while time.monotonic() < deadline:

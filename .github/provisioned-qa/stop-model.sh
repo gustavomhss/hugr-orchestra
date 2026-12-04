@@ -23,6 +23,7 @@ cat > "$project/orchestra.json" <<CONFIG
 {
   "agents": {
     "maestro": {
+      "system": "You operate a disposable Activity Monitor project. Use only process_control to start the explicitly requested argv. Show the result from the actual tool. Leave the process running for the user.",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "process_control", "resource": "*", "effect": "ask" },
@@ -59,7 +60,7 @@ timeout 180s docker pull ollama/ollama:0.13.5
 docker run --detach --rm --name "$container" \
   --publish 127.0.0.1:11434:11434 \
   --security-opt=no-new-privileges --pids-limit 512 \
-  --env OLLAMA_CONTEXT_LENGTH=16384 --env OLLAMA_NUM_PARALLEL=1 \
+  --env OLLAMA_CONTEXT_LENGTH=16384 --env OLLAMA_NUM_PARALLEL=1 --env OLLAMA_FLASH_ATTENTION=1 \
   ollama/ollama:0.13.5
 for attempt in {1..40}; do
   if docker exec "$container" ollama list >/dev/null 2>&1; then
