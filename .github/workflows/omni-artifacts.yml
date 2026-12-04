@@ -31,6 +31,7 @@ on:
           - windows-arm64-conpty-compare
           - windows-arm64-conpty-k1
           - windows-arm64-original-conpty-ab
+          - windows-arm64-qa-parent-ab
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -342,8 +343,8 @@ jobs:
           retention-days: 30
 
   windows-arm64-original-conpty-ab:
-    name: Windows ARM64 original QA-C on stock and signed ConPTY
-    if: inputs.scope == 'windows-arm64-original-conpty-ab' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    name: Windows ARM64 original QA-C ${{ inputs.scope == 'windows-arm64-qa-parent-ab' && 'under both step hosts' || 'on stock and signed ConPTY' }}
+    if: (inputs.scope == 'windows-arm64-original-conpty-ab' || inputs.scope == 'windows-arm64-qa-parent-ab') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: windows-11-arm
     timeout-minutes: 14
     env:
@@ -398,11 +399,14 @@ jobs:
               (Test-Path (Join-Path $stockTarget 'release/OpenConsole.exe'))) { throw 'Invalid stock stage' }
           "OMNI_AB_STOCK=$stock" >> $env:GITHUB_ENV
           "OMNI_AB_SIGNED=$signed" >> $env:GITHUB_ENV
+          "HUGR_QA_SUPERVISOR=$(Join-Path $signed 'hugr-omni-supervisor.exe')" >> $env:GITHUB_ENV
+          "HUGR_QA_ADDON=$(Join-Path $signed 'hugr_omni.node')" >> $env:GITHUB_ENV
           cargo build --locked --release -p omni-fixture
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run the original QA-C driver on both backends in opposite orders
+        if: inputs.scope == 'windows-arm64-original-conpty-ab'
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           $root = (Get-Location).Path
@@ -432,10 +436,49 @@ jobs:
               if ($identity.cases[$name].exitCode -notin @(0,1) -or !(Test-Path (Join-Path $cell 'receipt.json'))) { throw ('Missing QA-C observation: ' + $name) }
           }
           exit 0
+      - name: Run the original signed QA-C with the PowerShell step host
+        if: inputs.scope == 'windows-arm64-qa-parent-ab'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $dir = (New-Item -ItemType Directory -Force 'qa/out/windows-arm64-original-conpty-ab').FullName
+          & ./target/release/omni-qa.exe --diagnose-arm64-original-qa-c (Join-Path $dir 'pwsh-first')
+          $caseExit = $LASTEXITCODE
+          if ($caseExit -notin @(0,1)) { exit $caseExit }
+          exit 0
+      - name: Run the original signed QA-C twice with the official Git Bash step host
+        if: inputs.scope == 'windows-arm64-qa-parent-ab'
+        shell: bash
+        run: |
+          for name in bash-first bash-second; do
+            out=$(node -p 'require("node:path").resolve("qa/out/windows-arm64-original-conpty-ab", process.argv[1])' "$name")
+            code=0
+            ./target/release/omni-qa.exe --diagnose-arm64-original-qa-c "$out" || code=$?
+            if [ "$code" -gt 1 ]; then exit "$code"; fi
+          done
+      - name: Run the original signed QA-C again with the PowerShell step host
+        if: inputs.scope == 'windows-arm64-qa-parent-ab'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $root = (Get-Location).Path
+          $dir = Join-Path $root 'qa/out/windows-arm64-original-conpty-ab'
+          & ./target/release/omni-qa.exe --diagnose-arm64-original-qa-c (Join-Path $dir 'pwsh-second')
+          $caseExit = $LASTEXITCODE
+          if ($caseExit -notin @(0,1)) { exit $caseExit }
+          $identity = [ordered]@{
+              qualifying = $false
+              source = $env:HUGR_PROOF_HEAD
+              diagnostic = $env:HUGR_DIAGNOSTIC_HEAD
+              supervisorSha256 = (Get-FileHash -Algorithm SHA256 $env:HUGR_QA_SUPERVISOR).Hash.ToLowerInvariant()
+              addonSha256 = (Get-FileHash -Algorithm SHA256 $env:HUGR_QA_ADDON).Hash.ToLowerInvariant()
+              workloadSha256 = (Get-FileHash -Algorithm SHA256 'qa/workloads/shells.json').Hash.ToLowerInvariant()
+              cells = @('pwsh-first', 'bash-first', 'bash-second', 'pwsh-second')
+          }
+          $identity | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $dir 'identity.json')
+          exit 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: omni-windows-arm64-original-conpty-ab
+          name: omni-${{ inputs.scope }}
           path: native/omni/qa/out/windows-arm64-original-conpty-ab/
           if-no-files-found: error
           retention-days: 30
