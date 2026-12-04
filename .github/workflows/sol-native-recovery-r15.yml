@@ -19,24 +19,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - component: restore
-            manifest: aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc
-            schema: sol-native-restorer-source-r15
-            entrypoint: driver_r15.py
-            pattern: test_*_r15.py
-            tests: 25
-          - component: credentials
-            manifest: 26f5b9c8c4fc507a9c37541f1457d6a0383ab22dda31a7732c275c1aac569e29
-            schema: sol-native-credentials-source-r15
-            entrypoint: credential_cold_r15.py
-            pattern: test_*_r15.py
-            tests: 44
           - component: native-bridge
-            manifest: aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5
+            manifest: a0e8e65f1b850a3fb4a7b37f464e6a98e8bfb704dec2e787df055cf2ff922e08
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
-            tests: 70
+            tests: 84
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       SOL_R15_SOURCE_DIR: script/sol-native-recovery-r15/${{ matrix.component }}
@@ -79,6 +67,12 @@ jobs:
               assert hashlib.sha256(content).hexdigest() == item["sha256"]
               if name.endswith(".py"):
                   ast.parse(content, filename=name)
+          prior = Path("script/sol-native-recovery-r15/shared/native-before-retry-r15")
+          prior_raw = (prior / "source-manifest.json").read_bytes()
+          assert hashlib.sha256(prior_raw).hexdigest() == "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5"
+          for row in json.loads(prior_raw)["files"]:
+              data = (prior / row["path"]).read_bytes()
+              assert len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"]
           tests = []
           for test_path in sorted(root.glob(os.environ["SOL_R15_TEST_PATTERN"])):
               tree = ast.parse(test_path.read_bytes())

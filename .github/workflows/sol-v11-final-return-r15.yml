@@ -29,7 +29,7 @@ jobs:
           source = Path("script/sol-v11-final-return-r15").resolve()
           evidence = Path("r15-final-return-evidence")
           evidence.mkdir()
-          expected = "1a09ba0f3c0428473f5e145d609fdf65bba1e117081e0c0dc5f6038c72cd505b"
+          expected = "085b93a2a3de2af7699ddacb667c4340ea819fa14f3d0d1323af1b422f3307b3"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -48,7 +48,7 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-final-return-source-r15"
-          assert manifest["testCount"] == 32
+          assert manifest["testCount"] == 38
           assert len(manifest["files"]) == 11
           assert len({r["path"] for r in manifest["files"]}) == 11
           rows = []
@@ -117,6 +117,12 @@ jobs:
                "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
                "status": "PASS", "packages": records, "nativeOperationPerformed": False,
                "historicalTestsExecuted": 0})
+          prior = Path("script/sol-native-recovery-r15/shared/native-before-retry-r15")
+          prior_raw = (prior / "source-manifest.json").read_bytes()
+          assert hashlib.sha256(prior_raw).hexdigest() == "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5"
+          for row in json.loads(prior_raw)["files"]:
+              data = (prior / row["path"]).read_bytes()
+              assert len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"]
           print("Verified current members, every complete dependency and Python syntax; no native operation.")
           PY
       - name: Run synthetic qualification and retain every actual outcome
@@ -162,17 +168,17 @@ jobs:
                   row = self.observed.setdefault(test.id(), {"id": test.id(), "status": "RUNNING"})
                   row["durationSeconds"] = time.perf_counter() - started if started is not None else 0.0
                   super().stopTest(test)
-          suite = unittest.defaultTestLoader.discover(str(source), pattern="test_final_return_r15.py", top_level_dir=str(source))
+          suite = unittest.defaultTestLoader.discover(str(source), pattern="test_*_r15.py", top_level_dir=str(source))
           discovered = suite.countTestCases()
           with (evidence / "tests.log").open("w") as stream:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 32
-                    and counts == {"PASS": 32} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 38
+                    and counts == {"PASS": 38} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 32, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 38, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],

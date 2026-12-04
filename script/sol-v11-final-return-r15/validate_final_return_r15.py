@@ -130,9 +130,12 @@ def core_validator(package, expected):
         policies, operators = saved["policies"], saved["operators"]
         current, bound, owner, proof = package.r15_authority_evidence.check(
             package, links, evidence, observation, completion, host, expected, policies, operators)
+        retry = package.r15_transport_evidence.retry_evidence(package, links["r15"], evidence, bound)
         current_q = saved["sourceQualification"]["r15ActualPackages"]
         for name, actual in (("nativeBridge", bound["qualification"]), ("credentials", bound["campaign"]["cold"]["qualification"])):
             V.need(actual == current_q[name], "Actual current qualification differs from the bundle: " + name)
+        upgrade = (package.r15_transport_evidence.source_upgrade(
+            package, links["r15"], evidence, host, current_q, bound) if retry is not None else None)
         retained = package.r15_history_evidence.transport(package, links, evidence)
         old_policies, old_operators = saved["historicalPolicies"], saved["historicalOperators"]
         history = package.r15_history_evidence.historical_recovery(
@@ -147,6 +150,7 @@ def core_validator(package, expected):
             policies["tail"], operators["tail"], policies["nativeBridge"],
             package.handoffBridge["operatorSHA256"], proof, bound["state"])
         return {"currentR15Authority": current, "retainedPredecessorHistory": history, "currentR15Tail": tail,
+                "reviewRetry": retry, "sourceUpgrade": upgrade,
                 "historicalEvidenceRelabeled": False, "nativeAuthorityCreated": False}
 
     source = F.function_text(S.raw["validate_final_return_v11.py"], "validate")
@@ -199,6 +203,14 @@ def validate(package, root, index_raw, links_id, host, expected, previous_sha, p
         "relay_evaluations": [refs["heldObservation"], refs["tailProvenance"], refs["c2Publication"], refs["tailOperation"]],
         "current_linux_ci": [refs["c2SourceQualification"], refs["c2Publication"]],
     }
+    if "retryPreparation" in refs:
+        additional["native_plan_review"].extend(refs[name] for name in (
+            "retryPreparation", "retryObservation", "retryInspection", "retryAttempt", "firstReviewPreparation",
+            "firstReviewObservation", "firstReviewAttempt", "firstReviewResponse", "originalMarker",
+            "originalValidationPreparation", "originalValidationObservation", "originalC6",
+            "priorNativeQualification", "sourceUpgrade", "sourceUpgradeInstallation", "originalHostPublication"))
+        additional["current_linux_ci"].extend((refs["sourceUpgrade"], refs["sourceUpgradeInstallation"]))
+        additional["current_linux_ci"].extend(refs["sourceUpgradeArtifacts"].values())
     if "credentialRenewalReceipt" in refs:
         additional["readiness"].extend([refs["credentialRenewalReceipt"], refs["credentialRenewalQualification"]])
     if "getterQualification" in refs:

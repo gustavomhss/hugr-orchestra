@@ -63,21 +63,22 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
          and dependencies["getterSourceManifestSHA256"] == GETTER_MANIFEST
          and dependencies["historicalTailManifestSHA256"] == TAIL_MANIFEST
          and dependencies["c2SourceManifestSHA256"] == C2_MANIFEST
-         and dependencies["nativeSourceManifestSHA256"] == NATIVE_MANIFEST,
+         and re.fullmatch(r"[a-f0-9]{64}", dependencies["nativeSourceManifestSHA256"] or ""),
          "complete qualified dependency pins differ")
-    nf, nm = base.verified_package(native_bridge_dir, NATIVE_MANIFEST, "sol-native-recovery-bridge-source-r15")
-    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 70,
+    native_pin = dependencies["nativeSourceManifestSHA256"]
+    nf, nm = base.verified_package(native_bridge_dir, native_pin, "sol-native-recovery-bridge-source-r15")
+    need(nm["entrypoint"] == "native_bridge_r15.py" and type(nm["testCount"]) is int and nm["testCount"] >= 70,
          "current native/Handoff source identity differs")
     native_entry = load("qualified_native_r15_entry", nf["native_bridge_r15.py"],
                         native_bridge_dir / "native_bridge_r15.py")
-    env = native_entry.bootstrap(native_bridge_dir, NATIVE_MANIFEST,
+    env = native_entry.bootstrap(native_bridge_dir, native_pin,
         restorer_directory=restorer_directory, credentials_directory=credentials_directory,
         native_directory=native_directory, historical_handoff_directory=historical_handoff_directory,
         handoff_directory=handoff_directory, legacy_directory=legacy_directory)
     need(env["files"] == nf, "current native bootstrap roster differs")
     handoff_module = load("qualified_tail_handoff_r15", nf["handoff_bridge_r15.py"],
                           native_bridge_dir / "handoff_bridge_r15.py")
-    template = handoff_module.bootstrap_handoff(env, NATIVE_MANIFEST)
+    template = handoff_module.bootstrap_handoff(env, native_pin)
     cf, cm = base.verified_package(c2_dir, C2_MANIFEST, "sol-c2-supplement-source-r14")
     need(cm["testCount"] == 12 and cm["entrypoint"] == "c2_supplement_r14.py",
          "C2 source identity differs")
@@ -107,7 +108,7 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
             "c2Package": {"context": c2_context, "support": support, "gate": gate, "qualifier": qualifier}}
 
 def bridge(package, authority_bundle, context, *, owner_resolver=None):
-    handoff = package["handoffModule"].tail_bridge(package["nativeEnv"], NATIVE_MANIFEST,
+    handoff = package["handoffModule"].tail_bridge(package["nativeEnv"], package["nativeEnv"]["manifestSHA256"],
                                                   authority_bundle, context)
     required = {"files", "source", "modules", "prep", "runtime", "guard", "io", "env",
                 "report_readback", "activeReviewPath", "currentSourceDirectory", "operatorSHA256"}
@@ -116,7 +117,7 @@ def bridge(package, authority_bundle, context, *, owner_resolver=None):
         package["nativeFiles"]["handoff_bridge_r15.py"])
     handoff = dict(handoff, guard=facade)
     library = package["adapter"].compose(package["tailFiles"], package["tailDirectory"], handoff,
-        NATIVE_MANIFEST, handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"],
+        package["nativeEnv"]["manifestSHA256"], handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"],
         owner_reference=package["ownerReference"], owner_resolver=owner_resolver)
     library["composition"]["guard"] = guard_proof
     return handoff, library
@@ -124,14 +125,30 @@ def bridge(package, authority_bundle, context, *, owner_resolver=None):
 def basic_handoff(package):
     return package["handoffTemplate"]
 
-def bind_authority_campaign(authority_bundle, env):
+def bind_authority_campaign(authority_bundle, env, *, package=None):
     # The native contract closes over this original environment. Handoff may
     # perform its independent reconstruction using a copy.
     b = env["common"]
     authority = b.parsed(b.unpack(authority_bundle["authority"]))
-    need(authority.get("schema") == b.AUTHORITY_SCHEMA
+    need(authority.get("schema") in (b.AUTHORITY_SCHEMA, "sol-native-review-retry-authority-r15")
          and authority.get("sourceManifestSHA256") == env["manifestSHA256"],
          "exact current native authority is required for campaign initialization")
+    if authority.get("schema") == "sol-native-review-retry-authority-r15":
+        need(package is not None, "qualified retry source package required")
+        source_dir = package["nativeDirectory"]
+        installed = ROOT / "operator/native-upgrades" / env["manifestSHA256"] / "native"
+        prior = (ROOT / "operator/native-round-source-r15" if source_dir == installed
+                 else source_dir.parent / "shared/native-before-retry-r15")
+        package["nativeEntry"].bootstrap_retry(env, source_dir, prior)
+        observation = b.parsed(b.unpack(authority["sources"]["retryObservation"]))
+        inspection = b.parsed(b.unpack(observation["inspection"]))
+        embedded = b.unpack(inspection["sourceUpgrade"])
+        need(package.get("sourceUpgradeRaw") == embedded,
+             "explicit qualified source upgrade must match the retry inspection")
+        env["sourceUpgradeRaw"] = embedded
+        env["sourceUpgrade"] = env["upgradeContract"].configure_retry(
+            env["sourceUpgradeRaw"], env, env["manifestSHA256"], prior_directory=prior,
+            require_installed=source_dir == installed)
     raw = b.unpack(authority["sources"]["campaign"])
     campaign = env["prepare"].campaign(raw, env)
     need(campaign["descriptor"] == authority["campaign"], "authority campaign differs from qualified raw evidence")
@@ -140,17 +157,17 @@ def bind_authority_campaign(authority_bundle, env):
 
 def authority_context(package, authority_bundle, *, live=False):
     env = package["nativeEnv"]
-    bind_authority_campaign(authority_bundle, env)
+    bind_authority_campaign(authority_bundle, env, package=package)
     handoff = package["handoffModule"]
     method = handoff.live_context if live else handoff.context_for_bundle
-    return method(authority_bundle, env, NATIVE_MANIFEST)
+    return method(authority_bundle, env, package["dependencies"]["nativeSourceManifestSHA256"])
 
 
 @contextlib.contextmanager
 def runtime_path(package, authority_bundle, phase):
     """Select the existing Serve binary from current credential/process proof; no restart."""
     env = package["nativeEnv"]
-    bound = package["handoffModule"].reconstruct(authority_bundle, env, NATIVE_MANIFEST)
+    bound = package["handoffModule"].reconstruct(authority_bundle, env, package["dependencies"]["nativeSourceManifestSHA256"])
     renewal = bound["state"].get("credentialRenewal")
     current, credential = env["guard"].current_credential(bound["campaign"], env,
         require_valid=phase in ("code-admit", "continuation-admit"), renewal=renewal)
@@ -258,6 +275,9 @@ def global_arguments(args):
               "--historical-tail-source-dir", str(args.historical_tail_source_dir),
               "--native-bridge-source-dir", str(args.native_bridge_source_dir),
               "--c2-source-dir", str(args.c2_source_dir), "--getter-source-dir", str(args.getter_source_dir)]
+    if args.source_upgrade is not None:
+        values.extend(["--source-upgrade", str(args.source_upgrade),
+                       "--source-upgrade-sha256", args.source_upgrade_sha256])
     for name in DEPENDENCY_DIRECTORIES:
         values.extend(["--" + name.replace("_", "-") + "-directory", str(getattr(args, name + "_directory"))])
     return values
@@ -276,10 +296,17 @@ def roster_paths(manifest):
     need(len(set(paths)) == len(paths), "duplicate qualified source path")
     return paths
 
+def installed_tail_directory(package):
+    pin = package["dependencies"]["nativeSourceManifestSHA256"]
+    return SOURCE_DIRECTORY if pin == NATIVE_MANIFEST else ROOT / "operator/native-upgrades" / pin / "tail"
+
+
 def canonical_sources(args, package):
-    need(sys.platform.startswith("linux") and args.source_dir == SOURCE_DIRECTORY
+    need(sys.platform.startswith("linux") and args.source_dir == installed_tail_directory(package)
          and args.historical_tail_source_dir == ROOT / "operator/tail-source-r13"
-         and args.native_bridge_source_dir == ROOT / "operator/native-round-source-r15"
+         and args.native_bridge_source_dir == (ROOT / "operator/native-round-source-r15"
+             if package["dependencies"]["nativeSourceManifestSHA256"] == NATIVE_MANIFEST
+             else ROOT / "operator/native-upgrades" / package["dependencies"]["nativeSourceManifestSHA256"] / "native")
          and args.c2_source_dir == ROOT / "operator/c2-supplement-source-r14"
          and args.getter_source_dir == GETTER_DIRECTORY
          and all(getattr(args, key + "_directory") == ROOT / "operator" / value
@@ -306,6 +333,8 @@ def parser():
         cli.add_argument("--" + name.replace("_", "-") + "-directory", type=Path, default=ROOT / "operator" / path)
     cli.add_argument("--c2-source-dir", type=Path, default=ROOT / "operator/c2-supplement-source-r14")
     cli.add_argument("--getter-source-dir", type=Path, default=GETTER_DIRECTORY)
+    cli.add_argument("--source-upgrade", type=Path)
+    cli.add_argument("--source-upgrade-sha256")
     cli.add_argument("--owner-reference-file", type=Path, help="Exact private owner preparation for offline replay")
     sub = cli.add_subparsers(dest="command", required=True)
     for name in ("prepare-candidate", "prepare-code", "prepare-continuation"):
@@ -352,11 +381,18 @@ def main():
         args.native_bridge_source_dir, args.c2_source_dir, getter_directory=args.getter_source_dir,
         **{name + "_directory": getattr(args, name + "_directory") for name in DEPENDENCY_DIRECTORIES})
     base, files = package["base"], package["tailFiles"]
+    need((args.source_upgrade is None) == (args.source_upgrade_sha256 is None),
+         "paired source upgrade path and digest required")
+    if args.source_upgrade is not None:
+        upgrade_raw = base.regular(args.source_upgrade)
+        need(re.fullmatch(r"[a-f0-9]{64}", args.source_upgrade_sha256 or "")
+             and sha(upgrade_raw) == args.source_upgrade_sha256, "source upgrade bytes changed")
+        package["sourceUpgradeRaw"] = upgrade_raw
     operator_sha = sha(package["files"]["tail_r15.py"])
     need(sha(base.regular(Path(__file__).resolve())) == operator_sha, "actual TailR15 entry differs")
     basic = basic_handoff(package)
     if args.command == "custody":
-        need(sys.platform.startswith("linux") and args.source_dir == SOURCE_DIRECTORY,
+        need(sys.platform.startswith("linux") and args.source_dir == installed_tail_directory(package),
              "candidate custody requires the actual Linux installation")
         custody = ROOT / "runtime/docs/handoffs/sol-native-review/with-hosted-custody.sh"
         need(sha(base.regular(custody)) == "43189047799fe57c744a6eeb5cdc0d43a535e0807128f5f71215d07fc7675c0f"

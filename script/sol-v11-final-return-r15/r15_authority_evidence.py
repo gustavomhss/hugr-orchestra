@@ -1,5 +1,6 @@
 """Pure current R15 owner/Task authority. No predecessor is promoted into current execution."""
 import math
+from pathlib import Path
 
 
 def unique(V, source, before, after):
@@ -16,6 +17,16 @@ def retained_bundle(package, refs, evidence):
     V.need(evidence.raw[bundle_id] == H.encoded(bundle), "Actual canonical current authority bundle required")
     authority_raw = b.unpack(bundle["authority"])
     authority = b.parsed(authority_raw)
+    if authority.get("schema") == "sol-native-review-retry-authority-r15":
+        source_dir = env["sourceDirectory"]
+        installed = Path(b.ROOT) / "operator/native-upgrades" / env["manifestSHA256"] / "native"
+        prior = (Path(b.ROOT) / "operator/native-round-source-r15" if source_dir == installed
+                 else source_dir.parent / "shared/native-before-retry-r15")
+        package.nativeEntry.bootstrap_retry(env, source_dir, prior)
+        env["sourceUpgradeRaw"] = evidence.raw[evidence.require(refs["sourceUpgrade"])]
+        env["sourceUpgrade"] = env["upgradeContract"].configure_retry(
+            env["sourceUpgradeRaw"], env, env["manifestSHA256"], prior_directory=prior,
+            require_installed=source_dir == installed)
     campaign_raw = b.unpack(authority["sources"]["campaign"])
     V.need(authority["sourceManifestSHA256"] == package.external["nativeBridge"]["manifestSHA256"]
            and authority_raw == evidence.raw[evidence.require(refs["authorityExport"])]

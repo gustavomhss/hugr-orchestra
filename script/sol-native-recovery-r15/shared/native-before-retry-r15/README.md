@@ -1,0 +1,18 @@
+# R15 continuation from checkpoint 7756
+
+The final checkpoint d45fa3d57a29444688b5c46f6d12e781 retains the native catalog, plan at 7734 and grounded CURRENT at 7747 from Actions 47037069403/144015895933/1. The native terminal boundary is 7756. The original complete-input observer refusal and final custody failure remain source evidence. The qualified archive reconciliation binds the exact six inserted Markdown divider bytes.
+
+The successor has its own Actions identity, restoration, COLD proof, Bun/Omni launch environment and custody. Before native admission, the bridge checks the original sealed prefix, the latest plan and CURRENT, and at least 3600 seconds of credential validity. The earlier VALID/card and FIX_FIRST retain their historical executor. Product scope, permissions, C2 and the original Task are preserved.
+
+## Operation
+
+1. Package the six archived assets defined by bridge_archived_plan_r15.py as canonical JSON with byte counts, SHA256 and Base64 raw bytes.
+2. Build campaign with the archived plan, earlier history bundle, successor restoration and fresh COLD bundle. Every private input requires an exact SHA256.
+3. Use prepare-restored-plan and archived-plan-readback for the C6 projection. The closed origin stays on the readback. The projection accepts only c6-environment and c6 packets.
+4. Capture the actual Serve launch environment and run fresh C6 against the preserved catalog and plan. Recheck the environment before staging and the exclusive C6 marker. Stage the archived evidence and the reviewer-readable C2 materials on the successor.
+5. Prepare validation from the actual C6 result. Inspect, admit once and observe. Require actual VALID and a separate independent Standard review against the exact work card. Observe the original operation if a POST result is uncertain.
+6. Export the actual disposition and both host origins. Handoff consumes only the fresh validation and review attempts along with the archived plan. Presentation requires real APPROVE before the authorized reply, native grant and original Task. Candidate, C2, hosted C, native code review, completion, dev integration, Atlas and ZIP are separate gates.
+
+Installed source is in operator/native-round-source-r15. Native phase output is in operator/native-c2-round-r15. Handoff is in operator/native-c2-handoff-r15. The before-Task guard permits only the qualified stat-cache changes. The post-Task guard preserves the protected cohort and binds the actual index and two scoped paths through H3.
+
+An idle native turn may include the exact automatic compaction start/end pair after its actual stop. The verifier retains the stop sequence and settled frontier. It checks the same session, compaction identity, contiguous event sequence, and native queue and runtime idle state. The original same-host C6 and VALID may be carried across observer revisions only with their exact recorded assets and original successful Linux qualification.

@@ -192,7 +192,15 @@ def checked_current_state(state, env, manifest_sha):
     else:
         prior = state.get('priorNativeRound', {})
         qualification = state.get('additiveC2', {}).get('qualification', {})
-        need(validation_manifest == manifest_sha
+        retry_value = env.get('verifiedRetryAuthority')
+        retry_state = dict(retry_value['state']) if retry_value else None
+        if retry_state is not None and 'validationRecordID' in state:
+            retry_state['validationRecordID'] = retry_value['bindings']['validationRecordID']
+        retry_source = (retry_value is not None and state == retry_state
+                        and retry_value['sourceManifestSHA256'] == manifest_sha
+                        and validation_manifest == retry_value['policySourceManifestSHA256']
+                        == retry_value['originalValidationSourceManifestSHA256'])
+        need((validation_manifest == manifest_sha or retry_source)
              and prior.get('validationRecordID') == p.additive.VALIDATION_ID
              and prior.get('validationSequence') == p.additive.VALIDATION_SEQUENCE
              and prior.get('reviewTerminalSequence') == p.additive.HEAD
@@ -228,6 +236,8 @@ def checked_current_state(state, env, manifest_sha):
     return state
 
 def phase_directory(prepared, env):
+    if prepared.get('schema') == 'sol-native-review-retry-preparation-r15':
+        return Path(prepared['retryDirectory'])
     return Path(ROUND_DIRECTORY) / env['prepare'].phase_dir(prepared)
 
 
@@ -239,6 +249,8 @@ def reconstruct(bundle, env, manifest_sha):
     """Reconstruct the archived plan and the two live native admissions."""
     need(isinstance(bundle, dict) and set(bundle) == {'schema', 'authority', 'qualification', 'phaseAttempts'}
          and bundle['schema'] == BUNDLE_SCHEMA, 'Complete current Handoff authority bundle required')
+    if b.parsed(b.unpack(bundle['authority'])).get('schema') == 'sol-native-review-retry-authority-r15':
+        return reconstruct_retry(bundle, env, manifest_sha)
     qualified = source_qualification(bundle['qualification'], env, manifest_sha)
     authority_raw = b.unpack(bundle['authority']); value = b.parsed(authority_raw)
     need(authority_raw == encoded(value), 'Canonical actual authority export required')
@@ -346,6 +358,137 @@ def reconstruct(bundle, env, manifest_sha):
         'preparations': preparations, 'preparationRaws': preparation_raws, 'observations': observations,
         'attempts': attempts, 'baselinePrefix': baseline,
         'c6': b.parsed(b.unpack(validation['sources']['c6']))}
+
+def reconstruct_retry(bundle, env, manifest_sha):
+    """Reconstruct the archived plan and the two live native admissions."""
+    need(isinstance(bundle, dict) and set(bundle) == {'schema', 'authority', 'qualification', 'phaseAttempts'}
+         and bundle['schema'] == BUNDLE_SCHEMA, 'Complete current Handoff authority bundle required')
+    qualified = source_qualification(bundle['qualification'], env, manifest_sha)
+    authority_raw = b.unpack(bundle['authority']); value = b.parsed(authority_raw)
+    need(authority_raw == encoded(value), 'Canonical actual authority export required')
+    campaign_raw = b.unpack(value['sources']['campaign'])
+    native_env = env.get('handoffCampaignEnvironment', env)
+    campaign = native_env['prepare'].campaign(campaign_raw, native_env)
+    need(campaign['descriptor'] == value['campaign'], 'Qualified campaign differs from the authority export')
+    # The qualified plan binder closes over the native factory environment.
+    native_env['campaign'] = env['campaign'] = campaign
+    retry = env['retryContract']
+    retry.checked_authority(value, env)
+    need(value['sourceManifestSHA256'] == manifest_sha, 'Qualified retry executor source differs')
+    env['verifiedRetryAuthority'] = value
+    need(value['readyForPresentation'] is True and value['result']['state'] == 'actual-approve'
+         and value['result']['review']['data']['verdict'] == 'APPROVE'
+         and value['historicalR14PlanC6ValidationReusedAsCurrent'] is False,
+         'Fresh actual new-host Standard APPROVE is required')
+    state = checked_current_state(value['state'], env, manifest_sha)
+    need(state['r15SourceManifestSHA256'] == value['validationSourceManifestSHA256'],
+         'The state must retain its actual validation admission source')
+    host = value['executionHost']
+    need(all(state[key] == host[name] for key, name in (
+         ('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),
+         'Current state and execution host differ')
+    archived = campaign['archivedPlan']
+    need(value['checkpointSourceHost'] == value['historicalNativeProofHost'] == b.SOURCE_HOST
+         and value['planCurrentOrigin'] == state['planCurrentOrigin'] == b.PLAN_SOURCE_HOST
+         and value['c6ValidationReviewHost'] == host and host not in (b.SOURCE_HOST, b.HISTORICAL_EXECUTION_HOST)
+         and value['archivedObserverStderrSHA256'] == archived['observerStderrSHA256'],
+         'Archived plan provenance and current C6/VALID/review executor must match their sources')
+    additive = env['prepare'].additive
+    proof = campaign['restoration']
+    need(state['workCardID'] == additive.SUCCESSOR_CARD
+         and b.checkpoint_lineage(value) == b.checkpoint_lineage(state) == b.checkpoint_lineage(proof)
+         and value['closedExecutorRound'] == state['closedExecutorRound'] == proof['closedExecutorRound']
+         and proof['activeSourceCheckpoint'] == proof['checkpoint']
+         and proof['historicalExecutionCheckpoint']['terminalPrefix'] == proof['closedExecutorRound']['terminalPrefix']
+         and proof['historicalExecutionCheckpoint']['historicalOnly'] is True,
+         'Current Handoff requires the restored active branch and the exact sealed historical sibling')
+    review_raw = b.unpack(value['sources']['retryPreparation'])
+    review_observed_raw = b.unpack(value['sources']['retryObservation'])
+    review = b.parsed(review_raw); review_observed = b.parsed(review_observed_raw)
+    first_review_raw = b.unpack(review['previousPreparation'])
+    first_observed_raw = b.unpack(review['terminalObservation'])
+    first_review = b.parsed(first_review_raw); first_observed = b.parsed(first_observed_raw)
+    validation_raw = b.unpack(review['originalValidationPreparation'])
+    validation_observed_raw = b.unpack(review['originalValidationObservation'])
+    validation = b.parsed(validation_raw); validation_observed = b.parsed(validation_observed_raw)
+    need(validation['state'] == first_review['state'] == state
+         and validation['input']['workCardID'] == first_review['activeReview']['workCardID'] == state['workCardID']
+         and ('additiveRound' in validation['sources']) == (state['workCardID'] in (additive.CARD, additive.SUCCESSOR_CARD)),
+         'Current Handoff must bind exactly the approved work card and its validation lineage')
+    plan_raw = b.unpack(validation['sources']['planPreparation'])
+    plan_observed_raw = b.unpack(validation['sources']['planObservation'])
+    plan = b.parsed(plan_raw); plan_observed = b.parsed(plan_observed_raw)
+    env['prepare'].checked_observation(plan, plan_observed, env)
+    preparations = {'validation': validation, 'review': review}
+    preparation_raws = {'validation': validation_raw, 'review': review_raw}
+    observations = {'validation': validation_observed, 'review': review_observed}
+    need(set(bundle['phaseAttempts']) == set(CURRENT_PHASES), 'Only current VALID and review attempts are required')
+    baseline = proof['terminalPrefix']
+    need(baseline == proof['sharedSealedAncestor'] == plan_observed['eventPrefix'],
+         'The current restored prefix must end at the exact common sealed ancestor')
+    attempts = {}
+    for phase in CURRENT_PHASES:
+        prepared = validation if phase == 'validation' else first_review
+        observed = validation_observed if phase == 'validation' else first_observed
+        attempt_raw = (b.unpack(bundle['phaseAttempts']['validation']) if phase == 'validation'
+                       else b.unpack(review['previousAttempt']))
+        attempt = b.parsed(attempt_raw)
+        need(attempt_raw == encoded(attempt) and attempt.get('schema') == 'sol-native-recovery-attempt-r15'
+             and attempt.get('phase') == phase and attempt.get('state') == 'attempted'
+             and attempt.get('executionHost') == host and attempt.get('sourceManifestSHA256') == prepared['sourceManifestSHA256']
+             and attempt.get('checkpointSourceHost') == attempt.get('historicalNativeProofHost') == b.SOURCE_HOST
+             and attempt.get('campaignSHA256') == value['campaign']['sha256']
+             and attempt.get('beforeSequence') == prepared['expectedSequence']
+             and attempt.get('preparationSHA256') == sha(validation_raw if phase == 'validation' else first_review_raw)
+             and attempt.get('requestSHA256') == prepared['request']['sha256'] == observed.get('requestSHA256')
+             and attempt.get('inputSHA256') == sha(encoded(prepared['input']))
+             and observed.get('attemptSHA256') == sha(attempt_raw)
+             and attempt.get('automaticRetryAllowed') is False and b.digest(attempt.get('inspectionSHA256')),
+             'Actual new phase attempt/preparation/observation differs: ' + phase)
+        need(attempt['baselinePrefix'] == attempt['before']['baselinePrefix']
+             == observed['guard']['baselinePrefix'] == baseline
+             and baseline.get('throughSequence') == b.BASELINE and baseline.get('eventCount') == b.BASELINE + 1
+             and b.digest(baseline.get('rawEventsSHA256')), 'Restored full native prefix differs: ' + phase)
+        attempts[phase] = attempt
+    retry_attempt_raw = b.unpack(bundle['phaseAttempts']['review'])
+    need(retry_attempt_raw == b.unpack(review_observed['attempt']),
+         'Handoff retry marker differs from actual observation')
+    original_attempts = dict(attempts)
+    attempts['review'] = b.parsed(retry_attempt_raw)
+    c = env['contract']
+    valid = c.bind_validation(validation, validation_observed, env['nativeModules']['generate_native_finish_v11'].CHECKS)
+    records = {'native-plan.json': c.one([e for e in plan_observed['events'] if e['id'] == state['planRevisionID']],
+                                         'one restored plan record'),
+        'native-context.json': c.one([e for e in plan_observed['events'] if e['id'] == state['contextRecordID']],
+                                    'one restored CURRENT record'),
+        'native-validation.json': valid['record'], 'native-review.json': value['result']['review']}
+    need(records['native-validation.json']['id'] != proof['closedExecutorRound']['validation']['id']
+         and records['native-review.json']['id'] != proof['closedExecutorRound']['approvedReview']['id'],
+         'Archived VALID or Standard APPROVE cannot supply current Handoff authority')
+    original_sources = campaign['history']['plan']['sources']
+    current_raws = {'preparation-state.json': encoded(state),
+        'work-card.txt': validation['input']['workCard'].encode(),
+        'execution-intent.txt': b.unpack(original_sources['originalIntent']),
+        'frozen-test.ts': b.unpack(original_sources['frozenN']),
+        'active-review.json': encoded(value['activeReview']),
+        **{name: encoded(record) for name, record in records.items()}}
+    need(sha(current_raws['preparation-state.json']) == value['stateSHA256']
+         and sha(current_raws['work-card.txt']) == state['workCardHash']
+         and sha(current_raws['execution-intent.txt']) == c.INTENT_SHA
+         and sha(current_raws['frozen-test.ts']) == c.FIXED_ASSETS['frozenN'],
+         'Current readonly source material does not match authority')
+    return {'authority': value, 'authorityRaw': authority_raw, 'qualification': qualified, 'state': state,
+        'campaign': campaign, 'campaignRaw': campaign_raw,
+        'records': records, 'currentRaws': current_raws, 'plan': plan, 'validation': validation, 'review': review,
+        'planPreparationRaw': plan_raw, 'planObservationRaw': plan_observed_raw, 'planObservation': plan_observed,
+        'preparations': preparations, 'preparationRaws': preparation_raws, 'observations': observations,
+        'attempts': attempts, 'baselinePrefix': baseline,
+        'c6': b.parsed(b.unpack(validation['sources']['c6'])),
+        'retry': True, 'originalAttempts': original_attempts,
+        'firstReview': first_review, 'firstReviewRaw': first_review_raw,
+        'firstObservation': first_observed, 'firstObservationRaw': first_observed_raw,
+        'firstAttemptRaw': b.unpack(review['previousAttempt']),
+        'firstResponseRaw': b.unpack(review['previousResponse'])}
 
 def validate(bundle, env, manifest_sha):
     bound = reconstruct(bundle, env, manifest_sha); value = bound['authority']
@@ -458,6 +601,45 @@ def native_preservation(db, context, payload, bound, env, modules):
              and g.regular(folder / 'attempt.json', mode=0o600) == b.unpack(payload['r15Authority']['phaseAttempts'][phase]),
              'Immutable current native phase evidence changed: ' + phase)
         g.check_observation_records(db, bound['observations'][phase])
+    if bound.get('retry'):
+        first = bound['firstReview']
+        original_folder = phase_directory(first, env)
+        for name, raw in (('prepared.json', bound['firstReviewRaw']),
+                          ('input.json', encoded(first['input'])), ('request.json', b.unpack(first['request'])),
+                          ('attempt.json', bound['firstAttemptRaw']), ('response.json', bound['firstResponseRaw'])):
+            need(g.regular(original_folder / name, mode=0o600) == raw,
+                 'Retained first review evidence changed: ' + name)
+        retry_observed = bound['observations']['review']
+        retry_folder = phase_directory(bound['review'], env)
+        need(g.regular(retry_folder / 'inspection.json', mode=0o600) == b.unpack(retry_observed['inspection']),
+             'Retained retry inspection changed')
+        if 'response' in retry_observed:
+            need(g.regular(retry_folder / 'response.json', mode=0o600) == b.unpack(retry_observed['response']),
+                 'Retained retry response changed')
+        g.check_observation_records(db, bound['firstObservation'])
+        failure = b.parsed(b.unpack(retry_observed['inspection']))['firstFailure']
+        lead = failure['reviewLeadSessionID']
+        need(db.execute('SELECT parent_id FROM session WHERE id=?', (lead,)).fetchone() == (b.SID,),
+             'Original review lead is no longer attached to the original Session')
+        family = db.execute("WITH RECURSIVE family(id) AS (SELECT id FROM session WHERE id=? "
+            "UNION ALL SELECT session.id FROM session JOIN family ON session.parent_id=family.id) "
+            "SELECT id FROM family ORDER BY id", (lead,)).fetchall()
+        need(set(failure['family']).issubset({row[0] for row in family}),
+             'Original review child family changed')
+        failures = []
+        for child in failure['family']:
+            for identity, seq, kind, raw in db.execute(
+                    'SELECT id,seq,type,data FROM event WHERE aggregate_id=? AND seq<=? ORDER BY seq',
+                    (child, failure['childHeads'][child])):
+                if kind != 'session.next.step.failed.2':
+                    continue
+                message = json.loads(raw).get('error', {}).get('message', '')
+                capacity = ('HTTP 429' in message and 'resource-exhausted' in message
+                            and 'model is currently at capacity' in message)
+                need(capacity or message == 'Provider turn interrupted', 'Unexpected original child failure')
+                failures.append({'sessionID': child, 'id': identity, 'seq': seq, 'type': kind,
+                                 'data': raw, 'classification': 'capacity' if capacity else 'interrupted'})
+        need(failures == failure['childFailures'], 'Original child failure records changed')
     need(g.regular(Path(ROUND_DIRECTORY) / 'c6/response.json', mode=0o600) ==
          b.unpack(bound['validation']['sources']['c6']), 'Actual new-host C6 changed')
     for name in ('native-plan.json', 'native-context.json', 'native-validation.json'):
@@ -506,6 +688,8 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
     need(all(type(x) is bool for x in (post_task, require_idle, require_terminal, verify_staged, readback_only)),
          'Explicit Handoff boundary policy required')
     bound = reconstruct(payload['r15Authority'], env, manifest_sha)
+    if bound.get('retry'):
+        env['upgradeContract'].check_upgrade(env['sourceUpgradeRaw'], env, manifest_sha, require_installed=True)
     env['campaign'] = bound['campaign']
     proof = bound['campaign']['restoration']; state = bound['state']; g = env['guard']
     need(context['restorationProof'] == proof and context['mapping']['executionHost'] == proof['executionHost']
@@ -951,6 +1135,9 @@ def cli():
     parser.add_argument('--source-manifest-sha256', required=True)
     for name in ('restorer', 'credentials', 'native', 'historical-handoff', 'handoff', 'legacy'):
         parser.add_argument('--' + name + '-directory', type=Path, required=True)
+    parser.add_argument('--prior-native-directory', type=Path)
+    parser.add_argument('--source-upgrade', type=Path)
+    parser.add_argument('--source-upgrade-sha256')
     commands = parser.add_subparsers(dest='command', required=True)
     def exact(command, *names):
         for name in names:
@@ -993,6 +1180,15 @@ def main():
         handoff_directory=args.handoff_directory, legacy_directory=args.legacy_directory)
     need(entry.read(Path(__file__).resolve()) == env['files']['handoff_bridge_r15.py'],
          'Running Handoff source differs from qualified member')
+    if args.source_upgrade is not None:
+        need(args.prior_native_directory is not None, 'Explicit retained prior policy directory required')
+        if sys.platform.startswith('linux'):
+            need(args.source_dir == Path(b.ROOT) / 'operator/native-upgrades' / args.source_manifest_sha256 / 'native',
+                 'Handoff must execute from the qualified installed upgraded source')
+        entry.bootstrap_retry(env, args.source_dir, args.prior_native_directory)
+        env['upgradeContract'].configure_retry(entry.bound(args, 'source_upgrade'), env,
+            args.source_manifest_sha256, prior_directory=args.prior_native_directory,
+            require_installed=sys.platform.startswith('linux'))
     bridge = bootstrap_handoff(env, args.source_manifest_sha256)
     p, modules, files = (bridge[key] for key in ('prep', 'modules', 'files'))
     manifest, operator = bridge['manifestSHA256'], bridge['operatorSHA256']

@@ -157,6 +157,14 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
         output=lambda target, name, value: runtime.output(env, target, name, value))
     return env
 
+def bootstrap_retry(env, source_dir, prior_directory):
+    for name in ('bridge_retry_contract_r15', 'bridge_upgrade_r15', 'bridge_retry_runtime_r15'):
+        load(name, env['files'][name + '.py'], Path(source_dir) / (name + '.py'))
+    env['retryContract'] = sys.modules['bridge_retry_contract_r15']
+    env['upgradeContract'] = sys.modules['bridge_upgrade_r15']
+    env['retryRuntime'] = sys.modules['bridge_retry_runtime_r15']
+    return env
+
 def bound(args, name):
     raw = read(getattr(args, name), LIMIT)
     expected = getattr(args, name + '_sha256')
@@ -186,6 +194,9 @@ def main():
     cli.add_argument('--source-manifest-sha256', required=True)
     for name in ('restorer', 'credentials', 'native', 'historical-handoff', 'handoff', 'legacy'):
         cli.add_argument('--' + name + '-directory', type=Path, required=True)
+    cli.add_argument('--prior-native-directory', type=Path, default=(Path('/home/runner/work/_temp/sol-native-recovery/operator/native-round-source-r15') if sys.platform.startswith('linux') else Path(__file__).resolve().parent.parent / 'shared/native-before-retry-r15'))
+    cli.add_argument('--source-upgrade', type=Path)
+    cli.add_argument('--source-upgrade-sha256')
     commands = cli.add_subparsers(dest='command', required=True)
     build = commands.add_parser('campaign')
     input_args(build, 'history', 'archived_plan', 'restoration', 'cold')
@@ -221,12 +232,87 @@ def main():
     export = commands.add_parser('export')
     input_args(export, 'campaign', 'review_preparation', 'review_observation')
     export.add_argument('--out', type=Path, required=True)
+    retry_prepare = commands.add_parser('prepare-review-retry')
+    input_args(retry_prepare, 'campaign', 'validation_preparation', 'validation_observation',
+               'first_review', 'first_observation', 'first_attempt', 'first_response', 'prior_qualification')
+    retry_prepare.add_argument('--out', type=Path, required=True)
+    retry_packet = commands.add_parser('retry-packet')
+    input_args(retry_packet, 'campaign', 'preparation')
+    retry_packet.add_argument('--mode', choices=('inspect', 'admit', 'observe'), required=True)
+    retry_packet.add_argument('--inspection', type=Path)
+    retry_packet.add_argument('--inspection-sha256')
+    retry_packet.add_argument('--out', type=Path, required=True)
+    retry_run = commands.add_parser('retry-run')
+    retry_run.add_argument('--packet-sha256', required=True)
+    retry_run.add_argument('--transport-directory', type=Path, required=True)
+    retry_export = commands.add_parser('export-retry')
+    input_args(retry_export, 'campaign', 'preparation', 'observation')
+    retry_export.add_argument('--out', type=Path, required=True)
     args = cli.parse_args(); os.umask(0o077)
     env = bootstrap(args.source_dir, args.source_manifest_sha256,
         restorer_directory=args.restorer_directory, credentials_directory=args.credentials_directory,
         native_directory=args.native_directory, historical_handoff_directory=args.historical_handoff_directory,
         handoff_directory=args.handoff_directory, legacy_directory=args.legacy_directory)
     b, p = env['common'], env['prepare']
+    if args.command in ('prepare-review-retry', 'retry-packet', 'retry-run', 'export-retry'):
+        bootstrap_retry(env, args.source_dir, args.prior_native_directory)
+        retry = env['retryContract']
+        retry_runtime = env['retryRuntime']
+        need(args.source_upgrade is not None and args.source_upgrade_sha256 is not None,
+             'Exact source upgrade record and digest required for retry')
+        env['sourceUpgradeRaw'] = bound(args, 'source_upgrade')
+        env['sourceUpgrade'] = env['upgradeContract'].configure_retry(env['sourceUpgradeRaw'], env,
+            args.source_manifest_sha256, prior_directory=args.prior_native_directory,
+            require_installed=args.command == 'retry-run')
+        if args.command == 'retry-run':
+            installed = Path(b.ROOT) / 'operator/native-upgrades' / args.source_manifest_sha256 / 'native'
+            need(sys.platform.startswith('linux') and args.source_dir == installed,
+                 'Retry requires the exact installed upgraded Linux source')
+            for directory, (_, _, verified_files) in [(args.source_dir, (env['manifestRaw'], env['manifest'], env['files'])),
+                    *[(env['directories'][key], value) for key, value in env['external'].items()]]:
+                need(directory.is_relative_to(Path(b.ROOT) / 'operator'), 'Installed owner source required')
+                for path in [directory / 'source-manifest.json', *[directory / name for name in verified_files]]:
+                    need(stat.S_IMODE(path.lstat().st_mode) == 0o400, 'Installed source must be readonly')
+            prior = Path(b.ROOT) / 'operator/native-round-source-r15'
+            need(args.prior_native_directory == prior, 'Exact installed prior policy source required')
+            prior_raw, _, prior_files = package(prior, retry.POLICY)
+            env['priorPolicyFiles'] = prior_files
+            env['priorPolicyManifestRaw'] = prior_raw
+            for path in [prior / 'source-manifest.json', *[prior / name for name in prior_files]]:
+                need(stat.S_IMODE(path.lstat().st_mode) == 0o400, 'Installed prior policy must be readonly')
+            raw = sys.stdin.buffer.read(LIMIT + 1)
+            need(len(raw) <= LIMIT and sha(raw) == args.packet_sha256, 'Exact bounded retry packet required')
+            packet_value = b.parsed(raw)
+            retry_runtime.packet_preparation(packet_value, env, args.source_manifest_sha256)
+            env['retryTransportDirectory'] = args.transport_directory
+            context = env['restore'].load_context(args.transport_directory, env['campaign']['restoration']['transportPins'])
+            result = retry_runtime.execute(packet_value, context, env, args.source_manifest_sha256)
+            print(b.encoded(result).decode(), end='')
+            if result.get('state') == 'response-uncertain':
+                raise SystemExit('Observe retained native state; never repeat an uncertain POST')
+            return
+        campaign_raw = bound(args, 'campaign')
+        if args.command == 'prepare-review-retry':
+            value = retry.prepare_retry(campaign_raw, bound(args, 'validation_preparation'),
+                bound(args, 'validation_observation'), bound(args, 'first_review'), bound(args, 'first_observation'),
+                bound(args, 'first_attempt'), args.source_manifest_sha256, env,
+                prior_directory=args.prior_native_directory, prior_qualification_raw=bound(args, 'prior_qualification'),
+                first_response_raw=bound(args, 'first_response'))
+        elif args.command == 'retry-packet':
+            value = {'schema': 'sol-native-review-retry-packet-r15', 'mode': args.mode,
+                     'campaign': b.asset(campaign_raw), 'preparation': b.asset(bound(args, 'preparation'))}
+            if args.inspection is not None:
+                value['inspection'] = b.asset(bound(args, 'inspection'))
+            else:
+                need(args.inspection_sha256 is None, 'Inspection digest requires a path')
+            retry_runtime.packet_preparation(value, env, args.source_manifest_sha256)
+        else:
+            value = retry.export_retry_authority(campaign_raw, bound(args, 'preparation'),
+                bound(args, 'observation'), args.source_manifest_sha256, env)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'nativeInputSubmitted': False, 'executionAuthorityCreated': False}))
+        return
     if args.command == 'run':
         need(sys.platform.startswith('linux')
              and args.source_dir == Path(b.ROOT) / 'operator/native-round-source-r15',

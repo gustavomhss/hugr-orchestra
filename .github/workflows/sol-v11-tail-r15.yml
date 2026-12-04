@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "d7019af6a6f1f796cb745c5438c95e324f24609bd66a8c01f0efc7d0ebdcd4ea"
+          expected = "4ddddf00d155d076732cafbcf5a7b88210839036b373653e4878dffc35866442"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -74,7 +74,7 @@ jobs:
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5"
+          assert dependencies["nativeSourceManifestSHA256"] == "a0e8e65f1b850a3fb4a7b37f464e6a98e8bfb704dec2e787df055cf2ff922e08"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -104,10 +104,16 @@ jobs:
           records["getter"], getter = dependency("getter", "script/sol-c2-typeerror-r15", dependencies["getterSourceManifestSHA256"])
           records["native"], native = dependency("native", "script/sol-native-recovery-r15/native-bridge",
               dependencies["nativeSourceManifestSHA256"])
+          prior = Path("script/sol-native-recovery-r15/shared/native-before-retry-r15")
+          prior_raw = (prior / "source-manifest.json").read_bytes()
+          assert hashlib.sha256(prior_raw).hexdigest() == "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5"
+          for row in json.loads(prior_raw)["files"]:
+              data = (prior / row["path"]).read_bytes()
+              assert len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"]
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 70
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 84
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}
