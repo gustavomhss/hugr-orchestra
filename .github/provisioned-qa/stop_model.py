@@ -169,7 +169,7 @@ def start_task(executable, args, count):
         + argv
         + ". Do not use a shell and do not change files. Leave the process running and tell me whether the tool started."
     )
-    g.observe(["Use the process_control tool"], "stop-draft-" + executable, timeout=8)
+    g.observe(["process_control tool exactly once"], "stop-draft-" + executable, timeout=8)
     g.key("Return")
     wait_for_start(executable, args, count)
 

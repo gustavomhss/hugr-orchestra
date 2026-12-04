@@ -292,6 +292,12 @@ def _apply(path, destination, name, check_cancel):
 def _restore(path, destination):
     g.select_tab(QUARANTINE)
     _filter(QUARANTINE, _short(path), "roundtrip-restore-filter")
+    png, words, _ = g.capture("roundtrip-restore-table-position")
+    header = g.locate(words, "Custody path", TABLE)
+    if header is not None:
+        # Scroll the visibly clipped restore table within its own horizontal viewport.
+        g.command("xdotool", "mousemove", str(header[0]), str(header[1] + 18),
+                  "keydown", "Shift", "click", "--repeat", "11", "5", "keyup", "Shift")
     _, point = _row(path, "In custody", "roundtrip-restore-cancel-trigger", action="Restore")
     g.click_xy(*point)
     cancel = _dialog("restore", (path,), destination, False, "roundtrip-restore-cancel")
