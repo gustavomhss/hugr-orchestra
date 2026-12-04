@@ -25,6 +25,7 @@ on:
           - windows-x64-qa-from-k4
           - windows-x64-console-identity
           - windows-x64-console-verify
+          - windows-x64-orphan-clock
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -37,6 +38,83 @@ permissions:
   actions: read
 
 jobs:
+  windows-x64-orphan-clock:
+    name: Windows x64 injected fixture clock control
+    if: inputs.scope == 'windows-x64-orphan-clock' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: omni-windows-x64-qa-fixed-evidence-win32-x64-msvc-2594e892d29aaae6db3f91cbd59d8e5da92dc871
+          path: prior-qa
+          run-id: 47252753701
+          github-token: ${{ github.token }}
+      - name: Compare the original Node PID window with the live CIM process identity
+        shell: bash
+        env:
+          HUGR_PROOF_HEAD: ${{ inputs.ref }}
+        run: |
+          test "$HUGR_PROOF_HEAD" = 2594e892d29aaae6db3f91cbd59d8e5da92dc871
+          mkdir orphan-clock
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { spawn, spawnSync } from "node:child_process";
+          import { createHash } from "node:crypto";
+          import { once } from "node:events";
+          import { readFileSync, writeFileSync } from "node:fs";
+          import { resolve } from "node:path";
+          assert.equal(process.arch, "x64");
+          const fixture = resolve("prior-qa/target/release/omni-fixture.exe");
+          const digest = createHash("sha256").update(readFileSync(fixture)).digest("hex");
+          assert.equal(digest, "06b63f180af0cb9ee1410f3fbbfcec26b344e7e0ad45b01aefd9d4c15a0cb70b");
+          const filetime = ms => ms * 10000 + 116444736000000000;
+          const samples = [];
+          const receipt = { qualifying: false, source: process.env.HUGR_PROOF_HEAD, sourceArtifact: 15804156467, fixtureSha256: digest, samples };
+          try {
+            for (let sample = 1; sample <= 16; sample++) {
+              const from = BigInt(String(filetime(Date.now() - 1)));
+              const fixtureChild = spawn(fixture, ["hang"], { stdio: "ignore", detached: false });
+              const to = BigInt(String(filetime(Date.now() + 1)));
+              const exited = once(fixtureChild, "exit");
+              try {
+                assert(Number.isSafeInteger(fixtureChild.pid), "fixture failed to start");
+                const query = `Get-CimInstance Win32_Process -Filter 'ProcessId = ${fixtureChild.pid}' -Property ProcessId,ParentProcessId,CreationDate,Name | ForEach-Object { '{0} {1} {2} {3}' -f $_.ProcessId, $_.ParentProcessId, $_.CreationDate.ToFileTimeUtc(), $_.Name }`;
+                const cim = spawnSync("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", query], { encoding: "utf8", timeout: 8000 });
+                assert.ifError(cim.error);
+                assert.equal(cim.status, 0, cim.stderr);
+                const [pid, ppid, when, name, extra] = cim.stdout.trim().split(/\s+/);
+                assert.equal(extra, undefined);
+                assert.equal(Number(pid), fixtureChild.pid);
+                assert.equal(Number(ppid), process.pid);
+                assert.equal(name.toLowerCase(), "omni-fixture.exe");
+                const created = BigInt(when);
+                assert(created > 0n);
+                samples.push({ sample, pid: Number(pid), from: String(from), to: String(to), created: String(created),
+                  admittedByOriginalWindow: from - 200000n <= created && created <= to,
+                  ticksAboveUpper: String(created - to) });
+              } finally {
+                fixtureChild.kill();
+                await exited;
+              }
+            }
+          } finally {
+            writeFileSync("orphan-clock/receipt.json", JSON.stringify(receipt, null, 2));
+          }
+          console.log(JSON.stringify({ samples: samples.length, rejected: samples.filter(sample => !sample.admittedByOriginalWindow).length }));
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-windows-x64-injected-fixture-clock
+          path: orphan-clock/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+
   canonical-main:
     name: Canonical main npm package for native qualification
     if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
