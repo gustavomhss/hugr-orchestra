@@ -685,6 +685,8 @@ jobs:
 
       - name: Full native workloads and real orphan control (Rust and Node)
         if: ${{ inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
+        # The Windows ARM64 host uses the documented native shell; Git Bash reproduces the legacy PowerShell QA-C timeout.
+        shell: ${{ matrix.id == 'win32-arm64-msvc' && 'pwsh' || 'bash' }}
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening
