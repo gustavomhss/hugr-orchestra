@@ -39,10 +39,13 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
 - **Windows ARM64** · O Grok propôs observar lookup e despacho dentro do PowerShell. O controle instrumentado
   capturou `QA42` e completou o cenário em Rust e TypeScript com as mesmas entradas e prazos. O resultado é
   diagnóstico e preserva o A/B anterior. Instalar a mesma instrumentação antes da leitura excedeu o prazo
-  do prompt nas duas linguagens, antes do envio de QA42. [Controle de comando](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-command-boundary.md) · [Controle de inicialização](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47263282579)
+  do prompt nas duas linguagens, antes do envio de QA42. O lookup isolado recebeu o comando, mas o
+  marcador faltou. O breakpoint isolado começou a configuração sem completá-la no prazo.
+  [Isolamento dos hooks](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-hook-isolation.md) · [Controle de comando](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-command-boundary.md) · [Controle de inicialização](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47263282579)
 - **macOS** · O controle Darwin mediu 864 chamadas e dez verificações por arquitetura. Nenhuma ação
   isolada gerou redução suficiente para o K4. As remoções de flags alteraram o comportamento do processo.
-  [Atribuição Darwin](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-darwin-actions.md)
+  A fila de resposta de PID custa cerca de 1–2 µs, e a limpeza ativa de descendentes continua obrigatória.
+  [Caminho crítico](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md) · [Atribuição Darwin](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-darwin-actions.md)
 
 ### Rodadas anteriores
 
