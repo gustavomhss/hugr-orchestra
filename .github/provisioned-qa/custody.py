@@ -143,10 +143,10 @@ def _row_action(words, action, band):
     return None
 
 
-def _row(path, state, name, action=None, timeout=17):
+def _row(path, state, name, action=None, timeout=17, area=TABLE):
     def find(words, _):
-        for y, _ in _lines(_bounds(words, TABLE)):
-            band = (TABLE[0], y - 10, TABLE[2], y + 17)
+        for y, _ in _lines(_bounds(words, area)):
+            band = (area[0], y - 10, area[2], y + 17)
             pos = g.locate(words, state, band)
             if not pos:
                 continue
@@ -298,7 +298,12 @@ def _restore(path, destination):
         # Scroll the visibly clipped restore table within its own horizontal viewport.
         g.command("xdotool", "mousemove", str(header[0]), str(header[1] + 18),
                   "keydown", "Shift", "click", "--repeat", "11", "5", "keyup", "Shift")
-    _, point = _row(path, "In custody", "roundtrip-restore-cancel-trigger", action="Restore")
+    try:
+        _, point = _row(path, "In custody", "roundtrip-restore-scrolled", action="Restore", timeout=5)
+    except g.Unclear:
+        # The normal Desktop zoom shortcut makes the clipped State and Action columns visible.
+        g.key("ctrl+minus")
+        _, point = _row(path, "In custody", "roundtrip-restore-cancel-trigger", action="Restore")
     g.click_xy(*point)
     cancel = _dialog("restore", (path,), destination, False, "roundtrip-restore-cancel")
     png, point = _row(path, "In custody", "roundtrip-cancel-remains-in-custody", action="Restore")
@@ -311,6 +316,7 @@ def _restore(path, destination):
     png, _ = _row(path, "Restored", "roundtrip-observed-restored", timeout=10)
     g.record("MONITOR-05", "Restore the identified object", "pass",
              "Restore verified appeared and the fixture row showed Restored", png)
+    g.key("ctrl+0")
 
 
 def _empty(paths, destination):
@@ -321,10 +327,20 @@ def _empty(paths, destination):
 
     _poll("empty-number-of-registered-fixtures", session_has_two_entries, timeout=18)
 
+    def registered_ledger(name):
+        _, words, _ = g.capture(name + "-registered-table")
+        heading = g.locate(words, "Registered entries", PANEL)
+        if heading is None:
+            marker = g.locate(words, "Empty quarantine", PANEL)
+            if marker is None:
+                raise g.Unclear("The lower quarantine registration table was not visible.")
+            return (TABLE[0], marker[1] + 22, TABLE[2], TABLE[3])
+        return (TABLE[0], heading[1] + 12, TABLE[2], TABLE[3])
+
     def show_both(name):
         for index, path in enumerate(paths):
             _filter(QUARANTINE, _short(path), f"{name}-find-{index + 1}")
-            png, _ = _row(path, "In custody", f"{name}-present-{index + 1}")
+            png, _ = _row(path, "Ready", f"{name}-present-{index + 1}", area=registered_ledger(name))
         _filter(QUARANTINE, "", name + "-clear-filter")
         _poll(name + "-unfiltered-count", session_has_two_entries)
         return png
@@ -333,7 +349,7 @@ def _empty(paths, destination):
 
     def show_filtered(name):
         _filter(QUARANTINE, _short(paths[0]), name + "-filter-one")
-        _row(paths[0], "In custody", name + "-visible-fixture")
+        _row(paths[0], "Ready", name + "-visible-fixture", area=registered_ledger(name))
         png, _, screen = g.capture(name + "-second-fixture-hidden")
         if g.normalize(_short(paths[1])) in g.normalize(screen):
             raise g.Unclear(f"Expected second fixture to be hidden by filter ({png})")
