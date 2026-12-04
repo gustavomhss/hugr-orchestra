@@ -62,8 +62,15 @@ def authorize(record, lock_sha):
     for field in ("canonical_commit", "mirror_commit", "mirror_tree"):
         if not re.fullmatch(r"[0-9a-f]{40}", binding.get(field, "")):
             fail(f"Invalid integration binding field: {field}")
+    token = os.environ.get("GH_TOKEN")
+    if not token:
+        fail("The release authorization check requires a GitHub credential with Actions read access")
     environment_url = f"https://api.github.com/repos/{MIRROR_REPOSITORY}/environments/npm-release"
-    with urlopen(environment_url, timeout=20) as response:
+    request = Request(environment_url, headers={"Accept": "application/vnd.github+json"})
+    request.add_unredirected_header("Authorization", f"Bearer {token}")
+    with urlopen(request, timeout=20) as response:
+        if response.geturl() != environment_url:
+            fail("Unexpected redirect when checking the npm-release environment")
         environment = json.load(response)
     if environment.get("can_admins_bypass") is not False or not any(
         rule["type"] == "required_reviewers" and rule.get("reviewers")
