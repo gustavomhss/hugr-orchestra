@@ -8,14 +8,14 @@ atualizado exclusivamente pelo workflow canônico existente.
 
 ### Checkpoint atual
 
-Candidato `0.1.0` no checkout `721b8df9660734ec2e1cf05439acc939053d3389`. Os seis jobs Linux passaram
-no SHA exato, incluindo K4 original, QA completo e dez órfãos no controle negativo. O PR #1843 segue
-em draft enquanto os gates nativos terminam.
+Candidato `0.1.0` no checkout `e281b41242a3ee2fa2d6617b0534ae4795e21e8a`. Os seis jobs Linux
+passaram no SHA exato, incluindo K4 original, QA completo e dez órfãos no controle negativo.
+Os dois Macs têm prova de QA aprovada. O PR #1843 segue em draft enquanto o QA Windows termina.
 [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843) ·
-[Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371333043) ·
-[Matriz nativa](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47371946118)
+[Linux integrado](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47391829931) ·
+[Windows integrado](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47392221602)
 
-- **Bloqueios do candidato integrado** · macOS ARM64 ficou sem runner nas duas imagens hospedadas.
+- **Bloqueios da matriz em `721b8df`** · macOS ARM64 ficou sem runner nas duas imagens hospedadas.
   No Mac Intel, o controle negativo esgotou a janela do K6 Node após o QA completo passar.
   No Windows ARM64, o K4 original passou. O QA completo registrou duas observações K1 incompletas
   no K6 Node e o negativo falhou no retorno do prompt do Node REPL após Ctrl-C no Rust.
