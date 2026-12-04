@@ -20,6 +20,7 @@ on:
           - windows-qa
           - windows-pid-control
           - windows-wire-control
+          - native-source
 
 permissions:
   contents: read
@@ -258,6 +259,56 @@ jobs:
         run: |
           python3 scripts/file-size-guard.py
           node --test scripts/k4-ci.test.mjs scripts/artifacts.node-smoke.mjs
+
+  native-source:
+    name: Exact native source contracts and hardening (${{ matrix.target }})
+    if: inputs.scope == 'native-source' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, cpu: arm64, target: aarch64-apple-darwin }
+          - { os: macos-15-intel, cpu: x64, target: x86_64-apple-darwin }
+          - { os: windows-2022, cpu: x64, target: x86_64-pc-windows-msvc }
+          - { os: windows-11-arm, cpu: arm64, target: aarch64-pc-windows-msvc }
+    env:
+      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      HUGR_NATIVE_CPU: ${{ matrix.cpu }}
+      NATIVE_RUST_HOST: ${{ matrix.target }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.HUGR_PROOF_HEAD }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: ${{ matrix.cpu }}
+      - name: Prepare the native toolchain and runtime identity
+        run: |
+          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+          test "$(node -p 'process.arch')" = "$HUGR_NATIVE_CPU"
+          if ! command -v rustup >/dev/null; then
+            test "$RUNNER_OS" = Windows
+            curl -fsSL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$NATIVE_RUST_HOST/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
+            cargo_bin="$(cygpath -au "$USERPROFILE")/.cargo/bin"
+            export PATH="$PATH:$cargo_bin"
+            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
+          fi
+          rustup set default-host "$NATIVE_RUST_HOST"
+          rustup toolchain install --no-self-update
+          test "$(rustc -vV | sed -n 's/^host: //p')" = "$NATIVE_RUST_HOST"
+          if [[ "$RUNNER_OS" == macOS ]] && ! command -v pwsh; then brew install --cask powershell; fi
+          npx -y node@24 -e 'require("node:assert/strict").equal(process.arch, process.env.HUGR_NATIVE_CPU); console.log(process.version, process.arch, process.execPath)'
+      - name: Run canonical source contracts, runtime idioms and hardening
+        run: node scripts/ci.mjs --release --source-only
 
   windows-pid-control:
     name: Windows PID phase diagnostic (${{ matrix.cpu }})
