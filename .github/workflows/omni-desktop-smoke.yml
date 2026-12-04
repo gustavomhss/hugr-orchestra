@@ -122,8 +122,9 @@ jobs:
         run: |
           mkdir -p "$QA_EVIDENCE"
           docker logs orchestra-qa-ollama 2>&1 |
-            rg -i '/v1/chat/completions|truncating input prompt|load.duration|runner.started|error' |
+            grep -Ei '/v1/chat/completions|truncating input prompt|load.duration|runner.started|error|memory.available' |
             tail -40 >"$QA_EVIDENCE/local-model-timings.log" || true
+          cat "$QA_EVIDENCE/local-model-timings.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -98,7 +98,7 @@ def select_model():
 
 
 def wait_for_start(executable, args, count):
-    deadline = time.monotonic() + 380
+    deadline = time.monotonic() + 230
     approval_clicked = False
     expected = "/usr/bin/" + executable + " " + " ".join(args)
     while time.monotonic() < deadline:
@@ -142,7 +142,7 @@ def wait_for_start(executable, args, count):
             return
         # Use the provider error shown in the Chat as an explicit failure.
         text = g.normalize(screen)
-        if "invalidrequesterror" in text or "unabletogenerateparser" in text:
+        if "invalidrequesterror" in text or "unabletogenerateparser" in text or "httptransportfailed" in text:
             raise g.Blocked(f"The local provider rejected the Chat request ({png}).")
         if "selectamodel" in text or "modelisunavailable" in text:
             raise g.Blocked(f"The connected model could not run the supported Chat tool in {png}.")
