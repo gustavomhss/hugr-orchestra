@@ -207,9 +207,12 @@ def _dialog(action, expected, destination, approve, name):
     lead = " ".join(message.split()[:3])
 
     def bind(png, words, _):
-        title = g.locate(words, lead, DIALOG)
         cancel = g.locate(words, "Cancel", DIALOG)
-        if not title or not cancel or cancel[1] <= title[1] + 30:
+        if not cancel:
+            return None
+        above_buttons = (DIALOG[0], DIALOG[1], DIALOG[2], cancel[1] - 30)
+        title = g.locate(words, lead, above_buttons) or g.locate(words, button, above_buttons)
+        if not title:
             return None
         width = 490 if action != "empty" else 620
         detail = (max(DIALOG[0], cancel[0] - 95), title[1] + 11,
