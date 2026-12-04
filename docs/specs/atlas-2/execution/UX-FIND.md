@@ -230,3 +230,32 @@ arquivos ao usuário. A projeção vazia oficial usada em R31/R32 é nova e tem
 origem declarada, sem recuperar o histórico. A rodada humana continua exigindo
 um vínculo próprio ao ambiente, dados e estímulo efetivos. C01–C06, os critérios
 aceitos e `sessions: []` permanecem intactos.
+
+## 11. Revisão da prévia Desktop em 3 de dezembro de 2026
+
+O responsável rejeitou a experiência da prévia de `b39200f838`. Relatou que a
+navegação não permitia encontrar conhecimento ou memória, que Facts e Ownership
+não entregavam o conteúdo esperado e que a interface carecia de hierarquia
+visual, alinhamento e continuidade. A revisão foi registrada na branch
+`atlas-native-view`, a partir do mesmo candidato R36.
+
+- Explore abre Conhecimento. O mapa tem entrada explícita, e as ferramentas
+  operacionais continuam disponíveis pelo menu. O leitor apresenta a observação,
+  o registro-fonte e o trecho, com retorno à busca.
+- A revisão visual no Orchestra Desktop isolado usou a geração preservada
+  `4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc`, com índice
+  conferido por SHA-256. A busca abriu uma observação e um trecho de
+  `native/omni/bindings/node/npm/README.md`. O retorno preservou a consulta.
+  A biblioteca mostrou 190 documentos e 2.178 observações. A inspeção incluiu
+  tema claro e uma janela escura de 860 px sem transbordamento horizontal.
+- O diário abriu quatro registros da memória real do projeto. Fatos reportou
+  projeção indisponível. Ownership mostrou escopo, responsabilidade declarada,
+  política e o estado de leitura do briefing. O documento da raiz segue sem
+  comprovação nesta prévia.
+- A verificação nativa do índice expôs falhas de transporte. O ensaio visual
+  reproduziu a geração arquivada na interface, preservando a autoridade do
+  verificador nativo para a leitura ao vivo.
+
+O parecer do responsável registra a rejeição da prévia anterior. A revisão
+visual automatizada é evidência técnica. As cinco sessões de UX-FIND ainda estão
+pendentes, e o PR principal continua sem merge em `dev`.
