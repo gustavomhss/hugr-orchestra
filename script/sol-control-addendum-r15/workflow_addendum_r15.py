@@ -57,7 +57,7 @@ for row in rows:
  seen.add(name);path=os.path.join(directory,name);readonly(path);data=read(path,256*1024*1024)
  need(type(row['bytes']) is int and len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256'],'source member mismatch')
  verified[name]=data;hashes[name]=row['sha256']
-need(entry==os.path.join(directory,'ignored_guard_r15.py') and {'coercion_addendum_r15.py','ignored_guard_r15.py','ignored_snapshot_r15.py','ignored_watch_r15.py'}<=seen,'entrypoint mismatch')
+need(entry==os.path.join(directory,'ignored_guard_r15.py') and {'coercion_addendum_r15.py','ignored_guard_r15.py','ignored_snapshot_r15.py','ignored_watch_r15.py','public_install_r15.py'}<=seen,'entrypoint mismatch')
 actual=set()
 for folder,dirs,files in os.walk(directory,followlinks=False):
  need(all(not os.path.islink(os.path.join(folder,name)) for name in dirs+files),'source symlink')

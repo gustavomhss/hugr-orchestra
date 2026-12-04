@@ -114,12 +114,15 @@ def module(name, raw, path, dependencies=None):
 def load_package(directory, expected, paths, dependencies):
     """Read verified source packages only. No live guard, database or operation is called."""
     own = verified(directory, expected, SCHEMA, ENTRY)
-    need(set(paths) == set(dependencies) == set(CONFIG), "Exact explicit dependency directories and pins required")
+    config = dict(CONFIG)
+    if "controlAddendum" in dependencies:
+        config["controlAddendum"] = ("sol-control-addendum-source-r15", "coercion_addendum_r15.py")
+    need(set(paths) == set(dependencies) == set(config), "Exact explicit dependency directories and pins required")
     need(all(dependencies[name] == value for name, value in FROZEN.items()),
          "Preserved source generations changed")
     need(own["manifest"]["externalDependencies"] == dependencies,
          "Actual dependency graph differs from the separately qualified final package")
-    ext = {name: verified(paths[name], dependencies[name], *CONFIG[name]) for name in sorted(CONFIG)}
+    ext = {name: verified(paths[name], dependencies[name], *config[name]) for name in sorted(config)}
     native = ext["nativeBridge"]
     np = native["manifest"]["dependencies"]
     need(np == {name: dependencies[name] for name in
@@ -138,6 +141,11 @@ def load_package(directory, expected, paths, dependencies):
         restorer_directory=paths["restorer"], credentials_directory=paths["credentials"],
         native_directory=paths["nativeR6"], historical_handoff_directory=paths["historicalHandoff"],
         handoff_directory=paths["handoffR14"], legacy_directory=paths["legacyRestorer"])
+    if "controlAddendum" in ext:
+        need(native["manifest"].get("controlAddendumSourceManifestSHA256") == ext["controlAddendum"]["manifestSHA256"],
+             "native control source pin differs")
+        native_entry.configure_control(env, ext["controlAddendum"]["directory"], paths["c2"], paths["getterC2"])
+        need(callable(env.get("checkControlAddendumProof")), "qualified native control checker missing")
     handoff = module("qualified_handoff_for_final_r15", native["files"]["handoff_bridge_r15.py"],
                       native["directory"] / "handoff_bridge_r15.py", {"bridge_common_r15": env["common"]})
     bridge = handoff.bootstrap_handoff(env, native["manifestSHA256"])
@@ -159,25 +167,39 @@ def load_package(directory, expected, paths, dependencies):
     ga = module("qualified_tail_getter_adapter_for_final_r15", tf["additive_tail.py"],
                 td / "additive_tail.py")
     context = gr.load_source(gd, getter["manifestSHA256"], cd)
+    tail_dependencies = {"nativeSourceManifestSHA256": native["manifestSHA256"],
+        "historicalTailManifestSHA256": HISTORICAL_TAIL, "c2SourceManifestSHA256": C2_MANIFEST,
+        "getterSourceManifestSHA256": getter["manifestSHA256"]}
+    control = None
+    if "controlAddendum" in ext:
+        addition = ext["controlAddendum"]
+        need(native["manifest"].get("controlAddendumSourceManifestSHA256") == addition["manifestSHA256"],
+             "native and Final control source pins differ")
+        tail_dependencies["controlSourceManifestSHA256"] = addition["manifestSHA256"]
+        control_entry = module("qualified_control_addendum_for_final_r15", addition["files"]["coercion_addendum_r15.py"],
+                               addition["directory"] / "coercion_addendum_r15.py")
+        control_context = control_entry.load_source(addition["directory"], addition["manifestSHA256"], cd, gd)
+        need(control_context["files"] == addition["files"], "complete control source roster differs")
+        control = {"entry": control_entry, "context": control_context}
     need(context["files"] == getter["files"] and te.GETTER_MANIFEST == getter["manifestSHA256"]
-         and te.NATIVE_MANIFEST == native["manifestSHA256"]
-         and tail["manifest"]["externalDependencies"] == {
-            "nativeSourceManifestSHA256": native["manifestSHA256"],
-            "historicalTailManifestSHA256": HISTORICAL_TAIL, "c2SourceManifestSHA256": C2_MANIFEST,
-            "getterSourceManifestSHA256": getter["manifestSHA256"]},
+         and ("controlAddendum" in ext or te.NATIVE_MANIFEST == native["manifestSHA256"])
+         and tail["manifest"]["externalDependencies"] == tail_dependencies,
          "Tail current, historical and additive C2 composition differs")
     renewal = ext["credentialRenewal"]
     renew_evidence = module("qualified_credential_renewal_for_final_r15", renewal["files"]["renewal_evidence.py"],
                             renewal["directory"] / "renewal_evidence.py")
-    tail_package = {"nativeEnv": env, "handoffModule": handoff, "nativeFiles": native["files"],
+    tail_package = {"nativeEnv": env, "nativePin": native["manifestSHA256"], "handoffModule": handoff, "nativeFiles": native["files"],
         "adapter": ta, "ownerReference": owner_reference, "tailFiles": ext["historicalTail"]["files"],
         "tailDirectory": ext["historicalTail"]["directory"], "c2": tc,
         "c2Package": {"context": cp, "support": cs, "gate": cg, "qualifier": cq},
-        "getter": {"context": context, "entry": gr, "adapter": ga}}
+        "getter": {"context": context, "entry": gr, "adapter": ga}, "control": control}
     modules = {name: module("final_r15_" + name, own["files"][name + ".py"],
                            Path(directory) / (name + ".py")) for name in
                ("r15_history_evidence", "r15_transport_evidence", "r15_authority_evidence",
                 "r15_tail_evidence", "r15_evidence")}
+    if control is not None:
+        modules["control_addendum_evidence"] = module("final_control_addendum_evidence",
+            own["files"]["control_addendum_evidence.py"], Path(directory) / "control_addendum_evidence.py")
     return types.SimpleNamespace(sourceDirectory=Path(directory), sourceManifestSHA256=expected,
         sourceManifest=own["manifest"], sourceManifestRaw=own["manifestRaw"], sourceBuffers=own["files"],
         historical=historical, oldEntry=old_entry, external=ext, nativeEntry=native_entry,

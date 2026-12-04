@@ -5,11 +5,13 @@ from pathlib import Path
 import sqlite3
 import subprocess
 import tempfile
+import types
 import unittest
 from unittest import mock
 
 import validate_final_return_r15 as M
 import r15_test_fixtures as F
+import control_addendum_evidence as AE
 
 
 class CurrentAuthorityTests(unittest.TestCase):
@@ -171,6 +173,54 @@ class CurrentAuthorityTests(unittest.TestCase):
             self.assertEqual(result["qualificationSHA256"], self.x.b.sha(raw))
             self.assertEqual(result["candidateReceiptSHA256"], receipt["candidateReceipt"]["sha256"])
             self.assertEqual(replay.call_count, 2)
+
+    def test_control_addendum_requires_indexed_proofs_and_same_consumed_envelope(self):
+        getter = self.package.tailPackage["getter"]
+        support = getter["context"]["support"]
+        source_raw, getter_raw = b'{"synthetic":"control"}', b'{"synthetic":"getter"}'
+        sha = "a" * 64
+        qualified = {"sourceManifestSHA256": "b" * 64, "controlCount": 4}
+        control = {"entry": types.SimpleNamespace(bound_qualification=lambda _context, _packet: qualified),
+                   "context": {"support": support}}
+        sidecar = {"envelopeSHA256": sha, "payloadDigest": "c" * 64,
+                   "candidateReceipt": {"sha256": "d" * 64}}
+        refs = {"nativeProof": self.x.evidence.add("control-native", b'{"native":true}'),
+                "baseline": self.x.evidence.add("control-baseline", b'{"baseline":true}'),
+                "publicInstall": self.x.evidence.add("control-public-install", b'{"public":true}'),
+                "qualification": self.x.evidence.add("control-q", source_raw),
+                "publication": self.x.evidence.add("control-publication", sidecar)}
+        getter_ref = self.x.evidence.add("control-getter-q", getter_raw)
+        baseline = b'{"baseline":true}'
+        resolver = AE.indexed_baseline(self.package.historical.support.base, self.x.evidence, refs["baseline"])
+        descriptor = {"path": AE.BASELINE_PATH, "sha256": self.x.b.sha(baseline), "bytes": len(baseline)}
+        self.assertEqual(resolver(descriptor), baseline)
+        with self.assertRaisesRegex(ValueError, "Indexed baseline bytes differ"):
+            resolver(dict(descriptor, sha256="f" * 64))
+        with self.assertRaisesRegex(ValueError, "Indexed baseline bytes differ"):
+            resolver(dict(descriptor, bytes=len(baseline) + 1))
+        with self.assertRaisesRegex(ValueError, "Indexed baseline bytes differ"):
+            resolver(dict(descriptor, path="/synthetic/untrusted"))
+        public_raw = b'{"public":true}'
+        public = AE.indexed_public_install(self.package.historical.support.base, self.x.evidence, refs["publicInstall"])
+        public_descriptor = {"path": AE.PUBLIC_INSTALL_PATH, "sha256": self.x.b.sha(public_raw), "bytes": len(public_raw)}
+        self.assertEqual(public(public_descriptor), public_raw)
+        for tamper in ({"path": "/synthetic/untrusted"}, {"sha256": "f" * 64}, {"bytes": len(public_raw) + 1}):
+            with self.subTest(tamper=tamper), self.assertRaisesRegex(ValueError, "Indexed public install bytes differ"):
+                public(dict(public_descriptor, **tamper))
+        links = {"r15": {"controlAddendum": refs, "getterQualification": getter_ref}}
+        with mock.patch.object(getter["adapter"], "check_control_publication", return_value=sidecar) as replay:
+            result = AE.check(self.package, links, self.x.evidence, {}, b"held", {}, {}, sha, control)
+            self.assertEqual(result["candidateReceiptSHA256"], "d" * 64)
+            self.assertEqual(result["actualPredicatesReplayed"], 2)
+            replay.assert_called_once()
+            with self.assertRaisesRegex(ValueError, "same consumed signed C"):
+                AE.check(self.package, links, self.x.evidence, {}, b"held", {}, {}, "e" * 64, control)
+            with self.assertRaisesRegex(ValueError, "independently indexed"):
+                AE.check(self.package, {"r15": {"controlAddendum": {"qualification": refs["qualification"]}}},
+                         self.x.evidence, {}, b"held", {}, {}, sha, control)
+            control["entry"].bound_qualification = lambda _context, _packet: dict(qualified, controlCount=3)
+            with self.assertRaisesRegex(ValueError, "four-control qualification"):
+                AE.check(self.package, links, self.x.evidence, {}, b"held", {}, {}, sha, control)
 
     def test_recorded_cipher_metadata_change_is_detected_without_reading_key_contents(self):
         bad = copy.deepcopy(self.x.held)

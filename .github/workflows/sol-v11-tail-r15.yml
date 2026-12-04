@@ -1,7 +1,7 @@
 name: SOL Current Tail R15 Qualification
 on:
   push:
-    branches: [sol-v11-operators]
+    branches: [sol-control-adendo]
     paths:
       - script/sol-v11-tail-r15/**
       - .github/workflows/sol-v11-tail-r15.yml
@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "d7019af6a6f1f796cb745c5438c95e324f24609bd66a8c01f0efc7d0ebdcd4ea"
+          expected = "8cdccdde97c051094b561910a0ef034344b848ea2c68b5e273fdb3174a9e539b"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -46,7 +46,7 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-tail-source-r15"
-          assert manifest["testCount"] == 39
+          assert manifest["testCount"] == 43
           assert len(manifest["files"]) == 8
           assert len({r["path"] for r in manifest["files"]}) == 8
           rows = []
@@ -70,11 +70,11 @@ jobs:
           })
           (evidence / "source-manifest.json").write_bytes(raw)
           dependencies = manifest["externalDependencies"]
-          required = {"historicalTailManifestSHA256", "c2SourceManifestSHA256", "nativeSourceManifestSHA256", "getterSourceManifestSHA256"}
+          required = {"historicalTailManifestSHA256", "c2SourceManifestSHA256", "nativeSourceManifestSHA256", "getterSourceManifestSHA256", "controlSourceManifestSHA256"}
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5"
+          assert dependencies["nativeSourceManifestSHA256"] == "afa6a073285ed2da76645b8051782889247ab3ba34badb9c66f851372a74617a"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -102,12 +102,13 @@ jobs:
               dependencies["historicalTailManifestSHA256"])
           records["c2"], c2 = dependency("c2", "script/sol-c2-supplement-r14", dependencies["c2SourceManifestSHA256"])
           records["getter"], getter = dependency("getter", "script/sol-c2-typeerror-r15", dependencies["getterSourceManifestSHA256"])
+          records["control"], control = dependency("control", "script/sol-control-addendum-r15", dependencies["controlSourceManifestSHA256"])
           records["native"], native = dependency("native", "script/sol-native-recovery-r15/native-bridge",
               dependencies["nativeSourceManifestSHA256"])
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 70
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 94
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}
@@ -121,7 +122,7 @@ jobs:
                "status": "PASS", "packages": records, "nativeOperationPerformed": False,
                "historicalTestsExecuted": 0})
           with Path(os.environ["GITHUB_ENV"]).open("a") as stream:
-              for name, label in (("R15_HISTORICAL_TAIL_SOURCE", "historicalTail"),
+              for name, label in (("R15_CONTROL_SOURCE", "control"), ("R15_HISTORICAL_TAIL_SOURCE", "historicalTail"),
                                   ("R15_C2_SOURCE", "c2"), ("R15_NATIVE_SOURCE", "native")):
                   stream.write(name + "=" + records[label]["directory"] + "\n")
           print("Verified current members, every complete dependency and Python syntax; no native operation.")
@@ -175,11 +176,11 @@ jobs:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 39
-                    and counts == {"PASS": 39} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 43
+                    and counts == {"PASS": 43} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 39, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 43, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],

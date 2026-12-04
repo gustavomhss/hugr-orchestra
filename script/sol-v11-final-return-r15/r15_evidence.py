@@ -19,6 +19,11 @@ def snapshot(package, root, rows, fields, links_id):
     links = small.json(links_id)
     V.need(links.get("schema") == "sol-final-return-crosslinks-r15", "Explicit current crosslinks required")
     permitted_ids = {links["r15"][name] for name in LARGE_CURRENT_FIELDS}
+    if "controlAddendum" in links["r15"]:
+        control = links["r15"]["controlAddendum"]
+        V.need(isinstance(control, dict) and V.text(control.get("baseline")) and V.text(control.get("publicInstall")),
+               "Indexed control baseline and public install receipt required")
+        permitted_ids.update((control["baseline"], control["publicInstall"]))
     V.need(all(V.text(value) for value in permitted_ids), "Named current evidence identities required")
     permitted_rows = [row for row in rows if isinstance(row, dict) and row.get("id") in permitted_ids]
     V.need({row["id"] for row in permitted_rows} == permitted_ids, "Named current evidence is absent")

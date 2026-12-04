@@ -169,17 +169,33 @@ def source_qualification(value, env, manifest_sha):
     policy = {'manifest': manifest_sha, 'tests': manifest['testCount'], 'format': 'r13-handoff-results',
         'rosterSchema': 'sol-r13-source-roster', 'workflow': WORKFLOW,
         'modules': {'handoff_bridge_r15.py': rows['handoff_bridge_r15.py']['sha256']}}
+    if b.digest(manifest.get('controlAddendumSourceManifestSHA256')):
+        qualifier = env['controlAddendum'].current_qualifier(env)
+        result = qualifier.check(V, refs, evidence, policy, 'r15NativeAndHandoff')
+        return dict(result, qualificationAdapter=qualifier.adapterProvenance)
     return env['qualifier'].check(V, refs, evidence, policy, 'r15NativeAndHandoff')
 
 def checked_current_state(state, env, manifest_sha):
     need(isinstance(state, dict), 'Actual current state required')
     c = env['contract']
+    control = None
+    if 'controlAddendum' in state:
+        need('checkControlAddendumProof' in env, 'Qualified control proof checker required')
+        control = env['checkControlAddendumProof'](b.unpack(state['controlAddendum']))
+        need(state.get('r15SourceManifestSHA256') == manifest_sha
+             and state.get('planCurrentOrigin') == control['executionHost']
+             and state.get('controlPlanMethodVersion') == control['methodVersion'],
+             'New control state must name the actual current executor and source')
     for key, wanted in (('sessionID', b.SID), ('projectID', b.PROJECT), ('runtimeRevision', b.RUNTIME),
                          ('methodVersion', b.METHOD),
                          ('catalogAfterSeq', b.CATALOG_BASELINE),
-                         ('planRevisionID', b.SOURCE_PLAN_ID), ('contextRecordID', b.SOURCE_CONTEXT_ID),
-                         ('planCurrentOrigin', b.PLAN_SOURCE_HOST)):
+                         ('planRevisionID', control['planRevisionID'] if control else b.SOURCE_PLAN_ID),
+                         ('contextRecordID', control['contextRecordID'] if control else b.SOURCE_CONTEXT_ID),
+                         ('planCurrentOrigin', control['executionHost'] if control else b.PLAN_SOURCE_HOST)):
         need(state.get(key) == wanted, 'Current R15 state differs: ' + key)
+    if control:
+        need(state.get('revisionHash') == control['revisionHash'] and state.get('contextHash') == control['contextHash'],
+             'Current control plan/context hashes differ from actual qualified proof')
     p = env['prepare']; card = state.get('workCardID')
     validation_manifest = state.get('r15SourceManifestSHA256')
     need(card in (b.CARD, p.additive.CARD, p.additive.SUCCESSOR_CARD), 'Exact qualified R15 work card required')
@@ -257,12 +273,13 @@ def reconstruct(bundle, env, manifest_sha):
     need(state['r15SourceManifestSHA256'] == value['validationSourceManifestSHA256'],
          'The state must retain its actual validation admission source')
     host = value['executionHost']
+    control_proof = b.parsed(b.unpack(state['controlAddendum'])) if 'controlAddendum' in state else None
     need(all(state[key] == host[name] for key, name in (
          ('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),
          'Current state and execution host differ')
     archived = campaign['archivedPlan']
     need(value['checkpointSourceHost'] == value['historicalNativeProofHost'] == b.SOURCE_HOST
-         and value['planCurrentOrigin'] == state['planCurrentOrigin'] == b.PLAN_SOURCE_HOST
+         and value['planCurrentOrigin'] == state['planCurrentOrigin'] == (host if control_proof else b.PLAN_SOURCE_HOST)
          and value['c6ValidationReviewHost'] == host and host not in (b.SOURCE_HOST, b.HISTORICAL_EXECUTION_HOST)
          and value['archivedObserverStderrSHA256'] == archived['observerStderrSHA256'],
          'Archived plan provenance and current C6/VALID/review executor must match their sources')
@@ -294,7 +311,8 @@ def reconstruct(bundle, env, manifest_sha):
     observations = {'validation': validation_observed, 'review': review_observed}
     need(set(bundle['phaseAttempts']) == set(CURRENT_PHASES), 'Only current VALID and review attempts are required')
     baseline = proof['terminalPrefix']
-    need(baseline == proof['sharedSealedAncestor'] == plan_observed['eventPrefix'],
+    plan_prefix = b.parsed(b.unpack(control_proof['originalPrefix'])) if control_proof else plan_observed['eventPrefix']
+    need(baseline == proof['sharedSealedAncestor'] == plan_prefix,
          'The current restored prefix must end at the exact common sealed ancestor')
     attempts = {}
     for phase in CURRENT_PHASES:
@@ -319,10 +337,13 @@ def reconstruct(bundle, env, manifest_sha):
         attempts[phase] = attempt
     c = env['contract']
     valid = c.bind_validation(validation, validation_observed, env['nativeModules']['generate_native_finish_v11'].CHECKS)
-    records = {'native-plan.json': c.one([e for e in plan_observed['events'] if e['id'] == state['planRevisionID']],
-                                         'one restored plan record'),
-        'native-context.json': c.one([e for e in plan_observed['events'] if e['id'] == state['contextRecordID']],
-                                    'one restored CURRENT record'),
+    plan_record = (b.parsed(b.unpack(control_proof['plan'])) if control_proof else
+                   c.one([e for e in plan_observed['events'] if e['id'] == state['planRevisionID']], 'one restored plan record'))
+    context_record = (b.parsed(b.unpack(control_proof['context'])) if control_proof else
+                      c.one([e for e in plan_observed['events'] if e['id'] == state['contextRecordID']], 'one restored CURRENT record'))
+    need(plan_record['id'] == state['planRevisionID'] and context_record['id'] == state['contextRecordID'],
+         'Actual active plan and CURRENT records differ')
+    records = {'native-plan.json': plan_record, 'native-context.json': context_record,
         'native-validation.json': valid['record'], 'native-review.json': value['result']['review']}
     need(records['native-validation.json']['id'] != proof['closedExecutorRound']['validation']['id']
          and records['native-review.json']['id'] != proof['closedExecutorRound']['approvedReview']['id'],
@@ -441,12 +462,30 @@ def native_preservation(db, context, payload, bound, env, modules):
     preserved = env['restore'].verify_preserved_prefixes(db, context['binding'])
     need(g.prefix(db, b.BASELINE) == bound['baselinePrefix'], 'Full restored native prefix/seals changed')
     plan_dir = Path(ROUND_DIRECTORY) / 'plan'
-    need(g.regular(plan_dir / 'prepared.json', mode=0o600) == bound['planPreparationRaw']
-         and g.regular(plan_dir / 'source-readback.json', mode=0o600) == bound['planObservationRaw'],
-         'The current executor must retain the exact restored plan and CURRENT readback')
-    need(not any(os.path.lexists(plan_dir / name) for name in ('attempt.json', 'response.json')),
-         'The restored plan has no current admission')
-    g.check_observation_records(db, bound['planObservation'])
+    control = b.parsed(b.unpack(state['controlAddendum'])) if 'controlAddendum' in state else None
+    control_watcher = None
+    if control:
+        need(env.get('controlInstalled') is True, 'Installed qualified control source required for live Handoff')
+        proposal = b.parsed(b.unpack(control['proposal'])); binding = proposal['binding']
+        need(binding['sourceDirectory'] == str(env['controlSource']['directory']), 'Installed control source location differs')
+        control_watcher = env['controlGuard'].verify(types.SimpleNamespace(
+            source_directory=binding['sourceDirectory'], source_manifest_sha256=binding['sourceManifestSHA256'],
+            baseline=control['baseline']['path'], baseline_sha256=control['baseline']['sha256'],
+            baseline_bytes=control['baseline']['bytes'], watch_state=binding['watchState'], phase='wp0', worktree=b.CASE))
+        need(type(control_watcher) is dict and set(control_watcher) == {'before', 'after', 'snapshotCompletedMonotonicNS'},
+             'Actual Handoff control watcher progress required')
+        need(bound['planObservationRaw'] == b.unpack(state['controlAddendum']), 'Exact new control proof required')
+        env['controlAddendum'].check_live_records(db, b.parsed(b.unpack(control['parentEvents'])),
+            b.parsed(b.unpack(control['childEvents'])), bound['records']['native-plan.json'],
+            bound['records']['native-context.json'], b.parsed(b.unpack(control['originalPrefix'])),
+            b.parsed(b.unpack(control['currentPrefix'])), g)
+    else:
+        need(g.regular(plan_dir / 'prepared.json', mode=0o600) == bound['planPreparationRaw']
+             and g.regular(plan_dir / 'source-readback.json', mode=0o600) == bound['planObservationRaw'],
+             'The current executor must retain the exact restored plan and CURRENT readback')
+        need(not any(os.path.lexists(plan_dir / name) for name in ('attempt.json', 'response.json')),
+             'The restored plan has no current admission')
+        g.check_observation_records(db, bound['planObservation'])
     if 'additiveRound' in bound['validation']['sources']:
         g.verify_additive_history(bound['validation'], bound['campaign']['restoration'])
     for phase in CURRENT_PHASES:
@@ -458,7 +497,9 @@ def native_preservation(db, context, payload, bound, env, modules):
              and g.regular(folder / 'attempt.json', mode=0o600) == b.unpack(payload['r15Authority']['phaseAttempts'][phase]),
              'Immutable current native phase evidence changed: ' + phase)
         g.check_observation_records(db, bound['observations'][phase])
-    need(g.regular(Path(ROUND_DIRECTORY) / 'c6/response.json', mode=0o600) ==
+    c6_path = (Path(b.ROOT) / 'operator/native-control-addendum-r15/c6/response.json'
+               if control else Path(ROUND_DIRECTORY) / 'c6/response.json')
+    need(g.regular(c6_path, mode=0o600) ==
          b.unpack(bound['validation']['sources']['c6']), 'Actual new-host C6 changed')
     for name in ('native-plan.json', 'native-context.json', 'native-validation.json'):
         event = bound['records'][name]
@@ -466,7 +507,15 @@ def native_preservation(db, context, payload, bound, env, modules):
                             (b.SID, event['type'])).fetchone()
         need(latest == (event['id'],), 'Current native authority superseded: ' + name)
     current_events = g.events_after(db, b.BASELINE)
-    need(not any(event['type'] == 'session.next.tool.called.1'
+    if control:
+        permitted = [event for event in b.parsed(b.unpack(control['parentEvents']))
+                     if event['type'] == 'session.next.tool.called.1'
+                     and event['data'].get('tool') in ('maestro_record_plan_revision', 'maestro_record_context')]
+        actual = [event for event in current_events if event['type'] == 'session.next.tool.called.1'
+                  and event['data'].get('tool') in ('maestro_record_plan_revision', 'maestro_record_context')]
+        need(actual == permitted, 'Only the exact verified control plan and CURRENT calls are allowed')
+    else:
+        need(not any(event['type'] == 'session.next.tool.called.1'
                  and event['data'].get('tool') in ('maestro_record_plan_revision', 'maestro_record_context')
                  for event in current_events), 'The successor cannot admit a replacement plan or CURRENT')
     reviews = [event for event in current_events
@@ -497,7 +546,8 @@ def native_preservation(db, context, payload, bound, env, modules):
         'validationRecordID': value['bindings']['validationRecordID'],
         'currentReviewRecordID': bound['records']['native-review.json']['id'],
         'r15AuthoritySHA256': sha(bound['authorityRaw']), 'firstDispatchLinks': links,
-        'historicalFixFirstSHA256': value['historicalFixFirstSHA256']}
+        'historicalFixFirstSHA256': value['historicalFixFirstSHA256'],
+        **({'controlWatcher': control_watcher} if control else {})}
 
 def guard(context, modules, files, payload, env, manifest_sha, *,
           post_task, require_idle=False, require_terminal=False, expected_head=None, verify_staged=True,
@@ -951,6 +1001,8 @@ def cli():
     parser.add_argument('--source-manifest-sha256', required=True)
     for name in ('restorer', 'credentials', 'native', 'historical-handoff', 'handoff', 'legacy'):
         parser.add_argument('--' + name + '-directory', type=Path, required=True)
+    for name in ('control', 'frozen', 'getter'):
+        parser.add_argument('--' + name + '-directory', type=Path)
     commands = parser.add_subparsers(dest='command', required=True)
     def exact(command, *names):
         for name in names:
@@ -991,6 +1043,12 @@ def main():
         restorer_directory=args.restorer_directory, credentials_directory=args.credentials_directory,
         native_directory=args.native_directory, historical_handoff_directory=args.historical_handoff_directory,
         handoff_directory=args.handoff_directory, legacy_directory=args.legacy_directory)
+    control_dirs = (args.control_directory, args.frozen_directory, args.getter_directory)
+    need(not any(control_dirs) or all(control_dirs), 'Control source requires all three qualified directories')
+    if all(control_dirs):
+        entry.configure_control(env, *control_dirs, require_installed=args.command == 'run')
+    if args.command == 'run':
+        entry.require_installed_sources(env, args.source_dir)
     need(entry.read(Path(__file__).resolve()) == env['files']['handoff_bridge_r15.py'],
          'Running Handoff source differs from qualified member')
     bridge = bootstrap_handoff(env, args.source_manifest_sha256)

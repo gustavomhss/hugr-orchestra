@@ -199,6 +199,10 @@ def verified_restoration(context, env, *, idle):
 
 
 def guard(prepared, context, env, *, expected=None, idle=False, admission=False, plan_observation=None):
+    if 'controlAddendum' in prepared.get('state', {}):
+        b.need(plan_observation is None, 'Control VALID/review uses its separately verified proof')
+        return env['controlAddendum'].validation_guard(prepared, context, env, expected=expected,
+                                                        idle=idle, admission=admission)
     b.need(sys.platform.startswith('linux'), 'Actual Linux host required')
     bound = env['campaign']
     b.need(prepared['campaign'] == bound['descriptor']

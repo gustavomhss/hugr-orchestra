@@ -42,7 +42,7 @@ class GuardIntegrationTests(unittest.TestCase):
         self.source = self.owner / 'source'
         self.source.mkdir()
         rows = []
-        for name in ('ignored_guard_r15.py', 'ignored_snapshot_r15.py', 'ignored_watch_r15.py', 'coercion_addendum_r15.py'):
+        for name in ('ignored_guard_r15.py', 'ignored_snapshot_r15.py', 'ignored_watch_r15.py', 'coercion_addendum_r15.py', 'public_install_r15.py'):
             data = (HERE / name).read_bytes()
             (self.source / name).write_bytes(data)
             (self.source / name).chmod(0o400)

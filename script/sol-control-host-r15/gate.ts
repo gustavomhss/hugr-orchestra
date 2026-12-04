@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
-import { Effect, Layer } from "effect"
+import { Effect, Layer, Schema } from "effect"
 import { LedgerRead } from "@orchestra/relay/ledger/read"
 import { Config } from "../../packages/core/src/config"
 import { AppNodeBuilder } from "../../packages/core/src/effect/app-node-builder"
@@ -29,7 +29,7 @@ const layer = AppNodeBuilder.build(LayerNode.group([Relay.node]), [
   [Global.node, Global.layerWith({ data, home })],
   [Location.node, Layer.succeed(Location.Service, Location.Service.of({ directory,
     project: { id: Project.ID.make("control-host-qualification"), directory } }))],
-  [Config.node, Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([]) }))],
+  [Config.node, Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([new Config.Document({ type: "document", info: Schema.decodeUnknownSync(Config.Info)({ trusted_projects: [fixture.worktree] }) })]) }))],
 ])
 const worker = WriteRootsV2.profile(undefined, [fixture.worktree], fixture.worktree)
 const check = (relay: Relay.Interface, id: string, cmd: string, profile: ToolSafety.Profile | undefined) =>
@@ -55,6 +55,15 @@ const result = await Effect.runPromise(Effect.gen(function* () {
   console.log("gate-sandbox-ready", JSON.stringify(ready))
   if (!("directory" in ready) || !ready.directory) throw new Error(`sandbox not ready: ${ready.reason ?? "missing directory"}`)
   const scoped = yield* check(relay, "scoped-guard", fixture.command, worker)
+  if (scoped.verdict !== "pass") {
+    // Synthetic fixture only: separate diagnostic, does not replace the recorded failed verdict.
+    const diagnostic = yield* relay.trial({ command: fixture.command }).pipe(
+      Effect.provideService(ToolSafety.RuntimeProfile, worker),
+      Effect.provideService(ToolSafety.NativeContext, { directory: fixture.worktree }),
+      Effect.result,
+    )
+    console.log("scoped-guard-diagnostic", JSON.stringify(diagnostic))
+  }
   const baseline = JSON.stringify(fixture.baseline)
   const fresh = JSON.stringify(path.join(fixture.owner, "forbidden"))
   const probe = `if ( : > ${baseline} ); then exit 1; fi; if ( : > ${fresh} ); then exit 1; fi; if chmod 600 ${baseline}; then exit 1; fi`

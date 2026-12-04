@@ -67,7 +67,7 @@ def load_source(directory, expected):
         need(type(row['bytes']) is int and len(data) == row['bytes'] and
              hashlib.sha256(data).hexdigest() == row['sha256'], 'source roster mismatch')
         verified[name] = data
-    need({'ignored_guard_r15.py', 'ignored_snapshot_r15.py', 'ignored_watch_r15.py', 'coercion_addendum_r15.py'} <= seen, 'missing source')
+    need({'ignored_guard_r15.py', 'ignored_snapshot_r15.py', 'ignored_watch_r15.py', 'coercion_addendum_r15.py', 'public_install_r15.py'} <= seen, 'missing source')
     actual = set()
     for folder, dirs, files in os.walk(directory, followlinks=False):
         need(all(not os.path.islink(os.path.join(folder, name)) for name in dirs + files), 'source symlink')
@@ -78,6 +78,15 @@ def load_source(directory, expected):
     module.__file__ = os.path.join(directory, 'ignored_snapshot_r15.py')
     module.__verified_source_sha256__ = hashlib.sha256(verified['ignored_snapshot_r15.py']).hexdigest()
     exec(compile(verified['ignored_snapshot_r15.py'], module.__file__, 'exec'), module.__dict__)
+    previous = sys.modules.get('ignored_snapshot_r15')
+    sys.modules['ignored_snapshot_r15'] = module
+    try:
+        public = types.ModuleType('public_install_r15')
+        public.__file__ = os.path.join(directory, 'public_install_r15.py')
+        exec(compile(verified['public_install_r15.py'], public.__file__, 'exec'), public.__dict__)
+    finally:
+        if previous is None: sys.modules.pop('ignored_snapshot_r15', None)
+        else: sys.modules['ignored_snapshot_r15'] = previous
     return module
 
 
@@ -160,6 +169,33 @@ def envelope(value, manifest, worktree):
     return binding
 
 
+PUBLIC_RECEIPT = '/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/public-install-receipt.json'
+
+
+def public_receipt(path, binding, require_readonly=False):
+    need(path == PUBLIC_RECEIPT, 'public receipt path mismatch')
+    canonical(path)
+    if require_readonly:
+        need(bool(os.statvfs(path).f_flag & os.ST_RDONLY), 'public receipt mount writable')
+        try: fd = os.open(path, os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except OSError: pass
+        else:
+            os.close(fd)
+            raise ValueError('public receipt write not denied')
+    raw, info = read_file(path, 128 * 1024 * 1024)
+    need(stat.S_IMODE(info.st_mode) == 0o400, 'public receipt mode')
+    data = json.loads(raw)
+    need(data.get('schema') == 'sol-public-install-r15' and data.get('preCold') is True and
+         data.get('executionHost') == binding['executionHost'] and data.get('caseCommit') == binding['caseCommit'],
+         'public receipt authority mismatch')
+    lock = data.get('lockfile')
+    need(isinstance(lock, dict) and set(lock) == {'path', 'sha256'} and lock['path'] == 'bun.lock' and
+         lock['sha256'] == '1bc72336a288b1f28dbe6c6e2ba5cc291ad8bca50563c44dfcb12141945bf4fa', 'public lockfile')
+    actual, _ = read_file(os.path.join(binding['caseIdentity']['path'], 'bun.lock'), 128 * 1024 * 1024)
+    need(hashlib.sha256(actual).hexdigest() == lock['sha256'], 'public lockfile mismatch')
+    return {'path': path, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+
+
 def verify(args):
     source = load_source(args.source_directory, args.source_manifest_sha256)
     worktree = canonical(args.worktree)
@@ -174,7 +210,9 @@ def verify(args):
     binding = envelope(data, args.source_manifest_sha256, worktree)
     before = watcher(args.watch_state, args.baseline_sha256, worktree, args.source_manifest_sha256, data['watcher'])
     need((before['jobStart'], before['deadline']) == (binding['hostJobStartedAtEpoch'], binding['deadlineEpoch']), 'deadline mismatch')
-    current = source.snapshot(Path(worktree), data['snapshot']['cohort'])
+    descriptor = data['snapshot'].get('publicReceipt')
+    if descriptor is not None: need(public_receipt(descriptor['path'], binding, require_readonly=True) == descriptor, 'public receipt mismatch')
+    current = source.snapshot(Path(worktree), data['snapshot']['cohort'], descriptor)
     source.compare(data['snapshot'], current)
     completed = time.monotonic_ns()
     deadline = time.monotonic() + 10
@@ -197,7 +235,8 @@ def capture(args):
     need(os.path.isabs(args.baseline) and os.path.commonpath((root, args.baseline)) != root, 'invalid baseline location')
     binding = json.loads(read_file(args.binding, 1024 * 1024)[0])
     state = watcher(args.watch_state, None, root, args.source_manifest_sha256)
-    snap = source.snapshot(Path(root), json.loads(read_file(args.cohort, 1024 * 1024)[0]))
+    descriptor = public_receipt(args.public_receipt, binding) if args.public_receipt else None
+    snap = source.snapshot(Path(root), json.loads(read_file(args.cohort, 1024 * 1024)[0]), descriptor)
     value = {'schema': 'sol-ignored-baseline-r15', 'binding': binding, 'snapshot': snap,
              'watcher': {'nonce': state['nonce'], 'statePath': args.watch_state,
                          'pid': state['pid'], 'startTimeTicks': state['startTicks'],
@@ -235,6 +274,7 @@ def main():
         else:
             p.add_argument('--binding', required=True)
             p.add_argument('--cohort', required=True)
+            p.add_argument('--public-receipt')
     args = parser.parse_args()
     try:
         if args.mode == 'verify':

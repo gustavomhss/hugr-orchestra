@@ -210,7 +210,11 @@ def plan_of(prepared):
     return b.parsed(b.unpack(validation_of(prepared)['sources']['planPreparation']))
 
 
-phase_dir = additive.phase_directory
+def phase_dir(prepared):
+    if 'controlAddendum' in prepared.get('state', {}):
+        b.need(prepared['phase'] in ('validation', 'review'), 'Only fresh control VALID/review use the new namespace')
+        return 'control-addendum-' + prepared['phase']
+    return additive.phase_directory(prepared)
 
 def check_launch(report, plan, env):
     raw = b.unpack(report['launchEnvironment'])
@@ -548,6 +552,21 @@ def validate_preparation(campaign_raw, value, manifest, env):
            'Exact current R15 prepared phase required')
     sources = value.get('sources')
     b.need(isinstance(sources, dict), 'Explicit phase source roster required')
+    if value['phase'] == 'plan' and 'controlProof' in sources:
+        b.need(set(sources) == {'controlProof'}, 'Exact control plan proof required')
+        rebuilt = env['controlAddendum'].prepare_control_plan(campaign_raw, b.unpack(sources['controlProof']),
+                                                              env, manifest, value['expectedSequence'])
+        b.need(rebuilt == value, 'Control plan differs from exact actual native proof')
+        return value
+    if value['phase'] == 'validation' and 'controlAddendum' in value.get('state', {}):
+        b.need(set(sources) == {'planPreparation', 'planObservation', 'c6', 'additiveRound', 'fullCard'},
+               'Fresh control VALID requires the exact current evidence roster')
+        rebuilt = env['controlAddendum'].prepare_control_validation(campaign_raw,
+            *(b.unpack(sources[key]) for key in ('planPreparation', 'planObservation', 'c6')),
+            manifest, env, additive_round_raw=b.unpack(sources['additiveRound']))
+        b.need(rebuilt == value, 'Control VALID differs from exact actual source and evidence')
+        b.no_authority_flags(value)
+        return value
     if value['phase'] == 'plan':
         b.need(not sources, 'Plan cannot contain fabricated prior R15 phases')
         rebuilt = prepare_plan(campaign_raw, manifest, env)
@@ -573,6 +592,9 @@ def validate_preparation(campaign_raw, value, manifest, env):
 
 def checked_observation(prepared, observed, env, *, terminal=True):
     if prepared['phase'] == 'plan':
+        if 'controlProof' in prepared.get('sources', {}):
+            env['controlAddendum'].bind_control_plan(prepared, observed, env)
+            return observed
         archived.c6_bindings(prepared, observed, env['campaign'])
         return observed
     env['contract'].observation_events(prepared, observed, terminal=terminal)
@@ -627,7 +649,8 @@ def authority(campaign_raw, prepared_raw, observed_raw, manifest, env):
     plan_raw = b.unpack(validation['sources']['planPreparation'])
     plan_observed_raw = b.unpack(validation['sources']['planObservation'])
     plan = b.parsed(plan_raw); plan_observed = b.parsed(plan_observed_raw)
-    bindings = env['contract'].bind_plan(plan, plan_observed)
+    bindings = (env['controlAddendum'].bind_control_plan(plan, plan_observed, env)
+                if 'controlAddendum' in prepared['state'] else env['contract'].bind_plan(plan, plan_observed))
     valid = env['contract'].bind_validation(validation,
         b.parsed(b.unpack(prepared['sources']['validationObservation'])),
         env['nativeModules']['generate_native_finish_v11'].CHECKS)
@@ -652,7 +675,7 @@ def authority(campaign_raw, prepared_raw, observed_raw, manifest, env):
             'workerIntent': env['contract'].INTENT_SHA, 'taskIntent': env['contract'].TASK_INTENT,
             'frozenN': env['contract'].FIXED_ASSETS['frozenN']},
         'historicalFixFirstSHA256': b.FIX_FIRST_SHA256,
-        'planCurrentOrigin': dict(b.PLAN_SOURCE_HOST),
+        'planCurrentOrigin': dict(prepared['state']['planCurrentOrigin']),
         **b.checkpoint_lineage(bound['restoration']),
         'closedExecutorRound': bound['restoration']['closedExecutorRound'],
         'c6ValidationReviewHost': prepared['executionHost'],

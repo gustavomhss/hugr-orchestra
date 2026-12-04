@@ -93,6 +93,12 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     need(manifest['schema'] == 'sol-native-recovery-bridge-source-r15'
          and manifest['entrypoint'] == 'native_bridge_r15.py'
          and read(Path(__file__).resolve()) == files['native_bridge_r15.py'], 'Running qualified R15 entrypoint differs')
+    control_members = {'bridge_control_addendum_r15.py', 'control_plan_phases_r15.py',
+                       'c6_control_addendum_r15.py', 'run_c6_control_addendum_r15.sh'}
+    if control_members.intersection(files) or 'controlAddendumSourceManifestSHA256' in manifest:
+        need(control_members <= set(files)
+             and re.fullmatch('[a-f0-9]{64}', manifest.get('controlAddendumSourceManifestSHA256', '')) is not None,
+             'New control generation requires the complete control roster and pinned source')
     pins = manifest['dependencies']
     need(set(pins) == {'nativeR6', 'historicalHandoff', 'handoffR14', 'restorer', 'credentials', 'legacyRestorer'},
          'Complete fixed external dependency graph required')
@@ -129,6 +135,15 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     own = {}
     for name in ('bridge_contract_r15', 'bridge_guard_r15', 'bridge_composition_r15', 'bridge_runtime_r15'):
         own[name] = load(name, files[name + '.py'], directory / (name + '.py'))
+    if 'bridge_control_addendum_r15.py' in files:
+        own['bridge_control_addendum_r15'] = load('bridge_control_addendum_r15', files['bridge_control_addendum_r15.py'],
+                                                  directory / 'bridge_control_addendum_r15.py')
+    if 'c6_control_addendum_r15.py' in files:
+        own['c6_control_addendum_r15'] = load('c6_control_addendum_r15', files['c6_control_addendum_r15.py'],
+                                              directory / 'c6_control_addendum_r15.py')
+    if 'control_plan_phases_r15.py' in files:
+        own['control_plan_phases_r15'] = load('control_plan_phases_r15', files['control_plan_phases_r15.py'],
+                                              directory / 'control_plan_phases_r15.py')
     env = {'files': files, 'ownFiles': files, 'manifestRaw': raw, 'manifest': manifest,
         'manifestSHA256': manifest_sha, 'sourceDirectory': directory,
         'dependencyPins': dict(pins), 'directories': directories, 'external': external,
@@ -144,6 +159,12 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
         'prepare': own['bridge_contract_r15'], 'guard': own['bridge_guard_r15'],
         'runtime': own['bridge_runtime_r15'], 'common': common,
         'wrapperSHA256': sha(files['run_c6_r15.sh'])}
+    if 'bridge_control_addendum_r15' in own:
+        env['controlAddendum'] = own['bridge_control_addendum_r15']
+    if 'c6_control_addendum_r15' in own:
+        env['controlC6Adapter'] = own['c6_control_addendum_r15']
+    if 'control_plan_phases_r15' in own:
+        env['controlPlanPhases'] = own['control_plan_phases_r15']
     composition = own['bridge_composition_r15']
     env['contract'] = composition.contract(env)
     env['documents'] = composition.documents(env, env['contract'])
@@ -163,6 +184,76 @@ def bound(args, name):
     need(re.fullmatch('[a-f0-9]{64}', expected or '') and sha(raw) == expected,
          'Exact retained input required: ' + name)
     return raw
+
+def configure_control(env, control_directory, frozen_directory, getter_directory, *, require_installed=False):
+    """Load the separately qualified control package from its pinned verified roster."""
+    directory = Path(control_directory)
+    pin = env['manifest'].get('controlAddendumSourceManifestSHA256')
+    raw, manifest, files = package(directory, pin)
+    need(manifest.get('schema') == 'sol-control-addendum-source-r15'
+         and manifest.get('entrypoint') == 'coercion_addendum_r15.py'
+         and manifest.get('guardEntrypoint') == 'ignored_guard_r15.py'
+         and {'coercion_addendum_r15.py', 'workflow_addendum_r15.py', 'public_install_r15.py',
+              'fixtures/original-relay-workflow.json'} <= set(files),
+         'Exact separate control source package required')
+    if require_installed:
+        need(sys.platform.startswith('linux'), 'Installed control source requires Linux')
+        need(str(directory) == env['controlAddendum'].CONTROL_SOURCE_DIRECTORY,
+             'Exact installed control source directory required')
+        expected = {'source-manifest.json', *files}
+        actual = set()
+        for root, dirs, names in os.walk(directory, followlinks=False):
+            need(all(not (Path(root) / name).is_symlink() for name in dirs + names),
+                 'Control source cannot contain symlinks')
+            actual.update(str((Path(root) / name).relative_to(directory)) for name in names)
+        need(actual == expected, 'Complete installed control source roster required')
+        for name in expected:
+            need(stat.S_IMODE((directory / name).lstat().st_mode) == 0o400,
+                 'Installed control source members must be readonly')
+    coercion = load('r15_verified_control_coercion', files['coercion_addendum_r15.py'], directory / 'coercion_addendum_r15.py')
+    context = coercion.load_source(directory, pin, Path(frozen_directory), Path(getter_directory))
+    need(context['manifestRaw'] == raw and context['files'] == files, 'Control loader source bytes changed')
+    if require_installed:
+        need(all(record['mode'] == '0400' for record in context['records'].values()),
+             'Control, frozen and getter source files must remain readonly')
+    factory = load('r15_verified_control_factory', files['workflow_addendum_r15.py'], directory / 'workflow_addendum_r15.py')
+    snapshot = load('r15_verified_control_snapshot', files['ignored_snapshot_r15.py'], directory / 'ignored_snapshot_r15.py')
+    control_guard = load('r15_verified_control_guard', files['ignored_guard_r15.py'], directory / 'ignored_guard_r15.py')
+    env.update(controlSource=context, controlCoercion=coercion, controlFactory=factory,
+               controlSnapshot=snapshot, controlGuard=control_guard, controlInstalled=require_installed)
+    need('bridge_control_addendum_r15.py' in env['files'], 'Qualified native addendum verifier required')
+    verifier = env['controlAddendum']
+    env['readControlBaseline'] = lambda descriptor: env['guard'].regular(Path(descriptor['path']), mode=0o400)
+    env['readControlPublicInstall'] = lambda descriptor: env['guard'].regular(Path(descriptor['path']), mode=0o400)
+    def checked(proof_raw, *, read_baseline=None, read_public_install=None):
+        need(type(proof_raw) is bytes and len(proof_raw) <= 32 * 1024 * 1024,
+             'Bounded control proof required')
+        scoped = dict(env)
+        if read_baseline is not None:
+            scoped['readControlBaseline'] = read_baseline
+        if read_public_install is not None:
+            scoped['readControlPublicInstall'] = read_public_install
+        return verifier.check_proof(proof_raw, scoped)
+    env['checkControlAddendumProof'] = checked
+    return context
+
+def require_installed_sources(env, directory):
+    b = env['common']
+    control = 'controlAddendumSourceManifestSHA256' in env['manifest']
+    expected = Path(b.ROOT) / ('operator/native-control-source-r15' if control else 'operator/native-round-source-r15')
+    need(sys.platform.startswith('linux') and directory == expected and directory.resolve(strict=True) == directory,
+         'Exact installed qualified Linux native source required')
+    for root, (_, _, files) in [(directory, (env['manifestRaw'], env['manifest'], env['files'])),
+                                *[(env['directories'][key], value) for key, value in env['external'].items()]]:
+        need(root.is_relative_to(Path(b.ROOT) / 'operator'), 'Installed owner source package required')
+        for path in [root / 'source-manifest.json', *[root / name for name in files]]:
+            need(stat.S_IMODE(path.lstat().st_mode) == 0o400, 'Installed qualified source must be readonly')
+    if control:
+        actual = set()
+        for root, dirs, names in os.walk(directory, followlinks=False):
+            need(all(not (Path(root) / name).is_symlink() for name in dirs + names), 'Native source symlink forbidden')
+            actual.update(str((Path(root) / name).relative_to(directory)) for name in names)
+        need(actual == {'source-manifest.json', *env['files']}, 'Exact installed native source roster required')
 
 def save(path, raw):
     path = Path(path)
@@ -186,10 +277,62 @@ def main():
     cli.add_argument('--source-manifest-sha256', required=True)
     for name in ('restorer', 'credentials', 'native', 'historical-handoff', 'handoff', 'legacy'):
         cli.add_argument('--' + name + '-directory', type=Path, required=True)
+    for name in ('control', 'frozen', 'getter'):
+        cli.add_argument('--' + name + '-directory', type=Path)
     commands = cli.add_subparsers(dest='command', required=True)
     build = commands.add_parser('campaign')
     input_args(build, 'history', 'archived_plan', 'restoration', 'cold')
     build.add_argument('--out', type=Path, required=True)
+    control_verify = commands.add_parser('control-verify')
+    input_args(control_verify, 'campaign', 'control_proof')
+    control_verify.add_argument('--out', type=Path, required=True)
+    c6_adapter = commands.add_parser('stage-control-c6-adapter')
+    input_args(c6_adapter, 'campaign', 'control_proof')
+    c6_adapter.add_argument('--transport-directory', type=Path, required=True)
+    c6_adapter.add_argument('--expected-sequence', type=int, required=True)
+    c6_adapter.add_argument('--out', type=Path, required=True)
+    c6_launch = commands.add_parser('capture-control-c6-launch')
+    input_args(c6_launch, 'campaign', 'control_proof')
+    c6_launch.add_argument('--transport-directory', type=Path, required=True)
+    c6_launch.add_argument('--expected-sequence', type=int, required=True)
+    c6_launch.add_argument('--out', type=Path, required=True)
+    c6_execute = commands.add_parser('execute-control-c6')
+    input_args(c6_execute, 'campaign', 'control_proof', 'adapter_stage', 'launch_environment')
+    c6_execute.add_argument('--transport-directory', type=Path, required=True)
+    c6_execute.add_argument('--expected-sequence', type=int, required=True)
+    c6_execute.add_argument('--out', type=Path, required=True)
+    control_validation = commands.add_parser('prepare-control-validation')
+    input_args(control_validation, 'campaign', 'control_proof', 'c6', 'additive_round')
+    control_validation.add_argument('--out', type=Path, required=True)
+    authoring_prepare = commands.add_parser('prepare-control-authoring')
+    input_args(authoring_prepare, 'campaign', 'prelude')
+    authoring_prepare.add_argument('--expected-sequence', type=int, required=True)
+    authoring_prepare.add_argument('--out', type=Path, required=True)
+    authoring = commands.add_parser('control-authoring')
+    input_args(authoring, 'campaign', 'preparation')
+    authoring.add_argument('--mode', choices=('inspect', 'admit', 'observe'), required=True)
+    authoring.add_argument('--inspection', type=Path)
+    authoring.add_argument('--inspection-sha256')
+    authoring.add_argument('--transport-directory', type=Path, required=True)
+    authoring.add_argument('--out', type=Path, required=True)
+    phase_prepare = commands.add_parser('prepare-control-phase')
+    input_args(phase_prepare, 'campaign', 'prelude', 'evidence')
+    phase_prepare.add_argument('--phase', choices=('catalog', 'plan', 'context'), required=True)
+    phase_prepare.add_argument('--expected-sequence', type=int, required=True)
+    phase_prepare.add_argument('--out', type=Path, required=True)
+    control_phase = commands.add_parser('control-phase')
+    input_args(control_phase, 'campaign', 'preparation')
+    control_phase.add_argument('--mode', choices=('inspect', 'admit', 'observe'), required=True)
+    control_phase.add_argument('--inspection', type=Path)
+    control_phase.add_argument('--inspection-sha256')
+    control_phase.add_argument('--transport-directory', type=Path, required=True)
+    control_phase.add_argument('--out', type=Path, required=True)
+    for mode in ('control-inspect', 'control-observe'):
+        operation = commands.add_parser(mode)
+        input_args(operation, 'campaign', 'control_proof')
+        operation.add_argument('--transport-directory', type=Path, required=True)
+        operation.add_argument('--expected-sequence', type=int)
+        operation.add_argument('--out', type=Path, required=True)
     plan = commands.add_parser('prepare-restored-plan'); input_args(plan, 'campaign')
     plan.add_argument('--out', type=Path, required=True)
     plan_observation = commands.add_parser('archived-plan-readback')
@@ -226,16 +369,109 @@ def main():
         restorer_directory=args.restorer_directory, credentials_directory=args.credentials_directory,
         native_directory=args.native_directory, historical_handoff_directory=args.historical_handoff_directory,
         handoff_directory=args.handoff_directory, legacy_directory=args.legacy_directory)
+    control_dirs = (args.control_directory, args.frozen_directory, args.getter_directory)
+    need(not any(control_dirs) or all(control_dirs), 'Control source requires all three qualified directories')
+    if all(control_dirs):
+        configure_control(env, *control_dirs, require_installed=args.command in
+                          ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'stage-control-c6-adapter',
+                           'capture-control-c6-launch', 'execute-control-c6'))
     b, p = env['common'], env['prepare']
+    if args.command in ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase',
+                        'stage-control-c6-adapter', 'capture-control-c6-launch', 'execute-control-c6'):
+        require_installed_sources(env, args.source_dir)
+    if args.command == 'prepare-control-validation':
+        need('checkControlAddendumProof' in env and 'controlC6Adapter' in env,
+             'Qualified control and C6 adapter sources required')
+        campaign_raw = bound(args, 'campaign'); proof_raw = bound(args, 'control_proof'); c6_raw = bound(args, 'c6')
+        env['campaign'] = p.campaign(campaign_raw, env)
+        c6 = b.parsed(c6_raw)
+        plan = env['controlAddendum'].prepare_control_plan(campaign_raw, proof_raw, env,
+                    args.source_manifest_sha256, c6['parentHead'])
+        value = env['controlAddendum'].prepare_control_validation(campaign_raw, b.encoded(plan), proof_raw,
+                    c6_raw, args.source_manifest_sha256, env, additive_round_raw=bound(args, 'additive_round'))
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'nativeInputSubmitted': False, 'executionAuthorityCreated': False}))
+        return
+    if args.command in ('prepare-control-phase', 'control-phase'):
+        need('checkControlAddendumProof' in env and 'controlPlanPhases' in env,
+             'Qualified control and native phase sources required')
+        campaign_raw = bound(args, 'campaign')
+        if args.command == 'prepare-control-phase':
+            value = env['controlPlanPhases'].prepare_phase(args.phase, campaign_raw, bound(args, 'prelude'),
+                    bound(args, 'evidence'), env, args.source_manifest_sha256, args.expected_sequence)
+        else:
+            need((args.inspection is not None) == (args.inspection_sha256 is not None)
+                 and (args.mode == 'admit') == (args.inspection is not None),
+                 'Admit alone requires the exact original inspection')
+            value = env['controlPlanPhases'].execute_phase(args.mode, campaign_raw, bound(args, 'preparation'),
+                    args.transport_directory, env, inspection_raw=bound(args, 'inspection')
+                    if args.inspection is not None else None)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'operationState': value.get('state'), 'executionAuthorityCreated': False}))
+        if value.get('state') == 'response-uncertain':
+            raise SystemExit('Observe original attempt; never repeat an uncertain POST')
+        return
+    if args.command in ('capture-control-c6-launch', 'execute-control-c6'):
+        need('checkControlAddendumProof' in env and 'controlC6Adapter' in env,
+             'Qualified control and C6 adapter sources required')
+        env['campaign'] = p.campaign(bound(args, 'campaign'), env)
+        if args.command == 'capture-control-c6-launch':
+            value = env['controlAddendum'].c6_launch(bound(args, 'control_proof'), args.transport_directory,
+                                                     env, expected=args.expected_sequence)
+        else:
+            value = env['controlAddendum'].execute_c6(bound(args, 'control_proof'), bound(args, 'adapter_stage'),
+                    bound(args, 'launch_environment'), args.transport_directory, env, expected=args.expected_sequence)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'operationState': value.get('state'), 'executionAuthorityCreated': False}))
+        if value.get('state') in ('failed', 'uncertain'):
+            raise SystemExit('Inspect the original C6 attempt; never repeat automatically')
+        return
+    if args.command == 'stage-control-c6-adapter':
+        need('checkControlAddendumProof' in env and 'controlC6Adapter' in env,
+             'Qualified control and C6 adapter sources required')
+        env['campaign'] = p.campaign(bound(args, 'campaign'), env)
+        value = env['controlAddendum'].stage_c6_adapter(bound(args, 'control_proof'), args.transport_directory,
+                                                          env, expected=args.expected_sequence)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'nativeInputSubmitted': False, 'executionAuthorityCreated': False}))
+        return
+    if args.command in ('prepare-control-authoring', 'control-authoring'):
+        need('checkControlAddendumProof' in env, 'Qualified control source directories required')
+        campaign_raw = bound(args, 'campaign')
+        if args.command == 'prepare-control-authoring':
+            value = env['controlAddendum'].prepare_authoring(campaign_raw, bound(args, 'prelude'),
+                        env, args.source_manifest_sha256, args.expected_sequence)
+        else:
+            need((args.inspection is not None) == (args.inspection_sha256 is not None)
+                 and (args.mode == 'admit') == (args.inspection is not None),
+                 'Admit alone requires the exact original inspection')
+            value = env['controlAddendum'].authoring_execute(args.mode, campaign_raw, bound(args, 'preparation'),
+                        args.transport_directory, env, inspection_raw=bound(args, 'inspection')
+                        if args.inspection is not None else None)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'operationState': value.get('state'), 'executionAuthorityCreated': False}))
+        if value.get('state') == 'response-uncertain':
+            raise SystemExit('Observe original attempt; never repeat an uncertain POST')
+        return
+    if args.command in ('control-verify', 'control-inspect', 'control-observe'):
+        need('checkControlAddendumProof' in env, 'Qualified control source directories required')
+        campaign_raw = bound(args, 'campaign'); env['campaign'] = p.campaign(campaign_raw, env)
+        proof_raw = bound(args, 'control_proof')
+        if args.command == 'control-verify':
+            value = env['checkControlAddendumProof'](proof_raw)
+        else:
+            value = env['controlAddendum'].live_guard(proof_raw, args.transport_directory, env,
+                expected=args.expected_sequence, idle=args.command == 'control-inspect', admission=False)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'nativeInputSubmitted': False, 'executionAuthorityCreated': False}))
+        return
     if args.command == 'run':
-        need(sys.platform.startswith('linux')
-             and args.source_dir == Path(b.ROOT) / 'operator/native-round-source-r15',
-             'Run only from the actual installed R15 Linux source')
-        for directory, (_, manifest, verified_files) in [(args.source_dir, (env['manifestRaw'], env['manifest'], env['files'])),
-                                           *[(env['directories'][key], value) for key, value in env['external'].items()]]:
-            need(directory.is_relative_to(Path(b.ROOT) / 'operator'), 'Run requires installed owner source packages')
-            for path in [directory / 'source-manifest.json', *[directory / name for name in verified_files]]:
-                need(stat.S_IMODE(path.lstat().st_mode) == 0o400, 'Installed qualified sources must be readonly')
         raw = sys.stdin.buffer.read(LIMIT + 1)
         need(len(raw) <= LIMIT and sha(raw) == args.packet_sha256, 'Exact bounded R15 packet required')
         packet = b.parsed(raw)

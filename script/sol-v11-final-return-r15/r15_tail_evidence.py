@@ -39,12 +39,15 @@ def check(package, links, evidence, observation, completion, host, pins,
            and handoff_operator == V.sha(h["files"]["handoff_bridge_r15.py"]),
            "Current qualified Tail or Handoff operator differs")
     dependencies = tail["manifest"]["externalDependencies"]
-    V.need(dependencies == {
+    expected_dependencies = {
         "historicalTailManifestSHA256": package.external["historicalTail"]["manifestSHA256"],
         "c2SourceManifestSHA256": package.external["c2"]["manifestSHA256"],
         "nativeSourceManifestSHA256": handoff_policy["manifest"],
         "getterSourceManifestSHA256": package.external["getterC2"]["manifestSHA256"],
-    }, "Tail source dependency graph differs from the actual current native/C2 source")
+    }
+    if "controlAddendum" in package.external:
+        expected_dependencies["controlSourceManifestSHA256"] = package.external["controlAddendum"]["manifestSHA256"]
+    V.need(dependencies == expected_dependencies, "Tail qualified dependency graph differs")
     historical = historical_dependencies(package)
     expected = dict(handoff_provenance,
         schema="sol-native-tail-provenance-r15", adapterManifestSHA256=tail_policy["manifest"],
@@ -94,6 +97,32 @@ def check(package, links, evidence, observation, completion, host, pins,
            "Supplemental C2 gates do not bind the envelope consumed by native completion")
     getter = check_getter_publication(package, refs, evidence, state, publication, original_held_raw,
                                       sidecar, completion["cEnvelopeSHA256"])
+    addition = "controlAddendum" in state
+    V.need(("controlAddendum" in refs) == addition and (package.tailPackage.get("control") is not None) == addition,
+           "Native control authority, qualified source and indexed evidence must agree")
+    control = None
+    if addition:
+        control_refs = refs["controlAddendum"]
+        V.need(isinstance(control_refs, dict) and set(control_refs) == {"nativeProof", "qualification", "publication", "baseline", "publicInstall"},
+               "Actual indexed native proof, baseline, public install, qualification and publication are required")
+        control_source = package.tailPackage["control"]
+        native_raw = evidence.raw[evidence.require(control_refs["nativeProof"])]
+        V.need(native_raw == control_source["context"]["getter"].unasset(state["controlAddendum"]),
+               "Indexed native control proof differs from accepted state")
+        qualification_raw = evidence.raw[evidence.require(control_refs["qualification"])]
+        resolver = package.control_addendum_evidence.indexed_baseline(V, evidence, control_refs["baseline"])
+        public_resolver = package.control_addendum_evidence.indexed_public_install(V, evidence, control_refs["publicInstall"])
+        checked = package.tailPackage["getter"]["adapter"].qualified_control(state, qualification_raw, control_source,
+            package.handoffBridge, getter["sourceQualification"] if getter is not None else None,
+            read_baseline=resolver, read_public_install=public_resolver)
+        V.need(checked["nativeProof"].get("publicInstallSHA256") == evidence.hash(control_refs["publicInstall"]),
+               "Native public install proof differs from indexed evidence")
+        control = package.control_addendum_evidence.check(package, links, evidence, publication, original_held_raw,
+            sidecar, evidence.json(refs["getterAddendumPublication"]), completion["cEnvelopeSHA256"], control_source)
+        V.need(control["sourceQualification"] == checked["sourceQualification"], "Native control qualification differs")
+        for gate in evidence.json(control_refs["publication"])["gates"]:
+            package.tailPackage["getter"]["adapter"].match_control_boundary(gate["coercionProof"], checked["nativeProof"])
+        control["nativeProof"] = checked["nativeProof"]
     return {"sourceManifestSHA256": tail_policy["manifest"], "operatorSourceSHA256": tail_operator,
             "operationSourceSHA256": proof["operationSourceSHA256"], **output_hashes,
             "historicalTailManifestSHA256": package.external["historicalTail"]["manifestSHA256"],
@@ -105,6 +134,7 @@ def check(package, links, evidence, observation, completion, host, pins,
                    "payloadDigest": replay["payloadDigest"], "envelopeSHA256": replay["envelopeSHA256"],
                    "actualPredicatesReplayed": 2, "liveProbeExecutedByThisGuard": False},
             **({"getterC2": getter} if getter is not None else {}),
+            **({"controlAddendum": control} if control is not None else {}),
             "sourceComposition": composition,
             "completionProjectionChanged": False, "nativeAuthorityCreated": False,
             "c4ResolvedByThisAdapter": False}

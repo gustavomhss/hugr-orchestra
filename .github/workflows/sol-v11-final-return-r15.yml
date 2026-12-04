@@ -1,7 +1,7 @@
 name: SOL V11 Final Return R15 Qualification
 on:
   push:
-    branches: [sol-v11-operators]
+    branches: [sol-control-adendo]
     paths:
       - script/sol-v11-final-return-r15/**
       - .github/workflows/sol-v11-final-return-r15.yml
@@ -29,7 +29,7 @@ jobs:
           source = Path("script/sol-v11-final-return-r15").resolve()
           evidence = Path("r15-final-return-evidence")
           evidence.mkdir()
-          expected = "1a09ba0f3c0428473f5e145d609fdf65bba1e117081e0c0dc5f6038c72cd505b"
+          expected = "0498fd22349e8dfa91a1123514a0c28f2ae624d78c293dc2508040eb7ee68f8b"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -48,9 +48,9 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-final-return-source-r15"
-          assert manifest["testCount"] == 32
-          assert len(manifest["files"]) == 11
-          assert len({r["path"] for r in manifest["files"]}) == 11
+          assert manifest["testCount"] == 33
+          assert len(manifest["files"]) == 12
+          assert len({r["path"] for r in manifest["files"]}) == 12
           rows = []
           for row in manifest["files"]:
               path = source / row["path"]
@@ -108,6 +108,7 @@ jobs:
               "tail": "script/sol-v11-tail-r15",
               "credentialRenewal": "script/sol-credential-renew-r15",
               "getterC2": "script/sol-c2-typeerror-r15",
+              "controlAddendum": "script/sol-control-addendum-r15",
           }
           assert set(dependencies) == set(directories)
           records = {label: dependency(label, directory, dependencies[label])[0]
@@ -168,11 +169,11 @@ jobs:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 32
-                    and counts == {"PASS": 32} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 33
+                    and counts == {"PASS": 33} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 32, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 33, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],

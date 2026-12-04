@@ -1,7 +1,7 @@
 name: SOL Native Recovery R15 Qualification
 on:
   push:
-    branches: [sol-v11-operators]
+    branches: [sol-control-adendo]
     paths:
       - script/sol-native-recovery-r15/**
       - .github/workflows/sol-native-recovery-r15.yml
@@ -19,24 +19,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - component: restore
-            manifest: aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc
-            schema: sol-native-restorer-source-r15
-            entrypoint: driver_r15.py
-            pattern: test_*_r15.py
-            tests: 25
-          - component: credentials
-            manifest: 26f5b9c8c4fc507a9c37541f1457d6a0383ab22dda31a7732c275c1aac569e29
-            schema: sol-native-credentials-source-r15
-            entrypoint: credential_cold_r15.py
-            pattern: test_*_r15.py
-            tests: 44
           - component: native-bridge
-            manifest: aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5
+            manifest: afa6a073285ed2da76645b8051782889247ab3ba34badb9c66f851372a74617a
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
-            tests: 70
+            tests: 94
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       SOL_R15_SOURCE_DIR: script/sol-native-recovery-r15/${{ matrix.component }}

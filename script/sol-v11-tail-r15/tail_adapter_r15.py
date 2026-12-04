@@ -86,7 +86,7 @@ def post_task_guard(handoff, authority_module, qualified_member):
     return facade, proof
 
 def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_operator, c2, c2_package, getter,
-            *, owner_reference=None, owner_resolver=None):
+            *, owner_reference=None, owner_resolver=None, control=None):
     need(handoff["currentSourceDirectory"] == CURRENT_SOURCE_DIRECTORY, "current source directory differs")
     for path, digest in PINS.items():
         need(sha(tail_files[path]) == digest, "historical module bytes differ: " + path)
@@ -135,7 +135,8 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
                         "    hs.checked_held_dispatch(held, state, dispatch)", "current held Task/card boundary")
     prep_text = replace(prep_text, "required = {'ownerPreparation', 'firstDispatch', 'heldObservation'}",
                         "required = {'ownerPreparation', 'firstDispatch', 'heldObservation', 'c2Qualification'}\n"
-                        "    if 'getterQualification' in links:\n        required.add('getterQualification')",
+                        "    if 'getterQualification' in links:\n        required.add('getterQualification')\n"
+                        "    if 'controlQualification' in links:\n        required.add('controlQualification')",
                         "exact source qualification links")
     prep_text = replace(prep_text,
         "    owner, dispatch, held, state = original_chain(owner_raw, dispatch_raw, held_raw, context, handoff)\n",
@@ -146,6 +147,11 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "        _r14_c2_package['gate'], raw_values['c2Qualification'])\n"
         "    getter_raw = raw_values.get('getterQualification')\n"
         "    getter_proof = _getter['adapter'].qualified(state, getter_raw, _getter['context'], _getter['entry'])\n"
+        "    control_raw = raw_values.get('controlQualification')\n"
+        "    control_proof = _getter['adapter'].qualified_control(state, control_raw, _control, handoff, getter_proof)\n"
+        "    if control_proof is not None:\n"
+        "        need(control_proof['nativeProof']['executionHost'] == context['mapping']['executionHost'],\n"
+        "             'Control addendum must bind this actual execution host')\n"
         "    if kind != 'candidate':\n"
         "        wrapper = json.loads(raw_values['publicationResult'])\n"
         "        _owner_reference.check_operation(links['ownerPreparation'], wrapper)\n"
@@ -159,11 +165,17 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "             'Getter publication evidence must match the accepted work card')\n"
         "        if getter_proof is not None:\n"
         "            _getter['adapter'].check_publication(wrapper['getterAddendumPublication'], publication, held_raw,\n"
-        "                getter_raw, original, _getter['context'], _getter['entry'], _r14_c2)\n",
+        "                getter_raw, original, _getter['context'], _getter['entry'], _r14_c2)\n"
+        "        need(('controlAddendumPublication' in wrapper) == (control_proof is not None),\n"
+        "             'Control publication evidence must match accepted addendum')\n"
+        "        if control_proof is not None:\n"
+        "            _getter['adapter'].check_control_publication(wrapper['controlAddendumPublication'], publication, held_raw,\n"
+        "                control_raw, original, wrapper['getterAddendumPublication'], getter_raw, _control, _r14_c2)\n",
         "replay original and additive C2 gates before code or continuation preparation")
     prep_text = replace(prep_text, "'executionHost': host, 'state': state, 'r13Provenance': proof,",
         "'executionHost': host, 'state': state, 'r13Provenance': proof,\n"
         "             'r14C2SourceQualification': c2_proof, 'getterSourceQualification': getter_proof,\n"
+        "             **({'controlSourceQualification': control_proof} if control_proof is not None else {}),\n"
         "             'r15Authority': owner['r15Authority'],",
         "retained current authority and source qualification")
     prep_text = replace(prep_text, "'nativeSourceDirectory': ROOT + '/operator/native-inputs-v11',",
@@ -197,7 +209,7 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "retain typed compact and legacy inline validation")
     prep_text = prep_text.replace("r13Provenance", "r15Provenance")
     prep = isolated("tail_prepare_r15_composed", prep_text,
-        {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter,
+        {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter, "_control": control,
          "_r14_historical_manifest": TAIL_MANIFEST_SHA256,
          "_r14_current_source_directory": CURRENT_SOURCE_DIRECTORY,
          "_owner_reference": owner_reference, "_owner_resolver": owner_resolver,
@@ -230,7 +242,12 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "        if getter_proof is not None:\n"
         "            getter_raw, _ = prep.unpack(prepared['links'], 'getterQualification')\n"
         "            environment['_r14_c2_runtime'] = _getter['adapter'].CandidateC2WithGetter(\n"
-        "                environment['_r14_c2_runtime'], _getter, getter_raw, getter_proof, _r14_c2)\n",
+        "                environment['_r14_c2_runtime'], _getter, getter_raw, getter_proof, _r14_c2)\n"
+        "        control_proof = prepared.get('controlSourceQualification')\n"
+        "        if control_proof is not None:\n"
+        "            control_raw, _ = prep.unpack(prepared['links'], 'controlQualification')\n"
+        "            environment['_r14_c2_runtime'] = _getter['adapter'].CandidateC2WithControl(\n"
+        "                environment['_r14_c2_runtime'], _control, control_raw, control_proof, _r14_c2)\n",
         "qualified candidate runtime and both custody gates")
     runtime_text = replace(runtime_text,
         "    if custody is not None:\n        result['custody'] = custody\n",
@@ -243,18 +260,23 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "        if prepared['getterSourceQualification'] is not None:\n"
         "            result['getterAddendumPublication'] = supplement.getter_publication(\n"
         "                environment, observation['result'], result['r14C2Publication'])\n"
+        "        if prepared.get('controlSourceQualification') is not None:\n"
+        "            result['controlAddendumPublication'] = supplement.control_publication(\n"
+        "                environment, observation['result'], result['r14C2Publication'], result['getterAddendumPublication'])\n"
         "    if packet['phase'] == 'c-supplement':\n"
         "        probe = observation['result']\n"
         "        if probe.get('outcome') != 'PASS':\n"
         "            result.update(operatorAccepted=False, rejection='Actual C2 candidate supplement did not pass')\n"
         "        elif prepared['getterSourceQualification'] is not None and probe.get('getterAddendum', {}).get('outcome') != 'PASS':\n"
-        "            result.update(operatorAccepted=False, rejection='Actual getter candidate addendum did not pass')\n",
+        "            result.update(operatorAccepted=False, rejection='Actual getter candidate addendum did not pass')\n"
+        "        elif prepared.get('controlSourceQualification') is not None and probe.get('controlAddendum', {}).get('outcome') != 'PASS':\n"
+        "            result.update(operatorAccepted=False, rejection='Actual coercion candidate addendum did not pass')\n",
         "C2 proof retention and fail-closed supplemental result")
     runtime_text = runtime_text.replace("sol-v11-tail-r13-operation-result", "sol-native-tail-operation-result-r15")
     runtime_text = runtime_text.replace("sol-v11-tail-r13-operation", "sol-native-tail-operation-r15")
     runtime_text = runtime_text.replace("r13Provenance", "r15Provenance")
     runtime = isolated("tail_runtime_r15_composed", runtime_text,
-        {"prep": prep, "source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter,
+        {"prep": prep, "source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter, "_control": control,
          "_owner_reference": owner_reference, "_r14_report_adapter": REPORT_ADAPTER})
     return {"source": source, "prep": prep, "runtime": runtime, "modules": modules,
             "composition": {name: {"originalSHA256": PINS[path], "composedSHA256": module.composedSourceSHA256}

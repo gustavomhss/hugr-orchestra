@@ -1,4 +1,5 @@
 {
+  "caseLockSHA256": "1bc72336a288b1f28dbe6c6e2ba5cc291ad8bca50563c44dfcb12141945bf4fa",
   "coercionControlCount": 4,
   "entrypoint": "coercion_addendum_r15.py",
   "files": [
@@ -83,19 +84,24 @@
       "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
     },
     {
-      "bytes": 13669,
+      "bytes": 16080,
       "path": "ignored_guard_r15.py",
-      "sha256": "d9cce3a2cd8b1a54eb8e7d610eb91c8d3e0dd6e9945c5aabb006d25252ba30de"
+      "sha256": "2bcdc185c944a484420cb3f9d72a5d7b5b684c73d24a2a87f556f2940273a382"
     },
     {
-      "bytes": 11784,
+      "bytes": 16643,
       "path": "ignored_snapshot_r15.py",
-      "sha256": "6ee075d59ade6648bd1d0a2079619bbbed93da7ffcaf2ccde314cfd162345505"
+      "sha256": "5234b6f5a350c91c7417c1a603910fd4901925fdde2385b3426404fae3182579"
     },
     {
       "bytes": 9917,
       "path": "ignored_watch_r15.py",
       "sha256": "992c3cf13011a734943e0c35d70339625015ce9de9ec7dc6a9917ed3fbfffe6d"
+    },
+    {
+      "bytes": 8750,
+      "path": "public_install_r15.py",
+      "sha256": "8382122f27b0ba85b8d27c3d2674965fb5b64a828ba43ed5f65bf6a2131b25bc"
     },
     {
       "bytes": 7893,
@@ -108,14 +114,14 @@
       "sha256": "e6942f2be6de5c9876958323d7ec654e2793cc451a368e66455338a9ecdae78e"
     },
     {
-      "bytes": 10605,
+      "bytes": 10630,
       "path": "test_ignored_guard_r15.py",
-      "sha256": "23c52117c39f82287924fb046f378dcd852d2675f7335d0be4be512871a8433d"
+      "sha256": "4e3cea04e059fca069b0bec7629893cabeec4e2d5682238551960e3310ef2e05"
     },
     {
-      "bytes": 8489,
+      "bytes": 15642,
       "path": "test_ignored_snapshot_r15.py",
-      "sha256": "8a6b8ba7772cc8d3f5a1e4e0c54d3651db9102d7139922ee3ba60d0b4880b351"
+      "sha256": "7cd77b813562b25fbaf7045918733ed912798518d60d4f51ffb0a0627c3951cc"
     },
     {
       "bytes": 11704,
@@ -123,9 +129,9 @@
       "sha256": "02bbf9bea3fa7b20e7c7593c27db79c846ba0f1356b2ecc05400e355f9f70bec"
     },
     {
-      "bytes": 13593,
+      "bytes": 13617,
       "path": "workflow_addendum_r15.py",
-      "sha256": "98fa0726f54606a9bd32a2af5962e9a48620a8626d35cc3e0b9fcf39e55eb6f9"
+      "sha256": "8546899871a6d016aa3419513cf908b24796c4f5370b3bced56e2dac8f7adc41"
     }
   ],
   "frozenSourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
@@ -134,5 +140,5 @@
   "oracleCaseCount": 2,
   "qualificationWorkflow": ".github/workflows/sol-control-addendum-r15.yml",
   "schema": "sol-control-addendum-source-r15",
-  "testCount": 45
+  "testCount": 54
 }

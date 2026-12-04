@@ -100,9 +100,21 @@ def source_qualifications(package, links, evidence, execution_sha, post_hold_sha
     current_refs = links["r15"]["sourceQualifications"]
     V.need(set(current_refs) == set(CURRENT), "Current source qualification roster differs")
     policies, operators, current = {}, {}, {}
+    current_checker = Q.check
+    if "controlAddendum" in package.external:
+        source = old.frozen.function_text(package.external["historicalFinal"]["files"]["r13_qualification.py"], "check")
+        before = 'run.get("head_branch") == "sol-v11-operators"'
+        after = 'run.get("head_branch") == "sol-control-adendo"'
+        V.need(source.count(before) == 1, "Unique retained current qualification branch predicate required")
+        adapted = source.replace(before, after, 1)
+        V.need(adapted.replace(after, before, 1) == source, "Qualification changed beyond the new branch predicate")
+        namespace = dict(vars(Q))
+        exec(compile(adapted, "<control-addendum-current-source-qualification>", "exec"), namespace)
+        current_checker = namespace["check"]
     for name in sorted(CURRENT):
         policies[name], operators[name] = current_policy(package, name)
-        current[name] = Q.check(V, current_refs[name], evidence, policies[name], name)
+        checker = current_checker if name in {"nativeBridge", "tail", "finalValidator"} else Q.check
+        current[name] = checker(V, current_refs[name], evidence, policies[name], name)
     return ({"historicalV11Dependencies": v11, "retainedR13ActualPackages": historical,
              "r15ActualPackages": current}, policies, operators, historical_policies, historical_operators)
 
@@ -205,6 +217,13 @@ def validate(package, root, index_raw, links_id, host, expected, previous_sha, p
         additional["native_plan_review"].append(refs["getterQualification"])
         additional["current_linux_ci"].append(refs["getterQualification"])
         additional["relay_evaluations"].append(refs["getterAddendumPublication"])
+    if "controlAddendum" in refs:
+        control = refs["controlAddendum"]
+        V.need(isinstance(control, dict) and set(control) == {"nativeProof", "qualification", "publication", "baseline", "publicInstall"},
+               "Exact control addendum evidence references required")
+        additional["native_plan_review"].extend([control["nativeProof"], control["qualification"], control["baseline"], control["publicInstall"]])
+        additional["current_linux_ci"].append(control["qualification"])
+        additional["relay_evaluations"].append(control["publication"])
     for name, values in additional.items():
         V.need(set(values) <= set(stages[name]["evidence_refs"]), "Stage omits actual current/historical evidence: " + name)
     result.update(schema="sol-final-return-validation-r15", sourceManifestSHA256=package.sourceManifestSHA256,

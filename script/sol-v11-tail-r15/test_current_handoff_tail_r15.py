@@ -33,7 +33,8 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             Path(os.environ["R15_C2_SOURCE"]).resolve(), restorer_directory=NATIVE.parent / "restore",
             credentials_directory=NATIVE.parent / "credentials", native_directory=SHARED / "native-round-r14-r6",
             historical_handoff_directory=SHARED / "handoff-r13-r3", handoff_directory=SHARED / "handoff-r14-r5",
-            legacy_directory=SHARED / "restorer-r13")
+            legacy_directory=SHARED / "restorer-r13",
+            control_directory=Path(os.environ.get("R15_CONTROL_SOURCE", HERE.parent / "sol-control-addendum-r15")).resolve())
         nf = self.package["nativeFiles"]
         E.load("native_bridge_r15", nf["native_bridge_r15.py"], NATIVE / "native_bridge_r15.py")
         self.H = E.load("handoff_bridge_r15", nf["handoff_bridge_r15.py"], NATIVE / "handoff_bridge_r15.py")
@@ -50,6 +51,9 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         held["taskBound"]["data"]["taskId"] = held["taskID"]
         self.package["nativeEnv"] = h.env
         self.package["handoffModule"] = self.H
+        # This fixture exercises the pre-addendum path; control-specific tests
+        # supply an explicit synthetic source and authority below.
+        self.package["control"] = None
         self.hfiles, self.hmodules = h.files, h.modules
         self.hf = types.SimpleNamespace(bundle=h.bundle, context=h.context, bound=h.bound, owner=h.owner,
             owner_raw=h.owner_raw, dispatch=h.dispatch, held=held, operator=h.operator, manifest=h.manifest,
@@ -325,6 +329,125 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "published C"):
                 adapter.check_publication(getter_sidecar, dict(publication, envelopeSHA256="3" * 64),
                                            held, qualification_raw, original, context, entry, legacy)
+
+    def test_control_qualification_requires_native_asset_and_exact_qualified_source(self):
+        adapter = self.package["getter"]["adapter"]
+        getter = self.package["getter"]["entry"]
+        support = self.package["getter"]["context"]["support"]
+        source_pin = "a" * 64
+        raw, native_raw = b'{"packet":"synthetic"}', b'{"native":"synthetic"}'
+        qualification = {"sourceManifestSHA256": source_pin, "controlCount": 4}
+        checker_result = {"proofSHA256": E.sha(native_raw), "qualificationSHA256": E.sha(raw),
+                          "sourceManifestSHA256": source_pin, "executionHost": {"synthetic": True}}
+        entry = types.SimpleNamespace(bound_qualification=lambda _ctx, packet: qualification)
+        context = {"support": support, "getter": getter, "manifestSHA256": source_pin}
+        control = {"context": context, "entry": entry}
+        state = {"controlAddendum": getter.bound_assets(native_raw)}
+        handoff = {"env": {"checkControlAddendumProof": lambda proof: checker_result}}
+        self.assertIsNone(adapter.qualified_control({}, None, None, {}, None))
+        with self.assertRaisesRegex(ValueError, "requires accepted native addendum"):
+            adapter.qualified_control({}, None, control, {}, None)
+        self.assertEqual(adapter.qualified_control(state, raw, control, handoff, {"getter": True})["nativeProof"],
+                         checker_result)
+        baseline = b"synthetic indexed baseline"
+        def checked_with_baseline(proof, *, read_baseline=None, read_public_install=None):
+            self.assertEqual(proof, native_raw)
+            self.assertEqual(read_baseline({"path": "/synthetic/baseline", "bytes": len(baseline),
+                                            "sha256": E.sha(baseline)}), baseline)
+            self.assertEqual(read_public_install({"path": "/synthetic/public", "bytes": len(baseline),
+                                                  "sha256": E.sha(baseline)}), baseline)
+            return checker_result
+        with_index = {"env": {"checkControlAddendumProof": checked_with_baseline}}
+        self.assertEqual(adapter.qualified_control(state, raw, control, with_index, {"getter": True},
+            read_baseline=lambda descriptor: baseline, read_public_install=lambda descriptor: baseline)["nativeProof"], checker_result)
+        for forged in (dict(qualification, sourceManifestSHA256="c" * 64),
+                       dict(qualification, controlCount=3)):
+            with patch.object(entry, "bound_qualification", return_value=forged), \
+                 self.assertRaisesRegex(ValueError, "qualification differ"):
+                adapter.qualified_control(state, raw, control, handoff, {"getter": True})
+        with self.assertRaisesRegex(ValueError, "qualification must agree"):
+            adapter.qualified_control(state, None, control, handoff, {"getter": True})
+        with self.assertRaisesRegex(ValueError, "prior getter qualification"):
+            adapter.qualified_control(state, raw, control, handoff, None)
+        for key in ("proofSHA256", "qualificationSHA256", "sourceManifestSHA256"):
+            changed = dict(checker_result, **{key: "b" * 64})
+            with self.subTest(changed=key), self.assertRaisesRegex(ValueError, "qualification differ"):
+                adapter.qualified_control(state, raw, control,
+                    {"env": {"checkControlAddendumProof": lambda proof: changed}}, {"getter": True})
+
+    def test_control_candidate_is_verified_before_legacy_gate_is_persisted(self):
+        adapter = self.package["getter"]["adapter"]
+        support = self.package["getter"]["context"]["support"]
+        namespace = {"synthetic": True}
+        prior = Path("/synthetic/c2-supplement-candidate-r14-" + "a" * 32)
+        original = types.SimpleNamespace(original=types.SimpleNamespace(inputs=lambda _n:
+            (Path("/synthetic"), prior, b"held", b"current", b"attestation", {})),
+            candidate_path=lambda _p: Path("/synthetic/getter"), qualification={"synthetic": True},
+            gate=unittest.mock.Mock())
+        wrapper = adapter.CandidateC2WithControl.__new__(adapter.CandidateC2WithControl)
+        wrapper.original, wrapper.support = original, support
+        values = [(b'{"outcome":"PASS"}', {"synthetic": "coercion"}),
+                  (b'{"getter":true}', {"synthetic": "getter"})]
+        with patch.object(support, "read_regular", side_effect=values), \
+             patch.object(wrapper, "verify", side_effect=ValueError("coercion proof rejected")), \
+             patch.object(support, "save_new") as save:
+            with self.assertRaisesRegex(ValueError, "coercion proof rejected"):
+                wrapper.gate("before-signing", namespace, "f" * 64)
+        original.gate.assert_not_called()
+        save.assert_not_called()
+
+    def test_control_candidate_must_bind_new_plan_and_current(self):
+        match = self.package["getter"]["adapter"].match_control_boundary
+        native = {"planRevisionID": "new-plan", "contextRecordID": "new-context", "contextHash": "a" * 64}
+        match({"boundary": dict(native)}, native)
+        for field in native:
+            boundary = dict(native, **{field: "old"})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "newly accepted Plan"):
+                match({"boundary": boundary}, native)
+
+    def test_control_publication_replays_both_h3_inputs_and_binds_getter(self):
+        getter = self.package["getter"]
+        adapter, entry, support = getter["adapter"], getter["entry"], getter["context"]["support"]
+        legacy = self.package["c2"]
+        publication = {"installed": True, "payloadDigest": "1" * 64, "envelopeSHA256": "2" * 64,
+                       "envelopePath": "/synthetic/candidate-C.json"}
+        held, attestation = b'{"held":true}', b'{"attested":true}'
+        current = (b'{"current":1}', b'{"current":2}')
+        qualification, getter_qualification = b'{"control":true}', b'{"getter":true}'
+        receipt, getter_receipt = b'{"coercion":true}', b'{"typeerror":true}'
+        original = {key: value for key, value in publication.items() if key != "installed"}
+        original["gates"] = [{"stage": stage, "outcome": "PASS", "originalHeldSHA256": E.sha(held),
+            "currentHeldSHA256": E.sha(current[index]), "attestationSHA256": E.sha(attestation),
+            "payloadDigest": publication["payloadDigest"], "custody": {"synthetic": True},
+            "envelopeSHA256": None if index == 0 else publication["envelopeSHA256"]}
+            for index, (stage, _) in enumerate(adapter.STAGES)]
+        original["evidence"] = {"attestation": legacy.asset(attestation, support)}
+        original["evidence"].update({name: legacy.asset(current[index], support)
+                                    for index, (_, name) in enumerate(adapter.STAGES)})
+        getter_sidecar = {"candidateReceipt": entry.bound_assets(getter_receipt)}
+        verified = {"outcome": "PASS", "syntheticTestOfComposition": True}
+        control_entry = types.SimpleNamespace(verify_probe=lambda *_args: verified)
+        control = {"entry": control_entry, "context": {"support": support, "getter": entry}}
+        sidecar = {"schema": adapter.CONTROL_PUBLICATION_SCHEMA,
+            **{key: original[key] for key in ("payloadDigest", "envelopeSHA256", "envelopePath")},
+            "qualificationSHA256": E.sha(qualification), "candidateReceipt": entry.bound_assets(receipt),
+            "originalC2PublicationSHA256": E.sha(support.encoded(original)),
+            "getterPublicationSHA256": E.sha(support.encoded(getter_sidecar)),
+            "gates": [adapter.control_gate_record(stage, original["gates"][index], verified, receipt, support)
+                      for index, (stage, _) in enumerate(adapter.STAGES)]}
+        with patch.object(control_entry, "verify_probe", return_value=verified) as replay:
+            self.assertEqual(adapter.check_control_publication(sidecar, publication, held, qualification, original,
+                             getter_sidecar, getter_qualification, control, legacy), sidecar)
+            self.assertEqual([call.args[3] for call in replay.call_args_list], list(current))
+            self.assertTrue(all(call.args[6] == getter_receipt for call in replay.call_args_list))
+            bad = copy.deepcopy(sidecar)
+            bad["gates"][1]["currentHeldSHA256"] = bad["gates"][0]["currentHeldSHA256"]
+            with self.assertRaisesRegex(ValueError, "fresh H3 differs"):
+                adapter.check_control_publication(bad, publication, held, qualification, original,
+                                                  getter_sidecar, getter_qualification, control, legacy)
+            with self.assertRaisesRegex(ValueError, "publication binding differs"):
+                adapter.check_control_publication(sidecar, publication, held, qualification, original,
+                    {"candidateReceipt": entry.bound_assets(b'{"other":true}')}, getter_qualification, control, legacy)
 
     def test_missing_or_changed_c2_qualification_stops_preparation(self):
         for variant in ("missing", "changed"):

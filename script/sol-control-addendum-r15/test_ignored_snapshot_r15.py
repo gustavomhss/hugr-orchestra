@@ -1,12 +1,15 @@
 """Behavioral tests for the fail-closed ignored dependency snapshot."""
 import copy
+import hashlib
 import os
 from pathlib import Path
+import stat
 import subprocess
 import tempfile
 import unittest
 
 import ignored_snapshot_r15 as snapshots
+import public_install_r15 as public_install
 
 
 class IgnoredSnapshotTests(unittest.TestCase):
@@ -18,7 +21,11 @@ class IgnoredSnapshotTests(unittest.TestCase):
         self.git('init', '-q')
         (self.worktree / '.gitignore').write_text('vendor-cache/\n*.rogue\n')
         (self.worktree / 'tracked.txt').write_text('tracked fixture\n')
-        self.git('add', '.gitignore', 'tracked.txt')
+        self.lock_bytes = b'{\"lockfileVersion\":1,\"packages\":{}}\n'
+        (self.worktree / 'bun.lock').write_bytes(self.lock_bytes)
+        self.lock_sha256 = hashlib.sha256(self.lock_bytes).hexdigest()
+        self.host = {'runID': 123, 'jobID': 456, 'attempt': 1, 'workflowSource': 'a' * 40, 'branch': 'fixture'}
+        self.git('add', '.gitignore', 'tracked.txt', 'bun.lock')
         self.git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture')
         self.dependency = self.worktree / 'vendor-cache'
         self.dependency.mkdir()
@@ -34,6 +41,26 @@ class IgnoredSnapshotTests(unittest.TestCase):
 
     def capture(self):
         return snapshots.snapshot(self.worktree, self.cohort)
+
+    def capture_public_receipt(self, cohort=None):
+        host_root = Path(self.temporary.name) / 'host'
+        host_root.mkdir(exist_ok=True)
+        (host_root / 'operator').mkdir(exist_ok=True)
+        output = host_root / 'operator' / 'control-addendum-r15' / 'public-install-receipt.json'
+        output.parent.mkdir(parents=True, exist_ok=True)
+        commit = self.git('rev-parse', '--verify', 'HEAD^{commit}').stdout.decode('ascii').strip()
+        descriptor = public_install.capture(self.worktree, cohort or self.cohort, host_root,
+                                            self.host, commit, self.lock_sha256, output)
+        return descriptor, host_root, output
+
+    def add_sensitive_public_files(self):
+        env_file = self.dependency / '.env'
+        auth_file = self.dependency / 'auth.ts'
+        env_file.write_bytes(b'SYNTHETIC public-install metadata fixture')
+        auth_file.write_bytes(b'export const fixture = true\n')
+        for path in (env_file, auth_file):
+            os.utime(path, ns=(1_000_000_000, 1_000_000_000))
+        return env_file, auth_file
 
     def assert_drift_holds(self, mutate):
         baseline = self.capture()
@@ -174,6 +201,102 @@ class IgnoredSnapshotTests(unittest.TestCase):
         self.assertEqual([entry['path'] for entry in baseline['entries'] if entry['path'].startswith('node_modules')],
                          ['node_modules', 'node_modules/package.bin'])
         snapshots.compare(baseline, snapshots.snapshot(self.worktree, cohort))
+
+
+    def test_sensitive_public_paths_hold_without_pre_cold_receipt(self):
+        self.add_sensitive_public_files()
+        with self.assertRaises(snapshots.Hold):
+            self.capture()
+
+    def test_pre_cold_receipt_authorizes_exact_public_auth_and_env_metadata(self):
+        env_file, auth_file = self.add_sensitive_public_files()
+        descriptor, host_root, output = self.capture_public_receipt()
+        self.assertTrue(output.is_file())
+        self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o400)
+        self.assertFalse((host_root / 'operator/credential-cold-r15').exists())
+        self.assertFalse((host_root / 'runtime-ready').exists())
+        self.assertFalse((host_root / 'orchestra.pid').exists())
+        self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
+        self.assertEqual(auth_file.stat().st_atime_ns, 1_000_000_000)
+        baseline = snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        self.assertIn('vendor-cache/.env', [entry['path'] for entry in baseline['entries']])
+        self.assertIn('vendor-cache/auth.ts', [entry['path'] for entry in baseline['entries']])
+        snapshots.compare(baseline, snapshots.snapshot(self.worktree, self.cohort, descriptor))
+
+    def test_pre_cold_capture_holds_if_any_runtime_marker_already_exists(self):
+        self.add_sensitive_public_files()
+        commit = self.git('rev-parse', '--verify', 'HEAD^{commit}').stdout.decode('ascii').strip()
+        for index, marker in enumerate(('operator/credential-cold-r15', 'runtime-ready', 'orchestra.pid')):
+            with self.subTest(marker=marker):
+                host_root = Path(self.temporary.name) / f'host-marker-{index}'
+                marker_path = host_root / marker
+                marker_path.parent.mkdir(parents=True)
+                marker_path.write_text('synthetic marker')
+                output = host_root / 'operator' / 'control-addendum-r15' / 'receipt.json'
+                output.parent.mkdir(parents=True)
+                with self.assertRaisesRegex(snapshots.Hold, 'credential or runtime already started'):
+                    public_install.capture(self.worktree, self.cohort, host_root, self.host,
+                                           commit, self.lock_sha256, output)
+                self.assertFalse(output.exists())
+
+    def test_changed_sensitive_path_is_refused_before_content_read(self):
+        env_file, _ = self.add_sensitive_public_files()
+        descriptor, _, _ = self.capture_public_receipt()
+        env_file.write_bytes(b'changed synthetic content')
+        os.utime(env_file, ns=(1_000_000_000, env_file.stat().st_mtime_ns))
+        with self.assertRaisesRegex(snapshots.Hold, 'public provenance mismatch'):
+            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
+
+    def test_new_sensitive_path_is_refused_before_content_read(self):
+        self.add_sensitive_public_files()
+        descriptor, _, _ = self.capture_public_receipt()
+        new_file = self.dependency / 'credentials.js'
+        new_file.write_bytes(b'new synthetic content')
+        os.utime(new_file, ns=(1_000_000_000, 1_000_000_000))
+        with self.assertRaises(snapshots.Hold):
+            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        self.assertEqual(new_file.stat().st_atime_ns, 1_000_000_000)
+
+    def test_replaced_sensitive_path_is_refused_before_content_read(self):
+        env_file, _ = self.add_sensitive_public_files()
+        descriptor, _, _ = self.capture_public_receipt()
+        replacement = self.dependency / 'replacement.tmp'
+        replacement.write_bytes(b'SYNTHETIC public-install metadata fixture')
+        os.utime(replacement, ns=(1_000_000_000, 1_000_000_000))
+        replacement.replace(env_file)
+        os.utime(env_file, ns=(1_000_000_000, 1_000_000_000))
+        with self.assertRaisesRegex(snapshots.Hold, 'public provenance mismatch'):
+            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
+
+    def test_renamed_sensitive_path_is_refused_before_content_read(self):
+        env_file, _ = self.add_sensitive_public_files()
+        descriptor, _, _ = self.capture_public_receipt()
+        renamed = self.dependency / '.env.backup'
+        env_file.rename(renamed)
+        os.utime(renamed, ns=(1_000_000_000, renamed.stat().st_mtime_ns))
+        with self.assertRaises(snapshots.Hold):
+            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        self.assertEqual(renamed.stat().st_atime_ns, 1_000_000_000)
+
+    def test_sensitive_file_parent_drift_is_refused_before_content_read(self):
+        env_file, _ = self.add_sensitive_public_files()
+        descriptor, _, _ = self.capture_public_receipt()
+        self.dependency.chmod(0o700)
+        with self.assertRaisesRegex(snapshots.Hold, 'public provenance mismatch'):
+            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        self.assertEqual(env_file.stat().st_atime_ns, 1_000_000_000)
+
+    def test_secret_shaped_ignored_path_outside_cohort_is_refused(self):
+        self.add_sensitive_public_files()
+        descriptor, _, _ = self.capture_public_receipt()
+        outside = self.worktree / 'outside-credentials.rogue'
+        outside.write_bytes(b'outside synthetic content')
+        os.utime(outside, ns=(1_000_000_000, 1_000_000_000))
+        with self.assertRaisesRegex(snapshots.Hold, 'unknown ignored path'):
+            snapshots.snapshot(self.worktree, self.cohort, descriptor)
+        self.assertEqual(outside.stat().st_atime_ns, 1_000_000_000)
 
 
 if __name__ == '__main__':

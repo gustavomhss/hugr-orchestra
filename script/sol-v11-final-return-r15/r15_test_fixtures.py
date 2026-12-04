@@ -42,6 +42,8 @@ def load():
         "historicalTail": scripts / "sol-v11-tail-r13-r2", "c2": scripts / "sol-c2-supplement-r14",
         "tail": scripts / "sol-v11-tail-r15", "credentialRenewal": scripts / "sol-credential-renew-r15",
         "getterC2": scripts / "sol-c2-typeerror-r15"}
+    if "controlAddendum" in manifest["externalDependencies"]:
+        paths["controlAddendum"] = scripts / "sol-control-addendum-r15"
     if os.environ.get("SOL_FINAL_R15_DEPENDENCIES"):
         paths = {key: Path(value) for key, value in
                  json.loads(Path(os.environ["SOL_FINAL_R15_DEPENDENCIES"]).read_text())["directories"].items()}

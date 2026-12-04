@@ -22,6 +22,7 @@ C2_MANIFEST = "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
 NATIVE_MANIFEST = "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5"
 GETTER_MANIFEST = "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82"
 GETTER_DIRECTORY = ROOT / "operator/c2-typeerror-source-r15"
+CONTROL_DIRECTORY = ROOT / "operator/control-addendum-source-r15"
 SCHEMA = "sol-native-tail-source-r15"
 SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
 OWNER_REFERENCE_DIRECTORY = ROOT / "operator/tail-owner-sources-r15"
@@ -42,7 +43,7 @@ def load(name, raw, path):
 
 def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *,
               restorer_directory, credentials_directory, native_directory,
-              historical_handoff_directory, handoff_directory, legacy_directory, getter_directory=None):
+              historical_handoff_directory, handoff_directory, legacy_directory, getter_directory=None, control_directory=None):
     if getter_directory is None:
         getter_directory = c2_dir.with_name("sol-c2-typeerror-r15")
     # Authenticate the historical file reader before calling it; no historical main is invoked.
@@ -58,26 +59,34 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
     files, manifest = base.verified_package(source_dir, expected, SCHEMA)
     need(manifest["entrypoint"] == "tail_r15.py", "wrong current entrypoint")
     dependencies = manifest["externalDependencies"]
-    need(set(dependencies) == {"historicalTailManifestSHA256", "c2SourceManifestSHA256",
-                              "nativeSourceManifestSHA256", "getterSourceManifestSHA256"}
+    required_dependencies = {"historicalTailManifestSHA256", "c2SourceManifestSHA256",
+                             "nativeSourceManifestSHA256", "getterSourceManifestSHA256"}
+    need(set(dependencies) in (required_dependencies, required_dependencies | {"controlSourceManifestSHA256"})
          and dependencies["getterSourceManifestSHA256"] == GETTER_MANIFEST
          and dependencies["historicalTailManifestSHA256"] == TAIL_MANIFEST
-         and dependencies["c2SourceManifestSHA256"] == C2_MANIFEST
-         and dependencies["nativeSourceManifestSHA256"] == NATIVE_MANIFEST,
+         and dependencies["c2SourceManifestSHA256"] == C2_MANIFEST,
          "complete qualified dependency pins differ")
-    nf, nm = base.verified_package(native_bridge_dir, NATIVE_MANIFEST, "sol-native-recovery-bridge-source-r15")
-    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 70,
+    native_pin = dependencies["nativeSourceManifestSHA256"]
+    addition = "controlSourceManifestSHA256" in dependencies
+    need(isinstance(native_pin, str) and re.fullmatch("[0-9a-f]{64}", native_pin)
+         and (native_pin != NATIVE_MANIFEST if addition else native_pin == NATIVE_MANIFEST),
+         "actual native generation must match the qualified dependency graph")
+    nf, nm = base.verified_package(native_bridge_dir, native_pin, "sol-native-recovery-bridge-source-r15")
+    need(nm["entrypoint"] == "native_bridge_r15.py" and type(nm.get("testCount")) is int
+         and (nm["testCount"] > 0 if addition else nm["testCount"] == 70),
          "current native/Handoff source identity differs")
+    if addition:
+        need(nm.get("controlAddendumSourceManifestSHA256") == dependencies["controlSourceManifestSHA256"],
+             "native and Tail control source pins differ")
     native_entry = load("qualified_native_r15_entry", nf["native_bridge_r15.py"],
                         native_bridge_dir / "native_bridge_r15.py")
-    env = native_entry.bootstrap(native_bridge_dir, NATIVE_MANIFEST,
+    env = native_entry.bootstrap(native_bridge_dir, native_pin,
         restorer_directory=restorer_directory, credentials_directory=credentials_directory,
         native_directory=native_directory, historical_handoff_directory=historical_handoff_directory,
         handoff_directory=handoff_directory, legacy_directory=legacy_directory)
     need(env["files"] == nf, "current native bootstrap roster differs")
     handoff_module = load("qualified_tail_handoff_r15", nf["handoff_bridge_r15.py"],
                           native_bridge_dir / "handoff_bridge_r15.py")
-    template = handoff_module.bootstrap_handoff(env, NATIVE_MANIFEST)
     cf, cm = base.verified_package(c2_dir, C2_MANIFEST, "sol-c2-supplement-source-r14")
     need(cm["testCount"] == 12 and cm["entrypoint"] == "c2_supplement_r14.py",
          "C2 source identity differs")
@@ -98,16 +107,32 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
     getter_context = getter_entry.load_source(getter_directory, GETTER_MANIFEST, c2_dir)
     need(getter_context["files"] == gf, "complete getter source roster differs")
     getter_adapter = load("tail_additive_getter", files["additive_tail.py"], source_dir / "additive_tail.py")
+    control = None
+    if "controlSourceManifestSHA256" in dependencies:
+        control_pin = dependencies["controlSourceManifestSHA256"]
+        need(isinstance(control_pin, str) and re.fullmatch("[0-9a-f]{64}", control_pin), "exact control source pin required")
+        need(control_directory is not None, "qualified control source directory required")
+        af, am = base.verified_package(control_directory, control_pin, "sol-control-addendum-source-r15")
+        need(am["entrypoint"] == "coercion_addendum_r15.py", "control entrypoint differs")
+        ae = load("qualified_tail_control_addendum", af[am["entrypoint"]], control_directory / am["entrypoint"])
+        ac = ae.load_source(control_directory, control_pin, c2_dir, getter_directory)
+        need(ac["files"] == af, "complete control source roster differs")
+        control = {"entry": ae, "context": ac}
+        native_entry.configure_control(env, control_directory, c2_dir, getter_directory,
+                                       require_installed=sys.platform.startswith("linux") and source_dir == SOURCE_DIRECTORY)
+        need(callable(env.get("checkControlAddendumProof")), "qualified native control checker missing")
+    template = handoff_module.bootstrap_handoff(env, native_pin)
     return {"files": files, "manifest": manifest, "base": base, "tailFiles": tail_files,
             "tailDirectory": historical_dir, "nativeDirectory": native_bridge_dir,
-            "nativeFiles": nf, "nativeEntry": native_entry, "nativeEnv": env,
+            "nativeFiles": nf, "nativeEntry": native_entry, "nativeEnv": env, "nativePin": native_pin,
             "handoffModule": handoff_module, "handoffTemplate": template,
             "dependencies": dependencies, "c2": c2, "adapter": adapter, "ownerReference": owner_reference,
             "getter": {"entry": getter_entry, "context": getter_context, "adapter": getter_adapter},
+            "control": control,
             "c2Package": {"context": c2_context, "support": support, "gate": gate, "qualifier": qualifier}}
 
 def bridge(package, authority_bundle, context, *, owner_resolver=None):
-    handoff = package["handoffModule"].tail_bridge(package["nativeEnv"], NATIVE_MANIFEST,
+    handoff = package["handoffModule"].tail_bridge(package["nativeEnv"], package["nativePin"],
                                                   authority_bundle, context)
     required = {"files", "source", "modules", "prep", "runtime", "guard", "io", "env",
                 "report_readback", "activeReviewPath", "currentSourceDirectory", "operatorSHA256"}
@@ -116,8 +141,8 @@ def bridge(package, authority_bundle, context, *, owner_resolver=None):
         package["nativeFiles"]["handoff_bridge_r15.py"])
     handoff = dict(handoff, guard=facade)
     library = package["adapter"].compose(package["tailFiles"], package["tailDirectory"], handoff,
-        NATIVE_MANIFEST, handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"],
-        owner_reference=package["ownerReference"], owner_resolver=owner_resolver)
+        package["nativePin"], handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"],
+        owner_reference=package["ownerReference"], owner_resolver=owner_resolver, control=package["control"])
     library["composition"]["guard"] = guard_proof
     return handoff, library
 
@@ -143,14 +168,14 @@ def authority_context(package, authority_bundle, *, live=False):
     bind_authority_campaign(authority_bundle, env)
     handoff = package["handoffModule"]
     method = handoff.live_context if live else handoff.context_for_bundle
-    return method(authority_bundle, env, NATIVE_MANIFEST)
+    return method(authority_bundle, env, package["nativePin"])
 
 
 @contextlib.contextmanager
 def runtime_path(package, authority_bundle, phase):
     """Select the existing Serve binary from current credential/process proof; no restart."""
     env = package["nativeEnv"]
-    bound = package["handoffModule"].reconstruct(authority_bundle, env, NATIVE_MANIFEST)
+    bound = package["handoffModule"].reconstruct(authority_bundle, env, package["nativePin"])
     renewal = bound["state"].get("credentialRenewal")
     current, credential = env["guard"].current_credential(bound["campaign"], env,
         require_valid=phase in ("code-admit", "continuation-admit"), renewal=renewal)
@@ -257,7 +282,8 @@ def global_arguments(args):
     values = ["--source-dir", str(args.source_dir), "--source-manifest-sha256", args.source_manifest_sha256,
               "--historical-tail-source-dir", str(args.historical_tail_source_dir),
               "--native-bridge-source-dir", str(args.native_bridge_source_dir),
-              "--c2-source-dir", str(args.c2_source_dir), "--getter-source-dir", str(args.getter_source_dir)]
+              "--c2-source-dir", str(args.c2_source_dir), "--getter-source-dir", str(args.getter_source_dir),
+              "--control-source-dir", str(args.control_source_dir)]
     for name in DEPENDENCY_DIRECTORIES:
         values.extend(["--" + name.replace("_", "-") + "-directory", str(getattr(args, name + "_directory"))])
     return values
@@ -285,12 +311,16 @@ def canonical_sources(args, package):
          and all(getattr(args, key + "_directory") == ROOT / "operator" / value
                  for key, value in DEPENDENCY_DIRECTORIES.items()),
          "actual canonical installed source directories required")
+    if package["control"] is not None:
+        need(args.control_source_dir == CONTROL_DIRECTORY, "actual control source directory required")
     env = package["nativeEnv"]
     packages = [(args.source_dir, package["manifest"]), (args.historical_tail_source_dir,
         json.loads(package["base"].regular(args.historical_tail_source_dir / "source-manifest.json"))),
         (args.c2_source_dir, json.loads(package["c2Package"]["context"]["manifestRaw"])),
         (args.getter_source_dir, package["getter"]["context"]["manifest"]),
         (args.native_bridge_source_dir, env["manifest"])]
+    if package["control"] is not None:
+        packages.append((args.control_source_dir, package["control"]["context"]["manifest"]))
     packages.extend((env["directories"][key], value[1]) for key, value in env["external"].items())
     for directory, manifest in packages:
         for path in [directory / "source-manifest.json", *[directory / relative for relative in roster_paths(manifest)]]:
@@ -306,6 +336,7 @@ def parser():
         cli.add_argument("--" + name.replace("_", "-") + "-directory", type=Path, default=ROOT / "operator" / path)
     cli.add_argument("--c2-source-dir", type=Path, default=ROOT / "operator/c2-supplement-source-r14")
     cli.add_argument("--getter-source-dir", type=Path, default=GETTER_DIRECTORY)
+    cli.add_argument("--control-source-dir", type=Path, default=CONTROL_DIRECTORY)
     cli.add_argument("--owner-reference-file", type=Path, help="Exact private owner preparation for offline replay")
     sub = cli.add_subparsers(dest="command", required=True)
     for name in ("prepare-candidate", "prepare-code", "prepare-continuation"):
@@ -319,6 +350,8 @@ def parser():
                 item.add_argument("--" + field + "-sha256", required=True)
             item.add_argument("--getter-qualification-proof", type=Path)
             item.add_argument("--getter-qualification-proof-sha256")
+            item.add_argument("--control-qualification-proof", type=Path)
+            item.add_argument("--control-qualification-proof-sha256")
         else:
             item.add_argument("--prior-preparation", required=True, type=Path)
             item.add_argument("--prior-preparation-sha256", required=True)
@@ -350,6 +383,7 @@ def main():
     args = parser().parse_args()
     package = bootstrap(args.source_dir, args.source_manifest_sha256, args.historical_tail_source_dir,
         args.native_bridge_source_dir, args.c2_source_dir, getter_directory=args.getter_source_dir,
+        control_directory=args.control_source_dir,
         **{name + "_directory": getattr(args, name + "_directory") for name in DEPENDENCY_DIRECTORIES})
     base, files = package["base"], package["tailFiles"]
     operator_sha = sha(package["files"]["tail_r15.py"])
@@ -464,6 +498,14 @@ def main():
                         getter = package["getter"]
                         getter["adapter"].check_publication(response["getterAddendumPublication"], publication,
                             original_raw, getter_raw, original, getter["context"], getter["entry"], package["c2"])
+                    control_required = prepared.get("controlSourceQualification") is not None
+                    need(("controlAddendumPublication" in response) == control_required,
+                         "Control publication must match native addendum")
+                    if control_required:
+                        control_raw, _ = prep.unpack(prepared["links"], "controlQualification")
+                        package["getter"]["adapter"].check_control_publication(
+                            response["controlAddendumPublication"], publication, original_raw, control_raw, original,
+                            response["getterAddendumPublication"], getter_raw, package["control"], package["c2"])
                 result = function(args, prepared, context, handoff, modules, files,
                                   args.source_manifest_sha256, operator_sha, prep)
                 if response["phase"] == "c-publish":
@@ -472,6 +514,9 @@ def main():
                     if getter_required:
                         handoff["io"].output(args.out, "candidate-typeerror-publication-readback.json",
                                              prep.encoded(response["getterAddendumPublication"]))
+                    if control_required:
+                        handoff["io"].output(args.out, "candidate-coercion-publication-readback.json",
+                                             prep.encoded(response["controlAddendumPublication"]))
             print(json.dumps(result, ensure_ascii=False, allow_nan=False))
             return
         kind = args.command.removeprefix("prepare-")
@@ -486,6 +531,10 @@ def main():
             need((getter_path is None) == (getter_pin is None), "Paired getter qualification path and digest required")
             if getter_path is not None:
                 links["getterQualification"] = prep.descriptor(base.bound(getter_path, getter_pin))
+            control_path, control_pin = args.control_qualification_proof, args.control_qualification_proof_sha256
+            need((control_path is None) == (control_pin is None), "Paired control qualification path and digest required")
+            if control_path is not None:
+                links["controlQualification"] = prep.descriptor(base.bound(control_path, control_pin))
         else:
             need(prepared["kind"] == ("candidate" if kind == "code" else "code"), "previous phase differs")
             links = dict(prepared["links"])
