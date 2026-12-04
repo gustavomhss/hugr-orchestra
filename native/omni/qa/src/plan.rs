@@ -10,6 +10,8 @@ use crate::report::{Invocation, Run};
 use crate::setup::{Mode, Setup};
 use crate::{control, fetch, oracle, report};
 
+mod arm64_context;
+
 /// The languages of v0.1. Python joins in v0.2 as one more runner speaking the same protocol (`qa/README.md`).
 const LANGS: [&str; 2] = ["rust", "ts"];
 
@@ -63,7 +65,12 @@ const AFTER: Duration = Duration::from_secs(25);
 const PHASE_OUT: &str = "HUGR_QA_PHASE_OUT";
 
 pub fn main(args: &[String]) -> ExitCode {
-    match plan(args) {
+    if let Some((flag, inputs)) = args.split_first()
+        && flag == "--diagnose-arm64-qa-context"
+    {
+        return arm64_context::main(inputs);
+    }
+    match plan(args, None) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::from(1),
         Err(e) => {
@@ -73,7 +80,7 @@ pub fn main(args: &[String]) -> ExitCode {
     }
 }
 
-fn plan(args: &[String]) -> Result<bool, String> {
+fn plan(args: &[String], context: Option<&arm64_context::Context>) -> Result<bool, String> {
     let mut mode = None;
     let mut langs: Vec<String> = LANGS.iter().map(|l| (*l).to_owned()).collect();
     let mut inject = false;
@@ -110,11 +117,16 @@ fn plan(args: &[String]) -> Result<bool, String> {
     let root = root.canonicalize().map_err(|e| format!("{}: {e}", root.display()))?;
     let me = std::env::current_exe().map_err(|e| e.to_string())?;
     let release = me.parent().ok_or("omni-qa has no directory")?.to_path_buf();
-    build(&root, &release, langs.iter().any(|l| l == "ts"))?;
+    let fixture = if let Some(context) = context {
+        context.fixture.clone()
+    } else {
+        build(&root, &release, langs.iter().any(|l| l == "ts"))?;
+        release.join(exe("omni-fixture"))
+    };
     let cache = fetch::cache_dir(&root);
     fetch::ensure(&root, &cache)?;
     let setup = Setup {
-        fixture: release.join(exe("omni-fixture")),
+        fixture,
         root: root.clone(),
         cache,
         mode,
@@ -125,13 +137,27 @@ fn plan(args: &[String]) -> Result<bool, String> {
     // An identity the controls could not take stops the run (exit 2): they could not vouch for the harness.
     let control = control::control(&setup).map_err(|e| format!("the controls: {e}"))?;
     eprintln!("qa/run: oracle control: {control:?}");
-    let out = std::env::var_os(PHASE_OUT).map_or_else(|| root.join("qa/out"), PathBuf::from);
+    let out = context.map_or_else(
+        || std::env::var_os(PHASE_OUT).map_or_else(|| root.join("qa/out"), PathBuf::from),
+        |context| context.output.clone(),
+    );
     let logs = out.join("logs");
     std::fs::create_dir_all(&logs).map_err(|e| format!("{}: {e}", logs.display()))?;
     let mut invocations = Vec::new();
+    let mut context_error = None;
+    let negative_prefix = context.is_some_and(arm64_context::Context::is_prefix);
+    let steps = if negative_prefix {
+        let last = INVOCATIONS
+            .iter()
+            .position(|step| *step == ("QA-C", "omni"))
+            .ok_or("missing QA-C in the ordinary schedule")?;
+        &INVOCATIONS[..=last]
+    } else {
+        &INVOCATIONS[..]
+    };
     if control.is_ok() {
-        for lang in &langs {
-            for (workload, arm) in INVOCATIONS.into_iter().filter(|(w, _)| !(no_k4 && *w == "K4")) {
+        'schedule: for lang in langs.iter().take(if negative_prefix { 1 } else { langs.len() }) {
+            for (workload, arm) in steps.iter().copied().filter(|(w, _)| !(no_k4 && *w == "K4")) {
                 let left = deadline
                     .saturating_duration_since(Instant::now())
                     .saturating_sub(RESERVE + AFTER);
@@ -159,9 +185,19 @@ fn plan(args: &[String]) -> Result<bool, String> {
                     .env_remove(PHASE_OUT)
                     .env("HUGR_OMNI_SUPERVISOR", supervisor)
                     .env("HUGR_OMNI_ADDON", addon);
+                if let Some(context) = context {
+                    context.configure(&mut cmd, lang, workload, arm);
+                }
                 let bound = cap(workload, mode).min(left);
                 let prefix = format!("{}-", own.run);
-                invocations.push(invoke(lang, workload, arm, &mut cmd, &log, (bound, &prefix))?);
+                match invoke(lang, workload, arm, &mut cmd, &log, (bound, &prefix)) {
+                    Ok(invocation) => invocations.push(invocation),
+                    Err(error) if context.is_some() => {
+                        context_error = Some(error);
+                        break 'schedule;
+                    }
+                    Err(error) => return Err(error),
+                }
             }
         }
     }
@@ -176,7 +212,8 @@ fn plan(args: &[String]) -> Result<bool, String> {
         no_k4,
         load,
     };
-    report::write(&root, &out, &run)
+    let passed = report::write(&root, &out, &run)?;
+    context_error.map_or(Ok(passed), Err)
 }
 
 fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Command {

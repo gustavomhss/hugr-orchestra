@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use super::{Probe, Proc, STAMP, Victim};
 
 mod console;
+pub(super) mod soak_trace;
 
 /// What one check found for one task.
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]

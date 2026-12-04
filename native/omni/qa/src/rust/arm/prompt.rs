@@ -1,10 +1,29 @@
 //! QA-C prompt observation over the same reader as the command output.
 
+use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use super::Proc;
 
 impl Proc {
+    pub(in crate::rust) fn trace_node_prompt(&mut self, path: PathBuf) -> Result<(), String> {
+        match self {
+            Self::Omni(proc) => proc.terminal.as_deref_mut(),
+            Self::Std(_) => None,
+        }
+        .ok_or("the Node REPL trace requires a terminal")?
+        .trace_node_prompt(path);
+        Ok(())
+    }
+
+    pub(in crate::rust) fn trace_repl_phase(&mut self, phase: &'static str) {
+        if let Self::Omni(proc) = self
+            && let Some(terminal) = proc.terminal.as_deref_mut()
+        {
+            terminal.trace_repl_phase(phase);
+        }
+    }
+
     pub(in crate::rust) fn track_node_prompt(&mut self) -> Result<(), String> {
         match self {
             Self::Omni(proc) => proc.terminal.as_deref_mut(),

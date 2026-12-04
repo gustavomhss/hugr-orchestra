@@ -74,4 +74,9 @@ impl PromptScreen {
             && row.cells[0] == b'>'
             && row.cells[1..].iter().all(|&c| c == b' ')
     }
+
+    pub(super) fn trace_row(&self, row: usize) -> (u64, bool, bool) {
+        let row = &self.rows[row - 1];
+        (row.prompt, row.cells[0] == b'>', row.cells[1..].iter().all(|&c| c == b' '))
+    }
 }

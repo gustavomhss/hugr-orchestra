@@ -3,6 +3,9 @@
 //! answered from a snapshot that started after it was asked.
 
 use std::collections::BTreeSet;
+use std::ffi::OsStr;
+use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -44,19 +47,35 @@ pub struct Watch {
 }
 
 impl Watch {
+    pub const SOAK_TRACE: &str = "HUGR_QA_K1_SOAK_TRACE";
+
+    /// Only the explicit hosted ARM64 TypeScript soak opts in. Keep the selector in the controller.
+    pub fn soak_trace_path(lang: &str, workload: &str, arm: &str, cmd: &mut Command, log: &Path) -> Option<PathBuf> {
+        if cfg!(all(windows, target_arch = "aarch64"))
+            && (lang, workload, arm) == ("ts", "K6", "omni")
+            && std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true")
+            && cmd.get_envs().any(|(key, value)| key == Self::SOAK_TRACE && value == Some(OsStr::new("1")))
+        {
+            cmd.env_remove(Self::SOAK_TRACE);
+            Some(log.with_extension("ownership.json"))
+        } else {
+            None
+        }
+    }
+
     /// The oracle for `host`, the process that uses the library (a runner; the orchestrator for its control). On
     /// Windows its history keeps every process created from `start` on (`before_spawn()`, read before the host or
     /// anything observed was started).
     pub fn start(host: u32, start: u64) -> Watch {
-        Self::start_runner(host, start, false)
+        Self::start_runner(host, start, false, None)
     }
 
     /// Starts a runner's oracle, optionally requiring the supervisor console handshake before cleanup.
-    pub fn start_runner(host: u32, start: u64, pin_console: bool) -> Watch {
+    pub fn start_runner(host: u32, start: u64, pin_console: bool, soak_trace: Option<PathBuf>) -> Watch {
         let (tx, rx) = mpsc::channel();
         let left = Arc::new(Mutex::new(Vec::new()));
         let shared = left.clone();
-        std::thread::spawn(move || serve(host, start, &rx, &shared, pin_console));
+        std::thread::spawn(move || serve(host, start, &rx, &shared, pin_console, soak_trace.as_deref()));
         Watch { tx, left }
     }
 
@@ -84,7 +103,14 @@ impl Watch {
     }
 }
 
-fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, pin_console: bool) {
+fn serve(
+    host: u32,
+    start: u64,
+    rx: &Receiver<Asked>,
+    left: &Mutex<Vec<u32>>,
+    pin_console: bool,
+    soak_trace: Option<&Path>,
+) {
     let who = Who {
         host,
         me: std::process::id(),
@@ -189,6 +215,11 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, pi
                     };
                     victims.extend(rules::victims(snap, &found.batch, &|_| false, &|p| hist.is_anchor(p)));
                     kill(&victims, left);
+                    if let Some(path) = soak_trace
+                        && let Err(error) = rules::soak_trace::write(path, snap, &hist, &probe, &found, at)
+                    {
+                        eprintln!("omni-qa: K1 soak diagnostic {}: {error}", path.display());
+                    }
                     serde_json::to_value(found).map_err(|e| e.to_string())
                 }
                 (Ask::Final { prefix }, Ok(snap)) => {

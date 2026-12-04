@@ -2,9 +2,11 @@
 //! Unsupported layout leaves position unknown permanently; only a subsequent CPR makes that a QA error.
 
 use std::future::Future;
+use std::path::PathBuf;
 use std::time::Instant;
 
 use hugr_omni::{Child, Output};
+use serde_json::json;
 
 use prompt::PromptScreen;
 
@@ -14,6 +16,7 @@ mod prompt;
 mod pump;
 #[cfg(test)]
 mod tests;
+mod trace;
 
 pub(super) const COLS: u16 = 100;
 pub(super) const ROWS: u16 = 30;
@@ -41,6 +44,7 @@ pub(super) struct Terminal {
     ended: bool,
     failure: Option<String>,
     prompt_screen: Option<Box<PromptScreen>>,
+    trace: Option<trace::Trace>,
 }
 
 impl Terminal {
@@ -55,6 +59,38 @@ impl Terminal {
             ended: false,
             failure: None,
             prompt_screen: None,
+            trace: None,
+        }
+    }
+
+    pub(super) fn trace_node_prompt(&mut self, path: PathBuf) {
+        self.trace = Some(trace::Trace::new(path));
+        self.trace_repl_phase("attached");
+    }
+
+    pub(super) fn trace_bytes(&mut self, kind: &str, bytes: &[u8], lost: u64) {
+        if let Some(trace) = &mut self.trace {
+            trace.bytes(kind, bytes, lost);
+        }
+    }
+
+    pub(super) fn trace_event(&mut self, kind: &str) {
+        if let Some(trace) = &mut self.trace {
+            trace.event(kind, serde_json::Value::Null);
+        }
+    }
+
+    pub(super) fn trace_repl_phase(&mut self, kind: &str) {
+        if let Some(trace) = &mut self.trace
+            && let Some(screen) = &self.prompt_screen
+        {
+            let (prompt, starts_prompt, blank_suffix) = screen.trace_row(self.row);
+            trace.event(kind, json!({
+                "row": self.row, "column": self.col, "visible": screen.visible,
+                "revision": screen.checkpoint(), "rowPromptRevision": prompt,
+                "startsPrompt": starts_prompt, "blankSuffix": blank_suffix,
+                "escapeGround": matches!(self.escape, Escape::Ground), "unknown": self.unknown,
+            }));
         }
     }
 
