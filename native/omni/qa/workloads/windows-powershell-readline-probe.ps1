@@ -9,7 +9,6 @@ function global:Enable-OmniQaCommandTrace {
         [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'existing-lookup-handler' + [char]10)
         return
     }
-    [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'armed' + [char]10)
     $ExecutionContext.InvokeCommand.PreCommandLookupAction = {
         param($sender, $eventArgs)
         if ($eventArgs.CommandName -ceq 'Write-Output') {
@@ -19,6 +18,7 @@ function global:Enable-OmniQaCommandTrace {
     $null = Set-PSBreakpoint -Command 'Write-Output' -Action {
         [System.IO.File]::AppendAllText($global:OmniQaCommandTrace, 'dispatch' + [char]10)
     }
+    [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'armed' + [char]10)
 }
 if ((Get-Module -Name PSReadLine) -and $global:OmniQaOriginalReadLine) {
     function global:PSConsoleHostReadLine {
