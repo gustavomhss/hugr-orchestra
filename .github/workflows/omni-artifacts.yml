@@ -347,12 +347,6 @@ jobs:
           test "$(node -p process.arch)" = x64
           mkdir -p dist/omni qa/out/windows-workload-identity
           cp -R "dist/observed/dist/omni/$HUGR_PROOF_ID" dist/omni/
-          package_version="$(node -p 'require("./bindings/node/package.json").version')"
-          mkdir -p dist/observed/dist/npm/native
-          (
-            cd dist/observed/dist/npm/tarballs
-            tar -xzf "hugr-omni-$HUGR_PROOF_ID-$package_version.tgz" -C ../native
-          )
           node -e '
             const assert = require("node:assert/strict");
             const { createHash } = require("node:crypto");
@@ -364,19 +358,29 @@ jobs:
             const proof = require("./" + stage + "/proof.json");
             const receipts = ["node", "bun", "deno"].map(rt => require(packed + "/proofs/" + id + "-" + rt + ".json"));
             const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+            const version = require("./bindings/node/package.json").version;
+            const tarballs = [
+              {name:"hugr-omni", sha256:"340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"},
+              {name:"hugr-omni-" + id, sha256:"7b092dd761cb632e633f9e993807535de8597f1ceca858458366bf6991cd80d8"},
+            ];
             const files = ["hugr_omni.node", "hugr-omni-supervisor.exe", "hugr-omni-service.exe", "conpty.dll", "OpenConsole.exe", "LICENSE-Microsoft-ConPTY.txt"];
             assert.equal(proof.source.headSHA, source);
             assert.equal(proof.checks.vendorConpty.scope, "windows-distribution");
+            for (const {name, sha256} of tarballs) {
+              assert.equal(hash(readFileSync(packed + "/tarballs/" + name + "-" + version + ".tgz")), sha256, name);
+            }
+            for (const installed of receipts) {
+              assert.deepEqual(installed.source, proof.source);
+              assert.deepEqual(installed.tarballs, tarballs);
+            }
             for (const name of files) {
-              const digest = hash(readFileSync(packed + "/native/package/" + name));
-              assert.equal(hash(readFileSync(stage + "/" + name)), digest, name);
+              const digest = hash(readFileSync(stage + "/" + name));
               assert.equal(proof.sha256[name], digest, name);
               for (const installed of receipts) {
-                assert.deepEqual(installed.source, proof.source);
                 assert.equal(installed.sha256[name], digest, name);
               }
             }
-            console.log(JSON.stringify({ qualifying: false, diagnosticSource: process.env.HUGR_PROOF_HEAD, packageSource: proof.source, artifact: 15789696310, sha256: proof.sha256 }));
+            console.log(JSON.stringify({ qualifying: false, diagnosticSource: process.env.HUGR_PROOF_HEAD, packageSource: proof.source, artifact: 15789696310, tarballs, sha256: proof.sha256 }));
           ' | tee qa/out/windows-workload-identity/receipt.json
       - name: Build the diagnostic QA harness and existing fixture
         id: diag_build
