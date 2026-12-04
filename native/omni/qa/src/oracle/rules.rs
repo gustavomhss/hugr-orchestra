@@ -255,7 +255,8 @@ enum Owner {
 /// parent links the history observed. A *root* is a process seen as the host's or its supervisor's child; the walk
 /// ends there. Proven = the root is one of the task's (its pid, created within its spawn window). Batch (only on the
 /// `last` check) = an omni root (the supervisor's child) that is no root a check of this batch named. Incomplete =
-/// the walk ends at a link nobody observed, whose parent pid is one of the task's roots. Anything else is not ours.
+/// the walk ends at a link nobody observed, whose parent pid is one of the task's roots and whose child was born
+/// at or after that root's earliest accepted birth. Anything else is not ours.
 pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, &BTreeSet<u32>)>, who: Who) -> Found {
     let host = hist.host;
     let sup = supervisor(snap, who.host)
@@ -287,7 +288,11 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
                 }
                 Some(par) => cur = par,
                 None => {
-                    if probe.roots.iter().any(|r| r.pid == seen.ppid) {
+                    if probe
+                        .roots
+                        .iter()
+                        .any(|r| r.pid == seen.ppid && r.from.saturating_sub(STAMP) <= cur.created)
+                    {
                         owner = Owner::Incomplete;
                     }
                     break;
