@@ -16,7 +16,7 @@ on:
         type: string
         required: true
       full_run:
-        description: Successful Full CI run for the frozen candidate
+        description: Full CI run that must succeed for the frozen candidate
         type: string
         required: true
       signed_run:

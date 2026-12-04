@@ -3,6 +3,7 @@
 
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import datetime
 import hashlib
 import json
@@ -15,6 +16,7 @@ import stat
 import subprocess
 import sys
 import tarfile
+import time
 import zipfile
 
 
@@ -65,15 +67,28 @@ def verify_freeze(sha):
     require(api(f"compare/{sha}...dev")["status"] in ("ahead", "identical"), "Frozen commit is outside dev")
 
 
-def verify_run(run_id, role, expected_sha, expected_branch, workflow):
+def verify_run(run_id, role, expected_sha, expected_branch, workflow, *, require_success=True):
     value = api(f"actions/runs/{run_id}")
     require(value["id"] == run_id and value["head_sha"] == expected_sha and value["head_branch"] == expected_branch
             and value["head_repository"]["full_name"] == REPO and value["repository"]["full_name"] == REPO
             and value["path"] == f".github/workflows/{workflow}"
-            and value["event"] == "workflow_dispatch" and value["status"] == "completed"
-            and value["conclusion"] == "success" and value["run_attempt"] > 0,
-            f"{role} run {run_id} does not match successful candidate qualification")
+            and value["event"] == "workflow_dispatch" and value["run_attempt"] > 0,
+            f"{role} run {run_id} does not match the candidate qualification identity")
+    if require_success:
+        require(value["status"] == "completed" and value["conclusion"] == "success",
+                f"{role} run {run_id} did not complete successfully")
     return value
+
+
+def verify_completed_full(run_id, sha):
+    for _ in range(40):
+        run = verify_run(run_id, "full", sha, BRANCH, RUN_FILES["full"], require_success=False)
+        if run["status"] == "completed":
+            require(run["conclusion"] == "success", f"Full CI run {run_id} did not complete successfully")
+            return run
+        print(f"Waiting for full CI run {run_id}, attempt {run['run_attempt']}: {run['status']}", flush=True)
+        time.sleep(15)
+    raise ValueError(f"Full CI run {run_id} is still pending")
 
 
 def collect_jobs(run):
@@ -379,7 +394,8 @@ def main():
     require(len(set(ids.values())) == len(ids) and all(0 < value < 2**53 for value in ids.values()), "Invalid or duplicate run IDs")
     verify_freeze(args.sha)
     runs = {role: verify_run(ids[role], role, args.sha, BRANCH, RUN_FILES[role])
-            for role in ("cli", "desktop", "distribution", "full")}
+            for role in ("cli", "desktop", "distribution")}
+    runs["full"] = verify_run(ids["full"], "full", args.sha, BRANCH, RUN_FILES["full"], require_success=False)
     runs["signed"] = verify_run(ids["signed"], "signed", args.proof_sha, args.proof_branch, RUN_FILES["signed"])
     runs["intel"] = verify_run(ids["intel"], "intel", args.proof_sha, args.proof_branch, RUN_FILES["intel"])
     runs["windows"] = verify_run(ids["windows"], "windows", args.windows_proof_sha, "windows-desktop-proof", "typecheck.yml")
@@ -446,8 +462,13 @@ const dir = root + "/qualification/stability"
 const receipts = await Promise.all((await readdir(dir)).map((name) => Bun.file(dir + "/" + name + "/stability.json").json()))
 requireStableQualification(receipts, {sourceSha: process.env.GITHUB_SHA, runId: Number(process.env.FULL_RUN_ID), shards: JSON.parse(process.env.E2E_SHARDS)})
 """)
-    for item in assets:
-        fetch_artifact(item, out, originals)
+    def fetch_producer(item):
+        requested = []
+        fetch_artifact(item, out, requested)
+        return requested[0]
+
+    with ThreadPoolExecutor(max_workers=3) as downloads:
+        originals.extend(downloads.map(fetch_producer, assets))
     files, packages = verify_assets(out / "validated", build, upgrade)
     fetch_artifact(plan("intel", f"lean-native-signed-desktop-{args.sha}", "intel"), out, originals)
     checks.append(intel_observations(out / "intel", args.sha, tree, runs["desktop"], runs["intel"],
@@ -456,6 +477,7 @@ requireStableQualification(receipts, {sourceSha: process.env.GITHUB_SHA, runId: 
         fetch_artifact(plan("windows", f"windows-{arch}-installed-{args.sha}", f"windows/{arch}"), out, originals)
     checks.extend(windows_observations(out / "windows", files, runs["windows"], runs["desktop"], args.sha, windows_arches))
 
+    runs["full"] = verify_completed_full(ids["full"], args.sha)
     clean_receipts = [read_json(out / relative / "stability.json") for _, relative in receipts]
     if scope.get("cold") is True:
         require(all(row["reused"] is False and row["origin"]["sourceSha"] == args.sha
