@@ -2,6 +2,8 @@
 
 Data: **2026-12-04**, America/Sao_Paulo. Incremento no [PR #1879](https://github.com/gustavomhss/hugr-orchestra/pull/1879), sobre `dev` em `96fe21904e381a4b5a15b5bd792ffb08dd0d02ae`, que já contém os PRs #1877 e #1878. A fonte de produto final é `e3b0050a2fa32ab67408840557eb6129f59c5253`.
 
+Antes da integração, `dev` avançou até `437d3efb8c59afb096697fde32c97ffec1814d35` com duas correções na automação de publicação do Omni. A composição preserva seus blobs integralmente, sem sobreposição com os 59 caminhos do Atlas. O [recibo de composição](evidence/ux-usability/integration-composition.json) registra a igualdade das árvores obtidas pelas duas direções, o escopo da revisão e os guards anteriores. A fonte de produto e suas qualificações permanecem as identificadas acima; os guards da composição e o merge efetivo ficam registrados no PR.
+
 Este incremento implementa os cinco refinamentos da [revisão visual anterior](evidence/ux-refinement/final-review/02-nova-revisao-visual-2026-12-04.md). Os critérios de compreensão por uma pessoa nova continuam dependendo de avaliação humana. A implementação, a qualificação automatizada e a inspeção de imagens são registradas separadamente.
 
 ## O que mudou

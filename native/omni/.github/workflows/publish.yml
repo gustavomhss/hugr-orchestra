@@ -25,6 +25,7 @@ jobs:
     environment: npm-release
     timeout-minutes: 20
     permissions:
+      actions: read
       contents: read
       id-token: write
     env:
@@ -37,6 +38,7 @@ jobs:
 
       - name: Verify approval and the qualified mirror commit
         env:
+          GH_TOKEN: ${{ github.token }}
           APPROVED_RELEASE_LOCK_SHA256: ${{ vars.OMNI_APPROVED_RELEASE_LOCK_SHA256 }}
           RELEASE_SOURCE_BINDING: ${{ vars.OMNI_RELEASE_SOURCE_BINDING }}
         run: |

@@ -9,6 +9,13 @@ registra navegação compacta, agente e filtros em 390 px, acesso por teclado à
 próxima ação de preparação, explicações de descarte, linguagem EN/PT e
 breadcrumb com escopo e alvo distintos.
 
+A composição final preserva também os dois commits paralelos de automação de
+publicação do Omni, até `437d3efb8c59afb096697fde32c97ffec1814d35`.
+O [recibo de composição](evidence/ux-usability/integration-composition.json)
+registra os dois caminhos sem sobreposição com Atlas, a igualdade das árvores
+compostas nas duas direções e os limites de reutilização da qualificação.
+Os guards da composição e o merge efetivo são registrados no PR.
+
 A nova qualificação Linux passou **46/46 jornadas de UI** e **16/16 testes
 de paletas**. A primeira rodada passou 45/46 e revelou uma interação incorreta
 entre o atalho e a altura ilimitada do painel móvel; a correção remove uma

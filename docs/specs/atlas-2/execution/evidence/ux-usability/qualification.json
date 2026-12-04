@@ -241,7 +241,7 @@
       ]
     }
   ],
-  "finalPullRequestGuards": "See the PR checks and integration receipt for the final documentation head. Product source remains separately identified.",
+  "finalPullRequestGuards": "See the PR checks and integration receipt for the composition head, including the two non-overlapping Omni release automation changes. Product qualification remains separately source-bound.",
   "visual": {
     "state": "REVIEWED_NO_BLOCKER_DEMONSTRATED_IN_SAMPLE",
     "images": "images.json",
@@ -286,5 +286,7 @@
     "deploy": false,
     "wholeMonorepoSuiteClaimed": false,
     "localProductExecution": false
-  }
+  },
+  "integrationBase": "437d3efb8c59afb096697fde32c97ffec1814d35",
+  "integrationComposition": "integration-composition.json"
 }

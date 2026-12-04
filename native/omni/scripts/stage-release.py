@@ -62,8 +62,15 @@ def authorize(record, lock_sha):
     for field in ("canonical_commit", "mirror_commit", "mirror_tree"):
         if not re.fullmatch(r"[0-9a-f]{40}", binding.get(field, "")):
             fail(f"Invalid integration binding field: {field}")
+    token = os.environ.get("GH_TOKEN")
+    if not token:
+        fail("The release authorization check requires a GitHub credential with Actions read access")
     environment_url = f"https://api.github.com/repos/{MIRROR_REPOSITORY}/environments/npm-release"
-    with urlopen(environment_url, timeout=20) as response:
+    request = Request(environment_url, headers={"Accept": "application/vnd.github+json"})
+    request.add_unredirected_header("Authorization", f"Bearer {token}")
+    with urlopen(request, timeout=20) as response:
+        if response.geturl() != environment_url:
+            fail("Unexpected redirect when checking the npm-release environment")
         environment = json.load(response)
     if environment.get("can_admins_bypass") is not False or not any(
         rule["type"] == "required_reviewers" and rule.get("reviewers")
@@ -184,7 +191,6 @@ def stage(record, directory, phase):
         key: value for key, value in os.environ.items()
         if not key.lower().startswith("npm_config_") and key not in auth_variables
     }
-    clean_env.update(NPM_CONFIG_USERCONFIG=os.devnull, NPM_CONFIG_GLOBALCONFIG=os.devnull)
     entries = record["packages"]
     for entry in entries:
         verify_tarball(entry, (directory / entry["filename"]).read_bytes())
@@ -194,6 +200,12 @@ def stage(record, directory, phase):
         fail("The eight native registry tarballs must match the lock before staging the main package")
     selected = entries[:-1] if phase == "native" else entries[-1:]
     with tempfile.TemporaryDirectory() as clean_workdir:
+        user_config = Path(clean_workdir) / "user.npmrc"
+        global_config = Path(clean_workdir) / "global.npmrc"
+        user_config.touch(mode=0o600)
+        global_config.touch(mode=0o600)
+        clean_env.update(NPM_CONFIG_USERCONFIG=str(user_config),
+                         NPM_CONFIG_GLOBALCONFIG=str(global_config))
         for entry in selected:
             if published[entry["name"]]:
                 print(f"Already published with the approved hash: {entry['name']}", flush=True)
