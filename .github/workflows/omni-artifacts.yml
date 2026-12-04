@@ -28,6 +28,7 @@ on:
           - windows-x64-orphan-clock
           - windows-arm64-direct-conpty
           - windows-arm64-conpty-compare
+          - windows-arm64-conpty-k1
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -193,7 +194,7 @@ jobs:
 
   windows-arm64-direct-conpty:
     name: Independent Windows ARM64 legacy PowerShell terminal
-    if: (inputs.scope == 'windows-arm64-direct-conpty' || inputs.scope == 'windows-arm64-conpty-compare') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: (inputs.scope == 'windows-arm64-direct-conpty' || inputs.scope == 'windows-arm64-conpty-compare' || inputs.scope == 'windows-arm64-conpty-k1') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: windows-11-arm
     timeout-minutes: 12
     env:
@@ -278,7 +279,7 @@ jobs:
           Get-Content -Raw (Join-Path $out 'receipt.json')
           exit $diagnosticExit
       - name: Build the matching stock Omni transport without the vendor ConPTY sidecars
-        if: inputs.scope == 'windows-arm64-conpty-compare'
+        if: inputs.scope == 'windows-arm64-conpty-compare' || inputs.scope == 'windows-arm64-conpty-k1'
         run: |
           cargo build --locked --release -p omni-supervisor --no-default-features --bin hugr-omni-supervisor
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -287,7 +288,9 @@ jobs:
           Copy-Item target/release/hugr_omni_node.dll target/release/hugr_omni.node
           if ((Test-Path target/release/conpty.dll) -or (Test-Path target/release/OpenConsole.exe)) { throw 'Unexpected vendor ConPTY sidecar' }
       - name: Compare uninstrumented PowerShell in opposite orders on the same runner
-        if: inputs.scope == 'windows-arm64-conpty-compare'
+        if: inputs.scope == 'windows-arm64-conpty-compare' || inputs.scope == 'windows-arm64-conpty-k1'
+        env:
+          HUGR_DIAGNOSTIC_SCOPE: ${{ inputs.scope }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           $root = (Get-Location).Path
@@ -298,7 +301,12 @@ jobs:
           $qa = (Resolve-Path 'target/release/omni-qa.exe').Path
           $env:HUGR_QA_SUPERVISOR = (Resolve-Path 'target/release/hugr-omni-supervisor.exe').Path
           $env:HUGR_QA_ADDON = (Resolve-Path 'target/release/hugr_omni.node').Path
-          $cases = [ordered]@{'a-direct' = 'direct'; 'a-omni' = 'omni'; 'b-omni' = 'omni'; 'b-direct' = 'direct'}
+          if ($env:HUGR_DIAGNOSTIC_SCOPE -eq 'windows-arm64-conpty-k1') {
+              $cases = [ordered]@{'a-omni' = 'omni'; 'a-k1' = 'omni-k1'; 'b-k1' = 'omni-k1'; 'b-omni' = 'omni'}
+          }
+          else {
+              $cases = [ordered]@{'a-direct' = 'direct'; 'a-omni' = 'omni'; 'b-omni' = 'omni'; 'b-direct' = 'direct'}
+          }
           $identity = [ordered]@{
               qualifying = $false
               source = $env:HUGR_PROOF_HEAD
