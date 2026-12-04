@@ -15,9 +15,9 @@ const plan = JSON.parse(readFileSync(join(__dirname, "package-inputs.json"), "ut
 const git = (...args) => execFileSync("git", args, { maxBuffer: 4 * 1024 * 1024 });
 const root = git("rev-parse", "--show-toplevel").toString().trim();
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
-const subject = git("rev-parse", "HEAD^").toString().trim();
-assert.equal(subject, plan.source, "CI harness must be a direct child of the package source");
-assert.deepEqual(git("diff", "--name-only", "HEAD^", "HEAD").toString().trim().split(/\r?\n/).sort(), [
+const subject = git("rev-parse", "HEAD~2").toString().trim();
+assert.equal(subject, plan.source, "CI harness and its fix must descend from the exact package source");
+assert.deepEqual(git("diff", "--name-only", subject, "HEAD").toString().trim().split(/\r?\n/).sort(), [
   ".github/omni-scoped-k9/package-inputs.json",
   ".github/omni-scoped-k9/prepare.cjs",
   ".github/workflows/omni-artifacts.yml",
@@ -68,7 +68,8 @@ assert.equal(verifier.split(serviceAssert).length, 2);
 
 // Keep the K9 installed-byte checks and verify the signed build against its original checkout.
 const withFrozenBuild = verifier
-  .replace(importLine, importLine.replace("readConptyArtifact", "verifyConptyArtifact"))
+  .replace(importLine, importLine.replace("readConptyArtifact", "verifyConptyArtifact")
+    + '\nimport { realpathSync } from "node:fs";')
   .replace(vendorLine, `assert.equal(id, ${JSON.stringify(id)});
 const directory = fileURLToPath(new URL("../../../dist/omni/${id}", import.meta.url));
 const frozenProof = JSON.parse(readFileSync(join(directory, "proof.json"), "utf8"));
