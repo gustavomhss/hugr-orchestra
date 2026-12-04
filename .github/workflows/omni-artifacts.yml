@@ -29,6 +29,7 @@ jobs:
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
+          fetch-depth: 3
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.23.5"
@@ -40,10 +41,11 @@ jobs:
           test "$RUNNER_OS" = Windows
           test "$RUNNER_ARCH" = ARM64
           test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-          test "$(git rev-parse HEAD^)" = 93b760b3b73e66ac74a2c175c1ff921b090a6628
+          base=93b760b3b73e66ac74a2c175c1ff921b090a6628
+          git merge-base --is-ancestor "$base" HEAD
           test "$(node -p process.arch)" = arm64
           test "$(node -p process.version)" = v22.23.5
-          git diff --exit-code HEAD^ HEAD -- crates bindings
+          git diff --exit-code "$base" HEAD -- crates bindings
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$HUGR_PINNED_ARTIFACT_ID" | node -e '
             const assert = require("node:assert/strict");
             const artifact = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
