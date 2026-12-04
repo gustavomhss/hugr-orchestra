@@ -191,7 +191,6 @@ def stage(record, directory, phase):
         key: value for key, value in os.environ.items()
         if not key.lower().startswith("npm_config_") and key not in auth_variables
     }
-    clean_env.update(NPM_CONFIG_USERCONFIG=os.devnull, NPM_CONFIG_GLOBALCONFIG=os.devnull)
     entries = record["packages"]
     for entry in entries:
         verify_tarball(entry, (directory / entry["filename"]).read_bytes())
@@ -201,6 +200,12 @@ def stage(record, directory, phase):
         fail("The eight native registry tarballs must match the lock before staging the main package")
     selected = entries[:-1] if phase == "native" else entries[-1:]
     with tempfile.TemporaryDirectory() as clean_workdir:
+        user_config = Path(clean_workdir) / "user.npmrc"
+        global_config = Path(clean_workdir) / "global.npmrc"
+        user_config.touch(mode=0o600)
+        global_config.touch(mode=0o600)
+        clean_env.update(NPM_CONFIG_USERCONFIG=str(user_config),
+                         NPM_CONFIG_GLOBALCONFIG=str(global_config))
         for entry in selected:
             if published[entry["name"]]:
                 print(f"Already published with the approved hash: {entry['name']}", flush=True)
