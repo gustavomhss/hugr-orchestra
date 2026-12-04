@@ -11,7 +11,7 @@ não equivale à aprovação da aparência ou da experiência.
 
 | Frente | Estado |
 | --- | --- |
-| Coerência funcional deste candidato | Primeira execução: **8 passes / 7 falhas**. Correções direcionadas integradas; **repetição Linux PENDING**. |
+| Coerência funcional deste candidato | Fonte corrigida `bc38eb08`: **15/15 casos aprovados em Linux**, sem skip, flaky ou retry. Primeira execução **8 passes / 7 falhas** preservada. |
 | Refino e sofisticação visual | **NOT_ACCEPTED**; permanece trabalho de produto. |
 | C05 | **CLOSED**; sem reabertura da busca histórica. |
 | Performance | Frente **CLOSED**, resultado **NOT_CERTIFIED**. |
@@ -25,7 +25,7 @@ documento acrescenta a rodada de coerência; não recertifica as fontes anterior
 
 ## Fonte da execução inicial
 
-O delta foi lido desde a base de `atlas-ux-redesign`
+O incremento parte da base de `atlas-ux-redesign`
 [`650fe870ac7345cd1ce05c5bf3c6bfc845111510`](https://github.com/gustavomhss/hugr-orchestra/commit/650fe870ac7345cd1ce05c5bf3c6bfc845111510)
 até o candidato publicado
 [`7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7`](https://github.com/gustavomhss/hugr-orchestra/commit/7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7),
@@ -41,7 +41,8 @@ GitHub gerou `7e9d314c` com **a mesma árvore integral** `fa59eb9a`. Todos os
 antes da criação da branch. Os SHAs de preparação local não são referências
 publicadas nem fontes alternativas de qualificação.
 
-Os snapshots Linux partem de `7e9d314c` e acrescentam somente `.ci-run.json`.
+Os dois snapshots Linux da execução inicial partem de `7e9d314c` e
+acrescentam somente `.ci-run.json`.
 O [registro de despacho](evidence/ux-coherence/dispatch.json) vincula a fonte,
 árvores, requests e refs. A execução inicial terminou com falha; sua fonte e
 seu resultado são preservados mesmo após as correções abaixo.
@@ -49,15 +50,14 @@ seu resultado são preservados mesmo após as correções abaixo.
 A implementação e esta nota foram preparadas em worktrees isolados. Testes,
 builds e typechecks desta rodada pertencem ao GitHub Actions Linux. A nota não
 registra execução local de produto, alteração da instância instalada,
-merge em `dev`, release ou deploy. O SHA acima é a fonte publicada;
-o snapshot efetivamente executado e seus recibos devem ser registrados no
-fechamento da qualificação, inclusive se houver deltas posteriores.
+merge em `dev`, release ou deploy. Os recibos seguintes vinculam cada execução
+à sua fonte; uma versão posterior não herda automaticamente esses passes.
 
 ## Conflitos localizados e mudanças
 
 | Percurso | Conflito e evidência disponível | Mudança neste corte |
 | --- | --- | --- |
-| Fatos → link direto → fonte → fechar | A rota direta resolvia a chave contra o modelo atual sem exigir que `factRead` correspondesse à leitura. Uma chave ausente também podia sair do destino Fatos pelo fallback de conteúdo. Ao fechar a fonte, `factRead` era removido. São condições localizadas em `workspace-content.tsx` e `workspace.tsx`; a regressão ainda está pendente de execução. | A página direta permanece em Fatos. Uma leitura indisponível ou chave ausente mostra a identidade solicitada e o estado correspondente, sem substituí-la por um fato da leitura atual. Fechar a fonte conserva `factRead` da página direta. |
+| Fatos → link direto → fonte → fechar | A rota direta resolvia a chave contra o modelo atual sem exigir que `factRead` correspondesse à leitura. Uma chave ausente também podia sair do destino Fatos pelo fallback de conteúdo. Ao fechar a fonte, `factRead` era removido. São condições localizadas em `workspace-content.tsx` e `workspace.tsx`; os três cenários da regressão passaram nas duas execuções. | A página direta permanece em Fatos. Uma leitura indisponível ou chave ausente mostra a identidade solicitada e o estado correspondente, sem substituí-la por um fato da leitura atual. Fechar a fonte conserva `factRead` da página direta. |
 | Biblioteca sem catálogo → referência de operação fechada | `atlas.tsx` entrava na recuperação pela presença de `hostOperation`, mesmo com a preparação fechada. A referência preservada podia substituir uma Biblioteca independente do catálogo. | A recuperação exige também `preparationOpen=1`. Uma abertura explícita ainda pode recuperar a operação histórica sem catálogo; uma referência fechada não assume a tela. |
 | Atividade → Atualizar leitura | Quando `onRetry` existia, o botão chamava apenas esse callback. Os recibos do host podiam ser atualizados sem renovar o snapshot que contém o diário do projeto. | O botão atualiza a leitura Atlas e solicita também a atualização dos recibos. O diário permanece em Atividade. |
 | Memória → agente → tarefa → checkpoint → voltar | A observação anterior **VM-01**, em 390 px, mostrou o conteúdo selecionado abaixo da primeira dobra, depois dos cards de histórico e caminhos repetidos. No código, a seleção tinha apenas classe visual; abrir tarefa e voltar desmontava o botão de origem sem recuperação local de foco. | Histórico nativo expansível, inicialmente fechado, antes do registro. A escolha expõe `aria-pressed`, fecha o histórico e foca o título da tarefa. O trecho “Parou em” precede a nota de qualificação. Voltar recupera o foco na tarefa e conserva a busca. |
@@ -114,8 +114,8 @@ A regressão de Atividade foi fortalecida: mantém snapshot e recibos retidos,
 exige a leitura anterior visível, libera primeiro os recibos, espera terminar
 seu estado de carregamento e só então confere que o snapshot pendente ainda
 mantém a seção ocupada. Ao liberar o snapshot, exige o novo conteúdo, botão
-habilitado e `aria-busy=false`. Os tipos devem ser novamente qualificados
-porque a correção altera produto e teste.
+habilitado e `aria-busy=false`. Produto, tipos e o teste fortalecido foram
+qualificados novamente na repetição abaixo.
 
 Os seis manifests incompletos preservam 14 capturas cada, 84 no total, até o
 ponto alcançado. As asserções anteriores de checkpoint, origem, foco e
@@ -130,17 +130,97 @@ Os guards iniciais passaram 78 regras e 14 caminhos contra `atlas-ux-redesign`;
 Own foi um no-op por ausência de caminho ancorado alterado. Esses resultados
 não são registrados como nova execução da fonte corrigida.
 
+## Fonte corrigida e repetição Linux
+
+As correções e o registro negativo foram publicados em
+[`bc38eb08e4ee419b751c3b2074201c219dacf58b`](https://github.com/gustavomhss/hugr-orchestra/commit/bc38eb08e4ee419b751c3b2074201c219dacf58b),
+árvore `e7a82f1826db4dd3ec4ce5f075e59fbeccf94bc8`, filha de `7e9d314c`.
+A árvore publicada corresponde integralmente ao preparo local `91fb72a2`.
+A atualização da branch incremental foi fast-forward, com comparação do HEAD
+esperado. O alvo `atlas-ux-redesign` permaneceu em `650fe870` durante os gates.
+
+O [despacho da repetição](evidence/ux-coherence/retest-dispatch.json) conserva
+os mesmos três specs e os mesmos requests da primeira rodada. Cada snapshot
+acrescenta somente `.ci-run.json` à fonte corrigida.
+
+| Gate da fonte corrigida | Snapshot | Run | Estado neste registro |
+| --- | --- | --- | --- |
+| Jornadas: matriz, Genesis e coerência | `3bcd473d6af46e32835ddec7a207295d0b60e502` | [47256291799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256291799) | **15 passes / 0 falhas**, 0 skip/flaky/retry; `admitted=true`. |
+| Tipos combinados dos sete pacotes | `34dd733b91d5d34633e13129219508ed53becdb9` | [47256296692](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256296692) | **1 pass / 0 fail**, incluindo tipos E2E. |
+| Guards contra `atlas-ux-redesign@650fe870` | Fonte `bc38eb08` | [47256202777](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256202777) | **78 regras, 21 caminhos, 0 achados gate/warn, 0 erros**. |
+| Own snapshot guard | Fonte `bc38eb08` | [47256202933](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256202933) | **Sucesso no-op**; nenhum caminho ancorado alterado. |
+
+O controle Omni do lane de tipos foi instrumentado: um nonce emitido, um
+veredito correspondente **not applicable**, zero spawns e zero delegações.
+Esse resultado não comprova execução via Omni. O gate de jornadas constrói
+o bundle web de produção compartilhado pelo app shell em Linux, sem reutilizar
+um servidor existente; não constrói nem substitui o Desktop instalado.
+
+O [recibo completo da repetição](evidence/ux-coherence/journeys-retest.json)
+comprova **seis variantes sintéticas** (1440/1024/390 px, claro e escuro),
+**quatro casos Genesis**, **três links diretos de Fatos**, **um refresh de
+Atividade** e **um corpus nativo isolado**. São 15 casos distintos em **um
+único run verde**; não se somam os oito passes anteriores para anunciar 23.
+Os [tipos repetidos](evidence/ux-coherence/types-retest.json) mantêm a
+qualificação vinculada à mesma fonte corrigida.
+
+Os manifests registram zero erros inesperados de navegador, zero endpoints
+inesperados e zero violações geométricas. Existe **um erro de console
+esperado**, de recusa por conflito de nome, cuja ocorrência foi conferida, e
+**um POST de fixture a `/api/atlas/workspace/execute`**, com destino `session`
+e `start=false`, no cenário existente do ciclo de operação. Não se declara
+zero console/execute global, execução ao vivo, publicação ou entrega a agente.
+Nos cenários Genesis 501/503, a origem e o diretório foram conferidos para as
+leituras de snapshot e knowledge; os registros path-only dos outros endpoints
+não ampliam essa prova.
+
+O artefato `15804751347` contém **299 capturas declaradas**: 279 da matriz,
+quatro Coherence, 12 do corpus nativo, dois painéis e duas Genesis. Seu ZIP
+tem 165.675.833 bytes e SHA-256
+`f5d57967e351859890f57a96509956bf491c0240815b238b6c0cea0408f31778`,
+conferido contra o GitHub. A expiração publicada é `2026-12-11T03:09:39Z`;
+os recibos, resultados e hashes persistem nesta branch.
+
+## Revisão visual técnica
+
+A [amostra registrada](evidence/ux-coherence/visual-review.json) abriu
+**16 PNGs únicos** do reteste: seis de Memória e dez de Ownership, Fatos,
+Atividade e Genesis. O restante das 299 capturas não foi inspecionado
+visualmente. Não houve comparação por pixels, certificação de contraste ou
+sessão humana.
+
+- **VM-01, Memória:** histórico fechado, tarefa e “Parou em” legíveis nos
+  quatro PNGs de checkpoint. Evento, referência e fonte completos nos dois
+  PNGs de origem em 390 px. As asserções de foco e viewport passam antes do
+  reenquadramento feito pelo helper de captura; essas são provas distintas.
+- **VM-02, Ownership:** nome e caminho completo aparecem fora do seletor,
+  legíveis em 390 px nos dois temas. O select nativo ainda corta seu caminho
+  longo; a identificação do alvo já não depende dele. Arquivo → área → arquivo
+  e preservação das identidades passaram no E2E; o popup aberto do select não
+  foi objeto de inspeção visual.
+- **Fatos:** os três estados diretos mantêm o destino e as identidades
+  correspondentes. **Atividade:** a captura mostra cabeçalho e recibos após a
+  conclusão; o diário atualizado e a sequência de carregamento são
+  comprovados pelo teste, não por esse enquadramento. **Genesis:** fonte,
+  versões e corpo da fixture permanecem legíveis, inclusive com hashes
+  quebrando linha na janela estreita.
+
+Nenhum novo bloqueador visual concreto foi encontrado nessa amostra. Isso
+não altera **visual NOT_ACCEPTED**: acabamento, refino e sofisticação continuam
+pendentes, conforme a direção do responsável.
+
 ## Critérios verificáveis da qualificação
 
-O fechamento dos critérios abaixo está **PENDING** para a fonte corrigida.
-Os passes e as falhas da primeira fonte estão separados acima; não são
-substituídos por uma expectativa de sucesso da repetição.
+Os percursos automatizados abaixo passaram na fonte corrigida. Os limites de
+cada prova permanecem explícitos, incluindo tooltip apenas estático e ausência
+de uma sequência integral por Tab. Os resultados da primeira fonte continuam
+separados da repetição bem-sucedida.
 
 | Jornada | Resultado exigido |
 | --- | --- |
 | Agente → memória do projeto/tarefa | Regras e checkpoints pertencem ao agente selecionado. Trocar agente conserva a aba, remove tarefa/checkpoint anteriores e não mostra o diário de entregas em Memória. |
 | Tarefa → checkpoint → voltar | Abrir tarefa mostra o último checkpoint, histórico fechado e título focado. Enter abre o histórico e ativa a opção focada; a seleção atual tem `aria-pressed=true`. Escolher outro evento fecha o histórico, muda conteúdo/identidade e foca o título. Voltar recupera a tarefa com o filtro retido. Reabrir seleciona o último checkpoint. A sequência completa por Tab não é objeto da nova asserção. |
-| Memória em viewport estreito | Em 390 px, o trecho selecionado “Parou em” fica no viewport inicial após abrir a tarefa, sem exigir percorrer previamente o histórico. A fonte completa continua acessível. Conferir também 1024/1440 px nos dois temas, com foco e ausência de sobreposição. |
+| Memória em viewport estreito | Em 390 px, o trecho selecionado “Parou em” fica no viewport inicial após abrir a tarefa, sem exigir percorrer previamente o histórico. A fonte completa continua acessível. Foco e geometria também verificados em 1024/1440 px, nos dois temas. |
 | Checkpoint → preparação → outra origem | Evento, agente, tarefa e sessão da preparação correspondem ao registro escolhido. Mudar a origem fecha e desvincula somente a preparação de retomada anterior. Nenhuma chamada de execução é produzida pela navegação. |
 | Ownership arquivo → área → arquivo | Nome e caminho completos identificam o alvo em 390 px. O seletor permite subir à área e voltar ao arquivo. `own` acompanha a leitura, enquanto objeto do mapa, escopo, origem de impacto e alvo do contexto retidos permanecem coerentes. |
 | Fato direto atual | A chave e `factRead` identificam a mesma leitura. Abrir a fonte preserva chave, manifesto, revisão e caminho; fechar conserva `factRead`. |
@@ -161,9 +241,9 @@ link direto de Fatos e um de atualização conjunta em Atividade.
 e abertura explícita. A adaptação central das jornadas compartilhadas de
 Memória e Ownership está publicada em `7e9d314c`; sua execução inicial chegou
 até a falha de busca retida e permanece incompleta nessa fonte.
-A revisão estática
-independente de Memória não encontrou bloqueador determinado; foco e restauração
-de scroll, ambos com microtasks no aplicativo, precisam de prova Linux.
+A revisão estática não identificou a perda de busca, revelada pela execução.
+Depois da correção, foco e restauração de scroll foram verificados no reteste
+Linux, antes do helper de captura.
 
 Dois problemas dos specs foram encontrados e corrigidos antes da execução:
 `healthy()` exigia toda a matriz de capturas nos quatro casos individuais, e a
@@ -176,8 +256,8 @@ achados de revisão estática, não falhas observadas em um run.
 
 | Classe de evidência | Alcance deste corte |
 | --- | --- |
-| Fixture sintética | Primeira execução: sete casos completos passaram (três Fatos e quatro Genesis); seis variantes de matriz e Atividade falharam. Correções com repetição pendente. |
-| Corpus nativo isolado | Um caso passou na nova execução, em corpus controlado de 11 arquivos, com 12 capturas e dois painéis. `productionStore=false`; `ownReadManifest=null`. Não é prova do Desktop instalado nem de Own validado. |
+| Fixture sintética | **14 casos completos passaram na fonte corrigida**: seis variantes, quatro Genesis, três Fatos e Atividade. A execução inicial incompleta permanece registrada. A inspeção de 16 PNGs também pertence a fixtures. |
+| Corpus nativo isolado | **Um caso passou em cada execução**, em corpus controlado de 11 arquivos, com 12 capturas e dois painéis por execução. `productionStore=false`; `ownReadManifest=null`. Não é prova do Desktop instalado nem de Own validado. |
 | Acervo arquivado | Preservado como histórico, com os vínculos já documentados. Nenhum novo replay ou recertificação nesta rodada. |
 | Dados ao vivo | Esta nota não contém nova prova das jornadas do candidato na instância instalada. O bloqueio de acesso documentado anteriormente não foi convertido em prova de funcionamento ou falha desta fonte. |
 | Uso humano | **0/5**, **NOT_GRANTED**. A solicitação de melhorar o acabamento é direção de produto; não substitui as sessões do protocolo UX-FIND. |
@@ -192,15 +272,15 @@ desse acesso nesta rodada, nem inicialização, reinício ou substituição da
 instância instalada. O gate Linux usa um ambiente próprio e não elimina esse
 limite de qualificação ao vivo.
 
-## Fechamento pendente
+## Fechamento técnico do incremento
 
-| Registro | Estado a completar |
+| Registro | Resultado |
 | --- | --- |
-| Fonte final e snapshot enviado | Fonte `7e9d314c`, árvore `fa59eb9a`; snapshots e requests vinculados em `dispatch.json`. Deltas posteriores devem ser declarados. |
-| Jornadas Linux e capturas | Primeira execução registrada, **8 passes / 7 falhas**; repetição da fonte corrigida pendente. |
-| Tipos e guardrails pertinentes | Primeira fonte passou; nova qualificação da correção pendente. |
-| Revisão visual técnica da nova fonte | **PENDING** — abrir PNGs, registrar paths/digests, achados e limitações. Não concede aceite visual. |
-| Resultados negativos e repetições | Sete falhas preservadas acima, com duas causas concretas. A repetição se destina a essas correções e aos percursos que a matriz incompleta ainda não concluiu. |
+| Fonte de produto qualificada | `bc38eb08`, árvore `e7a82f18`; snapshots e requests vinculados em `retest-dispatch.json`. O fechamento posterior acrescenta somente documentação e evidências. |
+| Jornadas Linux e capturas | Primeira execução **8/7** preservada; repetição **15/0**, sem skips, flaky ou retries. |
+| Tipos e guardrails pertinentes | Tipos combinados aprovados na fonte corrigida. Guards dessa fonte: 78 regras, 21 caminhos, zero achados/erros, base Atlas. Own no-op. Não qualificam integração com `dev`. |
+| Revisão visual técnica da nova fonte | 16 PNGs abertos, paths e digests registrados; limites de enquadramento explícitos. Sem aceite visual. |
+| Resultados negativos e repetições | As sete falhas iniciais permanecem no registro; as duas causas foram corrigidas sem relaxar as asserções. A matriz restante foi concluída no reteste. |
 
 Um workflow verde deve permanecer ligado à fonte e seleção que executou. O
 fechamento técnico não altera **visual NOT_ACCEPTED**, **humanos 0/5 NOT_GRANTED**,

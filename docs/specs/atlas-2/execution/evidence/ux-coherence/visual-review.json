@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "sourceCommit": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+  "snapshot": "3bcd473d6af46e32835ddec7a207295d0b60e502",
+  "runId": 47256291799,
+  "artifactId": 15804751347,
+  "reviewer": "root and memory_semantics agents",
+  "reviewType": "Technical visual inspection of retained fixture PNGs",
+  "visualAcceptance": "NOT_ACCEPTED",
+  "humanSessions": 0,
+  "sample": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-light.png",
+      "openedWith": "view_image",
+      "sha256": "cf7ea41ab20aa174bcb2b02da48df46b931f6e2d2f53b88a4f6d3d80a58f0624",
+      "bytes": 73972,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-dark.png",
+      "openedWith": "view_image",
+      "sha256": "b62261c8089042e16e65355b70e0cd7e4748d808f857b709575d314438ecc0d5",
+      "bytes": 74156,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "openedWith": "view_image",
+      "sha256": "9a9231803dd3992c8b9efb93976649d8e70c744d4a869832414adfac658da23b",
+      "bytes": 278414,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-dark.png",
+      "openedWith": "view_image",
+      "sha256": "cf9f4d361e90a9c2d041877692ba583e65a9ab59b6e0a37aa244d685c59c843a",
+      "bytes": 262564,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-23cd7--current-production-channel-chromium/atlas-v2-synthetic-fact-link-current-1440-light.png",
+      "openedWith": "view_image",
+      "sha256": "5f20c9df1c86e64682d3a062058861413f7424b766c1cfed99082729a9b9660a",
+      "bytes": 242833,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-4cb1f-ble-read-production-channel-chromium/atlas-v2-synthetic-fact-link-unavailable-read-1440-light.png",
+      "openedWith": "view_image",
+      "sha256": "6708aa7592d99cb2eaf7e20d88197b34f8c3a3dd3aa57167ca30ad19bc4bbb39",
+      "bytes": 213933,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-1ddda-sing-key-production-channel-chromium/atlas-v2-synthetic-fact-link-missing-key-1440-light.png",
+      "openedWith": "view_image",
+      "sha256": "c60a5fbc438d7283055e81d82f23c5199fe83cd9a2109a5856fd42ddfc0c2a67",
+      "bytes": 207756,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-a33df-together-production-channel-chromium/atlas-v2-synthetic-activity-refreshed-delivery-1440-light.png",
+      "openedWith": "view_image",
+      "sha256": "7bac19adada041eac5101b6e670a25a4fe26a86c0acb6aef9aba70ab217b3443",
+      "bytes": 282277,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-1440.png",
+      "openedWith": "view_image",
+      "sha256": "84ff95ce39d37ae8c2cfa19a51316572c58fbd3ad038eb65fa1c9a335dcb74e0",
+      "bytes": 277717,
+      "reviewer": "root agent"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-390.png",
+      "openedWith": "view_image",
+      "sha256": "b1ba70f2d848054737486f0188c88c995df182e99408f55d71a77570d2b8fac9",
+      "bytes": 67817,
+      "reviewer": "root agent"
+    },
+    {
+      "id": "memory-checkpoint-1440-light",
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-light.png",
+      "sha256": "b70cff143aca7e2c02d70b566581b8e0eba6699d36212ae926a1239aa54b9ef3",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "visuallyInspected": true,
+      "captureFraming": "capture(memory-checkpoint, memory) reposiciona o h1 da superfície; não preserva necessariamente o viewport imediatamente após a ação.",
+      "observations": [
+        "Agente backend selecionado, aba Memória por tarefa, retorno Voltar e histórico fechado com Checkpoints: 2 são identificáveis.",
+        "A tarefa synthetic-task-navigation aparece integralmente, com contorno de foco visível; abaixo estão Checkpoint mais recente, Parou em e Pronto para revisão visual.",
+        "O histórico fechado ocupa uma linha compacta e não repete cartões de caminhos antes do registro selecionado.",
+        "A ressalva sobre checkpoint armazenado e ausência de prova de resultado/execução posterior permanece visível e legível.",
+        "Não observei corte horizontal, texto sobreposto ou reticências na identidade e no conteúdo selecionado visíveis.",
+        "Em 1440 px, a hierarquia agente → aba → histórico → registro fica clara; o começo da seção Tentou aparece no limite inferior, com o restante fora do quadro.",
+        "O tema light permite leitura dos textos e separadores nesta inspeção; não houve medição numérica de contraste."
+      ],
+      "reviewer": "memory_semantics agent",
+      "bytes": 248021
+    },
+    {
+      "id": "memory-checkpoint-1440-dark",
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+      "sha256": "c53977a87f915c6c80e271fb754cfd4549c6c4386dbdaf5bd9c34a76c29d902e",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "visuallyInspected": true,
+      "captureFraming": "capture(memory-checkpoint, memory) reposiciona o h1 da superfície; não preserva necessariamente o viewport imediatamente após a ação.",
+      "observations": [
+        "Agente backend selecionado, aba Memória por tarefa, retorno Voltar e histórico fechado com Checkpoints: 2 são identificáveis.",
+        "A tarefa synthetic-task-navigation aparece integralmente, com contorno de foco visível; abaixo estão Checkpoint mais recente, Parou em e Pronto para revisão visual.",
+        "O histórico fechado ocupa uma linha compacta e não repete cartões de caminhos antes do registro selecionado.",
+        "A ressalva sobre checkpoint armazenado e ausência de prova de resultado/execução posterior permanece visível e legível.",
+        "Não observei corte horizontal, texto sobreposto ou reticências na identidade e no conteúdo selecionado visíveis.",
+        "Em 1440 px, a hierarquia agente → aba → histórico → registro fica clara; o começo da seção Tentou aparece no limite inferior, com o restante fora do quadro.",
+        "O tema dark permite leitura dos textos e separadores nesta inspeção; não houve medição numérica de contraste."
+      ],
+      "reviewer": "memory_semantics agent",
+      "bytes": 232501
+    },
+    {
+      "id": "memory-checkpoint-390-light",
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-390-light.png",
+      "sha256": "a2b10400655db5ad952be246c5f59dae7a9ebf8ad739f35d0fd5a80d5ba6b1cc",
+      "width": 390,
+      "height": 900,
+      "theme": "light",
+      "visuallyInspected": true,
+      "captureFraming": "capture(memory-checkpoint, memory) reposiciona o h1 da superfície; não preserva necessariamente o viewport imediatamente após a ação.",
+      "observations": [
+        "Agente backend selecionado, aba Memória por tarefa, retorno Voltar e histórico fechado com Checkpoints: 2 são identificáveis.",
+        "A tarefa synthetic-task-navigation aparece integralmente, com contorno de foco visível; abaixo estão Checkpoint mais recente, Parou em e Pronto para revisão visual.",
+        "O histórico fechado ocupa uma linha compacta e não repete cartões de caminhos antes do registro selecionado.",
+        "A ressalva sobre checkpoint armazenado e ausência de prova de resultado/execução posterior permanece visível e legível.",
+        "Não observei corte horizontal, texto sobreposto ou reticências na identidade e no conteúdo selecionado visíveis.",
+        "Em 390 px, a navegação quebra em duas linhas e os agentes formam grade 2 por 2. O nome da tarefa cabe em uma linha, e a ressalva quebra em três linhas dentro do registro.",
+        "O tema light permite leitura dos textos e separadores nesta inspeção; não houve medição numérica de contraste."
+      ],
+      "reviewer": "memory_semantics agent",
+      "bytes": 60332
+    },
+    {
+      "id": "memory-checkpoint-390-dark",
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-390-dark.png",
+      "sha256": "343b87a2d2ba3d838852939ad6177f33cc620c0bb2f29711704b485dfd4a09b6",
+      "width": 390,
+      "height": 900,
+      "theme": "dark",
+      "visuallyInspected": true,
+      "captureFraming": "capture(memory-checkpoint, memory) reposiciona o h1 da superfície; não preserva necessariamente o viewport imediatamente após a ação.",
+      "observations": [
+        "Agente backend selecionado, aba Memória por tarefa, retorno Voltar e histórico fechado com Checkpoints: 2 são identificáveis.",
+        "A tarefa synthetic-task-navigation aparece integralmente, com contorno de foco visível; abaixo estão Checkpoint mais recente, Parou em e Pronto para revisão visual.",
+        "O histórico fechado ocupa uma linha compacta e não repete cartões de caminhos antes do registro selecionado.",
+        "A ressalva sobre checkpoint armazenado e ausência de prova de resultado/execução posterior permanece visível e legível.",
+        "Não observei corte horizontal, texto sobreposto ou reticências na identidade e no conteúdo selecionado visíveis.",
+        "Em 390 px, a navegação quebra em duas linhas e os agentes formam grade 2 por 2. O nome da tarefa cabe em uma linha, e a ressalva quebra em três linhas dentro do registro.",
+        "O tema dark permite leitura dos textos e separadores nesta inspeção; não houve medição numérica de contraste."
+      ],
+      "reviewer": "memory_semantics agent",
+      "bytes": 60403
+    },
+    {
+      "id": "memory-checkpoint-origin-390-light",
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+      "sha256": "922306bee911c99e702cdd6f3081d00fb2637b095f2cff798db969c27ec602b7",
+      "width": 390,
+      "height": 900,
+      "theme": "light",
+      "visuallyInspected": true,
+      "captureFraming": "capture(memory-checkpoint-origin, checkpointOrigin) enquadra o disclosure de origem aberto; o título da tarefa e os cartões de agente ficam fora do quadro.",
+      "visibleOrigin": {
+        "checkpointEvent": "synthetic-checkpoint-1",
+        "ref": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "source": ".atlas/members/backend/memory/task/"
+      },
+      "observations": [
+        "Origem registrada está aberto, com os rótulos Evento do checkpoint, Ref e Fonte em sequência inequívoca.",
+        "synthetic-checkpoint-1 aparece integralmente. O ref completo quebra em três linhas; não há reticências nem corte horizontal. A fonte completa .atlas/members/backend/memory/task/ permanece visível em uma linha.",
+        "Abrir fonte aparece inteiro abaixo da fonte. Não há sobreposição entre metadados, separadores e botão.",
+        "Acima da origem, Tentou, Falhou com e Lição mantêm rótulos separados do conteúdo; o texto Preservar o contexto antes de retomar a implementação. quebra em duas linhas.",
+        "O topo do registro está fora do enquadramento: a captura inicia no conteúdo Aguardar revisão do contrato, sob a navegação fixa. Isso limita a avaliação do cabeçalho e da posição anterior à captura, sem demonstrar um novo defeito de percurso.",
+        "O tema light mantém legibilidade do código, rótulos e botão nesta inspeção visual, sem certificação de contraste."
+      ],
+      "reviewer": "memory_semantics agent",
+      "bytes": 56777
+    },
+    {
+      "id": "memory-checkpoint-origin-390-dark",
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-dark.png",
+      "sha256": "edf092ee316721ba6e04e53fa9d6c47999c5dc53e9128b08e4da8cd91b59f5bb",
+      "width": 390,
+      "height": 900,
+      "theme": "dark",
+      "visuallyInspected": true,
+      "captureFraming": "capture(memory-checkpoint-origin, checkpointOrigin) enquadra o disclosure de origem aberto; o título da tarefa e os cartões de agente ficam fora do quadro.",
+      "visibleOrigin": {
+        "checkpointEvent": "synthetic-checkpoint-1",
+        "ref": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "source": ".atlas/members/backend/memory/task/"
+      },
+      "observations": [
+        "Origem registrada está aberto, com os rótulos Evento do checkpoint, Ref e Fonte em sequência inequívoca.",
+        "synthetic-checkpoint-1 aparece integralmente. O ref completo quebra em três linhas; não há reticências nem corte horizontal. A fonte completa .atlas/members/backend/memory/task/ permanece visível em uma linha.",
+        "Abrir fonte aparece inteiro abaixo da fonte. Não há sobreposição entre metadados, separadores e botão.",
+        "Acima da origem, Tentou, Falhou com e Lição mantêm rótulos separados do conteúdo; o texto Preservar o contexto antes de retomar a implementação. quebra em duas linhas.",
+        "O topo do registro está fora do enquadramento: a captura inicia no conteúdo Aguardar revisão do contrato, sob a navegação fixa. Isso limita a avaliação do cabeçalho e da posição anterior à captura, sem demonstrar um novo defeito de percurso.",
+        "O tema dark mantém legibilidade do código, rótulos e botão nesta inspeção visual, sem certificação de contraste."
+      ],
+      "reviewer": "memory_semantics agent",
+      "bytes": 56182
+    }
+  ],
+  "observations": [
+    {
+      "id": "VM-02",
+      "scope": "Ownership 390 light/dark and 1440 light/dark",
+      "finding": "File type, atlas-route.ts name and complete canonical path are visible outside the native picker. At 390 px the path wraps across lines without hiding its basename; no overlap was observed in the inspected header.",
+      "limit": "The native select still clips its long displayed path at 390 px. Identity is readable in the separate heading/path. The open native option popup was not visually inspected; file-area-file behavior is proved by the passed E2E assertions."
+    },
+    {
+      "id": "COH-V-FACT",
+      "scope": "Three direct Fact states, 1440 light",
+      "finding": "Current fact, unavailable recorded reading and missing key remain under the Facts heading. The unavailable states display the requested key/read identity and return action; the screenshot does not substitute a current fact or the map.",
+      "limit": "This visual sample covers 1440 light only. Return navigation and preserved source identity are asserted by the tests; the PNGs alone do not prove them."
+    },
+    {
+      "id": "COH-V-ACTIVITY",
+      "scope": "Activity after refresh, 1440 light",
+      "finding": "The retained screenshot shows the Activity header, enabled refresh action and operation receipts after completion, without the blank chapter fallback.",
+      "limit": "The helper frames the heading; the updated delivery log entry and intermediate loading phases are outside this captured viewport. Their proof is the passing regression, including both held reads, ordered completion, busy state and updated content."
+    },
+    {
+      "id": "COH-V-GENESIS",
+      "scope": "Expanded approved Genesis fixture, 1440 and 390 light",
+      "finding": "Source versions, review provenance, evidence limits and fixture body remain readable. Long hashes wrap at 390 px and the preserved excerpt stays within the reading area.",
+      "limit": "These are synthetic approved documents. The 390 px image intentionally captures the scrolled source/body region, not the top of the page; it is not an archived-corpus replay or a live reading."
+    },
+    {
+      "id": "MV-B-01",
+      "classification": "observed-improvement",
+      "summary": "O histórico fechado apresenta apenas seu resumo; a tarefa selecionada, Parou em e seu conteúdo aparecem legíveis nas quatro capturas de checkpoint.",
+      "scope": "Amostra 1440/390 × light/dark; enquadramento após reposicionamento por capture()."
+    },
+    {
+      "id": "MV-B-02",
+      "classification": "provenance-legible",
+      "summary": "Nas duas capturas 390 de origem, evento, ref e fonte completos ficam legíveis e separados; o ref quebra linhas sem truncar o valor.",
+      "scope": "Checkpoint anterior synthetic-checkpoint-1 na fixture; não generaliza para caminhos arbitrários."
+    },
+    {
+      "id": "MV-B-03",
+      "classification": "review-limit",
+      "summary": "A amostra não identifica novo bloqueador visual concreto. Acabamento e sofisticação continuam pendentes de revisão e aceite do usuário.",
+      "scope": "Inspeção técnica de seis PNGs; não é avaliação UX humana nem aprovação estética."
+    }
+  ],
+  "limits": [
+    "No human usability session or visual acceptance was conducted.",
+    "No pixel-diff comparison or full image audit was performed.",
+    "No general claim of sophisticated or finished design is made.",
+    "Technical assertions and screenshot framing have distinct evidentiary scopes.",
+    "No numeric contrast or general accessibility certification was performed.",
+    "The visual sample comprises 16 unique fixture PNGs; remaining captures were not visually inspected."
+  ],
+  "reviewedCount": 16,
+  "availableCaptureCount": 299,
+  "memoryReviewInputSha256": "38b1f2592895540802700f8a167dba1c988f428e41223d2485dc152001e7846f",
+  "memoryFraming": {
+    "images": "As capturas são reenquadradas. Não atribuo aos PNGs a posição do conteúdo imediatamente após abrir tarefa ou escolher checkpoint.",
+    "functional": "Segundo a spec inspecionada e o resultado do reteste informado pelo coordenador, a asserção de data-memory-stopped completamente dentro do viewport (ratio: 1) ocorre após a ação real e antes de capture, tanto na abertura da tarefa quanto na troca de checkpoint. Essa prova é distinta da inspeção dos PNGs.",
+    "origin": "As imagens de origem enquadram o próprio disclosure. Elas mostram os três valores completos, mas não mostram simultaneamente o título da tarefa e a seleção do agente."
+  }
+}

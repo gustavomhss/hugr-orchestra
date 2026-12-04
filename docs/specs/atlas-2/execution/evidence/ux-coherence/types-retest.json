@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "round": "B-retest",
+  "status": "completed",
+  "observedAtUTC": "2026-12-04T03:07:39Z",
+  "scope": "Combined types and PR guards for corrected source B only",
+  "source": {
+    "sha": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "tree": "e7a82f1826db4dd3ec4ce5f075e59fbeccf94bc8",
+    "parent": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+    "gitLineageVerified": true
+  },
+  "pullRequest": {
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1868",
+    "head": "atlas-ux-coherence",
+    "head_sha": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "base": "atlas-ux-redesign",
+    "base_sha": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+    "state": "open",
+    "draft": true,
+    "mergeable": true,
+    "merge_commit_sha": "ad1885fdbaadb3d8ca4f43f7068ff20b147c7229"
+  },
+  "previousEvidence": {
+    "typesReport": "types-initial.json",
+    "initialTypesRun": 47254250673,
+    "initialJourneysRun": 47254244578,
+    "preservation": "Initial type results and negative journey batch remain separate and unchanged."
+  },
+  "types": {
+    "snapshot": "34dd733b91d5d34633e13129219508ed53becdb9",
+    "snapshotTree": "f32375eb59e28060ebb847fcbe81110f86f3dc9b",
+    "parent": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "ref": "ci-run-linux-atlas-coherence-types-34dd733b",
+    "snapshotDiff": [
+      "A .ci-run.json"
+    ],
+    "snapshotLineageVerified": true,
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "requestSameAsInitial": true,
+    "runId": 47256296692,
+    "runNumber": 9766,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256296692",
+    "jobId": 144784306401,
+    "jobName": "test (ubuntu-24.04)",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256296692/job/144784306401",
+    "status": "completed",
+    "conclusion": "success",
+    "observations": [
+      {
+        "observedAtUTC": "2026-12-04T03:04:12Z",
+        "step": "Read request",
+        "status": "in_progress"
+      },
+      {
+        "observedAtUTC": "2026-12-04T03:06:08Z",
+        "step": "Run tests",
+        "status": "in_progress",
+        "failedSteps": []
+      },
+      {
+        "observedAtUTC": "2026-12-04T03:07:39Z",
+        "step": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "cleanupConclusion": "success"
+      }
+    ],
+    "omniControl": {
+      "instrumented": true,
+      "scope": "declared",
+      "instrumentationEvidence": "test-ci app-shell test-browser lane preloads script/test-omni-control.ts, and this completed job log includes a nonce-matched verdict.",
+      "nonceEmissionCount": 1,
+      "matchingVerdictCount": 1,
+      "nonceRedacted": true,
+      "verdict": "not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+      "result": "not applicable",
+      "omniSpawns": 0,
+      "delegations": 0,
+      "qualification": "Valid not-applicable verdict for a focused selection without a declaring test. This proves no Omni spawn.",
+      "verdictTimestampUTC": "2026-12-04T03:07:13.2835875Z"
+    },
+    "runner": {
+      "label": "ubuntu-24.04",
+      "os": "Ubuntu",
+      "version": "24.04.5 LTS",
+      "image": "ubuntu-24.04",
+      "imageVersion": "20261129.29.1"
+    },
+    "bunVersion": "1.3.14 (0d9b296a)",
+    "results": {
+      "pass": 1,
+      "fail": 0,
+      "filteredOut": 2,
+      "selectedTest": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "selectedTestDurationMs": 90919.55,
+      "suiteDurationSeconds": 91.12,
+      "packages": [
+        "schema",
+        "core",
+        "client",
+        "server",
+        "app-shell",
+        "session-ui",
+        "ui"
+      ],
+      "appE2ETypesIncluded": true,
+      "appTypecheckCommand": "bun run typecheck:e2e && tsgo -b",
+      "appE2ETypecheckCommand": "tsgo -p e2e/tsconfig.json",
+      "testPassTimestampUTC": "2026-12-04T03:07:13.1759946Z",
+      "proofLimit": "Combined typechecks passed; this lane did not execute UI journeys or build the Desktop package."
+    },
+    "cleanup": {
+      "jobId": 144785877874,
+      "status": "completed",
+      "conclusion": "success",
+      "snapshotBranchDeleteStep": "success"
+    },
+    "artifacts": [],
+    "artifactQualification": "No artifacts returned by GitHub for the types run; evidence upload steps were skipped. No journey artifact was downloaded by this agent."
+  },
+  "guards": {
+    "runId": 47256202777,
+    "runNumber": 3016,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256202777",
+    "jobId": 144783990432,
+    "jobName": "guards",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256202777/job/144783990432",
+    "status": "completed",
+    "conclusion": "success",
+    "checkoutMerge": "ad1885fdbaadb3d8ca4f43f7068ff20b147c7229",
+    "baseRef": "origin/atlas-ux-redesign",
+    "baseSha": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+    "headSha": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "runner": {
+      "os": "Ubuntu",
+      "version": "26.04.1 LTS",
+      "image": "ubuntu-26.04",
+      "imageVersion": "20261129.15.1"
+    },
+    "summary": {
+      "rules": 78,
+      "changedPaths": 21,
+      "gateFindings": 0,
+      "warnFindings": 0,
+      "errors": 0
+    },
+    "summaryTimestampUTC": "2026-12-04T03:03:25.8811316Z"
+  },
+  "ownGuard": {
+    "runId": 47256202933,
+    "runNumber": 2872,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256202933",
+    "jobId": 144783991044,
+    "jobName": "atlas own-snapshot guard",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256202933/job/144783991044",
+    "status": "completed",
+    "conclusion": "success",
+    "baseSha": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+    "headSha": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "runner": {
+      "os": "Ubuntu",
+      "version": "26.04.1 LTS",
+      "image": "ubuntu-26.04",
+      "imageVersion": "20261129.15.1"
+    },
+    "effectiveCheck": "No-op: no Own-anchored path changed",
+    "build": "skipped",
+    "contractGuard": "skipped",
+    "summaryTimestampUTC": "2026-12-04T03:03:26.3242306Z",
+    "limitation": "Workflow success does not attest an executed Own snapshot build/check."
+  },
+  "evidenceClasses": {
+    "fixture": "not evaluated by this report",
+    "isolatedNativeCorpus": "not evaluated by this report",
+    "archived": "no new evidence",
+    "live": "GitHub execution metadata and logs only; no live Atlas data",
+    "human": "0/5 NOT_GRANTED; no new session or acceptance"
+  },
+  "limits": {
+    "desktop": "not a build of the Desktop package nor a session in the installed Desktop",
+    "visual": "NOT_ACCEPTED",
+    "C05": "CLOSED",
+    "performance": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "pending human acceptance",
+    "localTestsOrBuildsExecuted": false,
+    "newDispatches": 0,
+    "productEdits": 0,
+    "journeyArtifactDownloads": 0
+  },
+  "summary": "Corrected source B passed combined types and both PR guard workflows against atlas-ux-redesign@650fe870. Own guard remained a no-op; Omni was instrumented with a single matched not-applicable verdict and zero spawns.",
+  "observability": {
+    "runAttempt": "Not exposed by normalized connector responses; this agent did not initiate any rerun.",
+    "rawOmniNonce": "Observed for equality checking and redacted from saved output.",
+    "timestampQualification": "Observation timestamps come from the clock tool; exact test and guard result timestamps come from completed job logs.",
+    "sourceQualification": "This report concerns bc38eb08 only. It does not attest any later final-documentation source C."
+  }
+}

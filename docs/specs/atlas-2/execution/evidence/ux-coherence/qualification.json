@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "targetBranch": "atlas-ux-redesign",
+  "candidateBranch": "atlas-ux-coherence",
+  "pullRequest": {
+    "number": 1868,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1868",
+    "baseCommit": "650fe870ac7345cd1ce05c5bf3c6bfc845111510"
+  },
+  "qualifiedProduct": {
+    "commit": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "tree": "e7a82f1826db4dd3ec4ce5f075e59fbeccf94bc8",
+    "parent": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7"
+  },
+  "firstExecution": {
+    "sourceCommit": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+    "runId": 47254244578,
+    "passed": 8,
+    "failed": 7,
+    "record": "journeys-initial.json",
+    "negativePreserved": true,
+    "causes": [
+      "Memory search was reset by same-agent route changes.",
+      "Activity receipt refresh suspended the whole chapter."
+    ]
+  },
+  "qualifiedExecution": {
+    "snapshot": "3bcd473d6af46e32835ddec7a207295d0b60e502",
+    "runId": 47256291799,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47256291799",
+    "record": "journeys-retest.json",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "admitted": true,
+    "composition": {
+      "syntheticMatrix": 6,
+      "syntheticGenesis": 4,
+      "syntheticDirectFacts": 3,
+      "syntheticActivityRefresh": 1,
+      "isolatedNativeCorpus": 1
+    },
+    "singleGreenFifteenCaseRun": true,
+    "previousEightPassesNotAdded": true,
+    "bundle": "production web bundle shared by app-shell",
+    "desktopPackageBuild": false,
+    "installedDesktopSession": false
+  },
+  "types": {
+    "runId": 47256296692,
+    "record": "types-retest.json",
+    "passed": 1,
+    "failed": 0,
+    "packages": 7,
+    "e2eTypesIncluded": true
+  },
+  "sourceGuards": {
+    "head": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+    "base": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+    "baseBranch": "atlas-ux-redesign",
+    "runId": 47256202777,
+    "rules": 78,
+    "changedPaths": 21,
+    "gateFindings": 0,
+    "warnFindings": 0,
+    "errors": 0,
+    "own": {
+      "runId": 47256202933,
+      "result": "success no-op",
+      "verificationPerformed": false
+    },
+    "devIntegrationQualified": false,
+    "documentaryClosingGuards": "Latest documentation-only commit guard results are linked from PR #1868; they do not rerun or change the qualified product source."
+  },
+  "captures": {
+    "artifactId": 15804751347,
+    "artifactSha256": "f5d57967e351859890f57a96509956bf491c0240815b238b6c0cea0408f31778",
+    "expiresAtUTC": "2026-12-11T03:09:39Z",
+    "declared": 299,
+    "matrix": 279,
+    "coherence": 4,
+    "native": 12,
+    "nativePanels": 2,
+    "genesis": 2,
+    "visuallyReviewed": 16,
+    "visualReviewRecord": "visual-review.json",
+    "recordedGeometryViolations": 0
+  },
+  "intentionalFixtureBehavior": {
+    "expectedConsoleErrors": 1,
+    "message": "Atlas investigation label update refused conflict",
+    "unexpectedBrowserErrors": 0,
+    "unexpectedEndpoints": 0,
+    "executeRequests": 1,
+    "executeDestination": "session",
+    "executeStart": false,
+    "liveExecutionProven": false
+  },
+  "evidenceClasses": {
+    "syntheticFixture": {
+      "passedCases": 14,
+      "productionStore": false
+    },
+    "nativeControlledCorpus": {
+      "passedCases": 1,
+      "sourceFiles": 11,
+      "productionStore": false,
+      "ownReadManifest": null,
+      "publicationVerification": "not-performed",
+      "agentDeliveryProven": false
+    },
+    "archivedCorpus": {
+      "newReplay": false,
+      "previousEvidenceNotRecertified": true
+    },
+    "liveAtlasData": {
+      "newQualification": false,
+      "installedInstanceChanged": false
+    },
+    "humanUse": {
+      "completedSessions": 0,
+      "requiredSessions": 5,
+      "acceptance": "NOT_GRANTED"
+    }
+  },
+  "acceptance": {
+    "automatedScope": "PASSED",
+    "visual": "NOT_ACCEPTED",
+    "global": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performanceWork": "CLOSED",
+    "performance": "NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE"
+  },
+  "remainingLimits": [
+    "The available browser exposed only the earlier preview without a candidate SHA binding; the documented localhost:3000 entry refused connection and the installed Electron window was not exposed.",
+    "The native Ownership snapshot was not verified by the controlled-corpus test; source display is not authority or publication proof.",
+    "The tooltip correction has static review, without a dedicated new E2E assertion.",
+    "The keyboard assertions activate focused controls with Enter and verify restored focus; they do not certify a full Tab sequence or screen-reader use.",
+    "Screenshot framing and pre-capture viewport assertions are documented separately.",
+    "The native select's long displayed path still clips at 390 px; the full target identity is now readable outside that control.",
+    "The visual sample does not grant design polish, contrast certification or human usability acceptance."
+  ],
+  "preservedConstraints": {
+    "isolatedWorktrees": true,
+    "testsAndBuilds": "GitHub Actions Linux",
+    "desktopCommanderUsed": false,
+    "installedDesktop": "preserved",
+    "forcePush": false,
+    "devMerge": false,
+    "release": false,
+    "deploy": false
+  }
+}

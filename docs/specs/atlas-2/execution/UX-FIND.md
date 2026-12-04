@@ -358,3 +358,11 @@ A validação técnica da nova fonte deve ser lida nos seus próprios recibos.
 Fixtures, corpus nativo isolado e inspeção de capturas não são sessões de
 participantes. `evaluationBinding` segue sem vínculo a um ambiente humano,
 `sessions: []` segue vazio e o resultado continua **0/5 / NOT_GRANTED**.
+
+A primeira execução deste incremento terminou com **8 passes e 7 falhas**:
+seis variantes perderam a busca ao voltar da tarefa, e Atividade ocultou o
+capítulo durante a atualização. As correções foram qualificadas na fonte
+`bc38eb08`, no run `47256291799`, com **15/15 passes**, sem skip, flaky ou retry.
+Os resultados negativos continuam preservados. A amostra visual abriu 16 das
+299 capturas, com observações específicas para Memória e Ownership; essa
+qualificação não altera o estado de aceite humano ou do acabamento.

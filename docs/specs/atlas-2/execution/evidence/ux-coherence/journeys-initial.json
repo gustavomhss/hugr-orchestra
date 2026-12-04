@@ -645,27 +645,33 @@
     {
       "path": "test-ci-evidence/playwright-runtime.json",
       "bytes": 182234,
-      "sha256": "9aa221e9820ed8b333f33d20bde4c428a988eca3ac45887f2a26e27f7708badb"
+      "sha256": "9aa221e9820ed8b333f33d20bde4c428a988eca3ac45887f2a26e27f7708badb",
+      "origin": "workflow-artifact member"
     },
     {
       "path": "packages/app-shell/e2e/test-results/stability.json",
       "bytes": 4943,
-      "sha256": "cdac0e9951beabd845ca25dd677389f825a1c17cd197e4c1047c04db1c7546fa"
+      "sha256": "cdac0e9951beabd845ca25dd677389f825a1c17cd197e4c1047c04db1c7546fa",
+      "origin": "workflow-artifact member"
     },
     {
       "path": "test-ci-evidence/playwright-selection.json",
       "bytes": 14594,
-      "sha256": "e304fcb1c0f0238fcc631771de7f2a21566274e3dee47ad8dd8cbbb7f2b47344"
+      "sha256": "e304fcb1c0f0238fcc631771de7f2a21566274e3dee47ad8dd8cbbb7f2b47344",
+      "origin": "workflow-artifact member"
     },
     {
       "path": "test-ci-evidence/request.json",
       "bytes": 414,
-      "sha256": "e64f8434069798189a34350b8b6bf92ac40b81112164fecdb2a3ed050285626c"
+      "sha256": "e64f8434069798189a34350b8b6bf92ac40b81112164fecdb2a3ed050285626c",
+      "origin": "workflow-artifact member"
     },
     {
       "path": "job-144777397267.log",
       "bytes": 213776,
-      "sha256": "8111287d3c98abbf9b2294d3a1c13392ae12c33e55a1032c0d47c450071183c4"
+      "sha256": "8111287d3c98abbf9b2294d3a1c13392ae12c33e55a1032c0d47c450071183c4",
+      "origin": "GitHub Actions job logs; decoded connector response saved as a separate sidecar",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47254244578/job/144777397267"
     }
   ],
   "limits": {
