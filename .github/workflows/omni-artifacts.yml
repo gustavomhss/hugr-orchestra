@@ -45,6 +45,7 @@ on:
           - macos-k4-rust-comparison
           - macos-k4-node-env-comparison
           - macos-k4-node-phases
+          - macos-k4-stop-comparison
 
 permissions:
   contents: read
@@ -136,7 +137,7 @@ jobs:
 
   macos-k4-candidate-comparison:
     name: macOS ${{ matrix.cpu }} paired candidate measurements
-    if: contains(fromJSON('["macos-k4-candidate-comparison","macos-k4-rust-comparison","macos-k4-node-env-comparison"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: contains(fromJSON('["macos-k4-candidate-comparison","macos-k4-rust-comparison","macos-k4-node-env-comparison","macos-k4-stop-comparison"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     strategy:
       fail-fast: false
       matrix:
@@ -186,7 +187,9 @@ jobs:
           git -C candidate merge-base --is-ancestor "$BASELINE_SHA" "$CANDIDATE_SHA"
           while IFS= read -r path; do
             case "$path" in
-              native/omni/crates/omni-supervisor/src/unix/*|native/omni/crates/hugr-omni/src/api/command.rs|native/omni/bindings/node/index.js|native/omni/bindings/node/src/*) ;;
+              native/omni/crates/omni-supervisor/src/unix/*) ;;
+              native/omni/crates/hugr-omni/src/api/command.rs|native/omni/bindings/node/index.js|native/omni/bindings/node/src/*)
+                test "$OMNI_DIAGNOSTIC_SCOPE" != macos-k4-stop-comparison ;;
               *) printf 'Unexpected candidate file: %s\n' "$path"; exit 2 ;;
             esac
           done < <(git -C candidate diff --name-only "$BASELINE_SHA" HEAD)
@@ -232,7 +235,14 @@ jobs:
               HUGR_OMNI_SUPERVISOR="$source/$supervisor" "$rust_probe" "$fixture" > "$out/rust-$i-${labels[i]}.json"
             done
           fi
-          if [[ "$OMNI_DIAGNOSTIC_CPU" == arm64 && "$OMNI_DIAGNOSTIC_SCOPE" != macos-k4-rust-comparison ]]; then
+          if [[ "$OMNI_DIAGNOSTIC_SCOPE" == macos-k4-stop-comparison ]]; then
+            for i in 0 1 2 3; do
+              source="$base"
+              if [[ "${labels[i]}" == candidate ]]; then source="$candidate"; fi
+              HUGR_OMNI_SUPERVISOR="$source/$supervisor" HUGR_OMNI_ADDON="$base/$addon" \
+                node "$base/scripts/diagnostics/macos-pid-compare.mjs" "$fixture" "$base/bindings/node/index.js" > "$out/node-$i-${labels[i]}.json"
+            done
+          elif [[ "$OMNI_DIAGNOSTIC_CPU" == arm64 && "$OMNI_DIAGNOSTIC_SCOPE" != macos-k4-rust-comparison ]]; then
             env_probe="$base/scripts/diagnostics/macos-node-env.mjs"
             node "$env_probe" "$candidate/bindings/node/index.js" "$base/$addon" "$base/$supervisor" legacy > "$out/node-env-legacy.json"
             node "$env_probe" "$candidate/bindings/node/index.js" "$candidate/$addon" "$base/$supervisor" packed > "$out/node-env-packed.json"
