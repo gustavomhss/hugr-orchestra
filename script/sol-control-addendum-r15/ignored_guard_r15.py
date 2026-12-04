@@ -1,5 +1,6 @@
 """Source-pinned owner capture and fail-closed native verification."""
 import argparse
+import errno
 import hashlib
 import types
 import json
@@ -178,7 +179,9 @@ def public_receipt(path, binding, require_readonly=False):
     if require_readonly:
         need(bool(os.statvfs(path).f_flag & os.ST_RDONLY), 'public receipt mount writable')
         try: fd = os.open(path, os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-        except OSError: pass
+        except OSError as error:
+            need(error.errno in (errno.EROFS, errno.EACCES, errno.EPERM),
+                 'public receipt write probe failed for an unexpected reason')
         else:
             os.close(fd)
             raise ValueError('public receipt write not denied')

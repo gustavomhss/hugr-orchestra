@@ -3,10 +3,10 @@
   "entrypoint": "tail_r15.py",
   "externalDependencies": {
     "c2SourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "controlSourceManifestSHA256": "a258e8c4929b1012f953572085a1cfce7b02966c9c1f5a283778ce46675cd7b3",
+    "controlSourceManifestSHA256": "0419ab38ebef39572082cc343ccf080a7a7cf5088ce0cc772aaa995f37e852e1",
     "getterSourceManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
-    "nativeSourceManifestSHA256": "912b313f34ea002a4a8e51dc9e3af0796df8e684ff03215bc957bbbb9e6e385f"
+    "nativeSourceManifestSHA256": "b84ac6ea2e433d14067ddf51c55518438cfe76d74aaab0738efd6b0e82613c27"
   },
   "files": [
     {

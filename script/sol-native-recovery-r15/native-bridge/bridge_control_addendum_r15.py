@@ -950,7 +950,8 @@ def execute_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
     except BaseException as error:
         if process is not None:
             try: os.killpg(process.pid, signal.SIGKILL)
-            except ProcessLookupError: pass
+            except ProcessLookupError:
+                b.need(process.poll() is not None, 'C6 process group missing while child remains active')
             process.communicate(timeout=10)
         result = None
         exclusive('finished.json', b.encoded(dict(attempt, state='uncertain', errorType=type(error).__name__)))
@@ -1424,7 +1425,8 @@ def stage_control_reviewer(proof_raw, env):
     parent_fd = original.destination_fd(parent)
     try:
         try: os.mkdir(directory.name, 0o700, dir_fd=parent_fd)
-        except FileExistsError: pass
+        except FileExistsError:
+            b.need(directory.is_dir(), 'Reviewer delivery path is not an existing directory')
     finally: os.close(parent_fd)
     info = directory.lstat()
     b.need(stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700
