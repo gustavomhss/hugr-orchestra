@@ -178,7 +178,7 @@ def start_task(executable, args, count):
     g.type_text(
         "Use the process_control tool exactly once. Set action to start, mode to pipe, and argv to "
         + argv
-        + ". Do not use a shell and do not change files. Leave the process running and tell me whether the tool started."
+        + ". Omit cwd and env. Pass every argv element as a string. Do not use a shell or change files. Leave the process running and tell me whether the tool started."
     )
     g.observe(["process_control tool exactly once"], "stop-draft-" + executable, timeout=8)
     g.key("Return")
