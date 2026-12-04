@@ -31,7 +31,7 @@ CODE_EXT = {
 NOT_CODE_EXT = {
     ".md", ".txt", ".json", ".jsonc", ".jsonl", ".yaml", ".yml", ".toml", ".lock",
     ".cfg", ".ini", ".dockerfile", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".ico",
-    ".bin", ".stderr",  # Raw evidence captures and diagnostic stderr are data, not source code.
+    ".bin", ".csv", ".stderr",  # Raw evidence captures and diagnostic stderr are data, not source code.
 }
 NOT_CODE_NAMES = {".gitignore", ".gitattributes", ".editorconfig", ".npmignore", "LICENSE"}
 
