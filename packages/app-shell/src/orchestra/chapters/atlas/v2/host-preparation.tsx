@@ -29,7 +29,7 @@ export function AtlasHostPreparation(props: {
   onDiscard: () => void
   onRefreshReading: () => void
   onExecuted: () => void
-  onOperation?: (id: string | undefined) => void
+  onOperation?: (id: string | undefined, expectedOperationId?: string) => void
   operationId?: string
   onOpenSession: (id: string) => void
 }) {
@@ -134,9 +134,9 @@ export function AtlasHostPreparation(props: {
     }
     setState({
       activeKey: retained[0],
-      error: "",
-      reason: "",
-      details: [],
+      error: draft?.rejection ? language.t("orchestra.atlas.host.executeBlocked") : "",
+      reason: draft?.rejection?.reason ?? "",
+      details: draft?.rejection?.details ?? [],
       preparing: false,
       start: draft?.intent?.start ?? false,
       model: draft?.intent?.model ? `${draft.intent.model.providerID}/${draft.intent.model.id}` : "",
@@ -157,6 +157,12 @@ export function AtlasHostPreparation(props: {
     })
     if (draft.receipt?.state === "delivered" || draft.receipt?.state === "materialized")
       setState({ error: "", reason: "", details: [] })
+    else if (draft.rejection)
+      setState({
+        error: language.t("orchestra.atlas.host.executeBlocked"),
+        reason: draft.rejection.reason,
+        details: draft.rejection.details,
+      })
   })
   onCleanup(() => {
     request.active = false
@@ -241,7 +247,7 @@ export function AtlasHostPreparation(props: {
       setState("uncertain", false)
       return
     }
-    const pinned = { ...draft, intent }
+    const pinned = { ...draft, intent, rejection: undefined }
     props.drafts.set(id, pinned)
     replaceDraft(pinned)
     props.executions.start(draft.operationId)
@@ -260,12 +266,15 @@ export function AtlasHostPreparation(props: {
         }
         // A first, explicitly blocked admission performed no effect. A previously unknown attempt stays pinned.
         if (result.state === "blocked" && !draft.intent) {
-          props.drafts.set(id, draft)
+          const rejected = { ...draft, rejection: { reason: result.reason, details: result.details } }
+          props.drafts.set(id, rejected)
           if (visible()) {
-            replaceDraft(draft)
+            replaceDraft(rejected)
             setState("uncertain", false)
-            props.onOperation?.(undefined)
           }
+          // Closing the panel does not turn an unadmitted attempt into a persisted operation.
+          // The workspace releases this URL only if it still belongs to the rejected attempt.
+          props.onOperation?.(undefined, draft.operationId)
         }
         if (visible())
           setState({
@@ -277,7 +286,7 @@ export function AtlasHostPreparation(props: {
       }
       if (!matchesReceipt(intent, draft.preview, result.receipt))
         throw new Error("Atlas host receipt identity mismatch")
-      const retained = knownSuccess() ?? { ...draft, intent, receipt: result.receipt }
+      const retained = knownSuccess() ?? { ...draft, intent, receipt: result.receipt, rejection: undefined }
       props.drafts.set(id, retained)
       if (visible()) {
         replaceDraft(retained)
@@ -379,8 +388,10 @@ export function AtlasHostPreparation(props: {
             {language.t(
               !props.currentManifestId
                 ? "orchestra.atlas.host.readUnavailable"
-                : ownership() && state.uncertain
-                  ? "orchestra.atlas.host.ownershipReadingChanged"
+                : state.uncertain
+                  ? ownership()
+                    ? "orchestra.atlas.host.ownershipReadingChanged"
+                    : "orchestra.atlas.host.operationReadingChanged"
                   : "orchestra.atlas.host.stale",
             )}
           </p>

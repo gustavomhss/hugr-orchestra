@@ -25,6 +25,8 @@ export const ATLAS_HOST_V2_COPY = {
     "The current reading has changed. This preview retains its original sources. Prepare a new preview to use the new reading.",
   "orchestra.atlas.host.ownershipReadingChanged":
     "The current reading has changed. This operation retains its original files and sources. Reconcile the same operation to confirm the result.",
+  "orchestra.atlas.host.operationReadingChanged":
+    "The current reading has changed. This operation retains its original content and sources. Reconcile the same operation to confirm the result.",
   "orchestra.atlas.host.refreshReading": "Prepare from the current reading",
   "orchestra.atlas.host.prepareBlocked": "The sources do not support this preparation. Review the reason below.",
   "orchestra.atlas.host.prepareFailed": "Could not prepare the context. Try again when the connection is available.",
@@ -106,6 +108,8 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
     "A leitura atual mudou. Esta prévia conserva suas fontes de origem. Prepare outra prévia para usar a nova leitura.",
   "orchestra.atlas.host.ownershipReadingChanged":
     "A leitura atual mudou. Esta operação conserva seus arquivos e fontes de origem. Reconcilie a mesma operação para confirmar o resultado.",
+  "orchestra.atlas.host.operationReadingChanged":
+    "A leitura atual mudou. Esta operação conserva seu conteúdo e fontes de origem. Reconcilie a mesma operação para confirmar o resultado.",
   "orchestra.atlas.host.refreshReading": "Preparar a partir da leitura atual",
   "orchestra.atlas.host.prepareBlocked": "As fontes não permitem esta preparação. Confira o motivo abaixo.",
   "orchestra.atlas.host.prepareFailed":

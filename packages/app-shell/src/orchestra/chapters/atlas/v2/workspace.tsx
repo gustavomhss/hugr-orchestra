@@ -249,19 +249,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const source = selectedSource()
     if (source)
       return JSON.stringify(["source", source.id, source.path, source.kind, source.manifestId, source.revision])
-    if (preparationOpen())
-      return JSON.stringify([
-        "preparation",
-        query.prepare,
-        query.preparedRead,
-        query.hostKind,
-        query.hostOperation,
-        query.resumeMode,
-        query.resumeMember,
-        query.resumeTask,
-        query.resumeEvent,
-        query.resumeSession,
-      ])
+    if (preparationOpen()) return preparationPanelIdentity(query)
   })
   const panel = () => !!panelIdentity()
   const panelPlace = () =>
@@ -279,6 +267,16 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     place: panelPlace,
     selectedId: () => context().selectedId,
   })
+  const retainOperation = (id: string | undefined, expectedOperationId?: string) => {
+    const query = props.route.query
+    if (expectedOperationId && query.hostOperation !== expectedOperationId) return
+    if (query.hostOperation === id) return
+    const identity = panelIdentity()
+    if (props.active !== false && preparationOpen() && identity && identity === preparationPanelIdentity(query))
+      // This exact URL transition continues the displayed preparation. Opening another operation still focuses it.
+      focus.continuation = { from: identity, to: preparationPanelIdentity({ ...query, hostOperation: id }) }
+    atlas.setQuery({ hostOperation: id }, true)
+  }
   const openFact = (key: string, observed = props.model) => {
     rememberPanelOrigin()
     reading.factModel = observed
@@ -640,7 +638,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                           executions={hostExecutions}
                           api={workspaceAPI}
                           onOpenSession={openSession}
-                          onOperation={(id) => atlas.setQuery({ hostOperation: id }, true)}
+                          onOperation={retainOperation}
                           onRefreshReading={() => atlas.setQuery({ preparedRead: current().manifest.manifestId })}
                           onExecuted={() => {
                             if (props.route.view === "activity") void refreshHostActivity()
@@ -673,4 +671,19 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       )}
     </Show>
   )
+}
+
+function preparationPanelIdentity(query: Record<string, string | undefined>) {
+  return JSON.stringify([
+    "preparation",
+    query.prepare,
+    query.preparedRead,
+    query.hostKind,
+    query.hostOperation,
+    query.resumeMode,
+    query.resumeMember,
+    query.resumeTask,
+    query.resumeEvent,
+    query.resumeSession,
+  ])
 }

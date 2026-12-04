@@ -7,6 +7,7 @@ export function createWorkspacePanelFocusState() {
     heading: undefined as HTMLElement | undefined,
     origin: undefined as { main: HTMLElement; top: number; place: string } | undefined,
     identity: undefined as string | undefined,
+    continuation: undefined as { from: string; to: string } | undefined,
     sequence: 0,
     restore: false,
   }
@@ -85,10 +86,14 @@ export function createWorkspacePanelFocus(
   }
   createEffect(() => {
     const identity = options.identity()
+    const continued =
+      !!identity && focus.continuation?.from === focus.identity && focus.continuation?.to === identity
+    focus.continuation = undefined
     const changed = identity !== focus.identity
     focus.identity = identity
     const sequence = ++focus.sequence
     if (!options.active()) return
+    if (continued) return
     if (identity)
       return queueMicrotask(() => {
         if (sequence !== focus.sequence || !focus.heading?.isConnected) return

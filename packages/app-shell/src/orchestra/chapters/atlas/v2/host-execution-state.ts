@@ -12,6 +12,8 @@ export type AtlasHostDraft = {
   operationId: string
   receipt?: AtlasHostReceipt
   intent?: AtlasHostExecuteInput
+  // A first admission can be refused before the host persists an operation or receipt.
+  rejection?: { reason: string; details: readonly string[] }
 }
 
 // Execution belongs to the retained workspace, so closing its preview does not release an in-flight intent.
