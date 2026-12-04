@@ -20,11 +20,11 @@ jobs:
       matrix:
         include:
           - component: native-bridge
-            manifest: 64c2c00047c51e1ca584a8d15ac9e1a7edc520bf0009917e90de72010f4c4f3f
+            manifest: 86e05a47c38aa889f3dd68dc982f086aac6c911cc40dbeb512f74dd4caeeaa6f
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
-            tests: 112
+            tests: 114
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       SOL_R15_SOURCE_DIR: script/sol-native-recovery-r15/${{ matrix.component }}

@@ -38,6 +38,28 @@ def _one(events, kind):
     return found[0]
 
 
+def _catalog_success(events, call, publication, parameters):
+    call_id, message_id = call["data"].get("callID"), call["data"].get("assistantMessageID")
+    successes = [event for event in events if event.get("type") == "session.next.tool.success.1"
+                 and event.get("data", {}).get("callID") == call_id
+                 and event["data"].get("assistantMessageID") == message_id]
+    failures = [event for event in events if event.get("type") == "session.next.tool.failed.1"
+                and event.get("data", {}).get("callID") == call_id
+                and event["data"].get("assistantMessageID") == message_id]
+    b.need(len(successes) == 1 and not failures and successes[0]["seq"] > call["seq"]
+           and len(successes[0]["data"].get("content", [])) == 1,
+           "Settled native catalog success required")
+    payload = json.loads(successes[0]["data"]["content"][0]["text"])
+    workflows = payload.get("workflows")
+    b.need(payload.get("projectID") == b.PROJECT and payload.get("unavailable") == []
+           and type(workflows) is list and len(workflows) == 1
+           and workflows[0].get("id") == publication["documentID"]
+           and workflows[0].get("publishedVersionID") == publication["activeVersionID"]
+           and workflows[0].get("parameters") == parameters,
+           "Actual catalog version or parameters differ")
+    return successes[0]
+
+
 def _assets(evidence, env):
     expected = {"schema", "authoringPreparation", "authoringObservation", "initialDraft", "draft", "preview", "publication", "childEvents", "previous"}
     b.need(type(evidence) is dict and set(evidence) == expected and evidence["schema"] == EVIDENCE_SCHEMA,
@@ -172,6 +194,9 @@ def _previous(phase, values, publication):
     b.need(catalog.get("phase") == "catalog" and catalog.get("status") == "READY_TO_DRAFT",
            "Actual native admission must be READY_TO_DRAFT; CLARIFY is a hold")
     events = catalog["events"]
+    catalog_before_sequence = catalog.get("beforeSequence")
+    b.need(type(catalog_before_sequence) is int and catalog_before_sequence >= b.BASELINE,
+           "Actual catalog phase boundary required")
     admission = _one(events, "maestro.admission.decided.1")
     b.need(admission["data"].get("outcome") == "READY_TO_DRAFT"
            and admission["data"].get("sessionID") == b.SID
@@ -183,19 +208,15 @@ def _previous(phase, values, publication):
            "Actual direct owner request must bind native admission")
     calls = [e for e in events if e.get("type") == "session.next.tool.called.1"
              and e.get("data", {}).get("tool") == "maestro_workflows"]
-    b.need(len(calls) == 1 and calls[0]["data"].get("input") == {"workflow": publication["documentID"]},
+    b.need(len(calls) == 1 and calls[0]["seq"] > catalog_before_sequence
+           and calls[0]["data"].get("input") == {"workflow": publication["documentID"]},
            "Exact native catalog lookup required")
-    result = [e for e in events if e.get("type") == "session.next.tool.success.1"
-              and e.get("data", {}).get("callID") == calls[0]["data"].get("callID")
-              and e.get("data", {}).get("assistantMessageID") == calls[0]["data"].get("assistantMessageID")]
-    b.need(len(result) == 1 and len(result[0]["data"].get("content", [])) == 1, "Actual catalog response required")
-    payload = json.loads(result[0]["data"]["content"][0]["text"])
-    workflows = payload.get("workflows")
-    b.need(payload.get("projectID") == b.PROJECT and payload.get("unavailable") == [] and type(workflows) is list
-           and len(workflows) == 1 and workflows[0].get("id") == publication["documentID"]
-           and workflows[0].get("publishedVersionID") == publication["activeVersionID"]
-           and workflows[0].get("parameters") == values["parameters"], "Actual catalog version or parameters differ")
-    result = {"admissionMessageID": admission["data"]["messageID"]}
+    success = _catalog_success(events, calls[0], publication, values["parameters"])
+    b.need(success["seq"] < admission["seq"], "Catalog success must settle before native admission")
+    result = {"admissionMessageID": admission["data"]["messageID"],
+              "catalogBeforeSequence": catalog_before_sequence,
+              "catalogFreshCallID": calls[0]["data"]["callID"],
+              "catalogFreshAssistantMessageID": calls[0]["data"]["assistantMessageID"]}
     if phase == "context":
         plan_obs = previous["plan"]
         b.need(plan_obs.get("phase") == "plan" and plan_obs.get("status") == "RECORDED", "Actual plan record required")
@@ -318,14 +339,23 @@ def _allowed_calls(calls, phase):
            "Parent control phase may not invoke shell, Git or unrelated tools")
     catalog = [event for event in calls if event["data"].get("tool") == "maestro_workflows"]
     admission = [event for event in calls if event["data"].get("tool") == "maestro_record_admission"]
-    b.need(len(catalog) <= 1 and len(admission) <= 1
-           and (phase == "catalog" or len(catalog) == len(admission) == 1)
-           and (not admission or catalog and catalog[0]["seq"] < admission[0]["seq"]),
+    b.need(len(catalog) <= 2 and len(admission) <= 1
+           and (phase == "catalog" or len(catalog) == 2 and len(admission) == 1)
+           and (not admission or catalog and catalog[-1]["seq"] < admission[0]["seq"]),
            "Exactly ordered native catalog and admission calls required")
     return catalog, admission
 
 
-def _current(prepared, transport, env, *, expected=None, idle=True, admission=False):
+def _catalog_calls(catalog, publication, expected_sequence, before_sequence):
+    b.need(len(catalog) == 2 and type(expected_sequence) is int and type(before_sequence) is int
+           and catalog[0]["seq"] <= before_sequence < catalog[1]["seq"] <= expected_sequence
+           and catalog[0]["data"].get("callID") != catalog[1]["data"].get("callID"),
+           "Exactly ordered prior and fresh native catalog calls required")
+    b.need(all(event["data"].get("input") == {"workflow": publication["documentID"]} for event in catalog),
+           "Native catalog calls must bind the prepared publication")
+
+
+def _current(prepared, transport, env, *, expected=None, idle=True, admission=False, catalog_boundary=None):
     b.need(sys.platform.startswith("linux") and env.get("controlInstalled") is True,
            "Actual installed qualified Linux control source required")
     source, guard, helper = env["controlSource"], env["guard"], env["restore"]
@@ -393,6 +423,7 @@ def _current(prepared, transport, env, *, expected=None, idle=True, admission=Fa
                    and obs.get("sourceManifestSHA256") == marker.get("sourceManifestSHA256") == env["manifestSHA256"]
                    and obs.get("executionHost") == marker.get("executionHost") == prepared["executionHost"]
                    and obs.get("preparationSHA256") == marker.get("preparationSHA256")
+                   and obs.get("beforeSequence") == marker.get("beforeSequence")
                    and obs.get("nativeInputSubmittedByObserver") is False and obs.get("executionAuthorityCreated") is False
                    and type(obs.get("parentHead")) is int and marker["beforeSequence"] < obs["parentHead"] <= head
                    and guard.prefix(db, obs["parentHead"]) == obs["eventPrefix"]
@@ -403,6 +434,31 @@ def _current(prepared, transport, env, *, expected=None, idle=True, admission=Fa
         events = guard.events_after(db, b.BASELINE, head)
         calls = [e for e in events if e["type"] == "session.next.tool.called.1"]
         catalog_calls, admission_calls = _allowed_calls(calls, prepared["phase"])
+        if prepared["phase"] == "catalog" and admission:
+            b.need(len(catalog_calls) == 1 and not admission_calls
+                   and catalog_calls[0]["seq"] <= prepared["expectedSequence"]
+                   and catalog_calls[0]["data"].get("input") == {"workflow": publication["documentID"]},
+                   "Actual preloaded catalog lookup must bind the prepared publication")
+            preload_success = _catalog_success(events, catalog_calls[0], publication,
+                                               env["controlFactory"].PARAMETERS)
+            b.need(preload_success["seq"] <= prepared["expectedSequence"],
+                   "Preloaded catalog lookup must settle before catalog preparation")
+        if prepared["phase"] == "catalog" and not admission:
+            b.need(len(catalog_calls) in (1, 2) and catalog_calls[0]["seq"] <= prepared["expectedSequence"]
+                   and all(event["data"].get("input") == {"workflow": publication["documentID"]}
+                           for event in catalog_calls),
+                   "Actual preloaded and fresh catalog lookups must bind the prepared publication")
+            if len(catalog_calls) == 2:
+                _catalog_calls(catalog_calls, publication, head, catalog_boundary)
+            if admission_calls:
+                b.need(len(catalog_calls) == 2, "Actual catalog admission requires its fresh lookup")
+        if prepared["phase"] in ("plan", "context"):
+            _catalog_calls(catalog_calls, publication, prepared["expectedSequence"],
+                           prepared["prior"]["catalogBeforeSequence"])
+            b.need(catalog_calls[1]["data"].get("callID") == prepared["prior"]["catalogFreshCallID"]
+                   and catalog_calls[1]["data"].get("assistantMessageID") ==
+                       prepared["prior"]["catalogFreshAssistantMessageID"],
+                   "Fresh catalog call must match the prepared admission observation")
         task_calls = [e for e in calls if e["data"].get("tool") in ("task", "Task")]
         plans = [event for event in events if event["type"].startswith("maestro.plan_revision.recorded.")]
         contexts = [event for event in events if event["type"].startswith("maestro.context.recorded.")]
@@ -479,7 +535,8 @@ def execute_phase(mode, campaign_raw, prepared_raw, transport, env, *, inspectio
         marker = b.parsed(marker_raw)
         b.need(marker["preparationSHA256"] == b.sha(prepared_raw) and marker["requestSHA256"] == prepared["request"]["sha256"],
                "Original exact attempted phase marker required")
-        after = _current(prepared, transport, env, idle=False)
+        after = _current(prepared, transport, env, idle=False,
+                         catalog_boundary=marker["beforeSequence"] if phase == "catalog" else None)
         b.need(after["watcher"]["before"]["nonce"] == marker["before"]["watcher"]["after"]["nonce"]
                and after["watcher"]["before"]["sequence"] >= marker["before"]["watcher"]["after"]["sequence"],
                "Post-phase watcher lost pre-phase identity or progress")
@@ -502,6 +559,7 @@ def execute_phase(mode, campaign_raw, prepared_raw, transport, env, *, inspectio
         observation = {"schema": SCHEMA + "-observation", "phase": phase, "status": status,
                 "executionHost": prepared["executionHost"], "sourceManifestSHA256": prepared["sourceManifestSHA256"],
                 "preparationSHA256": b.sha(prepared_raw), "attemptSHA256": b.sha(marker_raw),
+                "beforeSequence": marker["beforeSequence"],
                 "parentHead": after["head"], "eventPrefix": after["prefix"], "events": events, "after": after,
                 "nativeInputSubmittedByObserver": False, "executionAuthorityCreated": False}
         values = _assets(b.parsed(b.unpack(prepared["evidence"])), env)

@@ -69,9 +69,9 @@
       "sha256": "aac527b544f5cc6d187afdaae667f11f7f1a7fdf15328e316eb1ba07ff3a65de"
     },
     {
-      "bytes": 42296,
+      "bytes": 46280,
       "path": "control_plan_phases_r15.py",
-      "sha256": "9348651ddd0124e1de10823b817bba444ac855e8c00a7cabb5fdf8429a232826"
+      "sha256": "f3d67e75cf973ecfeea991ab5d77904ba8a291fd6f30e80c13a8920870351ad0"
     },
     {
       "bytes": 31454,
@@ -134,9 +134,9 @@
       "sha256": "0acc2dd089f8e8766d54634276034cb6280558a04a5b12c9dbd7ef974fef09d7"
     },
     {
-      "bytes": 5422,
+      "bytes": 7806,
       "path": "test_control_plan_phases_r15.py",
-      "sha256": "dbfc4251211cd19e6b4a4e231de63649fdbd866e9d06aa79bf950eb77866aa13"
+      "sha256": "7f7be2922e632f0a006450963d875ddfe30bf0a87e1f5d8b2c6757789a0e980f"
     },
     {
       "bytes": 3969,
@@ -160,7 +160,7 @@
   "schema": "sol-native-recovery-bridge-source-r15",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
   "status": "prepared-for-actual-linux-qualification",
-  "testCount": 112,
+  "testCount": 114,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"
 }
