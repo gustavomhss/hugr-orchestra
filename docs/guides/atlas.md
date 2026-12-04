@@ -28,9 +28,22 @@ and clears the previous task and checkpoint. Choosing a different agent, task or
 previous resume preparation. Choose **Resume from this checkpoint** again to prepare the newly selected origin;
 existing host receipts remain available in **Activity**, alongside the project delivery log.
 
+Opening a task shows its latest stored checkpoint. Expand **Checkpoint history** to select an earlier record;
+the history closes after selection so the selected content stays in view. **Recorded origin** exposes the native
+event identity, reference and source for that record. Keyboard focus follows the selected task heading, and
+**Back** returns to the task in the list with the search filter preserved.
+
 Fact lists and details preserve the same authority and lifecycle labels. An absent or unrecognized authority tier
 is shown as **Authority not recorded**. Candidates, superseded facts and records with stale sources keep their
 recorded state when opened from the map, a query or an ownership briefing.
+
+A direct fact link keeps the identity of its recorded reading. If that reading or fact is unavailable, Atlas
+shows the requested fact key and reading identity; **Facts** opens the available collection. Closing a source
+inspector on the fact page keeps the fact's reading identity.
+
+In **Activity**, **Refresh reading** updates both the delivery log and the host operation receipts. The delivery
+log remains in Activity. A closed operation reference does not open recovery over the Library; explicitly
+opening a recorded operation can still recover its receipt when the current project catalogue is unavailable.
 
 ### Indexing TypeScript repositories
 

@@ -350,9 +350,8 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       await testInfo.attach("Atlas incomplete synthetic journey", { path, contentType: "image/png" })
     }
   }
-  function healthy() {
-    const covered = new Set(captures.map((capture) => capture.surface))
-    for (const surface of [
+  function healthy(
+    required: readonly string[] = [
       "home",
       "map-selection",
       "ownership",
@@ -368,7 +367,10 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       "impact",
       "proposal",
       "context-preview",
-    ])
+    ],
+  ) {
+    const covered = new Set(captures.map((capture) => capture.surface))
+    for (const surface of required)
       expect(covered.has(surface), `Missing required production UI capture: ${surface}`).toBe(true)
     expect(fixture.unexpected, "Every Atlas endpoint in this UI scenario must be explicitly configured").toEqual([])
     for (const [message, count] of expectedConsoleErrors)

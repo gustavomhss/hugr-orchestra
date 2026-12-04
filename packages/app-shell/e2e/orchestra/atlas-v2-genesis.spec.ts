@@ -353,7 +353,12 @@ for (const projectionStatus of [503, 501]) {
         (response) => new URL(response.url()).pathname === "/api/atlas/snapshot",
       )
       await page.goto(
-        new URL(atlasHref("explore", "", { surface: "knowledge", corpus: "genesis" }), baseURL).href,
+        new URL(atlasHref("explore", "", {
+          surface: "knowledge",
+          corpus: "genesis",
+          hostOperation: "synthetic-recorded-operation",
+          prepare: "operation:synthetic-recorded-operation",
+        }), baseURL).href,
       )
       expect((await projectionResponse).status()).toBe(projectionStatus)
       const atlas = page.locator('[data-component="orchestra-atlas"][data-atlas-experience="2"]')
@@ -363,6 +368,8 @@ for (const projectionStatus of [503, 501]) {
       const search = library.getByRole("searchbox", { name: "Buscar documentos e observações do Genesis" })
       await expect(search).toBeEnabled()
       await expect(content.getByRole("alert")).toHaveCount(0)
+      await expect(atlas.locator('[data-atlas-v2="operation-recovery"]')).toHaveCount(0)
+      expect(fixture.requests.filter((request) => request.path.startsWith("/api/atlas/workspace/operations/"))).toEqual([])
       await search.fill("preserves source identity")
       const result = library.getByRole("link", { name: new RegExp(observation) })
       await result.click()
@@ -417,12 +424,26 @@ for (const projectionStatus of [503, 501]) {
       await expect(search).toBeEnabled()
       await expect(library).toHaveAttribute("aria-busy", "false")
       await expect(content.getByRole("alert")).toHaveCount(0)
+      // A closed operation reference must not hijack the library; an explicitly
+      // opened historical operation still recovers without a current catalog.
+      const recoveryUrl = new URL(page.url())
+      recoveryUrl.searchParams.set("preparationOpen", "1")
+      await page.goto(recoveryUrl.href)
+      const recovery = atlas.locator('[data-atlas-v2="operation-recovery"]')
+      await expect(recovery.getByRole("heading", { name: "Abrir operação registrada", exact: true })).toBeVisible()
+      await expect(recovery.locator(".ath-prompt pre")).toContainText("SYNTHETIC RECOVERY A:")
+      await expect(library).toHaveCount(0)
+      await recovery.getByRole("button", { name: "Fechar", exact: true }).click()
+      await expect(recovery).toHaveCount(0)
+      await expect(search).toBeEnabled()
+      expect(new URL(page.url()).searchParams.has("hostOperation")).toBe(false)
       expect(reads.some((url) => new URL(url).pathname === "/api/atlas/genesis/knowledge")).toBe(true)
       expect(reads.every((value) => {
         const url = new URL(value)
         return url.origin === `http://127.0.0.1:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}` &&
           url.searchParams.get("location[directory]") === SYNTHETIC.directory
       })).toBe(true)
+      expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
       expect(fixture.unexpected).toEqual([])
       expect(errors).toEqual([])
       await testInfo.attach(`atlas-v2-genesis-projection-${projectionStatus}.json`, {
@@ -436,6 +457,8 @@ for (const projectionStatus of [503, 501]) {
               genesis: { generation: genesis.generation, responseDigest: hash(JSON.stringify(genesis)) },
               unavailableGenesisStatus: 503,
               recoveredGeneration: genesis.generation,
+              closedOperationDidNotOpenRecovery: true,
+              explicitOperationRecoveredWithoutCatalog: "synthetic-recorded-operation",
               reads,
               requests: fixture.requests,
               unexpected: fixture.unexpected,

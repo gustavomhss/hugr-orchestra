@@ -112,10 +112,53 @@ export async function exploreFactSource(h: CaptureHarness) {
   await inspector.getByRole("button", { name: "Ler ownership", exact: true }).click()
   const ownership = h.surface("ownership-document")
   await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+  const ownershipTitle = ownership.locator(".atv-ownership-target").getByRole("heading", {
+    level: 2,
+    name: "atlas-route.ts",
+    exact: true,
+  })
+  await expect(ownershipTitle).toBeInViewport({ ratio: 1 })
+  await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+  const ownershipScope = ownership.getByRole("combobox", { name: "Escopo", exact: true })
+  await ownershipScope.selectOption(SYNTHETIC.scope)
+  await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
+  await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.scope)
+  await ownershipScope.selectOption(SYNTHETIC.anchor)
+  await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+  await expect(ownershipTitle).toBeInViewport({ ratio: 1 })
+  h.identities({
+    own: SYNTHETIC.anchor,
+    scope: SYNTHETIC.scope,
+    object: SYNTHETIC.anchor,
+    target: SYNTHETIC.scope,
+    impact: SYNTHETIC.anchor,
+  })
   await expect(ownership).toContainText("atlas-ui-reviewer")
   await expect(ownership.getByText(SYNTHETIC.governingWarning, { exact: true })).toBeVisible()
   await expect(ownership.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "unknown")
+  await expect(ownership.locator(".atv-evidence-row[data-state='unknown']")).toHaveCount(2)
   await h.capture("ownership", ownership)
+  for (const source of [
+    { section: ".atk-ownership-responsibility", kind: "ownership", path: ".atlas/own/TERRITORY-CATALOG.json" },
+    { section: ".atk-ownership-policy", kind: "policy", path: ".atlas/policy.json" },
+  ]) {
+    await ownership.locator(source.section).getByRole("button", { name: /^Abrir fonte:/ }).click()
+    await expect(panel.locator("code[data-source-path]")).toHaveText(source.path)
+    h.identities({
+      sourceKind: source.kind,
+      sourcePath: source.path,
+      sourceRead: SYNTHETIC.manifest,
+      own: SYNTHETIC.anchor,
+      scope: SYNTHETIC.scope,
+      target: SYNTHETIC.scope,
+    })
+    await h.closePanel()
+    await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+  }
+  await ownership.getByRole("button", { name: "Voltar à exploração", exact: true }).click()
+  await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+  await expect(select).toHaveAttribute("aria-pressed", "true")
+  h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
   h.journeys.push("explore-fact-source-history")
 }
 
@@ -146,11 +189,24 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await expect(memory.getByRole("button", { name: new RegExp(SYNTHETIC.task) })).toHaveCount(0)
   await backend.click()
   await expect(byTask).toHaveAttribute("aria-pressed", "true")
-  await expect(memory.getByRole("button", { name: new RegExp(SYNTHETIC.task) })).toBeEnabled()
+  const taskRow = memory.locator(`[data-memory-task="${SYNTHETIC.task}"]`)
+  const taskSearch = memory.getByRole("searchbox", { name: "Pesquisar tarefas e checkpoints", exact: true })
+  await taskSearch.fill(SYNTHETIC.task)
+  await expect(taskRow).toBeEnabled()
   await h.capture("memory", memory)
-  await memory.getByRole("button", { name: new RegExp(SYNTHETIC.task) }).click()
-  await expect(memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })).toBeVisible()
-  await expect(memory).toContainText("Pronto para revisão visual")
+  await taskRow.focus()
+  await h.page.keyboard.press("Enter")
+  const taskTitle = memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })
+  const checkpointHistory = memory.locator(".atk-checkpoint-history")
+  const checkpointSummary = checkpointHistory.locator(":scope > summary")
+  const checkpointRecord = memory.locator(".atk-memory-record")
+  await expect(taskTitle).toBeFocused()
+  await expect(checkpointHistory).toHaveJSProperty("open", false)
+  await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
+  // Assert the content reached through the real task action before capture()
+  // repositions a heading for a screenshot.
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toBeInViewport({ ratio: 1 })
   await h.capture("memory-checkpoint", memory)
   const panel = h.workspace.locator(".atw-inspector")
   const beforeExecutions = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").length
@@ -163,12 +219,18 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
     resumeEvent: "synthetic-checkpoint-2",
     resumeSession: "synthetic-session-2",
   })
-  await memory
-    .locator(".atk-checkpoint-list")
-    .getByRole("button")
-    .filter({ hasText: "Aguardar revisão do contrato" })
-    .click()
+  await checkpointSummary.focus()
+  await h.page.keyboard.press("Enter")
+  await expect(checkpointHistory).toHaveJSProperty("open", true)
+  await expect(memory.locator('[data-memory-checkpoint="synthetic-checkpoint-2"]')).toHaveAttribute("aria-pressed", "true")
+  await memory.locator('[data-memory-checkpoint="synthetic-checkpoint-1"]').focus()
+  await h.page.keyboard.press("Enter")
   await expect(panel).toHaveCount(0)
+  await expect(checkpointHistory).toHaveJSProperty("open", false)
+  await expect(taskTitle).toBeFocused()
+  await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Aguardar revisão do contrato")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toBeInViewport({ ratio: 1 })
   h.identities({
     checkpoint: "synthetic-checkpoint-1",
     prepare: null,
@@ -184,15 +246,30 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
     scope: SYNTHETIC.scope,
     target: SYNTHETIC.scope,
   })
+  const checkpointOrigin = checkpointRecord.locator(".atk-record-origin")
+  await checkpointOrigin.locator(":scope > summary").click()
+  const originValues = checkpointOrigin.locator(".atw-source-data code")
+  await expect(originValues).toHaveText([
+    "synthetic-checkpoint-1",
+    SYNTHETIC.anchor,
+    ".atlas/members/backend/memory/task/",
+  ])
+  await h.capture("memory-checkpoint-origin", checkpointOrigin)
+  await checkpointOrigin.locator(":scope > summary").click()
   await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1" })
   await memory.getByRole("button", { name: "Voltar", exact: true }).click()
   await expect(panel).toHaveCount(0)
   await expect(byTask).toHaveAttribute("aria-pressed", "true")
+  await expect(taskSearch).toHaveValue(SYNTHETIC.task)
+  await expect(taskRow).toBeFocused()
   h.identities({ checkpoint: null, prepare: null, hostKind: null, resumeEvent: null, resumeSession: null })
-  await memory.getByRole("button", { name: new RegExp(SYNTHETIC.task) }).click()
-  await expect(memory.locator(".atk-memory-record")).toContainText("Pronto para revisão visual")
+  await h.page.keyboard.press("Enter")
+  await expect(taskTitle).toBeFocused()
+  await expect(checkpointHistory).toHaveJSProperty("open", false)
+  await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
+  await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
   await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-2", resumeSession: "synthetic-session-2" })

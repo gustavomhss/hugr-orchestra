@@ -69,7 +69,10 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
     Number.isFinite(new Date(at).getTime())
       ? new Date(at).toISOString()
       : language.t("orchestra.atlas.workspace.unknown")
-  const refresh = () => (props.onRetry ? props.onRetry() : atlas.refresh())
+  const refresh = () => {
+    atlas.refresh()
+    props.onRetry?.()
+  }
   return (
     <section class="atlas-v2 atk-page" data-atlas-v2="activity-workspace">
       <KnowledgeHeader

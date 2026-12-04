@@ -5,15 +5,46 @@
 }
 
 .atv-ownership-scope {
+  display: grid;
+  gap: 10px;
+  min-inline-size: 0;
+  margin-block-start: 12px;
+}
+
+.atv-ownership-target {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  margin-block-start: 8px;
+  gap: 6px 12px;
+}
+
+.atlas-v2 .atv-ownership-target h2 {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-sans);
+}
+
+.atv-ownership-path {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
   color: var(--mx-dim);
+  font-size: var(--atv-meta);
+  line-height: 1.6;
+}
+
+.atv-ownership-picker {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
 }
 
 .atv-ownership-scope select {
+  min-inline-size: 0;
   max-inline-size: 100%;
   min-block-size: 36px;
   padding-inline: 10px;

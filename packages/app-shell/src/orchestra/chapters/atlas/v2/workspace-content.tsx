@@ -246,7 +246,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
                     <For each={owned().breadcrumbs}>
                       {(entry) => <option value={entry.id}>{entry.path === "." ? entry.title : entry.path}</option>}
                     </For>
-                    <For each={owned().inside.filter((entry) => entry.kind === "directory" || entry.kind === "unit")}>
+                    <For each={owned().inside}>
                       {(entry) => <option value={entry.id}>{entry.path}</option>}
                     </For>
                   </select>
@@ -334,18 +334,47 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
           />
         </Match>
         <Match when={props.route.view === "genesis"}>{null}</Match>
-        <Match when={props.route.view === "fact" && props.model.byKey[props.route.param]}>
-          {(fact) => (
-            <section class="atlas-v2">
-              <AtlasFactDetail
-                fact={fact()}
-                manifestId={props.current().manifest.manifestId}
-                onOpenSource={props.onOpenSource}
-                onOpenFact={props.onOpenFact}
-                onOpenObject={props.onSelect}
-              />
-            </section>
-          )}
+        <Match when={props.route.view === "fact"}>
+          <section class="atlas-v2 atk-page" data-atlas-v2="fact-page">
+            <h1>{language.t("orchestra.atlas.workspace.facts")}</h1>
+            <Show
+              when={
+                (!props.route.query.factRead || props.route.query.factRead === props.current().manifest.manifestId) &&
+                props.model.byKey[props.route.param]
+              }
+              fallback={
+                <div class="atk-collection">
+                  <p class="atk-notice" role="status">
+                    {language.t(
+                      props.route.query.factRead && props.route.query.factRead !== props.current().manifest.manifestId
+                        ? "orchestra.atlas.workspace.referenceMissing"
+                        : "orchestra.atlas.fact.missing",
+                    )}
+                  </p>
+                  <dl class="atw-source-data">
+                    <dt>{language.t("orchestra.atlas.workspace.factIdentity")}</dt>
+                    <dd><code>{props.route.param}</code></dd>
+                    <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
+                    <dd><code>{props.route.query.factRead ?? props.current().manifest.manifestId}</code></dd>
+                  </dl>
+                  <Btn
+                    label={language.t("orchestra.atlas.workspace.facts")}
+                    onClick={() => atlas.go(investigationHref(props.route, "facts"))}
+                  />
+                </div>
+              }
+            >
+              {(fact) => (
+                <AtlasFactDetail
+                  fact={fact()}
+                  manifestId={props.current().manifest.manifestId}
+                  onOpenSource={props.onOpenSource}
+                  onOpenFact={props.onOpenFact}
+                  onOpenObject={props.onSelect}
+                />
+              )}
+            </Show>
+          </section>
         </Match>
         <Match when={props.spatial()}>
           {(space) => (

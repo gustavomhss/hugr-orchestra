@@ -35,6 +35,7 @@ export function AtlasMemoryWorkspace(
   const memberName = (id: AtlasMemberId) =>
     sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? seatName(id)
   const [view, setView] = createStore({ search: "", error: "" })
+  const elements: { page?: HTMLElement; title?: HTMLHeadingElement; history?: HTMLDetailsElement } = {}
   const parts = () => props.route.param.split("/")
   const requestedMember = () => MEMBERS.find((id) => id === parts()[0])
   const unknownMember = () => !!parts()[0] && !requestedMember()
@@ -91,6 +92,14 @@ export function AtlasMemoryWorkspace(
         id ? `${next}/task/${id}` : next,
       ),
     )
+  const focusRecord = () => queueMicrotask(() => elements.title?.focus())
+  const backToTasks = () => {
+    const id = taskId()
+    choose(member(), "tasks")
+    queueMicrotask(() =>
+      elements.page?.querySelector<HTMLButtonElement>(`[data-memory-task="${CSS.escape(id)}"]`)?.focus(),
+    )
+  }
   const discard = async (proposalId: string) => {
     if (busy()) return
     setView("error", "")
@@ -112,7 +121,7 @@ export function AtlasMemoryWorkspace(
     atlas.toast(language.t("orchestra.atlas.memory.discarded"), "checkc")
   }
   return (
-    <section class="atlas-v2 atk-page" data-atlas-v2="memory-workspace">
+    <section class="atlas-v2 atk-page" data-atlas-v2="memory-workspace" ref={(element) => (elements.page = element)}>
       <KnowledgeHeader
         title={language.t("orchestra.atlas.knowledge.memoryTitle")}
         description={language.t("orchestra.atlas.memory.agent.description")}
@@ -155,7 +164,7 @@ export function AtlasMemoryWorkspace(
         </Show>
         <Switch>
           <Match when={taskId()}>
-            <button type="button" class="atv-back-link" onClick={() => choose(member(), "tasks")}>
+            <button type="button" class="atv-back-link" onClick={backToTasks}>
               <Icon name="back" />
               {language.t("orchestra.atlas.memory.task.back")}
             </button>
@@ -170,39 +179,71 @@ export function AtlasMemoryWorkspace(
             >
               {(entry) => (
                 <div class="atk-memory-detail">
-                  <aside class="atk-checkpoint-list">
-                    <h2>{language.t("orchestra.atlas.memory.task.history.title")}</h2>
-                    <p>{language.t("orchestra.atlas.knowledge.checkpointCount", { count: entry().records.length })}</p>
-                    <For each={entry().records.toReversed()}>
-                      {(record, index) => (
-                        <button
-                          type="button"
-                          classList={{ "is-selected": selected().record === record }}
-                          disabled={!memoryCheckpointKey(record)}
-                          onClick={() =>
-                            atlas.setQuery({
-                              ...(selected().record !== record ? resetResume() : {}),
-                              checkpoint: memoryCheckpointKey(record),
-                            })
-                          }
-                        >
-                          <span>
-                            <Icon name="history" />
-                            <strong>
-                              {language.t(
-                                index() === 0
-                                  ? "orchestra.atlas.knowledge.latestCheckpoint"
-                                  : "orchestra.atlas.knowledge.checkpoint",
-                              )}
-                            </strong>
+                  <details class="atk-checkpoint-history" ref={(element) => (elements.history = element)}>
+                    <summary>
+                      <span>{language.t("orchestra.atlas.memory.task.history.title")}</span>
+                      <span>
+                        {language.t("orchestra.atlas.knowledge.checkpointCount", { count: entry().records.length })}
+                      </span>
+                      <Icon name="chev" />
+                    </summary>
+                    <div class="atk-checkpoint-list">
+                      <For each={entry().records.toReversed()}>
+                        {(record, index) => (
+                          <button
+                            type="button"
+                            data-memory-checkpoint={memoryCheckpointKey(record)}
+                            aria-pressed={selected().record === record}
+                            classList={{ "is-selected": selected().record === record }}
+                            disabled={!memoryCheckpointKey(record)}
+                            onClick={() => {
+                              atlas.setQuery({
+                                ...(selected().record !== record ? resetResume() : {}),
+                                checkpoint: memoryCheckpointKey(record),
+                              })
+                              if (elements.history) elements.history.open = false
+                              focusRecord()
+                            }}
+                          >
+                            <span>
+                              <Icon name="history" />
+                              <strong>
+                                {language.t(
+                                  index() === 0
+                                    ? "orchestra.atlas.knowledge.latestCheckpoint"
+                                    : "orchestra.atlas.knowledge.checkpoint",
+                                )}
+                              </strong>
+                            </span>
+                            <p>{record.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}</p>
+                            <code>{record.ref || language.t("orchestra.atlas.knowledge.referenceMissing")}</code>
+                          </button>
+                        )}
+                      </For>
+                    </div>
+                  </details>
+                  <article
+                    class="atk-memory-record"
+                    aria-label={entry().taskId}
+                    data-checkpoint-event={selected().record?.eventId}
+                  >
+                    <header>
+                      <span class="atv-eyebrow">{memberName(member())}</span>
+                      <h2 id="atk-memory-task-title" tabIndex={-1} ref={(element) => (elements.title = element)}>
+                        {entry().taskId}
+                      </h2>
+                      <Show when={selected().record}>
+                        {(record) => (
+                          <span class="atk-checkpoint-selection">
+                            {language.t(
+                              record() === entry().latest
+                                ? "orchestra.atlas.knowledge.latestCheckpoint"
+                                : "orchestra.atlas.knowledge.checkpoint",
+                            )}
                           </span>
-                          <p>{record.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}</p>
-                          <code>{record.ref || language.t("orchestra.atlas.knowledge.referenceMissing")}</code>
-                        </button>
-                      )}
-                    </For>
-                  </aside>
-                  <article class="atk-memory-record">
+                        )}
+                      </Show>
+                    </header>
                     <Show
                       when={selected().record}
                       fallback={
@@ -219,15 +260,13 @@ export function AtlasMemoryWorkspace(
                     >
                       {(record) => (
                         <>
-                          <header>
-                            <span class="atv-eyebrow">{memberName(member())}</span>
-                            <h2>{entry().taskId}</h2>
-                            <p>{language.t("orchestra.atlas.knowledge.checkpointNote")}</p>
-                          </header>
                           <dl class="atk-record-fold">
                             <div>
                               <dt>{language.t("orchestra.atlas.memory.fold.stopped")}</dt>
-                              <dd>{record().stoppedAt || "—"}</dd>
+                              <dd>
+                                <p data-memory-stopped>{record().stoppedAt || "—"}</p>
+                                <p class="atk-checkpoint-note">{language.t("orchestra.atlas.knowledge.checkpointNote")}</p>
+                              </dd>
                             </div>
                             <div>
                               <dt>{language.t("orchestra.atlas.memory.fold.tried")}</dt>
@@ -368,7 +407,15 @@ export function AtlasMemoryWorkspace(
                   }
                 >
                   {(entry) => (
-                    <button type="button" class="atk-task-row" onClick={() => choose(member(), "tasks", entry.taskId)}>
+                    <button
+                      type="button"
+                      class="atk-task-row"
+                      data-memory-task={entry.taskId}
+                      onClick={() => {
+                        choose(member(), "tasks", entry.taskId)
+                        focusRecord()
+                      }}
+                    >
                       <span class="atk-fact-mark">
                         <Icon name="history" />
                       </span>

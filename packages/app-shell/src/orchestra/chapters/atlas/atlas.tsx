@@ -252,7 +252,13 @@ export default function AtlasPage(props: ChapterPageProps) {
               </div>
             }
           >
-            <Match when={route().query.hostOperation && (!model() || !model()?.R.catalog)}>
+            <Match
+              when={
+                route().query.hostOperation &&
+                route().query.preparationOpen === "1" &&
+                (!model() || !model()?.R.catalog)
+              }
+            >
               <AtlasOperationRecovery operationId={route().query.hostOperation} host={host} />
             </Match>
             <Match when={libraryView() && (!model() || withoutCatalog())}>

@@ -119,10 +119,17 @@ export function AtlasOwnershipDocument(
             {language.t("orchestra.atlas.v2.back")}
           </button>
           <h1>{language.t("orchestra.atlas.v2.ownership")}</h1>
-          <div class="atv-ownership-scope">
-            <NodeKind node={props.scope} />
-            <Show when={props.scopeControl} fallback={<code>{props.scope.title}</code>}>
-              {props.scopeControl}
+          <div class="atv-ownership-scope" data-ownership-target={props.scope.id}>
+            <div class="atv-ownership-target">
+              <NodeKind node={props.scope} />
+              <h2>{props.scope.title}</h2>
+            </div>
+            <code class="atv-ownership-path">{props.scope.path}</code>
+            <Show when={props.scopeControl}>
+              <label class="atv-ownership-picker">
+                <span>{language.t("orchestra.atlas.v2.scope")}</span>
+                {props.scopeControl}
+              </label>
             </Show>
           </div>
         </div>

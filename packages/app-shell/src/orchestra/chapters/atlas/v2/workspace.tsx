@@ -302,7 +302,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       sourceRead: undefined,
       sourceKind: undefined,
       fact: undefined,
-      factRead: undefined,
+      // A direct fact page owns this reading even when its source inspector closes.
+      factRead: props.route.view === "fact" ? props.route.query.factRead : undefined,
       preparationOpen: undefined,
     })
   }
@@ -458,7 +459,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                 type="button"
                 class="mx-btn primary atw-prepare"
                 aria-label={preparationLabel()}
-                title={language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })}
+                title={
+                  props.route.query.prepare
+                    ? preparationLabel()
+                    : language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })
+                }
                 disabled={!current().nodes.has(context().preparationTarget)}
                 onClick={prepare}
               >
