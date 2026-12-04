@@ -58,17 +58,30 @@ export function AtlasOperationReceipts(props: {
                     </h2>
                     <time>{receipt.recordedAt}</time>
                   </header>
-                  <span class="atk-receipt-state" data-state={receipt.state}>
-                    {language.t(
-                      receipt.state === "delivered"
-                        ? "orchestra.atlas.knowledge.receiptDelivered"
-                        : receipt.state === "materialized"
-                          ? "orchestra.atlas.knowledge.receiptMaterialized"
-                          : receipt.state === "blocked"
-                            ? "orchestra.atlas.knowledge.receiptBlocked"
-                            : "orchestra.atlas.knowledge.receiptUnknown",
-                    )}
-                  </span>
+                  <div class="atk-actions">
+                    <span class="atk-receipt-state" data-state={receipt.state}>
+                      {language.t(
+                        receipt.state === "delivered"
+                          ? "orchestra.atlas.knowledge.receiptDelivered"
+                          : receipt.state === "materialized"
+                            ? "orchestra.atlas.knowledge.receiptMaterialized"
+                            : receipt.state === "blocked"
+                              ? "orchestra.atlas.knowledge.receiptBlocked"
+                              : "orchestra.atlas.knowledge.receiptUnknown",
+                      )}
+                    </span>
+                    <Show when={props.onOpenOperation}>
+                      <Btn
+                        label={language.t(
+                          receipt.state === "unknown"
+                            ? "orchestra.atlas.host.reconcile"
+                            : "orchestra.atlas.host.openOperation",
+                        )}
+                        icon="eye"
+                        onClick={() => props.onOpenOperation?.(receipt.operationId)}
+                      />
+                    </Show>
+                  </div>
                   <Show when={receipt.reason}>
                     <p class="atk-event-reason">{receipt.reason}</p>
                   </Show>
@@ -86,7 +99,6 @@ export function AtlasOperationReceipts(props: {
                       </div>
                     )}
                   </Show>
-                  <Show when={props.onOpenOperation}><Btn label={language.t(receipt.state === "unknown" ? "orchestra.atlas.host.reconcile" : "orchestra.atlas.host.openOperation")} icon="eye" onClick={() => props.onOpenOperation?.(receipt.operationId)} /></Show>
                   <For each={receipt.paths}>{(path) => <code>{path}</code>}</For>
                   <details>
                     <summary>
@@ -109,7 +121,8 @@ export function AtlasOperationReceipts(props: {
                         </dd>
                       </Show>
                     </dl>
-                    <Show when={receipt.kind !== "ownership"}>
+                    {/* An unknown effect records started:false even when its original intent requested a start. */}
+                    <Show when={receipt.kind !== "ownership" && receipt.state === "delivered"}>
                       <p>
                         {language.t(
                           receipt.started

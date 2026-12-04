@@ -8,7 +8,7 @@ import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
 import { seatName } from "../kit/format"
 import { eventText } from "../views/activity-data"
-import { investigationHref } from "./state"
+import { investigationHref, memoryResumePatch } from "./state"
 import { AtlasNativeHistory } from "./activity-history"
 import { AtlasOperationReceipts } from "./activity-receipts"
 import { KnowledgeEmpty, KnowledgeHeader, type AtlasKnowledgeViewProps } from "./knowledge-primitives"
@@ -275,7 +275,14 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
           member={member()}
           task={task()}
           onOpenTask={(id, taskId, eventId) =>
-            atlas.go(investigationHref(props.route, "memory", { checkpoint: eventId }, id + "/task/" + taskId))
+            atlas.go(
+              investigationHref(
+                props.route,
+                "memory",
+                { ...memoryResumePatch(props.route, { member: id, taskId, eventId }), checkpoint: eventId },
+                id + "/task/" + taskId,
+              ),
+            )
           }
         />
       </Show>

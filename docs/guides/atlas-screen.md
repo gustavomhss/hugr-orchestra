@@ -111,6 +111,8 @@ In **Memory**, select the exact checkpoint to resume with its recorded origin. *
 
 If an operation's result is uncertain, reconcile that same operation instead of creating another one. **Activity** can reopen its persisted preparation and receipt even when the current catalogue has changed. An exact retry reconciles the existing operation rather than duplicating its session or delivery.
 
+Reopening an uncertain operation reads its complete host record again, including its original preparation and intent. A newer outcome in Activity does not replace that record by itself. If the record cannot be read or validated, the retained preview stays available with an error and **Try again**. This retry only reads the same operation; reconciliation remains a separate explicit action. A confirmed delivery or local file write stays confirmed if an older lookup fails afterward.
+
 ## Health, discovery and unavailable data
 
 **Operations** contains health and maintenance work, including index and merge checks, context-size inspection and discovery. Discovery exposes interview questions, candidate mining and producer configuration through the existing native mechanisms. Model-dependent actions require an available provider.

@@ -13,7 +13,7 @@ import { openAtlasSheet } from "../sheets/state"
 import type { AtlasViewProps } from "../views"
 import { taskLog } from "../views/memory-data"
 import { AtlasMemoryOtherRules, AtlasMemoryPullRequests } from "./memory-records"
-import { investigationHref } from "./state"
+import { investigationHref, memoryResumePatch } from "./state"
 import { memoryCheckpointKey, selectedCheckpoint } from "./knowledge-data"
 import { KnowledgeEmpty, KnowledgeHeader, type AtlasKnowledgeViewProps } from "./knowledge-primitives"
 
@@ -34,12 +34,12 @@ export function AtlasMemoryWorkspace(
   const sync = useSync()
   const memberName = (id: AtlasMemberId) =>
     sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? seatName(id)
-  const [view, setView] = createStore({ search: "", error: "" })
+  const [view, setView] = createStore({ error: "" })
+  const search = () => props.route.query.memorySearch ?? ""
   const elements: { page?: HTMLElement; title?: HTMLHeadingElement; history?: HTMLDetailsElement } = {}
   const parts = () => props.route.param.split("/")
   const requestedMember = () => MEMBERS.find((id) => id === parts()[0])
   const unknownMember = () => !!parts()[0] && !requestedMember()
-  // Route changes within one member must not reset that member's task search.
   const member = createMemo(() => requestedMember() ?? "backend")
   const taskId = () => (parts()[1] === "task" ? parts().slice(2).join("/") : "")
   const memory = () => props.model.memory[member()]
@@ -48,12 +48,12 @@ export function AtlasMemoryWorkspace(
   const emptyMemoryTitle = () =>
     readUnavailable() ? "orchestra.atlas.knowledge.memoryReadUnknown" : "orchestra.atlas.knowledge.memoryUnbound"
   const showingTasks = () => !!taskId() || props.route.query.memoryTab === "tasks"
-  createEffect(on(member, () => setView({ search: "", error: "" }), { defer: true }))
+  createEffect(on(member, () => setView("error", ""), { defer: true }))
   const tasks = createMemo(() => taskLog(memory()).toReversed())
   const task = () => tasks().find((entry) => entry.taskId === taskId())
   const selected = () => selectedCheckpoint(task()?.records ?? [], props.route.query.checkpoint)
   const filtered = createMemo(() => {
-    const query = view.search.trim().toLocaleLowerCase()
+    const query = search().trim().toLocaleLowerCase()
     return tasks().flatMap((entry) => {
       const byTask = !query || entry.taskId.toLocaleLowerCase().includes(query)
       const match = byTask
@@ -85,32 +85,18 @@ export function AtlasMemoryWorkspace(
   const proposals = () =>
     atlas.controller.state.review?.memoryProposals.filter((proposal) => proposal.member === member()) ?? []
   const busy = () => atlas.controller.state.pending.includes("memoryDecide")
-  // A resume belongs to one memory origin. Leave retained host drafts and receipts
-  // intact, but remove their URL binding when the user chooses a different origin.
-  const resetResume = () =>
-    props.route.query.hostKind === "resume"
-      ? {
-          prepare: undefined,
-          preparedRead: undefined,
-          preparationOpen: undefined,
-          hostKind: undefined,
-          hostOperation: undefined,
-          resumeMode: undefined,
-          resumeMember: undefined,
-          resumeTask: undefined,
-          resumeEvent: undefined,
-          resumeSession: undefined,
-        }
-      : {}
   const choose = (next: AtlasMemberId, tab: "project" | "tasks", id?: string, checkpoint?: string) =>
     atlas.go(
       investigationHref(
         props.route,
         "memory",
         {
-          ...(unknownMember() || next !== member() || (id ?? "") !== taskId() ? resetResume() : {}),
+          ...(unknownMember() || next !== member() || (id ?? "") !== taskId()
+            ? memoryResumePatch(props.route)
+            : {}),
           checkpoint,
           memoryTab: tab === "tasks" && !id ? "tasks" : undefined,
+          memorySearch: !unknownMember() && next === member() ? search() : undefined,
         },
         id ? `${next}/task/${id}` : next,
       ),
@@ -221,7 +207,7 @@ export function AtlasMemoryWorkspace(
                             disabled={!memoryCheckpointKey(record)}
                             onClick={() => {
                               atlas.setQuery({
-                                ...(selected().record !== record ? resetResume() : {}),
+                                ...(selected().record !== record ? memoryResumePatch(props.route) : {}),
                                 checkpoint: memoryCheckpointKey(record),
                               })
                               if (elements.history) elements.history.open = false
@@ -410,8 +396,8 @@ export function AtlasMemoryWorkspace(
                 <Icon name="search" />
                 <input
                   type="search"
-                  value={view.search}
-                  onInput={(event) => setView("search", event.currentTarget.value)}
+                  value={search()}
+                  onInput={(event) => atlas.setQuery({ memorySearch: event.currentTarget.value }, true)}
                   placeholder={language.t("orchestra.atlas.knowledge.searchMemory")}
                   aria-label={language.t("orchestra.atlas.knowledge.searchMemory")}
                 />
@@ -422,14 +408,14 @@ export function AtlasMemoryWorkspace(
                   fallback={
                     <KnowledgeEmpty
                       title={language.t(
-                        view.search.trim()
+                        search().trim()
                           ? "orchestra.atlas.explore.nothing"
                           : memory().bound && !readUnavailable()
                             ? "orchestra.atlas.knowledge.noCheckpoints"
                             : emptyMemoryTitle(),
                       )}
                       description={
-                        view.search.trim() ? undefined : language.t("orchestra.atlas.knowledge.noCheckpointsHint")
+                        search().trim() ? undefined : language.t("orchestra.atlas.knowledge.noCheckpointsHint")
                       }
                       icon="history"
                     />

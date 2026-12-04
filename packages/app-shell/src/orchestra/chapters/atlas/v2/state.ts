@@ -66,6 +66,37 @@ export function investigationHref(route: AtlasRoute, view: AtlasViewId, patch: A
   })
 }
 
+// A new memory origin releases only the resume's active URL binding. Its draft and
+// receipt remain recoverable through history. An incoming checkpoint may keep a
+// resume only when agent, task and durable event all identify that same origin.
+export function memoryResumePatch(
+  route: AtlasRoute,
+  checkpoint?: { member: string; taskId: string; eventId: string },
+) {
+  const query = route.query
+  if (query.hostKind !== "resume") return {}
+  if (
+    checkpoint &&
+    query.resumeMode !== "current-memory" &&
+    query.resumeMember === checkpoint.member &&
+    query.resumeTask === checkpoint.taskId &&
+    query.resumeEvent === checkpoint.eventId
+  )
+    return {}
+  return {
+    prepare: undefined,
+    preparedRead: undefined,
+    preparationOpen: undefined,
+    hostKind: undefined,
+    hostOperation: undefined,
+    resumeMode: undefined,
+    resumeMember: undefined,
+    resumeTask: undefined,
+    resumeEvent: undefined,
+    resumeSession: undefined,
+  }
+}
+
 export function selectObject(route: AtlasRoute, id: string | undefined) {
   return atlasHref(route.view, route.param, {
     ...route.query,

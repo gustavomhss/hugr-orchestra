@@ -95,13 +95,21 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const [operation, { refetch: refreshOperation }] = createResource(
     () => (props.route.query.preparationOpen === "1" ? props.route.query.hostOperation : undefined),
     async (id) => {
-      const cached = [...drafts.values()].find((draft) => draft.operationId === id && draft.intent && draft.receipt)
-      if (cached?.intent && cached.receipt)
+      const cached = [...drafts.values()].find((draft) => draft.operationId === id && draft.intent)
+      if (cached?.intent && (cached.receipt?.state === "delivered" || cached.receipt?.state === "materialized"))
         return { state: "ok" as const, request: cached.intent, preview: cached.preview, receipt: cached.receipt }
       try {
         const value = await workspaceAPI.operation(id)
         const input = restoredPreparation(id, value)
         if (value.state === "ok" && input) {
+          if (
+            cached?.intent &&
+            (cached.preview.preparedDigest !== value.preview.preparedDigest ||
+              cached.intent.destination !== value.request.destination ||
+              cached.intent.start !== value.request.start ||
+              cached.intent.model?.providerID !== value.request.model?.providerID ||
+              cached.intent.model?.id !== value.request.model?.id)
+          ) throw new Error("Atlas restored operation differs from its retained intent")
           const known = [...drafts.values()].find(
             (draft) =>
               draft.operationId === id &&
@@ -121,6 +129,20 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       }
     },
   )
+  const retainedOperationUnavailable = () => {
+    hostExecutions.version()
+    const id = props.route.query.hostOperation
+    const draft = id ? drafts.get(id) : undefined
+    // A pending admission and a local refusal have no host receipt to recover. A later failed read cannot
+    // downgrade a success that arrived through the execution response while that read was in flight.
+    if (
+      !id || !draft?.intent || draft.rejection || hostExecutions.pending(id) || operation.loading ||
+      draft.receipt?.state === "delivered" || draft.receipt?.state === "materialized"
+    ) return false
+    if (operation.error) return true
+    const value = operation()
+    return !!value && !restoredPreparation(id, value)
+  }
   const preparationInput = (): AtlasHostPrepareInput | undefined => {
     const query = props.route.query
     if (query.hostOperation) {
@@ -635,36 +657,47 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                       }
                     >
                       {(input) => (
-                        <AtlasHostPreparation
-                          input={input()}
-                          operationId={props.route.query.hostOperation}
-                          currentManifestId={current().manifest.manifestId}
-                          drafts={drafts}
-                          executions={hostExecutions}
-                          api={workspaceAPI}
-                          onOpenSession={openSession}
-                          onOperation={retainOperation}
-                          onRefreshReading={() => atlas.setQuery({ preparedRead: current().manifest.manifestId })}
-                          onExecuted={() => {
-                            if (props.route.view === "activity") void refreshHostActivity()
-                            atlas.refresh()
-                          }}
-                          onDiscard={() => {
-                            focus.restore = true
-                            atlas.setQuery({
-                              prepare: undefined,
-                              preparedRead: undefined,
-                              preparationOpen: undefined,
-                              hostKind: undefined,
-                              hostOperation: undefined,
-                              resumeMode: undefined,
-                              resumeMember: undefined,
-                              resumeTask: undefined,
-                              resumeEvent: undefined,
-                              resumeSession: undefined,
-                            })
-                          }}
-                        />
+                        <div class="ath-preparation">
+                          <Show when={retainedOperationUnavailable()}>
+                            <div class="ath-error" role="alert">
+                              <p>{language.t("orchestra.atlas.host.operationUnavailable")}</p>
+                              <Btn
+                                label={language.t("orchestra.atlas.v2.retry")}
+                                onClick={() => void refreshOperation()}
+                              />
+                            </div>
+                          </Show>
+                          <AtlasHostPreparation
+                            input={input()}
+                            operationId={props.route.query.hostOperation}
+                            currentManifestId={current().manifest.manifestId}
+                            drafts={drafts}
+                            executions={hostExecutions}
+                            api={workspaceAPI}
+                            onOpenSession={openSession}
+                            onOperation={retainOperation}
+                            onRefreshReading={() => atlas.setQuery({ preparedRead: current().manifest.manifestId })}
+                            onExecuted={() => {
+                              if (props.route.view === "activity") void refreshHostActivity()
+                              atlas.refresh()
+                            }}
+                            onDiscard={() => {
+                              focus.restore = true
+                              atlas.setQuery({
+                                prepare: undefined,
+                                preparedRead: undefined,
+                                preparationOpen: undefined,
+                                hostKind: undefined,
+                                hostOperation: undefined,
+                                resumeMode: undefined,
+                                resumeMember: undefined,
+                                resumeTask: undefined,
+                                resumeEvent: undefined,
+                                resumeSession: undefined,
+                              })
+                            }}
+                          />
+                        </div>
                       )}
                     </Show>
                   </Show>
