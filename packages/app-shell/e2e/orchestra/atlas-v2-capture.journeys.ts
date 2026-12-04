@@ -154,9 +154,9 @@ export async function queryPlanResultSave(h: CaptureHarness) {
   // An unsaved question must survive a first visit to another area in this SPA.
   await h.page
     .getByRole("navigation", { name: "Navegação do Atlas", exact: true })
-    .getByRole("link", { name: "Explorar", exact: true })
+    .getByRole("link", { name: "Biblioteca", exact: true })
     .click()
-  await expect(h.page.getByRole("heading", { name: "Conhecimento", exact: true })).toBeVisible()
+  await expect(h.page.getByRole("heading", { name: "Biblioteca de conhecimento", exact: true })).toBeVisible()
   await expect(query).toBeHidden()
   await h.page.goBack()
   await expect(h.page).toHaveURL(location)

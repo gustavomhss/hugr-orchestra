@@ -5,6 +5,8 @@ import { investigationHref } from "./state"
 export function migrateAtlasHref(current: AtlasRoute, href: string) {
   if (!(href === ATLAS_BASE || href.startsWith(`${ATLAS_BASE}/`) || href.startsWith(`${ATLAS_BASE}?`))) return href
   const parsed = new URL(href, "https://atlas.invalid")
+  if ((parsed.pathname === ATLAS_BASE || parsed.pathname === `${ATLAS_BASE}/`) && !parsed.search)
+    return atlasHref("explore", "", { experience: "2", surface: "knowledge", corpus: "genesis" })
   const target = parseAtlasRoute(parsed.pathname, parsed.search)
   const health = target.view === "overview" && target.query.show === "health"
   const view = health ? "genesis" : target.view

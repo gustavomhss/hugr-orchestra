@@ -38,7 +38,13 @@ describe("Atlas route migration", () => {
     expect(route(migrateAtlasHref(current, "/orchestra/atlas/architecture")).query.surface).toBe("flows")
     expect(route(migrateAtlasHref(current, "/orchestra/atlas/architecture")).query.flow).toBeUndefined()
     expect(route(migrateAtlasHref(current, "/orchestra/atlas/how")).query.flow).toBe("fact-to-context")
-    expect(route(migrateAtlasHref(current, "/orchestra/atlas")).view).toBe("overview")
+  })
+
+  test("the Atlas chapter opens the library and keeps an explicit overview link", () => {
+    const home = route(migrateAtlasHref(current, "/orchestra/atlas"))
+    expect(home.view).toBe("explore")
+    expect(home.query.surface).toBe("knowledge")
+    expect(route(migrateAtlasHref(current, "/orchestra/atlas/overview")).view).toBe("overview")
   })
 
   test.each(["1", "2"])(

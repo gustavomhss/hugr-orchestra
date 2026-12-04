@@ -259,3 +259,20 @@ visual, alinhamento e continuidade. A revisão foi registrada na branch
 O parecer do responsável registra a rejeição da prévia anterior. A revisão
 visual automatizada é evidência técnica. As cinco sessões de UX-FIND ainda estão
 pendentes, e o PR principal continua sem merge em `dev`.
+
+### Redesenho após a rejeição das duas prévias
+
+O responsável rejeitou também as imagens do passe de acabamento. Pediu uma
+nova estrutura de UX e definiu que o percurso de uso deve orientar o visual.
+A branch `atlas-ux-redesign` preserva as duas prévias e inclui o `dev`
+`ac4f726cc3`. O desenho da Biblioteca foi feito por um agente Astra com
+histórico limpo. A entrada traz observações, documentos e temas. O percurso
+de leitura abre observação, fonte e trecho e devolve o foco ao resultado.
+Memória tem entradas para Projeto e Agentes. Ownership permite escolher a
+área e mantém a validação nativa do briefing.
+
+O desenho aplicou a exploração de alternativas do
+[Prototype de Matt Pocock](https://github.com/mattpocock/skills/blob/58af1d77d729302e277e034758973e42561a63f8/skills/engineering/prototype/SKILL.md)
+e as referências de fluxo e acabamento do
+[Impeccable](https://github.com/pbakaus/impeccable/tree/c3f11b6c3eb7b1476aba3220d0cf45d2fa76aeb5/skill/reference).
+O aceite humano continua reservado às sessões previstas.

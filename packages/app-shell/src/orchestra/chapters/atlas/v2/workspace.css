@@ -38,12 +38,12 @@
   position: relative;
   z-index: 20;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   flex: none;
   gap: 18px;
   min-block-size: 54px;
-  padding: 7px 24px;
+  padding: 7px var(--atw-gutter);
   border-block-end: 1px solid var(--atw-line, var(--mx-line));
   background: color-mix(in srgb, var(--mx-modal) 92%, transparent);
   font-family: var(--mx-sans);
@@ -71,34 +71,6 @@
 .atw-unavailable :is(button, a):focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 3px;
-}
-.atw-navigation .atw-nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--mx-strong);
-}
-.atw-nav-brand > span {
-  display: grid;
-  place-items: center;
-  inline-size: 30px;
-  block-size: 30px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-soft);
-}
-.atw-nav-brand .wf-ic {
-  inline-size: 19px;
-  block-size: 19px;
-}
-.atw-nav-brand strong {
-  font: 600 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
-  letter-spacing: -0.025em;
-}
-.atw-nav-brand:hover > span,
-.atw-nav-brand[aria-current="page"] > span {
-  border-color: var(--mx-blue);
-  color: var(--mx-blue);
 }
 .atw-nav-primary,
 .atw-nav-secondary {
@@ -1007,7 +979,6 @@
 @container atlas-frame (max-width: 1060px) {
   .atw-navigation {
     gap: 12px;
-    padding-inline: 20px;
   }
   .atw-nav-primary .atw-nav-link > .wf-ic {
     display: none;
@@ -1019,22 +990,17 @@
 }
 @container atlas-frame (max-width: 580px) {
   .atw-navigation {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 8px;
-    padding: 6px 12px;
-  }
-  .atw-nav-secondary {
-    grid-column: 2;
-    grid-row: 1;
+    gap: 6px;
+    padding: 6px var(--atw-gutter);
   }
   .atw-nav-primary {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    gap: 0 3px;
   }
   .atw-nav-primary .atw-nav-link {
-    flex: 1 0 auto;
-    padding-inline: 7px;
+    min-block-size: 32px;
+    padding: 5px 7px;
+    font-size: var(--orchestra-font-size-md);
   }
 }
 @container atlas-workspace (max-width: 1050px) {

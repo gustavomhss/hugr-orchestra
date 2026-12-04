@@ -363,7 +363,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       await testInfo.attach("atlas-t2-native-own", { path: ownFile, contentType: "application/json" })
       const file = "atlas-t2-stimulus-candidate.png"
       const output = testInfo.outputPath(file)
-      const maskedSelectors = "h1, .atv-document-title h2, code, .atv-preparation strong, .atv-related-object, .atk-owner-declaration, .atv-document-lead, .atv-source"
+      const maskedSelectors = "h1, .atv-document-title h2, .atv-ownership-scope, code, .atv-preparation strong, .atv-related-object, .atk-owner-declaration, .atv-document-lead, .atv-source"
       // The document extends beyond a scrolling viewport; a locator screenshot also included the
       // unmasked sticky context bar. Capture the actual viewport and mask each separate identity.
       const chromeMaskSelectors = {
@@ -397,7 +397,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         url: page.url(), ownResponse: { file: basename(ownFile), sha256: digest(ownBytes), request: ownHTTP.url() },
         limitation: "New empty projection; current read only, no published ownership or human acceptance asserted." }
       checkpoint()
-      await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="explore"]').click()
+      await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="code-map"]').click()
       await page.locator('[data-atlas-perspective="screens"]').click()
       await expect(page.locator('[data-atlas-v2="screen-workspace"]')).toBeVisible()
     })

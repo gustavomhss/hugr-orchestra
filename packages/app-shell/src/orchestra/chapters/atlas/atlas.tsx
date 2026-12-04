@@ -27,10 +27,14 @@ import { Icon } from "./kit/chips"
 import { num } from "./kit/format"
 import { createToaster, Toast } from "./kit/toast"
 import { AtlasSheetHost } from "./sheets/host"
-import { GenesisKnowledgeOnly } from "./views/genesis-knowledge"
+import { AtlasReadingLibrary } from "./reading/library"
 import { AtlasNavigation } from "./v2/navigation"
 
 const AtlasWorkspace = lazy(() => import("./v2/workspace"))
+const AtlasMemoryWorkspace = lazy(async () => {
+  const { AtlasMemoryWorkspace } = await import("./v2/memory-workspace")
+  return { default: AtlasMemoryWorkspace }
+})
 
 // The Atlas chapter keeps one workspace, with compatibility links adapted at the URL boundary.
 export default function AtlasPage(props: ChapterPageProps) {
@@ -95,6 +99,11 @@ export default function AtlasPage(props: ChapterPageProps) {
   const model = createMemo(() => {
     const snapshot = controller.state.snapshot
     return snapshot ? createAtlasModel(unwrap(snapshot)) : undefined
+  })
+  const withoutCatalog = createMemo(() => {
+    const current = model()
+    if (!current) return
+    if (!current.R.catalog || current.R.catalog.manifestId !== current.R.readManifest?.manifestId) return current
   })
   const toaster = createToaster()
   const [frame, setFrame] = createStore({
@@ -179,7 +188,7 @@ export default function AtlasPage(props: ChapterPageProps) {
   // The store banner: a store in git serves only machine-proven facts and refuses writes (mock app.js:60).
   const banner = () => {
     const current = model()
-    return !!current && current.provenance() !== "trusted" && !frame.bannerHidden
+    return !knowledgeView() && !!current && current.provenance() !== "trusted" && !frame.bannerHidden
   }
 
   return (
@@ -255,12 +264,13 @@ export default function AtlasPage(props: ChapterPageProps) {
             <Match
               when={
                 (controller.state.empty && route().view === "overview" && !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge") ||
-                (knowledgeView() &&
-                  (controller.state.empty ||
-                    (model() && (!model()?.R.catalog || model()?.R.catalog?.manifestId !== model()?.R.readManifest?.manifestId))))
+                (knowledgeView() && (controller.state.empty || withoutCatalog()))
               }
             >
-              <GenesisKnowledgeOnly showCodeMap />
+              <AtlasReadingLibrary />
+            </Match>
+            <Match when={route().view === "memory" && withoutCatalog()}>
+              {(current) => <AtlasMemoryWorkspace model={current()} route={route()} />}
             </Match>
             <Match when={controller.state.empty}>
               <AtlasSetupWorkspace />

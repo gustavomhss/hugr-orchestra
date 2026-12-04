@@ -141,7 +141,7 @@ manifest is unavailable or the predecessor has changed.
 
 ## Browse approved Genesis knowledge in Desktop
 
-Open **Atlas → Explore → Knowledge** and search by title, source path, observation or artifact key.
+Open **Atlas → Library** and search by title, source path, observation or artifact key.
 Open an observation to inspect its source record and the preserved excerpts. Document links let you follow
 references to other approved results. **Code map** opens the repository structure. **Facts** reads the
 workspace fact projection and **Memory** includes the project logbook when records are available.

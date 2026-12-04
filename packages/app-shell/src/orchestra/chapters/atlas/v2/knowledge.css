@@ -179,7 +179,8 @@
   color: var(--mx-strong);
 }
 .atk-filter-row > button[aria-pressed="true"],
-.atk-tabs > button[aria-selected="true"] {
+.atk-tabs > button[aria-selected="true"],
+.atk-tabs > button[aria-pressed="true"] {
   color: var(--mx-strong);
   border-color: var(--mx-line);
   background: var(--mx-modal);

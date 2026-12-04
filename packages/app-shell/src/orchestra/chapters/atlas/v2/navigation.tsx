@@ -9,13 +9,15 @@ import { investigationHref } from "./state"
 import "./workspace.css"
 
 type CopyKey = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
-type Destination = { view: AtlasViewId; icon: AtlasIconName; label: CopyKey }
+type DestinationId = AtlasViewId | "code-map"
+type Destination = { view: DestinationId; icon: AtlasIconName; label: CopyKey }
 
 const PRIMARY: readonly Destination[] = [
-  { view: "explore", icon: "search", label: "orchestra.atlas.v2.explore" },
-  { view: "facts", icon: "fact", label: "orchestra.atlas.v2.inspector.facts" },
+  { view: "explore", icon: "fact", label: "orchestra.atlas.reading.nav" },
   { view: "memory", icon: "memory", label: "orchestra.atlas.v2.nav.memory" },
+  { view: "facts", icon: "checkc", label: "orchestra.atlas.v2.inspector.facts" },
   { view: "ownership", icon: "territory", label: "orchestra.atlas.v2.ownership" },
+  { view: "code-map", icon: "graph", label: "orchestra.atlas.narrative.surface.map" },
 ]
 
 const TOOLS: readonly Destination[] = [
@@ -32,25 +34,26 @@ export type AtlasNavigationProps = {
 
 export function AtlasNavigation(props: AtlasNavigationProps) {
   const language = useLanguage()
-  const current = () =>
-    ["unit", "how", "architecture"].includes(props.route.view)
-      ? "explore"
-      : props.route.view === "fact"
-        ? "facts"
-        : props.route.view
+  const library = () =>
+    props.route.view === "explore" &&
+    (props.route.query.surface === "knowledge" || (!props.route.query.surface && props.route.query.corpus === "genesis"))
+  const current = () => {
+    if (props.route.view === "unit" || (props.route.view === "explore" && !library())) return "code-map"
+    return props.route.view === "fact" ? "facts" : props.route.view
+  }
   const pending = () => props.model?.curationCount() ?? 0
   // The investigation adapter preserves scope, selection, reading and preparation.
   // A selected object is never converted into a destination's scope or filter.
-  const href = (view: AtlasViewId) =>
-    investigationHref(
-      props.route,
-      view,
-      view === "explore"
-        ? props.route.view === "explore" && props.route.query.surface === "knowledge"
-          ? props.route.query
-          : { surface: "knowledge", corpus: "genesis" }
-        : {},
-    )
+  const href = (view: DestinationId) => {
+    if (view === "code-map") return investigationHref(props.route, "explore", { surface: "map" })
+    if (view === "explore")
+      return investigationHref(
+        props.route,
+        view,
+        library() ? props.route.query : { surface: "knowledge", corpus: "genesis" },
+      )
+    return investigationHref(props.route, view)
+  }
   const toolsActive = () =>
     TOOLS.some((item) => item.view === props.route.view) || ["genesis", "how", "architecture"].includes(props.route.view)
 
@@ -83,6 +86,7 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
         href={href(item.view)}
         aria-current={current() === item.view ? "page" : undefined}
         data-atlas-destination={item.view}
+        data-atlas-perspective={item.view === "code-map" ? "map" : undefined}
         onClick={(event) => navigate(event, href(item.view))}
       >
         <Icon name={item.icon} />
@@ -101,19 +105,6 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
 
   return (
     <nav class="atw-navigation" aria-label={language.t("orchestra.atlas.v2.nav.aria")} data-atlas-v2="navigation">
-      <a
-        class="atw-nav-brand"
-        href={href("overview")}
-        aria-label={language.t("orchestra.atlas.v2.nav.home")}
-        aria-current={current() === "overview" ? "page" : undefined}
-        onClick={(event) => navigate(event, href("overview"))}
-      >
-        <span>
-          <Icon name="atlas" />
-        </span>
-        <strong>{language.t("orchestra.atlas.frame.rail.title")}</strong>
-      </a>
-
       <div class="atw-nav-primary" role="group" aria-label={language.t("orchestra.atlas.v2.nav.investigate")}>
         <For each={PRIMARY}>{destination}</For>
       </div>
@@ -140,6 +131,7 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
           </summary>
           <div class="atw-nav-help-content">
             <For each={TOOLS}>{destination}</For>
+            {destination({ view: "overview", icon: "overview", label: "orchestra.atlas.v2.nav.home" })}
             {destination({ view: "genesis", icon: "settings", label: "orchestra.atlas.v2.nav.operations" })}
             <span>{language.t("orchestra.atlas.v2.nav.understand")}</span>
             {destination({ view: "how", icon: "fact", label: "orchestra.atlas.v2.nav.how" })}

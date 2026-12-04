@@ -25,11 +25,24 @@ const approved = {
   gaps: ["Synthetic approval; no native store was read."],
   text: "The recorded body contains the search phrase.",
 }
+const observation = "The fixture preserves source identity for a cited observation."
+const source = "src/evidence.ts"
+const quote = 'export const observed = "stable source"'
 const other = {
   ...approved,
   key: "fixture.other",
   title: "Other Genesis fixture",
-  text: "A different approved result.",
+  artifact: "a".repeat(64),
+  text: JSON.stringify([
+    {
+      path: source,
+      git_blob_sha: "1".repeat(40),
+      evidence: [{ start_line: 18, end_line: 18, quote }],
+      behavior: [observation],
+      contracts: [],
+      failures_or_limits: [],
+    },
+  ]),
 }
 const genesis = Schema.decodeUnknownSync(AtlasGenesisKnowledge)({
   kind: "knowledge",
@@ -67,16 +80,31 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
     await expect(explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)).toBeEnabled()
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
 
-    await navigation.getByRole("link", { name: "Explorar", exact: true }).click()
+    await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
     const librarySearch = atlas.getByRole("searchbox", { name: "Buscar documentos e observações do Genesis" })
     await expect(librarySearch).toBeVisible()
-    await expect(atlas.getByRole("heading", { name: "Conhecimento", exact: true })).toBeVisible()
+    await expect(atlas.getByRole("heading", { name: "Biblioteca de conhecimento", exact: true })).toBeVisible()
     await expect(explorer).toBeHidden()
     await librarySearch.fill("recorded body")
     await atlas.getByRole("link", { name: new RegExp(approved.title) }).click()
     await expect(atlas.getByRole("heading", { name: approved.title, exact: true })).toBeFocused()
     await atlas.getByRole("link", { name: "Voltar aos resultados", exact: true }).click()
     await expect(librarySearch).toHaveValue("recorded body")
+
+    await librarySearch.fill("preserves source identity")
+    const result = atlas.getByRole("link", { name: new RegExp(observation) })
+    await result.click()
+    const reader = atlas.locator('[data-atlas-reading="reader"]')
+    await expect(reader.getByRole("heading", { name: observation, exact: true })).toBeFocused()
+    const excerpt = reader.getByRole("link", { name: `${source}:18–18`, exact: true })
+    await excerpt.click()
+    await expect(reader.locator(".atr-code pre")).toHaveText(quote)
+    await reader.getByRole("link", { name: "Voltar à observação", exact: true }).click()
+    await expect(excerpt).toBeFocused()
+    await reader.getByRole("link", { name: "Voltar aos resultados", exact: true }).click()
+    await expect(librarySearch).toHaveValue("preserves source identity")
+    await expect(result).toBeFocused()
+
     await atlas.locator('[data-atlas-perspective="map"]').click()
     await expect(explorer).toBeVisible()
 

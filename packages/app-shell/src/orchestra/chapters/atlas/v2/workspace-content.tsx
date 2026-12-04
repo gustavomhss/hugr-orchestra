@@ -20,7 +20,7 @@ import type { AtlasViewProps } from "../views"
 import { openAtlasSheet } from "../sheets/state"
 import { Btn } from "../kit/controls"
 import { AtlasExplorer } from "./explorer"
-import { GenesisKnowledgeOnly } from "../views/genesis-knowledge"
+import { AtlasReadingLibrary } from "../reading/library"
 import { AtlasHomeWorkspace } from "./home-workspace"
 import { AtlasFlowWorkspace } from "./flow-workspace"
 import { AtlasProposalWorkspace } from "./proposal-workspace"
@@ -105,20 +105,20 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
   }
   return (
     <div class="atw-content">
-      <Show when={props.exploring()}>
+      <Show when={props.exploring() && props.surface() !== "knowledge"}>
         <nav
           ref={bindPerspectives}
           class="atw-perspectives"
           aria-label={language.t("orchestra.atlas.narrative.surfaceLabel")}
         >
-          <For each={["knowledge", "map", "screens", "flows", "changes", "proposals"] as const}>
+          <For each={["screens", "flows", "changes", "proposals"] as const}>
             {(id) => (
               <button
                 type="button"
                 data-atlas-perspective={id}
                 aria-current={props.surface() === id ? "page" : undefined}
                 onClick={() =>
-                  atlas.go(investigationHref(props.route, "explore", { surface: id, corpus: id === "knowledge" ? "genesis" : undefined }))
+                  atlas.go(investigationHref(props.route, "explore", { surface: id }))
                 }
               >
                 {language.t(`orchestra.atlas.narrative.surface.${id}`)}
@@ -128,7 +128,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
         </nav>
       </Show>
       <Show when={props.exploring() && props.surface() === "knowledge"}>
-        <GenesisKnowledgeOnly />
+        <AtlasReadingLibrary />
       </Show>
       <RetainedWorkspace active={props.active !== false && props.route.view === "overview"}>
         <AtlasHomeWorkspace
@@ -237,6 +237,20 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
               <AtlasOwnershipDocument
                 loading={props.own.loading}
                 scope={owned().scope}
+                scopeControl={
+                  <select
+                    aria-label={language.t("orchestra.atlas.v2.scope")}
+                    value={props.ownId()}
+                    onChange={(event) => props.onOpenOwnership(event.currentTarget.value)}
+                  >
+                    <For each={owned().breadcrumbs}>
+                      {(entry) => <option value={entry.id}>{entry.path === "." ? entry.title : entry.path}</option>}
+                    </For>
+                    <For each={owned().inside.filter((entry) => entry.kind === "directory" || entry.kind === "unit")}>
+                      {(entry) => <option value={entry.id}>{entry.path}</option>}
+                    </For>
+                  </select>
+                }
                 {...props.current().ownership(props.ownId())}
                 onPublish={props.onPublishOwnership}
                 onManage={
@@ -301,9 +315,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
             onResume={props.onResume}
             model={props.model}
             route={props.route}
-            onOpenFact={props.onOpenFact}
             onOpenSource={props.onOpenSource}
-            onSelect={props.onSelect}
           />
         </Match>
         <Match when={props.route.view === "activity"}>

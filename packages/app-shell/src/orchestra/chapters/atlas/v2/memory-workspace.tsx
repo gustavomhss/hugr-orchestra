@@ -9,6 +9,7 @@ import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import { seatName } from "../kit/format"
 import { openAtlasSheet } from "../sheets/state"
+import type { AtlasViewProps } from "../views"
 import { taskLog } from "../views/memory-data"
 import { AtlasMemoryOtherRules, AtlasMemoryPullRequests } from "./memory-records"
 import { investigationHref } from "./state"
@@ -36,10 +37,11 @@ const logbookEntry = Schema.decodeUnknownOption(
 )
 
 export function AtlasMemoryWorkspace(
-  props: AtlasKnowledgeViewProps & { onResume?: (selection: AtlasResumeSelection) => void },
+  props: AtlasViewProps & Pick<AtlasKnowledgeViewProps, "onOpenSource"> & { onResume?: (selection: AtlasResumeSelection) => void },
 ) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const formatDate = createMemo(() => new Intl.DateTimeFormat(language.intl(), { dateStyle: "medium", timeStyle: "short" }))
   const [view, setView] = createStore({ search: "", error: "" })
   const parts = () => props.route.param.split("/")
   const requestedMember = () => MEMBERS.find((id) => id === parts()[0])
@@ -92,51 +94,72 @@ export function AtlasMemoryWorkspace(
         title={language.t("orchestra.atlas.knowledge.memoryTitle")}
         description={language.t("orchestra.atlas.knowledge.memoryDescription")}
       />
-      <section class="atk-logbook" data-atlas-v2="project-logbook">
-        <div class="atk-section-title">
-          <h2>{language.t("orchestra.atlas.memory.projectLogbook")}</h2>
-        </div>
-        <For
-          each={logbook()}
-          fallback={<p class="atk-logbook-empty">{language.t("orchestra.atlas.knowledge.noNativeHistory")}</p>}
+      <div class="atk-tabs" role="group" aria-label={language.t("orchestra.atlas.knowledge.memoryTitle")}>
+        <button
+          type="button"
+          aria-pressed={!requestedMember()}
+          onClick={() => atlas.go(investigationHref(props.route, "memory", { checkpoint: undefined }))}
         >
-          {({ record, entry }) => (
-            <details class="atk-logbook-entry">
-              <summary>
-                <span>
-                  <strong>{entry?.shipped || record.text || language.t("orchestra.atlas.knowledge.historyLogbook")}</strong>
-                  <Show when={entry?.prId || record.at}>
-                    <span class="atk-logbook-meta">
-                      <Show when={entry?.prId}>{(prId) => <code>{prId()}</code>}</Show>
-                      <Show when={record.at}>{(at) => <time dateTime={at()}>{at()}</time>}</Show>
-                    </span>
-                  </Show>
-                </span>
-                <Icon name="chev" />
-              </summary>
-              <For each={[entry?.decisions, entry?.tradeoffs, entry?.risks, entry?.openThreads].filter(Boolean)}>
-                {(text) => <p>{text}</p>}
-              </For>
-              <Show when={record.eventId || (entry?.links ?? record.refs)?.length}>
-                <details class="atk-record-origin">
-                  <summary>
-                    {language.t("orchestra.atlas.knowledge.origin")}
-                    <Icon name="chev" />
-                  </summary>
-                  <Show when={record.eventId}>{(eventId) => <code>{eventId()}</code>}</Show>
-                  <For each={entry?.links ?? record.refs}>{(link) => <code>{link}</code>}</For>
-                </details>
-              </Show>
-            </details>
-          )}
-        </For>
-      </section>
-      <details class="atk-member-memory" open={!!requestedMember()}>
-        <summary>
-          <Icon name="agents" />
-          <span>{language.t("orchestra.atlas.knowledge.memoryMember")}</span>
-          <Icon name="chev" />
-        </summary>
+          {language.t("orchestra.atlas.reading.project")}
+        </button>
+        <button type="button" aria-pressed={!!requestedMember()} onClick={() => choose(member())}>
+          {language.t("orchestra.atlas.reading.agents")}
+        </button>
+      </div>
+      <Show when={!requestedMember()}>
+        <section class="atk-logbook" data-atlas-v2="project-logbook">
+          <div class="atk-section-title">
+            <h2>{language.t("orchestra.atlas.memory.projectLogbook")}</h2>
+          </div>
+          <For
+            each={logbook()}
+            fallback={<p class="atk-logbook-empty">{language.t("orchestra.atlas.knowledge.noNativeHistory")}</p>}
+          >
+            {({ record, entry }) => (
+              <details class="atk-logbook-entry">
+                <summary>
+                  <span>
+                    <strong>
+                      {entry?.shipped || record.text ||
+                        (entry?.prId
+                          ? language.t("orchestra.atlas.reading.deliveryEntry", { id: entry.prId })
+                          : language.t("orchestra.atlas.knowledge.historyLogbook"))}
+                    </strong>
+                    <Show when={(entry?.prId && (entry.shipped || record.text)) || record.at}>
+                      <span class="atk-logbook-meta">
+                        <Show when={entry?.shipped || record.text ? entry?.prId : undefined}>
+                          {(id) => <span>{language.t("orchestra.atlas.reading.deliveryEntry", { id: id() })}</span>}
+                        </Show>
+                        <Show when={record.at}>
+                          {(at) => {
+                            const date = new Date(at())
+                            return <time dateTime={at()}>{Number.isNaN(date.getTime()) ? at() : formatDate().format(date)}</time>
+                          }}
+                        </Show>
+                      </span>
+                    </Show>
+                  </span>
+                  <Icon name="chev" />
+                </summary>
+                <For each={[entry?.decisions, entry?.tradeoffs, entry?.risks, entry?.openThreads].filter(Boolean)}>
+                  {(text) => <p>{text}</p>}
+                </For>
+                <Show when={record.eventId || (entry?.links ?? record.refs)?.length}>
+                  <details class="atk-record-origin">
+                    <summary>
+                      {language.t("orchestra.atlas.knowledge.origin")}
+                      <Icon name="chev" />
+                    </summary>
+                    <Show when={record.eventId}>{(eventId) => <code>{eventId()}</code>}</Show>
+                    <For each={entry?.links ?? record.refs}>{(link) => <code>{link}</code>}</For>
+                  </details>
+                </Show>
+              </details>
+            )}
+          </For>
+        </section>
+      </Show>
+      <Show when={requestedMember()}>
         <nav class="atk-members" aria-label={language.t("orchestra.atlas.knowledge.memoryMember")}>
           <For each={MEMBERS}>
             {(id) => (
@@ -454,7 +477,7 @@ export function AtlasMemoryWorkspace(
             </Match>
           </Switch>
         </Show>
-      </details>
+      </Show>
     </section>
   )
 }

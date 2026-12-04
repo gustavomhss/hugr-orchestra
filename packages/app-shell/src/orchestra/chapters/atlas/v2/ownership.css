@@ -13,6 +13,17 @@
   color: var(--mx-dim);
 }
 
+.atv-ownership-scope select {
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  padding-inline: 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+  color: var(--mx-strong);
+  font-size: var(--atv-control);
+}
+
 .atv-ownership-overview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

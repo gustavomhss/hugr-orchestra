@@ -7,8 +7,7 @@
 .atk-logbook-entry {
   border-block-start: 1px solid var(--mx-line);
 }
-.atk-logbook-entry > summary,
-.atk-member-memory > summary {
+.atk-logbook-entry > summary {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -17,7 +16,7 @@
   list-style: none;
   cursor: pointer;
 }
-:is(.atk-logbook-entry, .atk-member-memory) > summary::-webkit-details-marker {
+.atk-logbook-entry > summary::-webkit-details-marker {
   display: none;
 }
 .atk-logbook-entry > summary > span {
@@ -63,20 +62,7 @@
 .atk-logbook-entry .atk-record-origin > summary {
   font-size: var(--atv-meta);
 }
-.atk-member-memory {
-  margin-block-start: 24px;
-  border-block-start: 1px solid var(--mx-line);
-}
-.atk-member-memory > summary {
-  align-items: center;
-  justify-content: flex-start;
-  color: var(--mx-dim);
-  font-size: var(--atv-control);
-}
-.atk-member-memory > summary > span {
-  flex: 1;
-}
-:is(.atk-logbook-entry, .atk-member-memory)[open] > summary > .wf-ic:last-child {
+.atk-logbook-entry[open] > summary > .wf-ic:last-child {
   rotate: 180deg;
 }
 .atk-logbook-entry > summary > .wf-ic {

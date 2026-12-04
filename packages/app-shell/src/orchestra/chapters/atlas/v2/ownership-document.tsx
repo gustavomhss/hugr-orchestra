@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js"
+import { For, Show, type JSX } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
@@ -20,6 +20,7 @@ export function AtlasOwnershipDocument(
   props: AtlasOwnershipDocumentProps & {
     territory?: AtlasOwnershipTerritory
     loading?: boolean
+    scopeControl?: JSX.Element
     onPublish?: () => void
     onManage?: () => void
   },
@@ -87,7 +88,9 @@ export function AtlasOwnershipDocument(
           <h1>{language.t("orchestra.atlas.v2.ownership")}</h1>
           <div class="atv-ownership-scope">
             <NodeKind node={props.scope} />
-            <code>{props.scope.path && props.scope.path !== "." ? props.scope.path : props.scope.title}</code>
+            <Show when={props.scopeControl} fallback={<code>{props.scope.title}</code>}>
+              {props.scopeControl}
+            </Show>
           </div>
         </div>
         <div class="atv-preparation" data-preparation-target={target().id}>

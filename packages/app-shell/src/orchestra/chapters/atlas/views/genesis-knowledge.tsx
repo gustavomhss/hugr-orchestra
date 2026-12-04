@@ -215,7 +215,7 @@ export function GenesisKnowledgeResults(props: { query: string; inline?: boolean
   )
 }
 
-function GenesisDocumentEvidence(props: { generation: string; document: IndexedGenesisDocument["document"] }) {
+export function GenesisDocumentEvidence(props: { generation: string; document: IndexedGenesisDocument["document"] }) {
   const language = useLanguage()
   return (
     <>

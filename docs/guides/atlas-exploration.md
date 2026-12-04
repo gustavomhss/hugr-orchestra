@@ -40,12 +40,13 @@ The object inspector also has an expandable relationship section. It opens indiv
 
 ## Read approved Genesis documents
 
-**Explore** opens **Knowledge**. Search for a document or observation, then open a result to read its preserved
-source excerpts. **Back to results** returns to the current search. The original approval and the source record
-remain available from the document.
+Atlas opens the **Library**. Browse by topic or search for a document or observation. Open an observation to see
+its source and select an excerpt. **Back to results** returns to the search. The original approval and source
+record remain available from the document.
 
-Open **Code map** for the repository structure, **Facts** for the project’s fact projection, **Memory** for its
-logbook, or **Ownership** for declared responsibility, policy and the ownership briefing. **Tools** contains
+Use **Code map** to investigate the repository structure. **Memory** lets you switch between the project logbook
+and agent checkpoints. **Facts** reads the project’s fact projection. In **Ownership**, choose a repository area
+to read its declared responsibility, policy and briefing. **Tools** contains
 queries, review, activity and operations. When the Genesis index cannot be verified, Knowledge shows its
 read status and offers a retry.
 

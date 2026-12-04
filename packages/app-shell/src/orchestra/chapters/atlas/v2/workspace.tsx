@@ -193,7 +193,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     if (props.active === false) return
     const labels = {
       overview: "orchestra.atlas.v2.nav.home",
-      explore: "orchestra.atlas.v2.explore",
+      explore: surface() === "knowledge" ? "orchestra.atlas.reading.nav" : "orchestra.atlas.v2.explore",
       unit: "orchestra.atlas.v2.explore",
       fact: "orchestra.atlas.workspace.facts",
       facts: "orchestra.atlas.workspace.facts",
@@ -384,7 +384,12 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
           data-atlas-experience="2"
           data-manifest-id={current().manifest.manifestId}
         >
-          <Show when={!(exploring() && surface() === "knowledge")}>
+          <Show
+            when={
+              !(exploring() && surface() === "knowledge") &&
+              !["fact", "facts", "memory"].includes(props.route.view)
+            }
+          >
             <header class="atw-investigation-bar">
               <div class="atw-project">
                 <Icon name="atlas" />
