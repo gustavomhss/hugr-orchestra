@@ -3,6 +3,23 @@
 $global:OmniQaOriginalReadLine = $function:PSConsoleHostReadLine
 $global:OmniQaReadLineSeen = $false
 $global:OmniQaReadLineTrace = $env:HUGR_QA_PSREADLINE_TRACE
+function global:Enable-OmniQaCommandTrace {
+    $global:OmniQaCommandTrace = $global:OmniQaReadLineTrace + '.command'
+    if ($null -ne $ExecutionContext.InvokeCommand.PreCommandLookupAction) {
+        [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'existing-lookup-handler' + [char]10)
+        return
+    }
+    [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'armed' + [char]10)
+    $ExecutionContext.InvokeCommand.PreCommandLookupAction = {
+        param($sender, $eventArgs)
+        if ($eventArgs.CommandName -ceq 'Write-Output') {
+            [System.IO.File]::AppendAllText($global:OmniQaCommandTrace, 'lookup' + [char]10)
+        }
+    }
+    $null = Set-PSBreakpoint -Command 'Write-Output' -Action {
+        [System.IO.File]::AppendAllText($global:OmniQaCommandTrace, 'dispatch' + [char]10)
+    }
+}
 if ((Get-Module -Name PSReadLine) -and $global:OmniQaOriginalReadLine) {
     function global:PSConsoleHostReadLine {
         if ($global:OmniQaReadLineSeen) {
@@ -21,6 +38,7 @@ if ((Get-Module -Name PSReadLine) -and $global:OmniQaOriginalReadLine) {
         }
         $marker = 'OMNI_QA_PSREADLINE returned length={0} equal={1}' -f $length, $same
         [System.IO.File]::AppendAllText($global:OmniQaReadLineTrace, $marker + [char]10)
+        if ($same) { Enable-OmniQaCommandTrace }
         $lines
     }
     [System.IO.File]::WriteAllText($global:OmniQaReadLineTrace, 'OMNI_QA_PSREADLINE armed' + [char]10)

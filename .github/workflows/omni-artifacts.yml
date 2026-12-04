@@ -15,7 +15,7 @@ permissions:
 jobs:
   windows-arm64-powershell-raw:
     name: Trace one legacy PowerShell task per language on Windows ARM64
-    if: github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-arm64-powershell-raw'
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-arm64-ps-command-trace'
     runs-on: windows-11-arm
     timeout-minutes: 25
     env:
@@ -120,6 +120,19 @@ jobs:
           test "$(rustc -vV | sed -n 's/^host: //p')" = aarch64-pc-windows-msvc
           cargo build --locked --release -p omni-fixture
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
+      - name: Calibrate both dispatch markers on native Windows PowerShell
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSEdition -ne 'Desktop') { throw 'Expected Windows PowerShell' }
+          $env:HUGR_QA_PSREADLINE_TRACE = Join-Path (Resolve-Path 'qa/out/windows-powershell-raw').Path 'calibration.readline'
+          . (Resolve-Path 'qa/workloads/windows-powershell-readline-probe.ps1').Path
+          Enable-OmniQaCommandTrace
+          $canary = Write-Output ('QA' + (40+2))
+          if ($canary -cne 'QA42') { throw 'Original command did not return its canary' }
+          $markers = Get-Content -LiteralPath ($env:HUGR_QA_PSREADLINE_TRACE + '.command')
+          if ($markers[0] -cne 'armed' -or $markers -cnotcontains 'lookup' -or $markers -cnotcontains 'dispatch') {
+              throw ('Command instrumentation calibration failed: ' + ($markers -join ', '))
+          }
       - name: Run the original legacy PowerShell task once per language
         run: target/release/omni-qa.exe --diagnose-windows-powershell
       - name: Summarize raw marker observations

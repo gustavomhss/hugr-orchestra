@@ -1,5 +1,5 @@
 // Report whether the original command's marker appears in contiguous captured bytes.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const dir = "qa/out/windows-powershell-raw" + (process.env.HUGR_QA_SUPERVISOR ? "/stock" : "");
 const prefix = "OMNI_QA_POWERSHELL_TRACE ";
@@ -22,6 +22,12 @@ function readlineBoundary(lang) {
     && /^OMNI_QA_PSREADLINE returned length=(-1|\d+) equal=(True|False)\n$/.exec(raw.slice(entered.length));
   if (!value) return { phase: "invalid" };
   return { phase: "returned", length: Number(value[1]), matchesExpected: value[2] === "True" };
+}
+
+function commandBoundary(lang) {
+  const path = dir + "/" + lang + ".readline.command";
+  if (!existsSync(path)) return [];
+  return readFileSync(path, "utf8").trim().split(/\r?\n/);
 }
 
 for (const lang of ["rust", "ts"]) {
@@ -61,6 +67,7 @@ for (const lang of ["rust", "ts"]) {
     truncated: events.some(({ truncated }) => truncated),
     eofObserved: events.some(({ kind }) => kind === "eof"),
     readline: readlineBoundary(lang),
+    commandBoundary: commandBoundary(lang),
   };
   if (events.length === 0) available = false;
 }
