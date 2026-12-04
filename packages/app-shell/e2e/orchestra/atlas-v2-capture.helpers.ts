@@ -5,7 +5,12 @@ import { atlasHref, type AtlasViewId } from "../../src/orchestra/chapters/atlas/
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import type { SyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 
-export type VisualVariant = { width: number; height: number; theme: "light" | "dark" }
+export type VisualVariant = {
+  width: number
+  height: number
+  theme: "light" | "dark"
+  locale?: "en" | "pt-BR"
+}
 export type CaptureHarness = ReturnType<typeof createCaptureHarness>
 type GeometryViolation = {
   surface: string
@@ -64,11 +69,12 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   })
   const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
   const surface = (name: string) => workspace.locator(`[data-atlas-v2="${name}"]`)
+  const closeLabel = variant.locale === "en" ? "Close" : "Fechar"
 
   async function ready() {
     await expect(workspace).toHaveAttribute("data-manifest-id", SYNTHETIC.manifest)
     await expect(page.locator("html")).toHaveAttribute("data-color-scheme", variant.theme)
-    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
+    await expect(page.locator("html")).toHaveAttribute("lang", variant.locale ?? "pt-BR")
     // A chapter can render before the shell's deferred bootstrap finishes. Each
     // deep-link capture waits for those actual reads before another document load;
     // aborting the preceding document would manufacture a Transport console error.
@@ -84,18 +90,18 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   async function panelChrome(phase: string) {
     const panel = workspace.locator(".atw-inspector")
     await expect(panel.locator(".atw-panel-head")).toBeVisible()
-    await expect(panel.getByRole("button", { name: "Fechar", exact: true })).toBeVisible()
+    await expect(panel.getByRole("button", { name: closeLabel, exact: true })).toBeVisible()
     let measurement: Record<string, unknown> | undefined
     await expect
       .poll(
         async () => {
-          const value = await panel.evaluate((element) => {
+          const value = await panel.evaluate((element, closeLabel) => {
             const main = element.closest<HTMLElement>(".atw-main")!
             const bar = element
               .closest(".atw-workspace")!
               .querySelector<HTMLElement>(":scope > .atw-investigation-bar")
             const header = element.querySelector<HTMLElement>(".atw-panel-head")!
-            const close = header.querySelector<HTMLButtonElement>('button[aria-label="Fechar"]')!
+            const close = header.querySelector<HTMLButtonElement>(`button[aria-label="${closeLabel}"]`)!
             const bounds = main.getBoundingClientRect()
             const top = Math.max(bounds.top, bar?.getBoundingClientRect().bottom ?? bounds.top, 0)
             const bottom = Math.min(bounds.bottom, innerHeight)
@@ -122,7 +128,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
               header: inside(header),
               close: inside(close),
             }
-          })
+          }, closeLabel)
           measurement = value
           return { header: value.header.usable, close: value.close.usable }
         },
@@ -303,7 +309,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   async function closePanel() {
     const panel = workspace.locator(".atw-inspector")
     await panelChrome("before-close-click")
-    await panel.getByRole("button", { name: "Fechar", exact: true }).click()
+    await panel.getByRole("button", { name: closeLabel, exact: true }).click()
     await expect(panel).toHaveCount(0)
     await returnedFocus()
   }

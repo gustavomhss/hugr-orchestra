@@ -69,6 +69,15 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
   page.on("pageerror", (error) => errors.push(error.message))
   const fixture = await setupSyntheticAtlas(page, "light", { genesis })
   const captures: { viewport: number; file: string; sha256: string; url: string; scrollTop: number }[] = []
+  async function captureReading(name: string, width = 1440) {
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    const file = `atlas-v2-library-${name}-${width}.png`
+    const path = testInfo.outputPath(file)
+    const scrollTop = await page.locator("main.atw-main").evaluate((element) => element.scrollTop)
+    const image = await page.screenshot({ path, animations: "disabled" })
+    await testInfo.attach(file, { path, contentType: "image/png" })
+    captures.push({ viewport: width, file, sha256: hash(image), url: page.url(), scrollTop })
+  }
   try {
     // No experience override: the default workspace must expose the operational entry.
     await page.goto(new URL(atlasHref("explore", "", { scope: SYNTHETIC.scope }), baseURL).href)
@@ -85,6 +94,7 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
     await expect(librarySearch).toBeVisible()
     await expect(atlas.getByRole("heading", { name: "Biblioteca Genesis", exact: true })).toBeVisible()
     await expect(explorer).toBeHidden()
+    await captureReading("overview")
     await librarySearch.fill("recorded body")
     await atlas.getByRole("link", { name: new RegExp(approved.title) }).click()
     await expect(atlas.getByRole("heading", { name: approved.title, exact: true })).toBeFocused()
@@ -93,12 +103,21 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
 
     await librarySearch.fill("preserves source identity")
     const result = atlas.getByRole("link", { name: new RegExp(observation) })
+    await expect(result).toBeVisible()
+    await captureReading("results")
     await result.click()
     const reader = atlas.locator('[data-atlas-reading="reader"]')
     await expect(reader.getByRole("heading", { name: observation, exact: true })).toBeFocused()
+    await captureReading("observation")
     const excerpt = reader.getByRole("link", { name: `${source}:18–18`, exact: true })
     await excerpt.click()
     await expect(reader.locator(".atr-code pre")).toHaveText(quote)
+    await captureReading("source")
+    await page.setViewportSize({ width: 390, height: 900 })
+    await reader.locator(".atr-code pre").scrollIntoViewIfNeeded()
+    await expect(reader.locator(".atr-code pre")).toBeInViewport()
+    await captureReading("source", 390)
+    await page.setViewportSize({ width: 1440, height: 900 })
     await reader.getByRole("link", { name: "Voltar à observação", exact: true }).click()
     await expect(excerpt).toBeFocused()
     await reader.getByRole("link", { name: "Voltar aos resultados", exact: true }).click()

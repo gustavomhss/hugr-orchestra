@@ -9,6 +9,11 @@
   --atw-gutter: clamp(16px, 3cqi, 32px);
   --atw-page-width: 1240px;
   --atw-section-gap: 24px;
+  --atw-control-gap: 12px;
+  --atw-content-padding: 20px;
+  --atw-compact-padding: 16px;
+  --atw-detail-label-width: 112px;
+  --atw-status-mark-size: 6px;
   container: atlas-frame / inline-size;
   flex-direction: column;
   min-inline-size: 0;
@@ -422,6 +427,7 @@
 /* Fact, source and preparation are contextual panels with their own reading rhythm. */
 .atw-panel,
 .atw-inspector {
+  container: atlas-panel / inline-size;
   position: sticky;
   inset-block-start: 82px;
   display: flex;
@@ -432,6 +438,7 @@
   border: 1px solid var(--atw-line-strong, var(--mx-line));
   border-radius: var(--orchestra-radius-lg);
   background: var(--mx-modal);
+  box-shadow: var(--mx-card-shadow);
   overflow: hidden;
 }
 .atw-panel-head {
@@ -443,14 +450,18 @@
   min-block-size: 54px;
   padding: 10px 16px 10px 20px;
   border-block-end: 1px solid var(--mx-line);
+  background: var(--mx-soft);
 }
 .atw-panel-head > strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.5;
   font-weight: 500;
 }
 .atw-panel-head .mx-btn.icon {
+  flex: none;
   inline-size: 32px;
   min-inline-size: 32px;
   min-block-size: 32px;
@@ -511,6 +522,7 @@
   color: inherit;
   font: var(--orchestra-font-size-sm) / 1.65 var(--mx-mono);
   overflow-wrap: anywhere;
+  word-break: normal;
 }
 .atw-note {
   color: var(--mx-dim);

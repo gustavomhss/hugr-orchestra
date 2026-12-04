@@ -40,7 +40,11 @@ const hash = (text: string) => createHash("sha256").update(text).digest("hex")
 export async function setupSyntheticAtlas(
   page: Page,
   theme: "light" | "dark",
-  options: { genesis?: typeof AtlasGenesisKnowledgeResult.Type } = {},
+  options: {
+    genesis?: typeof AtlasGenesisKnowledgeResult.Type
+    // null leaves language unselected so the application chooses its default.
+    locale?: "en" | "br" | null
+  } = {},
 ) {
   const origin = `http://127.0.0.1:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
   const directory = SYNTHETIC.directory
@@ -299,11 +303,14 @@ export async function setupSyntheticAtlas(
     })
   })
   await page.addInitScript(
-    ({ origin, directory, theme }) => {
+    ({ origin, directory, theme, locale }) => {
       localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
       localStorage.setItem("orchestra-theme-id", "oc-2")
       localStorage.setItem("orchestra-color-scheme", theme)
-      localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "br" }))
+      if (locale === null) {
+        localStorage.removeItem("orchestra.global.dat:language")
+        localStorage.removeItem("language.v1")
+      } else localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
       localStorage.setItem(
         "orchestra.global.dat:server",
         JSON.stringify({
@@ -320,7 +327,7 @@ export async function setupSyntheticAtlas(
         JSON.stringify({ home: { selection: { server: origin, directory } } }),
       )
     },
-    { origin, directory, theme },
+    { origin, directory, theme, locale: options.locale === undefined ? "br" : options.locale },
   )
   return {
     eventStream,
@@ -346,6 +353,7 @@ export async function setupSyntheticAtlas(
       kind: "synthetic-ui-fixture",
       productionStore: false,
       nativeEvidence: false,
+      localePreference: options.locale === null ? "unset" : options.locale ?? "br",
       eventScaffold: "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
       declaration:
         "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",

@@ -9,7 +9,7 @@ import { prepareOwnershipPage, startOwnershipNative } from "./atlas-ownership-na
 
 test.describe.configure({ retries: 0 })
 
-test("Atlas 2 writes reviewed Ownership files through the native HttpApi and reopens the historical receipt without rewriting @production-channel", async ({ browser }, testInfo) => {
+test("Atlas 2 writes reviewed Ownership files and recovers the historical receipt across browser and host restart without rewriting @production-channel", async ({ browser }, testInfo) => {
   test.setTimeout(600_000)
   expect(process.env.CI).toBe("true")
   expect(testInfo.config.metadata.bundle).toBe("production")
@@ -27,12 +27,13 @@ test("Atlas 2 writes reviewed Ownership files through the native HttpApi and reo
     captures, uiResponses, pageErrors,
     limits: ["Automation on an isolated source corpus; not installed Desktop or live owner data",
       "The later file edit is a test control, not a human session",
-      "Fresh browser recovery is covered; restarting the host process is not covered",
+      "Host recovery covers one graceful isolated process restart; crash and power-loss recovery are not covered",
       "Captures have no geometry audit or human visual acceptance",
       "Local materialization does not qualify Git publication or agent delivery"],
   }
   let native: Awaited<ReturnType<typeof startOwnershipNative>> | undefined
   let completed = false
+  let journalBeforeRestart: unknown
   const capture = async (page: Page, name: string) => {
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     const file = `atlas-own-native-${name}.png`
@@ -218,6 +219,57 @@ test("Atlas 2 writes reviewed Ownership files through the native HttpApi and reo
       allFileBytesAndStatUnchangedOnRecovery: true, processRestart: "NOT_COLLECTED" }
     await historical.scrollIntoViewIfNeeded()
     await capture(fresh.page, "historical-recovery")
+
+    await fresh.context.close()
+    contexts.delete(fresh.context)
+    const restarted = await native.restart()
+    expect(restarted.before).toMatchObject({ state: "completed", serverClosed: true,
+      counts: { prepare: 1, execute: 1, sessionMutations: 0 },
+      sessionsBefore: { count: 0 }, sessionsAfter: { count: 0 }, observationErrors: [] })
+    expect(restarted.ready.processId).not.toBe(binding.processId)
+    expect(restarted.ready).toMatchObject({ origin: binding.origin, directory: binding.directory,
+      projectId: binding.projectId, accessContextId: binding.accessContextId, corpusRevision: binding.corpusRevision })
+    journalBeforeRestart = restarted.before.hostJournal
+    expect(native.readReceipt()).toMatchObject({ processRestart: "REOPENED_EXISTING_STORE", seedActions: [],
+      counts: { prepare: 0, execute: 0, operationReads: 0, sessionMutations: 0 }, sessionsBefore: { count: 0 } })
+    const afterRestart = await openPage()
+    const restartActivity = afterRestart.page.waitForResponse((response) => matches(response, "/api/atlas/workspace/activity"))
+    await afterRestart.page.goto(new URL(atlasHref("activity", "", { experience: "2", scope: binding.scope,
+      target: binding.scope, own: binding.anchor, object: binding.anchor }), binding.origin).href)
+    expect(await recordResponse(await restartActivity, "Restarted host Activity read")).toMatchObject({
+      location: { directory: binding.directory, project: { id: binding.projectId } }, data: { receipts: [executed.receipt] },
+    })
+    const restartWorkspace = afterRestart.page.locator('.atw-workspace[data-atlas-experience="2"]')
+    const restartRecord = restartWorkspace.locator(`article[data-operation-id="${intent.operationId}"]`)
+    await expect(restartRecord).toHaveAttribute("data-outcome", "materialized")
+    await expect(restartRecord.getByRole("button", { name: "Abrir operação registrada", exact: true })).toBeEnabled()
+    const restartedOperation = afterRestart.page.waitForResponse((response) => matches(response,
+      `/api/atlas/workspace/operations/${encodeURIComponent(intent.operationId)}`))
+    await restartRecord.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
+    const restartBody = await recordResponse(await restartedOperation, "Restarted host opens persisted operation")
+    expect(restartBody).toMatchObject({ location: { directory: binding.directory, project: { id: binding.projectId } } })
+    expect(Schema.decodeUnknownSync(Schema.Struct({ data: AtlasHostOperationResult }))(restartBody).data)
+      .toEqual({ state: "ok", request: intent, preview, receipt: executed.receipt })
+    const restartPreparation = restartWorkspace.locator('[data-atlas-v2="host-preparation"]')
+    const restartHistorical = restartPreparation.locator('.ath-receipt[data-state="materialized"]')
+    await expect(restartWorkspace.locator(".atw-panel-head")).toContainText("Arquivos locais de Ownership")
+    await expect(restartHistorical).toContainText(intent.operationId)
+    await expect(restartHistorical.locator(".ath-reference")).toHaveText(preview.files.map((file) => file.path))
+    await expect(restartPreparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toHaveCount(0)
+    await expect(restartPreparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    await expect(restartPreparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
+    const afterRestartRecovery = preview.files.map((file) => fingerprint(binding.directory, file.path))
+    expect(afterRestartRecovery).toEqual(afterEdit)
+    expect(native.readReceipt()).toMatchObject({ counts: {
+      prepare: 0, execute: 0, operationReads: 1, sessionMutations: 0,
+    } })
+    receipt.restart = { mode: "graceful-isolated-process-restart", previousReady: restarted.previousReady,
+      ready: restarted.ready, previousHost: restarted.before, operationId: intent.operationId,
+      requestAndPreviewAndReceiptUnchanged: true, reseeded: false, afterEdit, afterRestartRecovery,
+      allFileBytesAndStatUnchangedOnRecovery: true, newPrepareRequests: 0, newExecuteRequests: 0 }
+    receipt.processRestart = "GRACEFUL_RESTART_QUALIFIED"
+    await restartHistorical.scrollIntoViewIfNeeded()
+    await capture(afterRestart.page, "restarted-host-historical-recovery")
     expect(pageErrors).toEqual([])
     completed = true
   } catch (error) {
@@ -234,10 +286,11 @@ test("Atlas 2 writes reviewed Ownership files through the native HttpApi and reo
           receipt.host = host
           if (completed) {
             expect(host).toMatchObject({ state: "completed", serverClosed: true, observationErrors: [],
-              counts: { prepare: 1, execute: 1, sessionMutations: 0 },
+              counts: { prepare: 0, execute: 0, sessionMutations: 0 },
               sessionsBefore: { count: 0 }, sessionsAfter: { count: 0 },
               hostJournal: { prepared: [expect.objectContaining({ file: expect.any(String) })],
                 operations: [expect.objectContaining({ file: expect.any(String) })] } })
+            expect(host?.hostJournal).toEqual(journalBeforeRestart)
           }
         }
       }

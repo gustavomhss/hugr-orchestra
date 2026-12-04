@@ -10,8 +10,10 @@ import { ChildProcess } from "effect/unstable/process"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
 
 export type AtlasOwnershipNativeReady = {
+  processId: number
   origin: string
   directory: string
+  historyDirectory: string
   projectId: string
   accessContextId: string
   manifestId: string
@@ -21,7 +23,7 @@ export type AtlasOwnershipNativeReady = {
 }
 
 // Run only in the Bun child. Core's import-time paths inherit the isolated environment set by the launcher.
-async function serve(checkout: string, temporary: string, receiptPath: string) {
+async function serve(checkout: string, temporary: string, receiptPath: string, previousReceiptPath?: string, corpusName = "corpus") {
   assert.equal(process.env.CI, "true")
   assert.equal(process.platform, "linux")
   assert.equal(realpathSync(checkout), realpathSync(process.env.GITHUB_WORKSPACE!))
@@ -30,8 +32,27 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
   assert.equal(process.env.ORCHESTRA_TEST_HOME, temporary)
   assert.equal(process.env.XDG_DATA_HOME, join(temporary, "data"))
   assert.equal(process.env.ORCHESTRA_DB, join(temporary, "orchestra.sqlite"))
-  const directory = join(temporary, "corpus")
-  assert.equal(existsSync(directory), false)
+  assert.match(corpusName, /^[a-z][a-z-]*$/)
+  const directory = join(temporary, corpusName)
+  const previous = previousReceiptPath ? Schema.decodeUnknownSync(Schema.Struct({
+    state: Schema.Literal("completed"), revision: Schema.String, productionStore: Schema.Literal(false),
+    ready: Schema.Struct({ processId: Schema.Number, origin: Schema.String, directory: Schema.String }),
+    corpus: Schema.Struct({
+      projectId: Schema.String, accessContextId: Schema.String, corpusRevision: Schema.String, corpusTree: Schema.String,
+      emitted: Schema.Struct({ id: Schema.String }),
+      source: Schema.Struct({ repository: Schema.String, revision: Schema.String, tree: Schema.String,
+        files: Schema.Array(Schema.Struct({ path: Schema.String, gitBlob: Schema.String, bytes: Schema.Number, sha256: Schema.String })) }),
+    }),
+  }))(JSON.parse(readFileSync(previousReceiptPath, "utf8"))) : undefined
+  assert.equal(existsSync(directory), Boolean(previous))
+  if (previous) {
+    assert.equal(previous.revision, process.env.GITHUB_SHA)
+    assert.equal(previous.ready.directory, directory)
+    assert.notEqual(previous.ready.processId, process.pid)
+    assert.equal(previous.corpus.source.revision, process.env.GITHUB_SHA)
+    for (const source of previous.corpus.source.files)
+      assert.equal(digest(readFileSync(join(directory, source.path))), source.sha256)
+  }
   const anchor = "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
   const scope = dirname(anchor)
   const requests: {
@@ -43,7 +64,10 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
     schemaVersion: 1, kind: "atlas-ownership-native-httpapi", state: "preparing",
     revision: process.env.GITHUB_SHA ?? null,
     productionStore: false, humanSessions: 0, humanAcceptance: "NOT_GRANTED",
-    processRestart: "NOT_COLLECTED", requests, observationErrors,
+    processId: process.pid, processRestart: previous ? "REOPENED_EXISTING_STORE" : "INITIAL_PROCESS", requests, observationErrors,
+    seedActions: previous ? [] : ["copy-source", "git-init", "install", "territory", "draft", "emit"],
+    previousProcess: previous ? { processId: previous.ready.processId,
+      receiptSha256: digest(readFileSync(previousReceiptPath!)) } : null,
     ports: ["openSurface.install", "openSurface.territory", "openSurface.draft", "openSurface.emit",
       "Server.createRoutes", "HttpRouter.toWebHandler", "HTTP atlas.snapshot", "HTTP atlas.own",
       "HTTP atlas.workspacePrepare", "HTTP atlas.workspaceExecute", "HTTP atlas.workspaceActivity",
@@ -53,7 +77,7 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
       "The territory and advisory fact are explicit test declarations, not human authority",
       "Local files do not prove Git publication or delivery to an agent",
       "The local HttpApi has no password; authentication is not qualified by this journey",
-      "A fresh browser context is exercised; a process restart is not exercised"],
+      "Restart coverage is a graceful isolated process replacement, not crash or power-loss recovery"],
   }
   const save = () => {
     receipt.counts = {
@@ -75,7 +99,7 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
   try {
     const { AppProcess } = await import("@orchestra/core/process")
     const { LayerNode } = await import("@orchestra/core/effect/layer-node")
-    const seed = await Effect.runPromise(Effect.gen(function* () {
+    const seed = previous?.corpus ?? await Effect.runPromise(Effect.gen(function* () {
       const processes = yield* AppProcess.Service
       const git = (cwd: string, ...args: string[]) => processes.run(ChildProcess.make("git", args, { cwd })).pipe(
         Effect.flatMap(AppProcess.requireSuccess), Effect.map((value) => value.stdout.toString("utf8").trim()),
@@ -96,7 +120,7 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
       yield* git(directory, "config", "commit.gpgsign", "false")
       yield* git(directory, "config", "core.autocrlf", "false")
       yield* git(directory, "add", "--", anchor)
-      yield* git(directory, "commit", "-q", "-m", "test(atlas): copy Ownership integration source")
+      yield* git(directory, "commit", "-q", "-m", `test(atlas): copy Ownership integration source${corpusName === "corpus" ? "" : ` for ${corpusName}`}`)
       const projectId = yield* git(directory, "rev-parse", "HEAD")
       const accessContextId = `project:${projectId}:local-project-read`
       const surface = openSurface(directory, { projectId, accessContextId })
@@ -134,7 +158,7 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
       Layer.provide(HttpServer.layerServices),
     ), { disableLogger: true })
     const server = Bun.serve({
-      hostname: "127.0.0.1", port: 0,
+      hostname: "127.0.0.1", port: previous ? Number(new URL(previous.ready.origin).port) : 0,
       async fetch(request, listener) {
         const url = new URL(request.url)
         const observed = url.pathname.startsWith("/api/")
@@ -206,7 +230,11 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
     assert.equal(snapshot.readManifest.code?.revision, seed.corpusRevision)
     assert.ok(snapshot.catalog.nodes.some((node) => node.id === anchor))
     assert.ok(snapshot.facts.some((fact) => fact.hash === seed.emitted.id))
-    const ready: AtlasOwnershipNativeReady = { origin, directory, projectId: seed.projectId,
+    if (previous) assert.equal(origin, previous.ready.origin)
+    const { AtlasWorkspace } = await import("@orchestra/core/atlas")
+    const { Global } = await import("@orchestra/core/global")
+    const history = await AtlasWorkspace.directory({ data: Global.Path.data, projectId: seed.projectId, accessContextId: seed.accessContextId }, false)
+    const ready: AtlasOwnershipNativeReady = { processId: process.pid, origin, directory, historyDirectory: history, projectId: seed.projectId,
       accessContextId: seed.accessContextId, manifestId: snapshot.readManifest.manifestId,
       corpusRevision: seed.corpusRevision, anchor, scope }
     receipt.state = "ready"
@@ -217,9 +245,6 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
     process.stdout.write(`ATLAS_OWNERSHIP_NATIVE_READY ${JSON.stringify(ready)}\n`)
     await shutdown.promise
     receipt.sessionsAfter = await sessions("sessions-after")
-    const { AtlasWorkspace } = await import("@orchestra/core/atlas")
-    const { Global } = await import("@orchestra/core/global")
-    const history = await AtlasWorkspace.directory({ data: Global.Path.data, projectId: seed.projectId, accessContextId: seed.accessContextId }, false)
     receipt.hostJournal = Object.fromEntries(["prepared", "operations"].map((kind) => {
       const root = join(history, kind)
       return [kind, !existsSync(root) ? [] : readdirSync(root).filter((file) => file.endsWith(".json")).sort().map((file) => {
@@ -254,4 +279,4 @@ function digest(value: string | Uint8Array) {
   return createHash("sha256").update(value).digest("hex")
 }
 
-if (import.meta.main) await serve(Bun.argv[2]!, Bun.argv[3]!, Bun.argv[4]!)
+if (import.meta.main) await serve(Bun.argv[2]!, Bun.argv[3]!, Bun.argv[4]!, Bun.argv[5] || undefined, Bun.argv[6])

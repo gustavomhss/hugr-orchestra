@@ -1,7 +1,17 @@
 .atlas-v2.atv-ownership-page {
+  --atv-body: var(--orchestra-font-size-lg);
+  --atv-control: var(--orchestra-font-size-md);
   max-inline-size: var(--atw-page-width, 1240px);
   margin-inline: auto;
   padding: 28px var(--atw-gutter, 30px) 48px;
+}
+
+.atv-ownership-page > .atv-page-head {
+  align-items: flex-start;
+}
+
+.atv-ownership-page .atv-page-heading {
+  flex: 1;
 }
 
 .atv-ownership-scope {
@@ -44,6 +54,7 @@
 }
 
 .atv-ownership-scope select {
+  inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
   min-block-size: 36px;
@@ -62,24 +73,30 @@
   justify-content: flex-end;
   gap: 8px;
   max-inline-size: 100%;
+  padding-block-start: calc(var(--atw-section-gap, 24px) + var(--atw-control-gap, 12px));
 }
 
 .atv-ownership-overview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 32px;
+  gap: var(--atw-section-gap, 24px);
   max-inline-size: 1240px;
   margin-inline: auto;
   margin-block-end: 24px;
-  padding: 16px var(--atw-section-gap, 24px);
+  padding: var(--atw-content-padding, 20px) var(--atw-section-gap, 24px);
   border: 1px solid var(--atv-line);
-  border-radius: var(--orchestra-radius-md);
+  border-radius: var(--orchestra-radius-lg);
   background: var(--mx-raised);
+  box-shadow: var(--mx-card-shadow);
 }
 
 .atv-ownership-overview > .atv-margin-section + .atv-margin-section {
   padding: 0;
   border: 0;
+}
+
+.atv-ownership-overview > .atv-margin-section {
+  min-inline-size: 0;
 }
 
 .atlas-v2 .atv-ownership-overview h2 {
@@ -102,12 +119,25 @@
   border-block-start: 1px solid var(--atv-line);
 }
 
-@container atlas-v2 (max-width: 620px) {
+/* The side panel must not squeeze the scope between its full path and both actions. */
+@container atlas-v2 (max-width: 940px) {
+  .atv-ownership-page > .atv-page-head {
+    flex-wrap: wrap;
+    gap: var(--atw-compact-padding, 16px);
+  }
+
+  .atv-ownership-page .atv-page-heading {
+    flex-basis: 100%;
+  }
+
   .atv-ownership-actions {
     inline-size: 100%;
     justify-content: flex-start;
+    padding-block-start: 0;
   }
+}
 
+@container atlas-v2 (max-width: 620px) {
   .atv-ownership-actions > .mx-btn {
     flex: 1 1 180px;
   }

@@ -5,6 +5,8 @@
 
 /* Knowledge and operation surfaces share the Atlas reading scale and Orchestra theme. */
 .atlas-v2.atk-page {
+  --atv-body: var(--orchestra-font-size-lg);
+  --atv-control: var(--orchestra-font-size-md);
   max-inline-size: var(--atw-page-width, 1240px);
   margin-inline: auto;
   padding: 28px var(--atw-gutter, 30px) 48px;
@@ -66,6 +68,7 @@
 .atk-heading-actions {
   flex: none;
   flex-wrap: wrap;
+  max-inline-size: 100%;
 }
 .atk-stats {
   display: grid;
@@ -195,7 +198,8 @@
 .atk-collection {
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-modal);
+  background: var(--mx-raised);
+  box-shadow: var(--mx-card-shadow);
   overflow: clip;
 }
 .atk-fact-row + .atk-fact-row,
@@ -297,6 +301,7 @@
   block-size: 13px;
 }
 .atk-fact-path code {
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 .atk-fact-extra {
@@ -362,6 +367,8 @@
 .atk-notice > span,
 .atk-error > span {
   flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atk-error {
   color: var(--mx-bad);
@@ -409,6 +416,19 @@
 .atk-applied-filter {
   margin-block-end: 16px;
   color: var(--mx-dim);
+}
+
+.atk-actions {
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: var(--atw-control-gap, 12px);
+}
+.atk-actions > :is(code, span) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.atk-actions > .mx-btn {
+  max-inline-size: 100%;
 }
 
 @container atlas-v2 (max-width: 850px) {

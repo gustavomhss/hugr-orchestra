@@ -22,7 +22,8 @@
   flex: none;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
-  background: var(--mx-modal);
+  background: var(--mx-raised);
+  box-shadow: var(--mx-card-shadow);
   color: var(--mx-dim);
 }
 .atk-event-copy {
@@ -34,6 +35,11 @@
   align-items: baseline;
   gap: 16px;
   justify-content: space-between;
+  min-inline-size: 0;
+}
+.atk-event-copy > header > :is(h2, h3) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atlas-v2 .atk-event h2 {
   font-size: var(--atv-body);
@@ -43,11 +49,18 @@
 .atk-event time {
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .atk-event-copy > code {
   display: block;
   margin-block-start: 6px;
   color: var(--mx-dim);
+  overflow-wrap: anywhere;
+}
+.atk-event-copy > .atk-actions {
+  align-items: center;
+  margin-block: calc(var(--atw-control-gap, 12px) / 2);
 }
 .atk-event-copy > details {
   margin-block-start: 10px;
@@ -60,6 +73,25 @@
   color: var(--mx-dim);
   cursor: pointer;
   list-style: none;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding-block: calc(var(--atw-control-gap, 12px) / 2);
+}
+.atk-event-copy summary::-webkit-details-marker {
+  display: none;
+}
+.atk-event-copy summary:hover {
+  color: var(--mx-strong);
+}
+.atk-event-copy details[open] > summary > .wf-ic {
+  transform: rotate(180deg);
+}
+.atk-event-copy details > .atw-source-data {
+  margin-block: calc(var(--atw-control-gap, 12px) / 2) 0;
+  padding: var(--atw-compact-padding, 16px);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
 }
 .atk-event-copy details > code {
   display: block;
@@ -198,9 +230,26 @@
 }
 .atk-receipt-state {
   display: inline-flex;
-  margin-block: 7px;
+  align-items: center;
+  gap: var(--atw-status-mark-size, 6px);
+  padding: calc(var(--atw-control-gap, 12px) / 3) calc(var(--atw-compact-padding, 16px) / 2);
+  border-radius: var(--orchestra-radius-full);
+  background: var(--mx-soft);
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
+}
+.atk-receipt-state::before {
+  content: "";
+  inline-size: var(--atw-status-mark-size, 6px);
+  block-size: var(--atw-status-mark-size, 6px);
+  flex: none;
+  border-radius: var(--orchestra-radius-full);
+  background: currentColor;
+}
+.atk-receipt-state[data-state="materialized"],
+.atk-receipt-state[data-state="delivered"] {
+  color: var(--mx-good);
 }
 .atk-receipt-state[data-state="blocked"],
 .atk-receipt-state[data-state="unknown"] {
