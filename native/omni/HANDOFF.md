@@ -47,7 +47,9 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   negativo reprovaram em QA-C. O PowerShell ecoou o comando sem `QA42` em Rust e TypeScript. O K6
   completou 1.000 tarefas por linguagem e fase com os handles no nível inicial. No mesmo runner e
   com o mesmo pacote assinado, o driver original passou duas vezes no passo nativo PowerShell e
-  reproduziu a falha duas vezes no passo Git Bash. A etapa ARM64 com shell nativo está em qualificação.
+  reproduziu a falha duas vezes no passo Git Bash. O QA original com PowerShell nativo passou.
+  Foram 498 tarefas Omni sem falhas, dez órfãos esperados detectados no negativo, nenhum processo
+  restante e K6 com zero crescimento de handles. O K4 mantém o recibo separado de `4d5b8b0`.
   [Win32 direto](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-conpty.md) ·
   [Comparação de transportes](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-vs-omni.md) ·
   [Controle K1](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-k1-observer-control.md) ·

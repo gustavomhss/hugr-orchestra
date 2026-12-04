@@ -3,8 +3,9 @@
 Current candidate `0.1.0` at `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29` passed its six-job Linux
 qualification, all 22 applicable installed SDK/runtime combinations and the four native macOS/Windows
 source contract and hardening jobs. Both Windows architectures passed every original K4 metric and retained
-their receipts before a duplicate final upload failed. The earlier native macOS K4 PID failures and the
-Windows x64 and ARM64 workloads still block integration. [Candidate matrix][Q5] · [PR #1843][Q3]
+their receipts before a duplicate final upload failed. Both original Windows workload suites and negative
+controls passed on `57f94b8` with their own signed packages. The earlier native macOS K4 PID failures and
+the final integrated evidence remain open. [Candidate matrix][Q5] · [Windows x64 QA][Q7] · [Windows ARM64 QA][Q8] · [PR #1843][Q3]
 
 Historical r23 recorded a Rust PID K4 failure of 492.515 µs against 467.452 µs on
 `27685c8ac3e9cc22296782bc61f603cfb3f410e3`. [Original r23 run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615)
@@ -130,7 +131,7 @@ Linux-candidate tarball hashes and ten consumers. The historical 14-session rece
 | --- | --- |
 | W14 and native matrix | All nine `0.1.0` tarballs are identified. Clean Node, Bun and Deno installed checks passed across the supported glibc, Darwin and Windows targets. Node and Bun passed on both musl targets. [Candidate matrix][Q5] |
 | WP-H | The native source contract and hardening workflow passed on both macOS and both Windows architectures. Candidate build proofs cover Windows PE validation, and contract scenarios cover native command lookup and environment case. [Candidate matrix][Q5] |
-| Workloads and KPIs | Linux x64 glibc full QA and original K4 passed. Both Windows original K4 lanes passed and retained receipts. Original macOS time-to-PID failures, x64 TypeScript QA-A/K6 oracle handshakes and Windows ARM64 legacy PowerShell QA-C remain open. The x64 negative control was blocked by a QA-fixture rebuild. Windows K8 needs the applicable full workload results. [Candidate evidence][Q6] |
+| Workloads and KPIs | Linux x64 glibc full QA and original K4 passed. Both Windows original K4 lanes passed on `4d5b8b0`. The full and negative QA passed for Windows x64 and ARM64 on `57f94b8`. The Windows QA receipts leave K8 pending separate exact-package K4 evidence. The original macOS time-to-PID failures remain open. [Candidate evidence][Q6] · [Windows x64 QA][Q7] · [Windows ARM64 QA][Q8] |
 | W21 prerequisites | Historical Q2/K10 has owner sign-off. REL-02/K11 design-partner evidence across at least two languages, full native gate results, npm publisher authority and per-name trusted publisher verification remain open. |
 
 A post-merge mirror proof requires the canonical merge commit, the matching root tree and the corresponding
@@ -144,7 +145,7 @@ mirror workflow run. [PR #1843][Q3] remains draft.
 | OMN-02 | Build an evidence matrix from existing receipts: exact source SHA, artifact hash/version, OS/CPU/libc, runtime and tested promises. Keep unavailable receipts and planned rows open; retain the K4 question explicitly. | PARTIAL: tarballs, source suites, K9, original measured failures and later controls reconciled at their recorded sources; full native workload matrix remains open |
 | OMN-03 | Build and pack the Linux candidate in Linux GitHub Actions with the existing scripts. Retain main/native tarballs, executable modes, hashes and file manifests. Keep Cargo, binding, optional packages and plugin versions consistent if a version change is needed. | PASS for all four Linux variants at `4d5b8b0`; exact main plus four native artifacts and receipts identified in the [candidate matrix][Q5] |
 | OMN-04 | Install the identified pair in an external Linux consumer with no Orchestra checkout. Exercise a finite command, output, typed spawn failure, timeout, streaming/tree stop and the documented PTY case. Run the existing applicable contract/release checks; retain logs and artifact identity. Execute the new guide's examples against the same source or packed entry. | PASS for four-target applicable source suites and installed SDK: 50 common cases, eight Node Worker controls and eight literal Node guide executions; full workloads are scoped to x64 glibc |
-| OMN-05 | Complete the current release support matrix using applicable existing receipts or later authorized jobs. Musl, macOS and Windows claims need their own artifacts and evidence. Record Node/Bun/Deno support separately; Deno has no musl build in the existing matrix. The owner authorized the four native macOS/Windows runners on 2026-12-03. | PARTIAL: 22 applicable K9 combinations and all four macOS/Windows source lanes passed; macOS K4 and Windows workload qualification remain open |
+| OMN-05 | Complete the current release support matrix using applicable existing receipts or later authorized jobs. Musl, macOS and Windows claims need their own artifacts and evidence. Record Node/Bun/Deno support separately; Deno has no musl build in the existing matrix. The owner authorized the four native macOS/Windows runners on 2026-12-03. | PARTIAL: 22 applicable K9 combinations, four macOS/Windows source lanes and both Windows workload suites passed on their recorded inputs. macOS K4 and final package evidence remain open. |
 | OMN-06 | Reconcile README, package descriptions, installation instructions and guarantees with the qualified artifact. Resolve the declared K4/WP-H requirements and prove the mirror matches the canonical candidate source. Freeze the release receipt and exact tarball list. | PARTIAL: exact tarball inventory reconciled; full native KPIs, post-merge mirror identity and publication prerequisites remain open |
 | OMN-07 | Present the concrete version, package names, tarballs and CI receipts for the existing owner publication step. After approval, publish platform packages before the main package and use the canonical Orchestra tag route. This step is not executed by preparing or merging this document. | NOT_RUN: no registry upload or release tag |
 
@@ -214,3 +215,5 @@ Neither path promises ownership of every process already on a user's computer.
 [Q4]: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799
 [Q5]: ../../../native/omni/docs/evidence/qualification-2026-12-03/runs/4d5b8b/package-matrix.md
 [Q6]: ../../../native/omni/docs/evidence/qualification-2026-12-03/runs/4d5b8b/README.md
+[Q7]: ../../../native/omni/docs/evidence/qualification-2026-12-03/runs/57f94b8/windows-x64-qa.md
+[Q8]: ../../../native/omni/docs/evidence/qualification-2026-12-03/runs/57f94b8/windows-arm64-qa.md

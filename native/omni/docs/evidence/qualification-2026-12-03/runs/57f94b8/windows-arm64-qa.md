@@ -95,6 +95,34 @@ The original comparison ZIP `15813919002` has 13 CRC-clean members, 10,788 bytes
 `3739af9924121067c84991ff92df5089b1674651ef3e0037d30dc48187c426f1`.
 [Comparison artifact](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47278913908/artifacts/15813919002)
 
+## Native step revalidation
+
+Run `47279528510` rebuilt the same source and passed the artifact controls and K9 with Node
+22.23.5, Bun 1.4.5 and Deno 2.9.6. The new native tarball has 1,974,857 bytes and SHA-256
+`1213916017a18598435cc64f69d2e3c71ad826e47f74bc2ffc00574642222e94`. All six declared file hashes
+matched the staged files and the installed receipts. The main tarball is byte-identical to the
+earlier main tarball. The three rebuilt Omni PE files differ from the preceding build only in
+the same 24 timestamp and debug identifier bytes per file. The six other members are identical.
+[Staged build](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47279528510/artifacts/15815082919)
+· [Tarballs and K9 receipts](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47279528510/artifacts/15815033263)
+
+The original full workload and negative control passed in the native PowerShell step. The two
+focused Rust regression tests for the TypeScript injection receipt passed in the same job.
+[Hosted job](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47279528510/job/144861602513)
+
+| Check | Qualified result |
+| --- | --- |
+| Full | 20 invocations, 249 Omni tasks per language, zero Omni faults or leftovers. Exit 0 in 1,270.860 s. |
+| Negative | 20 invocations, 217 Omni tasks per language. Ten injected orphans observed, five in Rust and five in TypeScript, with zero extra orphans or leftovers. Expected exit 1 in 760.152 s. |
+| K6 | Each language completed 1,000 tasks per phase with zero host and supervisor handle growth. |
+| Custody | All 94 input identities and both source trees matched after each phase. All 48 output sizes and SHA-256 hashes matched. |
+
+The retained ZIP `15816963134` has 65 CRC-clean members, 5,644,307 bytes and SHA-256
+`2e4435520fa5a784fa192658666768aea0a51ab57bf5ebcdbb70dac4d84d8838`.
+The QA receipt records K8 `PENDING_SEPARATE_K4`. The original K4 verdict remains associated with
+the earlier `4d5b8b0` package and its distinct hashes.
+[QA evidence ZIP](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47279528510/artifacts/15816963134)
+
 ## Binary comparison with the original Windows K4 packages
 
 I compared the uncompressed members of the earlier native tarballs with `57f94b8`, on ARM64

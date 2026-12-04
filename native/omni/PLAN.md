@@ -756,8 +756,9 @@ O controle paralelo no Windows x64 confirma a janela de relógio na injeção Ty
 `57f94b8` passou no QA original x64, incluindo os dez órfãos do negativo. O controle ARM64 elaborado com Grok
 observou lookup, despacho e o marcador no shell instrumentado. O QA-C original ARM64 reprovou em `57f94b8`
 no PowerShell legado, nas duas linguagens e fases. No mesmo runner, o passo Git Bash reproduziu a falha
-duas vezes e o passo PowerShell passou duas vezes com os mesmos binários. O QA completo e o negativo do
-Windows ARM64 estão em revalidação via passo nativo. O K4 do macOS segue aberto.
+duas vezes e o passo PowerShell passou duas vezes com os mesmos binários. Com o passo nativo, o QA completo
+e o negativo ARM64 passaram. Os recibos do K4 Windows têm a identidade distinta de `4d5b8b0`.
+O K4 do macOS segue aberto.
 [Registros e execuções](HANDOFF.md#controles-em-paralelo)
 
 ### Histórico dos pacotes de trabalho
