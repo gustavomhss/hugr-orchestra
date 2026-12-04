@@ -22,6 +22,7 @@ on:
           - windows-wire-control
           - native-source
           - windows-workload-control
+          - macos-pid-control
 
 permissions:
   contents: read
@@ -346,10 +347,15 @@ jobs:
           test "$(node -p process.arch)" = x64
           mkdir -p dist/omni qa/out/windows-workload-identity
           cp -R "dist/observed/dist/omni/$HUGR_PROOF_ID" dist/omni/
+          package_version="$(node -p 'require("./bindings/node/package.json").version')"
+          mkdir -p dist/observed/dist/npm/native
+          (
+            cd dist/observed/dist/npm/tarballs
+            tar -xzf "hugr-omni-$HUGR_PROOF_ID-$package_version.tgz" -C ../native
+          )
           node -e '
             const assert = require("node:assert/strict");
             const { createHash } = require("node:crypto");
-            const { execFileSync } = require("node:child_process");
             const { readFileSync } = require("node:fs");
             const id = process.env.HUGR_PROOF_ID;
             const source = process.env.HUGR_PINNED_PACKAGE_HEAD;
@@ -357,15 +363,12 @@ jobs:
             const packed = "./dist/observed/dist/npm";
             const proof = require("./" + stage + "/proof.json");
             const receipts = ["node", "bun", "deno"].map(rt => require(packed + "/proofs/" + id + "-" + rt + ".json"));
-            const version = require("./bindings/node/package.json").version;
-            const tgz = "hugr-omni-" + id + "-" + version + ".tgz";
             const hash = bytes => createHash("sha256").update(bytes).digest("hex");
             const files = ["hugr_omni.node", "hugr-omni-supervisor.exe", "hugr-omni-service.exe", "conpty.dll", "OpenConsole.exe", "LICENSE-Microsoft-ConPTY.txt"];
             assert.equal(proof.source.headSHA, source);
             assert.equal(proof.checks.vendorConpty.scope, "windows-distribution");
             for (const name of files) {
-              const bytes = execFileSync("tar", ["-xzOf", tgz, "package/" + name], { cwd: packed + "/tarballs", maxBuffer: 16 * 1024 * 1024 });
-              const digest = hash(bytes);
+              const digest = hash(readFileSync(packed + "/native/package/" + name));
               assert.equal(hash(readFileSync(stage + "/" + name)), digest, name);
               assert.equal(proof.sha256[name], digest, name);
               for (const installed of receipts) {
@@ -396,6 +399,56 @@ jobs:
             native/omni/qa/out/windows-workload-identity/
             native/omni/qa/out/windows-node-repl-task-control/
             native/omni/qa/out/windows-editor-task-control/
+          if-no-files-found: warn
+          retention-days: 30
+
+  macos-pid-control:
+    name: Paired macOS PID phase diagnostic (${{ matrix.cpu }})
+    if: inputs.scope == 'macos-pid-control' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, cpu: arm64, id: darwin-arm64 }
+          - { os: macos-15-intel, cpu: x64, id: darwin-x64 }
+    env:
+      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      HUGR_PROOF_ID: ${{ matrix.id }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.HUGR_PROOF_HEAD }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: ${{ matrix.cpu }}
+      - name: Build exact instrumented inputs outside K4
+        env:
+          EXPECTED_CPU: ${{ matrix.cpu }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+          test "$(git rev-parse HEAD^)" = d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e
+          test "$(node -p process.arch)" = "$EXPECTED_CPU"
+          node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
+          cargo build --locked --release -p omni-fixture
+          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target
+      - name: Trace paired Rust and Node fixture starts without running K4
+        run: node scripts/k4-macos-pid-trace.mjs target/release/omni-fixture target/release/omni-qa qa/out/macos-pid-phase
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-macos-pid-control-${{ matrix.cpu }}-${{ env.HUGR_PROOF_HEAD }}
+          path: |
+            native/omni/qa/out/macos-pid-phase/
+            native/omni/dist/omni/${{ matrix.id }}/proof.json
           if-no-files-found: warn
           retention-days: 30
 
