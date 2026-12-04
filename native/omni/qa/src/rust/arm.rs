@@ -277,9 +277,14 @@ impl OmniProc {
         let writing = async { self.child.write(data).await.map_err(|e| e.to_string()) };
         match &mut self.terminal {
             Some(terminal) => {
-                terminal
+                terminal.trace_bytes("input", data.as_bytes(), 0);
+                let result = terminal
                     .during(&mut self.out, &self.child, &mut self.seen, writing, None)
-                    .await
+                    .await;
+                if result.is_ok() {
+                    terminal.trace_event("input-accepted");
+                }
+                result
             }
             None => writing.await,
         }

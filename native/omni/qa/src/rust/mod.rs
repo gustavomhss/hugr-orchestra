@@ -37,6 +37,19 @@ pub fn main(args: &[String]) -> ExitCode {
             return ExitCode::from(3);
         }
     };
+    let trace = args.get(2).map(std::path::Path::new);
+    if trace.is_some_and(|path| {
+        !cfg!(all(windows, target_arch = "aarch64"))
+            || std::env::var("GITHUB_ACTIONS").as_deref() != Ok("true")
+            || std::env::var("RUNNER_ARCH").as_deref() != Ok("ARM64")
+            || workload != "QA-C"
+            || arm != Arm::Omni
+            || !setup.inject
+            || !path.is_absolute()
+    }) {
+        eprintln!("omni-qa runner: the Node REPL trace requires the hosted ARM64 negative QA-C control");
+        return ExitCode::from(3);
+    }
     let rt = match tokio::runtime::Builder::new_multi_thread()
         .worker_threads(4)
         .enable_all()
@@ -58,7 +71,7 @@ pub fn main(args: &[String]) -> ExitCode {
         match workload.as_str() {
             "QA-A" => suites::tests(&mut runner).await,
             "QA-B" => suites::dev_server(&mut runner).await,
-            "QA-C" => term::shells(&mut runner).await,
+            "QA-C" => term::shells(&mut runner, trace).await,
             "QA-D" => misbehave::all(&mut runner).await,
             "QA-E" => agent::agent_loop(&mut runner).await,
             "K4" => perf::spawn_overhead(&runner).await,

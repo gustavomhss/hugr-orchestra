@@ -113,13 +113,18 @@ async fn consume(
 ) -> Result<bool, String> {
     let Some(chunk) = chunk else {
         terminal.ended = true;
+        terminal.trace_event("eof");
         return Ok(false);
     };
     let chunk = chunk?;
+    terminal.trace_bytes("output", chunk.text.as_bytes(), chunk.lost);
     let replies = terminal.feed(&chunk.text, chunk.lost);
+    terminal.trace_repl_phase("screen-after-output");
     seen.push(&chunk.text);
     for reply in replies? {
+        terminal.trace_bytes("terminal-reply", reply.as_bytes(), 0);
         bounded(until, writer.write(&reply)).await?;
+        terminal.trace_event("terminal-reply-accepted");
     }
     Ok(true)
 }
