@@ -276,3 +276,22 @@ O desenho aplicou a exploração de alternativas do
 e as referências de fluxo e acabamento do
 [Impeccable](https://github.com/pbakaus/impeccable/tree/c3f11b6c3eb7b1476aba3220d0cf45d2fa76aeb5/skill/reference).
 O aceite humano continua reservado às sessões previstas.
+
+A revisão técnica da fonte `6a242454962b12b6ca0f3a556012f53884e21d39`
+executou o percurso novo no renderer local do Orchestra Desktop. A leitura
+reproduziu o acervo Genesis arquivado e conferido por SHA-256. A busca levou da
+observação ao trecho em `native/omni/bindings/node/npm/README.md`, e o retorno
+preservou a consulta. A janela de 860 px exibiu a biblioteca no tema escuro sem
+transbordamento horizontal. A aba Projeto em Memória abriu quatro entradas
+nativas. Facts informou que a projeção estava indisponível. Ownership abriu e
+reportou falha na leitura do briefing. A falha de transporte da leitura ao
+vivo do Genesis e o retorno de foco no Playwright continuam pendentes.
+
+As capturas permanecem locais. Identidades registradas para conferência:
+
+| Captura | SHA-256 |
+| --- | --- |
+| Biblioteca clara | `3749569531299447ea928c34fa90abf5187f00ecb8313637087680ebefb7b72d` |
+| Biblioteca escura, 860 px | `d9defbefc367d547210ceb5721ccfb62c41646a1af78e543e6df0c85ed4c290c` |
+| Trecho de fonte | `fc7cbdac19ce249c57b79dc0d713ef9b9d15836d6ac2f4053fc488adfbfc1c11` |
+| Memória do projeto | `44f817e60c7dc9bd19cced970784f06b74081273605b1406a2b1cd3584dd077a` |
