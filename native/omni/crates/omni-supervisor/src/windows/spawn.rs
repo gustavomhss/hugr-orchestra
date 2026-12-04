@@ -274,7 +274,9 @@ fn env_block(env: &[(Vec<u8>, Vec<u8>)]) -> Result<Vec<u16>, Failure> {
 
     // UTF-16 uses no more code units than the input uses bytes, plus '=' and NUL for each record.
     let capacity = env.iter().fold(2usize, |size, (name, value)| {
-        size.saturating_add(name.len()).saturating_add(value.len()).saturating_add(2)
+        size.saturating_add(name.len())
+            .saturating_add(value.len())
+            .saturating_add(2)
     });
     let mut block = Vec::with_capacity(capacity);
     let mut entries = Vec::with_capacity(env.len());
@@ -301,7 +303,10 @@ fn env_block(env: &[(Vec<u8>, Vec<u8>)]) -> Result<Vec<u16>, Failure> {
     }
     let upper = |c: &u16| if (97..=122).contains(c) { c - 32 } else { *c };
     let order = |a: &Entry, b: &Entry| {
-        block[a.start..a.name_end].iter().map(upper).cmp(block[b.start..b.name_end].iter().map(upper))
+        block[a.start..a.name_end]
+            .iter()
+            .map(upper)
+            .cmp(block[b.start..b.name_end].iter().map(upper))
     };
     if !entries.is_sorted_by(|a, b| !order(a, b).is_gt()) {
         // Equal folded names retain their original order, including duplicate records.
