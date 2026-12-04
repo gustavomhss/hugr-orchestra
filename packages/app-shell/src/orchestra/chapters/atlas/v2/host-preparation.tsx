@@ -76,6 +76,16 @@ export function AtlasHostPreparation(props: {
   const stale = () => (state.draft?.preview.manifestId ?? props.input.expectedManifestId) !== props.currentManifestId
   const ownership = () => props.input.kind === "ownership"
   const confirmed = () => state.draft?.receipt?.state === "delivered" || state.draft?.receipt?.state === "materialized"
+  const outcomeTitle = () =>
+    language.t(
+      state.draft?.receipt?.state === "blocked"
+        ? "orchestra.atlas.knowledge.receiptBlocked"
+        : state.draft?.receipt?.state === "materialized"
+          ? "orchestra.atlas.host.materialized"
+          : state.draft?.receipt?.state === "delivered"
+            ? "orchestra.atlas.host.delivered"
+            : "orchestra.atlas.host.uncertainTitle",
+    )
   const replaceDraft = (draft: AtlasHostDraft | undefined) =>
     batch(() => {
       // Store's object merge must never carry an old receipt or pinned intent into a different preview.
@@ -180,7 +190,12 @@ export function AtlasHostPreparation(props: {
     } catch (error) {
       if (controller.signal.aborted || !request.active || key() !== id) return
       console.error("Atlas host preparation failed", error)
-      setState("error", language.t("orchestra.atlas.host.prepareFailed"))
+      setState(
+        "error",
+        language.t(
+          ownership() ? "orchestra.atlas.host.ownershipPrepareFailed" : "orchestra.atlas.host.prepareFailed",
+        ),
+      )
     } finally {
       if (request.active && request.controller === controller && key() === id) setState("preparing", false)
     }
@@ -296,9 +311,32 @@ export function AtlasHostPreparation(props: {
         )}
       </p>
       <ol class="ath-stages" aria-label={language.t("orchestra.atlas.host.stages")}>
-        <For each={["prepare", "validate", "deliver"] as const}>
+        <For
+          each={
+            ownership()
+              ? (["prepare", "review", "writeFiles"] as const)
+              : (["prepare", "validate", "deliver"] as const)
+          }
+        >
           {(stage, index) => (
-            <li data-complete={index() === 0 ? !!state.draft : index() === 1 ? confirmed() : confirmed()}>
+            <li
+              data-complete={
+                index() === 0
+                  ? !!state.draft
+                  : ownership()
+                    ? index() === 1
+                      ? !!state.draft?.intent
+                      : state.draft?.receipt?.state === "materialized"
+                    : confirmed()
+              }
+              aria-current={
+                ownership() &&
+                !confirmed() &&
+                index() === (!state.draft ? 0 : !state.draft.intent ? 1 : 2)
+                  ? "step"
+                  : undefined
+              }
+            >
               <span>{index() + 1}</span>
               {language.t(`orchestra.atlas.host.stage.${stage}`)}
             </li>
@@ -339,7 +377,11 @@ export function AtlasHostPreparation(props: {
           <Icon name="info" />
           <p>
             {language.t(
-              props.currentManifestId ? "orchestra.atlas.host.stale" : "orchestra.atlas.host.readUnavailable",
+              !props.currentManifestId
+                ? "orchestra.atlas.host.readUnavailable"
+                : ownership() && state.uncertain
+                  ? "orchestra.atlas.host.ownershipReadingChanged"
+                  : "orchestra.atlas.host.stale",
             )}
           </p>
           <Show when={!props.operationId && !state.draft?.intent}>
@@ -391,7 +433,13 @@ export function AtlasHostPreparation(props: {
         {(draft) => (
           <>
             <div class="ath-summary">
-              <span class="atw-eyebrow">{language.t("orchestra.atlas.host.preview")}</span>
+              <span class="atw-eyebrow">
+                {ownership() && draft().intent
+                  ? state.executing
+                    ? language.t("orchestra.atlas.host.executing")
+                    : outcomeTitle()
+                  : language.t("orchestra.atlas.host.preview")}
+              </span>
               <h3>{draft().preview.target}</h3>
               <Show when={draft().preview.member}>
                 <span class="ath-member">
@@ -447,7 +495,9 @@ export function AtlasHostPreparation(props: {
             <Show when={draft().preview.prompt}>
               <details class="ath-prompt" open>
                 <summary>
-                  {language.t("orchestra.atlas.host.contextContent")}
+                  {language.t(
+                    ownership() ? "orchestra.atlas.host.ownershipContent" : "orchestra.atlas.host.contextContent",
+                  )}
                   <Icon name="chev" />
                 </summary>
                 <pre>{draft().preview.prompt}</pre>
@@ -577,25 +627,19 @@ export function AtlasHostPreparation(props: {
                 <section class="ath-receipt" data-state={receipt().state} role="status">
                   <Icon name={confirmed() ? "checkc" : "info"} />
                   <div>
-                    <h3>
-                      {language.t(
-                        receipt().state === "blocked"
-                          ? "orchestra.atlas.host.executeBlocked"
-                          : confirmed()
-                            ? ownership()
-                              ? "orchestra.atlas.host.materialized"
-                              : "orchestra.atlas.host.delivered"
-                            : "orchestra.atlas.host.uncertainTitle",
-                      )}
-                    </h3>
+                    <h3>{outcomeTitle()}</h3>
                     <p>
-                      {receipt().reason ??
+                      {receipt().reason ||
                         language.t(
-                          receipt().started
-                            ? "orchestra.atlas.host.started"
-                            : ownership()
-                              ? "orchestra.atlas.host.localFiles"
-                              : "orchestra.atlas.host.waitingSession",
+                          receipt().state === "unknown"
+                            ? "orchestra.atlas.host.uncertain"
+                            : receipt().state === "blocked"
+                              ? "orchestra.atlas.host.blockedReceipt"
+                              : receipt().state === "materialized"
+                                ? "orchestra.atlas.host.localFiles"
+                                : receipt().started
+                                  ? "orchestra.atlas.host.started"
+                                  : "orchestra.atlas.host.waitingSession",
                         )}
                     </p>
                     <code>{receipt().operationId}</code>

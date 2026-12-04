@@ -2,18 +2,20 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.recoveryDescription":
     "Inspect the original preparation and recorded outcome. This view restores an existing operation without preparing a new one.",
   "orchestra.atlas.host.readUnavailable":
-    "The current catalog is unavailable. This operation retains its original context; the host checks the conditions needed for reconciliation.",
+    "The current catalog is unavailable. This operation retains its original sources; the host checks the conditions needed for reconciliation.",
   "orchestra.atlas.host.openOperation": "Open recorded operation",
   "orchestra.atlas.host.operationUnavailable":
     "This operation could not be restored. Retry its recorded identity before creating another operation.",
   "orchestra.atlas.host.contextDescription":
     "Prepare the working context for a specific agent. Review the exact content and its sources before creating a session.",
   "orchestra.atlas.host.ownershipDescription":
-    "Review the native ownership export and the exact files it will write. The result records what was materialized locally.",
+    "Prepare the local Ownership files for this object. Review their content before writing them to the working tree.",
   "orchestra.atlas.host.resumeDescription":
     "Review the selected memory, its original context and the current rules before continuing in a new session.",
   "orchestra.atlas.host.stages": "Preparation stages",
   "orchestra.atlas.host.stage.prepare": "Prepare",
+  "orchestra.atlas.host.stage.review": "Review",
+  "orchestra.atlas.host.stage.writeFiles": "Write files",
   "orchestra.atlas.host.stage.validate": "Validate",
   "orchestra.atlas.host.stage.deliver": "Deliver",
   "orchestra.atlas.host.member": "Agent receiving the context",
@@ -21,10 +23,16 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.currentMemory": "Start with current memory",
   "orchestra.atlas.host.stale":
     "The current reading has changed. This preview retains its original sources. Prepare a new preview to use the new reading.",
+  "orchestra.atlas.host.ownershipReadingChanged":
+    "The current reading has changed. This operation retains its original files and sources. Reconcile the same operation to confirm the result.",
   "orchestra.atlas.host.refreshReading": "Prepare from the current reading",
   "orchestra.atlas.host.prepareBlocked": "The sources do not support this preparation. Review the reason below.",
   "orchestra.atlas.host.prepareFailed": "Could not prepare the context. Try again when the connection is available.",
+  "orchestra.atlas.host.ownershipPrepareFailed":
+    "Could not prepare the local files. Try preparing the preview again.",
   "orchestra.atlas.host.executeBlocked": "The operation was not confirmed. Review the reason before continuing.",
+  "orchestra.atlas.host.blockedReceipt":
+    "This receipt records a blocked operation. It does not confirm any changes.",
   "orchestra.atlas.host.uncertain":
     "The result could not be confirmed. Reconcile this same operation before starting another one.",
   "orchestra.atlas.host.reason": "Recorded reason",
@@ -43,6 +51,7 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.previousSession": "Original session",
   "orchestra.atlas.host.operation": "Operation",
   "orchestra.atlas.host.contextContent": "Context to deliver",
+  "orchestra.atlas.host.ownershipContent": "Ownership content",
   "orchestra.atlas.host.replaceFile": "Replace existing file",
   "orchestra.atlas.host.createFile": "Create file",
   "orchestra.atlas.host.before": "Before",
@@ -67,25 +76,27 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.waitingSession": "The session is ready with the reviewed context.",
   "orchestra.atlas.host.openSession": "Open session",
   "orchestra.atlas.host.activityError":
-    "Could not load delivery receipts. The recorded memory remains available below.",
+    "Could not load operation receipts. The recorded memory remains available below.",
 }
 
 export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.recoveryDescription":
     "Consulte a preparação de origem e o resultado registrado. Esta área restaura uma operação existente sem preparar outra.",
   "orchestra.atlas.host.readUnavailable":
-    "O catálogo atual está indisponível. Esta operação conserva seu contexto de origem; o host verifica as condições necessárias para reconciliá-la.",
+    "O catálogo atual está indisponível. Esta operação conserva suas fontes de origem; o host verifica as condições necessárias para reconciliá-la.",
   "orchestra.atlas.host.openOperation": "Abrir operação registrada",
   "orchestra.atlas.host.operationUnavailable":
     "Não foi possível restaurar esta operação. Consulte novamente sua identidade registrada antes de criar outra operação.",
   "orchestra.atlas.host.contextDescription":
     "Prepare o contexto de trabalho para um agente. Revise o conteúdo e suas fontes antes de criar uma sessão.",
   "orchestra.atlas.host.ownershipDescription":
-    "Revise a exportação nativa de ownership e os arquivos que serão gravados. O resultado registra o que foi materializado localmente.",
+    "Prepare os arquivos locais de Ownership para este objeto. Revise o conteúdo antes de gravá-los na árvore de trabalho.",
   "orchestra.atlas.host.resumeDescription":
     "Revise a memória selecionada, seu contexto de origem e as regras atuais antes de continuar em uma nova sessão.",
   "orchestra.atlas.host.stages": "Etapas da preparação",
   "orchestra.atlas.host.stage.prepare": "Preparar",
+  "orchestra.atlas.host.stage.review": "Revisar",
+  "orchestra.atlas.host.stage.writeFiles": "Gravar arquivos",
   "orchestra.atlas.host.stage.validate": "Validar",
   "orchestra.atlas.host.stage.deliver": "Entregar",
   "orchestra.atlas.host.member": "Agente que receberá o contexto",
@@ -93,11 +104,17 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.currentMemory": "Iniciar com a memória atual",
   "orchestra.atlas.host.stale":
     "A leitura atual mudou. Esta prévia conserva suas fontes de origem. Prepare outra prévia para usar a nova leitura.",
+  "orchestra.atlas.host.ownershipReadingChanged":
+    "A leitura atual mudou. Esta operação conserva seus arquivos e fontes de origem. Reconcilie a mesma operação para confirmar o resultado.",
   "orchestra.atlas.host.refreshReading": "Preparar a partir da leitura atual",
   "orchestra.atlas.host.prepareBlocked": "As fontes não permitem esta preparação. Confira o motivo abaixo.",
   "orchestra.atlas.host.prepareFailed":
     "Não foi possível preparar o contexto. Tente novamente quando a conexão estiver disponível.",
+  "orchestra.atlas.host.ownershipPrepareFailed":
+    "Não foi possível preparar os arquivos locais. Tente preparar a prévia novamente.",
   "orchestra.atlas.host.executeBlocked": "A operação não foi confirmada. Confira o motivo antes de continuar.",
+  "orchestra.atlas.host.blockedReceipt":
+    "Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração.",
   "orchestra.atlas.host.uncertain":
     "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
   "orchestra.atlas.host.reason": "Motivo registrado",
@@ -116,6 +133,7 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.previousSession": "Sessão de origem",
   "orchestra.atlas.host.operation": "Operação",
   "orchestra.atlas.host.contextContent": "Contexto a entregar",
+  "orchestra.atlas.host.ownershipContent": "Conteúdo de Ownership",
   "orchestra.atlas.host.replaceFile": "Substituir arquivo existente",
   "orchestra.atlas.host.createFile": "Criar arquivo",
   "orchestra.atlas.host.before": "Antes",
@@ -140,5 +158,5 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.waitingSession": "A sessão está pronta com o contexto revisado.",
   "orchestra.atlas.host.openSession": "Abrir sessão",
   "orchestra.atlas.host.activityError":
-    "Não foi possível carregar os recibos de entrega. A memória registrada continua disponível abaixo.",
+    "Não foi possível carregar os recibos de operação. A memória registrada continua disponível abaixo.",
 }

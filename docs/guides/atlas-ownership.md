@@ -18,15 +18,35 @@ object, investigation scope, impact origin and context target.
 from the map's inspector, the original object remains selected. The button always opens exploration; use the
 main navigation to return to **Facts** or **Memory** after entering from those sections.
 
-## Prepare work for the intended object
+## Prepare local files for the intended object
 
 The workspace bar owns **Context target** and **Prepare context**. Reading a file's Ownership does not change
 that target. When a preview is retained, **Reopen preview** restores the same preparation and its original object.
 
-**Prepare publication** in the Ownership header opens preparation for the object identified by its name and
-complete path. Choose **Prepare preview** to inspect the returned export and proposed files. Writing those
-files is a separate **Write reviewed files** action. Changing the Ownership selection preserves the retained
-preview; choose **Prepare publication** on the newly selected object to prepare its own export.
+**Prepare local files** in the Ownership header opens **Local Ownership files** for the object identified by
+its name and complete path. The stages are **Prepare**, **Review** and **Write files**. Choose **Prepare preview**
+to inspect the proposed files. Expand each file to review its content and whether it will be created or replaced.
+The source reading and operation identity remain available under **Sources and identity**.
+
+**Write reviewed files** requests the local write after your review. Opening a preview does not mark review or
+writing as complete. The write stage completes only when the receipt confirms the local files. Commit, branch
+publication, pull request and delivery to an agent remain separate actions with their own evidence.
+
+Changing the Ownership selection preserves the retained preview. Choose **Prepare local files** on the newly
+selected object to prepare its own files. The investigation's context target remains unchanged.
+
+If preview preparation fails, its error identifies the local files and lets you try preparing the preview again.
+After a write is requested, read the recorded outcome before deciding what to do next:
+
+| Recorded outcome | Meaning and next action |
+| --- | --- |
+| **Local files confirmed** | The receipt records the confirmed local write of the listed files. Git publication and delivery to a session remain separate. |
+| **Result not yet confirmed** | The write is not confirmed. **Reconcile operation** uses the same operation and original intent to resolve its outcome; a newer reading does not replace its files or sources. |
+| **Operation blocked** | The receipt records a block and shows its reason when supplied. It does not confirm changes. Review the available evidence before discarding the preparation and starting another one. |
+
+Close and reopen the panel to continue with the retained preparation. **Activity** lists the operation as
+**Local Ownership files** and can reopen its recorded identity, including when the current catalog is unavailable.
+Reopening a confirmed receipt does not revalidate the files' current content or write them again.
 
 **Declare territory** is also available in this header when the project store is writable. Its form starts
 from the selected Ownership scope. These object-specific actions remain available in narrow windows.

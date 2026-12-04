@@ -136,7 +136,7 @@ export function AtlasOwnershipDocument(
           <div class="atv-ownership-actions">
             <Show when={props.onPublish}>
               <Btn
-                label={language.t("orchestra.atlas.knowledge.preparePublication")}
+                label={language.t("orchestra.atlas.knowledge.prepareOwnershipFiles")}
                 icon="fact"
                 onClick={() => props.onPublish?.()}
               />

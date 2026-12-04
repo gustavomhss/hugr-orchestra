@@ -40,7 +40,7 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
       impact: SYNTHETIC.anchor,
     })
 
-    const publication = ownership.getByRole("button", { name: "Preparar publicação", exact: true })
+    const publication = ownership.getByRole("button", { name: "Preparar arquivos locais", exact: true })
     const territory = ownership.getByRole("button", { name: "Declarar território", exact: true })
     await expect(publication).toBeVisible()
     await expect(publication).toBeEnabled()

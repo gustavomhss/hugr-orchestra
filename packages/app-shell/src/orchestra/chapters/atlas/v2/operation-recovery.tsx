@@ -58,7 +58,13 @@ export function AtlasOperationRecovery(props: { operationId: string; host: Atlas
       <header class="atn-header">
         <div>
           <span class="atw-eyebrow">Atlas</span>
-          <h1>{language.t("orchestra.atlas.host.openOperation")}</h1>
+          <h1>
+            {language.t(
+              input()?.kind === "ownership"
+                ? "orchestra.atlas.knowledge.operationOwnership"
+                : "orchestra.atlas.host.openOperation",
+            )}
+          </h1>
           <p>{language.t("orchestra.atlas.host.recoveryDescription")}</p>
         </div>
         <Btn

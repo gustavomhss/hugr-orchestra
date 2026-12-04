@@ -145,6 +145,15 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     if (query.hostKind === "resume") return
     return { kind: "context", scope: query.prepare ?? ".", member: "backend", expectedManifestId }
   }
+  const preparationTitle = () => {
+    // A restored operation owns its type; hostKind may still describe an earlier URL selection.
+    const input = preparationInput()
+    return input?.kind === "ownership"
+      ? "orchestra.atlas.knowledge.operationOwnership"
+      : input
+        ? "orchestra.atlas.workspace.preparation"
+        : "orchestra.atlas.host.openOperation"
+  }
   const resume = (selection: AtlasResumeSelection) => {
     rememberPanelOrigin()
     atlas.setQuery({
@@ -563,7 +572,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                   <strong ref={(element) => (focus.heading = element)} tabindex="-1">
                     {language.t(
                       preparationOpen()
-                        ? "orchestra.atlas.workspace.preparation"
+                        ? preparationTitle()
                         : props.route.query.fact
                           ? "orchestra.atlas.workspace.facts"
                           : "orchestra.atlas.workspace.source",
