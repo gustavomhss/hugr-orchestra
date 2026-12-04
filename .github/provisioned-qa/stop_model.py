@@ -111,25 +111,30 @@ def wait_for_start(executable, args, count):
             detail_png, _, detail = g.capture("stop-process-control-expanded-error")
             g.record(CASE, "Read expanded process_control error", "fail", detail[-5500:], detail_png)
             raise g.Blocked(f"process_control failed before creating {executable} ({detail_png}).")
-        permission = g.locate(words, "Permission required", (295, 450, 1350, 1038))
-        if permission:
-            prompt = g.locate(words, "Requested", (295, permission[1] + 20, 1350, 1038))
+        if "permissionrequired" in g.normalize(screen):
+            label_area = (330, 897, 445, 921)
+            label_crop = g.crop_words(png, label_area, scale=4, psm=7)
+            prompt = g.locate(label_crop, "Requested", label_area)
             if prompt is None:
-                time.sleep(0.8)
-                continue
-            field = (max(295, prompt[0] - 60), prompt[1] + 7,
-                     min(g.WIDTH, prompt[0] + 330), prompt[1] + 30)
+                prompt = g.locate(words, "Requested", (295, 625, 1150, 1038))
+            if prompt is None:
+                raise g.Blocked(f"The approval card had no readable Requested field ({png}).")
+            field = (max(295, prompt[0] - 41), prompt[1] + 8,
+                     min(g.WIDTH, prompt[0] + 224), prompt[1] + 25)
             rendered = g.crop_words(png, field, scale=4, psm=7)
             command = " ".join(word["text"] for word in rendered).strip()
             if command != expected:
                 g.record(CASE, "Read the requested executable from the permission card", "fail",
                          f"Expected {expected!r}; approval showed {command!r}.", png)
                 raise g.Blocked(f"The unapproved command did not match the provisioned executable ({png}).")
-            buttons = (295, prompt[1] + 55, 1525, 1048)
-            confirmation = g.locate(words, "Allow once", buttons)
+            button_crop = (977, prompt[1] + 77, 1069, prompt[1] + 105)
+            button_words = g.crop_words(png, button_crop, scale=4, psm=7)
+            confirmation = g.locate(button_words, "Allow once", button_crop)
             if confirmation is None:
-                confirmation = g.locate(g.crop_words(png, buttons, scale=3, psm=6), "Allow once", buttons)
-            if confirmation is not None and not approval_clicked:
+                confirmation = g.locate(words, "Allow once", (295, prompt[1] + 55, 1525, 1048))
+            if confirmation is None:
+                raise g.Blocked(f"Could not read the one-time approval button ({png}).")
+            if not approval_clicked:
                 g.click_xy(*confirmation)
                 g.record(CASE, "Approve the exact workload once in Chat", "pass", expected, png)
                 approval_clicked = True
