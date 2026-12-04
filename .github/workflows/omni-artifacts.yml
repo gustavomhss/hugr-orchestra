@@ -253,6 +253,7 @@ jobs:
       - name: Run unchanged PowerShell prompt and QA42 over native Win32 ConPTY
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
+          New-Item -ItemType Directory -Force 'qa/out' | Out-Null
           $out = Join-Path (Get-Location).Path 'qa/out/windows-arm64-direct'
           $helper = Join-Path $env:RUNNER_TEMP 'omni-win32-direct-conpty.exe'
           $powershell = (Get-Command powershell.exe -CommandType Application | Select-Object -First 1).Source
