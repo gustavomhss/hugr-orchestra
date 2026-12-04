@@ -17,6 +17,7 @@ on:
         options:
           - static
           - macos-qa
+          - macos-intel-qa-fixed
           - macos-packages
           - windows-qa
           - windows-x64-qa-fixed
@@ -34,6 +35,8 @@ on:
           - windows-arm64-conpty-k1
           - windows-arm64-original-conpty-ab
           - windows-arm64-qa-parent-ab
+          - windows-arm64-ownership-cause
+          - windows-arm64-node-repl-cause
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -54,6 +57,113 @@ permissions:
   actions: read
 
 jobs:
+  windows-arm64-qa-causes:
+    name: Windows ARM64 ${{ inputs.scope }}
+    if: (inputs.scope == 'windows-arm64-ownership-cause' || inputs.scope == 'windows-arm64-node-repl-cause') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: windows-11-arm
+    timeout-minutes: 20
+    env:
+      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      HUGR_DIAGNOSTIC_HEAD: ${{ inputs.variant }}
+      OMNI_CAUSE_SCOPE: ${{ inputs.scope }}
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.variant }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: arm64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: omni-final-qualification-evidence-win32-arm64-msvc-721b8df9660734ec2e1cf05439acc939053d3389
+          run-id: 47371946118
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/omni-qa-evidence
+      - name: Observe the affected original case with the recorded stage
+        run: |
+          if ($env:RUNNER_ARCH -cne 'ARM64' -or (node -p 'process.arch') -cne 'arm64') { throw 'Native ARM64 required' }
+          if ($env:HUGR_PROOF_HEAD -cne '721b8df9660734ec2e1cf05439acc939053d3389' -or
+              (git rev-parse HEAD^) -cne $env:HUGR_PROOF_HEAD -or (git rev-parse HEAD) -cne $env:HUGR_DIAGNOSTIC_HEAD) {
+            throw 'Exact QA source and its diagnostic child required'
+          }
+          $files = @(git diff --name-only $env:HUGR_PROOF_HEAD HEAD)
+          if (!$files.Count -or @($files | Where-Object { !($_.StartsWith('native/omni/qa/')) }).Count) {
+            throw 'Diagnostic must only change the QA harness'
+          }
+          $archive = Join-Path $env:RUNNER_TEMP 'omni-qa-evidence'
+          $stage = Join-Path $archive 'dist/omni/win32-arm64-msvc'
+          $fixture = Join-Path $archive 'target/release/omni-fixture.exe'
+          $qaReceipt = Get-Content -Raw (Join-Path $archive 'qa/out/qa-ci/receipt.json') | ConvertFrom-Json
+          $proof = Get-Content -Raw (Join-Path $stage 'proof.json') | ConvertFrom-Json
+          if ($qaReceipt.source.head -cne $env:HUGR_PROOF_HEAD -or $qaReceipt.github.runId -cne '47371946118' -or
+              $qaReceipt.github.runAttempt -cne '1' -or $qaReceipt.target -cne 'win32-arm64-msvc' -or
+              $proof.source.headSHA -cne $env:HUGR_PROOF_HEAD -or $proof.id -cne $qaReceipt.target -or
+              $proof.checks.vendorConpty.scope -cne 'windows-distribution') { throw 'Archived stage identity mismatch' }
+          function Assert-Sha256($path, $expected) {
+            if ((Get-FileHash -Algorithm SHA256 $path).Hash.ToLowerInvariant() -cne $expected) {
+              throw ('Archived input identity mismatch: ' + $path)
+            }
+          }
+          Assert-Sha256 $fixture $qaReceipt.identityBefore.fixture.sha256
+          Assert-Sha256 (node -p 'process.execPath') $qaReceipt.identityBefore.node.sha256
+          Assert-Sha256 (Join-Path $stage 'proof.json') $qaReceipt.identityBefore.artifactProof.sha256
+          foreach ($file in $proof.sha256.PSObject.Properties) {
+            Assert-Sha256 (Join-Path $stage $file.Name) $file.Value
+          }
+          rustup set default-host aarch64-pc-windows-msvc
+          rustup toolchain install --no-self-update
+          if ((rustc -vV) -cnotcontains 'host: aarch64-pc-windows-msvc') { throw 'Unexpected Rust host' }
+          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item $fixture 'target/release/omni-fixture.exe'
+          $env:HUGR_QA_ADDON = Join-Path $stage 'hugr_omni.node'
+          $env:HUGR_QA_SUPERVISOR = Join-Path $stage 'hugr-omni-supervisor.exe'
+          $output = (New-Item -ItemType Directory 'qa/out/windows-arm64-cause').FullName
+          $cell = Join-Path $output 'cell'
+          $command = if ($env:OMNI_CAUSE_SCOPE -eq 'windows-arm64-ownership-cause') {
+            '--diagnose-arm64-ts-k6-ownership'
+          } else {
+            '--diagnose-arm64-rust-node-repl'
+          }
+          $receiptName = if ($env:OMNI_CAUSE_SCOPE -eq 'windows-arm64-ownership-cause') { 'result.json' } else { 'receipt.json' }
+          $PSNativeCommandUseErrorActionPreference = $false
+          & ./target/release/omni-qa.exe $command $cell
+          $caseExit = $LASTEXITCODE
+          Assert-Sha256 'target/release/omni-fixture.exe' $qaReceipt.identityBefore.fixture.sha256
+          foreach ($file in $proof.sha256.PSObject.Properties) {
+            Assert-Sha256 (Join-Path $stage $file.Name) $file.Value
+          }
+          [ordered]@{
+            qualifying = $false
+            source = $env:HUGR_PROOF_HEAD
+            diagnostic = $env:HUGR_DIAGNOSTIC_HEAD
+            originalArtifact = 15863978786
+            scope = $env:OMNI_CAUSE_SCOPE
+            run = $env:GITHUB_RUN_ID
+            attempt = $env:GITHUB_RUN_ATTEMPT
+            exitCode = $caseExit
+            fixtureSha256 = $qaReceipt.identityBefore.fixture.sha256
+            stage = $proof.sha256
+          } | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 (Join-Path $output 'identity.json')
+          if ($caseExit -notin @(0,1) -or !(Test-Path (Join-Path $cell $receiptName))) {
+            throw 'The affected case did not produce an interpretable receipt'
+          }
+          exit 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-${{ inputs.scope }}
+          path: native/omni/qa/out/windows-arm64-cause/
+          if-no-files-found: error
+          retention-days: 30
+
   macos-k4-node-phases:
     name: macOS ARM64 Node spawn phase diagnostic
     if: inputs.scope == 'macos-k4-node-phases' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
@@ -761,7 +871,7 @@ jobs:
 
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","final-macos-arm64","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: contains(fromJSON('["macos-qa","macos-intel-qa-fixed","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","final-macos-arm64","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -797,13 +907,15 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","final-macos-arm64","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
+    if: contains(fromJSON('["macos-qa","macos-intel-qa-fixed","macos-packages","windows-qa","windows-x64-qa-fixed","windows-arm64-qa-fixed","windows-qualification","final-qualification","final-macos-arm64","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
     strategy:
       fail-fast: false
       matrix:
         include: >-
           ${{ fromJSON(inputs.scope == 'final-macos-arm64' &&
             '[{"id":"darwin-arm64","os":"xcode-27","build":"native","runtimes":"node bun deno"}]' ||
+            inputs.scope == 'macos-intel-qa-fixed' &&
+            '[{"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"}]' ||
             inputs.scope == 'final-qualification' &&
             '[{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
               {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
@@ -840,7 +952,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: ${{ (inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || startsWith(inputs.scope, 'final-')) && '22.23.5' || '22' }}
+          node-version: ${{ (inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || inputs.scope == 'macos-intel-qa-fixed' || startsWith(inputs.scope, 'final-')) && '22.23.5' || '22' }}
           architecture: ${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
 
       - name: Artifact gate controls
@@ -928,6 +1040,14 @@ jobs:
       - name: Clean install and run (${{ matrix.runtimes }})
         run: for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs $rt; done
 
+      - name: Match the Mac Intel package already measured by K4
+        if: inputs.scope == 'macos-intel-qa-fixed'
+        run: |
+          LC_ALL=C shasum -a 256 -c <<'SHA256'
+          cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12  dist/npm/tarballs/hugr-omni-0.1.0.tgz
+          d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1  dist/npm/tarballs/hugr-omni-darwin-x64-0.1.0.tgz
+          SHA256
+
       - name: Upload npm-${{ matrix.id }}
         uses: actions/upload-artifact@v4
         with:
@@ -943,6 +1063,20 @@ jobs:
         run: |
           cargo build --locked --release --workspace --bins
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
+
+      - name: Verify the Intel scheduling controls and previously measured inputs
+        id: intel_qa_preflight
+        if: inputs.scope == 'macos-intel-qa-fixed'
+        run: |
+          test "$(LC_ALL=C shasum -a 256 "$(node -p process.execPath)" | awk '{print $1}')" = 25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db
+          LC_ALL=C shasum -a 256 -c <<'SHA256'
+          55c101820051ed0f255b89b200655b6052cf5a94e6d90f2ebe4d4383e34f04e4  target/release/omni-fixture
+          dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709  dist/omni/darwin-x64/hugr_omni.node
+          8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981  dist/omni/darwin-x64/hugr-omni-supervisor
+          0f4cc7636e9c7a70665122655985df1cc873723034b62a72420a580de1830eb5  dist/omni/darwin-x64/hugr-omni-service
+          SHA256
+          cargo fmt --manifest-path qa/Cargo.toml -- --check
+          node --test scripts/qa-ci.test.mjs
 
       - name: Prime the original QA build recipes before recording Windows input identity
         if: inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || (inputs.scope == 'final-qualification' && runner.os == 'Windows')
@@ -1016,7 +1150,7 @@ jobs:
           retention-days: 30
 
       - name: Full native workloads and real orphan control (Rust and Node)
-        if: ${{ matrix.id != 'win32-arm64-msvc' && inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
+        if: ${{ matrix.id != 'win32-arm64-msvc' && inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' && (inputs.scope != 'macos-intel-qa-fixed' || steps.intel_qa_preflight.outcome == 'success') }}
         run: node scripts/qa-ci.mjs
 
       # Use the documented Windows step shell. Git Bash reproduces the legacy PowerShell QA-C timeout on ARM64.
