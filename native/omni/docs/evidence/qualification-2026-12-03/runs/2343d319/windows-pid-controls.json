@@ -1,0 +1,316 @@
+{
+  "schema": "hugr-omni-derived-windows-pid-controls-v1",
+  "qualifying": false,
+  "controls": [
+    {
+      "runId": 47232616309,
+      "workflowSource": "223accdb3dfcbb30d5f900b5c13781d81fe4483d",
+      "pairedPhase": "watcher",
+      "targets": [
+        {
+          "target": "x64",
+          "jobId": 144703363325,
+          "archive": {
+            "id": 15786424049,
+            "sha256": "8e5f44413b2bf8a6f94fb706d9a8fa07fb14823fa3012591517bc1d4a56df8e9",
+            "bytes": 17028,
+            "expiresAt": "2027-01-03T00:04:23Z"
+          },
+          "sourceA": "da87d358af61366e538acdd88faab539f832a4c0",
+          "sourceB": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "binarySha256": {
+            "omni-a/native/omni/target/release/examples/windows_pid_trace.exe": "5e194cd33af56ac88680464fbc180afbf5ab0810929fbd0d3685abcf3458a824",
+            "omni-a/native/omni/target/release/hugr-omni-supervisor.exe": "a49ed026710b01199e6fc9ebaa684610b493ba7d9abcf68bdaa785db86593041",
+            "omni-b/native/omni/target/release/examples/windows_pid_trace.exe": "4ff6756b71933341b6f7f5be8a7a328f937992b45b9680394d73846bd0f48ca0",
+            "omni-b/native/omni/target/release/hugr-omni-supervisor.exe": "904016620f95b2221c1fa297aff6e964bae5fda1d702ed227a5eaa6e8c64d6f3",
+            "omni-a/native/omni/target/release/omni-fixture.exe": "68fb6afefaa45b97a66eb07c334aceccf3f521cb7d049e8a302f3201bbf57f23"
+          },
+          "archivedFiles": [
+            {
+              "entry": "a/host-4468.tsv",
+              "bytes": 18152,
+              "sha256": "bfd364108f03955b8c562aa0f6c94514e50c4709d851da394f49d4d63302afc8"
+            },
+            {
+              "entry": "a/samples.tsv",
+              "bytes": 771,
+              "sha256": "d5d68554accdc9898f7abf31c0e3a42e2ac7b024d85d4d396b7253aed7c96c3b"
+            },
+            {
+              "entry": "a/supervisor-7064.tsv",
+              "bytes": 20445,
+              "sha256": "d82bcf9840262a09e0fe143e713a31d71d2ffa6794f06cf141331494b9e99b47"
+            },
+            {
+              "entry": "b/host-7816.tsv",
+              "bytes": 18135,
+              "sha256": "ffb0f4fdc569492e9d59ddb79e315f940444f64de8804e295b411e265176bc7d"
+            },
+            {
+              "entry": "b/samples.tsv",
+              "bytes": 775,
+              "sha256": "7e1c6b7b6dd1aab30e65e85ca454f685f2424bb87852b48ded82660fe77b51c2"
+            },
+            {
+              "entry": "b/supervisor-3128.tsv",
+              "bytes": 20415,
+              "sha256": "868ec609c12666121c65af1f79e1118cadfb443fc44a01a6ecb1b78b9847587e"
+            },
+            {
+              "entry": "identity.txt",
+              "bytes": 760,
+              "sha256": "ba3a60aaebcc2f3bbfb74a0f6f0b7794e019a32a2d23cd906f35360080d12b38"
+            }
+          ],
+          "samplesPerArm": 48,
+          "warmupsExcluded": 8,
+          "measuredPerArm": 40,
+          "unit": "microseconds",
+          "measured": {
+            "a": {
+              "phaseP50Us": 38.6,
+              "endToEndP50Us": 1481.8
+            },
+            "b": {
+              "phaseP50Us": 14.4,
+              "endToEndP50Us": 1416.8
+            }
+          },
+          "p50BMinusA": {
+            "phaseUs": -24.2,
+            "endToEndUs": -65.0
+          }
+        },
+        {
+          "target": "arm64",
+          "jobId": 144703364202,
+          "archive": {
+            "id": 15788020141,
+            "sha256": "043be60e7d6bf992e4ebf1cb2e224e03f8dc2bfe99f3be0a9ee392d3b66a2494",
+            "bytes": 17261,
+            "expiresAt": "2027-01-03T00:04:30Z"
+          },
+          "sourceA": "da87d358af61366e538acdd88faab539f832a4c0",
+          "sourceB": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "binarySha256": {
+            "omni-a/native/omni/target/release/examples/windows_pid_trace.exe": "2c201535c72982e9ebcbdfae52ef5e12332dde651f19496fcaa105a24e9a77c2",
+            "omni-a/native/omni/target/release/hugr-omni-supervisor.exe": "f582254dfd36d0cde8d5b0454164a1ef7afda2664955f009c9ddad096d7dd520",
+            "omni-b/native/omni/target/release/examples/windows_pid_trace.exe": "1825bc39fd5ff9ba638fbdd8073dfdf663d381044e6765ef0413bba777259952",
+            "omni-b/native/omni/target/release/hugr-omni-supervisor.exe": "9ca3ba978ee1cc056ae9b4c8f3e9b07ab7f72fcd2ff201f25d55aec280e172a2",
+            "omni-a/native/omni/target/release/omni-fixture.exe": "62aae4b72138875efba617fc43827c861241a983398eb9e29ec291ae4e6880c8"
+          },
+          "archivedFiles": [
+            {
+              "entry": "a/host-3396.tsv",
+              "bytes": 18298,
+              "sha256": "42564176334a65c20982d524882c467da55769927b7d86ccf11933d741af0599"
+            },
+            {
+              "entry": "a/samples.tsv",
+              "bytes": 778,
+              "sha256": "96091c9b5c0baa68e49b63e2dbbdf8c1f31b77561996c1378b04765cda9d308f"
+            },
+            {
+              "entry": "a/supervisor-2432.tsv",
+              "bytes": 20633,
+              "sha256": "3c89611e2cb66e83d78980ae4412edf479a493a3c3cc4780ba3116625256a5be"
+            },
+            {
+              "entry": "b/host-10116.tsv",
+              "bytes": 18811,
+              "sha256": "cbcb4f0f5dfca6c1a74153bb0fe4d9e7ed875dd8e33f4855842316f87fde410a"
+            },
+            {
+              "entry": "b/samples.tsv",
+              "bytes": 778,
+              "sha256": "4628bd0d9d5c7756dcf49f33f5f1b693934cdad82f6c94e95644c11caa800338"
+            },
+            {
+              "entry": "b/supervisor-6932.tsv",
+              "bytes": 20609,
+              "sha256": "a79e617a10f06b6265abdc033a6ce4065c35219de69a95a7cc8559b85192c649"
+            },
+            {
+              "entry": "identity.txt",
+              "bytes": 762,
+              "sha256": "9b0085a8c6b0e2aa219ea2f547aff50d0fc7df7428697b9335fcc23bdb215734"
+            }
+          ],
+          "samplesPerArm": 48,
+          "warmupsExcluded": 8,
+          "measuredPerArm": 40,
+          "unit": "microseconds",
+          "measured": {
+            "a": {
+              "phaseP50Us": 43.1,
+              "endToEndP50Us": 2958.3
+            },
+            "b": {
+              "phaseP50Us": 8.7,
+              "endToEndP50Us": 2825.1
+            }
+          },
+          "p50BMinusA": {
+            "phaseUs": -34.4,
+            "endToEndUs": -133.2
+          }
+        }
+      ]
+    },
+    {
+      "runId": 47233997816,
+      "workflowSource": "db6739184a55e1c6563a8435f495e017eb274e80",
+      "pairedPhase": "supervisorEnv",
+      "targets": [
+        {
+          "target": "x64",
+          "jobId": 144708167613,
+          "archive": {
+            "id": 15787651767,
+            "sha256": "874ee6695257030c2320d450f84b5dbf4f0642b51b4b0debbb8ea7902a886bef",
+            "bytes": 16835,
+            "expiresAt": "2027-01-03T00:13:10Z"
+          },
+          "sourceA": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "sourceB": "512bdf441ffa77de02c336cd10a4a6066cccae14",
+          "binarySha256": {
+            "omni-a/native/omni/target/release/examples/windows_pid_trace.exe": "160e0523aa2f39bfc271e156e2d049cd31fccfbd37267a7b9b794876ec2edd22",
+            "omni-a/native/omni/target/release/hugr-omni-supervisor.exe": "80604845846d58a318a0c3dae586320b931b839f887c29ddb16ec4dae5d30081",
+            "omni-b/native/omni/target/release/examples/windows_pid_trace.exe": "a52d0cce609b681d97a84709cb306f9dc029bfa9da00a85958e57ca3c0b9825b",
+            "omni-b/native/omni/target/release/hugr-omni-supervisor.exe": "373850b6f0b8304b8a386a80e5aabb0381f3e99710ded808402727086279f6bc",
+            "omni-a/native/omni/target/release/omni-fixture.exe": "766ccb8b64990c82cb7e8ccb4a14b9fadfd8319eb7bdd39bcca5688c9defdbf8"
+          },
+          "archivedFiles": [
+            {
+              "entry": "a/host-3040.tsv",
+              "bytes": 18058,
+              "sha256": "3377b402b5ce169e79cab483d5116c65fab858c929ee4414210571f94530c5ed"
+            },
+            {
+              "entry": "a/samples.tsv",
+              "bytes": 773,
+              "sha256": "699333d84a55ec31b9c2be9addb685b76fdf8486abcc3f3360eefe06a8c7b25d"
+            },
+            {
+              "entry": "a/supervisor-3832.tsv",
+              "bytes": 20319,
+              "sha256": "5586ed3837c5057e0745748c1e15a3f0699a954088d87929c2e53e94b83e9e33"
+            },
+            {
+              "entry": "b/host-1496.tsv",
+              "bytes": 18060,
+              "sha256": "11f44a3a36e6e57a8483def95fb34add0dd58cb2f4199930e0078dadb87eac35"
+            },
+            {
+              "entry": "b/samples.tsv",
+              "bytes": 772,
+              "sha256": "09f55b3cef36a9f4e4253dc36df9b727b2692f6aa8152e48c7a1956bf4017046"
+            },
+            {
+              "entry": "b/supervisor-3844.tsv",
+              "bytes": 20310,
+              "sha256": "cfd936a7b6257c5277207552129e240acdc8d00522cff9a0670d5dc2f0ae636e"
+            },
+            {
+              "entry": "identity.txt",
+              "bytes": 760,
+              "sha256": "19aa966f284800a6bc3439680c8992e57af59f1e47d77c5dd50ffb40394681e6"
+            }
+          ],
+          "samplesPerArm": 48,
+          "warmupsExcluded": 8,
+          "measuredPerArm": 40,
+          "unit": "microseconds",
+          "measured": {
+            "a": {
+              "phaseP50Us": 69.3,
+              "endToEndP50Us": 1076.2
+            },
+            "b": {
+              "phaseP50Us": 40.0,
+              "endToEndP50Us": 1041.4
+            }
+          },
+          "p50BMinusA": {
+            "phaseUs": -29.3,
+            "endToEndUs": -34.8
+          }
+        },
+        {
+          "target": "arm64",
+          "jobId": 144708167244,
+          "archive": {
+            "id": 15787686875,
+            "sha256": "5ae87b4ba84b65c2355cb76e0a6769e355d718152d16af02c77caa11ac76995f",
+            "bytes": 17180,
+            "expiresAt": "2027-01-03T00:13:47Z"
+          },
+          "sourceA": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "sourceB": "512bdf441ffa77de02c336cd10a4a6066cccae14",
+          "binarySha256": {
+            "omni-a/native/omni/target/release/examples/windows_pid_trace.exe": "85759ad3e9d3cc5dc9db9f2a37e407d94ee375e4fdf7c1f837d6f39ab2d78381",
+            "omni-a/native/omni/target/release/hugr-omni-supervisor.exe": "daa3e730643e563f9a6cd60bd93a49e248fb58a24cc3a3e558b5b556a94f3633",
+            "omni-b/native/omni/target/release/examples/windows_pid_trace.exe": "9f5a0385b318d1f1c85e2b24d44234f219ee6ec965e71913918ad30c38cce590",
+            "omni-b/native/omni/target/release/hugr-omni-supervisor.exe": "072e3f1f9e4b861ef782f6f538611a708631673901b2b46b68b93780aeddef96",
+            "omni-a/native/omni/target/release/omni-fixture.exe": "ec68d053c1d4011de715eb158294d218425d20aa57935e1a407e65a4c81ef9a2"
+          },
+          "archivedFiles": [
+            {
+              "entry": "a/host-8424.tsv",
+              "bytes": 18292,
+              "sha256": "bf753137d8e569d476e8ec7280c8780fa98cd54a6edf772322185f0f5b27b4ff"
+            },
+            {
+              "entry": "a/samples.tsv",
+              "bytes": 781,
+              "sha256": "6e743f8ce4ec29234b5aeaa91cea4ae7729da10de36c9be04abdf71d781a5b82"
+            },
+            {
+              "entry": "a/supervisor-6480.tsv",
+              "bytes": 20625,
+              "sha256": "7e6b5a6b65b7552c0c0f03ecafd7b2e3848f369d09dd9d2575268a36b49a3ca4"
+            },
+            {
+              "entry": "b/host-1516.tsv",
+              "bytes": 18273,
+              "sha256": "e6cf9dda5c69c0c919a261ee49bc219ab188870aa116a9f257aef92b18eb17aa"
+            },
+            {
+              "entry": "b/samples.tsv",
+              "bytes": 781,
+              "sha256": "1fe94f2dd569cb78c4b491bb24b42fb7f0f66d1a35e28d4e26168d433fd24a3f"
+            },
+            {
+              "entry": "b/supervisor-9968.tsv",
+              "bytes": 20601,
+              "sha256": "1ea6a761784225c360241d53a2a99d633cce876c57bc272e511f5fe7aaa3267a"
+            },
+            {
+              "entry": "identity.txt",
+              "bytes": 762,
+              "sha256": "9ab300c8cc08545d8e8f0abe7115f1eba207219653bb9e2f293dc80c29cdb19b"
+            }
+          ],
+          "samplesPerArm": 48,
+          "warmupsExcluded": 8,
+          "measuredPerArm": 40,
+          "unit": "microseconds",
+          "measured": {
+            "a": {
+              "phaseP50Us": 52.8,
+              "endToEndP50Us": 2475.1
+            },
+            "b": {
+              "phaseP50Us": 24.2,
+              "endToEndP50Us": 2473.0
+            }
+          },
+          "p50BMinusA": {
+            "phaseUs": -28.6,
+            "endToEndUs": -2.1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -66,6 +66,26 @@ The [run records](runs.json) hold both workflows' identities, individual jobs, s
 The five available Linux ZIPs match the official SHA-256 values. [Earlier Linux baseline ef927b0](../ef927b0/README.md)
 remains a separately verified six-job PASS, including original K4 and full and negative QA.
 
+## Windows PID phase diagnostics
+
+Two instrumented A/B controls ran separately from original K4. Each arm recorded 48 samples. The summaries discard
+the first eight, join the remaining host and supervisor observations by request and child PID, and compare the p50s
+of the same phase. All 48 joins per arm and the phase and end-to-end p50s were independently checked against the original
+TSV files. The [derived receipt](windows-pid-controls.json) records both source commits, executable hashes, job IDs,
+ZIP digests and member hashes. Its retained fields contain timings and file identities.
+
+| Control | Host | Phase A → B, µs | End to end A → B, µs | Original ZIP |
+| --- | --- | ---: | ---: | --- |
+| Watcher setup | Windows x64 | 38.6 → 14.4 | 1,481.8 → 1,416.8 | [15786424049](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232616309/artifacts/15786424049) |
+| Watcher setup | Windows arm64 | 43.1 → 8.7 | 2,958.3 → 2,825.1 | [15788020141](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232616309/artifacts/15788020141) |
+| Supervisor environment | Windows x64 | 69.3 → 40.0 | 1,076.2 → 1,041.4 | [15787651767](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47233997816/artifacts/15787651767) |
+| Supervisor environment | Windows arm64 | 52.8 → 24.2 | 2,475.1 → 2,473.0 | [15787686875](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47233997816/artifacts/15787686875) |
+
+The environment control used the watcher variant as its control source. Each row measures its own hosts and
+instrumented build pair. The phase deltas are nonqualifying and the original Windows K4 results retain their verdicts.
+[Watcher run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232616309) ·
+[Environment run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47233997816)
+
 ## Owner decisions
 
 - The approved C-ENV-01 amendment allows the OS to supply the single optional
