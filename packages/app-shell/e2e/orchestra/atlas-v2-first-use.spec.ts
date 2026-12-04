@@ -20,8 +20,33 @@ for (const variant of [
       await expect(library.getByRole("status")).toContainText("Nenhum corpus aprovado")
       await library.getByRole("link", { name: "Descobrir por onde começar", exact: true }).click()
       const home = h.surface("home-workspace")
-      const overview = page.locator('[data-atlas-v2="navigation"]').getByRole("link", { name: "Visão geral", exact: true })
-      await expect(overview).toBeVisible()
+      const navigation = page.locator('[data-atlas-v2="navigation"]')
+      const overview = navigation.getByRole("link", { name: "Visão geral", exact: true, includeHidden: true })
+      const navigationToggle = navigation.locator("[data-atlas-nav-toggle]")
+      if (variant.width === 390) {
+        await expect(navigationToggle).toBeVisible()
+        await expect(navigationToggle).toContainText("Visão geral")
+        await expect(navigationToggle).toHaveAttribute("aria-expanded", "false")
+        await expect(overview).toBeHidden()
+        expect(await navigation.evaluate((element) => element.getBoundingClientRect().height)).toBeLessThanOrEqual(64)
+        const originalUrl = page.url()
+        await navigationToggle.focus()
+        await page.keyboard.press("Enter")
+        await expect(navigationToggle).toHaveAttribute("aria-expanded", "true")
+        await expect(overview).toBeVisible()
+        await overview.focus()
+        await page.keyboard.press("Escape")
+        await expect(navigationToggle).toHaveAttribute("aria-expanded", "false")
+        await expect(navigationToggle).toBeFocused()
+        await expect(page).toHaveURL(originalUrl)
+      } else {
+        await expect(overview).toBeVisible()
+        await expect(navigationToggle).toBeHidden()
+        const breadcrumb = page.locator('span.truncate[title="Visão geral"]')
+        await expect(breadcrumb).toBeVisible()
+        await expect(breadcrumb.locator("..").locator('span.truncate[title="atlas"]')).toHaveText("atlas")
+        await expect(breadcrumb.locator("..")).not.toContainText(SYNTHETIC.scope)
+      }
       await expect(overview).toHaveAttribute("aria-current", "page")
       await expect(h.workspace.locator(".atw-prepare")).toContainText("Prévia para uma nova sessão")
       if (variant.width === 390) {
@@ -53,8 +78,18 @@ for (const variant of [
       await screens.getByRole("navigation", { name: "Por tela", exact: true }).getByRole("button", { name: /Atlas/ }).click()
       await expect(screens.locator(".ats-component code")).toHaveText(SYNTHETIC.component)
       await h.capture("first-use-screen", screens)
+      if (variant.width === 390) {
+        await navigationToggle.focus()
+        await page.keyboard.press("Enter")
+        await expect(overview).toBeVisible()
+      }
       await overview.click()
       await expect(home).toBeVisible()
+      if (variant.width === 390) {
+        await expect(navigationToggle).toHaveAttribute("aria-expanded", "false")
+        await expect(navigationToggle).toContainText("Visão geral")
+        await expect(navigationToggle).toBeFocused()
+      }
 
       await h.go("explore", { surface: "map" })
       const explorer = h.surface("explorer")
@@ -75,12 +110,18 @@ for (const variant of [
         await expect(targetName).toHaveText("atlas-route.ts")
         await expect(targetName).toBeVisible()
         expect(await targetName.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
-        const compact = h.workspace.locator(".atw-context-compact")
-        await compact.locator("summary").click()
-        await expect(compact.locator("dd code").filter({ hasText: new RegExp(`^${SYNTHETIC.anchor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) })).toBeVisible()
-        await compact.locator("summary").press("Escape")
-        await expect(compact).toHaveJSProperty("open", false)
       }
+      const context = h.workspace.locator(variant.width === 390 ? ".atw-context-compact" : ".atw-target")
+      await context.locator("summary").click()
+      const contextFields = context.locator("dl > div")
+      await expect(contextFields.filter({ has: page.locator("dt", { hasText: /^Escopo$/ }) }).locator("dd code"))
+        .toHaveText(SYNTHETIC.scope)
+      await expect(contextFields.filter({ has: page.locator("dt", { hasText: /^Alvo do contexto$/ }) }).locator("dd code"))
+        .toHaveText(SYNTHETIC.anchor)
+      h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.anchor, object: SYNTHETIC.anchor })
+      await h.capture("first-use-scope-target-details", context)
+      await context.locator("summary").press("Escape")
+      await expect(context).toHaveJSProperty("open", false)
       await h.capture("first-use-target", inspector)
 
       await inspector.getByRole("button", { name: /^Fatos e candidatos/ }).click()
@@ -106,7 +147,10 @@ for (const variant of [
       await expect(candidate.locator(".atv-fact-confidence")).toContainText("Sem prova registrada")
       await h.capture("first-use-candidate", candidate)
       expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
-      h.healthy(["first-use-entry", "first-use-question", "first-use-screen", "first-use-target", "first-use-confidence", "first-use-candidate"])
+      h.healthy([
+        "first-use-entry", "first-use-question", "first-use-screen", "first-use-scope-target-details",
+        "first-use-target", "first-use-confidence", "first-use-candidate",
+      ])
       completed = true
     } finally {
       try {

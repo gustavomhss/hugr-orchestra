@@ -34,6 +34,7 @@ export function AtlasHostPreparation(props: {
   onOpenSession: (id: string) => void
 }) {
   const memberFieldId = createUniqueId()
+  const discardNoteId = createUniqueId()
   const language = useLanguage()
   const models = useModels()
   const sync = useSync()
@@ -145,7 +146,7 @@ export function AtlasHostPreparation(props: {
     setState({
       activeKey: retained[0],
       error: draft?.rejection ? language.t("orchestra.atlas.host.executeBlocked") : "",
-      errorAtAction: false,
+      errorAtAction: !!draft?.rejection,
       reason: draft?.rejection?.reason ?? "",
       details: draft?.rejection?.details ?? [],
       preparing: false,
@@ -171,6 +172,7 @@ export function AtlasHostPreparation(props: {
     else if (draft.rejection)
       setState({
         error: language.t("orchestra.atlas.host.executeBlocked"),
+        errorAtAction: true,
         reason: draft.rejection.reason,
         details: draft.rejection.details,
       })
@@ -364,15 +366,40 @@ export function AtlasHostPreparation(props: {
       aria-busy={state.preparing || state.executing}
     >
       <header class="ath-summary">
-        <span class="ath-preparation-status">
-          {state.preparing
-            ? language.t("orchestra.atlas.host.preparing")
-            : state.draft?.intent
-              ? state.executing
-                ? language.t("orchestra.atlas.host.executing")
-                : outcomeTitle()
-              : language.t(state.draft ? "orchestra.atlas.host.preview" : "orchestra.atlas.host.reviewTarget")}
-        </span>
+        <div class="ath-summary-actions">
+          <span class="ath-preparation-status">
+            {state.preparing
+              ? language.t("orchestra.atlas.host.preparing")
+              : state.draft?.intent
+                ? state.executing
+                  ? language.t("orchestra.atlas.host.executing")
+                  : outcomeTitle()
+                : language.t(state.draft ? "orchestra.atlas.host.preview" : "orchestra.atlas.host.reviewTarget")}
+          </span>
+          <Show when={!confirmed() && (!props.operationId || state.draft)}>
+            <Btn
+              label={language.t("orchestra.atlas.host.viewNextAction")}
+              icon="chev"
+              onClick={() => {
+                const actions = request.actions
+                const body = actions?.closest<HTMLElement>(".atw-panel-body")
+                if (!actions?.isConnected) return
+                const error = actions.closest(".ath-preparation")?.querySelector<HTMLElement>(".ath-error")
+                if (!body) {
+                  // Historical recovery can render without a workspace panel or a current catalog.
+                  ;(error ?? actions).scrollIntoView({ block: "center", inline: "nearest" })
+                  actions.focus({ preventScroll: true })
+                  return
+                }
+                body.scrollTop +=
+                  Math.min(actions.getBoundingClientRect().top, error?.getBoundingClientRect().top ?? Infinity) -
+                  body.getBoundingClientRect().top -
+                  (parseFloat(getComputedStyle(body).paddingTop) || 0)
+                actions.focus({ preventScroll: true })
+              }}
+            />
+          </Show>
+        </div>
         <span class="ath-target-label">
           {language.t(props.input.kind === "resume" ? "orchestra.atlas.host.taskTarget" : "orchestra.atlas.host.scopeTarget")}
         </span>
@@ -509,15 +536,24 @@ export function AtlasHostPreparation(props: {
             when={!props.operationId}
             fallback={<p role="status">{language.t("orchestra.atlas.host.operationUnavailable")}</p>}
           >
-            <Btn
-              primary
-              icon="stack"
-              label={language.t(
-                state.preparing ? "orchestra.atlas.host.preparing" : "orchestra.atlas.host.preparePreview",
-              )}
-              disabled={stale() || state.preparing}
-              onClick={() => void prepare()}
-            />
+            <div
+              class="ath-next-action"
+              data-atlas-v2="host-next-action"
+              role="group"
+              aria-label={language.t("orchestra.atlas.host.nextAction")}
+              tabIndex={-1}
+              ref={(element) => { request.actions = element }}
+            >
+              <Btn
+                primary
+                icon="stack"
+                label={language.t(
+                  state.preparing ? "orchestra.atlas.host.preparing" : "orchestra.atlas.host.preparePreview",
+                )}
+                disabled={stale() || state.preparing}
+                onClick={() => void prepare()}
+              />
+            </div>
           </Show>
         }
       >
@@ -635,7 +671,14 @@ export function AtlasHostPreparation(props: {
                     </label>
                   </Show>
                 </Show>
-                <div class="ath-execution-actions" ref={(element) => { request.actions = element }}>
+                <div
+                  class="ath-execution-actions ath-next-action"
+                  data-atlas-v2="host-next-action"
+                  role="group"
+                  aria-label={language.t("orchestra.atlas.host.nextAction")}
+                  tabIndex={-1}
+                  ref={(element) => { request.actions = element }}
+                >
                   <Show when={state.errorAtAction}>
                     <Failure />
                   </Show>
@@ -752,14 +795,30 @@ export function AtlasHostPreparation(props: {
           </>
         )}
       </Show>
-      <Btn
-        label={language.t("orchestra.atlas.workspace.preparationDiscard")}
-        disabled={state.executing || state.preparing || state.uncertain}
-        onClick={() => {
-          props.drafts.delete(state.activeKey)
-          props.onDiscard()
-        }}
-      />
+      <div
+        class="ath-discard"
+        role="group"
+        aria-label={language.t("orchestra.atlas.workspace.preparationDiscard")}
+        aria-describedby={confirmed() ? discardNoteId : undefined}
+      >
+        <Show when={confirmed()}>
+          <p class="ath-action-note" id={discardNoteId}>
+            {language.t(
+              state.draft?.receipt?.state === "materialized"
+                ? "orchestra.atlas.host.discardFilesNote"
+                : "orchestra.atlas.host.discardSessionNote",
+            )}
+          </p>
+        </Show>
+        <Btn
+          label={language.t("orchestra.atlas.workspace.preparationDiscard")}
+          disabled={state.executing || state.preparing || state.uncertain}
+          onClick={() => {
+            props.drafts.delete(state.activeKey)
+            props.onDiscard()
+          }}
+        />
+      </div>
     </section>
   )
 }

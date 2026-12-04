@@ -423,7 +423,7 @@ export async function hostOperationLifetime(h: CaptureHarness) {
     await expect(h.page).toHaveURL(new RegExp(`hostOperation=${input.operationId}`))
     await expect(preview).toHaveAttribute("aria-busy", "true")
     await expect(preview.getByRole("button", { name: "Confirmando operação…", exact: true })).toBeDisabled()
-    await expect(preview.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    await expect(preview.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(1)
     await h.capture("context-operation-pending", preview)
     const preparations = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare").length
@@ -436,7 +436,7 @@ export async function hostOperationLifetime(h: CaptureHarness) {
       .click()
     await expect(preview).toHaveAttribute("aria-busy", "true")
     await expect(preview.getByRole("button", { name: "Confirmando operação…", exact: true })).toBeDisabled()
-    await expect(preview.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    await expect(preview.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
     h.identities({ hostOperation: input.operationId })
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(1)
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(
@@ -447,7 +447,7 @@ export async function hostOperationLifetime(h: CaptureHarness) {
     hold.release()
   }
   await expect(preview).toHaveAttribute("aria-busy", "false")
-  await expect(preview.getByRole("button", { name: "Reconciliar operação", exact: true })).toBeEnabled()
+  await expect(preview.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toBeEnabled()
   expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(1)
   await h.go("activity")
   const activity = h.surface("activity-workspace")

@@ -1,4 +1,10 @@
 export const ATLAS_HOST_V2_COPY = {
+  "orchestra.atlas.host.viewNextAction": "View next action",
+  "orchestra.atlas.host.nextAction": "Next action",
+  "orchestra.atlas.host.discardFilesNote":
+    "Discarding removes only this preview. Files already written remain in the project.",
+  "orchestra.atlas.host.discardSessionNote":
+    "Discarding removes only this preview. It does not delete or stop the created session.",
   "orchestra.atlas.host.projectRoot": "Project root",
   "orchestra.atlas.host.reviewTarget": "Review the target",
   "orchestra.atlas.host.taskTarget": "Task to resume",
@@ -11,7 +17,7 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.recoveryDescription":
     "Inspect the original preparation and recorded outcome. This view restores an existing operation without preparing a new one.",
   "orchestra.atlas.host.readUnavailable":
-    "The current catalog is unavailable. This operation retains its original sources; the host checks the conditions needed for reconciliation.",
+    "The current catalog is unavailable. This operation keeps its original sources. The host checks whether it can return the recorded result or continue the pending work.",
   "orchestra.atlas.host.openOperation": "Open recorded operation",
   "orchestra.atlas.host.operationUnavailable":
     "This operation could not be restored. Retry its recorded identity before creating another operation.",
@@ -19,9 +25,9 @@ export const ATLAS_HOST_V2_COPY = {
     "Prepare the working context for a specific agent. Review the exact content and its sources before creating a session.",
   "orchestra.atlas.host.contextPurpose": "Preview for a new session",
   "orchestra.atlas.host.reopenPurpose": "Review the existing preparation",
-  "orchestra.atlas.host.ownershipPurpose": "Review the Ownership files before writing them to this project.",
+  "orchestra.atlas.host.ownershipPurpose": "Review the responsibility files before writing them to this project.",
   "orchestra.atlas.host.ownershipDescription":
-    "Prepare the local Ownership files for this object. Review their content before writing them to the working tree.",
+    "Prepare the local responsibility files for this object. Review their content before writing them to this project.",
   "orchestra.atlas.host.resumeDescription":
     "Review the selected memory, its original context and the current rules before continuing in a new session.",
   "orchestra.atlas.host.stages": "Preparation stages",
@@ -36,9 +42,9 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.stale":
     "The current reading has changed. This preview retains its original sources. Prepare a new preview to use the new reading.",
   "orchestra.atlas.host.ownershipReadingChanged":
-    "The current reading has changed. This operation retains its original files and sources. Reconcile the same operation to confirm the result.",
+    "The current reading has changed. This operation retains its original files and sources. Check and continue this same operation to confirm its result.",
   "orchestra.atlas.host.operationReadingChanged":
-    "The current reading has changed. This operation retains its original content and sources. Reconcile the same operation to confirm the result.",
+    "The current reading has changed. This operation retains its original content and sources. Check and continue this same operation to confirm its result.",
   "orchestra.atlas.host.refreshReading": "Prepare from the current reading",
   "orchestra.atlas.host.prepareBlocked": "The sources do not support this preparation. Review the reason below.",
   "orchestra.atlas.host.prepareFailed": "Could not prepare the context. Try again when the connection is available.",
@@ -48,7 +54,7 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.blockedReceipt":
     "This receipt records a blocked operation. It does not confirm any changes.",
   "orchestra.atlas.host.uncertain":
-    "The result could not be confirmed. Reconcile this same operation before starting another one.",
+    "The result could not be confirmed. Check and continue this same operation before starting another one.",
   "orchestra.atlas.host.reason": "Recorded reason",
   "orchestra.atlas.host.preparing": "Preparing preview…",
   "orchestra.atlas.host.preparePreview": "Prepare preview",
@@ -65,7 +71,7 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.previousSession": "Original session",
   "orchestra.atlas.host.operation": "Operation",
   "orchestra.atlas.host.contextContent": "Context to deliver",
-  "orchestra.atlas.host.ownershipContent": "Ownership content",
+  "orchestra.atlas.host.ownershipContent": "Responsibilities and rules",
   "orchestra.atlas.host.replaceFile": "Replace existing file",
   "orchestra.atlas.host.createFile": "Create file",
   "orchestra.atlas.host.before": "Before",
@@ -75,11 +81,11 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.limitationsDetails": "View original source details",
   "orchestra.atlas.host.start": "Start the agent after delivery",
   "orchestra.atlas.host.startNote": "Allow the selected model to begin working with this context.",
-  "orchestra.atlas.host.filesEffect": "The action below writes the listed files in the working tree.",
+  "orchestra.atlas.host.filesEffect": "The action below writes the listed files in this project.",
   "orchestra.atlas.host.startEffect": "Creates one session, delivers this context and starts the selected model.",
   "orchestra.atlas.host.sessionEffect": "Creates one session with this context, ready for you to continue.",
   "orchestra.atlas.host.executing": "Confirming operation…",
-  "orchestra.atlas.host.reconcile": "Reconcile operation",
+  "orchestra.atlas.host.reconcile": "Check and continue operation",
   "orchestra.atlas.host.materialize": "Write reviewed files",
   "orchestra.atlas.host.createAndStart": "Create session and start",
   "orchestra.atlas.host.createSession": "Create session with context",
@@ -88,7 +94,7 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.uncertainTitle": "Result not yet confirmed",
   "orchestra.atlas.host.started": "The session was created and its start was requested.",
   "orchestra.atlas.host.localFiles":
-    "The receipt confirms local materialization. Git publication remains a separate step.",
+    "The receipt confirms that the files were written in this project. Git publication remains a separate step.",
   "orchestra.atlas.host.waitingSession": "The session is ready with the reviewed context.",
   "orchestra.atlas.host.openSession": "Open session",
   "orchestra.atlas.host.activityError":
@@ -96,6 +102,12 @@ export const ATLAS_HOST_V2_COPY = {
 }
 
 export const ATLAS_HOST_V2_COPY_PT_BR = {
+  "orchestra.atlas.host.viewNextAction": "Ver próxima ação",
+  "orchestra.atlas.host.nextAction": "Próxima ação",
+  "orchestra.atlas.host.discardFilesNote":
+    "Descartar remove apenas esta prévia. Os arquivos já gravados permanecem no projeto.",
+  "orchestra.atlas.host.discardSessionNote":
+    "Descartar remove apenas esta prévia. Isso não exclui nem interrompe a sessão criada.",
   "orchestra.atlas.host.projectRoot": "Raiz do projeto",
   "orchestra.atlas.host.reviewTarget": "Confira o alvo",
   "orchestra.atlas.host.taskTarget": "Tarefa a retomar",
@@ -108,7 +120,7 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.recoveryDescription":
     "Consulte a preparação de origem e o resultado registrado. Esta área restaura uma operação existente sem preparar outra.",
   "orchestra.atlas.host.readUnavailable":
-    "O catálogo atual está indisponível. Esta operação conserva suas fontes de origem; o host verifica as condições necessárias para reconciliá-la.",
+    "O catálogo atual está indisponível. Esta operação mantém suas fontes de origem. O host verifica se pode retornar o resultado registrado ou continuar o trabalho pendente.",
   "orchestra.atlas.host.openOperation": "Abrir operação registrada",
   "orchestra.atlas.host.operationUnavailable":
     "Não foi possível restaurar esta operação. Consulte novamente sua identidade registrada antes de criar outra operação.",
@@ -116,9 +128,9 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
     "Prepare o contexto de trabalho para um agente. Revise o conteúdo e suas fontes antes de criar uma sessão.",
   "orchestra.atlas.host.contextPurpose": "Prévia para uma nova sessão",
   "orchestra.atlas.host.reopenPurpose": "Revisar a preparação existente",
-  "orchestra.atlas.host.ownershipPurpose": "Revise os arquivos de Ownership antes de gravá-los neste projeto.",
+  "orchestra.atlas.host.ownershipPurpose": "Revise os arquivos de responsabilidades antes de gravá-los neste projeto.",
   "orchestra.atlas.host.ownershipDescription":
-    "Prepare os arquivos locais de Ownership para este objeto. Revise o conteúdo antes de gravá-los na árvore de trabalho.",
+    "Prepare os arquivos locais de responsabilidades para este objeto. Revise o conteúdo antes de gravá-los neste projeto.",
   "orchestra.atlas.host.resumeDescription":
     "Revise a memória selecionada, seu contexto de origem e as regras atuais antes de continuar em uma nova sessão.",
   "orchestra.atlas.host.stages": "Etapas da preparação",
@@ -133,9 +145,9 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.stale":
     "A leitura atual mudou. Esta prévia conserva suas fontes de origem. Prepare outra prévia para usar a nova leitura.",
   "orchestra.atlas.host.ownershipReadingChanged":
-    "A leitura atual mudou. Esta operação conserva seus arquivos e fontes de origem. Reconcilie a mesma operação para confirmar o resultado.",
+    "A leitura atual mudou. Esta operação conserva seus arquivos e fontes de origem. Verifique e continue esta mesma operação para confirmar o resultado.",
   "orchestra.atlas.host.operationReadingChanged":
-    "A leitura atual mudou. Esta operação conserva seu conteúdo e fontes de origem. Reconcilie a mesma operação para confirmar o resultado.",
+    "A leitura atual mudou. Esta operação conserva seu conteúdo e fontes de origem. Verifique e continue esta mesma operação para confirmar o resultado.",
   "orchestra.atlas.host.refreshReading": "Preparar a partir da leitura atual",
   "orchestra.atlas.host.prepareBlocked": "As fontes não permitem esta preparação. Confira o motivo abaixo.",
   "orchestra.atlas.host.prepareFailed":
@@ -146,7 +158,7 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.blockedReceipt":
     "Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração.",
   "orchestra.atlas.host.uncertain":
-    "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
+    "Não foi possível confirmar o resultado. Verifique e continue esta mesma operação antes de iniciar outra.",
   "orchestra.atlas.host.reason": "Motivo registrado",
   "orchestra.atlas.host.preparing": "Preparando prévia…",
   "orchestra.atlas.host.preparePreview": "Preparar prévia",
@@ -163,7 +175,7 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.previousSession": "Sessão de origem",
   "orchestra.atlas.host.operation": "Operação",
   "orchestra.atlas.host.contextContent": "Contexto a entregar",
-  "orchestra.atlas.host.ownershipContent": "Conteúdo de Ownership",
+  "orchestra.atlas.host.ownershipContent": "Responsabilidades e regras",
   "orchestra.atlas.host.replaceFile": "Substituir arquivo existente",
   "orchestra.atlas.host.createFile": "Criar arquivo",
   "orchestra.atlas.host.before": "Antes",
@@ -173,11 +185,11 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.limitationsDetails": "Ver detalhes originais das fontes",
   "orchestra.atlas.host.start": "Iniciar o agente após a entrega",
   "orchestra.atlas.host.startNote": "Permitir que o modelo selecionado comece a trabalhar com este contexto.",
-  "orchestra.atlas.host.filesEffect": "A ação abaixo grava os arquivos listados na árvore de trabalho.",
+  "orchestra.atlas.host.filesEffect": "A ação abaixo grava os arquivos listados neste projeto.",
   "orchestra.atlas.host.startEffect": "Cria uma sessão, entrega este contexto e inicia o modelo selecionado.",
   "orchestra.atlas.host.sessionEffect": "Cria uma sessão com este contexto, pronta para você continuar.",
   "orchestra.atlas.host.executing": "Confirmando operação…",
-  "orchestra.atlas.host.reconcile": "Reconciliar operação",
+  "orchestra.atlas.host.reconcile": "Verificar e continuar operação",
   "orchestra.atlas.host.materialize": "Gravar arquivos revisados",
   "orchestra.atlas.host.createAndStart": "Criar sessão e iniciar",
   "orchestra.atlas.host.createSession": "Criar sessão com contexto",
@@ -186,7 +198,7 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.uncertainTitle": "Resultado ainda não confirmado",
   "orchestra.atlas.host.started": "A sessão foi criada e seu início foi solicitado.",
   "orchestra.atlas.host.localFiles":
-    "O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.",
+    "O comprovante confirma que os arquivos foram gravados neste projeto. A publicação no Git continua sendo uma etapa separada.",
   "orchestra.atlas.host.waitingSession": "A sessão está pronta com o contexto revisado.",
   "orchestra.atlas.host.openSession": "Abrir sessão",
   "orchestra.atlas.host.activityError":

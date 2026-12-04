@@ -109,7 +109,7 @@ export async function exploreFactSource(h: CaptureHarness) {
   await h.closePanel()
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: "Resumo", exact: true }).click()
-  await inspector.getByRole("button", { name: "Ler ownership", exact: true }).click()
+  await inspector.getByRole("button", { name: "Ler responsabilidades", exact: true }).click()
   const ownership = h.surface("ownership-document")
   await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
   const ownershipTitle = ownership.locator(".atv-ownership-target").getByRole("heading", {
@@ -178,16 +178,31 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   const memory = h.surface("memory-workspace")
   const backend = memory.locator('[data-memory-seat="backend"]')
   const otherAgent = memory.locator('[data-memory-seat="jimmy"]')
+  const agentToggle = memory.getByRole("button", { name: /^Trocar agente: / })
   const byTask = memory.getByRole("button", { name: "Memória por tarefa", exact: true })
   await expect(backend).toHaveAttribute("aria-pressed", "true")
   await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
   await expect(memory.getByText(SYNTHETIC.delivery, { exact: true })).toHaveCount(0)
+  if (h.variant.width === 390) {
+    await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
+    await agentToggle.click()
+    await expect(agentToggle).toHaveAttribute("aria-expanded", "true")
+  }
   await otherAgent.click()
+  await expect(otherAgent).toHaveAttribute("aria-pressed", "true")
+  if (h.variant.width === 390) await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
   await expect(memory.getByText(SYNTHETIC.otherProjectRule, { exact: true })).toBeVisible()
   await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toHaveCount(0)
   await byTask.click()
   await expect(memory.getByRole("button", { name: new RegExp(SYNTHETIC.task) })).toHaveCount(0)
+  if (h.variant.width === 390) {
+    await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
+    await agentToggle.click()
+    await expect(agentToggle).toHaveAttribute("aria-expanded", "true")
+  }
   await backend.click()
+  await expect(backend).toHaveAttribute("aria-pressed", "true")
+  if (h.variant.width === 390) await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
   await expect(byTask).toHaveAttribute("aria-pressed", "true")
   const taskRow = memory.locator(`[data-memory-task="${SYNTHETIC.task}"]`)
   const taskSearch = memory.getByRole("searchbox", { name: "Pesquisar tarefas e checkpoints", exact: true })
@@ -290,8 +305,14 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-2", resumeSession: "synthetic-session-2" })
   await returnToMemory("synthetic-checkpoint-2")
+  if (h.variant.width === 390) {
+    await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
+    await agentToggle.click()
+    await expect(agentToggle).toHaveAttribute("aria-expanded", "true")
+  }
   await otherAgent.click()
   await expect(otherAgent).toHaveAttribute("aria-pressed", "true")
+  if (h.variant.width === 390) await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
   await expect(byTask).toHaveAttribute("aria-pressed", "true")
   await expect(panel).toHaveCount(0)
   await expect(memory.getByRole("heading", { name: SYNTHETIC.task, exact: true })).toHaveCount(0)
@@ -345,10 +366,15 @@ export async function queryPlanResultSave(h: CaptureHarness) {
   const before = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query").length
   const location = h.page.url()
   // An unsaved question must survive a first visit to another area in this SPA.
-  await h.page
-    .getByRole("navigation", { name: "Navegação do Atlas", exact: true })
-    .getByRole("link", { name: "Biblioteca", exact: true })
-    .click()
+  const navigation = h.page.getByRole("navigation", { name: "Navegação do Atlas", exact: true })
+  const sectionToggle = navigation.getByRole("button", { name: /^Trocar seção: / })
+  if (h.variant.width === 390) {
+    await expect(sectionToggle).toHaveAttribute("aria-expanded", "false")
+    await sectionToggle.click()
+    await expect(sectionToggle).toHaveAttribute("aria-expanded", "true")
+  }
+  await navigation.getByRole("link", { name: "Biblioteca", exact: true }).click()
+  if (h.variant.width === 390) await expect(sectionToggle).toHaveAttribute("aria-expanded", "false")
   await expect(h.page.getByRole("heading", { name: "Biblioteca Genesis", exact: true })).toBeVisible()
   await expect(query).toBeHidden()
   await h.page.goBack()

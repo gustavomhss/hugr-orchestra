@@ -25,14 +25,24 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
     await h.go("ownership", { own: SYNTHETIC.anchor, object: SYNTHETIC.anchor, impact: SYNTHETIC.anchor })
     const document = h.surface("ownership-document")
     await expect(document).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
-    await expect(document.getByRole("heading", { name: "Documento de ownership", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(document.getByRole("heading", { name: "Documento de responsabilidades", exact: true })).toBeInViewport({ ratio: 1 })
     await expect(document.locator(".atv-evidence-row")).toHaveCount(2)
     await expect(document.locator('.atv-evidence-row[data-state="unknown"]')).toHaveCount(2)
     await document.getByRole("button", { name: "Preparar arquivos locais", exact: true }).click()
     const preparation = h.surface("host-preparation")
-    await expect(h.workspace.locator(".atw-panel-head")).toContainText("Arquivos locais de Ownership")
+    await expect(h.workspace.locator(".atw-panel-head")).toContainText("Arquivos locais de responsabilidades")
     await assertStages(preparation, [false, false, false], "Preparar")
     await assertNoSession(preparation)
+    const nextAction = preparation.getByRole("button", { name: "Ver próxima ação", exact: true })
+    const actions = preparation.getByRole("group", { name: "Próxima ação", exact: true })
+    await expect(nextAction).toBeInViewport({ ratio: 1 })
+    await expect(nextAction).toBeEnabled()
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(actions).toBeFocused()
+    await expect(preparation.getByRole("button", { name: "Preparar prévia", exact: true })).toBeInViewport({ ratio: 1 })
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     const requested = page.waitForRequest(
       (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/prepare",
     )
@@ -43,7 +53,7 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
     await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
     await expect(preparation.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
     await assertStages(preparation, [true, false, false], "Revisar")
-    const content = preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Conteúdo de Ownership$/ }) })
+    const content = preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Responsabilidades e regras$/ }) })
     await expect(content).toHaveCount(1)
     await expect(content).toHaveJSProperty("open", false)
     await content.locator("summary").click()
@@ -55,7 +65,7 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
       "Esta prévia abrange arquivos locais. Commit, publicação da branch e pull request são ações separadas.",
     )
     await expect(preparation.locator(".ath-action-note")).toHaveText(
-      "A ação abaixo grava os arquivos listados na árvore de trabalho.",
+      "A ação abaixo grava os arquivos listados neste projeto.",
     )
     for (const file of own.preview.files) {
       const detail = preparation.locator("details.ath-prompt").filter({ has: page.locator("summary code", { hasText: file.path }) })
@@ -73,6 +83,12 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
     await expect(preparation.locator(".ath-identities")).toContainText(own.preview.governanceManifestId)
     await preparation.locator(".ath-identities summary").click()
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(actions).toBeFocused()
+    await expect(preparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeInViewport({ ratio: 1 })
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     await h.capture("ownership-files-reviewed", preparation)
 
     const executed = page.waitForRequest(
@@ -86,13 +102,21 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
     const receipt = preparation.locator('.ath-receipt[data-state="materialized"]')
     await expect(receipt.getByRole("heading", { name: "Arquivos locais confirmados", exact: true })).toBeVisible()
     await expect(receipt.locator("p")).toHaveText(
-      "O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.",
+      "O comprovante confirma que os arquivos foram gravados neste projeto. A publicação no Git continua sendo uma etapa separada.",
     )
     await expect(receipt).toContainText(intent.operationId)
     await expect(receipt.locator(".ath-reference")).toHaveText(own.preview.files.map((file) => file.path))
     await assertStages(preparation, [true, true, true])
     await assertNoSession(preparation)
     await expect(preparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toHaveCount(0)
+    await expect(nextAction).toHaveCount(0)
+    const discard = preparation.getByRole("group", { name: "Descartar prévia", exact: true })
+    await expect(discard).toHaveAccessibleDescription(
+      "Descartar remove apenas esta prévia. Os arquivos já gravados permanecem no projeto.",
+    )
+    await expect(discard.getByText(
+      "Descartar remove apenas esta prévia. Os arquivos já gravados permanecem no projeto.", { exact: true },
+    )).toBeVisible()
     await h.closePanel()
     // A synthetic local-write receipt cannot promote Git publication or session delivery evidence.
     await expect(document.locator('.atv-evidence-row[data-state="unknown"]')).toHaveCount(2)
@@ -101,6 +125,9 @@ test("Atlas 2 reviews local Ownership files and retains the materialized receipt
     await expect(receipt).toContainText(intent.operationId)
     await expect(receipt.locator(".ath-reference")).toHaveText(own.preview.files.map((file) => file.path))
     await assertNoSession(preparation)
+    await expect(discard).toHaveAccessibleDescription(
+      "Descartar remove apenas esta prévia. Os arquivos já gravados permanecem no projeto.",
+    )
     h.identities({ hostOperation: intent.operationId, hostKind: "ownership", scope: SYNTHETIC.scope, target: SYNTHETIC.scope, own: SYNTHETIC.anchor })
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(1)
@@ -134,21 +161,30 @@ test("Atlas 2 reopens an uncertain Ownership receipt from Activity and reconcile
     const receipt = preparation.locator('.ath-receipt[data-state="unknown"]')
     await expect(receipt).toContainText(own.operationId)
     await expect(receipt.locator("p")).toHaveText(
-      "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
+      "Não foi possível confirmar o resultado. Verifique e continue esta mesma operação antes de iniciar outra.",
     )
     await expect(receipt.getByRole("heading", { name: "Resultado ainda não confirmado", exact: true })).toBeVisible()
     await expect(receipt.locator(".ath-reference")).toHaveCount(0)
-    await expect(h.workspace.locator(".atw-panel-head")).toContainText("Arquivos locais de Ownership")
-    await expect(recorded.getByRole("heading", { name: "Arquivos locais de Ownership", exact: true })).toBeVisible()
+    await expect(h.workspace.locator(".atw-panel-head")).toContainText("Arquivos locais de responsabilidades")
+    await expect(recorded.getByRole("heading", { name: "Arquivos locais de responsabilidades", exact: true })).toBeVisible()
     await assertStages(preparation, [true, true, false], "Gravar arquivos")
     await assertNoSession(preparation)
     await expect(preparation.getByRole("heading", { name: "Arquivos locais confirmados", exact: true })).toHaveCount(0)
+    const nextAction = preparation.getByRole("button", { name: "Ver próxima ação", exact: true })
+    await expect(nextAction).toBeInViewport({ ratio: 1 })
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(preparation.getByRole("group", { name: "Próxima ação", exact: true })).toBeFocused()
+    await expect(preparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(preparation.getByRole("button", { name: "Descartar prévia", exact: true })).toBeDisabled()
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     await h.capture("ownership-unknown-receipt", preparation)
     await h.closePanel()
     await recorded.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
     await expect(receipt).toContainText(own.operationId)
     await expect(receipt.locator("p")).toHaveText(
-      "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
+      "Não foi possível confirmar o resultado. Verifique e continue esta mesma operação antes de iniciar outra.",
     )
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
@@ -158,7 +194,7 @@ test("Atlas 2 reopens an uncertain Ownership receipt from Activity and reconcile
     const executed = page.waitForRequest(
       (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/execute",
     )
-    await preparation.getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+    await preparation.getByRole("button", { name: "Verificar e continuar operação", exact: true }).click()
     expect((await executed).postDataJSON()).toEqual(own.originalIntent)
     const confirmed = preparation.locator('.ath-receipt[data-state="materialized"]')
     await expect(confirmed).toContainText(own.operationId)
@@ -205,13 +241,22 @@ test("Atlas 2 keeps blocked Ownership recovery explicit without a current catalo
       "Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração.",
     )
     await expect(receipt.getByRole("heading", { name: "Operação bloqueada", exact: true })).toBeVisible()
-    await expect(recovery.getByRole("heading", { name: "Arquivos locais de Ownership", exact: true })).toBeVisible()
+    await expect(recovery.getByRole("heading", { name: "Arquivos locais de responsabilidades", exact: true })).toBeVisible()
     await expect(receipt.locator(".ath-reference")).toHaveCount(0)
     await assertStages(preparation, [true, true, false], "Gravar arquivos")
     await assertNoSession(preparation)
     await expect(preparation.getByRole("heading", { name: "Arquivos locais confirmados", exact: true })).toHaveCount(0)
     await expect(preparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeDisabled()
-    await expect(preparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    await expect(preparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
+    const nextAction = preparation.getByRole("button", { name: "Ver próxima ação", exact: true })
+    await expect(nextAction).toBeEnabled()
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(preparation.getByRole("group", { name: "Próxima ação", exact: true })).toBeFocused()
+    await expect(preparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(preparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeDisabled()
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
+    expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     await recovery.getByRole("button", { name: "Fechar", exact: true }).click()
     await expect(recovery).toHaveCount(0)
     h.identities({ hostOperation: own.operationId, preparationOpen: null, hostKind: "context" })
@@ -225,7 +270,7 @@ test("Atlas 2 keeps blocked Ownership recovery explicit without a current catalo
     h.identities({ hostOperation: own.operationId, preparationOpen: "1", hostKind: "context" })
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
-    await expect(preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Conteúdo de Ownership$/ }) })).toHaveJSProperty("open", false)
+    await expect(preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Responsabilidades e regras$/ }) })).toHaveJSProperty("open", false)
     await receipt.scrollIntoViewIfNeeded()
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // Recovery has no workspace. Retain its PNG without implying the workspace geometry checks ran.

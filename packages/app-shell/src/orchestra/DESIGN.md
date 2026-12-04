@@ -381,7 +381,7 @@ Keep these namespaces local to their surfaces. Reuse shared font, radius, color 
 geometry is not a new application-wide scale. Long paths and identifiers wrap or remain available in an
 explicit disclosure. A short display name never replaces an object's full identity.
 
-**Memory.** Agent selection and Project/Task choice share one control region above the reading. Desktop task
+**Memory.** Agent selection and Project/Task choice share one control region above the reading. Below 520px, a compact selected-agent control opens the existing choices; choosing an agent returns focus to that control. The Project/Task choice remains visible. Desktop task
 memory pairs a list with the reader. The selected record leads with agent, task, checkpoint and **Stopped at**,
 then the historical-record explanation and continuation actions. The task heading uses 20px, the stopping
 point 16px, and supporting labels the existing metadata scale. Checkpoint history is a disclosure; attempted
@@ -390,7 +390,7 @@ selection and its native identity. Project memory separates rules, proposals and
 offers project memory or another agent; an empty filtered result offers Clear search. Neither promises to create
 a checkpoint. An empty PR history stays compact.
 
-**Activity.** Categories and filters share a tool area. Each record reads in this order: identity and time,
+**Activity.** Categories and filters share a tool area. Below 600px, the filter summary shows the active-filter count and opens the existing controls without resetting their values. Each record reads in this order: identity and time,
 result and reason, contextual session/paths/scope, available actions, then receipt or origin. Delivery records
 label recorded work, decisions, trade-offs, risks and open items only when supplied. Date presentation is
 localized with UTC stated; the original timestamp remains in the time element's title. Preserve each source's
@@ -411,9 +411,9 @@ prepared content/files, reading limitations, then execution options, effect and 
 Create or Replace before expansion; the filename precedes its complete path, and file contents precede their nested hash disclosure. The active stage has the strongest stage emphasis. The full raw prompt is
 closed initially, and Sources and identity follows the decision/result. These disclosures preserve exact
 content. Reading limits identify the source reading and disclose its original details; they are separate from the operation result. A completed stage requires its recorded outcome. Place refusal and uncertain-result feedback near
-the relevant action. Close preserves the retained draft; Discard preview remains a separate transition.
+the relevant action. The header offers **View next action**, which moves focus to the existing decision group. A restored refusal stays with that group. Close preserves the retained draft; Discard preview remains a separate transition. Confirmed-result notes explain that written files remain and created sessions are neither deleted nor stopped.
 
-**Entry, Library and facts.** The simple Atlas entry opens Library; Overview remains visible in the primary
+**Entry, Library and facts.** The simple Atlas entry opens Library; Overview remains available in the primary
 navigation, and the Library orientation link leads there and to the existing guided paths. Prepare context retains
 its full label in narrow windows and explains that it previews a new session's content; it is secondary on Overview
 and Ownership and while a preparation is open. The overview search describes its active corpus: text in Library documents,
@@ -424,7 +424,7 @@ original code visible below. Candidate lifecycle stays visible. Fresh sources do
 relationship counts explain their respective populations. Selecting an object preserves the context target;
 the inspector and target disclosure state this distinction and expose the exact identities.
 
-**Narrow layouts and continuity.** At a Memory container width of 760px or below, selection shows the reader
+**Narrow layouts and continuity.** Below 580px, Atlas navigation presents the current section in a 44px-minimum control; its expanded destinations use the existing links inside a scroll region capped at 60dvh. Escape and destination selection restore focus to the control. The breadcrumb uses the section and readable scope name; full scope and preparation target remain distinct in the context details. The local geometry tokens are `--atw-nav-compact-height` and `--atw-nav-menu-limit`. At a Memory container width of 760px or below, selection shows the reader
 with Back to the filtered list; at 520px, agent choices and record groups stack further. Activity records become
 one column at 600px. Ownership moves its supporting context below the document at 940px and stacks those
 context sections at 620px. At workspace widths of 700px or below, an open preparation takes the content area

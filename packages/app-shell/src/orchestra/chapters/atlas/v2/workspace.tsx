@@ -52,15 +52,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const spatial = createMemo(() => model()?.spatial(scope()))
   const exploring = () => ["explore", "unit", "how", "architecture"].includes(props.route.view)
   const surface = () =>
-    props.route.view === "how"
+    props.route.view === "how" || props.route.view === "architecture"
       ? "flows"
-      : props.route.view === "architecture"
-        ? "flows"
-        : ["map", "knowledge", "screens", "flows", "changes", "proposals"].includes(props.route.query.surface)
-          ? props.route.query.surface
-          : props.route.query.corpus === "genesis"
-            ? "knowledge"
-            : "map"
+      : (["map", "knowledge", "screens", "flows", "changes", "proposals"] as const).find(
+          (value) => value === props.route.query.surface,
+        ) ?? (props.route.query.corpus === "genesis" ? "knowledge" : "map")
   const selectInMap = (id: string) =>
     atlas.go(investigationHref(props.route, "explore", { surface: "map", object: id }))
   const ownId = () => props.route.query.own ?? context().scope
@@ -240,9 +236,16 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   createEffect(() => {
     if (props.active === false) return
     const labels = {
-      overview: "orchestra.atlas.v2.nav.home",
-      explore: surface() === "knowledge" ? "orchestra.atlas.reading.nav" : "orchestra.atlas.v2.explore",
-      unit: "orchestra.atlas.v2.explore",
+      overview: "orchestra.atlas.v2.nav.overview",
+      explore: ({
+        map: "orchestra.atlas.narrative.surface.map",
+        knowledge: "orchestra.atlas.reading.nav",
+        screens: "orchestra.atlas.narrative.surface.screens",
+        flows: "orchestra.atlas.narrative.surface.flows",
+        changes: "orchestra.atlas.narrative.surface.changes",
+        proposals: "orchestra.atlas.narrative.surface.proposals",
+      } as const)[surface()],
+      unit: "orchestra.atlas.narrative.surface.map",
       fact: "orchestra.atlas.workspace.facts",
       facts: "orchestra.atlas.workspace.facts",
       ownership: "orchestra.atlas.v2.ownership",
@@ -254,7 +257,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       how: "orchestra.atlas.narrative.surface.flows",
       architecture: "orchestra.atlas.narrative.surface.flows",
     } as const
-    atlas.crumbs([language.t(labels[props.route.view]), ...(context().scope === "." ? [] : [context().scope])])
+    const place = model()?.nodes.get(scope())?.title || scope().split("/").filter(Boolean).at(-1) || scope()
+    atlas.crumbs([
+      language.t(labels[props.route.view]),
+      ...(scope() === "." || ["fact", "facts", "memory"].includes(props.route.view) ? [] : [place]),
+    ])
   })
   const selectedFactModel = () => {
     const id = props.route.query.factRead
@@ -480,6 +487,10 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                   <Icon name="chev" />
                 </summary>
                 <dl class="atw-context-details atw-target-details" tabindex="0">
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.scope")}</dt>
+                    <dd><code>{context().scope}</code></dd>
+                  </div>
                   <div>
                     <dt>{language.t("orchestra.atlas.v2.prepare.target")}</dt>
                     <dd><code>{context().preparationTarget}</code></dd>

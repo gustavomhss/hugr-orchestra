@@ -6,14 +6,14 @@ For the knowledge model, facts and drift, read [Atlas](atlas.md). This guide des
 
 ## Choose a starting point
 
-The main navigation keeps Overview, Library, Memory, Facts, Ownership and Code map close at hand. **Overview** always returns to the goals and first-use orientation. **Tools** opens the other investigation and operational destinations and guided **Paths**:
+The main navigation keeps Overview, Library, Memory, Facts, Responsibilities and Code map close at hand. **Overview** always returns to the goals and first-use orientation. **Tools** opens the other investigation and operational destinations and guided **Paths**:
 
 | Destination    | Use it to                                                                                                     |
 | -------------- | ------------------------------------------------------------------------------------------------------------- |
 | **Library**    | Read approved Genesis documents, observations and the source excerpts supporting them.                       |
 | **Code map**   | Inspect code objects and relationships in a map or list.                                                       |
 | **Facts**      | Search recorded knowledge and inspect its authority, proof, source and history.                               |
-| **Ownership**  | Read the responsibility and briefing for a scope, inspect policy, and prepare local ownership files.          |
+| **Responsibilities** | Read the responsibility and briefing for a scope, inspect policy, and prepare local ownership files.          |
 | **Queries**    | Run a supported reading or verification, inspect its result, and save an investigation.                       |
 | **Review**     | Review candidates, changed facts, held items and proposed governing knowledge.                                |
 | **Memory**     | Read an agent's project and task memory and select a checkpoint for a new session.                            |
@@ -21,6 +21,8 @@ The main navigation keeps Overview, Library, Memory, Facts, Ownership and Code m
 | **Operations** | Check Atlas health, maintain the index and knowledge, and run discovery.                                      |
 
 The context bar identifies the project, source revision and **context target**. Expand the target to see its complete path and, when different, the object currently being inspected. Opening another object does not change that target. Use the object's explicit target action when you want to prepare work for that part of the project. A retained preview continues to identify the object and reading used when it was prepared.
+
+In a narrow window, the navigation shows the current section. Open that control to choose a destination; Escape closes it and returns focus to the section control. The breadcrumb names the section and scope. The complete scope path remains in the context details, separately from the preparation target.
 
 ## Read the Library
 
@@ -54,9 +56,9 @@ Use **Tools → Changes** to compare a base and destination revision. Inspect ch
 
 An explicit association with a plan or work package adds its declared intent to the comparison. That association does not establish that the implementation satisfies the plan. See [Atlas impact](atlas-impact.md) for coverage and revision-specific evidence.
 
-## Read ownership and prepare local files
+## Read responsibilities and prepare local files
 
-Open **Ownership** for the current scope, or use an object's ownership action. Check the object's type, name and full path in the header. The purpose and **Prepare local files** action lead into the main document. Responsibility, access and relations supply supporting context beside it, or below it in a narrow window.
+Open **Responsibilities** for the current scope, or use an object's **Read responsibilities** action. Check the object's type, name and full path in the header. The purpose and **Prepare local files** action lead into the main document. Responsibility, access and relations supply supporting context beside it, or below it in a narrow window.
 
 Responsibility and access policy have different jobs. A responsibility declaration identifies who maintains a territory. The policy governs whether a particular action is permitted. Neither the displayed owner nor an ownership skill grants permission by itself.
 
@@ -124,6 +126,8 @@ Read the selected agent, task, checkpoint and **Stopped at** first. The continua
 
 An empty task collection offers project memory and another agent as next steps. A filtered collection with no matches offers **Clear search**. An unavailable reading has its own explanation. None of these states means that opening the view will create memory.
 
+In a narrow Memory view, the selected agent stays visible beside the project/task choice. Use **Change** to open the other agents, then select one; the controls close and focus returns to the selected-agent summary.
+
 ## Prepare context and resume work
 
 **Prepare context** begins with the explicit context target. The button describes its purpose as a preview for a new session, including in a narrow window. The panel leads with its state and target, including the complete path or task identity. Choose the receiving agent and prepare a preview. Review the prepared content, relevant reading limits and execution options before acting; the full prompt and **Sources and identity** remain available in their disclosures. **Reading limits** describes the preview's source reading; expand it for the original source details. The operation result is reported separately. A changed current reading does not silently rewrite an open preview; preparing from the new reading is explicit.
@@ -132,7 +136,9 @@ Choose whether to create a session ready for later work or request that the sele
 
 In **Memory**, select the exact checkpoint to resume with its recorded origin. **Start with current memory** is a separate choice. If the selected checkpoint's origin is missing or ambiguous, Atlas cannot present current memory as though it were the original context. The selected checkpoint retains its recorded fold, attempt and archived context; later memory is excluded. Both choices apply the receiving agent's current rules and permissions.
 
-**Close** hides the panel and retains the preparation for **Reopen preview**. **Discard preview**, when offered, removes the preparation binding; it does not undo a recorded delivery or local write. In a narrow window, the open preparation takes the main content area until you close it. The underlying reading and the retained draft remain available.
+**View next action** moves to the existing preparation or execution controls and places keyboard focus on that group. Review any nearby refusal or limitation before using the action.
+
+**Close** hides the panel and retains the preparation for **Reopen preview**. **Discard preview**, when offered, removes the preparation binding; it does not undo a recorded delivery or local write. After confirmation, the note beside the control states that written files remain or that the created session is neither deleted nor stopped. In a narrow window, the open preparation takes the main content area until you close it. The underlying reading and the retained draft remain available.
 
 ## Read Activity and recover an operation
 
@@ -140,7 +146,9 @@ Open **Tools → Activity** and use its category, agent, task or session control
 
 **Open recorded operation** loads the original request and its recorded result into the panel. Opening the record does not execute it. **Activity** can restore its persisted preparation and receipt even when the current catalogue has changed or is unavailable.
 
-If an operation's result is uncertain, **Reconcile operation** in the panel resends the original request with the same operation identity. It returns the recorded result or attempts the pending work after checking its sources again. This explicit action retains the original target, files and intent; it does not create a replacement operation from the current selection.
+In a narrow Activity view, **Filters** shows the number of active agent, task and session filters. Opening or closing it preserves the filters and results.
+
+If an operation's result is uncertain, **Check and continue operation** in the panel resends the original request with the same operation identity. It returns the recorded result or attempts the pending work after checking its sources again. This explicit action retains the original target, files and intent; it does not create a replacement operation from the current selection.
 
 Reopening an uncertain operation reads its complete host record again, including its original preparation and intent. A newer outcome in Activity does not replace that record by itself. If the record cannot be read or validated, the retained preview stays available with an error and **Try again**. This retry only reads the same operation; reconciliation remains a separate explicit action. A confirmed delivery or local file write stays confirmed if an older lookup fails afterward.
 

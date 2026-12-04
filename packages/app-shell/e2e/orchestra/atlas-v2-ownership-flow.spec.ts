@@ -22,7 +22,7 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     await h.go("explore", { surface: "map", object: SYNTHETIC.anchor, impact: SYNTHETIC.anchor })
     const inspector = h.surface("inspector")
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
-    await inspector.getByRole("button", { name: "Ler ownership", exact: true }).click()
+    await inspector.getByRole("button", { name: "Ler responsabilidades", exact: true }).click()
     const ownership = h.surface("ownership-document")
     const scope = ownership.getByRole("combobox", { name: "Escopo", exact: true })
     await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
@@ -59,6 +59,17 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     await context.click()
     const preview = h.surface("host-preparation")
     await expect(preview.getByLabel("Agente que receberá o contexto", { exact: true })).toHaveValue("backend")
+    const nextAction = preview.getByRole("button", { name: "Ver próxima ação", exact: true })
+    const actions = preview.getByRole("group", { name: "Próxima ação", exact: true })
+    await expect(nextAction).toBeInViewport({ ratio: 1 })
+    await expect(nextAction).toBeEnabled()
+    await h.capture("preparation-next-action-entry", preview)
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(actions).toBeFocused()
+    await expect(preview.getByRole("button", { name: "Preparar prévia", exact: true })).toBeInViewport({ ratio: 1 })
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     const contextRequest = page.waitForRequest(
       (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/prepare",
     )
@@ -87,6 +98,13 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
       impact: SYNTHETIC.anchor,
     })
     await expect(preview.getByLabel("Agente que receberá o contexto", { exact: true })).toHaveCount(0)
+    await expect(nextAction).toBeInViewport({ ratio: 1 })
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(actions).toBeFocused()
+    await expect(preview.getByRole("button", { name: "Preparar prévia", exact: true })).toBeInViewport({ ratio: 1 })
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     const publicationRequest = page.waitForRequest(
       (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/prepare",
     )
@@ -113,7 +131,14 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     await reopen.click()
     await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
     await expect(preview.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeEnabled()
+    await expect(nextAction).toBeInViewport({ ratio: 1 })
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(actions).toBeFocused()
+    await expect(preview.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeInViewport({ ratio: 1 })
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(2)
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+    await h.capture("ownership-next-action-keyboard", preview)
     await h.closePanel()
     h.identities({
       hostKind: "ownership",
@@ -127,7 +152,8 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     })
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     h.journeys.push("ownership-context-publication")
-    h.healthy(["ownership-actions", "ownership-publication-preview"])
+    h.journeys.push("next-action-keyboard-navigation-without-host-posts")
+    h.healthy(["ownership-actions", "preparation-next-action-entry", "ownership-publication-preview", "ownership-next-action-keyboard"])
     completed = true
   } finally {
     try {

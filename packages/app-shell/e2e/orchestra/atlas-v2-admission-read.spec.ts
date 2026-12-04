@@ -103,7 +103,7 @@ test("Atlas 2 does not turn a pre-admission lookup into a restoration failure af
     await expect(receipt.locator("p")).toHaveText(reason)
     await expect(preparation.locator(".ath-identities dl").locator("dt, dd")).toHaveText(originalIdentity)
     await expect(preparation.locator(".ath-prompt pre")).toHaveText(originalPrompt)
-    await expect(preparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toBeEnabled()
+    await expect(preparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toBeEnabled()
     await expect(preparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
     expect(fixture.requests.filter((request) => request.method === "POST").map((request) => request.path)).toEqual([
       "/api/atlas/workspace/prepare", "/api/atlas/workspace/execute",

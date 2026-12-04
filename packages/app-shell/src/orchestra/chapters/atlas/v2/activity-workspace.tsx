@@ -1,4 +1,4 @@
-import { createMemo, For, Show } from "solid-js"
+import { createMemo, createUniqueId, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { AtlasHostPrepareInput, AtlasHostReceipt } from "@orchestra/schema/atlas-host"
 import { useLanguage } from "@/context/language"
@@ -38,11 +38,13 @@ export type AtlasActivityWorkspaceProps = AtlasKnowledgeViewProps & {
 export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
   const atlas = useAtlas()
   const language = useLanguage()
-  const [page, setPage] = createStore({ count: 40 })
+  const filtersId = createUniqueId()
+  const [page, setPage] = createStore({ count: 40, filtersOpen: false })
   const filter = () => FILTERS.find(([id]) => id === props.route.query.show)?.[0] ?? "all"
   const session = () => props.route.query.activitySession?.trim() ?? ""
   const member = () => props.route.query.activityMember
   const task = () => props.route.query.activityTask?.trim()
+  const activeFilters = () => [filter() !== "all", !!member(), !!task(), !!session()].filter(Boolean).length
   const receipts = createMemo(() =>
     [...(props.receipts ?? [])]
       .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))
@@ -91,69 +93,87 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
           />
         }
       />
-      <div class="atk-activity-controls">
-        <div class="atk-filter-row" role="group" aria-label={language.t("orchestra.atlas.knowledge.activityFilter")}>
-          <For each={FILTERS}>
-            {([id, label]) => (
-              <button
-                type="button"
-                aria-pressed={filter() === id}
-                onClick={() => {
-                  setPage("count", 40)
-                  atlas.setQuery({
-                    show: id,
-                    ...(id !== "all" && id !== "memory" ? { activityMember: undefined, activityTask: undefined } : {}),
-                    ...(id === "code" ? { activitySession: undefined } : {}),
-                  })
-                }}
+      <div class="atk-activity-controls" data-open={page.filtersOpen || undefined}>
+        <button
+          type="button"
+          class="atk-activity-filter-toggle"
+          data-atlas-activity-filters-toggle
+          aria-expanded={page.filtersOpen}
+          aria-controls={filtersId}
+          onClick={() => setPage("filtersOpen", !page.filtersOpen)}
+        >
+          <span>{language.t("orchestra.atlas.knowledge.activityFilter")}</span>
+          <small>
+            {activeFilters() === 0
+              ? language.t("orchestra.atlas.activity.filtersActive.none")
+              : language.plural("orchestra.atlas.activity.filtersActive", activeFilters(), { n: activeFilters() })}
+          </small>
+          <Icon name="chev" />
+        </button>
+        <div class="atk-activity-filter-fields" id={filtersId}>
+          <div class="atk-filter-row" role="group" aria-label={language.t("orchestra.atlas.knowledge.activityFilter")}>
+            <For each={FILTERS}>
+              {([id, label]) => (
+                <button
+                  type="button"
+                  aria-pressed={filter() === id}
+                  onClick={() => {
+                    setPage("count", 40)
+                    atlas.setQuery({
+                      show: id,
+                      ...(id !== "all" && id !== "memory" ? { activityMember: undefined, activityTask: undefined } : {}),
+                      ...(id === "code" ? { activitySession: undefined } : {}),
+                    })
+                  }}
+                >
+                  {language.t(label)}
+                </button>
+              )}
+            </For>
+          </div>
+          <div class="atk-history-filters">
+            <label class="atk-select">
+              <span>{language.t("orchestra.atlas.knowledge.memoryMember")}</span>
+              <select
+                value={member() ?? ""}
+                onChange={(event) =>
+                  atlas.setQuery({ activityMember: event.currentTarget.value, activitySession: undefined, show: "memory" })
+                }
               >
-                {language.t(label)}
-              </button>
-            )}
-          </For>
-        </div>
-        <div class="atk-history-filters">
-          <label class="atk-select">
-            <span>{language.t("orchestra.atlas.knowledge.memoryMember")}</span>
-            <select
-              value={member() ?? ""}
-              onChange={(event) =>
-                atlas.setQuery({ activityMember: event.currentTarget.value, activitySession: undefined, show: "memory" })
-              }
-            >
-              <option value="">{language.t("orchestra.atlas.knowledge.allMembers")}</option>
-              <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id}>{seatName(id)}</option>}</For>
-            </select>
-          </label>
-          <label class="atk-search">
-            <Icon name="search" />
-            <input
-              type="search"
-              value={task() ?? ""}
-              placeholder={language.t("orchestra.atlas.knowledge.filterTask")}
-              aria-label={language.t("orchestra.atlas.knowledge.filterTask")}
-              onInput={(event) =>
-                atlas.setQuery({ activityTask: event.currentTarget.value, activitySession: undefined, show: "memory" })
-              }
-            />
-          </label>
-          <label class="atk-search">
-            <Icon name="search" />
-            <input
-              type="search"
-              value={session()}
-              placeholder={language.t("orchestra.atlas.knowledge.filterSession")}
-              aria-label={language.t("orchestra.atlas.knowledge.filterSession")}
-              onInput={(event) =>
-                atlas.setQuery({
-                  activitySession: event.currentTarget.value,
-                  activityMember: undefined,
-                  activityTask: undefined,
-                  show: "all",
-                })
-              }
-            />
-          </label>
+                <option value="">{language.t("orchestra.atlas.knowledge.allMembers")}</option>
+                <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id}>{seatName(id)}</option>}</For>
+              </select>
+            </label>
+            <label class="atk-search">
+              <Icon name="search" />
+              <input
+                type="search"
+                value={task() ?? ""}
+                placeholder={language.t("orchestra.atlas.knowledge.filterTask")}
+                aria-label={language.t("orchestra.atlas.knowledge.filterTask")}
+                onInput={(event) =>
+                  atlas.setQuery({ activityTask: event.currentTarget.value, activitySession: undefined, show: "memory" })
+                }
+              />
+            </label>
+            <label class="atk-search">
+              <Icon name="search" />
+              <input
+                type="search"
+                value={session()}
+                placeholder={language.t("orchestra.atlas.knowledge.filterSession")}
+                aria-label={language.t("orchestra.atlas.knowledge.filterSession")}
+                onInput={(event) =>
+                  atlas.setQuery({
+                    activitySession: event.currentTarget.value,
+                    activityMember: undefined,
+                    activityTask: undefined,
+                    show: "all",
+                  })
+                }
+              />
+            </label>
+          </div>
         </div>
       </div>
       <Show when={props.error}>
