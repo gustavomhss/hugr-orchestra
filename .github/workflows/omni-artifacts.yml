@@ -94,7 +94,7 @@ jobs:
           test "$(git rev-parse HEAD^)" = "$BASELINE_SHA"
           while IFS= read -r path; do
             case "$path" in
-              native/omni/qa/examples/macos_pid_compare.rs|native/omni/scripts/diagnostics/macos-pid-compare.mjs) ;;
+              native/omni/qa/examples/macos_pid_compare.rs|native/omni/scripts/diagnostics/macos-pid-compare.mjs|native/omni/scripts/diagnostics/macos-node-env.mjs) ;;
               *) printf 'Unexpected harness file: %s\n' "$path"; exit 2 ;;
             esac
           done < <(git diff --name-only "$BASELINE_SHA" HEAD)
@@ -149,6 +149,9 @@ jobs:
             done
           fi
           if [[ "$OMNI_DIAGNOSTIC_CPU" == arm64 && "$OMNI_DIAGNOSTIC_SCOPE" != macos-k4-rust-comparison ]]; then
+            env_probe="$base/scripts/diagnostics/macos-node-env.mjs"
+            node "$env_probe" "$candidate/bindings/node/index.js" "$base/$addon" "$base/$supervisor" legacy > "$out/node-env-legacy.json"
+            node "$env_probe" "$candidate/bindings/node/index.js" "$candidate/$addon" "$base/$supervisor" packed > "$out/node-env-packed.json"
             for i in 0 1 2 3; do
               source="$base"
               if [[ "${labels[i]}" == candidate ]]; then source="$candidate"; fi
