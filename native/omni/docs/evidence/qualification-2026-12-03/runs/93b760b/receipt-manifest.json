@@ -1,0 +1,260 @@
+{
+  "schema": "omni-linux-release-receipt-manifest-v1",
+  "runId": 47234939161,
+  "runAttempt": 1,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234939161",
+  "candidateVersion": "0.1.0",
+  "source": {
+    "head": "93b760b3b73e66ac74a2c175c1ff921b090a6628",
+    "tree": "bae3bbf7421d489c31a336a5da101ce07cca26f6",
+    "omniTree": "67041b131d451cc89bdead822c9d9ce5618b0280",
+    "prefix": "native/omni"
+  },
+  "prEventMergeSha": "c9ef30d2992306c2d467b1b15f09fdda0821db62",
+  "memberGroupDigest": "Sort original ZIP member paths lexicographically. For each member append one UTF-8 line with its lowercase SHA-256, a space, uncompressed decimal byte count, a space, the exact ZIP path, and LF. Hash the concatenated lines for each group.",
+  "archives": [
+    {
+      "role": "linux-x64-gnu",
+      "jobId": 144711606310,
+      "artifactId": 15787583480,
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234939161/artifacts/15787583480",
+      "sha256": "e978eb2dc49c161968270cc73a7042d5dfdd2f8628fa803925d35187d2ff38dd",
+      "bytes": 5958035,
+      "memberCount": 25,
+      "memberGroups": {
+        "installedReceipts": {
+          "count": 8,
+          "sha256": "52694dbd0127cd412ec96df2378dbf014d9199c07d0e2e41d7818b08b94e5c2b"
+        },
+        "tarballs": {
+          "count": 2,
+          "sha256": "89b6190a68d4ff592d51dd554c65cc71ea3ed0bd3a5424a43e4cfc214f6b7c3d"
+        },
+        "stage": {
+          "count": 4,
+          "sha256": "3374582af6297c012408bb4a50e240891771138f734d40c2bae80354fb70199f"
+        },
+        "diagnosticK4": {
+          "count": 6,
+          "sha256": "d72b26fe82a7b36fe95a9bd058f27ac9bf5ca820a0fd97fedfbe108caa000c69"
+        },
+        "originalK4": {
+          "count": 5,
+          "sha256": "3ac8cd5177155d9740003395ef92493fd24f136e3c03c7640a7c15d8f5df4ea0"
+        }
+      }
+    },
+    {
+      "role": "linux-arm64-gnu",
+      "jobId": 144711606645,
+      "artifactId": 15787538283,
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234939161/artifacts/15787538283",
+      "sha256": "d9f2a90e7d0374ec366f669dfe7664e7025bbfb8d95e37ed7e7862763e417a56",
+      "bytes": 4080329,
+      "memberCount": 73,
+      "memberGroups": {
+        "installedReceipts": {
+          "count": 6,
+          "sha256": "e6862d3a1f12630d6b368899b69dc6d18b57532649728f91feef88709039ba03"
+        },
+        "tarballs": {
+          "count": 2,
+          "sha256": "5b30dfc71837611ceda3be70852f688323d7daac4bb835567d62fad6b03d8086"
+        },
+        "stage": {
+          "count": 4,
+          "sha256": "5ccc9451d60ce64b636dad3c560fc538127395b49e3eeef96d26019c247b5eee"
+        },
+        "sourceContracts": {
+          "count": 61,
+          "sha256": "4ff0ef20dbe27979a5d3eb5ca80198044bef23a42f21b163d5fd61a74dd45dd5"
+        }
+      }
+    },
+    {
+      "role": "linux-x64-musl",
+      "jobId": 144711606545,
+      "artifactId": 15788981431,
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234939161/artifacts/15788981431",
+      "sha256": "ab75a879129d6bc9808b5e7964eeb777a9ee3067fb9ab294c05a2a299a2d4baf",
+      "bytes": 4433302,
+      "memberCount": 63,
+      "memberGroups": {
+        "installedReceipts": {
+          "count": 4,
+          "sha256": "9df07147404c3ac6b382cb59f0ac87dca4485f5271aaa2ad334abedfb9a68c7f"
+        },
+        "tarballs": {
+          "count": 2,
+          "sha256": "08e977809dd3d587874c25607fe4992ddb67829ff68a2a1a29b913a31f2e38b2"
+        },
+        "stage": {
+          "count": 4,
+          "sha256": "d7bdbb9f296630b066f931ea8631b3b9e2472f8a2d0d60232883884c2dc012cd"
+        },
+        "sourceContracts": {
+          "count": 53,
+          "sha256": "d58afb81ffe3d3fea34b6bb954c4e048f889b7be2258347e8867ad5af9d316a3"
+        }
+      }
+    },
+    {
+      "role": "linux-arm64-musl",
+      "jobId": 144711606701,
+      "artifactId": 15788432217,
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234939161/artifacts/15788432217",
+      "sha256": "3c509d305fd84bcaa931c557d751bfec7088c980cc24eb8cd03af9ecf3adc073",
+      "bytes": 4392117,
+      "memberCount": 63,
+      "memberGroups": {
+        "installedReceipts": {
+          "count": 4,
+          "sha256": "6259aa8cd5ec1322d6bc0007b5f8529456a05ca2f9db5c9361fdbc6607e6ecc8"
+        },
+        "tarballs": {
+          "count": 2,
+          "sha256": "eadf768c56ab5ce50c16df5b5fe4ffa5892e37408532d6cb82a35b36d492209c"
+        },
+        "stage": {
+          "count": 4,
+          "sha256": "674e969a6afb3e00ea2c452340015bf58f707bf26ba3ae9e1ba56013e1e8f61b"
+        },
+        "sourceContracts": {
+          "count": 53,
+          "sha256": "47be19a6b21e136794f0c416b5b8ff66556835f75aea581d8ef92612882b4aec"
+        }
+      }
+    },
+    {
+      "role": "full-qa-linux-x64-gnu",
+      "jobId": 144711605918,
+      "artifactId": 15789231835,
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234939161/artifacts/15789231835",
+      "sha256": "06be76616c0a37278c6d4a99fec9674d20cbd13bdcae6cd32610b755d878acba",
+      "bytes": 3952536,
+      "memberCount": 55,
+      "memberGroups": {
+        "stage": {
+          "count": 4,
+          "sha256": "3374582af6297c012408bb4a50e240891771138f734d40c2bae80354fb70199f"
+        },
+        "fullQaOutputs": {
+          "count": 24,
+          "sha256": "a3f0dda98339e8def2c4f0b6924869852f409e67c6ff5b444dd7ed77ae27ce71"
+        },
+        "negativeQaOutputs": {
+          "count": 24,
+          "sha256": "b557116e89a4d2694982bc2acdbbdee0bd70b7949708efadfc409da7ea5c7f80"
+        },
+        "qaReceipt": {
+          "count": 1,
+          "sha256": "7fde440b274d1d0e254a7b68df0b21b2f587ff85014a243d0f48b4f1d72f1a83"
+        },
+        "qaExecutables": {
+          "count": 2,
+          "sha256": "58dddcdab3dd808775b2cff3cfbf4ef000aa0b32bc2faa0c30f999e733a42af7"
+        }
+      }
+    },
+    {
+      "role": "public-registry-observation",
+      "jobId": 144711606493,
+      "artifactId": 15788523059,
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234939161/artifacts/15788523059",
+      "sha256": "da26cb25ca1c8034e8143448c8577c541f4f0d2b3299ae111d1770c5909f9ab1",
+      "bytes": 774,
+      "memberCount": 1,
+      "memberGroups": {
+        "registryReceipt": {
+          "count": 1,
+          "sha256": "b8b6b06593971a2ecf8b4f8c0d18fb99ef3429b237ae690d1b6c22cebeff6e2e"
+        }
+      }
+    }
+  ],
+  "joins": {
+    "originalK4": {
+      "artifactId": 15787583480,
+      "receiptMember": "qa/out/k4-ci/receipt.json",
+      "rawStdoutMembers": [
+        "qa/out/k4-ci/rust.stdout.jsonl",
+        "qa/out/k4-ci/node.stdout.jsonl"
+      ],
+      "diagnosticScope": "separate traced control"
+    },
+    "fullAndNegativeQa": {
+      "artifactId": 15789231835,
+      "receiptMember": "qa/out/qa-ci/receipt.json",
+      "inputs": 90,
+      "rehashedInputs": 89,
+      "runtimeExecutable": "preinstalled Node binary identity from both receipts",
+      "phaseOutputMembersRehashed": 48,
+      "sharedK4InputSha256": {
+        "qa": "0edc5a9e0c209e6b439201357458c974c3577a7cdcfcea509d61abef62a00cd8",
+        "fixture": "6b5d6557883015f02b6c47633bd94dac7b57952218d22cc8d72a1b09627a253a",
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+        "artifactProof": "2567247443cb1b740f32e95f3a1ec6f4f30bf69cc39fc7af4b7ae066eed107f0",
+        "addon": "8e79915243a448489af51e2ef37b7bf402fb79096ffdef41ccc4ea3d22b2b20f",
+        "supervisor": "36069d3c25d2cc5a90f5631454e2ecf3192181180ad101a9d1c46c99fc8c899f",
+        "service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+      }
+    },
+    "installed": {
+      "commonTarball": {
+        "member": "dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+        "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+      },
+      "k9MemberTemplate": "dist/npm/proofs/<target>-<runtime>.json",
+      "sdkMemberTemplate": "dist/npm/proofs/<target>-<runtime>-sdk.json",
+      "nativeTarballs": [
+        {
+          "target": "linux-x64-gnu",
+          "artifactId": 15787583480,
+          "tarball": "dist/npm/tarballs/hugr-omni-linux-x64-gnu-0.1.0.tgz",
+          "sha256": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+          "runtimes": {
+            "node": "22.23.5",
+            "bun": "1.4.5",
+            "deno": "2.9.6"
+          }
+        },
+        {
+          "target": "linux-arm64-gnu",
+          "artifactId": 15787538283,
+          "tarball": "dist/npm/tarballs/hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+          "sha256": "8be01d014334788369ec7a58cdf119783905fb1fb8cef0d65212617f9b86585d",
+          "runtimes": {
+            "node": "22.23.5",
+            "bun": "1.4.5",
+            "deno": "2.9.6"
+          }
+        },
+        {
+          "target": "linux-x64-musl",
+          "artifactId": 15788981431,
+          "tarball": "dist/npm/tarballs/hugr-omni-linux-x64-musl-0.1.0.tgz",
+          "sha256": "57a03cb02896f07ac7327d2483fe9e0fad26453c0b2f95478137b26d8f411644",
+          "runtimes": {
+            "node": "22.23.5",
+            "bun": "1.4.5"
+          }
+        },
+        {
+          "target": "linux-arm64-musl",
+          "artifactId": 15788432217,
+          "tarball": "dist/npm/tarballs/hugr-omni-linux-arm64-musl-0.1.0.tgz",
+          "sha256": "b2197df2559115400af8de41b56a1ca8603ca78650e9ac3cfc19e6d2bf7dca33",
+          "runtimes": {
+            "node": "22.23.5",
+            "bun": "1.4.5"
+          }
+        }
+      ],
+      "serviceDocs": {
+        "artifactId": 15787583480,
+        "service": "dist/npm/proofs/linux-x64-gnu-service.json",
+        "docs": "dist/npm/proofs/linux-x64-gnu-docs.json"
+      }
+    }
+  }
+}
