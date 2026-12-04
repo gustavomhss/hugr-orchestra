@@ -35,6 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
+          import json
           import os
           import runpy
           import subprocess
@@ -43,9 +44,21 @@ jobs:
 
           root = Path("native/omni")
           evidence = root / "docs/evidence/releases/0.1.0"
-          for filename in ("scoped-release-lock.json", "windows-x64-reconstruction.json"):
-              file = evidence / filename
+
+          def preserve_git_blob(file):
               file.write_bytes(subprocess.check_output(["git", "show", f"HEAD:{file.as_posix()}"]))
+
+          preserve_git_blob(evidence / "scoped-release-lock.json")
+          recipe_path = evidence / "windows-x64-reconstruction.json"
+          preserve_git_blob(recipe_path)
+          recipe = json.loads(recipe_path.read_bytes())
+          for package in recipe["packages"]:
+              for segment in package["segments"]:
+                  if "sourceFile" in segment:
+                      source = Path(segment["sourceFile"])
+                      assert source.resolve().is_relative_to(root.resolve())
+                      preserve_git_blob(source)
+
           stage = runpy.run_path(str(root / "scripts/stage-release.py"))
           lock, digest = stage["load_lock"](evidence / "scoped-release-lock.json")
           assert digest == "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75"
