@@ -1,4 +1,4 @@
-name: Lean proof boundary qualification
+name: Windows App browser shard diagnosis
 
 on:
   workflow_dispatch:
@@ -6,25 +6,37 @@ on:
 permissions:
   contents: read
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
-  boundary:
-    name: Run repository boundary gate against dev
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      CANDIDATE_SHA: d06cc0c09ace3132643379e4320b6fe53631fa34
+  browser:
+    name: Run the exact Windows browser shard with timing
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ env.CANDIDATE_SHA }}
+          ref: d06cc0c09ace3132643379e4320b6fe53631fa34
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
-      - name: Check frozen candidate
-        shell: bash
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Run the same 39 files with the native Omni control
+        env:
+          ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true"
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD)" = d06cc0c09ace3132643379e4320b6fe53631fa34
           git diff --exit-code
-          git fetch origin +dev:refs/remotes/origin/dev
-          bun run check:boundaries --base origin/dev
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          mapfile -t files < <(bun packages/script/src/test-plan.ts shard packages/app-shell windows 2 3)
+          test "${#files[@]}" -eq 39
+          printf '%s\n' "${files[@]}"
+          cd packages/app-shell
+          time GITHUB_ACTIONS=false bun run ../../script/test-browser.ts "${files[@]/#/./}"
