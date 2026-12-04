@@ -174,7 +174,12 @@ impl Command {
 
     /// Starts the process with pipes. Fails with `InvalidArgument` if `pty()` was set (use `spawn_pty()`).
     pub fn spawn(&self) -> Result<PipeChild, Error> {
-        process::spawn_pipe(&self.request(self.pty), &self.opts, None)
+        #[cfg(target_os = "macos")]
+        crate::client::mac_pid_trace::mark("host_command_begin", 0, 0);
+        let request = self.request(self.pty);
+        #[cfg(target_os = "macos")]
+        crate::client::mac_pid_trace::mark("host_command_owned", 0, 0);
+        process::spawn_pipe(&request, &self.opts, None)
     }
 
     /// Starts the process inside a terminal (the `pty()` size, or 80 x 24).

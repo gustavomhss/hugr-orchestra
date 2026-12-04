@@ -174,6 +174,10 @@ impl Gen {
                 }
                 let life = Arc::new(watch::Sender::new(Life::default()));
                 st.trees.insert(id, life.clone());
+                #[cfg(target_os = "macos")]
+                if ends.is_none() {
+                    crate::client::mac_pid_trace::mark("host_accept", req, pid);
+                }
                 (req, Answer::Spawned { id, pid, ends, life }, None)
             }
             Msg::SpawnFailed { req, code, errno, msg } => {

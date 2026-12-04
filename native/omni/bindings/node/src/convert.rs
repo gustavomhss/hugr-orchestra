@@ -16,7 +16,6 @@ use hugr_omni::{
 };
 
 use crate::error;
-
 /// The cancellation behind one `AbortSignal`: `index.js` makes one per signal and cancels it when the signal aborts.
 #[napi]
 #[derive(Default)]
@@ -126,6 +125,8 @@ pub(crate) fn command(
     if let Some(cwd) = field::<String>(env, &o, "cwd", "a string, the path of a directory")? {
         cmd.cwd(cwd);
     }
+    #[cfg(target_os = "macos")]
+    hugr_omni::binding::mac_spawn_trace_mark("napi_env_begin");
     if let Some(vars) = field::<Object>(env, &o, "env", "an object of strings")? {
         for key in Object::keys(&vars)? {
             match vars.get::<Js<String>>(&key)? {
@@ -143,6 +144,8 @@ pub(crate) fn command(
             }
         }
     }
+    #[cfg(target_os = "macos")]
+    hugr_omni::binding::mac_spawn_trace_mark("napi_env_end");
     if let Some(isolated) = field::<bool>(env, &o, "memberIsolation", "true or false")? {
         cmd.member_isolation(isolated);
     }

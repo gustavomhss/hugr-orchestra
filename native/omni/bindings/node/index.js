@@ -1,6 +1,7 @@
 "use strict";
 const { existsSync, readFileSync } = require("node:fs");
 const { dirname, join } = require("node:path");
+const macSpawnPhase = globalThis[Symbol.for("hugr.omni.scratch.spawn-phase")];
 
 // The platform packages (ADR-0004) each hold the addon, supervisor and service for one OS/CPU/libc.
 const PLATFORMS = {
@@ -231,15 +232,12 @@ class Child {
   stop(options) {
     return later(() => this.#native.stop(options?.graceMs));
   }
-
   freezeMember(member, action) {
     return later(() => this.#native.freezeMember(member, action));
   }
-
   processes() {
     return this.#native.processes();
   }
-
   controlMembers() {
     return later(() => this.#native.controlMembers());
   }
@@ -283,7 +281,6 @@ class PipeChild extends Child {
     super(native);
     this.#native = native;
   }
-
   closeStdin() {
     return this.#native.closeStdin();
   }
@@ -296,7 +293,6 @@ class PtyChild extends Child {
     super(native);
     this.#native = native;
   }
-
   resize(cols, rows) {
     this.#native.resize(cols, rows);
   }
@@ -307,7 +303,14 @@ function start(method, command, args, options) {
   if (options != null && "memberIsolation" in Object(options) && native.supportsMemberIsolation?.() !== true) {
     throw refused("member isolation requires a compatible native addon");
   }
-  return native[method](command, args ?? [], withEnv(options), cancelOf(options?.signal));
+  macSpawnPhase?.("js_env_begin");
+  const prepared = withEnv(options);
+  macSpawnPhase?.("js_env_end");
+  const cancel = cancelOf(options?.signal);
+  macSpawnPhase?.("js_napi_begin");
+  const child = native[method](command, args ?? [], prepared, cancel);
+  macSpawnPhase?.("js_napi_end");
+  return child;
 }
 function spawn(command, args, options) {
   const child = start("spawn", command, args, options);

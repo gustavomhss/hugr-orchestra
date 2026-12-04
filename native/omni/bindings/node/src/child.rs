@@ -19,7 +19,6 @@ use hugr_omni::{Child, Chunk, Line, Lines, Output, PipeChild, PtyChild, PtySize,
 
 use crate::convert::{self, Bytes, Cancel, ChunkJs, DroppedJs, Js, LineJs};
 use crate::{error, exec};
-
 /// How often the keeper asks whether a collected child's tree is gone (at most).
 const RECHECK: Duration = Duration::from_secs(1);
 
@@ -51,7 +50,11 @@ pub fn spawn(
     options: Option<Js<'_, Object<'_>>>,
     cancel: Option<&Cancel>,
 ) -> napi::Result<NativeChild> {
+    #[cfg(target_os = "macos")]
+    binding::mac_spawn_trace_mark("napi_enter");
     let (cmd, pty) = convert::command(&env, command, args, options, cancel)?;
+    #[cfg(target_os = "macos")]
+    binding::mac_spawn_trace_mark("napi_decoded");
     let kid = match pty {
         true => cmd.spawn_pty().map(Kid::Pty),
         false => cmd.spawn().map(Kid::Pipe),
@@ -60,6 +63,8 @@ pub fn spawn(
     if let Some(owned) = error::owned(&env) {
         owned.add(&kid); // stopped when this JS environment goes away (H1)
     }
+    #[cfg(target_os = "macos")]
+    binding::mac_spawn_trace_mark("napi_exit");
     Ok(NativeChild { kid })
 }
 

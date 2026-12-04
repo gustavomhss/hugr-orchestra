@@ -286,6 +286,8 @@ pub(super) fn spawn_pipe(
     }
     let (argv, envp) = p.ptrs();
     let mut pid: libc::pid_t = 0;
+    #[cfg(target_os = "macos")]
+    super::mac_pid_trace::mark("sup_posix_spawn_begin", 0, 0);
     // SAFETY: `argv`/`envp` are NULL-terminated arrays of C strings owned by `p`, alive for the call;
     // the attribute and action objects are initialized.
     let r = unsafe {
@@ -298,6 +300,8 @@ pub(super) fn spawn_pipe(
             envp.as_ptr(),
         )
     };
+    #[cfg(target_os = "macos")]
+    super::mac_pid_trace::mark("sup_posix_spawn_end", 0, pid.cast_unsigned());
     if r != 0 {
         return Err(p.exec_fail(r, "posix_spawn"));
     }

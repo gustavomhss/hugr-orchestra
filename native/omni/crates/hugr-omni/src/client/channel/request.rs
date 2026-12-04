@@ -65,6 +65,12 @@ impl Gen {
     ) -> Result<(), Error> {
         self.home()?;
         let req = self.next.fetch_add(1, Ordering::Relaxed);
+        #[cfg(target_os = "macos")]
+        let traced = matches!(want, Want::Spawn { pty: false });
+        #[cfg(target_os = "macos")]
+        if traced {
+            crate::client::mac_pid_trace::mark("host_frame_begin", req, 0);
+        }
         let msg = msg(req);
         let budget = match &msg {
             Msg::Stop { grace_ms, .. } => self.bound + Duration::from_millis(u64::from(*grace_ms)),
@@ -130,7 +136,16 @@ impl Gen {
                     }
                 }
                 st.pending.insert(req, Pending { want, id, to, due });
-                self.send(&mut st, Out { bytes, sent: 0, fds }).err()
+                #[cfg(target_os = "macos")]
+                if traced {
+                    crate::client::mac_pid_trace::mark("host_send_begin", req, 0);
+                }
+                let sent = self.send(&mut st, Out { bytes, sent: 0, fds });
+                #[cfg(target_os = "macos")]
+                if traced {
+                    crate::client::mac_pid_trace::mark("host_send_end", req, u32::from(!st.out.is_empty()));
+                }
+                sent.err()
             }
         };
         match failed {

@@ -35,3 +35,17 @@ mod quarantine_protected;
 
 #[cfg(any(target_os = "linux", target_os = "macos", windows))]
 mod review_history;
+
+/// Aligns JavaScript hrtime with the diagnostic's cross-process clock.
+#[cfg(target_os = "macos")]
+#[napi_derive::napi]
+pub fn mac_spawn_trace_clock() -> Option<f64> {
+    hugr_omni::binding::mac_spawn_trace_clock().map(|nanos| nanos as f64)
+}
+
+/// Writes the completed diagnostic tape outside the spawn intervals.
+#[cfg(target_os = "macos")]
+#[napi_derive::napi]
+pub fn mac_spawn_trace_finish() {
+    hugr_omni::binding::mac_spawn_trace_finish();
+}

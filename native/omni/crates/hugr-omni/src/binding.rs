@@ -12,6 +12,24 @@ use crate::error::Error;
 pub use crate::process::RunHandle;
 use crate::types::RunOutput;
 
+/// Records one fixed native binding phase in the hosted scratch tape.
+#[cfg(target_os = "macos")]
+pub fn mac_spawn_trace_mark(phase: &'static str) {
+    crate::client::mac_pid_trace::mark(phase, 0, 0);
+}
+
+/// Samples the same uptime clock used by the core and supervisor tapes.
+#[cfg(target_os = "macos")]
+pub fn mac_spawn_trace_clock() -> Option<u128> {
+    crate::client::mac_pid_trace::clock_ns()
+}
+
+/// Flushes the blocking caller's tape after all timed intervals have finished.
+#[cfg(target_os = "macos")]
+pub fn mac_spawn_trace_finish() {
+    crate::client::mac_pid_trace::finish("host");
+}
+
 /// Runs the unchanged core machine, registering non-owning Env custody immediately after actual child acquisition.
 pub async fn run_owned(command: &Command, on_spawn: impl FnOnce(RunHandle) + Send) -> Result<RunOutput, Error> {
     command.run_owned(on_spawn).await
