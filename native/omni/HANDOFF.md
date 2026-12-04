@@ -86,6 +86,14 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   [Fases Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366289627) ·
   [Recibos](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md#parallel-inventory-and-node-arm64-phase-measurements)
 
+- **Encerramento da rodada macOS, 2026-12-04** · O owner encerrou a rodada de otimização após revisar
+  os três desvios de 0,11–0,16 ms acima do limite na mediana até o PID. A ida e volta e o QA funcional
+  passaram nos dois Macs na mesma qualificação. O owner autorizou uma exceção de merge só para o
+  K4 até o PID no macOS ARM64 e Intel e só para o PR #1843. Os resultados originais da métrica
+  ficam registrados. O RTT original e os demais gates seguem obrigatórios no candidato integrado.
+  O PR permanece em draft até a qualificação e a publicação segue fora do escopo.
+  [Medições de referência](docs/evidence/qualification-2026-12-03/runs/d2ba7be/README.md#original-k4)
+
 ### Rodadas anteriores
 
 - O K4 nativo original no checkout `2343d319` passou nas quatro métricas nos dois macOS.

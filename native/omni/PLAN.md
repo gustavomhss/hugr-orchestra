@@ -782,6 +782,12 @@ cópia Rust juntos foi 82,500 µs, diante do déficit histórico de 148,292 µs.
 [Fases Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366289627) ·
 [Evidência](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md#parallel-inventory-and-node-arm64-phase-measurements)
 
+Em 2026-12-04, o owner encerrou esta rodada de otimização e autorizou uma exceção de merge só para
+a latência até o PID no macOS ARM64 e Intel no PR #1843. O K4 original preserva as duas métricas
+e seus resultados. RTT e os demais gates seguem obrigatórios. O PR permanece em draft até a
+qualificação e a publicação segue fora do escopo.
+[Medições de referência](docs/evidence/qualification-2026-12-03/runs/d2ba7be/README.md#original-k4)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |
