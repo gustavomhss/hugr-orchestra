@@ -259,7 +259,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           })
           const ownership = workspace.locator('[data-atlas-v2="ownership-document"]')
           await observe("open-native-ownership", async () => {
-            await inspector.getByRole("button", { name: "Ler ownership", exact: true }).click()
+            await inspector.getByRole("button", { name: "Ler responsabilidades", exact: true }).click()
             const response = await ownershipResponse
             expect(response.status()).toBe(200)
             expect((await response.json()).data).toEqual(corpus.own)

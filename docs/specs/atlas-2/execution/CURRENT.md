@@ -1,6 +1,43 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
-## Refinamento de 2026-12-04 — qualificação final consolidada
+## Usabilidade U1–U5 — continuidade em 2026-12-04
+
+O [PR #1879](https://github.com/gustavomhss/hugr-orchestra/pull/1879) contém a
+fonte `e3b0050a2fa32ab67408840557eb6129f59c5253`, sobre o `dev` que já incorpora
+os PRs #1877 e #1878. A [continuidade de usabilidade](UX-USABILITY-FOLLOWUP.md)
+registra navegação compacta, agente e filtros em 390 px, acesso por teclado à
+próxima ação de preparação, explicações de descarte, linguagem EN/PT e
+breadcrumb com escopo e alvo distintos.
+
+A composição final preserva também os dois commits paralelos de automação de
+publicação do Omni, até `437d3efb8c59afb096697fde32c97ffec1814d35`.
+O [recibo de composição](evidence/ux-usability/integration-composition.json)
+registra os dois caminhos sem sobreposição com Atlas, a igualdade das árvores
+compostas nas duas direções e os limites de reutilização da qualificação.
+Os guards da composição e o merge efetivo são registrados no PR.
+
+A nova qualificação Linux passou **46/46 jornadas de UI** e **16/16 testes
+de paletas**. A primeira rodada passou 45/46 e revelou uma interação incorreta
+entre o atalho e a altura ilimitada do painel móvel; a correção remove uma
+regra de CSS e mantém a asserção que falhou. A geração final retornou sete
+arquivos de paleta idênticos aos já publicados.
+
+Os **2/2 percursos nativos de 1440 px** e o **teste combinado de tipos de sete
+pacotes** passaram na fonte `02b894…`; o [recibo](evidence/ux-usability/qualification.json)
+explica a reutilização após a única alteração de CSS móvel. Não se declara
+nova execução dessas duas lanes na fonte final. Os guards da fonte passaram
+78 regras sobre 32 caminhos, sem gate, aviso ou erro; Own foi **NO_OP**.
+O PR registra os guards do head documental final e o resultado do merge.
+
+A [inspeção visual](evidence/ux-usability/VISUAL-REVIEW.md) mantém a amostra,
+as origens e seus limites separados dos testes. O aceite visual do responsável
+continua **USER_REJECTED / OPEN**, humanos **0/5** e aceite global
+**NOT_GRANTED**. C05 e engenharia de performance permanecem encerrados com
+os limites anteriores. Esta rodada não valida o Desktop instalado nem
+constitui release, deploy ou nova medição de performance.
+
+
+## Histórico — refinamento de 2026-12-04 e qualificação consolidada
 
 O [PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877) contém
 a fonte de interface `4be7b70609c36b08948a16fb94bfd283a4f0dc1a`: orientação

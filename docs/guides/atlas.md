@@ -52,6 +52,8 @@ digest, and the grounding reference separately. The memory collection path locat
 not identify a file for that checkpoint, so it is not offered as a file-reading action. The manifest and digest
 identify the loaded reading, not a Git revision or a receipt of delivery to a session.
 
+In a narrow window, the agent summary keeps the selected agent visible. **Change** opens the other agent choices without changing the current project/task mode. Activity similarly keeps its active filter count visible while its filter controls are collapsed.
+
 ### Inspect facts and their authority
 
 Fact details label **Authority**, **Authoring state**, **Source freshness** and **Proof** separately. Fact rows
@@ -71,6 +73,8 @@ inspector on the fact page keeps the fact's reading identity.
 
 ### Keep a preparation or inspect its outcome
 
+Use **View next action** in a preparation header to move keyboard focus to its existing decision controls. It also brings a restored refusal into view beside the action. The action itself remains explicit.
+
 **Close** hides a preparation and preserves it for reopening, including during operation recovery without a
 catalog. **Discard preview**, when available, removes its preparation binding and returns keyboard focus to
 the opening control in the workspace. It does not undo an already recorded delivery or remove other receipts.
@@ -81,7 +85,7 @@ In **Activity**, each record groups its identity and time, result and reason, re
 available actions and expandable receipt or origin. Native delivery entries label recorded work, decisions,
 trade-offs, risks and open items when those fields were supplied. Separate streams retain their own order.
 
-**Open recorded operation** loads the original request and its recorded result. **Reconcile operation**, in the
+**Open recorded operation** loads the original request and its recorded result. **Check and continue operation**, in the
 preparation panel, resends the original request with the same operation identity: it returns the recorded result
 or attempts the pending work after checking its sources again. Reading a record and reconciling it are separate
 actions. See [The Atlas screen](atlas-screen.md#prepare-context-and-resume-work) for the review sequence and

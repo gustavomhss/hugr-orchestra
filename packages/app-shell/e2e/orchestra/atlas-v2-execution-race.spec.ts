@@ -98,7 +98,7 @@ test("Atlas 2 keeps the historical operation open when another first admission i
     await expect(receipt.locator("p")).toHaveText(reason)
     await expect(preparation.locator(".ath-error")).toHaveCount(0)
     await expect(preparation).not.toContainText(lateReason)
-    await expect(preparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toBeEnabled()
+    await expect(preparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toBeEnabled()
     await expect(preparation.getByRole("button", { name: "Descartar prévia", exact: true })).toBeDisabled()
     h.identities({ hostOperation: secondId, prepare: `operation:${secondId}`, preparationOpen: "1" })
     expect(documents, "The whole race must remain in the same SPA document").toEqual([])

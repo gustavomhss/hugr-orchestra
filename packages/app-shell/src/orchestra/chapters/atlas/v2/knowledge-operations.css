@@ -26,11 +26,38 @@
   border-radius: var(--orchestra-radius-lg);
   background: var(--mx-soft);
 }
-.atk-activity-controls > .atk-filter-row,
-.atk-activity-controls > .atk-history-filters {
+.atk-activity-filter-fields {
+  display: grid;
+  gap: var(--atk-content-gap);
+}
+.atk-activity-filter-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--atk-inline-gap);
+  inline-size: 100%;
+  min-block-size: var(--atk-control-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mx-strong);
+  font: 500 var(--atv-control) / 1.5 var(--mx-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.atk-activity-filter-toggle > small {
+  margin-inline-start: auto;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+  white-space: nowrap;
+}
+.atk-activity-controls[data-open] .atk-activity-filter-toggle > .wf-ic {
+  transform: rotate(90deg);
+}
+.atk-activity-filter-fields > .atk-filter-row,
+.atk-activity-filter-fields > .atk-history-filters {
   margin: 0;
 }
-.atk-activity-controls > .atk-filter-row {
+.atk-activity-filter-fields > .atk-filter-row {
   gap: var(--atk-tight-gap);
 }
 .atk-activity-controls .atk-search,
@@ -373,6 +400,15 @@
   }
 }
 @container atlas-v2 (max-width: 600px) {
+  .atk-activity-filter-toggle {
+    display: flex;
+  }
+  .atk-activity-filter-fields {
+    display: none;
+  }
+  .atk-activity-controls[data-open] .atk-activity-filter-fields {
+    display: grid;
+  }
   .atk-event {
     grid-template-columns: minmax(0, 1fr);
     padding: var(--atk-record-gap);

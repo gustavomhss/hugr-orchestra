@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "originalBase": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+  "newBase": "437d3efb8c59afb096697fde32c97ffec1814d35",
+  "newBaseTree": "3ecabd7101161470946bae63089ff32f5e676c69",
+  "atlasDocumentationHead": "e44f391cc97ec20932ea3482e4cdc554f4d32b40",
+  "atlasTree": "b8c3faad10209c60f4d8f86e80bc1bf288bae49f",
+  "atlasDeltaPaths": [
+    "docs/guides/atlas-screen.md",
+    "docs/guides/atlas.md",
+    "docs/specs/atlas-2/execution/CURRENT.md",
+    "docs/specs/atlas-2/execution/UX-USABILITY-FOLLOWUP.md",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/U2-CI-DIAGNOSIS.md",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/VISUAL-REVIEW.md",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/activity-viewport.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/copy-decisions.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/images.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/initial-next-action-failure-390.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/native.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/palette-generation.initial.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/palette-generation.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/palette-qualification.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/qualification.initial.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/qualification.json",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/01-entry-390-dark.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/02-entry-1440-light.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/03-scope-target-390-dark.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/04-memory-390-light.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/05-activity-first-action-390-dark.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/06-activity-filters-390-dark.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/07-preparation-entry-390-light.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/08-preparation-action-390-light.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/09-reopened-refusal-1440-light.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/10-preparation-english-1440-dark.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/11-activity-confirmed-request-1440-light.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/screenshots/12-native-file-discard-1440-light.png",
+    "docs/specs/atlas-2/execution/evidence/ux-usability/source-lineage.json",
+    "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-admission-read.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-english.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-race.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-first-use.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+    "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+    "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+    "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+    "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+    "packages/app-shell/src/orchestra/DESIGN.md",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+  ],
+  "concurrentCommits": [
+    {
+      "sha": "1491ac37bc046449dc35a62c85fe1fc86e560995",
+      "message": "fix(omni): authenticate publisher environment read [skip ci]",
+      "parents": [
+        "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae"
+      ]
+    },
+    {
+      "sha": "437d3efb8c59afb096697fde32c97ffec1814d35",
+      "message": "fix(omni): isolate npm user and global configuration [skip ci]",
+      "parents": [
+        "1491ac37bc046449dc35a62c85fe1fc86e560995"
+      ]
+    }
+  ],
+  "concurrentChanges": [
+    {
+      "path": "native/omni/.github/workflows/publish.yml",
+      "sha": "cc3ecbe3cf89156931c22bc100a8f7616f6fb57e",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "native/omni/scripts/stage-release.py",
+      "sha": "f73e3c7976f1a493bef18de2d5724b9d7ae37edf",
+      "additions": 14,
+      "deletions": 2
+    }
+  ],
+  "overlap": 0,
+  "composedContentTree": "319915dc123e707706f6ec0fa20cf2dd93e67068",
+  "bothDirectionsEqual": true,
+  "compositionTreeScope": "Content-only union before adding this receipt and documentation references; both input trees contribute their original blob objects.",
+  "scopeReview": {
+    "changedPathsOverlap": 0,
+    "atlasProductSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "atlasProductTestsAndDependencyGraphUnchanged": true,
+    "concurrentChangeScope": "Two Omni release automation files only: authenticated environment read and isolated empty npm user/global configuration.",
+    "ciInputsReviewed": [
+      ".github/workflows/test-ci.yml",
+      ".github/actions/omni-binaries/action.yml"
+    ],
+    "ciInputFinding": "The test workflow does not invoke the publisher. The Omni binary cache key uses crates/Cargo/toolchain/.cargo/bindings inputs and excludes both changed release automation paths.",
+    "runtimeEvidence": "No concrete impact identified on the qualified Atlas runtime, schema, locks or CI binary inputs. Existing product qualification remains scoped to its recorded source snapshots; no new product-test execution is claimed for this composition.",
+    "releaseCodeExecution": false
+  },
+  "previousDocumentationGuards": {
+    "schemaVersion": 1,
+    "repository": "gustavomhss/hugr-orchestra",
+    "pullRequest": 1879,
+    "documentationHead": "e44f391cc97ec20932ea3482e4cdc554f4d32b40",
+    "tree": "b8c3faad10209c60f4d8f86e80bc1bf288bae49f",
+    "productParent": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+    "mergeCheckout": "99beea07565479aa131be826e7a38dd49a663ad8",
+    "lanes": [
+      {
+        "lane": "guards",
+        "runId": 47448287518,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47448287518",
+        "jobId": 145443251208,
+        "conclusion": "success",
+        "head": "e44f391cc97ec20932ea3482e4cdc554f4d32b40",
+        "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+        "checkout": "99beea07565479aa131be826e7a38dd49a663ad8",
+        "logSha256": "192de72e2596caffd11eeee005c897b9589872045207826c949b3308678d33fc",
+        "counts": {
+          "rules": 78,
+          "changedPaths": 59,
+          "gateFindings": 0,
+          "warnFindings": 0,
+          "errors": 0
+        }
+      },
+      {
+        "lane": "atlas-guard",
+        "runId": 47448287455,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47448287455",
+        "jobId": 145443251130,
+        "conclusion": "success",
+        "head": "e44f391cc97ec20932ea3482e4cdc554f4d32b40",
+        "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+        "checkout": "99beea07565479aa131be826e7a38dd49a663ad8",
+        "logSha256": "293835663cd105a9241a1b36a530840511c39a7f47f804dc30e90a70315ecffb",
+        "result": "No Own-anchored path changed; nothing to guard.",
+        "ownContractExecution": "skipped",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Detect Own-anchored changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Setup Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4
+          },
+          {
+            "name": "Install Atlas dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Build the Own snapshot contract",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6
+          },
+          {
+            "name": "Run the Own snapshot guard",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      }
+    ],
+    "localProductExecution": false,
+    "remoteWrites": false,
+    "prReadyOrMergeActions": false
+  },
+  "compositionGuardsAndActualMergeReceipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1879"
+}

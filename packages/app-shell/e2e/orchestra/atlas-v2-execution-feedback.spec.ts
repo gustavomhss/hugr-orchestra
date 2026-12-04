@@ -114,6 +114,27 @@ test("Atlas 2 shows a rejected admission beside its retry without losing the rev
     await expect(execute).toBeEnabled()
     await expect(execute).toBeInViewport({ ratio: 1 })
 
+    await h.closePanel()
+    await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
+    await expect(error).toContainText("A operação não foi confirmada. Confira o motivo antes de continuar.")
+    const nextAction = preparation.getByRole("button", { name: "Ver próxima ação", exact: true })
+    await expect(nextAction).toBeInViewport({ ratio: 1 })
+    const content = preparation.locator("details.ath-prompt")
+    await expect(content).toHaveJSProperty("open", false)
+    await content.locator(":scope > summary").click()
+    await expect(content.locator("pre")).toHaveText(preview.prompt)
+    await expect(content.locator("pre")).toBeVisible()
+    await nextAction.focus()
+    await nextAction.press("Enter")
+    await expect(preparation.getByRole("group", { name: "Próxima ação", exact: true })).toBeFocused()
+    await expect(error, "The restored refusal must stay beside its action, even with the long preview open").toBeInViewport({ ratio: 1 })
+    await expect(execute).toBeEnabled()
+    await expect(execute).toBeInViewport({ ratio: 1 })
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").map((request) => request.body)).toEqual([intent])
+    await h.capture("execution-feedback-reopened-next-action", preparation)
+
     // This is an explicit retry of the reviewed content, not an automatic request or a new preparation.
     const retried = page.waitForResponse(
       (response) => response.request().method() === "POST" && new URL(response.url()).pathname === "/api/atlas/workspace/execute",
@@ -137,7 +158,8 @@ test("Atlas 2 shows a rejected admission beside its retry without losing the rev
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").map((request) => request.body)).toEqual([intent, intent])
     h.journeys.push("open-first-admission-refused-feedback-visible-at-action-reason-accessible-explicit-retry-same-content")
-    h.healthy(["execution-feedback-before-admission", "execution-feedback-blocked-at-action"])
+    h.journeys.push("reopened-rejection-long-preview-next-action-keeps-refusal-and-retry-visible")
+    h.healthy(["execution-feedback-before-admission", "execution-feedback-blocked-at-action", "execution-feedback-reopened-next-action"])
     completed = true
   } finally {
     try {

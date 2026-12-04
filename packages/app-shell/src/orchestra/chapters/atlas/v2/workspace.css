@@ -20,6 +20,8 @@
   --atw-context-gap: 14px;
   --atw-target-max: 360px;
   --atw-target-popup: 440px;
+  --atw-nav-compact-height: 44px;
+  --atw-nav-menu-limit: 60dvh;
   container: atlas-frame / inline-size;
   flex-direction: column;
   min-inline-size: 0;
@@ -59,6 +61,34 @@
   background: color-mix(in srgb, var(--mx-modal) 92%, transparent);
   font-family: var(--mx-sans);
 }
+.atw-nav-sections {
+  display: contents;
+}
+.atw-nav-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--atw-context-padding);
+  inline-size: 100%;
+  min-block-size: var(--atw-nav-compact-height);
+  padding: var(--atw-context-padding);
+  border: var(--atw-hairline) solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font: 500 var(--atw-control) / 1.4 var(--mx-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.atw-nav-toggle > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.atw-nav-toggle > .wf-ic:last-child {
+  margin-inline-start: auto;
+}
+.atw-navigation[data-expanded] .atw-nav-toggle > .wf-ic:last-child {
+  transform: rotate(90deg);
+}
 .atw-navigation a {
   color: var(--mx-dim);
   text-decoration: none;
@@ -77,7 +107,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.atw-navigation :is(a, summary):focus-visible,
+.atw-navigation :is(a, button, summary):focus-visible,
 .atw-workspace :is(button, summary, a):focus-visible,
 .atw-unavailable :is(button, a):focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -1028,17 +1058,54 @@
 }
 @container atlas-frame (max-width: 580px) {
   .atw-navigation {
-    gap: 6px;
-    padding: 6px var(--atw-gutter);
+    display: block;
+    padding: var(--atw-context-padding) var(--atw-gutter);
+  }
+  .atw-nav-toggle {
+    display: flex;
+  }
+  .atw-nav-sections {
+    display: none;
+  }
+  .atw-navigation[data-expanded] .atw-nav-sections {
+    display: grid;
+    gap: var(--atw-control-gap);
+    max-block-size: var(--atw-nav-menu-limit);
+    margin-block-start: var(--atw-context-padding);
+    padding: var(--atw-context-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
   }
   .atw-nav-primary {
-    flex-wrap: wrap;
-    gap: 0 3px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--atw-context-padding);
   }
   .atw-nav-primary .atw-nav-link {
-    min-block-size: 32px;
-    padding: 5px 7px;
-    font-size: var(--orchestra-font-size-md);
+    justify-content: flex-start;
+    min-block-size: var(--atw-nav-compact-height);
+    padding: var(--atw-context-padding);
+    white-space: normal;
+  }
+  .atw-nav-primary .atw-nav-link > .wf-ic {
+    display: block;
+  }
+  .atw-nav-primary .atw-nav-link > span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .atw-nav-secondary {
+    display: block;
+    margin-inline-start: 0;
+  }
+  .atw-nav-help > summary {
+    min-block-size: var(--atw-nav-compact-height);
+  }
+  .atw-nav-help-content {
+    position: static;
+    inline-size: 100%;
+    margin-block-start: var(--atw-context-padding);
+    box-shadow: none;
   }
 }
 @container atlas-workspace (max-width: 1050px) {
@@ -1113,7 +1180,6 @@
   .atw-layout.is-preparing > .atw-inspector {
     margin-block-start: var(--atw-compact-padding);
   }
-  .atw-layout.is-preparing .atw-panel-body { max-block-size: none; }
   .atw-investigation-bar {
     gap: 8px 12px;
     min-block-size: 60px;

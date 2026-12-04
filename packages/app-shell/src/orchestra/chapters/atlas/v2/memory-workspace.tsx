@@ -1,4 +1,4 @@
-import { createEffect, createMemo, For, Match, on, Show, Switch } from "solid-js"
+import { createEffect, createMemo, createUniqueId, For, Match, on, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
 import { agentKey } from "@/context/agent-identity"
@@ -38,7 +38,8 @@ export function AtlasMemoryWorkspace(
   const sync = useSync()
   const memberName = (id: AtlasMemberId) =>
     sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? seatName(id)
-  const [view, setView] = createStore({ error: "" })
+  const membersId = createUniqueId()
+  const [view, setView] = createStore({ error: "", agentsOpen: false })
   const search = () => props.route.query.memorySearch ?? ""
   const elements: {
     page?: HTMLElement
@@ -46,6 +47,7 @@ export function AtlasMemoryWorkspace(
     history?: HTMLDetailsElement
     search?: HTMLInputElement
     projectTab?: HTMLButtonElement
+    memberToggle?: HTMLButtonElement
   } = {}
   const parts = () => props.route.param.split("/")
   const requestedMember = () => MEMBERS.find((id) => id === parts()[0])
@@ -154,9 +156,31 @@ export function AtlasMemoryWorkspace(
       />
       <div class="atk-memory-surface">
         <div class="atk-memory-controls">
-          <div class="atk-memory-agents">
+          <div class="atk-memory-agents" data-expanded={view.agentsOpen || undefined}>
+            <button
+              type="button"
+              class="atk-memory-agent-toggle"
+              data-atlas-memory-agent-toggle
+              ref={(element) => (elements.memberToggle = element)}
+              aria-expanded={view.agentsOpen}
+              aria-controls={membersId}
+              aria-label={language.t("orchestra.atlas.memory.agent.changeLabel", {
+                name: unknownMember() ? parts()[0] : memberName(member()),
+              })}
+              onClick={() => setView("agentsOpen", !view.agentsOpen)}
+            >
+              <span class="atk-member-avatar" aria-hidden="true">
+                {(unknownMember() ? parts()[0] : memberName(member())).slice(0, 1)}
+              </span>
+              <span class="atk-memory-agent-current">
+                <span class="atk-memory-context-label">{language.t("orchestra.atlas.memory.agent.label")}</span>
+                <strong>{unknownMember() ? parts()[0] : memberName(member())}</strong>
+              </span>
+              <span class="atk-memory-agent-change">{language.t("orchestra.atlas.memory.agent.change")}</span>
+              <Icon name="chev" />
+            </button>
             <span class="atk-memory-context-label">{language.t("orchestra.atlas.memory.agent.label")}</span>
-            <nav class="atk-members" aria-label={language.t("orchestra.atlas.knowledge.memoryMember")}>
+            <nav class="atk-members" id={membersId} aria-label={language.t("orchestra.atlas.knowledge.memoryMember")}>
               <For each={MEMBERS}>
                 {(id) => (
                   <button
@@ -164,6 +188,8 @@ export function AtlasMemoryWorkspace(
                     data-memory-seat={id}
                     aria-pressed={!unknownMember() && member() === id}
                     onClick={() => {
+                      setView("agentsOpen", false)
+                      if (elements.memberToggle?.getClientRects().length) elements.memberToggle.focus()
                       if (unknownMember() || member() !== id) choose(id, showingTasks() ? "tasks" : "project")
                     }}
                   >

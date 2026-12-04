@@ -237,6 +237,14 @@ for (const width of [1440, 390])
       const member = memory.locator('[data-memory-seat="jimmy"]')
       await expect(member).toHaveAttribute("aria-pressed", "true")
       const name = await member.locator("strong").innerText()
+      const agentToggle = memory.locator("[data-atlas-memory-agent-toggle]")
+      if (width === 390) {
+        await expect(agentToggle).toBeVisible()
+        await expect(agentToggle).toContainText(name)
+        await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
+        await expect(member).toBeHidden()
+        await expect(memory.getByRole("button", { name: "Memória por tarefa", exact: true })).toBeInViewport({ ratio: 1 })
+      }
       await expect(memory.getByRole("heading", { name: `Nenhum checkpoint de tarefa de ${name}`, exact: true })).toBeVisible()
       const project = memory.getByRole("button", { name: "Memória do projeto", exact: true })
       const openProject = memory.getByRole("button", { name: "Ver memória do projeto", exact: true })
@@ -249,7 +257,22 @@ for (const width of [1440, 390])
       await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toHaveCount(0)
       h.identities({ checkpoint: null, memoryTab: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope })
 
+      if (width === 390) {
+        const originalUrl = page.url()
+        await agentToggle.focus()
+        await page.keyboard.press("Enter")
+        await expect(agentToggle).toHaveAttribute("aria-expanded", "true")
+        await expect(memory.locator('[data-memory-seat="backend"]')).toBeVisible()
+        await expect(page).toHaveURL(originalUrl)
+      }
       await memory.locator('[data-memory-seat="backend"]').click()
+      if (width === 390) {
+        await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
+        await expect(agentToggle).toContainText("Backend")
+        await expect(agentToggle).toBeFocused()
+        await expect(member).toBeHidden()
+        h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, checkpoint: null, memoryTab: null })
+      }
       await memory.getByRole("button", { name: "Memória por tarefa", exact: true }).click()
       const search = memory.getByRole("searchbox", { name: "Pesquisar tarefas e checkpoints", exact: true })
       const row = memory.locator(`[data-memory-task="${SYNTHETIC.task}"]`)
@@ -272,6 +295,9 @@ for (const width of [1440, 390])
       if (width === 390) {
         await expect(row).toBeHidden()
         await expect(search).toBeHidden()
+        await expect(agentToggle).toContainText("Backend")
+        await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
+        await expect(record.locator("[data-memory-stopped]")).toBeInViewport({ ratio: 1 })
       }
       if (width === 1440) {
         await expect(row).toBeVisible()

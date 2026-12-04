@@ -79,7 +79,7 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     await expect(document.locator('.atv-evidence-row[data-state="unknown"]')).toHaveCount(2)
     await document.getByRole("button", { name: "Preparar arquivos locais", exact: true }).click()
     const preparation = workspace.locator('[data-atlas-v2="host-preparation"]')
-    await expect(workspace.locator(".atw-panel-head")).toContainText("Arquivos locais de Ownership")
+    await expect(workspace.locator(".atw-panel-head")).toContainText("Arquivos locais de responsabilidades")
     await expect(preparation.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
     await expect(preparation.getByRole("combobox")).toHaveCount(0)
     const preparing = page.waitForResponse((response) => matches(response, "/api/atlas/workspace/prepare", "POST"))
@@ -168,7 +168,7 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     expect(await recordResponse(await activityResponse, "UI Activity navigation")).toMatchObject({ data: { receipts: [executed.receipt] } })
     const recorded = workspace.locator(`article[data-operation-id="${intent.operationId}"]`)
     await expect(recorded).toHaveAttribute("data-outcome", "materialized")
-    await expect(recorded.getByRole("heading", { name: "Arquivos locais de Ownership", exact: true })).toBeVisible()
+    await expect(recorded.getByRole("heading", { name: "Arquivos locais de responsabilidades", exact: true })).toBeVisible()
     await expect(recorded.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
     await expect(recorded.getByRole("button", { name: "Abrir operação registrada", exact: true })).toBeEnabled()
     await recorded.scrollIntoViewIfNeeded()
@@ -202,11 +202,11 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     expect(recovered).toEqual({ state: "ok", request: intent, preview, receipt: executed.receipt })
     const freshPreparation = freshWorkspace.locator('[data-atlas-v2="host-preparation"]')
     const historical = freshPreparation.locator('.ath-receipt[data-state="materialized"]')
-    await expect(freshWorkspace.locator(".atw-panel-head")).toContainText("Arquivos locais de Ownership")
+    await expect(freshWorkspace.locator(".atw-panel-head")).toContainText("Arquivos locais de responsabilidades")
     await expect(historical).toContainText(intent.operationId)
     await expect(historical.locator(".ath-reference")).toHaveText(preview.files.map((file) => file.path))
     await expect(freshPreparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toHaveCount(0)
-    await expect(freshPreparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    await expect(freshPreparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
     await expect(freshPreparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
     expect(readFileSync(join(binding.directory, edited.path), "utf8")).toBe(editedContent)
     const afterRecovery = preview.files.map((file) => fingerprint(binding.directory, file.path))
@@ -253,11 +253,11 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
       .toEqual({ state: "ok", request: intent, preview, receipt: executed.receipt })
     const restartPreparation = restartWorkspace.locator('[data-atlas-v2="host-preparation"]')
     const restartHistorical = restartPreparation.locator('.ath-receipt[data-state="materialized"]')
-    await expect(restartWorkspace.locator(".atw-panel-head")).toContainText("Arquivos locais de Ownership")
+    await expect(restartWorkspace.locator(".atw-panel-head")).toContainText("Arquivos locais de responsabilidades")
     await expect(restartHistorical).toContainText(intent.operationId)
     await expect(restartHistorical.locator(".ath-reference")).toHaveText(preview.files.map((file) => file.path))
     await expect(restartPreparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toHaveCount(0)
-    await expect(restartPreparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    await expect(restartPreparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
     await expect(restartPreparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
     const afterRestartRecovery = preview.files.map((file) => fingerprint(binding.directory, file.path))
     expect(afterRestartRecovery).toEqual(afterEdit)
@@ -271,6 +271,27 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     receipt.processRestart = "GRACEFUL_RESTART_QUALIFIED"
     await restartHistorical.scrollIntoViewIfNeeded()
     await capture(afterRestart.page, "restarted-host-historical-recovery")
+    const discard = restartPreparation.getByRole("group", { name: "Descartar prévia", exact: true })
+    await expect(discard).toHaveAccessibleDescription(
+      "Descartar remove apenas esta prévia. Os arquivos já gravados permanecem no projeto.",
+    )
+    await discard.scrollIntoViewIfNeeded()
+    await expect(discard.getByText(
+      "Descartar remove apenas esta prévia. Os arquivos já gravados permanecem no projeto.", { exact: true },
+    )).toBeInViewport({ ratio: 1 })
+    await expect(discard.getByRole("button", { name: "Descartar prévia", exact: true })).toBeInViewport({ ratio: 1 })
+    await capture(afterRestart.page, "confirmed-discard-explained")
+    await discard.getByRole("button", { name: "Descartar prévia", exact: true }).click()
+    await expect(restartPreparation).toHaveCount(0)
+    await expect(restartRecord).toHaveAttribute("data-outcome", "materialized")
+    const afterDiscard = preview.files.map((file) => fingerprint(binding.directory, file.path))
+    expect(afterDiscard).toEqual(afterEdit)
+    expect(readFileSync(join(binding.directory, edited.path), "utf8")).toBe(editedContent)
+    expect(native.readReceipt()).toMatchObject({ counts: {
+      prepare: 0, execute: 0, operationReads: 1, sessionMutations: 0,
+    } })
+    receipt.discard = { operationId: intent.operationId, previewRemoved: true, afterDiscard,
+      allFileBytesAndStatUnchanged: true, newPrepareRequests: 0, newExecuteRequests: 0 }
     expect(pageErrors).toEqual([])
     completed = true
   } catch (error) {

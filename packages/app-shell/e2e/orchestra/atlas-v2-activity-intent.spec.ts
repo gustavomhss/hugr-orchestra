@@ -123,7 +123,7 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
       "Abre a solicitação original e o resultado registrado. A execução exige outra ação no painel.",
       { exact: true },
     )).toBeVisible()
-    await expect(recorded.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    await expect(recorded.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
     await expect(recorded.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
 
     // A document reload removes the SPA's retained draft. Recovery must read the original host-recorded intent.
@@ -169,7 +169,7 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
     await h.capture("activity-unknown-requested-start", recorded)
     const ownership = activity.locator(`article[data-operation-id="${materialized.operationId}"]`)
     await expect(ownership).toHaveAttribute("data-outcome", "materialized")
-    await expect(ownership.getByText("Arquivos gravados no worktree", { exact: true })).toBeVisible()
+    await expect(ownership.getByText("Arquivos gravados neste projeto", { exact: true })).toBeVisible()
     await expect(ownership.getByRole("button", { name: "Abrir operação registrada", exact: true })).toBeEnabled()
     await expect(ownership.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
     await ownership.scrollIntoViewIfNeeded()
@@ -185,10 +185,17 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
     const reconciled = page.waitForRequest(
       (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/execute",
     )
-    await preparation.getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+    await preparation.getByRole("button", { name: "Verificar e continuar operação", exact: true }).click()
     expect(Schema.decodeUnknownSync(AtlasHostExecuteInput)((await reconciled).postDataJSON())).toEqual(intent)
     await expect(preparation.locator('.ath-receipt[data-state="delivered"]')).toContainText(intent.operationId)
     await expect(preparation.getByRole("button", { name: "Abrir sessão", exact: true })).toBeEnabled()
+    const discard = preparation.getByRole("group", { name: "Descartar prévia", exact: true })
+    await expect(discard.locator(".ath-action-note")).toHaveText(
+      "Descartar remove apenas esta prévia. Isso não exclui nem interrompe a sessão criada.",
+    )
+    await expect(discard).toHaveAccessibleDescription(
+      "Descartar remove apenas esta prévia. Isso não exclui nem interrompe a sessão criada.",
+    )
     await h.closePanel()
     await expect(recorded).toHaveAttribute("data-outcome", "delivered")
     await recorded.locator("details > summary").click()
@@ -202,6 +209,80 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
       "activity-recovered-requested-start", "activity-unknown-requested-start",
       "activity-materialized-state-action", "activity-delivered-requested-start",
     ])
+    completed = true
+  } finally {
+    try {
+      await h.finish(completed)
+    } finally {
+      await page.close()
+      await fixture.dispose()
+    }
+  }
+})
+
+test("Atlas 2 compact Activity exposes its first action and preserves collapsed filters @production-channel", async ({ page }, testInfo) => {
+  if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+  expect(testInfo.config.metadata.bundle).toBe("production")
+  await page.setViewportSize({ width: 390, height: 900 })
+  const fixture = await setupSyntheticAtlas(page, "dark")
+  const h = createCaptureHarness(page, testInfo, fixture, { width: 390, height: 900, theme: "dark" })
+  let completed = false
+  try {
+    await h.go("activity")
+    const activity = h.surface("activity-workspace")
+    const navigation = page.locator('[data-atlas-v2="navigation"]')
+    const filters = activity.locator("[data-atlas-activity-filters-toggle]")
+    const first = activity.locator('article[data-operation-id="synthetic-recorded-operation"]')
+    const open = first.getByRole("button", { name: "Abrir operação registrada", exact: true })
+    await expect(navigation.locator("[data-atlas-nav-toggle]")).toContainText("Atividade")
+    await expect(filters).toHaveAttribute("aria-expanded", "false")
+    await expect(filters).toContainText("Nenhum filtro ativo")
+    await expect(activity.locator(".atk-history-filters")).toBeHidden()
+    await expect(first).toBeVisible()
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    await expect(page.locator(".atlas-main.atw-main")).toHaveJSProperty("scrollTop", 0)
+    await expect(open).toBeInViewport({ ratio: 1 })
+    await testInfo.attach("Atlas compact Activity first viewport", {
+      body: JSON.stringify({
+        receipt: await first.boundingBox(),
+        action: await open.boundingBox(),
+        navigationHeight: await navigation.evaluate((element) => element.getBoundingClientRect().height),
+        mainScrollTop: await page.locator(".atlas-main.atw-main").evaluate((element) => element.scrollTop),
+      }, null, 2),
+      contentType: "application/json",
+    })
+    await h.capture("activity-compact-first-action", activity)
+
+    await filters.focus()
+    await page.keyboard.press("Enter")
+    await expect(filters).toHaveAttribute("aria-expanded", "true")
+    const session = activity.getByRole("searchbox", { name: "Filtrar por ID de sessão", exact: true })
+    await expect(session).toBeVisible()
+    await session.fill("synthetic-no-receipt")
+    await expect(filters).toContainText("1 filtro ativo")
+    await activity.getByRole("group", { name: "Filtrar atividade", exact: true })
+      .getByRole("button", { name: "Leituras", exact: true }).click()
+    await expect(filters).toContainText("2 filtros ativos")
+    h.identities({ activitySession: "synthetic-no-receipt", show: "reads", scope: SYNTHETIC.scope, target: SYNTHETIC.scope })
+    const filteredUrl = page.url()
+    await filters.click()
+    await expect(filters).toHaveAttribute("aria-expanded", "false")
+    await expect(session).toBeHidden()
+    await expect(page).toHaveURL(filteredUrl)
+    await expect(first).toHaveCount(0)
+    await h.capture("activity-compact-filtered", activity)
+
+    await filters.focus()
+    await page.keyboard.press("Enter")
+    await expect(session).toHaveValue("synthetic-no-receipt")
+    await session.fill("")
+    await expect(filters).toContainText("Nenhum filtro ativo")
+    await filters.click()
+    await expect(first).toBeVisible()
+    h.identities({ activitySession: null, show: "all", scope: SYNTHETIC.scope, target: SYNTHETIC.scope })
+    expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
+    h.journeys.push("compact-activity-first-action-without-scroll-and-filter-count-query-preservation")
+    h.healthy(["activity-compact-first-action", "activity-compact-filtered"])
     completed = true
   } finally {
     try {

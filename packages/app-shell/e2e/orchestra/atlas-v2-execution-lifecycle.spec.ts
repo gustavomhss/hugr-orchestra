@@ -120,7 +120,7 @@ test("Atlas 2 preserves the reopened chapter when its previous instance receives
     await expect(preparation).toHaveAttribute("aria-busy", "false")
     await expect(preparation.locator(".ath-error")).toHaveCount(0)
     await expect(preparation).not.toContainText(lateReason)
-    await expect(preparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toBeEnabled()
+    await expect(preparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toBeEnabled()
     await expect(preparation.getByRole("button", { name: "Descartar prévia", exact: true })).toBeDisabled()
     h.identities({ hostOperation: secondId, prepare: `operation:${secondId}`, preparationOpen: "1" })
     expect(documents).toEqual([])
