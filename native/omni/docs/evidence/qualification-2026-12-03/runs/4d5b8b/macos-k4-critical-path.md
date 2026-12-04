@@ -105,6 +105,15 @@ session for Stop or reaping.
 [XNU selector definitions](https://github.com/apple-oss-distributions/xnu/blob/xnu-11417.140.69/bsd/sys/sysctl.h#L875-L884)
 · [XNU selector registrations](https://github.com/apple-oss-distributions/xnu/blob/xnu-11417.140.69/bsd/kern/kern_sysctl.c#L908-L949)
 
+`POSIX_SPAWN_START_SUSPENDED` alone also cannot establish a fork-free lifetime for a pipe root.
+XNU stops the new task before it runs, but an outside `SIGCONT` can resume it before the supervisor
+attaches the process knote. The watcher is edge-triggered after attachment, so neither a later stop
+state nor a later exit event can account for a fork in that interval. The pinned root PID still
+protects the existing inventory path. It does not certify the earlier execution history.
+[Spawn stop](https://github.com/apple-oss-distributions/xnu/blob/xnu-11417.140.69/bsd/kern/kern_exec.c#L1995-L2007)
+· [Resume on SIGCONT](https://github.com/apple-oss-distributions/xnu/blob/xnu-11417.140.69/bsd/kern/kern_sig.c#L2159-L2177)
+· [Process event attachment](https://github.com/apple-oss-distributions/xnu/blob/xnu-11417.140.69/bsd/kern/kern_event.c#L1067-L1083)
+
 The existing trace brackets the native spawn call within the real request and reply path. A proposed
 pre-spawn sentinel would exercise request transport and validation, then return a failure without
 registering a PID, publishing a natural exit or starting the following Stop and Release path. Its

@@ -45,11 +45,14 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   direto passaram, e o Omni stock também passou com o oráculo K1 ativo nas duas ordens. São provas do
   diálogo inicial. O pacote assinado de `57f94b8` passou K9 com Node, Bun e Deno. O QA completo e o
   negativo reprovaram em QA-C. O PowerShell ecoou o comando sem `QA42` em Rust e TypeScript. O K6
-  completou 1.000 tarefas por linguagem e fase com os handles no nível inicial.
+  completou 1.000 tarefas por linguagem e fase com os handles no nível inicial. No mesmo runner e
+  com o mesmo pacote assinado, o driver original passou duas vezes no passo nativo PowerShell e
+  reproduziu a falha duas vezes no passo Git Bash. A etapa ARM64 com shell nativo está em qualificação.
   [Win32 direto](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-conpty.md) ·
   [Comparação de transportes](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-vs-omni.md) ·
   [Controle K1](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-k1-observer-control.md) ·
   [Pacote e QA ARM64](docs/evidence/qualification-2026-12-03/runs/57f94b8/windows-arm64-qa.md) ·
+  [Revalidação ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47279528510) ·
   [Isolamento dos hooks](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-hook-isolation.md) · [Controle de comando](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-command-boundary.md) · [Controle de inicialização](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47263282579)
 - **macOS** · O controle Darwin mediu 864 chamadas e dez verificações por arquitetura. Nenhuma ação
   isolada gerou redução suficiente para o K4. As remoções de flags alteraram o comportamento do processo.

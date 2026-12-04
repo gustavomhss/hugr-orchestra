@@ -42,6 +42,59 @@ The retained ZIP `15814198174` has 65 CRC-clean members, 5,645,892 bytes and SHA
 `37d870c85e403325682deb13a142e3c650357a6af99473b6127ae0ba651d85d2`.
 [Original workload and oracle artifacts](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47272481528/artifacts/15814198174)
 
+## Same-runner QA-C backend comparison
+
+Hosted run `47278411634` used the original TypeScript QA-C driver, default text mode, ordinary
+K1 observer and existing step bounds. Each cell received the same staged addon, fixture, native
+`powershell.exe` and workload. Stock used a supervisor built without the vendor feature from
+`57f94b8`; signed used the exact supervisor bytes from the earlier failing run. An external
+bounded trace recorded input, output and terminal replies without hooks in the shell.
+[Comparison job](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47278411634/job/144857733248)
+
+| Cell | Backend | Command send to `QA42` | PowerShell task |
+| --- | --- | ---: | ---: |
+| A first | Stock | 483.343 ms | 3,372 ms |
+| A second | Signed | 80.641 ms | 378 ms |
+| B first | Signed | 83.671 ms | 377 ms |
+| B second | Stock | 83.373 ms | 396 ms |
+
+Each cell also completed Ctrl-C, prompt recovery and normal exit. K1 recorded no Omni orphans,
+unobserved tasks or remaining processes. Both signed cells answered the primary device-attributes
+query. The stock trace did not record that reply. The ZIP has 13 CRC-clean entries and SHA-256
+`f8abaf186ccb99d49877917c9bcc92b0521f3b825e22ec9ba2e0bc196c751ceb`.
+The passing isolated driver used a PowerShell Actions step. The original failing run used an
+Actions Git Bash step with the full workload sequence. The comparison did not reproduce the
+failure and leaves the original workload gate open.
+[Comparison artifact](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47278411634/artifacts/15813279553)
+
+## Same-runner Actions step shell comparison
+
+Run `47278913908` kept the signed supervisor, addon, QA host, K1, legacy PowerShell executable,
+manifest and step deadlines constant. It ran the original TypeScript QA-C in four cells. The
+Actions `pwsh` and Git Bash steps selected the environment and parent for the same diagnostic
+command. All four traces recorded the same initial command bytes and the signed backend's device
+attributes reply. No trace reported truncation or output loss.
+[Comparison job](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47278913908/job/144859407914)
+
+| Cell | Actions step shell | Original QA-C PowerShell result |
+| --- | --- | --- |
+| First | PowerShell | PASS, `QA42` at 658.741 ms after send, zero orphans |
+| Second | Git Bash | FAIL, echo without `QA42` by the original deadline, two orphan observations |
+| Third | Git Bash | FAIL, echo without `QA42` by the original deadline, two orphan observations |
+| Fourth | PowerShell | PASS, `QA42` at 89.178 ms after send, zero orphans |
+
+The `pwsh` and Node REPL workload cases passed in all four cells. No recorded Omni process was
+left after any invocation. The two Git Bash cases reproduce the terminal failure from the full
+run while the native step host produces the required dialogue with the same package. The measured
+factor is the step shell and the environment it creates. The control does not isolate an individual
+environment variable or process launch attribute. The corrected Windows ARM64 workflow calls the
+same QA wrapper from a native PowerShell step with identical gates and budgets.
+[Workflow correction](https://github.com/gustavomhss/hugr-orchestra/commit/1abd2024) · [Original QA revalidation](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47279528510)
+
+The original comparison ZIP `15813919002` has 13 CRC-clean members, 10,788 bytes and SHA-256
+`3739af9924121067c84991ff92df5089b1674651ef3e0037d30dc48187c426f1`.
+[Comparison artifact](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47278913908/artifacts/15813919002)
+
 ## Binary comparison with the original Windows K4 packages
 
 I compared the uncompressed members of the earlier native tarballs with `57f94b8`, on ARM64
