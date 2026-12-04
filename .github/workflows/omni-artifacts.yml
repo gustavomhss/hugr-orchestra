@@ -87,7 +87,7 @@ jobs:
           test "$(git -C trace rev-parse HEAD^)" = "$BASELINE_SHA"
           while IFS= read -r path; do
             case "$path" in
-              native/omni/bindings/node/index.js|native/omni/bindings/node/src/child.rs|native/omni/bindings/node/src/convert.rs|\
+              native/omni/bindings/node/index.js|native/omni/bindings/node/src/child.rs|native/omni/bindings/node/src/convert.rs|native/omni/bindings/node/src/lib.rs|\
               native/omni/crates/hugr-omni/src/api/command.rs|native/omni/crates/hugr-omni/src/binding.rs|native/omni/crates/hugr-omni/src/process/child.rs|\
               native/omni/crates/hugr-omni/src/client/mod.rs|native/omni/crates/hugr-omni/src/client/channel/request.rs|native/omni/crates/hugr-omni/src/client/channel/route.rs|\
               native/omni/crates/omni-supervisor/src/unix/mod.rs|native/omni/crates/omni-supervisor/src/unix/spawn.rs|native/omni/crates/omni-supervisor/src/unix/start_child.rs|native/omni/crates/omni-supervisor/src/unix/sweep.rs|\
