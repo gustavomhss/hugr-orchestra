@@ -15,6 +15,7 @@ type DestinationId = AtlasViewId | "code-map" | Investigation
 type Destination = { view: DestinationId; icon: AtlasIconName; label: CopyKey }
 
 const PRIMARY: readonly Destination[] = [
+  { view: "overview", icon: "overview", label: "orchestra.atlas.v2.nav.overview" },
   { view: "explore", icon: "fact", label: "orchestra.atlas.reading.nav" },
   { view: "memory", icon: "memory", label: "orchestra.atlas.v2.nav.memory" },
   { view: "facts", icon: "checkc", label: "orchestra.atlas.v2.inspector.facts" },
@@ -141,7 +142,6 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
           </summary>
           <div class="atw-nav-help-content">
             <For each={TOOLS}>{destination}</For>
-            {destination({ view: "overview", icon: "overview", label: "orchestra.atlas.v2.nav.home" })}
             {destination({ view: "genesis", icon: "settings", label: "orchestra.atlas.v2.nav.operations" })}
             <span>{language.t("orchestra.atlas.v2.nav.understand")}</span>
             {destination({ view: "how", icon: "fact", label: "orchestra.atlas.v2.nav.how" })}

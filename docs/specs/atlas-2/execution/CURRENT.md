@@ -1,5 +1,20 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Refinamento autorizado em 2026-12-04 — qualificação em andamento
+
+Após o relatório de primeiro uso, o responsável autorizou a implementação.
+O [PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877) reúne a
+fonte `d36b41f45a6ce76e95202003da6d859bb7dd885e`: orientação de entrada,
+seleção e alvo, confiança dos fatos, Memória, Atividade, Ownership e preparação.
+A [anatomia implementada](UX-IMPLEMENTATION.md) e o
+[recibo de qualificação](evidence/ux-refinement/qualification.json) registram
+o incremento e suas fontes. CI Linux e revisão das novas capturas estão em
+andamento. Nenhum teste ou build do produto foi executado localmente.
+
+O responsável ainda não concedeu novo aceite visual; humanos continuam
+**0/5** e aceite global **NOT_GRANTED**. C05 e engenharia de performance
+continuam encerrados com seus limites. Esta qualificação não é release nem deploy.
+
 ## Atualização de 2026-12-04 — integração concluída, qualidade de UX aberta
 
 O [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) foi

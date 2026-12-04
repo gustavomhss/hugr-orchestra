@@ -17,6 +17,9 @@ export const ATLAS_HOST_V2_COPY = {
     "This operation could not be restored. Retry its recorded identity before creating another operation.",
   "orchestra.atlas.host.contextDescription":
     "Prepare the working context for a specific agent. Review the exact content and its sources before creating a session.",
+  "orchestra.atlas.host.contextPurpose": "Preview for a new session",
+  "orchestra.atlas.host.reopenPurpose": "Review the existing preparation",
+  "orchestra.atlas.host.ownershipPurpose": "Review the Ownership files before writing them to this project.",
   "orchestra.atlas.host.ownershipDescription":
     "Prepare the local Ownership files for this object. Review their content before writing them to the working tree.",
   "orchestra.atlas.host.resumeDescription":
@@ -68,6 +71,8 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.before": "Before",
   "orchestra.atlas.host.after": "After",
   "orchestra.atlas.host.limitations": "Reading limits",
+  "orchestra.atlas.host.limitationsNote": "These limits belong to the source reading used for this preview. The operation result is reported separately.",
+  "orchestra.atlas.host.limitationsDetails": "View original source details",
   "orchestra.atlas.host.start": "Start the agent after delivery",
   "orchestra.atlas.host.startNote": "Allow the selected model to begin working with this context.",
   "orchestra.atlas.host.filesEffect": "The action below writes the listed files in the working tree.",
@@ -109,6 +114,9 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
     "Não foi possível restaurar esta operação. Consulte novamente sua identidade registrada antes de criar outra operação.",
   "orchestra.atlas.host.contextDescription":
     "Prepare o contexto de trabalho para um agente. Revise o conteúdo e suas fontes antes de criar uma sessão.",
+  "orchestra.atlas.host.contextPurpose": "Prévia para uma nova sessão",
+  "orchestra.atlas.host.reopenPurpose": "Revisar a preparação existente",
+  "orchestra.atlas.host.ownershipPurpose": "Revise os arquivos de Ownership antes de gravá-los neste projeto.",
   "orchestra.atlas.host.ownershipDescription":
     "Prepare os arquivos locais de Ownership para este objeto. Revise o conteúdo antes de gravá-los na árvore de trabalho.",
   "orchestra.atlas.host.resumeDescription":
@@ -161,6 +169,8 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.before": "Antes",
   "orchestra.atlas.host.after": "Depois",
   "orchestra.atlas.host.limitations": "Limites da leitura",
+  "orchestra.atlas.host.limitationsNote": "Estes limites pertencem à leitura das fontes usada nesta prévia. O resultado da operação é informado separadamente.",
+  "orchestra.atlas.host.limitationsDetails": "Ver detalhes originais das fontes",
   "orchestra.atlas.host.start": "Iniciar o agente após a entrega",
   "orchestra.atlas.host.startNote": "Permitir que o modelo selecionado comece a trabalhar com este contexto.",
   "orchestra.atlas.host.filesEffect": "A ação abaixo grava os arquivos listados na árvore de trabalho.",

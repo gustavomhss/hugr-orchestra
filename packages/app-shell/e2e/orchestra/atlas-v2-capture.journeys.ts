@@ -209,6 +209,14 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await expect(checkpointRecord.locator("[data-memory-stopped]")).toBeInViewport({ ratio: 1 })
   await h.capture("memory-checkpoint", memory)
   const panel = h.workspace.locator(".atw-inspector")
+  const returnToMemory = async (resumeEvent: string) => {
+    if (h.variant.width > 700) return
+    // Narrow preparation temporarily owns the content area; close it before using the retained reader.
+    await expect(memory).toBeHidden()
+    await h.closePanel()
+    await expect(memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true })).toBeFocused()
+    h.identities({ preparationOpen: null, resumeEvent })
+  }
   const beforeExecutions = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").length
   await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
@@ -219,7 +227,10 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
     resumeEvent: "synthetic-checkpoint-2",
     resumeSession: "synthetic-session-2",
   })
+  await returnToMemory("synthetic-checkpoint-2")
+  await expect(checkpointSummary).toBeVisible()
   await checkpointSummary.focus()
+  await expect(checkpointSummary).toBeFocused()
   await h.page.keyboard.press("Enter")
   await expect(checkpointHistory).toHaveJSProperty("open", true)
   await expect(memory.locator('[data-memory-checkpoint="synthetic-checkpoint-2"]')).toHaveAttribute("aria-pressed", "true")
@@ -263,6 +274,7 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1" })
+  await returnToMemory("synthetic-checkpoint-1")
   await memory.getByRole("button", { name: "Voltar", exact: true }).click()
   await expect(panel).toHaveCount(0)
   await expect(byTask).toHaveAttribute("aria-pressed", "true")
@@ -277,6 +289,7 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-2", resumeSession: "synthetic-session-2" })
+  await returnToMemory("synthetic-checkpoint-2")
   await otherAgent.click()
   await expect(otherAgent).toHaveAttribute("aria-pressed", "true")
   await expect(byTask).toHaveAttribute("aria-pressed", "true")

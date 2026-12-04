@@ -260,7 +260,8 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     for (const container of layout.containers)
       if (container.readingSurface || !/auto|scroll/.test(container.overflowX))
         checkGeometry(`unintended overflow in ${container.name}`, container.scrollWidth, "<=", container.width + 1)
-    expect(layout.primaryNavigation.options, "The Library and map have independent primary destinations").toEqual([
+    expect(layout.primaryNavigation.options, "Overview, Library and map have independent primary destinations").toEqual([
+      "overview",
       "explore",
       "memory",
       "facts",

@@ -49,7 +49,12 @@ test("Atlas 2 opens an Activity checkpoint without retaining another checkpoint'
     await expect(preparation.locator(".ath-identities").getByText("synthetic-checkpoint-2", { exact: true })).toBeVisible()
     await expect(preparation.locator(".ath-identities").getByText("synthetic-session-2", { exact: true })).toBeVisible()
     const originalIdentity = await preparation.locator(".ath-identities dl").locator("dt, dd").allTextContents()
+    const contextContent = preparation.locator(".ath-prompt > summary", { hasText: /^Contexto a entregar$/ })
+    await contextContent.click()
+    await expect(preparation.locator(".ath-prompt pre")).toBeVisible()
     const originalPrompt = await preparation.locator(".ath-prompt pre").innerText()
+    expect(originalPrompt.trim(), "The reviewed context must not be empty").not.toBe("")
+    await contextContent.click()
     const memoryUrl = page.url()
     await h.capture("memory-resume-before-activity", preparation)
 

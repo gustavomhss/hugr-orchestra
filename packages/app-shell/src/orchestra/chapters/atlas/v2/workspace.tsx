@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createResource, onCleanup, Show } from "solid-js"
+import { createEffect, createMemo, createResource, createUniqueId, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useSDK } from "@/context/sdk"
@@ -34,6 +34,7 @@ import "./perspectives.css"
 export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolean; host: AtlasHostState }) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const preparationPurposeId = createUniqueId()
   const sdk = useSDK()
   const serverSDK = useServerSDK()
   const workspaceAPI = createAtlasWorkspaceAPI(sdk(), serverSDK().orchestra)
@@ -553,8 +554,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               <button
                 type="button"
                 class="mx-btn atw-prepare"
-                classList={{ primary: props.route.view !== "ownership" && !preparationOpen() }}
+                classList={{ primary: !["overview", "ownership"].includes(props.route.view) && !preparationOpen() }}
                 aria-label={preparationLabel()}
+                aria-describedby={preparationPurposeId}
                 title={
                   props.route.query.prepare
                     ? preparationLabel()
@@ -564,13 +566,13 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                 onClick={prepare}
               >
                 <Icon name="stack" />
-                <span class="atw-prepare-label">{preparationLabel()}</span>
-                <span class="atw-prepare-label-compact" aria-hidden="true">
-                  {language.t(
-                    props.route.query.prepare
-                      ? "orchestra.atlas.workspace.preparationReopen"
-                      : "orchestra.atlas.host.stage.prepare",
-                  )}
+                <span class="atw-prepare-copy">
+                  <span>{preparationLabel()}</span>
+                  <small id={preparationPurposeId}>
+                    {language.t(props.route.query.prepare
+                      ? "orchestra.atlas.host.reopenPurpose"
+                      : "orchestra.atlas.host.contextPurpose")}
+                  </small>
                 </span>
               </button>
               <Show when={props.route.query.flow && !(exploring() && surface() === "flows")}>

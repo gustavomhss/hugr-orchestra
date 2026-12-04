@@ -1,16 +1,17 @@
 # The Atlas screen
 
-Open **Atlas** in the Orchestra sidebar to understand the current project, follow its sources and prepare work with explicit context. Atlas 2 opens with a purpose search and four starting points: how the system fits together, who owns a part, what the evidence says, and what a change can affect.
+Open **Atlas** in the Orchestra sidebar to understand the current project, follow its sources and prepare work with explicit context. The normal entry opens **Library**. Its **New to Atlas?** invitation leads to **Atlas overview**, where you can choose a goal, ask a question or find a familiar screen's implementation.
 
 For the knowledge model, facts and drift, read [Atlas](atlas.md). This guide describes the current interface.
 
 ## Choose a starting point
 
-The Atlas name in the chapter navigation returns to its home page. The navigation groups investigation and operational work:
+The main navigation keeps Overview, Library, Memory, Facts, Ownership and Code map close at hand. **Overview** always returns to the goals and first-use orientation. **Tools** opens the other investigation and operational destinations and guided **Paths**:
 
 | Destination    | Use it to                                                                                                     |
 | -------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Explore**    | Inspect code objects and relationships; switch between the system map, screens, paths, changes and proposals. |
+| **Library**    | Read approved Genesis documents, observations and the source excerpts supporting them.                       |
+| **Code map**   | Inspect code objects and relationships in a map or list.                                                       |
 | **Facts**      | Search recorded knowledge and inspect its authority, proof, source and history.                               |
 | **Ownership**  | Read the responsibility and briefing for a scope, inspect policy, and prepare local ownership files.          |
 | **Queries**    | Run a supported reading or verification, inspect its result, and save an investigation.                       |
@@ -19,17 +20,27 @@ The Atlas name in the chapter navigation returns to its home page. The navigatio
 | **Activity**   | Follow recorded events and recover a context or publication operation from its receipt.                       |
 | **Operations** | Check Atlas health, maintain the index and knowledge, and run discovery.                                      |
 
-The context bar identifies the project, current reading and **context target**. Opening another object does not change that target. Use the explicit target action when you want to prepare work for a different part of the project.
+The context bar identifies the project, source revision and **context target**. Expand the target to see its complete path and, when different, the object currently being inspected. Opening another object does not change that target. Use the object's explicit target action when you want to prepare work for that part of the project. A retained preview continues to identify the object and reading used when it was prepared.
+
+## Read the Library
+
+Choose a document, observation or source excerpt. An observation shows the document it belongs to beside its text; its kind and source path supply additional context. Excerpts belong to the source record as a whole; the original record does not assign them to individual observations. Use subjects, tabs and search to narrow the available collection, then return from the reader to continue browsing.
+
+**Find where to start** opens the overview's goals and guided paths. This invitation also remains available when Library knowledge is unavailable. It does not create or approve documents.
 
 ## Find code and read the graph
 
-Use the home search to find names, paths and recorded purposes throughout the available catalogue. Within **Explore**, search is scoped to the current location. Breadcrumbs let you move outward before searching more broadly. Purpose text comes from recorded knowledge; Atlas does not invent a description for a file that lacks one.
+The overview search states what it searches. **Search the library** matches text in available documents, observations and source paths. When Library knowledge is unavailable, **Search code** matches code names, paths and recorded purposes across the catalogue. These searches match recorded text. To express a natural-language request for a proposed reading, use the separate **Ask a question** action.
+
+Within **Code map**, search is scoped to the current location. Breadcrumbs let you move outward before searching more broadly. Purpose text comes from recorded knowledge; Atlas does not invent a description for a file that lacks one.
 
 The **System map** presents canonical repository, directory and file objects. A file can appear with no facts. Objects with the same filename retain their full paths and separate identities.
 
 The map separates **Consumers**, the contents of the current scope, and **Dependencies**. An arrow points from a consumer toward what it depends on. Containment and code dependency are different relationships. Select a node to open its details, facts, sources and relationships; enter a directory to examine its contents.
 
 Switch to **List** for a linear reading of the same objects. The detail controls change how much a card shows. Pagination, grouping and scrolling affect the presentation; they do not shrink the analytical result. **Relationships** remains available when an arrow or endpoint is outside the visible map.
+
+Read counts with their labels. A card's fact count concerns non-retired facts; the inspector's **Facts and candidates** can also include candidates and retired records attached to the object or its descendants. Relationship totals include containment and dependencies, while the side counts concern consumer and dependency objects.
 
 Selection, scope, impact origin and context target have separate roles. Inspecting a consumer does not silently make it the origin of your impact analysis or the recipient of prepared work. Browser back and forward preserve the investigation's URL state. See [Explore with Atlas 2](atlas-exploration.md) for the map, relationship inspector and keyboard controls.
 
@@ -39,19 +50,21 @@ Select an object and choose **Impact**. The impact view follows known consumers 
 
 Read coverage alongside the result. A completed traversal means that Atlas followed the known relationships; missing extraction or unresolved references can still leave the result partial. Hiding an intermediate node in the view does not remove it from a witness path.
 
-Use **Explore → Changes** to compare a base and destination revision. Inspect changed and removed objects, relation changes, affected knowledge and the code diff. Each explanation belongs to one side of the comparison. A path assembled from an edge in the base and a different edge in the destination is not an observed dependency path.
+Use **Tools → Changes** to compare a base and destination revision. Inspect changed and removed objects, relation changes, affected knowledge and the code diff. Each explanation belongs to one side of the comparison. A path assembled from an edge in the base and a different edge in the destination is not an observed dependency path.
 
 An explicit association with a plan or work package adds its declared intent to the comparison. That association does not establish that the implementation satisfies the plan. See [Atlas impact](atlas-impact.md) for coverage and revision-specific evidence.
 
-## Read ownership and prepare publication
+## Read ownership and prepare local files
 
-Open **Ownership** for the current scope, or use an object's ownership action. The document brings together the native briefing, governing knowledge and its sources.
+Open **Ownership** for the current scope, or use an object's ownership action. Check the object's type, name and full path in the header. The purpose and **Prepare local files** action lead into the main document. Responsibility, access and relations supply supporting context beside it, or below it in a narrow window.
 
 Responsibility and access policy have different jobs. A responsibility declaration identifies who maintains a territory. The policy governs whether a particular action is permitted. Neither the displayed owner nor an ownership skill grants permission by itself.
 
 Expand source and coverage details when the briefing cannot establish its revision or coverage. An unknown reading is shown as unknown even if another part of the workspace has a code revision.
 
-To update ownership files, prepare the native export and review the exact before and after contents. **Write reviewed files** materializes those files locally, verifies them through the native Own reader and produces a receipt. Concurrent edits or a changed source can block publication rather than being overwritten. Creating a Git commit, publishing a branch and opening a pull request are separate actions.
+To update ownership files, choose **Prepare local files**, check the panel's target and prepare its preview. Each file states whether it will be created or replaced. Expand the file to read its proposed content; expand **File hashes** for the before/after identities. The complete generated ownership content and source identities have separate disclosures.
+
+**Write reviewed files** materializes those files locally, verifies them through the native Own reader and produces a receipt. Concurrent edits or a changed source can block the write. Creating a Git commit, publishing a branch, opening a pull request and delivering context to an agent remain separate actions. See [Read ownership](atlas-ownership.md) for the outcomes and their evidence.
 
 ## Ask a question or run a structured query
 
@@ -73,9 +86,11 @@ Changing its title changes the collection label, not the recorded result. If ano
 
 ## Understand where facts fit
 
-**Facts** is the knowledge library. The object inspector and query results provide contextual entries into the same recorded knowledge.
+**Facts** lists recorded statements anchored to code. The object inspector and query results provide contextual entries into the same recorded knowledge; **Library** presents the approved Genesis documents and their observations.
 
-A fact has its own identity, statement, authority tier, proof and drift state. Its detail view separates the statement from its source, supporting evidence, history and related facts. Having a fact attached to a file does not make that fact a code dependency, and having no recorded facts does not make the file absent from the catalogue.
+A fact has its own identity and statement. Its confidence summary labels **Authority**, **Authoring state**, **Source freshness** and **Proof** separately. Known authoring codes have descriptive labels, such as **Descriptive statement** for `ADVISORY`; the original code remains visible. Unknown codes remain explicitly unrecognized. A fact can have up-to-date sources and no recorded proof. Read the labels together; a tier, a candidate state or a fresh source alone does not establish a proven claim. The detail view keeps sources, supporting evidence, history and related facts available below the statement.
+
+Having a fact attached to a file does not make that fact a code dependency, and having no recorded facts does not make the file absent from the catalogue.
 
 A source reference retains the reading from which it came. Opening the current file is a separate action; the current bytes do not replace the historical reference. If the source cannot be read, the interface reports that limitation.
 
@@ -93,7 +108,7 @@ Edited forms ask before discarding changes. A submitted operation stays protecte
 
 ## Start from a screen, a path or a proposal
 
-**Explore → By screen** connects recognizable Orchestra screens to code objects. Associations identify whether their source was extracted or declared, and show gaps where the available extractor cannot establish a mapping. Shared components retain one canonical code identity.
+**Tools → By screen** connects recognizable Orchestra screens to code objects. Associations identify whether their source was extracted or declared, and show gaps where the available extractor cannot establish a mapping. Shared components retain one canonical code identity.
 
 **Paths** explains one sequence at a time. The built-in Orchestra guides follow a fact into context, code into review, ownership into publication, and a checkpoint into a session. They are available when their real source objects exist in the current catalogue. Pause at a step, inspect its implementation, and return to continue.
 
@@ -101,15 +116,31 @@ An explanatory path describes how the implementation fits together. An observed 
 
 **Proposals** keeps intended behavior, assumptions, criteria and implementation references together. A suggested correspondence becomes accepted through an explicit review with an actor, reason, checked criteria and sources. Save the reviewed proposal as a new document; a prior saved version keeps its original content.
 
+## Read Memory and choose a continuation
+
+Choose an agent, then **Project memory** or **Task memory**. Project memory separates rules, proposals and pull request history. Task memory pairs a searchable list with the selected checkpoint's reader when space permits. In a narrow window, opening a task gives the reader the available width; **Back** restores the filtered list and focuses its task, or the search field if that task is no longer an available result.
+
+Read the selected agent, task, checkpoint and **Stopped at** first. The continuation actions sit beside this historical summary. Attempted work, failures and the lesson follow. Expand **Checkpoint history** to change the selected record and **Recorded origin** to inspect its exact identity. Search can open a matching older checkpoint; it does not always select the task's latest record.
+
+An empty task collection offers project memory and another agent as next steps. A filtered collection with no matches offers **Clear search**. An unavailable reading has its own explanation. None of these states means that opening the view will create memory.
+
 ## Prepare context and resume work
 
-**Prepare context** begins with the explicit context target. Choose the receiving agent, prepare a preview and inspect the exact content, sources and current governance before delivery. A changed current reading does not silently rewrite an open preview; preparing from the new reading is explicit.
+**Prepare context** begins with the explicit context target. The button describes its purpose as a preview for a new session, including in a narrow window. The panel leads with its state and target, including the complete path or task identity. Choose the receiving agent and prepare a preview. Review the prepared content, relevant reading limits and execution options before acting; the full prompt and **Sources and identity** remain available in their disclosures. **Reading limits** describes the preview's source reading; expand it for the original source details. The operation result is reported separately. A changed current reading does not silently rewrite an open preview; preparing from the new reading is explicit.
 
 Choose whether to create a session ready for later work or request that the selected model start after delivery. The receipt identifies the operation, session and admitted context. A request to start is not a claim that the model completed its work.
 
 In **Memory**, select the exact checkpoint to resume with its recorded origin. **Start with current memory** is a separate choice. If the selected checkpoint's origin is missing or ambiguous, Atlas cannot present current memory as though it were the original context. The selected checkpoint retains its recorded fold, attempt and archived context; later memory is excluded. Both choices apply the receiving agent's current rules and permissions.
 
-If an operation's result is uncertain, reconcile that same operation instead of creating another one. **Activity** can reopen its persisted preparation and receipt even when the current catalogue has changed. An exact retry reconciles the existing operation rather than duplicating its session or delivery.
+**Close** hides the panel and retains the preparation for **Reopen preview**. **Discard preview**, when offered, removes the preparation binding; it does not undo a recorded delivery or local write. In a narrow window, the open preparation takes the main content area until you close it. The underlying reading and the retained draft remain available.
+
+## Read Activity and recover an operation
+
+Open **Tools → Activity** and use its category, agent, task or session controls to select the relevant records. Each record groups its identity and time, result and reason, contextual scope/session/paths, actions, and expandable receipt or origin. Native delivery entries name their recorded work, decisions, trade-offs, risks and open items. Streams keep their native ordering; the page does not establish one global chronology across independent sources.
+
+**Open recorded operation** loads the original request and its recorded result into the panel. Opening the record does not execute it. **Activity** can restore its persisted preparation and receipt even when the current catalogue has changed or is unavailable.
+
+If an operation's result is uncertain, **Reconcile operation** in the panel resends the original request with the same operation identity. It returns the recorded result or attempts the pending work after checking its sources again. This explicit action retains the original target, files and intent; it does not create a replacement operation from the current selection.
 
 Reopening an uncertain operation reads its complete host record again, including its original preparation and intent. A newer outcome in Activity does not replace that record by itself. If the record cannot be read or validated, the retained preview stays available with an error and **Try again**. This retry only reads the same operation; reconciliation remains a separate explicit action. A confirmed delivery or local file write stays confirmed if an older lookup fails afterward.
 
@@ -132,5 +163,6 @@ See the [migration inventory](../specs/atlas-2/execution/MIGRATION.md) for the e
 - [Atlas](atlas.md): knowledge, authority, memory and native persistence.
 - [Explore with Atlas 2](atlas-exploration.md): objects, relationships and map navigation.
 - [Atlas impact](atlas-impact.md): blast radius, comparisons and coverage.
+- [Read ownership](atlas-ownership.md): document sources and local file preparation.
 - [Atlas discovery](atlas-genesis.md): the discovery mechanisms.
 - [Context](context.md): how Atlas knowledge reaches a request.

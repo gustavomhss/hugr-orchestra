@@ -1,6 +1,7 @@
 export const ATLAS_V2_COPY = {
   "orchestra.atlas.v2.nav.aria": "Atlas navigation",
   "orchestra.atlas.v2.nav.home": "Atlas overview",
+  "orchestra.atlas.v2.nav.overview": "Overview",
   "orchestra.atlas.v2.nav.investigate": "Investigate",
   "orchestra.atlas.v2.nav.operate": "Tools",
   "orchestra.atlas.v2.nav.review": "Review",
@@ -192,6 +193,7 @@ export const ATLAS_V2_COPY = {
 export const ATLAS_V2_COPY_BR: Record<keyof typeof ATLAS_V2_COPY, string> = {
   "orchestra.atlas.v2.nav.aria": "Navegação do Atlas",
   "orchestra.atlas.v2.nav.home": "Visão geral do Atlas",
+  "orchestra.atlas.v2.nav.overview": "Visão geral",
   "orchestra.atlas.v2.nav.investigate": "Investigar",
   "orchestra.atlas.v2.nav.operate": "Ferramentas",
   "orchestra.atlas.v2.nav.review": "Revisão",

@@ -20,6 +20,7 @@ export function AtlasOwnershipDocument(
   props: AtlasOwnershipDocumentProps & {
     territory?: AtlasOwnershipTerritory
     loading?: boolean
+    preparationOpen?: boolean
     scopeControl?: JSX.Element
     onPublish?: () => void
     onManage?: () => void
@@ -136,10 +137,12 @@ export function AtlasOwnershipDocument(
         </div>
         <Show when={props.onPublish || props.onManage}>
           <div class="atv-ownership-actions">
-            <p class="atv-ownership-intro">{language.t("orchestra.atlas.v2.document.description")}</p>
+            <p class="atv-ownership-intro">{language.t(props.onPublish
+              ? "orchestra.atlas.host.ownershipPurpose"
+              : "orchestra.atlas.v2.document.description")}</p>
             <Show when={props.onPublish}>
               <Btn
-                primary
+                primary={!props.preparationOpen}
                 label={language.t("orchestra.atlas.knowledge.prepareOwnershipFiles")}
                 icon="fact"
                 onClick={() => props.onPublish?.()}

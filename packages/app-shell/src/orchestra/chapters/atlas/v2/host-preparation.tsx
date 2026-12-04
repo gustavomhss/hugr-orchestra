@@ -532,7 +532,8 @@ export function AtlasHostPreparation(props: {
                   <details class="ath-prompt">
                     <summary>
                       <span>
-                        <code>{file.path}</code>
+                        <strong class="ath-file-name">{file.path.split(/[\\/]/).at(-1) || file.path}</strong>
+                        <code class="ath-file-path" title={file.path}>{file.path}</code>
                         <small>
                           {language.t(
                             file.beforeDigest ? "orchestra.atlas.host.replaceFile" : "orchestra.atlas.host.createFile",
@@ -575,9 +576,13 @@ export function AtlasHostPreparation(props: {
                 <Icon name="info" />
                 <div>
                   <strong>{language.t("orchestra.atlas.host.limitations")}</strong>
-                  <ul>
-                    <For each={draft().preview.limitations}>{(limit) => <li>{limit}</li>}</For>
-                  </ul>
+                  <p class="ath-limitations-note">{language.t("orchestra.atlas.host.limitationsNote")}</p>
+                  <details class="ath-limitations">
+                    <summary>{language.t("orchestra.atlas.host.limitationsDetails")}</summary>
+                    <ul>
+                      <For each={draft().preview.limitations}>{(limit) => <li>{limit}</li>}</For>
+                    </ul>
+                  </details>
                 </div>
               </div>
             </Show>

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "source_commit": "d36b41f45a6ce76e95202003da6d859bb7dd885e",
+    "ci_run_id": "47387060469",
+    "snapshot_commit": "8774991a4b99ae4a439119cf5d4805fcdb9eece8",
+    "artifact_id": "15868962902",
+    "artifact_zip_sha256": "8ea6af1fcd026179818382b47501eb7b630790acefccfe9cae7ca3cfb2da2578",
+    "initial_execution": {
+      "passed": 34,
+      "failed": 11
+    },
+    "qualification_note": "As capturas não qualificam os testes com falha; este relatório preserva o diagnóstico visual da primeira fonte."
+  },
+  "image_count": 20,
+  "images": [
+    {
+      "evidence_id": "E01",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-overview-1440.png",
+      "relative_path": "initial-review/atlas-v2-library-overview-1440.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "1fd6a99e54a3e16a22f6aff160bfd95639a6988d5f6b807f631c55d0d452ecdf"
+    },
+    {
+      "evidence_id": "E02",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-home-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-home-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "0c0f16f0bdf877e8e95d393e15e8e3bba8b61b27fb8d9b0b62dbf4716bd81fe8"
+    },
+    {
+      "evidence_id": "E03",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--88de8-t-1440px-production-channel-chromium/atlas-v2-synthetic-memory-reader-refined-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-memory-reader-refined-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "c1a1d40aef794d7caa2bbcdd986e3cc4e7ae79b2405963ffa4f170b60115da9a"
+    },
+    {
+      "evidence_id": "E04",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-memory-checkpoint-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "bbd27e5fd6bd26fc286bcdf820600c4bd5a0cc6aa01a671d6e8eb2e85acdca5c"
+    },
+    {
+      "evidence_id": "E05",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--88de8-t-1440px-production-channel-chromium/atlas-v2-synthetic-memory-empty-continuation-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-memory-empty-continuation-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "a7f5d0ca499ccb4c11f5a493b0d97e608cb7540e0d306bafaeaaeffe90833947"
+    },
+    {
+      "evidence_id": "E06",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-activity-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-activity-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "de099b5026e028fa43c799012bead3593d082b754cabfde82d3b3a8e78aaffd8"
+    },
+    {
+      "evidence_id": "E07",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-context-recovery-pending-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-context-recovery-pending-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "c436ccce3da144a1790b9c31bdc745c0944a0b603e1977b2c0a6e87cf317b263"
+    },
+    {
+      "evidence_id": "E08",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-ownership-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "956768e28ff955866d2a093923814967d711384525038a111b3d9f9908005479"
+    },
+    {
+      "evidence_id": "E09",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-context-preview-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "34aff50e48bcccfdaffc272e5e5e5966c13a72e2ff420e7c1f737cdb4997397c"
+    },
+    {
+      "evidence_id": "E10",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-fact-authority-unknown-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-fact-authority-unknown-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "298c7f812a7040cdde4092eff5aadf071e93c8f0495b5efa79a7657ae3ee2902"
+    },
+    {
+      "evidence_id": "E11",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/atlas-v2-synthetic-first-use-entry-390-dark.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-first-use-entry-390-dark.png",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sha256": "d5296d939588e4eea6d4bf32a1a858713a7431cec7d7262445ad897ac18b53cd"
+    },
+    {
+      "evidence_id": "E12",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/atlas-v2-synthetic-first-use-question-390-dark.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-first-use-question-390-dark.png",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sha256": "a285f48f1eed422931aafe9351aec624a2afa23a93ffd8a889a1a023ce62e5f0"
+    },
+    {
+      "evidence_id": "E13",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-390-dark.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-first-use-confidence-390-dark.png",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sha256": "2536aa8ff7fb12262062a04834ab5e868357dc0e3da5a145d077edb52889b43d"
+    },
+    {
+      "evidence_id": "E14",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-390-dark.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-memory-checkpoint-390-dark.png",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sha256": "77eec71451dbdc9c1169760f53fd4a06d5664a4189644b04c2fe59f4a806dffd"
+    },
+    {
+      "evidence_id": "E15",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-map-selection-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-map-selection-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "604d991ea842992cf67348648ca8d996ce7b2af99d2cad16633d18807c9f5c94"
+    },
+    {
+      "evidence_id": "E16",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-facts-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-facts-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "de216a1dba0da4102bc20e6e1f6147ceaff0bab93248dfe52ec42e6665b13c07"
+    },
+    {
+      "evidence_id": "E17",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-explorer-1024-dark.png",
+      "relative_path": "initial-review/atlas-v2-explorer-1024-dark.png",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "sha256": "f1e635d568e0c518b385cb2323c5553483ddef23725b6039dcc5a46e9f55a768"
+    },
+    {
+      "evidence_id": "E18",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-ownership-document-1024-dark.png",
+      "relative_path": "initial-review/atlas-v2-ownership-document-1024-dark.png",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "sha256": "51441b7f77ff4e7fb14534acbbc7b3645bbe3deb86c94ee509b593bd1d31dd29"
+    },
+    {
+      "evidence_id": "E19",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-publication-preview-390-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-ownership-publication-preview-390-light.png",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "sha256": "4ba8341ca195793f0bbef6528f14259b18ef5a6f8535455017a97ed04ef9801c"
+    },
+    {
+      "evidence_id": "E20",
+      "original_artifact_path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-00184--context-production-channel-chromium/atlas-v2-synthetic-recovery-new-context-1440-light.png",
+      "relative_path": "initial-review/atlas-v2-synthetic-recovery-new-context-1440-light.png",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "5217ed8c0a356d8beb886db4941ca65ca4c937367ce3b48c109e6d3819ac329a"
+    }
+  ]
+}

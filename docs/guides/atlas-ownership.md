@@ -18,15 +18,32 @@ object, investigation scope, impact origin and context target.
 from the map's inspector, the original object remains selected. The button always opens exploration; use the
 main navigation to return to **Facts** or **Memory** after entering from those sections.
 
+## Read the document and its supporting context
+
+The header's purpose and **Prepare local files** action lead directly into the **Ownership document**. Read its
+briefing, governing statements and advisory facts as the main content. Declared responsibility, policy access
+and relations share a supporting column on wider screens; they follow the document when the window is narrow.
+**Document evidence** keeps the reading, coverage, publication and delivery references together below it.
+
+Responsibility names the declared maintainer. Policy access describes identities for the scope; authorization
+is still checked for each action. Expand declared coverage or open the supplied source when you need to inspect
+either claim. These summaries do not establish publication or delivery by themselves.
+
 ## Prepare local files for the intended object
 
 The workspace bar owns **Context target** and **Prepare context**. Reading a file's Ownership does not change
 that target. When a preview is retained, **Reopen preview** restores the same preparation and its original object.
 
 **Prepare local files** in the Ownership header opens **Local Ownership files** for the object identified by
-its name and complete path. The stages are **Prepare**, **Review** and **Write files**. Choose **Prepare preview**
-to inspect the proposed files. Expand each file to review its content and whether it will be created or replaced.
-The source reading and operation identity remain available under **Sources and identity**.
+its name and complete path. Check that target at the top of the panel before creating the preview; its status
+stays beside the target as preparation progresses. The stages are **Prepare**, **Review** and **Write files**.
+Choose **Prepare preview** to inspect the proposed files.
+
+The file list comes first, with each filename before its complete path. Each row states **Create file** or **Replace existing file** before expansion. Expand a file to review
+its proposed content, then **File hashes** to inspect its before/after identities. The complete generated
+ownership content has its own disclosure, initially closed. Reading limits are identified before the write
+decision, with original source details in a separate disclosure. Those limits belong to the preview's sources;
+the operation result is reported separately. **Sources and identity** keeps the exact reading and operation references available afterward.
 
 **Write reviewed files** requests the local write after your review. Opening a preview does not mark review or
 writing as complete. The write stage completes only when the receipt confirms the local files. Commit, branch
@@ -41,13 +58,18 @@ After a write is requested, read the recorded outcome before deciding what to do
 | Recorded outcome | Meaning and next action |
 | --- | --- |
 | **Local files confirmed** | The receipt records the confirmed local write of the listed files. Git publication and delivery to a session remain separate. |
-| **Result not yet confirmed** | The write is not confirmed. **Reconcile operation** uses the same operation and original intent to resolve its outcome; a newer reading does not replace its files or sources. |
+| **Result not yet confirmed** | The write is not confirmed. **Reconcile operation** resends the original request with the same operation identity. It returns the recorded result or attempts the pending work after checking its sources again; a newer reading does not replace its files or sources. |
 | **Operation blocked** | The receipt records a block and shows its reason when supplied. It does not confirm changes. Review the available evidence before discarding the preparation and starting another one. |
 
-Close and reopen the panel to continue with the retained preparation. **Activity** lists the operation as
-**Local Ownership files** and can reopen its recorded identity. A direct operation link can restore that identity
-when the current catalog is unavailable. Reopening a confirmed receipt does not revalidate the files' current
-content or write them again.
+**Close** hides the panel and preserves the preparation. **Reopen preview** restores it. **Discard preview**,
+when offered, removes its preparation binding and returns focus to the opening control; it does not undo a
+recorded write. In a narrow window, the preparation occupies the main content area until closed, preserving the
+underlying Ownership read.
+
+**Activity** lists the operation as **Local Ownership files**. **Open recorded operation** loads its original
+request and recorded result; execution requires another explicit action in the panel. A direct operation link
+can restore that identity when the current catalog is unavailable. Reopening a confirmed receipt does not
+revalidate the files' current content or write them again.
 
 **Declare territory** is also available in this header when the project store is writable. Its form starts
 from the selected Ownership scope. These object-specific actions remain available in narrow windows.

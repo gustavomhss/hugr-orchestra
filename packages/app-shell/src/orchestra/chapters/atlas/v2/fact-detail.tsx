@@ -27,7 +27,9 @@ export function AtlasFactDetail(props: {
   })
   return (
     <article class="atlas-v2 atw-fact-detail" data-fact-detail={props.fact.key}>
-      <span class="atw-eyebrow">{language.t("orchestra.atlas.workspace.factContext")}</span>
+      <span class="atw-eyebrow">{language.t(
+        props.fact.kind === "candidate" ? "orchestra.atlas.v2.fact.candidate" : "orchestra.atlas.workspace.factContext",
+      )}</span>
       <h2>{props.fact.claim}</h2>
       <FactConfidence fact={props.fact} />
       <p class="atv-fact-confidence-note">{language.t("orchestra.atlas.workspace.factConfidenceNote")}</p>

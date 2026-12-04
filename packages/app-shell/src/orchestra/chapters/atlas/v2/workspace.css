@@ -292,8 +292,17 @@
   line-height: 1.5;
   box-shadow: none;
 }
-.atw-context-compact,
-.atw-prepare-label-compact {
+.atw-prepare-copy {
+  display: grid;
+  gap: 1px;
+  text-align: start;
+}
+.atw-prepare-copy > small {
+  color: inherit;
+  font-size: var(--orchestra-font-size-sm);
+  font-weight: 400;
+}
+.atw-context-compact {
   display: none;
 }
 .atw-context-compact > summary {
@@ -1023,6 +1032,9 @@
   .atw-nav-primary .atw-nav-link > .wf-ic {
     display: none;
   }
+  .atw-nav-primary {
+    flex-wrap: wrap;
+  }
   .atw-panel,
   .atw-inspector {
     max-block-size: calc(100dvh - 250px);
@@ -1129,12 +1141,6 @@
     display: block;
     flex: 1;
     min-inline-size: 0;
-  }
-  .atw-prepare-label {
-    display: none;
-  }
-  .atw-prepare-label-compact {
-    display: inline;
   }
   .atw-workspace .atw-investigation-bar > .atw-prepare.primary {
     min-block-size: 40px;

@@ -100,7 +100,12 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
     await home.getByRole("textbox", { name: "Buscar na biblioteca", exact: true }).fill("recorded body")
     await home.getByRole("button", { name: "Buscar na biblioteca", exact: true }).click()
     await expect(librarySearch).toHaveValue("recorded body")
-    await librarySearch.fill("")
+    // The overview search spans the repository. Back restores the originating scoped Library.
+    await page.goBack()
+    await expect(home).toBeVisible()
+    await page.goBack()
+    await expect(librarySearch).toHaveValue("")
+    expect(new URL(page.url()).searchParams.get("scope")).toBe(SYNTHETIC.scope)
     await captureReading("overview")
     await librarySearch.fill("recorded body")
     await atlas.getByRole("link", { name: new RegExp(approved.title) }).click()

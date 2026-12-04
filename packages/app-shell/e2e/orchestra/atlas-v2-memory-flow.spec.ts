@@ -72,7 +72,7 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
         expectedManifestId: SYNTHETIC.manifest, eventId: "synthetic-checkpoint-1", previousSessionId: "synthetic-session-1",
       },
     })
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.task)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
     await preparation.locator(".ath-identities summary").click()
     await expect(preparation.locator(".ath-identities").getByText("synthetic-checkpoint-1", { exact: true })).toBeVisible()
     const originalIdentity = await preparation.locator(".ath-identities dl").locator("dt, dd").allTextContents()
@@ -105,8 +105,10 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
       await expect(page).toHaveURL(originalUrl)
       await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
       h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1", preparationOpen: null })
-      await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
-      await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.task)
+      // Memory reopens the retained draft through its checkpoint action; it has no global context bar.
+      await record.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+      await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
+      h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1", preparationOpen: "1" })
       await preparation.locator(".ath-identities summary").click()
       await expect(preparation.locator(".ath-identities dl").locator("dt, dd")).toHaveText(originalIdentity)
       await expect(preparation.locator(".ath-prompt pre")).toHaveText(originalPrompt)

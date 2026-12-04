@@ -147,8 +147,15 @@ test("Atlas 2 reports a failed operation lookup without losing its uncertain loc
     expect(fixture.requests.filter((request) => request.method === "POST" && request.path === "/api/atlas/workspace/execute")).toHaveLength(1)
     expect(host.intent).toEqual(intent)
     await expect.poll(() => failures).toEqual({ execution: 1, lookup: 1, http: 2 })
-    await preparation.locator(".ath-receipt").scrollIntoViewIfNeeded()
-    await expect(preparation.locator(".ath-receipt")).toBeInViewport({ ratio: 1 })
+    const receipt = preparation.locator('.ath-receipt[data-state="delivered"]')
+    await receipt.scrollIntoViewIfNeeded()
+    // The outer border can meet the scrollport on a fractional pixel. Require all meaningful
+    // receipt content and its action to be fully in view, without lowering the viewport ratio.
+    await expect(receipt.getByRole("heading", { name: "Contexto entregue", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(receipt.locator("p")).toHaveText("A sessão está pronta com o contexto revisado.")
+    await expect(receipt.locator("p")).toBeInViewport({ ratio: 1 })
+    await expect(receipt.getByText(intent.operationId, { exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(receipt.getByRole("button", { name: "Abrir sessão", exact: true })).toBeInViewport({ ratio: 1 })
     await h.capture("operation-lookup-retry-restores-confirmed-receipt", preparation)
     h.journeys.push("operation-lookup-error-visible-original-intent-retained-explicit-read-retry-without-another-effect")
     h.healthy(["operation-lookup-failure-retains-original-preview", "operation-lookup-retry-restores-confirmed-receipt"])

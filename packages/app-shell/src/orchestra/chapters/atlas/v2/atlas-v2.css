@@ -1831,7 +1831,7 @@
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
 }
-.atv-fact-confidence > span { display: grid; gap: var(--atv-confidence-field-gap); min-inline-size: 0; }
+.atv-fact-confidence > span { display: grid; align-content: start; gap: var(--atv-confidence-field-gap); min-inline-size: 0; }
 .atv-fact-confidence small {
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
@@ -1839,6 +1839,11 @@
 .atv-fact-confidence strong {
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-md) / 1.5 var(--mx-sans);
+  overflow-wrap: anywhere;
+}
+.atv-fact-authoring-code {
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-xs) / 1.5 var(--mx-mono);
   overflow-wrap: anywhere;
 }
 .atv-fact-confidence[data-compact="true"] {
