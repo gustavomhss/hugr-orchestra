@@ -56,11 +56,16 @@ def main():
     if commit != '541ca9da4779a96a11eb6e0df36ec3c9aaf14127': raise RuntimeError('runtime checkout pin mismatch')
     lock = hashlib.sha256((runtime / 'bun.lock').read_bytes()).hexdigest()
     root_manifest = json.loads((runtime / 'package.json').read_bytes())
+    scripts = root_manifest.get('scripts', {})
+    dev_dependencies = root_manifest.get('devDependencies', {})
+    if not isinstance(scripts, dict) or scripts.get('prepare') != 'husky' or not isinstance(dev_dependencies, dict) or dev_dependencies.get('husky') != '9.1.7':
+        raise RuntimeError('frozen Husky hook seed metadata mismatch')
     patterns = root_manifest.get('workspaces', {}).get('packages', [])
     if not isinstance(patterns, list) or not all(isinstance(p, str) for p in patterns):
         raise RuntimeError('runtime workspaces unavailable')
     tracked = git('ls-files', '-z', '--', '**/package.json').split(b'\0')
-    candidates = {'node_modules', 'native/omni/target'}
+    # The pinned package.json runs Husky 9.1.7 from prepare; this public hook seed is created during install.
+    candidates = {'node_modules', 'native/omni/target', '.husky'}
     for raw in tracked:
         if not raw: continue
         package = Path(os.fsdecode(raw)).parent
