@@ -10,6 +10,9 @@ use omni_proto::{Msg, decode, encode};
 
 use super::sys;
 
+#[cfg(test)]
+mod receive_tests;
+
 const READ_CHUNK: usize = 64 * 1024;
 /// Received descriptors waiting for their `Spawn` frame (one frame carries at most 3).
 const MAX_QUEUED_FDS: usize = 48;
@@ -36,6 +39,8 @@ pub(super) enum Closed {
 
 pub(super) struct Chan {
     sock: OwnedFd,
+    /// Reused receive storage; only the prefix returned by recvmsg enters `rbuf`.
+    recv_buf: Vec<u8>,
     rbuf: Vec<u8>,
     fds: VecDeque<OwnedFd>,
     out: VecDeque<(Vec<u8>, Option<OwnedFd>)>,
@@ -67,6 +72,7 @@ impl Chan {
         }
         Ok(Chan {
             sock,
+            recv_buf: vec![0; READ_CHUNK],
             rbuf: Vec::new(),
             fds: VecDeque::new(),
             out: VecDeque::new(),
@@ -92,11 +98,10 @@ impl Chan {
 
     /// One `recvmsg`. `Ok(false)`: nothing to read now.
     pub(super) fn read(&mut self) -> Result<bool, Closed> {
-        let mut buf = vec![0u8; READ_CHUNK];
         let mut cbuf = [0u64; 32];
         let mut iov = libc::iovec {
-            iov_base: buf.as_mut_ptr().cast(),
-            iov_len: buf.len(),
+            iov_base: self.recv_buf.as_mut_ptr().cast(),
+            iov_len: self.recv_buf.len(),
         };
         // SAFETY: msghdr is plain old data; all-zero is valid and the pointers are set below.
         let mut msg: libc::msghdr = unsafe { std::mem::zeroed() };
@@ -105,7 +110,7 @@ impl Chan {
         msg.msg_control = cbuf.as_mut_ptr().cast();
         msg.msg_controllen = std::mem::size_of_val(&cbuf) as _;
         let n = loop {
-            // SAFETY: `msg` points at `iov` (into `buf`) and `cbuf`, which outlive the call.
+            // SAFETY: `msg` points at `iov` (into `self.recv_buf`) and `cbuf`, which outlive the call.
             let n = unsafe { libc::recvmsg(self.sock.as_raw_fd(), &raw mut msg, RECV_FLAGS) };
             if n >= 0 {
                 break n.unsigned_abs();
@@ -123,8 +128,7 @@ impl Chan {
         if n == 0 {
             return Err(Closed::Gone);
         }
-        buf.truncate(n);
-        self.rbuf.extend_from_slice(&buf);
+        self.rbuf.extend_from_slice(&self.recv_buf[..n]);
         Ok(true)
     }
 

@@ -1,0 +1,1846 @@
+{
+  "schema": "hugr-omni-full-qa-ci-v1",
+  "status": "fail",
+  "started": "2026-12-03T22:37:53.985Z",
+  "scope": "win32-x64-msvc full QA-A..E and K1/K2/K3/K5/K6/K7, Rust and Node; K4 is measured separately",
+  "target": "win32-x64-msvc",
+  "k8": "NOT_QUALIFIED_QA_FAILED",
+  "hosts": {
+    "rust": "QA executable with the core statically linked; staged npm supervisor",
+    "node": "staged npm addon/supervisor through the checkout JS binding; clean installation is qualified separately"
+  },
+  "scheduling": {
+    "sequential": true,
+    "retries": 0,
+    "measuredBudgetsMinutes": {
+      "full": 30,
+      "negativeQuick": 18
+    }
+  },
+  "github": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47218826913",
+    "runAttempt": "1",
+    "job": "qa",
+    "sha": "44d89fc329dc32d3c8be8e6bfbd5b4ccecf6fac7"
+  },
+  "phases": [
+    {
+      "name": "full",
+      "qualifying": true,
+      "command": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe",
+      "args": [
+        "--full",
+        "--no-k4",
+        "--lang",
+        "rust,ts"
+      ],
+      "boundMs": 2700000,
+      "outputRoot": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full",
+      "started": "2026-12-03T22:37:55.508Z",
+      "pass": false,
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 579427.4694,
+      "finished": "2026-12-03T22:47:34.936Z",
+      "outputs": [
+        {
+          "name": "logs\\rust-K6-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-K6-omni.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-A-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-A-omni.log",
+          "bytes": 184,
+          "sha256": "b0cf2ce267005c63a0f92c741f6ca7521180f70f8c6e221ab752f3390ab15c9e"
+        },
+        {
+          "name": "logs\\rust-QA-A-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-A-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-B-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-B-omni.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-B-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-B-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-C-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-C-omni.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-D-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-D-omni.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-D-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-D-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-E-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-E-omni.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-E-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\rust-QA-E-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\ts-K6-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-K6-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-A-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-A-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-A-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-A-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-B-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-B-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-B-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-B-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-C-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-C-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-D-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-D-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-D-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-D-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-E-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-E-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-E-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\logs\\ts-QA-E-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "report.json",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\report.json",
+          "bytes": 179829,
+          "sha256": "6a06d57bc35627cbb0b0e278cd663b9eeeb7307ab59d3fe0120c7d64489303ab"
+        },
+        {
+          "name": "report.md",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\report.md",
+          "bytes": 17383,
+          "sha256": "ee8fb969bf24462aefcae485782266edd5ba41edd81dafea9f8adf3693e7343f"
+        },
+        {
+          "name": "stderr.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\stderr.log",
+          "bytes": 4102,
+          "sha256": "6a9f52c2652326370741337b556bb26f277772722d92c2f200831e41fb915125"
+        },
+        {
+          "name": "stdout.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\full\\stdout.log",
+          "bytes": 17384,
+          "sha256": "d68bc1e3f19d6bd2d3e305ffaefad23b33ad3da14710358305e87814b54c5541"
+        }
+      ],
+      "error": "unexpected harness exit; setup errors and crashes do not qualify\n\n1 !== 0\n",
+      "identityAfter": {
+        "qa": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe",
+          "bytes": 3673600,
+          "sha256": "1bacdd59ea30bb694d82955afd83b6bc5b819c8d2d09ccc20e0ef668395a3f97"
+        },
+        "fixture": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe",
+          "bytes": 459776,
+          "sha256": "c788be325a19f08b0f2c630c166b18274f93e279742db424e19a69d762d53e60"
+        },
+        "node": {
+          "path": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+          "bytes": 87077704,
+          "sha256": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+        },
+        "addon": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr_omni.node",
+          "bytes": 2410496,
+          "sha256": "a4080fa95920b7d06224107709ac88fd9364f1ebee6a9a512a8ef072033c70c9"
+        },
+        "supervisor": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-supervisor.exe",
+          "bytes": 743936,
+          "sha256": "bcb373a61d2992f116c5cdf4ac4ef48a3f7e99d1879d4467714badd7b591aeff"
+        },
+        "service": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-service.exe",
+          "bytes": 360448,
+          "sha256": "c22609fe5fb1f6db7ee48d22900565ac7fa03d37606bafc068c7fe2968b0f056"
+        },
+        "artifactProof": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\proof.json",
+          "bytes": 1814,
+          "sha256": "a085a3aad742c6ce9af1fa417ef8c252c7d086b451975249d388366ef060e35a"
+        },
+        "Cargo.lock": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\Cargo.lock",
+          "bytes": 17641,
+          "sha256": "0022594e5f9b05c6af8542fbdbc54e224056c83dbc4f719054d714c280848817"
+        },
+        "Cargo.toml": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\Cargo.toml",
+          "bytes": 1669,
+          "sha256": "e167066f6389882a5be0ec00978d0d8166a942f45d2a8fe9c1706f48e46114a5"
+        },
+        "bindings/node/index.js": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\bindings\\node\\index.js",
+          "bytes": 20363,
+          "sha256": "db7aed235daeafb28e7ba8e8ebe13271e7ebdcf1b51eb4b4a08deeee44906f5c"
+        },
+        "qa/.gitignore": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.gitignore",
+          "bytes": 27,
+          "sha256": "c0a036196da216dbbfad775c8854bccf11b4dd9530ed613da4c5dcdf36f954dd"
+        },
+        "qa/Cargo.lock": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.lock",
+          "bytes": 10998,
+          "sha256": "2132d961324a795c787388935289913ee84bb677ba7b76b94d6f3fb733ba814f"
+        },
+        "qa/Cargo.toml": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.toml",
+          "bytes": 848,
+          "sha256": "e72b50dc4e6a2405567821269badfe8c595ba9f64c1a9b53bccbf1ab3179a950"
+        },
+        "qa/README.md": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\README.md",
+          "bytes": 25248,
+          "sha256": "43a3250b91f689ddcd626c1860caf6ad03743ee3c5dcea8fdd34819f4c5d4f56"
+        },
+        "qa/installed-sdk/acceptance.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\acceptance.mjs",
+          "bytes": 13476,
+          "sha256": "0b93112cff93d0cd7a8b37585a9463394b9c241185a2b3e9d480b9ad6047b337"
+        },
+        "qa/installed-sdk/fixture.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\fixture.py",
+          "bytes": 9581,
+          "sha256": "eb622c71df8848b3e704682a303c867ff65301770782e5773269cdda7a3f3313"
+        },
+        "qa/installed-sdk/identity.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\identity.mjs",
+          "bytes": 6759,
+          "sha256": "a5cd0a8df844a3736c433a46a1cdd944df10af9b015b69851e8c8a1eb176e0c1"
+        },
+        "qa/installed-sdk/worker-policy.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\worker-policy.mjs",
+          "bytes": 8462,
+          "sha256": "236765962572f45008827296785972636ac45885dc74f56acb67ac01e99bd24a"
+        },
+        "qa/node/arm.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\arm.mjs",
+          "bytes": 10465,
+          "sha256": "613e3648c68b6b60fd1243f8e3562a859cd43d2da802fe278a0dbea61228fd73"
+        },
+        "qa/node/perf.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\perf.mjs",
+          "bytes": 5488,
+          "sha256": "21ed519c8061140f1ba57c1187570a5a2a7bb65e144c91b9daf36a3883ce726a"
+        },
+        "qa/node/qa.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs",
+          "bytes": 1433,
+          "sha256": "869df420a05c5d7451668693d58e254b058216a9f3373b489813e7b8f68e0a0d"
+        },
+        "qa/node/runner.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.mjs",
+          "bytes": 8234,
+          "sha256": "af50117c410810d3a86976778c94d1e37ec5b96f7d25c927cfa47dd13219a43a"
+        },
+        "qa/node/runner.test.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.test.mjs",
+          "bytes": 591,
+          "sha256": "62d9c9cfc01a8e570f4ba78de39c0a7104da87b629af14b028831a7a58155490"
+        },
+        "qa/node/terminal-stream.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal-stream.mjs",
+          "bytes": 3516,
+          "sha256": "3b75b1e8ec555f3341bed076c07af9de57afd56259fea8f45fc6f38f248e1cd6"
+        },
+        "qa/node/terminal.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal.mjs",
+          "bytes": 5277,
+          "sha256": "538188f318bb711ab5908cae5a8f9a945bf4f5b37f724fdd614ad1d105215a68"
+        },
+        "qa/node/terminal.test.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal.test.mjs",
+          "bytes": 11558,
+          "sha256": "b1259a2bd5b7c9babb7a785aaa319c0727a9dd242f5b7f8f28dd3e6a5db7d52c"
+        },
+        "qa/node/workloads.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\workloads.mjs",
+          "bytes": 10885,
+          "sha256": "9fef4729200b2a374d25816410bab8293454fb1a270539a51e04d30a03e1cb04"
+        },
+        "qa/pins/semver-workspace.lock": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\pins\\semver-workspace.lock",
+          "bytes": 3090,
+          "sha256": "df66a64316471968f433ea1000de89e13c58ddaebac9e8588e3033b195cbda6c"
+        },
+        "qa/run": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\run",
+          "bytes": 372,
+          "sha256": "5cba9678aaaae79af73e17f56a3132475fbc226ddb123b55f376c9c0e8e96dfb"
+        },
+        "qa/run.ps1": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\run.ps1",
+          "bytes": 577,
+          "sha256": "240cd723b7da2496ccd66167eb256b9201018b6ac10a51ab2baaa4ad997ffe2c"
+        },
+        "qa/session-installed/agent.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\agent.py",
+          "bytes": 6826,
+          "sha256": "509663f81c513a07afbc25e2d8e5f009bcdda2d2bf2cdf886a6ca0949429ece6"
+        },
+        "qa/session-installed/context.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\context.py",
+          "bytes": 11854,
+          "sha256": "829e64946a198e6d74edfde1e2b1c8ea33d68c209693d91fd7adc3e4640cf56f"
+        },
+        "qa/session-installed/fixture.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\fixture.py",
+          "bytes": 5756,
+          "sha256": "de0e4fbff44798842c7d6ac5747266fb7a4d833b2c76cf4d9ee19bf4d0686a49"
+        },
+        "qa/session-installed/lifecycle.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\lifecycle.py",
+          "bytes": 8221,
+          "sha256": "a2e851a4e497535f6fb024eefaeecfede18993204d2a914e02afd95b6154b2bc"
+        },
+        "qa/session-installed/run.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\run.py",
+          "bytes": 7237,
+          "sha256": "bfcfa3e433631a9dd944db17e5c6d6974180fe6e4460916a5cb137a30ee786ca"
+        },
+        "qa/session-installed/shell.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\shell.py",
+          "bytes": 13188,
+          "sha256": "bc18837470a04a2c7e05e93f1ccb212d0009f99e5ad5b28c80fbf93964e07338"
+        },
+        "qa/session-installed/terminal.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\terminal.py",
+          "bytes": 6326,
+          "sha256": "6ea4953c6d11a940c0620bdc3a597bd0f084e34435eac72a0cffb428b44b6844"
+        },
+        "qa/session-installed/terminal_cases.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\terminal_cases.py",
+          "bytes": 2160,
+          "sha256": "41ca5fdc5935ce9995e14dc99080f22ad92f3b6d2fbe238e7d490fec93ae2132"
+        },
+        "qa/session-proof/fixture.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\fixture.py",
+          "bytes": 3318,
+          "sha256": "38c7a37a30a62f629e39bdf0e5ab25bab3679aa281d54b920eb080fcd19e814b"
+        },
+        "qa/session-proof/probe.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\probe.py",
+          "bytes": 12425,
+          "sha256": "44673dc3407f17b345fe10b9c36d6c6f239d68201329785db6e6863d93313be7"
+        },
+        "qa/session-proof/support.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\support.py",
+          "bytes": 9254,
+          "sha256": "7d07093104497f939538851d0c66238c48cd9b8490282e95bb93cceed157e710"
+        },
+        "qa/session-proof/support_test.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\support_test.py",
+          "bytes": 6519,
+          "sha256": "190f311e7ddcb4914851e96e683ebd675df74f2749fa1aa1cf80b35f7a76c394"
+        },
+        "qa/src/bounded.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\bounded.rs",
+          "bytes": 2519,
+          "sha256": "7e42e296d1e5dd1b9a6f4881be23b899605a0195eb5030ff4dc0df438f96c9aa"
+        },
+        "qa/src/control.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\control.rs",
+          "bytes": 16122,
+          "sha256": "48918963573833cf5486542f39d4b2d2fb10e62e3bfb257b6170d768f6eb64c1"
+        },
+        "qa/src/control/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\control\\tests.rs",
+          "bytes": 6204,
+          "sha256": "e0f174a8f2ffe0c42d5407820814dd7fddae768c9436b00db00aae0cd19e696d"
+        },
+        "qa/src/fetch.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\fetch.rs",
+          "bytes": 6681,
+          "sha256": "f70672a0f67504084e00c973dce4e846557209f21bbf07f9945bf61e0411454f"
+        },
+        "qa/src/invoke.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\invoke.rs",
+          "bytes": 8673,
+          "sha256": "7425082fcc285c6e5012dc4ecc25fd1e30aa7cdd099f85c10fe9fff4609d2291"
+        },
+        "qa/src/main.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\main.rs",
+          "bytes": 1186,
+          "sha256": "6478384c108687c1c483a29c311057207bc5d0044f1f639038d4eba452670e1f"
+        },
+        "qa/src/oracle/mod.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\mod.rs",
+          "bytes": 11148,
+          "sha256": "6796e4cbcc7adfbb68348cc255c982d16b9fb83d6ee405cebc4735868db5d2d1"
+        },
+        "qa/src/oracle/rules.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\rules.rs",
+          "bytes": 14229,
+          "sha256": "263de7684ff9f28a48318989ae253a4216fd865884409b0067e7bd36e8ffc5df"
+        },
+        "qa/src/oracle/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests.rs",
+          "bytes": 14329,
+          "sha256": "95292a615464f57feadfecf33074da1d182b1cc6e4190ecf3feecbdc7dbaf1f8"
+        },
+        "qa/src/oracle/tests/kill.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests\\kill.rs",
+          "bytes": 5790,
+          "sha256": "0fe4bee3d7546d4d645915b570d4845e7dd0d7d3571488ed9b9ad1dcce3bc944"
+        },
+        "qa/src/oracle/tests/parse.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests\\parse.rs",
+          "bytes": 3449,
+          "sha256": "a0043f619ef5814cee405da0daeed76d0811cbdf1ea1a0c14d91d7ea7983bd59"
+        },
+        "qa/src/oracle/unix.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\unix.rs",
+          "bytes": 8506,
+          "sha256": "51006b11e1b37e6922ca20d78431499a93e10330e4327fa90a73b29d6a68b5f5"
+        },
+        "qa/src/oracle/watch.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\watch.rs",
+          "bytes": 8970,
+          "sha256": "41ca58f83667284b740200b72cd70359c25d8e5a190158d71dfd2e9673524ef0"
+        },
+        "qa/src/oracle/windows.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\windows.rs",
+          "bytes": 3546,
+          "sha256": "9fe5b1fc1c06398ee4e90304e3471f536890a36bb773474d74e2ca09174979d0"
+        },
+        "qa/src/plan.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\plan.rs",
+          "bytes": 9911,
+          "sha256": "2da689ece0161b003f3f72d3b62a9f2fd84690df5749524ab3daace7c4cd969f"
+        },
+        "qa/src/record.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\record.rs",
+          "bytes": 2623,
+          "sha256": "94e4c87a3e064bd2164506b160429c9477c220095674cda04ef5e583904fb05f"
+        },
+        "qa/src/report/kpis.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\kpis.rs",
+          "bytes": 8779,
+          "sha256": "87e02685f741a3d42f3e9266998770b13a93ffb297748f1027f78471e451051f"
+        },
+        "qa/src/report/mod.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\mod.rs",
+          "bytes": 12411,
+          "sha256": "9d27d387920d0c3247d4399ffbbca7add266fab97aa62df709bab51cd223a269"
+        },
+        "qa/src/report/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\tests.rs",
+          "bytes": 4477,
+          "sha256": "1a37a8e2d1210e7dcb59742396405c8339b8d92d5819f6f5499313a329cf0647"
+        },
+        "qa/src/rust/agent.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\agent.rs",
+          "bytes": 4172,
+          "sha256": "f4aa2cfd2b79dfdcb26199a96948f9f086e3cc9aaf66883dea10683186258929"
+        },
+        "qa/src/rust/arm.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm.rs",
+          "bytes": 11641,
+          "sha256": "6fdba01bc968040840542205e656a495ce9072bbd97d20ef3201857bc7295fd3"
+        },
+        "qa/src/rust/arm/seen.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\seen.rs",
+          "bytes": 1971,
+          "sha256": "c767bc51e68d14a038cf7672f017c5f3589af08ae707deea0be9f6d28325cd74"
+        },
+        "qa/src/rust/arm/terminal.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal.rs",
+          "bytes": 10587,
+          "sha256": "b688dd584326f94a0493ae18dedfdb573557e9aa07c510d4d9f52a93b59c6b25"
+        },
+        "qa/src/rust/arm/terminal/pump.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\pump.rs",
+          "bytes": 4688,
+          "sha256": "ab193aad1d3e10d860a74ce1c2b216da575787fec7780cd79e7283aca35777ba"
+        },
+        "qa/src/rust/arm/terminal/pump/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\pump\\tests.rs",
+          "bytes": 8617,
+          "sha256": "eb0e6d54a1029dfde5cba224bfe8be7d31baf7d7c662d7a61c1940b74f5b72b0"
+        },
+        "qa/src/rust/arm/terminal/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\tests.rs",
+          "bytes": 6071,
+          "sha256": "635f3b2b901f1f57159babd261b5055d1f48b68e27cfe0e387954ed145f1b409"
+        },
+        "qa/src/rust/ask.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\ask.rs",
+          "bytes": 3177,
+          "sha256": "77e53856b3652f8186f3e34382fe0f8d26fbdd500c33c34aff7fe96a8afc11b0"
+        },
+        "qa/src/rust/misbehave.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\misbehave.rs",
+          "bytes": 9010,
+          "sha256": "b2f9a21fbdb34078d79c85486873ec83f93a61392bc9ee82610d312f6cd07a92"
+        },
+        "qa/src/rust/mod.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\mod.rs",
+          "bytes": 12121,
+          "sha256": "5f8f9935581b35acf43d9ddfc384020fe0019bee9c120915e28ecc3a5d6ff17b"
+        },
+        "qa/src/rust/perf.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\perf.rs",
+          "bytes": 8088,
+          "sha256": "6c76f12c6b1bdfdb9aa40aac008258922d8a547e0ea497bf00c491a616b7cdff"
+        },
+        "qa/src/rust/stdlib.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\stdlib.rs",
+          "bytes": 6812,
+          "sha256": "d2045736e3c6dcdfc6dff0ed0dd760f5f8fc7c914bbf0771157119ffe5436449"
+        },
+        "qa/src/rust/suites.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\suites.rs",
+          "bytes": 6257,
+          "sha256": "272464f022ef2cd30cf835596ed052d700d7846709778699dfc569094c261b7b"
+        },
+        "qa/src/rust/term.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\term.rs",
+          "bytes": 3374,
+          "sha256": "0891c226354052ef662519a2efa93faa66c68732448fe9b6c6e4713cee33c921"
+        },
+        "qa/src/setup.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\setup.rs",
+          "bytes": 5947,
+          "sha256": "52a0eeeb28eac66405c8651418f191db5808709868e7abbbad7e1cfe6ae6e774"
+        },
+        "qa/vite/README.md": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\README.md",
+          "bytes": 1009,
+          "sha256": "29e25ae735f51b7a5ee5613de197438ef3559a811bc8d04b08d1e5a67c7715d4"
+        },
+        "qa/vite/package-lock.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\package-lock.json",
+          "bytes": 35947,
+          "sha256": "bfe0013b24839079a63a69edb4fd1450ba939271f98ad3a5f221f97dda931a09"
+        },
+        "qa/vite/package.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\package.json",
+          "bytes": 183,
+          "sha256": "06c6f394e78555efcccf5896f09d19b0dd709845b60170e5500d54fc4573a3c2"
+        },
+        "qa/workloads/agent.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\workloads\\agent.json",
+          "bytes": 1781,
+          "sha256": "a7b3e0230f5e8c85249541b62d373aa7297a4da06ff26ba66849944ea84f105c"
+        },
+        "qa/workloads/shells.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\workloads\\shells.json",
+          "bytes": 3084,
+          "sha256": "7ff8532575bf81fa8960766e6120c1844513e56a05a5c03c12c9fbaeedc0d395"
+        },
+        "rust-toolchain.toml": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\rust-toolchain.toml",
+          "bytes": 69,
+          "sha256": "89d9c3c3266967c0be43405f082a94cda8eab9b2cfdf28538eda48fa5e08c398"
+        },
+        "scripts/k4-ci.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\k4-ci.mjs",
+          "bytes": 14206,
+          "sha256": "b914bdc488e81dc775744486d248c27beab9e657b5657036c0515a906d9dd3b1"
+        },
+        "scripts/qa-ci.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci.mjs",
+          "bytes": 8001,
+          "sha256": "454a5918d96e5c7119125bb3065b7d718ad9d1ebe841f12513ccab62c9be572f"
+        },
+        "scripts/qa-ci/identity.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci\\identity.mjs",
+          "bytes": 3968,
+          "sha256": "bf6cf7daa1692eb4b7a554497eb82302770372cf7af4d684f84f7c50830e32d1"
+        },
+        "scripts/qa-ci/qualification.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci\\qualification.mjs",
+          "bytes": 9763,
+          "sha256": "d8a9a20041965a64306531a19b519e4bcbf569883c90ca72ec3f3ef3dabd01ea"
+        }
+      },
+      "sourceAfter": {
+        "head": "44d89fc329dc32d3c8be8e6bfbd5b4ccecf6fac7",
+        "tree": "544c07a0682399c37b9cd54a705f870d98dec8ae",
+        "omniTree": "f0f39bc09bc2a3f985d5e2f403dad097bf51ca48",
+        "prefix": "native/omni"
+      },
+      "workloads": {
+        "commits": {
+          "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+          "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+        },
+        "files": {
+          "semverLock": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\Cargo.lock",
+            "bytes": 3090,
+            "sha256": "df66a64316471968f433ea1000de89e13c58ddaebac9e8588e3033b195cbda6c"
+          },
+          "commanderLock": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\commander\\package-lock.json",
+            "bytes": 246115,
+            "sha256": "682c6998e0cb8331cbf6558e4f49c3212ec2001764d66a4bf3ac187c14a674aa"
+          },
+          "viteManifest": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\vite\\package.json",
+            "bytes": 183,
+            "sha256": "06c6f394e78555efcccf5896f09d19b0dd709845b60170e5500d54fc4573a3c2"
+          },
+          "viteLock": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\vite\\package-lock.json",
+            "bytes": 35947,
+            "sha256": "bfe0013b24839079a63a69edb4fd1450ba939271f98ad3a5f221f97dda931a09"
+          }
+        },
+        "offlineTaskPolicy": {
+          "cargo": "CARGO_NET_OFFLINE=true",
+          "npm": "npm_config_offline=true"
+        }
+      }
+    },
+    {
+      "name": "negative",
+      "qualifying": false,
+      "command": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe",
+      "args": [
+        "--quick",
+        "--no-k4",
+        "--lang",
+        "rust,ts",
+        "--inject-orphan"
+      ],
+      "boundMs": 1440000,
+      "outputRoot": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative",
+      "started": "2026-12-03T22:47:35.271Z",
+      "pass": false,
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 306935.43169999996,
+      "finished": "2026-12-03T22:52:42.203Z",
+      "outputs": [
+        {
+          "name": "logs\\rust-K6-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-K6-omni.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-A-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-A-omni.log",
+          "bytes": 82,
+          "sha256": "2084b90d37cc716655384e937313c562e0822d97304e35a600e2f27bae74984c"
+        },
+        {
+          "name": "logs\\rust-QA-A-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-A-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-B-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-B-omni.log",
+          "bytes": 46,
+          "sha256": "db31d0a164393df3c8901c737300cd83dd39fc3e0636339eabd881667fc898c4"
+        },
+        {
+          "name": "logs\\rust-QA-B-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-B-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-C-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-C-omni.log",
+          "bytes": 46,
+          "sha256": "a270be5f57dfb129ac3451f7febccf5e4c969076048360c1b2bcd47f66eaff8c"
+        },
+        {
+          "name": "logs\\rust-QA-D-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-D-omni.log",
+          "bytes": 46,
+          "sha256": "9bf9e198680324402d04fd26a7693a19e5c03b3e8bb8b91ec579c20717aad549"
+        },
+        {
+          "name": "logs\\rust-QA-D-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-D-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\rust-QA-E-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-E-omni.log",
+          "bytes": 46,
+          "sha256": "eef4cb5aec3dab1a66ea8bbd3cb708670c4aa3df83a72c2f20daf5a1d298265c"
+        },
+        {
+          "name": "logs\\rust-QA-E-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\rust-QA-E-std.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "logs\\ts-K6-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-K6-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-A-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-A-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-A-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-A-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-B-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-B-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-B-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-B-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-C-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-C-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-D-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-D-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-D-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-D-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-E-omni.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-E-omni.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "logs\\ts-QA-E-std.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\logs\\ts-QA-E-std.log",
+          "bytes": 659,
+          "sha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+        },
+        {
+          "name": "report.json",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\report.json",
+          "bytes": 156462,
+          "sha256": "a5145114dcca912e9b5b6ab1b1325b97e814c6c41a1986d58f6f541c26bb7131"
+        },
+        {
+          "name": "report.md",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\report.md",
+          "bytes": 15558,
+          "sha256": "4dc8283ddeb3e06b41336acb356c9de2c1ded8671c359ac5e94ff381cff3d3db"
+        },
+        {
+          "name": "stderr.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\stderr.log",
+          "bytes": 1470,
+          "sha256": "f3279ab6ef04b48516e1bec60ce9e128cd39cbe01401c83717fe92da3d83558e"
+        },
+        {
+          "name": "stdout.log",
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\qa-ci\\negative\\stdout.log",
+          "bytes": 15559,
+          "sha256": "d75250c873bed2db6a5a22361582b854d30c1c78e86dd40761ec996c20a5085b"
+        }
+      ],
+      "error": "expected exactly one injected orphan\n\n2 !== 1\n",
+      "identityAfter": {
+        "qa": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe",
+          "bytes": 3673600,
+          "sha256": "1bacdd59ea30bb694d82955afd83b6bc5b819c8d2d09ccc20e0ef668395a3f97"
+        },
+        "fixture": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe",
+          "bytes": 459776,
+          "sha256": "c788be325a19f08b0f2c630c166b18274f93e279742db424e19a69d762d53e60"
+        },
+        "node": {
+          "path": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+          "bytes": 87077704,
+          "sha256": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+        },
+        "addon": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr_omni.node",
+          "bytes": 2410496,
+          "sha256": "a4080fa95920b7d06224107709ac88fd9364f1ebee6a9a512a8ef072033c70c9"
+        },
+        "supervisor": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-supervisor.exe",
+          "bytes": 743936,
+          "sha256": "bcb373a61d2992f116c5cdf4ac4ef48a3f7e99d1879d4467714badd7b591aeff"
+        },
+        "service": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-service.exe",
+          "bytes": 360448,
+          "sha256": "c22609fe5fb1f6db7ee48d22900565ac7fa03d37606bafc068c7fe2968b0f056"
+        },
+        "artifactProof": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\proof.json",
+          "bytes": 1814,
+          "sha256": "a085a3aad742c6ce9af1fa417ef8c252c7d086b451975249d388366ef060e35a"
+        },
+        "Cargo.lock": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\Cargo.lock",
+          "bytes": 17641,
+          "sha256": "0022594e5f9b05c6af8542fbdbc54e224056c83dbc4f719054d714c280848817"
+        },
+        "Cargo.toml": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\Cargo.toml",
+          "bytes": 1669,
+          "sha256": "e167066f6389882a5be0ec00978d0d8166a942f45d2a8fe9c1706f48e46114a5"
+        },
+        "bindings/node/index.js": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\bindings\\node\\index.js",
+          "bytes": 20363,
+          "sha256": "db7aed235daeafb28e7ba8e8ebe13271e7ebdcf1b51eb4b4a08deeee44906f5c"
+        },
+        "qa/.gitignore": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.gitignore",
+          "bytes": 27,
+          "sha256": "c0a036196da216dbbfad775c8854bccf11b4dd9530ed613da4c5dcdf36f954dd"
+        },
+        "qa/Cargo.lock": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.lock",
+          "bytes": 10998,
+          "sha256": "2132d961324a795c787388935289913ee84bb677ba7b76b94d6f3fb733ba814f"
+        },
+        "qa/Cargo.toml": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.toml",
+          "bytes": 848,
+          "sha256": "e72b50dc4e6a2405567821269badfe8c595ba9f64c1a9b53bccbf1ab3179a950"
+        },
+        "qa/README.md": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\README.md",
+          "bytes": 25248,
+          "sha256": "43a3250b91f689ddcd626c1860caf6ad03743ee3c5dcea8fdd34819f4c5d4f56"
+        },
+        "qa/installed-sdk/acceptance.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\acceptance.mjs",
+          "bytes": 13476,
+          "sha256": "0b93112cff93d0cd7a8b37585a9463394b9c241185a2b3e9d480b9ad6047b337"
+        },
+        "qa/installed-sdk/fixture.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\fixture.py",
+          "bytes": 9581,
+          "sha256": "eb622c71df8848b3e704682a303c867ff65301770782e5773269cdda7a3f3313"
+        },
+        "qa/installed-sdk/identity.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\identity.mjs",
+          "bytes": 6759,
+          "sha256": "a5cd0a8df844a3736c433a46a1cdd944df10af9b015b69851e8c8a1eb176e0c1"
+        },
+        "qa/installed-sdk/worker-policy.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\worker-policy.mjs",
+          "bytes": 8462,
+          "sha256": "236765962572f45008827296785972636ac45885dc74f56acb67ac01e99bd24a"
+        },
+        "qa/node/arm.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\arm.mjs",
+          "bytes": 10465,
+          "sha256": "613e3648c68b6b60fd1243f8e3562a859cd43d2da802fe278a0dbea61228fd73"
+        },
+        "qa/node/perf.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\perf.mjs",
+          "bytes": 5488,
+          "sha256": "21ed519c8061140f1ba57c1187570a5a2a7bb65e144c91b9daf36a3883ce726a"
+        },
+        "qa/node/qa.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs",
+          "bytes": 1433,
+          "sha256": "869df420a05c5d7451668693d58e254b058216a9f3373b489813e7b8f68e0a0d"
+        },
+        "qa/node/runner.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.mjs",
+          "bytes": 8234,
+          "sha256": "af50117c410810d3a86976778c94d1e37ec5b96f7d25c927cfa47dd13219a43a"
+        },
+        "qa/node/runner.test.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.test.mjs",
+          "bytes": 591,
+          "sha256": "62d9c9cfc01a8e570f4ba78de39c0a7104da87b629af14b028831a7a58155490"
+        },
+        "qa/node/terminal-stream.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal-stream.mjs",
+          "bytes": 3516,
+          "sha256": "3b75b1e8ec555f3341bed076c07af9de57afd56259fea8f45fc6f38f248e1cd6"
+        },
+        "qa/node/terminal.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal.mjs",
+          "bytes": 5277,
+          "sha256": "538188f318bb711ab5908cae5a8f9a945bf4f5b37f724fdd614ad1d105215a68"
+        },
+        "qa/node/terminal.test.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal.test.mjs",
+          "bytes": 11558,
+          "sha256": "b1259a2bd5b7c9babb7a785aaa319c0727a9dd242f5b7f8f28dd3e6a5db7d52c"
+        },
+        "qa/node/workloads.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\workloads.mjs",
+          "bytes": 10885,
+          "sha256": "9fef4729200b2a374d25816410bab8293454fb1a270539a51e04d30a03e1cb04"
+        },
+        "qa/pins/semver-workspace.lock": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\pins\\semver-workspace.lock",
+          "bytes": 3090,
+          "sha256": "df66a64316471968f433ea1000de89e13c58ddaebac9e8588e3033b195cbda6c"
+        },
+        "qa/run": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\run",
+          "bytes": 372,
+          "sha256": "5cba9678aaaae79af73e17f56a3132475fbc226ddb123b55f376c9c0e8e96dfb"
+        },
+        "qa/run.ps1": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\run.ps1",
+          "bytes": 577,
+          "sha256": "240cd723b7da2496ccd66167eb256b9201018b6ac10a51ab2baaa4ad997ffe2c"
+        },
+        "qa/session-installed/agent.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\agent.py",
+          "bytes": 6826,
+          "sha256": "509663f81c513a07afbc25e2d8e5f009bcdda2d2bf2cdf886a6ca0949429ece6"
+        },
+        "qa/session-installed/context.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\context.py",
+          "bytes": 11854,
+          "sha256": "829e64946a198e6d74edfde1e2b1c8ea33d68c209693d91fd7adc3e4640cf56f"
+        },
+        "qa/session-installed/fixture.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\fixture.py",
+          "bytes": 5756,
+          "sha256": "de0e4fbff44798842c7d6ac5747266fb7a4d833b2c76cf4d9ee19bf4d0686a49"
+        },
+        "qa/session-installed/lifecycle.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\lifecycle.py",
+          "bytes": 8221,
+          "sha256": "a2e851a4e497535f6fb024eefaeecfede18993204d2a914e02afd95b6154b2bc"
+        },
+        "qa/session-installed/run.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\run.py",
+          "bytes": 7237,
+          "sha256": "bfcfa3e433631a9dd944db17e5c6d6974180fe6e4460916a5cb137a30ee786ca"
+        },
+        "qa/session-installed/shell.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\shell.py",
+          "bytes": 13188,
+          "sha256": "bc18837470a04a2c7e05e93f1ccb212d0009f99e5ad5b28c80fbf93964e07338"
+        },
+        "qa/session-installed/terminal.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\terminal.py",
+          "bytes": 6326,
+          "sha256": "6ea4953c6d11a940c0620bdc3a597bd0f084e34435eac72a0cffb428b44b6844"
+        },
+        "qa/session-installed/terminal_cases.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\terminal_cases.py",
+          "bytes": 2160,
+          "sha256": "41ca5fdc5935ce9995e14dc99080f22ad92f3b6d2fbe238e7d490fec93ae2132"
+        },
+        "qa/session-proof/fixture.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\fixture.py",
+          "bytes": 3318,
+          "sha256": "38c7a37a30a62f629e39bdf0e5ab25bab3679aa281d54b920eb080fcd19e814b"
+        },
+        "qa/session-proof/probe.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\probe.py",
+          "bytes": 12425,
+          "sha256": "44673dc3407f17b345fe10b9c36d6c6f239d68201329785db6e6863d93313be7"
+        },
+        "qa/session-proof/support.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\support.py",
+          "bytes": 9254,
+          "sha256": "7d07093104497f939538851d0c66238c48cd9b8490282e95bb93cceed157e710"
+        },
+        "qa/session-proof/support_test.py": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\support_test.py",
+          "bytes": 6519,
+          "sha256": "190f311e7ddcb4914851e96e683ebd675df74f2749fa1aa1cf80b35f7a76c394"
+        },
+        "qa/src/bounded.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\bounded.rs",
+          "bytes": 2519,
+          "sha256": "7e42e296d1e5dd1b9a6f4881be23b899605a0195eb5030ff4dc0df438f96c9aa"
+        },
+        "qa/src/control.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\control.rs",
+          "bytes": 16122,
+          "sha256": "48918963573833cf5486542f39d4b2d2fb10e62e3bfb257b6170d768f6eb64c1"
+        },
+        "qa/src/control/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\control\\tests.rs",
+          "bytes": 6204,
+          "sha256": "e0f174a8f2ffe0c42d5407820814dd7fddae768c9436b00db00aae0cd19e696d"
+        },
+        "qa/src/fetch.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\fetch.rs",
+          "bytes": 6681,
+          "sha256": "f70672a0f67504084e00c973dce4e846557209f21bbf07f9945bf61e0411454f"
+        },
+        "qa/src/invoke.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\invoke.rs",
+          "bytes": 8673,
+          "sha256": "7425082fcc285c6e5012dc4ecc25fd1e30aa7cdd099f85c10fe9fff4609d2291"
+        },
+        "qa/src/main.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\main.rs",
+          "bytes": 1186,
+          "sha256": "6478384c108687c1c483a29c311057207bc5d0044f1f639038d4eba452670e1f"
+        },
+        "qa/src/oracle/mod.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\mod.rs",
+          "bytes": 11148,
+          "sha256": "6796e4cbcc7adfbb68348cc255c982d16b9fb83d6ee405cebc4735868db5d2d1"
+        },
+        "qa/src/oracle/rules.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\rules.rs",
+          "bytes": 14229,
+          "sha256": "263de7684ff9f28a48318989ae253a4216fd865884409b0067e7bd36e8ffc5df"
+        },
+        "qa/src/oracle/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests.rs",
+          "bytes": 14329,
+          "sha256": "95292a615464f57feadfecf33074da1d182b1cc6e4190ecf3feecbdc7dbaf1f8"
+        },
+        "qa/src/oracle/tests/kill.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests\\kill.rs",
+          "bytes": 5790,
+          "sha256": "0fe4bee3d7546d4d645915b570d4845e7dd0d7d3571488ed9b9ad1dcce3bc944"
+        },
+        "qa/src/oracle/tests/parse.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests\\parse.rs",
+          "bytes": 3449,
+          "sha256": "a0043f619ef5814cee405da0daeed76d0811cbdf1ea1a0c14d91d7ea7983bd59"
+        },
+        "qa/src/oracle/unix.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\unix.rs",
+          "bytes": 8506,
+          "sha256": "51006b11e1b37e6922ca20d78431499a93e10330e4327fa90a73b29d6a68b5f5"
+        },
+        "qa/src/oracle/watch.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\watch.rs",
+          "bytes": 8970,
+          "sha256": "41ca58f83667284b740200b72cd70359c25d8e5a190158d71dfd2e9673524ef0"
+        },
+        "qa/src/oracle/windows.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\windows.rs",
+          "bytes": 3546,
+          "sha256": "9fe5b1fc1c06398ee4e90304e3471f536890a36bb773474d74e2ca09174979d0"
+        },
+        "qa/src/plan.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\plan.rs",
+          "bytes": 9911,
+          "sha256": "2da689ece0161b003f3f72d3b62a9f2fd84690df5749524ab3daace7c4cd969f"
+        },
+        "qa/src/record.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\record.rs",
+          "bytes": 2623,
+          "sha256": "94e4c87a3e064bd2164506b160429c9477c220095674cda04ef5e583904fb05f"
+        },
+        "qa/src/report/kpis.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\kpis.rs",
+          "bytes": 8779,
+          "sha256": "87e02685f741a3d42f3e9266998770b13a93ffb297748f1027f78471e451051f"
+        },
+        "qa/src/report/mod.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\mod.rs",
+          "bytes": 12411,
+          "sha256": "9d27d387920d0c3247d4399ffbbca7add266fab97aa62df709bab51cd223a269"
+        },
+        "qa/src/report/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\tests.rs",
+          "bytes": 4477,
+          "sha256": "1a37a8e2d1210e7dcb59742396405c8339b8d92d5819f6f5499313a329cf0647"
+        },
+        "qa/src/rust/agent.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\agent.rs",
+          "bytes": 4172,
+          "sha256": "f4aa2cfd2b79dfdcb26199a96948f9f086e3cc9aaf66883dea10683186258929"
+        },
+        "qa/src/rust/arm.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm.rs",
+          "bytes": 11641,
+          "sha256": "6fdba01bc968040840542205e656a495ce9072bbd97d20ef3201857bc7295fd3"
+        },
+        "qa/src/rust/arm/seen.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\seen.rs",
+          "bytes": 1971,
+          "sha256": "c767bc51e68d14a038cf7672f017c5f3589af08ae707deea0be9f6d28325cd74"
+        },
+        "qa/src/rust/arm/terminal.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal.rs",
+          "bytes": 10587,
+          "sha256": "b688dd584326f94a0493ae18dedfdb573557e9aa07c510d4d9f52a93b59c6b25"
+        },
+        "qa/src/rust/arm/terminal/pump.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\pump.rs",
+          "bytes": 4688,
+          "sha256": "ab193aad1d3e10d860a74ce1c2b216da575787fec7780cd79e7283aca35777ba"
+        },
+        "qa/src/rust/arm/terminal/pump/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\pump\\tests.rs",
+          "bytes": 8617,
+          "sha256": "eb0e6d54a1029dfde5cba224bfe8be7d31baf7d7c662d7a61c1940b74f5b72b0"
+        },
+        "qa/src/rust/arm/terminal/tests.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\tests.rs",
+          "bytes": 6071,
+          "sha256": "635f3b2b901f1f57159babd261b5055d1f48b68e27cfe0e387954ed145f1b409"
+        },
+        "qa/src/rust/ask.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\ask.rs",
+          "bytes": 3177,
+          "sha256": "77e53856b3652f8186f3e34382fe0f8d26fbdd500c33c34aff7fe96a8afc11b0"
+        },
+        "qa/src/rust/misbehave.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\misbehave.rs",
+          "bytes": 9010,
+          "sha256": "b2f9a21fbdb34078d79c85486873ec83f93a61392bc9ee82610d312f6cd07a92"
+        },
+        "qa/src/rust/mod.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\mod.rs",
+          "bytes": 12121,
+          "sha256": "5f8f9935581b35acf43d9ddfc384020fe0019bee9c120915e28ecc3a5d6ff17b"
+        },
+        "qa/src/rust/perf.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\perf.rs",
+          "bytes": 8088,
+          "sha256": "6c76f12c6b1bdfdb9aa40aac008258922d8a547e0ea497bf00c491a616b7cdff"
+        },
+        "qa/src/rust/stdlib.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\stdlib.rs",
+          "bytes": 6812,
+          "sha256": "d2045736e3c6dcdfc6dff0ed0dd760f5f8fc7c914bbf0771157119ffe5436449"
+        },
+        "qa/src/rust/suites.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\suites.rs",
+          "bytes": 6257,
+          "sha256": "272464f022ef2cd30cf835596ed052d700d7846709778699dfc569094c261b7b"
+        },
+        "qa/src/rust/term.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\term.rs",
+          "bytes": 3374,
+          "sha256": "0891c226354052ef662519a2efa93faa66c68732448fe9b6c6e4713cee33c921"
+        },
+        "qa/src/setup.rs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\setup.rs",
+          "bytes": 5947,
+          "sha256": "52a0eeeb28eac66405c8651418f191db5808709868e7abbbad7e1cfe6ae6e774"
+        },
+        "qa/vite/README.md": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\README.md",
+          "bytes": 1009,
+          "sha256": "29e25ae735f51b7a5ee5613de197438ef3559a811bc8d04b08d1e5a67c7715d4"
+        },
+        "qa/vite/package-lock.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\package-lock.json",
+          "bytes": 35947,
+          "sha256": "bfe0013b24839079a63a69edb4fd1450ba939271f98ad3a5f221f97dda931a09"
+        },
+        "qa/vite/package.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\package.json",
+          "bytes": 183,
+          "sha256": "06c6f394e78555efcccf5896f09d19b0dd709845b60170e5500d54fc4573a3c2"
+        },
+        "qa/workloads/agent.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\workloads\\agent.json",
+          "bytes": 1781,
+          "sha256": "a7b3e0230f5e8c85249541b62d373aa7297a4da06ff26ba66849944ea84f105c"
+        },
+        "qa/workloads/shells.json": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\workloads\\shells.json",
+          "bytes": 3084,
+          "sha256": "7ff8532575bf81fa8960766e6120c1844513e56a05a5c03c12c9fbaeedc0d395"
+        },
+        "rust-toolchain.toml": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\rust-toolchain.toml",
+          "bytes": 69,
+          "sha256": "89d9c3c3266967c0be43405f082a94cda8eab9b2cfdf28538eda48fa5e08c398"
+        },
+        "scripts/k4-ci.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\k4-ci.mjs",
+          "bytes": 14206,
+          "sha256": "b914bdc488e81dc775744486d248c27beab9e657b5657036c0515a906d9dd3b1"
+        },
+        "scripts/qa-ci.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci.mjs",
+          "bytes": 8001,
+          "sha256": "454a5918d96e5c7119125bb3065b7d718ad9d1ebe841f12513ccab62c9be572f"
+        },
+        "scripts/qa-ci/identity.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci\\identity.mjs",
+          "bytes": 3968,
+          "sha256": "bf6cf7daa1692eb4b7a554497eb82302770372cf7af4d684f84f7c50830e32d1"
+        },
+        "scripts/qa-ci/qualification.mjs": {
+          "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci\\qualification.mjs",
+          "bytes": 9763,
+          "sha256": "d8a9a20041965a64306531a19b519e4bcbf569883c90ca72ec3f3ef3dabd01ea"
+        }
+      },
+      "sourceAfter": {
+        "head": "44d89fc329dc32d3c8be8e6bfbd5b4ccecf6fac7",
+        "tree": "544c07a0682399c37b9cd54a705f870d98dec8ae",
+        "omniTree": "f0f39bc09bc2a3f985d5e2f403dad097bf51ca48",
+        "prefix": "native/omni"
+      },
+      "workloads": {
+        "commits": {
+          "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+          "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+        },
+        "files": {
+          "semverLock": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\Cargo.lock",
+            "bytes": 3090,
+            "sha256": "df66a64316471968f433ea1000de89e13c58ddaebac9e8588e3033b195cbda6c"
+          },
+          "commanderLock": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\commander\\package-lock.json",
+            "bytes": 246115,
+            "sha256": "682c6998e0cb8331cbf6558e4f49c3212ec2001764d66a4bf3ac187c14a674aa"
+          },
+          "viteManifest": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\vite\\package.json",
+            "bytes": 183,
+            "sha256": "06c6f394e78555efcccf5896f09d19b0dd709845b60170e5500d54fc4573a3c2"
+          },
+          "viteLock": {
+            "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9\\vite\\package-lock.json",
+            "bytes": 35947,
+            "sha256": "bfe0013b24839079a63a69edb4fd1450ba939271f98ad3a5f221f97dda931a09"
+          }
+        },
+        "offlineTaskPolicy": {
+          "cargo": "CARGO_NET_OFFLINE=true",
+          "npm": "npm_config_offline=true"
+        }
+      }
+    }
+  ],
+  "source": {
+    "head": "44d89fc329dc32d3c8be8e6bfbd5b4ccecf6fac7",
+    "tree": "544c07a0682399c37b9cd54a705f870d98dec8ae",
+    "omniTree": "f0f39bc09bc2a3f985d5e2f403dad097bf51ca48",
+    "prefix": "native/omni"
+  },
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "kernel": "10.0.20348",
+    "availableCpus": 4,
+    "cpus": [
+      {
+        "model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "speedMHz": 2300
+      },
+      {
+        "model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "speedMHz": 2300
+      },
+      {
+        "model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "speedMHz": 2300
+      },
+      {
+        "model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "speedMHz": 2300
+      }
+    ],
+    "node": "v22.23.5",
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8"
+  },
+  "identityBefore": {
+    "qa": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe",
+      "bytes": 3673600,
+      "sha256": "1bacdd59ea30bb694d82955afd83b6bc5b819c8d2d09ccc20e0ef668395a3f97"
+    },
+    "fixture": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe",
+      "bytes": 459776,
+      "sha256": "c788be325a19f08b0f2c630c166b18274f93e279742db424e19a69d762d53e60"
+    },
+    "node": {
+      "path": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+      "bytes": 87077704,
+      "sha256": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+    },
+    "addon": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr_omni.node",
+      "bytes": 2410496,
+      "sha256": "a4080fa95920b7d06224107709ac88fd9364f1ebee6a9a512a8ef072033c70c9"
+    },
+    "supervisor": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-supervisor.exe",
+      "bytes": 743936,
+      "sha256": "bcb373a61d2992f116c5cdf4ac4ef48a3f7e99d1879d4467714badd7b591aeff"
+    },
+    "service": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-service.exe",
+      "bytes": 360448,
+      "sha256": "c22609fe5fb1f6db7ee48d22900565ac7fa03d37606bafc068c7fe2968b0f056"
+    },
+    "artifactProof": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\proof.json",
+      "bytes": 1814,
+      "sha256": "a085a3aad742c6ce9af1fa417ef8c252c7d086b451975249d388366ef060e35a"
+    },
+    "Cargo.lock": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\Cargo.lock",
+      "bytes": 17641,
+      "sha256": "0022594e5f9b05c6af8542fbdbc54e224056c83dbc4f719054d714c280848817"
+    },
+    "Cargo.toml": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\Cargo.toml",
+      "bytes": 1669,
+      "sha256": "e167066f6389882a5be0ec00978d0d8166a942f45d2a8fe9c1706f48e46114a5"
+    },
+    "bindings/node/index.js": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\bindings\\node\\index.js",
+      "bytes": 20363,
+      "sha256": "db7aed235daeafb28e7ba8e8ebe13271e7ebdcf1b51eb4b4a08deeee44906f5c"
+    },
+    "qa/.gitignore": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.gitignore",
+      "bytes": 27,
+      "sha256": "c0a036196da216dbbfad775c8854bccf11b4dd9530ed613da4c5dcdf36f954dd"
+    },
+    "qa/Cargo.lock": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.lock",
+      "bytes": 10998,
+      "sha256": "2132d961324a795c787388935289913ee84bb677ba7b76b94d6f3fb733ba814f"
+    },
+    "qa/Cargo.toml": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\Cargo.toml",
+      "bytes": 848,
+      "sha256": "e72b50dc4e6a2405567821269badfe8c595ba9f64c1a9b53bccbf1ab3179a950"
+    },
+    "qa/README.md": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\README.md",
+      "bytes": 25248,
+      "sha256": "43a3250b91f689ddcd626c1860caf6ad03743ee3c5dcea8fdd34819f4c5d4f56"
+    },
+    "qa/installed-sdk/acceptance.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\acceptance.mjs",
+      "bytes": 13476,
+      "sha256": "0b93112cff93d0cd7a8b37585a9463394b9c241185a2b3e9d480b9ad6047b337"
+    },
+    "qa/installed-sdk/fixture.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\fixture.py",
+      "bytes": 9581,
+      "sha256": "eb622c71df8848b3e704682a303c867ff65301770782e5773269cdda7a3f3313"
+    },
+    "qa/installed-sdk/identity.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\identity.mjs",
+      "bytes": 6759,
+      "sha256": "a5cd0a8df844a3736c433a46a1cdd944df10af9b015b69851e8c8a1eb176e0c1"
+    },
+    "qa/installed-sdk/worker-policy.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\installed-sdk\\worker-policy.mjs",
+      "bytes": 8462,
+      "sha256": "236765962572f45008827296785972636ac45885dc74f56acb67ac01e99bd24a"
+    },
+    "qa/node/arm.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\arm.mjs",
+      "bytes": 10465,
+      "sha256": "613e3648c68b6b60fd1243f8e3562a859cd43d2da802fe278a0dbea61228fd73"
+    },
+    "qa/node/perf.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\perf.mjs",
+      "bytes": 5488,
+      "sha256": "21ed519c8061140f1ba57c1187570a5a2a7bb65e144c91b9daf36a3883ce726a"
+    },
+    "qa/node/qa.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs",
+      "bytes": 1433,
+      "sha256": "869df420a05c5d7451668693d58e254b058216a9f3373b489813e7b8f68e0a0d"
+    },
+    "qa/node/runner.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.mjs",
+      "bytes": 8234,
+      "sha256": "af50117c410810d3a86976778c94d1e37ec5b96f7d25c927cfa47dd13219a43a"
+    },
+    "qa/node/runner.test.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\runner.test.mjs",
+      "bytes": 591,
+      "sha256": "62d9c9cfc01a8e570f4ba78de39c0a7104da87b629af14b028831a7a58155490"
+    },
+    "qa/node/terminal-stream.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal-stream.mjs",
+      "bytes": 3516,
+      "sha256": "3b75b1e8ec555f3341bed076c07af9de57afd56259fea8f45fc6f38f248e1cd6"
+    },
+    "qa/node/terminal.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal.mjs",
+      "bytes": 5277,
+      "sha256": "538188f318bb711ab5908cae5a8f9a945bf4f5b37f724fdd614ad1d105215a68"
+    },
+    "qa/node/terminal.test.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\terminal.test.mjs",
+      "bytes": 11558,
+      "sha256": "b1259a2bd5b7c9babb7a785aaa319c0727a9dd242f5b7f8f28dd3e6a5db7d52c"
+    },
+    "qa/node/workloads.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\workloads.mjs",
+      "bytes": 10885,
+      "sha256": "9fef4729200b2a374d25816410bab8293454fb1a270539a51e04d30a03e1cb04"
+    },
+    "qa/pins/semver-workspace.lock": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\pins\\semver-workspace.lock",
+      "bytes": 3090,
+      "sha256": "df66a64316471968f433ea1000de89e13c58ddaebac9e8588e3033b195cbda6c"
+    },
+    "qa/run": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\run",
+      "bytes": 372,
+      "sha256": "5cba9678aaaae79af73e17f56a3132475fbc226ddb123b55f376c9c0e8e96dfb"
+    },
+    "qa/run.ps1": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\run.ps1",
+      "bytes": 577,
+      "sha256": "240cd723b7da2496ccd66167eb256b9201018b6ac10a51ab2baaa4ad997ffe2c"
+    },
+    "qa/session-installed/agent.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\agent.py",
+      "bytes": 6826,
+      "sha256": "509663f81c513a07afbc25e2d8e5f009bcdda2d2bf2cdf886a6ca0949429ece6"
+    },
+    "qa/session-installed/context.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\context.py",
+      "bytes": 11854,
+      "sha256": "829e64946a198e6d74edfde1e2b1c8ea33d68c209693d91fd7adc3e4640cf56f"
+    },
+    "qa/session-installed/fixture.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\fixture.py",
+      "bytes": 5756,
+      "sha256": "de0e4fbff44798842c7d6ac5747266fb7a4d833b2c76cf4d9ee19bf4d0686a49"
+    },
+    "qa/session-installed/lifecycle.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\lifecycle.py",
+      "bytes": 8221,
+      "sha256": "a2e851a4e497535f6fb024eefaeecfede18993204d2a914e02afd95b6154b2bc"
+    },
+    "qa/session-installed/run.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\run.py",
+      "bytes": 7237,
+      "sha256": "bfcfa3e433631a9dd944db17e5c6d6974180fe6e4460916a5cb137a30ee786ca"
+    },
+    "qa/session-installed/shell.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\shell.py",
+      "bytes": 13188,
+      "sha256": "bc18837470a04a2c7e05e93f1ccb212d0009f99e5ad5b28c80fbf93964e07338"
+    },
+    "qa/session-installed/terminal.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\terminal.py",
+      "bytes": 6326,
+      "sha256": "6ea4953c6d11a940c0620bdc3a597bd0f084e34435eac72a0cffb428b44b6844"
+    },
+    "qa/session-installed/terminal_cases.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-installed\\terminal_cases.py",
+      "bytes": 2160,
+      "sha256": "41ca5fdc5935ce9995e14dc99080f22ad92f3b6d2fbe238e7d490fec93ae2132"
+    },
+    "qa/session-proof/fixture.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\fixture.py",
+      "bytes": 3318,
+      "sha256": "38c7a37a30a62f629e39bdf0e5ab25bab3679aa281d54b920eb080fcd19e814b"
+    },
+    "qa/session-proof/probe.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\probe.py",
+      "bytes": 12425,
+      "sha256": "44673dc3407f17b345fe10b9c36d6c6f239d68201329785db6e6863d93313be7"
+    },
+    "qa/session-proof/support.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\support.py",
+      "bytes": 9254,
+      "sha256": "7d07093104497f939538851d0c66238c48cd9b8490282e95bb93cceed157e710"
+    },
+    "qa/session-proof/support_test.py": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\session-proof\\support_test.py",
+      "bytes": 6519,
+      "sha256": "190f311e7ddcb4914851e96e683ebd675df74f2749fa1aa1cf80b35f7a76c394"
+    },
+    "qa/src/bounded.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\bounded.rs",
+      "bytes": 2519,
+      "sha256": "7e42e296d1e5dd1b9a6f4881be23b899605a0195eb5030ff4dc0df438f96c9aa"
+    },
+    "qa/src/control.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\control.rs",
+      "bytes": 16122,
+      "sha256": "48918963573833cf5486542f39d4b2d2fb10e62e3bfb257b6170d768f6eb64c1"
+    },
+    "qa/src/control/tests.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\control\\tests.rs",
+      "bytes": 6204,
+      "sha256": "e0f174a8f2ffe0c42d5407820814dd7fddae768c9436b00db00aae0cd19e696d"
+    },
+    "qa/src/fetch.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\fetch.rs",
+      "bytes": 6681,
+      "sha256": "f70672a0f67504084e00c973dce4e846557209f21bbf07f9945bf61e0411454f"
+    },
+    "qa/src/invoke.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\invoke.rs",
+      "bytes": 8673,
+      "sha256": "7425082fcc285c6e5012dc4ecc25fd1e30aa7cdd099f85c10fe9fff4609d2291"
+    },
+    "qa/src/main.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\main.rs",
+      "bytes": 1186,
+      "sha256": "6478384c108687c1c483a29c311057207bc5d0044f1f639038d4eba452670e1f"
+    },
+    "qa/src/oracle/mod.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\mod.rs",
+      "bytes": 11148,
+      "sha256": "6796e4cbcc7adfbb68348cc255c982d16b9fb83d6ee405cebc4735868db5d2d1"
+    },
+    "qa/src/oracle/rules.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\rules.rs",
+      "bytes": 14229,
+      "sha256": "263de7684ff9f28a48318989ae253a4216fd865884409b0067e7bd36e8ffc5df"
+    },
+    "qa/src/oracle/tests.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests.rs",
+      "bytes": 14329,
+      "sha256": "95292a615464f57feadfecf33074da1d182b1cc6e4190ecf3feecbdc7dbaf1f8"
+    },
+    "qa/src/oracle/tests/kill.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests\\kill.rs",
+      "bytes": 5790,
+      "sha256": "0fe4bee3d7546d4d645915b570d4845e7dd0d7d3571488ed9b9ad1dcce3bc944"
+    },
+    "qa/src/oracle/tests/parse.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\tests\\parse.rs",
+      "bytes": 3449,
+      "sha256": "a0043f619ef5814cee405da0daeed76d0811cbdf1ea1a0c14d91d7ea7983bd59"
+    },
+    "qa/src/oracle/unix.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\unix.rs",
+      "bytes": 8506,
+      "sha256": "51006b11e1b37e6922ca20d78431499a93e10330e4327fa90a73b29d6a68b5f5"
+    },
+    "qa/src/oracle/watch.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\watch.rs",
+      "bytes": 8970,
+      "sha256": "41ca58f83667284b740200b72cd70359c25d8e5a190158d71dfd2e9673524ef0"
+    },
+    "qa/src/oracle/windows.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\oracle\\windows.rs",
+      "bytes": 3546,
+      "sha256": "9fe5b1fc1c06398ee4e90304e3471f536890a36bb773474d74e2ca09174979d0"
+    },
+    "qa/src/plan.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\plan.rs",
+      "bytes": 9911,
+      "sha256": "2da689ece0161b003f3f72d3b62a9f2fd84690df5749524ab3daace7c4cd969f"
+    },
+    "qa/src/record.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\record.rs",
+      "bytes": 2623,
+      "sha256": "94e4c87a3e064bd2164506b160429c9477c220095674cda04ef5e583904fb05f"
+    },
+    "qa/src/report/kpis.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\kpis.rs",
+      "bytes": 8779,
+      "sha256": "87e02685f741a3d42f3e9266998770b13a93ffb297748f1027f78471e451051f"
+    },
+    "qa/src/report/mod.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\mod.rs",
+      "bytes": 12411,
+      "sha256": "9d27d387920d0c3247d4399ffbbca7add266fab97aa62df709bab51cd223a269"
+    },
+    "qa/src/report/tests.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\report\\tests.rs",
+      "bytes": 4477,
+      "sha256": "1a37a8e2d1210e7dcb59742396405c8339b8d92d5819f6f5499313a329cf0647"
+    },
+    "qa/src/rust/agent.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\agent.rs",
+      "bytes": 4172,
+      "sha256": "f4aa2cfd2b79dfdcb26199a96948f9f086e3cc9aaf66883dea10683186258929"
+    },
+    "qa/src/rust/arm.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm.rs",
+      "bytes": 11641,
+      "sha256": "6fdba01bc968040840542205e656a495ce9072bbd97d20ef3201857bc7295fd3"
+    },
+    "qa/src/rust/arm/seen.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\seen.rs",
+      "bytes": 1971,
+      "sha256": "c767bc51e68d14a038cf7672f017c5f3589af08ae707deea0be9f6d28325cd74"
+    },
+    "qa/src/rust/arm/terminal.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal.rs",
+      "bytes": 10587,
+      "sha256": "b688dd584326f94a0493ae18dedfdb573557e9aa07c510d4d9f52a93b59c6b25"
+    },
+    "qa/src/rust/arm/terminal/pump.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\pump.rs",
+      "bytes": 4688,
+      "sha256": "ab193aad1d3e10d860a74ce1c2b216da575787fec7780cd79e7283aca35777ba"
+    },
+    "qa/src/rust/arm/terminal/pump/tests.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\pump\\tests.rs",
+      "bytes": 8617,
+      "sha256": "eb0e6d54a1029dfde5cba224bfe8be7d31baf7d7c662d7a61c1940b74f5b72b0"
+    },
+    "qa/src/rust/arm/terminal/tests.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\arm\\terminal\\tests.rs",
+      "bytes": 6071,
+      "sha256": "635f3b2b901f1f57159babd261b5055d1f48b68e27cfe0e387954ed145f1b409"
+    },
+    "qa/src/rust/ask.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\ask.rs",
+      "bytes": 3177,
+      "sha256": "77e53856b3652f8186f3e34382fe0f8d26fbdd500c33c34aff7fe96a8afc11b0"
+    },
+    "qa/src/rust/misbehave.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\misbehave.rs",
+      "bytes": 9010,
+      "sha256": "b2f9a21fbdb34078d79c85486873ec83f93a61392bc9ee82610d312f6cd07a92"
+    },
+    "qa/src/rust/mod.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\mod.rs",
+      "bytes": 12121,
+      "sha256": "5f8f9935581b35acf43d9ddfc384020fe0019bee9c120915e28ecc3a5d6ff17b"
+    },
+    "qa/src/rust/perf.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\perf.rs",
+      "bytes": 8088,
+      "sha256": "6c76f12c6b1bdfdb9aa40aac008258922d8a547e0ea497bf00c491a616b7cdff"
+    },
+    "qa/src/rust/stdlib.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\stdlib.rs",
+      "bytes": 6812,
+      "sha256": "d2045736e3c6dcdfc6dff0ed0dd760f5f8fc7c914bbf0771157119ffe5436449"
+    },
+    "qa/src/rust/suites.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\suites.rs",
+      "bytes": 6257,
+      "sha256": "272464f022ef2cd30cf835596ed052d700d7846709778699dfc569094c261b7b"
+    },
+    "qa/src/rust/term.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\rust\\term.rs",
+      "bytes": 3374,
+      "sha256": "0891c226354052ef662519a2efa93faa66c68732448fe9b6c6e4713cee33c921"
+    },
+    "qa/src/setup.rs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\src\\setup.rs",
+      "bytes": 5947,
+      "sha256": "52a0eeeb28eac66405c8651418f191db5808709868e7abbbad7e1cfe6ae6e774"
+    },
+    "qa/vite/README.md": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\README.md",
+      "bytes": 1009,
+      "sha256": "29e25ae735f51b7a5ee5613de197438ef3559a811bc8d04b08d1e5a67c7715d4"
+    },
+    "qa/vite/package-lock.json": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\package-lock.json",
+      "bytes": 35947,
+      "sha256": "bfe0013b24839079a63a69edb4fd1450ba939271f98ad3a5f221f97dda931a09"
+    },
+    "qa/vite/package.json": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\vite\\package.json",
+      "bytes": 183,
+      "sha256": "06c6f394e78555efcccf5896f09d19b0dd709845b60170e5500d54fc4573a3c2"
+    },
+    "qa/workloads/agent.json": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\workloads\\agent.json",
+      "bytes": 1781,
+      "sha256": "a7b3e0230f5e8c85249541b62d373aa7297a4da06ff26ba66849944ea84f105c"
+    },
+    "qa/workloads/shells.json": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\workloads\\shells.json",
+      "bytes": 3084,
+      "sha256": "7ff8532575bf81fa8960766e6120c1844513e56a05a5c03c12c9fbaeedc0d395"
+    },
+    "rust-toolchain.toml": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\rust-toolchain.toml",
+      "bytes": 69,
+      "sha256": "89d9c3c3266967c0be43405f082a94cda8eab9b2cfdf28538eda48fa5e08c398"
+    },
+    "scripts/k4-ci.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\k4-ci.mjs",
+      "bytes": 14206,
+      "sha256": "b914bdc488e81dc775744486d248c27beab9e657b5657036c0515a906d9dd3b1"
+    },
+    "scripts/qa-ci.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci.mjs",
+      "bytes": 8001,
+      "sha256": "454a5918d96e5c7119125bb3065b7d718ad9d1ebe841f12513ccab62c9be572f"
+    },
+    "scripts/qa-ci/identity.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci\\identity.mjs",
+      "bytes": 3968,
+      "sha256": "bf6cf7daa1692eb4b7a554497eb82302770372cf7af4d684f84f7c50830e32d1"
+    },
+    "scripts/qa-ci/qualification.mjs": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\scripts\\qa-ci\\qualification.mjs",
+      "bytes": 9763,
+      "sha256": "d8a9a20041965a64306531a19b519e4bcbf569883c90ca72ec3f3ef3dabd01ea"
+    }
+  },
+  "artifact": {
+    "id": "win32-x64-msvc",
+    "source": {
+      "headSHA": "44d89fc329dc32d3c8be8e6bfbd5b4ccecf6fac7",
+      "treeHash": "544c07a0682399c37b9cd54a705f870d98dec8ae",
+      "omniTreeHash": "f0f39bc09bc2a3f985d5e2f403dad097bf51ca48"
+    },
+    "host": {
+      "os": "win32",
+      "cpu": "x64"
+    },
+    "binaries": {
+      "addon": {
+        "format": "pe",
+        "cpu": "x64"
+      },
+      "supervisor": {
+        "format": "pe",
+        "cpu": "x64"
+      },
+      "service": {
+        "format": "pe",
+        "cpu": "x64"
+      }
+    },
+    "checks": {
+      "crtImports": {
+        "addon": [
+          "kernel32.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "advapi32.dll",
+          "pdh.dll",
+          "powrprof.dll",
+          "ntdll.dll",
+          "psapi.dll",
+          "shell32.dll",
+          "oleaut32.dll",
+          "bcryptprimitives.dll",
+          "KERNEL32.dll"
+        ],
+        "supervisor": [
+          "kernel32.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "ws2_32.dll",
+          "advapi32.dll",
+          "userenv.dll",
+          "api-ms-win-security-base-l1-2-2.dll",
+          "bcryptprimitives.dll",
+          "KERNEL32.dll",
+          "ntdll.dll",
+          "WS2_32.dll"
+        ],
+        "service": [
+          "pdh.dll",
+          "kernel32.dll",
+          "powrprof.dll",
+          "advapi32.dll",
+          "ntdll.dll",
+          "psapi.dll",
+          "shell32.dll",
+          "oleaut32.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "bcryptprimitives.dll",
+          "KERNEL32.dll"
+        ]
+      }
+    },
+    "sha256": {
+      "hugr_omni.node": "a4080fa95920b7d06224107709ac88fd9364f1ebee6a9a512a8ef072033c70c9",
+      "hugr-omni-supervisor.exe": "bcb373a61d2992f116c5cdf4ac4ef48a3f7e99d1879d4467714badd7b591aeff",
+      "hugr-omni-service.exe": "c22609fe5fb1f6db7ee48d22900565ac7fa03d37606bafc068c7fe2968b0f056"
+    },
+    "deno": "required clean-install proof"
+  },
+  "runnerEnvironment": {
+    "HUGR_QA_CACHE": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\.cache\\qualification-nIjRM9",
+    "HUGR_QA_SUPERVISOR": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-supervisor.exe",
+    "HUGR_QA_ADDON": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr_omni.node"
+  },
+  "finished": "2026-12-03T22:52:42.518Z"
+}

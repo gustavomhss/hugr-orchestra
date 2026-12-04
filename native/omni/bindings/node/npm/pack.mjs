@@ -1,17 +1,20 @@
-// Assembles and packs the nine npm packages of hugr-omni (ADR-0004, W14) from binaries Cargo already built. It builds
-// nothing and publishes nothing. Run it on a POSIX host (the supervisor must keep its execute bit in the tarball).
+// Assembles and packs the nine npm packages of hugr-omni (ADR-0004, W14) from prebuilt artifacts. Pack the canonical
+// main and POSIX platform packages on a POSIX host to preserve executable modes in the tarballs.
 //
-//   node bindings/node/npm/pack.mjs <out-dir> [platform ...]
+//   node bindings/node/npm/pack.mjs <out-dir> [platform ... | --main-only]
 //
-// Reads `<CARGO_TARGET_DIR | ./target>/<triple>/release/...` (built with an explicit `--target`), writes the tarballs
+// Reads the Windows artifacts and proof from `dist/omni/<id>` and other binaries from
+// `<CARGO_TARGET_DIR | ./target>/<triple>/release/...` (built with an explicit `--target`). Writes the tarballs
 // to `<out-dir>/tarballs` and the staged package directories to `<out-dir>/stage`. With no platform, all eight are
-// required; naming some packs only those (a partial run, for a machine that builds only some of them).
+// required; naming some packs only those. Use --main-only on POSIX to supply identical main-package bytes to
+// native verification jobs, including Windows.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { conptyFiles, conptyMode, readConptyArtifact } from "../../../scripts/vendor-conpty.mjs";
 
 const nodeDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(nodeDir, "../..");
@@ -123,9 +126,11 @@ const npm = (args, cwd) => execFileSync("npm", args, { cwd, encoding: "utf8", sh
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const [outArg, ...wanted] = process.argv.slice(2);
-assert(outArg, "usage: node pack.mjs <out-dir> [platform ...]");
+assert(outArg, "usage: node pack.mjs <out-dir> [platform ... | --main-only]");
 const out = resolve(outArg);
-const ids = wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
+const mainOnly = wanted.length === 1 && wanted[0] === "--main-only";
+if (mainOnly) assert.notEqual(process.platform, "win32", "the canonical main package must be packed on POSIX");
+const ids = mainOnly ? [] : wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
 for (const id of ids) assert(PLATFORMS[id], `unknown platform ${id} (one of ${Object.keys(PLATFORMS).join(", ")})`);
 
 // The main package: static optionalDependencies, exactly the eight platform packages at its own version, no scripts.
@@ -169,9 +174,11 @@ for (const id of ids) {
   const p = PLATFORMS[id];
   const exe = `hugr-omni-supervisor${p.os === "win32" ? ".exe" : ""}`;
   const serviceExe = `hugr-omni-service${p.os === "win32" ? ".exe" : ""}`;
-  const addon = join(target, p.addon, "release", p.lib);
-  const supervisor = join(target, p.supervisor, "release", exe);
-  const service = join(target, p.supervisor, "release", serviceExe);
+  const staged = conptyMode(id) ? readConptyArtifact(id) : undefined;
+  const addon = staged ? join(staged.directory, "hugr_omni.node") : join(target, p.addon, "release", p.lib);
+  const supervisor = staged ? join(staged.directory, exe) : join(target, p.supervisor, "release", exe);
+  const service = staged ? join(staged.directory, serviceExe) : join(target, p.supervisor, "release", serviceExe);
+  const extras = staged ? Object.fromEntries(conptyFiles.map((name) => [name, join(staged.directory, name)])) : {};
   console.log(`binary proof ${id}: ${JSON.stringify(validateBinaries(id, addon, supervisor, service))}`);
 
   pack(
@@ -187,10 +194,10 @@ for (const id of ids) {
       cpu: [p.cpu],
       ...(p.libc && { libc: [p.libc] }),
       main: "hugr-omni.node",
-      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses)],
+      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses), ...Object.keys(extras)],
       engines: main.engines,
     },
-    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses },
+    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses, ...extras },
     [exe, serviceExe],
   );
 }

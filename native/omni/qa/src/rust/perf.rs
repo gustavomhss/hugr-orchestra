@@ -10,7 +10,7 @@ use super::ask::Oracle;
 use super::{Ctx, Runner, hung, millis, own_bound};
 use crate::oracle::HostUsage;
 use crate::record::Record;
-use crate::setup::{K4_WARM, SOAK, SOAK_WARM};
+use crate::setup::{K4_WARM, SOAK, SOAK_TASK_WITHIN as ONE, SOAK_WARM};
 
 pub async fn spawn_overhead(runner: &Runner) -> Result<(), String> {
     let fixture = runner.setup.fixture.clone();
@@ -149,9 +149,6 @@ pub async fn soak(runner: &mut Runner) -> Result<(), String> {
     Ok(())
 }
 
-/// One soak task's own bound (each takes milliseconds).
-const ONE: Duration = Duration::from_secs(10);
-
 enum Soak {
     Failed(String),
     Hung(u32),
@@ -159,19 +156,22 @@ enum Soak {
 
 /// The warm-up, the figures, the soak, the figures again: `(before, after, how long the soak took)`.
 async fn soak_tasks(ctx: &Ctx, oracle: &Oracle) -> Result<(HostUsage, HostUsage, Duration), Soak> {
-    let one = |i: u32| async move {
-        match tokio::time::timeout(ONE, one(i, ctx)).await {
+    let one = |i: u32, pin: bool| async move {
+        let deadline = tokio::time::Instant::now() + ONE;
+        let pin = pin.then_some((oracle, deadline));
+        match tokio::time::timeout_at(deadline, one(i, ctx, pin)).await {
             Ok(done) => done.map_err(|e| Soak::Failed(format!("soak task {i}: {e}"))),
             Err(_) => Err(Soak::Hung(i)),
         }
     };
     for i in 0..SOAK_WARM {
-        one(i).await?;
+        // The existing second warmup holds a pipe tree before the first PTY is created.
+        one(i, cfg!(windows) && i == 1).await?;
     }
     let before = oracle.usage().await.map_err(Soak::Failed)?;
     let t0 = Instant::now();
     for i in 0..SOAK {
-        one(i).await?;
+        one(i, false).await?;
     }
     let took = t0.elapsed();
     // Pumps and replies of the last tasks may still be closing: give the counts up to 3 s to come back.
@@ -191,7 +191,7 @@ async fn soak_tasks(ctx: &Ctx, oracle: &Oracle) -> Result<(HostUsage, HostUsage,
     Ok((before, after, took))
 }
 /// Soak task `i`: a run, a tree spawned and stopped, or a run in a terminal, in turn.
-async fn one(i: u32, ctx: &Ctx) -> Result<(), String> {
+async fn one(i: u32, ctx: &Ctx, pin: Option<(&Oracle, tokio::time::Instant)>) -> Result<(), String> {
     match i % 3 {
         0 => {
             let ran = arm::run(Arm::Omni, ctx.fixture(&["out=x", "exit=0"]), ctx).await?;
@@ -199,7 +199,15 @@ async fn one(i: u32, ctx: &Ctx) -> Result<(), String> {
         }
         1 => {
             let mut proc = arm::spawn(Arm::Omni, ctx.fixture(&["tree=1", "hang"]), ctx)?;
-            proc.expect("PID 1 ", Duration::from_secs(10)).await?;
+            proc.expect("PID 1 ", ONE).await?;
+            if let Some((oracle, deadline)) = pin {
+                let probe = ctx.probe();
+                let [fixture] = probe.roots.as_slice() else {
+                    return Err("the soak warmup did not record exactly one fixture identity".into());
+                };
+                let within = deadline.saturating_duration_since(tokio::time::Instant::now());
+                oracle.pin_console(*fixture, within).await?;
+            }
             proc.stop(Duration::from_millis(100)).await.map(drop)
         }
         _ => {

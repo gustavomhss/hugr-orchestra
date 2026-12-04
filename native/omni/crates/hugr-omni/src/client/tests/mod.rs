@@ -19,6 +19,8 @@ mod tree_id;
 mod unix;
 #[cfg(windows)]
 mod windows;
+#[cfg(windows)]
+mod windows_release;
 
 use std::collections::VecDeque;
 use std::future::Future;
@@ -170,7 +172,7 @@ fn tree_within(bound: Duration) -> (Arc<Gen>, Peer, super::Spawned) {
     let (sup, mut peer) = pair(bound);
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || super::spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || super::spawn_on(&sup, spec(false)))
     };
     peer.spawned(1);
     let spawned = caller.join().expect("join").expect("spawn");

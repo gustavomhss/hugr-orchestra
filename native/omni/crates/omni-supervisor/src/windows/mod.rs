@@ -22,6 +22,7 @@ mod job;
 mod members;
 mod observe;
 mod queues;
+mod root_watch;
 mod selective_stop;
 mod spawn;
 mod tree;
@@ -39,10 +40,11 @@ use std::time::{Duration, Instant};
 use omni_proto::{Ack, Exit, FailCode, Msg, Spawn};
 
 use crate::Args;
-use boot::{start, watch};
+use boot::start;
 use diag::Diag;
 use members::Members;
 use queues::{Event, Inbox, Item, MAX_REPLIES, MAX_TREES, Outbox, Refused};
+use root_watch::RootWatch;
 use selective_stop::PendingReceipt;
 use tree::Tree;
 
@@ -90,6 +92,8 @@ struct Supervisor {
     max_trees: usize,
     /// Consumed by every spawn attempt, so an id is never reused.
     next_id: u64,
+    root_watch: RootWatch,
+    env_memo: spawn::EnvMemo,
     /// `Stop` replies owed (they count against `MAX_REPLIES`).
     stop_waiters: usize,
     /// The `Observe` reply owed (request id, tree id), reserved until its worker's event is consumed.
@@ -112,6 +116,8 @@ impl Supervisor {
             trees: HashMap::new(),
             max_trees: MAX_TREES,
             next_id: 1,
+            root_watch: RootWatch::default(),
+            env_memo: spawn::EnvMemo::default(),
             stop_waiters: 0,
             observation: None,
             control_stops: Vec::new(),
@@ -305,6 +311,9 @@ impl Supervisor {
             _ => return,
         };
         self.send(&reply);
+        if matches!(reply, Msg::Spawned { .. }) {
+            self.root_watch.replenish(&self.inbox);
+        }
     }
 
     /// A tree the host still holds (an unknown or released id is `Ack unknown` for every request).
@@ -312,7 +321,7 @@ impl Supervisor {
         self.trees.get_mut(&id).filter(|t| !t.released)
     }
 
-    fn spawn(&mut self, s: Spawn) -> Msg {
+    fn spawn(&mut self, mut s: Spawn) -> Msg {
         let req = s.req;
         let failed = |code, errno, msg| Msg::SpawnFailed { req, code, errno, msg };
         if self.trees.len() >= self.max_trees {
@@ -326,7 +335,9 @@ impl Supervisor {
         let id = self.next_id;
         self.next_id += 1;
         let members = &self.members;
-        let root = match spawn::spawn(&s, self.channel as RawHandle, |job| members.watch(id, job)) {
+        let root = match spawn::spawn(&mut s, self.channel as RawHandle, &mut self.env_memo, |job| {
+            members.watch(id, job)
+        }) {
             Ok(root) => root,
             Err(f) => {
                 members.forget(id);
@@ -337,12 +348,7 @@ impl Supervisor {
         let exit_handle = root.process.try_clone();
         let tree = Tree::new(id, root.pid, root.process, root.job, pty, s.grace_ms);
         // Rollback on failure: dropping `tree` closes its Job, which ends the root.
-        let watched = exit_handle.and_then(|h| {
-            watch(h, &self.inbox, move |h| Event::Exited {
-                id,
-                code: tree::exit_code(h),
-            })
-        });
+        let watched = exit_handle.and_then(|h| self.root_watch.arm(h, id, &self.inbox));
         if let Err(e) = watched {
             members.forget(id);
             return failed(FailCode::Io, 0, format!("exit watch: {e}"));
@@ -377,6 +383,8 @@ impl Supervisor {
         }
         self.inbox.close();
         self.out.close();
+        self.root_watch = RootWatch::default();
+        self.env_memo.clear();
         self.abandon_control_stops();
         let mut last = now;
         for t in self.trees.values_mut().filter(|t| !t.gone) {

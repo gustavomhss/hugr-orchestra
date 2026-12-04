@@ -8,6 +8,8 @@ The canonical source is Orchestra `native/omni`. The public `gustavomhss/hugr-om
 mirror. Follow [the mirror procedure](skills/omni-release/references/mirror.md); change and review source in
 Orchestra, then use the existing mirror workflow. [HANDOFF.md](HANDOFF.md) records current state, while
 [CHANGELOG.md](CHANGELOG.md) describes candidate behavior for users.
+The [publisher procedure](docs/release-publisher.md) fixes the intended publishing repository and the evidence
+needed for npm authority. That procedure is prepared; publisher authority and configuration remain **NOT_VERIFIED**.
 
 ## 1. Establish the candidate and registry state
 
@@ -49,13 +51,34 @@ even after unpublish. See the official [npm publish rules](https://docs.npmjs.co
 The candidate lane is Orchestra
 [`.github/workflows/omni-release-linux.yml`](https://github.com/gustavomhss/hugr-orchestra/blob/dev/.github/workflows/omni-release-linux.yml).
 Use its exact checkout SHA and record the run/job URLs. Its presence, dispatch or pending status does not qualify
-the candidate. Completed assertions and retained receipts establish what passed. The
-[release qualification report](docs/evidence/release-2026-12-03/README.md) tracks observed results and remaining gates.
+the candidate. Completed assertions and retained receipts establish what passed. The current
+[Linux contracts/full-workload report](docs/evidence/qualification-2026-12-03/README.md) tracks source suites,
+installed consumers, original K4 and full QA against exact candidate receipts. The
+[previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
 
-The current campaign permits execution only in **Linux GitHub Actions**. No local build, test, formatter or
-product execution is part of it. It does not authorize macOS/Windows runners, registry uploads, release tags or
-activation on the user's machine. The existing multi-OS `omni-artifacts.yml` and mirror `release.yml` must not be
-dispatched under this scope. Their unqualified rows remain open unless applicable existing receipts are recovered.
+**Corrected Linux candidate ef927b0 PASS.** The [current report](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md)
+retains the six Linux gate results and the exact nine-tarball K9 matrix. Native product qualification and merge
+remain blocked. [Native recovery controls](docs/evidence/qualification-2026-12-03/runs/ef927b0/native-recovery.md)
+record the causes and scoped evidence. r23 below retains its historical verdict.
+
+**Final-head r23 K4 FAIL:** [run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) measured Rust time to PID at
+492.515 µs against the original 467.452 µs limit. The subsequent x64 glibc packaging,
+installed SDK and executed documentation were NOT_RUN. Canonical integration is blocked.
+
+**Linux candidate r22 PASS:** source `eaef44988c90092278da85c0a33ea86c9eb4946c` passed all six jobs in
+[run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799). Its original 51-stage release gate covered codec and GNU/musl signal controls, K4,
+pack, installed SDK and executed documentation. The [qualification report](docs/evidence/qualification-2026-12-03/README.md)
+retains the raw receipts, hashes and five Linux tarball file manifests. It also preserves r19 PASS,
+r20 Rust PID K4 FAIL and r21 rustfmt FAIL with K4 NOT_RUN, each on its original source.
+
+A documentation/evidence head requires its own applicable Linux checks. [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+records canonical integration and exact mirror identity separately from runtime receipts.
+
+The owner authorized GitHub Actions for Linux, macOS arm64/x64 and Windows arm64/x64. Keep gates and runtime
+receipts tied to the exact source and runner. The native `omni-artifacts.yml` qualification opt-in includes K9,
+the source contracts, WP-H checks and the original QA and K4 workloads. It uses one main tarball packed on POSIX
+and verifies those same bytes on all native runners. Product execution remains in hosted CI. Publication,
+staging, tags and activation are separate operations.
 
 Reuse the existing build and package path on the native Linux OS/CPU/ABI:
 
@@ -72,6 +95,11 @@ Reuse the existing build and package path on the native Linux OS/CPU/ABI:
    timeout, streaming/tree stop and PTY behavior from that installed package. Common cases apply to Node/Bun/Deno;
    literal standalone-guide blocks run on Node 22 and are N/A for Bun/Deno. Retain the independent process-identity
    observations used to prove tree absence.
+
+The additional source-contract lanes use `scripts/contracts-ci.mjs` on native arm64 glibc and x64/arm64 musl.
+Retain each runtime receipt, aggregate, exact source-input hashes and raw suite output. Their Rust tests link
+the recorded core build; their JavaScript runners use the staged release addon and supervisor. Node 24
+source-contract coverage is separate from installed Node 22 acceptance; Deno remains N/A on musl.
 
 Cross compilation or emulation does not qualify a native release row. Metadata stubs for other platforms in the
 localhost fixture registry are not their binary receipts. Selecting a subset of IDs for a Linux run does not
@@ -94,6 +122,13 @@ at most **1.25 times the standard library or 0.3 ms extra**, applied to both tim
 is a transport measurement and does not close this requirement. The historical loaded-macOS measurement does
 not replace a quiet Linux release measurement. A failing K4 value requires an owner decision; do not invent a waiver.
 
+Full Linux x64 glibc workloads use the existing `scripts/qa-ci.mjs` wrapper. Qualification requires all 20
+full invocations and all 20 negative-control invocations, the five applicable interactive programs, QA-A..E
+and K6's 1,000-task soaks. Retain full and negative outputs separately and apply the unchanged judge,
+thresholds and coverage checks. The negative phase must fail specifically because it detected the ten
+deliberately injected Omni orphans; unrelated failures cannot satisfy it. Full QA does not replace original
+K4, K8 Windows parity, other CPU/libc workload evidence or native macOS/Windows qualification.
+
 The observer and automatic Bash sessions have separate installed acceptance:
 
 | Path | Boundary | Receipt scope |
@@ -106,6 +141,8 @@ These paths do not substitute for one another or for K4. The existing
 [observer receipt](docs/evidence/service-2026-12-02/README.md) and
 [automatic-session receipt](docs/evidence/session-2026-12-02/README.md) identify prior qualified sources and
 artifacts. Reusing one requires an explicit match to the candidate's relevant artifact hashes and tested promise.
+The 14 installed Bash-session scenarios retain source `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510` and its
+artifact identity. The current SDK/release lane does not set `HUGR_SESSION_PROOF=1`; it does not rerun that receipt.
 No Linux result qualifies macOS/Windows service activation or the rest of the eight-package release by implication.
 
 Update [GUARANTEES.md](GUARANTEES.md), the consumer README in `bindings/node/README.md` and user-facing guides to
@@ -139,6 +176,14 @@ approval already given for that exact release; preparation approval alone does n
 The publishing path must meet W21's trusted-publishing/no-long-lived-token requirement and use the verified npm
 publisher. The current qualification workflows establish neither that identity nor a publishing job. Keep that
 step open until its actual configuration and authority have been established.
+
+The manifests identify `gustavomhss/hugr-omni` as their repository. The prepared publisher route therefore runs
+from that mirror, through a future `publish.yml` written at the canonical path
+`native/omni/.github/workflows/publish.yml` and synchronized by the existing mirror workflow. The
+[publisher procedure](docs/release-publisher.md) records the exact identity, nine-package authority checklist,
+artifact checks and publication order. It adds no publishing workflow and does not claim an npm configuration.
+Staging is also a registry write: for an absent package, npm staging creates a public placeholder. It is not a
+preparation dry-run and requires the separately authorized publication step.
 
 After the exact release is approved:
 

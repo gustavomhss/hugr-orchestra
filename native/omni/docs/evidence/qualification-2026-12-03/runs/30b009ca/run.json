@@ -1,0 +1,901 @@
+{
+  "schema": "hugr-omni-qualification-run-v1",
+  "source": {
+    "head": "30b009cae572990ed495694f2a442b30eadec45e",
+    "tree": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+    "omniTree": "484eac05dd99036bcf30f7b26de493dc50624b94"
+  },
+  "run": {
+    "id": 47144708713,
+    "number": 19,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144708713",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 144389435632,
+      "name": "Linux release gate and installed SDK (x64 glibc)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47144708713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Prepare pinned Bun and Deno runtimes before product proofs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Prepare release toolchain and Linux namespaces",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Compile Windows lookup controls on Linux (no native execution)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify the standalone QA lockfile and retain a proposed repair on failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Canonical release gate, real K4 and installed Node, Bun, Deno",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Diagnose measured K4 separately from qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Keep exact packages and receipts, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 144389435936,
+      "name": "Full workload KPIs and real orphan control (Linux x64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47144708713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Prepare toolchain and all applicable interactive workloads",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Build QA host and fixture with the locked release source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Qualify the existing QA harness and receipt controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Build the shipped supervisor and addon with ABI receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Existing full workloads and negative orphan proof",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Diagnose PowerShell PTY bytes separately from qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Keep full and negative evidence including failed runs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 144389436086,
+      "name": "Contracts and installed SDK (linux-x64-musl)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47144708713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Prepare Node 24 and pinned Bun and Deno before product proofs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Build shipped binaries and inspect ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Reject corrupt and wrong-architecture binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Pack candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Contract receipt controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Existing Rust and runtime suites on native glibc",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Existing Rust suites and fixture on native musl",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Existing Node 24 suites on native musl",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Clean installation and SDK scenarios",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Clean installation and SDK scenarios on native Alpine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Keep exact packages and receipts, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        }
+      ]
+    },
+    {
+      "id": 144389436094,
+      "name": "Contracts and installed SDK (linux-arm64-gnu)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47144708713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Prepare Node 24 and pinned Bun and Deno before product proofs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Build shipped binaries and inspect ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Reject corrupt and wrong-architecture binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Pack candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Contract receipt controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Existing Rust and runtime suites on native glibc",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Existing Rust suites and fixture on native musl",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Existing Node 24 suites on native musl",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Clean installation and SDK scenarios",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Clean installation and SDK scenarios on native Alpine",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Keep exact packages and receipts, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        }
+      ]
+    },
+    {
+      "id": 144389436121,
+      "name": "Public registry observation (read only)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47144708713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Observe nine public npm packuments without credentials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Keep observation even when the registry cannot be read",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": 144389436141,
+      "name": "Contracts and installed SDK (linux-arm64-musl)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47144708713,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Prepare Node 24 and pinned Bun and Deno before product proofs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Build shipped binaries and inspect ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Reject corrupt and wrong-architecture binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Pack candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Contract receipt controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Existing Rust and runtime suites on native glibc",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Existing Rust suites and fixture on native musl",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Existing Node 24 suites on native musl",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Clean installation and SDK scenarios",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Clean installation and SDK scenarios on native Alpine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Keep exact packages and receipts, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": 47144708635,
+      "name": "omni-cli-smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 713,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708635/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708635/logs",
+      "workflow_id": 376934857
+    },
+    {
+      "id": 47144708600,
+      "name": "guards",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2926,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708600/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708600/logs",
+      "workflow_id": 395644667
+    },
+    {
+      "id": 47144708627,
+      "name": "atlas-guard",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2788,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708627/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708627/logs",
+      "workflow_id": 388991278
+    },
+    {
+      "id": 47144708726,
+      "name": "omni",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 1181,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708726/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708726/logs",
+      "workflow_id": 376899890
+    },
+    {
+      "id": 47144708713,
+      "name": "omni-release-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 19,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708713/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47144708713/logs",
+      "workflow_id": 439177882
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15747870005,
+      "name": "omni-release-linux-arm64-gnu-30b009cae572990ed495694f2a442b30eadec45e",
+      "size_in_bytes": 4079197,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747870005",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747870005/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:02:02Z",
+      "expires_at": "2027-01-02T16:02:01Z",
+      "updated_at": "2026-12-03T16:02:02Z",
+      "digest": "sha256:e0b680f66cc78ca58329a0745bbd16256fa18b0bc3d6461824eddf4ff4cbf8ce",
+      "workflow_run": {
+        "id": 47144708713,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "omni-qualification",
+        "head_sha": "30b009cae572990ed495694f2a442b30eadec45e"
+      },
+      "downloadedSha256": "e0b680f66cc78ca58329a0745bbd16256fa18b0bc3d6461824eddf4ff4cbf8ce",
+      "downloadedBytes": 4079197
+    },
+    {
+      "id": 15747615763,
+      "name": "omni-release-linux-x64-gnu-30b009cae572990ed495694f2a442b30eadec45e",
+      "size_in_bytes": 5973989,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747615763",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747615763/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:06:00Z",
+      "expires_at": "2027-01-02T16:05:59Z",
+      "updated_at": "2026-12-03T16:06:00Z",
+      "digest": "sha256:5dcfadfc4e0f5e057e7763a77173a966af9ddd9b8dec1a7502ffa6a2e5a30a4a",
+      "workflow_run": {
+        "id": 47144708713,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "omni-qualification",
+        "head_sha": "30b009cae572990ed495694f2a442b30eadec45e"
+      },
+      "downloadedSha256": "5dcfadfc4e0f5e057e7763a77173a966af9ddd9b8dec1a7502ffa6a2e5a30a4a",
+      "downloadedBytes": 5973989
+    },
+    {
+      "id": 15747205401,
+      "name": "omni-release-registry-30b009cae572990ed495694f2a442b30eadec45e",
+      "size_in_bytes": 780,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747205401",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747205401/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:01:35Z",
+      "expires_at": "2027-01-02T16:01:34Z",
+      "updated_at": "2026-12-03T16:01:35Z",
+      "digest": "sha256:2d092a4d5256b52c01f897b28de5f094464c888b2b0ea18f2fee0615759f51c6",
+      "workflow_run": {
+        "id": 47144708713,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "omni-qualification",
+        "head_sha": "30b009cae572990ed495694f2a442b30eadec45e"
+      },
+      "downloadedSha256": "2d092a4d5256b52c01f897b28de5f094464c888b2b0ea18f2fee0615759f51c6",
+      "downloadedBytes": 780
+    },
+    {
+      "id": 15747192464,
+      "name": "omni-full-qa-linux-x64-gnu-30b009cae572990ed495694f2a442b30eadec45e",
+      "size_in_bytes": 3918985,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747192464",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747192464/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:13:46Z",
+      "expires_at": "2027-01-02T16:13:45Z",
+      "updated_at": "2026-12-03T16:13:46Z",
+      "digest": "sha256:342d66831944facb9171e4c5cf6a7d6d488c2a85a4e8e7be826a1d4ff3bec85f",
+      "workflow_run": {
+        "id": 47144708713,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "omni-qualification",
+        "head_sha": "30b009cae572990ed495694f2a442b30eadec45e"
+      },
+      "downloadedSha256": "342d66831944facb9171e4c5cf6a7d6d488c2a85a4e8e7be826a1d4ff3bec85f",
+      "downloadedBytes": 3918985
+    },
+    {
+      "id": 15746911145,
+      "name": "omni-release-linux-x64-musl-30b009cae572990ed495694f2a442b30eadec45e",
+      "size_in_bytes": 4423996,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15746911145",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15746911145/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:04:57Z",
+      "expires_at": "2027-01-02T16:04:56Z",
+      "updated_at": "2026-12-03T16:04:57Z",
+      "digest": "sha256:b4aad9c36614be3da914d21462357910b076db60fb67342732d4d57e6b120405",
+      "workflow_run": {
+        "id": 47144708713,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "omni-qualification",
+        "head_sha": "30b009cae572990ed495694f2a442b30eadec45e"
+      },
+      "downloadedSha256": "b4aad9c36614be3da914d21462357910b076db60fb67342732d4d57e6b120405",
+      "downloadedBytes": 4423996
+    },
+    {
+      "id": 15745964082,
+      "name": "omni-release-linux-arm64-musl-30b009cae572990ed495694f2a442b30eadec45e",
+      "size_in_bytes": 4387517,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15745964082",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15745964082/zip",
+      "expired": false,
+      "created_at": "2026-12-03T16:06:00Z",
+      "expires_at": "2027-01-02T16:05:59Z",
+      "updated_at": "2026-12-03T16:06:00Z",
+      "digest": "sha256:3bc6b107c281a61fe4210dfac0e95efa28cabb9cac6b67e175a509d2ce370030",
+      "workflow_run": {
+        "id": 47144708713,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "omni-qualification",
+        "head_sha": "30b009cae572990ed495694f2a442b30eadec45e"
+      },
+      "downloadedSha256": "3bc6b107c281a61fe4210dfac0e95efa28cabb9cac6b67e175a509d2ce370030",
+      "downloadedBytes": 4387517
+    }
+  ],
+  "scope": {
+    "contractsAndInstalledSdk": "PASS: all four Linux package lanes and ten clean installed SDK consumers; 38 source suites in the three additional variants",
+    "rustK4": "PASS: both original metrics, 1000 samples per arm, 30 warmups, zero retries",
+    "nodeK4": "PASS: both original metrics, 1000 samples per arm, 30 warmups, zero retries",
+    "fullWorkloads": "PASS: all original full-mode invocations and counts",
+    "negativeOrphanControl": "PASS: failed for exactly ten real injected orphans",
+    "publisherAuthority": "NOT_VERIFIED",
+    "globalQualification": "PASS for this finite Linux qualification; canonical integration and exact mirror verification remain separate delivery gates"
+  }
+}

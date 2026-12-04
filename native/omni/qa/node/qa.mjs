@@ -11,10 +11,11 @@ if (!names.includes(workload) || !["omni", "std"].includes(arm)) {
   process.exit(3);
 }
 try {
-  const { emit, Runner } = await import("./runner.mjs");
+  const { emit, prepareConsole, Runner } = await import("./runner.mjs");
   const { agentLoop, devServer, misbehave, shells, tests } = await import("./workloads.mjs");
   const { soak, spawnOverhead } = await import("./perf.mjs");
   const table = { "QA-A": tests, "QA-B": devServer, "QA-C": shells, "QA-D": misbehave, "QA-E": agentLoop, K4: spawnOverhead, K6: soak };
+  if (process.platform === "win32" && arm === "omni" && workload.startsWith("QA-")) await prepareConsole();
   await table[workload](new Runner(arm));
   emit({ kind: "end" });
   // Tasks that hung were abandoned, not awaited: they must not keep this runner up.

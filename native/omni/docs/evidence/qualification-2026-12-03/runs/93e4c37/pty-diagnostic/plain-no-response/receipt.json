@@ -1,0 +1,245 @@
+{
+  "qualifying": false,
+  "transport": "plain",
+  "cursorResponseIntervention": false,
+  "outcome": "incomplete",
+  "steps": [
+    "prompt",
+    "say"
+  ],
+  "traceEnabled": true,
+  "command": [
+    "/usr/bin/strace",
+    "-f",
+    "-ttt",
+    "-T",
+    "-xx",
+    "-s",
+    "256",
+    "--kill-on-exit",
+    "-o",
+    "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/strace.log",
+    "-e",
+    "trace=read,write,ioctl",
+    "-e",
+    "raw=read,write",
+    "-e",
+    "read=0",
+    "-e",
+    "write=1,2",
+    "--",
+    "/usr/bin/python3",
+    "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-pty-diagnose.py",
+    "--plain",
+    "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/config.json"
+  ],
+  "outputLostBytes": 0,
+  "captureIncomplete": false,
+  "error": "PTY ended before 'QA42'",
+  "failedStep": "said",
+  "cleanup": {
+    "allObservedRootsExited": true,
+    "observedRoots": 1,
+    "errors": []
+  },
+  "exitCode": null,
+  "adapterExitCode": 0,
+  "elapsedSeconds": 23.087519906000125,
+  "queries": [
+    {
+      "requestHex": "1b5b366e",
+      "row": 1,
+      "col": 1,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 1,
+      "col": 1,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 1,
+      "col": 5,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 1,
+      "col": 5,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 1,
+      "col": 5,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 1,
+      "col": 5,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 3,
+      "col": 26,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 3,
+      "col": 26,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 3,
+      "col": 30,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 3,
+      "col": 30,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 3,
+      "col": 30,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    },
+    {
+      "requestHex": "1b5b366e",
+      "row": 3,
+      "col": 30,
+      "responseHex": null,
+      "partialModel": true,
+      "initialModelCell": [
+        1,
+        1
+      ],
+      "cursorKnown": true,
+      "unknownControls": []
+    }
+  ],
+  "unknownCursorControls": [],
+  "capture": "input/output.bin cover conversation; cleanup.adapter.jsonl retains trailing output as hex events",
+  "outputs": {
+    "output.bin": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/output.bin",
+      "bytes": 601,
+      "sha256": "190ceb160074693de5e6a26845fd2af8070e77982f565dccee66b026ad950811"
+    },
+    "adapter.stderr": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/adapter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "input.bin": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/input.bin",
+      "bytes": 29,
+      "sha256": "be5652788610b0c3c22f9c236771945fcc1cb2a84cda09fc2722a368c60708a5"
+    },
+    "config.json": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/config.json",
+      "bytes": 1709,
+      "sha256": "9568625a23f054f06de82718b281fedee6707dafa920b311ef88488553e8a83e"
+    },
+    "strace.log": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/strace.log",
+      "bytes": 1286359,
+      "sha256": "89e51c13111d3cdc1a8c3fdcc0e441bdcab77e43878e0d8464c74081c97e697b"
+    },
+    "cleanup.adapter.jsonl": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/cleanup.adapter.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "events.jsonl": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/events.jsonl",
+      "bytes": 6651,
+      "sha256": "54c3b5b869561f5e69a6d3898537214343c6c2283b87e829a0fdb4b6005dc496"
+    }
+  }
+}

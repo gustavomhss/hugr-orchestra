@@ -1,0 +1,1725 @@
+{
+  "schema": "omni-r17-contract-sdk-artifact-audit-v1",
+  "sourceHead": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+  "status": "pass",
+  "method": "Read-only JSON, retained log, archive and file hash audit; no product execution or test execution locally. Runtime before/after hashes are compared as recorded by CI; staged and installed archive contents are independently hashed here.",
+  "totals": {
+    "variants": 3,
+    "suites": 38,
+    "contractScenarios": 491,
+    "receipts": 16,
+    "runtimeIdentities": 13,
+    "consumers": 7,
+    "SDKCases": 35,
+    "workerControls": 6,
+    "guideExecutions": 6,
+    "verifiedLogFiles": 94,
+    "sourceFilesPerVariant": [
+      371,
+      371,
+      371
+    ],
+    "allLogReferences": 138,
+    "allUniqueLogFiles": 138
+  },
+  "variants": [
+    {
+      "artifactId": 15737553456,
+      "target": "linux-arm64-gnu",
+      "source": {
+        "headSHA": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+        "treeHash": "8b0613c1ceb6b7d06abdf989d90c1ef395bf2579",
+        "omniTreeHash": "60b3603d8fec0c9f8d0777e9417fd58c9a1ad55f"
+      },
+      "binarySha256": {
+        "hugr_omni.node": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a",
+        "hugr-omni-supervisor": "9dc81a9b9e11e96debae77b9e85578e7a29afe8411dac28b60929ffd1fc733c9",
+        "hugr-omni-service": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+      },
+      "receiptCount": 6,
+      "verifiedLogFiles": 34,
+      "fixtureSha256": "89418bb330a361678e4a611cd43aed242630e918b3414c4ee6471fe769dd6b2c",
+      "suites": [
+        {
+          "mode": "bun",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "bun",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "bun",
+          "name": "hardening",
+          "passed": 11,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "deno",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "deno",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "teeth",
+          "passed": 29,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "node",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "hardening",
+          "passed": 11,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node24",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "node24",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "rust",
+          "name": "core",
+          "passed": 157,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "rust",
+          "name": "contract",
+          "passed": 1,
+          "contractScenarios": 37
+        },
+        {
+          "mode": "rust",
+          "name": "teeth",
+          "passed": 3,
+          "contractScenarios": 0
+        }
+      ],
+      "runtimes": [
+        {
+          "mode": "bun",
+          "version": "1.4.5",
+          "sha256": "04778f1f42399a69d086853e9c7af4acf574b2f21a43d0dc673853d8b84a2923"
+        },
+        {
+          "mode": "deno",
+          "version": "2.9.6",
+          "sha256": "d08d392418df53f4e6e88a08909c0e1bccbf9adcead7232df72b6ad6075ec416"
+        },
+        {
+          "mode": "node",
+          "version": "22.23.5",
+          "sha256": "bb71f797d1b3d156d012c59b152c413cf7d4940156cafcde28f1731201ceaf1c"
+        },
+        {
+          "mode": "node24",
+          "version": "24.23.0",
+          "sha256": "ebaf02f4cae1bc12b64920702fb2eb6691d96345438f4732505d6c0105c52580"
+        },
+        {
+          "mode": "rust",
+          "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "sha256": "9d7a5b460112fc7290514b05cc30aea07b0a1430598a26594aa9755ebdba6001"
+        }
+      ],
+      "deno": {
+        "status": "pass"
+      },
+      "installedConsumers": [
+        {
+          "runtime": "bun",
+          "cases": 5,
+          "workerControls": 0,
+          "guideExecutions": 0,
+          "status": "pass"
+        },
+        {
+          "runtime": "deno",
+          "cases": 5,
+          "workerControls": 0,
+          "guideExecutions": 0,
+          "status": "pass"
+        },
+        {
+          "runtime": "node",
+          "cases": 5,
+          "workerControls": 2,
+          "guideExecutions": 2,
+          "status": "pass"
+        }
+      ],
+      "tarballs": [
+        {
+          "path": "15737553456/dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+          "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+          "version": "0.1.0"
+        },
+        {
+          "path": "15737553456/dist/npm/tarballs/hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+          "sha256": "66a0953e7b3eb83a2effca02ce265d84512cb4dfd6a946cd430ff6d8c52ea036",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "artifactId": 15739817374,
+      "target": "linux-arm64-musl",
+      "source": {
+        "headSHA": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+        "treeHash": "8b0613c1ceb6b7d06abdf989d90c1ef395bf2579",
+        "omniTreeHash": "60b3603d8fec0c9f8d0777e9417fd58c9a1ad55f"
+      },
+      "binarySha256": {
+        "hugr_omni.node": "e48cff7ea017dc1a4af77daa812b9fa67749e07df211b9a50a87f36795edc300",
+        "hugr-omni-supervisor": "36c85f5c0aeb32015d7fa40caa9ae91759dc9d2b313cef7afc22a5a6c74abe2b",
+        "hugr-omni-service": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388"
+      },
+      "receiptCount": 5,
+      "verifiedLogFiles": 30,
+      "fixtureSha256": "526cb7b159ff692030a589e43fe7fa96dfbbecd297e4000799b02a9ee8d56b93",
+      "suites": [
+        {
+          "mode": "bun",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "bun",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "bun",
+          "name": "hardening",
+          "passed": 11,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "teeth",
+          "passed": 29,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "node",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "hardening",
+          "passed": 11,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node24",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "node24",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "rust",
+          "name": "core",
+          "passed": 157,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "rust",
+          "name": "contract",
+          "passed": 1,
+          "contractScenarios": 37
+        },
+        {
+          "mode": "rust",
+          "name": "teeth",
+          "passed": 3,
+          "contractScenarios": 0
+        }
+      ],
+      "runtimes": [
+        {
+          "mode": "bun",
+          "version": "1.4.5",
+          "sha256": "9c48986093073afec8b76a3e285303598dd2462f52748aecb65e4d94866e1ea3"
+        },
+        {
+          "mode": "node",
+          "version": "22.23.5",
+          "sha256": "e0be34c28e8a4791222510269b7699274d807b7d9ea5fdbf4f84772005bc88ab"
+        },
+        {
+          "mode": "node24",
+          "version": "24.23.0",
+          "sha256": "73d17a3b1a8a0616411da9106e0d7c68c53ca6c42d446ffcdf5696c063bfd8e5"
+        },
+        {
+          "mode": "rust",
+          "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "sha256": "7a1a0157aef5cdccc5f44f41de3f0bc359dbda9e3fba7f4ce50304d9c628b2c6"
+        }
+      ],
+      "deno": {
+        "status": "not_applicable",
+        "reason": "Deno has no native musl package in this matrix."
+      },
+      "installedConsumers": [
+        {
+          "runtime": "bun",
+          "cases": 5,
+          "workerControls": 0,
+          "guideExecutions": 0,
+          "status": "pass"
+        },
+        {
+          "runtime": "node",
+          "cases": 5,
+          "workerControls": 2,
+          "guideExecutions": 2,
+          "status": "pass"
+        }
+      ],
+      "tarballs": [
+        {
+          "path": "15739817374/dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+          "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+          "version": "0.1.0"
+        },
+        {
+          "path": "15739817374/dist/npm/tarballs/hugr-omni-linux-arm64-musl-0.1.0.tgz",
+          "sha256": "4e300be945f7b8c5ce4140a6b3ebbf078060d262255e48dac6f81dec9c64ae64",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "artifactId": 15740032466,
+      "target": "linux-x64-musl",
+      "source": {
+        "headSHA": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+        "treeHash": "8b0613c1ceb6b7d06abdf989d90c1ef395bf2579",
+        "omniTreeHash": "60b3603d8fec0c9f8d0777e9417fd58c9a1ad55f"
+      },
+      "binarySha256": {
+        "hugr_omni.node": "b1dc856c88c976052778f5874409b52bb660de24950e625f20baa12535f0a420",
+        "hugr-omni-supervisor": "1938535046a7aa874aed2121780c233fae155bdd1b0c9d5131b803bf1e0f1da5",
+        "hugr-omni-service": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+      },
+      "receiptCount": 5,
+      "verifiedLogFiles": 30,
+      "fixtureSha256": "0be5a37ec5a42ea7e319be868fe0cf7a241eb011d626359386a34fa5eecb249c",
+      "suites": [
+        {
+          "mode": "bun",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "bun",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "bun",
+          "name": "hardening",
+          "passed": 11,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "teeth",
+          "passed": 29,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "node",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node",
+          "name": "hardening",
+          "passed": 11,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "node24",
+          "name": "contract",
+          "passed": 38,
+          "contractScenarios": 38
+        },
+        {
+          "mode": "node24",
+          "name": "idioms",
+          "passed": 19,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "rust",
+          "name": "core",
+          "passed": 157,
+          "contractScenarios": 0
+        },
+        {
+          "mode": "rust",
+          "name": "contract",
+          "passed": 1,
+          "contractScenarios": 37
+        },
+        {
+          "mode": "rust",
+          "name": "teeth",
+          "passed": 3,
+          "contractScenarios": 0
+        }
+      ],
+      "runtimes": [
+        {
+          "mode": "bun",
+          "version": "1.4.5",
+          "sha256": "cf5d285ddbe256785a5121a3c113191a6b577504976374c7cfd5aedca609b720"
+        },
+        {
+          "mode": "node",
+          "version": "22.23.5",
+          "sha256": "2c1b08c4132e2bbba6ea77b14eb8c6c0298f64cf7e78b6fddd1b84fc5dc8f270"
+        },
+        {
+          "mode": "node24",
+          "version": "24.23.0",
+          "sha256": "478f034cb2ef71291ad29b0b165e3eeb059d60ed8e6839d314ef32fc63c51519"
+        },
+        {
+          "mode": "rust",
+          "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "sha256": "5c75ba84331d77206e136353feeb137ed18b8e945cf2e136ff8c4b535ad23199"
+        }
+      ],
+      "deno": {
+        "status": "not_applicable",
+        "reason": "Deno has no native musl package in this matrix."
+      },
+      "installedConsumers": [
+        {
+          "runtime": "bun",
+          "cases": 5,
+          "workerControls": 0,
+          "guideExecutions": 0,
+          "status": "pass"
+        },
+        {
+          "runtime": "node",
+          "cases": 5,
+          "workerControls": 2,
+          "guideExecutions": 2,
+          "status": "pass"
+        }
+      ],
+      "tarballs": [
+        {
+          "path": "15740032466/dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+          "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+          "version": "0.1.0"
+        },
+        {
+          "path": "15740032466/dist/npm/tarballs/hugr-omni-linux-x64-musl-0.1.0.tgz",
+          "sha256": "7e08ac42feb18170ce4ba8c3fac527caa63db4c1464f9dd3d2e63e0f3f2762b9",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "15737553456 official ZIP digest",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu build source",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu staged hugr_omni.node",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu staged hugr-omni-supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu staged hugr-omni-service",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/hardening result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/hardening.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun/hardening.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/teeth result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/teeth.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/teeth.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/hardening result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/hardening.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node/hardening.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24 status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24 build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24 inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24 runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node24/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/core result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/core suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/core.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/core.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/core-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/core-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/contract suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/contract-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/contract-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/teeth result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/teeth suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/teeth.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/teeth.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/teeth-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/rust/teeth-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/verify status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/verify build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/verify inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu same fixture across runtimes",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu complete suite matrix",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu eight optional packages version 0.1.0",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun installed SDK identity and status",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun cases and cleanup",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun tarball hugr-omni",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun tarball hugr-omni-linux-arm64-gnu",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun installed file main",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun installed file declarations",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun installed file package",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun installed file addon",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun installed file supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/bun installed file service",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno installed SDK identity and status",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno cases and cleanup",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno tarball hugr-omni",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno tarball hugr-omni-linux-arm64-gnu",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno installed file main",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno installed file declarations",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno installed file package",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno installed file addon",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno installed file supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/deno installed file service",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node installed SDK identity and status",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node cases and cleanup",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node tarball hugr-omni",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node tarball hugr-omni-linux-arm64-gnu",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node installed file main",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node installed file declarations",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node installed file package",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node installed file addon",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node installed file supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu/node installed file service",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-gnu Node worker/guide controls",
+      "pass": true
+    },
+    {
+      "check": "15739817374 official ZIP digest",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl build source",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl staged hugr_omni.node",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl staged hugr-omni-supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl staged hugr-omni-service",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/hardening result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/hardening.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun/hardening.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/teeth result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/teeth.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/teeth.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/hardening result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/hardening.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node/hardening.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24 status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24 build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24 inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24 runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node24/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/core result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/core suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/core.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/core.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/core-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/core-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/contract suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/contract-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/contract-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/teeth result",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/teeth suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/teeth.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/teeth.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/teeth-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/rust/teeth-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/verify status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/verify build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/verify inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl same fixture across runtimes",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl complete suite matrix",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl eight optional packages version 0.1.0",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun installed SDK identity and status",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun cases and cleanup",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun tarball hugr-omni",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun tarball hugr-omni-linux-arm64-musl",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun installed file main",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun installed file declarations",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun installed file package",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun installed file addon",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun installed file supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/bun installed file service",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node installed SDK identity and status",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node cases and cleanup",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node tarball hugr-omni",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node tarball hugr-omni-linux-arm64-musl",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node installed file main",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node installed file declarations",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node installed file package",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node installed file addon",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node installed file supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl/node installed file service",
+      "pass": true
+    },
+    {
+      "check": "linux-arm64-musl Node worker/guide controls",
+      "pass": true
+    },
+    {
+      "check": "15740032466 official ZIP digest",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl build source",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl staged hugr_omni.node",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl staged hugr-omni-supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl staged hugr-omni-service",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/hardening result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/hardening.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun/hardening.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/teeth result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/teeth.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/teeth.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/hardening result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/hardening.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node/hardening.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24 status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24 build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24 inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24 runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24/idioms result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24/idioms.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node24/idioms.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust runtime stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/core result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/core suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/core.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/core.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/core-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/core-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/contract result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/contract suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/contract.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/contract.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/contract-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/contract-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/teeth result",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/teeth suite binary stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/teeth.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/teeth.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/teeth-list.stdout.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/rust/teeth-list.stderr.log",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/verify status/source stable",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/verify build receipt/binary identity",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/verify inputs manifest hash",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl same fixture across runtimes",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl complete suite matrix",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl eight optional packages version 0.1.0",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun installed SDK identity and status",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun cases and cleanup",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun tarball hugr-omni",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun tarball hugr-omni-linux-x64-musl",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun installed file main",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun installed file declarations",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun installed file package",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun installed file addon",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun installed file supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/bun installed file service",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node installed SDK identity and status",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node cases and cleanup",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node tarball hugr-omni",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node tarball hugr-omni-linux-x64-musl",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node installed file main",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node installed file declarations",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node installed file package",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node installed file addon",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node installed file supervisor",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl/node installed file service",
+      "pass": true
+    },
+    {
+      "check": "linux-x64-musl Node worker/guide controls",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "sourceAndLogReconciliation": {
+    "sourceHead": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+    "variants": [
+      {
+        "artifactId": 15737553456,
+        "target": "linux-arm64-gnu",
+        "sourceFiles": 371,
+        "uniqueSourcePaths": 371,
+        "sourceMismatches": [],
+        "logReferences": 50,
+        "uniqueLogFiles": 50,
+        "missingLogs": [],
+        "logHashMismatches": []
+      },
+      {
+        "artifactId": 15739817374,
+        "target": "linux-arm64-musl",
+        "sourceFiles": 371,
+        "uniqueSourcePaths": 371,
+        "sourceMismatches": [],
+        "logReferences": 44,
+        "uniqueLogFiles": 44,
+        "missingLogs": [],
+        "logHashMismatches": []
+      },
+      {
+        "artifactId": 15740032466,
+        "target": "linux-x64-musl",
+        "sourceFiles": 371,
+        "uniqueSourcePaths": 371,
+        "sourceMismatches": [],
+        "logReferences": 44,
+        "uniqueLogFiles": 44,
+        "missingLogs": [],
+        "logHashMismatches": []
+      }
+    ],
+    "totalLogReferences": 138,
+    "totalUniqueLogFiles": 138,
+    "note": "The earlier verifiedLogFiles=94 counts suite execution/listing logs only. There are 44 additional preparation/action logs, for 138 raw references to 138 unique log files; no duplicate log-file references were present. All referenced files were hashed. Each 371-entry source input manifest was checked against both the worktree bytes and the exact Git commit."
+  }
+}

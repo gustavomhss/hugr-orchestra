@@ -43,7 +43,7 @@ fn pipe_ends_travel_with_the_spawn_frame() {
         .collect();
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &big))
+        std::thread::spawn(move || spawn_on(&sup, big))
     };
     let Msg::Spawn(s) = peer.recv() else {
         panic!("expected Spawn")
@@ -81,7 +81,7 @@ fn pipe_ends_travel_with_the_spawn_frame() {
 
     let mut merged = spec(false);
     (merged.stdin, merged.merge_stderr) = (crate::types::Stdin::Closed, true);
-    let caller = std::thread::spawn(move || spawn_on(&sup, &merged));
+    let caller = std::thread::spawn(move || spawn_on(&sup, merged));
     let Msg::Spawn(s) = peer.recv() else {
         panic!("expected Spawn")
     };
@@ -111,7 +111,7 @@ fn pipe_ends_travel_with_the_spawn_frame() {
 pub(super) fn pty_spawn(sup: &Arc<Gen>, peer: &mut Peer, id: u64) -> (Spawned, OwnedFd) {
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(true)))
+        std::thread::spawn(move || spawn_on(&sup, spec(true)))
     };
     let Msg::Spawn(s) = peer.recv() else {
         panic!("expected Spawn")
@@ -185,7 +185,7 @@ fn a_forked_copy_refuses_the_client() {
     // byte and calls `_exit`; it never returns into the test harness.
     let child = unsafe { libc::fork() };
     if child == 0 {
-        let mut ok = spawn_on(&sup, &spec(false)).is_err();
+        let mut ok = spawn_on(&sup, spec(false)).is_err();
         ok &= spawned.tree.go().is_err() && spawned.tree.resize(80, 24).is_err();
         let waker = Waker::noop();
         let mut cx = Context::from_waker(waker);
@@ -245,7 +245,7 @@ fn an_unaccounted_descriptor_ends_the_generation() {
     let (sup, mut peer) = pair(BOUND);
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
     };
     let Msg::Spawn(s) = peer.recv() else {
         panic!("expected Spawn")
@@ -265,7 +265,7 @@ fn an_unaccounted_descriptor_ends_the_generation() {
     super::platform::write(&mut peer.end, &bytes, Some(&stray));
     // The reply itself was valid; the check runs once the chunk is read, so the next call sees the death.
     drop(caller.join().unwrap());
-    assert_io(spawn_on(&sup, &spec(false)), "a descriptor that no frame accounts for");
+    assert_io(spawn_on(&sup, spec(false)), "a descriptor that no frame accounts for");
 }
 
 /// A peer that answers every `Spawn` and `Release` at once, until the channel closes.
@@ -313,7 +313,7 @@ fn spawn_round_trip_meets_the_k4_budget() {
     });
     let mut spawn = || {
         let t0 = Instant::now();
-        let s = spawn_on(&sup, &spec(false)).unwrap();
+        let s = spawn_on(&sup, spec(false)).unwrap();
         let took = t0.elapsed();
         drop(s);
         took

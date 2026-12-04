@@ -1,0 +1,353 @@
+{
+  "schema": "hugr-omni-pty-analysis-v1",
+  "qualifying": false,
+  "source": {
+    "head": "93e4c37fc05ca8456621738da76099919b83ebd5",
+    "tree": "7efd3ed98bd124d21ef17c3e973ae0a7b2fedc06",
+    "omniTree": "d0fdc1fb172de0582c5a7d49daef23bcc6a876c5",
+    "prefix": "native/omni"
+  },
+  "github": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47113788879",
+    "runAttempt": "1",
+    "job": "full-qa",
+    "sha": "c8ee968d0b2a50dbd079ae6c5606f71f768145df"
+  },
+  "artifact": {
+    "id": 15727106628,
+    "sha256": "7d30aa26dfd1086b5a367f381ef3c1e081efb0dd378e015900e2e38443511a68"
+  },
+  "inputs": {
+    "qa-ci/receipt.json": "75968f4ac6459223ae1df659837a61935ee94a26cbe0068b839b00aeec8da5fb",
+    "qa-ci/full/report.json": "9b34c6c46af4f0d004c17966bd7bdffd09340acbba746c10cb1f8971526faee0",
+    "qa-ci/negative/report.json": "6cf774d4b537f970e7116609964e9f263cb298a2365de6c0622968c315866388",
+    "pty-diagnostic/receipt.json": "66d8e69cd3c3cb911d2a9c02413f00ccc433aeaa18fb368d7dc89c39d871cfb0"
+  },
+  "conclusion": "Both OS PTY and staged Omni fail before QA42 without CPR responses; both complete the unchanged conversation with the partial cursor intervention. This diagnoses the missing terminal response; it does not qualify QA or prove an exclusive .NET source cause.",
+  "verification": {
+    "qaOutputHashes": 48,
+    "probeOutputHashes": 28,
+    "identitiesStable": true,
+    "rawOffsetsReassembled": true,
+    "allInputRequestsAcknowledged": true,
+    "straceAvailableAllProbes": true,
+    "allObservedRootsExited": true
+  },
+  "fullQA": [
+    {
+      "phase": "full",
+      "status": 1,
+      "elapsedMs": 608021.334574,
+      "invocations": 20,
+      "exactTaskOrderAndEndMarkersVerified": true,
+      "oracleControl": true,
+      "omni": {
+        "rust": {
+          "k1_incomplete": 0,
+          "k1_orphans": 0,
+          "k1_tasks": 0,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 13,
+          "k3_stops": 16,
+          "k3_trees_survived": 0,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 224,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "tasks": 651
+        },
+        "ts": {
+          "k1_incomplete": 0,
+          "k1_orphans": 0,
+          "k1_tasks": 0,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 15,
+          "k3_stops": 16,
+          "k3_trees_survived": 0,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 2648,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "tasks": 651
+        }
+      },
+      "onlyOmniFailure": "QA-C/pwsh, output ended before QA42 in both languages",
+      "negativeInjection": null
+    },
+    {
+      "phase": "negative",
+      "status": 1,
+      "elapsedMs": 218781.97793399997,
+      "invocations": 20,
+      "exactTaskOrderAndEndMarkersVerified": true,
+      "oracleControl": true,
+      "omni": {
+        "rust": {
+          "k1_incomplete": 0,
+          "k1_orphans": 5,
+          "k1_tasks": 5,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 14,
+          "k3_stops": 4,
+          "k3_trees_survived": 1,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 224,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "tasks": 219
+        },
+        "ts": {
+          "k1_incomplete": 0,
+          "k1_orphans": 5,
+          "k1_tasks": 5,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 14,
+          "k3_stops": 4,
+          "k3_trees_survived": 1,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 2848,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "tasks": 219
+        }
+      },
+      "onlyOmniFailure": "QA-C/pwsh, output ended before QA42 in both languages",
+      "negativeInjection": "one orphan in the first task of each QA-A..E per language"
+    }
+  ],
+  "probes": [
+    {
+      "name": "plain-no-response",
+      "outcome": "incomplete",
+      "failedStep": "said",
+      "exitCode": null,
+      "elapsedSeconds": 23.087519906000125,
+      "queries": 12,
+      "outputLostBytes": 0,
+      "cleanup": {
+        "allObservedRootsExited": true,
+        "observedRoots": 1,
+        "errors": []
+      },
+      "inputBytes": 29,
+      "inputSha256": "be5652788610b0c3c22f9c236771945fcc1cb2a84cda09fc2722a368c60708a5",
+      "outputBytes": 601,
+      "outputSha256": "190ceb160074693de5e6a26845fd2af8070e77982f565dccee66b026ad950811",
+      "stdinObservedByStrace": "exact submitted input, excluding Ctrl-C consumed by the TTY",
+      "zeroByteStdinReads": 12,
+      "baselineReadTimeoutPattern": "first about 10 seconds, remaining about 1 second",
+      "literalUTF8ReplacementCharacters": 39
+    },
+    {
+      "name": "plain-cursor-response",
+      "outcome": "conversation-completed",
+      "failedStep": null,
+      "exitCode": 0,
+      "elapsedSeconds": 3.347382635999793,
+      "queries": 6,
+      "outputLostBytes": 0,
+      "cleanup": {
+        "allObservedRootsExited": true,
+        "observedRoots": 1,
+        "errors": []
+      },
+      "inputBytes": 118,
+      "inputSha256": "90b7ee3290e2be7d0407900b6130d1cd066ccd3d35e3a0d4f3b53341d438917b",
+      "outputBytes": 3210,
+      "outputSha256": "ebc6aa1308edd9073603fb11cadd6eb215cf35c669732f23cfb4ebfa642490c5",
+      "stdinObservedByStrace": "exact submitted input, excluding Ctrl-C consumed by the TTY",
+      "zeroByteStdinReads": 0,
+      "baselineReadTimeoutPattern": null,
+      "literalUTF8ReplacementCharacters": 0
+    },
+    {
+      "name": "omni-no-response",
+      "outcome": "incomplete",
+      "failedStep": "said",
+      "exitCode": null,
+      "elapsedSeconds": 28.897820797000122,
+      "queries": 12,
+      "outputLostBytes": 0,
+      "cleanup": {
+        "allObservedRootsExited": true,
+        "observedRoots": 1,
+        "errors": []
+      },
+      "inputBytes": 29,
+      "inputSha256": "be5652788610b0c3c22f9c236771945fcc1cb2a84cda09fc2722a368c60708a5",
+      "outputBytes": 1037,
+      "outputSha256": "ec0ee017606a19667e694a779b43c1297de1e3a2486c2680cc06b35ac122bc87",
+      "stdinObservedByStrace": "exact submitted input, excluding Ctrl-C consumed by the TTY",
+      "zeroByteStdinReads": 12,
+      "baselineReadTimeoutPattern": "first about 10 seconds, remaining about 1 second",
+      "literalUTF8ReplacementCharacters": 108
+    },
+    {
+      "name": "omni-cursor-response",
+      "outcome": "conversation-completed",
+      "failedStep": null,
+      "exitCode": 0,
+      "elapsedSeconds": 3.138249590999976,
+      "queries": 6,
+      "outputLostBytes": 0,
+      "cleanup": {
+        "allObservedRootsExited": true,
+        "observedRoots": 1,
+        "errors": []
+      },
+      "inputBytes": 118,
+      "inputSha256": "90b7ee3290e2be7d0407900b6130d1cd066ccd3d35e3a0d4f3b53341d438917b",
+      "outputBytes": 3210,
+      "outputSha256": "ebc6aa1308edd9073603fb11cadd6eb215cf35c669732f23cfb4ebfa642490c5",
+      "stdinObservedByStrace": "exact submitted input, excluding Ctrl-C consumed by the TTY",
+      "zeroByteStdinReads": 0,
+      "baselineReadTimeoutPattern": null,
+      "literalUTF8ReplacementCharacters": 0
+    }
+  ],
+  "runtime": {
+    "psVersion": "7.6.10",
+    "edition": "Core",
+    "gitCommit": "7.6.10",
+    "os": "Ubuntu 24.04.5 LTS",
+    "dotnet": ".NET 10.0.15",
+    "runtime": "10.0.15",
+    "console": "/opt/microsoft/powershell/7/System.Console.dll",
+    "consoleInfo": "10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "psReadLineAssembly": "/opt/microsoft/powershell/7/Modules/PSReadLine/Microsoft.PowerShell.PSReadLine.dll",
+    "loaded": [
+      {
+        "version": "2.4.5",
+        "path": "/opt/microsoft/powershell/7/Modules/PSReadLine/PSReadLine.psm1"
+      }
+    ],
+    "available": [
+      {
+        "version": "2.4.5",
+        "path": "/opt/microsoft/powershell/7/Modules/PSReadLine/PSReadLine.psd1"
+      }
+    ]
+  },
+  "runtimeIdentity": {
+    "pwsh": {
+      "path": "/opt/microsoft/powershell/7/pwsh",
+      "bytes": 78192,
+      "sha256": "292d0d8573eaeaf44685c1b454a2d14d68f6c91d1eff42e484c73c72ba235695"
+    },
+    "console": {
+      "path": "/opt/microsoft/powershell/7/System.Console.dll",
+      "bytes": 198992,
+      "sha256": "bff8ad47065b117deb8fbb86462d55dedb83a1df5506e22cbd18fa8a7a5bdb16"
+    },
+    "psReadLineAssembly": {
+      "path": "/opt/microsoft/powershell/7/Modules/PSReadLine/Microsoft.PowerShell.PSReadLine.dll",
+      "bytes": 339528,
+      "sha256": "f8e3a5b7e3e8cad2130ce10647564a2a0ea15d98db8a0cc8d589f80154c108e2"
+    }
+  },
+  "successfulConversation": {
+    "outputBytes": 3210,
+    "outputSha256": "ebc6aa1308edd9073603fb11cadd6eb215cf35c669732f23cfb4ebfa642490c5",
+    "outputsByteIdentical": true,
+    "inputsByteIdentical": true,
+    "queries": [
+      {
+        "offset": 0,
+        "row": 1,
+        "col": 1
+      },
+      {
+        "offset": 13,
+        "row": 1,
+        "col": 5
+      },
+      {
+        "offset": 1317,
+        "row": 5,
+        "col": 1
+      },
+      {
+        "offset": 1330,
+        "row": 5,
+        "col": 5
+      },
+      {
+        "offset": 3006,
+        "row": 10,
+        "col": 1
+      },
+      {
+        "offset": 3019,
+        "row": 10,
+        "col": 5
+      }
+    ],
+    "query": "ESC [ 6 n",
+    "finalQueryPhase": "exited, after the exit command and before the root exited",
+    "CSIInventory": {
+      "6n": 6,
+      "?1h": 3,
+      "?1l": 3,
+      "0m": 243,
+      "93m": 34,
+      "39;49m": 101,
+      "91m": 1,
+      "37m": 39,
+      "36m": 30,
+      "90m": 23,
+      "97m": 12,
+      "92m": 3
+    },
+    "CRLFOffsets": [
+      1304,
+      1315,
+      2993,
+      3004,
+      3203
+    ],
+    "delayedWrapOffsets": [
+      464,
+      1020,
+      1787,
+      2226,
+      2635
+    ],
+    "printableASCII": 656,
+    "otherControlsOrNonASCII": []
+  },
+  "environment": {
+    "TERM": null,
+    "LANG": "C.UTF-8",
+    "policy": "Same generated allowlist for both transports; metadata HOME shown here, fresh empty HOME per probe recorded in config.json; no CI credentials; not a reproduction of the full inherited QA environment"
+  },
+  "sourceAttribution": {
+    "observedAssemblyInfo": "10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "publicTag": "dotnet/runtime v10.0.15",
+    "consistentHypothesis": "ConsolePal.Unix.TryGetCursorPosition transfers the unconsumed suffix of a stack buffer when CPR reading fails.",
+    "exactInformationalCommitLookup": "GitHub returned 404 / No commit found for ref 8e0f8ed2312954727f8919d7d1c2f78b483b4ee7; exact public source-to-binary mapping remains unresolved."
+  },
+  "limitations": [
+    "The diagnostic used a generated allowlist and fresh HOME per probe, not the full inherited QA environment.",
+    "Cursor replies are a partial diagnostic intervention, not a terminal emulator qualification.",
+    "PowerShell also writes through duplicated descriptors; their syscall buffers stay pointers under the privacy filter. Adapter raw PTY files contain the complete observed output.",
+    "Output replacement-character counts are not a measurement of the number of uninitialized bytes.",
+    "r13 K4 and its trace were NOT_RUN because the release job stopped at rustfmt."
+  ]
+}

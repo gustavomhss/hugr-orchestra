@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_cold_static_review",
+  "reviewed_at_utc": "2026-12-03T15:35:40Z",
+  "reviewer": "omni_recovery_audit",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pull_request": 1843,
+  "base_commit": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+  "scope": "Authorized Linux per-supervisor signal-reset snapshot and exact pointer-array reservation; five source files only.",
+  "verdict": {
+    "status": "STATIC_REVIEW_PASS_PENDING_ACTIONS",
+    "active_findings": {
+      "P0": 0,
+      "P1": 0
+    },
+    "semantic_decision": "The frozen implementation preserves default child signal dispositions under the inspected supervisor/runtime invariant: public ignored and caught dispositions are captured after setup, public defaults remain default, libc owns internal handlers, and the child mask remains empty. It is suitable to submit to the unchanged Linux gates.",
+    "qualification_status": "NOT_QUALIFIED_BY_THIS_REVIEW",
+    "measured_performance_gain": false,
+    "local_build_test_formatter_executed": false
+  },
+  "files": [
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/mod.rs",
+      "sha256": "47d55ba38f8263694fba8c4ed5557cbc050b542bc2e598f979c5878d76319316",
+      "lines": 380
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/spawn.rs",
+      "sha256": "a7cd6e60787017dd9144fce6f212d864192e23765cd497372d1f0eaa11d1e0b5",
+      "lines": 269
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/start_child.rs",
+      "sha256": "42200e241c665face9a31a41c5dd22e32f1821b6859b4c50f156945fa550fd85",
+      "lines": 130
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/spawn/signals.rs",
+      "sha256": "aec52662fdd9003ee550a70f1096f1dbeb17eb894201758a9b6aea6ee99e75f7",
+      "lines": 39
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/tests/unix_spawn_signals.rs",
+      "sha256": "3594ffd89a13f0f7b0a8d0fff89df3b26c7266f2a6b04bee36f31826e83ae7da",
+      "lines": 173
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "R1",
+      "category": "blocking_test_defect",
+      "path": "native/omni/crates/omni-supervisor/tests/unix_spawn_signals.rs",
+      "before_sha256": "679062bc30644cb6a36eb20a2a7f48ec14c77dcb601a15611451055b3fbe1735",
+      "issue": "The new Observe test matched ObservedTree, but Msg::Observe invokes start_with(..., footprint=false), whose successful live reply is Processes. It would panic even after a correct complete scan.",
+      "resolution": "The implementer changed only the match to Msg::Processes { req: r, id, list }. Request/tree identity, presence of the held live root, and failure for every other reply remain asserted.",
+      "after_sha256": "3594ffd89a13f0f7b0a8d0fff89df3b26c7266f2a6b04bee36f31826e83ae7da",
+      "verification": "Reread the final test, protocol variants, unix/mod.rs dispatch, and observe.rs::start/complete_with. A failed/incomplete observation returns Ack::Error, so no separate completeness field is available or omitted."
+    }
+  ],
+  "static_assessment": [
+    {
+      "area": "Capture ordering and ownership",
+      "result": "PASS",
+      "detail": "Defaults is private, stored by value in each Sup, and constructed immediately after setup::signals and before Ready/workers. No global or host cache, no raw syscall signal-number table, and only an immutable borrowed set is passed to pipe spawn."
+    },
+    {
+      "area": "All-or-nothing error handling",
+      "result": "PASS",
+      "detail": "sigfillset, sigemptyset, every sigismember, every admitted sigaction query, and every sigaddset pass through sys::cvt with ?. A failure abandons the local set and propagates from Sup::start. No partial set or silent fallback is published."
+    },
+    {
+      "area": "Supervisor state and signal flags",
+      "result": "PASS",
+      "detail": "Capture uses sigaction with a null new-action pointer. Existing SIGPIPE/INT/HUP/TERM ignores and the SIGCHLD handler are unchanged. SIGCHLD always enters the reset set after setup replaces inherited IGN or default/NOCLDWAIT combinations, retaining child reaping behavior. Thread masks changed by Observe/diagnostics do not change this disposition set."
+    },
+    {
+      "area": "Child contract and libc portability",
+      "result": "PASS_STATIC",
+      "detail": "SETSIGDEF remains enabled, all public non-default dispositions are selected, and SETSIGMASK still receives an empty set. Reserved pthread signals remain libc-owned. macOS retains its original per-spawn sigfillset path. Linux glibc fallback is semantically compatible but may still query many signals."
+    },
+    {
+      "area": "Borrowing, lifetime, cleanup and isolation",
+      "result": "PASS_STATIC",
+      "detail": "The Sup-owned set outlives posix_spawnattr_setsigdefault and posix_spawn. Existing RAII Attr/Actions and OwnedFd cleanup paths remain unchanged. The isolated branch still returns before ordinary pipe spawn, executable-policy admit/restrict is unchanged, and PTY/fork code, scans, signal delivery, session flags and root registration are untouched."
+    },
+    {
+      "area": "Pointer arrays",
+      "result": "PASS_STATIC",
+      "detail": "Vec::with_capacity(v.len()+1), extend in original order, then one null sentinel preserves pointer identity and lifetime. The arrays borrow existing CString storage; no string is moved or cached. Existing pointer-array tests assert lengths, sentinels and element addresses. Input limits and malformed-count validation are unchanged."
+    },
+    {
+      "area": "Source hygiene",
+      "result": "PASS_STATIC_ONLY",
+      "detail": "All five files are below 400 lines, safety comments and Linux/macOS cfg boundaries are present, helper APIs match their definitions, and git diff --check is clean. No local formatter, compiler, clippy or runtime test was run; Actions remains authoritative."
+    }
+  ],
+  "controls": [
+    {
+      "name": "Inherited non-default signal and mask probe",
+      "implementation": "New integration test selects SIGUSR1, SIGUSR2, SIGCHLD, SIGRTMIN()+1 and SIGRTMAX. Child probes require default/unblocked selected signals and zero blocked bits over 1..SIGRTMAX.",
+      "status": "PRESENT_STATIC_NOT_EXECUTED"
+    },
+    {
+      "name": "Negative std control",
+      "implementation": "The same post-exec probe launched directly through std must observe the selected inherited ignores and blocked bits, proving the fixture can distinguish the required state.",
+      "status": "PRESENT_STATIC_NOT_EXECUTED"
+    },
+    {
+      "name": "Repeated spawns and a real Observe worker",
+      "implementation": "Three checked children, a held cat with complete Processes reply and matching root, then another checked child. Any Ack or incomplete result fails.",
+      "status": "PRESENT_STATIC_NOT_EXECUTED"
+    },
+    {
+      "name": "Supervisor preservation and reaping",
+      "implementation": "Full /proc SigIgn is compared before/after, own four ignores are checked, SIGCHLD is caught rather than ignored, child exits and supervisor shutdown are required to succeed.",
+      "status": "PRESENT_STATIC_NOT_EXECUTED"
+    },
+    {
+      "name": "Independent supervisors",
+      "implementation": "Two supervisors inherit different ignored realtime inputs; each yields repeated default children while retaining its own original SigIgn.",
+      "status": "PRESENT_STATIC_NOT_EXECUTED"
+    },
+    {
+      "name": "Existing pointer, contract and containment tests",
+      "implementation": "Existing pointer order/null-sentinel checks, malformed input checks, restriction tests and all frozen contract/PTY/isolated scenarios remain intact.",
+      "status": "UNCHANGED_REQUIRED_IN_ACTIONS"
+    },
+    {
+      "name": "Linux libc coverage",
+      "implementation": "Canonical ci.mjs runs the ordinary workspace suite, then the supervisor suite with HUGR_OMNI_SUPERVISOR set to the actual static musl release binary.",
+      "status": "REQUIRED_IN_ACTIONS"
+    },
+    {
+      "name": "Original performance gate",
+      "implementation": "Run the unchanged original K4 for the next candidate, without tracing as the decision measurement and without relaxing scenarios, budgets or limits.",
+      "status": "REQUIRED_NOT_YET_RUN_FOR_THIS_PATCH"
+    }
+  ],
+  "effective_binary_evidence": {
+    "source_run": 47134843235,
+    "artifact_id": 15740009142,
+    "artifact_relative_path": "dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+    "sha256": "1ab04c9d109277d2bb692a962b94a53bef8de901d9e3c0c54eff4dc84ec0fa98",
+    "inspection": "Read-only objdump --disassemble=sigfillset; binary was not executed.",
+    "observed_instruction": "movabs $0xfffffffc7fffffff,%rax; mov %rax,(%rdi)",
+    "assessment": "The r17 shipped x64 GNU supervisor uses the musl-style full mask excluding 32, 33 and 34. The patch derives validity through libc, without embedding these numbers.",
+    "limitation": "This is the previous candidate's x64 binary. It does not prove the complete libc version, every architecture, the next binary's runtime behavior, or new performance."
+  },
+  "prior_gate": {
+    "source_commit": "f02d66896ac33437aa0c2eb58e259c975c14a0e4",
+    "run": 47134843235,
+    "release_job": 144354002265,
+    "conclusion": "FAILURE",
+    "reason": "Original Rust K4 PID p50 455.935 us exceeded 439.384 us by 16.551 us.",
+    "disposition": "Failure remains historical and unwaived. This review does not convert it into PASS."
+  },
+  "limitations": [
+    "This is a static review of exact file hashes, not a compile/lint/fmt/runtime receipt.",
+    "The glibc clone3 fallback may retain its signal-query loop; no cross-libc syscall-count or speed claim is made.",
+    "Primary musl source was read through a GitHub mirror at v1.2.5. Actual r17 binary inspection corroborates the full-set mask only; the exact bundled source version is not asserted.",
+    "The public-disposition invariant must be revisited if future code installs a new public IGN/handler after capture. Existing worker code changes only masks; exceptional Rust fatal-fault resets to default make an already captured bit conservative.",
+    "The Rust child probe cannot independently prove SIGPIPE's pre-exec default because Rust startup ignores SIGPIPE again; production capture explicitly includes the supervisor's ignored SIGPIPE, and existing contract tests remain required.",
+    "Unexpected signal-query errors intentionally reject supervisor startup. No fault-injection runtime test was executed locally.",
+    "macOS full-set behavior is retained structurally but macOS and Windows are not newly qualified. No eight-native, npm publication, release or Relay-completion claim follows.",
+    "All mandatory Linux checks and original K4 must be rerun on the next candidate and required final head; no performance gain is measured by this review."
+  ],
+  "primary_sources": [
+    {
+      "id": "musl_sigfillset",
+      "url": "https://github.com/ifduyue/musl/blob/v1.2.5/src/signal/sigfillset.c",
+      "git_blob_sha": "16e7b4f5bc420516ad70ef636524fe4084dfc730",
+      "locator": "sigfillset, 64-bit branch",
+      "excerpt": "set->__bits[0] = 0xfffffffc7ffffffful;",
+      "assessment": "The public full set excludes musl's internal signals. The inspected r17 x64 binary has the same mask; this does not establish its entire libc source version."
+    },
+    {
+      "id": "musl_posix_spawn",
+      "url": "https://github.com/ifduyue/musl/blob/v1.2.5/src/process/posix_spawn.c",
+      "git_blob_sha": "8294598bb7e308cde707af943aec873497b2a421",
+      "locator": "child, signal-disposition loop",
+      "excerpt": "__get_handler_set(&hset);",
+      "assessment": "Explicit SETSIGDEF bits are reset. Other known caught handlers are sanitized by libc, while unspecified ignored dispositions otherwise remain ignored; every public ignored signal must therefore enter the captured set."
+    },
+    {
+      "id": "musl_sigaction",
+      "url": "https://github.com/ifduyue/musl/blob/v1.2.5/src/signal/sigaction.c",
+      "git_blob_sha": "e45308fae5fbf5cc30198c648ecc3b872583c5ed",
+      "locator": "__sigaction and __libc_sigaction",
+      "excerpt": "if (sig == SIGABRT) {",
+      "assessment": "Public sigaction rejects reserved internal signals. Its SIGABRT query takes a libc lock and temporarily blocks/restores signals; capture must be described as preserving the final mask, not as issuing no transient mask operation."
+    },
+    {
+      "id": "musl_sigismember",
+      "url": "https://github.com/ifduyue/musl/blob/v1.2.5/src/signal/sigismember.c",
+      "git_blob_sha": "ab87d62249de487cdb1c0990ffa26acf60160ade",
+      "locator": "sigismember",
+      "excerpt": "if (s >= _NSIG-1) return 0;",
+      "assessment": "The probe's complete 1..SIGRTMAX mask query is valid, including internal-number positions; no public sigaction query is issued for unsupported members by production capture."
+    },
+    {
+      "id": "glibc_sigfillset",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.39/signal/sigfillset.c",
+      "git_blob_sha": "18fa2835bbd313910447e8612b97527048b5ea38",
+      "locator": "__sigfillset",
+      "excerpt": "clear_internal_signals (set);",
+      "assessment": "glibc clears internal signals from its public full set, so production capture derives the valid set from libc rather than hard-coded Linux signal numbers."
+    },
+    {
+      "id": "glibc_internal_signals",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.39/sysdeps/unix/sysv/linux/internal-signals.h",
+      "git_blob_sha": "a6fae59aaa60033714f2c2b0cc2e1b463578d47f",
+      "locator": "clear_internal_signals",
+      "excerpt": "__sigdelset (set, SIGCANCEL);\n__sigdelset (set, SIGSETXID);",
+      "assessment": "glibc's cancellation and setxid signals are excluded; libc retains responsibility for internal handlers installed when workers are created."
+    },
+    {
+      "id": "glibc_posix_spawn",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.39/sysdeps/unix/sysv/linux/spawni.c",
+      "git_blob_sha": "e8ed2babb9b1396903466f631da0571504896aa5",
+      "locator": "__spawni_child and __spawnix",
+      "excerpt": "else if (!args->use_clone3 && __sigismember (&hset, sig))",
+      "assessment": "The clone3 CLONE_CLEAR_SIGHAND path can reset only explicitly requested bits. The fallback still walks/queries other dispositions; semantic compatibility does not establish a syscall-count gain on that fallback."
+    },
+    {
+      "id": "glibc_sigaction",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.39/signal/sigaction.c",
+      "git_blob_sha": "811062ae969a58755a0d6b1c822f5abe2dcc0b21",
+      "locator": "__sigaction",
+      "excerpt": "if (sig <= 0 || sig >= NSIG || is_internal_signal (sig))",
+      "assessment": "The public wrapper rejects internal signals and out-of-range values; filtering through sigfillset avoids those errors without bypassing libc."
+    },
+    {
+      "id": "rust_runtime_init",
+      "url": "https://github.com/rust-lang/rust/blob/1.98.0/library/std/src/sys/pal/unix/mod.rs",
+      "git_blob_sha": "75a75ab6bc5fdc0fb14102b2429336579161aa7a",
+      "locator": "init",
+      "excerpt": "reset_sigpipe(sigpipe);\nstack_overflow::init();",
+      "assessment": "Rust configures SIGPIPE and stack-overflow handling before main; capture after supervisor setup also sees these existing dispositions."
+    },
+    {
+      "id": "rust_stack_overflow",
+      "url": "https://github.com/rust-lang/rust/blob/1.98.0/library/std/src/sys/pal/unix/stack_overflow.rs",
+      "git_blob_sha": "3b951899dfec9c682c690971a54cacf50e100070",
+      "locator": "init, make_handler, signal_handler",
+      "excerpt": "if action.sa_sigaction == SIG_DFL {",
+      "assessment": "Runtime initialization installs SIGSEGV/SIGBUS handlers when default. Worker make_handler allocates per-thread alternate stacks rather than adding public dispositions. The exceptional fault handler can reset itself to default, making a previously captured bit conservative."
+    },
+    {
+      "id": "linux_sigaction_query",
+      "url": "https://github.com/torvalds/linux/blob/v6.14/kernel/signal.c",
+      "git_blob_sha": "875e97f6205a2c9daecf5bece5d53ed09667f747",
+      "locator": "do_sigaction",
+      "excerpt": "if (!valid_signal(sig) || sig < 1 || (act && sig_kernel_only(sig)))",
+      "assessment": "Linux permits read-only SIGKILL/SIGSTOP queries because the kernel-only rejection applies to a non-null replacement action. Any actual query error still rejects this complete startup snapshot."
+    }
+  ],
+  "standards": [
+    {
+      "url": "https://man7.org/linux/man-pages/man3/posix_spawn.3.html",
+      "assessment": "SETSIGDEF identifies signals restored to default; unspecified dispositions follow exec-like rules, so inherited ignores outside the supervisor's own fixed four cannot be omitted."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/sigsetops.3.html",
+      "assessment": "Public set operations provide the supported mask and error conventions. glibc excludes internal NPTL signals from sigfillset."
+    }
+  ],
+  "provenance": {
+    "reviewer_source_mutations": [],
+    "authorized_written_artifact": "/workspace/scratch/32fe3b569c87/evidence/r17/spawn-signals-review.json",
+    "source_mutation_owner": "omni_k4_analysis",
+    "retained_failure_and_plan_owner": "root",
+    "methods": [
+      "source/diff inspection",
+      "SHA256",
+      "line counts",
+      "git diff --check",
+      "read-only binary disassembly",
+      "read-only primary-source retrieval"
+    ],
+    "excluded_methods": [
+      "local product execution",
+      "local build",
+      "local tests",
+      "local formatter",
+      "push",
+      "workflow dispatch"
+    ]
+  }
+}

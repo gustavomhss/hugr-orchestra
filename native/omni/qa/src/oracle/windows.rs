@@ -1,5 +1,8 @@
-//! The Windows process table, from `Win32_Process` (CIM) through Windows PowerShell, which every Windows has. A
-//! process's identity is its pid with its creation time.
+//! The Windows process table, from `Win32_Process` (CIM) through PowerShell. A process's identity is its pid with
+//! its creation time.
+
+#[cfg(windows)]
+use std::time::Duration;
 
 use super::{Proc, Usage, tool};
 
@@ -7,9 +10,16 @@ const SNAPSHOT: &str = "Get-CimInstance Win32_Process -Property ProcessId,Parent
     ForEach-Object { '{0} {1} {2} {3}' -f $_.ProcessId, $_.ParentProcessId, \
     $(if ($_.CreationDate) { $_.CreationDate.ToFileTimeUtc() } else { 0 }), $_.Name }";
 
+// On the native Arm64 image, Windows PowerShell stalls importing CimCmdlets.
+const POWERSHELL: &str = if cfg!(target_arch = "aarch64") {
+    "pwsh.exe"
+} else {
+    "powershell.exe"
+};
+
 fn powershell(script: &str) -> Result<String, String> {
     tool(
-        "powershell.exe",
+        POWERSHELL,
         &["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
     )
 }
@@ -65,6 +75,29 @@ pub fn kill_script(victims: &[Proc]) -> String {
          else {{ \"REUSED $($v[$i])\" }} }} catch {{ \"GONE $($v[$i])\" }} }}",
         pairs.join(",")
     )
+}
+
+/// Confirm the candidate's exact OS image while a handle pins its PID.
+#[cfg(windows)]
+pub fn verify_console(pid: u32, created: u64, within: Duration) -> Result<(), String> {
+    let script = format!(
+        "$ErrorActionPreference='Stop'; $p = [Diagnostics.Process]::GetProcessById({pid}); \
+         try {{ $null = $p.Handle; \
+         if ([Math]::Abs($p.StartTime.ToFileTimeUtc() - [long]{created}) -lt 10 -and \
+             $p.MainModule.FileName -ieq (Join-Path ([Environment]::SystemDirectory) 'conhost.exe') \
+             -and !$p.HasExited) {{ 'CONSOLE' }} }} finally {{ $p.Dispose() }}"
+    );
+    let out = crate::bounded::stdout(
+        POWERSHELL,
+        &["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", &script],
+        within.min(super::TOOL_BOUND),
+    )?;
+    if out.trim() != "CONSOLE" {
+        return Err(format!(
+            "the private console image did not match pid {pid} and its creation time"
+        ));
+    }
+    Ok(())
 }
 
 /// The process's handle count and working set.

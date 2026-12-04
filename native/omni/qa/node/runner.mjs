@@ -30,12 +30,13 @@ const filetimeNow = () => filetime(Date.now() - 1);
 
 /** An answer takes one snapshot started after the ask (each OS tool bounded) and the kill. */
 const ANSWER_MS = 90_000;
+const CONSOLE_SETUP_MS = 45_000;
 const waiting = new Map();
 let nextId = 1;
 let answers;
 
 /** Asks the oracle; rejects when it reports an error or does not answer within `ANSWER_MS`. */
-function ask(line) {
+function ask(line, withinMs = ANSWER_MS) {
   answers ??= createInterface({ input: process.stdin }).on("line", (text) => {
     let answer;
     try {
@@ -53,8 +54,8 @@ function ask(line) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       waiting.delete(id);
-      reject(new Error(`the oracle did not answer within ${ANSWER_MS} ms`));
-    }, ANSWER_MS);
+      reject(new Error(`the oracle did not answer within ${withinMs} ms`));
+    }, withinMs);
     const settle = (f) => (value) => {
       clearTimeout(timer);
       f(value);
@@ -67,11 +68,58 @@ function ask(line) {
 export const oracle = {
   /** K1 for a task that returned; `last`: no other task of its batch is running. */
   check: (probe, last, batchSince) => ask({ kind: "check", probe, last, batch_since: batchSince }),
+  /** Verify the supervisor console while the pipe-only fixture is still held. */
+  pinConsole: (fixture, withinMs = CONSOLE_SETUP_MS) => ask({ kind: "pin-console", fixture, within_ms: withinMs }, withinMs),
   /** K6's figures for this process and its supervisor. */
   usage: () => ask({ kind: "usage" }),
   /** A batch starts (`true`) or has ended (`false`). */
   arm: (on) => emit({ kind: "arm", on }),
 };
+
+/** Each root is bound by its PID and the time window of its spawn. */
+function taskContext(tag) {
+  const roots = [];
+  const since = filetimeNow();
+  return {
+    tag,
+    since,
+    env: { ...setup.taskEnv, HUGR_QA_TASK: tag },
+    now: filetimeNow,
+    root: (pid, from) => roots.push({ pid, from, to: filetime(Date.now() + 1) }),
+    probe: () => ({ tag, roots, since }),
+    spec(program, args, more = {}) {
+      return { program, args, env: this.env, graceMs: 2000, ...more };
+    },
+    fixture(args, more = {}) {
+      return this.spec(setup.fixture, args, more);
+    },
+  };
+}
+
+/** Run a separate trusted pipe fixture before starting any Windows Omni workload task. */
+export async function prepareConsole() {
+  const { spawn } = await import("./arm.mjs");
+  const ctx = taskContext(`${setup.run}-console-`);
+  let timer;
+  const limit = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error("the supervisor console handshake timed out")), CONSOLE_SETUP_MS);
+  });
+  try {
+    await Promise.race([limit, holdFixture()]);
+  } finally {
+    clearTimeout(timer);
+  }
+
+  async function holdFixture() {
+    const child = spawn("omni", ctx.fixture(["ready", "read-line", "exit=0"], { stdinPipe: true }), ctx);
+    const { roots } = ctx.probe();
+    if (roots.length !== 1) throw new Error("the console handshake did not record exactly one fixture identity");
+    await child.expect("READY\n", 5000);
+    await oracle.pinConsole(roots[0]);
+    await child.write("release\n");
+    if ((await child.wait(5000)) !== 0) throw new Error("the console handshake fixture did not exit successfully");
+  }
+}
 
 export class Runner {
   constructor(arm) {
@@ -80,28 +128,9 @@ export class Runner {
     this.injected = false;
   }
 
-  /**
-   * A fresh task context: its marker, the roots it starts, and its start. A root is recorded with its spawn call's
-   * window (`from = ctx.now()` read before the call, to just after it), which binds its pid to its identity.
-   */
+  /** A fresh task context whose tag is used only by this workload task. */
   ctx() {
-    const tag = `${setup.run}-${this.arm}-${++this.next}-`;
-    const roots = [];
-    const since = filetimeNow();
-    return {
-      tag,
-      since,
-      env: { ...setup.taskEnv, HUGR_QA_TASK: tag },
-      now: filetimeNow,
-      root: (pid, from) => roots.push({ pid, from, to: filetime(Date.now() + 1) }),
-      probe: () => ({ tag, roots, since }),
-      spec(program, args, more = {}) {
-        return { program, args, env: this.env, graceMs: 2000, ...more };
-      },
-      fixture(args, more = {}) {
-        return this.spec(setup.fixture, args, more);
-      },
-    };
+    return taskContext(`${setup.run}-${this.arm}-${++this.next}-`);
   }
 
   task(workload, task) {
@@ -198,6 +227,7 @@ function injectOrphan(ctx) {
     stdio: "ignore",
   });
   ctx.root(leak.pid, from);
+  if (setup.os === "windows") emit({ kind: "register-injection", pid: leak.pid, from });
   leak.unref();
   process.stderr.write(`qa: --inject-orphan left pid ${leak.pid} behind\n`);
 }

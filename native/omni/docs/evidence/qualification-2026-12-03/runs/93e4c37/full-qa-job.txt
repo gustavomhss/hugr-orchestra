@@ -1,0 +1,933 @@
+﻿2026-12-03T13:15:26.1492243Z Current runner version: '2.338.2'
+2026-12-03T13:15:26.1520599Z ##[group]Runner Image Provisioner
+2026-12-03T13:15:26.1521910Z Hosted Compute Agent
+2026-12-03T13:15:26.1522598Z Version: 20261111.635
+2026-12-03T13:15:26.1523262Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T13:15:26.1524122Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T13:15:26.1524862Z Worker ID: {f036fea8-48e9-493f-b249-cea52f2895be}
+2026-12-03T13:15:26.1525679Z Region: northcentralus
+2026-12-03T13:15:26.1526380Z Cloud: Azure
+2026-12-03T13:15:26.1527001Z ##[endgroup]
+2026-12-03T13:15:26.1528714Z ##[group]Operating System
+2026-12-03T13:15:26.1529383Z Ubuntu
+2026-12-03T13:15:26.1530039Z 24.04.5
+2026-12-03T13:15:26.1530629Z LTS
+2026-12-03T13:15:26.1531209Z ##[endgroup]
+2026-12-03T13:15:26.1532187Z ##[group]Runner Image
+2026-12-03T13:15:26.1532839Z Image: ubuntu-24.04
+2026-12-03T13:15:26.1533430Z Version: 20261122.23.1
+2026-12-03T13:15:26.1534922Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T13:15:26.1536594Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T13:15:26.1537603Z ##[endgroup]
+2026-12-03T13:15:26.1538889Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T13:15:26.1541961Z Contents: read
+2026-12-03T13:15:26.1542602Z Metadata: read
+2026-12-03T13:15:26.1543382Z ##[endgroup]
+2026-12-03T13:15:26.1545728Z Secret source: Actions
+2026-12-03T13:15:26.1546793Z Cache mode: write
+2026-12-03T13:15:26.1547909Z Prepare workflow directory
+2026-12-03T13:15:26.2111257Z Prepare all required actions
+2026-12-03T13:15:26.2182727Z Getting action download info
+2026-12-03T13:15:26.5927180Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-03T13:15:26.7116461Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T13:15:26.8173113Z Download action repository 'Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-12-03T13:15:27.1323849Z Download action repository 'mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29' (SHA:d1434d08867e3ee9daa34448df10607b98908d29)
+2026-12-03T13:15:28.5946695Z Download action repository 'taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a' (SHA:43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
+2026-12-03T13:15:28.8867777Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T13:15:29.1270069Z Complete job name: Full workload KPIs and real orphan control (Linux x64)
+2026-12-03T13:15:29.2357808Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-03T13:15:29.2358581Z with:
+2026-12-03T13:15:29.2358892Z   ref: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:29.2359275Z   persist-credentials: false
+2026-12-03T13:15:29.2359658Z   repository: gustavomhss/hugr-orchestra
+2026-12-03T13:15:29.2362982Z   token: ***
+2026-12-03T13:15:29.2363275Z   ssh-strict: true
+2026-12-03T13:15:29.2363563Z   ssh-user: git
+2026-12-03T13:15:29.2363840Z   clean: true
+2026-12-03T13:15:29.2364120Z   sparse-checkout-cone-mode: true
+2026-12-03T13:15:29.2364451Z   fetch-depth: 1
+2026-12-03T13:15:29.2364720Z   fetch-tags: false
+2026-12-03T13:15:29.2365005Z   show-progress: true
+2026-12-03T13:15:29.2365289Z   lfs: false
+2026-12-03T13:15:29.2365558Z   submodules: false
+2026-12-03T13:15:29.2365842Z   set-safe-directory: true
+2026-12-03T13:15:29.2366409Z env:
+2026-12-03T13:15:29.2366722Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:29.2367166Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:15:29.2367454Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:15:29.2367753Z ##[endgroup]
+2026-12-03T13:15:29.4754475Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-03T13:15:29.4756511Z ##[group]Getting Git version info
+2026-12-03T13:15:29.4757767Z Working directory is '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T13:15:29.4758836Z [command]/usr/bin/git version
+2026-12-03T13:15:29.4844538Z git version 2.56.1
+2026-12-03T13:15:29.4868613Z ##[endgroup]
+2026-12-03T13:15:29.4886792Z Temporarily overriding HOME='/home/runner/work/_temp/d36fc34b-dd4c-4506-aa7d-b1bddf0e1f57' before making global git config changes
+2026-12-03T13:15:29.4890391Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T13:15:29.4893402Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T13:15:29.4955260Z Deleting the contents of '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-03T13:15:29.4969191Z ##[group]Initializing the repository
+2026-12-03T13:15:29.4975994Z [command]/usr/bin/git init /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T13:15:29.5078015Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T13:15:29.5079396Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T13:15:29.5080445Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T13:15:29.5081260Z hint: call:
+2026-12-03T13:15:29.5082017Z hint:
+2026-12-03T13:15:29.5082610Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T13:15:29.5083211Z hint:
+2026-12-03T13:15:29.5083768Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T13:15:29.5084790Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T13:15:29.5085495Z hint:
+2026-12-03T13:15:29.5085880Z hint: 	git branch -m <name>
+2026-12-03T13:15:29.5086326Z hint:
+2026-12-03T13:15:29.5086952Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T13:15:29.5099241Z Initialized empty Git repository in /home/runner/work/hugr-orchestra/hugr-orchestra/.git/
+2026-12-03T13:15:29.5123819Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T13:15:29.5181716Z ##[endgroup]
+2026-12-03T13:15:29.5182498Z ##[group]Disabling automatic garbage collection
+2026-12-03T13:15:29.5183081Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T13:15:29.5216376Z ##[endgroup]
+2026-12-03T13:15:29.5217109Z ##[group]Setting up auth
+2026-12-03T13:15:29.5225045Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:15:29.5272876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:15:29.5679746Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:15:29.5726547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:15:29.6018021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:15:29.6068437Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:15:29.6333279Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T13:15:29.6386771Z ##[endgroup]
+2026-12-03T13:15:29.6387650Z ##[group]Fetching the repository
+2026-12-03T13:15:29.6399018Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:33.9390931Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-03T13:15:33.9391751Z  * branch              93e4c37fc05ca8456621738da76099919b83ebd5 -> FETCH_HEAD
+2026-12-03T13:15:33.9395297Z ##[endgroup]
+2026-12-03T13:15:33.9395769Z ##[group]Determining the checkout info
+2026-12-03T13:15:33.9397960Z ##[endgroup]
+2026-12-03T13:15:33.9405279Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T13:15:33.9479306Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T13:15:33.9523052Z ##[group]Checking out the ref
+2026-12-03T13:15:33.9529018Z [command]/usr/bin/git checkout --progress --force 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:34.9822566Z Updating files:  69% (12158/17566)
+2026-12-03T13:15:34.9943887Z Updating files:  70% (12297/17566)
+2026-12-03T13:15:35.0024535Z Updating files:  71% (12472/17566)
+2026-12-03T13:15:35.0138809Z Updating files:  72% (12648/17566)
+2026-12-03T13:15:35.0250995Z Updating files:  73% (12824/17566)
+2026-12-03T13:15:35.0374864Z Updating files:  74% (12999/17566)
+2026-12-03T13:15:35.0503837Z Updating files:  75% (13175/17566)
+2026-12-03T13:15:35.0648957Z Updating files:  76% (13351/17566)
+2026-12-03T13:15:35.0756876Z Updating files:  77% (13526/17566)
+2026-12-03T13:15:35.0868943Z Updating files:  78% (13702/17566)
+2026-12-03T13:15:35.1004378Z Updating files:  79% (13878/17566)
+2026-12-03T13:15:35.1145291Z Updating files:  80% (14053/17566)
+2026-12-03T13:15:35.1277887Z Updating files:  81% (14229/17566)
+2026-12-03T13:15:35.1383376Z Updating files:  82% (14405/17566)
+2026-12-03T13:15:35.1468648Z Updating files:  83% (14580/17566)
+2026-12-03T13:15:35.1564537Z Updating files:  84% (14756/17566)
+2026-12-03T13:15:35.1665769Z Updating files:  85% (14932/17566)
+2026-12-03T13:15:35.1765736Z Updating files:  86% (15107/17566)
+2026-12-03T13:15:35.1865355Z Updating files:  87% (15283/17566)
+2026-12-03T13:15:35.2014788Z Updating files:  88% (15459/17566)
+2026-12-03T13:15:35.2088962Z Updating files:  89% (15634/17566)
+2026-12-03T13:15:35.2165531Z Updating files:  90% (15810/17566)
+2026-12-03T13:15:35.2238326Z Updating files:  91% (15986/17566)
+2026-12-03T13:15:35.2312899Z Updating files:  92% (16161/17566)
+2026-12-03T13:15:35.2387633Z Updating files:  93% (16337/17566)
+2026-12-03T13:15:35.2465045Z Updating files:  94% (16513/17566)
+2026-12-03T13:15:35.2582249Z Updating files:  95% (16688/17566)
+2026-12-03T13:15:35.2709069Z Updating files:  96% (16864/17566)
+2026-12-03T13:15:35.2812265Z Updating files:  97% (17040/17566)
+2026-12-03T13:15:35.2918634Z Updating files:  98% (17215/17566)
+2026-12-03T13:15:35.3180285Z Updating files:  99% (17391/17566)
+2026-12-03T13:15:35.3180805Z Updating files: 100% (17566/17566)
+2026-12-03T13:15:35.3181236Z Updating files: 100% (17566/17566), done.
+2026-12-03T13:15:35.3362622Z Note: switching to '93e4c37fc05ca8456621738da76099919b83ebd5'.
+2026-12-03T13:15:35.3362940Z 
+2026-12-03T13:15:35.3363172Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T13:15:35.3364156Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T13:15:35.3364639Z state without impacting any branches by switching back to a branch.
+2026-12-03T13:15:35.3364918Z 
+2026-12-03T13:15:35.3365110Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T13:15:35.3365601Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T13:15:35.3365868Z 
+2026-12-03T13:15:35.3365980Z   git switch -c <new-branch-name>
+2026-12-03T13:15:35.3366159Z 
+2026-12-03T13:15:35.3366265Z Or undo this operation with:
+2026-12-03T13:15:35.3366435Z 
+2026-12-03T13:15:35.3366522Z   git switch -
+2026-12-03T13:15:35.3366659Z 
+2026-12-03T13:15:35.3366880Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T13:15:35.3367180Z 
+2026-12-03T13:15:35.3367406Z HEAD is now at 93e4c37f perf(omni): reuse channel buffer and diagnose PTY failures
+2026-12-03T13:15:35.3404216Z ##[endgroup]
+2026-12-03T13:15:35.3473009Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T13:15:35.3514519Z 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:35.3527252Z ##[group]Removing auth
+2026-12-03T13:15:35.3532617Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:15:35.3580813Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:15:35.3893339Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:15:35.3938542Z http.https://github.com/.extraheader
+2026-12-03T13:15:35.3947831Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T13:15:35.3994715Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:15:35.4297342Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:15:35.4352896Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:15:35.4638967Z ##[endgroup]
+2026-12-03T13:15:35.4907339Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-03T13:15:35.4907742Z with:
+2026-12-03T13:15:35.4907947Z   node-version: 22
+2026-12-03T13:15:35.4908164Z   always-auth: false
+2026-12-03T13:15:35.4908381Z   check-latest: false
+2026-12-03T13:15:35.4911195Z   token: ***
+2026-12-03T13:15:35.4911403Z env:
+2026-12-03T13:15:35.4911836Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:35.4912163Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:15:35.4912403Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:15:35.4912649Z ##[endgroup]
+2026-12-03T13:15:35.6412549Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-03T13:15:35.6417033Z (node:2437) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T13:15:35.6418159Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T13:15:35.6419828Z ##[group]Environment details
+2026-12-03T13:15:35.9980646Z node: v22.23.5
+2026-12-03T13:15:35.9981071Z npm: 10.9.9
+2026-12-03T13:15:35.9981353Z yarn: 1.22.22
+2026-12-03T13:15:35.9982280Z ##[endgroup]
+2026-12-03T13:15:36.0195115Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+2026-12-03T13:15:36.0195534Z with:
+2026-12-03T13:15:36.0195756Z   workspaces: native/omni -> target
+2026-12-03T13:15:36.0196030Z   key: full-qa-linux-x64
+2026-12-03T13:15:36.0196264Z   save-if: false
+2026-12-03T13:15:36.0196477Z   prefix-key: v0-rust
+2026-12-03T13:15:36.0196706Z   add-job-id-key: true
+2026-12-03T13:15:36.0196955Z   add-rust-environment-hash-key: true
+2026-12-03T13:15:36.0197230Z   cache-targets: true
+2026-12-03T13:15:36.0197451Z   cache-all-crates: false
+2026-12-03T13:15:36.0197701Z   cache-workspace-crates: false
+2026-12-03T13:15:36.0197964Z   cache-provider: github
+2026-12-03T13:15:36.0198192Z   cache-bin: true
+2026-12-03T13:15:36.0198405Z   lookup-only: false
+2026-12-03T13:15:36.0198619Z   cmd-format: {0}
+2026-12-03T13:15:36.0198823Z env:
+2026-12-03T13:15:36.0199098Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:36.0199421Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:15:36.0199679Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:15:36.0199925Z ##[endgroup]
+2026-12-03T13:15:45.5304594Z ##[group]Cache Configuration
+2026-12-03T13:15:45.5314313Z Cache Provider:
+2026-12-03T13:15:45.5314760Z     github
+2026-12-03T13:15:45.5315086Z Workspaces:
+2026-12-03T13:15:45.5315638Z     /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni
+2026-12-03T13:15:45.5316223Z Cache Paths:
+2026-12-03T13:15:45.5316559Z     /home/runner/.cargo/bin
+2026-12-03T13:15:45.5317036Z     /home/runner/.cargo/.crates.toml
+2026-12-03T13:15:45.5317539Z     /home/runner/.cargo/.crates2.json
+2026-12-03T13:15:45.5318011Z     /home/runner/.cargo/registry
+2026-12-03T13:15:45.5318414Z     /home/runner/.cargo/git
+2026-12-03T13:15:45.5319044Z     /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target
+2026-12-03T13:15:45.5319654Z Restore Key:
+2026-12-03T13:15:45.5345643Z     v0-rust-full-qa-linux-x64-full-qa-Linux-x64-8272a5e9
+2026-12-03T13:15:45.5346317Z Cache Key:
+2026-12-03T13:15:45.5346896Z     v0-rust-full-qa-linux-x64-full-qa-Linux-x64-8272a5e9-008eb10e
+2026-12-03T13:15:45.5347534Z .. Prefix:
+2026-12-03T13:15:45.5348000Z   - v0-rust-full-qa-linux-x64-full-qa-Linux-x64
+2026-12-03T13:15:45.5348559Z .. Environment considered:
+2026-12-03T13:15:45.5348955Z   - Rust Versions:
+2026-12-03T13:15:45.5349555Z     - 1.100.0 x86_64-unknown-linux-gnu 0ef1bc386059596dada8fb65b50425aab2ea637a
+2026-12-03T13:15:45.5350185Z   - CARGO_INCREMENTAL
+2026-12-03T13:15:45.5350573Z .. Lockfiles considered:
+2026-12-03T13:15:45.5351241Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/.cargo/config.toml
+2026-12-03T13:15:45.5362911Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/Cargo.toml
+2026-12-03T13:15:45.5363957Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.lock
+2026-12-03T13:15:45.5364973Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni/Cargo.toml
+2026-12-03T13:15:45.5366171Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture/Cargo.toml
+2026-12-03T13:15:45.5367279Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto/Cargo.toml
+2026-12-03T13:15:45.5368393Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service/Cargo.toml
+2026-12-03T13:15:45.5369540Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor/Cargo.toml
+2026-12-03T13:15:45.5370640Z   - /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml
+2026-12-03T13:15:45.5371844Z ##[endgroup]
+2026-12-03T13:15:45.5372017Z 
+2026-12-03T13:15:45.5372245Z ... Restoring cache ...
+2026-12-03T13:15:45.6801704Z No cache found.
+2026-12-03T13:15:45.6949142Z ##[group]Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
+2026-12-03T13:15:45.6949538Z with:
+2026-12-03T13:15:45.6949743Z   use-cache: true
+2026-12-03T13:15:45.6949984Z   cache-size-limit: 2048
+2026-12-03T13:15:45.6950212Z env:
+2026-12-03T13:15:45.6950460Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:45.6950781Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:15:45.6951011Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:15:45.6951323Z   CACHE_ON_FAILURE: false
+2026-12-03T13:15:45.6951785Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:15:45.6952015Z ##[endgroup]
+2026-12-03T13:15:45.9373546Z Using tool-cache: false
+2026-12-03T13:15:45.9382328Z Failed to read build.zig.zon (using latest): Error: ENOENT: no such file or directory, open 'build.zig.zon'
+2026-12-03T13:15:46.5558784Z Fetching zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T13:15:46.6861660Z Cache hit for: setup-zig-tarball-zig-x86_64-linux-0.17.1
+2026-12-03T13:15:47.5717411Z Received 57413921 of 57413921 (100.0%), 73.1 MBs/sec
+2026-12-03T13:15:47.5720025Z Cache Size: ~55 MB (57413921 B)
+2026-12-03T13:15:47.5759521Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b941833f-9b07-481e-8b70-2f00a44fbc3b/cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --use-compress-program unzstd
+2026-12-03T13:15:47.6622981Z Cache restored successfully
+2026-12-03T13:15:47.6698825Z Fetch took 1111 ms
+2026-12-03T13:15:47.6699626Z Extracting tarball zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T13:15:47.6844645Z [command]/usr/bin/tar xJ --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/34a9b494-c009-49af-8e02-db4b747c63f6 -f /home/runner/work/_temp/zig-x86_64-linux-0.17.1.tar.xz
+2026-12-03T13:15:51.7226314Z Extract took 4056 ms
+2026-12-03T13:15:51.7245325Z [command]/home/runner/work/_temp/34a9b494-c009-49af-8e02-db4b747c63f6/zig-x86_64-linux-0.17.1/zig version
+2026-12-03T13:15:51.7314979Z 0.17.1
+2026-12-03T13:15:51.7331104Z Resolved Zig version 0.17.1
+2026-12-03T13:15:51.7339133Z Attempting restore of Zig cache with prefix 'setup-zig-cache-v2-full_qa-zig-x86_64-linux-0.17.1--'
+2026-12-03T13:15:51.8608866Z Cache hit for restore-key: setup-zig-cache-v2-full_qa-zig-x86_64-linux-0.17.1--47106137112-1
+2026-12-03T13:15:52.3329086Z Received 18754114 of 18754114 (100.0%), 46.7 MBs/sec
+2026-12-03T13:15:52.3329939Z Cache Size: ~18 MB (18754114 B)
+2026-12-03T13:15:52.3379730Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c97e94d4-8db4-4b8e-9b28-763cd3f88272/cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --use-compress-program unzstd
+2026-12-03T13:15:52.4713912Z Cache restored successfully
+2026-12-03T13:15:52.4725728Z Cache hit (key 'setup-zig-cache-v2-full_qa-zig-x86_64-linux-0.17.1--47106137112-1'): populating Zig cache directory at /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:15:52.5014010Z ##[group]Run taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+2026-12-03T13:15:52.5014469Z with:
+2026-12-03T13:15:52.5014708Z   tool: cargo-zigbuild
+2026-12-03T13:15:52.5014956Z   checksum: true
+2026-12-03T13:15:52.5015187Z   fallback: cargo-binstall
+2026-12-03T13:15:52.5015435Z env:
+2026-12-03T13:15:52.5015698Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:52.5016059Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:15:52.5016293Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:15:52.5016556Z   CACHE_ON_FAILURE: false
+2026-12-03T13:15:52.5016812Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:15:52.5017187Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:15:52.5017725Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:15:52.5018119Z ##[endgroup]
+2026-12-03T13:15:52.5102585Z ##[start-action display=Run bail() {;id=__taiki-e_install-action.__run]
+2026-12-03T13:15:52.5145475Z ##[group]Run bail() {
+2026-12-03T13:15:52.5145838Z [36;1mbail() {[0m
+2026-12-03T13:15:52.5146164Z [36;1m  printf '::error::install-action: %s\n' "$*"[0m
+2026-12-03T13:15:52.5146531Z [36;1m  exit 1[0m
+2026-12-03T13:15:52.5146773Z [36;1m}[0m
+2026-12-03T13:15:52.5147195Z [36;1m# If /bin/sh is dash, environment variable containing % is not imported, but is fine[0m
+2026-12-03T13:15:52.5147802Z [36;1m# because it also means that it will not be exposed to subprocess.[0m
+2026-12-03T13:15:52.5148258Z [36;1mif /usr/bin/env | grep -Eq '^BASH_FUNC_'; then[0m
+2026-12-03T13:15:52.5148824Z [36;1m  bail 'bash function injection via BASH_FUNC_ environment variable is not allowed for security reasons'[0m
+2026-12-03T13:15:52.5149345Z [36;1mfi[0m
+2026-12-03T13:15:52.5149606Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-03T13:15:52.5149998Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-03T13:15:52.5150476Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-03T13:15:52.5150929Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-03T13:15:52.5151258Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-03T13:15:52.5151854Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-03T13:15:52.5152191Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-03T13:15:52.5152505Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-03T13:15:52.5152798Z [36;1m    else[0m
+2026-12-03T13:15:52.5153038Z [36;1m      apk --no-cache add bash[0m
+2026-12-03T13:15:52.5153309Z [36;1m    fi[0m
+2026-12-03T13:15:52.5153553Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-03T13:15:52.5153818Z [36;1m  else[0m
+2026-12-03T13:15:52.5154060Z [36;1m    bail 'this action requires bash'[0m
+2026-12-03T13:15:52.5154356Z [36;1m  fi[0m
+2026-12-03T13:15:52.5154550Z [36;1mfi[0m
+2026-12-03T13:15:52.5154848Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-03T13:15:52.5157374Z shell: /usr/bin/env -u ENV -u BASH_ENV -u CDPATH -u SHELLOPTS -u BASHOPTS /bin/sh -eu {0}
+2026-12-03T13:15:52.5157835Z env:
+2026-12-03T13:15:52.5158115Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:52.5158463Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:15:52.5158728Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:15:52.5159012Z   CACHE_ON_FAILURE: false
+2026-12-03T13:15:52.5159290Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:15:52.5159898Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:15:52.5160469Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:15:52.5160893Z   INPUT_TOOL: cargo-zigbuild
+2026-12-03T13:15:52.5161168Z   INPUT_CHECKSUM: true
+2026-12-03T13:15:52.5161598Z   INPUT_FALLBACK: cargo-binstall
+2026-12-03T13:15:52.5164635Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-03T13:15:52.5165097Z   ACTION_USER_AGENT: taiki-e/install-action (43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
+2026-12-03T13:15:52.5165576Z   RUNNER_OS: Linux
+2026-12-03T13:15:52.5166034Z   RUNNER_ARCH: X64
+2026-12-03T13:15:52.5166265Z ##[endgroup]
+2026-12-03T13:15:52.5340649Z info: host platform: x86_64_linux
+2026-12-03T13:15:52.5575216Z info: installing cargo-zigbuild@latest
+2026-12-03T13:15:52.5717468Z info: downloading https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.24.1/cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz
+2026-12-03T13:15:52.6725613Z info: verifying sha256 checksum for cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz
+2026-12-03T13:15:52.7654646Z info: cargo-zigbuild installed at /home/runner/.cargo/bin/cargo-zigbuild
+2026-12-03T13:15:52.7657519Z + cargo-zigbuild --version
+2026-12-03T13:15:52.7674966Z cargo-zigbuild 0.24.1
+2026-12-03T13:15:52.7676737Z 
+2026-12-03T13:15:52.7710604Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=260]
+2026-12-03T13:15:52.7716630Z ##[start-action display=Run Set-StrictMode -Version Latest;id=__taiki-e_install-action.__run_2]
+2026-12-03T13:15:52.7721962Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T13:15:52.7758944Z ##[group]Run rustup toolchain install --no-self-update
+2026-12-03T13:15:52.7759391Z [36;1mrustup toolchain install --no-self-update[0m
+2026-12-03T13:15:52.7759757Z [36;1mrustup target add x86_64-unknown-linux-musl[0m
+2026-12-03T13:15:52.7760094Z [36;1msudo apt-get update -qq[0m
+2026-12-03T13:15:52.7760481Z [36;1msudo apt-get install -y --no-install-recommends zsh strace[0m
+2026-12-03T13:15:52.7761070Z [36;1mfor omni_program in bash zsh pwsh node python3; do command -v "$omni_program" || exit 1; done[0m
+2026-12-03T13:15:52.7761902Z [36;1msudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0[0m
+2026-12-03T13:15:52.7813051Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:15:52.7813325Z env:
+2026-12-03T13:15:52.7813603Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:15:52.7813961Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:15:52.7814196Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:15:52.7814469Z   CACHE_ON_FAILURE: false
+2026-12-03T13:15:52.7814748Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:15:52.7815125Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:15:52.7815661Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:15:52.7816053Z ##[endgroup]
+2026-12-03T13:15:52.7933146Z info: using existing install for 1.98.0-x86_64-unknown-linux-gnu
+2026-12-03T13:15:52.8142621Z info: the active toolchain `1.98.0-x86_64-unknown-linux-gnu` has been installed
+2026-12-03T13:15:52.8143897Z info: it's active because: overridden by '/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml'
+2026-12-03T13:15:52.8807602Z info: downloading component rust-std
+2026-12-03T13:16:02.5814619Z Reading package lists...
+2026-12-03T13:16:02.9055767Z Building dependency tree...
+2026-12-03T13:16:02.9063273Z Reading state information...
+2026-12-03T13:16:03.0967764Z strace is already the newest version (6.8-0ubuntu2).
+2026-12-03T13:16:03.0968428Z strace set to manually installed.
+2026-12-03T13:16:03.0968792Z Suggested packages:
+2026-12-03T13:16:03.0969045Z   zsh-doc
+2026-12-03T13:16:03.1186571Z The following NEW packages will be installed:
+2026-12-03T13:16:03.1186989Z   zsh zsh-common
+2026-12-03T13:16:03.1416543Z 0 upgraded, 2 newly installed, 0 to remove and 82 not upgraded.
+2026-12-03T13:16:03.1417699Z Need to get 4985 kB of archives.
+2026-12-03T13:16:03.1418405Z After this operation, 19.1 MB of additional disk space will be used.
+2026-12-03T13:16:03.1419228Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T13:16:03.1658779Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 zsh-common all 5.9-6ubuntu2 [4173 kB]
+2026-12-03T13:16:03.2010339Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 zsh amd64 5.9-6ubuntu2 [812 kB]
+2026-12-03T13:16:03.5010967Z Fetched 4985 kB in 0s (61.8 MB/s)
+2026-12-03T13:16:03.5252963Z Selecting previously unselected package zsh-common.
+2026-12-03T13:16:03.5472772Z (Reading database ... 
+2026-12-03T13:16:03.5473699Z (Reading database ... 5%
+2026-12-03T13:16:03.5474461Z (Reading database ... 10%
+2026-12-03T13:16:03.5475052Z (Reading database ... 15%
+2026-12-03T13:16:03.5475621Z (Reading database ... 20%
+2026-12-03T13:16:03.5476063Z (Reading database ... 25%
+2026-12-03T13:16:03.5476542Z (Reading database ... 30%
+2026-12-03T13:16:03.5477214Z (Reading database ... 35%
+2026-12-03T13:16:03.5477855Z (Reading database ... 40%
+2026-12-03T13:16:03.5478442Z (Reading database ... 45%
+2026-12-03T13:16:03.5478863Z (Reading database ... 50%
+2026-12-03T13:16:03.5529690Z (Reading database ... 55%
+2026-12-03T13:16:03.6326222Z (Reading database ... 60%
+2026-12-03T13:16:03.7301596Z (Reading database ... 65%
+2026-12-03T13:16:03.9265842Z (Reading database ... 70%
+2026-12-03T13:16:04.0876967Z (Reading database ... 75%
+2026-12-03T13:16:04.2521343Z (Reading database ... 80%
+2026-12-03T13:16:04.3621919Z (Reading database ... 85%
+2026-12-03T13:16:04.4776337Z (Reading database ... 90%
+2026-12-03T13:16:04.5995161Z (Reading database ... 95%
+2026-12-03T13:16:04.5996121Z (Reading database ... 100%
+2026-12-03T13:16:04.5996821Z (Reading database ... 217196 files and directories currently installed.)
+2026-12-03T13:16:04.6045393Z Preparing to unpack .../zsh-common_5.9-6ubuntu2_all.deb ...
+2026-12-03T13:16:04.6146085Z Unpacking zsh-common (5.9-6ubuntu2) ...
+2026-12-03T13:16:04.8990762Z Selecting previously unselected package zsh.
+2026-12-03T13:16:04.9197536Z Preparing to unpack .../zsh_5.9-6ubuntu2_amd64.deb ...
+2026-12-03T13:16:04.9278749Z Unpacking zsh (5.9-6ubuntu2) ...
+2026-12-03T13:16:04.9901290Z Setting up zsh-common (5.9-6ubuntu2) ...
+2026-12-03T13:16:05.0093015Z Setting up zsh (5.9-6ubuntu2) ...
+2026-12-03T13:16:05.0197655Z Processing triggers for debianutils (5.17build1) ...
+2026-12-03T13:16:05.0772656Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-03T13:16:05.0791283Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T13:16:05.7285094Z 
+2026-12-03T13:16:05.7285763Z Running kernel seems to be up-to-date.
+2026-12-03T13:16:05.7286082Z 
+2026-12-03T13:16:05.7286251Z No services need to be restarted.
+2026-12-03T13:16:05.7286460Z 
+2026-12-03T13:16:05.7286619Z No containers need to be restarted.
+2026-12-03T13:16:05.7286826Z 
+2026-12-03T13:16:05.7287016Z No user sessions are running outdated binaries.
+2026-12-03T13:16:05.7287248Z 
+2026-12-03T13:16:05.7287554Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T13:16:06.9196186Z /usr/bin/bash
+2026-12-03T13:16:06.9196604Z /usr/bin/zsh
+2026-12-03T13:16:06.9196928Z /usr/bin/pwsh
+2026-12-03T13:16:06.9197404Z /opt/hostedtoolcache/node/22.23.5/x64/bin/node
+2026-12-03T13:16:06.9197915Z /usr/bin/python3
+2026-12-03T13:16:06.9270921Z kernel.apparmor_restrict_unprivileged_userns = 0
+2026-12-03T13:16:06.9320705Z ##[group]Run cargo build --locked --release --workspace --bins
+2026-12-03T13:16:06.9321186Z [36;1mcargo build --locked --release --workspace --bins[0m
+2026-12-03T13:16:06.9322204Z [36;1mcargo build --locked --release -p hugr-omni-node[0m
+2026-12-03T13:16:06.9322687Z [36;1mcargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target[0m
+2026-12-03T13:16:06.9369545Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:16:06.9369813Z env:
+2026-12-03T13:16:06.9370083Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:16:06.9370636Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:16:06.9370882Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:16:06.9371157Z   CACHE_ON_FAILURE: false
+2026-12-03T13:16:06.9371399Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:16:06.9372030Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:16:06.9372575Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:16:06.9373030Z ##[endgroup]
+2026-12-03T13:16:07.0020257Z     Updating crates.io index
+2026-12-03T13:16:07.1766206Z  Downloading crates ...
+2026-12-03T13:16:07.1998023Z   Downloaded cfg-if v1.0.5
+2026-12-03T13:16:07.2016315Z   Downloaded ctor v1.0.13
+2026-12-03T13:16:07.2046638Z   Downloaded bitflags v2.13.2
+2026-12-03T13:16:07.2093165Z   Downloaded bytes v1.12.1
+2026-12-03T13:16:07.2129419Z   Downloaded tokio-macros v2.7.2
+2026-12-03T13:16:07.2140195Z   Downloaded convert_case v0.12.0
+2026-12-03T13:16:07.2160077Z   Downloaded unicode-ident v1.0.26
+2026-12-03T13:16:07.2188630Z   Downloaded futures-sink v0.3.34
+2026-12-03T13:16:07.2197069Z   Downloaded futures v0.3.34
+2026-12-03T13:16:07.2247431Z   Downloaded itoa v1.0.18
+2026-12-03T13:16:07.2265188Z   Downloaded libloading v0.9.0
+2026-12-03T13:16:07.2289716Z   Downloaded futures-macro v0.3.34
+2026-12-03T13:16:07.2301854Z   Downloaded futures-task v0.3.34
+2026-12-03T13:16:07.2313741Z   Downloaded napi-sys v3.4.0
+2026-12-03T13:16:07.2324394Z   Downloaded napi-build v2.6.0
+2026-12-03T13:16:07.2337484Z   Downloaded rustc-hash v2.1.3
+2026-12-03T13:16:07.2350228Z   Downloaded zmij v1.0.23
+2026-12-03T13:16:07.2372418Z   Downloaded futures-core v0.3.34
+2026-12-03T13:16:07.2386071Z   Downloaded nohash-hasher v0.2.0
+2026-12-03T13:16:07.2395294Z   Downloaded slab v0.4.12
+2026-12-03T13:16:07.2407788Z   Downloaded futures-io v0.3.34
+2026-12-03T13:16:07.2416550Z   Downloaded futures-executor v0.3.34
+2026-12-03T13:16:07.2430382Z   Downloaded napi-derive v3.6.10
+2026-12-03T13:16:07.2446774Z   Downloaded pin-project-lite v0.2.17
+2026-12-03T13:16:07.2505786Z   Downloaded quote v1.0.47
+2026-12-03T13:16:07.2532865Z   Downloaded semver v1.0.28
+2026-12-03T13:16:07.2556265Z   Downloaded serde_derive v1.0.229
+2026-12-03T13:16:07.2587327Z   Downloaded futures-channel v0.3.34
+2026-12-03T13:16:07.2606289Z   Downloaded napi-derive-backend v6.1.4
+2026-12-03T13:16:07.2627558Z   Downloaded socket2 v0.6.5
+2026-12-03T13:16:07.2646226Z   Downloaded proc-macro2 v1.0.107
+2026-12-03T13:16:07.2676123Z   Downloaded serde_core v1.0.229
+2026-12-03T13:16:07.2704454Z   Downloaded memchr v2.8.3
+2026-12-03T13:16:07.2760178Z   Downloaded serde v1.0.229
+2026-12-03T13:16:07.2795773Z   Downloaded unicode-segmentation v1.13.3
+2026-12-03T13:16:07.2825700Z   Downloaded mio v1.2.3
+2026-12-03T13:16:07.2888603Z   Downloaded tokio-util v0.7.19
+2026-12-03T13:16:07.2970488Z   Downloaded futures-util v0.3.34
+2026-12-03T13:16:07.3103670Z   Downloaded serde_json v1.0.151
+2026-12-03T13:16:07.3177839Z   Downloaded sysinfo v0.39.6
+2026-12-03T13:16:07.3302458Z   Downloaded napi v3.14.0
+2026-12-03T13:16:07.3389585Z   Downloaded syn v3.0.6
+2026-12-03T13:16:07.3499840Z   Downloaded syn v2.0.119
+2026-12-03T13:16:07.3609142Z   Downloaded libc v0.2.189
+2026-12-03T13:16:07.4049066Z   Downloaded tokio v1.53.1
+2026-12-03T13:16:07.4702879Z    Compiling proc-macro2 v1.0.107
+2026-12-03T13:16:07.4703430Z    Compiling libc v0.2.189
+2026-12-03T13:16:07.4703890Z    Compiling unicode-ident v1.0.26
+2026-12-03T13:16:07.4704680Z    Compiling quote v1.0.47
+2026-12-03T13:16:07.5345778Z    Compiling serde_core v1.0.229
+2026-12-03T13:16:07.6336406Z    Compiling zmij v1.0.23
+2026-12-03T13:16:07.7832273Z    Compiling serde_json v1.0.151
+2026-12-03T13:16:07.8652846Z    Compiling memchr v2.8.3
+2026-12-03T13:16:08.5062891Z    Compiling syn v3.0.6
+2026-12-03T13:16:08.7783040Z    Compiling serde v1.0.229
+2026-12-03T13:16:09.1918080Z    Compiling itoa v1.0.18
+2026-12-03T13:16:09.2952769Z    Compiling sysinfo v0.39.6
+2026-12-03T13:16:09.3826925Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T13:16:10.3683401Z    Compiling omni-supervisor v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor)
+2026-12-03T13:16:12.3270197Z    Compiling serde_derive v1.0.229
+2026-12-03T13:16:13.1273963Z    Compiling omni-fixture v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture)
+2026-12-03T13:16:16.1113700Z    Compiling omni-service v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service)
+2026-12-03T13:16:18.6726341Z     Finished `release` profile [optimized] target(s) in 11.69s
+2026-12-03T13:16:18.7919234Z    Compiling futures-core v0.3.34
+2026-12-03T13:16:18.7919851Z    Compiling futures-sink v0.3.34
+2026-12-03T13:16:18.7932274Z    Compiling pin-project-lite v0.2.17
+2026-12-03T13:16:18.7955343Z    Compiling napi-build v2.6.0
+2026-12-03T13:16:18.8411255Z    Compiling futures-macro v0.3.34
+2026-12-03T13:16:18.8480493Z    Compiling futures-io v0.3.34
+2026-12-03T13:16:18.8833774Z    Compiling futures-channel v0.3.34
+2026-12-03T13:16:18.9759215Z    Compiling futures-task v0.3.34
+2026-12-03T13:16:19.0389500Z    Compiling slab v0.4.12
+2026-12-03T13:16:19.0903221Z    Compiling mio v1.2.3
+2026-12-03T13:16:19.1224190Z    Compiling socket2 v0.6.5
+2026-12-03T13:16:19.1832854Z    Compiling bytes v1.12.1
+2026-12-03T13:16:19.4874371Z    Compiling futures-util v0.3.34
+2026-12-03T13:16:19.7652863Z    Compiling napi-sys v3.4.0
+2026-12-03T13:16:19.8523110Z    Compiling cfg-if v1.0.5
+2026-12-03T13:16:19.8823321Z    Compiling unicode-segmentation v1.13.3
+2026-12-03T13:16:20.1399958Z    Compiling libloading v0.9.0
+2026-12-03T13:16:20.1512750Z    Compiling tokio v1.53.1
+2026-12-03T13:16:20.2778356Z    Compiling convert_case v0.12.0
+2026-12-03T13:16:20.3370310Z    Compiling napi v3.14.0
+2026-12-03T13:16:20.4332853Z    Compiling syn v2.0.119
+2026-12-03T13:16:20.5942862Z    Compiling semver v1.0.28
+2026-12-03T13:16:20.9850196Z    Compiling hugr-omni-node v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node)
+2026-12-03T13:16:21.1014502Z    Compiling ctor v1.0.13
+2026-12-03T13:16:21.1820331Z    Compiling bitflags v2.13.2
+2026-12-03T13:16:21.6024679Z    Compiling rustc-hash v2.1.3
+2026-12-03T13:16:21.6733723Z    Compiling nohash-hasher v0.2.0
+2026-12-03T13:16:22.4544272Z    Compiling futures-executor v0.3.34
+2026-12-03T13:16:22.7143121Z    Compiling futures v0.3.34
+2026-12-03T13:16:23.7302849Z    Compiling napi-derive-backend v6.1.4
+2026-12-03T13:16:25.4502798Z    Compiling tokio-util v0.7.19
+2026-12-03T13:16:26.0050435Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T13:16:26.5223149Z    Compiling napi-derive v3.6.10
+2026-12-03T13:16:37.7913226Z     Finished `release` profile [optimized] target(s) in 19.05s
+2026-12-03T13:16:37.8503078Z  Downloading crates ...
+2026-12-03T13:16:37.8748267Z   Downloaded unicode-ident v1.0.27
+2026-12-03T13:16:37.8784884Z   Downloaded itoa v1.0.19
+2026-12-03T13:16:37.8803077Z   Downloaded pin-project-lite v0.2.19
+2026-12-03T13:16:37.8913514Z   Downloaded bytes v1.12.2
+2026-12-03T13:16:37.8971257Z   Downloaded mio v1.2.5
+2026-12-03T13:16:37.9033922Z   Downloaded serde_json v1.0.154
+2026-12-03T13:16:37.9111631Z   Downloaded tokio-util v0.7.20
+2026-12-03T13:16:37.9195017Z   Downloaded syn v3.0.10
+2026-12-03T13:16:37.9306255Z   Downloaded libc v0.2.191
+2026-12-03T13:16:37.9792871Z   Downloaded tokio v1.54.1
+2026-12-03T13:16:38.0382198Z    Compiling unicode-ident v1.0.27
+2026-12-03T13:16:38.0382780Z    Compiling libc v0.2.191
+2026-12-03T13:16:38.0383196Z    Compiling bytes v1.12.2
+2026-12-03T13:16:38.0383661Z    Compiling pin-project-lite v0.2.19
+2026-12-03T13:16:38.0814950Z    Compiling serde_json v1.0.154
+2026-12-03T13:16:38.1022922Z    Compiling proc-macro2 v1.0.107
+2026-12-03T13:16:38.1746279Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T13:16:38.6572901Z    Compiling quote v1.0.47
+2026-12-03T13:16:38.8652927Z    Compiling syn v3.0.10
+2026-12-03T13:16:38.9947515Z    Compiling itoa v1.0.19
+2026-12-03T13:16:39.4478112Z    Compiling socket2 v0.6.5
+2026-12-03T13:16:39.5003176Z    Compiling mio v1.2.5
+2026-12-03T13:16:40.1681749Z    Compiling sysinfo v0.39.6
+2026-12-03T13:16:42.3943081Z    Compiling tokio-macros v2.7.2
+2026-12-03T13:16:42.5082956Z    Compiling serde_derive v1.0.229
+2026-12-03T13:16:42.7640133Z    Compiling tokio v1.54.1
+2026-12-03T13:16:44.2161856Z    Compiling serde v1.0.229
+2026-12-03T13:16:46.0038630Z    Compiling tokio-util v0.7.20
+2026-12-03T13:16:46.3143832Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T13:16:51.9793399Z    Compiling omni-qa v0.0.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T13:17:00.7229543Z     Finished `release` profile [optimized] target(s) in 22.89s
+2026-12-03T13:17:00.7335355Z ##[group]Run cargo build --locked -p omni-fixture
+2026-12-03T13:17:00.7335807Z [36;1mcargo build --locked -p omni-fixture[0m
+2026-12-03T13:17:00.7336217Z [36;1mcargo fmt --manifest-path qa/Cargo.toml -- --check[0m
+2026-12-03T13:17:00.7336802Z [36;1mcargo clippy --locked --manifest-path qa/Cargo.toml --target-dir target --all-targets -- -D warnings[0m
+2026-12-03T13:17:00.7337413Z [36;1mcargo test --locked --manifest-path qa/Cargo.toml --target-dir target[0m
+2026-12-03T13:17:00.7337904Z [36;1mnode --test qa/node/runner.test.mjs scripts/qa-ci.test.mjs[0m
+2026-12-03T13:17:00.7338418Z [36;1mpython3 -m py_compile scripts/qa-pty-diagnose.py scripts/qa_pty_cursor.py[0m
+2026-12-03T13:17:00.7338917Z [36;1mnode --check scripts/qa-pty-diagnose.mjs[0m
+2026-12-03T13:17:00.7386031Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:17:00.7386318Z env:
+2026-12-03T13:17:00.7386594Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:17:00.7386944Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:17:00.7387222Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:17:00.7387503Z   CACHE_ON_FAILURE: false
+2026-12-03T13:17:00.7387760Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:17:00.7388145Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:17:00.7388676Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:17:00.7389067Z ##[endgroup]
+2026-12-03T13:17:00.8034748Z    Compiling libc v0.2.189
+2026-12-03T13:17:01.5791925Z    Compiling omni-fixture v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-fixture)
+2026-12-03T13:17:01.9705097Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.19s
+2026-12-03T13:17:02.2230037Z    Compiling proc-macro2 v1.0.107
+2026-12-03T13:17:02.2230604Z    Compiling quote v1.0.47
+2026-12-03T13:17:02.2241244Z    Compiling unicode-ident v1.0.27
+2026-12-03T13:17:02.2242027Z    Compiling libc v0.2.191
+2026-12-03T13:17:02.2943053Z    Compiling serde_core v1.0.229
+2026-12-03T13:17:02.4008267Z     Checking bytes v1.12.2
+2026-12-03T13:17:02.4963224Z     Checking memchr v2.8.3
+2026-12-03T13:17:02.8184194Z    Compiling zmij v1.0.23
+2026-12-03T13:17:02.9694404Z     Checking pin-project-lite v0.2.19
+2026-12-03T13:17:03.0462640Z    Compiling syn v3.0.10
+2026-12-03T13:17:03.1072969Z     Checking futures-core v0.3.34
+2026-12-03T13:17:03.1712697Z    Compiling serde v1.0.229
+2026-12-03T13:17:03.3492661Z    Compiling serde_json v1.0.154
+2026-12-03T13:17:03.4493393Z     Checking futures-sink v0.3.34
+2026-12-03T13:17:03.5992791Z     Checking mio v1.2.5
+2026-12-03T13:17:03.7192979Z     Checking socket2 v0.6.5
+2026-12-03T13:17:03.8672765Z     Checking sysinfo v0.39.6
+2026-12-03T13:17:03.9673211Z     Checking omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T13:17:04.1525435Z     Checking itoa v1.0.19
+2026-12-03T13:17:05.4665320Z    Compiling tokio-macros v2.7.2
+2026-12-03T13:17:05.4665777Z    Compiling serde_derive v1.0.229
+2026-12-03T13:17:05.7599318Z     Checking tokio v1.54.1
+2026-12-03T13:17:08.1339502Z     Checking tokio-util v0.7.20
+2026-12-03T13:17:08.2553823Z     Checking hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T13:17:09.0087239Z     Checking omni-qa v0.0.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T13:17:10.0352958Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.87s
+2026-12-03T13:17:10.1327077Z    Compiling libc v0.2.191
+2026-12-03T13:17:10.1327584Z    Compiling bytes v1.12.2
+2026-12-03T13:17:10.1328112Z    Compiling pin-project-lite v0.2.19
+2026-12-03T13:17:10.1342267Z    Compiling memchr v2.8.3
+2026-12-03T13:17:10.1762694Z    Compiling serde_core v1.0.229
+2026-12-03T13:17:10.8002947Z    Compiling futures-sink v0.3.34
+2026-12-03T13:17:10.8496113Z    Compiling futures-core v0.3.34
+2026-12-03T13:17:10.8874517Z    Compiling zmij v1.0.23
+2026-12-03T13:17:10.9342916Z    Compiling itoa v1.0.19
+2026-12-03T13:17:11.0613522Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T13:17:11.1790803Z    Compiling mio v1.2.5
+2026-12-03T13:17:11.2353972Z    Compiling socket2 v0.6.5
+2026-12-03T13:17:11.4522948Z    Compiling sysinfo v0.39.6
+2026-12-03T13:17:11.7032915Z    Compiling tokio v1.54.1
+2026-12-03T13:17:12.4000668Z    Compiling serde_json v1.0.154
+2026-12-03T13:17:12.4001944Z    Compiling serde v1.0.229
+2026-12-03T13:17:14.8216665Z    Compiling tokio-util v0.7.20
+2026-12-03T13:17:15.0093457Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T13:17:17.4077908Z    Compiling omni-qa v0.0.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa)
+2026-12-03T13:17:20.0985993Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 10.02s
+2026-12-03T13:17:20.1025096Z      Running unittests src/main.rs (target/debug/deps/omni_qa-679ff8ba075e8cc3)
+2026-12-03T13:17:20.1039275Z 
+2026-12-03T13:17:20.1039516Z running 26 tests
+2026-12-03T13:17:23.1410956Z test control::tests::a_logged_pid_reused_by_a_stranger_is_never_taken_nor_killed ... ok
+2026-12-03T13:17:23.1412094Z test oracle::tests::a_parent_newer_than_its_child_never_adopts_it ... ok
+2026-12-03T13:17:23.1414008Z test oracle::tests::a_root_pid_reused_by_another_task_of_the_runner_is_never_the_first_task_s ... ok
+2026-12-03T13:17:23.1415057Z test oracle::tests::kill::a_same_second_replacement_without_the_marker_is_never_killed ... ok
+2026-12-03T13:17:23.1482429Z test oracle::tests::kill::an_expired_ask_kills_nothing ... ok
+2026-12-03T13:17:23.1483752Z test oracle::tests::kill::only_strong_evidence_confirmed_at_the_kill_kills ... ok
+2026-12-03T13:17:23.1485060Z test oracle::tests::kill::reap_kills_only_identities_confirmed_again ... ok
+2026-12-03T13:17:23.1486603Z test oracle::tests::leftovers_after_a_runner_ended_are_its_marked_processes_or_its_observed_descendants ... ok
+2026-12-03T13:17:23.1487715Z test oracle::tests::parse::linux_stat_and_environ ... ok
+2026-12-03T13:17:23.1489068Z test oracle::tests::parse::macos_ps_lines ... ok
+2026-12-03T13:17:23.1490455Z test oracle::tests::parse::windows_cim_lines ... ok
+2026-12-03T13:17:23.1491942Z test oracle::tests::strangers_whose_parent_exited_are_never_counted ... ok
+2026-12-03T13:17:23.1493646Z test oracle::tests::unix_proves_the_marker_the_groups_and_children_and_reports_an_exited_roots_group_as_incomplete ... ok
+2026-12-03T13:17:23.1494967Z test oracle::tests::windows_a_process_reusing_the_runner_s_pid_is_never_its_anchor ... ok
+2026-12-03T13:17:23.1496230Z test oracle::tests::windows_a_root_created_before_the_oracle_thread_started_is_still_the_task_s ... ok
+2026-12-03T13:17:23.1497652Z test oracle::tests::windows_a_run_root_s_short_leftover_is_proven_when_its_own_task_returns ... ok
+2026-12-03T13:17:23.1500013Z test oracle::tests::windows_proves_links_observed_while_alive_and_nothing_through_a_reused_pid ... ok
+2026-12-03T13:17:23.1501041Z test report::tests::a_clean_run_passes ... ok
+2026-12-03T13:17:23.1502686Z test report::tests::a_skipped_task_still_counts_for_k1_and_its_failures ... ok
+2026-12-03T13:17:23.1504111Z test report::tests::a_soak_whose_k1_was_not_observed_fails_k1_and_the_run ... ok
+2026-12-03T13:17:23.1505111Z test report::tests::k6_without_the_supervisor_before_or_after_is_not_measured ... ok
+2026-12-03T13:17:23.1506299Z test report::tests::leftovers_after_the_runner_ended_count_and_a_failed_final_observation_fails ... ok
+2026-12-03T13:17:23.1507326Z test rust::tests::lost_counts_missing_altered_and_extra_bytes ... ok
+2026-12-03T13:17:23.3114226Z test control::tests::a_wrongly_identified_stranger_is_never_signalled ... ok
+2026-12-03T13:17:27.1661597Z test control::tests::a_failed_identification_fails_the_control_and_leaves_nothing ... ok
+2026-12-03T13:17:28.1375410Z test invoke::tests::a_blocked_runners_descendants_are_counted_and_killed_after_its_limit ... ok
+2026-12-03T13:17:28.1376074Z 
+2026-12-03T13:17:28.1377122Z test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.03s
+2026-12-03T13:17:28.1377696Z 
+2026-12-03T13:17:28.1896528Z TAP version 13
+2026-12-03T13:17:28.2264779Z # Subtest: lost counts missing, altered and extra bytes
+2026-12-03T13:17:28.2299878Z ok 1 - lost counts missing, altered and extra bytes
+2026-12-03T13:17:28.2307834Z   ---
+2026-12-03T13:17:28.2308354Z   duration_ms: 0.895053
+2026-12-03T13:17:28.2309372Z   type: 'test'
+2026-12-03T13:17:28.2309747Z   ...
+2026-12-03T13:17:28.3247931Z # Subtest: complete full measurements and a real negative control qualify separately
+2026-12-03T13:17:28.3250354Z ok 2 - complete full measurements and a real negative control qualify separately
+2026-12-03T13:17:28.3251027Z   ---
+2026-12-03T13:17:28.3251332Z   duration_ms: 19.537892
+2026-12-03T13:17:28.3251792Z   type: 'test'
+2026-12-03T13:17:28.3252152Z   ...
+2026-12-03T13:17:28.3254837Z # Subtest: missing, duplicate and reordered invocations cannot hide behind a passing aggregate
+2026-12-03T13:17:28.3257373Z ok 3 - missing, duplicate and reordered invocations cannot hide behind a passing aggregate
+2026-12-03T13:17:28.3258796Z   ---
+2026-12-03T13:17:28.3259093Z   duration_ms: 10.201816
+2026-12-03T13:17:28.3259493Z   type: 'test'
+2026-12-03T13:17:28.3259906Z   ...
+2026-12-03T13:17:28.3262994Z # Subtest: a shortened agent loop or replaced task does not qualify full coverage
+2026-12-03T13:17:28.3264334Z ok 4 - a shortened agent loop or replaced task does not qualify full coverage
+2026-12-03T13:17:28.3264940Z   ---
+2026-12-03T13:17:28.3265228Z   duration_ms: 10.821726
+2026-12-03T13:17:28.3265600Z   type: 'test'
+2026-12-03T13:17:28.3265979Z   ...
+2026-12-03T13:17:28.3267566Z # Subtest: K6 requires all 1000 samples and both supervisor measurements
+2026-12-03T13:17:28.3268772Z ok 5 - K6 requires all 1000 samples and both supervisor measurements
+2026-12-03T13:17:28.3269323Z   ---
+2026-12-03T13:17:28.3269599Z   duration_ms: 14.177431
+2026-12-03T13:17:28.3269914Z   type: 'test'
+2026-12-03T13:17:28.3270202Z   ...
+2026-12-03T13:17:28.3273368Z # Subtest: partial or failed task observations and skipped Linux shells fail
+2026-12-03T13:17:28.3274668Z ok 6 - partial or failed task observations and skipped Linux shells fail
+2026-12-03T13:17:28.3275260Z   ---
+2026-12-03T13:17:28.3275577Z   duration_ms: 9.360313
+2026-12-03T13:17:28.3275929Z   type: 'test'
+2026-12-03T13:17:28.3276247Z   ...
+2026-12-03T13:17:28.3276867Z # Subtest: a missing or malformed end marker cannot qualify a partial stream
+2026-12-03T13:17:28.3277788Z ok 7 - a missing or malformed end marker cannot qualify a partial stream
+2026-12-03T13:17:28.3278360Z   ---
+2026-12-03T13:17:28.3278661Z   duration_ms: 4.163037
+2026-12-03T13:17:28.3279008Z   type: 'test'
+2026-12-03T13:17:28.3279310Z   ...
+2026-12-03T13:17:28.3280149Z # Subtest: the negative control requires real orphan records in both languages and all injected workloads
+2026-12-03T13:17:28.3284634Z ok 8 - the negative control requires real orphan records in both languages and all injected workloads
+2026-12-03T13:17:28.3285383Z   ---
+2026-12-03T13:17:28.3285683Z   duration_ms: 1.965329
+2026-12-03T13:17:28.3286032Z   type: 'test'
+2026-12-03T13:17:28.3286338Z   ...
+2026-12-03T13:17:28.3287475Z # Subtest: setup errors, crashes and timeouts are not successful negative controls
+2026-12-03T13:17:28.3288460Z ok 9 - setup errors, crashes and timeouts are not successful negative controls
+2026-12-03T13:17:28.3289078Z   ---
+2026-12-03T13:17:28.3289379Z   duration_ms: 2.2057
+2026-12-03T13:17:28.3289721Z   type: 'test'
+2026-12-03T13:17:28.3290032Z   ...
+2026-12-03T13:17:28.3290708Z # Subtest: source mismatch, failed oracle controls and KPI limits stay failures
+2026-12-03T13:17:28.3292016Z ok 10 - source mismatch, failed oracle controls and KPI limits stay failures
+2026-12-03T13:17:28.3294002Z   ---
+2026-12-03T13:17:28.3294317Z   duration_ms: 18.586695
+2026-12-03T13:17:28.3294671Z   type: 'test'
+2026-12-03T13:17:28.3295003Z   ...
+2026-12-03T13:17:28.3297298Z # Subtest: stdlib behavior remains a measured baseline rather than an Omni target
+2026-12-03T13:17:28.3298474Z ok 11 - stdlib behavior remains a measured baseline rather than an Omni target
+2026-12-03T13:17:28.3299301Z   ---
+2026-12-03T13:17:28.3299739Z   duration_ms: 4.651448
+2026-12-03T13:17:28.3300208Z   type: 'test'
+2026-12-03T13:17:28.3300579Z   ...
+2026-12-03T13:17:28.3394090Z 1..11
+2026-12-03T13:17:28.3394444Z # tests 11
+2026-12-03T13:17:28.3394748Z # suites 0
+2026-12-03T13:17:28.3395052Z # pass 11
+2026-12-03T13:17:28.3395345Z # fail 0
+2026-12-03T13:17:28.3395928Z # cancelled 0
+2026-12-03T13:17:28.3396324Z # skipped 0
+2026-12-03T13:17:28.3396651Z # todo 0
+2026-12-03T13:17:28.3397120Z # duration_ms 166.096605
+2026-12-03T13:17:28.4182719Z ##[group]Run node scripts/build-artifacts.mjs linux-x64-gnu
+2026-12-03T13:17:28.4183205Z [36;1mnode scripts/build-artifacts.mjs linux-x64-gnu[0m
+2026-12-03T13:17:28.4229889Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:17:28.4230163Z env:
+2026-12-03T13:17:28.4230435Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:17:28.4230785Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:17:28.4231019Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:17:28.4231287Z   CACHE_ON_FAILURE: false
+2026-12-03T13:17:28.4231758Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:17:28.4232141Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:17:28.4232680Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:17:28.4233070Z ##[endgroup]
+2026-12-03T13:17:28.4783626Z source proof {"headSHA":"93e4c37fc05ca8456621738da76099919b83ebd5","treeHash":"7efd3ed98bd124d21ef17c3e973ae0a7b2fedc06","omniTreeHash":"d0fdc1fb172de0582c5a7d49daef23bcc6a876c5"}
+2026-12-03T13:17:28.4785425Z $ rustup toolchain install --no-self-update
+2026-12-03T13:17:28.4846038Z info: using existing install for 1.98.0-x86_64-unknown-linux-gnu
+2026-12-03T13:17:28.5067798Z info: the active toolchain `1.98.0-x86_64-unknown-linux-gnu` has been installed
+2026-12-03T13:17:28.5068849Z info: it's active because: overridden by '/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml'
+2026-12-03T13:17:28.5093015Z $ rustup target add x86_64-unknown-linux-gnu x86_64-unknown-linux-musl
+2026-12-03T13:17:28.5762368Z info: component rust-std is up to date
+2026-12-03T13:17:28.5763417Z info: component rust-std for target x86_64-unknown-linux-musl is up to date
+2026-12-03T13:17:28.5811586Z $ cargo zigbuild --release -p hugr-omni-node --target x86_64-unknown-linux-gnu.2.17
+2026-12-03T13:17:28.8159208Z    Compiling proc-macro2 v1.0.107
+2026-12-03T13:17:28.8159803Z    Compiling unicode-ident v1.0.26
+2026-12-03T13:17:28.8160277Z    Compiling quote v1.0.47
+2026-12-03T13:17:28.8172923Z    Compiling libc v0.2.189
+2026-12-03T13:17:28.8753010Z    Compiling futures-sink v0.3.34
+2026-12-03T13:17:28.9272597Z    Compiling futures-core v0.3.34
+2026-12-03T13:17:28.9633047Z    Compiling pin-project-lite v0.2.17
+2026-12-03T13:17:29.0062885Z    Compiling memchr v2.8.3
+2026-12-03T13:17:29.0195775Z    Compiling napi-build v2.6.0
+2026-12-03T13:17:29.2922844Z    Compiling futures-channel v0.3.34
+2026-12-03T13:17:29.6462859Z    Compiling syn v3.0.6
+2026-12-03T13:17:29.6933519Z    Compiling slab v0.4.12
+2026-12-03T13:17:29.8292953Z    Compiling futures-io v0.3.34
+2026-12-03T13:17:29.9577826Z    Compiling futures-task v0.3.34
+2026-12-03T13:17:30.0643183Z    Compiling napi-sys v3.4.0
+2026-12-03T13:17:30.1333306Z    Compiling mio v1.2.3
+2026-12-03T13:17:30.1565058Z    Compiling socket2 v0.6.5
+2026-12-03T13:17:30.2962880Z    Compiling bytes v1.12.1
+2026-12-03T13:17:30.8233213Z    Compiling unicode-segmentation v1.13.3
+2026-12-03T13:17:31.1573491Z    Compiling cfg-if v1.0.5
+2026-12-03T13:17:31.1912832Z    Compiling libloading v0.9.0
+2026-12-03T13:17:31.2084276Z    Compiling convert_case v0.12.0
+2026-12-03T13:17:31.2232975Z    Compiling tokio v1.53.1
+2026-12-03T13:17:31.3849205Z    Compiling syn v2.0.119
+2026-12-03T13:17:31.4522806Z    Compiling napi v3.14.0
+2026-12-03T13:17:31.5503041Z    Compiling semver v1.0.28
+2026-12-03T13:17:31.8672858Z    Compiling sysinfo v0.39.6
+2026-12-03T13:17:33.5082944Z    Compiling futures-macro v0.3.34
+2026-12-03T13:17:34.1477094Z    Compiling futures-util v0.3.34
+2026-12-03T13:17:36.2542982Z    Compiling tokio-util v0.7.19
+2026-12-03T13:17:36.8004047Z    Compiling napi-derive-backend v6.1.4
+2026-12-03T13:17:36.8027819Z    Compiling hugr-omni-node v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node)
+2026-12-03T13:17:36.9143011Z    Compiling nohash-hasher v0.2.0
+2026-12-03T13:17:36.9682890Z    Compiling bitflags v2.13.2
+2026-12-03T13:17:37.2715821Z    Compiling futures-executor v0.3.34
+2026-12-03T13:17:37.4078835Z    Compiling futures v0.3.34
+2026-12-03T13:17:37.4472920Z    Compiling ctor v1.0.13
+2026-12-03T13:17:37.5323540Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T13:17:37.7582836Z    Compiling rustc-hash v2.1.3
+2026-12-03T13:17:38.3843632Z    Compiling hugr-omni v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/hugr-omni)
+2026-12-03T13:17:39.5992972Z    Compiling napi-derive v3.6.10
+2026-12-03T13:17:51.5254463Z     Finished `release` profile [optimized] target(s) in 22.77s
+2026-12-03T13:17:51.5343393Z $ cargo build --release -p omni-supervisor -p omni-service --target x86_64-unknown-linux-musl
+2026-12-03T13:17:51.6086603Z    Compiling proc-macro2 v1.0.107
+2026-12-03T13:17:51.6087219Z    Compiling quote v1.0.47
+2026-12-03T13:17:51.6088752Z    Compiling serde_core v1.0.229
+2026-12-03T13:17:51.6089331Z    Compiling libc v0.2.189
+2026-12-03T13:17:51.6268525Z    Compiling zmij v1.0.23
+2026-12-03T13:17:51.7553082Z    Compiling memchr v2.8.3
+2026-12-03T13:17:52.6682887Z    Compiling syn v3.0.6
+2026-12-03T13:17:52.6852873Z    Compiling serde v1.0.229
+2026-12-03T13:17:52.6993575Z    Compiling serde_json v1.0.151
+2026-12-03T13:17:53.0182845Z    Compiling itoa v1.0.18
+2026-12-03T13:17:53.0749174Z    Compiling sysinfo v0.39.6
+2026-12-03T13:17:53.2088631Z    Compiling omni-proto v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto)
+2026-12-03T13:17:54.0603506Z    Compiling omni-supervisor v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-supervisor)
+2026-12-03T13:17:55.0328553Z    Compiling serde_derive v1.0.229
+2026-12-03T13:17:58.5523747Z    Compiling omni-service v0.1.0 (/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-service)
+2026-12-03T13:18:01.3167453Z     Finished `release` profile [optimized] target(s) in 9.74s
+2026-12-03T13:18:01.4085213Z glibc floor proof linux-x64-gnu: GLIBC_2.17
+2026-12-03T13:18:01.4234468Z built linux-x64-gnu: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr_omni.node /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-supervisor /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-service
+2026-12-03T13:18:01.4354138Z ##[group]Run node scripts/qa-ci.mjs
+2026-12-03T13:18:01.4354495Z [36;1mnode scripts/qa-ci.mjs[0m
+2026-12-03T13:18:01.4401377Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:18:01.4401847Z env:
+2026-12-03T13:18:01.4402118Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:18:01.4402695Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:18:01.4402944Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:18:01.4403211Z   CACHE_ON_FAILURE: false
+2026-12-03T13:18:01.4403459Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:18:01.4403837Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:18:01.4404363Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:18:01.4404758Z ##[endgroup]
+2026-12-03T13:18:01.9741850Z qa-ci: starting full (existing measured budget 30 minutes)
+2026-12-03T13:28:10.0127004Z qa-ci: full FAIL: unexpected harness exit; setup errors and crashes do not qualify
+2026-12-03T13:28:10.0129207Z 
+2026-12-03T13:28:10.0129495Z 1 !== 0
+2026-12-03T13:28:10.0129692Z 
+2026-12-03T13:28:10.2507540Z qa-ci: starting negative (existing measured budget 6 minutes)
+2026-12-03T13:31:49.0391904Z qa-ci: negative FAIL: Omni task failed: the output ended before "QA42": " K-inStop.InformatipStop:Powershell0:1:80) [PerftrapStop:Po�ʔ]�ʔ]��c� T#�-�<� f���ʔ]�����Ѳ𤢱�Ѳ`�,��c����Pɔ]I�����c���c��ʔ]:���^V^CQA> "
+2026-12-03T13:31:49.3075262Z OMNI_FULL_QA_RECEIPT={"schema":"hugr-omni-full-qa-ci-v1","status":"fail","started":"2026-12-03T13:18:01.484Z","scope":"Linux x64 glibc full QA-A..E and K1/K2/K3/K5/K6/K7, Rust and Node; K4 and K8 remain separate","hosts":{"rust":"QA executable with the core statically linked; staged npm supervisor","node":"staged npm addon/supervisor through the checkout JS binding; clean installation is qualified separately"},"scheduling":{"sequential":true,"retries":0,"measuredBudgetsMinutes":{"full":30,"negativeQuick":6}},"github":{"repository":"gustavomhss/hugr-orchestra","runId":"47113788879","runAttempt":"1","job":"full-qa","sha":"c8ee968d0b2a50dbd079ae6c5606f71f768145df"},"phases":[{"name":"full","qualifying":true,"command":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","args":["--full","--no-k4","--lang","rust,ts"],"boundMs":2700000,"started":"2026-12-03T13:18:01.972Z","pass":false,"status":1,"signal":null,"elapsedMs":608021.334574,"finished":"2026-12-03T13:28:09.994Z","outputs":[{"name":"logs/rust-K6-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-K6-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-A-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-A-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-A-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-A-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-B-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-B-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-B-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-B-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-C-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-C-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-D-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-D-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-D-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-D-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-E-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-E-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-E-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/rust-QA-E-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-K6-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-K6-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-A-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-A-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-A-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-A-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-B-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-B-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-B-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-B-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-C-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-C-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-D-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-D-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-D-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-D-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-E-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-E-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-E-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/logs/ts-QA-E-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"report.json","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/report.json","bytes":752204,"sha256":"9b34c6c46af4f0d004c17966bd7bdffd09340acbba746c10cb1f8971526faee0"},{"name":"report.md","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/report.md","bytes":4144,"sha256":"6edf48bea78de3d7b17478272e25f7b591d6fa24522ae8e2daa5d3df94c1d269"},{"name":"stderr.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/stderr.log","bytes":1756,"sha256":"fa7ef4e7b11d11a4c7bbf3e3cf8b9363f5854ce4c4c898f1a34fbd935e4e2538"},{"name":"stdout.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/full/stdout.log","bytes":4145,"sha256":"8a21af2b503bb779a767d25f66a3e5bf2bbf12e7359afab7e8d2002cd7431c24"}],"error":"unexpected harness exit; setup errors and crashes do not qualify\n\n1 !== 0\n","identityAfter":{"qa":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","bytes":4076064,"sha256":"152e09d191018b8db829135c1826718b772c87f586ccbf3dd24f5f8f8ea07b30"},"fixture":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-fixture","bytes":675776,"sha256":"6b5d6557883015f02b6c47633bd94dac7b57952218d22cc8d72a1b09627a253a"},"supervisor":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-supervisor","bytes":1062080,"sha256":"a57187a60c11362ccefd904c78ee9010799a950ba75610f339ea359bf88bcc82"},"addon":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr_omni.node","bytes":2298776,"sha256":"a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1"},"node":{"path":"/opt/hostedtoolcache/node/22.23.5/x64/bin/node","bytes":124909296,"sha256":"2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"},"artifactProof":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/proof.json","bytes":1145,"sha256":"37cbe2316c788ec8c94b801710b7a498824178ac0201e16713ecd294e95aeb34"},"Cargo.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.lock","bytes":16956,"sha256":"6889700f78b74fc59b960bb990bdf613beca15f394a5deca1ade46f00d764bc9"},"Cargo.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.toml","bytes":1625,"sha256":"49e545268f839655573698ee7d2f1d606178b262fb376704360ea2e8d0e063c9"},"bindings/node/index.js":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/index.js","bytes":19964,"sha256":"642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d"},"qa/.gitignore":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.gitignore","bytes":24,"sha256":"8cebcbf4ab7b81e3c5d8619f33e8d76b226afb7fc5195d6e09f64bf47f01e46f"},"qa/Cargo.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.lock","bytes":10577,"sha256":"324a9e6dbb4ac328b6abe95e2abdb018e284b42d806e3578094d88e465157466"},"qa/Cargo.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.toml","bytes":821,"sha256":"9aaab7e4d7048e1fecd48b0b46bd9a9c206dfb9a8df7f7979c540602bda51772"},"qa/README.md":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/README.md","bytes":23340,"sha256":"245efb761f45bda6cc80c6fd7938ac291aee061825ee7c8f309ce59113e81db4"},"qa/installed-sdk/acceptance.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/acceptance.mjs","bytes":13202,"sha256":"eafe15ff875f8ae6e6e1dbd39e711127072f309722e5f5239cd7d3938b59bf61"},"qa/installed-sdk/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/fixture.py","bytes":9342,"sha256":"eade4c027a6e66abdee020977b5760c993874eef3366764dc4eec06961230ffc"},"qa/installed-sdk/identity.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/identity.mjs","bytes":6605,"sha256":"635030bc67cf55546bc19fc874cd6393ba85efd67e62dd4016ee1b88702e03ba"},"qa/installed-sdk/worker-policy.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/worker-policy.mjs","bytes":8296,"sha256":"c07bdeda17c3e030209c48543e48a4ecc765cd9e56625095dab680c0c3dd3ba5"},"qa/node/arm.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/arm.mjs","bytes":9784,"sha256":"61d223cc97e3b30687017ac0ed42fd06b1bb9f5e3a220d8469251c495b521b7a"},"qa/node/perf.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/perf.mjs","bytes":5369,"sha256":"3c6bcd5d3f4c1163076dbda0675ee7d587d3c0bad28e1f65963058561726e0d3"},"qa/node/qa.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/qa.mjs","bytes":1408,"sha256":"28867687b8e0299bc6f99afffbf8ebaa8c262af8cf3d1c53a205dbe256e092ca"},"qa/node/runner.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.mjs","bytes":8023,"sha256":"9efd689bceb0a7f04b3e549fe339d8c1cceac40c73403130d61b4aa78a1d9e6b"},"qa/node/runner.test.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.test.mjs","bytes":573,"sha256":"1faed3816a0a3ef3fe4279ba06cb48ea48cddf80de0b19fbfe816564b03e5d54"},"qa/node/workloads.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/workloads.mjs","bytes":10654,"sha256":"dd7377972d128a75c7416fdd722fc74f44e475c3ca4c0f63ec193fc27041b49b"},"qa/pins/semver-workspace.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/pins/semver-workspace.lock","bytes":3016,"sha256":"68ff54324f7d40ff84e1ea6898d8b38129df2558524326133914bbe22cec144e"},"qa/run":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/run","bytes":366,"sha256":"fcc319852eb136e2c40f1361e713ae8849feed6e7f712a03330ab93bf8c6d85b"},"qa/run.ps1":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/run.ps1","bytes":570,"sha256":"3fe80b17cd9dcbb473c7c33edeeff842f41b9d12f4fc5531a76257d98907250e"},"qa/session-installed/agent.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/agent.py","bytes":6715,"sha256":"1f973650e012cad15334ce7150bd3bd87720e14b96e7a03289d3a631fa0ffc6f"},"qa/session-installed/context.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/context.py","bytes":11633,"sha256":"7c98ecd90fbc5faf8a1d5f3c20cfeec5f7dfc54d791d740281652c30ff844111"},"qa/session-installed/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/fixture.py","bytes":5604,"sha256":"2a268502b4a13f8a207c2d3f03191fbddc829b419b48c9f6072c2768941da673"},"qa/session-installed/lifecycle.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/lifecycle.py","bytes":8060,"sha256":"9f94e41afbae4651e2a1674927eac8491cf12652b8015ca5d006ecb92804c448"},"qa/session-installed/run.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/run.py","bytes":7099,"sha256":"8ad8b8e6496fe175867a409f54a9100c0398e134f266d036c4bd8067c774648e"},"qa/session-installed/shell.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/shell.py","bytes":12913,"sha256":"580310a72568c1adfddc964bdac35914d0b40f2204224f88fc2a3bd24cebfa17"},"qa/session-installed/terminal.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/terminal.py","bytes":6162,"sha256":"0d697eaac24a3fa3fb83c1237890998dd9ab1c916221360a9662e0ec7edb12ce"},"qa/session-installed/terminal_cases.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/terminal_cases.py","bytes":2118,"sha256":"bbc609bcad52f50e9f845fe653f66fb381dbab0fa45f16222fe26e7914f01176"},"qa/session-proof/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/fixture.py","bytes":3223,"sha256":"d5388b21941ce2620faef88335768a6a7c0493e3f0c9cc3322d57d553fe392fb"},"qa/session-proof/probe.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/probe.py","bytes":12184,"sha256":"d20e5049703d49929282be59e9e7dd0042a2cc0da6c4b794d6c66dd71a238617"},"qa/session-proof/support.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/support.py","bytes":9031,"sha256":"3d2f0b2314995b7aeadc0740e5fce812d4872712a007e06a3d8d27012b3d3687"},"qa/session-proof/support_test.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/support_test.py","bytes":6378,"sha256":"23bcd3ec8cc3d27fc6601905512cb5cb3115d047d853f7f1e3e4e242e957a7d9"},"qa/src/bounded.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/bounded.rs","bytes":2450,"sha256":"80b21d8d14c55159a7a17f45df50cc89831a4a36b4414b8587c26cb2775f2972"},"qa/src/control.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/control.rs","bytes":15734,"sha256":"e0718f177e2c533c63ef59317c9188695342366251694e54e3c1b7d3fdba998e"},"qa/src/control/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/control/tests.rs","bytes":6062,"sha256":"23c33aadf6098c80e81da70ba03f5f9c9e7a30768c997830c0401dbf3972dbc7"},"qa/src/fetch.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/fetch.rs","bytes":6519,"sha256":"596e0cd7d2e6d956191e3b5a81b8b2d21939d4b1e70248cd2060a038d2bfa5ea"},"qa/src/invoke.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/invoke.rs","bytes":8465,"sha256":"35057541013833bd244b7b93a4c5537eb136a50bc76505a230ded8e5c3d03579"},"qa/src/main.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/main.rs","bytes":1150,"sha256":"83546464d59ef5c3ccdaf164ce548e0da39f6d3c3850f6ed877053dad4f650e2"},"qa/src/oracle/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/mod.rs","bytes":10889,"sha256":"a5bc9693d9f367b96ba7251ffabd1257362f5f12cd06d73e5a48113403e98353"},"qa/src/oracle/rules.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/rules.rs","bytes":13888,"sha256":"f777b88e7166782449632b05e1de85f25de8f9e6bae64ab07f163fb1f67cf7da"},"qa/src/oracle/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests.rs","bytes":13995,"sha256":"7810fe083288440fe5531a942175a72417be41b6342f6351e06c243aed7a7052"},"qa/src/oracle/tests/kill.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests/kill.rs","bytes":5658,"sha256":"915b4aa82761c4ba610fe2773c323a235d7421c892f14b188961d5c3b4cb7bf9"},"qa/src/oracle/tests/parse.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests/parse.rs","bytes":3377,"sha256":"b6421f35b81cc6d0f509c90816915b4b96be936352b17434549d673ad3683074"},"qa/src/oracle/unix.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/unix.rs","bytes":8309,"sha256":"5fcee943c1618bc36d8f241ef54290e9f20abc73a7d673da8ef5e2a6bcee1553"},"qa/src/oracle/watch.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/watch.rs","bytes":8763,"sha256":"086de22b1a8b97514734e7b60fbd8ddeef700ddfde7a61df8fff723654db2be8"},"qa/src/oracle/windows.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/windows.rs","bytes":3462,"sha256":"23cd63d727d7c21c3e4792d22b4f968b601c1c6bae90c75c486dfe5929f0a52e"},"qa/src/plan.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/plan.rs","bytes":9449,"sha256":"9f05f2ccd45061b3fddab5e06398146d80b2a935e70a07723b39ddfbc50422a2"},"qa/src/record.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/record.rs","bytes":2556,"sha256":"37fc186e8de69a08c5dc42a54797eedeab67f085ba4ea055c9321706a2f4ba56"},"qa/src/report/kpis.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/kpis.rs","bytes":8563,"sha256":"10d96f7cbc099256f2a83c7cbc945f318c3bdceddff5a8910a93e600b4e71434"},"qa/src/report/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/mod.rs","bytes":12107,"sha256":"1e76abad93789d98ae53c97f3e8550284b38b95148b02c56cc33d2deb1565750"},"qa/src/report/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/tests.rs","bytes":4332,"sha256":"4156b4e3ff46db906de7f56d8831992843d75c07889718074cb8c1dd8815605f"},"qa/src/rust/agent.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/agent.rs","bytes":4062,"sha256":"57b66c20b46feaf6ddd500fda49901ef4da17a8364dc8e367ac19e32358a82ca"},"qa/src/rust/arm.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/arm.rs","bytes":9989,"sha256":"2c4bfb15e0b42687756a2054c2a688ed12b2c5a7a4d6fc2626652ec23ddb147d"},"qa/src/rust/arm/seen.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/arm/seen.rs","bytes":1906,"sha256":"88724f1be352ae205118548047798a0a9b70893e05f9aa429d18ad0ffe08c0fc"},"qa/src/rust/ask.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/ask.rs","bytes":3096,"sha256":"615a0f4311e5070e0944db0fd0ffe2bc7b2546d5910c8c4ea4729d2ffeb84932"},"qa/src/rust/misbehave.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/misbehave.rs","bytes":8787,"sha256":"e48b620964cd6e86485628c0885ceddbf67a92069bfbce0ce19adfa11e9a1421"},"qa/src/rust/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/mod.rs","bytes":11777,"sha256":"f12640a3acbcb259033d49a402d9306e74c228a49ea4017290a379023d8afe76"},"qa/src/rust/perf.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/perf.rs","bytes":7868,"sha256":"e8f6a6e8595c146750322b7ca6b0ea3a23e3a682d8ae6f5136b2990b428ace32"},"qa/src/rust/stdlib.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/stdlib.rs","bytes":6623,"sha256":"ca0785dd3543e420ace41530c6d8cead0b896802147a20ad6d32511db8cabd1d"},"qa/src/rust/suites.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/suites.rs","bytes":6102,"sha256":"3fd633bfb67894ffa970aa286e856e0b4bfdf89bdb6d25494b8f2dfcbe5c46db"},"qa/src/rust/term.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/term.rs","bytes":3281,"sha256":"47e4b45ee075fa9605ca4ee6e326f06953d1648598642fec81a1ecbb8338c134"},"qa/src/setup.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/setup.rs","bytes":5777,"sha256":"63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8"},"qa/vite/README.md":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/README.md","bytes":989,"sha256":"c3ae040322f6bb11ade768532073ae7645c8f56549f0d923e91e78b6a5bb31c3"},"qa/vite/package-lock.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/package-lock.json","bytes":34825,"sha256":"e6cdcb0991dcd4b0cdfe3b745271a304ec130d791378faa186d2ac7c9bb0904b"},"qa/vite/package.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/package.json","bytes":171,"sha256":"edd7d78cb2feec3e1ac8bc47854cdd1ef6aea94af02b36c3fc98756dc14b95b7"},"qa/workloads/agent.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/workloads/agent.json","bytes":1761,"sha256":"eec885f9f752c2c809d895cc3af845d0a0e6a0050a72a38895b4ce45ad25bb27"},"qa/workloads/shells.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/workloads/shells.json","bytes":3001,"sha256":"c16fd18e38092cdb13d9184b71af1cb28d038f7cb9adaede38785dab93ed6861"},"rust-toolchain.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml","bytes":66,"sha256":"07487db9d6b45de2f308f9fb578c9c46041381c3ee44ef782eca64150a394772"},"scripts/k4-ci.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/k4-ci.mjs","bytes":11778,"sha256":"f7d42df4b55ef9fb265c6775a083802bbfe1647a70bffff4b5e48ff7493c03a6"},"scripts/qa-ci.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci.mjs","bytes":7546,"sha256":"d03d741972a6de495d5192cf2a1693d33fee79b0bcd05a244918f5a3a3fb35fe"},"scripts/qa-ci/identity.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci/identity.mjs","bytes":3899,"sha256":"d6fcbd2e0130f98e864e1eaa9d717112a083f78efd99783a0c3776f3eff362ab"},"scripts/qa-ci/qualification.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci/qualification.mjs","bytes":8520,"sha256":"32126445824ea2299370368c5e5542a02c5674f5505842ded1854206b98a0897"}},"sourceAfter":{"head":"93e4c37fc05ca8456621738da76099919b83ebd5","tree":"7efd3ed98bd124d21ef17c3e973ae0a7b2fedc06","omniTree":"d0fdc1fb172de0582c5a7d49daef23bcc6a876c5","prefix":"native/omni"},"workloads":{"commits":{"semver":"3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b","commander":"bd4ae263f6966183f3c9e8b105fb5ae3c568c047"},"files":{"semverLock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/Cargo.lock","bytes":3016,"sha256":"68ff54324f7d40ff84e1ea6898d8b38129df2558524326133914bbe22cec144e"},"commanderLock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/commander/package-lock.json","bytes":246115,"sha256":"682c6998e0cb8331cbf6558e4f49c3212ec2001764d66a4bf3ac187c14a674aa"},"viteManifest":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/vite/package.json","bytes":171,"sha256":"edd7d78cb2feec3e1ac8bc47854cdd1ef6aea94af02b36c3fc98756dc14b95b7"},"viteLock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/vite/package-lock.json","bytes":34825,"sha256":"e6cdcb0991dcd4b0cdfe3b745271a304ec130d791378faa186d2ac7c9bb0904b"}},"offlineTaskPolicy":{"cargo":"CARGO_NET_OFFLINE=true","npm":"npm_config_offline=true"}}},{"name":"negative","qualifying":false,"command":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","args":["--quick","--no-k4","--lang","rust,ts","--inject-orphan"],"boundMs":720000,"started":"2026-12-03T13:28:10.250Z","pass":false,"status":1,"signal":null,"elapsedMs":218781.97793399997,"finished":"2026-12-03T13:31:49.032Z","outputs":[{"name":"logs/rust-K6-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-K6-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-A-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-A-omni.log","bytes":47,"sha256":"ac7bef1c6e5957a37386f91ccf6e5a67757d6ef0d97f2f6cc6b47f57c5ceb87f"},{"name":"logs/rust-QA-A-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-A-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-B-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-B-omni.log","bytes":47,"sha256":"69b1f5f2635080ad2ac01deaf4f6d47eb4bf9aee8cd96dec0308db42e91a9a2c"},{"name":"logs/rust-QA-B-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-B-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-C-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-C-omni.log","bytes":47,"sha256":"b39c0358cbabd366c88308302896416fdf9d27dd49cf37e6d6a2a6931eb8af3d"},{"name":"logs/rust-QA-D-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-D-omni.log","bytes":47,"sha256":"4f22ea90f0ab621275992094b0bbf6abf96a6bb7d21eb0c287cd16582c532ecb"},{"name":"logs/rust-QA-D-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-D-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/rust-QA-E-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-E-omni.log","bytes":47,"sha256":"ab123bdf47712e3187615fa1be78b9fa65a677aca5b0e29b2ccb10a7782eb12e"},{"name":"logs/rust-QA-E-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/rust-QA-E-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-K6-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-K6-omni.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-A-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-A-omni.log","bytes":42,"sha256":"5f56017bfadf288842b2afce61509f12298dc66c1ef67de0c4c6c7ade84ccf0c"},{"name":"logs/ts-QA-A-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-A-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-B-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-B-omni.log","bytes":42,"sha256":"759740616773f2d0f551a192f96af7826af6ab88892826f69c7fed3a7585903f"},{"name":"logs/ts-QA-B-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-B-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-C-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-C-omni.log","bytes":42,"sha256":"320373fb636f4967c20441f89d30f2fc7134de15127bae231a1ee0fa44a20333"},{"name":"logs/ts-QA-D-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-D-omni.log","bytes":42,"sha256":"a5aa1e7840c07a584e5885b575c874d8fdbffd3abdfbd7586013c9d3d87b2ee5"},{"name":"logs/ts-QA-D-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-D-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"logs/ts-QA-E-omni.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-E-omni.log","bytes":42,"sha256":"6bfafa8e0668264b09df93465c025542c2273e9de02b3127e75b1a7894e01726"},{"name":"logs/ts-QA-E-std.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/logs/ts-QA-E-std.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"name":"report.json","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/report.json","bytes":260109,"sha256":"6cf774d4b537f970e7116609964e9f263cb298a2365de6c0622968c315866388"},{"name":"report.md","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/report.md","bytes":4002,"sha256":"05b5221dddfc33ab94bac065cc2a07e76d078ca78d8fad9b71e4528ad3193c06"},{"name":"stderr.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/stderr.log","bytes":1191,"sha256":"3d4d9f25f33340818ed52e8e031418e3b1f84ffb2fd14afbac760b5f66b33f27"},{"name":"stdout.log","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/qa-ci/negative/stdout.log","bytes":4003,"sha256":"d71884185e8ba71dea14f96cab7547b32fcce7dc366825fefb81ad6368490a91"}],"error":"Omni task failed: the output ended before \"QA42\": \" K-inStop.InformatipStop:Powershell0:1:80) [PerftrapStop:Po�ʔ]�ʔ]��c� T#�-�<� f���ʔ]�����Ѳ𤢱�Ѳ`�,��c����Pɔ]I�����c���c��ʔ]:���^V^CQA> \"","identityAfter":{"qa":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","bytes":4076064,"sha256":"152e09d191018b8db829135c1826718b772c87f586ccbf3dd24f5f8f8ea07b30"},"fixture":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-fixture","bytes":675776,"sha256":"6b5d6557883015f02b6c47633bd94dac7b57952218d22cc8d72a1b09627a253a"},"supervisor":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-supervisor","bytes":1062080,"sha256":"a57187a60c11362ccefd904c78ee9010799a950ba75610f339ea359bf88bcc82"},"addon":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr_omni.node","bytes":2298776,"sha256":"a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1"},"node":{"path":"/opt/hostedtoolcache/node/22.23.5/x64/bin/node","bytes":124909296,"sha256":"2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"},"artifactProof":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/proof.json","bytes":1145,"sha256":"37cbe2316c788ec8c94b801710b7a498824178ac0201e16713ecd294e95aeb34"},"Cargo.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.lock","bytes":16956,"sha256":"6889700f78b74fc59b960bb990bdf613beca15f394a5deca1ade46f00d764bc9"},"Cargo.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.toml","bytes":1625,"sha256":"49e545268f839655573698ee7d2f1d606178b262fb376704360ea2e8d0e063c9"},"bindings/node/index.js":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/index.js","bytes":19964,"sha256":"642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d"},"qa/.gitignore":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.gitignore","bytes":24,"sha256":"8cebcbf4ab7b81e3c5d8619f33e8d76b226afb7fc5195d6e09f64bf47f01e46f"},"qa/Cargo.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.lock","bytes":10577,"sha256":"324a9e6dbb4ac328b6abe95e2abdb018e284b42d806e3578094d88e465157466"},"qa/Cargo.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.toml","bytes":821,"sha256":"9aaab7e4d7048e1fecd48b0b46bd9a9c206dfb9a8df7f7979c540602bda51772"},"qa/README.md":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/README.md","bytes":23340,"sha256":"245efb761f45bda6cc80c6fd7938ac291aee061825ee7c8f309ce59113e81db4"},"qa/installed-sdk/acceptance.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/acceptance.mjs","bytes":13202,"sha256":"eafe15ff875f8ae6e6e1dbd39e711127072f309722e5f5239cd7d3938b59bf61"},"qa/installed-sdk/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/fixture.py","bytes":9342,"sha256":"eade4c027a6e66abdee020977b5760c993874eef3366764dc4eec06961230ffc"},"qa/installed-sdk/identity.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/identity.mjs","bytes":6605,"sha256":"635030bc67cf55546bc19fc874cd6393ba85efd67e62dd4016ee1b88702e03ba"},"qa/installed-sdk/worker-policy.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/worker-policy.mjs","bytes":8296,"sha256":"c07bdeda17c3e030209c48543e48a4ecc765cd9e56625095dab680c0c3dd3ba5"},"qa/node/arm.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/arm.mjs","bytes":9784,"sha256":"61d223cc97e3b30687017ac0ed42fd06b1bb9f5e3a220d8469251c495b521b7a"},"qa/node/perf.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/perf.mjs","bytes":5369,"sha256":"3c6bcd5d3f4c1163076dbda0675ee7d587d3c0bad28e1f65963058561726e0d3"},"qa/node/qa.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/qa.mjs","bytes":1408,"sha256":"28867687b8e0299bc6f99afffbf8ebaa8c262af8cf3d1c53a205dbe256e092ca"},"qa/node/runner.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.mjs","bytes":8023,"sha256":"9efd689bceb0a7f04b3e549fe339d8c1cceac40c73403130d61b4aa78a1d9e6b"},"qa/node/runner.test.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.test.mjs","bytes":573,"sha256":"1faed3816a0a3ef3fe4279ba06cb48ea48cddf80de0b19fbfe816564b03e5d54"},"qa/node/workloads.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/workloads.mjs","bytes":10654,"sha256":"dd7377972d128a75c7416fdd722fc74f44e475c3ca4c0f63ec193fc27041b49b"},"qa/pins/semver-workspace.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/pins/semver-workspace.lock","bytes":3016,"sha256":"68ff54324f7d40ff84e1ea6898d8b38129df2558524326133914bbe22cec144e"},"qa/run":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/run","bytes":366,"sha256":"fcc319852eb136e2c40f1361e713ae8849feed6e7f712a03330ab93bf8c6d85b"},"qa/run.ps1":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/run.ps1","bytes":570,"sha256":"3fe80b17cd9dcbb473c7c33edeeff842f41b9d12f4fc5531a76257d98907250e"},"qa/session-installed/agent.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/agent.py","bytes":6715,"sha256":"1f973650e012cad15334ce7150bd3bd87720e14b96e7a03289d3a631fa0ffc6f"},"qa/session-installed/context.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/context.py","bytes":11633,"sha256":"7c98ecd90fbc5faf8a1d5f3c20cfeec5f7dfc54d791d740281652c30ff844111"},"qa/session-installed/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/fixture.py","bytes":5604,"sha256":"2a268502b4a13f8a207c2d3f03191fbddc829b419b48c9f6072c2768941da673"},"qa/session-installed/lifecycle.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/lifecycle.py","bytes":8060,"sha256":"9f94e41afbae4651e2a1674927eac8491cf12652b8015ca5d006ecb92804c448"},"qa/session-installed/run.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/run.py","bytes":7099,"sha256":"8ad8b8e6496fe175867a409f54a9100c0398e134f266d036c4bd8067c774648e"},"qa/session-installed/shell.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/shell.py","bytes":12913,"sha256":"580310a72568c1adfddc964bdac35914d0b40f2204224f88fc2a3bd24cebfa17"},"qa/session-installed/terminal.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/terminal.py","bytes":6162,"sha256":"0d697eaac24a3fa3fb83c1237890998dd9ab1c916221360a9662e0ec7edb12ce"},"qa/session-installed/terminal_cases.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/terminal_cases.py","bytes":2118,"sha256":"bbc609bcad52f50e9f845fe653f66fb381dbab0fa45f16222fe26e7914f01176"},"qa/session-proof/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/fixture.py","bytes":3223,"sha256":"d5388b21941ce2620faef88335768a6a7c0493e3f0c9cc3322d57d553fe392fb"},"qa/session-proof/probe.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/probe.py","bytes":12184,"sha256":"d20e5049703d49929282be59e9e7dd0042a2cc0da6c4b794d6c66dd71a238617"},"qa/session-proof/support.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/support.py","bytes":9031,"sha256":"3d2f0b2314995b7aeadc0740e5fce812d4872712a007e06a3d8d27012b3d3687"},"qa/session-proof/support_test.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/support_test.py","bytes":6378,"sha256":"23bcd3ec8cc3d27fc6601905512cb5cb3115d047d853f7f1e3e4e242e957a7d9"},"qa/src/bounded.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/bounded.rs","bytes":2450,"sha256":"80b21d8d14c55159a7a17f45df50cc89831a4a36b4414b8587c26cb2775f2972"},"qa/src/control.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/control.rs","bytes":15734,"sha256":"e0718f177e2c533c63ef59317c9188695342366251694e54e3c1b7d3fdba998e"},"qa/src/control/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/control/tests.rs","bytes":6062,"sha256":"23c33aadf6098c80e81da70ba03f5f9c9e7a30768c997830c0401dbf3972dbc7"},"qa/src/fetch.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/fetch.rs","bytes":6519,"sha256":"596e0cd7d2e6d956191e3b5a81b8b2d21939d4b1e70248cd2060a038d2bfa5ea"},"qa/src/invoke.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/invoke.rs","bytes":8465,"sha256":"35057541013833bd244b7b93a4c5537eb136a50bc76505a230ded8e5c3d03579"},"qa/src/main.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/main.rs","bytes":1150,"sha256":"83546464d59ef5c3ccdaf164ce548e0da39f6d3c3850f6ed877053dad4f650e2"},"qa/src/oracle/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/mod.rs","bytes":10889,"sha256":"a5bc9693d9f367b96ba7251ffabd1257362f5f12cd06d73e5a48113403e98353"},"qa/src/oracle/rules.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/rules.rs","bytes":13888,"sha256":"f777b88e7166782449632b05e1de85f25de8f9e6bae64ab07f163fb1f67cf7da"},"qa/src/oracle/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests.rs","bytes":13995,"sha256":"7810fe083288440fe5531a942175a72417be41b6342f6351e06c243aed7a7052"},"qa/src/oracle/tests/kill.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests/kill.rs","bytes":5658,"sha256":"915b4aa82761c4ba610fe2773c323a235d7421c892f14b188961d5c3b4cb7bf9"},"qa/src/oracle/tests/parse.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests/parse.rs","bytes":3377,"sha256":"b6421f35b81cc6d0f509c90816915b4b96be936352b17434549d673ad3683074"},"qa/src/oracle/unix.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/unix.rs","bytes":8309,"sha256":"5fcee943c1618bc36d8f241ef54290e9f20abc73a7d673da8ef5e2a6bcee1553"},"qa/src/oracle/watch.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/watch.rs","bytes":8763,"sha256":"086de22b1a8b97514734e7b60fbd8ddeef700ddfde7a61df8fff723654db2be8"},"qa/src/oracle/windows.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/windows.rs","bytes":3462,"sha256":"23cd63d727d7c21c3e4792d22b4f968b601c1c6bae90c75c486dfe5929f0a52e"},"qa/src/plan.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/plan.rs","bytes":9449,"sha256":"9f05f2ccd45061b3fddab5e06398146d80b2a935e70a07723b39ddfbc50422a2"},"qa/src/record.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/record.rs","bytes":2556,"sha256":"37fc186e8de69a08c5dc42a54797eedeab67f085ba4ea055c9321706a2f4ba56"},"qa/src/report/kpis.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/kpis.rs","bytes":8563,"sha256":"10d96f7cbc099256f2a83c7cbc945f318c3bdceddff5a8910a93e600b4e71434"},"qa/src/report/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/mod.rs","bytes":12107,"sha256":"1e76abad93789d98ae53c97f3e8550284b38b95148b02c56cc33d2deb1565750"},"qa/src/report/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/tests.rs","bytes":4332,"sha256":"4156b4e3ff46db906de7f56d8831992843d75c07889718074cb8c1dd8815605f"},"qa/src/rust/agent.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/agent.rs","bytes":4062,"sha256":"57b66c20b46feaf6ddd500fda49901ef4da17a8364dc8e367ac19e32358a82ca"},"qa/src/rust/arm.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/arm.rs","bytes":9989,"sha256":"2c4bfb15e0b42687756a2054c2a688ed12b2c5a7a4d6fc2626652ec23ddb147d"},"qa/src/rust/arm/seen.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/arm/seen.rs","bytes":1906,"sha256":"88724f1be352ae205118548047798a0a9b70893e05f9aa429d18ad0ffe08c0fc"},"qa/src/rust/ask.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/ask.rs","bytes":3096,"sha256":"615a0f4311e5070e0944db0fd0ffe2bc7b2546d5910c8c4ea4729d2ffeb84932"},"qa/src/rust/misbehave.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/misbehave.rs","bytes":8787,"sha256":"e48b620964cd6e86485628c0885ceddbf67a92069bfbce0ce19adfa11e9a1421"},"qa/src/rust/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/mod.rs","bytes":11777,"sha256":"f12640a3acbcb259033d49a402d9306e74c228a49ea4017290a379023d8afe76"},"qa/src/rust/perf.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/perf.rs","bytes":7868,"sha256":"e8f6a6e8595c146750322b7ca6b0ea3a23e3a682d8ae6f5136b2990b428ace32"},"qa/src/rust/stdlib.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/stdlib.rs","bytes":6623,"sha256":"ca0785dd3543e420ace41530c6d8cead0b896802147a20ad6d32511db8cabd1d"},"qa/src/rust/suites.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/suites.rs","bytes":6102,"sha256":"3fd633bfb67894ffa970aa286e856e0b4bfdf89bdb6d25494b8f2dfcbe5c46db"},"qa/src/rust/term.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/term.rs","bytes":3281,"sha256":"47e4b45ee075fa9605ca4ee6e326f06953d1648598642fec81a1ecbb8338c134"},"qa/src/setup.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/setup.rs","bytes":5777,"sha256":"63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8"},"qa/vite/README.md":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/README.md","bytes":989,"sha256":"c3ae040322f6bb11ade768532073ae7645c8f56549f0d923e91e78b6a5bb31c3"},"qa/vite/package-lock.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/package-lock.json","bytes":34825,"sha256":"e6cdcb0991dcd4b0cdfe3b745271a304ec130d791378faa186d2ac7c9bb0904b"},"qa/vite/package.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/package.json","bytes":171,"sha256":"edd7d78cb2feec3e1ac8bc47854cdd1ef6aea94af02b36c3fc98756dc14b95b7"},"qa/workloads/agent.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/workloads/agent.json","bytes":1761,"sha256":"eec885f9f752c2c809d895cc3af845d0a0e6a0050a72a38895b4ce45ad25bb27"},"qa/workloads/shells.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/workloads/shells.json","bytes":3001,"sha256":"c16fd18e38092cdb13d9184b71af1cb28d038f7cb9adaede38785dab93ed6861"},"rust-toolchain.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml","bytes":66,"sha256":"07487db9d6b45de2f308f9fb578c9c46041381c3ee44ef782eca64150a394772"},"scripts/k4-ci.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/k4-ci.mjs","bytes":11778,"sha256":"f7d42df4b55ef9fb265c6775a083802bbfe1647a70bffff4b5e48ff7493c03a6"},"scripts/qa-ci.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci.mjs","bytes":7546,"sha256":"d03d741972a6de495d5192cf2a1693d33fee79b0bcd05a244918f5a3a3fb35fe"},"scripts/qa-ci/identity.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci/identity.mjs","bytes":3899,"sha256":"d6fcbd2e0130f98e864e1eaa9d717112a083f78efd99783a0c3776f3eff362ab"},"scripts/qa-ci/qualification.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci/qualification.mjs","bytes":8520,"sha256":"32126445824ea2299370368c5e5542a02c5674f5505842ded1854206b98a0897"}},"sourceAfter":{"head":"93e4c37fc05ca8456621738da76099919b83ebd5","tree":"7efd3ed98bd124d21ef17c3e973ae0a7b2fedc06","omniTree":"d0fdc1fb172de0582c5a7d49daef23bcc6a876c5","prefix":"native/omni"},"workloads":{"commits":{"semver":"3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b","commander":"bd4ae263f6966183f3c9e8b105fb5ae3c568c047"},"files":{"semverLock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/Cargo.lock","bytes":3016,"sha256":"68ff54324f7d40ff84e1ea6898d8b38129df2558524326133914bbe22cec144e"},"commanderLock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/commander/package-lock.json","bytes":246115,"sha256":"682c6998e0cb8331cbf6558e4f49c3212ec2001764d66a4bf3ac187c14a674aa"},"viteManifest":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/vite/package.json","bytes":171,"sha256":"edd7d78cb2feec3e1ac8bc47854cdd1ef6aea94af02b36c3fc98756dc14b95b7"},"viteLock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU/vite/package-lock.json","bytes":34825,"sha256":"e6cdcb0991dcd4b0cdfe3b745271a304ec130d791378faa186d2ac7c9bb0904b"}},"offlineTaskPolicy":{"cargo":"CARGO_NET_OFFLINE=true","npm":"npm_config_offline=true"}}}],"source":{"head":"93e4c37fc05ca8456621738da76099919b83ebd5","tree":"7efd3ed98bd124d21ef17c3e973ae0a7b2fedc06","omniTree":"d0fdc1fb172de0582c5a7d49daef23bcc6a876c5","prefix":"native/omni"},"host":{"platform":"linux","arch":"x64","kernel":"7.0.0-1020-azure","availableCpus":4,"cpus":[{"model":"AMD EPYC 9V74 80-Core Processor","speedMHz":0},{"model":"AMD EPYC 9V74 80-Core Processor","speedMHz":0},{"model":"AMD EPYC 9V74 80-Core Processor","speedMHz":0},{"model":"AMD EPYC 9V74 80-Core Processor","speedMHz":0}],"node":"v22.23.5","rustc":"rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8"},"identityBefore":{"qa":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa","bytes":4076064,"sha256":"152e09d191018b8db829135c1826718b772c87f586ccbf3dd24f5f8f8ea07b30"},"fixture":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-fixture","bytes":675776,"sha256":"6b5d6557883015f02b6c47633bd94dac7b57952218d22cc8d72a1b09627a253a"},"supervisor":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-supervisor","bytes":1062080,"sha256":"a57187a60c11362ccefd904c78ee9010799a950ba75610f339ea359bf88bcc82"},"addon":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr_omni.node","bytes":2298776,"sha256":"a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1"},"node":{"path":"/opt/hostedtoolcache/node/22.23.5/x64/bin/node","bytes":124909296,"sha256":"2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"},"artifactProof":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/proof.json","bytes":1145,"sha256":"37cbe2316c788ec8c94b801710b7a498824178ac0201e16713ecd294e95aeb34"},"Cargo.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.lock","bytes":16956,"sha256":"6889700f78b74fc59b960bb990bdf613beca15f394a5deca1ade46f00d764bc9"},"Cargo.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/Cargo.toml","bytes":1625,"sha256":"49e545268f839655573698ee7d2f1d606178b262fb376704360ea2e8d0e063c9"},"bindings/node/index.js":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/index.js","bytes":19964,"sha256":"642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d"},"qa/.gitignore":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.gitignore","bytes":24,"sha256":"8cebcbf4ab7b81e3c5d8619f33e8d76b226afb7fc5195d6e09f64bf47f01e46f"},"qa/Cargo.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.lock","bytes":10577,"sha256":"324a9e6dbb4ac328b6abe95e2abdb018e284b42d806e3578094d88e465157466"},"qa/Cargo.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/Cargo.toml","bytes":821,"sha256":"9aaab7e4d7048e1fecd48b0b46bd9a9c206dfb9a8df7f7979c540602bda51772"},"qa/README.md":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/README.md","bytes":23340,"sha256":"245efb761f45bda6cc80c6fd7938ac291aee061825ee7c8f309ce59113e81db4"},"qa/installed-sdk/acceptance.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/acceptance.mjs","bytes":13202,"sha256":"eafe15ff875f8ae6e6e1dbd39e711127072f309722e5f5239cd7d3938b59bf61"},"qa/installed-sdk/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/fixture.py","bytes":9342,"sha256":"eade4c027a6e66abdee020977b5760c993874eef3366764dc4eec06961230ffc"},"qa/installed-sdk/identity.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/identity.mjs","bytes":6605,"sha256":"635030bc67cf55546bc19fc874cd6393ba85efd67e62dd4016ee1b88702e03ba"},"qa/installed-sdk/worker-policy.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/installed-sdk/worker-policy.mjs","bytes":8296,"sha256":"c07bdeda17c3e030209c48543e48a4ecc765cd9e56625095dab680c0c3dd3ba5"},"qa/node/arm.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/arm.mjs","bytes":9784,"sha256":"61d223cc97e3b30687017ac0ed42fd06b1bb9f5e3a220d8469251c495b521b7a"},"qa/node/perf.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/perf.mjs","bytes":5369,"sha256":"3c6bcd5d3f4c1163076dbda0675ee7d587d3c0bad28e1f65963058561726e0d3"},"qa/node/qa.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/qa.mjs","bytes":1408,"sha256":"28867687b8e0299bc6f99afffbf8ebaa8c262af8cf3d1c53a205dbe256e092ca"},"qa/node/runner.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.mjs","bytes":8023,"sha256":"9efd689bceb0a7f04b3e549fe339d8c1cceac40c73403130d61b4aa78a1d9e6b"},"qa/node/runner.test.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/runner.test.mjs","bytes":573,"sha256":"1faed3816a0a3ef3fe4279ba06cb48ea48cddf80de0b19fbfe816564b03e5d54"},"qa/node/workloads.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/node/workloads.mjs","bytes":10654,"sha256":"dd7377972d128a75c7416fdd722fc74f44e475c3ca4c0f63ec193fc27041b49b"},"qa/pins/semver-workspace.lock":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/pins/semver-workspace.lock","bytes":3016,"sha256":"68ff54324f7d40ff84e1ea6898d8b38129df2558524326133914bbe22cec144e"},"qa/run":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/run","bytes":366,"sha256":"fcc319852eb136e2c40f1361e713ae8849feed6e7f712a03330ab93bf8c6d85b"},"qa/run.ps1":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/run.ps1","bytes":570,"sha256":"3fe80b17cd9dcbb473c7c33edeeff842f41b9d12f4fc5531a76257d98907250e"},"qa/session-installed/agent.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/agent.py","bytes":6715,"sha256":"1f973650e012cad15334ce7150bd3bd87720e14b96e7a03289d3a631fa0ffc6f"},"qa/session-installed/context.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/context.py","bytes":11633,"sha256":"7c98ecd90fbc5faf8a1d5f3c20cfeec5f7dfc54d791d740281652c30ff844111"},"qa/session-installed/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/fixture.py","bytes":5604,"sha256":"2a268502b4a13f8a207c2d3f03191fbddc829b419b48c9f6072c2768941da673"},"qa/session-installed/lifecycle.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/lifecycle.py","bytes":8060,"sha256":"9f94e41afbae4651e2a1674927eac8491cf12652b8015ca5d006ecb92804c448"},"qa/session-installed/run.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/run.py","bytes":7099,"sha256":"8ad8b8e6496fe175867a409f54a9100c0398e134f266d036c4bd8067c774648e"},"qa/session-installed/shell.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/shell.py","bytes":12913,"sha256":"580310a72568c1adfddc964bdac35914d0b40f2204224f88fc2a3bd24cebfa17"},"qa/session-installed/terminal.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/terminal.py","bytes":6162,"sha256":"0d697eaac24a3fa3fb83c1237890998dd9ab1c916221360a9662e0ec7edb12ce"},"qa/session-installed/terminal_cases.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-installed/terminal_cases.py","bytes":2118,"sha256":"bbc609bcad52f50e9f845fe653f66fb381dbab0fa45f16222fe26e7914f01176"},"qa/session-proof/fixture.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/fixture.py","bytes":3223,"sha256":"d5388b21941ce2620faef88335768a6a7c0493e3f0c9cc3322d57d553fe392fb"},"qa/session-proof/probe.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/probe.py","bytes":12184,"sha256":"d20e5049703d49929282be59e9e7dd0042a2cc0da6c4b794d6c66dd71a238617"},"qa/session-proof/support.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/support.py","bytes":9031,"sha256":"3d2f0b2314995b7aeadc0740e5fce812d4872712a007e06a3d8d27012b3d3687"},"qa/session-proof/support_test.py":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/session-proof/support_test.py","bytes":6378,"sha256":"23bcd3ec8cc3d27fc6601905512cb5cb3115d047d853f7f1e3e4e242e957a7d9"},"qa/src/bounded.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/bounded.rs","bytes":2450,"sha256":"80b21d8d14c55159a7a17f45df50cc89831a4a36b4414b8587c26cb2775f2972"},"qa/src/control.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/control.rs","bytes":15734,"sha256":"e0718f177e2c533c63ef59317c9188695342366251694e54e3c1b7d3fdba998e"},"qa/src/control/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/control/tests.rs","bytes":6062,"sha256":"23c33aadf6098c80e81da70ba03f5f9c9e7a30768c997830c0401dbf3972dbc7"},"qa/src/fetch.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/fetch.rs","bytes":6519,"sha256":"596e0cd7d2e6d956191e3b5a81b8b2d21939d4b1e70248cd2060a038d2bfa5ea"},"qa/src/invoke.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/invoke.rs","bytes":8465,"sha256":"35057541013833bd244b7b93a4c5537eb136a50bc76505a230ded8e5c3d03579"},"qa/src/main.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/main.rs","bytes":1150,"sha256":"83546464d59ef5c3ccdaf164ce548e0da39f6d3c3850f6ed877053dad4f650e2"},"qa/src/oracle/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/mod.rs","bytes":10889,"sha256":"a5bc9693d9f367b96ba7251ffabd1257362f5f12cd06d73e5a48113403e98353"},"qa/src/oracle/rules.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/rules.rs","bytes":13888,"sha256":"f777b88e7166782449632b05e1de85f25de8f9e6bae64ab07f163fb1f67cf7da"},"qa/src/oracle/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests.rs","bytes":13995,"sha256":"7810fe083288440fe5531a942175a72417be41b6342f6351e06c243aed7a7052"},"qa/src/oracle/tests/kill.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests/kill.rs","bytes":5658,"sha256":"915b4aa82761c4ba610fe2773c323a235d7421c892f14b188961d5c3b4cb7bf9"},"qa/src/oracle/tests/parse.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/tests/parse.rs","bytes":3377,"sha256":"b6421f35b81cc6d0f509c90816915b4b96be936352b17434549d673ad3683074"},"qa/src/oracle/unix.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/unix.rs","bytes":8309,"sha256":"5fcee943c1618bc36d8f241ef54290e9f20abc73a7d673da8ef5e2a6bcee1553"},"qa/src/oracle/watch.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/watch.rs","bytes":8763,"sha256":"086de22b1a8b97514734e7b60fbd8ddeef700ddfde7a61df8fff723654db2be8"},"qa/src/oracle/windows.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/oracle/windows.rs","bytes":3462,"sha256":"23cd63d727d7c21c3e4792d22b4f968b601c1c6bae90c75c486dfe5929f0a52e"},"qa/src/plan.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/plan.rs","bytes":9449,"sha256":"9f05f2ccd45061b3fddab5e06398146d80b2a935e70a07723b39ddfbc50422a2"},"qa/src/record.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/record.rs","bytes":2556,"sha256":"37fc186e8de69a08c5dc42a54797eedeab67f085ba4ea055c9321706a2f4ba56"},"qa/src/report/kpis.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/kpis.rs","bytes":8563,"sha256":"10d96f7cbc099256f2a83c7cbc945f318c3bdceddff5a8910a93e600b4e71434"},"qa/src/report/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/mod.rs","bytes":12107,"sha256":"1e76abad93789d98ae53c97f3e8550284b38b95148b02c56cc33d2deb1565750"},"qa/src/report/tests.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/report/tests.rs","bytes":4332,"sha256":"4156b4e3ff46db906de7f56d8831992843d75c07889718074cb8c1dd8815605f"},"qa/src/rust/agent.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/agent.rs","bytes":4062,"sha256":"57b66c20b46feaf6ddd500fda49901ef4da17a8364dc8e367ac19e32358a82ca"},"qa/src/rust/arm.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/arm.rs","bytes":9989,"sha256":"2c4bfb15e0b42687756a2054c2a688ed12b2c5a7a4d6fc2626652ec23ddb147d"},"qa/src/rust/arm/seen.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/arm/seen.rs","bytes":1906,"sha256":"88724f1be352ae205118548047798a0a9b70893e05f9aa429d18ad0ffe08c0fc"},"qa/src/rust/ask.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/ask.rs","bytes":3096,"sha256":"615a0f4311e5070e0944db0fd0ffe2bc7b2546d5910c8c4ea4729d2ffeb84932"},"qa/src/rust/misbehave.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/misbehave.rs","bytes":8787,"sha256":"e48b620964cd6e86485628c0885ceddbf67a92069bfbce0ce19adfa11e9a1421"},"qa/src/rust/mod.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/mod.rs","bytes":11777,"sha256":"f12640a3acbcb259033d49a402d9306e74c228a49ea4017290a379023d8afe76"},"qa/src/rust/perf.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/perf.rs","bytes":7868,"sha256":"e8f6a6e8595c146750322b7ca6b0ea3a23e3a682d8ae6f5136b2990b428ace32"},"qa/src/rust/stdlib.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/stdlib.rs","bytes":6623,"sha256":"ca0785dd3543e420ace41530c6d8cead0b896802147a20ad6d32511db8cabd1d"},"qa/src/rust/suites.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/suites.rs","bytes":6102,"sha256":"3fd633bfb67894ffa970aa286e856e0b4bfdf89bdb6d25494b8f2dfcbe5c46db"},"qa/src/rust/term.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/rust/term.rs","bytes":3281,"sha256":"47e4b45ee075fa9605ca4ee6e326f06953d1648598642fec81a1ecbb8338c134"},"qa/src/setup.rs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/src/setup.rs","bytes":5777,"sha256":"63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8"},"qa/vite/README.md":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/README.md","bytes":989,"sha256":"c3ae040322f6bb11ade768532073ae7645c8f56549f0d923e91e78b6a5bb31c3"},"qa/vite/package-lock.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/package-lock.json","bytes":34825,"sha256":"e6cdcb0991dcd4b0cdfe3b745271a304ec130d791378faa186d2ac7c9bb0904b"},"qa/vite/package.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/vite/package.json","bytes":171,"sha256":"edd7d78cb2feec3e1ac8bc47854cdd1ef6aea94af02b36c3fc98756dc14b95b7"},"qa/workloads/agent.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/workloads/agent.json","bytes":1761,"sha256":"eec885f9f752c2c809d895cc3af845d0a0e6a0050a72a38895b4ce45ad25bb27"},"qa/workloads/shells.json":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/workloads/shells.json","bytes":3001,"sha256":"c16fd18e38092cdb13d9184b71af1cb28d038f7cb9adaede38785dab93ed6861"},"rust-toolchain.toml":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/rust-toolchain.toml","bytes":66,"sha256":"07487db9d6b45de2f308f9fb578c9c46041381c3ee44ef782eca64150a394772"},"scripts/k4-ci.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/k4-ci.mjs","bytes":11778,"sha256":"f7d42df4b55ef9fb265c6775a083802bbfe1647a70bffff4b5e48ff7493c03a6"},"scripts/qa-ci.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci.mjs","bytes":7546,"sha256":"d03d741972a6de495d5192cf2a1693d33fee79b0bcd05a244918f5a3a3fb35fe"},"scripts/qa-ci/identity.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci/identity.mjs","bytes":3899,"sha256":"d6fcbd2e0130f98e864e1eaa9d717112a083f78efd99783a0c3776f3eff362ab"},"scripts/qa-ci/qualification.mjs":{"path":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/scripts/qa-ci/qualification.mjs","bytes":8520,"sha256":"32126445824ea2299370368c5e5542a02c5674f5505842ded1854206b98a0897"}},"artifact":{"id":"linux-x64-gnu","source":{"headSHA":"93e4c37fc05ca8456621738da76099919b83ebd5","treeHash":"7efd3ed98bd124d21ef17c3e973ae0a7b2fedc06","omniTreeHash":"d0fdc1fb172de0582c5a7d49daef23bcc6a876c5"},"host":{"os":"linux","cpu":"x64"},"binaries":{"addon":{"format":"elf","cpu":"x64","static":false,"needed":["libm.so.6","libc.so.6","ld-linux-x86-64.so.2","libpthread.so.0","libdl.so.2"]},"supervisor":{"format":"elf","cpu":"x64","static":true,"needed":[]},"service":{"format":"elf","cpu":"x64","static":true,"needed":[]}},"checks":{"glibcFloor":"GLIBC_2.17"},"sha256":{"hugr_omni.node":"a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1","hugr-omni-supervisor":"a57187a60c11362ccefd904c78ee9010799a950ba75610f339ea359bf88bcc82","hugr-omni-service":"455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"},"deno":"required clean-install proof"},"runnerEnvironment":{"HUGR_QA_CACHE":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/.cache/qualification-n5LBVU","HUGR_QA_SUPERVISOR":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-supervisor","HUGR_QA_ADDON":"/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr_omni.node"},"finished":"2026-12-03T13:31:49.270Z"}
+2026-12-03T13:31:49.3299600Z ##[error]Process completed with exit code 1.
+2026-12-03T13:31:49.3359376Z ##[group]Run timeout --signal=TERM --kill-after=5s 480s python3 scripts/qa-pty-diagnose.py
+2026-12-03T13:31:49.3360053Z [36;1mtimeout --signal=TERM --kill-after=5s 480s python3 scripts/qa-pty-diagnose.py[0m
+2026-12-03T13:31:49.3406427Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:31:49.3406697Z env:
+2026-12-03T13:31:49.3406965Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:31:49.3407321Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:31:49.3407571Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:31:49.3407842Z   CACHE_ON_FAILURE: false
+2026-12-03T13:31:49.3408091Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:31:49.3408482Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:31:49.3409052Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:31:49.3409449Z ##[endgroup]
+2026-12-03T13:32:51.4645707Z {"OMNI_PTY_DIAGNOSTIC": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/receipt.json", "outcome": "evidence-collected", "qualifying": false}
+2026-12-03T13:32:51.4779527Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T13:32:51.4779948Z with:
+2026-12-03T13:32:51.4780312Z   name: omni-full-qa-linux-x64-gnu-93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:32:51.4781203Z   path: native/omni/qa/out/qa-ci/
+native/omni/qa/out/pty-diagnostic/
+native/omni/dist/omni/linux-x64-gnu/
+native/omni/target/release/omni-qa
+native/omni/target/release/omni-fixture
+
+2026-12-03T13:32:51.4782264Z   if-no-files-found: warn
+2026-12-03T13:32:51.4782519Z   retention-days: 30
+2026-12-03T13:32:51.4782756Z   compression-level: 6
+2026-12-03T13:32:51.4783017Z   overwrite: false
+2026-12-03T13:32:51.4783249Z   include-hidden-files: false
+2026-12-03T13:32:51.4783510Z env:
+2026-12-03T13:32:51.4783772Z   HUGR_PROOF_HEAD: 93e4c37fc05ca8456621738da76099919b83ebd5
+2026-12-03T13:32:51.4784105Z   HUGR_SDK_PROOF: 1
+2026-12-03T13:32:51.4784347Z   HUGR_PROOF_ID: linux-x64-gnu
+2026-12-03T13:32:51.4784608Z   CACHE_ON_FAILURE: false
+2026-12-03T13:32:51.4784882Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:32:51.4785253Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:32:51.4785788Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:32:51.4786178Z ##[endgroup]
+2026-12-03T13:32:51.6504426Z (node:57683) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T13:32:51.6505354Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T13:32:51.6793727Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T13:32:51.6798382Z The least common ancestor is /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni. This will be the root directory of the artifact
+2026-12-03T13:32:51.6799967Z With the provided path, there will be 90 files uploaded
+2026-12-03T13:32:51.6800887Z Artifact name is valid!
+2026-12-03T13:32:51.6801391Z Root directory input is valid!
+2026-12-03T13:32:51.9346041Z Beginning upload of artifact content to blob storage
+2026-12-03T13:32:52.4366009Z (node:57683) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T13:32:52.8637806Z Uploaded bytes 4324496
+2026-12-03T13:32:52.8997400Z Finished uploading artifact content to blob storage!
+2026-12-03T13:32:52.8998588Z SHA256 digest of uploaded artifact zip is 7d30aa26dfd1086b5a367f381ef3c1e081efb0dd378e015900e2e38443511a68
+2026-12-03T13:32:52.9000569Z Finalizing artifact upload
+2026-12-03T13:32:53.3034917Z Artifact omni-full-qa-linux-x64-gnu-93e4c37fc05ca8456621738da76099919b83ebd5.zip successfully finalized. Artifact ID 15727106628
+2026-12-03T13:32:53.3036440Z Artifact omni-full-qa-linux-x64-gnu-93e4c37fc05ca8456621738da76099919b83ebd5 has been successfully uploaded! Final size is 4324496 bytes. Artifact ID is 15727106628
+2026-12-03T13:32:53.3040739Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47113788879/artifacts/15727106628
+2026-12-03T13:32:53.3264435Z Post job cleanup.
+2026-12-03T13:32:53.5494421Z Checking size of cache directory at /home/runner/work/hugr-orchestra/hugr-orchestra/.zig-cache
+2026-12-03T13:32:53.5995030Z Cache directory is 46598637 bytes, below limit of 2147483648 bytes; keeping intact
+2026-12-03T13:32:53.6000473Z Failed to read build.zig.zon (using latest): Error: ENOENT: no such file or directory, open 'build.zig.zon'
+2026-12-03T13:32:54.2129753Z Saving Zig cache with key 'setup-zig-cache-v2-full_qa-zig-x86_64-linux-0.17.1--47113788879-1'
+2026-12-03T13:32:54.2308431Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --files-from manifest.txt --use-compress-program zstdmt
+2026-12-03T13:32:55.3300817Z Sent 18755214 of 18755214 (100.0%), 22.5 MBs/sec
+2026-12-03T13:32:55.5216383Z Post job cleanup.
+2026-12-03T13:32:55.6152393Z [command]/usr/bin/git version
+2026-12-03T13:32:55.6215963Z git version 2.56.1
+2026-12-03T13:32:55.6256394Z Temporarily overriding HOME='/home/runner/work/_temp/93640db0-7b1d-4955-afe9-f15d8439d1e3' before making global git config changes
+2026-12-03T13:32:55.6257965Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T13:32:55.6261272Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-03T13:32:55.6306682Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:32:55.6349240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:32:55.6692346Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:32:55.6760638Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:32:55.7074962Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:32:55.7130344Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:32:55.7625582Z Cleaning up orphan processes
+2026-12-03T13:32:55.8019336Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

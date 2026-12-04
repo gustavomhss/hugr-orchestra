@@ -1,0 +1,62 @@
+{
+  "schema": "omni-registry-retention-audit-v1",
+  "status": "PASS_FOR_PUBLIC_OBSERVATION_ONLY",
+  "sourceHead": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+  "runId": 47155910657,
+  "jobId": 144429744487,
+  "artifactId": 15751828474,
+  "zipSha256": "4f4917c9b3a7622217486d93cd90391ce36eead8ed646754bbae7b4d2f1a57f7",
+  "receipt": {
+    "path": "15751828474/receipt.json",
+    "sha256": "82b633e05171020034ee5901013e05f77e84fffd0192862473a053925810fce4",
+    "size": 3535
+  },
+  "observedFrom": "2026-12-03T17:00:03.680Z",
+  "observedThrough": "2026-12-03T17:00:03.849Z",
+  "candidate": "0.1.0",
+  "manifest": {
+    "path": "native/omni/bindings/node/package.json",
+    "sha256": "5631782251b4af3d425d347d254b145bb5c19e1cfe60cd62e241f2440d94f664"
+  },
+  "checks": {
+    "headMatchesCandidate": true,
+    "manifestSha256Matches": true,
+    "exactNineNames": true,
+    "oneVersion": true,
+    "allNine404": true,
+    "exactPublicUrls": true,
+    "complete": true,
+    "unauthenticated": true,
+    "authorityUnverified": true
+  },
+  "packageNames": [
+    "hugr-omni",
+    "hugr-omni-win32-x64-msvc",
+    "hugr-omni-win32-arm64-msvc",
+    "hugr-omni-darwin-arm64",
+    "hugr-omni-darwin-x64",
+    "hugr-omni-linux-x64-gnu",
+    "hugr-omni-linux-arm64-gnu",
+    "hugr-omni-linux-x64-musl",
+    "hugr-omni-linux-arm64-musl"
+  ],
+  "httpStatuses": [
+    404,
+    404,
+    404,
+    404,
+    404,
+    404,
+    404,
+    404,
+    404
+  ],
+  "publisherAuthority": "NOT_VERIFIED",
+  "nameOwnership": "NOT_VERIFIED",
+  "limits": [
+    "This records public metadata absence at the observed timestamps only.",
+    "No name reservation or publishing permission is established.",
+    "No authenticated request, registry mutation or publication was performed.",
+    "Other r21 qualification gates remain separately audited."
+  ]
+}

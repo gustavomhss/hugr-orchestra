@@ -1,0 +1,6 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded libc v0.2.189
+   Compiling libc v0.2.189
+   Compiling omni-fixture v0.1.0 (/repo/native/omni/crates/omni-fixture)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.35s

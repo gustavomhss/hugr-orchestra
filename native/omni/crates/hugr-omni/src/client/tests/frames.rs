@@ -13,7 +13,7 @@ fn partial_frames_are_reassembled_and_a_cut_frame_is_death() {
     let (sup, mut peer) = pair(BOUND);
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
     };
     let Msg::Spawn(s) = peer.recv() else {
         panic!("expected Spawn")
@@ -33,7 +33,7 @@ fn partial_frames_are_reassembled_and_a_cut_frame_is_death() {
     assert_eq!((spawned.tree.id, spawned.pid), (9, 99));
     let caller = {
         let sup = sup.clone();
-        std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
     };
     let Msg::Spawn(s) = peer.recv() else {
         panic!("expected Spawn")
@@ -89,7 +89,7 @@ fn protocol_violations_end_the_generation() {
         let (sup, mut peer) = pair(BOUND);
         let caller = {
             let sup = sup.clone();
-            std::thread::spawn(move || spawn_on(&sup, &spec(false)))
+            std::thread::spawn(move || spawn_on(&sup, spec(false)))
         };
         let Msg::Spawn(s) = peer.recv() else {
             panic!("expected Spawn")
@@ -138,7 +138,7 @@ fn tree_reply_violations_end_the_generation() {
     assert_io(block(spawned.tree.processes()), "the exit of tree 1 twice");
 
     let (sup, mut peer, _first) = with_tree();
-    let caller = std::thread::spawn(move || spawn_on(&sup, &spec(false)));
+    let caller = std::thread::spawn(move || spawn_on(&sup, spec(false)));
     peer.spawned(1);
     assert_io(caller.join().unwrap(), "reused tree id 1");
 }

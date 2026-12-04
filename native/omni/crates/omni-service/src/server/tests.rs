@@ -1,6 +1,8 @@
 //! Real socket framing, peer and deadline checks.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
+use std::net::Shutdown;
+
 use super::*;
 
 #[test]
@@ -19,7 +21,8 @@ fn frames_one_request_and_rejects_oversize_and_unterminated_input() {
 
     let (mut reader, mut writer) = UnixStream::pair().unwrap();
     writer.write_all(b"{}").unwrap();
-    drop(writer);
+    // Send EOF while keeping the client's response side open.
+    writer.shutdown(Shutdown::Write).unwrap();
     assert_eq!(read_request(&mut reader).unwrap_err().code, "BAD_REQUEST");
 }
 

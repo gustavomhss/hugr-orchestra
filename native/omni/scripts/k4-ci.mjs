@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Linux release K4: invoke the existing QA measurements, then judge their records. No benchmark lives here.
+// Native release K4: invoke the existing QA measurements, then judge their records. No benchmark lives here.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
@@ -10,8 +10,20 @@ import { fileURLToPath } from "node:url";
 
 const SAMPLES = 1000;
 const WARM = 30;
-const BOUND_MS = 180_000;
+const TARGETS = {
+  "linux-x64-gnu": { os: "linux", cpu: "x64" },
+  "darwin-x64": { os: "darwin", cpu: "x64" },
+  "darwin-arm64": { os: "darwin", cpu: "arm64" },
+  "win32-x64-msvc": { os: "win32", cpu: "x64" },
+  "win32-arm64-msvc": { os: "win32", cpu: "arm64" },
+};
+const DEFAULT_TARGET = "linux-x64-gnu";
 const CRITERION = { ratio: 1.25, additionalUs: 300, operator: "OR", metrics: ["pid_p50_us", "rt_p50_us"] };
+const CONPTY_FILES = {
+  conpty: "conpty.dll",
+  openConsole: "OpenConsole.exe",
+  conptyLicense: "LICENSE-Microsoft-ConPTY.txt",
+};
 
 /** Reject incomplete, malformed or failed runs before applying the existing QA K4 criterion to both metrics. */
 export function judge(records) {
@@ -62,14 +74,59 @@ export function parseRecords(stdout) {
   return stdout.split(/\r?\n/).filter((line) => line.trim() !== "").map((line) => JSON.parse(line));
 }
 
-/** The benchmark must use the exact staged npm binaries built from this checkout, not a host-native substitute. */
-export function verifyArtifact(proof, source, files) {
-  assert.equal(proof.id, "linux-x64-gnu", "K4 requires the linux-x64-gnu distribution artifact");
-  assert.deepEqual(proof.host, { os: "linux", cpu: "x64" }, "artifact build host does not match this lane");
+/** Require one of the supported targets on its native host. */
+export function artifactTarget(id = process.env.HUGR_PROOF_ID ?? DEFAULT_TARGET, os = process.platform, cpu = process.arch) {
+  assert(Object.hasOwn(TARGETS, id), "unsupported qualification target: " + id);
+  const host = TARGETS[id];
+  assert.deepEqual({ os, cpu }, host, "qualification target does not match the executing host");
+  const suffix = os === "win32" ? ".exe" : "";
+  return { id, host, suffix };
+}
+
+export function stagedArtifact(root, target) {
+  const directory = join(root, "dist/omni", target.id);
+  const packedProof = process.env.HUGR_PROOF_K9_RECEIPT;
+  return {
+    artifactProof: join(directory, "proof.json"),
+    addon: join(directory, "hugr_omni.node"),
+    supervisor: join(directory, "hugr-omni-supervisor" + target.suffix),
+    service: join(directory, "hugr-omni-service" + target.suffix),
+    ...(target.host.os === "win32" ? Object.fromEntries(
+      Object.entries(CONPTY_FILES).map(([key, name]) => [key, join(directory, name)]),
+    ) : {}),
+    ...(packedProof ? { packedProof: resolve(packedProof) } : {}),
+  };
+}
+
+/** Bind the measured binary bytes to the native build and, when provided, the installed package receipt. */
+export function verifyArtifact(proof, source, files, id = DEFAULT_TARGET, packed) {
+  assert(Object.hasOwn(TARGETS, id), "unsupported qualification target: " + id);
+  const host = TARGETS[id];
+  const suffix = host.os === "win32" ? ".exe" : "";
+  assert.equal(proof.id, id, "unexpected target in the distribution artifact");
+  assert.deepEqual(proof.host, host, "artifact build host does not match this lane");
   assert.deepEqual(proof.source, { headSHA: source.head, treeHash: source.tree, omniTreeHash: source.omniTree }, "artifact source does not match the checked-out source");
-  for (const [name, key] of [["hugr_omni.node", "addon"], ["hugr-omni-supervisor", "supervisor"]]) {
+  if (packed !== undefined) {
+    assert(packed && typeof packed === "object", "invalid installed package receipt");
+    assert.equal(packed.id, id, "installed package target does not match the build");
+    assert.deepEqual({ os: packed.identity?.os, cpu: packed.identity?.cpu }, host, "installed runtime host does not match the build");
+  }
+  const required = [["hugr_omni.node", "addon"], ["hugr-omni-supervisor" + suffix, "supervisor"]];
+  // Older Linux diagnostic receipts did not identify the service binary.
+  if (files.service || packed || id !== DEFAULT_TARGET) required.push(["hugr-omni-service" + suffix, "service"]);
+  if (host.os === "win32") {
+    const vendor = proof.checks?.vendorConpty;
+    assert(vendor?.scope === "windows-distribution" && vendor.cpu === host.cpu, "artifact does not identify the packaged Microsoft ConPTY");
+    required.push(...Object.entries(CONPTY_FILES).map(([key, name]) => [name, key]));
+    if (packed) {
+      assert.deepEqual(packed.source, proof.source, "installed package source does not match the staged build");
+      assert.deepEqual(packed.vendorConpty, vendor, "installed ConPTY provenance does not match the staged build");
+    }
+  }
+  for (const [name, key] of required) {
     assert.match(proof.sha256?.[name] ?? "", /^[a-f0-9]{64}$/, `${name} has no valid artifact hash`);
-    assert.equal(files[key].sha256, proof.sha256[name], `${name} differs from the build-artifacts receipt`);
+    assert.equal(files[key]?.sha256, proof.sha256[name], `${name} differs from the build-artifacts receipt`);
+    if (packed) assert.equal(packed.sha256?.[name], files[key].sha256, `${name} differs from the installed package receipt`);
   }
 }
 
@@ -92,8 +149,12 @@ function source(root) {
 }
 
 function snapshot() {
-  return { time: new Date().toISOString(), loadAverage: loadavg(), procLoadAverage: readFileSync("/proc/loadavg", "utf8").trim(),
-    procCpu: readFileSync("/proc/stat", "utf8").split("\n")[0] };
+  const snapshot = { time: new Date().toISOString(), loadAverage: loadavg() };
+  if (process.platform === "linux") {
+    snapshot.procLoadAverage = readFileSync("/proc/loadavg", "utf8").trim();
+    snapshot.procCpu = readFileSync("/proc/stat", "utf8").split("\n")[0];
+  }
+  return snapshot;
 }
 
 function identity(paths) {
@@ -105,11 +166,11 @@ function identity(paths) {
   }));
 }
 
-function measure(name, command, args, root, env, out) {
+function measure(name, command, args, root, env, out, boundMs) {
   const before = snapshot();
   const started = performance.now();
   // Synchronous and sequential: this wrapper never overlaps a runner with another benchmark, build or check.
-  const result = spawnSync(command, args, { cwd: root, env, encoding: "utf8", timeout: BOUND_MS,
+  const result = spawnSync(command, args, { cwd: root, env, encoding: "utf8", timeout: boundMs,
     killSignal: "SIGKILL", maxBuffer: 4 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
   const after = snapshot();
   const stdout = result.stdout ?? "";
@@ -131,8 +192,9 @@ function measure(name, command, args, root, env, out) {
 
 function main() {
   assert.equal(process.env.GITHUB_ACTIONS, "true", "K4 qualification runs only on GitHub Actions");
-  assert.equal(process.platform, "linux", "this K4 qualification lane is Linux only");
-  assert.equal(process.arch, "x64", "this K4 qualification lane measures the linux-x64-gnu artifact");
+  const native = artifactTarget();
+  // The existing full QA cap applies the Windows factor of three.
+  const boundMs = native.host.os === "win32" ? 540_000 : 180_000;
   assert(Number(process.versions.node.split(".")[0]) >= 22, "the QA TS runner requires Node 22+");
   assert.equal(process.argv.length, 2, "usage: node scripts/k4-ci.mjs (HUGR_K4_OUT chooses the receipt directory)");
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -140,10 +202,11 @@ function main() {
   const out = resolve(root, process.env.HUGR_K4_OUT ?? "qa/out/k4-ci");
   mkdirSync(out, { recursive: true });
   const receipt = { schema: "hugr-omni-k4-ci-v1", status: "error", started: new Date().toISOString(),
-    scope: "Linux x64 release SDK using the staged npm supervisor/addon; existing QA K4 measurement only", criterion: CRITERION,
+    scope: native.id + " release SDK using the staged npm supervisor/addon; existing QA K4 measurement only",
+    target: native.id, criterion: CRITERION,
     hosts: { rust: "QA executable with the core statically linked; staged npm supervisor",
       node: "staged npm addon/supervisor via the checkout JS binding; clean installation qualified separately" },
-    samplesPerArm: SAMPLES, warmupPerArm: WARM, runnerBoundMs: BOUND_MS,
+    samplesPerArm: SAMPLES, warmupPerArm: WARM, runnerBoundMs: boundMs,
     scheduling: { sequential: true, retries: 0, quietness: "CPU/load recorded; no numerical quiet-load threshold is defined by the existing K4 contract" },
     github: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID,
       runAttempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB, sha: process.env.GITHUB_SHA }, runs: [] };
@@ -152,26 +215,25 @@ function main() {
     receipt.host = { platform: process.platform, arch: process.arch, kernel: release(), availableCpus: availableParallelism(),
       cpus: cpus().map(({ model, speed }) => ({ model, speedMHz: speed })),
       node: process.version, napi: process.versions.napi, rustc: checked("rustc", ["-vV"], root) };
-    const artifact = join(root, "dist/omni/linux-x64-gnu");
-    const proofPath = join(artifact, "proof.json");
-    const binaries = { qa: join(target, "release/omni-qa"), fixture: join(target, "release/omni-fixture"),
-      supervisor: join(artifact, "hugr-omni-supervisor"), addon: join(artifact, "hugr_omni.node"), node: process.execPath };
+    const binaries = { qa: join(target, "release/omni-qa" + native.suffix),
+      fixture: join(target, "release/omni-fixture" + native.suffix), node: process.execPath, ...stagedArtifact(root, native) };
     const measuredSources = ["scripts/k4-ci.mjs", "qa/Cargo.toml", "qa/Cargo.lock", "qa/src/rust/perf.rs", "qa/src/setup.rs",
       "qa/src/record.rs", "qa/src/report/kpis.rs", "qa/node/perf.mjs", "qa/node/qa.mjs", "qa/node/runner.mjs", "bindings/node/index.js"];
-    const paths = { ...binaries, artifactProof: proofPath, ...Object.fromEntries(measuredSources.map((path) => [path, join(root, path)])) };
+    const paths = { ...binaries, ...Object.fromEntries(measuredSources.map((path) => [path, join(root, path)])) };
     receipt.identityBefore = identity(paths);
-    receipt.artifact = JSON.parse(readFileSync(proofPath, "utf8"));
-    verifyArtifact(receipt.artifact, receipt.source, receipt.identityBefore);
+    receipt.artifact = JSON.parse(readFileSync(binaries.artifactProof, "utf8"));
+    if (binaries.packedProof) receipt.packedArtifact = JSON.parse(readFileSync(binaries.packedProof, "utf8"));
+    verifyArtifact(receipt.artifact, receipt.source, receipt.identityBefore, native.id, receipt.packedArtifact);
     const cache = join(out, "cache");
     mkdirSync(cache, { recursive: true });
     const runnerEnvironment = { HUGR_OMNI_SUPERVISOR: binaries.supervisor, HUGR_OMNI_ADDON: binaries.addon,
       HUGR_QA_ROOT: root, HUGR_QA_FIXTURE: binaries.fixture, HUGR_QA_CACHE: cache, HUGR_QA_MODE: "full",
       HUGR_QA_RUN: `k4-${randomBytes(16).toString("hex")}`, HUGR_QA_INJECT_ORPHAN: "0", HUGR_QA_TASK_ENV: "{}",
-      HUGR_QA_SIZES: JSON.stringify({ samples: SAMPLES, k4Warm: WARM }), HUGR_QA_BOUND_MS: String(BOUND_MS) };
+      HUGR_QA_SIZES: JSON.stringify({ samples: SAMPLES, k4Warm: WARM }), HUGR_QA_BOUND_MS: String(boundMs) };
     const env = { ...process.env, ...runnerEnvironment };
     receipt.runnerEnvironment = runnerEnvironment;
-    receipt.runs.push(measure("rust", binaries.qa, ["runner", "K4", "omni"], root, env, out));
-    receipt.runs.push(measure("node", binaries.node, [join(root, "qa/node/qa.mjs"), "K4", "omni"], root, env, out));
+    receipt.runs.push(measure("rust", binaries.qa, ["runner", "K4", "omni"], root, env, out, boundMs));
+    receipt.runs.push(measure("node", binaries.node, [join(root, "qa/node/qa.mjs"), "K4", "omni"], root, env, out, boundMs));
     receipt.identityAfter = identity(paths);
     assert.deepEqual(receipt.identityAfter, receipt.identityBefore, "a measured binary or source changed during K4");
     assert.deepEqual(source(root), receipt.source, "the source identity changed during K4");

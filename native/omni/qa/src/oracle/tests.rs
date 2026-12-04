@@ -183,6 +183,33 @@ fn windows_proves_links_observed_while_alive_and_nothing_through_a_reused_pid() 
     assert_eq!(last, found(&[11, 12, 14], &[13], &[16]));
 }
 
+#[test]
+fn windows_missing_parent_birth_must_allow_the_unresolved_child() {
+    let from = 3 * STAMP;
+    let floor = from - STAMP;
+    let snap = [
+        proc(WHO.host, 1, 0, 1, None),
+        proc(10, WHO.host, 0, from, None), // the same PID now belongs to a proven root
+        proc(11, 10, 0, floor - 1, None),
+        proc(12, 11, 0, floor + 1, None), // after the floor, but attached to the older 11
+        proc(13, 10, 0, floor, None),
+    ];
+    let mut hist = History::default();
+    hist.record(&snap, 1, from + 10, WHO.host);
+    let mut task = probe("a", &[10], from);
+    task.since = from - 2; // every candidate is recent enough for the task-wide filter
+    assert_eq!(rules::windows(&snap, &hist, &task, None, WHO), found(&[10], &[13], &[]));
+
+    // Another window for this PID is early enough, even though the later window still rules out the edge.
+    task.roots.push(Root {
+        pid: 10,
+        from: from - 1,
+        to: from - 1,
+    });
+    let expected = found(&[10], &[11, 12, 13], &[]);
+    assert_eq!(rules::windows(&snap, &hist, &task, None, WHO), expected);
+}
+
 /// Windows, a `run()` task as a batch of its own (how the omni arm runs them there): its root (the supervisor's child)
 /// leaves a short-lived descendant and exits. Checked at once, on the task's return, the chain observed while the
 /// root lived proves it; a check that waited for a longer task of the same batch would find nothing left to count.
@@ -331,4 +358,43 @@ fn a_parent_newer_than_its_child_never_adopts_it() {
         vec![20],
         "the older stranger 11 was adopted"
     );
+}
+
+#[test]
+fn only_the_pinned_supervisor_console_identity_is_exempt() {
+    let console = |pid, created| Proc {
+        name: "conhost.exe".into(),
+        ..proc(pid, 7, 0, created, None)
+    };
+    let mut hist = History::default();
+    let base = [proc(5, 4, 0, 100, None), supervisor(7, 5, 0, 150)];
+    let fixture = Root {
+        pid: 9,
+        from: 210,
+        to: 240,
+    };
+    let boot = [base.as_slice(), &[console(8, 160), proc(9, 7, 0, 220, None)]].concat();
+    let ambiguous = [boot.as_slice(), &[console(10, 190)]].concat();
+    hist.record(&ambiguous, 100, 245, WHO.host);
+    assert!(hist.console_candidate(&ambiguous, fixture).is_err());
+    hist.record(&boot, 100, 250, WHO.host);
+    let (sup, private) = hist.console_candidate(&boot, fixture).unwrap();
+    hist.pin_console(sup, private);
+
+    let task = probe("task", &[], 300);
+    let last = BTreeSet::new();
+    let snap = [base.as_slice(), &[console(8, 160), console(11, 310)]].concat();
+    hist.record(&snap, 100, 400, WHO.host);
+    assert!(hist.require_console(&snap, false).is_ok());
+    assert_eq!(rules::windows(&snap, &hist, &task, Some((300, &last)), WHO).batch, [11]);
+    assert_eq!(rules::leftovers(&snap, &hist, "run", WHO, true), [11]);
+
+    let reused = [base.as_slice(), &[console(8, 410)]].concat();
+    hist.record(&reused, 100, 420, WHO.host);
+    assert!(hist.require_console(&reused, false).is_err());
+    assert_eq!(rules::leftovers(&reused, &hist, "run", WHO, true), [8]);
+
+    let restarted = [proc(5, 4, 0, 100, None), supervisor(7, 5, 0, 500)];
+    hist.record(&restarted, 100, 600, WHO.host);
+    assert!(hist.require_console(&restarted, true).is_err());
 }

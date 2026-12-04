@@ -5,9 +5,8 @@
 //! SEAM (frozen in W00): `ConPty`, `ConPtyEnds`, `create` and the `ConPty` methods. Bodies belong to W12w.
 //!
 //! One terminal, from its creation to the end of its stream (ADR-0003 Q1–Q6, ADR-0005 §2 and §6):
-//! 1. `create` starts the closer thread before anything else exists. If it cannot start, `create` fails with
-//!    nothing to undo, so no pseudoconsole ever exists without its closer, and `ClosePseudoConsole` can only
-//!    run there (by construction, not by a fallback).
+//! 1. `create` resolves the optional vendor API, then starts the closer thread before creating any pipes.
+//!    No pseudoconsole ever exists without its closer, and `ClosePseudoConsole` can only run on that thread.
 //! 2. Two anonymous pipes, neither inheritable: input (the host writes, conhost reads) and output (conhost
 //!    writes what the terminal shows, the host reads).
 //! 3. `CreatePseudoConsole` with flags 0. Never `PSEUDOCONSOLE_INHERIT_CURSOR`: with it conhost asks the terminal
@@ -35,8 +34,13 @@ use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::sync::mpsc::{self, Sender};
 use std::time::Instant;
 
-use windows_sys::Win32::System::Console::{COORD, ClosePseudoConsole, CreatePseudoConsole, HPCON, ResizePseudoConsole};
+use windows_sys::Win32::System::Console::{COORD, HPCON};
+#[cfg(not(feature = "vendor-conpty"))]
+use windows_sys::Win32::System::Console::{ClosePseudoConsole, CreatePseudoConsole, ResizePseudoConsole};
 use windows_sys::Win32::System::Pipes::CreatePipe;
+
+#[cfg(feature = "vendor-conpty")]
+mod backend;
 
 /// The closer thread only waits and calls `ClosePseudoConsole`.
 const STACK: usize = 64 * 1024;
@@ -45,6 +49,8 @@ const STACK: usize = 64 * 1024;
 #[derive(Debug)]
 pub(crate) struct ConPty {
     hpc: HPCON,
+    #[cfg(feature = "vendor-conpty")]
+    resize: backend::Resize,
     /// The closer's channel: it carried `hpc` (step 3); dropped with the `ConPty`, it wakes the closer (step 7).
     _hang_up: Sender<HPCON>,
 }
@@ -61,6 +67,12 @@ pub(crate) struct ConPtyEnds {
 /// Creates a pseudoconsole of `cols` x `rows`.
 pub(crate) fn create(cols: u16, rows: u16) -> io::Result<(ConPty, ConPtyEnds)> {
     let size = coord(cols, rows)?;
+    #[cfg(feature = "vendor-conpty")]
+    let api = backend::load()?;
+    #[cfg(feature = "vendor-conpty")]
+    let (create_pseudoconsole, close_pseudoconsole) = (api.create, api.close);
+    #[cfg(not(feature = "vendor-conpty"))]
+    let (create_pseudoconsole, close_pseudoconsole) = (CreatePseudoConsole, ClosePseudoConsole);
     // Step 1: from here on, every early return drops `hang_up`, and the closer exits without a close.
     let (hang_up, hung_up) = mpsc::channel::<HPCON>();
     std::thread::Builder::new()
@@ -71,7 +83,7 @@ pub(crate) fn create(cols: u16, rows: u16) -> io::Result<(ConPty, ConPtyEnds)> {
             if let Ok(hpc) = hung_up.recv() {
                 let _ = hung_up.recv();
                 // SAFETY: the pseudoconsole `create` made, closed only here, once; nothing uses it any more.
-                unsafe { ClosePseudoConsole(hpc) };
+                unsafe { close_pseudoconsole(hpc) };
             }
         })?;
     // Step 2.
@@ -79,14 +91,19 @@ pub(crate) fn create(cols: u16, rows: u16) -> io::Result<(ConPty, ConPtyEnds)> {
     let (output, pty_output) = pipe()?;
     let mut hpc: HPCON = 0;
     // SAFETY: two valid pipe ends and a valid out pointer; flags 0 (step 3).
-    let hr = unsafe { CreatePseudoConsole(size, pty_input.as_raw_handle(), pty_output.as_raw_handle(), 0, &mut hpc) };
+    let hr = unsafe { create_pseudoconsole(size, pty_input.as_raw_handle(), pty_output.as_raw_handle(), 0, &mut hpc) };
     // Step 4, on every path.
     drop((pty_input, pty_output));
     check(hr)?;
     // Cannot fail: the closer keeps its receiver until it has received this. Were it gone, the pseudoconsole
     // would stay open (never a close here, on the caller's thread).
     let _ = hang_up.send(hpc);
-    let pty = ConPty { hpc, _hang_up: hang_up };
+    let pty = ConPty {
+        hpc,
+        #[cfg(feature = "vendor-conpty")]
+        resize: api.resize,
+        _hang_up: hang_up,
+    };
     Ok((pty, ConPtyEnds { output, input }))
 }
 
@@ -99,8 +116,12 @@ impl ConPty {
     /// `ResizePseudoConsole`.
     pub(crate) fn resize(&self, cols: u16, rows: u16) -> io::Result<()> {
         let size = coord(cols, rows)?;
+        #[cfg(feature = "vendor-conpty")]
+        let resize_pseudoconsole = self.resize;
+        #[cfg(not(feature = "vendor-conpty"))]
+        let resize_pseudoconsole = ResizePseudoConsole;
         // SAFETY: a live pseudoconsole: it is closed only after `self` is gone.
-        check(unsafe { ResizePseudoConsole(self.hpc, size) })
+        check(unsafe { resize_pseudoconsole(self.hpc, size) })
     }
 
     /// Closes on a worker thread; the caller enforces `deadline` independently (the close can block).

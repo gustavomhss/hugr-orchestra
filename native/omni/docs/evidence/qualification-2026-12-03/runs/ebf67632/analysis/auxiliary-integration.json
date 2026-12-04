@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-03 17:06:34 UTC",
+  "scope": "Read-only auxiliary workflows, public registry observation, live dev and PR merge preview; excludes K4, full QA and the three contract/SDK lanes.",
+  "candidate": {
+    "sha": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+    "tree": "56fb06f6837778af172495621d094fafcadc3efe",
+    "omniTree": "9f1cee7747b6af99b9628dcf1bb460835f803756",
+    "runId": 47155910657
+  },
+  "dev": {
+    "sha": "f3cc2f739bd7e6454b008383dd2d34d73e39903f",
+    "protected": true,
+    "advancedSinceLastReview": false
+  },
+  "preview": {
+    "sha": "57e07fd7435e4dfe905f41f0550cd9971c173f43",
+    "tree": "4b233693bd5191e75f444a87e40b22899f3dd35f",
+    "parents": [
+      "f3cc2f739bd7e6454b008383dd2d34d73e39903f",
+      "ebf67632c99c3ff8280c5ddafd603f0065138230"
+    ],
+    "nativeTree": "c5a93ca87673c59759755ab7de82367a08280174",
+    "omniTree": "9f1cee7747b6af99b9628dcf1bb460835f803756",
+    "standaloneEntries": [
+      {
+        "name": "README.md",
+        "sha": "defef62561ad1c35023e07580a638dd46b958469",
+        "type": "file"
+      },
+      {
+        "name": "arsenal.md",
+        "sha": "b4a9072cfa16319cd6bcc7258e5e1c7989def470",
+        "type": "file"
+      },
+      {
+        "name": "continuity-atlas.md",
+        "sha": "7e8a38cda7b8ff960727e08eca05a9fd560bc71c",
+        "type": "file"
+      },
+      {
+        "name": "lucy-evidence.md",
+        "sha": "eef1dab3438e8dfc40c28658892299805e8b8327",
+        "type": "file"
+      },
+      {
+        "name": "omni.md",
+        "sha": "e498910fdc7158280507dd60b89b2fa5ca2b2633",
+        "type": "file"
+      },
+      {
+        "name": "relay.md",
+        "sha": "595dd3e51d7f7aecac2a331af757ca128590041d",
+        "type": "file"
+      }
+    ],
+    "matchesCandidateNativeTree": true,
+    "matchesCandidateStandaloneEntries": true,
+    "parentsMatchLiveDevAndCandidate": true,
+    "preMergeOnly": true
+  },
+  "pr": {
+    "number": 1843,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1843",
+    "head": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+    "draft": true,
+    "mergeable": true,
+    "mergeableState": "unstable"
+  },
+  "auxiliaryRuns": [
+    {
+      "name": "guards",
+      "id": 47155910654,
+      "headSha": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910654",
+      "updatedAt": "2026-12-03T17:04:17Z"
+    },
+    {
+      "name": "cli",
+      "id": 47155910667,
+      "headSha": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910667",
+      "updatedAt": "2026-12-03T17:05:08Z"
+    },
+    {
+      "name": "atlas",
+      "id": 47155910664,
+      "headSha": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910664",
+      "updatedAt": "2026-12-03T16:58:51Z"
+    },
+    {
+      "name": "native",
+      "id": 47155910653,
+      "headSha": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910653",
+      "updatedAt": "2026-12-03T16:53:11Z"
+    }
+  ],
+  "registryJobs": [
+    {
+      "id": 144429744487,
+      "name": "Public registry observation (read only)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47155910657,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Observe nine public npm packuments without credentials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Keep observation even when the registry cannot be read",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "A merge preview does not prove post-merge or mirror identity.",
+    "No performance or complete qualification verdict is inferred from auxiliary checks.",
+    "Public registry observations do not prove publisher authority.",
+    "No PR mutation, CI dispatch, product execution, local compilation/test/formatter or repository file edit in this integration check."
+  ],
+  "registryArtifact": {
+    "id": 15751828474,
+    "name": "omni-release-registry-ebf67632c99c3ff8280c5ddafd603f0065138230",
+    "size_in_bytes": 784,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15751828474",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15751828474/zip",
+    "expired": false,
+    "created_at": "2026-12-03T17:00:05Z",
+    "expires_at": "2027-01-02T17:00:04Z",
+    "updated_at": "2026-12-03T17:00:05Z",
+    "digest": "sha256:4f4917c9b3a7622217486d93cd90391ce36eead8ed646754bbae7b4d2f1a57f7",
+    "workflow_run": {
+      "id": 47155910657,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-qualification",
+      "head_sha": "ebf67632c99c3ff8280c5ddafd603f0065138230"
+    }
+  },
+  "registryAudit": {
+    "path": "registry-audit.json",
+    "sha256": "de3240ce0ccf145a069781e34430e5d1c468e142db862e218071bcccdcebdbdc",
+    "status": "PASS_FOR_PUBLIC_OBSERVATION_ONLY"
+  },
+  "status": "AUXILIARY_PASS_WITH_EXPECTED_NATIVE_SKIP",
+  "expectedHeadShaForMerge": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+  "completeForThisScope": true,
+  "qualificationVerdict": "NOT_ASSESSED_HERE"
+}

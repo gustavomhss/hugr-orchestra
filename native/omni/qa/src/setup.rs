@@ -2,6 +2,7 @@
 //! `qa/README.md`, the same for the Rust and the Node runner, and for the Python one in v0.2).
 
 use std::path::PathBuf;
+use std::time::Duration;
 
 /// `--quick` (at most 5 minutes on a laptop) or `--full` (at most 30 minutes per OS).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -55,6 +56,8 @@ impl Mode {
 /// K6: the soak's length (PLAN §4.2), after `SOAK_WARM` warm-up tasks.
 pub const SOAK: u32 = 1000;
 pub const SOAK_WARM: u32 = 50;
+/// The original wall-clock bound for one warmup or measured soak task.
+pub const SOAK_TASK_WITHIN: Duration = Duration::from_secs(10);
 pub const K4_WARM: u32 = 30;
 
 #[derive(Debug, Clone)]
@@ -77,7 +80,7 @@ const FIXTURE: &str = "HUGR_QA_FIXTURE";
 const CACHE: &str = "HUGR_QA_CACHE";
 const MODE: &str = "HUGR_QA_MODE";
 const RUN: &str = "HUGR_QA_RUN";
-const INJECT: &str = "HUGR_QA_INJECT_ORPHAN";
+pub(super) const INJECT: &str = "HUGR_QA_INJECT_ORPHAN";
 
 impl Setup {
     /// The variables a runner is started with. `HUGR_QA_TASK_ENV` is `task_env` as a JSON object (without the

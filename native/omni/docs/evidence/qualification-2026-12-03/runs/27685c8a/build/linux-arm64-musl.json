@@ -1,0 +1,42 @@
+{
+  "id": "linux-arm64-musl",
+  "source": {
+    "headSHA": "27685c8ac3e9cc22296782bc61f603cfb3f410e3",
+    "treeHash": "0a0684cabe45f5648941ad08cb31aecee64c0ce1",
+    "omniTreeHash": "9a32578643c0f5e6d96686782b34524434468c31"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "arm64"
+  },
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.musl-aarch64.so.1"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "checks": {},
+  "sha256": {
+    "hugr_omni.node": "f6fe1efeb8037d995e64d52b849b4d2f5bd086eff06d20f3ed793434516fb5ab",
+    "hugr-omni-supervisor": "4d0b1681711849f01b3d5ea795749757f427f6d94f153125079dc26487cf75e4",
+    "hugr-omni-service": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388"
+  },
+  "deno": "N/A: Deno has no musl build"
+}

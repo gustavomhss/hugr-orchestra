@@ -1,0 +1,1378 @@
+{
+  "schema": "hugr-omni-installed-sdk-v1",
+  "status": "pass",
+  "sourceHead": "93e4c37fc05ca8456621738da76099919b83ebd5",
+  "platform": "linux",
+  "runtime": "bun",
+  "scope": "packed SDK in the existing K9 clean consumer",
+  "cases": [
+    {
+      "name": "finite-output-and-nonzero",
+      "status": "pass",
+      "results": [
+        {
+          "exitCode": 0,
+          "signal": null,
+          "reason": "exit",
+          "success": true,
+          "memoryLimit": null,
+          "stdout": "installed stdout\n",
+          "stderr": "installed stderr\n"
+        },
+        {
+          "exitCode": 7,
+          "signal": null,
+          "reason": "exit",
+          "success": false,
+          "memoryLimit": null,
+          "stdout": "installed stdout\n",
+          "stderr": "installed stderr\n"
+        }
+      ],
+      "milliseconds": 67.83799499999998
+    },
+    {
+      "name": "typed-startup-errors",
+      "status": "pass",
+      "errors": [
+        {
+          "name": "OmniError",
+          "code": "NOT_FOUND",
+          "message": "NOT_FOUND: command \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\" was not found at \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\". Check the path and cwd, or pass the program's full path."
+        },
+        {
+          "name": "OmniError",
+          "code": "NOT_FOUND",
+          "message": "NOT_FOUND: command \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\" was not found at \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\". Check the path and cwd, or pass the program's full path."
+        }
+      ],
+      "milliseconds": 1.8148759999999697
+    },
+    {
+      "name": "timeout-tree-absence",
+      "status": "pass",
+      "before": {
+        "members": [
+          {
+            "pid": 9498,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+            "parentPid": 9493,
+            "sessionId": 9498,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9500,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+            "parentPid": 9498,
+            "sessionId": 9498,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9501,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+            "parentPid": 9500,
+            "sessionId": 9498,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "native": [
+          {
+            "pid": 9498,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+            "parentPid": 9493,
+            "sessionId": 9498,
+            "state": "S",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9500,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+            "parentPid": 9498,
+            "sessionId": 9498,
+            "state": "S",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9501,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+            "parentPid": 9500,
+            "sessionId": 9498,
+            "state": "S",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "pidfdsBefore": [
+          {
+            "pid": 9498,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+            "exited": false
+          },
+          {
+            "pid": 9500,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+            "exited": false
+          },
+          {
+            "pid": 9501,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+            "exited": false
+          }
+        ]
+      },
+      "after": {
+        "native": [
+          {
+            "pid": 9498,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+            "parentPid": 9493,
+            "sessionId": 9498,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "observation": "absent"
+          },
+          {
+            "pid": 9500,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+            "parentPid": 9498,
+            "sessionId": 9498,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "observation": "absent"
+          },
+          {
+            "pid": 9501,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+            "parentPid": 9500,
+            "sessionId": 9498,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "observation": "absent"
+          }
+        ],
+        "pidfdsAfter": [
+          {
+            "pid": 9498,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+            "exited": true
+          },
+          {
+            "pid": 9500,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+            "exited": true
+          },
+          {
+            "pid": 9501,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+            "exited": true
+          }
+        ],
+        "outsideSentinelAlive": true
+      },
+      "result": {
+        "exitCode": null,
+        "signal": "SIGKILL",
+        "reason": "timeout",
+        "success": false,
+        "memoryLimit": null,
+        "stdout": "OMNI_READY {\"event\": \"tree-ready\", \"members\": [{\"pid\": 9498, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381\", \"parentPid\": 9493, \"sessionId\": 9498, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9500, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384\", \"parentPid\": 9498, \"sessionId\": 9498, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9501, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386\", \"parentPid\": 9500, \"sessionId\": 9498, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}]}\n",
+        "stderr": "OMNI_TREE_STDERR\n"
+      },
+      "elapsed": 8111.702726000001,
+      "milliseconds": 8112.088245
+    },
+    {
+      "name": "streaming-stop-tree-absence",
+      "status": "pass",
+      "before": {
+        "members": [
+          {
+            "pid": 9504,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+            "parentPid": 9493,
+            "sessionId": 9504,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9505,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+            "parentPid": 9504,
+            "sessionId": 9504,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9506,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+            "parentPid": 9505,
+            "sessionId": 9504,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "native": [
+          {
+            "pid": 9504,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+            "parentPid": 9493,
+            "sessionId": 9504,
+            "state": "S",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9505,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+            "parentPid": 9504,
+            "sessionId": 9504,
+            "state": "S",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          {
+            "pid": 9506,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+            "parentPid": 9505,
+            "sessionId": 9504,
+            "state": "S",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "pidfdsBefore": [
+          {
+            "pid": 9504,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+            "exited": false
+          },
+          {
+            "pid": 9505,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+            "exited": false
+          },
+          {
+            "pid": 9506,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+            "exited": false
+          }
+        ],
+        "sdk": [
+          {
+            "pid": 9504,
+            "parentPid": null,
+            "name": "python3.12"
+          },
+          {
+            "pid": 9505,
+            "parentPid": 9504,
+            "name": "python3.12"
+          },
+          {
+            "pid": 9506,
+            "parentPid": 9505,
+            "name": "python3.12"
+          }
+        ]
+      },
+      "after": {
+        "native": [
+          {
+            "pid": 9504,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+            "parentPid": 9493,
+            "sessionId": 9504,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "observation": "absent"
+          },
+          {
+            "pid": 9505,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+            "parentPid": 9504,
+            "sessionId": 9504,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "observation": "absent"
+          },
+          {
+            "pid": 9506,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+            "parentPid": 9505,
+            "sessionId": 9504,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "observation": "absent"
+          }
+        ],
+        "pidfdsAfter": [
+          {
+            "pid": 9504,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+            "exited": true
+          },
+          {
+            "pid": 9505,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+            "exited": true
+          },
+          {
+            "pid": 9506,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+            "exited": true
+          }
+        ],
+        "outsideSentinelAlive": true
+      },
+      "exit": {
+        "exitCode": null,
+        "signal": "SIGKILL",
+        "reason": "killed",
+        "success": false,
+        "memoryLimit": null
+      },
+      "lines": [
+        {
+          "stream": "stdout",
+          "text": "OMNI_READY {\"event\": \"tree-ready\", \"members\": [{\"pid\": 9504, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192\", \"parentPid\": 9493, \"sessionId\": 9504, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9505, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195\", \"parentPid\": 9504, \"sessionId\": 9504, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9506, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197\", \"parentPid\": 9505, \"sessionId\": 9504, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}]}"
+        },
+        {
+          "stream": "stderr",
+          "text": "OMNI_TREE_STDERR"
+        }
+      ],
+      "milliseconds": 205.97371999999996
+    },
+    {
+      "name": "pty-input-resize-and-absence",
+      "status": "pass",
+      "before": {
+        "members": [
+          {
+            "pid": 9507,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+            "parentPid": 9493,
+            "sessionId": 9507,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "native": [
+          {
+            "pid": 9507,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+            "parentPid": 9493,
+            "sessionId": 9507,
+            "state": "S",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "pidfdsBefore": [
+          {
+            "pid": 9507,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+            "exited": false
+          }
+        ],
+        "sdk": [
+          {
+            "pid": 9507,
+            "parentPid": null,
+            "name": "python3.12"
+          }
+        ]
+      },
+      "after": {
+        "native": [
+          {
+            "pid": 9507,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+            "parentPid": 9493,
+            "sessionId": 9507,
+            "state": "R",
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "observation": "absent"
+          }
+        ],
+        "pidfdsAfter": [
+          {
+            "pid": 9507,
+            "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+            "exited": true
+          }
+        ],
+        "outsideSentinelAlive": true
+      },
+      "initial": {
+        "cols": 91,
+        "rows": 29,
+        "tty": [
+          true,
+          true,
+          true
+        ]
+      },
+      "resizeEvent": {
+        "signal": "SIGWINCH",
+        "cols": 103,
+        "rows": 37
+      },
+      "resized": {
+        "cols": 103,
+        "rows": 37
+      },
+      "exit": {
+        "exitCode": null,
+        "signal": "SIGKILL",
+        "reason": "killed",
+        "success": false,
+        "memoryLimit": null
+      },
+      "lines": [
+        {
+          "stream": "pty",
+          "text": "OMNI_READY {\"event\": \"pty-ready\", \"members\": [{\"pid\": 9507, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213\", \"parentPid\": 9493, \"sessionId\": 9507, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}], \"tty\": [true, true, true], \"cols\": 91, \"rows\": 29}"
+        },
+        {
+          "stream": "pty",
+          "text": "ping-installed-sdk"
+        },
+        {
+          "stream": "pty",
+          "text": "OMNI_PONG installed-sdk"
+        },
+        {
+          "stream": "pty",
+          "text": "OMNI_RESIZED {\"signal\": \"SIGWINCH\", \"cols\": 103, \"rows\": 37}"
+        },
+        {
+          "stream": "pty",
+          "text": "size"
+        },
+        {
+          "stream": "pty",
+          "text": "OMNI_SIZE {\"cols\": 103, \"rows\": 37}"
+        }
+      ],
+      "milliseconds": 152.95683499999905
+    }
+  ],
+  "actions": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47113788879",
+    "attempt": "1",
+    "job": "packages"
+  },
+  "package": {
+    "id": "linux-arm64-gnu",
+    "version": "0.1.0",
+    "tarballs": [
+      {
+        "name": "hugr-omni",
+        "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+      },
+      {
+        "name": "hugr-omni-linux-arm64-gnu",
+        "sha256": "5462a38f4179f800f3a867142f1c69799a693272900591840b176a9f7115d3d7"
+      }
+    ],
+    "k9ReceiptSha256": "fda9a27df21f3e660e657bd24bb66163aab4a81bd5abaa3ae0a22f2be3a714bb",
+    "builtOnce": true,
+    "installedConsumer": true,
+    "files": {
+      "main": {
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni/index.js",
+        "sha256": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d"
+      },
+      "declarations": {
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni/index.d.ts",
+        "sha256": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc"
+      },
+      "package": {
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni/package.json",
+        "sha256": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+      },
+      "addon": {
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni-linux-arm64-gnu/hugr-omni.node",
+        "sha256": "ce33504b4ef94705ecb1c0833bc46da647ae9e9c79bb3e8be0f0df92df723d65"
+      },
+      "supervisor": {
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni-linux-arm64-gnu/hugr-omni-supervisor",
+        "sha256": "7ed9996ca81c6db8877110b9e69cb0e99fe662406914116a50c4f3f0bcc37f22"
+      },
+      "service": {
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni-linux-arm64-gnu/hugr-omni-service",
+        "sha256": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+      }
+    }
+  },
+  "runtimeIdentity": {
+    "runtime": "bun",
+    "os": "linux",
+    "cpu": "arm64",
+    "version": "1.4.5",
+    "execPath": "/home/runner/work/_temp/omni-ci-runtimes.644vmz/node_modules/bun/bin/bun.exe",
+    "sha256": "04778f1f42399a69d086853e9c7af4acf574b2f21a43d0dc673853d8b84a2923"
+  },
+  "harness": {
+    "files": {
+      "acceptance.mjs": "eafe15ff875f8ae6e6e1dbd39e711127072f309722e5f5239cd7d3938b59bf61",
+      "identity.mjs": "635030bc67cf55546bc19fc874cd6393ba85efd67e62dd4016ee1b88702e03ba",
+      "fixture.py": "eade4c027a6e66abdee020977b5760c993874eef3366764dc4eec06961230ffc",
+      "worker-policy.mjs": "c07bdeda17c3e030209c48543e48a4ecc765cd9e56625095dab680c0c3dd3ba5"
+    },
+    "runnerSha256": "69710c00aec59d491a75e9be8aaafaafadbee1f04d98bb21c2cf2a8da61a9af7"
+  },
+  "qaPython": {
+    "path": "/usr/bin/python3.12",
+    "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "guide": {
+    "source": "docs/guides/omni-standalone.md",
+    "sourceHead": "93e4c37fc05ca8456621738da76099919b83ebd5",
+    "sha256": "7e4c863b32ee59adec1061285ee37037aaf991d1d7309b8baad51fa42aac079a",
+    "status": "not_applicable",
+    "reason": "The exact examples document Node and invoke process.execPath with Node's -e CLI.",
+    "examples": [
+      {
+        "name": "run-git.mjs",
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/run-git.mjs",
+        "marker": "<!-- omni-installed-example: run-git.mjs -->",
+        "line": 84,
+        "sha256": "b3a251749c9aa245043c8fee1441572b22d71d544fdd47c09572a95140089e8f",
+        "status": "not_applicable"
+      },
+      {
+        "name": "own-process.mjs",
+        "path": "/tmp/hugr-omni-k9-iAsERc/project/own-process.mjs",
+        "marker": "<!-- omni-installed-example: own-process.mjs -->",
+        "line": 105,
+        "sha256": "337a92d35ff984806780a2e7f177056a7471832b4d4d23416aa4da768eea7757",
+        "status": "not_applicable"
+      }
+    ]
+  },
+  "common": {
+    "status": "pass",
+    "runtime": "bun",
+    "runtimePath": "/home/runner/work/_temp/omni-ci-runtimes.644vmz/node_modules/bun/bin/bun.exe",
+    "runtimeVersion": "1.4.5",
+    "runtimeSha256": "04778f1f42399a69d086853e9c7af4acf574b2f21a43d0dc673853d8b84a2923",
+    "installed": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni/index.js",
+    "addon": "/tmp/hugr-omni-k9-iAsERc/project/node_modules/hugr-omni-linux-arm64-gnu/hugr-omni.node",
+    "sentinel": {
+      "pid": 9486,
+      "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28365",
+      "parentPid": 9476,
+      "sessionId": 2008,
+      "state": "R",
+      "uids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ]
+    },
+    "cases": [
+      {
+        "name": "finite-output-and-nonzero",
+        "status": "pass",
+        "results": [
+          {
+            "exitCode": 0,
+            "signal": null,
+            "reason": "exit",
+            "success": true,
+            "memoryLimit": null,
+            "stdout": "installed stdout\n",
+            "stderr": "installed stderr\n"
+          },
+          {
+            "exitCode": 7,
+            "signal": null,
+            "reason": "exit",
+            "success": false,
+            "memoryLimit": null,
+            "stdout": "installed stdout\n",
+            "stderr": "installed stderr\n"
+          }
+        ],
+        "milliseconds": 67.83799499999998
+      },
+      {
+        "name": "typed-startup-errors",
+        "status": "pass",
+        "errors": [
+          {
+            "name": "OmniError",
+            "code": "NOT_FOUND",
+            "message": "NOT_FOUND: command \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\" was not found at \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\". Check the path and cwd, or pass the program's full path."
+          },
+          {
+            "name": "OmniError",
+            "code": "NOT_FOUND",
+            "message": "NOT_FOUND: command \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\" was not found at \"/tmp/hugr-omni-k9-iAsERc/project/no-such-installed-sdk-command\". Check the path and cwd, or pass the program's full path."
+          }
+        ],
+        "milliseconds": 1.8148759999999697
+      },
+      {
+        "name": "timeout-tree-absence",
+        "status": "pass",
+        "before": {
+          "members": [
+            {
+              "pid": 9498,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+              "parentPid": 9493,
+              "sessionId": 9498,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9500,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+              "parentPid": 9498,
+              "sessionId": 9498,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9501,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+              "parentPid": 9500,
+              "sessionId": 9498,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            }
+          ],
+          "native": [
+            {
+              "pid": 9498,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+              "parentPid": 9493,
+              "sessionId": 9498,
+              "state": "S",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9500,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+              "parentPid": 9498,
+              "sessionId": 9498,
+              "state": "S",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9501,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+              "parentPid": 9500,
+              "sessionId": 9498,
+              "state": "S",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            }
+          ],
+          "pidfdsBefore": [
+            {
+              "pid": 9498,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+              "exited": false
+            },
+            {
+              "pid": 9500,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+              "exited": false
+            },
+            {
+              "pid": 9501,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+              "exited": false
+            }
+          ]
+        },
+        "after": {
+          "native": [
+            {
+              "pid": 9498,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+              "parentPid": 9493,
+              "sessionId": 9498,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "observation": "absent"
+            },
+            {
+              "pid": 9500,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+              "parentPid": 9498,
+              "sessionId": 9498,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "observation": "absent"
+            },
+            {
+              "pid": 9501,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+              "parentPid": 9500,
+              "sessionId": 9498,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "observation": "absent"
+            }
+          ],
+          "pidfdsAfter": [
+            {
+              "pid": 9498,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+              "exited": true
+            },
+            {
+              "pid": 9500,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+              "exited": true
+            },
+            {
+              "pid": 9501,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+              "exited": true
+            }
+          ],
+          "outsideSentinelAlive": true
+        },
+        "result": {
+          "exitCode": null,
+          "signal": "SIGKILL",
+          "reason": "timeout",
+          "success": false,
+          "memoryLimit": null,
+          "stdout": "OMNI_READY {\"event\": \"tree-ready\", \"members\": [{\"pid\": 9498, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381\", \"parentPid\": 9493, \"sessionId\": 9498, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9500, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384\", \"parentPid\": 9498, \"sessionId\": 9498, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9501, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386\", \"parentPid\": 9500, \"sessionId\": 9498, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}]}\n",
+          "stderr": "OMNI_TREE_STDERR\n"
+        },
+        "elapsed": 8111.702726000001,
+        "milliseconds": 8112.088245
+      },
+      {
+        "name": "streaming-stop-tree-absence",
+        "status": "pass",
+        "before": {
+          "members": [
+            {
+              "pid": 9504,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+              "parentPid": 9493,
+              "sessionId": 9504,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9505,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+              "parentPid": 9504,
+              "sessionId": 9504,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9506,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+              "parentPid": 9505,
+              "sessionId": 9504,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            }
+          ],
+          "native": [
+            {
+              "pid": 9504,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+              "parentPid": 9493,
+              "sessionId": 9504,
+              "state": "S",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9505,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+              "parentPid": 9504,
+              "sessionId": 9504,
+              "state": "S",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            {
+              "pid": 9506,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+              "parentPid": 9505,
+              "sessionId": 9504,
+              "state": "S",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            }
+          ],
+          "pidfdsBefore": [
+            {
+              "pid": 9504,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+              "exited": false
+            },
+            {
+              "pid": 9505,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+              "exited": false
+            },
+            {
+              "pid": 9506,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+              "exited": false
+            }
+          ],
+          "sdk": [
+            {
+              "pid": 9504,
+              "parentPid": null,
+              "name": "python3.12"
+            },
+            {
+              "pid": 9505,
+              "parentPid": 9504,
+              "name": "python3.12"
+            },
+            {
+              "pid": 9506,
+              "parentPid": 9505,
+              "name": "python3.12"
+            }
+          ]
+        },
+        "after": {
+          "native": [
+            {
+              "pid": 9504,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+              "parentPid": 9493,
+              "sessionId": 9504,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "observation": "absent"
+            },
+            {
+              "pid": 9505,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+              "parentPid": 9504,
+              "sessionId": 9504,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "observation": "absent"
+            },
+            {
+              "pid": 9506,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+              "parentPid": 9505,
+              "sessionId": 9504,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "observation": "absent"
+            }
+          ],
+          "pidfdsAfter": [
+            {
+              "pid": 9504,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+              "exited": true
+            },
+            {
+              "pid": 9505,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+              "exited": true
+            },
+            {
+              "pid": 9506,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+              "exited": true
+            }
+          ],
+          "outsideSentinelAlive": true
+        },
+        "exit": {
+          "exitCode": null,
+          "signal": "SIGKILL",
+          "reason": "killed",
+          "success": false,
+          "memoryLimit": null
+        },
+        "lines": [
+          {
+            "stream": "stdout",
+            "text": "OMNI_READY {\"event\": \"tree-ready\", \"members\": [{\"pid\": 9504, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192\", \"parentPid\": 9493, \"sessionId\": 9504, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9505, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195\", \"parentPid\": 9504, \"sessionId\": 9504, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}, {\"pid\": 9506, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197\", \"parentPid\": 9505, \"sessionId\": 9504, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}]}"
+          },
+          {
+            "stream": "stderr",
+            "text": "OMNI_TREE_STDERR"
+          }
+        ],
+        "milliseconds": 205.97371999999996
+      },
+      {
+        "name": "pty-input-resize-and-absence",
+        "status": "pass",
+        "before": {
+          "members": [
+            {
+              "pid": 9507,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+              "parentPid": 9493,
+              "sessionId": 9507,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            }
+          ],
+          "native": [
+            {
+              "pid": 9507,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+              "parentPid": 9493,
+              "sessionId": 9507,
+              "state": "S",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            }
+          ],
+          "pidfdsBefore": [
+            {
+              "pid": 9507,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+              "exited": false
+            }
+          ],
+          "sdk": [
+            {
+              "pid": 9507,
+              "parentPid": null,
+              "name": "python3.12"
+            }
+          ]
+        },
+        "after": {
+          "native": [
+            {
+              "pid": 9507,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+              "parentPid": 9493,
+              "sessionId": 9507,
+              "state": "R",
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "observation": "absent"
+            }
+          ],
+          "pidfdsAfter": [
+            {
+              "pid": 9507,
+              "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+              "exited": true
+            }
+          ],
+          "outsideSentinelAlive": true
+        },
+        "initial": {
+          "cols": 91,
+          "rows": 29,
+          "tty": [
+            true,
+            true,
+            true
+          ]
+        },
+        "resizeEvent": {
+          "signal": "SIGWINCH",
+          "cols": 103,
+          "rows": 37
+        },
+        "resized": {
+          "cols": 103,
+          "rows": 37
+        },
+        "exit": {
+          "exitCode": null,
+          "signal": "SIGKILL",
+          "reason": "killed",
+          "success": false,
+          "memoryLimit": null
+        },
+        "lines": [
+          {
+            "stream": "pty",
+            "text": "OMNI_READY {\"event\": \"pty-ready\", \"members\": [{\"pid\": 9507, \"birth\": \"aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213\", \"parentPid\": 9493, \"sessionId\": 9507, \"state\": \"R\", \"uids\": [1001, 1001, 1001, 1001]}], \"tty\": [true, true, true], \"cols\": 91, \"rows\": 29}"
+          },
+          {
+            "stream": "pty",
+            "text": "ping-installed-sdk"
+          },
+          {
+            "stream": "pty",
+            "text": "OMNI_PONG installed-sdk"
+          },
+          {
+            "stream": "pty",
+            "text": "OMNI_RESIZED {\"signal\": \"SIGWINCH\", \"cols\": 103, \"rows\": 37}"
+          },
+          {
+            "stream": "pty",
+            "text": "size"
+          },
+          {
+            "stream": "pty",
+            "text": "OMNI_SIZE {\"cols\": 103, \"rows\": 37}"
+          }
+        ],
+        "milliseconds": 152.95683499999905
+      }
+    ],
+    "cleanup": "pass",
+    "cleanupScope": "pidfd-pinned ready identities"
+  },
+  "workerPolicy": {
+    "status": "not_applicable",
+    "cases": [],
+    "reason": "These two controls use Node's Worker harness; no Bun or Deno Worker claim is made."
+  },
+  "cleanup": {
+    "status": "pass",
+    "scope": "registered QA identities",
+    "registeredStatus": "pass",
+    "members": [
+      {
+        "pid": 9476,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28352",
+        "parentPid": 9468,
+        "sessionId": 2008,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9486,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28365",
+        "parentPid": 9476,
+        "sessionId": 2008,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9498,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28381",
+        "parentPid": 9493,
+        "sessionId": 9498,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9500,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28384",
+        "parentPid": 9498,
+        "sessionId": 9498,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9501,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:28386",
+        "parentPid": 9500,
+        "sessionId": 9498,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9504,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29192",
+        "parentPid": 9493,
+        "sessionId": 9504,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9505,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29195",
+        "parentPid": 9504,
+        "sessionId": 9504,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9506,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29197",
+        "parentPid": 9505,
+        "sessionId": 9504,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      },
+      {
+        "pid": 9507,
+        "birth": "aa2f1f93-6e20-461b-9c57-2d63ce90a13d:29213",
+        "parentPid": 9493,
+        "sessionId": 9507,
+        "state": "R",
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "cleanup": "absent"
+      }
+    ]
+  }
+}
