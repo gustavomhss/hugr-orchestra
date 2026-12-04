@@ -67,6 +67,16 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   uma alteração de produto. O K4 original permanece aberto, incluindo o Node ARM64.
   [Caminho crítico](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md) · [Atribuição Darwin](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-darwin-actions.md)
 
+- **macOS K4** · A comparação do candidato Rust `4985846b` reduziu em 83,330 µs a diferença mediana
+  para a stdlib no Intel. O candidato ainda ficou 44,660 µs acima do limite aplicado à amostra curta.
+  No ARM64, a diferença mediana para a stdlib cresceu 1,750 µs e a mediana das diferenças por par
+  caiu 3,625 µs. A troca preservou as duas varreduras completas e o Stop imediato. Os resultados
+  mantêm a integração bloqueada. O candidato Node ARM64 `102267a6` passou nos controles do ambiente,
+  inclusive em Workers. A diferença mediana para a stdlib aumentou 73,250 µs. O K4 original segue
+  reservado nos dois Macs. [Comparação Rust](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47359253196) ·
+  [Comparação Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362041026) ·
+  [Recibo auditado](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md#paired-product-comparisons--2026-12-04)
+
 ### Rodadas anteriores
 
 - O K4 nativo original no checkout `2343d319` passou nas quatro métricas nos dois macOS.

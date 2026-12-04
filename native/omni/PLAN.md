@@ -766,6 +766,14 @@ de exclusão de processos anteriores à primeira sessão economizou apenas 12,10
 3,979 µs no Intel, sem qualificar K4. O sintoma Node ARM64 continua separado.
 [Atribuição e controles](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md)
 
+A comparação da varredura Rust `4985846b` preservou a enumeração a cada chamada, duas varreduras
+completas e os prazos de Stop. Reduziu em 83,330 µs a diferença mediana no Intel e ficou 44,660 µs
+acima do limite aplicado à medição curta. O ARM64 ficou sem ganho material. O Node ARM64 `102267a6`
+passou nos controles de ambiente e aumentou em 73,250 µs a diferença mediana. O K4 original permanece
+reservado para um candidato com ganho demonstrado nas duas arquiteturas.
+[Comparação Rust](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47359253196) ·
+[Comparação Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362041026)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |

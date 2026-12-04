@@ -196,7 +196,81 @@ registering a PID, publishing a natural exit or starting the following Stop and 
 timing could calibrate the transport residual under a different cleanup load. The review identified
 no product decision that depends on that calibration.
 
-No implementation is recommended from the retained evidence. A change needs to preserve active Stop
-deadlines, two complete empty observations and process identity, with a measured latency gain that
-addresses the deficit. The exact installed K9 receipts and diagnostic runs have separate scope from
+A change needs to preserve active Stop deadlines, two complete empty observations and process
+identity, with a measured latency gain that addresses the deficit. The exact installed K9 receipts and diagnostic runs have separate scope from
 original K4. [Exact package evidence](package-matrix.md#installed-k9-receipts)
+
+
+## Paired product comparisons — 2026-12-04
+
+### Rust inventory
+
+Product candidate `4985846bf10c49cd4b5f2bb5d495541734532605` reuses the allocation for the fresh
+Darwin PID list and compares one or two session IDs directly. It retains per-PID inspection, verifies
+the scan filled less than the available capacity, and preserves reserve retry and two complete empty
+scans. Linux keeps its previous inventory path. Independent source review found no change to these
+invariants. [Product commit](https://github.com/gustavomhss/hugr-orchestra/commit/4985846bf10c49cd4b5f2bb5d495541734532605)
+
+The hosted comparison used baseline `1abd2024c9d27f1060c5c887996e29eaf668f8e7`, harness
+`5a95513fac92898322ecb7efce23c692dddbe8d9` and workflow SHA
+`1dff6e19c170afbc3fa4fbda2b6165c5a97e640f`. The same host binary and fixture were used for both
+variants on each runner. Four fresh-process blocks ran in baseline/candidate/candidate/baseline
+order. Each block had 8 warmups and 48 measured pairs and alternated which arm started first.
+The table pools two blocks per variant and applies the existing K4 formula to the short sample for
+reference. The original K4 workload did not run. [Hosted comparison](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47359253196)
+
+| Target | Baseline PID p50 Omni / stdlib (µs) | Candidate PID p50 Omni / stdlib (µs) | Change in p50 difference (µs) | Candidate diagnostic headroom (µs) |
+| --- | ---: | ---: | ---: | ---: |
+| macOS Intel | 3,120.500 / 2,387.887 | 3,067.776 / 2,418.493 | −83.330 | −44.660 |
+| macOS ARM64 | 607.500 / 317.750 | 484.625 / 193.125 | +1.750 | +8.500 |
+
+On Intel both candidate blocks exceeded the reference limit, by 90.514 and 22.743 µs respectively.
+On ARM64, the stdlib and Omni absolute medians fell by almost the same amount. The median of
+within-pair differences shifted by 3.625 µs, so the control did not establish a material ARM64 gain.
+The two candidate round-trip medians fell inside their reference limits. Both original ZIP digests
+and the reported immutable inputs were verified.
+[ARM64 ZIP, SHA-256 `f26d6dc05b3e068c4647286fad95be69e0e04e49f544b9c0371a6ce68fcf176a`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47359253196/artifacts/15854761588)
+· [Intel ZIP, SHA-256 `5eb0d63531d54ec18e10141b44a9c13445443238a2831b294baa5d3bef81969c`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47359253196/artifacts/15853298100)
+
+The passive-inventory worker alternative could preserve two verified post-exit scans with bounded
+handoff and generation checks. It would leave the due zero-grace Stop work on the request owner.
+The first passive scan already completes before the owner emits `Exited`, which releases the same
+benchmark loop to drop the child and request the next PID. Moving that scan alone does not address
+the active sweep. A later product change needs a causal reduction in that active work without
+changing the deadline, skipping members or reusing confirmation across trees.
+
+
+### Node ARM64 inherited environment
+
+Candidate `102267a635556dee00766950026d4bdf7ed530bf` sends the ordinary inherited environment
+through one private N-API string argument. Each spawn still snapshots `process.env` in the calling
+Node thread. Options, argument accessors, ambiguous inherited properties, and edge-case keys use
+the legacy path. This product experiment changed the wrapper and addon. The fixture and supervisor
+were byte-identical across both Node variants.
+[Product commit](https://github.com/gustavomhss/hugr-orchestra/commit/102267a635556dee00766950026d4bdf7ed530bf)
+
+The first diagnostic stopped in its legacy control before collecting timings. The legacy addon
+omits numeric JavaScript keys from the child environment, while the scratch test expected them to be
+present. Harness `244df62671abc0d68ac1d0b8b0c225925fc55acc` corrected that assertion only. The same
+product SHA then passed both controls. They did spawn real children and verified fresh snapshots,
+worker-local values, explicit removal, invalid values, and fallback for getters. The main thread
+used the packed route for three calls and the Worker for four. The baseline used it zero times.
+[First diagnostic](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47361302036/job/145139244395)
+· [Successful controls and measurement](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362041026/job/145141879301)
+
+| Variant, 96 measured pairs each | Omni PID p50 (µs) | stdlib PID p50 (µs) | Difference (µs) | Diagnostic headroom (µs) |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 921.209 | 680.167 | 241.042 | +58.958 |
+| Packed inherited environment | 1,063.375 | 749.083 | 314.292 | −14.292 |
+
+The gap between medians grew by 73.250 µs. The median of within-pair differences grew by 37.001 µs.
+The additional block named `node-combined.json` also used the same baseline supervisor bytes. Its
+standalone result is outside the four balanced blocks and provides no measurement of Rust and Node
+changes together. Both pooled round-trip medians fell inside their reference limits. The original
+ZIP digest, input SHA-256s, and 48 sample pairs in each block were verified.
+[Node ARM64 ZIP, SHA-256 `b16f264a29058fff6a532f7967ddc1b72a60d1ba08af281ffb48cb0d64d8c315`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362041026/artifacts/15855141770)
+
+The two product experiments remain on scratch branches. The draft candidate did not receive either
+change. A measured reduction that covers the existing PID deficits is still required before the
+single original K4 dispatch for each Mac. The acceptance criterion and original workload remain in
+force. The PR is still a draft and the campaign has no merge or release.
