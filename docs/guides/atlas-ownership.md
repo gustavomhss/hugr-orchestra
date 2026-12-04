@@ -18,6 +18,19 @@ object, investigation scope, impact origin and context target.
 from the map's inspector, the original object remains selected. The button always opens exploration; use the
 main navigation to return to **Facts** or **Memory** after entering from those sections.
 
+## Prepare work for the intended object
+
+The workspace bar owns **Context target** and **Prepare context**. Reading a file's Ownership does not change
+that target. When a preview is retained, **Reopen preview** restores the same preparation and its original object.
+
+**Prepare publication** in the Ownership header opens preparation for the object identified by its name and
+complete path. Choose **Prepare preview** to inspect the returned export and proposed files. Writing those
+files is a separate **Write reviewed files** action. Changing the Ownership selection preserves the retained
+preview; choose **Prepare publication** on the newly selected object to prepare its own export.
+
+**Declare territory** is also available in this header when the project store is writable. Its form starts
+from the selected Ownership scope. These object-specific actions remain available in narrow windows.
+
 ## Check each source separately
 
 | Section | What it represents | How to inspect it |

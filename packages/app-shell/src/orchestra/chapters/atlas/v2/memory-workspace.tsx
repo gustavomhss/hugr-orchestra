@@ -52,13 +52,35 @@ export function AtlasMemoryWorkspace(
   const tasks = createMemo(() => taskLog(memory()).toReversed())
   const task = () => tasks().find((entry) => entry.taskId === taskId())
   const selected = () => selectedCheckpoint(task()?.records ?? [], props.route.query.checkpoint)
-  const filtered = () =>
-    tasks().filter((entry) =>
-      [entry.taskId, entry.latest.stoppedAt, entry.latest.lesson]
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(view.search.trim().toLocaleLowerCase()),
-    )
+  const filtered = createMemo(() => {
+    const query = view.search.trim().toLocaleLowerCase()
+    return tasks().flatMap((entry) => {
+      const byTask = !query || entry.taskId.toLocaleLowerCase().includes(query)
+      const match = byTask
+        ? undefined
+        : entry.records
+            .toReversed()
+            .flatMap((record) => {
+              const text = [
+                record.stoppedAt,
+                record.lesson,
+                ...record.attempted,
+                ...record.failedWith,
+                record.eventId,
+              ].find((value) => value?.toLocaleLowerCase().includes(query))
+              return text ? [{ record, text }] : []
+            })[0]
+      if (!byTask && !match) return []
+      return [
+        {
+          ...entry,
+          match,
+          // Legacy or ambiguous records remain searchable, but must not open a different checkpoint.
+          selectable: !match || selectedCheckpoint(entry.records, match.record.eventId).record === match.record,
+        },
+      ]
+    })
+  })
   const rules = () => props.model.header(member()).injected
   const proposals = () =>
     atlas.controller.state.review?.memoryProposals.filter((proposal) => proposal.member === member()) ?? []
@@ -80,14 +102,14 @@ export function AtlasMemoryWorkspace(
           resumeSession: undefined,
         }
       : {}
-  const choose = (next: AtlasMemberId, tab: "project" | "tasks", id?: string) =>
+  const choose = (next: AtlasMemberId, tab: "project" | "tasks", id?: string, checkpoint?: string) =>
     atlas.go(
       investigationHref(
         props.route,
         "memory",
         {
           ...(unknownMember() || next !== member() || (id ?? "") !== taskId() ? resetResume() : {}),
-          checkpoint: undefined,
+          checkpoint,
           memoryTab: tab === "tasks" && !id ? "tasks" : undefined,
         },
         id ? `${next}/task/${id}` : next,
@@ -301,33 +323,39 @@ export function AtlasMemoryWorkspace(
                               <Icon name="chev" />
                             </summary>
                             <dl class="atw-source-data">
+                              <dt>{language.t("orchestra.atlas.knowledge.memoryOriginAgent")}</dt>
+                              <dd data-memory-origin-field="member">
+                                {memberName(member())} (<code>{member()}</code>)
+                              </dd>
+                              <dt>{language.t("orchestra.atlas.knowledge.memoryOriginTask")}</dt>
+                              <dd data-memory-origin-field="task">
+                                <code>{entry().taskId}</code>
+                              </dd>
                               <dt>{language.t("orchestra.atlas.knowledge.checkpointIdentity")}</dt>
-                              <dd>
+                              <dd data-memory-origin-field="event">
                                 <code>{record().eventId || language.t("orchestra.atlas.workspace.unknown")}</code>
                               </dd>
+                              <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
+                              <dd data-memory-origin-field="manifest">
+                                <code>
+                                  {props.model.R.readManifest?.manifestId ||
+                                    language.t("orchestra.atlas.workspace.unknown")}
+                                </code>
+                              </dd>
+                              <dt>{language.t("orchestra.atlas.knowledge.memoryReadDigest")}</dt>
+                              <dd data-memory-origin-field="digest">
+                                <code>{memoryRead()?.digest || language.t("orchestra.atlas.workspace.unknown")}</code>
+                              </dd>
                               <dt>{language.t("orchestra.atlas.memory.task.tech.ref")}</dt>
-                              <dd>
+                              <dd data-memory-origin-field="reference">
                                 <code>{record().ref || "—"}</code>
                               </dd>
-                              <dt>{language.t("orchestra.atlas.memory.task.tech.source")}</dt>
-                              <dd>
+                              <dt>{language.t("orchestra.atlas.knowledge.memoryCollection")}</dt>
+                              <dd data-memory-origin-field="locator">
                                 <code>{record().source || "—"}</code>
                               </dd>
                             </dl>
-                            <Show when={props.onOpenSource && record().source}>
-                              <Btn
-                                label={language.t("orchestra.atlas.knowledge.openSource")}
-                                icon="code"
-                                onClick={() =>
-                                  props.onOpenSource?.({
-                                    id: record().ref || record().source,
-                                    label: record().source,
-                                    path: record().source,
-                                    kind: "knowledge",
-                                  })
-                                }
-                              />
-                            </Show>
+                            <p class="atk-footnote">{language.t("orchestra.atlas.knowledge.memoryCollectionNote")}</p>
                           </details>
                           <section class="atk-resume">
                             <h3>{language.t("orchestra.atlas.knowledge.resumeTitle")}</h3>
@@ -412,8 +440,9 @@ export function AtlasMemoryWorkspace(
                       type="button"
                       class="atk-task-row"
                       data-memory-task={entry.taskId}
+                      disabled={!entry.selectable}
                       onClick={() => {
-                        choose(member(), "tasks", entry.taskId)
+                        choose(member(), "tasks", entry.taskId, entry.match?.record.eventId)
                         focusRecord()
                       }}
                     >
@@ -422,10 +451,21 @@ export function AtlasMemoryWorkspace(
                       </span>
                       <span>
                         <strong>{entry.taskId}</strong>
-                        <p>{entry.latest.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}</p>
+                        <p>
+                          {entry.match?.text || entry.latest.stoppedAt || language.t("orchestra.atlas.workspace.unknown")}
+                        </p>
                         <small>
                           {language.t("orchestra.atlas.knowledge.checkpointCount", { count: entry.records.length })}
                         </small>
+                        <Show when={!entry.selectable}>
+                          <small>
+                            {language.t(
+                              entry.match?.record.eventId
+                                ? "orchestra.atlas.knowledge.checkpointAmbiguous"
+                                : "orchestra.atlas.knowledge.checkpointIdentityMissing",
+                            )}
+                          </small>
+                        </Show>
                       </span>
                       <Icon name="arrow" />
                     </button>

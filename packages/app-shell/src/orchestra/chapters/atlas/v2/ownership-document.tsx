@@ -26,7 +26,6 @@ export function AtlasOwnershipDocument(
   },
 ) {
   const language = useLanguage()
-  const target = () => props.preparationTarget ?? props.scope
   const evidenceLabel = (state: "verified" | "unknown" | "unavailable") =>
     language.t(
       state === "verified"
@@ -133,33 +132,24 @@ export function AtlasOwnershipDocument(
             </Show>
           </div>
         </div>
-        <div class="atv-preparation" data-preparation-target={target().id}>
-          <span>
-            {language.t("orchestra.atlas.v2.prepare.target")}
-            <strong>{target().title}</strong>
-          </span>
-          <Btn
-            label={language.t("orchestra.atlas.v2.prepare")}
-            icon="stack"
-            disabled={!props.onPrepare}
-            tip={!props.onPrepare ? language.t("orchestra.atlas.v2.prepare.unavailable") : undefined}
-            onClick={() => props.onPrepare?.(target().id)}
-          />
-          <Show when={props.onPublish}>
-            <Btn
-              label={language.t("orchestra.atlas.knowledge.preparePublication")}
-              icon="fact"
-              onClick={() => props.onPublish?.()}
-            />
-          </Show>
-          <Show when={props.onManage}>
-            <Btn
-              label={language.t("orchestra.atlas.sheets.territory.title")}
-              icon="territory"
-              onClick={() => props.onManage?.()}
-            />
-          </Show>
-        </div>
+        <Show when={props.onPublish || props.onManage}>
+          <div class="atv-ownership-actions">
+            <Show when={props.onPublish}>
+              <Btn
+                label={language.t("orchestra.atlas.knowledge.preparePublication")}
+                icon="fact"
+                onClick={() => props.onPublish?.()}
+              />
+            </Show>
+            <Show when={props.onManage}>
+              <Btn
+                label={language.t("orchestra.atlas.sheets.territory.title")}
+                icon="territory"
+                onClick={() => props.onManage?.()}
+              />
+            </Show>
+          </div>
+        </Show>
       </header>
 
       <div class="atv-ownership-overview">

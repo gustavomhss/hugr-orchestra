@@ -123,8 +123,6 @@ export type AtlasOwnershipDocumentProps = {
   onOpenFact: (key: string) => void
   onOpenSource: (source: AtlasSourceReference) => void
   onSelect: (id: string) => void
-  onPrepare?: (id: string) => void
-  preparationTarget?: AtlasExplorerNode
 }
 
 export type AtlasReadMode = "facts" | "briefing" | "dependents" | "verify"

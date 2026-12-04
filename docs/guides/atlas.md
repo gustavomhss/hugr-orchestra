@@ -28,10 +28,30 @@ and clears the previous task and checkpoint. Choosing a different agent, task or
 previous resume preparation. Choose **Resume from this checkpoint** again to prepare the newly selected origin;
 existing host receipts remain available in **Activity**, alongside the project delivery log.
 
-Opening a task shows its latest stored checkpoint. Expand **Checkpoint history** to select an earlier record;
-the history closes after selection so the selected content stays in view. **Recorded origin** exposes the native
-event identity, reference and source for that record. Keyboard focus follows the selected task heading, and
-**Back** returns to the task in the list with the search filter preserved.
+Opening a task normally shows its latest stored checkpoint. Search by task ID to keep that behavior, or search
+the loaded checkpoint content to find an earlier stopping point, lesson, attempt or failure. A content result
+shows the matching text and opens that checkpoint; if several records in the task match, it uses the latest
+matching record in the native fold order. The search uses only the selected agent's loaded records. An older
+record without a unique event identity remains visible as a search result with its limitation, but cannot open
+as another checkpoint. Expand **Checkpoint history** to select another record; the history closes after selection
+so the selected content stays in view. Keyboard focus follows the selected task heading, and **Back** returns to
+the task in the list with the search filter preserved.
+
+**Recorded origin** exposes the agent, task and native event identity, the Atlas read manifest, the memory read
+digest, and the grounding reference separately. The memory collection path locates the agent's records; it does
+not identify a file for that checkpoint, so it is not offered as a file-reading action. The manifest and digest
+identify the loaded reading, not a Git revision or a receipt of delivery to a session.
+
+Following a related fact preserves the reading of the displayed fact. Facts already loaded from a saved
+investigation can be inspected in that same reading. If the related fact is unavailable in the retained data,
+Atlas shows its key and read identity instead of substituting a fact from the current projection. Navigating
+browser Back and Forward preserves these identities; this does not retrieve additional historical data.
+
+**Close** hides a preparation and preserves it for reopening, including during operation recovery without a
+catalog. **Discard preview**, when available, removes its preparation binding and returns keyboard focus to
+the opening control in the workspace. It does not undo an already recorded delivery or remove other receipts.
+The next **Prepare context** uses the current context target and reading, without inheriting a discarded
+checkpoint or publication type.
 
 Fact lists and details preserve the same authority and lifecycle labels. An absent or unrecognized authority tier
 is shown as **Authority not recorded**. Candidates, superseded facts and records with stale sources keep their

@@ -248,12 +248,16 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   })
   const checkpointOrigin = checkpointRecord.locator(".atk-record-origin")
   await checkpointOrigin.locator(":scope > summary").click()
-  const originValues = checkpointOrigin.locator(".atw-source-data code")
-  await expect(originValues).toHaveText([
-    "synthetic-checkpoint-1",
-    SYNTHETIC.anchor,
-    ".atlas/members/backend/memory/task/",
-  ])
+  for (const [field, value] of Object.entries({
+    member: "backend",
+    task: SYNTHETIC.task,
+    event: "synthetic-checkpoint-1",
+    manifest: SYNTHETIC.manifest,
+    digest: "synthetic-memory",
+    reference: SYNTHETIC.anchor,
+    locator: ".atlas/members/backend/memory/task/",
+  }))
+    await expect(checkpointOrigin.locator(`[data-memory-origin-field="${field}"] code`)).toHaveText(value)
   await h.capture("memory-checkpoint-origin", checkpointOrigin)
   await checkpointOrigin.locator(":scope > summary").click()
   await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()

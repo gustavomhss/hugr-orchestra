@@ -436,7 +436,9 @@ for (const projectionStatus of [503, 501]) {
       await recovery.getByRole("button", { name: "Fechar", exact: true }).click()
       await expect(recovery).toHaveCount(0)
       await expect(search).toBeEnabled()
-      expect(new URL(page.url()).searchParams.has("hostOperation")).toBe(false)
+      expect(new URL(page.url()).searchParams.get("hostOperation")).toBe("synthetic-recorded-operation")
+      expect(new URL(page.url()).searchParams.get("prepare")).toBe("operation:synthetic-recorded-operation")
+      expect(new URL(page.url()).searchParams.has("preparationOpen")).toBe(false)
       expect(reads.some((url) => new URL(url).pathname === "/api/atlas/genesis/knowledge")).toBe(true)
       expect(reads.every((value) => {
         const url = new URL(value)

@@ -71,6 +71,12 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
   "orchestra.atlas.knowledge.memoryMember": "Choose a member",
   "orchestra.atlas.knowledge.memoryTitle": "Memory",
   "orchestra.atlas.knowledge.memoryUnbound": "No bound memory",
+  "orchestra.atlas.knowledge.memoryOriginAgent": "Recorded agent",
+  "orchestra.atlas.knowledge.memoryOriginTask": "Task",
+  "orchestra.atlas.knowledge.memoryReadDigest": "Memory read digest",
+  "orchestra.atlas.knowledge.memoryCollection": "Memory collection",
+  "orchestra.atlas.knowledge.memoryCollectionNote":
+    "This path locates the agent’s collection. This reading does not identify a file for this checkpoint.",
   "orchestra.atlas.knowledge.mineNote":
     "Discover candidate statements from the project. Admission and ratification remain separate decisions.",
   "orchestra.atlas.knowledge.more": "Show more",
@@ -311,6 +317,12 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.memoryMember": "Escolher integrante",
   "orchestra.atlas.knowledge.memoryTitle": "Memória",
   "orchestra.atlas.knowledge.memoryUnbound": "Sem memória vinculada",
+  "orchestra.atlas.knowledge.memoryOriginAgent": "Agente do registro",
+  "orchestra.atlas.knowledge.memoryOriginTask": "Tarefa",
+  "orchestra.atlas.knowledge.memoryReadDigest": "Digest da leitura de memória",
+  "orchestra.atlas.knowledge.memoryCollection": "Coleção de memória",
+  "orchestra.atlas.knowledge.memoryCollectionNote":
+    "Este caminho localiza a coleção do agente. Esta leitura não identifica o arquivo deste checkpoint.",
   "orchestra.atlas.knowledge.mineNote":
     "Descubra afirmações candidatas no projeto. Admissão e ratificação continuam sendo decisões separadas.",
   "orchestra.atlas.knowledge.more": "Mostrar mais",

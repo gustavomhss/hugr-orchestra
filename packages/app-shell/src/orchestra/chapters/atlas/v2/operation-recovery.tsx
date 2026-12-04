@@ -63,7 +63,7 @@ export function AtlasOperationRecovery(props: { operationId: string; host: Atlas
         </div>
         <Btn
           label={language.t("orchestra.atlas.workspace.close")}
-          onClick={() => atlas.setQuery({ hostOperation: undefined, prepare: undefined, preparationOpen: undefined })}
+          onClick={() => atlas.setQuery({ preparationOpen: undefined })}
         />
       </header>
       <Show when={restored.loading}>
@@ -86,7 +86,18 @@ export function AtlasOperationRecovery(props: { operationId: string; host: Atlas
               executions={executions}
               api={api}
               onDiscard={() =>
-                atlas.setQuery({ hostOperation: undefined, prepare: undefined, preparationOpen: undefined })
+                atlas.setQuery({
+                  prepare: undefined,
+                  preparedRead: undefined,
+                  preparationOpen: undefined,
+                  hostKind: undefined,
+                  hostOperation: undefined,
+                  resumeMode: undefined,
+                  resumeMember: undefined,
+                  resumeTask: undefined,
+                  resumeEvent: undefined,
+                  resumeSession: undefined,
+                })
               }
               onRefreshReading={atlas.refresh}
               onExecuted={atlas.refresh}

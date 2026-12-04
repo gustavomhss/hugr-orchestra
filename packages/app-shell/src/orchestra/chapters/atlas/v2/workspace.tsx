@@ -25,6 +25,7 @@ import { createWorkspaceModel, nativeOwnershipDocument } from "./model"
 import { investigationHref, investigationState, prepareContext } from "./state"
 import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
 import { AtlasWorkspaceContent } from "./workspace-content"
+import { queryFacts } from "./query-data"
 import { createWorkspacePanelFocus, createWorkspacePanelFocusState } from "./workspace-panel-focus"
 import "./workspace.css"
 import "./perspectives.css"
@@ -279,6 +280,16 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       preparationOpen: undefined,
     })
   }
+  const openRelatedFact = (key: string) => {
+    // A relationship belongs to the displayed reading, including retained query results.
+    // Missing related content must not be substituted from the current projection.
+    atlas.setQuery({
+      fact: key,
+      factRead: props.route.query.factRead ?? props.model.R.readManifest?.manifestId,
+      source: undefined,
+      preparationOpen: undefined,
+    })
+  }
   const openSource = (source: AtlasSourceReference) => {
     rememberPanelOrigin()
     atlas.setQuery({
@@ -520,8 +531,14 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               onRead={(manifest) => manifests.set(manifest.manifestId, manifest)}
               onOpenQueryFact={(fact, result) => {
                 rememberPanelOrigin()
+                for (const related of queryFacts(result).slice(-199)) {
+                  const key = `${result.manifest.manifestId}\0${related.key}`
+                  retainedFacts.delete(key)
+                  retainedFacts.set(key, related)
+                }
+                retainedFacts.delete(`${result.manifest.manifestId}\0${fact.key}`)
                 retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
-                if (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
+                while (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
                 atlas.setQuery({
                   fact: fact.key,
                   factRead: result.manifest.manifestId,
@@ -547,7 +564,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                     {language.t(
                       preparationOpen()
                         ? "orchestra.atlas.workspace.preparation"
-                        : selectedFact()
+                        : props.route.query.fact
                           ? "orchestra.atlas.workspace.facts"
                           : "orchestra.atlas.workspace.source",
                     )}
@@ -558,12 +575,22 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                   <Show when={props.route.query.fact}>
                     <Show
                       when={selectedFact()}
-                      fallback={<p class="atw-note">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>}
+                      fallback={
+                        <div>
+                          <p class="atw-note" role="status">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>
+                          <dl class="atw-source-data">
+                            <dt>{language.t("orchestra.atlas.workspace.factIdentity")}</dt>
+                            <dd><code>{props.route.query.fact}</code></dd>
+                            <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
+                            <dd><code>{props.route.query.factRead ?? current().manifest.manifestId}</code></dd>
+                          </dl>
+                        </div>
+                      }
                     >
                       {(fact) => (
                         <AtlasFactDetail
                           fact={fact()}
-                          onOpenFact={openFact}
+                          onOpenFact={openRelatedFact}
                           manifestId={props.route.query.factRead ?? current().manifest.manifestId}
                           onOpenSource={openSource}
                           onOpenObject={selectInMap}
@@ -610,7 +637,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                             if (props.route.view === "activity") void refreshHostActivity()
                             atlas.refresh()
                           }}
-                          onDiscard={() =>
+                          onDiscard={() => {
+                            focus.restore = true
                             atlas.setQuery({
                               prepare: undefined,
                               preparedRead: undefined,
@@ -623,7 +651,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                               resumeEvent: undefined,
                               resumeSession: undefined,
                             })
-                          }
+                          }}
                         />
                       )}
                     </Show>

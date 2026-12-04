@@ -55,6 +55,15 @@
   font-size: var(--atv-control);
 }
 
+.atv-ownership-actions {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 8px;
+  max-inline-size: 100%;
+}
+
 .atv-ownership-overview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -94,6 +103,15 @@
 }
 
 @container atlas-v2 (max-width: 620px) {
+  .atv-ownership-actions {
+    inline-size: 100%;
+    justify-content: flex-start;
+  }
+
+  .atv-ownership-actions > .mx-btn {
+    flex: 1 1 180px;
+  }
+
   .atv-ownership-overview {
     grid-template-columns: minmax(0, 1fr);
     padding: 16px;
