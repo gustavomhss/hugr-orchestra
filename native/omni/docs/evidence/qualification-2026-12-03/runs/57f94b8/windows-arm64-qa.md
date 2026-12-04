@@ -24,3 +24,13 @@ checks passed for Microsoft ConPTY `1.25.261109001`. The artifact mutation contr
 
 The full workload and negative control are running. The original K4 remains associated with its
 earlier `4d5b8b0` package and run. [Original K4](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245750688)
+
+## Binary comparison with the original Windows K4 packages
+
+I compared the uncompressed members of the earlier native tarballs with `57f94b8`, on ARM64
+and x64. The license files, package metadata, `conpty.dll` and `OpenConsole.exe` matched byte
+for byte. For each Omni addon, supervisor and service binary, precisely 24 bytes differed.
+Eight were in the COFF and debug directory timestamps, and 16 were in the CodeView GUID.
+Every byte outside those fields matched. The two package versions retain distinct SHA-256
+identities and the K4 verdict stays with its original receipt.
+[K4 package matrix](../4d5b8b/package-matrix.md) · [x64 QA package](windows-x64-qa.md) · [PE file format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#debug-directory-image-only)
