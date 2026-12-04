@@ -35,7 +35,7 @@ jobs:
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
-          fetch-depth: 16
+          fetch-depth: 32
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.23.5"
@@ -133,11 +133,22 @@ jobs:
           if ($markers[0] -cne 'armed' -or $markers -cnotcontains 'lookup' -or $markers -cnotcontains 'dispatch') {
               throw ('Command instrumentation calibration failed: ' + ($markers -join ', '))
           }
-      - name: Run the original legacy PowerShell task once per language
-        run: target/release/omni-qa.exe --diagnose-windows-powershell
-      - name: Summarize raw marker observations
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: node qa/node/windows-ps-summary.mjs
+      - name: Isolate lookup and breakpoint instrumentation on the same runner
+        run: |
+          out=qa/out/windows-powershell-raw
+          for mode in lookup breakpoint; do
+            mkdir "$out/$mode"
+            status=0
+            HUGR_QA_PS_TRACE_MODE="$mode" target/release/omni-qa.exe --diagnose-windows-powershell || status=$?
+            test "$status" -le 1
+            node qa/node/windows-ps-summary.mjs
+            printf '%s\n' "$status" > "$out/$mode/task-exit.txt"
+            for lang in rust ts; do
+              test -f "$out/$lang.json"
+              find "$out" -maxdepth 1 -type f -name "$lang.*" -exec mv '{}' "$out/$mode/" ';'
+            done
+            mv "$out/raw-summary.json" "$out/$mode/"
+          done
       - name: Check out the exact package source for the stock control
         id: stock_source
         if: ${{ !cancelled() && inputs.compare_stock && steps.build.outcome == 'success' }}

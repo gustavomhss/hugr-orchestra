@@ -5,23 +5,29 @@ $global:OmniQaReadLineSeen = $false
 $global:OmniQaReadLineTrace = $env:HUGR_QA_PSREADLINE_TRACE
 function global:Enable-OmniQaCommandTrace {
     $global:OmniQaCommandTrace = $global:OmniQaReadLineTrace + '.command'
-    if ($null -ne $ExecutionContext.InvokeCommand.PreCommandLookupAction) {
-        [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'existing-lookup-handler' + [char]10)
-        return
-    }
-    $ExecutionContext.InvokeCommand.PreCommandLookupAction = {
-        param($sender, $eventArgs)
-        if ($eventArgs.CommandName -ceq 'Write-Output') {
-            [System.IO.File]::AppendAllText($global:OmniQaCommandTrace, 'lookup' + [char]10)
+    $mode = $env:HUGR_QA_PS_TRACE_MODE
+    if (-not $mode) { $mode = 'both' }
+    if ($mode -notin @('both', 'lookup', 'breakpoint')) { throw 'Unknown QA trace mode' }
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    [System.IO.File]::WriteAllText($global:OmniQaCommandTrace + '.timing', ('setup-start {0}' -f $mode) + [char]10)
+    [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'armed' + [char]10)
+    if ($mode -ne 'breakpoint') {
+        if ($null -ne $ExecutionContext.InvokeCommand.PreCommandLookupAction) { throw 'Existing command lookup handler' }
+        $ExecutionContext.InvokeCommand.PreCommandLookupAction = {
+            param($sender, $eventArgs)
+            if ($eventArgs.CommandName -ceq 'Write-Output') {
+                [System.IO.File]::AppendAllText($global:OmniQaCommandTrace, 'lookup' + [char]10)
+            }
         }
     }
-    $null = Set-PSBreakpoint -Command 'Write-Output' -Action {
-        [System.IO.File]::AppendAllText($global:OmniQaCommandTrace, 'dispatch' + [char]10)
+    if ($mode -ne 'lookup') {
+        $null = Set-PSBreakpoint -Command 'Write-Output' -Action {
+            [System.IO.File]::AppendAllText($global:OmniQaCommandTrace, 'dispatch' + [char]10)
+        }
     }
-    [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'armed' + [char]10)
+    [System.IO.File]::AppendAllText($global:OmniQaCommandTrace + '.timing', ('setup-ms {0}' -f $clock.ElapsedMilliseconds) + [char]10)
 }
 if ((Get-Module -Name PSReadLine) -and $global:OmniQaOriginalReadLine) {
-    Enable-OmniQaCommandTrace
     function global:PSConsoleHostReadLine {
         if ($global:OmniQaReadLineSeen) {
             $global:OmniQaOriginalReadLine.Invoke()
@@ -39,6 +45,7 @@ if ((Get-Module -Name PSReadLine) -and $global:OmniQaOriginalReadLine) {
         }
         $marker = 'OMNI_QA_PSREADLINE returned length={0} equal={1}' -f $length, $same
         [System.IO.File]::AppendAllText($global:OmniQaReadLineTrace, $marker + [char]10)
+        if ($same) { Enable-OmniQaCommandTrace }
         $lines
     }
     [System.IO.File]::WriteAllText($global:OmniQaReadLineTrace, 'OMNI_QA_PSREADLINE armed' + [char]10)

@@ -24,8 +24,8 @@ function readlineBoundary(lang) {
   return { phase: "returned", length: Number(value[1]), matchesExpected: value[2] === "True" };
 }
 
-function commandBoundary(lang) {
-  const path = dir + "/" + lang + ".readline.command";
+function commandBoundary(lang, suffix = "") {
+  const path = dir + "/" + lang + ".readline.command" + suffix;
   if (!existsSync(path)) return [];
   return readFileSync(path, "utf8").trim().split(/\r?\n/);
 }
@@ -68,6 +68,7 @@ for (const lang of ["rust", "ts"]) {
     eofObserved: events.some(({ kind }) => kind === "eof"),
     readline: readlineBoundary(lang),
     commandBoundary: commandBoundary(lang),
+    commandTiming: commandBoundary(lang, ".timing"),
   };
   if (events.length === 0) available = false;
 }
