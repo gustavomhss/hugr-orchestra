@@ -20,6 +20,7 @@ on:
           - windows-qa
           - windows-qualification
           - windows-k4
+          - windows-x64-qa-from-k4
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -235,7 +236,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: omni-${{ inputs.scope }}-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          name: omni-${{ inputs.scope }}-evidence-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: |
             native/omni/dist/omni/${{ matrix.id }}/
             native/omni/dist/npm/tarballs/*.tgz
@@ -426,6 +427,90 @@ jobs:
             native/omni/qa/out/windows-workload-identity/
             native/omni/qa/out/windows-node-repl-task-control/
             native/omni/qa/out/windows-editor-task-control/
+          if-no-files-found: warn
+          retention-days: 30
+
+  windows-x64-qa-from-k4:
+    name: Full Windows x64 QA from the exact K4 package
+    if: inputs.scope == 'windows-x64-qa-from-k4' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: windows-2022
+    timeout-minutes: 100
+    env:
+      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      HUGR_PROOF_ID: win32-x64-msvc
+    defaults:
+      run:
+        shell: bash
+        working-directory: native/omni
+    steps:
+      - name: Require the source measured by the original K4
+        working-directory: .
+        run: test "$HUGR_PROOF_HEAD" = 4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.HUGR_PROOF_HEAD }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: omni-win32-x64-msvc
+          path: native/omni/dist/omni/win32-x64-msvc
+          run-id: 47245750688
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: npm-win32-x64-msvc
+          path: native/omni/dist/npm
+          run-id: 47245750688
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: omni-windows-k4-win32-x64-msvc-4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29
+          path: native/omni/dist/observed-k4
+          run-id: 47245750688
+          github-token: ${{ github.token }}
+      - name: Match the exact staged SDK, clean install, original K4, and QA host
+        run: |
+          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+          test "$(node -p process.arch)" = x64
+          command -v pwsh
+          rustup set default-host x86_64-pc-windows-msvc
+          rustup toolchain install --no-self-update
+          cargo build --locked --release -p omni-fixture
+          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
+          node -e '
+            const assert = require("node:assert/strict");
+            const { createHash } = require("node:crypto");
+            const { readFileSync } = require("node:fs");
+            const { join } = require("node:path");
+            const id = process.env.HUGR_PROOF_ID;
+            const stage = "dist/omni/" + id;
+            const proof = require("./" + stage + "/proof.json");
+            const installed = require("./dist/npm/proofs/" + id + "-node.json");
+            const measured = require("./dist/observed-k4/receipt.json");
+            const hash = path => createHash("sha256").update(readFileSync(path)).digest("hex");
+            assert.equal(measured.status, "pass");
+            assert.equal(measured.source.head, process.env.HUGR_PROOF_HEAD);
+            assert.equal(proof.source.headSHA, measured.source.head);
+            assert.deepEqual(proof, measured.artifact);
+            assert.deepEqual(installed, measured.packedArtifact);
+            for (const [name, digest] of Object.entries(proof.sha256)) assert.equal(hash(join(stage, name)), digest, name);
+            assert.equal(hash("target/release/omni-fixture.exe"), measured.identityBefore.fixture.sha256);
+            assert.equal(hash(process.execPath), measured.identityBefore.node.sha256);
+            console.log(JSON.stringify({source:measured.source, stage:proof.sha256, originalK4Artifact:15794388323}));
+          '
+          receipt_path="$(node -p 'require("node:path").resolve("dist/npm/proofs", process.env.HUGR_PROOF_ID + "-node.json")')"
+          printf 'HUGR_PROOF_K9_RECEIPT=%s\n' "$receipt_path" >> "$GITHUB_ENV"
+      - name: Original full Windows x64 workloads and negative orphan control
+        run: node scripts/qa-ci.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-windows-x64-qa-from-k4-${{ env.HUGR_PROOF_HEAD }}
+          path: native/omni/qa/out/qa-ci/
           if-no-files-found: warn
           retention-days: 30
 
