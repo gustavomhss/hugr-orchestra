@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-04",
+  "reviewType": "Methodology and evidence consistency review; not a UX acceptance review",
+  "status": "METHOD_REVIEW_ACCEPTED_WITH_DOCUMENTED_LIMITS",
+  "uxAcceptanceGranted": false,
+  "humanAcceptanceGranted": false,
+  "scope": "Review of the independent first-use report, frozen E01 impression and screenshot inventory; source-code context was not used to replace the evaluator's perceptions.",
+  "reviewerLimitation": "The methodology reviewer has prior Atlas technical context. This review does not claim a naive human viewpoint or repeat the independent first-use audit.",
+  "inputs": {
+    "reportMarkdown": {
+      "path": "/workspace/scratch/3edaaddc4df3/atlas-evidence/first-use-ux-review.md",
+      "sha256AtReceiptAssembly": "6e614c7433645e7494a45939b18a3da7a4ccbb461740ae4d3ce8ab6427862967"
+    },
+    "reportJson": {
+      "path": "/workspace/scratch/3edaaddc4df3/atlas-evidence/first-use-ux-review.json",
+      "sha256AtReceiptAssembly": "42a378b3f2a4dea89837e6c7b48cadcd9d65213feefbd7f7f3b9f1c0fe95a008"
+    },
+    "coldImpression": {
+      "path": "/workspace/scratch/3edaaddc4df3/atlas-evidence/first-use-cold-impression.md",
+      "sha256AtReceiptAssembly": "54f27af3fe3ce9401a35800496027fef5a615c95ad2fff2a53e43e6643f587c5"
+    },
+    "evidenceIndex": {
+      "path": "/workspace/scratch/3edaaddc4df3/atlas-evidence/first-use-evidence-index.json",
+      "sha256AtReceiptAssembly": "620c56948cce65fa20b0b13e671ea083c559b348372f8c66c969dc53fdae884e"
+    }
+  },
+  "consistency": {
+    "findings": 8,
+    "journeys": 12,
+    "evidenceIds": 32,
+    "severityCounts": {
+      "S2_moderate": 7,
+      "S1_low": 1
+    },
+    "priorityCounts": {
+      "P1": 5,
+      "P2": 3
+    },
+    "severityIsNotPriority": true,
+    "markdownJsonFindingFieldDiscrepancies": [],
+    "evidenceInventoryDiscrepancies": [],
+    "pathsExist": true,
+    "dimensions": {
+      "1440x900": 27,
+      "1024x900": 1,
+      "390x900": 4
+    },
+    "humanMetricsInventedFound": false,
+    "functionalFailuresInventedFound": false
+  },
+  "originalsVisuallyCrossChecked": [
+    "E01",
+    "E08",
+    "E11",
+    "E13",
+    "E14",
+    "E20"
+  ],
+  "sampleResults": [
+    {
+      "evidence": [
+        "E01"
+      ],
+      "findings": [
+        "AT-01",
+        "AT-02"
+      ],
+      "result": "Text inviting a purpose/question/screen, code-search placeholder, long context path and unlabelled number are visible. This supports local semantic concerns, not a claim about the natural first-run entry."
+    },
+    {
+      "evidence": [
+        "E11"
+      ],
+      "findings": [
+        "AT-03"
+      ],
+      "result": "T1/Governante, ADVISORY and Sem prova registrada coexist visibly. The report correctly treats their interpretation as a hypothesis, not a proven authority-rule defect."
+    },
+    {
+      "evidence": [
+        "E14"
+      ],
+      "findings": [
+        "AT-02",
+        "AT-04",
+        "AT-05"
+      ],
+      "result": "Directory context target, file details, explicit use-as-target action, 4 facts on the item and Fatos 5 on the panel are visible. The report does not claim wrong counts or automatic target changes."
+    },
+    {
+      "evidence": [
+        "E20"
+      ],
+      "findings": [
+        "AT-07"
+      ],
+      "result": "Resultado não confirmado and Reconciliar operação are visible. The report does not infer duplicate execution or the actual action contract."
+    },
+    {
+      "evidence": [
+        "E08"
+      ],
+      "findings": [
+        "AT-06"
+      ],
+      "result": "Selected agent, task-memory mode, zero count and the native-memory-source empty message are visible; alternative agent and project-memory controls are visible."
+    },
+    {
+      "evidence": [
+        "E13"
+      ],
+      "findings": [
+        "AT-02"
+      ],
+      "result": "Context preview names the target, destination agent and new-session intent. No executed delivery is inferred."
+    }
+  ],
+  "coordinationCorrections": [
+    {
+      "id": "MR-01",
+      "kind": "scope_label",
+      "requiredBeforeCanonicalDelivery": true,
+      "affected": [
+        "executive summary",
+        "method.startingScreen",
+        "AT-01 framing",
+        "general references to initial page"
+      ],
+      "issue": "E01/E30 are repeatedly called the initial/main entry although E01 was a selected general screen, not an observed natural application entry.",
+      "correction": "Name E01 as the general/orientation view chosen for the evaluation; state that natural entry was not navigated or observed. Preserve the original cold impression as a historical record and label later clarification as coordination.",
+      "implementationCounterpoint": "Coordination separately reports that the bare Atlas link routes to Library and orientation is under Tools. This reviewer did not reverify that code; keep it separate from screenshot evidence and the cold impression.",
+      "status": "APPLIED_AND_VERIFIED_IN_CANONICAL_COPY"
+    },
+    {
+      "id": "MR-02",
+      "kind": "stable_identity",
+      "requiredBeforeCanonicalDelivery": true,
+      "affected": [
+        "J03",
+        "AT-06",
+        "E08 observation",
+        "matching JSON fields"
+      ],
+      "issue": "The display name of the seat in the fixture is used as a stable actor name.",
+      "correction": "Use agente selecionado em E08, or a verified role/id when available. Do not invent a role/id from an image or introduce a new hardcoded display name. Preserve the original PNG.",
+      "status": "APPLIED_AND_VERIFIED_IN_CANONICAL_COPY"
+    },
+    {
+      "id": "MR-03",
+      "kind": "validation_protocol",
+      "requiredBeforeCanonicalDelivery": true,
+      "affected": [
+        "section 9",
+        "validationPlan",
+        "human acceptance limitation"
+      ],
+      "issue": "The report proposes 6–8 participants and six exploratory scenarios but omits the existing human status and protocol. It already labels the proposal as future and not a new gate; no fabricated execution is present.",
+      "correction": "Preserve AT2-UX-FIND at 0/5: two tasks, five people, at least four successes of five per task within 240 seconds, without guidance and with the correct object/evidence. Treat the six scenarios only as optional exploratory questions; remove the competing 6–8 sample and do not create new gates, six required tests or recruitment.",
+      "status": "APPLIED_AND_VERIFIED_IN_CANONICAL_COPY"
+    }
+  ],
+  "additionalMaterialErrorsFound": false,
+  "recommendationQuality": "Recommendations are finite, tied to visible decisions, preserve source/result distinctions, and condition behaviour-specific wording on the real contract. Relative effort is explicitly estimated without code inspection. No new platform or unsupported capability is required.",
+  "severityAssessment": "S2 for seven semantic/task risks and S1 for localized vocabulary friction is proportionate to static evidence. P1/P2 are work priorities, not S1/S2 severity or proven production blockers. No change to severities is requested.",
+  "humanProtocol": {
+    "id": "AT2-UX-FIND",
+    "observedStatus": "0/5",
+    "participants": 5,
+    "tasks": 2,
+    "minimumSuccessesPerTask": 4,
+    "maximumSecondsPerTask": 240,
+    "guidanceAllowed": false,
+    "correctObjectAndEvidenceRequired": true,
+    "executedInThisReview": false,
+    "newGateOrRecruitmentAuthorized": false
+  },
+  "limits": [
+    "Only six originals were visually cross-checked by the methodology reviewer; all 32 metadata records were compared with the inventory.",
+    "Screenshot presence supports visible text and layout; it does not establish navigation, keyboard handling, persistence, authorization or runtime action results.",
+    "No measured user performance, task success, accessibility score or human acceptance is added.",
+    "The cold impression remains independent; later editorial coordination must not be attributed to the original observer.",
+    "This receipt is not PASS_UX, flawless approval, installed-Desktop validation or a replacement for the existing human protocol."
+  ],
+  "handoff": "The canonical copy contains all three coordination adaptations, transparently attributed. Original findings, severities, priorities and cold-impression wording are preserved. No additional material error was found. Method review accepted with documented limits; no UX or human acceptance is granted.",
+  "canonicalVerification": {
+    "status": "COMPLETE",
+    "checks": {
+      "sameFindingIds": true,
+      "sameSeverities": true,
+      "samePriorities": true,
+      "sameTaskIds": true,
+      "sameEvidenceIds": true,
+      "explicitNaturalEntryCaveat": true,
+      "displayNameRemoved": true,
+      "humanProtocolNamed": true,
+      "humanStatusPreserved": true,
+      "competingSampleRemoved": true,
+      "noNewGate": true
+    },
+    "coldImpressionChange": "Only the PNG path line changed; wording and hypotheses preserved.",
+    "files": {
+      "markdown": {
+        "path": "/workspace/scratch/3edaaddc4df3/atlas-first-use/docs/specs/atlas-2/execution/UX-FIRST-USE.md",
+        "sha256": "2c9d2a7a0a59ade2f36d970c1572e157b909cd58f2db060b1f5e5dbaeec6408d"
+      },
+      "json": {
+        "path": "/workspace/scratch/3edaaddc4df3/atlas-first-use/docs/specs/atlas-2/execution/evidence/first-use/review.json",
+        "sha256": "9ed16807f263aacad2c252baa0809ed4e59dc2ce0faf0ef51b6daa8fb2d7fb6e"
+      },
+      "publication": {
+        "path": "/workspace/scratch/3edaaddc4df3/atlas-first-use/docs/specs/atlas-2/execution/evidence/first-use/publication.json",
+        "sha256": "c5e7aba7a9d6d543ea79ef3f1312293f6a1f225eca4afcb27bfb135fd6625c37"
+      },
+      "coldImpression": {
+        "path": "/workspace/scratch/3edaaddc4df3/atlas-first-use/docs/specs/atlas-2/execution/evidence/first-use/FIRST-IMPRESSION.md",
+        "sha256": "4e8ae36b9d59870d2d1471d66eb13b45f0beaa88d56d6ee7c7da0953e64736cb"
+      }
+    }
+  },
+  "publicationNormalization": {
+    "by": "coordination",
+    "changes": [
+      "Removed final blank line from canonical Markdown; prose unchanged",
+      "Removed trailing whitespace in methodological receipt"
+    ],
+    "finalCanonicalMarkdownSha256": "a7b2f7b5a8c5bfe803f65984488ab7331ff4a23f4750e57e0ee1f8be4f01b01f",
+    "findingContentChanged": false
+  }
+}

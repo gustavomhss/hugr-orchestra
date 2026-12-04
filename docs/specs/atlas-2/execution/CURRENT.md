@@ -1,6 +1,36 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
-## Fechamento técnico do redesenho em 2026-12-04
+## Atualização de 2026-12-04 — integração concluída, qualidade de UX aberta
+
+O [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) foi
+integrado em `dev` no commit `a95594df5bf64622c873348ba9b71f038f0d888f`.
+A árvore de `packages/app-shell` é idêntica à fonte `e3c461cf` qualificada
+abaixo. A integração não constitui aceite visual.
+
+O responsável rejeitou a qualidade de UI/UX: hierarquia insuficiente,
+conteúdo solto e falta de organização e profundidade nos cards. O trabalho
+visual permanece **USER_REJECTED / OPEN**. O passe anterior dos agentes é
+limitado à contenção e às jornadas observadas; não certifica estética ou
+facilidade de primeiro uso.
+
+O [relatório de primeiro uso](UX-FIRST-USE.md) registra uma avaliação nova,
+por agente sem histórico de implementação, a partir de 32 capturas
+originais. A [direção do redesenho](UX-DESIGN-DIRECTION.md) transforma os
+achados em mudanças delimitadas de composição e hierarquia. Esta rodada
+entrega diagnóstico e direção; não altera a interface nem constitui uma
+sessão humana ou teste interativo do Desktop.
+
+Humanos **0/5**, aceite global **NOT_GRANTED**, C05 **CLOSED**, engenharia
+de performance **CLOSED / NOT_CERTIFIED** e meta de 2 s
+**PENDING_ACCEPTANCE** permanecem. A tentativa anterior em
+`http://localhost:3000` retornou `ERR_CONNECTION_REFUSED`; isso comprova
+apenas a indisponibilidade daquele endpoint, não o estado do Desktop
+nativo instalado. Release e deploy não foram executados nesta rodada.
+
+## Checkpoint técnico anterior à integração, em 2026-12-04
+
+O trecho seguinte preserva o estado do fechamento técnico antes do merge;
+as referências a draft e autorização pendente são históricas.
 
 A [rodada de fechamento](UX-CLOSEOUT.md) qualifica a fonte `e3c461cf`:
 **41/41 jornadas de UI**, **dois percursos UI → HttpApi nativos** e tipos de

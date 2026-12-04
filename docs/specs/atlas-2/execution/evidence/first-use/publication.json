@@ -1,0 +1,33 @@
+{
+  "originalSources": [
+    {
+      "file": "first-use-ux-review.md",
+      "sha256": "6e614c7433645e7494a45939b18a3da7a4ccbb461740ae4d3ce8ab6427862967"
+    },
+    {
+      "file": "first-use-ux-review.json",
+      "sha256": "42a378b3f2a4dea89837e6c7b48cadcd9d65213feefbd7f7f3b9f1c0fe95a008"
+    },
+    {
+      "file": "first-use-cold-impression.md",
+      "sha256": "54f27af3fe3ce9401a35800496027fef5a615c95ad2fff2a53e43e6643f587c5"
+    }
+  ],
+  "editorialChanges": {
+    "editor": "coordination",
+    "changes": [
+      "Clarified chosen starting screenshot versus natural entry",
+      "Used E08 instead of a configurable agent display name",
+      "Aligned proposed human plan to existing AT2-UX-FIND without new gates",
+      "Normalized evidence paths for durable publication"
+    ],
+    "findingsChanged": false,
+    "severityChanged": false,
+    "priorityChanged": false,
+    "firstImpressionChanged": false,
+    "humanParticipants": 0,
+    "visualAcceptance": "USER_REJECTED",
+    "implementationDirection": "UX-DESIGN-DIRECTION.md"
+  },
+  "preservedFirstImpression": "Text preserved; image path normalized only."
+}
