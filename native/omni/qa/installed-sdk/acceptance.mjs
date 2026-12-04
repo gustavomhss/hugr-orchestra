@@ -19,7 +19,9 @@ for (const key of Object.keys(process.env)) assert(!key.startsWith("HUGR_OMNI_")
 assert.equal(process.env.NODE_PATH, undefined, "NODE_PATH can redirect the installed import");
 const installed = realpathSync(createRequire(import.meta.url).resolve("hugr-omni"));
 assert.equal(installed, settings.files.main.path, "SDK resolution escaped the K9 consumer");
-const addon = realpathSync(createRequire(installed).resolve(`hugr-omni-${settings.id}`));
+const requireInstalled = createRequire(installed);
+const { nativePackageName } = requireInstalled("./npm-names.cjs");
+const addon = realpathSync(requireInstalled.resolve(nativePackageName(settings.id)));
 assert.equal(addon, settings.files.addon.path);
 for (const file of Object.values(settings.files)) assert.equal(hash(file.path), file.sha256, `installed file changed: ${file.path}`);
 const { default: omni } = await import("hugr-omni");

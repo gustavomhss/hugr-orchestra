@@ -2,6 +2,7 @@
 const { accessSync, constants, existsSync, readFileSync, realpathSync, statSync } = require("node:fs");
 const { dirname, join } = require("node:path");
 const { absolute } = require("./paths.cjs");
+const { nativePackageName } = require("../npm-names.cjs");
 
 function linuxLibc() {
   try {
@@ -21,7 +22,7 @@ function serviceBinary() {
   const id = `${process.platform}-${process.arch}${process.platform === "linux" ? `-${linuxLibc()}` : process.platform === "win32" ? "-msvc" : ""}`;
   let installed;
   try {
-    installed = dirname(require.resolve(`hugr-omni-${id}`));
+    installed = dirname(require.resolve(nativePackageName(id)));
   } catch {
     // A source checkout is usable after its normal Cargo build.
   }

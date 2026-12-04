@@ -87,7 +87,7 @@ After the yes:
 
 1. Publish the **platform packages first**: `hugr-omni-linux-x64-gnu`, `hugr-omni-linux-arm64-gnu`,
    `hugr-omni-linux-x64-musl`, `hugr-omni-linux-arm64-musl`, `hugr-omni-darwin-arm64`, `hugr-omni-darwin-x64`,
-   `hugr-omni-win32-x64-msvc` and `hugr-omni-win32-arm64-msvc` (plus any target added since).
+   `@gmhs/hugr-omni-win32-x64-msvc` and `hugr-omni-win32-arm64-msvc` (plus any target added since).
 2. Publish **`hugr-omni` last.** Deno reads the packument of every optional dependency, and fails on one that does
    not exist yet.
 3. The first publish ends the pre-release state. Remove the `PRE_RELEASE_INSTALL` exception from

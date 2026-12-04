@@ -16,7 +16,7 @@
   "types": "index.d.ts",
   "bin": { "omni": "cli/main.cjs" },
   "files": [
-    "index.js", "index.d.ts",
+    "index.js", "index.d.ts", "npm-names.cjs",
     "cli/main.cjs", "cli/paths.cjs", "cli/client.cjs",
     "cli/resolve.cjs", "cli/install.cjs", "cli/units.cjs",
     "cli/sessions.cjs", "cli/shell.cjs", "cli/shell-files.cjs"
@@ -25,7 +25,7 @@
     "node": ">=22"
   },
   "optionalDependencies": {
-    "hugr-omni-win32-x64-msvc": "0.1.0",
+    "@gmhs/hugr-omni-win32-x64-msvc": "0.1.0",
     "hugr-omni-win32-arm64-msvc": "0.1.0",
     "hugr-omni-darwin-arm64": "0.1.0",
     "hugr-omni-darwin-x64": "0.1.0",

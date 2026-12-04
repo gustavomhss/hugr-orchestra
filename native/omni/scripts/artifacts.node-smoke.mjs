@@ -7,12 +7,13 @@ import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { inspect, PLATFORMS, validateBinaries, validateRuntimeIdentity } from "../bindings/node/npm/pack.mjs";
+import { nativePackageName } from "../bindings/node/npm-names.cjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("platform schema matches shipped optional dependencies exactly", () => {
   const main = JSON.parse(readFileSync(join(root, "bindings/node/package.json")));
-  assert.deepEqual(main.optionalDependencies, Object.fromEntries(Object.keys(PLATFORMS).map((id) => [`hugr-omni-${id}`, main.version])));
+  assert.deepEqual(main.optionalDependencies, Object.fromEntries(Object.keys(PLATFORMS).map((id) => [nativePackageName(id), main.version])));
   for (const p of Object.values(PLATFORMS)) {
     assert(["linux", "darwin", "win32"].includes(p.os));
     assert(["x64", "arm64"].includes(p.cpu));

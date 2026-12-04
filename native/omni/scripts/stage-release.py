@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
@@ -16,8 +17,10 @@ SOURCE_REPOSITORY = "gustavomhss/hugr-orchestra"
 MIRROR_REPOSITORY = "gustavomhss/hugr-omni"
 MAIN = "hugr-omni"
 NATIVE = (
-    "linux-x64-gnu", "linux-arm64-gnu", "linux-x64-musl", "linux-arm64-musl",
-    "darwin-x64", "darwin-arm64", "win32-x64-msvc", "win32-arm64-msvc",
+    "hugr-omni-linux-x64-gnu", "hugr-omni-linux-arm64-gnu",
+    "hugr-omni-linux-x64-musl", "hugr-omni-linux-arm64-musl",
+    "hugr-omni-darwin-x64", "hugr-omni-darwin-arm64",
+    "@gmhs/hugr-omni-win32-x64-msvc", "hugr-omni-win32-arm64-msvc",
 )
 
 
@@ -36,10 +39,11 @@ def load_lock(path):
     entries = record["packages"]
     if record["source_repository"] != SOURCE_REPOSITORY:
         fail("Unexpected canonical artifact repository")
-    if [entry["name"] for entry in entries] != [f"{MAIN}-{target}" for target in NATIVE] + [MAIN]:
+    if [entry["name"] for entry in entries] != [*NATIVE, MAIN]:
         fail("The lock must list all eight native packages followed by the main package")
     for entry in entries:
-        if entry["filename"] != f"{entry['name']}-{version}.tgz":
+        archive_name = entry["name"].removeprefix("@").replace("/", "-")
+        if entry["filename"] != f"{archive_name}-{version}.tgz":
             fail(f"Unexpected filename for {entry['name']}")
     return record, digest(data)
 
@@ -107,7 +111,7 @@ def fetch(record, directory):
 def posted_version(entry, version):
     name = entry["name"]
     headers = {"Accept": "application/json", "Cache-Control": "no-cache"}
-    with urlopen(Request(f"{REGISTRY}/{name}", headers=headers), timeout=20) as response:
+    with urlopen(Request(f"{REGISTRY}/{quote(name, safe='@')}", headers=headers), timeout=20) as response:
         packument = json.load(response)
     if packument["name"] != name:
         fail(f"Unexpected registry identity for {name}")
@@ -116,7 +120,8 @@ def posted_version(entry, version):
         return False
     if not published["dist"].get("attestations", {}).get("provenance"):
         fail(f"{name}@{version} has no registry provenance")
-    tarball_url = f"{REGISTRY}/{name}/-/{entry['filename']}"
+    basename = name.rsplit("/", 1)[-1]
+    tarball_url = f"{REGISTRY}/{name}/-/{basename}-{version}.tgz"
     if published["dist"]["tarball"] != tarball_url:
         fail(f"Unexpected registry tarball URL for {name}")
     with urlopen(tarball_url, timeout=30) as response:
@@ -149,7 +154,7 @@ def stage(record, directory, phase):
                 continue
             subprocess.run(
                 ["npm", "stage", "publish", str((directory / entry["filename"]).resolve()),
-                 f"--registry={REGISTRY}", "--ignore-scripts", "--provenance", "--json"],
+                 f"--registry={REGISTRY}", "--access=public", "--ignore-scripts", "--provenance", "--json"],
                 cwd=clean_workdir,
                 env=clean_env,
                 check=True,
