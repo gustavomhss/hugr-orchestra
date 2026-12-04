@@ -49,9 +49,14 @@ pub fn main(args: &[String]) -> ExitCode {
         }
     };
     let mut runner = Runner::new(setup, arm);
-    let trace_editor = cfg!(windows)
-        && args.get(2).is_some_and(|arg| arg == "--trace-windows-editor")
-        && std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true");
+    let trace_editor = args
+        .get(2)
+        .filter(|_| cfg!(windows) && std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true"))
+        .and_then(|arg| match arg.as_str() {
+            "--trace-windows-editor" => Some(misbehave::EditorTrace::InheritedStdio),
+            "--trace-windows-editor-null-stdio" => Some(misbehave::EditorTrace::NullStdio),
+            _ => None,
+        });
     let done = rt.block_on(async {
         if oracle::prepares_console(workload, arm.name()) {
             tokio::time::timeout(oracle::CONSOLE_SETUP_WITHIN, prepare_console(&runner))

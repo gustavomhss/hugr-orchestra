@@ -2,6 +2,7 @@
 //! ignores the polite stop, floods of output, `git commit` opening an editor that waits for input, and a prompt.
 
 use std::path::Path;
+use std::process::Stdio;
 use std::time::Duration;
 
 use super::arm::{self, How, Spec};
@@ -16,12 +17,18 @@ const SLACK: Duration = Duration::from_secs(10);
 const FLOOD: usize = 32 << 20;
 const LINES: usize = 100_000;
 
-pub async fn all(runner: &mut Runner, trace_editor: bool) -> Result<(), String> {
-    let reps = if trace_editor { 1 } else { runner.setup.mode.reps() };
+#[derive(Clone, Copy)]
+pub(super) enum EditorTrace {
+    InheritedStdio,
+    NullStdio,
+}
+
+pub(super) async fn all(runner: &mut Runner, trace_editor: Option<EditorTrace>) -> Result<(), String> {
+    let reps = if trace_editor.is_some() { 1 } else { runner.setup.mode.reps() };
     for _ in 0..reps {
         for name in ["daemon", "ignore-term", "flood", "lines", "editor", "prompt"]
             .into_iter()
-            .filter(|name| !trace_editor || *name == "editor")
+            .filter(|name| trace_editor.is_none() || *name == "editor")
         {
             let ctx = runner.ctx();
             let arm = runner.arm;
@@ -46,7 +53,7 @@ pub async fn all(runner: &mut Runner, trace_editor: bool) -> Result<(), String> 
                 )
                 .await?;
         }
-        if !trace_editor {
+        if trace_editor.is_none() {
             short_leftover(runner).await?;
         }
     }
@@ -158,8 +165,8 @@ async fn lines(arm: arm::Arm, ctx: Ctx) -> Result<Outcome, String> {
 
 /// `git commit` without `-m` opens the editor, here one that waits for a line of input (`read-line`) — the classic
 /// agent hang. The run must end by its timeout at the latest, and leave neither git's shell nor the editor behind.
-async fn editor(arm: arm::Arm, ctx: Ctx, trace_editor: bool) -> Result<Outcome, String> {
-    let started = trace_editor.then(std::time::Instant::now);
+async fn editor(arm: arm::Arm, ctx: Ctx, trace_editor: Option<EditorTrace>) -> Result<Outcome, String> {
+    let started = trace_editor.map(|_| std::time::Instant::now());
     let trace = |phase: &str, event: &str| {
         if let Some(started) = started {
             eprintln!(
@@ -171,7 +178,7 @@ async fn editor(arm: arm::Arm, ctx: Ctx, trace_editor: bool) -> Result<Outcome, 
         }
     };
     trace("setup", "begin");
-    let repo = scratch_repo(&ctx, &trace);
+    let repo = scratch_repo(&ctx, &trace, matches!(trace_editor, Some(EditorTrace::NullStdio)));
     trace("setup", "finished");
     let repo = repo?;
     trace("run-prepare", "begin");
@@ -221,17 +228,18 @@ fn omni_ends(arm: arm::Arm, how: How) -> Result<(), String> {
 }
 
 /// A repository with one staged file, configured only by its own files (no user or system git config).
-fn scratch_repo(ctx: &Ctx, trace: impl Fn(&str, &str)) -> Result<std::path::PathBuf, String> {
+fn scratch_repo(ctx: &Ctx, trace: impl Fn(&str, &str), null_stdio: bool) -> Result<std::path::PathBuf, String> {
     let repo = std::env::temp_dir().join(format!("omni-qa-{}", ctx.tag));
     std::fs::create_dir_all(&repo).map_err(|e| format!("{}: {e}", repo.display()))?;
     std::fs::write(repo.join("a.txt"), "a\n").map_err(|e| e.to_string())?;
     for (phase, args) in [("init", ["init", "-q"]), ("add", ["add", "a.txt"])] {
         trace(phase, "begin");
-        let status = std::process::Command::new("git")
-            .args(args)
-            .current_dir(&repo)
-            .envs(git_env(&repo))
-            .status();
+        let mut cmd = std::process::Command::new("git");
+        cmd.args(args).current_dir(&repo).envs(git_env(&repo));
+        if null_stdio {
+            cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        }
+        let status = cmd.status();
         trace(phase, "finished");
         let status = status.map_err(|e| format!("git {args:?}: {e}"))?;
         if !status.success() {

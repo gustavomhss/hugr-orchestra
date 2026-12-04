@@ -1,4 +1,4 @@
-//! Hosted Windows editor task trace through both original Rust arms and the original oracle.
+//! Hosted Windows editor task trace and scratch Git stdio comparison through the original oracle.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
@@ -43,7 +43,12 @@ fn trace() -> Result<bool, String> {
     std::fs::create_dir_all(root.join("qa/out")).map_err(|e| e.to_string())?;
     std::fs::create_dir(&out).map_err(|e| format!("{}: {e}", out.display()))?;
     let mut complete = true;
-    for arm in ["omni", "std"] {
+    for (arm, null_stdio) in [("omni", false), ("omni", true), ("std", true), ("std", false)] {
+        let (label, flag, stdio) = if null_stdio {
+            (format!("{arm}-null-stdio"), "--trace-windows-editor-null-stdio", "null")
+        } else {
+            (arm.to_owned(), "--trace-windows-editor", "inherited")
+        };
         let setup = Setup {
             root: root.clone(),
             fixture: fixture.clone(),
@@ -53,10 +58,10 @@ fn trace() -> Result<bool, String> {
             inject: false,
         };
         let mut cmd = Command::new(&me);
-        cmd.args(["runner", "QA-D", arm, "--trace-windows-editor"])
+        cmd.args(["runner", "QA-D", arm, flag])
             .envs(setup.to_env())
             .env("HUGR_OMNI_SUPERVISOR", &supervisor);
-        let log = out.join(format!("{arm}.log"));
+        let log = out.join(format!("{label}.log"));
         let prefix = format!("{}-", setup.run);
         // Full QA-D's original Windows invocation cap. The task still uses its original 13.5 s bound.
         let run = invoke("rust", "QA-D", arm, &mut cmd, &log, (Duration::from_secs(900), &prefix))?;
@@ -70,6 +75,7 @@ fn trace() -> Result<bool, String> {
         let result = json!({
             "qualifying": false,
             "arm": arm,
+            "scratchGitStdio": stdio,
             "collected": collected,
             "supervisor": supervisor,
             "fixture": fixture,
@@ -79,7 +85,7 @@ fn trace() -> Result<bool, String> {
             "leftovers": run.leftovers,
             "leftRunning": run.left_running,
         });
-        std::fs::write(out.join(format!("{arm}.json")), format!("{result:#}\n")).map_err(|e| e.to_string())?;
+        std::fs::write(out.join(format!("{label}.json")), format!("{result:#}\n")).map_err(|e| e.to_string())?;
         println!("OMNI_WINDOWS_EDITOR_TASK={result}");
         complete &= collected;
     }
