@@ -15,6 +15,8 @@ mod record;
 mod report;
 mod rust;
 mod setup;
+#[cfg(windows)]
+mod windows_editor;
 
 use std::process::ExitCode;
 
@@ -22,6 +24,8 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("runner") => rust::main(args.get(1..).unwrap_or_default()),
+        #[cfg(windows)]
+        Some("--diagnose-windows-editor") if args.len() == 1 => windows_editor::main(),
         _ => plan::main(&args),
     }
 }

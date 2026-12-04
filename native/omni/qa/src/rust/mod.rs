@@ -49,6 +49,9 @@ pub fn main(args: &[String]) -> ExitCode {
         }
     };
     let mut runner = Runner::new(setup, arm);
+    let trace_editor = cfg!(windows)
+        && args.get(2).is_some_and(|arg| arg == "--trace-windows-editor")
+        && std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true");
     let done = rt.block_on(async {
         if oracle::prepares_console(workload, arm.name()) {
             tokio::time::timeout(oracle::CONSOLE_SETUP_WITHIN, prepare_console(&runner))
@@ -59,7 +62,7 @@ pub fn main(args: &[String]) -> ExitCode {
             "QA-A" => suites::tests(&mut runner).await,
             "QA-B" => suites::dev_server(&mut runner).await,
             "QA-C" => term::shells(&mut runner).await,
-            "QA-D" => misbehave::all(&mut runner).await,
+            "QA-D" => misbehave::all(&mut runner, trace_editor).await,
             "QA-E" => agent::agent_loop(&mut runner).await,
             "K4" => perf::spawn_overhead(&runner).await,
             "K6" => perf::soak(&mut runner).await,

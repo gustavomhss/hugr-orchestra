@@ -16,9 +16,13 @@ const SLACK: Duration = Duration::from_secs(10);
 const FLOOD: usize = 32 << 20;
 const LINES: usize = 100_000;
 
-pub async fn all(runner: &mut Runner) -> Result<(), String> {
-    for _ in 0..runner.setup.mode.reps() {
-        for name in ["daemon", "ignore-term", "flood", "lines", "editor", "prompt"] {
+pub async fn all(runner: &mut Runner, trace_editor: bool) -> Result<(), String> {
+    let reps = if trace_editor { 1 } else { runner.setup.mode.reps() };
+    for _ in 0..reps {
+        for name in ["daemon", "ignore-term", "flood", "lines", "editor", "prompt"]
+            .into_iter()
+            .filter(|name| !trace_editor || *name == "editor")
+        {
             let ctx = runner.ctx();
             let arm = runner.arm;
             let body: Body = match name {
@@ -26,7 +30,7 @@ pub async fn all(runner: &mut Runner) -> Result<(), String> {
                 "ignore-term" => Box::pin(ignore_term(arm, ctx.clone())),
                 "flood" => Box::pin(flood(arm, ctx.clone())),
                 "lines" => Box::pin(lines(arm, ctx.clone())),
-                "editor" => Box::pin(editor(arm, ctx.clone())),
+                "editor" => Box::pin(editor(arm, ctx.clone(), trace_editor)),
                 _ => Box::pin(prompt(arm, ctx.clone())),
             };
             let bound = TIMEOUT + GRACE + SLACK;
@@ -42,7 +46,9 @@ pub async fn all(runner: &mut Runner) -> Result<(), String> {
                 )
                 .await?;
         }
-        short_leftover(runner).await?;
+        if !trace_editor {
+            short_leftover(runner).await?;
+        }
     }
     Ok(())
 }
@@ -152,8 +158,23 @@ async fn lines(arm: arm::Arm, ctx: Ctx) -> Result<Outcome, String> {
 
 /// `git commit` without `-m` opens the editor, here one that waits for a line of input (`read-line`) — the classic
 /// agent hang. The run must end by its timeout at the latest, and leave neither git's shell nor the editor behind.
-async fn editor(arm: arm::Arm, ctx: Ctx) -> Result<Outcome, String> {
-    let repo = scratch_repo(&ctx)?;
+async fn editor(arm: arm::Arm, ctx: Ctx, trace_editor: bool) -> Result<Outcome, String> {
+    let started = trace_editor.then(std::time::Instant::now);
+    let trace = |phase: &str, event: &str| {
+        if let Some(started) = started {
+            eprintln!(
+                "qa-editor-trace task={} arm={} phase={phase} event={event} elapsed_us={}",
+                ctx.tag,
+                arm.name(),
+                started.elapsed().as_micros()
+            );
+        }
+    };
+    trace("setup", "begin");
+    let repo = scratch_repo(&ctx, &trace);
+    trace("setup", "finished");
+    let repo = repo?;
+    trace("run-prepare", "begin");
     // The editor goes through git's `sh`: forward slashes keep a Windows path intact there.
     let fixture = ctx.setup.fixture.to_string_lossy().replace('\\', "/");
     let mut spec = Spec {
@@ -165,8 +186,13 @@ async fn editor(arm: arm::Arm, ctx: Ctx) -> Result<Outcome, String> {
     spec.env
         .push(("GIT_EDITOR".into(), format!("\"{fixture}\" read-line argv")));
     spec.env.extend(git_env(&repo));
+    trace("run-prepare", "finished");
+    trace("run", "begin");
     let ran = arm::run(arm, spec, &ctx).await;
+    trace("run", "finished");
+    trace("cleanup", "begin");
     let _ = std::fs::remove_dir_all(&repo);
+    trace("cleanup", "finished");
     omni_ends(arm, ran?.how)?;
     Ok(Outcome::default())
 }
@@ -195,17 +221,19 @@ fn omni_ends(arm: arm::Arm, how: How) -> Result<(), String> {
 }
 
 /// A repository with one staged file, configured only by its own files (no user or system git config).
-fn scratch_repo(ctx: &Ctx) -> Result<std::path::PathBuf, String> {
+fn scratch_repo(ctx: &Ctx, trace: impl Fn(&str, &str)) -> Result<std::path::PathBuf, String> {
     let repo = std::env::temp_dir().join(format!("omni-qa-{}", ctx.tag));
     std::fs::create_dir_all(&repo).map_err(|e| format!("{}: {e}", repo.display()))?;
     std::fs::write(repo.join("a.txt"), "a\n").map_err(|e| e.to_string())?;
-    for args in [&["init", "-q"][..], &["add", "a.txt"]] {
+    for (phase, args) in [("init", ["init", "-q"]), ("add", ["add", "a.txt"])] {
+        trace(phase, "begin");
         let status = std::process::Command::new("git")
             .args(args)
             .current_dir(&repo)
             .envs(git_env(&repo))
-            .status()
-            .map_err(|e| format!("git {args:?}: {e}"))?;
+            .status();
+        trace(phase, "finished");
+        let status = status.map_err(|e| format!("git {args:?}: {e}"))?;
         if !status.success() {
             return Err(format!("git {args:?}: {status}"));
         }
