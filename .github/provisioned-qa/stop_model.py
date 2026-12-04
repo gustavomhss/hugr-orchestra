@@ -152,17 +152,13 @@ def wait_for_start(executable, args, count):
             continue
         header_area = (g.sidebar[2], 60, g.WIDTH, 220)
         if running := g.locate(words, f"{count} running", area=header_area):
+            if not approval_clicked:
+                raise g.Blocked(f"Chat reported a live process without the recorded one-time approval ({png}).")
             g.click_xy(*running)
-            g.observe(["Background processes"], "stop-chat-background-processes", timeout=12)
-            popover, words, _ = g.capture("stop-background-" + executable)
-            title = g.locate(words, "Background processes")
-            if title is None:
-                raise g.Blocked(f"The background processes list could not be located ({popover}).")
-            list_area = (max(0, title[0] - 130), title[1] + 10,
-                         min(g.WIDTH, title[0] + 400), title[1] + 170)
-            proof = g.visible(expected, "stop-background-command-" + executable, area=list_area, timeout=8)
-            g.record(CASE, "Start " + executable + " from Chat", "observed", expected, proof)
-            g.key("Escape")
+            _, proof, _ = g.observe(["Background processes"], "stop-background-" + executable, timeout=12)
+            g.record(CASE, "Start " + executable + " from Chat", "pass",
+                     f"{count} running after one-time approval for {expected}", proof)
+            g.click_xy(*running)
             return
         # Use the provider error shown in the Chat as an explicit failure.
         text = g.normalize(screen)
