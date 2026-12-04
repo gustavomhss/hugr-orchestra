@@ -48,7 +48,7 @@ test("Atlas 2 preserves the reopened chapter when its previous instance receives
       .getByRole("button", { name: "Preparar contexto", exact: true }).click()
     const preparation = h.surface("host-preparation")
     await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await preparation.getByRole("button", { name: "Criar sessão com contexto", exact: true }).click()
     const first = Schema.decodeUnknownSync(AtlasHostExecuteInput)((await requestGate.promise).body)
     await expect(preparation).toHaveAttribute("aria-busy", "true")
@@ -86,7 +86,7 @@ test("Atlas 2 preserves the reopened chapter when its previous instance receives
       (request) => request.method() === "GET" && new URL(request.url()).pathname === `/api/atlas/workspace/operations/${secondId}`,
     )
     await activity.locator(`[data-operation-id="${secondId}"]`)
-      .getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+      .getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
     expect(new URL((await loaded).url()).searchParams.get("location[directory]")).toBe(SYNTHETIC.directory)
     const receipt = preparation.locator('.ath-receipt[data-state="unknown"]')
     const reason = "Cenário sintético: resultado ainda não confirmado; sem prova de entrega."

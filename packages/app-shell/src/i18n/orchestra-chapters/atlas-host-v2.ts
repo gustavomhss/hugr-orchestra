@@ -1,4 +1,13 @@
 export const ATLAS_HOST_V2_COPY = {
+  "orchestra.atlas.host.projectRoot": "Project root",
+  "orchestra.atlas.host.reviewTarget": "Review the target",
+  "orchestra.atlas.host.taskTarget": "Task to resume",
+  "orchestra.atlas.host.scopeTarget": "Scope to prepare",
+  "orchestra.atlas.host.reviewContent": "Prepared content",
+  "orchestra.atlas.host.reviewFiles": "Files to review",
+  "orchestra.atlas.host.fileDigests": "File hashes",
+  "orchestra.atlas.host.reconcileEffect":
+    "Resends the original request with the same operation identity. Returns the recorded result, or attempts the pending work after checking its sources again.",
   "orchestra.atlas.host.recoveryDescription":
     "Inspect the original preparation and recorded outcome. This view restores an existing operation without preparing a new one.",
   "orchestra.atlas.host.readUnavailable":
@@ -82,6 +91,15 @@ export const ATLAS_HOST_V2_COPY = {
 }
 
 export const ATLAS_HOST_V2_COPY_PT_BR = {
+  "orchestra.atlas.host.projectRoot": "Raiz do projeto",
+  "orchestra.atlas.host.reviewTarget": "Confira o alvo",
+  "orchestra.atlas.host.taskTarget": "Tarefa a retomar",
+  "orchestra.atlas.host.scopeTarget": "Escopo a preparar",
+  "orchestra.atlas.host.reviewContent": "Conteúdo preparado",
+  "orchestra.atlas.host.reviewFiles": "Arquivos para revisão",
+  "orchestra.atlas.host.fileDigests": "Hashes do arquivo",
+  "orchestra.atlas.host.reconcileEffect":
+    "Reenvia a solicitação original com a mesma identidade. Recupera o resultado registrado ou tenta concluir o trabalho pendente após verificar novamente suas fontes.",
   "orchestra.atlas.host.recoveryDescription":
     "Consulte a preparação de origem e o resultado registrado. Esta área restaura uma operação existente sem preparar outra.",
   "orchestra.atlas.host.readUnavailable":

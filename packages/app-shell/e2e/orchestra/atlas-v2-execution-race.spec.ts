@@ -48,7 +48,7 @@ test("Atlas 2 keeps the historical operation open when another first admission i
       .getByRole("button", { name: "Preparar contexto", exact: true }).click()
     const preparation = h.surface("host-preparation")
     await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     const firstPrompt = await preparation.locator(".ath-prompt pre").innerText()
     await preparation.getByRole("button", { name: "Criar sessão com contexto", exact: true }).click()
     const first = Schema.decodeUnknownSync(AtlasHostExecuteInput)((await requestGate.promise).body)
@@ -69,7 +69,7 @@ test("Atlas 2 keeps the historical operation open when another first admission i
     const loaded = page.waitForRequest(
       (request) => request.method() === "GET" && new URL(request.url()).pathname === `/api/atlas/workspace/operations/${secondId}`,
     )
-    await second.getByRole("button", { name: "Reconciliar operação", exact: true }).click()
+    await second.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
     await loaded
     const receipt = preparation.locator('.ath-receipt[data-state="unknown"]')
     const reason = "Cenário sintético: resultado ainda não confirmado; sem prova de entrega."
@@ -109,7 +109,7 @@ test("Atlas 2 keeps the historical operation open when another first admission i
     await page.goBack()
     await expect(page).toHaveURL(firstClosedUrl)
     await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await expect(preparation.locator(".ath-prompt pre")).toHaveText(firstPrompt)
     await expect(preparation.locator(".ath-error")).toContainText("A operação não foi confirmada.")
     await preparation.locator(".ath-error summary").click()

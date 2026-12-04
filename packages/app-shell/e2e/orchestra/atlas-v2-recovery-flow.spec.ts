@@ -89,7 +89,7 @@ test("Atlas 2 closes recovery without discarding and clears its origin before ne
     const atlas = page.locator('[data-component="orchestra-atlas"][data-atlas-experience="2"]')
     const recovery = atlas.locator('[data-atlas-v2="operation-recovery"]')
     const discard = recovery.getByRole("button", { name: "Descartar prévia", exact: true })
-    await expect(recovery.locator(".ath-summary h3")).toHaveText(SYNTHETIC.task)
+    await expect(recovery.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
     await expect(recovery.locator('.ath-receipt[data-state="delivered"]')).toContainText(operationId)
     await expect(discard).toBeEnabled()
     await recovery.getByRole("button", { name: "Fechar", exact: true }).click()
@@ -98,7 +98,7 @@ test("Atlas 2 closes recovery without discarding and clears its origin before ne
 
     // Browser Back reopens the retained operation, without preparing or executing another one.
     await page.goBack()
-    await expect(recovery.locator(".ath-summary h3")).toHaveText(SYNTHETIC.task)
+    await expect(recovery.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
     await expect(recovery.locator('.ath-receipt[data-state="delivered"]')).toContainText(operationId)
     await expect(discard).toBeEnabled()
     h.identities({ ...original, preparationOpen: "1" })
@@ -127,7 +127,7 @@ test("Atlas 2 closes recovery without discarding and clears its origin before ne
     expect((await requested).postDataJSON()).toEqual({
       request: { kind: "context", scope: SYNTHETIC.scope, member: "backend", expectedManifestId: SYNTHETIC.manifest },
     })
-    await expect(next.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(next.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await expect(next.locator(".ath-mode")).toHaveCount(0)
     h.identities({ prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest, hostKind: null, hostOperation: null })
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
@@ -163,7 +163,7 @@ test("Atlas 2 returns keyboard focus after discarding a context preview @product
     await prepare.press("Enter")
     const preview = h.surface("host-preparation")
     await preview.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     const discard = preview.getByRole("button", { name: "Descartar prévia", exact: true })
     await discard.focus()
     await discard.press("Enter")

@@ -452,16 +452,49 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                 <Icon name="atlas" />
                 <strong title={props.model.R.project}>{props.model.R.project}</strong>
                 <span class="atw-divider" />
-                <code title={current().manifest.code?.revision ?? undefined}>
-                  {current().manifest.code?.revision?.slice(0, 8) ?? language.t("orchestra.atlas.workspace.unknown")}
-                </code>
+                <span class="atw-revision">
+                  <span>{language.t("orchestra.atlas.v2.read.revision")}</span>
+                  <code title={current().manifest.code?.revision ?? undefined}>
+                    {current().manifest.code?.revision?.slice(0, 8) ?? language.t("orchestra.atlas.workspace.unknown")}
+                  </code>
+                </span>
               </div>
-              <div class="atw-target">
-                <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
-                <code title={context().preparationTarget}>
-                  {context().preparationTarget === "." ? props.model.R.project : context().preparationTarget}
-                </code>
-              </div>
+              <details
+                class="atw-target"
+                onFocusOut={(event) => {
+                  if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return
+                  event.currentTarget.open = false
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape") return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  event.currentTarget.open = false
+                  event.currentTarget.querySelector("summary")?.focus()
+                }}
+              >
+                <summary>
+                  <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                  <strong>{targetLabel()}</strong>
+                  <Icon name="chev" />
+                </summary>
+                <dl class="atw-context-details atw-target-details" tabindex="0">
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.prepare.target")}</dt>
+                    <dd><code>{context().preparationTarget}</code></dd>
+                  </div>
+                  <Show when={context().selectedId && context().selectedId !== context().preparationTarget}>
+                    <div>
+                      <dt>{language.t("orchestra.atlas.workspace.selectedObject")}</dt>
+                      <dd><code>{context().selectedId}</code></dd>
+                    </div>
+                  </Show>
+                  <div>
+                    <dt>{language.t("orchestra.atlas.workspace.targetSelection")}</dt>
+                    <dd class="atw-context-explanation">{language.t("orchestra.atlas.workspace.targetUnchanged")}</dd>
+                  </div>
+                </dl>
+              </details>
               <details
                 class="atw-context-compact"
                 onFocusOut={(event) => {
@@ -509,11 +542,18 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                       <code>{current().manifest.code?.revision ?? language.t("orchestra.atlas.workspace.unknown")}</code>
                     </dd>
                   </div>
+                  <Show when={context().selectedId && context().selectedId !== context().preparationTarget}>
+                    <div>
+                      <dt>{language.t("orchestra.atlas.workspace.selectedObject")}</dt>
+                      <dd><code>{context().selectedId}</code></dd>
+                    </div>
+                  </Show>
                 </dl>
               </details>
               <button
                 type="button"
-                class="mx-btn primary atw-prepare"
+                class="mx-btn atw-prepare"
+                classList={{ primary: props.route.view !== "ownership" && !preparationOpen() }}
                 aria-label={preparationLabel()}
                 title={
                   props.route.query.prepare
@@ -542,7 +582,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               </Show>
             </header>
           </Show>
-          <div class="atw-layout" classList={{ "has-panel": panel() }}>
+          <div class="atw-layout" classList={{ "has-panel": panel(), "is-preparing": preparationOpen() }}>
             <AtlasWorkspaceContent
               model={props.model}
               route={props.route}

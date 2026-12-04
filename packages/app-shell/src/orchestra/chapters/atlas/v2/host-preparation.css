@@ -3,22 +3,38 @@
   --ath-space: 14px;
   --ath-gap: 20px;
   --ath-compact-gap: 8px;
+  --ath-hairline: 1px;
+  --ath-focus-width: 2px;
+  --ath-small-gap: 4px;
+  --ath-section-gap: 12px;
+  --ath-control-height: 36px;
+  --ath-content: color-mix(in srgb, var(--mx-modal) 92%, var(--mx-raised));
   display: grid;
   gap: var(--ath-gap);
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 .ath-preparation p, .ath-preparation h3 { margin: 0; }
-.ath-introduction { color: var(--mx-dim); font-size: var(--orchestra-font-size-lg); line-height: 1.65; }
+.ath-introduction { color: var(--mx-dim); font-size: var(--orchestra-font-size-md); line-height: 1.65; }
 .ath-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ath-compact-gap); list-style: none; padding: 0 0 var(--ath-gap); margin: 0; border-block-end: 1px solid var(--mx-line); }
 .ath-stages li { display: flex; align-items: center; gap: var(--ath-compact-gap); min-inline-size: 0; font-size: var(--orchestra-font-size-sm); line-height: 1.5; color: var(--mx-dim); }
 .ath-stages li > span { display: grid; place-items: center; inline-size: var(--ath-step-size); block-size: var(--ath-step-size); flex: none; border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-full); font: 500 var(--orchestra-font-size-xs) var(--mx-sans); }
 .ath-stages li[data-complete="true"] > span { background: var(--mx-enabled); color: var(--mx-blue); border-color: color-mix(in srgb, var(--mx-blue) 30%, transparent); }
-.ath-summary { display: grid; gap: 8px; }
+.ath-summary { display: grid; gap: var(--ath-compact-gap); }
+.ath-preparation-status { justify-self: start; padding: var(--ath-small-gap) var(--ath-compact-gap); border-radius: var(--orchestra-radius-sm); background: var(--mx-soft); color: var(--mx-strong); font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans); }
+.ath-target-label { margin-block-start: var(--ath-small-gap); color: var(--mx-dim); font-size: var(--orchestra-font-size-xs); }
+.ath-target-path { display: block; min-inline-size: 0; overflow-wrap: anywhere; color: var(--mx-dim); font: 400 var(--orchestra-font-size-sm) / 1.6 var(--mx-mono); user-select: all; }
 .ath-execution-actions { display: grid; gap: 20px; min-inline-size: 0; }
-.ath-summary h3 { min-inline-size: 0; overflow-wrap: anywhere; font: 600 var(--orchestra-font-size-lg)/1.6 var(--mx-emphasis); }
+.ath-summary h3 { min-inline-size: 0; overflow-wrap: anywhere; color: var(--mx-strong); font: 600 var(--orchestra-font-size-2xl)/1.4 var(--mx-emphasis); }
 .ath-summary p, .ath-action-note { color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.65; }
-.ath-member { display: inline-flex; align-items: center; gap: 7px; color: var(--mx-strong); font-size: var(--orchestra-font-size-sm); }
+.ath-member { display: flex; align-items: center; gap: var(--ath-compact-gap); min-inline-size: 0; padding-block: var(--ath-small-gap); color: var(--mx-strong); font-size: var(--orchestra-font-size-md); }
+.ath-member > span { display: grid; gap: var(--ath-small-gap); min-inline-size: 0; }
+.ath-member small { color: var(--mx-dim); font-size: var(--orchestra-font-size-xs); }
+.ath-member strong { font-weight: 600; overflow-wrap: anywhere; }
+.ath-review { display: grid; gap: var(--ath-section-gap); min-inline-size: 0; }
+.ath-review > h3 { color: var(--mx-strong); font: 600 var(--orchestra-font-size-lg) / 1.5 var(--mx-sans); }
+.ath-decision { display: grid; gap: var(--ath-gap); min-inline-size: 0; padding: var(--ath-space); border: var(--ath-hairline) solid var(--mx-line); border-radius: var(--orchestra-radius-lg); background: var(--ath-content); box-shadow: var(--mx-card-shadow); }
+.ath-decision .mx-btn { inline-size: 100%; justify-content: center; min-block-size: var(--ath-control-height); }
 .ath-mode { display: flex; align-items: center; gap: 9px; color: var(--mx-blue); font-size: var(--orchestra-font-size-lg); }
 .ath-notice, .ath-error { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-md); background: var(--mx-soft); color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.6; }
 .ath-notice { flex-wrap: wrap; }
@@ -27,15 +43,18 @@
 .ath-notice ul { margin: 8px 0 0; padding-inline-start: 18px; }
 .ath-error { display: grid; color: var(--mx-bad); border-color: color-mix(in srgb, var(--mx-bad) 25%, var(--mx-line)); }
 .ath-error code { overflow-wrap: anywhere; }
-.ath-identities, .ath-prompt { min-inline-size: 0; max-inline-size: 100%; border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-md); overflow: hidden; }
-.ath-identities summary, .ath-prompt summary { display: flex; align-items: center; justify-content: space-between; gap: var(--atw-control-gap, 12px); cursor: pointer; padding: var(--ath-space); list-style: none; color: var(--mx-strong); font-size: var(--orchestra-font-size-md); line-height: 1.5; }
-.ath-identities summary:hover, .ath-prompt summary:hover { background: var(--mx-soft); }
+.ath-identities, .ath-prompt { min-inline-size: 0; max-inline-size: 100%; border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-md); background: var(--ath-content); overflow: hidden; }
+.ath-identities > summary, .ath-prompt > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--atw-control-gap, 12px); cursor: pointer; padding: var(--ath-space); list-style: none; color: var(--mx-strong); font-size: var(--orchestra-font-size-md); line-height: 1.5; }
+.ath-identities > summary:hover, .ath-prompt > summary:hover { background: var(--mx-soft); }
 .ath-identities[open] > summary > .wf-ic, .ath-prompt[open] > summary > .wf-ic { transform: rotate(180deg); }
-.ath-prompt summary > span { min-inline-size: 0; flex: 1; }
-.ath-identities summary::-webkit-details-marker, .ath-prompt summary::-webkit-details-marker { display: none; }
-.ath-prompt summary code { word-break: normal; overflow-wrap: anywhere; font-size: var(--orchestra-font-size-sm); }
-.ath-prompt summary small { display: block; color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); }
-.ath-identities[open] summary, .ath-prompt[open] summary { border-block-end: 1px solid var(--mx-line); }
+.ath-prompt > summary > span { min-inline-size: 0; flex: 1; }
+.ath-identities > summary::-webkit-details-marker, .ath-prompt > summary::-webkit-details-marker { display: none; }
+.ath-prompt > summary code { word-break: normal; overflow-wrap: anywhere; font-size: var(--orchestra-font-size-sm); }
+.ath-prompt > summary small { display: block; margin-block-start: var(--ath-small-gap); color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); font-weight: 500; }
+.ath-file-identity { border-block-start: var(--ath-hairline) solid var(--mx-line); }
+.ath-file-identity > summary { padding: var(--ath-section-gap) var(--ath-space); cursor: pointer; color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); list-style-position: inside; }
+.ath-file-identity > summary:focus-visible { outline: var(--ath-focus-width) solid var(--mx-blue); outline-offset: calc(var(--ath-hairline) * -1); }
+.ath-identities[open] > summary, .ath-prompt[open] > summary { border-block-end: 1px solid var(--mx-line); }
 .ath-identities dl, .ath-prompt dl { margin: 0; padding: 14px; display: grid; gap: 6px; }
 .ath-identities dt, .ath-prompt dt { margin-block-start: 6px; color: var(--mx-dim); font-size: var(--orchestra-font-size-xs); }
 .ath-identities dd, .ath-prompt dd { min-inline-size: 0; margin: 0; word-break: normal; overflow-wrap: anywhere; color: var(--mx-strong); font: 400 var(--orchestra-font-size-sm)/1.6 var(--mx-mono); }
@@ -53,7 +72,8 @@
 .ath-receipt p { color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.6; }
 .ath-receipt code { word-break: normal; overflow-wrap: anywhere; color: var(--mx-dim); font-size: var(--orchestra-font-size-sm); }
 .ath-preparation .mx-btn { justify-self: start; max-inline-size: 100%; white-space: normal; }
-.ath-identities summary:focus-visible, .ath-prompt summary:focus-visible { outline: 2px solid var(--mx-blue); outline-offset: -3px; }
+.ath-identities > summary:focus-visible, .ath-prompt > summary:focus-visible { outline: 2px solid var(--mx-blue); outline-offset: -3px; }
 @container atlas-panel (max-width: 400px) {
   .ath-stages li { flex-direction: column; align-items: flex-start; }
+  .ath-prompt pre { max-block-size: none; }
 }

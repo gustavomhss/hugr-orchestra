@@ -56,7 +56,7 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
         expectedManifestId: SYNTHETIC.manifest,
       },
     })
-    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.anchor)
+    await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
     await expect(preview.getByRole("list", { name: "Preparation stages", exact: true })).toContainText("Write files")
     await expect(preview.getByRole("button", { name: "Write reviewed files", exact: true })).toBeEnabled()
     await h.capture("english-default-ownership-preview", preview)
@@ -67,7 +67,11 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     const receipt = activity.locator('article[data-operation-id="synthetic-recorded-operation"]')
     await expect(receipt).toHaveAttribute("data-outcome", "unknown")
     await expect(receipt.getByText("Outcome not confirmed", { exact: true })).toBeVisible()
-    await expect(receipt.getByRole("button", { name: "Reconcile operation", exact: true })).toBeEnabled()
+    await expect(receipt.getByText(
+      "Opens the original request and its recorded result. Execution requires another action in the panel.",
+      { exact: true },
+    )).toBeVisible()
+    await expect(receipt.getByRole("button", { name: "Open recorded operation", exact: true })).toBeEnabled()
     await receipt.locator("details > summary").click()
     await expect(receipt.getByText("synthetic-recorded-operation", { exact: true })).toBeVisible()
     await h.capture("english-default-activity", receipt)

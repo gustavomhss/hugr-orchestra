@@ -80,6 +80,11 @@ export function AtlasHostPreparation(props: {
     (state.draft?.intent ? undefined : choices()[0])
   const stale = () => (state.draft?.preview.manifestId ?? props.input.expectedManifestId) !== props.currentManifestId
   const ownership = () => props.input.kind === "ownership"
+  const target = () => state.draft?.preview.target ?? (props.input.kind === "resume" ? props.input.taskId : props.input.scope)
+  const targetName = () =>
+    target() === "."
+      ? language.t("orchestra.atlas.host.projectRoot")
+      : target().split("/").filter(Boolean).at(-1) || target()
   const confirmed = () => state.draft?.receipt?.state === "delivered" || state.draft?.receipt?.state === "materialized"
   const outcomeTitle = () =>
     language.t(
@@ -352,16 +357,57 @@ export function AtlasHostPreparation(props: {
   }
 
   return (
-    <section class="ath-preparation" data-atlas-v2="host-preparation" aria-busy={state.preparing || state.executing}>
-      <p class="ath-introduction">
-        {language.t(
-          ownership()
-            ? "orchestra.atlas.host.ownershipDescription"
-            : props.input.kind === "resume"
-              ? "orchestra.atlas.host.resumeDescription"
-              : "orchestra.atlas.host.contextDescription",
-        )}
-      </p>
+    <section
+      class="ath-preparation"
+      data-atlas-v2="host-preparation"
+      data-preparation-target={target()}
+      aria-busy={state.preparing || state.executing}
+    >
+      <header class="ath-summary">
+        <span class="ath-preparation-status">
+          {state.preparing
+            ? language.t("orchestra.atlas.host.preparing")
+            : state.draft?.intent
+              ? state.executing
+                ? language.t("orchestra.atlas.host.executing")
+                : outcomeTitle()
+              : language.t(state.draft ? "orchestra.atlas.host.preview" : "orchestra.atlas.host.reviewTarget")}
+        </span>
+        <span class="ath-target-label">
+          {language.t(props.input.kind === "resume" ? "orchestra.atlas.host.taskTarget" : "orchestra.atlas.host.scopeTarget")}
+        </span>
+        <h3>{targetName()}</h3>
+        <code class="ath-target-path">{target()}</code>
+        <Show when={state.draft?.preview.member}>
+          {(member) => (
+            <div class="ath-member">
+              <Icon name="agents" />
+              <span>
+                <small>{language.t("orchestra.atlas.host.member")}</small>
+                <strong>{memberLabel(member())}</strong>
+              </span>
+            </div>
+          )}
+        </Show>
+        <Show when={state.draft}>
+          <p>
+            {language.t(
+              ownership() ? "orchestra.atlas.host.materializationOnly" : "orchestra.atlas.host.deliveryNote",
+            )}
+          </p>
+        </Show>
+      </header>
+      <Show when={!state.draft}>
+        <p class="ath-introduction">
+          {language.t(
+            ownership()
+              ? "orchestra.atlas.host.ownershipDescription"
+              : props.input.kind === "resume"
+                ? "orchestra.atlas.host.resumeDescription"
+                : "orchestra.atlas.host.contextDescription",
+          )}
+        </p>
+      </Show>
       <ol class="ath-stages" aria-label={language.t("orchestra.atlas.host.stages")}>
         <For
           each={
@@ -477,27 +523,188 @@ export function AtlasHostPreparation(props: {
       >
         {(draft) => (
           <>
-            <div class="ath-summary">
-              <span class="atw-eyebrow">
-                {ownership() && draft().intent
-                  ? state.executing
-                    ? language.t("orchestra.atlas.host.executing")
-                    : outcomeTitle()
-                  : language.t("orchestra.atlas.host.preview")}
-              </span>
-              <h3>{draft().preview.target}</h3>
-              <Show when={draft().preview.member}>
-                <span class="ath-member">
-                  <Icon name="agents" />
-                  {memberLabel(draft().preview.member)}
-                </span>
+            <section class="ath-review" aria-label={language.t("orchestra.atlas.host.reviewContent")}>
+              <Show when={draft().preview.files.length}>
+                <h3>{language.t("orchestra.atlas.host.reviewFiles")}</h3>
               </Show>
-              <p>
-                {language.t(
-                  ownership() ? "orchestra.atlas.host.materializationOnly" : "orchestra.atlas.host.deliveryNote",
+              <For each={draft().preview.files}>
+                {(file) => (
+                  <details class="ath-prompt">
+                    <summary>
+                      <span>
+                        <code>{file.path}</code>
+                        <small>
+                          {language.t(
+                            file.beforeDigest ? "orchestra.atlas.host.replaceFile" : "orchestra.atlas.host.createFile",
+                          )}
+                        </small>
+                      </span>
+                      <Icon name="chev" />
+                    </summary>
+                    <pre>{file.content}</pre>
+                    <details class="ath-file-identity">
+                      <summary>{language.t("orchestra.atlas.host.fileDigests")}</summary>
+                      <dl>
+                        <dt>{language.t("orchestra.atlas.host.before")}</dt>
+                        <dd>
+                          <code>{file.beforeDigest ?? "∅"}</code>
+                        </dd>
+                        <dt>{language.t("orchestra.atlas.host.after")}</dt>
+                        <dd>
+                          <code>{file.afterDigest}</code>
+                        </dd>
+                      </dl>
+                    </details>
+                  </details>
                 )}
-              </p>
-            </div>
+              </For>
+              <Show when={draft().preview.prompt}>
+                <details class="ath-prompt">
+                  <summary>
+                    {language.t(
+                      ownership() ? "orchestra.atlas.host.ownershipContent" : "orchestra.atlas.host.contextContent",
+                    )}
+                    <Icon name="chev" />
+                  </summary>
+                  <pre>{draft().preview.prompt}</pre>
+                </details>
+              </Show>
+            </section>
+            <Show when={draft().preview.limitations.length}>
+              <div class="ath-notice">
+                <Icon name="info" />
+                <div>
+                  <strong>{language.t("orchestra.atlas.host.limitations")}</strong>
+                  <ul>
+                    <For each={draft().preview.limitations}>{(limit) => <li>{limit}</li>}</For>
+                  </ul>
+                </div>
+              </div>
+            </Show>
+            <Show when={!confirmed()}>
+              <div class="ath-decision">
+                <Show when={!ownership()}>
+                  <label class="ath-check">
+                    <input
+                      type="checkbox"
+                      checked={state.start}
+                      disabled={state.executing || state.uncertain}
+                      onChange={(event) => setState("start", event.currentTarget.checked)}
+                    />
+                    <span>
+                      <strong>{language.t("orchestra.atlas.host.start")}</strong>
+                      <small>{language.t("orchestra.atlas.host.startNote")}</small>
+                    </span>
+                  </label>
+                  <Show when={state.start}>
+                    <label class="atv-field">
+                      <span>{language.t("orchestra.atlas.sheets.delegate.model")}</span>
+                      <select
+                        aria-label={language.t("orchestra.atlas.sheets.delegate.model")}
+                        disabled={state.executing || state.uncertain || !choices().length}
+                        value={
+                          draft().intent?.model
+                            ? `${draft().intent!.model!.providerID}/${draft().intent!.model!.id}`
+                            : chosen()
+                              ? `${chosen()!.provider.id}/${chosen()!.id}`
+                              : ""
+                        }
+                        onChange={(event) => setState("model", event.currentTarget.value)}
+                      >
+                        <Show when={draft().intent?.model && !chosen()}>
+                          <option value={`${draft().intent!.model!.providerID}/${draft().intent!.model!.id}`}>
+                            {draft().intent!.model!.providerID}/{draft().intent!.model!.id}
+                          </option>
+                        </Show>
+                        <Show when={!choices().length && !draft().intent?.model}>
+                          <option value="">{language.t("orchestra.atlas.sheets.delegate.noModel")}</option>
+                        </Show>
+                        <For each={choices()}>
+                          {(model) => (
+                            <option value={`${model.provider.id}/${model.id}`}>
+                              {model.provider.name} · {model.name}
+                            </option>
+                          )}
+                        </For>
+                      </select>
+                    </label>
+                  </Show>
+                </Show>
+                <div class="ath-execution-actions" ref={(element) => { request.actions = element }}>
+                  <Show when={state.errorAtAction}>
+                    <Failure />
+                  </Show>
+                  <p class="ath-action-note">
+                    {language.t(
+                      state.uncertain
+                        ? "orchestra.atlas.host.reconcileEffect"
+                        : ownership()
+                          ? "orchestra.atlas.host.filesEffect"
+                          : state.start
+                            ? "orchestra.atlas.host.startEffect"
+                            : "orchestra.atlas.host.sessionEffect",
+                    )}
+                  </p>
+                  <Btn
+                    primary
+                    icon={ownership() ? "fact" : "play"}
+                    label={language.t(
+                      state.executing
+                        ? "orchestra.atlas.host.executing"
+                        : state.uncertain
+                          ? "orchestra.atlas.host.reconcile"
+                          : ownership()
+                            ? "orchestra.atlas.host.materialize"
+                            : state.start
+                              ? "orchestra.atlas.host.createAndStart"
+                              : "orchestra.atlas.host.createSession",
+                    )}
+                    disabled={
+                      state.executing ||
+                      draft().receipt?.state === "blocked" ||
+                      (!state.uncertain && stale()) ||
+                      (!draft().intent && state.start && !chosen())
+                    }
+                    onClick={() => void execute()}
+                  />
+                </div>
+              </div>
+            </Show>
+            <Show when={draft().receipt}>
+              {(receipt) => (
+                <section class="ath-receipt" data-state={receipt().state} role="status">
+                  <Icon name={confirmed() ? "checkc" : "info"} />
+                  <div>
+                    <h3>{outcomeTitle()}</h3>
+                    <p>
+                      {receipt().reason ||
+                        language.t(
+                          receipt().state === "unknown"
+                            ? "orchestra.atlas.host.uncertain"
+                            : receipt().state === "blocked"
+                              ? "orchestra.atlas.host.blockedReceipt"
+                              : receipt().state === "materialized"
+                                ? "orchestra.atlas.host.localFiles"
+                                : receipt().started
+                                  ? "orchestra.atlas.host.started"
+                                  : "orchestra.atlas.host.waitingSession",
+                        )}
+                    </p>
+                    <code>{receipt().operationId}</code>
+                    <For each={receipt().paths}>{(path) => <code class="ath-reference">{path}</code>}</For>
+                    <Show when={receipt().state === "delivered" && receipt().sessionId}>
+                      {(session) => (
+                        <Btn
+                          label={language.t("orchestra.atlas.host.openSession")}
+                          icon="arrow"
+                          onClick={() => props.onOpenSession(session())}
+                        />
+                      )}
+                    </Show>
+                  </div>
+                </section>
+              )}
+            </Show>
             <details class="ath-identities">
               <summary>
                 {language.t("orchestra.atlas.host.provenance")}
@@ -537,176 +744,6 @@ export function AtlasHostPreparation(props: {
               </dl>
               <For each={draft().preview.origin.contextRefs}>{(ref) => <code class="ath-reference">{ref}</code>}</For>
             </details>
-            <Show when={draft().preview.prompt}>
-              <details class="ath-prompt" open>
-                <summary>
-                  {language.t(
-                    ownership() ? "orchestra.atlas.host.ownershipContent" : "orchestra.atlas.host.contextContent",
-                  )}
-                  <Icon name="chev" />
-                </summary>
-                <pre>{draft().preview.prompt}</pre>
-              </details>
-            </Show>
-            <For each={draft().preview.files}>
-              {(file) => (
-                <details class="ath-prompt">
-                  <summary>
-                    <span>
-                      <code>{file.path}</code>
-                      <small>
-                        {language.t(
-                          file.beforeDigest ? "orchestra.atlas.host.replaceFile" : "orchestra.atlas.host.createFile",
-                        )}
-                      </small>
-                    </span>
-                    <Icon name="chev" />
-                  </summary>
-                  <dl>
-                    <dt>{language.t("orchestra.atlas.host.before")}</dt>
-                    <dd>
-                      <code>{file.beforeDigest ?? "∅"}</code>
-                    </dd>
-                    <dt>{language.t("orchestra.atlas.host.after")}</dt>
-                    <dd>
-                      <code>{file.afterDigest}</code>
-                    </dd>
-                  </dl>
-                  <pre>{file.content}</pre>
-                </details>
-              )}
-            </For>
-            <Show when={draft().preview.limitations.length}>
-              <div class="ath-notice">
-                <Icon name="info" />
-                <div>
-                  <strong>{language.t("orchestra.atlas.host.limitations")}</strong>
-                  <ul>
-                    <For each={draft().preview.limitations}>{(limit) => <li>{limit}</li>}</For>
-                  </ul>
-                </div>
-              </div>
-            </Show>
-            <Show when={!confirmed()}>
-              <Show when={!ownership()}>
-                <label class="ath-check">
-                  <input
-                    type="checkbox"
-                    checked={state.start}
-                    disabled={state.executing || state.uncertain}
-                    onChange={(event) => setState("start", event.currentTarget.checked)}
-                  />
-                  <span>
-                    <strong>{language.t("orchestra.atlas.host.start")}</strong>
-                    <small>{language.t("orchestra.atlas.host.startNote")}</small>
-                  </span>
-                </label>
-                <Show when={state.start}>
-                  <label class="atv-field">
-                    <span>{language.t("orchestra.atlas.sheets.delegate.model")}</span>
-                    <select
-                      aria-label={language.t("orchestra.atlas.sheets.delegate.model")}
-                      disabled={state.executing || state.uncertain || !choices().length}
-                      value={
-                        draft().intent?.model
-                          ? `${draft().intent!.model!.providerID}/${draft().intent!.model!.id}`
-                          : chosen()
-                            ? `${chosen()!.provider.id}/${chosen()!.id}`
-                            : ""
-                      }
-                      onChange={(event) => setState("model", event.currentTarget.value)}
-                    >
-                      <Show when={draft().intent?.model && !chosen()}>
-                        <option value={`${draft().intent!.model!.providerID}/${draft().intent!.model!.id}`}>
-                          {draft().intent!.model!.providerID}/{draft().intent!.model!.id}
-                        </option>
-                      </Show>
-                      <Show when={!choices().length && !draft().intent?.model}>
-                        <option value="">{language.t("orchestra.atlas.sheets.delegate.noModel")}</option>
-                      </Show>
-                      <For each={choices()}>
-                        {(model) => (
-                          <option value={`${model.provider.id}/${model.id}`}>
-                            {model.provider.name} · {model.name}
-                          </option>
-                        )}
-                      </For>
-                    </select>
-                  </label>
-                </Show>
-              </Show>
-              <div class="ath-execution-actions" ref={(element) => { request.actions = element }}>
-                <Show when={state.errorAtAction}>
-                  <Failure />
-                </Show>
-                <p class="ath-action-note">
-                  {language.t(
-                    ownership()
-                      ? "orchestra.atlas.host.filesEffect"
-                      : state.start
-                        ? "orchestra.atlas.host.startEffect"
-                        : "orchestra.atlas.host.sessionEffect",
-                  )}
-                </p>
-                <Btn
-                  primary
-                  icon={ownership() ? "fact" : "play"}
-                  label={language.t(
-                    state.executing
-                      ? "orchestra.atlas.host.executing"
-                      : state.uncertain
-                        ? "orchestra.atlas.host.reconcile"
-                        : ownership()
-                          ? "orchestra.atlas.host.materialize"
-                          : state.start
-                            ? "orchestra.atlas.host.createAndStart"
-                            : "orchestra.atlas.host.createSession",
-                  )}
-                  disabled={
-                    state.executing ||
-                    draft().receipt?.state === "blocked" ||
-                    (!state.uncertain && stale()) ||
-                    (!draft().intent && state.start && !chosen())
-                  }
-                  onClick={() => void execute()}
-                />
-              </div>
-            </Show>
-            <Show when={draft().receipt}>
-              {(receipt) => (
-                <section class="ath-receipt" data-state={receipt().state} role="status">
-                  <Icon name={confirmed() ? "checkc" : "info"} />
-                  <div>
-                    <h3>{outcomeTitle()}</h3>
-                    <p>
-                      {receipt().reason ||
-                        language.t(
-                          receipt().state === "unknown"
-                            ? "orchestra.atlas.host.uncertain"
-                            : receipt().state === "blocked"
-                              ? "orchestra.atlas.host.blockedReceipt"
-                              : receipt().state === "materialized"
-                                ? "orchestra.atlas.host.localFiles"
-                                : receipt().started
-                                  ? "orchestra.atlas.host.started"
-                                  : "orchestra.atlas.host.waitingSession",
-                        )}
-                    </p>
-                    <code>{receipt().operationId}</code>
-                    <For each={receipt().paths}>{(path) => <code class="ath-reference">{path}</code>}</For>
-                    <Show when={receipt().state === "delivered" && receipt().sessionId}>
-                      {(session) => (
-                        <Btn
-                          label={language.t("orchestra.atlas.host.openSession")}
-                          icon="arrow"
-                          onClick={() => props.onOpenSession(session())}
-                        />
-                      )}
-                    </Show>
-                  </div>
-                </section>
-              )}
-            </Show>
           </>
         )}
       </Show>

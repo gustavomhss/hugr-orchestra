@@ -11,6 +11,7 @@ import { eventText } from "../views/activity-data"
 import { investigationHref, memoryResumePatch } from "./state"
 import { AtlasNativeHistory } from "./activity-history"
 import { AtlasOperationReceipts } from "./activity-receipts"
+import { ActivityTime } from "./activity-time"
 import { KnowledgeEmpty, KnowledgeHeader, type AtlasKnowledgeViewProps } from "./knowledge-primitives"
 
 const FILTERS = [
@@ -66,10 +67,6 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
       ),
   )
   const code = () => props.model.codeChanges()
-  const time = (at: number) =>
-    Number.isFinite(new Date(at).getTime())
-      ? new Date(at).toISOString()
-      : language.t("orchestra.atlas.workspace.unknown")
   const refresh = () => {
     atlas.refresh()
     props.onRetry?.()
@@ -94,68 +91,70 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
           />
         }
       />
-      <div class="atk-filter-row" aria-label={language.t("orchestra.atlas.knowledge.activityFilter")}>
-        <For each={FILTERS}>
-          {([id, label]) => (
-            <button
-              type="button"
-              aria-pressed={filter() === id}
-              onClick={() => {
-                setPage("count", 40)
-                atlas.setQuery({
-                  show: id,
-                  ...(id !== "all" && id !== "memory" ? { activityMember: undefined, activityTask: undefined } : {}),
-                  ...(id === "code" ? { activitySession: undefined } : {}),
-                })
-              }}
+      <div class="atk-activity-controls">
+        <div class="atk-filter-row" role="group" aria-label={language.t("orchestra.atlas.knowledge.activityFilter")}>
+          <For each={FILTERS}>
+            {([id, label]) => (
+              <button
+                type="button"
+                aria-pressed={filter() === id}
+                onClick={() => {
+                  setPage("count", 40)
+                  atlas.setQuery({
+                    show: id,
+                    ...(id !== "all" && id !== "memory" ? { activityMember: undefined, activityTask: undefined } : {}),
+                    ...(id === "code" ? { activitySession: undefined } : {}),
+                  })
+                }}
+              >
+                {language.t(label)}
+              </button>
+            )}
+          </For>
+        </div>
+        <div class="atk-history-filters">
+          <label class="atk-select">
+            <span>{language.t("orchestra.atlas.knowledge.memoryMember")}</span>
+            <select
+              value={member() ?? ""}
+              onChange={(event) =>
+                atlas.setQuery({ activityMember: event.currentTarget.value, activitySession: undefined, show: "memory" })
+              }
             >
-              {language.t(label)}
-            </button>
-          )}
-        </For>
-      </div>
-      <div class="atk-history-filters">
-        <label class="atk-select">
-          <span>{language.t("orchestra.atlas.knowledge.memoryMember")}</span>
-          <select
-            value={member() ?? ""}
-            onChange={(event) =>
-              atlas.setQuery({ activityMember: event.currentTarget.value, activitySession: undefined, show: "memory" })
-            }
-          >
-            <option value="">{language.t("orchestra.atlas.knowledge.allMembers")}</option>
-            <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id}>{seatName(id)}</option>}</For>
-          </select>
-        </label>
-        <label class="atk-search">
-          <Icon name="search" />
-          <input
-            type="search"
-            value={task() ?? ""}
-            placeholder={language.t("orchestra.atlas.knowledge.filterTask")}
-            aria-label={language.t("orchestra.atlas.knowledge.filterTask")}
-            onInput={(event) =>
-              atlas.setQuery({ activityTask: event.currentTarget.value, activitySession: undefined, show: "memory" })
-            }
-          />
-        </label>
-        <label class="atk-search">
-          <Icon name="search" />
-          <input
-            type="search"
-            value={session()}
-            placeholder={language.t("orchestra.atlas.knowledge.filterSession")}
-            aria-label={language.t("orchestra.atlas.knowledge.filterSession")}
-            onInput={(event) =>
-              atlas.setQuery({
-                activitySession: event.currentTarget.value,
-                activityMember: undefined,
-                activityTask: undefined,
-                show: "all",
-              })
-            }
-          />
-        </label>
+              <option value="">{language.t("orchestra.atlas.knowledge.allMembers")}</option>
+              <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id}>{seatName(id)}</option>}</For>
+            </select>
+          </label>
+          <label class="atk-search">
+            <Icon name="search" />
+            <input
+              type="search"
+              value={task() ?? ""}
+              placeholder={language.t("orchestra.atlas.knowledge.filterTask")}
+              aria-label={language.t("orchestra.atlas.knowledge.filterTask")}
+              onInput={(event) =>
+                atlas.setQuery({ activityTask: event.currentTarget.value, activitySession: undefined, show: "memory" })
+              }
+            />
+          </label>
+          <label class="atk-search">
+            <Icon name="search" />
+            <input
+              type="search"
+              value={session()}
+              placeholder={language.t("orchestra.atlas.knowledge.filterSession")}
+              aria-label={language.t("orchestra.atlas.knowledge.filterSession")}
+              onInput={(event) =>
+                atlas.setQuery({
+                  activitySession: event.currentTarget.value,
+                  activityMember: undefined,
+                  activityTask: undefined,
+                  show: "all",
+                })
+              }
+            />
+          </label>
+        </div>
       </div>
       <Show when={props.error}>
         <div class="atk-error" role="alert">
@@ -200,74 +199,84 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
             </div>
           }
         >
-          <div class="atk-timeline">
-            <For
-              each={events().slice(0, page.count)}
-              fallback={
-                <KnowledgeEmpty
-                  title={language.t("orchestra.atlas.activity.empty")}
-                  description={language.t("orchestra.atlas.knowledge.activityEmptyHint")}
-                  icon="history"
+          <section class="atk-recorded-actions" aria-label={language.t("orchestra.atlas.activity.agentActions")}>
+            <div class="atk-section-title">
+              <h2>{language.t("orchestra.atlas.activity.agentActions")}</h2>
+            </div>
+            <div class="atk-timeline">
+              <For
+                each={events().slice(0, page.count)}
+                fallback={
+                  <KnowledgeEmpty
+                    title={language.t("orchestra.atlas.activity.empty")}
+                    description={language.t("orchestra.atlas.knowledge.activityEmptyHint")}
+                    icon="history"
+                  />
+                }
+              >
+                {(event) => {
+                  const text = () => eventText(event)
+                  return (
+                    <article class="atk-event" data-kind={event.kind} data-outcome={event.ok ? "confirmed" : "refused"}>
+                      <span class="atk-event-mark">
+                        <Icon
+                          name={
+                            event.kind === "hold"
+                              ? "lock"
+                              : event.kind === "memory"
+                                ? "memory"
+                                : event.kind === "resume"
+                                  ? "play"
+                                  : "eye"
+                          }
+                        />
+                      </span>
+                      <div class="atk-event-copy">
+                        <header>
+                          <h3>{language.t(text().key, text().params)}</h3>
+                          <ActivityTime value={event.at} />
+                        </header>
+                        <Show when={event.reason || event.refusal}>
+                          <p class="atk-event-reason">{event.reason || event.refusal}</p>
+                        </Show>
+                        <Show when={event.unit || event.target}>
+                          <dl class="atk-event-context">
+                            <div>
+                              <dt>{language.t("orchestra.atlas.activity.recordedScope")}</dt>
+                              <dd><code>{event.target || event.unit}</code></dd>
+                            </div>
+                          </dl>
+                        </Show>
+                        <Show when={event.ref}>
+                          <details class="atk-event-evidence">
+                            <summary>
+                              {language.t("orchestra.atlas.knowledge.receipt")}
+                              <Icon name="chev" />
+                            </summary>
+                            <code>{event.ref}</code>
+                            <Show when={event.outcome}>
+                              <p>{event.outcome}</p>
+                            </Show>
+                          </details>
+                        </Show>
+                      </div>
+                    </article>
+                  )
+                }}
+              </For>
+            </div>
+            <Show when={events().length > page.count}>
+              <footer class="atk-collection-foot">
+                <span>
+                  {language.t("orchestra.atlas.knowledge.showing", { shown: page.count, total: events().length })}
+                </span>
+                <Btn
+                  label={language.t("orchestra.atlas.knowledge.more")}
+                  onClick={() => setPage("count", page.count + 40)}
                 />
-              }
-            >
-              {(event) => {
-                const text = () => eventText(event)
-                return (
-                  <article class="atk-event" data-kind={event.kind} data-outcome={event.ok ? "confirmed" : "refused"}>
-                    <span class="atk-event-mark">
-                      <Icon
-                        name={
-                          event.kind === "hold"
-                            ? "lock"
-                            : event.kind === "memory"
-                              ? "memory"
-                              : event.kind === "resume"
-                                ? "play"
-                                : "eye"
-                        }
-                      />
-                    </span>
-                    <div class="atk-event-copy">
-                      <header>
-                        <h2>{language.t(text().key, text().params)}</h2>
-                        <time>{time(event.at)}</time>
-                      </header>
-                      <Show when={event.unit || event.target}>
-                        <code>{event.target || event.unit}</code>
-                      </Show>
-                      <Show when={event.reason || event.refusal}>
-                        <p class="atk-event-reason">{event.reason || event.refusal}</p>
-                      </Show>
-                      <Show when={event.ref}>
-                        <details>
-                          <summary>
-                            {language.t("orchestra.atlas.knowledge.receipt")}
-                            <Icon name="chev" />
-                          </summary>
-                          <code>{event.ref}</code>
-                          <Show when={event.outcome}>
-                            <p>{event.outcome}</p>
-                          </Show>
-                        </details>
-                      </Show>
-                    </div>
-                  </article>
-                )
-              }}
-            </For>
-          </div>
-          <Show when={events().length > page.count}>
-            <footer class="atk-collection-foot">
-              <span>
-                {language.t("orchestra.atlas.knowledge.showing", { shown: page.count, total: events().length })}
-              </span>
-              <Btn
-                label={language.t("orchestra.atlas.knowledge.more")}
-                onClick={() => setPage("count", page.count + 40)}
-              />
-            </footer>
-          </Show>
+              </footer>
+            </Show>
+          </section>
         </Show>
       </Show>
       <Show when={(filter() === "all" || filter() === "memory") && !session()}>

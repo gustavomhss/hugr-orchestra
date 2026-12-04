@@ -58,7 +58,7 @@ test("Atlas 2 does not turn a pre-admission lookup into a restoration failure af
       { exact: true },
     )
     await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-    await expect(preparation.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await preparation.locator(".ath-identities summary").click()
     await expect(preparation.locator(".ath-identities").getByText(SYNTHETIC.manifest, { exact: true })).toBeVisible()
     await expect(preparation.locator(".ath-identities").getByText("synthetic-governance", { exact: true })).toBeVisible()

@@ -71,7 +71,7 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
         expectedManifestId: SYNTHETIC.manifest,
       },
     })
-    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await h.closePanel()
 
     await publication.click()
@@ -98,7 +98,7 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
         expectedManifestId: SYNTHETIC.manifest,
       },
     })
-    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.anchor)
+    await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
     await expect(preview.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeEnabled()
     await expect(preview.getByRole("button", { name: "Criar sessão com contexto", exact: true })).toHaveCount(0)
     await h.capture("ownership-publication-preview", preview)
@@ -111,7 +111,7 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     const reopen = h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true })
     await expect(reopen).toHaveCount(1)
     await reopen.click()
-    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.anchor)
+    await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
     await expect(preview.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeEnabled()
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(2)
     await h.closePanel()

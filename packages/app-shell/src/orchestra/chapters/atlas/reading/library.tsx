@@ -7,6 +7,7 @@ import { AtlasLink } from "../kit/text"
 import { indexGenesis, type IndexedGenesis } from "../views/genesis-index"
 import { AtlasDocumentReader } from "./reader"
 import { topicLabels, useReadingNavigation, type ReadingNavigation } from "./navigation"
+import { investigationHref } from "../v2/state"
 import "./reading.css"
 
 export function AtlasReadingLibrary() {
@@ -43,6 +44,7 @@ export function AtlasReadingLibrary() {
                 <p role="status">{language.t("orchestra.atlas.genesis.knowledge.notConfigured")}</p>
               </Match>
             </Switch>
+            <LibraryOrientation />
           </div>
         }
       >
@@ -55,6 +57,24 @@ export function AtlasReadingLibrary() {
         )}
       </Show>
     </section>
+  )
+}
+
+function LibraryOrientation() {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  return (
+    <aside class="atr-orientation">
+      <span class="atr-orientation-mark"><Icon name="atlas" /></span>
+      <div>
+        <strong>{language.t("orchestra.atlas.home.entryTitle")}</strong>
+        <p>{language.t("orchestra.atlas.home.entryHint")}</p>
+      </div>
+      <AtlasLink href={investigationHref(atlas.route(), "overview")}>
+        {language.t("orchestra.atlas.home.entryAction")}
+        <Icon name="arrow" />
+      </AtlasLink>
+    </aside>
   )
 }
 
@@ -94,6 +114,7 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
     <div class="atr-index">
       <header class="atr-intro">
         <h1>{language.t("orchestra.atlas.reading.title")}</h1>
+        <p class="atr-intro-description">{language.t("orchestra.atlas.genesis.knowledge.subtitle")}</p>
         <p class="atr-meta">
           <span>
             {props.index.indexed.length === 1
@@ -119,6 +140,7 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
             onInput={(event) => atlas.setQuery({ ...clearPages, glist: "", q: event.currentTarget.value }, true)}
           />
         </label>
+        <LibraryOrientation />
       </header>
       <div class="atr-columns">
         <aside class="atr-topics">
@@ -190,6 +212,7 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
                 >
                   <span class="atr-row-body">
                     <strong>{item.text}</strong>
+                    <span class="atr-row-origin">{language.t("orchestra.atlas.home.observationFrom", { document: document.title })}</span>
                     <small>
                       {language.t(`orchestra.atlas.genesis.knowledge.kind.${item.kind}`)}
                       <i /> <code>{source.path}</code>

@@ -1,5 +1,19 @@
 // Copy owned by the Atlas memory view (A31). Keys: orchestra.atlas.memory.<name>, English verbatim from specs/atlas-ui/mock.
 export const ATLAS_MEMORY_COPY = {
+  "orchestra.atlas.memory.agent.label": "Agent",
+  "orchestra.atlas.memory.project.open": "View project memory",
+  "orchestra.atlas.memory.project.rules": "Project rules",
+  "orchestra.atlas.memory.task.choose": "Choose a task",
+  "orchestra.atlas.memory.task.choose.body":
+    "Open a task to read where it stopped, compare its checkpoints and prepare the next session.",
+  "orchestra.atlas.memory.tasks.empty.title": "No task checkpoints for {{name}}",
+  "orchestra.atlas.memory.tasks.empty.body":
+    "Checkpoints appear here when saved task records are available for this agent. Read the project rules or choose another agent above.",
+  "orchestra.atlas.memory.tasks.unavailable.body":
+    "Task memory for {{name}} is unavailable in this reading. Inspect the project memory or choose another agent above.",
+  "orchestra.atlas.memory.tasks.search.empty":
+    "No tasks or checkpoints match this search for {{name}}. Clear the search to see this agent’s tasks.",
+  "orchestra.atlas.memory.tasks.search.clear": "Clear search",
   "orchestra.atlas.memory.eyebrow": "Atlas · Memory",
   "orchestra.atlas.memory.projectLogbook": "Project delivery log",
   "orchestra.atlas.memory.role.backend": "Builds server and core",
@@ -148,6 +162,20 @@ export const ATLAS_MEMORY_COPY = {
 }
 
 export const ATLAS_MEMORY_COPY_BR: Record<keyof typeof ATLAS_MEMORY_COPY, string> = {
+  "orchestra.atlas.memory.agent.label": "Agente",
+  "orchestra.atlas.memory.project.open": "Ver memória do projeto",
+  "orchestra.atlas.memory.project.rules": "Regras do projeto",
+  "orchestra.atlas.memory.task.choose": "Escolha uma tarefa",
+  "orchestra.atlas.memory.task.choose.body":
+    "Abra uma tarefa para ler onde ela parou, comparar seus checkpoints e preparar a próxima sessão.",
+  "orchestra.atlas.memory.tasks.empty.title": "Nenhum checkpoint de tarefa de {{name}}",
+  "orchestra.atlas.memory.tasks.empty.body":
+    "Os checkpoints aparecem aqui quando há registros de tarefa salvos para este agente. Consulte as regras do projeto ou escolha outro agente acima.",
+  "orchestra.atlas.memory.tasks.unavailable.body":
+    "A memória de tarefas de {{name}} está indisponível nesta leitura. Consulte a memória do projeto ou escolha outro agente acima.",
+  "orchestra.atlas.memory.tasks.search.empty":
+    "Nenhuma tarefa ou checkpoint de {{name}} corresponde a esta busca. Limpe a busca para ver as tarefas deste agente.",
+  "orchestra.atlas.memory.tasks.search.clear": "Limpar busca",
   "orchestra.atlas.memory.eyebrow": "Atlas · Memória",
   "orchestra.atlas.memory.projectLogbook": "Diário de entregas do projeto",
   "orchestra.atlas.memory.role.backend": "Constrói servidor e core",
