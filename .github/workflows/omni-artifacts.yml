@@ -259,6 +259,15 @@ jobs:
         if: inputs.native_qualification
         run: node scripts/k4-ci.mjs
 
+      - name: Retain original K4 results before full QA
+        if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: omni-native-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          path: native/omni/qa/out/k4-ci/
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Full native workloads and real orphan control (Rust and Node)
         if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
         run: node scripts/qa-ci.mjs
