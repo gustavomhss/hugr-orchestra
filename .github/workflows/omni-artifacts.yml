@@ -23,6 +23,7 @@ on:
           - native-source
           - windows-workload-control
           - macos-pid-control
+          - macos-pid-ab
 
 permissions:
   contents: read
@@ -413,7 +414,7 @@ jobs:
 
   macos-pid-control:
     name: Paired macOS PID phase diagnostic (${{ matrix.cpu }})
-    if: inputs.scope == 'macos-pid-control' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: (inputs.scope == 'macos-pid-control' || inputs.scope == 'macos-pid-ab') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     strategy:
@@ -423,17 +424,25 @@ jobs:
           - { os: macos-15, cpu: arm64, id: darwin-arm64 }
           - { os: macos-15-intel, cpu: x64, id: darwin-x64 }
     env:
-      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      CONTROL_SHA: ${{ inputs.ref }}
+      VARIANT_SHA: ${{ inputs.variant }}
+      DIAGNOSTIC_AB: ${{ inputs.scope == 'macos-pid-ab' }}
       HUGR_PROOF_ID: ${{ matrix.id }}
     defaults:
       run:
         shell: bash
-        working-directory: native/omni
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
+          ref: ${{ env.CONTROL_SHA }}
           fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        if: inputs.scope == 'macos-pid-ab'
+        with:
+          ref: ${{ env.VARIANT_SHA }}
+          fetch-depth: 2
+          path: mac-variant
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -443,21 +452,52 @@ jobs:
         env:
           EXPECTED_CPU: ${{ matrix.cpu }}
         run: |
-          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-          test "$(git rev-parse HEAD^)" = d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e
           test "$(node -p process.arch)" = "$EXPECTED_CPU"
-          node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
-          cargo build --locked --release -p omni-fixture
-          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target
+          variants=(native/omni)
+          if [[ "$DIAGNOSTIC_AB" == true ]]; then variants+=(mac-variant/native/omni); fi
+          for directory in "${variants[@]}"; do
+            (
+              cd "$directory"
+              HUGR_PROOF_HEAD="$CONTROL_SHA"
+              if [[ "$directory" == mac-variant/* ]]; then HUGR_PROOF_HEAD="$VARIANT_SHA"; fi
+              export HUGR_PROOF_HEAD
+              test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+              test "$(git rev-parse HEAD^)" = d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e
+              node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
+              cargo build --locked --release -p omni-fixture
+              cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target
+            )
+          done
       - name: Trace paired Rust and Node fixture starts without running K4
-        run: node scripts/k4-macos-pid-trace.mjs target/release/omni-fixture target/release/omni-qa qa/out/macos-pid-phase
+        env:
+          EXPECTED_CPU: ${{ matrix.cpu }}
+        run: |
+          variants=(native/omni)
+          if [[ "$DIAGNOSTIC_AB" == true ]]; then
+            if [[ "$EXPECTED_CPU" == x64 ]]; then
+              variants=(mac-variant/native/omni native/omni)
+            else
+              variants+=(mac-variant/native/omni)
+            fi
+          fi
+          for directory in "${variants[@]}"; do
+            (
+              cd "$directory"
+              HUGR_PROOF_HEAD="$CONTROL_SHA"
+              if [[ "$directory" == mac-variant/* ]]; then HUGR_PROOF_HEAD="$VARIANT_SHA"; fi
+              export HUGR_PROOF_HEAD
+              node scripts/k4-macos-pid-trace.mjs target/release/omni-fixture target/release/omni-qa qa/out/macos-pid-phase
+            )
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: omni-macos-pid-control-${{ matrix.cpu }}-${{ env.HUGR_PROOF_HEAD }}
+          name: omni-${{ inputs.scope }}-${{ matrix.cpu }}-${{ env.CONTROL_SHA }}
           path: |
             native/omni/qa/out/macos-pid-phase/
             native/omni/dist/omni/${{ matrix.id }}/proof.json
+            mac-variant/native/omni/qa/out/macos-pid-phase/
+            mac-variant/native/omni/dist/omni/${{ matrix.id }}/proof.json
           if-no-files-found: warn
           retention-days: 30
 
