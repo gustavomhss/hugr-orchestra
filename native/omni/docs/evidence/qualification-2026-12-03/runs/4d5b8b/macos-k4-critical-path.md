@@ -157,6 +157,15 @@ the same diagnostic source. The original release K4 did not run in either attemp
 Rust `wait()` reports root exit. Dropping the child still sends a detached zero-grace Stop while
 the supervisor has yet to confirm the tree is gone. The tree handle then sends Release. A naturally
 exited root can therefore leave active descendant cleanup on the ingress path of the next spawn.
+The loop captures its sweep timestamp before observing exits. Recording the exit can call `scan_now()`
+with a later timestamp, so the loop can emit `Exited` before the first passive inventory. In the retained
+CPU trace, 12 of the 31 overlapping inventories on ARM64 and 20 of the 40 on Intel began before the
+first post-exit channel read. Those were passive. The remaining inventories followed that read, consistent
+with the detached Stop path. The read marker alone does not identify the opcode. Reducing the work of
+both scans can shorten ingress while preserving the priority of Stop and host-death deadlines.
+In the same traces, halving the observed overlap after PID listing would move Rust PID p50 by 69.094 µs
+on ARM64 and 186.285 µs on Intel, before any synchronization cost. The actual A/B below measures this
+idea with the real worker rather than assuming the counterfactual gain.
 ADR-0005 requires the supervisor to process hard deadlines and host death before new requests.
 It keeps the root PID pinned until the whole session is confirmed empty. Release preserves the
 cleanup duty and incomplete inventory cannot establish that a tree is gone.
@@ -274,3 +283,59 @@ The two product experiments remain on scratch branches. The draft candidate did 
 change. A measured reduction that covers the existing PID deficits is still required before the
 single original K4 dispatch for each Mac. The acceptance criterion and original workload remain in
 force. The PR is still a draft and the campaign has no merge or release.
+## Parallel inventory and Node ARM64 phase measurements
+
+The macOS supervisor prototype `904bbb0a7961a1f46cd1c33ed4715332d2435fa7` extends `4985846b` with a
+bounded read-only worker for part of each fresh PID list. The owner scans the remaining part, completes
+the worker's part locally if its result is late, and keeps all stop deadlines, signals, pinning and reaping.
+The cold review approved the comparison. Both complete empty confirmations remain required.
+
+The hosted A/B used baseline `1abd2024c9d27f1060c5c887996e29eaf668f8e7`, harness
+`5a95513fac92898322ecb7efce23c692dddbe8d9` and workflow `4f0f9bb8657f132e16106e8f95ea1a3eb6d6304f`.
+One unchanged fixture and the same host per language measured two blocks of 48 pairs per variant, in
+baseline, candidate, candidate, baseline order. Rust and Node both used the same supervisor comparison.
+Both ZIP digests matched GitHub and the retained inputs passed the before/after hash check.
+[Hosted A/B](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366384195)
+
+| Target | ZIP | SHA-256 |
+| --- | --- | --- |
+| ARM64 | [15857786111](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366384195/artifacts/15857786111) | `3f5a204f7e12e2c542a4991961f89c0058202d80859bce9df5e8dea431ff51b4` |
+| Intel | [15858575568](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366384195/artifacts/15858575568) | `d7b75327fbcfdf1575ac6cccf17455d5093f028e38c87f6da0cc78956ac98d75` |
+
+| Target | Rust PID excess, candidate blocks 1 and 2 | Rust PID excess, all candidate rows | Node PID margin, candidate blocks 1 and 2 |
+| --- | ---: | ---: | ---: |
+| ARM64 | 59.791 / 63.333 µs | 79.501 µs | 54.707 / 80.875 µs |
+| Intel | 552.171 / 373.970 µs | 18.982 µs | 53.421 / 0.327 µs |
+
+The table applies the original formula to the short diagnostic. On Intel the stdlib PID medians ranged
+from 1,339.262 to 2,577.618 µs across the two candidate blocks. Pooling masks that shift. The p50 of the
+within-pair Rust PID differences increased by 37.091 µs on Intel and 11.167 µs on ARM64. Neither Rust lane
+demonstrated the required margin. Worker completion and serial fallback rates were outside the timing
+harness, so the results cannot quantify how often a split was used. The candidate remains in its work branch.
+
+The separate Node ARM64 phase diagnostic used unchanged baseline `1abd2024`, instrumented checkout
+`af9d9d1c25636342a163b21ebb43c02a1672abb3` and the same workflow SHA. It retained 48 pairs per build after
+30 warmups. The ZIP SHA-256 was `abcd3acb41243d40fe111dc7470ee813ac07d81c319356a8ec664166c93dd9a2`.
+The audit verified the inputs, request and PID linkage, exact sums of the phases, and clock bounds of ±63 ns.
+[Node ARM64 job](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366289627/job/145156855254)
+· [Raw Node receipt](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366289627/artifacts/15858017163)
+
+| Phase | PID-path p50 |
+| --- | ---: |
+| Omni JavaScript environment | 185.708 µs |
+| Omni N-API environment | 75.375 µs |
+| Omni Rust request clone | 5.250 µs |
+| Omni core preparation | 65.042 µs |
+| Omni supervisor `posix_spawn` | 158.250 µs |
+| stdlib JavaScript environment and argument normalization | 223.167 µs |
+| stdlib native `ProcessWrap::Spawn` including libuv | 214.458 µs |
+
+Uninstrumented Omni and stdlib PID p50s were 709.542 and 473.042 µs, respectively. That control was
+63.500 µs below the diagnostic limit. Removing the entire N-API environment and request-clone spans from
+each traced row would move the Omni median by 82.500 µs. That optimistic bound is below the 148.292 µs
+historical Node deficit. The largest individual Omni phase includes the required fresh environment read.
+The stdlib also spends substantial time normalizing its environment and arguments. This breakdown supplies
+no evidence that replacing the N-API transfer or eliminating the Rust clone alone would close the gate.
+
+The two comparisons leave original K4 pending on both Macs. No qualifying K4 was dispatched for either
+scratch source. The work branches are retained for review and the draft PR has no merge or publication.

@@ -774,6 +774,14 @@ reservado para um candidato com ganho demonstrado nas duas arquiteturas.
 [Comparação Rust](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47359253196) ·
 [Comparação Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362041026)
 
+O protótipo de varredura paralela `904bbb0a` preservou duas confirmações completas no desenho revisado.
+O A/B excedeu o limite Rust de PID nos dois blocos de cada arquitetura. A instrumentação Node ARM64
+mediu 185,708 µs de ambiente JS e 75,375 µs de conversão N-API. O limite otimista para remover conversão e
+cópia Rust juntos foi 82,500 µs, diante do déficit histórico de 148,292 µs. K4 original pendente nos dois Macs.
+[A/B do supervisor](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366384195) ·
+[Fases Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366289627) ·
+[Evidência](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md#parallel-inventory-and-node-arm64-phase-measurements)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |

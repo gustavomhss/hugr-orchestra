@@ -77,6 +77,15 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   [Comparação Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362041026) ·
   [Recibo auditado](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md#paired-product-comparisons--2026-12-04)
 
+- **macOS K4** · O protótipo `904bbb0a` dividiu a inspeção da lista de PIDs com um worker somente leitura.
+  A comparação ficou acima do limite de PID do Rust nos dois blocos de cada Mac. O Node ARM64 mediu
+  185,708 µs na leitura e preparação do ambiente JS. Retirar hipoteticamente toda a conversão de ambiente
+  N-API e a cópia Rust recuperaria 82,500 µs ante o déficit histórico de 148,292 µs. As duas medições
+  foram diagnósticas. Os dois K4 oficiais seguem reservados e o PR permanece em draft.
+  [A/B do supervisor](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366384195) ·
+  [Fases Node ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47366289627) ·
+  [Recibos](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-k4-critical-path.md#parallel-inventory-and-node-arm64-phase-measurements)
+
 ### Rodadas anteriores
 
 - O K4 nativo original no checkout `2343d319` passou nas quatro métricas nos dois macOS.
