@@ -191,7 +191,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   }
   const manifests = new Map<string, AtlasReadManifest>()
   const focus = createWorkspacePanelFocusState()
+  const lifecycle = { active: true }
   onCleanup(() => {
+    lifecycle.active = false
     reading.sequence++
     focus.sequence++
   })
@@ -270,6 +272,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     selectedId: () => context().selectedId,
   })
   const retainOperation = (id: string | undefined, expectedOperationId?: string) => {
+    if (!lifecycle.active) return
     const query = props.route.query
     if (expectedOperationId && query.hostOperation !== expectedOperationId) return
     if (query.hostOperation === id) return
