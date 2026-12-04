@@ -43,8 +43,9 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   marcador faltou. O breakpoint isolado começou a configuração sem completá-la no prazo.
   O ConPTY nativo independente observou QA42 e um novo prompt. No mesmo runner, Omni stock e o controle
   direto passaram, e o Omni stock também passou com o oráculo K1 ativo nas duas ordens. São provas do
-  diálogo inicial. O pacote assinado de `57f94b8` passou K9 com Node, Bun e Deno. O QA ARM64 completo
-  e o controle negativo estão em execução nesse pacote.
+  diálogo inicial. O pacote assinado de `57f94b8` passou K9 com Node, Bun e Deno. O QA completo e o
+  negativo reprovaram em QA-C. O PowerShell ecoou o comando sem `QA42` em Rust e TypeScript. O K6
+  completou 1.000 tarefas por linguagem e fase com os handles no nível inicial.
   [Win32 direto](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-conpty.md) ·
   [Comparação de transportes](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-direct-vs-omni.md) ·
   [Controle K1](docs/evidence/qualification-2026-12-03/runs/4d5b8b/arm64-k1-observer-control.md) ·

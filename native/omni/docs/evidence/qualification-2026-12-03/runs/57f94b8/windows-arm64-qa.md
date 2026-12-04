@@ -22,8 +22,25 @@ checks passed for Microsoft ConPTY `1.25.261109001`. The artifact mutation contr
 | Native tarball | `e51949da014ff5d0cc680dcd5580f0dc7eeef16e5ecf719d76496b35f0e40794` |
 | Main tarball | `cc9b88ffcf98e135a9e7168fe6677f924cea414931e33c29a4d75b411d2ecb12` |
 
-The full workload and negative control are running. The original K4 remains associated with its
-earlier `4d5b8b0` package and run. [Original K4](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245750688)
+## Original QA and negative control
+
+Both phases failed because `powershell.exe` echoed the submitted command without returning `QA42`
+within the original observation window in Rust and TypeScript. The modern `pwsh` and Node REPL
+passed in both phases. The run records K8 `NOT_QUALIFIED_QA_FAILED`. The earlier Windows ARM64 K4
+PASS remains associated with its `4d5b8b0` package and run.
+[Original K4](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245750688)
+
+| Check | Observed result |
+| --- | --- |
+| Full | 1,354.174 s, 20 invocations and 249 Omni tasks per language. Legacy PowerShell failed once per language. TypeScript recorded two orphans during that task. |
+| Negative | 810.404 s, 20 invocations and 217 Omni tasks per language. Logs contain all ten distinct injected PIDs. The oracle recorded five in Rust and seven in TypeScript, with both excess counts in legacy PowerShell. The raw task records retain counts. |
+| Cleanup | The oracle self-control passed in both phases. Zero Omni processes remained after any invocation. |
+| K6 | Each language completed 1,000 measured tasks per phase. Host and supervisor handle counts returned to baseline. |
+| Custody | All 94 input identities and source trees matched after each phase. All 48 output sizes and SHA-256 hashes matched. |
+
+The retained ZIP `15814198174` has 65 CRC-clean members, 5,645,892 bytes and SHA-256
+`37d870c85e403325682deb13a142e3c650357a6af99473b6127ae0ba651d85d2`.
+[Original workload and oracle artifacts](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47272481528/artifacts/15814198174)
 
 ## Binary comparison with the original Windows K4 packages
 
