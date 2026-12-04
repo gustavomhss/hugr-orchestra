@@ -85,8 +85,8 @@ class ControlPlanPhaseTests(unittest.TestCase):
 
     def test_catalog_guard_requires_preloaded_then_fresh_same_publication_call(self):
         catalog = [
-            {"seq": 2, "data": {"input": {"workflow": "synthetic-draft"}}},
-            {"seq": 5, "data": {"input": {"workflow": "synthetic-draft"}}},
+            {"seq": 2, "data": {"callID": "preload", "input": {"workflow": "synthetic-draft"}}},
+            {"seq": 5, "data": {"callID": "fresh", "input": {"workflow": "synthetic-draft"}}},
         ]
         P._catalog_calls(catalog, self.publication, 7, 3)
         wrong_publication = copy.deepcopy(catalog)
