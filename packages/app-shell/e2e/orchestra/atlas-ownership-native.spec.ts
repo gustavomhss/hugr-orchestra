@@ -206,12 +206,13 @@ test("Atlas 2 writes reviewed Ownership files through the native HttpApi and reo
     await expect(freshPreparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
     await expect(freshPreparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
     expect(readFileSync(join(binding.directory, edited.path), "utf8")).toBe(editedContent)
-    expect(preview.files.map((file) => fingerprint(binding.directory, file.path))).toEqual(afterEdit)
+    const afterRecovery = preview.files.map((file) => fingerprint(binding.directory, file.path))
+    expect(afterRecovery).toEqual(afterEdit)
     expect(native.readReceipt()).toMatchObject({ counts: {
       prepare: 1, execute: 1, operationReads: readsBeforeRecovery + 1, sessionMutations: 0,
     } })
     receipt.recovery = { browserContext: "new", route: "Activity to original operation", operationId: intent.operationId,
-      editedPath: edited.path, editOrigin: "explicit test control", afterEdit, historicalPreviewRetained: true,
+      editedPath: edited.path, editOrigin: "explicit test control", afterEdit, afterRecovery, historicalPreviewRetained: true,
       operationReads: { before: readsBeforeRecovery, after: readsBeforeRecovery + 1 },
       allFileBytesAndStatUnchangedOnRecovery: true, processRestart: "NOT_COLLECTED" }
     await historical.scrollIntoViewIfNeeded()
