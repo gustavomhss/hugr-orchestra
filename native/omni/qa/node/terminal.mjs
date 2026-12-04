@@ -97,6 +97,14 @@ export class Terminal {
     this.#unknown ??= reason;
   }
 
+  #invalidateCsi(reason, sequence) {
+    // Exclude malformed or incomplete sequences, which could contain ordinary process output.
+    if (this.#unknown) return;
+    this.#invalidate(/^[\x20-\x3f]*[\x40-\x7e]$/.test(sequence)
+      ? `${reason} (CSI hex ${Buffer.from("\x1b[" + sequence, "ascii").toString("hex")})`
+      : reason);
+  }
+
   #move(row, col) {
     this.#row = Math.max(1, Math.min(this.rows, row));
     this.#col = Math.max(1, Math.min(this.cols, col));
@@ -130,15 +138,15 @@ export class Terminal {
       if (/^\?(?:1|25|2004)$/.test(body)) return;
     }
     if ("JK".includes(final) && /^\d*$/.test(body) && Number(body) <= (final === "J" ? 3 : 2)) {
-      if (this.#wrap) this.#invalidate("erase at the pending wrap boundary");
+      if (this.#wrap) this.#invalidateCsi("erase at the pending wrap boundary", sequence);
       else this.#promptScreen?.erase(this.#row, this.#col, final, Number(body));
       return;
     }
-    if (!/^\d*(?:;\d*)?$/.test(body)) return this.#invalidate("unknown CSI effect");
+    if (!/^\d*(?:;\d*)?$/.test(body)) return this.#invalidateCsi("unknown CSI effect", sequence);
     const values = body.split(";").map((value) => Number(value) || 1);
-    if (values.some((value) => !Number.isSafeInteger(value))) return this.#invalidate("CSI parameter exceeds integer range");
+    if (values.some((value) => !Number.isSafeInteger(value))) return this.#invalidateCsi("CSI parameter exceeds integer range", sequence);
     if ("Hf".includes(final)) return this.#move(values[0], values[1] ?? 1);
-    if (values.length !== 1) return this.#invalidate("unknown CSI parameter count");
+    if (values.length !== 1) return this.#invalidateCsi("unknown CSI parameter count", sequence);
     const n = values[0];
     if (final === "A") this.#move(this.#row - n, this.#col);
     else if (final === "B") this.#move(this.#row + n, this.#col);
@@ -148,6 +156,6 @@ export class Terminal {
     else if (final === "F") this.#move(this.#row - n, 1);
     else if (final === "G" || final === "`") this.#move(this.#row, n);
     else if (final === "d") this.#move(n, this.#col);
-    else this.#invalidate("unknown CSI effect");
+    else this.#invalidateCsi("unknown CSI effect", sequence);
   }
 }

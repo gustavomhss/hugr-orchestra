@@ -153,6 +153,19 @@ fn unknown_width_controls_or_unsaved_restore_never_fabricate_coordinates() -> Re
 }
 
 #[test]
+fn first_unsupported_csi_keeps_prompt_fail_closed_and_reports_only_csi_bytes() -> Result<(), String> {
+    let mut terminal = Terminal::new();
+    terminal.track_node_prompt();
+    terminal.feed("text\u{1b}[?7", 0)?;
+    terminal.feed("l\u{1b}[1;20r> ", 0)?;
+    assert_eq!(
+        terminal.node_prompt(0),
+        Err("QA terminal cannot establish a rendered Node prompt: unsupported CSI (CSI hex 1b5b3f376c)".into())
+    );
+    Ok(())
+}
+
+#[test]
 fn neutral_modes_and_del_preserve_position_but_unsupported_aliases_do_not() -> Result<(), String> {
     let mut terminal = Terminal::new();
     assert_eq!(

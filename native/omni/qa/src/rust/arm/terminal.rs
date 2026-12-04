@@ -1,6 +1,7 @@
 //! A bounded cursor model for QA's fresh PTY, with optional ConPTY prompt cells.
 //! Unsupported layout leaves position unknown permanently; only a subsequent CPR makes that a QA error.
 
+use std::fmt::Write as _;
 use std::future::Future;
 use std::time::Instant;
 
@@ -37,7 +38,7 @@ pub(super) struct Terminal {
     wrap: bool,
     saved: Option<(usize, usize, bool)>,
     escape: Escape,
-    unknown: Option<&'static str>,
+    unknown: Option<String>,
     ended: bool,
     failure: Option<String>,
     prompt_screen: Option<Box<PromptScreen>>,
@@ -67,7 +68,7 @@ impl Terminal {
     }
 
     pub(super) fn node_prompt(&self, after: u64) -> Result<bool, String> {
-        if let Some(why) = self.unknown {
+        if let Some(why) = &self.unknown {
             return Err(format!("QA terminal cannot establish a rendered Node prompt: {why}"));
         }
         let screen = self
@@ -99,7 +100,19 @@ impl Terminal {
     }
 
     fn unknown(&mut self, why: &'static str) {
-        self.unknown.get_or_insert(why);
+        self.unknown.get_or_insert_with(|| why.to_owned());
+    }
+
+    fn unknown_csi(&mut self, why: &'static str, body: &str, final_byte: char) {
+        self.unknown.get_or_insert_with(|| {
+            // The CSI parser has already bounded the body and accepted only CSI bytes.
+            let mut detail = format!("{why} (CSI hex 1b5b");
+            for byte in body.bytes().chain(std::iter::once(final_byte as u8)) {
+                let _ = write!(detail, "{byte:02x}");
+            }
+            detail.push(')');
+            detail
+        });
     }
 
     fn feed(&mut self, text: &str, lost: u64) -> Result<Vec<String>, String> {
@@ -258,7 +271,7 @@ impl Terminal {
         let private = body.starts_with('?');
         let numbers = body.strip_prefix('?').unwrap_or(body);
         if !numbers.bytes().all(|b| b.is_ascii_digit() || b == b';') {
-            self.unknown("unsupported CSI parameters");
+            self.unknown_csi("unsupported CSI parameters", body, final_byte);
             return Ok(None);
         }
         let params = numbers
@@ -266,15 +279,15 @@ impl Terminal {
             .map(|p| if p.is_empty() { Ok(0) } else { p.parse::<u64>() })
             .collect::<Result<Vec<_>, _>>();
         let Ok(params) = params else {
-            self.unknown("unsupported CSI parameters");
+            self.unknown_csi("unsupported CSI parameters", body, final_byte);
             return Ok(None);
         };
         if params.iter().any(|p| *p > 9_007_199_254_740_991) {
-            self.unknown("oversized CSI parameter");
+            self.unknown_csi("oversized CSI parameter", body, final_byte);
             return Ok(None);
         }
         if final_byte == 'n' && matches!(body, "6" | "?6") {
-            if let Some(why) = self.unknown {
+            if let Some(why) = &self.unknown {
                 return Err(format!("QA terminal cannot answer cursor position: {why}"));
             }
             return Ok(Some(format!(
@@ -308,7 +321,7 @@ impl Terminal {
                 'd' => self.row = n.min(usize::from(ROWS)),
                 'J' | 'K' => {
                     if self.wrap || params[0] > if final_byte == 'J' { 3 } else { 2 } {
-                        self.unknown("unsupported erase or erase at pending wrap");
+                        self.unknown_csi("unsupported erase or erase at pending wrap", body, final_byte);
                     } else if let Some(screen) = &mut self.prompt_screen {
                         screen.erase(self.row, self.col, final_byte, params[0]);
                     }
@@ -319,7 +332,7 @@ impl Terminal {
                     self.col = 1;
                 }
                 _ => {
-                    self.unknown("unsupported CSI");
+                    self.unknown_csi("unsupported CSI", body, final_byte);
                     return Ok(None);
                 }
             }
@@ -335,7 +348,7 @@ impl Terminal {
             self.wrap = false;
             return Ok(None);
         }
-        self.unknown("unsupported CSI");
+        self.unknown_csi("unsupported CSI", body, final_byte);
         Ok(None)
     }
 }

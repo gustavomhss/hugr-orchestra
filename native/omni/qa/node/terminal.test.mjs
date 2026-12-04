@@ -112,6 +112,16 @@ test("unknown width, loss and cursor controls cannot be repaired by fabricating 
   assert.throws(() => lost.push(query), /lost/);
 });
 
+test("the first unsupported CSI keeps prompt detection closed and records only CSI bytes", () => {
+  const terminal = new Terminal();
+  terminal.trackNodePrompt();
+  terminal.push("text\x1b[?7");
+  terminal.push("l\x1b[1;20r> ");
+  assert.throws(() => terminal.nodePrompt(0), {
+    message: "QA terminal cannot establish a rendered Node prompt: unknown CSI effect (CSI hex 1b5b3f376c)",
+  });
+});
+
 test("SGR and known keyboard/visibility modes do not move the cursor", () => {
   const terminal = new Terminal();
   assert.deepEqual(terminal.push("\0\x07\x1b=\x1b>\x1b[31mA\x1b[0m\x1b[?1h\x1b[?1l\x1b[?25l\x1b[?25h\x1b[?2004h\x1b[?2004l" + query), [cpr(1, 2)]);
