@@ -6,6 +6,26 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
+### Checkpoint atual
+
+Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #1843 segue em draft.
+[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+
+- **Linux** · 6/6 jobs passaram no checkout `4d5b8b0`, incluindo K4 original, SDK instalado, QA completo e
+  controle negativo com dez órfãos deliberados. [Run 47246081541](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541) · [Recibos](docs/evidence/qualification-2026-12-03/runs/4d5b8b/README.md)
+- **Windows** · O K4 original passou em x64 e ARM64 no checkout `4d5b8b0`. Os dois ZIPs de K4 foram carregados
+  como artefatos do run antes de um segundo upload com o mesmo nome retornar HTTP 409.
+  [Run 47245750688](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245750688) · [Recibos](docs/evidence/qualification-2026-12-03/runs/4d5b8b/README.md#original-k4)
+- **macOS** · O K9 de `4d5b8b0` passou em x64 e ARM64 com Node, Bun e Deno. O K4 original da rodada
+  `d2ba7be` conserva os vermelhos de PID em ambos os Macs. [K9 47248349174](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47248349174) · [K4 histórico](docs/evidence/qualification-2026-12-03/runs/d2ba7be/README.md#original-k4)
+- **PowerShell legado, Windows ARM64** · O controle A/B mediu `8fad11d` e falhou nas quatro combinações de
+  backend e linguagem. O PSReadLine devolveu a entrada intacta. O marcador `QA42` e o prompt seguinte
+  não apareceram. Uma correção dentro do prazo existente segue em aberto. [Run 47247955116](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247955116) · [Recibo](docs/evidence/qualification-2026-12-03/runs/8fad11d/README.md)
+- **Em andamento neste checkpoint** · QA completo e negativo no Windows x64 com o pacote do K4 e a matriz
+  de contratos e hardening no fonte exato. [QA x64 47247384892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247384892) · [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668)
+
+### Rodadas anteriores
+
 - O K4 nativo original no checkout `2343d319` passou nas quatro métricas nos dois macOS.
   No Windows, só Rust até PID falhou em cada arquitetura. x64 registrou 1.161,900 µs ante 980,700 µs.
   ARM64 registrou 1.870,900 µs ante 1.859,125 µs. O mesmo checkout encerrou o gate Linux com quatro

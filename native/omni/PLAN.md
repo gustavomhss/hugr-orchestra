@@ -735,6 +735,21 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 ## 8. Status (âncora viva)
 
+### Qualificação standalone
+
+O candidato `0.1.0` está em `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29` no PR #1843. Linux passou 6/6 jobs, incluindo QA completo, negativo e
+K4 original. Windows x64 e ARM64 passaram o K4 original. O segundo upload retornou HTTP 409 após a retenção dos
+recibos. [Linux 47246081541](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47246081541) · [Windows K4 47245750688](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47245750688) · [Recibos](docs/evidence/qualification-2026-12-03/runs/4d5b8b/README.md)
+
+O K9 de `4d5b8b0` passou nos dois macOS. O K4 anterior em `d2ba7be` conserva os vermelhos dos dois macOS.
+O controle A/B do PowerShell legado no ARM64 falhou nos dois backends para Rust e TypeScript em `8fad11d`.
+[macOS K9 47248349174](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47248349174) · [K4 histórico](docs/evidence/qualification-2026-12-03/runs/d2ba7be/README.md#original-k4) · [Controle ARM64](docs/evidence/qualification-2026-12-03/runs/8fad11d/README.md)
+
+No momento deste registro, QA completo e negativo do Windows x64 e os contratos e hardening no fonte exato
+continuavam em execução. [QA x64 47247384892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247384892) · [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668)
+
+### Histórico dos pacotes de trabalho
+
 | WP | Estado | Branch / PR | Notas |
 |---|---|---|---|
 | R1 | concluído | `docs/research/landscape.md` | processkit 81,8% no papel |
