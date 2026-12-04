@@ -37,12 +37,17 @@ jobs:
           python - <<'PY'
           import os
           import runpy
+          import subprocess
           from pathlib import Path
           from tempfile import TemporaryDirectory
 
           root = Path("native/omni")
+          evidence = root / "docs/evidence/releases/0.1.0"
+          for filename in ("scoped-release-lock.json", "windows-x64-reconstruction.json"):
+              file = evidence / filename
+              file.write_bytes(subprocess.check_output(["git", "show", f"HEAD:{file.as_posix()}"]))
           stage = runpy.run_path(str(root / "scripts/stage-release.py"))
-          lock, digest = stage["load_lock"](root / "docs/evidence/releases/0.1.0/scoped-release-lock.json")
+          lock, digest = stage["load_lock"](evidence / "scoped-release-lock.json")
           assert digest == "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75"
           target = Path(os.environ["RUNNER_TEMP"]) / "lean-omni-lock"
           target.mkdir()
