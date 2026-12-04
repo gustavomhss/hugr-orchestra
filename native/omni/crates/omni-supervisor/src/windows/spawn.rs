@@ -73,8 +73,9 @@ fn bad_text(what: &str) -> Failure {
 /// Starts `s`. `channel` is the host pipe, which a transferred handle may never be. `watch` sees the Job
 /// before any process exists in it.
 pub(super) fn spawn(
-    s: &Spawn,
+    s: &mut Spawn,
     channel: RawHandle,
+    env_memo: &mut EnvMemo,
     watch: impl FnOnce(&OwnedHandle) -> io::Result<()>,
 ) -> Result<Root, Failure> {
     let stdio = take_stdio(s, channel)?;
@@ -151,7 +152,7 @@ pub(super) fn spawn(
     let mut line = line.map_err(invalid)?;
     line.push(0);
     crate::win_pid_trace::mark("sup_env_begin", s.req, 0);
-    let env = env_block(&s.env)?;
+    let env = env_memo.get(&mut s.env)?;
     crate::win_pid_trace::mark("sup_job_begin", s.req, 0);
     let job = job::create().map_err(|e| os_failure("job", &e))?;
     watch(&job).map_err(|e| os_failure("job completion port", &e))?;
@@ -165,7 +166,7 @@ pub(super) fn spawn(
         None => None,
     };
     let pc = pty.as_ref().map(|(p, _)| p.handle());
-    match create(&app, &mut line, &env, &cwd, &job, stdio.as_ref(), pc) {
+    match create(&app, &mut line, env, &cwd, &job, stdio.as_ref(), pc) {
         Ok((pid, process)) => Ok(Root { pid, process, job, pty }),
         Err(e) => {
             if let Some((p, _)) = pty {
@@ -270,6 +271,29 @@ fn cmd_exe() -> io::Result<Vec<u16>> {
     }
 }
 
+/// The supervisor's last validated environment, whose key is bounded by the incoming frame limit.
+#[derive(Default)]
+pub(super) struct EnvMemo {
+    pairs: Vec<(Vec<u8>, Vec<u8>)>,
+    block: Vec<u16>,
+}
+
+impl EnvMemo {
+    fn get(&mut self, pairs: &mut Vec<(Vec<u8>, Vec<u8>)>) -> Result<&[u16], Failure> {
+        // Every valid block includes its terminators, even for an empty environment.
+        if self.block.is_empty() || self.pairs.as_slice() != pairs.as_slice() {
+            self.clear();
+            self.block = env_block(pairs)?;
+            self.pairs = std::mem::take(pairs);
+        }
+        Ok(&self.block)
+    }
+
+    pub(super) fn clear(&mut self) {
+        *self = Self::default();
+    }
+}
+
 /// `KEY=VALUE\0...\0`, sorted by name ignoring ASCII case (the order Windows documents for the block).
 fn env_block(env: &[(Vec<u8>, Vec<u8>)]) -> Result<Vec<u16>, Failure> {
     struct Entry {
@@ -327,7 +351,7 @@ fn env_block(env: &[(Vec<u8>, Vec<u8>)]) -> Result<Vec<u16>, Failure> {
 
 #[cfg(test)]
 mod env_tests {
-    use super::{FailCode, env_block};
+    use super::{EnvMemo, FailCode, env_block};
 
     fn entry(name: &str, value: &[u8]) -> (Vec<u8>, Vec<u8>) {
         (name.as_bytes().to_vec(), value.to_vec())
@@ -354,6 +378,59 @@ mod env_tests {
         assert_eq!(env_block(&ordered).ok().as_deref(), Some(expected.as_slice()));
         assert_eq!(env_block(&unsorted).ok().as_deref(), Some(expected.as_slice()));
         assert_eq!(env_block(&[]).ok().as_deref(), Some([0u16, 0].as_slice()));
+    }
+
+    #[test]
+    fn env_memo_matches_only_identical_ordered_bytes() {
+        let original = vec![entry("Path", b"first"), entry("paTH", b"second")];
+        let mut memo = EnvMemo::default();
+        let mut first = original.clone();
+        let expected = env_block(&original).ok().unwrap();
+        assert_eq!(memo.get(&mut first).ok(), Some(expected.as_slice()));
+        assert!(first.is_empty());
+
+        let mut identical = original.clone();
+        assert_eq!(memo.get(&mut identical).ok(), Some(expected.as_slice()));
+        assert_eq!(identical, original);
+
+        let mut changed_value = original.clone();
+        changed_value[0].1 = "β".as_bytes().to_vec();
+        let mut changed_name = original.clone();
+        changed_name[0].0[0] = b'p';
+        let mut reversed = original.clone();
+        reversed.reverse();
+        let shorter = original[..1].to_vec();
+        let mut longer = original.clone();
+        longer.push(entry("x", &[0xED, 0xA0, 0x80]));
+        for candidate in [changed_value, changed_name, reversed, shorter, longer, Vec::new()] {
+            let mut prime = original.clone();
+            assert_eq!(memo.get(&mut prime).ok(), Some(expected.as_slice()));
+            let candidate_block = env_block(&candidate).ok().unwrap();
+            let mut candidate = candidate;
+            assert_eq!(memo.get(&mut candidate).ok(), Some(candidate_block.as_slice()));
+            assert!(candidate.is_empty());
+        }
+    }
+
+    #[test]
+    fn env_memo_discards_prior_environment_on_invalid_input_and_clear() {
+        let original = vec![entry("a", b"before")];
+        let mut memo = EnvMemo::default();
+        assert!(memo.get(&mut original.clone()).is_ok());
+        let mut malformed = vec![entry("z", &[0xC0, 0x80]), entry("a=bad", b"x")];
+        let failure = memo.get(&mut malformed).err().unwrap();
+        assert_eq!(failure.code, FailCode::Invalid);
+        assert_eq!(failure.msg, "environment value is not valid WTF-8 or contains NUL");
+        assert!(memo.pairs.is_empty());
+        assert!(memo.block.is_empty());
+
+        let mut original = original;
+        assert!(memo.get(&mut original).is_ok());
+        assert!(original.is_empty());
+        memo.clear();
+        assert!(memo.pairs.is_empty());
+        assert!(memo.block.is_empty());
+        assert_eq!(memo.get(&mut Vec::new()).ok(), Some([0u16, 0].as_slice()));
     }
 
     #[test]
