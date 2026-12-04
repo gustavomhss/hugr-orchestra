@@ -39,12 +39,68 @@ on:
           - macos-pid-control
           - macos-pid-ab
           - macos-darwin-actions
+          - macos-reap-scan-control
 
 permissions:
   contents: read
   actions: read
 
 jobs:
+  macos-reap-scan-control:
+    name: macOS ${{ matrix.cpu }} inventory exclusion control
+    if: inputs.scope == 'macos-reap-scan-control' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, cpu: arm64 }
+          - { os: macos-15-intel, cpu: x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    env:
+      CONTROL_HEAD: ${{ inputs.ref }}
+      EXPECTED_CPU: ${{ matrix.cpu }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Run the bounded Darwin inventory experiment
+        run: |
+          probe=scripts/diagnostics/macos-reap-scan.c
+          test "$(git rev-parse HEAD)" = "$CONTROL_HEAD"
+          test "$(git rev-parse HEAD^)" = 1abd2024c9d27f1060c5c887996e29eaf668f8e7
+          test "$(git diff --name-only HEAD^ HEAD)" = "native/omni/$probe"
+          case "$(uname -m):$EXPECTED_CPU" in
+            arm64:arm64|x86_64:x64) ;;
+            *) exit 2 ;;
+          esac
+          out=qa/out/macos-reap-scan-control
+          mkdir -p "$out"
+          {
+            git rev-parse HEAD HEAD^
+            sw_vers
+            uname -m
+            sysctl -n kern.osversion hw.ncpu
+            xcrun clang --version
+            shasum -a 256 "$probe"
+          } > "$out/host.txt"
+          xcrun clang -std=c17 -D_DARWIN_C_SOURCE -O2 -Wall -Wextra -Werror "$probe" -o "$RUNNER_TEMP/omni-reap-scan"
+          "$RUNNER_TEMP/omni-reap-scan" > "$out/scans.csv" 2> "$out/controls.txt"
+          cat "$out/controls.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-macos-reap-scan-${{ matrix.cpu }}-${{ env.CONTROL_HEAD }}
+          path: native/omni/qa/out/macos-reap-scan-control/
+          if-no-files-found: error
+          retention-days: 30
+
   windows-x64-orphan-clock:
     name: Windows x64 injected fixture clock control
     if: inputs.scope == 'windows-x64-orphan-clock' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
