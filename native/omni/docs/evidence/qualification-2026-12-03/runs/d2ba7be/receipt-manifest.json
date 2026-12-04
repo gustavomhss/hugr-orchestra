@@ -1,0 +1,2488 @@
+{
+  "repository": "gustavomhss/hugr-orchestra",
+  "originalNativeQualification": {
+    "runId": 47234640653,
+    "workflowHead": "d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e",
+    "measuredHead": "d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e",
+    "tree": "d378d763f5fdedc980a3d0cb9a3623dd2ae3d13b",
+    "omniTree": "03370ca74e3e0e88bab865ceef96fd6d44822110",
+    "status": "fail",
+    "canonicalMain": {
+      "archive": {
+        "id": 15788261341,
+        "name": "omni-canonical-main-d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e",
+        "bytes": 34109,
+        "sha256": "80456d10c97c0c9a05200edbec8e9c44037fc1c0b10a295db4d73f4c0eb386bd",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15788261341"
+      },
+      "tarball": {
+        "path": "hugr-omni-0.1.0.tgz",
+        "bytes": 33942,
+        "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+      }
+    },
+    "targets": {
+      "darwin-arm64": {
+        "job": {
+          "jobId": 144710656986,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/job/144710656986",
+          "logBytes": 247702,
+          "logSha256": "80124702337596ada744055d22318ad5cc7d75882fb1c9fed41efa150e5549f3"
+        },
+        "archive": {
+          "id": 15789850675,
+          "name": "omni-native-qualification-darwin-arm64-d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e",
+          "bytes": 4894513,
+          "sha256": "3028285da8eb6d4e7c53a9872c2a8b78edbf152d630893cbd80d126e207d2e35",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15789850675",
+          "entries": 67,
+          "members": [
+            {
+              "path": "qa/out/k4-ci/receipt.json",
+              "bytes": 18941,
+              "sha256": "995abd06340e38370454da7b0e684ae325ed6c10f6551b8fcdc16f223f2a6032"
+            },
+            {
+              "path": "qa/out/k4-ci/rust.stdout.jsonl",
+              "bytes": 532,
+              "sha256": "59a12dcd4496aaae8eb21ff04253ea95e14f8e2562d128ab2b9dc2776c103b77"
+            },
+            {
+              "path": "qa/out/k4-ci/node.stdout.jsonl",
+              "bytes": 294,
+              "sha256": "02a245957d45892f15d43f806a2be234765c6056cae2b1a0d874aedda9fd1946"
+            },
+            {
+              "path": "qa/out/qa-ci/receipt.json",
+              "bytes": 103104,
+              "sha256": "be177252363183246085d220f81c9d123fa5a8970f1ee9d67eed528fd80f503b"
+            }
+          ]
+        },
+        "k4": {
+          "status": "fail",
+          "samplesPerArm": 1000,
+          "warmupsPerArm": 30,
+          "retries": 0,
+          "criterion": {
+            "ratio": 1.25,
+            "additionalUs": 300,
+            "operator": "OR",
+            "metrics": [
+              "pid_p50_us",
+              "rt_p50_us"
+            ]
+          },
+          "measurements": {
+            "rust": {
+              "pid_p50_us": {
+                "omniUs": 730.75,
+                "stdUs": 320.20799999999997,
+                "limitUs": 620.208,
+                "additionalUs": 410.54200000000003,
+                "ratio": 2.282110378254135,
+                "pass": false
+              },
+              "rt_p50_us": {
+                "omniUs": 3588.9590000000003,
+                "stdUs": 3114.791,
+                "limitUs": 3893.4887500000004,
+                "additionalUs": 474.1680000000001,
+                "ratio": 1.1522310806728284,
+                "pass": true
+              }
+            },
+            "node": {
+              "pid_p50_us": {
+                "omniUs": 1136.7920000002414,
+                "stdUs": 688.5000000002037,
+                "limitUs": 988.5000000002037,
+                "additionalUs": 448.29200000003766,
+                "ratio": 1.651114015976623,
+                "pass": false
+              },
+              "rt_p50_us": {
+                "omniUs": 4378.957999999898,
+                "stdUs": 4062.3340000001917,
+                "limitUs": 5077.91750000024,
+                "additionalUs": 316.62399999970603,
+                "ratio": 1.077941400190061,
+                "pass": true
+              }
+            }
+          }
+        },
+        "qa": {
+          "full": {
+            "gate": "pass",
+            "reportVerdict": "pass",
+            "exit": 0,
+            "elapsedMs": 820796.714,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 651,
+                "failed": [],
+                "k1_orphans": 0,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 128,
+                      "supervisor": 0
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 651,
+                "failed": [],
+                "k1_orphans": 0,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 3536,
+                      "supervisor": 0
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/full/report.json",
+              "bytes": 750459,
+              "sha256": "23ecc8d311f100b31afef1f5eb602942efbedb20c9c0701c0ad8e5d450dc6bcc"
+            }
+          },
+          "negative": {
+            "gate": "pass",
+            "reportVerdict": "fail",
+            "exit": 1,
+            "elapsedMs": 228352.954,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 219,
+                "failed": [],
+                "k1_orphans": 5,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-A",
+                    0,
+                    "cargo-test",
+                    1
+                  ],
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "bash",
+                    1
+                  ],
+                  [
+                    "QA-D",
+                    0,
+                    "daemon",
+                    1
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 96,
+                      "supervisor": 0
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 219,
+                "failed": [],
+                "k1_orphans": 5,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-A",
+                    0,
+                    "cargo-test",
+                    1
+                  ],
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "bash",
+                    1
+                  ],
+                  [
+                    "QA-D",
+                    0,
+                    "daemon",
+                    1
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 3872,
+                      "supervisor": 0
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/negative/report.json",
+              "bytes": 257741,
+              "sha256": "f4fdbbb76c91683f9074bedd4570c8fb6ea8bb2a8b517c69bb9d92ab896bc080"
+            }
+          }
+        },
+        "observedPackageBytes": {
+          "hugr_omni.node": "7fbf5ec015ce3bd86c644d4f56f7ca5f4252807665480f831a3e6671f2f94fe4",
+          "hugr-omni-supervisor": "d247cebfddcc2f2679e7dfa2eeed12ca48e7cc4dee29355b2c8b7690d962820f",
+          "hugr-omni-service": "ae32a9d7f076053b6d94f3e82ab5f9b7699f8844d894581a5b090e2af8746482"
+        },
+        "build": {
+          "archive": {
+            "id": 15788412847,
+            "name": "omni-darwin-arm64",
+            "bytes": 1544992,
+            "sha256": "326b28930e064f10356e80d9d9fe90166e52c36bd24c6a6bedd0c11f8b2b0c86",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15788412847"
+          },
+          "proof": {
+            "path": "proof.json",
+            "bytes": 869,
+            "sha256": "a7e3ade2a664b21a1b9d6fa4f764f31bb939ea63109df3d3f72bc68b24fad7c4"
+          }
+        },
+        "k9": {
+          "status": "pass",
+          "archive": {
+            "id": 15788331660,
+            "name": "npm-darwin-arm64",
+            "bytes": 1581052,
+            "sha256": "dde614874f19623035eafd5e1e14d229876b68eb0ff815980d8e727ded1e58aa",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15788331660"
+          },
+          "nativeTarball": {
+            "path": "tarballs/hugr-omni-darwin-arm64-0.1.0.tgz",
+            "bytes": 1545145,
+            "sha256": "db13218694bd3dec5a59b249c0b4b93a04679e660040f8b89fa3149fd2cfa9d1"
+          },
+          "runtimes": {
+            "bun": {
+              "version": "1.4.5",
+              "cpu": "arm64",
+              "runtimeSha256": "e2984124f1514e1e6bbda20adedbf07a02c443c6a5828853a15c7c7abf78e19f",
+              "proof": {
+                "path": "proofs/darwin-arm64-bun.json",
+                "bytes": 1775,
+                "sha256": "c68f613d1dc6e7c54c3617d10ead71402b2fb41badf2d118e86fd0c4b9177b8e"
+              }
+            },
+            "deno": {
+              "version": "2.9.6",
+              "cpu": "arm64",
+              "runtimeSha256": "b3ac3bd206e48c26026cadd80c1367e96c149f9c66130952382a642b09fa8a71",
+              "proof": {
+                "path": "proofs/darwin-arm64-deno.json",
+                "bytes": 1748,
+                "sha256": "d785ff449002e8f136340f30424681cfc5bf98b9e9a7a4e092887ed9f8d6e19a"
+              }
+            },
+            "node": {
+              "version": "22.23.5",
+              "cpu": "arm64",
+              "runtimeSha256": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8",
+              "proof": {
+                "path": "proofs/darwin-arm64-node.json",
+                "bytes": 1757,
+                "sha256": "878c3414581d5040f67abc405f3a9efa86a698bc069b081eb43a460e3bb83f89"
+              }
+            }
+          }
+        }
+      },
+      "darwin-x64": {
+        "job": {
+          "jobId": 144710656951,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/job/144710656951",
+          "logBytes": 249354,
+          "logSha256": "a8951b9d82302c934282bee0c59400fe2b83c8fcde3edba9b07b4466bb3626c5"
+        },
+        "archive": {
+          "id": 15789662055,
+          "name": "omni-native-qualification-darwin-x64-d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e",
+          "bytes": 4999583,
+          "sha256": "401d6517b5920eaf51c37afc2b0cb50fda376b6b39f9f8a3b4af89b21f3bf167",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15789662055",
+          "entries": 67,
+          "members": [
+            {
+              "path": "qa/out/k4-ci/receipt.json",
+              "bytes": 19072,
+              "sha256": "bc045c1d3b9958b4ced8b06fffc6f93f2f0d8ad2c0f52fcf31328865a699d47f"
+            },
+            {
+              "path": "qa/out/k4-ci/rust.stdout.jsonl",
+              "bytes": 533,
+              "sha256": "6752e1fa392d8dac95e0a7a289d81bda96ffa91acb5ad57ebc805b05069c3593"
+            },
+            {
+              "path": "qa/out/k4-ci/node.stdout.jsonl",
+              "bytes": 293,
+              "sha256": "67315d50fc42a946564735dd45950b66b16a44645669654dab4df53b2282daa5"
+            },
+            {
+              "path": "qa/out/qa-ci/receipt.json",
+              "bytes": 103192,
+              "sha256": "43c758009a6bd921dca7c3ac4cff38dd98b58e1f6603e0eafda39d6dbdaead51"
+            }
+          ]
+        },
+        "k4": {
+          "status": "fail",
+          "samplesPerArm": 1000,
+          "warmupsPerArm": 30,
+          "retries": 0,
+          "criterion": {
+            "ratio": 1.25,
+            "additionalUs": 300,
+            "operator": "OR",
+            "metrics": [
+              "pid_p50_us",
+              "rt_p50_us"
+            ]
+          },
+          "measurements": {
+            "rust": {
+              "pid_p50_us": {
+                "omniUs": 3321.7690000000002,
+                "stdUs": 2531.649,
+                "limitUs": 3164.5612499999997,
+                "additionalUs": 790.1200000000003,
+                "ratio": 1.3120969771085962,
+                "pass": false
+              },
+              "rt_p50_us": {
+                "omniUs": 8453.911,
+                "stdUs": 7577.915999999999,
+                "limitUs": 9472.394999999999,
+                "additionalUs": 875.9950000000008,
+                "ratio": 1.1155984046273408,
+                "pass": true
+              }
+            },
+            "node": {
+              "pid_p50_us": {
+                "omniUs": 3757.0269999996526,
+                "stdUs": 3134.182999998302,
+                "limitUs": 3917.7287499978775,
+                "additionalUs": 622.8440000013507,
+                "ratio": 1.1987261113986287,
+                "pass": true
+              },
+              "rt_p50_us": {
+                "omniUs": 8364.487000000736,
+                "stdUs": 7856.095000000096,
+                "limitUs": 9820.11875000012,
+                "additionalUs": 508.3920000006401,
+                "ratio": 1.0647130667336169,
+                "pass": true
+              }
+            }
+          }
+        },
+        "qa": {
+          "full": {
+            "gate": "pass",
+            "reportVerdict": "pass",
+            "exit": 0,
+            "elapsedMs": 924835.63,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 651,
+                "failed": [],
+                "k1_orphans": 0,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 148,
+                      "supervisor": 0
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 651,
+                "failed": [],
+                "k1_orphans": 0,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 3732,
+                      "supervisor": 20
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/full/report.json",
+              "bytes": 750639,
+              "sha256": "610021d9ab9d286c8ad3e81318bdf5fa4e90ecc0e24f4ef01fc47dbe88b61459"
+            }
+          },
+          "negative": {
+            "gate": "pass",
+            "reportVerdict": "fail",
+            "exit": 1,
+            "elapsedMs": 231446.663,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 219,
+                "failed": [],
+                "k1_orphans": 5,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-A",
+                    0,
+                    "cargo-test",
+                    1
+                  ],
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "bash",
+                    1
+                  ],
+                  [
+                    "QA-D",
+                    0,
+                    "daemon",
+                    1
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 164,
+                      "supervisor": 20
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 219,
+                "failed": [],
+                "k1_orphans": 5,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-A",
+                    0,
+                    "cargo-test",
+                    1
+                  ],
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "bash",
+                    1
+                  ],
+                  [
+                    "QA-D",
+                    0,
+                    "daemon",
+                    1
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 3956,
+                      "supervisor": 112
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/negative/report.json",
+              "bytes": 257794,
+              "sha256": "f21e9ccf6affdc9761f5395619062d7a0fc9d94aae87fb5ee4c86019ae721e21"
+            }
+          }
+        },
+        "observedPackageBytes": {
+          "hugr_omni.node": "dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709",
+          "hugr-omni-supervisor": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981",
+          "hugr-omni-service": "0f4cc7636e9c7a70665122655985df1cc873723034b62a72420a580de1830eb5"
+        },
+        "build": {
+          "archive": {
+            "id": 15788551449,
+            "name": "omni-darwin-x64",
+            "bytes": 1579335,
+            "sha256": "68de9b33775eab0d7aa19d444d2613512a59600359ea3d189aca756bf0c98a81",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15788551449"
+          },
+          "proof": {
+            "path": "proof.json",
+            "bytes": 859,
+            "sha256": "738eac83eb600a0da5e6b576a11b25a0c4fcfb21e2a00599717c71b5033edd23"
+          }
+        },
+        "k9": {
+          "status": "pass",
+          "archive": {
+            "id": 15789310220,
+            "name": "npm-darwin-x64",
+            "bytes": 1616142,
+            "sha256": "0228cf018fc1d455298d8bb322340a1708ae3e6167d73370e89a75280a76a4a7",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15789310220"
+          },
+          "nativeTarball": {
+            "path": "tarballs/hugr-omni-darwin-x64-0.1.0.tgz",
+            "bytes": 1580053,
+            "sha256": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1"
+          },
+          "runtimes": {
+            "bun": {
+              "version": "1.4.5",
+              "cpu": "x64",
+              "runtimeSha256": "88f97645b270aef20f9f9442f1658461cab3e7128e658af4615144e3396f084a",
+              "proof": {
+                "path": "proofs/darwin-x64-bun.json",
+                "bytes": 1759,
+                "sha256": "37daf985d3444025ab4baaf9be12a10a77ea591cab45ec011d1807f8169844db"
+              }
+            },
+            "deno": {
+              "version": "2.9.6",
+              "cpu": "x64",
+              "runtimeSha256": "ec9fbd8e8f5f6ca5ceb0ebe4a564636f2c698bf60e3187460ded400cc0147fd5",
+              "proof": {
+                "path": "proofs/darwin-x64-deno.json",
+                "bytes": 1732,
+                "sha256": "26e6dd51b49304dbd3a7595d6c8062e5d6d6466574e0e995dae5469b31fac8ae"
+              }
+            },
+            "node": {
+              "version": "22.23.2",
+              "cpu": "x64",
+              "runtimeSha256": "0b4f059915f3bf3c6cbb02422f4a529bfb21cbbec2d29851c9a5d833f78a04f6",
+              "proof": {
+                "path": "proofs/darwin-x64-node.json",
+                "bytes": 1733,
+                "sha256": "8df19fe91c49c6defc4f96240f7daf9a0c22e115c0f31539a3a336ee5ff99f3e"
+              }
+            }
+          }
+        }
+      },
+      "win32-arm64-msvc": {
+        "job": {
+          "jobId": 144710657016,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/job/144710657016",
+          "logBytes": 276141,
+          "logSha256": "ae4329e3053eeae7b3a438618f743188733fdaea10288468c0bfd0517f9e96e2"
+        },
+        "archive": {
+          "id": 15791401673,
+          "name": "omni-native-qualification-win32-arm64-msvc-d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e",
+          "bytes": 5656170,
+          "sha256": "341a4ff10ac481081fa9ef2b07b5b7a95c2a8e2d7aed1625308b6f270f2100ff",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15791401673",
+          "entries": 70,
+          "members": [
+            {
+              "path": "qa/out/k4-ci/receipt.json",
+              "bytes": 26424,
+              "sha256": "6582c477863ca4fcb19a374fc62760acd71f05f2751727b77e3f21cdc7537fb2"
+            },
+            {
+              "path": "qa/out/k4-ci/rust.stdout.jsonl",
+              "bytes": 529,
+              "sha256": "d9794549267abd5312a39d71c0a1757eb1d71c3284b97eeb40a3e71be9f4ca76"
+            },
+            {
+              "path": "qa/out/k4-ci/node.stdout.jsonl",
+              "bytes": 292,
+              "sha256": "64cbdf6d07423ca84e7a7a1bc3c9de5b393ceb7ef715414195e395089279994f"
+            },
+            {
+              "path": "qa/out/qa-ci/receipt.json",
+              "bytes": 101821,
+              "sha256": "c38816d35b701920055bb96b245eb36f070a90e65e919b87aa2ef1171f5f619f"
+            }
+          ]
+        },
+        "k4": {
+          "status": "pass",
+          "samplesPerArm": 1000,
+          "warmupsPerArm": 30,
+          "retries": 0,
+          "criterion": {
+            "ratio": 1.25,
+            "additionalUs": 300,
+            "operator": "OR",
+            "metrics": [
+              "pid_p50_us",
+              "rt_p50_us"
+            ]
+          },
+          "measurements": {
+            "rust": {
+              "pid_p50_us": {
+                "omniUs": 2872.2999999999997,
+                "stdUs": 2417.4,
+                "limitUs": 3021.75,
+                "additionalUs": 454.89999999999964,
+                "ratio": 1.188177380656904,
+                "pass": true
+              },
+              "rt_p50_us": {
+                "omniUs": 7043.4,
+                "stdUs": 6544.099999999999,
+                "limitUs": 8180.124999999999,
+                "additionalUs": 499.3000000000002,
+                "ratio": 1.0762977338365856,
+                "pass": true
+              }
+            },
+            "node": {
+              "pid_p50_us": {
+                "omniUs": 3660.299999999552,
+                "stdUs": 3347.799999999552,
+                "limitUs": 4184.74999999944,
+                "additionalUs": 312.5,
+                "ratio": 1.0933448832068946,
+                "pass": true
+              },
+              "rt_p50_us": {
+                "omniUs": 7855.199999999968,
+                "stdUs": 7494.599999999991,
+                "limitUs": 9368.249999999989,
+                "additionalUs": 360.5999999999767,
+                "ratio": 1.0481146425426275,
+                "pass": true
+              }
+            }
+          }
+        },
+        "qa": {
+          "full": {
+            "gate": "fail",
+            "reportVerdict": "fail",
+            "exit": 1,
+            "elapsedMs": 1472704.859,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 249,
+                "failed": [
+                  "QA-C/node-repl",
+                  "QA-C/powershell",
+                  "QA-D/editor"
+                ],
+                "k1_orphans": 0,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 3,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": -112,
+                      "supervisor": 32
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 249,
+                "failed": [
+                  "QA-C/node-repl",
+                  "QA-C/powershell"
+                ],
+                "k1_orphans": 4,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-C",
+                    0,
+                    "powershell",
+                    2
+                  ],
+                  [
+                    "QA-C",
+                    2,
+                    "node-repl",
+                    2
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 3600,
+                      "supervisor": -4
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/full/report.json",
+              "bytes": 304760,
+              "sha256": "821d4178bf89aba55e557409944df68e3a293ad1e31b6e085a5298af984acc46"
+            }
+          },
+          "negative": {
+            "gate": "fail",
+            "reportVerdict": "fail",
+            "exit": 1,
+            "elapsedMs": 865994.935,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 217,
+                "failed": [
+                  "QA-C/node-repl",
+                  "QA-C/powershell",
+                  "QA-D/editor"
+                ],
+                "k1_orphans": 5,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 1,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-A",
+                    0,
+                    "cargo-test",
+                    1
+                  ],
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "powershell",
+                    1
+                  ],
+                  [
+                    "QA-D",
+                    0,
+                    "daemon",
+                    1
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": -124,
+                      "supervisor": -4
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 217,
+                "failed": [
+                  "QA-C/node-repl",
+                  "QA-C/powershell"
+                ],
+                "k1_orphans": 9,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-A",
+                    0,
+                    "cargo-test",
+                    1
+                  ],
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "powershell",
+                    3
+                  ],
+                  [
+                    "QA-C",
+                    2,
+                    "node-repl",
+                    2
+                  ],
+                  [
+                    "QA-D",
+                    0,
+                    "daemon",
+                    1
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 3280,
+                      "supervisor": 0
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/negative/report.json",
+              "bytes": 261902,
+              "sha256": "774bdfd06dbef2d0ddbec6cd5414756be7de6f8ddf9a4bc55a5219d0c2cef67a"
+            }
+          }
+        },
+        "observedPackageBytes": {
+          "hugr_omni.node": "e776f788c9d5171efc11fbd34df3794bd40dbb16e5ca5fb31f40d73f54dcee2c",
+          "hugr-omni-supervisor.exe": "f9878a8b9d8bca22d188139e72e82b63e8e9ef0e97bc2da1f6edbd7a780200ba",
+          "hugr-omni-service.exe": "484bacba2847eb663102a68bd5bc2abd499c5645c7b36f0807bbfd1377f6d411",
+          "conpty.dll": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959",
+          "OpenConsole.exe": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252",
+          "LICENSE-Microsoft-ConPTY.txt": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+        },
+        "build": {
+          "archive": {
+            "id": 15788481293,
+            "name": "omni-win32-arm64-msvc",
+            "bytes": 1974940,
+            "sha256": "9129ca538fbef4cdd784c2058d2d615f498ed7bc0c1bf1a5a310908902f27092",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15788481293"
+          },
+          "proof": {
+            "path": "proof.json",
+            "bytes": 3774,
+            "sha256": "8a9da74382ecb6f1cbad4a83cd165fa75c55a75948bf2cac3a9c1d330ebac8ee"
+          }
+        },
+        "k9": {
+          "status": "pass",
+          "archive": {
+            "id": 15789021459,
+            "name": "npm-win32-arm64-msvc",
+            "bytes": 2016060,
+            "sha256": "ab4377c8eafddba2a1334dd29c110e5f7451e9712f73784d58d223323650e5eb",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15789021459"
+          },
+          "nativeTarball": {
+            "path": "tarballs/hugr-omni-win32-arm64-msvc-0.1.0.tgz",
+            "bytes": 1977181,
+            "sha256": "a77118902f307744a996c1b91831b0eb5afdedcee6de8edbf5568f90f2056591"
+          },
+          "runtimes": {
+            "bun": {
+              "version": "1.4.5",
+              "cpu": "arm64",
+              "runtimeSha256": "8bd7f9210f9d58cc21f398d1478e53b2ff919a0c8fc935b5086f3f64667cec6d",
+              "proof": {
+                "path": "proofs/win32-arm64-msvc-bun.json",
+                "bytes": 4793,
+                "sha256": "73a4fbe2df5321ff59fc78aea336ab7ec30d4fb51cf7c1e355606e0a0a0000ed"
+              }
+            },
+            "deno": {
+              "version": "2.9.6",
+              "cpu": "arm64",
+              "runtimeSha256": "7259fbfaf9fb0d83551b7f85b38b3dc4d7c2c63cf05427b042fbf63bdcb6f778",
+              "proof": {
+                "path": "proofs/win32-arm64-msvc-deno.json",
+                "bytes": 4754,
+                "sha256": "4a3792a473a431ded55142632a67a867b9e5b7031481a22c4d24a640d46f210c"
+              }
+            },
+            "node": {
+              "version": "22.23.5",
+              "cpu": "arm64",
+              "runtimeSha256": "c2eaa48231229b966bfef21554df203221862a9fc94ec2a6908aad5eaa6c0ba0",
+              "proof": {
+                "path": "proofs/win32-arm64-msvc-node.json",
+                "bytes": 4762,
+                "sha256": "e425521d89aea497152aff436637035853cc826d4496621c0c13d8c942391b23"
+              }
+            }
+          }
+        }
+      },
+      "win32-x64-msvc": {
+        "job": {
+          "jobId": 144710656865,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/job/144710656865",
+          "logBytes": 274058,
+          "logSha256": "9c4c9474706e3c7198fd58906acf9abca5c5ee1361d0a35c24cb2bb41d20e8a2"
+        },
+        "archive": {
+          "id": 15790985535,
+          "name": "omni-native-qualification-win32-x64-msvc-d2ba7be2a7022038f112aa99ae3d1a701f1a7c5e",
+          "bytes": 5999007,
+          "sha256": "e5bd6b4a160b2671b5d89cd165549045aa10bd891b9e5962576710d705b89a25",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15790985535",
+          "entries": 70,
+          "members": [
+            {
+              "path": "qa/out/k4-ci/receipt.json",
+              "bytes": 26417,
+              "sha256": "d65497de8d26f238e9ec5ede6ed7b9e36bcad8af863627554e496c024989ae5c"
+            },
+            {
+              "path": "qa/out/k4-ci/rust.stdout.jsonl",
+              "bytes": 504,
+              "sha256": "6ae5bd284f89345564e9f8e1a42bb989c2bf5ffe872c1df2079404522616dcea"
+            },
+            {
+              "path": "qa/out/k4-ci/node.stdout.jsonl",
+              "bytes": 295,
+              "sha256": "8a4b1da36f29336c4b2c62b5897b1dc20364d65d1d6f2b23fecc715d0d25a9a6"
+            },
+            {
+              "path": "qa/out/qa-ci/receipt.json",
+              "bytes": 101694,
+              "sha256": "19a0efb61ac8a20e7e7d2114eb3e0eec908ae7355f832fa9e6ce58503c07f0ba"
+            }
+          ]
+        },
+        "k4": {
+          "status": "fail",
+          "samplesPerArm": 1000,
+          "warmupsPerArm": 30,
+          "retries": 0,
+          "criterion": {
+            "ratio": 1.25,
+            "additionalUs": 300,
+            "operator": "OR",
+            "metrics": [
+              "pid_p50_us",
+              "rt_p50_us"
+            ]
+          },
+          "measurements": {
+            "rust": {
+              "pid_p50_us": {
+                "omniUs": 868,
+                "stdUs": 553.4,
+                "limitUs": 853.4,
+                "additionalUs": 314.6,
+                "ratio": 1.5684857246114927,
+                "pass": false
+              },
+              "rt_p50_us": {
+                "omniUs": 2466,
+                "stdUs": 2110.9,
+                "limitUs": 2638.625,
+                "additionalUs": 355.0999999999999,
+                "ratio": 1.1682220853664314,
+                "pass": true
+              }
+            },
+            "node": {
+              "pid_p50_us": {
+                "omniUs": 1553.4999999999854,
+                "stdUs": 1334.2999999999847,
+                "limitUs": 1667.874999999981,
+                "additionalUs": 219.20000000000073,
+                "ratio": 1.1642808963501485,
+                "pass": true
+              },
+              "rt_p50_us": {
+                "omniUs": 3265.599999999722,
+                "stdUs": 2999.8999999997977,
+                "limitUs": 3749.874999999747,
+                "additionalUs": 265.69999999992433,
+                "ratio": 1.0885696189872802,
+                "pass": true
+              }
+            }
+          }
+        },
+        "qa": {
+          "full": {
+            "gate": "fail",
+            "reportVerdict": "fail",
+            "exit": 1,
+            "elapsedMs": 968588.592,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 249,
+                "failed": [
+                  "QA-C/node-repl",
+                  "QA-D/editor"
+                ],
+                "k1_orphans": 0,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 3,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 112,
+                      "supervisor": 196
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 225,
+                "failed": [
+                  "QA-C",
+                  "QA-C/node-repl",
+                  "QA-D"
+                ],
+                "k1_orphans": 2,
+                "k1_incomplete": 0,
+                "k1_unobserved": 1,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-C",
+                    2,
+                    "node-repl",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 752,
+                      "supervisor": 280
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/full/report.json",
+              "bytes": 294630,
+              "sha256": "f53867fea79fb4cc6c1281b211f68db918bdb822c150c2d55b8532d3d68e00f4"
+            }
+          },
+          "negative": {
+            "gate": "fail",
+            "reportVerdict": "fail",
+            "exit": 1,
+            "elapsedMs": 445622.686,
+            "oracleControl": true,
+            "invocations": 20,
+            "phaseOutputHashesVerified": 24,
+            "langs": {
+              "rust": {
+                "tasks": 217,
+                "failed": [
+                  "QA-C/node-repl",
+                  "QA-D/editor"
+                ],
+                "k1_orphans": 5,
+                "k1_incomplete": 0,
+                "k1_unobserved": 0,
+                "k1_left_running": [],
+                "k2_hung": 1,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-A",
+                    0,
+                    "cargo-test",
+                    1
+                  ],
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "powershell",
+                    1
+                  ],
+                  [
+                    "QA-D",
+                    0,
+                    "daemon",
+                    1
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "pass",
+                  "warmups": 50,
+                  "samples": 1000,
+                  "deltas": {
+                    "fds": {
+                      "host": 0,
+                      "supervisor": 0
+                    },
+                    "rss_kb": {
+                      "host": 148,
+                      "supervisor": 192
+                    }
+                  },
+                  "defects": {
+                    "orphans": 0,
+                    "hung": false,
+                    "incomplete": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "ts": {
+                "tasks": 205,
+                "failed": [
+                  "K6",
+                  "QA-A",
+                  "QA-C/node-repl",
+                  "QA-D"
+                ],
+                "k1_orphans": 5,
+                "k1_incomplete": 0,
+                "k1_unobserved": 3,
+                "k1_left_running": [],
+                "k2_hung": 0,
+                "k5_lost_bytes": 0,
+                "k7_crashes": 0,
+                "orphanRecords": [
+                  [
+                    "QA-B",
+                    0,
+                    "vite-0",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    0,
+                    "powershell",
+                    1
+                  ],
+                  [
+                    "QA-C",
+                    2,
+                    "node-repl",
+                    2
+                  ],
+                  [
+                    "QA-E",
+                    0,
+                    "git-status",
+                    1
+                  ]
+                ],
+                "k6": {
+                  "status": "missing"
+                }
+              }
+            },
+            "report": {
+              "path": "qa/out/qa-ci/negative/report.json",
+              "bytes": 254716,
+              "sha256": "79ec7cc46b5fb86fa82d1a52feba014cb5149880cdffaad54fbc728dd56c9dad"
+            }
+          }
+        },
+        "observedPackageBytes": {
+          "hugr_omni.node": "52b15ea4ca006c35f9603133f641d4b2d443104820c0f91fff1373944c7d95e9",
+          "hugr-omni-supervisor.exe": "a0f3a59ec300990008313aa5653ed79eece1ee81d8cd810b6775442e20364299",
+          "hugr-omni-service.exe": "7f37643db602d202a4693e7ded7bc8163e19305e8242fbccb50f12f09e9d3644",
+          "conpty.dll": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+          "OpenConsole.exe": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+          "LICENSE-Microsoft-ConPTY.txt": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+        },
+        "build": {
+          "archive": {
+            "id": 15789120892,
+            "name": "omni-win32-x64-msvc",
+            "bytes": 2098322,
+            "sha256": "0907a4f4f77151d95a72040cb2acb94414a1f1bc28b884090d0d159b14973e5b",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15789120892"
+          },
+          "proof": {
+            "path": "proof.json",
+            "bytes": 3758,
+            "sha256": "eb91d3c9855ac6ad127c99c16b2de24ab2760c637a363270a9baa56a715b95cd"
+          }
+        },
+        "k9": {
+          "status": "pass",
+          "archive": {
+            "id": 15789225745,
+            "name": "npm-win32-x64-msvc",
+            "bytes": 2139191,
+            "sha256": "b940e640712b7534d486977f7ee25b12624e1fc16d39af501096ced5a9d2c946",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234640653/artifacts/15789225745"
+          },
+          "nativeTarball": {
+            "path": "tarballs/hugr-omni-win32-x64-msvc-0.1.0.tgz",
+            "bytes": 2100842,
+            "sha256": "3ccc3ba5e750abeeac3fb897d0b01008c43fed7625336bd630e6add7efe1b35c"
+          },
+          "runtimes": {
+            "bun": {
+              "version": "1.4.5",
+              "cpu": "x64",
+              "runtimeSha256": "e06ad0864463c68892ae71a2a64af7eae1585cac5dd9b80bc042f45605587cb1",
+              "proof": {
+                "path": "proofs/win32-x64-msvc-bun.json",
+                "bytes": 4770,
+                "sha256": "fda8a415cec63bcbaf2210e1781c160ebd039648f5e6bb4662aab32f770d4494"
+              }
+            },
+            "deno": {
+              "version": "2.9.6",
+              "cpu": "x64",
+              "runtimeSha256": "2ff9493dfa356be2975f477025ea770088e9e9cb2c83d983236d13561b96b7a6",
+              "proof": {
+                "path": "proofs/win32-x64-msvc-deno.json",
+                "bytes": 4735,
+                "sha256": "52a61bd6c80d68574093f66de9c5370aaf6d248e6e6e84fb4c46b351294b4286"
+              }
+            },
+            "node": {
+              "version": "22.23.5",
+              "cpu": "x64",
+              "runtimeSha256": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a",
+              "proof": {
+                "path": "proofs/win32-x64-msvc-node.json",
+                "bytes": 4740,
+                "sha256": "668d34c5609dda0d2c984e7c2e0953f4ce8888ea453f479aac7e6bfc8b1a3c2a"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sourceContracts": {
+    "runId": 47236369470,
+    "measuredHead": "93b760b3b73e66ac74a2c175c1ff921b090a6628",
+    "workflowHead": "f4dde7c9d0843bcbde53d06301e0ff271e03a4d1",
+    "status": "pass",
+    "scope": "source contracts, runtime idioms and hardening",
+    "targets": {
+      "darwin-arm64": {
+        "jobId": 144716471954,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47236369470/job/144716471954",
+        "logBytes": 108227,
+        "logSha256": "29a3dd2972f729e81e59c3806fd0eca4732983c041c3856dc8391b621bebf284",
+        "status": "pass",
+        "tsContractCasesPerRuntime": 38,
+        "windowsCenvCase": null,
+        "runtimeIdiomCasesPerRuntime": 19,
+        "hardeningCasesPerNode22AndBun": 11
+      },
+      "darwin-x64": {
+        "jobId": 144716472075,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47236369470/job/144716472075",
+        "logBytes": 106099,
+        "logSha256": "46153d0455b6b3d69400ef162def7df370e2cbaa5b41e6757b6c0def25efad42",
+        "status": "pass",
+        "tsContractCasesPerRuntime": 38,
+        "windowsCenvCase": null,
+        "runtimeIdiomCasesPerRuntime": 19,
+        "hardeningCasesPerNode22AndBun": 11
+      },
+      "win32-arm64-msvc": {
+        "jobId": 144716471612,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47236369470/job/144716471612",
+        "logBytes": 113362,
+        "logSha256": "b9196d17b7a4adab4b2de420cd25d8279395c1f025ddd57d93d6a09a73adf63d",
+        "status": "pass",
+        "tsContractCasesPerRuntime": 41,
+        "windowsCenvCase": "C-ENV-01.windows-clean-arm64",
+        "runtimeIdiomCasesPerRuntime": 19,
+        "hardeningCasesPerNode22AndBun": 11
+      },
+      "win32-x64-msvc": {
+        "jobId": 144716471905,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47236369470/job/144716471905",
+        "logBytes": 113460,
+        "logSha256": "32e671ec34974c05bbe388f3b3f76011c2ae70622d2f1ceb615784aad9148d55",
+        "status": "pass",
+        "tsContractCasesPerRuntime": 41,
+        "windowsCenvCase": "C-ENV-01.windows-clean-x64",
+        "runtimeIdiomCasesPerRuntime": 19,
+        "hardeningCasesPerNode22AndBun": 11
+      }
+    }
+  },
+  "signedWindowsQualification": {
+    "runId": 47232227159,
+    "measuredHead": "8fad11df476d42afad403528f7d6404b833b0dd9",
+    "workflowHead": "0f0bfe7a867185b3c2f8d4df710e757fb6848a59",
+    "scope": "signed installed K9, full and negative QA, and source contracts",
+    "targets": {
+      "win32-arm64-msvc": {
+        "job": {
+          "jobId": 144702157850,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/job/144702157850",
+          "logBytes": 248471,
+          "logSha256": "9879b91e5808da64525ffea8eae3b75df5b21e6cb29ffd5a9560e485c243fff6"
+        },
+        "archive": {
+          "id": 15789578793,
+          "name": "omni-windows-qa-win32-arm64-msvc-8fad11df476d42afad403528f7d6404b833b0dd9",
+          "bytes": 5629629,
+          "sha256": "7721098c9e32e4e918500ac73012c8f6f0bad8839e0a20cfc9589e7a757b9ed6",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/artifacts/15789578793"
+        },
+        "receipt": {
+          "path": "qa/out/qa-ci/receipt.json",
+          "bytes": 101823,
+          "sha256": "e70c73fdba6d85f1b974caff449903f252d17feb67e42d80988d816aa9bf7eae"
+        },
+        "buildZip": {
+          "id": 15786958343,
+          "name": "omni-win32-arm64-msvc",
+          "bytes": 1964386,
+          "sha256": "630928c224049923576827e5f20e9aee8f6aa82ac9039ed1902e5b978c95c33a",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/artifacts/15786958343"
+        },
+        "npmZip": {
+          "id": 15787367692,
+          "name": "npm-win32-arm64-msvc",
+          "bytes": 2006208,
+          "sha256": "c3a51486ca9517d5fa967ec0a8259daa2c3ea291afcf20c8465f1028e960e5c4",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/artifacts/15787367692"
+        },
+        "qa": {
+          "full": {
+            "status": "fail",
+            "report": {
+              "path": "qa/out/qa-ci/full/report.json",
+              "bytes": 304726,
+              "sha256": "e2926bdd2a103438c1b80dc0e5487c9b776f97be2a89429b280b221329576133"
+            },
+            "k6": {
+              "rust": {
+                "status": "pass",
+                "warmups": 50,
+                "samples": 1000,
+                "deltas": {
+                  "fds": {
+                    "host": 0,
+                    "supervisor": 0
+                  },
+                  "rss_kb": {
+                    "host": -144,
+                    "supervisor": 8
+                  }
+                },
+                "defects": {
+                  "orphans": 0,
+                  "hung": false,
+                  "incomplete": 0,
+                  "lost": 0
+                }
+              },
+              "ts": {
+                "status": "pass",
+                "warmups": 50,
+                "samples": 1000,
+                "deltas": {
+                  "fds": {
+                    "host": 0,
+                    "supervisor": 0
+                  },
+                  "rss_kb": {
+                    "host": 3384,
+                    "supervisor": 4
+                  }
+                },
+                "defects": {
+                  "orphans": 0,
+                  "hung": false,
+                  "incomplete": 0,
+                  "lost": 0
+                }
+              }
+            }
+          },
+          "negative": {
+            "status": "fail",
+            "report": {
+              "path": "qa/out/qa-ci/negative/report.json",
+              "bytes": 261878,
+              "sha256": "38873a3dfa86473a6765d4cb4d63831f6b1172b5dea752c9cf555f13d203a57c"
+            },
+            "k6": {
+              "rust": {
+                "status": "pass",
+                "warmups": 50,
+                "samples": 1000,
+                "deltas": {
+                  "fds": {
+                    "host": 0,
+                    "supervisor": 0
+                  },
+                  "rss_kb": {
+                    "host": -184,
+                    "supervisor": 4
+                  }
+                },
+                "defects": {
+                  "orphans": 0,
+                  "hung": false,
+                  "incomplete": 0,
+                  "lost": 0
+                }
+              },
+              "ts": {
+                "status": "pass",
+                "warmups": 50,
+                "samples": 1000,
+                "deltas": {
+                  "fds": {
+                    "host": 0,
+                    "supervisor": 0
+                  },
+                  "rss_kb": {
+                    "host": 3428,
+                    "supervisor": 16
+                  }
+                },
+                "defects": {
+                  "orphans": 0,
+                  "hung": false,
+                  "incomplete": 0,
+                  "lost": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "win32-x64-msvc": {
+        "job": {
+          "jobId": 144702157935,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/job/144702157935",
+          "logBytes": 247502,
+          "logSha256": "f503e1e4e8f8f35ac143c00b62b7a16bb9d72e3b31797a57a375fe7d0a9bfd43"
+        },
+        "archive": {
+          "id": 15789696310,
+          "name": "omni-windows-qa-win32-x64-msvc-8fad11df476d42afad403528f7d6404b833b0dd9",
+          "bytes": 5972271,
+          "sha256": "b82d6d5a563caecf4f56ebd245607827285801e50396b4b24795fab3a874d18c",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/artifacts/15789696310"
+        },
+        "receipt": {
+          "path": "qa/out/qa-ci/receipt.json",
+          "bytes": 101690,
+          "sha256": "23240fd197be6c8e66389449c90b38814052fc05962271400a8d0373d0e09676"
+        },
+        "buildZip": {
+          "id": 15786174253,
+          "name": "omni-win32-x64-msvc",
+          "bytes": 2088204,
+          "sha256": "38c0529bafc3d49283badcd3876daa090d0ee09fd87b5388a97a297e40806c0c",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/artifacts/15786174253"
+        },
+        "npmZip": {
+          "id": 15787137833,
+          "name": "npm-win32-x64-msvc",
+          "bytes": 2129123,
+          "sha256": "0eec888c4b3b8862677e7a665151f20c40e0799385c77d22d8a17bd690bf6bcf",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232227159/artifacts/15787137833"
+        },
+        "qa": {
+          "full": {
+            "status": "fail",
+            "report": {
+              "path": "qa/out/qa-ci/full/report.json",
+              "bytes": 236415,
+              "sha256": "3d899edec6a37c1cead7a50c1fc9504afb500a96527ef0ea37e9e6e66621e286"
+            },
+            "k6": {
+              "rust": {
+                "status": "pass",
+                "warmups": 50,
+                "samples": 1000,
+                "deltas": {
+                  "fds": {
+                    "host": 0,
+                    "supervisor": 0
+                  },
+                  "rss_kb": {
+                    "host": 32,
+                    "supervisor": 220
+                  }
+                },
+                "defects": {
+                  "orphans": 0,
+                  "hung": false,
+                  "incomplete": 0,
+                  "lost": 0
+                }
+              },
+              "ts": {
+                "status": "pass",
+                "warmups": 50,
+                "samples": 1000,
+                "deltas": {
+                  "fds": {
+                    "host": 0,
+                    "supervisor": 0
+                  },
+                  "rss_kb": {
+                    "host": 700,
+                    "supervisor": 276
+                  }
+                },
+                "defects": {
+                  "orphans": 0,
+                  "hung": false,
+                  "incomplete": 0,
+                  "lost": 0
+                }
+              }
+            }
+          },
+          "negative": {
+            "status": "fail",
+            "report": {
+              "path": "qa/out/qa-ci/negative/report.json",
+              "bytes": 254520,
+              "sha256": "760bf16dd925bbe62e635746500224eea657acbb63ce4dbba2250cafe90d0d42"
+            },
+            "k6": {
+              "rust": {
+                "status": "pass",
+                "warmups": 50,
+                "samples": 1000,
+                "deltas": {
+                  "fds": {
+                    "host": 0,
+                    "supervisor": 0
+                  },
+                  "rss_kb": {
+                    "host": 104,
+                    "supervisor": 292
+                  }
+                },
+                "defects": {
+                  "orphans": 0,
+                  "hung": false,
+                  "incomplete": 0,
+                  "lost": 0
+                }
+              },
+              "ts": {
+                "status": "missing"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "nonqualifyingDiagnostics": [
+    {
+      "runId": 47232616309,
+      "phase": "watcher",
+      "targets": {
+        "X64": {
+          "control": "da87d358af61366e538acdd88faab539f832a4c0",
+          "variant": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "p50ControlUs": 38.6,
+          "p50VariantUs": 14.4,
+          "steadySamplesPerArm": 48,
+          "warmupsDiscarded": 8
+        },
+        "ARM64": {
+          "control": "da87d358af61366e538acdd88faab539f832a4c0",
+          "variant": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "p50ControlUs": 43.1,
+          "p50VariantUs": 8.7,
+          "steadySamplesPerArm": 48,
+          "warmupsDiscarded": 8
+        }
+      },
+      "archives": [
+        {
+          "id": 15788020141,
+          "name": "omni-windows-pid-control-arm64",
+          "sha256": "043be60e7d6bf992e4ebf1cb2e224e03f8dc2bfe99f3be0a9ee392d3b66a2494",
+          "bytes": 17261,
+          "workflowHead": "223accdb3dfcbb30d5f900b5c13781d81fe4483d",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232616309/artifacts/15788020141"
+        },
+        {
+          "id": 15786424049,
+          "name": "omni-windows-pid-control-x64",
+          "sha256": "8e5f44413b2bf8a6f94fb706d9a8fa07fb14823fa3012591517bc1d4a56df8e9",
+          "bytes": 17028,
+          "workflowHead": "223accdb3dfcbb30d5f900b5c13781d81fe4483d",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47232616309/artifacts/15786424049"
+        }
+      ],
+      "qualifying": false
+    },
+    {
+      "runId": 47233997816,
+      "phase": "supervisorEnv",
+      "targets": {
+        "X64": {
+          "control": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "variant": "512bdf441ffa77de02c336cd10a4a6066cccae14",
+          "p50ControlUs": 69.3,
+          "p50VariantUs": 40.0,
+          "steadySamplesPerArm": 48,
+          "warmupsDiscarded": 8
+        },
+        "ARM64": {
+          "control": "2ef539568e8f285ebcd154b374cff280f678cb95",
+          "variant": "512bdf441ffa77de02c336cd10a4a6066cccae14",
+          "p50ControlUs": 52.8,
+          "p50VariantUs": 24.2,
+          "steadySamplesPerArm": 48,
+          "warmupsDiscarded": 8
+        }
+      },
+      "archives": [
+        {
+          "id": 15787686875,
+          "name": "omni-windows-pid-control-arm64",
+          "sha256": "5ae87b4ba84b65c2355cb76e0a6769e355d718152d16af02c77caa11ac76995f",
+          "bytes": 17180,
+          "workflowHead": "db6739184a55e1c6563a8435f495e017eb274e80",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47233997816/artifacts/15787686875"
+        },
+        {
+          "id": 15787651767,
+          "name": "omni-windows-pid-control-x64",
+          "sha256": "874ee6695257030c2320d450f84b5dbf4f0642b51b4b0debbb8ea7902a886bef",
+          "bytes": 16835,
+          "workflowHead": "db6739184a55e1c6563a8435f495e017eb274e80",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47233997816/artifacts/15787651767"
+        }
+      ],
+      "qualifying": false
+    },
+    {
+      "runId": 47234768441,
+      "measuredHead": "199c67eac81ce8d0930d25c38a072d4183ca6679",
+      "target": "win32-x64-msvc",
+      "samples": 48,
+      "medianResidualUs": 113.3,
+      "medianPipeCrossingsUs": 36.1,
+      "medianPublicPidUs": 948.4,
+      "archives": [
+        {
+          "id": 15788821661,
+          "name": "omni-windows-wire-control-x64",
+          "sha256": "568fedb450e656edca8b323377551cc47c0e76efd28992341db52af8d8c6f60d",
+          "bytes": 15254,
+          "workflowHead": "08c33800e45b55234d438b053cbc0fe687c4678b",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47234768441/artifacts/15788821661"
+        }
+      ],
+      "qualifying": false
+    },
+    {
+      "runId": 47241169326,
+      "control": "199c67eac81ce8d0930d25c38a072d4183ca6679",
+      "variant": "4138f7825e3fa4a56c78aa487ba2428f10ca160e",
+      "samplesPerArm": 48,
+      "steadySamplesPerArm": 47,
+      "p50UsControlThenVariant": {
+        "x64": {
+          "supervisorEnv": [
+            46.4,
+            5.9
+          ],
+          "pid": [
+            1407.7,
+            1313.1
+          ],
+          "createProcess": [
+            797.5,
+            773.1
+          ]
+        },
+        "arm64": {
+          "supervisorEnv": [
+            20.3,
+            3.8
+          ],
+          "pid": [
+            1801.6,
+            1780.3
+          ],
+          "createProcess": [
+            1462.6,
+            1456.4
+          ]
+        }
+      },
+      "archives": [
+        {
+          "id": 15791767808,
+          "name": "omni-windows-pid-control-x64",
+          "sha256": "e62cd4103a06cdd64b5ac1a485e3ab2b03307483a101ab2a17638a9f3504291d",
+          "bytes": 30590,
+          "workflowHead": "38513f4a232f71eef87c6b1fce3c7de4050c74b6",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47241169326/artifacts/15791767808"
+        },
+        {
+          "id": 15790278978,
+          "name": "omni-windows-pid-control-arm64",
+          "sha256": "2f909645a0f6438b775d8db141268457bff4c7536cccad265d80295fa34c1854",
+          "bytes": 30280,
+          "workflowHead": "38513f4a232f71eef87c6b1fce3c7de4050c74b6",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47241169326/artifacts/15790278978"
+        }
+      ],
+      "qualifying": false
+    },
+    {
+      "runId": 47244192705,
+      "target": "win32-x64-msvc",
+      "diagnosticHead": "4d1a51ebda22aba128d4f7139c4bbb2c622d4978",
+      "packageHead": "8fad11df476d42afad403528f7d6404b833b0dd9",
+      "packageQAArtifactId": 15789696310,
+      "archive": {
+        "id": 15792411888,
+        "name": "omni-windows-workload-diagnostics-4d1a51ebda22aba128d4f7139c4bbb2c622d4978",
+        "sha256": "47793bb859598b916008661ff39124b2d65b01cada41a8bb86b311f2ee4218cd",
+        "bytes": 5632,
+        "workflowHead": "de3e59d48fd3263d389f0355b1148af286e3a2b8",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47244192705/artifacts/15792411888"
+      },
+      "members": [
+        {
+          "path": "windows-workload-identity/receipt.json",
+          "bytes": 1054,
+          "sha256": "ed6879d3d70141f7877649e7185271bec0481990438dfa9b1ac44c50c558b53e"
+        },
+        {
+          "path": "windows-editor-task-control/omni.json",
+          "bytes": 1040,
+          "sha256": "25880b9ebb13af4b427469b9220aa6df71bfa0ec931ccad88cccc7d58f38c28c"
+        },
+        {
+          "path": "windows-editor-task-control/std.json",
+          "bytes": 1037,
+          "sha256": "7bb6b022e0acaa58896c3008a55e3762201799569de85b31f745e501c7b652ba"
+        },
+        {
+          "path": "windows-editor-task-control/omni-null-stdio.json",
+          "bytes": 1005,
+          "sha256": "f769e361d9695e109b985fe37ae585bc2fc241a47c38253c7d75207e1c7c80f5"
+        },
+        {
+          "path": "windows-editor-task-control/std-null-stdio.json",
+          "bytes": 1002,
+          "sha256": "aec5b31d9d8714230434faeb53cfe37922ab3bb20b7c6e09d60c64c6396f6da6"
+        },
+        {
+          "path": "windows-node-repl-task-control/rust.json",
+          "bytes": 386,
+          "sha256": "e2dea6d50fdebf53ff07a9622b9a2257ffad967a3d0a0321f01f4c028121332d"
+        },
+        {
+          "path": "windows-node-repl-task-control/ts.json",
+          "bytes": 383,
+          "sha256": "85f62aa328b461bf46164552b2d2f93f783b2418658dee0ec7cc8a61af7d93f8"
+        }
+      ],
+      "taskMeasurements": {
+        "windows-editor-task-control/omni.json": {
+          "ms": 13500,
+          "hung": true
+        },
+        "windows-editor-task-control/std.json": {
+          "ms": 13503,
+          "hung": true
+        },
+        "windows-editor-task-control/omni-null-stdio.json": {
+          "ms": 135,
+          "hung": false
+        },
+        "windows-editor-task-control/std-null-stdio.json": {
+          "ms": 127,
+          "hung": false
+        },
+        "windows-node-repl-task-control/rust.json": {
+          "ms": 152,
+          "hung": false
+        },
+        "windows-node-repl-task-control/ts.json": {
+          "ms": 79,
+          "hung": false
+        }
+      },
+      "qualifying": false
+    },
+    {
+      "runId": 47239245437,
+      "scope": "traced macOS time to PID",
+      "targets": {
+        "arm64": {
+          "archive": {
+            "id": 15791465480,
+            "sha256": "b95bcf00e99ce44a04c6cf8db4e306209c0c13df780a4e60a3aef4151aac14dc",
+            "bytes": 43266,
+            "workflowHead": "facff2e5c2f4ef871ac94b39868169aedfaf9fec",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47239245437/artifacts/15791465480"
+          },
+          "arms": [
+            {
+              "source": {
+                "head": "379d9ea8be40c760697b6422043106cf757a3554",
+                "tree": "bc685252570235b796c23ac486c75966c1dfeed5",
+                "omniTree": "6098f50c4ceb757fb5d297411ce269d6c0734784",
+                "prefix": "native/omni"
+              },
+              "receipt": {
+                "path": "qa/out/macos-pid-phase/receipt.json",
+                "sha256": "2b739f1cacccdc228df8389c50f512643add681f2738805e40ec15e3e9e092d4"
+              },
+              "runtimes": {
+                "rust": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 896.1255,
+                    "stdlib": 432.604,
+                    "pairedOverhead": 410.875,
+                    "clientPrepare": 101.438,
+                    "posixSpawn": 321.7915
+                  },
+                  "rawPairs": {
+                    "path": "qa/out/macos-pid-phase/rust/pairs.json",
+                    "sha256": "bed85348d526642274294d6719dfe00b031c5d642464de8939248a868c750957"
+                  }
+                },
+                "node": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 1112.938,
+                    "stdlib": 787.687,
+                    "pairedOverhead": 253.791,
+                    "clientPrepare": 122.354,
+                    "posixSpawn": 254.3755
+                  },
+                  "rawPairs": {
+                    "path": "qa/out/macos-pid-phase/node/pairs.json",
+                    "sha256": "e0c6dcdbf884a4816421ca0c15be1d8b65b70886c15cc74421a71a7522ab0968"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "x64": {
+          "archive": {
+            "id": 15790352796,
+            "sha256": "7a6664a2089625afd4b29c6476c180abc33cf4cdba42f8b37a72656a2484c6f0",
+            "bytes": 48134,
+            "workflowHead": "facff2e5c2f4ef871ac94b39868169aedfaf9fec",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47239245437/artifacts/15790352796"
+          },
+          "arms": [
+            {
+              "source": {
+                "head": "379d9ea8be40c760697b6422043106cf757a3554",
+                "tree": "bc685252570235b796c23ac486c75966c1dfeed5",
+                "omniTree": "6098f50c4ceb757fb5d297411ce269d6c0734784",
+                "prefix": "native/omni"
+              },
+              "receipt": {
+                "path": "qa/out/macos-pid-phase/receipt.json",
+                "sha256": "be9b59de015ecae79c68ff40e1a815c05b43c00b3fd30a24875281d0ada4a1ab"
+              },
+              "runtimes": {
+                "rust": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 3909.451,
+                    "stdlib": 2851.718,
+                    "pairedOverhead": 1089.9275,
+                    "clientPrepare": 194.4695,
+                    "posixSpawn": 2887.864
+                  },
+                  "rawPairs": {
+                    "path": "qa/out/macos-pid-phase/rust/pairs.json",
+                    "sha256": "67f91973f759f7eb1bdb8492598e822a461fe5a1477af25b28d0199615622755"
+                  }
+                },
+                "node": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 3995.7765,
+                    "stdlib": 3328.417,
+                    "pairedOverhead": 636.775,
+                    "clientPrepare": 174.7725,
+                    "posixSpawn": 2372.9585
+                  },
+                  "rawPairs": {
+                    "path": "qa/out/macos-pid-phase/node/pairs.json",
+                    "sha256": "34ee785956afedf12a014d2598f9990224a9a8a11553fc4caabb110ea19a4ebf"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "qualifying": false
+    },
+    {
+      "runId": 47241169128,
+      "scope": "traced macOS time to PID",
+      "targets": {
+        "x64": {
+          "archive": {
+            "id": 15792280597,
+            "sha256": "3367c0dcc010548921087254b95665245eab11f0986d928e04d49c0e3ba5eb6d",
+            "bytes": 93685,
+            "workflowHead": "38513f4a232f71eef87c6b1fce3c7de4050c74b6",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47241169128/artifacts/15792280597"
+          },
+          "arms": [
+            {
+              "source": {
+                "head": "379d9ea8be40c760697b6422043106cf757a3554",
+                "tree": "bc685252570235b796c23ac486c75966c1dfeed5",
+                "omniTree": "6098f50c4ceb757fb5d297411ce269d6c0734784",
+                "prefix": "native/omni"
+              },
+              "receipt": {
+                "path": "native/omni/qa/out/macos-pid-phase/receipt.json",
+                "sha256": "e87c0f33ee17ec5b20e7c94ebe7cc2dc6b1acac130c4b7fc38154511ca0a407e"
+              },
+              "runtimes": {
+                "rust": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 3249.9915,
+                    "stdlib": 2644.6835,
+                    "pairedOverhead": 680.6895,
+                    "clientPrepare": 155.1435,
+                    "posixSpawn": 2502.4175
+                  },
+                  "rawPairs": {
+                    "path": "native/omni/qa/out/macos-pid-phase/rust/pairs.json",
+                    "sha256": "26b97e849ef88e76c9e66bbd784b277f8cd933a3355d888f6b13a36cc9d738ed"
+                  }
+                },
+                "node": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 3948.188,
+                    "stdlib": 3337.917,
+                    "pairedOverhead": 586.3815,
+                    "clientPrepare": 167.818,
+                    "posixSpawn": 2416.611
+                  },
+                  "rawPairs": {
+                    "path": "native/omni/qa/out/macos-pid-phase/node/pairs.json",
+                    "sha256": "531a4f610e626582a3ac5c44fde8b0e44b8442710eab4dd59412bccc45f649e2"
+                  }
+                }
+              }
+            },
+            {
+              "source": {
+                "head": "06aa6623a8dbf8cbb33fc67f9795e826634c985b",
+                "tree": "5a083ef547610ade0c509f487455ea918e7b8507",
+                "omniTree": "c2ec0d49b91216561755b11972a526d8af3fdee3",
+                "prefix": "native/omni"
+              },
+              "receipt": {
+                "path": "mac-variant/native/omni/qa/out/macos-pid-phase/receipt.json",
+                "sha256": "53fc194bc0327dacc8c9e41f0a5cda90ec869fb78c55501d588c886744e725a5"
+              },
+              "runtimes": {
+                "rust": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 2343.058,
+                    "stdlib": 2123.338,
+                    "pairedOverhead": 423.778,
+                    "clientPrepare": 124.671,
+                    "posixSpawn": 1550.174
+                  },
+                  "rawPairs": {
+                    "path": "mac-variant/native/omni/qa/out/macos-pid-phase/rust/pairs.json",
+                    "sha256": "3d87c0b0019b658ba7e6de06b99d071e189826876c2d8dd1a04a6e9dc5c66e66"
+                  }
+                },
+                "node": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 2364.2935,
+                    "stdlib": 1685.726,
+                    "pairedOverhead": 536.003,
+                    "clientPrepare": 144.0905,
+                    "posixSpawn": 1077.486
+                  },
+                  "rawPairs": {
+                    "path": "mac-variant/native/omni/qa/out/macos-pid-phase/node/pairs.json",
+                    "sha256": "0972650b648e796e9054b43400f00703d7e438f47f017b68b604ba1a426a2624"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "arm64": {
+          "archive": {
+            "id": 15791239231,
+            "sha256": "bd11e0f04e454a87be885c3a556f8fe6557eb7ba55f446867dd804737d48234d",
+            "bytes": 84347,
+            "workflowHead": "38513f4a232f71eef87c6b1fce3c7de4050c74b6",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47241169128/artifacts/15791239231"
+          },
+          "arms": [
+            {
+              "source": {
+                "head": "379d9ea8be40c760697b6422043106cf757a3554",
+                "tree": "bc685252570235b796c23ac486c75966c1dfeed5",
+                "omniTree": "6098f50c4ceb757fb5d297411ce269d6c0734784",
+                "prefix": "native/omni"
+              },
+              "receipt": {
+                "path": "native/omni/qa/out/macos-pid-phase/receipt.json",
+                "sha256": "06c2beb33182a5e78d1e5a0bba71fff718cc815b4ee53f2a9d406f96409a0f38"
+              },
+              "runtimes": {
+                "rust": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 1640.417,
+                    "stdlib": 1308.2705,
+                    "pairedOverhead": 371.1665,
+                    "clientPrepare": 79.9165,
+                    "posixSpawn": 1259.875
+                  },
+                  "rawPairs": {
+                    "path": "native/omni/qa/out/macos-pid-phase/rust/pairs.json",
+                    "sha256": "edf66bc776dc9bd643a926af3de27127106abc0c52168320329a93adefba81f7"
+                  }
+                },
+                "node": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 1935.375,
+                    "stdlib": 1704.6045,
+                    "pairedOverhead": 266.7085,
+                    "clientPrepare": 81.7705,
+                    "posixSpawn": 1212.396
+                  },
+                  "rawPairs": {
+                    "path": "native/omni/qa/out/macos-pid-phase/node/pairs.json",
+                    "sha256": "6644f2338d6408a3ab95bec827dbadb7ab2da4f80b2e25aedd8f7ab4311549c1"
+                  }
+                }
+              }
+            },
+            {
+              "source": {
+                "head": "06aa6623a8dbf8cbb33fc67f9795e826634c985b",
+                "tree": "5a083ef547610ade0c509f487455ea918e7b8507",
+                "omniTree": "c2ec0d49b91216561755b11972a526d8af3fdee3",
+                "prefix": "native/omni"
+              },
+              "receipt": {
+                "path": "mac-variant/native/omni/qa/out/macos-pid-phase/receipt.json",
+                "sha256": "343520d0a3e5342ade206035df4c60668c19691001fcf97640af5a8a077a1766"
+              },
+              "runtimes": {
+                "rust": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 1647.3335,
+                    "stdlib": 1294.8125,
+                    "pairedOverhead": 352.3745,
+                    "clientPrepare": 80.625,
+                    "posixSpawn": 1296.0835
+                  },
+                  "rawPairs": {
+                    "path": "mac-variant/native/omni/qa/out/macos-pid-phase/rust/pairs.json",
+                    "sha256": "68bf2bb2fa7953ea3ce736a69279353d70d83b4a4ba47b36e3908c7668b8439d"
+                  }
+                },
+                "node": {
+                  "pairs": 48,
+                  "steadyPairs": 40,
+                  "medianUs": {
+                    "omni": 2089.708,
+                    "stdlib": 1890.3125,
+                    "pairedOverhead": 265.2295,
+                    "clientPrepare": 85.208,
+                    "posixSpawn": 1268.7705
+                  },
+                  "rawPairs": {
+                    "path": "mac-variant/native/omni/qa/out/macos-pid-phase/node/pairs.json",
+                    "sha256": "e7ffe965acf4f80eac648514d7776ef0222045b3417fdc5c612e2871c29710d7"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "qualifying": false
+    }
+  ]
+}
