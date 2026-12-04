@@ -52,5 +52,16 @@ busca e origem de Memória, ações de Ownership, relações de Fatos e fechamen
 descarte de preparação. Fonte, execução, imagens e limites têm recibos próprios
 no PR #1869: **22/22 jornadas**, tipos de sete pacotes e guards aprovados na
 fonte `3b3662eb`. Foram inspecionados 12 PNGs, incluindo dois diagnósticos do
-baseline. A nomenclatura genérica da prévia Own segue registrada como pendência
+baseline. A nomenclatura genérica da prévia Own ficou registrada como pendência
 semântica; a qualificação permanece separada de uso humano e do aceite visual.
+
+A [rodada de arquivos locais de Ownership](UX-OWNERSHIP-FILES.md) parte de
+`740bcf88` e resolve essa pendência na fonte `96897fba`: entrada, título,
+etapas e recibos distinguem gravação local, publicação e entrega. O baseline
+reproduziu três falhas; a composição corrigida passou **25/25 jornadas**,
+tipos de sete pacotes e um teste de materialização nativa isolada, com 30
+asserções e nove spawns efetivos. O PR #1870 conserva fontes e recibos
+separados para UI com fixture, corpus de leitura e backend nativo. A tentativa
+de acesso pelo navegador retornou `ERR_CONNECTION_REFUSED` em
+`http://localhost:3000`; não houve nova jornada no Desktop instalado. Visual
+**NOT_ACCEPTED**, humanos **0/5**, C05 e performance mantêm seus estados.

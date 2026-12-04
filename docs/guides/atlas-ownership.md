@@ -45,8 +45,9 @@ After a write is requested, read the recorded outcome before deciding what to do
 | **Operation blocked** | The receipt records a block and shows its reason when supplied. It does not confirm changes. Review the available evidence before discarding the preparation and starting another one. |
 
 Close and reopen the panel to continue with the retained preparation. **Activity** lists the operation as
-**Local Ownership files** and can reopen its recorded identity, including when the current catalog is unavailable.
-Reopening a confirmed receipt does not revalidate the files' current content or write them again.
+**Local Ownership files** and can reopen its recorded identity. A direct operation link can restore that identity
+when the current catalog is unavailable. Reopening a confirmed receipt does not revalidate the files' current
+content or write them again.
 
 **Declare territory** is also available in this header when the project store is writable. Its form starts
 from the selected Ownership scope. These object-specific actions remain available in narrow windows.

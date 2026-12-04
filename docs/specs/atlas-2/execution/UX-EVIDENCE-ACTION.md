@@ -176,6 +176,12 @@ de significado. O próximo ajuste deve alinhar título e etapas ao tipo de
 operação, distinguindo materialização local, publicação e entrega, com seus
 recibos preservados. Não se declara a UX integralmente resolvida.
 
+**Acompanhamento posterior:** a [rodada de arquivos locais de Ownership](UX-OWNERSHIP-FILES.md)
+corrige essa nomenclatura na fonte `96897fba`, com baseline negativo e reteste
+próprios. Ela também corrige a confirmação falsa nos recibos desconhecido e
+bloqueado sem motivo. O registro acima conserva a observação histórica desta
+rodada; o aceite visual e humano permanece pendente.
+
 Os helpers podem reenquadrar títulos ou disclosures antes de capturar. Os pixels
 não comprovam a transição, o evento, a sessão, requests ou navegação de histórico;
 essas provas pertencem aos testes. Não houve aceite por diferença de pixels,

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "rule": "Each snapshot adds only .ci-run.json to the declared source; one push dispatch per snapshot.",
+  "requests": {
+    "baseline": {
+      "source": {
+        "sha": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+        "tree": "e3305c2b34950df10cb1e9f8db4a9d6a64b4d0e9",
+        "base": "740bcf88449c46bbc2eabfc8697460000afa8c43",
+        "local": "4daf87fa2e7f1bfcbaef510f3bf763ca062a1935"
+      },
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-ownership-write.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "requestBlob": "96a46283ff9e5cbe06170e03285a63017702e033",
+      "snapshot": "619e27a89fbc19f0475b1a50498f4beee4a2fd62",
+      "snapshotTree": "c8a865bade491973745e3b51cbe9846a266a6a1d",
+      "ref": "ci-run-linux-atlas-own-baseline-619e27a8"
+    },
+    "journeys": {
+      "purpose": "journeys",
+      "source": {
+        "sha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+        "tree": "cc3cebaa6dac8cd52d16700472bf04952056176c",
+        "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+        "local": "a180942f0a385386734eebf8110a5d0e67ee6582",
+        "base": "740bcf88449c46bbc2eabfc8697460000afa8c43"
+      },
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "e2e/orchestra/atlas-v2-coherence.spec.ts",
+          "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+          "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+          "e2e/orchestra/atlas-v2-ownership-write.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "requestBlob": "315827b28167cc0c237208a19aecf5d80afe8d02",
+      "snapshot": "f4a4207acbfd20088ee2ef09b8c9943922294071",
+      "snapshotTree": "5017d7416c26c03e0de77971fed5d78bd0aef5c1",
+      "ref": "ci-run-linux-atlas-own-journeys-f4a4207a"
+    },
+    "types": {
+      "purpose": "types",
+      "source": {
+        "sha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+        "tree": "cc3cebaa6dac8cd52d16700472bf04952056176c",
+        "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+        "local": "a180942f0a385386734eebf8110a5d0e67ee6582",
+        "base": "740bcf88449c46bbc2eabfc8697460000afa8c43"
+      },
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "requestBlob": "c4f7c9edcae9d36bf0c41ee42415a200504360d3",
+      "snapshot": "4fabb7edb821ff727a5b535afc6fd2abb6d9b972",
+      "snapshotTree": "3bbd3e55a6dca8217d024bd1c576fbdcdb7395f7",
+      "ref": "ci-run-linux-atlas-own-types-4fabb7ed"
+    },
+    "native": {
+      "purpose": "native",
+      "source": {
+        "sha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+        "tree": "cc3cebaa6dac8cd52d16700472bf04952056176c",
+        "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+        "local": "a180942f0a385386734eebf8110a5d0e67ee6582",
+        "base": "740bcf88449c46bbc2eabfc8697460000afa8c43"
+      },
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/atlas-host-publication.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "requestBlob": "c293a18e19ececc7ee794e80524402f9d5413ab7",
+      "snapshot": "f2ae1430840fbacb8d45c874e7ea5d0844cccfcc",
+      "snapshotTree": "c23ca042efeb7cab33f9bcb7749ed48df4811707",
+      "ref": "ci-run-linux-atlas-own-native-f2ae1430"
+    }
+  }
+}
