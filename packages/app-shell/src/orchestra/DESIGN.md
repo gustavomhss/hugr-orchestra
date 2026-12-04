@@ -428,7 +428,8 @@ the inspector and target disclosure state this distinction and expose the exact 
 with Back to the filtered list; at 520px, agent choices and record groups stack further. Activity records become
 one column at 600px. Ownership moves its supporting context below the document at 940px and stacks those
 context sections at 620px. At workspace widths of 700px or below, an open preparation takes the content area
-while the underlying view remains mounted. Closing it restores that view. At panel widths of 400px or below,
+while the underlying view remains mounted. Its body retains the measured height bound so **View next action**
+scrolls the decision into view while the heading and Close remain reachable. Closing it restores the underlying view. At panel widths of 400px or below,
 expanded prompt/file content has no nested maximum height. Preserve draft identity, pending outcomes and focus
 return when changing visibility. Review long documents and expanded evidence at 390px; breakpoint rules alone
 do not establish usability.

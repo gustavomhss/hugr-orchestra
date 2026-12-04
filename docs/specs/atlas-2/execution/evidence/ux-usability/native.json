@@ -1,0 +1,232 @@
+{
+  "runId": 47444152487,
+  "jobId": 145429196097,
+  "snapshot": "4e6f1b0bfd1ebe40089313285aa8e4c92a62ab73",
+  "stability": {
+    "schemaVersion": 1,
+    "result": "clean",
+    "admitted": true,
+    "executed": 2,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 2,
+    "unapproved": [],
+    "cases": [
+      {
+        "id": "7b5f28021b4d74368cda-96c0fdc2db7614eb8204",
+        "file": "e2e/orchestra/atlas-native-project-switch.spec.ts",
+        "title": "Atlas 2 keeps the selected native project and preparation after the previous server returns a late admission refusal @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "df70e368e9ec2b0d34f7-731b6b1352457467f1bf",
+        "file": "e2e/orchestra/atlas-ownership-native.spec.ts",
+        "title": "Atlas 2 writes reviewed Ownership files and recovers the historical receipt across browser and host restart without rewriting @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      }
+    ],
+    "sourceSha": "4e6f1b0bfd1ebe40089313285aa8e4c92a62ab73",
+    "runId": 47444152487,
+    "runAttempt": 1,
+    "shard": "local"
+  },
+  "ownership": {
+    "state": "COMPLETED",
+    "operationId": "e5232343-08a3-4b9b-b5ab-cc844bfa264f",
+    "sameOperationAtAllStages": true,
+    "discard": {
+      "operationId": "e5232343-08a3-4b9b-b5ab-cc844bfa264f",
+      "previewRemoved": true,
+      "afterDiscard": [
+        {
+          "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+          "bytes": 1395,
+          "sha256": "03895b6852b87b31ad3dd270179ddf6ee599d66877a965235e0a6f14c72694d5",
+          "inode": 5287874,
+          "modifiedMs": 1796425819270.3206
+        },
+        {
+          "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+          "bytes": 226,
+          "sha256": "2df1ad9d5c16ec63dea9f382601fc8cf3f9664d0b542b49763aa27e6650154ba",
+          "inode": 5287875,
+          "modifiedMs": 1796425818355.6934
+        },
+        {
+          "path": "OWN-SNAPSHOT.json",
+          "bytes": 1713,
+          "sha256": "9dd5b9ecd7ed12ff5569d4ad730f4b88fa50b76daaf35054e96fdf4db447f4f0",
+          "inode": 5287876,
+          "modifiedMs": 1796425818355.6934
+        }
+      ],
+      "allFileBytesAndStatUnchanged": true,
+      "newPrepareRequests": 0,
+      "newExecuteRequests": 0
+    },
+    "fingerprintComparisonWithAfterEdit": [
+      {
+        "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        "equalFields": {
+          "path": true,
+          "bytes": true,
+          "sha256": true,
+          "inode": true,
+          "modifiedMs": true
+        },
+        "isEditedControl": true
+      },
+      {
+        "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+        "equalFields": {
+          "path": true,
+          "bytes": true,
+          "sha256": true,
+          "inode": true,
+          "modifiedMs": true
+        },
+        "isEditedControl": false
+      },
+      {
+        "path": "OWN-SNAPSHOT.json",
+        "equalFields": {
+          "path": true,
+          "bytes": true,
+          "sha256": true,
+          "inode": true,
+          "modifiedMs": true
+        },
+        "isEditedControl": false
+      }
+    ],
+    "afterRestartEqualsAfterEdit": true,
+    "hostJournalEqualsPrevious": true,
+    "hostCounts": {
+      "prepare": 0,
+      "execute": 0,
+      "operationReads": 1,
+      "activityReads": 1,
+      "sessionMutations": 0
+    },
+    "originalHostCounts": {
+      "prepare": 1,
+      "execute": 1,
+      "operationReads": 2,
+      "activityReads": 2,
+      "sessionMutations": 0
+    },
+    "pageErrors": [],
+    "serverClosed": true,
+    "processRestart": "GRACEFUL_RESTART_QUALIFIED"
+  },
+  "projectSwitch": {
+    "state": "COMPLETED",
+    "nativeRefusal": {
+      "state": "blocked",
+      "reason": "preparation-unavailable",
+      "details": []
+    },
+    "navigationPreserved": true,
+    "secondProjectExecuteRequests": 0,
+    "noGeneratedFiles": true,
+    "beforeAfterPngIdentical": true,
+    "pageErrors": [],
+    "hostCounts": [
+      {
+        "prepare": 1,
+        "execute": 1,
+        "operationReads": 1,
+        "activityReads": 0,
+        "sessionMutations": 0
+      },
+      {
+        "prepare": 1,
+        "execute": 0,
+        "operationReads": 2,
+        "activityReads": 0,
+        "sessionMutations": 0
+      }
+    ],
+    "serverClosed": [
+      true,
+      true
+    ]
+  },
+  "screenshots": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "e4038ffa26c641eb2b96475b199234fef9306e53acd35ee84193db109bf3c80d",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "f10b8bcd4ad8bc33977604007e097086247eb07a7d077bba1b8ac2e231d0bf27",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "af430f7eba97c42989ebb0330e466e9575f1c5b76383fd59b092c7ac93a9846b",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "fc1d8dc219d13c1c8d5bae7d8fb8e9216e00a4e23f8f9f3a8c704e679ee7978a",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "fc1d8dc219d13c1c8d5bae7d8fb8e9216e00a4e23f8f9f3a8c704e679ee7978a",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-restarted-host-historical-recovery.png"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "a42b2e7c2c8d0236ffb60117d31f07e496e8f55ef63fd19bb3a5c60fbdcc8db8",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-confirmed-discard-explained.png"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "4a864ee0492a065711d064e39b1b45dab47ed94f5b06ace2b3954444cc2f2038",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-selected-project-before-late-response.png"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "4a864ee0492a065711d064e39b1b45dab47ed94f5b06ace2b3954444cc2f2038",
+      "matchesReceipt": true,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-selected-project-after-late-response.png"
+    }
+  ],
+  "productSource": "02b894b825caf5f962f161528f79fc1a3831744a",
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444152487",
+  "artifact": {
+    "id": 15899990514,
+    "bytes": 8140141,
+    "sha256": "4d2c4454c0dd37d3736b6f7d19c284dd4ba1397f31f04f9c234ff43a5e6680e2",
+    "matchesGitHubDigest": true
+  },
+  "reuse": {
+    "forSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "kind": "prior-qualified-evidence",
+    "basis": "The only product delta after the native run removes one CSS rule inside atlas-workspace(max-width:700px). Native flows and captured layouts are desktop1440; TypeScript, native handlers, tests and configuration are unchanged. No new native execution is claimed.",
+    "limits": "Does not establish mobile native operation or installed Desktop validation."
+  }
+}

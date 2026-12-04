@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequest": 1879,
+  "integrationReceipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1879",
+  "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+  "initialSource": "02b894b825caf5f962f161528f79fc1a3831744a",
+  "productSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+  "productTree": "74c2b38dafe46fe0966239018a8ab0fa9acb71ab",
+  "result": "TECHNICAL_SCOPE_QUALIFIED_WITH_DOCUMENTED_REUSE",
+  "initialQualification": "qualification.initial.json",
+  "sourceLineage": "source-lineage.json",
+  "ui": {
+    "runId": 47445903619,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47445903619",
+    "jobId": 145435165703,
+    "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "snapshot": "a513d6712b5e912aeffdb18e7f50bcb91c9e6e95",
+    "conclusion": "success",
+    "stats": {
+      "startTime": "2026-12-04T23:22:05.162Z",
+      "duration": 305969.593,
+      "expected": 46,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "stability": {
+      "result": "clean",
+      "admitted": true,
+      "executed": 46,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 46,
+      "unapproved": []
+    },
+    "geometry": {
+      "manifestCount": 41,
+      "captureCount": 357,
+      "geometryViolationCount": 0,
+      "browserErrorCount": 5,
+      "unexpectedEndpointCount": 0,
+      "expectedBrowserErrorCount": 5,
+      "unexpectedBrowserErrorCount": 0,
+      "allManifestAutomationCompleted": true
+    },
+    "geometryScope": "Existing harness checks for the 41 synthetic capture manifests; not a claim about all layouts or human usability.",
+    "artifact": {
+      "id": 15899358230,
+      "bytes": 221192197,
+      "sha256": "6717642cab23e62e86d3557c64339512a3cdd916d63eb37c95584fc41a1283aa",
+      "matchesGitHubDigest": true
+    },
+    "requestManifest": "a513d6712b5e912aeffdb18e7f50bcb91c9e6e95:.ci-run.json",
+    "logSha256": "5896fcc1a220777ca3821c8c74b728739996fa541038b76a489385f29247e69d",
+    "activityViewport": "activity-viewport.json"
+  },
+  "native": {
+    "runId": 47444152487,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444152487",
+    "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+    "snapshot": "4e6f1b0bfd1ebe40089313285aa8e4c92a62ab73",
+    "conclusion": "success",
+    "testsPassed": 2,
+    "testsFailed": 0,
+    "stability": {
+      "result": "clean",
+      "admitted": true,
+      "executed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 2
+    },
+    "reuse": {
+      "forSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "kind": "prior-qualified-evidence",
+      "basis": "The only product delta after the native run removes one CSS rule inside atlas-workspace(max-width:700px). Native flows and captured layouts are desktop1440; TypeScript, native handlers, tests and configuration are unchanged. No new native execution is claimed.",
+      "limits": "Does not establish mobile native operation or installed Desktop validation."
+    },
+    "receipt": "native.json"
+  },
+  "types": {
+    "lane": "types",
+    "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+    "snapshot": "5b080d33933e366c9862fbb596eac2d63caeb261",
+    "tree": "3d30283fececc9bcebf10e739ae768ec12c0594b",
+    "runId": 47444158052,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444158052",
+    "jobId": 145429215433,
+    "conclusion": "success",
+    "testsPassed": 1,
+    "testsFailed": 0,
+    "testFiles": 1,
+    "testNames": [
+      "combined Schema/Core/Client/Server/app/session-ui/ui types in CI"
+    ],
+    "durationSeconds": 94.38,
+    "suite": "./test-browser/lean-types.test.ts",
+    "scope": "One selected combined type qualification test. No separate type-task count is emitted by this job log.",
+    "logSha256": "509ccb71997249cdd0e9e0647fbe8646e9ae16f61a570eb7e63633cff405b942",
+    "reuse": {
+      "forSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "basis": "Only one narrow workspace CSS rule was deleted after this execution. TypeScript, tests, configuration and dependency graph are unchanged.",
+      "newExecutionClaimed": false
+    }
+  },
+  "palette": {
+    "schemaVersion": 1,
+    "lane": "palette",
+    "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "snapshot": "ea96168811767207305bdea347691afaf01f6852",
+    "tree": "5724cdd66d6b3c876d043dc7550169feda87132c",
+    "runId": 47445909085,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47445909085",
+    "jobId": 145435184001,
+    "conclusion": "success",
+    "testsPassed": 16,
+    "testsFailed": 0,
+    "expectCalls": 100,
+    "testFiles": 1,
+    "testNames": [
+      "Orchestra palettes > the shipped stylesheets are exactly the generator's output",
+      "Orchestra palettes > the picker offers Orchestra's own schemes and exactly the defined palettes",
+      "Orchestra palettes > graphite holds every text and syntax color at AA on the glass over the backdrop",
+      "Orchestra palettes > gruvbox holds every text and syntax color at AA on the glass over the backdrop",
+      "Orchestra palettes > github holds every text and syntax color at AA on the glass over the backdrop",
+      "Orchestra palettes > nord holds every text and syntax color at AA on the glass over the backdrop",
+      "Orchestra palettes > amoled holds every text and syntax color at AA on the glass over the backdrop",
+      "Orchestra palettes > the gate rejects a palette whose muted text drops below AA",
+      "Orchestra palettes > graphite keeps the hue of each of its roles",
+      "Orchestra palettes > gruvbox keeps the hue of each of its roles",
+      "Orchestra palettes > github keeps the hue of each of its roles",
+      "Orchestra palettes > nord keeps the hue of each of its roles",
+      "Orchestra palettes > amoled keeps the hue of each of its roles",
+      "Orchestra palettes > Orchestra Dark and Light hold every role color at AA, like the palettes",
+      "Orchestra palettes > the converter reads an inherited theme's colors into palette roles",
+      "Orchestra palettes > AMOLED paints true black behind its glass"
+    ],
+    "suite": "./src/orchestra/palette/palette.test.ts",
+    "scope": "Independent palette qualification; the generation collector is recorded separately in palette-generation.json.",
+    "logSha256": "d2f7e7e980af750b75129dbef105bb02a9025e0b5f0f29de7449667135c50751"
+  },
+  "paletteGeneration": {
+    "runId": 47445915688,
+    "snapshot": "10a6bfd6b007705ac7971e8035088e82679ff5ec",
+    "generatedFiles": 7,
+    "changedGeneratedFiles": 0,
+    "receipt": "palette-generation.json",
+    "classification": "collection, not the independent 16-test qualification"
+  },
+  "sourceGuards": [
+    {
+      "lane": "guards",
+      "runId": 47445847172,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47445847172",
+      "jobId": 145434982562,
+      "conclusion": "success",
+      "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+      "checkout": "601144ce9c829d261c59305e2a26ffd864443692",
+      "logSha256": "cf50a36a701296db1ff4e92b2929c92635e7621ee4e44941b93d063b47f15095",
+      "counts": {
+        "rules": 78,
+        "changedPaths": 32,
+        "gateFindings": 0,
+        "warnFindings": 0,
+        "errors": 0
+      }
+    },
+    {
+      "lane": "atlas-guard",
+      "runId": 47445847313,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47445847313",
+      "jobId": 145434983922,
+      "conclusion": "success",
+      "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+      "checkout": "601144ce9c829d261c59305e2a26ffd864443692",
+      "logSha256": "c04d443446b98a93555af9c71886e9f492645067cc350160e36e878ba7df4804",
+      "result": "No Own-anchored path changed; nothing to guard.",
+      "ownContractExecution": "skipped",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Detect Own-anchored changes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Install Atlas dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Build the Own snapshot contract",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Run the Own snapshot guard",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "finalPullRequestGuards": "See the PR checks and integration receipt for the final documentation head. Product source remains separately identified.",
+  "visual": {
+    "state": "REVIEWED_NO_BLOCKER_DEMONSTRATED_IN_SAMPLE",
+    "images": "images.json",
+    "report": "VISUAL-REVIEW.md",
+    "scope": "Independent agent inspection of 12 new PNGs and 3 prior reference PNGs; does not constitute human acceptance.",
+    "newImagesReviewed": 12,
+    "priorReferenceImagesReviewed": 3,
+    "newUiImages": 11,
+    "priorQualifiedNativeImages": 1,
+    "humanAcceptanceGranted": false,
+    "reportSha256": "af5540b811dd9621fffb6faab301201d3126378a242448e0cee224dccf63ee0a",
+    "limitations": [
+      "Filtered empty-state title is broader than its explanatory text.",
+      "Narrow search placeholder is truncated; technical vocabulary remains in some introductory content.",
+      "Long native file paths remain dense.",
+      "File lists and the expanded refusal reason are not visible in the selected action frames.",
+      "Frame11 does not show the session-discard explanation; that branch is covered by text/accessibility assertions, not by this visual sample."
+    ]
+  },
+  "acceptance": {
+    "ownerVisual": "USER_REJECTED / OPEN",
+    "humanSessionsCompleted": 0,
+    "humanSessionsRequired": 5,
+    "global": "NOT_GRANTED",
+    "protocol": {
+      "participants": 5,
+      "tasks": 2,
+      "minimumSuccessesPerTask": 4,
+      "maximumSecondsPerTask": 240,
+      "coachingAllowed": false,
+      "correctObjectRequired": true,
+      "correctEvidenceRequired": true
+    }
+  },
+  "limits": {
+    "C05": "CLOSED",
+    "performanceEngineering": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "newPerformanceMeasurement": false,
+    "installedDesktopValidated": false,
+    "release": false,
+    "deploy": false,
+    "wholeMonorepoSuiteClaimed": false,
+    "localProductExecution": false
+  }
+}

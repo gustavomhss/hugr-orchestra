@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequest": 1879,
+  "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+  "result": "UI_QUALIFICATION_FAILED",
+  "ui": {
+    "runId": 47444148457,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444148457",
+    "jobId": 145429182442,
+    "snapshot": "bb2c6112d7873fb9339add09141c3a9f8b1c956a",
+    "stats": {
+      "startTime": "2026-12-04T23:09:23.606Z",
+      "duration": 332301.228,
+      "expected": 45,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "stability": {
+      "result": "failed",
+      "admitted": false,
+      "executed": 46,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 46,
+      "unapproved": []
+    },
+    "artifact": {
+      "id": 15898159189,
+      "bytes": 227128920,
+      "sha256": "29bf741dcdb13cfa2615784aabd844ab8da1e81da09c9b91be6137e562225261",
+      "digestVerified": true
+    },
+    "failure": {
+      "file": "packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+      "line": 138,
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "groupFocusPassed": true,
+      "writeButtonViewportRatio": 0,
+      "timeoutMs": 10000,
+      "cause": "The new shortcut scrolled the panel body, while an existing narrow preparation rule removed its height bound. The focused action stayed outside the viewport.",
+      "fixSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+      "fix": "Remove only the narrow preparation max-block-size:none override; keep the original viewport assertion.",
+      "capture": {
+        "file": "initial-next-action-failure-390.png",
+        "sha256": "dd11336526a7e22b3ada037baa9a7ac6eaa739498fdaf19b5fea8cf4e675c276",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+        "meaning": "Incomplete capture taken after the failed assertion, paired with the log and trace; not a successful action capture."
+      }
+    }
+  },
+  "otherLanes": [
+    {
+      "lane": "types",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "snapshot": "5b080d33933e366c9862fbb596eac2d63caeb261",
+      "tree": "3d30283fececc9bcebf10e739ae768ec12c0594b",
+      "runId": 47444158052,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444158052",
+      "jobId": 145429215433,
+      "conclusion": "success",
+      "testsPassed": 1,
+      "testsFailed": 0,
+      "testFiles": 1,
+      "testNames": [
+        "combined Schema/Core/Client/Server/app/session-ui/ui types in CI"
+      ],
+      "durationSeconds": 94.38,
+      "suite": "./test-browser/lean-types.test.ts",
+      "scope": "One selected combined type qualification test. No separate type-task count is emitted by this job log.",
+      "logSha256": "509ccb71997249cdd0e9e0647fbe8646e9ae16f61a570eb7e63633cff405b942"
+    },
+    {
+      "lane": "palette",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "snapshot": "f86e6a5667a7a104660be6ca875cb185cc0f001c",
+      "tree": "6952e04c39dba2e54dd955a7c827ac3b05c2de1e",
+      "runId": 47444164318,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444164318",
+      "jobId": 145429237071,
+      "conclusion": "success",
+      "testsPassed": 16,
+      "testsFailed": 0,
+      "expectCalls": 100,
+      "testFiles": 1,
+      "testNames": [
+        "Orchestra palettes > the shipped stylesheets are exactly the generator's output",
+        "Orchestra palettes > the picker offers Orchestra's own schemes and exactly the defined palettes",
+        "Orchestra palettes > graphite holds every text and syntax color at AA on the glass over the backdrop",
+        "Orchestra palettes > gruvbox holds every text and syntax color at AA on the glass over the backdrop",
+        "Orchestra palettes > github holds every text and syntax color at AA on the glass over the backdrop",
+        "Orchestra palettes > nord holds every text and syntax color at AA on the glass over the backdrop",
+        "Orchestra palettes > amoled holds every text and syntax color at AA on the glass over the backdrop",
+        "Orchestra palettes > the gate rejects a palette whose muted text drops below AA",
+        "Orchestra palettes > graphite keeps the hue of each of its roles",
+        "Orchestra palettes > gruvbox keeps the hue of each of its roles",
+        "Orchestra palettes > github keeps the hue of each of its roles",
+        "Orchestra palettes > nord keeps the hue of each of its roles",
+        "Orchestra palettes > amoled keeps the hue of each of its roles",
+        "Orchestra palettes > Orchestra Dark and Light hold every role color at AA, like the palettes",
+        "Orchestra palettes > the converter reads an inherited theme's colors into palette roles",
+        "Orchestra palettes > AMOLED paints true black behind its glass"
+      ],
+      "suite": "./src/orchestra/palette/palette.test.ts",
+      "scope": "Independent palette qualification, not the temporary generation collector.",
+      "logSha256": "fe54d47d746e2effdd90214b6d2165ad99f6607b70db11c81b891e979690d19e"
+    },
+    {
+      "lane": "guards",
+      "runId": 47444114652,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444114652",
+      "jobId": 145429062987,
+      "conclusion": "success",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+      "checkout": "d2f5d03e1e889224a8a228b11342c08f9879b469",
+      "logSha256": "36a1e983982338c63bd4f0cc13f838fb9b2620cfc71add69e3de2497ef60991a",
+      "counts": {
+        "rules": 78,
+        "changedPaths": 32,
+        "gateFindings": 0,
+        "warnFindings": 0,
+        "errors": 0
+      }
+    },
+    {
+      "lane": "atlas-guard",
+      "runId": 47444114721,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47444114721",
+      "jobId": 145429062917,
+      "conclusion": "success",
+      "source": "02b894b825caf5f962f161528f79fc1a3831744a",
+      "base": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+      "checkout": "d2f5d03e1e889224a8a228b11342c08f9879b469",
+      "logSha256": "a318957f480978adc8470398599c27657d42b9f077f23bbc839546abcb32663e",
+      "result": "No Own-anchored path changed; nothing to guard.",
+      "ownContractExecution": "skipped",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Detect Own-anchored changes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Install Atlas dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Build the Own snapshot contract",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Run the Own snapshot guard",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "native": {
+    "runId": 47444152487,
+    "snapshot": "4e6f1b0bfd1ebe40089313285aa8e4c92a62ab73",
+    "testsPassed": 2,
+    "testsFailed": 0,
+    "receipt": "native.json"
+  },
+  "noClaim": "A passing subset is not a passing UI lane. This initial failure remains part of the record."
+}
