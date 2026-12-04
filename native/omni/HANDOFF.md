@@ -25,7 +25,9 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   São nove tarballs `0.1.0` com K9 aprovado nas 22 combinações aplicáveis. [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668) · [Matriz auditada](docs/evidence/qualification-2026-12-03/runs/4d5b8b/package-matrix.md)
 - **QA Windows x64** · O QA completo reprovou em dois handshakes TypeScript do console. O harness recompilou a
   fixture com o grafo completo depois do hash inicial e o controle negativo ficou sem execução. A preparação da
-  fixture foi corrigida no workflow manual. [Recibo do QA x64](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md)
+  fixture foi corrigida no workflow manual. A correção isolada do relógio nativo passou 8/8 handshakes e dois
+  testes de regressão. O QA completo e negativo da revisão de QA `2594e892` estão em execução.
+  [Recibo do QA x64](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md) · [Validação completa](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47252753701)
 
 ### Rodadas anteriores
 

@@ -44,3 +44,19 @@ The QA-A and K6 TypeScript runners send the same held-fixture `PinConsole` messa
 uses the native time when that message reaches the orchestrator, before CIM sampling. PID, lower bound,
 ancestry, conhost identity and the original deadlines still apply.
 
+## Verification of the corrections
+
+In [run 47251851753](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47251851753/job/144769333875),
+the QA fixture kept SHA-256 `bf4859f1ca4aba070e1d20a6003b046f145bb33d83a1b70c4f45ffee3dabb6b8`
+through both original build recipes. Both timing regression tests passed. All eight fixed-sample
+handshakes completed with the retained signed x64 K4 stage and no reported leftover. The diagnostic
+ZIP `15803066341` has SHA-256
+`059e6095c875aab780b9158a239e34405603dfd30e81c4d59b131cc26982d165`.
+[Verified diagnostic artifact](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47251851753/artifacts/15803066341)
+
+The isolated QA correction is [commit 2594e892](https://github.com/gustavomhss/hugr-orchestra/commit/2594e892d29aaae6db3f91cbd59d8e5da92dc871),
+whose changed file matches the verified diagnostic variant. A separate
+[original-workload run at 2594e892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47252753701)
+is running the complete Windows x64 QA and original negative control. Both follow-up runs leave original K4
+and the draft product head intact.
+
