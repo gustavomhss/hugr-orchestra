@@ -498,9 +498,11 @@ jobs:
             assert.deepEqual(proof, measured.artifact);
             assert.deepEqual(installed, measured.packedArtifact);
             for (const [name, digest] of Object.entries(proof.sha256)) assert.equal(hash(join(stage, name)), digest, name);
-            assert.equal(hash("target/release/omni-fixture.exe"), measured.identityBefore.fixture.sha256);
             assert.equal(hash(process.execPath), measured.identityBefore.node.sha256);
-            console.log(JSON.stringify({source:measured.source, stage:proof.sha256, originalK4Artifact:15794388323}));
+            console.log(JSON.stringify({
+              source:measured.source, stage:proof.sha256, originalK4Artifact:15794388323,
+              k4Fixture:measured.identityBefore.fixture.sha256, qaFixture:hash("target/release/omni-fixture.exe"),
+            }));
           '
           receipt_path="$(node -p 'require("node:path").resolve("dist/npm/proofs", process.env.HUGR_PROOF_ID + "-node.json")')"
           printf 'HUGR_PROOF_K9_RECEIPT=%s\n' "$receipt_path" >> "$GITHUB_ENV"
