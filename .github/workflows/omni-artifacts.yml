@@ -17,6 +17,7 @@ on:
         options:
           - static
           - macos-qa
+          - macos-packages
           - windows-qa
           - windows-qualification
           - windows-k4
@@ -35,7 +36,7 @@ permissions:
 jobs:
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: contains(fromJSON('["macos-qa","windows-qa","windows-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-qualification","windows-k4"]'), inputs.scope) && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -71,12 +72,12 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: contains(fromJSON('["macos-qa","windows-qa","windows-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
+    if: contains(fromJSON('["macos-qa","macos-packages","windows-qa","windows-qualification","windows-k4"]'), inputs.scope) && needs.canonical-main.result == 'success'
     strategy:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(inputs.scope == 'macos-qa' &&
+          ${{ fromJSON((inputs.scope == 'macos-qa' || inputs.scope == 'macos-packages') &&
             '[{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
               {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"}]' ||
             '[{"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
@@ -202,6 +203,7 @@ jobs:
 
       - name: Build the locked QA host and fixtures
         id: qa_build
+        if: inputs.scope != 'macos-packages'
         run: |
           cargo build --locked --release --workspace --bins
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
@@ -225,7 +227,7 @@ jobs:
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening
-        if: ${{ inputs.scope != 'windows-k4' && !cancelled() && steps.native_tools.outcome == 'success' }}
+        if: ${{ inputs.scope != 'windows-k4' && inputs.scope != 'macos-packages' && !cancelled() && steps.native_tools.outcome == 'success' }}
         run: |
           HUGR_NATIVE_CPU="$(node -p 'process.arch')"
           export HUGR_NATIVE_CPU
@@ -233,7 +235,7 @@ jobs:
           node scripts/ci.mjs --release --source-only
 
       - name: Keep native qualification evidence including failures
-        if: always()
+        if: ${{ always() && inputs.scope != 'macos-packages' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: omni-${{ inputs.scope }}-evidence-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
