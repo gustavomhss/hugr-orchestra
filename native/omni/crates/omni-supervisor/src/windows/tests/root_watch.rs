@@ -11,9 +11,20 @@ fn a_spare_exit_watcher_keeps_spawned_before_exited() {
     for (arg, code) in [("7", 7), ("42", 42)] {
         let (id, _) = looped.spawn(&["exit", arg], false);
         assert!(looped.sup.root_watch.has_spare());
-        assert!(!looped.seen.iter().any(|(_, msg)| matches!(msg, Msg::Exited { id: i, .. } if *i == id)));
+        assert!(
+            !looped
+                .seen
+                .iter()
+                .any(|(_, msg)| matches!(msg, Msg::Exited { id: i, .. } if *i == id))
+        );
         let (_, exited) = looped.until(|msg| matches!(msg, Msg::Exited { id: i, .. } if *i == id));
-        assert_eq!(exited, Msg::Exited { id, exit: Exit::Code(code) });
+        assert_eq!(
+            exited,
+            Msg::Exited {
+                id,
+                exit: Exit::Code(code)
+            }
+        );
         let stop = looped.stop(id, 0);
         looped.stopped(stop);
         let release = looped.request(|req| Msg::Release { req, id });
