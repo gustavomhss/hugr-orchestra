@@ -1303,7 +1303,10 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
         + ' bind separately published Relay document ' + checked['documentID'] + ' version '
         + checked['publishedVersionID'] + '. The original plan, CURRENT, workflow and all refusals remain historical. '
         'The new workflow retains the original six parameters, thirteen native permissions and two product write paths; '
-        'it adds immutable owner-baseline verification, the ignored-path watcher, and checks around the existing judge. '
+        'the operator retains immutable owner-baseline and ignored-path watcher observations as source and custody evidence only, '
+        'without adding their four verification commands to the product checklist. '
+        'The original blocking judge has explicit coercion and getter requirements; both original and TypeError C2 gates '
+        'remain mandatory before signing and before publication of the actual held candidate. '
         'The baseline SHA-256 is ' + proof['baseline']['sha256'] + '; the qualified control source SHA-256 is '
         + checked['sourceManifestSHA256'] + '; public-install provenance SHA-256 is ' + checked['publicInstallSHA256']
         + '. The independent reviewer must assess the actual published graph, custody, fresh C6 and all retained '

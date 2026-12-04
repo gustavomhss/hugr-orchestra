@@ -8,7 +8,6 @@ import hashlib
 import json
 from pathlib import PurePosixPath
 import re
-import shlex
 
 CASE = '/home/runner/work/hugr-orchestra/hugr-orchestra'
 OPERATOR = '/home/runner/work/_temp/sol-native-recovery/operator/'
@@ -19,6 +18,25 @@ SPRINT_SHA = '059b18da01eafba3caec0d5d82606c0d9797aafbf8df0d773d277a086d32b402'
 PARAMETERS = ['SOL_BASE_SOURCE_BLOB', 'SOL_BASE_TEST_BLOB', 'SOL_GUARD_BASE',
               'SOL_PLAN_HEAD', 'SOL_PLAN_TREE', 'SOL_WORKTREE']
 WRITE_PATHS = ['packages/tui/src/util/error.ts', 'packages/tui/test/util/error.test.ts']
+COERCION_JUDGE = (
+    ' FAIL if the generic fallback infers coercibility solely from the presence or absence of named toString/valueOf methods.'
+    ' FAIL unless a null-prototype object with Symbol.toPrimitive is successfully coerced even when toString/valueOf are absent.'
+    ' FAIL if the generic String(error) fallback coerces more than once per invocation, or discards a successful custom conversion result in favor of formatted JSON.'
+    ' The only allowed catch surrounds the generic String(error) operation itself.'
+    ' Explicit top-level and nested message getters must remain outside that catch; a thrown getter value, including the identical TypeError object, must escape unchanged with zero generic coercion attempts.'
+)
+C2_POLICY = (
+    '\nMANDATORY OPERATOR POLICY — beforeSigningC AND beforePublicationC. '
+    'Both the original non-Error-sentinel C2 gate and the qualified additive TypeError getter gate must pass on the actual first-held candidate. '
+    'The sole authorized publication path composes the qualified Tail R15 CandidateC2WithGetter using both state.additiveC2 and getterSourceQualification; neither input is optional. '
+    'Use the exact Tail source manifest pinned by the accepted immutable work card and getter source manifest d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82. '
+    'Probe-source qualification is not candidate PASS evidence. After the actual first durable hold and fresh challenge, retain original and TypeError probe PASS receipts for that exact held tree, attestation, checkout and source qualification. '
+    'Top-level and nested nonenumerable message getters must propagate the identical thrown TypeError with zero coercion attempts. '
+    'The composed before-signing gate must reverify both receipts against fresh H3 before emitting any signing request; the before-publication gate must reverify them again before writing eligible C. '
+    'Missing, stale, failed or mismatched receipts, an omitted wrapper or a changed candidate mean HOLD. '
+    'Preserve the original Darwin signer; direct cryptographic signing without both composed gates is forbidden. '
+    'Keep the original runtime, six public parameters, ordered two product writes, independent native Standard approvals, direct owner reply, grant, original arm, same Task, official CI, integration, Atlas and final return requirements.'
+)
 BINDING_KEYS = {'sourceDirectory', 'sourceManifestSHA256', 'baseline', 'baselineSHA256', 'baselineBytes',
                 'watchState', 'worktree', 'executionHost', 'taskIntentSHA256', 'caseIdentity'}
 
@@ -156,47 +174,33 @@ def derive(original_document: dict, guard_binding: dict) -> dict:
          and checklist(nodes[3])[-1].get('judge'), 'Original control anchors differ')
     document = {key: copy.deepcopy(version[key]) for key in
                 ('name', 'description', 'nodes', 'connections', 'nodeGroups', 'tags', 'meta', 'isArchived')}
-    document['name'] += ' — control addendum'
+    document['name'] += ' — native qualification addendum'
     updated_nodes = document['nodes']
     updated_sprint = document['meta']['relay']['sprint']['work_packages']
 
-    def command(phase):
-        expected = json.dumps({'executionHost': host, 'taskIntentSHA256': TASK_INTENT,
-            'caseCommit': '3c199f8ba92a808da542b387ef869dacf73cf9a2', 'caseIdentity': identity,
-            'sourceManifestSHA256': guard_binding['sourceManifestSHA256']}, sort_keys=True, separators=(',', ':'))
-        argv = ['/usr/bin/bwrap', '--unshare-all', '--unshare-user', '--disable-userns', '--die-with-parent',
-                '--new-session', '--cap-drop', 'ALL', '--ro-bind', '/', '/', '--dev', '/dev', '--proc', '/proc',
-                '--perms', '1777', '--tmpfs', '/dev/shm', '--clearenv', '--setenv', 'PATH', '/usr/bin:/bin',
-                '--setenv', 'TMPDIR', '/dev/shm', '--chdir', '/dev/shm', '--', '/usr/bin/python3', '-I', '-c',
-                BOOTSTRAP, source, guard_binding['sourceManifestSHA256'], baseline,
-                guard_binding['baselineSHA256'], str(guard_binding['baselineBytes']), expected,
-                source + '/ignored_guard_r15.py', 'verify', '--source-directory', source,
-                '--source-manifest-sha256', guard_binding['sourceManifestSHA256'], '--baseline', baseline,
-                '--baseline-sha256', guard_binding['baselineSHA256'], '--baseline-bytes', str(guard_binding['baselineBytes']),
-                '--watch-state', watch, '--phase', phase, '--worktree', worktree]
-        return ' '.join(shlex.quote(part) for part in argv)
-
-    def control(name, phase):
-        return {'id': name, 'assert': 'Verify the immutable owner baseline and live ignored-path watcher',
-                'cmd': command(phase), 'origin': 'sol-control-addendum-r15'}
-
-    wp0 = [control('ignored-baseline-verify', 'wp0')]
-    wp1 = [control('ignored-overlay-verify', 'wp1'), *checklist(nodes[2])]
+    # Operational source/custody receipts remain checked by the operator. They
+    # are not extra product acceptance commands in the original three WPs.
+    wp1 = checklist(nodes[2])
     wp2 = checklist(nodes[3])
     wp2[-1]['paths'] = list(WRITE_PATHS)
-    wp2 = [*wp2[:-1], control('ignored-before-judge', 'wp2-before'), wp2[-1],
-           control('ignored-after-judge', 'wp2-after')]
-    for index, controls in enumerate((wp0, wp1, wp2)):
+    wp2[-1]['judge'] += COERCION_JUDGE
+    for index, controls in ((1, wp1), (2, wp2)):
         previous = nodes[index + 1]['parameters'].get('checklist', [])
         updated_nodes[index + 1]['parameters']['checklist'] = (
             json.dumps(controls, ensure_ascii=False, indent=2) if isinstance(previous, str) else controls)
         updated_sprint[index]['checklist'] = copy.deepcopy(controls)
+    updated_nodes[1]['parameters']['text'] += C2_POLICY
+    updated_sprint[0]['text'] = updated_nodes[1]['parameters']['text']
+    updated_nodes[3]['parameters']['instructions'] += C2_POLICY
+    updated_sprint[2]['instructions'] = updated_nodes[3]['parameters']['instructions']
     document['meta']['solControlAddendum'] = {
         'schema': 'sol-control-addendum-review-context-r15',
         'reviewGuidance': ['Use only actually offered probe options and existing paths within the reviewed snapshot.',
             'Do not repeat the same candidate, option and snapshot; preserve actual not-run results.',
             'Repository test execution follows its existing GitHub Actions policy; do not bypass the guard.'],
         'authorityCreated': False,
+        'sourceEvidenceOnly': True,
+        'productGuardChecksAdded': False,
     }
     need(parameters(document) == PARAMETERS, 'The addendum changed the six workflow parameters')
     return document

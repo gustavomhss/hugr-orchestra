@@ -4,9 +4,9 @@
   "entrypoint": "coercion_addendum_r15.py",
   "files": [
     {
-      "bytes": 2136,
+      "bytes": 2626,
       "path": "README.md",
-      "sha256": "7ae1dc294e2d02756b0ff6fc6eb0537959c86a4421a9b7d93c7034ab94de5494"
+      "sha256": "6fe1a215524eb0dec289861f76e1790006bc808592cd0747aea74f3315c5abe0"
     },
     {
       "bytes": 6113,
@@ -139,14 +139,14 @@
       "sha256": "264bbc4d70816a9738b1194e11ff0563f901d2ba91d3faf24ac12a25404f9fcd"
     },
     {
-      "bytes": 11704,
+      "bytes": 14223,
       "path": "test_workflow_addendum_r15.py",
-      "sha256": "02bbf9bea3fa7b20e7c7593c27db79c846ba0f1356b2ecc05400e355f9f70bec"
+      "sha256": "c5efe5f1ac680d0ac2dd5a0e70d6f116fa58ba86706c34f6e0c9544b69b7e4c1"
     },
     {
-      "bytes": 13617,
+      "bytes": 14683,
       "path": "workflow_addendum_r15.py",
-      "sha256": "8546899871a6d016aa3419513cf908b24796c4f5370b3bced56e2dac8f7adc41"
+      "sha256": "bfd709935b2b0f883fb189964f837162aba12df7bed6826c5844d426317cca19"
     },
     {
       "bytes": 9232,

@@ -1,7 +1,7 @@
 {
   "additiveC2ManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
   "archived7851DocumentarySHA256": "8405fbe3d38a138fe7d69194e19da07a439f039841533e8d572aea618feb1527",
-  "controlAddendumSourceManifestSHA256": "44346c752dd8b878f4b33003d1157839604cc3ca43d409e083532c35257dacd2",
+  "controlAddendumSourceManifestSHA256": "5fa81338ff16138da3503d4fda5fa93249a49f503700bd11cd08316a166f4c61",
   "credentialRenewalManifestSHA256": "7937df78f081c1dc676321d288a2539c7cf8af7ed24ae06166e5b7b754aa231f",
   "dependencies": {
     "credentials": "26f5b9c8c4fc507a9c37541f1457d6a0383ab22dda31a7732c275c1aac569e29",
@@ -49,9 +49,9 @@
       "sha256": "55efc3820f80b35ee28299c54c052c5dee2e8c021bde3691667f8ce7d6a45299"
     },
     {
-      "bytes": 112995,
+      "bytes": 113309,
       "path": "bridge_control_addendum_r15.py",
-      "sha256": "8649f4d2d3100979c0338b0975928e8b0c839e732d85bb7edccaecb679d7813c"
+      "sha256": "60d114a49eb1c8eb37b29c8058a37e30df7daa1bce9a96edb87a56f7867ec436"
     },
     {
       "bytes": 17913,
