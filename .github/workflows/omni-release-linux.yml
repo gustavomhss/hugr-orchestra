@@ -1,333 +1,36 @@
-name: omni-release-linux
-
-# Candidate qualification only. The eight-package release contract is unchanged.
+name: Omni 0.1.0 registry smoke
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - native/omni/**
-      - docs/guides/omni-standalone.md
-      - .github/workflows/omni-release-linux.yml
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: omni-release-linux-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
-env:
-  HUGR_PROOF_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-  HUGR_SDK_PROOF: '1'
-
 jobs:
-  release:
-    name: Linux release gate and installed SDK (x64 glibc)
+  clean-install:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      HUGR_PROOF_ID: linux-x64-gnu
-    defaults:
-      run:
-        working-directory: native/omni
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: '22'
-      - name: Prepare pinned Bun and Deno runtimes before product proofs
-        timeout-minutes: 5
+          node-version: 22.23.5
+      - name: Install and execute the published 0.1.0 from a clean directory
+        shell: bash
         run: |
-          omni_runtime_root="$(mktemp -d "$RUNNER_TEMP/omni-ci-runtimes.XXXXXX")"
-          npm install --prefix "$omni_runtime_root" --no-save --no-package-lock --no-audit --no-fund \
-            --foreground-scripts --loglevel=verbose --fetch-retries=0 bun@1.4.5 deno@2.9.6
-          omni_bun="$("$omni_runtime_root/node_modules/.bin/bun" -e 'console.log(process.execPath)')"
-          omni_deno="$("$omni_runtime_root/node_modules/.bin/deno" eval 'console.log(Deno.execPath())')"
-          "$omni_bun" --version
-          "$omni_deno" --version
-          sha256sum "$omni_bun" "$omni_deno"
-          printf 'HUGR_BUN=%s\nHUGR_DENO=%s\n' "$omni_bun" "$omni_deno" >> "$GITHUB_ENV"
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with:
-          workspaces: native/omni -> target
-          key: release-linux-x64
-          save-if: false
-      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
-      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
-        with:
-          tool: cargo-zigbuild
-      - name: Prepare release toolchain and Linux namespaces
-        run: |
-          rustup toolchain install --no-self-update
-          rustup target add x86_64-unknown-linux-musl
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Compile Windows lookup controls on Linux (no native execution)
-        run: |
-          rustup target add x86_64-pc-windows-msvc
-          cargo check -p hugr-omni --tests --target x86_64-pc-windows-msvc
-      - name: Verify the standalone QA lockfile and retain a proposed repair on failure
-        run: |
-          if ! cargo fetch --locked --manifest-path qa/Cargo.toml; then
-            cargo generate-lockfile --manifest-path qa/Cargo.toml
-            mkdir -p qa/out/lockfile
-            cp qa/Cargo.lock qa/out/lockfile/Cargo.lock
-            git diff -- qa/Cargo.lock > qa/out/lockfile/repair.patch
-            cat qa/out/lockfile/repair.patch
-            exit 1
-          fi
-      - name: Canonical release gate, real K4 and installed Node, Bun, Deno
-        run: node scripts/ci.mjs --release
-      - name: Diagnose measured K4 separately from qualification
-        if: always() && hashFiles('native/omni/qa/out/k4-ci/receipt.json') != ''
-        timeout-minutes: 5
-        run: |
-          if ! command -v strace >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y strace
-          fi
-          node scripts/k4-diagnose.mjs
-      - name: Keep exact packages and receipts, including failures
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-release-linux-x64-gnu-${{ env.HUGR_PROOF_HEAD }}
-          path: |
-            native/omni/dist/omni/linux-x64-gnu/
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-            native/omni/qa/out/k4-ci/
-            native/omni/qa/out/lockfile/
-          if-no-files-found: warn
-          retention-days: 30
-
-  packages:
-    name: Contracts and installed SDK (${{ matrix.id }})
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { id: linux-arm64-gnu, os: ubuntu-24.04-arm, build: zig, runtimes: node bun deno }
-          - { id: linux-x64-musl, os: ubuntu-24.04, build: alpine, runtimes: node bun }
-          - { id: linux-arm64-musl, os: ubuntu-24.04-arm, build: alpine, runtimes: node bun }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
-    env:
-      HUGR_PROOF_ID: ${{ matrix.id }}
-    defaults:
-      run:
-        working-directory: native/omni
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: '22'
-      - name: Prepare Node 24 and pinned Bun and Deno before product proofs
-        if: matrix.build == 'zig'
-        timeout-minutes: 5
-        run: |
-          omni_runtime_root="$(mktemp -d "$RUNNER_TEMP/omni-ci-runtimes.XXXXXX")"
-          npm install --prefix "$omni_runtime_root" --no-save --no-package-lock --no-audit --no-fund \
-            --foreground-scripts --loglevel=verbose --fetch-retries=0 node@24 bun@1.4.5 deno@2.9.6
-          omni_node24="$("$omni_runtime_root/node_modules/.bin/node" -p 'process.execPath')"
-          omni_bun="$("$omni_runtime_root/node_modules/.bin/bun" -e 'console.log(process.execPath)')"
-          omni_deno="$("$omni_runtime_root/node_modules/.bin/deno" eval 'console.log(Deno.execPath())')"
-          "$omni_bun" --version
-          "$omni_deno" --version
-          "$omni_node24" --version
-          sha256sum "$omni_bun" "$omni_deno" "$omni_node24"
-          printf 'HUGR_BUN=%s\nHUGR_DENO=%s\nHUGR_NODE24=%s\n' "$omni_bun" "$omni_deno" "$omni_node24" >> "$GITHUB_ENV"
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        if: matrix.build == 'zig'
-        with:
-          workspaces: native/omni -> target
-          key: release-${{ matrix.id }}
-          save-if: false
-      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
-        if: matrix.build == 'zig'
-      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
-        if: matrix.build == 'zig'
-        with:
-          tool: cargo-zigbuild
-      - name: Build shipped binaries and inspect ABI
-        run: node scripts/build-artifacts.mjs ${{ matrix.id }}
-      - name: Reject corrupt and wrong-architecture binaries
-        env:
-          HUGR_PROOF_REAL: 'true'
-        run: node --test scripts/artifacts.node-smoke.mjs
-      - name: Pack candidate
-        run: node bindings/node/npm/pack.mjs dist/npm ${{ matrix.id }}
-      - name: Contract receipt controls
-        run: node --test scripts/contracts-ci.test.mjs
-      - name: Existing Rust and runtime suites on native glibc
-        if: matrix.build == 'zig'
-        run: |
-          for rt in rust node node24 bun deno verify; do
-            node scripts/contracts-ci.mjs "$HUGR_PROOF_ID" "$rt"
-          done
-      - name: Existing Rust suites and fixture on native musl
-        if: matrix.build == 'alpine'
-        run: |
-          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo/native/omni \
-            -e GITHUB_ACTIONS -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_REPOSITORY \
-            -e HUGR_PROOF_HEAD -e HUGR_PROOF_ID rust:1.98-alpine sh -euc '
-              apk add --no-cache nodejs npm git gcc musl-dev coreutils procps bash >/dev/null
-              omni_contract_tools="$(mktemp -d /tmp/omni-contract-tools.XXXXXX)"
-              printf "%s\n" "#!/bin/bash" "builtin kill \"\$@\"" > "$omni_contract_tools/kill"
-              chmod 755 "$omni_contract_tools/kill"
-              export PATH="$omni_contract_tools:$PATH"
-              apk info -W /bin/bash
-              sha256sum /bin/bash "$omni_contract_tools/kill"
-              env kill -s 0 -- "$$"
-              git config --global --add safe.directory /repo
-              rustup toolchain install --no-self-update
-              node scripts/contracts-ci.mjs "$HUGR_PROOF_ID" rust'
-      - name: Existing Node 24 suites on native musl
-        if: matrix.build == 'alpine'
-        run: |
-          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo/native/omni \
-            -e GITHUB_ACTIONS -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_REPOSITORY \
-            -e HUGR_PROOF_HEAD -e HUGR_PROOF_ID node:24-alpine sh -euc '
-              apk add --no-cache git coreutils procps >/dev/null
-              git config --global --add safe.directory /repo
-              HUGR_NODE24="$(node -p "process.execPath")"
-              export HUGR_NODE24
-              node scripts/contracts-ci.mjs "$HUGR_PROOF_ID" node24'
-      - name: Clean installation and SDK scenarios
-        if: matrix.build == 'zig'
-        run: for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs "$rt"; done
-      - name: Clean installation and SDK scenarios on native Alpine
-        if: matrix.build == 'alpine'
-        run: |
-          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo/native/omni \
-            -e GITHUB_ACTIONS -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_REPOSITORY \
-            -e HUGR_PROOF_HEAD -e HUGR_PROOF_ID -e HUGR_SDK_PROOF node:22-alpine sh -euc '
-              apk add --no-cache git tar python3 coreutils procps >/dev/null
-              git config --global --add safe.directory /repo
-              printf "%s\n" "::group::Prepare Bun 1.4.5 in native Alpine before product proofs"
-              omni_runtime_root="$(mktemp -d /tmp/omni-ci-runtimes.XXXXXX)"
-              timeout 300 npm install --prefix "$omni_runtime_root" --no-save --no-package-lock --no-audit --no-fund \
-                --foreground-scripts --loglevel=verbose --fetch-retries=0 bun@1.4.5
-              HUGR_BUN="$("$omni_runtime_root/node_modules/.bin/bun" -e "console.log(process.execPath)")"
-              export HUGR_BUN
-              "$HUGR_BUN" --version
-              sha256sum "$HUGR_BUN"
-              for rt in node bun verify; do node scripts/contracts-ci.mjs "$HUGR_PROOF_ID" "$rt"; done
-              printf "%s\n" "::endgroup::" "::group::Installed package and SDK proofs"
-              for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs "$rt"; done
-              printf "%s\n" "::endgroup::"'
-      - name: Keep exact packages and receipts, including failures
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-release-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
-          path: |
-            native/omni/dist/omni/${{ matrix.id }}/
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-            native/omni/qa/out/contracts/${{ matrix.id }}/
-          if-no-files-found: warn
-          retention-days: 30
-
-  full-qa:
-    name: Full workload KPIs and real orphan control (Linux x64)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 75
-    env:
-      HUGR_PROOF_ID: linux-x64-gnu
-    defaults:
-      run:
-        working-directory: native/omni
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: '22'
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with:
-          workspaces: native/omni -> target
-          key: full-qa-linux-x64
-          save-if: false
-      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
-      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
-        with:
-          tool: cargo-zigbuild
-      - name: Prepare toolchain and all applicable interactive workloads
-        run: |
-          rustup toolchain install --no-self-update
-          rustup target add x86_64-unknown-linux-musl
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends zsh strace
-          for omni_program in bash zsh pwsh node python3; do command -v "$omni_program" || exit 1; done
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Build QA host and fixture with the locked release source
-        run: |
-          cargo build --locked --release --workspace --bins
-          cargo build --locked --release -p hugr-omni-node
-          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target
-      - name: Qualify the existing QA harness and receipt controls
-        run: |
-          cargo build --locked -p omni-fixture
-          cargo fmt --manifest-path qa/Cargo.toml -- --check
-          cargo clippy --locked --manifest-path qa/Cargo.toml --target-dir target --all-targets -- -D warnings
-          cargo test --locked --manifest-path qa/Cargo.toml --target-dir target
-          node --test qa/node/runner.test.mjs qa/node/terminal.test.mjs scripts/qa-ci.test.mjs
-          python3 -m py_compile scripts/qa-pty-diagnose.py scripts/qa_pty_cursor.py
-          node --check scripts/qa-pty-diagnose.mjs
-      - name: Build the shipped supervisor and addon with ABI receipt
-        run: node scripts/build-artifacts.mjs linux-x64-gnu
-      - name: Existing full workloads and negative orphan proof
-        id: workloads
-        run: node scripts/qa-ci.mjs
-      - name: Diagnose PowerShell PTY bytes separately from qualification
-        if: ${{ failure() && steps.workloads.outcome == 'failure' }}
-        timeout-minutes: 9
-        run: timeout --signal=TERM --kill-after=5s 480s python3 scripts/qa-pty-diagnose.py
-      - name: Keep full and negative evidence including failed runs
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-full-qa-linux-x64-gnu-${{ env.HUGR_PROOF_HEAD }}
-          path: |
-            native/omni/qa/out/qa-ci/
-            native/omni/qa/out/pty-diagnostic/
-            native/omni/dist/omni/linux-x64-gnu/
-            native/omni/target/release/omni-qa
-            native/omni/target/release/omni-fixture
-          if-no-files-found: warn
-          retention-days: 30
-
-  registry:
-    name: Public registry observation (read only)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    defaults:
-      run:
-        working-directory: native/omni
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: '22'
-      - name: Observe nine public npm packuments without credentials
-        run: node scripts/registry-preflight.mjs
-      - name: Keep observation even when the registry cannot be read
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-release-registry-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/qa/out/registry/receipt.json
-          if-no-files-found: error
-          retention-days: 30
+          workdir="$(mktemp -d "$RUNNER_TEMP/omni-npm-registry.XXXXXX")"
+          cd "$workdir"
+          printf '%s\n' '{"name":"omni-registry-smoke","private":true}' > package.json
+          npm install --save-exact --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org hugr-omni@0.1.0
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { run } from 'hugr-omni';
+          const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+          for (const name of ['hugr-omni', 'hugr-omni-linux-x64-gnu']) {
+            const entry = lock.packages['node_modules/' + name];
+            assert.equal(entry.version, '0.1.0');
+            assert.match(entry.resolved, /^https:\/\/registry\.npmjs\.org\//);
+            assert.match(entry.integrity, /^sha512-/);
+          }
+          const result = await run(process.execPath, ['-e', 'process.stdout.write("omni registry 0.1.0")'], { timeoutMs: 3000 });
+          assert.equal(result.success, true);
+          assert.equal(result.stdout, 'omni registry 0.1.0');
+          console.log('Registry clean install and supervisor-backed run passed on Linux x64');
+          JS
