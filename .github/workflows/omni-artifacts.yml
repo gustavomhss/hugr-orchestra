@@ -1087,10 +1087,21 @@ jobs:
           rm "dist/npm/tarballs/hugr-omni-$version.tgz"
 
       - name: Download the canonical main tarball from this run
+        if: inputs.scope != 'macos-intel-qa-fixed'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: omni-canonical-main-${{ env.HUGR_PROOF_HEAD }}
           path: native/omni/dist/npm/tarballs/
+
+      - name: Recover the exact main tarball used by the original Mac Intel K4
+        if: inputs.scope == 'macos-intel-qa-fixed'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="$RUNNER_TEMP/omni-intel-k4-main.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15858533739/zip" > "$archive"
+          test "$(LC_ALL=C shasum -a 256 "$archive" | awk '{print $1}')" = 3866eb07f8244e436a4fe73509ad9c4e7b999f39e9ec45e5ff095ff50f1e62bf
+          unzip -p "$archive" hugr-omni-0.1.0.tgz > dist/npm/tarballs/hugr-omni-0.1.0.tgz
 
       - name: Require the canonical main and matching native tarball
         run: |
