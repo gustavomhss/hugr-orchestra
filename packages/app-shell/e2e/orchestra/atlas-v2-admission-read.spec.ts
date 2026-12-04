@@ -62,7 +62,7 @@ test("Atlas 2 does not turn a pre-admission lookup into a restoration failure af
     await preparation.locator(".ath-identities summary").click()
     await expect(preparation.locator(".ath-identities").getByText(SYNTHETIC.manifest, { exact: true })).toBeVisible()
     await expect(preparation.locator(".ath-identities").getByText("synthetic-governance", { exact: true })).toBeVisible()
-    const originalIdentity = await preparation.locator(".ath-identities dl").innerText()
+    const originalIdentity = await preparation.locator(".ath-identities dl").locator("dt, dd").allTextContents()
     const originalPrompt = await preparation.locator(".ath-prompt pre").innerText()
     const initialLookup = page.waitForResponse(
       (response) => response.request().method() === "GET" &&
@@ -96,7 +96,7 @@ test("Atlas 2 does not turn a pre-admission lookup into a restoration failure af
     const receipt = preparation.locator('.ath-receipt[data-state="unknown"]')
     await expect(receipt).toContainText(intent.operationId)
     await expect(receipt.locator("p")).toHaveText(reason)
-    await expect(preparation.locator(".ath-identities dl")).toHaveText(originalIdentity)
+    await expect(preparation.locator(".ath-identities dl").locator("dt, dd")).toHaveText(originalIdentity)
     await expect(preparation.locator(".ath-prompt pre")).toHaveText(originalPrompt)
     await expect(preparation.getByRole("button", { name: "Reconciliar operação", exact: true })).toBeEnabled()
     await expect(preparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
