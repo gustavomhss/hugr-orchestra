@@ -21,9 +21,11 @@ on:
           - windows-pid-control
           - windows-wire-control
           - native-source
+          - windows-workload-control
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   canonical-main:
@@ -309,6 +311,93 @@ jobs:
           npx -y node@24 -e 'require("node:assert/strict").equal(process.arch, process.env.HUGR_NATIVE_CPU); console.log(process.version, process.arch, process.execPath)'
       - name: Run canonical source contracts, runtime idioms and hardening
         run: node scripts/ci.mjs --release --source-only
+
+  windows-workload-control:
+    name: Diagnose exact Windows x64 workload failures
+    if: inputs.scope == 'windows-workload-control' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: windows-2022
+    timeout-minutes: 35
+    env:
+      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      HUGR_PROOF_ID: win32-x64-msvc
+      HUGR_PINNED_PACKAGE_HEAD: 8fad11df476d42afad403528f7d6404b833b0dd9
+    defaults:
+      run:
+        shell: bash
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.HUGR_PROOF_HEAD }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: omni-windows-qa-win32-x64-msvc-8fad11df476d42afad403528f7d6404b833b0dd9
+          path: native/omni/dist/observed
+          run-id: 47232227159
+          github-token: ${{ github.token }}
+      - name: Bind the staged bytes to the previously measured signed tarball
+        run: |
+          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+          test "$(node -p process.arch)" = x64
+          mkdir -p dist/omni qa/out/windows-workload-identity
+          cp -R "dist/observed/dist/omni/$HUGR_PROOF_ID" dist/omni/
+          node -e '
+            const assert = require("node:assert/strict");
+            const { createHash } = require("node:crypto");
+            const { execFileSync } = require("node:child_process");
+            const { readFileSync } = require("node:fs");
+            const id = process.env.HUGR_PROOF_ID;
+            const source = process.env.HUGR_PINNED_PACKAGE_HEAD;
+            const stage = "dist/omni/" + id;
+            const packed = "./dist/observed/dist/npm";
+            const proof = require("./" + stage + "/proof.json");
+            const receipts = ["node", "bun", "deno"].map(rt => require(packed + "/proofs/" + id + "-" + rt + ".json"));
+            const version = require("./bindings/node/package.json").version;
+            const tgz = "hugr-omni-" + id + "-" + version + ".tgz";
+            const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+            const files = ["hugr_omni.node", "hugr-omni-supervisor.exe", "hugr-omni-service.exe", "conpty.dll", "OpenConsole.exe", "LICENSE-Microsoft-ConPTY.txt"];
+            assert.equal(proof.source.headSHA, source);
+            assert.equal(proof.checks.vendorConpty.scope, "windows-distribution");
+            for (const name of files) {
+              const bytes = execFileSync("tar", ["-xzOf", tgz, "package/" + name], { cwd: packed + "/tarballs", maxBuffer: 16 * 1024 * 1024 });
+              const digest = hash(bytes);
+              assert.equal(hash(readFileSync(stage + "/" + name)), digest, name);
+              assert.equal(proof.sha256[name], digest, name);
+              for (const installed of receipts) {
+                assert.deepEqual(installed.source, proof.source);
+                assert.equal(installed.sha256[name], digest, name);
+              }
+            }
+            console.log(JSON.stringify({ qualifying: false, diagnosticSource: process.env.HUGR_PROOF_HEAD, packageSource: proof.source, artifact: 15789696310, sha256: proof.sha256 }));
+          ' | tee qa/out/windows-workload-identity/receipt.json
+      - name: Build the diagnostic QA harness and existing fixture
+        id: diag_build
+        run: |
+          rustup set default-host x86_64-pc-windows-msvc
+          rustup toolchain install --no-self-update
+          test "$(rustc -vV | sed -n 's/^host: //p')" = x86_64-pc-windows-msvc
+          cargo build --locked --release -p omni-fixture
+          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
+      - name: Run the original Rust and TypeScript Node REPL task in isolation
+        run: target/release/omni-qa.exe --diagnose-windows-node-repl
+      - name: Trace the original Rust editor task in each arm
+        if: ${{ !cancelled() && steps.diag_build.outcome == 'success' }}
+        run: target/release/omni-qa.exe --diagnose-windows-editor
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-windows-workload-diagnostics-${{ env.HUGR_PROOF_HEAD }}
+          path: |
+            native/omni/qa/out/windows-workload-identity/
+            native/omni/qa/out/windows-node-repl-task-control/
+            native/omni/qa/out/windows-editor-control/
+          if-no-files-found: warn
+          retention-days: 30
 
   windows-pid-control:
     name: Windows PID phase diagnostic (${{ matrix.cpu }})
