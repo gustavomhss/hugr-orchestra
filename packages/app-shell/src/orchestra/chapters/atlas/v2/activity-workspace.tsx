@@ -1,6 +1,6 @@
 import { createMemo, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
-import type { AtlasHostReceipt } from "@orchestra/schema/atlas-host"
+import type { AtlasHostPrepareInput, AtlasHostReceipt } from "@orchestra/schema/atlas-host"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "../atlas-context"
 import type { AtlasEvent } from "../atlas-model"
@@ -23,6 +23,7 @@ const FILTERS = [
 ] as const
 
 export type AtlasActivityWorkspaceProps = AtlasKnowledgeViewProps & {
+  preparation?: AtlasHostPrepareInput
   receipts?: readonly AtlasHostReceipt[]
   events?: readonly AtlasEvent[]
   receiptsAvailable?: boolean
@@ -279,7 +280,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
               investigationHref(
                 props.route,
                 "memory",
-                { ...memoryResumePatch(props.route, { member: id, taskId, eventId }), checkpoint: eventId },
+                { ...memoryResumePatch(props.route, { member: id, taskId, eventId }, props.preparation), checkpoint: eventId },
                 id + "/task/" + taskId,
               ),
             )

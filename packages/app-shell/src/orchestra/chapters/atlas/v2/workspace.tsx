@@ -569,6 +569,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               onAsk={ask}
               onPublishOwnership={publishOwnership}
               onResume={resume}
+              preparation={preparationInput()}
               onPrepare={prepare}
               onRefreshOwn={() => void refreshOwn()}
               onRefreshHostActivity={() => void refreshHostActivity()}

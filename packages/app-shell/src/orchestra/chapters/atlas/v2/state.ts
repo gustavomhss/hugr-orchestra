@@ -1,3 +1,4 @@
+import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
 import { atlasHref, type AtlasQueryPatch, type AtlasRoute, type AtlasViewId } from "../atlas-route"
 
 // Investigation context is URL-owned. A selected object is never an implicit scope or work target.
@@ -69,20 +70,29 @@ export function investigationHref(route: AtlasRoute, view: AtlasViewId, patch: A
 // A new memory origin releases only the resume's active URL binding. Its draft and
 // receipt remain recoverable through history. An incoming checkpoint may keep a
 // resume only when agent, task and durable event all identify that same origin.
+// A recorded operation owns its validated origin; leftover URL fields cannot describe it.
 export function memoryResumePatch(
   route: AtlasRoute,
   checkpoint?: { member: string; taskId: string; eventId: string },
+  preparation?: AtlasHostPrepareInput,
 ) {
   const query = route.query
-  if (query.hostKind !== "resume") return {}
+  const origin = query.hostOperation
+    ? preparation?.kind === "resume" ? preparation : undefined
+    : query.hostKind === "resume"
+      ? { mode: query.resumeMode, member: query.resumeMember, taskId: query.resumeTask, eventId: query.resumeEvent }
+      : undefined
+  if (query.hostOperation && preparation && preparation.kind !== "resume") return {}
+  if (!query.hostOperation && !origin) return {}
   if (
-    checkpoint &&
-    query.resumeMode !== "current-memory" &&
-    query.resumeMember === checkpoint.member &&
-    query.resumeTask === checkpoint.taskId &&
-    query.resumeEvent === checkpoint.eventId
+    checkpoint && origin &&
+    origin.mode !== "current-memory" &&
+    origin.member === checkpoint.member &&
+    origin.taskId === checkpoint.taskId &&
+    origin.eventId === checkpoint.eventId
   )
     return {}
+  // An unread historical operation cannot establish that it belongs to the new checkpoint.
   return {
     prepare: undefined,
     preparedRead: undefined,

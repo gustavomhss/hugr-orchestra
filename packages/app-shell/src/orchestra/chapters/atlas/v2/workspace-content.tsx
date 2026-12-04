@@ -12,6 +12,7 @@ import {
   type Resource,
 } from "solid-js"
 import { useLanguage } from "@/context/language"
+import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
 import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import { useAtlas } from "../atlas-context"
 import type { AtlasModel } from "../atlas-model"
@@ -54,6 +55,7 @@ type AtlasWorkspaceContentProps = AtlasViewProps & {
   panel: () => boolean
   own: Resource<Extract<AtlasOutput<"own">, { state: "ok" }>>
   hostActivity: Resource<Awaited<ReturnType<AtlasWorkspaceAPI["activity"]>>>
+  preparation?: AtlasHostPrepareInput
   api: AtlasWorkspaceAPI
   viewportCache: Map<string, ExplorerViewport>
   onSelect: (id: string) => void
@@ -312,6 +314,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
         </Match>
         <Match when={props.route.view === "memory"}>
           <AtlasMemoryWorkspace
+            preparation={props.preparation}
             onResume={props.onResume}
             model={props.model}
             route={props.route}
@@ -320,6 +323,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
         </Match>
         <Match when={props.route.view === "activity"}>
           <AtlasActivityWorkspace
+            preparation={props.preparation}
             receipts={!props.hostActivity.error ? props.hostActivity.latest?.receipts : undefined}
             receiptsAvailable={!props.hostActivity.error && !!props.hostActivity.latest}
             loading={props.hostActivity.loading}

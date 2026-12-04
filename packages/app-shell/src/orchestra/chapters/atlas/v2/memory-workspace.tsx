@@ -1,5 +1,6 @@
 import { createEffect, createMemo, For, Match, on, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
+import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
 import { agentKey } from "@/context/agent-identity"
 import { useLanguage } from "@/context/language"
 import { useSync } from "@/context/sync"
@@ -27,7 +28,10 @@ export type AtlasResumeSelection = {
 const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
 export function AtlasMemoryWorkspace(
   props: AtlasViewProps &
-    Pick<AtlasKnowledgeViewProps, "onOpenSource"> & { onResume?: (selection: AtlasResumeSelection) => void },
+    Pick<AtlasKnowledgeViewProps, "onOpenSource"> & {
+      preparation?: AtlasHostPrepareInput
+      onResume?: (selection: AtlasResumeSelection) => void
+    },
 ) {
   const atlas = useAtlas()
   const language = useLanguage()
@@ -92,7 +96,7 @@ export function AtlasMemoryWorkspace(
         "memory",
         {
           ...(unknownMember() || next !== member() || (id ?? "") !== taskId()
-            ? memoryResumePatch(props.route)
+            ? memoryResumePatch(props.route, undefined, props.preparation)
             : {}),
           checkpoint,
           memoryTab: tab === "tasks" && !id ? "tasks" : undefined,
@@ -207,7 +211,7 @@ export function AtlasMemoryWorkspace(
                             disabled={!memoryCheckpointKey(record)}
                             onClick={() => {
                               atlas.setQuery({
-                                ...(selected().record !== record ? memoryResumePatch(props.route) : {}),
+                                ...(selected().record !== record ? memoryResumePatch(props.route, undefined, props.preparation) : {}),
                                 checkpoint: memoryCheckpointKey(record),
                               })
                               if (elements.history) elements.history.open = false
