@@ -58,6 +58,10 @@ def open_project():
 def select_model():
     control, _, _ = g.observe(["Select model", DISPLAY_NAME], "stop-model-control", timeout=15)
     png, words, _ = g.capture("stop-select-model")
+    active = g.locate(words, DISPLAY_NAME, INPUT)
+    if active and g.locate(words, "Connect provider", INPUT) is None:
+        g.record(CASE, "Read the trusted project's selected local model in Chat", "pass", DISPLAY_NAME, png)
+        return
     trigger = g.locate(words, control, INPUT)
     if trigger is None:
         raise g.Blocked(f"The Chat model selector could not be identified ({png}).")
@@ -73,7 +77,13 @@ def select_model():
     deadline = time.monotonic() + 12
     while time.monotonic() < deadline:
         png, words, _ = g.capture("stop-select-qwen")
-        heading = g.locate(words, PROVIDER_NAME)
+        active_model = g.locate(words, DISPLAY_NAME, (trigger[0] - 90, trigger[1] - 12, trigger[0] + 185, trigger[1] + 12))
+        if active_model:
+            break
+        provider_region = (max(0, trigger[0] - 105), max(110, trigger[1] - 330), min(g.WIDTH, trigger[0] + 235), trigger[1] - 29)
+        heading = g.locate(words, PROVIDER_NAME, provider_region)
+        if heading is None:
+            heading = g.locate(g.crop_words(png, provider_region, scale=3, psm=6), PROVIDER_NAME, provider_region)
         if heading is not None:
             row = (max(0, heading[0] - 55), heading[1] + 16,
                    min(g.WIDTH, heading[0] + 237), heading[1] + 42)

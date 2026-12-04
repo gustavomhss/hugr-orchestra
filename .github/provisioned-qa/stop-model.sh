@@ -21,8 +21,10 @@ The project denies unrelated tools and asks before command execution.
 READ_ME
 cat > "$project/orchestra.json" <<CONFIG
 {
+  "model": "qa-ollama/$model",
   "agents": {
     "maestro": {
+      "model": "qa-ollama/$model",
       "system": "You operate a disposable Activity Monitor project with exact executable isolation. Copy the requested process_control JSON arguments verbatim. argv[0] MUST be the provided absolute path starting with /usr/bin/, including every slash. A basename like sleep or tail cannot start an isolated process. Do not add any properties. Report the actual tool result and leave the process running.",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
