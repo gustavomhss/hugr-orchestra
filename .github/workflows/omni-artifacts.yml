@@ -27,6 +27,7 @@ on:
           - windows-x64-console-verify
           - windows-x64-orphan-clock
           - windows-arm64-direct-conpty
+          - windows-arm64-conpty-compare
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -192,7 +193,7 @@ jobs:
 
   windows-arm64-direct-conpty:
     name: Independent Windows ARM64 legacy PowerShell terminal
-    if: inputs.scope == 'windows-arm64-direct-conpty' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: (inputs.scope == 'windows-arm64-direct-conpty' || inputs.scope == 'windows-arm64-conpty-compare') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: windows-11-arm
     timeout-minutes: 12
     env:
@@ -251,6 +252,7 @@ jobs:
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run unchanged PowerShell prompt and QA42 over native Win32 ConPTY
+        if: inputs.scope == 'windows-arm64-direct-conpty'
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           New-Item -ItemType Directory -Force 'qa/out' | Out-Null
@@ -275,10 +277,56 @@ jobs:
           $identity | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $out 'identity.json')
           Get-Content -Raw (Join-Path $out 'receipt.json')
           exit $diagnosticExit
+      - name: Build the matching stock Omni transport without the vendor ConPTY sidecars
+        if: inputs.scope == 'windows-arm64-conpty-compare'
+        run: |
+          cargo build --locked --release -p omni-supervisor --no-default-features --bin hugr-omni-supervisor
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --locked --release -p hugr-omni-node
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item target/release/hugr_omni_node.dll target/release/hugr_omni.node
+          if ((Test-Path target/release/conpty.dll) -or (Test-Path target/release/OpenConsole.exe)) { throw 'Unexpected vendor ConPTY sidecar' }
+      - name: Compare uninstrumented PowerShell in opposite orders on the same runner
+        if: inputs.scope == 'windows-arm64-conpty-compare'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $root = (Get-Location).Path
+          $out = Join-Path $root 'qa/out/windows-arm64-direct'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          $helper = Join-Path $env:RUNNER_TEMP 'omni-win32-direct-conpty.exe'
+          $powershell = (Get-Command powershell.exe -CommandType Application | Select-Object -First 1).Source
+          $qa = (Resolve-Path 'target/release/omni-qa.exe').Path
+          $env:HUGR_QA_SUPERVISOR = (Resolve-Path 'target/release/hugr-omni-supervisor.exe').Path
+          $env:HUGR_QA_ADDON = (Resolve-Path 'target/release/hugr_omni.node').Path
+          $cases = [ordered]@{'a-direct' = 'direct'; 'a-omni' = 'omni'; 'b-omni' = 'omni'; 'b-direct' = 'direct'}
+          $identity = [ordered]@{
+              qualifying = $false
+              source = $env:HUGR_PROOF_HEAD
+              diagnostic = $env:HUGR_DIAGNOSTIC_HEAD
+              helperSha256 = (Get-FileHash -Algorithm SHA256 $helper).Hash.ToLowerInvariant()
+              powershellSha256 = (Get-FileHash -Algorithm SHA256 $powershell).Hash.ToLowerInvariant()
+              supervisorSha256 = (Get-FileHash -Algorithm SHA256 $env:HUGR_QA_SUPERVISOR).Hash.ToLowerInvariant()
+              addonSha256 = (Get-FileHash -Algorithm SHA256 $env:HUGR_QA_ADDON).Hash.ToLowerInvariant()
+              workloadSha256 = (Get-FileHash -Algorithm SHA256 'qa/workloads/shells.json').Hash.ToLowerInvariant()
+          }
+          $identity | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $out 'identity.json')
+          $results = [ordered]@{}
+          foreach ($name in $cases.Keys) {
+              $env:HUGR_QA_DIRECT_TRANSPORT = $cases[$name]
+              $cell = Join-Path $out $name
+              & $qa --diagnose-arm64-direct-conpty $helper $powershell $cell
+              $diagnosticExit = $LASTEXITCODE
+              if ($diagnosticExit -notin @(0, 1) -or !(Test-Path (Join-Path $cell 'receipt.json'))) {
+                  throw ('Missing complete comparison cell ' + $name + ' with exit ' + $diagnosticExit)
+              }
+              $results[$name] = [ordered]@{transport = $env:HUGR_QA_DIRECT_TRANSPORT; exitCode = $diagnosticExit}
+          }
+          $results | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $out 'cases.json')
+          exit 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: omni-windows-arm64-direct-conpty
+          name: omni-${{ inputs.scope }}
           path: native/omni/qa/out/windows-arm64-direct/
           if-no-files-found: error
           retention-days: 30
