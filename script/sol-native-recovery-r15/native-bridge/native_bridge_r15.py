@@ -7,6 +7,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
+import subprocess
 import sys
 import types
 
@@ -190,6 +191,64 @@ def bound(args, name):
          'Exact retained input required: ' + name)
     return raw
 
+def sandbox_control_guard(env, factory, context, args):
+    """Run the qualified watcher comparison with the factory's read-only sandbox."""
+    control = env['controlAddendum']
+    need(env.get('controlInstalled') is True and sys.platform.startswith('linux') and
+         args.source_directory == control.CONTROL_SOURCE_DIRECTORY and
+         args.source_manifest_sha256 == context['manifestSHA256'] and
+         args.baseline == control.BASELINE_PATH and args.watch_state == control.WATCH_PATH and
+         args.worktree == env['common'].CASE and args.phase in ('wp0', 'wp1', 'wp2-before', 'wp2-after') and
+         re.fullmatch('[a-f0-9]{64}', args.baseline_sha256 or '') and
+         type(args.baseline_bytes) is int and 0 < args.baseline_bytes <= LIMIT,
+         'Exact installed control guard inputs required')
+    context['support'].recheck(context['records'])
+    raw = env['guard'].regular(Path(args.baseline), mode=0o400)
+    need(len(raw) == args.baseline_bytes and sha(raw) == args.baseline_sha256,
+         'Control baseline changed')
+    baseline = json.loads(raw)
+    expected = {'executionHost': env['campaign']['restoration']['executionHost'],
+                'taskIntentSHA256': factory.TASK_INTENT,
+                'caseCommit': '3c199f8ba92a808da542b387ef869dacf73cf9a2',
+                'caseIdentity': baseline['binding']['caseIdentity'],
+                'sourceManifestSHA256': context['manifestSHA256']}
+    expected_json = json.dumps(expected, sort_keys=True, separators=(',', ':'))
+    argv = ['/usr/bin/bwrap', '--unshare-all', '--unshare-user', '--disable-userns', '--die-with-parent',
+            '--new-session', '--cap-drop', 'ALL', '--ro-bind', '/', '/', '--dev', '/dev', '--proc', '/proc',
+            '--perms', '1777', '--tmpfs', '/dev/shm', '--clearenv', '--setenv', 'PATH', '/usr/bin:/bin',
+            '--setenv', 'TMPDIR', '/dev/shm', '--chdir', '/dev/shm', '--', '/usr/bin/python3', '-I', '-c',
+            factory.BOOTSTRAP, args.source_directory, args.source_manifest_sha256, args.baseline,
+            args.baseline_sha256, str(args.baseline_bytes), expected_json,
+            args.source_directory + '/ignored_guard_r15.py', 'verify', '--source-directory', args.source_directory,
+            '--source-manifest-sha256', args.source_manifest_sha256, '--baseline', args.baseline,
+            '--baseline-sha256', args.baseline_sha256, '--baseline-bytes', str(args.baseline_bytes),
+            '--watch-state', args.watch_state, '--phase', args.phase, '--worktree', args.worktree]
+    result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180, check=False)
+    if result.returncode != 0:
+        raise ValueError('R15 source: Qualified readonly control guard failed: returnCode=' + str(result.returncode)
+                         + ' stderrBytes=' + str(len(result.stderr)) + ' stderrSHA256=' + sha(result.stderr)
+                         + ' stderr=' + result.stderr[:4096].decode('utf-8', errors='replace'))
+    need(len(result.stdout) <= 1024 * 1024,
+         'Qualified readonly control guard failed: oversized stdout bytes=' + str(len(result.stdout))
+         + ' sha256=' + sha(result.stdout))
+    try:
+        value = json.loads(result.stdout)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError('R15 source: Qualified readonly control guard failed: malformed stdout bytes='
+                         + str(len(result.stdout)) + ' sha256=' + sha(result.stdout)) from error
+    need(type(value) is dict and set(value) == {'before', 'after', 'snapshotCompletedMonotonicNS'} and
+         type(value['before']) is dict and type(value['after']) is dict and
+         type(value['snapshotCompletedMonotonicNS']) is int and
+         type(value['before'].get('sequence')) is int and type(value['after'].get('sequence')) is int and
+         value['after']['sequence'] > value['before']['sequence'] and
+         type(value['after'].get('drainedMonotonicNS')) is int and
+         value['after']['drainedMonotonicNS'] > value['snapshotCompletedMonotonicNS'] and
+         all(item.get('dirty') is False and item.get('baselineSHA256') == args.baseline_sha256 and
+             item.get('sourceManifestSHA256') == args.source_manifest_sha256 for item in (value['before'], value['after'])),
+         'Actual watcher progress receipt required')
+    context['support'].recheck(context['records'])
+    return value
+
 def configure_control(env, control_directory, frozen_directory, getter_directory, *, require_installed=False):
     """Load the separately qualified control package from its pinned verified roster."""
     directory = Path(control_directory)
@@ -223,9 +282,9 @@ def configure_control(env, control_directory, frozen_directory, getter_directory
              'Control, frozen and getter source files must remain readonly')
     factory = load('r15_verified_control_factory', files['workflow_addendum_r15.py'], directory / 'workflow_addendum_r15.py')
     snapshot = load('r15_verified_control_snapshot', files['ignored_snapshot_r15.py'], directory / 'ignored_snapshot_r15.py')
-    control_guard = load('r15_verified_control_guard', files['ignored_guard_r15.py'], directory / 'ignored_guard_r15.py')
     env.update(controlSource=context, controlCoercion=coercion, controlFactory=factory,
-               controlSnapshot=snapshot, controlGuard=control_guard, controlInstalled=require_installed)
+               controlSnapshot=snapshot, controlInstalled=require_installed)
+    env['controlGuard'] = types.SimpleNamespace(verify=lambda args: sandbox_control_guard(env, factory, context, args))
     need('bridge_control_addendum_r15.py' in env['files'], 'Qualified native addendum verifier required')
     verifier = env['controlAddendum']
     env['readControlBaseline'] = lambda descriptor: env['guard'].regular(Path(descriptor['path']), mode=0o400)
