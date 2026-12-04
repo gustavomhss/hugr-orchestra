@@ -329,9 +329,13 @@ function GenesisDocumentNodes(props: { item: IndexedGenesisDocument; index: Inde
                 </ul>
                 <Show when={excerpt()} keyed>
                   {(evidence) => (
-                    <pre ref={(quote) => queueMicrotask(() => quote.isConnected && quote.scrollIntoView({ block: "nearest" }))}>
-                      {evidence.quote}
-                    </pre>
+                    <figure
+                      class="atg-quote"
+                      ref={(quote) => queueMicrotask(() => quote.isConnected && quote.scrollIntoView({ block: "nearest" }))}
+                    >
+                      <figcaption>{entry.path}:{evidence.start_line}–{evidence.end_line}</figcaption>
+                      <pre tabindex="0">{evidence.quote}</pre>
+                    </figure>
                   )}
                 </Show>
               </section>
