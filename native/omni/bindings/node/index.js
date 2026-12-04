@@ -147,19 +147,25 @@ function withEnv(options = {}) {
   if (options === null || typeof options !== "object" || (options.inheritEnv !== undefined && options.inheritEnv !== true)) return options;
   const own = options.env;
   if (own !== undefined && own !== null && typeof own !== "object") return options;
-  const fold = process.platform === "win32" ? (name) => name.toUpperCase() : (name) => name;
   const env = {};
-  const spelled = new Map();
+  const spelled = process.platform === "win32" ? new Map() : undefined;
   const put = (name, value) => {
-    const key = fold(name);
-    const before = spelled.get(key);
-    if (before !== undefined) delete env[before];
-    spelled.set(key, name);
+    if (spelled === undefined) {
+      // Explicit overrides still move an inherited key to its assignment position.
+      delete env[name];
+    } else {
+      const key = name.toUpperCase();
+      const before = spelled.get(key);
+      if (before !== undefined) delete env[before];
+      spelled.set(key, name);
+    }
     env[name] = value;
   };
   for (const [name, value] of Object.entries(process.env)) {
     // Names the OS cannot carry as variables (Windows' per-drive `=C:`) stay out.
-    if (typeof value === "string" && name !== "" && !name.includes("=") && !name.includes("\0")) put(name, value);
+    if (typeof value !== "string" || name === "" || name.includes("=") || name.includes("\0")) continue;
+    if (spelled === undefined) env[name] = value;
+    else put(name, value);
   }
   for (const name of Object.keys(own ?? {})) {
     if (own[name] !== undefined) put(name, own[name]);
