@@ -1,13 +1,14 @@
 .atw-perspectives {
   display: flex;
-  gap: 26px;
-  padding: 0 36px;
+  gap: 24px;
+  padding-inline: var(--atw-gutter);
   border-block-end: 1px solid var(--mx-line);
   overflow-x: auto;
   background: color-mix(in srgb, var(--mx-modal) 55%, transparent);
 }
 .atw-perspectives button {
-  padding: 17px 0 14px;
+  min-block-size: 44px;
+  padding: 9px 0 7px;
   border: 0;
   border-block-end: 2px solid transparent;
   background: transparent;
@@ -25,7 +26,6 @@
 }
 @container atlas-frame (max-width: 900px) {
   .atw-perspectives {
-    padding-inline: 22px;
     gap: 20px;
   }
 }

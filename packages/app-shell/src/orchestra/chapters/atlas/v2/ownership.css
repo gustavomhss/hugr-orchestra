@@ -1,3 +1,9 @@
+.atlas-v2.atv-ownership-page {
+  max-inline-size: var(--atw-page-width, 1240px);
+  margin-inline: auto;
+  padding: 28px var(--atw-gutter, 30px) 48px;
+}
+
 .atv-ownership-scope {
   display: flex;
   flex-wrap: wrap;
@@ -14,9 +20,10 @@
   max-inline-size: 1240px;
   margin-inline: auto;
   margin-block-end: 24px;
-  padding: 20px 24px;
+  padding: 16px var(--atw-section-gap, 24px);
   border: 1px solid var(--atv-line);
   border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
 }
 
 .atv-ownership-overview > .atv-margin-section + .atv-margin-section {

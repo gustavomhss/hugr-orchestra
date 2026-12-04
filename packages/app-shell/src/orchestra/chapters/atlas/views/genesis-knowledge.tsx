@@ -117,36 +117,33 @@ export function GenesisKnowledgeResults(props: { query: string; inline?: boolean
           <section class="atg-library-results">
             <Show when={!selected()}>
               <header class="atg-result-heading">
-                <h3>{language.t("orchestra.atlas.genesis.knowledge.count", { count: num(matches().length) })}</h3>
-                <Show when={index().observations}>
-                  <span>
-                    {index().observations === 1
-                      ? language.t("orchestra.atlas.genesis.knowledge.singleObservation")
-                      : language.t("orchestra.atlas.genesis.knowledge.observations", { count: num(index().observations) })}
-                  </span>
-                </Show>
+                <div>
+                  <h3>{language.t("orchestra.atlas.genesis.knowledge.count", { count: num(matches().length) })}</h3>
+                  <Show when={index().observations}>
+                    <span>
+                      {index().observations === 1
+                        ? language.t("orchestra.atlas.genesis.knowledge.singleObservation")
+                        : language.t("orchestra.atlas.genesis.knowledge.observations", { count: num(index().observations) })}
+                    </span>
+                  </Show>
+                </div>
+                <label class="atg-scope-filter">
+                  <span>{language.t("orchestra.atlas.genesis.knowledge.topic")}</span>
+                  <select
+                    value={query().gscope ?? ""}
+                    onChange={(event) => atlas.go(link({ ...clearSelection, gscope: event.currentTarget.value }))}
+                  >
+                    <option value="">{language.t("orchestra.atlas.explore.group.all")}</option>
+                    <For each={[...index().documentsByScope]}>
+                      {([scope, documents]) => (
+                        <option value={scope}>
+                          {language.t(scopeLabels[documents[0].document.scope])} ({num(documents.length)})
+                        </option>
+                      )}
+                    </For>
+                  </select>
+                </label>
               </header>
-              <nav class="at-typechips atg-scopes" aria-label={language.t("orchestra.atlas.genesis.knowledge.scopes")}>
-                <AtlasLink
-                  class={query().gscope ? "at-typechip" : "at-typechip on"}
-                  href={link({ ...clearSelection, gscope: "" })}
-                  current={!query().gscope}
-                >
-                  {language.t("orchestra.atlas.explore.group.all")}
-                </AtlasLink>
-                <For each={[...index().documentsByScope]}>
-                  {([scope, documents]) => (
-                    <AtlasLink
-                      class={query().gscope === scope ? "at-typechip on" : "at-typechip"}
-                      href={link({ ...clearSelection, gscope: scope })}
-                      current={query().gscope === scope}
-                    >
-                      {language.t(scopeLabels[documents[0].document.scope])} <span>{num(documents.length)}</span>
-                    </AtlasLink>
-                    )
-      }
-                </For>
-              </nav>
             </Show>
             <Show when={selected()} keyed>
               {(item) => (
@@ -331,7 +328,11 @@ function GenesisDocumentNodes(props: { item: IndexedGenesisDocument; index: Inde
                   </For>
                 </ul>
                 <Show when={excerpt()} keyed>
-                  {(evidence) => <pre>{evidence.quote}</pre>}
+                  {(evidence) => (
+                    <pre ref={(quote) => queueMicrotask(() => quote.isConnected && quote.scrollIntoView({ block: "nearest" }))}>
+                      {evidence.quote}
+                    </pre>
+                  )}
                 </Show>
               </section>
             )}

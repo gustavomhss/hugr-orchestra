@@ -50,10 +50,9 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
   return (
     <section class="atlas-v2 atk-page" data-atlas-v2="knowledge-library">
       <KnowledgeHeader
-        eyebrow={scope() === "." ? props.model.R.project : scope()}
+        eyebrow={scope() === "." ? undefined : scope()}
         title={language.t("orchestra.atlas.workspace.facts")}
         description={language.t("orchestra.atlas.knowledge.description")}
-        icon="fact"
         actions={
           <>
             <Show when={scope() !== "."}>

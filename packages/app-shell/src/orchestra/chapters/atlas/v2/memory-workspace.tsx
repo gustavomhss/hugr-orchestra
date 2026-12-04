@@ -89,10 +89,8 @@ export function AtlasMemoryWorkspace(
   return (
     <section class="atlas-v2 atk-page" data-atlas-v2="memory-workspace">
       <KnowledgeHeader
-        eyebrow={language.t("orchestra.atlas.v2.nav.operations")}
         title={language.t("orchestra.atlas.knowledge.memoryTitle")}
         description={language.t("orchestra.atlas.knowledge.memoryDescription")}
-        icon="memory"
       />
       <section class="atk-logbook" data-atlas-v2="project-logbook">
         <div class="atk-section-title">

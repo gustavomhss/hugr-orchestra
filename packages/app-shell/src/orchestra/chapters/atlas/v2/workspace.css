@@ -6,6 +6,9 @@
   --atw-line: var(--mx-line);
   --atw-line-strong: color-mix(in srgb, var(--mx-strong) 24%, transparent);
   --atw-paper: var(--mx-modal);
+  --atw-gutter: clamp(16px, 3cqi, 32px);
+  --atw-page-width: 1240px;
+  --atw-section-gap: 24px;
   container: atlas-frame / inline-size;
   flex-direction: column;
   min-inline-size: 0;

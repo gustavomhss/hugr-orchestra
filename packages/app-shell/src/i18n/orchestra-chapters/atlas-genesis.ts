@@ -1,6 +1,7 @@
 // Copy owned by the Atlas genesis view (A27). Keys: orchestra.atlas.genesis.<name>, English verbatim from specs/atlas-ui/mock.
 export const ATLAS_GENESIS_COPY = {
   "orchestra.atlas.genesis.knowledge.documents": "Documents",
+  "orchestra.atlas.genesis.knowledge.topic": "Topic",
   "orchestra.atlas.genesis.knowledge.subtitle": "Browse approved Genesis documents, observations and source excerpts.",
   "orchestra.atlas.genesis.knowledge.count": "{{count}} approved Genesis documents",
   "orchestra.atlas.genesis.knowledge.loading": "Verifying the Genesis knowledge index…",
@@ -269,6 +270,7 @@ export const ATLAS_GENESIS_COPY = {
 
 export const ATLAS_GENESIS_COPY_BR: Record<keyof typeof ATLAS_GENESIS_COPY, string> = {
   "orchestra.atlas.genesis.knowledge.documents": "Documentos",
+  "orchestra.atlas.genesis.knowledge.topic": "Tema",
   "orchestra.atlas.genesis.knowledge.subtitle": "Consulte documentos aprovados, observações e trechos de fontes do Genesis.",
   "orchestra.atlas.genesis.knowledge.count": "{{count}} documentos aprovados do Genesis",
   "orchestra.atlas.genesis.knowledge.loading": "Verificando o índice de conhecimento do Genesis…",

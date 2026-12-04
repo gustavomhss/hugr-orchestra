@@ -84,18 +84,10 @@ export function AtlasOwnershipDocument(
             <Icon name="back" />
             {language.t("orchestra.atlas.v2.back")}
           </button>
-          <div class="atv-title-line">
-            <span class="atv-page-icon">
-              <Icon name="fact" />
-            </span>
-            <div>
-              <span class="atv-eyebrow">{language.t("orchestra.atlas.v2.ownership")}</span>
-              <h1>{props.scope.title}</h1>
-              <div class="atv-ownership-scope">
-                <NodeKind node={props.scope} />
-                <code>{props.scope.path || props.scope.id}</code>
-              </div>
-            </div>
+          <h1>{language.t("orchestra.atlas.v2.ownership")}</h1>
+          <div class="atv-ownership-scope">
+            <NodeKind node={props.scope} />
+            <code>{props.scope.path && props.scope.path !== "." ? props.scope.path : props.scope.title}</code>
           </div>
         </div>
         <div class="atv-preparation" data-preparation-target={target().id}>

@@ -24,20 +24,22 @@ const STATES = {
 } as const
 
 export function KnowledgeHeader(props: {
-  eyebrow: string
+  eyebrow?: string
   title: string
   description: string
-  icon: AtlasIconName
+  icon?: AtlasIconName
   actions?: JSX.Element
 }) {
   return (
     <header class="atk-heading">
       <div class="atk-heading-main">
-        <span class="atk-heading-icon">
-          <Icon name={props.icon} />
-        </span>
+        <Show when={props.icon}>
+          {(name) => <span class="atk-heading-icon"><Icon name={name()} /></span>}
+        </Show>
         <div>
-          <span class="atv-eyebrow">{props.eyebrow}</span>
+          <Show when={props.eyebrow}>
+            <span class="atv-eyebrow">{props.eyebrow}</span>
+          </Show>
           <h1>{props.title}</h1>
           <p>{props.description}</p>
         </div>

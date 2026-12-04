@@ -1,8 +1,8 @@
 .atk-logbook {
-  padding: 20px 24px 4px;
+  padding: 16px var(--atw-section-gap, 24px) 4px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-modal);
+  background: var(--mx-raised);
 }
 .atk-logbook-entry {
   border-block-start: 1px solid var(--mx-line);
