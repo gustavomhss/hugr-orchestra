@@ -40,6 +40,9 @@ export default function AtlasPage(props: ChapterPageProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const route = createMemo(() => parseAtlasRoute(location.pathname, location.search))
+  const knowledgeView = () =>
+    route().view === "explore" &&
+    (route().query.surface === "knowledge" || (!route().query.surface && route().query.corpus === "genesis"))
   const host = createAtlasHostState()
   const controller = createAtlasController((error) => {
     if (error instanceof AtlasAPIError)
@@ -251,11 +254,10 @@ export default function AtlasPage(props: ChapterPageProps) {
             </Match>
             <Match
               when={
-                controller.state.empty &&
-                (route().view === "overview" || route().view === "explore") &&
-                (genesisKnowledge.loading ||
-                  genesisKnowledge()?.kind === "unavailable" ||
-                  genesisKnowledge()?.kind === "knowledge")
+                (controller.state.empty && route().view === "overview" && !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge") ||
+                (knowledgeView() &&
+                  (controller.state.empty ||
+                    (model() && (!model()?.R.catalog || model()?.R.catalog?.manifestId !== model()?.R.readManifest?.manifestId))))
               }
             >
               <GenesisKnowledgeOnly />

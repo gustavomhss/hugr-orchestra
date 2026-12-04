@@ -40,9 +40,14 @@ The object inspector also has an expandable relationship section. It opens indiv
 
 ## Read approved Genesis documents
 
-Open **Operations → Discovery** to read the approved Genesis collection alongside an indexed project. Its search matches document titles, keys, scopes, body text and input references. Expand a document to read its body, Genesis ROOT, manifest, artifact, result, receipt, source versions and evidence limits. Expand a review to inspect the original approval provenance.
+**Explore** opens **Knowledge**. Search for a document or observation, then open a result to read its preserved
+source excerpts. **Back to results** returns to the current search. The original approval and the source record
+remain available from the document.
 
-Genesis documents retain their own collection and identities. The project's facts remain available in **Facts**, and the structural catalogue remains available in **Explore**. If the Genesis index cannot be verified, Discovery reports that state and offers a retry; the Operations refresh action also reloads the collection.
+Open **Code map** for the repository structure, **Facts** for the project’s fact projection, **Memory** for its
+logbook, or **Ownership** for declared responsibility, policy and the ownership briefing. **Tools** contains
+queries, review, activity and operations. When the Genesis index cannot be verified, Knowledge shows its
+read status and offers a retry.
 
 ## Use the keyboard
 

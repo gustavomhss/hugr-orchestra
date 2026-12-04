@@ -35,12 +35,12 @@
   position: relative;
   z-index: 20;
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   flex: none;
   gap: 18px;
-  min-block-size: 68px;
-  padding: 12px 24px;
+  min-block-size: 54px;
+  padding: 7px 24px;
   border-block-end: 1px solid var(--atw-line, var(--mx-line));
   background: color-mix(in srgb, var(--mx-modal) 92%, transparent);
   font-family: var(--mx-sans);
@@ -98,22 +98,11 @@
   color: var(--mx-blue);
 }
 .atw-nav-primary,
-.atw-nav-operate,
 .atw-nav-secondary {
   display: flex;
   align-items: center;
   gap: 3px;
   min-inline-size: 0;
-}
-.atw-nav-operate {
-  padding-inline-start: 15px;
-  border-inline-start: 1px solid var(--mx-line);
-}
-.atw-nav-group-label {
-  margin-inline-end: 5px;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-sm);
-  line-height: 1.5;
 }
 .atw-nav-secondary {
   gap: 5px;
@@ -162,35 +151,16 @@
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-sm) / 1.4 var(--mx-mono);
 }
-.atw-nav-operation {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-block-size: 36px;
-  padding: 7px 9px;
-  border-radius: var(--orchestra-radius-sm);
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-lg);
-  line-height: 1.5;
-  white-space: nowrap;
-}
-.atw-nav-operation:hover,
-.atw-nav-operation[aria-current="page"] {
-  background: var(--mx-soft);
-  color: var(--mx-strong);
-}
-.atw-nav-operation[aria-current="page"] > .wf-ic {
-  color: var(--mx-blue);
-}
 .atw-nav-help {
   position: relative;
 }
 .atw-nav-help > summary {
-  display: grid;
-  place-items: center;
-  inline-size: 34px;
-  block-size: 36px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding-inline: 10px;
+  font-size: var(--orchestra-font-size-lg);
   border: 1px solid transparent;
   border-radius: var(--orchestra-radius-sm);
   color: var(--mx-dim);
@@ -1031,70 +1001,24 @@
   margin-inline-start: auto;
 }
 
-@container atlas-frame (max-width: 1200px) {
-  .atw-navigation {
-    gap: 14px;
-    padding-inline: 22px;
-  }
-  .atw-nav-link {
-    gap: 6px;
-    padding-inline: 8px;
-  }
-  .atw-nav-group-label {
-    display: none;
-  }
-}
 @container atlas-frame (max-width: 1060px) {
   .atw-navigation {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 7px 18px;
-    padding-block: 12px 10px;
-  }
-  .atw-nav-brand {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .atw-nav-primary {
-    grid-column: 2;
-    grid-row: 1;
+    gap: 12px;
+    padding-inline: 20px;
   }
   .atw-nav-primary .atw-nav-link > .wf-ic {
     display: none;
-  }
-  .atw-nav-secondary {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .atw-nav-operate {
-    grid-column: 2 / -1;
-    grid-row: 2;
-    justify-self: start;
-    gap: 3px;
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
-  .atw-nav-operate .atw-nav-link {
-    min-block-size: 32px;
-    padding-block: 5px;
-  }
-  .atw-nav-group-label {
-    display: block;
-    margin-inline: 8px 7px;
   }
   .atw-panel,
   .atw-inspector {
     max-block-size: calc(100dvh - 250px);
   }
 }
-@container atlas-frame (max-width: 700px) {
+@container atlas-frame (max-width: 580px) {
   .atw-navigation {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px 10px;
-    padding: 6px 16px;
-  }
-  .atw-nav-brand {
-    grid-column: 1;
-    grid-row: 1;
+    gap: 4px 8px;
+    padding: 6px 12px;
   }
   .atw-nav-secondary {
     grid-column: 2;
@@ -1103,39 +1027,11 @@
   .atw-nav-primary {
     grid-column: 1 / -1;
     grid-row: 2;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    inline-size: 100%;
-  }
-  .atw-nav-operate {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    inline-size: 100%;
-  }
-  .atw-nav-group-label {
-    display: none;
+    overflow-x: auto;
   }
   .atw-nav-primary .atw-nav-link {
-    gap: 6px;
+    flex: 1 0 auto;
     padding-inline: 7px;
-  }
-}
-@container atlas-frame (max-width: 440px) {
-  .atw-nav-primary .atw-nav-link {
-    flex-direction: column;
-    gap: 5px;
-    padding-block: 8px;
-  }
-  .atw-nav-operate {
-    inline-size: 100%;
-    justify-content: space-between;
-    gap: 2px;
-  }
-  .atw-nav-operate .atw-nav-link {
-    gap: 5px;
-    padding-inline: 5px;
   }
 }
 @container atlas-workspace (max-width: 1050px) {

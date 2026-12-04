@@ -132,10 +132,7 @@
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-lg) / 1.7 var(--mx-sans);
 }
-.athome-intent-number {
-  color: var(--mx-dim);
-  font: 400 var(--orchestra-font-size-xs) / 1 var(--mx-mono);
-}
+
 .athome-intent > .wf-ic {
   color: var(--mx-dim);
 }
@@ -278,9 +275,6 @@
   .athome-aside {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 26px;
-  }
-  .athome-intent-number {
-    display: none;
   }
 }
 @container atlas-home (max-width: 580px) {

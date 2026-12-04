@@ -398,6 +398,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         limitation: "New empty projection; current read only, no published ownership or human acceptance asserted." }
       checkpoint()
       await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="explore"]').click()
+      await page.locator('[data-atlas-perspective="screens"]').click()
       await expect(page.locator('[data-atlas-v2="screen-workspace"]')).toBeVisible()
     })
 

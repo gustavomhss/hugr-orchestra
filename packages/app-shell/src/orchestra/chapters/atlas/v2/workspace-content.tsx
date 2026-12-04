@@ -234,12 +234,8 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
                   </p>
                 )}
               </Show>
-              <Show when={props.own.loading}>
-                <p class="atw-status" role="status">
-                  {language.t("orchestra.atlas.v2.read.loading")}
-                </p>
-              </Show>
               <AtlasOwnershipDocument
+                loading={props.own.loading}
                 scope={owned().scope}
                 {...props.current().ownership(props.ownId())}
                 onPublish={props.onPublishOwnership}

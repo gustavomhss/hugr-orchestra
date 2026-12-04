@@ -1,3 +1,88 @@
+.atk-logbook {
+  padding: 20px 24px 4px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+}
+.atk-logbook-entry {
+  border-block-start: 1px solid var(--mx-line);
+}
+.atk-logbook-entry > summary,
+.atk-member-memory > summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+:is(.atk-logbook-entry, .atk-member-memory) > summary::-webkit-details-marker {
+  display: none;
+}
+.atk-logbook-entry > summary > span {
+  min-inline-size: 0;
+}
+.atk-logbook-entry > summary strong,
+.atlas-v2 .atk-logbook-entry > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.atk-logbook-entry > summary strong {
+  display: block;
+  font-size: var(--atv-control);
+  font-weight: 550;
+  line-height: 1.55;
+}
+.atk-logbook-entry:not([open]) > summary strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.atk-logbook-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+  overflow-wrap: anywhere;
+}
+.atlas-v2 .atk-logbook-entry > p {
+  margin-block-end: 12px;
+  font-size: var(--atv-control);
+}
+.atlas-v2 .atk-logbook-empty {
+  padding-block: 4px 16px;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+.atk-logbook-entry .atk-record-origin {
+  color: var(--mx-dim);
+}
+.atk-logbook-entry .atk-record-origin > summary {
+  font-size: var(--atv-meta);
+}
+.atk-member-memory {
+  margin-block-start: 24px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.atk-member-memory > summary {
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+.atk-member-memory > summary > span {
+  flex: 1;
+}
+:is(.atk-logbook-entry, .atk-member-memory)[open] > summary > .wf-ic:last-child {
+  rotate: 180deg;
+}
+.atk-logbook-entry > summary > .wf-ic {
+  margin-block-start: 4px;
+  color: var(--mx-dim);
+}
 .atk-members {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

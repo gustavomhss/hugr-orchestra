@@ -1,0 +1,52 @@
+.atv-ownership-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-start: 8px;
+  color: var(--mx-dim);
+}
+
+.atv-ownership-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  max-inline-size: 1240px;
+  margin-inline: auto;
+  margin-block-end: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--atv-line);
+  border-radius: var(--orchestra-radius-md);
+}
+
+.atv-ownership-overview > .atv-margin-section + .atv-margin-section {
+  padding: 0;
+  border: 0;
+}
+
+.atlas-v2 .atv-ownership-overview h2 {
+  margin-block-end: 6px;
+}
+
+.atv-ownership-overview .atk-owner-declaration {
+  margin-block: 10px;
+}
+
+.atv-ownership-status {
+  margin-block-start: 18px;
+  font-size: var(--atv-control);
+}
+
+.atv-ownership-evidence {
+  max-inline-size: 1240px;
+  margin: 32px auto 0;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--atv-line);
+}
+
+@container atlas-v2 (max-width: 620px) {
+  .atv-ownership-overview {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}

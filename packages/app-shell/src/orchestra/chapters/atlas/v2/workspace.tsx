@@ -384,96 +384,98 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
           data-atlas-experience="2"
           data-manifest-id={current().manifest.manifestId}
         >
-          <header class="atw-investigation-bar">
-            <div class="atw-project">
-              <Icon name="atlas" />
-              <strong title={props.model.R.project}>{props.model.R.project}</strong>
-              <span class="atw-divider" />
-              <code title={current().manifest.code?.revision ?? undefined}>
-                {current().manifest.code?.revision?.slice(0, 8) ?? language.t("orchestra.atlas.workspace.unknown")}
-              </code>
-            </div>
-            <div class="atw-target">
-              <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
-              <code title={context().preparationTarget}>
-                {context().preparationTarget === "." ? props.model.R.project : context().preparationTarget}
-              </code>
-            </div>
-            <details
-              class="atw-context-compact"
-              onFocusOut={(event) => {
-                if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return
-                event.currentTarget.open = false
-              }}
-              onKeyDown={(event) => {
-                if (event.key !== "Escape") return
-                event.preventDefault()
-                event.stopPropagation()
-                event.currentTarget.open = false
-                event.currentTarget.querySelector("summary")?.focus()
-              }}
-            >
-              <summary>
-                <span class="atw-context-labels">
-                  <strong>{props.model.R.project}</strong>
-                  <span class="atw-context-target">
-                    <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
-                    <code>{targetLabel()}</code>
+          <Show when={!(exploring() && surface() === "knowledge")}>
+            <header class="atw-investigation-bar">
+              <div class="atw-project">
+                <Icon name="atlas" />
+                <strong title={props.model.R.project}>{props.model.R.project}</strong>
+                <span class="atw-divider" />
+                <code title={current().manifest.code?.revision ?? undefined}>
+                  {current().manifest.code?.revision?.slice(0, 8) ?? language.t("orchestra.atlas.workspace.unknown")}
+                </code>
+              </div>
+              <div class="atw-target">
+                <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                <code title={context().preparationTarget}>
+                  {context().preparationTarget === "." ? props.model.R.project : context().preparationTarget}
+                </code>
+              </div>
+              <details
+                class="atw-context-compact"
+                onFocusOut={(event) => {
+                  if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return
+                  event.currentTarget.open = false
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape") return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  event.currentTarget.open = false
+                  event.currentTarget.querySelector("summary")?.focus()
+                }}
+              >
+                <summary>
+                  <span class="atw-context-labels">
+                    <strong>{props.model.R.project}</strong>
+                    <span class="atw-context-target">
+                      <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                      <code>{targetLabel()}</code>
+                    </span>
                   </span>
+                  <Icon name="chev" />
+                </summary>
+                <dl class="atw-context-details" tabindex="0">
+                  <div>
+                    <dt>{language.t("command.category.project")}</dt>
+                    <dd>{props.model.R.project}</dd>
+                  </div>
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.scope")}</dt>
+                    <dd>
+                      <code>{context().scope}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.prepare.target")}</dt>
+                    <dd>
+                      <code>{context().preparationTarget}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
+                    <dd>
+                      <code>{current().manifest.code?.revision ?? language.t("orchestra.atlas.workspace.unknown")}</code>
+                    </dd>
+                  </div>
+                </dl>
+              </details>
+              <button
+                type="button"
+                class="mx-btn primary atw-prepare"
+                aria-label={preparationLabel()}
+                title={language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })}
+                disabled={!current().nodes.has(context().preparationTarget)}
+                onClick={prepare}
+              >
+                <Icon name="stack" />
+                <span class="atw-prepare-label">{preparationLabel()}</span>
+                <span class="atw-prepare-label-compact" aria-hidden="true">
+                  {language.t(
+                    props.route.query.prepare
+                      ? "orchestra.atlas.workspace.preparationReopen"
+                      : "orchestra.atlas.host.stage.prepare",
+                  )}
                 </span>
-                <Icon name="chev" />
-              </summary>
-              <dl class="atw-context-details" tabindex="0">
-                <div>
-                  <dt>{language.t("command.category.project")}</dt>
-                  <dd>{props.model.R.project}</dd>
-                </div>
-                <div>
-                  <dt>{language.t("orchestra.atlas.v2.scope")}</dt>
-                  <dd>
-                    <code>{context().scope}</code>
-                  </dd>
-                </div>
-                <div>
-                  <dt>{language.t("orchestra.atlas.v2.prepare.target")}</dt>
-                  <dd>
-                    <code>{context().preparationTarget}</code>
-                  </dd>
-                </div>
-                <div>
-                  <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
-                  <dd>
-                    <code>{current().manifest.code?.revision ?? language.t("orchestra.atlas.workspace.unknown")}</code>
-                  </dd>
-                </div>
-              </dl>
-            </details>
-            <button
-              type="button"
-              class="mx-btn primary atw-prepare"
-              aria-label={preparationLabel()}
-              title={language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })}
-              disabled={!current().nodes.has(context().preparationTarget)}
-              onClick={prepare}
-            >
-              <Icon name="stack" />
-              <span class="atw-prepare-label">{preparationLabel()}</span>
-              <span class="atw-prepare-label-compact" aria-hidden="true">
-                {language.t(
-                  props.route.query.prepare
-                    ? "orchestra.atlas.workspace.preparationReopen"
-                    : "orchestra.atlas.host.stage.prepare",
-                )}
-              </span>
-            </button>
-            <Show when={props.route.query.flow && !(exploring() && surface() === "flows")}>
-              <Btn
-                icon="workflow"
-                label={language.t("orchestra.atlas.narrative.resumeFlow")}
-                onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "flows" }))}
-              />
-            </Show>
-          </header>
+              </button>
+              <Show when={props.route.query.flow && !(exploring() && surface() === "flows")}>
+                <Btn
+                  icon="workflow"
+                  label={language.t("orchestra.atlas.narrative.resumeFlow")}
+                  onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "flows" }))}
+                />
+              </Show>
+            </header>
+          </Show>
           <div class="atw-layout" classList={{ "has-panel": panel() }}>
             <AtlasWorkspaceContent
               model={props.model}

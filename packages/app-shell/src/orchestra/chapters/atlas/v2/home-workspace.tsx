@@ -50,21 +50,18 @@ export function AtlasHomeWorkspace(props: {
           .slice(0, 4)
       : []
   }
+  const canSearchKnowledge = () => !atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "knowledge"
   const search = () => {
-    if (form.search.trim())
-      atlas.go(
-        investigationHref(props.route, "explore", {
-          surface: "map",
-          scope: ".",
-          mapFilter: form.search.trim(),
-          object: undefined,
-        }),
-      )
+    const text = form.search.trim()
+    if (!text) return
+    const destination = canSearchKnowledge()
+      ? { surface: "knowledge", corpus: "genesis", q: text }
+      : { surface: "map", mapFilter: text }
+    atlas.go(investigationHref(props.route, "explore", { ...destination, scope: ".", object: undefined }))
   }
   return (
     <section class="atlas-v2 athome-page" data-atlas-v2="home-workspace" hidden={!props.active}>
       <header class="athome-hero">
-        <span class="atw-eyebrow">{props.model.R.project} · Atlas</span>
         <h1>{language.t("orchestra.atlas.home.title")}</h1>
         <p>{language.t("orchestra.atlas.home.description")}</p>
         <form
@@ -78,12 +75,20 @@ export function AtlasHomeWorkspace(props: {
           <input
             aria-label={language.t("orchestra.atlas.home.search")}
             aria-describedby={searchHintId}
-            placeholder={language.t("orchestra.atlas.home.searchPlaceholderCompact")}
+            placeholder={language.t(
+              canSearchKnowledge()
+                ? "orchestra.atlas.genesis.knowledge.search"
+                : "orchestra.atlas.home.searchPlaceholderCompact",
+            )}
             value={form.search}
             onInput={(event) => setForm("search", event.currentTarget.value)}
           />
           <span id={searchHintId} class="sr-only">
-            {language.t("orchestra.atlas.home.searchPlaceholder")}
+            {language.t(
+              canSearchKnowledge()
+                ? "orchestra.atlas.genesis.knowledge.search"
+                : "orchestra.atlas.home.searchPlaceholder",
+            )}
           </span>
           <button type="submit" disabled={!form.search.trim()} aria-label={language.t("orchestra.atlas.home.search")}>
             <Icon name="arrow" />
@@ -94,7 +99,7 @@ export function AtlasHomeWorkspace(props: {
         <section class="athome-intents">
           <h2>{language.t("orchestra.atlas.home.choose")}</h2>
           <For each={DESTINATIONS}>
-            {(destination, index) => (
+            {(destination) => (
               <button
                 type="button"
                 class="athome-intent"
@@ -107,7 +112,6 @@ export function AtlasHomeWorkspace(props: {
                   <strong>{language.t(`orchestra.atlas.home.${destination.id}.title`)}</strong>
                   <small>{language.t(`orchestra.atlas.home.${destination.id}.description`)}</small>
                 </span>
-                <span class="athome-intent-number">0{index() + 1}</span>
                 <Icon name="arrow" />
               </button>
             )}
