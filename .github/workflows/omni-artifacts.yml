@@ -684,9 +684,13 @@ jobs:
           cargo build --locked --release -p hugr-omni-node --target-dir "${CARGO_TARGET_DIR:-target}"
 
       - name: Full native workloads and real orphan control (Rust and Node)
-        if: ${{ inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
-        # The Windows ARM64 host uses the documented native shell; Git Bash reproduces the legacy PowerShell QA-C timeout.
-        shell: ${{ matrix.id == 'win32-arm64-msvc' && 'pwsh' || 'bash' }}
+        if: ${{ matrix.id != 'win32-arm64-msvc' && inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
+        run: node scripts/qa-ci.mjs
+
+      # Use the documented Windows step shell. Git Bash reproduces the legacy PowerShell QA-C timeout on ARM64.
+      - name: Full Windows ARM64 workloads and real orphan control (Rust and Node)
+        if: ${{ matrix.id == 'win32-arm64-msvc' && inputs.scope != 'windows-k4' && !cancelled() && steps.qa_build.outcome == 'success' }}
+        shell: pwsh
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening
