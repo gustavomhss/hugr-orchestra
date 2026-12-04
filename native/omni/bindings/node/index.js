@@ -1,6 +1,7 @@
 "use strict";
 const { existsSync, readFileSync } = require("node:fs");
 const { dirname, join } = require("node:path");
+const { nativePackageName } = require("./npm-names.cjs");
 
 // The platform packages (ADR-0004) each hold the addon, supervisor and service for one OS/CPU/libc.
 const PLATFORMS = {
@@ -49,7 +50,7 @@ function checkoutBuild() {
 function platformPackage(id) {
   if (id === undefined) return undefined;
   try {
-    return require.resolve(`hugr-omni-${id}`); // its `main` is the addon
+    return require.resolve(nativePackageName(id)); // its `main` is the addon
   } catch {
     return undefined; // not installed: a checkout, or the optional dependencies were skipped
   }
@@ -77,7 +78,7 @@ function addonLocation() {
     throw new Error(`hugr-omni: ${platform} is not supported. Supported: ${Object.values(PLATFORMS).join(", ")}.`);
   }
   throw new Error(
-    `hugr-omni: the package hugr-omni-${id} (the native addon for ${platform}) is not installed. Reinstall hugr-omni with optional ` +
+    `hugr-omni: the package ${nativePackageName(id)} (the native addon for ${platform}) is not installed. Reinstall hugr-omni with optional ` +
       `dependencies enabled (no --omit=optional / --no-optional). ` +
       "In a checkout, run `cargo build -p hugr-omni-node`; configure({ addon }) or HUGR_OMNI_ADDON sets the path.",
   );

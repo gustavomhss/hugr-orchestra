@@ -1,11 +1,10 @@
 # npm publisher preparation
 
-Status: **PROCEDURE PREPARED; AUTHORITY AND CONFIGURATION NOT_VERIFIED**.
+Status: **PUBLISHER PREPARED; NPM TRUSTED CONFIGURATIONS NOT VERIFIED**.
 
-This procedure prepares W21's publication step. The current campaign qualifies Linux candidates and records
-evidence; it does not create npm packages, trusted publishers, registry stages, publishing workflows or release
-tags. [RELEASING.md](../RELEASING.md) owns the package inventory, qualification requirements and approval order.
-All nine tarballs and their applicable receipts must be concrete before requesting approval for the exact release.
+This procedure prepares W21's publication step. The [scoped content lock](evidence/releases/0.1.0/scoped-release-lock.json)
+fixes all nine tarballs and records their applicable evidence. [RELEASING.md](../RELEASING.md) owns the
+qualification requirements and approval order.
 
 ## Publishing identity
 
@@ -17,17 +16,21 @@ for the standalone distribution and prepare the following route:
 | --- | --- | --- |
 | Source of changes | `gustavomhss/hugr-orchestra`, `native/omni` | Canonical source |
 | Publishing repository | `gustavomhss/hugr-omni` | Matches package repository metadata |
-| Future source workflow | `native/omni/.github/workflows/publish.yml` | NOT_IMPLEMENTED |
-| Future mirrored workflow | `.github/workflows/publish.yml` | NOT_IMPLEMENTED |
+| Source workflow | `native/omni/.github/workflows/publish.yml` | GitHub Actions manual dispatch |
+| Mirrored workflow | `.github/workflows/publish.yml` | Canonical mirror sync |
 | npm provider | GitHub Actions | NOT_CONFIGURED |
 | npm GitHub owner/repository fields | `gustavomhss` / `hugr-omni` | NOT_VERIFIED on npm |
 | npm workflow filename field | `publish.yml` | NOT_VERIFIED on npm |
-| npm account and package authority | Record the intended npm account and evidence for every package | NOT_VERIFIED |
-| GitHub environment | Record its exact name if the eventual workflow uses one | NOT_SELECTED |
+| npm account and package authority | `gmhs` | Maintainer of the nine registered names |
+| GitHub environment | `npm-release` | Required reviewer and administrator bypass disabled |
 
-Write the future workflow only in Orchestra, review and merge it there, then verify the existing automation
-mirrored the same subtree. The mirror remains read-only to direct source changes. Its current `release.yml`
-builds and verifies packages; it is not a publishing workflow.
+The mirror receives the publisher through the existing Orchestra sync. `publish.yml` reads
+`OMNI_RELEASE_SOURCE_BINDING` in the protected environment. Its JSON holds `content_lock_sha256`,
+`canonical_commit`, `mirror_commit` and `mirror_tree`, verified after integration. Preserve the content lock
+byte for byte. Set the separate `OMNI_APPROVED_RELEASE_LOCK_SHA256` only after the exact release is approved.
+The canonical Actions ZIPs require an Actions-read credential in `OMNI_ARTIFACTS_READ_TOKEN`. The publisher
+retrieves seven archives unchanged and reproduces the two revised tarballs with the pinned recipe and Node
+22.17.1, verifying all nine hashes before staging. Refresh the evidence transport if the GitHub artifacts expire.
 
 The [npm trusted-publishing documentation][TP] requires the publishing GitHub repository to match package
 repository metadata, an exact workflow identity, a supported hosted runner and OIDC permission
@@ -65,6 +68,13 @@ step until its supported route and authority are established. npm tracks
 [initial OIDC publication for new names](https://github.com/npm/cli/issues/8544). The nine names in the
 Linux receipt returned public 404 at observation time. Reconfirm their state and agree the authorized
 bootstrap route with the owner before configuring per-package trust.
+
+The final scoped inventory already has nine public placeholders. During the authorized release window, use
+the exact package names in `scoped-release-lock.json` and check each package with `npm trust list <name>`.
+For each missing configuration, run `npm trust github <name> --repo gustavomhss/hugr-omni --file publish.yml
+--env npm-release --allow-stage-publish --yes` using npm 11.21.3. A maintainer completes the npm 2FA prompt
+and reads back the saved configuration. The workflow is authorized to stage only. Keep the deployment
+environment's approval digest unset during npm configuration. [npm trust CLI](https://docs.npmjs.com/cli/v11/commands/npm-trust/)
 
 ## Account setup and publication window
 

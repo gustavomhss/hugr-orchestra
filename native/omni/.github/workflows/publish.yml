@@ -1,0 +1,65 @@
+name: Stage approved Omni npm packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Stage native packages first, then the main package after native approval
+        required: true
+        type: choice
+        options:
+          - native
+          - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omni-npm-release
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository == 'gustavomhss/hugr-omni' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: npm-release
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_LOCK: docs/evidence/releases/0.1.0/scoped-release-lock.json
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Verify approval and the qualified mirror commit
+        env:
+          APPROVED_RELEASE_LOCK_SHA256: ${{ vars.OMNI_APPROVED_RELEASE_LOCK_SHA256 }}
+          RELEASE_SOURCE_BINDING: ${{ vars.OMNI_RELEASE_SOURCE_BINDING }}
+        run: |
+          python3 scripts/stage-release.py authorize "$RELEASE_LOCK"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.17.1
+
+      - name: Retrieve and verify the frozen tarballs
+        env:
+          GH_TOKEN: ${{ secrets.OMNI_ARTIFACTS_READ_TOKEN }}
+        run: |
+          python3 scripts/stage-release.py fetch "$RELEASE_LOCK" "$RUNNER_TEMP/omni-npm"
+
+      - name: Install pinned npm staging client
+        run: |
+          npm install --global --ignore-scripts --registry=https://registry.npmjs.org npm@11.21.3
+          node --version
+          npm --version
+
+      - name: Stage only the approved phase through OIDC
+        env:
+          RELEASE_PHASE: ${{ inputs.phase }}
+        run: |
+          python3 scripts/stage-release.py stage "$RELEASE_LOCK" "$RUNNER_TEMP/omni-npm" "$RELEASE_PHASE"

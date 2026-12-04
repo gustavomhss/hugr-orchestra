@@ -29,7 +29,7 @@ The inventory is fixed:
 | `hugr-omni-linux-arm64-musl` | Linux arm64, musl | Node, Bun; Deno N/A |
 | `hugr-omni-darwin-arm64` | macOS arm64 | Node, Bun, Deno |
 | `hugr-omni-darwin-x64` | macOS x64 | Node, Bun, Deno |
-| `hugr-omni-win32-x64-msvc` | Windows x64 | Node, Bun, Deno |
+| `@gmhs/hugr-omni-win32-x64-msvc` | Windows x64 | Node, Bun, Deno |
 | `hugr-omni-win32-arm64-msvc` | Windows arm64 | Node, Bun, Deno |
 
 This is the distribution contract, not a table of newly passing targets. Python and crates.io distribution remain

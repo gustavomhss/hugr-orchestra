@@ -6,6 +6,7 @@ import { posix, win32 } from "node:path";
 import test from "node:test";
 import { Script } from "node:vm";
 import { PLATFORMS } from "../npm/pack.mjs";
+import { nativePackageName } from "../npm-names.cjs";
 
 const source = readFileSync(new URL("../index.js", import.meta.url), "utf8");
 
@@ -14,7 +15,8 @@ function loader(id = "win32-x64-msvc", { env = {}, installed = true, checkout = 
   const paths = platform.os === "win32" ? win32 : posix;
   const project = platform.os === "win32" ? "C:\\consumer with spaces" : "/consumer with spaces";
   const nodeDir = paths.join(project, "node_modules", "hugr-omni");
-  const addon = paths.join(project, "node_modules", `hugr-omni-${id}`, "hugr-omni.node");
+  const packageName = id === "win32-x64-msvc" ? "@gmhs/hugr-omni-win32-x64-msvc" : `hugr-omni-${id}`;
+  const addon = paths.join(project, "node_modules", packageName, "hugr-omni.node");
   const supervisor = paths.join(paths.dirname(addon), `hugr-omni-supervisor${platform.os === "win32" ? ".exe" : ""}`);
   const built = paths.join(project, "target", "debug", platform.lib);
   const loaded = [];
@@ -22,6 +24,7 @@ function loader(id = "win32-x64-msvc", { env = {}, installed = true, checkout = 
   const defaults = [];
   const lookups = [];
   const require = (name) => {
+    if (name === "./npm-names.cjs") return { nativePackageName };
     if (name === "node:path") return paths;
     if (name === "node:fs") return {
       existsSync: (path) => checkout && path === built,
@@ -34,7 +37,7 @@ function loader(id = "win32-x64-msvc", { env = {}, installed = true, checkout = 
   };
   require.resolve = (name) => {
     lookups.push(name);
-    assert.equal(name, `hugr-omni-${id}`);
+    assert.equal(name, packageName);
     if (!installed) throw new Error("platform package not installed");
     return addon;
   };

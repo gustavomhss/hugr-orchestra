@@ -12,8 +12,9 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { nativePackageName, npmTarballName } from "../npm-names.cjs";
 import { conptyFiles, conptyMode, readConptyArtifact } from "../../../scripts/vendor-conpty.mjs";
 
 const nodeDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -138,7 +139,7 @@ const main = JSON.parse(readFileSync(join(nodeDir, "package.json"), "utf8"));
 assert.equal(main.scripts, undefined, "the main package has no scripts (no lifecycle script, ever)");
 assert.deepEqual(
   main.optionalDependencies,
-  Object.fromEntries(Object.keys(PLATFORMS).map((id) => [`hugr-omni-${id}`, main.version])),
+  Object.fromEntries(Object.keys(PLATFORMS).map((id) => [nativePackageName(id), main.version])),
   `package.json: optionalDependencies must be the ${Object.keys(PLATFORMS).length} platform packages, each at version ${main.version}`,
 );
 
@@ -155,11 +156,11 @@ function pack(json, files, executables = []) {
   }
   for (const name of executables) chmodSync(join(dir, name), 0o755);
   writeFileSync(join(dir, "package.json"), `${JSON.stringify(json, null, 2)}\n`);
-  npm(["pack", "--silent", "--pack-destination", "../../tarballs"], dir);
+  npm(["pack", "--silent", "--pack-destination", relative(dir, join(out, "tarballs"))], dir);
 
   // The tarball as it is: exactly these files, the supervisor executable, no scripts. (`tar` runs next to it: GNU tar
   // reads `C:\...` as a remote host.)
-  const tgz = `${json.name}-${json.version}.tgz`;
+  const tgz = npmTarballName(json.name, json.version);
   const tar = (...args) => execFileSync("tar", args, { cwd: join(out, "tarballs"), encoding: "utf8" });
   const listing = tar("-tvzf", tgz).trim().split("\n").map((l) => l.split(/\s+/));
   assert.deepEqual(listing.map((l) => l.at(-1)).sort(), ["package.json", ...Object.keys(files)].map((n) => `package/${n}`).sort(), `${tgz}: unexpected contents`);
@@ -183,7 +184,7 @@ for (const id of ids) {
 
   pack(
     {
-      name: `hugr-omni-${id}`,
+      name: nativePackageName(id),
       version: main.version,
       description: `The native addon, supervisor and service of hugr-omni for ${id}. Install hugr-omni, not this package.`,
       license: main.license,
