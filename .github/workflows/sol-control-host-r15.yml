@@ -31,7 +31,7 @@ jobs:
           python3 - <<'PYTHON'
           from pathlib import Path
           import hashlib,json,os
-          for name,digest in [('control-source','c8005c66f59bca9a2bbb4ad63a2983ea867a86d77632228b9c448d644a8045e2'),('control-host-source','3fbf8984fc920ccdefd7bab8b6e34c56f7769988bf5950aa2aea2ea56f81dbd2')]:
+          for name,digest in [('control-source','c8005c66f59bca9a2bbb4ad63a2983ea867a86d77632228b9c448d644a8045e2'),('control-host-source','29b0172a8b0753a4e1f01466ee17bffedd73af42fbb6966cc6665d308a10d60b')]:
               directory=Path(os.environ['RUNNER_TEMP'])/name
               raw=(directory/'source-manifest.json').read_bytes()
               assert hashlib.sha256(raw).hexdigest()==digest
@@ -56,9 +56,9 @@ jobs:
       - name: Provision existing Linux readonly sandbox
         run: |
           set -euo pipefail
-          if ! command -v bwrap >/dev/null 2>&1; then
+          if ! command -v bwrap >/dev/null 2>&1 || ! command -v socat >/dev/null 2>&1; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq bubblewrap
+            sudo apt-get install -y -qq bubblewrap socat
           fi
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Qualify actual GateShell, scoped-write denial and full guard composition

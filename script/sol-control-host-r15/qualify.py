@@ -16,6 +16,20 @@ def main():
     host_source = Path(os.environ['CONTROL_HOST_SOURCE']).resolve(strict=True)
     case_script = control / 'test_ignored_guard_r15.py'
     sys.path.insert(0, str(control))
+    from ignored_snapshot_r15 import SECRET
+    dependencies = runtime / 'node_modules'
+    if not dependencies.is_dir(): raise RuntimeError('runtime node_modules missing')
+    hits = []
+    count = 0
+    def onerror(error): raise error
+    for parent, directories, files in os.walk(dependencies, followlinks=False, onerror=onerror):
+        for name in directories + files:
+            relative = (Path(parent) / name).relative_to(runtime).as_posix()
+            if SECRET.search(relative):
+                count += 1
+                if len(hits) < 10: hits.append(relative)
+    print(json.dumps({'schema': 'sol-control-host-ignored-name-audit-r15',
+                      'matches': count, 'firstRelativePaths': hits}, sort_keys=True), flush=True)
     spec = importlib.util.spec_from_file_location('qualified_guard_fixture', case_script)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

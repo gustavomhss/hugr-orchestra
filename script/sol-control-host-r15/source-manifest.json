@@ -2,17 +2,17 @@
   "entrypoint": "qualify.py",
   "files": [
     {
-      "bytes": 2695,
+      "bytes": 3444,
       "path": "qualify.py",
-      "sha256": "96ffc07f3306e2d2a4e1dceb7ff1cfa4142a85e39ceec71aab80f1149c14ca49"
+      "sha256": "818685908b59a3632efc4b20b1d09c7491118fdd4f7ad531ec3ae4659b98017d"
     },
     {
-      "bytes": 3744,
+      "bytes": 4792,
       "path": "gate.ts",
-      "sha256": "8f8c9b7eecaa051372426af70d3593cc3564e18c41a495a081acac44b1a9017b"
+      "sha256": "e3dbceb123ab7e836dc038196193014daa7f08588997b4b3c23ca25cc6f59b86"
     }
   ],
-  "qualification": "actual-relay-check-bwrap-guard-synthetic-fixture",
+  "qualification": "actual-relay-verify-bwrap-guard-synthetic-fixture",
   "runtimeRequired": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
   "schema": "sol-control-host-source-r15"
 }

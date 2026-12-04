@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { Effect, Layer } from "effect"
+import { LedgerRead } from "@orchestra/relay/ledger/read"
 import { Config } from "../../packages/core/src/config"
 import { AppNodeBuilder } from "../../packages/core/src/effect/app-node-builder"
 import { LayerNode } from "../../packages/core/src/effect/layer-node"
@@ -10,9 +11,10 @@ import { Project } from "../../packages/core/src/project"
 import { Relay } from "../../packages/core/src/relay"
 import { AbsolutePath } from "../../packages/core/src/schema"
 import { ToolSafety } from "../../packages/core/src/tool-safety"
+import { ToolSafetySandboxRuntime } from "../../packages/core/src/tool-safety-sandbox-runtime"
 import { WriteRootsV2 } from "../../modules/maestro/coordination/src/v2/governance/write-roots"
 
-// This harness uses real Relay.check ports and the supplied synthetic owner watcher.
+// This harness uses real Relay.verify ports and the supplied synthetic owner watcher.
 // It does not create, settle or authorize a native Task.
 const fixture = JSON.parse(process.env.SOL_GATE_FIXTURE ?? "{}") as {
   worktree: string; owner: string; baseline: string; state: string; driftPath: string; command: string
@@ -29,16 +31,29 @@ const layer = AppNodeBuilder.build(LayerNode.group([Relay.node]), [
     project: { id: Project.ID.make("control-host-qualification"), directory } }))],
   [Config.node, Layer.succeed(Config.Service, Config.Service.of({ entries: () => Effect.succeed([]) }))],
 ])
-const control = (id: string, cmd: string) => ({ sprint: { work_packages: [{ id: "guard", checklist: [{ id, cmd }] }] },
-  workdir: fixture.worktree, params: {} })
 const worker = WriteRootsV2.profile(undefined, [fixture.worktree], fixture.worktree)
 const check = (relay: Relay.Interface, id: string, cmd: string, profile: ToolSafety.Profile | undefined) =>
-  relay.check(control(id, cmd)).pipe(Effect.provideService(ToolSafety.RuntimeProfile, profile),
-    Effect.provideService(ToolSafety.NativeContext, { directory: fixture.worktree }))
+  Effect.gen(function* () {
+    const installID = `control-host-${id}`
+    const graded = yield* relay.verify({ installID, nodeID: id, message: id, check: cmd, workdir: fixture.worktree }).pipe(
+      Effect.provideService(ToolSafety.RuntimeProfile, profile),
+      Effect.provideService(ToolSafety.NativeContext, { directory: fixture.worktree }),
+    )
+    console.log("gate-check-graded", JSON.stringify({ id, graded }))
+    const entries = yield* LedgerRead.entries(path.join(relay.paths.hooks, installID, "ledger.jsonl"))
+    console.log("gate-check-ledger", JSON.stringify({ id, entries }))
+    if (entries.length !== 1 || entries[0]?.item !== id || entries[0]?.event !== "checklist-item" ||
+        entries[0]?.graded_by !== "deterministic" || entries[0]?.verdict !== graded.verdict ||
+        entries[0]?.seq !== graded.ledgerSeq) throw new Error(`invalid Relay verdict for ${id}`)
+    return { verdict: graded.verdict, ledgerSeq: graded.ledgerSeq, entry: entries[0] }
+  })
 
 const result = await Effect.runPromise(Effect.gen(function* () {
   const relay = yield* Relay.Service
   const plain = yield* check(relay, "default-guard", fixture.command, undefined)
+  const ready = yield* ToolSafetySandboxRuntime.ready()
+  console.log("gate-sandbox-ready", JSON.stringify(ready))
+  if (!("directory" in ready) || !ready.directory) throw new Error(`sandbox not ready: ${ready.reason ?? "missing directory"}`)
   const scoped = yield* check(relay, "scoped-guard", fixture.command, worker)
   const baseline = JSON.stringify(fixture.baseline)
   const fresh = JSON.stringify(path.join(fixture.owner, "forbidden"))
@@ -57,5 +72,5 @@ const result = await Effect.runPromise(Effect.gen(function* () {
   return { plain, scoped, denied, drift }
 }).pipe(Effect.provide(layer)))
 console.log(JSON.stringify({ schema: "sol-control-host-gateshell-r15", ...result }))
-if (result.plain.failing.length || result.scoped.failing.length || result.denied.failing.length || !result.drift.failing.length)
+if (result.plain.verdict !== "pass" || result.scoped.verdict !== "pass" || result.denied.verdict !== "pass" || result.drift.verdict !== "fail")
   process.exitCode = 1
