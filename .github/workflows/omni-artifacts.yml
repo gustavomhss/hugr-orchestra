@@ -26,6 +26,7 @@ on:
           - windows-x64-console-identity
           - windows-x64-console-verify
           - windows-x64-orphan-clock
+          - windows-arm64-direct-conpty
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -186,6 +187,98 @@ jobs:
         with:
           name: omni-darwin-actions-${{ matrix.cpu }}
           path: native/omni/darwin-actions/
+          if-no-files-found: error
+          retention-days: 30
+
+  windows-arm64-direct-conpty:
+    name: Independent Windows ARM64 legacy PowerShell terminal
+    if: inputs.scope == 'windows-arm64-direct-conpty' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    runs-on: windows-11-arm
+    timeout-minutes: 12
+    env:
+      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      HUGR_DIAGNOSTIC_HEAD: ${{ inputs.variant }}
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.variant }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: arm64
+      - name: Bind the harness and original unchanged workload
+        run: |
+          $actual = git rev-parse HEAD
+          $parent = git rev-parse HEAD^
+          if ($actual -cne $env:HUGR_DIAGNOSTIC_HEAD -or $parent -cne $env:HUGR_PROOF_HEAD) { throw 'Diagnostic source mismatch' }
+          if ($env:HUGR_PROOF_HEAD -cne '4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29') { throw 'Unexpected qualification base' }
+          $expected = @(
+            'native/omni/qa/node/arm.mjs',
+            'native/omni/qa/node/seen.mjs',
+            'native/omni/qa/node/windows-ps-direct.mjs',
+            'native/omni/qa/src/plan.rs',
+            'native/omni/qa/src/plan/windows_ps_direct.rs',
+            'native/omni/qa/windows/direct-conpty.c'
+          )
+          $actualFiles = @(git diff --name-only HEAD^ HEAD)
+          if (($actualFiles -join ';') -cne ($expected -join ';')) { throw ('Unexpected diagnostic files: ' + ($actualFiles -join ', ')) }
+          if ($env:RUNNER_ARCH -cne 'ARM64' -or (node -p 'process.arch') -cne 'arm64') { throw 'Native ARM64 runner required' }
+      - name: Build the independent ARM64 Win32 process and the hosted QA launcher
+        run: |
+          $vswhere = Join-Path "${env:ProgramFiles(x86)}" 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $install = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.ARM64 -property installationPath
+          if (-not $install) { throw 'Visual Studio ARM64 C tooling unavailable' }
+          $devShell = Join-Path $install 'Common7/Tools/Launch-VsDevShell.ps1'
+          & $devShell -Arch arm64 -HostArch amd64 -SkipAutomaticLocation
+          $helper = Join-Path $env:RUNNER_TEMP 'omni-win32-direct-conpty.exe'
+          $object = Join-Path $env:RUNNER_TEMP 'omni-win32-direct-conpty.obj'
+          & cl.exe /nologo /W4 /O2 "/Fo:$object" "/Fe:$helper" qa/windows/direct-conpty.c
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $image = [IO.File]::ReadAllBytes($helper)
+          $pe = [BitConverter]::ToInt32($image, 0x3c)
+          if ([BitConverter]::ToUInt16($image, 0) -ne 0x5a4d -or
+              [BitConverter]::ToUInt32($image, $pe) -ne 0x4550 -or
+              [BitConverter]::ToUInt16($image, $pe + 4) -ne 0xaa64) { throw 'Helper is not an ARM64 PE binary' }
+          rustup set default-host aarch64-pc-windows-msvc
+          rustup toolchain install --no-self-update
+          if ((rustc -vV) -cnotcontains 'host: aarch64-pc-windows-msvc') { throw 'Unexpected Rust host' }
+          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run unchanged PowerShell prompt and QA42 over native Win32 ConPTY
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $out = Join-Path (Get-Location).Path 'qa/out/windows-arm64-direct'
+          $helper = Join-Path $env:RUNNER_TEMP 'omni-win32-direct-conpty.exe'
+          $powershell = (Get-Command powershell.exe -CommandType Application | Select-Object -First 1).Source
+          $qa = (Resolve-Path 'target/release/omni-qa.exe').Path
+          & $qa --diagnose-arm64-direct-conpty $helper $powershell $out
+          $diagnosticExit = $LASTEXITCODE
+          if (!(Test-Path (Join-Path $out 'receipt.json'))) { throw ('No direct control receipt; exit ' + $diagnosticExit) }
+          $workload = (Get-FileHash -Algorithm SHA256 'qa/workloads/shells.json').Hash.ToLowerInvariant()
+          $identity = [ordered]@{
+              qualifying = $false
+              source = $env:HUGR_PROOF_HEAD
+              diagnostic = $env:HUGR_DIAGNOSTIC_HEAD
+              diagnosticExit = $diagnosticExit
+              helperSha256 = (Get-FileHash -Algorithm SHA256 $helper).Hash.ToLowerInvariant()
+              powershell = $powershell
+              powershellSha256 = (Get-FileHash -Algorithm SHA256 $powershell).Hash.ToLowerInvariant()
+              workloadSha256 = $workload
+          }
+          $identity | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $out 'identity.json')
+          Get-Content -Raw (Join-Path $out 'receipt.json')
+          exit $diagnosticExit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-windows-arm64-direct-conpty
+          path: native/omni/qa/out/windows-arm64-direct/
           if-no-files-found: error
           retention-days: 30
 
