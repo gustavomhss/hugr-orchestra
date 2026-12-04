@@ -392,6 +392,11 @@ jobs:
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa
       - name: Run the original Rust and TypeScript Node REPL task in isolation
         run: target/release/omni-qa.exe --diagnose-windows-node-repl
+      - name: Check both rendered-prompt models
+        if: ${{ !cancelled() && steps.diag_build.outcome == 'success' }}
+        run: |
+          cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa rendered_node_prompt_requires_fresh_cells_and_the_active_cursor -- --nocapture
+          node --test qa/node/terminal.test.mjs
       - name: Trace the original Rust editor task in each arm
         if: ${{ !cancelled() && steps.diag_build.outcome == 'success' }}
         run: target/release/omni-qa.exe --diagnose-windows-editor
