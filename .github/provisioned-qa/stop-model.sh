@@ -17,9 +17,20 @@ cat > "$project/README.txt" <<'READ_ME'
 Disposable project for qualifying Activity Monitor Stop with an actual local model.
 The only declared provider is a loopback OpenAI-compatible Ollama server.
 The test asks the native process_control tool to start /usr/bin/sleep and /usr/bin/tail.
+The project denies unrelated tools and asks for the exact disposable commands.
 READ_ME
 cat > "$project/orchestra.json" <<CONFIG
 {
+  "agents": {
+    "maestro": {
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "process_control", "resource": "*", "effect": "ask" },
+        { "action": "bash", "resource": "/usr/bin/sleep 900", "effect": "ask" },
+        { "action": "bash", "resource": "/usr/bin/tail -f /dev/null", "effect": "ask" }
+      ]
+    }
+  },
   "providers": {
     "qa-ollama": {
       "name": "Omni QA Ollama",

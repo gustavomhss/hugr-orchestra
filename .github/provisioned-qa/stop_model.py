@@ -180,6 +180,6 @@ def start_task(executable, args, count):
 def run():
     open_project()
     select_model()
-    start_task("sleep", ["420"], 1)
+    start_task("sleep", ["900"], 1)
     start_task("tail", ["-f", "/dev/null"], 2)
     stop.run()
