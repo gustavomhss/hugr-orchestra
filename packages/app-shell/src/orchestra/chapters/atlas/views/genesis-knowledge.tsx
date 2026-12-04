@@ -393,7 +393,7 @@ function GenesisDocumentNodes(props: { item: IndexedGenesisDocument; index: Inde
   )
 }
 
-export function GenesisKnowledgeOnly() {
+export function GenesisKnowledgeOnly(props: { showCodeMap?: boolean }) {
   const atlas = useAtlas()
   const language = useLanguage()
   const query = () => atlas.route().query.q ?? ""
@@ -403,6 +403,11 @@ export function GenesisKnowledgeOnly() {
       <header class="atg-library-header">
         <h1>{language.t("orchestra.atlas.narrative.surface.knowledge")}</h1>
         <p>{language.t("orchestra.atlas.genesis.knowledge.subtitle")}</p>
+        <Show when={props.showCodeMap}>
+          <AtlasLink href={atlasHref("explore", "", { surface: "map" })}>
+            {language.t("orchestra.atlas.narrative.surface.map")}
+          </AtlasLink>
+        </Show>
       </header>
       <Show when={!atlas.genesisKnowledge.loading && result()?.kind === "knowledge"}>
         <label class="at-search atg-search">

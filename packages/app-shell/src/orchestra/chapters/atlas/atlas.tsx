@@ -260,7 +260,7 @@ export default function AtlasPage(props: ChapterPageProps) {
                     (model() && (!model()?.R.catalog || model()?.R.catalog?.manifestId !== model()?.R.readManifest?.manifestId))))
               }
             >
-              <GenesisKnowledgeOnly />
+              <GenesisKnowledgeOnly showCodeMap />
             </Match>
             <Match when={controller.state.empty}>
               <AtlasSetupWorkspace />
