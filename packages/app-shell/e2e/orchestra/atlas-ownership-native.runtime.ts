@@ -199,7 +199,8 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
     assert.equal(envelope.location.directory, directory)
     assert.equal(envelope.location.project.id, seed.projectId)
     const snapshot = Schema.decodeUnknownSync(AtlasSnapshotResult)(envelope.data)
-    if (snapshot.state !== "ok") throw new Error("The actual HttpApi did not return a native snapshot")
+    if (snapshot.state !== "ok" || !snapshot.catalog || !snapshot.readManifest)
+      throw new Error("The actual HttpApi did not return a native catalog and read manifest")
     assert.equal(snapshot.readManifest.projectId, seed.projectId)
     assert.equal(snapshot.readManifest.policy?.accessContextId, seed.accessContextId)
     assert.equal(snapshot.readManifest.code?.revision, seed.corpusRevision)
@@ -216,7 +217,7 @@ async function serve(checkout: string, temporary: string, receiptPath: string) {
     process.stdout.write(`ATLAS_OWNERSHIP_NATIVE_READY ${JSON.stringify(ready)}\n`)
     await shutdown.promise
     receipt.sessionsAfter = await sessions("sessions-after")
-    const { AtlasWorkspace } = await import("@orchestra/core/atlas-workspace")
+    const { AtlasWorkspace } = await import("@orchestra/core/atlas")
     const { Global } = await import("@orchestra/core/global")
     const history = await AtlasWorkspace.directory({ data: Global.Path.data, projectId: seed.projectId, accessContextId: seed.accessContextId }, false)
     receipt.hostJournal = Object.fromEntries(["prepared", "operations"].map((kind) => {
