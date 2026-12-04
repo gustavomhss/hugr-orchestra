@@ -200,8 +200,7 @@ def start_task(executable, args, count):
         + argv
         + '}. Preserve the absolute pathname in argv[0]. A basename is invalid. Leave it running and report the tool result.'
     )
-    draft = "process_control tool" if executable == "sleep" else "/dev/null"
-    g.observe([draft], "stop-draft-" + executable, timeout=8)
+    g.capture("stop-draft-" + executable)
     g.key("Return")
     wait_for_start(executable, args, count)
 
