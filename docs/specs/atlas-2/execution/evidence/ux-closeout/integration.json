@@ -1,0 +1,1398 @@
+{
+  "source": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+  "tree": "8be199835a70451ec90258b6b8a485b7f0871ef9",
+  "method": "Git object identity and ancestry; no local product tests/build/types",
+  "shallow": "false",
+  "ancestry": {
+    "dev": {
+      "sha": "ac4f726cc3e2157615347f20d0c49b3b79126645",
+      "isAncestor": true,
+      "leftRightCount": "0\t190"
+    },
+    "priorIntegration": {
+      "sha": "b612c570fe8fd4127f2d81c2f6334eefd5a0313d",
+      "isAncestor": true,
+      "leftRightCount": "0\t127"
+    },
+    "r36Product": {
+      "sha": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+      "isAncestor": true,
+      "leftRightCount": "0\t136"
+    },
+    "redesign": {
+      "sha": "0a4c8a502257e982f0757c91244a2b05e31146f1",
+      "isAncestor": true,
+      "leftRightCount": "0\t7"
+    }
+  },
+  "totalPathsFromDev": 1238,
+  "nonDocsPathsFromDev": 322,
+  "identicalR36Paths": [
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "entry": "100644 blob 0f01473b2047421e61071f76f3e2704d4b79cbfa"
+    },
+    {
+      "path": "modules/atlas/boundary/script/build.ts",
+      "entry": "100644 blob 0511ae618cea7440676a242533b33a953e7b89cd"
+    },
+    {
+      "path": "modules/atlas/boundary/script/split-surface-declarations.ts",
+      "entry": "100644 blob d777331459218a6fa8c702959e84673ee3dec93e"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.js",
+      "entry": "100644 blob 967bab048112a18beff317bf8402fa5b814dcc37"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-host.d.ts",
+      "entry": "100644 blob 95594bfb2b5c1bab1c4cd0b13508bbd034bbe192"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-impact.d.ts",
+      "entry": "100644 blob d0aca19373d017fd9bc63d4b15e7e6b405633cbc"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-read.d.ts",
+      "entry": "100644 blob 53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-workspace.d.ts",
+      "entry": "100644 blob f699c67714ba162eca8d449778e536e1da6a8345"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.d.ts",
+      "entry": "100644 blob a7f3e07dcd42a9b2e35a2fc65841c75c93c81a16"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "entry": "100644 blob ad9595adc8946b382171dd0d1b6ccc25ac334672"
+    },
+    {
+      "path": "modules/atlas/boundary/test/build.test.ts",
+      "entry": "100644 blob 51ab63706024a31121b821de10fe3f09db4b1832"
+    },
+    {
+      "path": "modules/atlas/boundary/test/read-manifest.test.ts",
+      "entry": "100644 blob 07480a20debc279976cf4a4dcd9e8375f612d62f"
+    },
+    {
+      "path": "modules/atlas/harness/gates/reference-model-guard.mjs",
+      "entry": "100644 blob 0237dd4627ad3358ae197b17af3c036692a8b852"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/compose.ts",
+      "entry": "100644 blob 2f88d060633a31653f9a7d161e9f5ee16b72615d"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/indexer-report.ts",
+      "entry": "100644 blob 9ae860ef37e2c41883fd233419be5af973fedfc1"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "entry": "100644 blob 15547840995a49190db96106749431a42d456974"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/own-export.ts",
+      "entry": "100644 blob 5c9506a0348a33001d8f5eb2311a9a24ede0d328"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/review-decide.ts",
+      "entry": "100644 blob e51b2fbdd5c1619969fca4dc4da547ce1a080f6d"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/scip.ts",
+      "entry": "100644 blob 9f622a1e57144ea972d096be72d29333d5568d95"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/captured-memory.ts",
+      "entry": "100644 blob b69e6dbacd53ad965eae3277e4eb1a93307a95e8"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-diff.ts",
+      "entry": "100644 blob 330303dd4af6f60067bf5ac2ba7d64e9513c740e"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-index.ts",
+      "entry": "100644 blob 40c6d7911e0a8f6dfb99dc29cda1410d9c0270a8"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-memory.ts",
+      "entry": "100644 blob 6d8ce7ae390447b7a34ee201267060f1233ff857"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-orientation-types.ts",
+      "entry": "100644 blob 7c830a4051f0cc89179254a02d482079fe4b3267"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-orientation.ts",
+      "entry": "100644 blob 37885f9234156c7fc7b540f87c629e301bd55b6f"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-own.ts",
+      "entry": "100644 blob 6c359d1bec4c7625e8ad59ccd2cfe6ff8535921a"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-report.ts",
+      "entry": "100644 blob 970d5f08cd8156a8a73f49f6c3faf70e0281c7b7"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/impact-revision.ts",
+      "entry": "100644 blob 064b2f74590a49c6d6878d7ad11ee96cfa530311"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "entry": "100644 blob d26683785f39cd4953f0ab7d2bc1d151bed2ca71"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "entry": "100644 blob 19ed77008e13fa7f3ced93479c52c9132193b808"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "entry": "100644 blob 98f9484d4ac6ee70ff2788e697991946521e1c5a"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-index.ts",
+      "entry": null
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
+      "entry": "100644 blob dc66ea70a8e25433192415ffdfd19435be208041"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-own-memory.ts",
+      "entry": "100644 blob f4436ef9062291c5bcb46a5d11c66f729346b8b3"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "entry": "100644 blob f00dc7637a4bdb34ec86874f0a58628649da71eb"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "entry": "100644 blob 4a98064d7159a1e3912f71d5f9f4af21293db9b9"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "entry": "100644 blob d916f756bef175435a70dc77802e7608eacd34f6"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/types-impact.ts",
+      "entry": "100644 blob 84fc7f712b450692935826043773f5188a286e4e"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/types-read.ts",
+      "entry": "100644 blob 45adca545e0b405b5f9a914cfb8e46dab63ce541"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/types-review.ts",
+      "entry": "100644 blob 3bcacbd118ca018f41244bdf120d90f539143307"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/types.ts",
+      "entry": "100644 blob 014a4825e8fe4c06ea5005a876d79c0bb9023118"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/workspace-impact.ts",
+      "entry": "100644 blob 53a441c8e78051e9de0608c44cc1302705698008"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/workspace-own.ts",
+      "entry": "100644 blob c3c05c11430d6cf5f548a2659186705d754b5c96"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/verify-fact-source.ts",
+      "entry": "100644 blob 2e0aab99f90c7cf4b832b2548fcd5bd7132b5ac7"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/open-questions-source.test.ts",
+      "entry": "100644 blob 7979440fd923abd8090adb8025272cc6111ca473"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/own-export.test.ts",
+      "entry": "100644 blob 727ead0bb6f9546d92d81d191fb8f562f7923e41"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/review-decide.test.ts",
+      "entry": "100644 blob 89f556a864a0760166f7c172adb0e58590be812e"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/scip-raw-cache.test.ts",
+      "entry": "100644 blob c00d92db583971fed3d82f001a03ed6948fc624b"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-index.test.ts",
+      "entry": "100644 blob 96abb6bfe28de9c4380984d20f928643279658de"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-manifest.test.ts",
+      "entry": "100644 blob 133a27aab6e7d1bd76cff8560100b0a16585601c"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-review-write.test.ts",
+      "entry": "100644 blob 72b24e8a9852e0aa4b28ac6513bc4c820b15392c"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
+      "entry": "100644 blob d766875e1624d8a17fa97a6172eca92b08933204"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/verify-fact-source.test.ts",
+      "entry": "100644 blob 84bd73e84748ae76924b412eef07ffa2a017c22c"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/workspace-impact-orientation.test.ts",
+      "entry": "100644 blob b60a7d72f729c34b8581c174c7bfa57f5b75cd89"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
+      "entry": "100644 blob eb65bc30b874f0fd8591c9c9a127bbe5766983e0"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/workspace-own.test.ts",
+      "entry": "100644 blob f7a108ae6ae1850e63c44ec3471f539b920ca243"
+    },
+    {
+      "path": "modules/atlas/packages/index/src/build.ts",
+      "entry": "100644 blob 0d6312f5dc90b4220c62fae2525c4c6d681a1b17"
+    },
+    {
+      "path": "modules/atlas/packages/index/test/build-hierarchies.test.ts",
+      "entry": "100644 blob eb974ff3e3e5d6edc562efb2785d54a8ffda3add"
+    },
+    {
+      "path": "modules/atlas/packages/retrieval/src/index.ts",
+      "entry": "100644 blob 302f99acbefaccd92867af60e4f05a504ee786db"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-event-timing.spec.ts",
+      "entry": "100644 blob e410abca2e61596c542fbf3186aaf77a6dfdbf83"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-measurement.spec.ts",
+      "entry": "100644 blob f3f310e185a8290ebc2bff9d4c6d14a39950970c"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-own-profile.spec.ts",
+      "entry": "100644 blob c77a976cdf8a4a94376a51ebbf6433aa2623596d"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-snapshot-refresh.spec.ts",
+      "entry": "100644 blob 0f9ba982014c728bc6c8748c822d3f4bece00f09"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts",
+      "entry": "100644 blob af5c602cac8baf71d1cb9f31d07feba495b26b50"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.checklist.json",
+      "entry": "100644 blob 0110921b3d7052243110bb97db25adf21e25d3d7"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.extensions.ts",
+      "entry": "100644 blob b7cb9e2262da7af270ef4d9573e0210adfdbff10"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+      "entry": "100644 blob 8b8867e51030d5eed35b75e13f321d19cc64b77d"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+      "entry": "100644 blob 2837f97fa768e40b349e7616530ae23cd8001929"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "entry": "100644 blob 37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts",
+      "entry": "100644 blob 1dffb28f396487863c6848a2d06cd998d268d8e3"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.runtime.ts",
+      "entry": "100644 blob 3bc5c84db5ed64df3dab3d9f94cc9e65833acf70"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "entry": "100644 blob b2b7f7855a353b7a0c23f0b7541294d9c819def1"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.fixture.ts",
+      "entry": "100644 blob cdfc243a5ec6ae9f78cae2bbeeb554d8b4f8250e"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.node.cjs",
+      "entry": "100644 blob 6d993a91958cb9f446e9e9269c7f60d44dc0623d"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.runtime.ts",
+      "entry": "100644 blob 1889314365b31375281a21eb3ccaa207b75fa592"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.spec.ts",
+      "entry": "100644 blob 9641cf4164aa6f4f926a533f203bf08ad4e9008f"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-layout.types.ts",
+      "entry": "100644 blob 3e0281a3e95c14d2df6b8cedfe5daad6293af517"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-migration.spec.ts",
+      "entry": "100644 blob 764fac2bd4fa08a2bab46c91af30e3376a4fadd9"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts",
+      "entry": "100644 blob b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.impact.ts",
+      "entry": "100644 blob 6a47e35e70eeccd63f37fae684ffb658989f1f08"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.workspace.ts",
+      "entry": "100644 blob 1a9693934ff2b59662eb44574282cc64d2736f3d"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "entry": "100644 blob b41f5d804cf1d1fb41f526f6ae1bc177da5aafdf"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
+      "entry": "100644 blob ba770737376c0a2684454ec4da37146f69a7bca2"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "entry": "100644 blob 751c35769018a066eefdd2ea7ef5a67279d9f27f"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts",
+      "entry": "100644 blob 480315c33e2311f02b84d3e56f8eb4f6b8a78844"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "entry": "100644 blob b777fa26edda43ab33f11d26fb2f264707aef414"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "entry": "100644 blob ec5d1ba0ebfaad94279e33cde6f0942580431c49"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-new-store.fixture.ts",
+      "entry": "100644 blob 0c6fcdf40dbbbb759e558a79c6bdc7f1bd986704"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-own-profile.ts",
+      "entry": "100644 blob 3bfb6c2091dc1812f50db99b7a3f5f599047a8ee"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "entry": "100644 blob e47e081db86873b32e2b1c5178aa5708259391d5"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "entry": "100644 blob a31d6b3f3bef3bea9f79198237b363e05b7e0636"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/unit/atlas-native-git.test.ts",
+      "entry": "100644 blob a5da1aeb07e2a3e5f746accb9445d440075281a6"
+    },
+    {
+      "path": "packages/app-shell/e2e/tsconfig.json",
+      "entry": "100644 blob 65890bb46b146c2cbecf187e50ba3b0fb063b2a4"
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "entry": "100644 blob 5da1c15d60f305e0257c228cf360737a458a5531"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+      "entry": "100644 blob bbcf43e8ba8de49506cb4376c9b8f9d3453e318e"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-home-v2.ts",
+      "entry": "100644 blob 84bcc68dc099f008cbb83e2ae34a5b3cabaa1eef"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-impact-review.ts",
+      "entry": "100644 blob c9af7649a802439d70669b393678ca7f0ee9c4ab"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-impact-v2.ts",
+      "entry": "100644 blob 94f4fca1e99bd64d6fef631c65e4614ac33f76c2"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-operations-v2.ts",
+      "entry": "100644 blob a207abe7500f97f3a533f31a24417a87485cbd94"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-query-artifact.ts",
+      "entry": "100644 blob da414a7c61e73d600a09cc9e91264f2b0ffd75d6"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-query-review.ts",
+      "entry": "100644 blob cebd703376c59e0a4350830e0870676e152ecc5c"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-query.ts",
+      "entry": "100644 blob 792dd7fbaa755a301c8e321371c5b96944757bb4"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-screens-v2.ts",
+      "entry": "100644 blob db7c23925a33597efaf04a147af1b66cd5182e71"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+      "entry": "100644 blob a2825daeb350a011c7b0e57604d84cdaee70d4e1"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas.ts",
+      "entry": "100644 blob 65c7f23121d3e1e6af6004729ba1ab88f94ed096"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.test.ts",
+      "entry": "100644 blob 1887e771f2c81fcf44b3289a6ec09cd2b04be9f9"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+      "entry": "100644 blob 1cba29fad81f2cba9d0ff1efe5bbfbd0d34bf290"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-model.test.ts",
+      "entry": "100644 blob 8eac129b62e85d564df199e2c5420eca113cc90b"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-model.ts",
+      "entry": "100644 blob 0355ec7d67b7afb6c590d8380634fd5b19af8439"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "entry": "100644 blob cf0cb4d188c91949dcef1d79b514828669ccc010"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-wire.ts",
+      "entry": "100644 blob 0ca3ef4028888c959059c4ec8a41758d665bf823"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+      "entry": "100644 blob 26266f36b98a2a8027e9e592ccf3f980b57866c1"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+      "entry": "100644 blob 71b6cf367c15ce2c8ce9745d9a401ed5d7ed861d"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/sheets/host.tsx",
+      "entry": "100644 blob 8c1cc4fa95e933a100f373ba8375f4e6e998d636"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/sheets/more-sheets.tsx",
+      "entry": "100644 blob ff390929b0f73d6ffac3cb974e223cf9bdee3ff7"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/sheets/state.ts",
+      "entry": "100644 blob 3f23b33ba63c83dfda3e471d4490d6c6e4104d64"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "entry": "100644 blob 0456e857b666d3e60716cbfbf658bd5ad907d86b"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts",
+      "entry": "100644 blob 6b265f59f601e5681cb6660a872fa98ab271d00c"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.ts",
+      "entry": "100644 blob 12964118b219e5d44f35c684f2d186806d1620c7"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.css",
+      "entry": "100644 blob 3ed89947e7741bfa9da00cf4b0dcf27ed6bd5ff9"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.tsx",
+      "entry": "100644 blob 3f6998b31e27d6fdea6e01fabc4d03cc1112b19c"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+      "entry": "100644 blob f52c055b86cbdf1bca5f3fecaa20e26fb4ab4e53"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+      "entry": "100644 blob 21e5292e757ff821e6bd03d7da9a160228b8adc0"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "entry": "100644 blob 6f35ae9df8cff9da97da8e0a48637b0d4f7b4a0d"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+      "entry": "100644 blob 9257138a0c01a9580db1d62786296eb904b75e5f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+      "entry": "100644 blob 6252a7ae412bc123133d4d1605b7e7514c1bdf52"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts",
+      "entry": "100644 blob d76667964852242399eb859a65af7f15bab0afd0"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "entry": "100644 blob cbe27c51ed64b63d06f27015ef16b5669033cd42"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+      "entry": "100644 blob b7e4913ad1ae7d01e1c16ea369c6b08754e7f50e"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "entry": "100644 blob 0000405f72daeafce076070b586d8f31d8124c48"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-reasoning.tsx",
+      "entry": "100644 blob 006c66de33392f784516d8a45c4b21a364429e74"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-retirement.tsx",
+      "entry": "100644 blob 08391724a5205ba052cd43919ac5a75af8fba6ad"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-data.ts",
+      "entry": "100644 blob fd08e6670e631f2423a5eb0012ebdce7670b172a"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-native.test.ts",
+      "entry": "100644 blob 044c42e9659e6569383b448ae58a10d6e870e1b8"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-workspace.tsx",
+      "entry": "100644 blob 6e2a9c4daa6a57b98c9efc332c1cc2ca3d5464b9"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-restore.ts",
+      "entry": "100644 blob 034e0f9992b10cd1a680d54703f07abb3bea1eb4"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-history.tsx",
+      "entry": "100644 blob 09a9f15da61c1fd48f230c752b1b05d31664ce4c"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-witness.tsx",
+      "entry": "100644 blob b6718997d6af59186599f04950d70e2eb2224d7c"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+      "entry": "100644 blob 5bbad718cdd2be9ca1cc773f81f331b4b90df0b9"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+      "entry": "100644 blob 35493a34ebe50096b1483d6b4809313c2235ff80"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-actions.tsx",
+      "entry": "100644 blob ef274ac88765f90fc26ec0c9f5cf7409dffd3696"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-detail.css",
+      "entry": "100644 blob dcf38b84d6a00d0c9981b3f0152be908736408fd"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+      "entry": "100644 blob 5983e9837f06134c46f326a256ba3487d63c43dc"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+      "entry": "100644 blob 59fa5d965de4895f845114a2a9ebc83affa80686"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative-storage.ts",
+      "entry": "100644 blob b8cdedbb61eec3c177750353112c65b65fbb5fd9"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+      "entry": "100644 blob 40815e588c2d189ef96c867dd6236f3713bfc683"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/native-benchmark.test.ts",
+      "entry": "100644 blob 5c75deacb4a734cfc64f8b68ee505179e5286cd6"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx",
+      "entry": "100644 blob 3755aa93e0a6fbe78579bfa14c0603ed233879a5"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-data.ts",
+      "entry": "100644 blob d6777391e247876515e87b77f2b406c542950bce"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-dialogs.tsx",
+      "entry": "100644 blob 8587bac097190cf6670e1d37c5d6f9522ca95142"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-review.css",
+      "entry": "100644 blob 427e67e0fe566fab631e6b144b19ed197b884fed"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal-workspace.tsx",
+      "entry": "100644 blob 5ec872368cd79545ea35a8634cf9cec40d133e45"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+      "entry": "100644 blob e0821512d762f478b2362d9961bd222aa7c90082"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-artifact-controls.tsx",
+      "entry": "100644 blob 05edb1ccb8437d4a2b8dfd823cb40b459d5c0e0d"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-artifacts.css",
+      "entry": "100644 blob 8c7d1091e03237baf6285c5a2762e2bba494dfcb"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-artifacts.ts",
+      "entry": "100644 blob 94741a93b7e0b39aa66fdf8db1f0f6df0862b9f0"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-data.ts",
+      "entry": "100644 blob 1bc6ab72e32fd1f0eaba226022ab1d635098bc12"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-flow.ts",
+      "entry": "100644 blob 647e16086b03a818085737e271b88e48209d9e10"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-library.tsx",
+      "entry": "100644 blob 59739e3520f1ef62a34c5d2ae6c773d9e14e3043"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-plan.tsx",
+      "entry": "100644 blob 5b5a081d766aecdd4fe04d2ce919787523af230e"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.css",
+      "entry": "100644 blob 299f0c692871614b17f6c47a0506155e3345fccd"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+      "entry": "100644 blob 521730a87a86e4ef47447f7616fa67c004209741"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+      "entry": "100644 blob fe4fe1fefc4d1d15ddd34faeb88b7afd30d0e011"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/review-promotion.tsx",
+      "entry": "100644 blob 358998b1f229be6b4d09dd68b0dd5ff99f74fee1"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/review-workspace.tsx",
+      "entry": "100644 blob 9b6921344e57438e0e50e96374c6bd17ba5aa906"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.test.ts",
+      "entry": "100644 blob 3c6ec9fd45117347d810e220054b5e012ddcca5f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.ts",
+      "entry": "100644 blob c24aad92334cdd938478cb87b95d918410687559"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-detail.tsx",
+      "entry": "100644 blob 0dd5ff6c2c168c576389821ba782e2c94626076f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-label.ts",
+      "entry": "100644 blob 62869983a77ef9ed0f7cc83fec3d2f9d6d439f3b"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-registry.ts",
+      "entry": "100644 blob 0bfb458363cf1e384322875fdf4c9223ceb14b6e"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "entry": "100644 blob bbba221aba9150fd233974c2496523fcc65e631b"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx",
+      "entry": "100644 blob 47b97e2da006ade7f369414c12a027a852cdb33e"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+      "entry": "100644 blob 9d54f16611236346c74eac882df09ec9b345847d"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.test.ts",
+      "entry": "100644 blob da4f1d7d3c240114883b52b0a45bb290ee592b95"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-api.ts",
+      "entry": "100644 blob c4048c15b31a9c9d6af659d70fd120ab39ef8943"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-dialog.test.ts",
+      "entry": "100644 blob b973d024f4840360f89bdd364e5a71040cf3048a"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-host-restore.test.ts",
+      "entry": "100644 blob 41db70772b852a58fd735dfe1309c5ddd2db9f3c"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-narrative.test.ts",
+      "entry": "100644 blob 0f35d1c3a65acb7576f701876b69d218fc21cc9f"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-object-relations.test.ts",
+      "entry": "100644 blob 918fb66336f0b52cc419dc4cc4918d210aed8488"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-own-profile.test.ts",
+      "entry": "100644 blob 4001f2f95adbc7dd011c73ce51a62c005a8a8558"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-proposal-decision.test.ts",
+      "entry": "100644 blob eee04a80056e6c65818ae400f1f47e227409a290"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-query-data.test.ts",
+      "entry": "100644 blob 482b498bc49041c6a558ef45423a4f108d0847e3"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-snapshot-model.test.ts",
+      "entry": "100644 blob 0f403ce0e24dce75158b421a7d66667d4d15eca2"
+    },
+    {
+      "path": "packages/app-shell/test-browser/lean-types.test.ts",
+      "entry": "100644 blob 8354c9b5b68528042ba7b69a4759113d2907567f"
+    },
+    {
+      "path": "packages/client/script/build.ts",
+      "entry": "100644 blob 4daee9edf2f7833481d3215924016725d215c75f"
+    },
+    {
+      "path": "packages/client/src/generated-effect/.httpapi-codegen.json",
+      "entry": "100644 blob 649f772e74fe8eec764fe221700d11853962d9c6"
+    },
+    {
+      "path": "packages/client/src/generated-effect/atlas.ts",
+      "entry": "100644 blob f5680aaca44edae996994d240d755e3be691e1b7"
+    },
+    {
+      "path": "packages/client/src/generated-effect/client.ts",
+      "entry": "100644 blob 841eb5ea3207fb66438e79be496b8a38ef98783f"
+    },
+    {
+      "path": "packages/client/src/generated/.httpapi-codegen.json",
+      "entry": "100644 blob 9fcb59790658a841edc7ba21ed8b2576f398c04b"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-1.ts",
+      "entry": "100644 blob 373f731b003a168adf726d03cfc6a2436d1b6008"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-2.ts",
+      "entry": "100644 blob 24dc2f7e2fb813910c439ca8025f677fdf622fbd"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-3.ts",
+      "entry": "100644 blob ae6f356b9fe5f9fc286d22dff2d9b01c249f3239"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-4.ts",
+      "entry": "100644 blob a529cd150778b45c58846e42e17ddd2e5038fe85"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-5.ts",
+      "entry": "100644 blob 1f27eb529ecd0df2ea3edc515710742f501512b0"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-6.ts",
+      "entry": "100644 blob 412c1d8c04ffa255d2ba19045723fc4cf7ba26e1"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types-part-7.ts",
+      "entry": "100644 blob 78185ee1f15df9858117e5cebe04951ff6aefc3d"
+    },
+    {
+      "path": "packages/client/src/generated/atlas-types.ts",
+      "entry": "100644 blob eded07d611e627918205cf7fbdd909ec45314240"
+    },
+    {
+      "path": "packages/client/src/generated/atlas.ts",
+      "entry": "100644 blob 6b15bdaab8879c58fcbf584322f860c61f984e20"
+    },
+    {
+      "path": "packages/client/src/generated/client.ts",
+      "entry": "100644 blob e39b4833b48288e04fc6cb33cc1b590157cbc643"
+    },
+    {
+      "path": "packages/client/src/generated/types.ts",
+      "entry": "100644 blob bb4c294bd85258ba116ee03a58cc7a704fd3f878"
+    },
+    {
+      "path": "packages/client/src/wire.ts",
+      "entry": "100644 blob 7891cecf4191e3935712a7f2dfcd3b8d6594c4f1"
+    },
+    {
+      "path": "packages/client/test/type-conformance.test.ts",
+      "entry": "100644 blob 64f98d31bfc798b556e7d88f34d35116e89d9353"
+    },
+    {
+      "path": "packages/core/README.md",
+      "entry": "100644 blob 048563cd27dd4581888c30afc6aad40ee0ce1e1d"
+    },
+    {
+      "path": "packages/core/package.json",
+      "entry": "100644 blob c54948851f2d2faa9637252a90dac376d42b10d3"
+    },
+    {
+      "path": "packages/core/src/atlas-host-files.ts",
+      "entry": "100644 blob 1db49b08b6152579469ca118cfebabd2ad479509"
+    },
+    {
+      "path": "packages/core/src/atlas-host-memory.ts",
+      "entry": "100644 blob aff24eadb0d96d8d627a1cfe84285e9183e68ce0"
+    },
+    {
+      "path": "packages/core/src/atlas-host-store.ts",
+      "entry": "100644 blob f1e0d82f0d86c0e04c133b52d655e2f625553657"
+    },
+    {
+      "path": "packages/core/src/atlas-host.ts",
+      "entry": "100644 blob ca56623a02b4ce851a7ece3e867f2550514f6e05"
+    },
+    {
+      "path": "packages/core/src/atlas-impact-dependencies.ts",
+      "entry": "100644 blob 6a275e2244bab0b9a9ee3c901ebc8efe2fae3da5"
+    },
+    {
+      "path": "packages/core/src/atlas-impact-history.ts",
+      "entry": "100644 blob 070b5b1fc23fd931c22dd6124a829724aed7aa36"
+    },
+    {
+      "path": "packages/core/src/atlas-impact.ts",
+      "entry": "100644 blob 6dd8a37417bf35d0212c126b77310157cc179370"
+    },
+    {
+      "path": "packages/core/src/atlas-query.ts",
+      "entry": "100644 blob 5f82cdf64f82cfa2ca1f6721d21fb405426b9940"
+    },
+    {
+      "path": "packages/core/src/atlas-workspace.ts",
+      "entry": "100644 blob 1f34c5353d17b1cae8b394c24f63eb2ba1fbac28"
+    },
+    {
+      "path": "packages/core/src/atlas.ts",
+      "entry": "100644 blob ce5cc4ac7fc82d09d3bf0d275d4947bce52665c2"
+    },
+    {
+      "path": "packages/core/src/permission.ts",
+      "entry": "100644 blob 033e26389c2a4fe9e0d58548995f6dc9db941aa2"
+    },
+    {
+      "path": "packages/core/test/atlas-generated-artifact.test.ts",
+      "entry": "100644 blob 584b93445bfb702c863d06df972d85898cad44f3"
+    },
+    {
+      "path": "packages/core/test/atlas-host-execution.test.ts",
+      "entry": "100644 blob 5a8d0e91dfd98b112783b6f5c0e21bb1c87eed2b"
+    },
+    {
+      "path": "packages/core/test/atlas-host-files.test.ts",
+      "entry": "100644 blob 66008c4172256085671061f860c7ca7b34a42c7c"
+    },
+    {
+      "path": "packages/core/test/atlas-host-memory.test.ts",
+      "entry": "100644 blob 9c643f4f98b9b12a44e10195c9d1806cb023f099"
+    },
+    {
+      "path": "packages/core/test/atlas-host-publication.test.ts",
+      "entry": "100644 blob cd675a28362ab788101d5d2ca21a59496747ee9b"
+    },
+    {
+      "path": "packages/core/test/atlas-impact-dependencies.test.ts",
+      "entry": "100644 blob f9acd8bf9e27f5f06ad95f671dddeb1cd1f74757"
+    },
+    {
+      "path": "packages/core/test/atlas-impact-history.test.ts",
+      "entry": "100644 blob 6588cc278809c8820228d22ea267b48e81919be3"
+    },
+    {
+      "path": "packages/core/test/atlas-query.test.ts",
+      "entry": "100644 blob 25cf0275e04bf6fe88874fc53211768dc7f72c96"
+    },
+    {
+      "path": "packages/core/test/atlas-workspace-migration.test.ts",
+      "entry": "100644 blob ad923461d89d253dc90dc7d39310523e63de00fa"
+    },
+    {
+      "path": "packages/core/test/atlas-workspace.test.ts",
+      "entry": "100644 blob 2b4d80b22351728901703a47a00995403d680a62"
+    },
+    {
+      "path": "packages/protocol/src/groups/atlas.ts",
+      "entry": "100644 blob 5fb529eeeb7212e2261fb6d8fcee48ce77810185"
+    },
+    {
+      "path": "packages/schema/package.json",
+      "entry": "100644 blob 8d55e3447654365d572fe3422e3c7b9b99ddd0b2"
+    },
+    {
+      "path": "packages/schema/src/atlas-host.ts",
+      "entry": "100644 blob 3fb655872297d33ebed50e4702878bad28948e80"
+    },
+    {
+      "path": "packages/schema/src/atlas-impact.ts",
+      "entry": "100644 blob f497d16760a26cf3a68efb5c13209e6c1195e973"
+    },
+    {
+      "path": "packages/schema/src/atlas-narrative.ts",
+      "entry": "100644 blob 5f62a0c1d10a1e159b515efe945c2592ee9de5ba"
+    },
+    {
+      "path": "packages/schema/src/atlas-query.ts",
+      "entry": "100644 blob 93e42cb1aada42ebf154bc21d68f2cf457fac07e"
+    },
+    {
+      "path": "packages/schema/src/atlas-read.ts",
+      "entry": "100644 blob ec36d611762220e0c9b7c63414b5dc008b2621ec"
+    },
+    {
+      "path": "packages/schema/src/atlas-review.ts",
+      "entry": "100644 blob 11d083ab7df9d6d4aa5800f78b4f8010e9cc84b4"
+    },
+    {
+      "path": "packages/schema/src/atlas-screen-map.ts",
+      "entry": "100644 blob 6cf851141f1f6043c60b49fbcd56f72aa5a789b4"
+    },
+    {
+      "path": "packages/schema/src/atlas-screen.ts",
+      "entry": "100644 blob 894f650e17831e8ab650f33a7595576551c7fba8"
+    },
+    {
+      "path": "packages/schema/src/atlas-workspace.ts",
+      "entry": "100644 blob 1a5e6cec86a87bad0621d8e7b7e3c32a31570ce5"
+    },
+    {
+      "path": "packages/schema/test/atlas-read.test.ts",
+      "entry": "100644 blob 4bbabe0f498951005adf141f365321bf503742f4"
+    },
+    {
+      "path": "packages/schema/test/atlas-reviewed-decision.test.ts",
+      "entry": "100644 blob 9be0851c1b8db758d1277415dbcf015d8c3eecef"
+    },
+    {
+      "path": "packages/script/test/atlas-c05-new-store.node-smoke.mjs",
+      "entry": "100644 blob 85edcbfcd1bb89938f67b38eb73be54bd6d87cb5"
+    },
+    {
+      "path": "packages/script/test/test-plan.test.ts",
+      "entry": "100644 blob e511912d7095d4ab0730f4a09e506ceb22c95db5"
+    },
+    {
+      "path": "packages/server/src/atlas-snapshot-response.ts",
+      "entry": "100644 blob 9b39f910a13fb3ccd8147f217400d6549be5cf9a"
+    },
+    {
+      "path": "packages/server/src/handlers/atlas.ts",
+      "entry": "100644 blob c6b8ad0ac890460cd348736264dcc1f4b384940d"
+    },
+    {
+      "path": "packages/server/test/atlas-snapshot-response.test.ts",
+      "entry": "100644 blob ef95973daaceea2e0cb8606b74dd233757cf172f"
+    },
+    {
+      "path": "packages/server/test/atlas-workspace-httpapi.test.ts",
+      "entry": "100644 blob d01edf5175a8e1740c008827f3c1987da79f35e9"
+    },
+    {
+      "path": "packages/server/test/httpapi-exercise/atlas.ts",
+      "entry": "100644 blob 76a2a4140eee53919d5e6f9f7a24bed2ec355502"
+    },
+    {
+      "path": "script/module-architecture.json",
+      "entry": "100644 blob 98bad20848c660c5386755cf849643460aaf7644"
+    }
+  ],
+  "changedAfterR36Paths": [
+    {
+      "path": "bun.lock",
+      "r36": "100644 blob 332b43acfdf827350e522d3ac273a2b7e7c6c492",
+      "current": "100644 blob b8e14cb8adca3b8594ddff4d97cc7784188dcebd"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+      "r36": "100644 blob 79af5f493056de7e2e484a02d4907ffedaed0be8",
+      "current": "100644 blob a3ef07b21b747abc97cfc13ed3b229c931b07ec9"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-project-switch.spec.ts",
+      "r36": null,
+      "current": "100644 blob cd91d85a4500bfb6edc462fb7926ef0d642de6e1"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.fixture.ts",
+      "r36": null,
+      "current": "100644 blob 6a793ea2ceee1a5e3ee699fc8ffddfd408ab7930"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+      "r36": null,
+      "current": "100644 blob 12906e9c0165957ffefdc8be9cd0b4c2cc3902d9"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+      "r36": null,
+      "current": "100644 blob c962fa9f8961372ccff140d8d0532848802fbd24"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+      "r36": null,
+      "current": "100644 blob 6497965dda90208fcb50774bd0ba1c8ef092486c"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-admission-read.spec.ts",
+      "r36": null,
+      "current": "100644 blob e7a13d00780ab064725129b11db9f1667f6e5ea9"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.helpers.ts",
+      "r36": "100644 blob 39dbf045d293238524f97d9f3a14f2cb3443d1fb",
+      "current": "100644 blob 4285f358bd6d88cb5243a4226601a69de87052bf"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+      "r36": "100644 blob 1a52e93d8a4cb017c1fba0a11a20d955a85459c3",
+      "current": "100644 blob a961ea5a6f486d9b87f3396254998430c5ed0ac7"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-coherence.spec.ts",
+      "r36": null,
+      "current": "100644 blob e0da1aebe993452f2d2e8910f0f8d6ab30bb3229"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-english.spec.ts",
+      "r36": null,
+      "current": "100644 blob 08bf7ecf0949c7f59631deed188ce3840f33cfcd"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "r36": null,
+      "current": "100644 blob f8078c4d54429ca16e2f66464e86f658fdc776cc"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+      "r36": null,
+      "current": "100644 blob 05ade2c5a4d75d6f3c1a99ab0ddeb5329b6a3478"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+      "r36": null,
+      "current": "100644 blob 0bdac8ed0ddf2d5014b736e1ff371d5ab6d62769"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-race.spec.ts",
+      "r36": null,
+      "current": "100644 blob 32476effc16306a669ceb56623095c7570531b3d"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+      "r36": null,
+      "current": "100644 blob f5b154d2f294870e7e7048f4301e32049203d76d"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "r36": "100644 blob c918115f9f18ed7e111c5b4ee440c47085ccce41",
+      "current": "100644 blob d02073912663dfd8bd0bcae262736a9295d7d093"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+      "r36": null,
+      "current": "100644 blob 975be7a83dfe758bff9d281709acd4f2263bf7ff"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "r36": null,
+      "current": "100644 blob f04234b6eacdff736d8fc96a6fc94164d7e2ce0d"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+      "r36": null,
+      "current": "100644 blob 14107ed9e35a81dc3e0c53abe5ce569ea38de724"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+      "r36": null,
+      "current": "100644 blob 95bad145ea11cebc9474f627480e489c3eb4fc6e"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "r36": null,
+      "current": "100644 blob 0bb9fd62c04a279ae9ce616499474cc599e98b66"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "r36": null,
+      "current": "100644 blob bb3096940dcb36cc2e59644a949ad6b2efec4b11"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+      "r36": null,
+      "current": "100644 blob a3ecae160a579fcc1e95e265e863fade8b56316b"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.data.ts",
+      "r36": "100644 blob 01ab5d33a22c732663f1cbc11c7b45af349fc17a",
+      "current": "100644 blob b659358166712b4ab64b280278fec99ecbf6b03c"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
+      "r36": "100644 blob 6d5b316aaff236b2b04abb5802796bf54ad53b81",
+      "current": "100644 blob 0a06fb8324bb69e54e2292662a503d4d42240252"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "r36": "100644 blob 326d70bd34bc90989b065ccd2a47e564d9ed7a2b",
+      "current": "100644 blob 45c8b5c23aef072f9a54bb69863e6dc6c4de05ca"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "r36": "100644 blob 5fc51be53ac1dbae0d55772f4ac808ea75d46e36",
+      "current": "100644 blob 00a4f4396558550f2e60e9b1bc14eaf1fa1f4f92"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+      "r36": "100644 blob 3fb41a2038f7b047a30ecc90a58633399271b596",
+      "current": "100644 blob 907d654c28bbcda2dd394c58c2e16591d9a3155c"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-memory.ts",
+      "r36": "100644 blob f3f16067e2927b580cd7539029bc3631810fe14c",
+      "current": "100644 blob a4a3ae1e0ccb7afe62edb8aff1e6bab25f682968"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-narrative-v2.ts",
+      "r36": "100644 blob 6dac964a91f92e3be1c80859756edb687e702e13",
+      "current": "100644 blob 7c7770cfbd74ebe34a88a6f7d09bbfbbbd4ec981"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "r36": "100644 blob d34dc54cb6819f291009828b1d4f7cead08be60e",
+      "current": "100644 blob d4e507604372d2d798586bf9db2df31ca0e113a5"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "r36": "100644 blob 7fe092ecb048eb36d3582774b7b5a6ae89355b85",
+      "current": "100644 blob 20711e4e9f36fea599cd251b4e382cae13dc0584"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/text.tsx",
+      "r36": "100644 blob 52b9367b291296fb1bc9ad80bdc1bed19ea7c8db",
+      "current": "100644 blob 8a2a928eb3f2ef75134abbf969f34be02e9f68f4"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "r36": null,
+      "current": "100644 blob 5419ee479a053f72c7a997fec73ef52e968d3271"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/navigation.ts",
+      "r36": null,
+      "current": "100644 blob 8a35ff6053bca7b27272cd80a4a80252ae333249"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/reader.tsx",
+      "r36": null,
+      "current": "100644 blob e00593e730ee3a310acb4b61a8ef50c7157f0d61"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+      "r36": null,
+      "current": "100644 blob b9eac32e612b33fe2c28d274fdf2f42900041dc4"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+      "r36": "100644 blob 938e22daa18066b350ae6287b7deaf1ad7ed290c",
+      "current": "100644 blob 9dfe8e0994a8e807031930c482033780f190b610"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-receipts.tsx",
+      "r36": "100644 blob 518f6403a8c1d065350f6766cc550b0e45d4f1ce",
+      "current": "100644 blob e81debbf9a3315bddec76e052a3153433c74eb6f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+      "r36": "100644 blob 06a177ad72768603e70d3dde80b851194e427ab4",
+      "current": "100644 blob 38520e09424801859de679fafed4c26334915fa2"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery-workspace.tsx",
+      "r36": "100644 blob 227126235398dbcce0a6e575a6f766d17296609f",
+      "current": "100644 blob a67b67c75937457b625560e18fdd007a3fd37425"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+      "r36": "100644 blob bf4270a85a164316d7a30adddc482ad1679566e8",
+      "current": "100644 blob a068a30069b0cdc30e45715bc6a649b65c0771c8"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+      "r36": "100644 blob 1fbbd55ebc97015a5f75fb428d1bc4f665a6d2c3",
+      "current": "100644 blob 62cfeaa14c388da95a4651b3a4739159cfb7f506"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home.css",
+      "r36": "100644 blob 08689bdf532a740903503d06f7ea0e7322b71671",
+      "current": "100644 blob b81403bd65ab2fa2811c8f677321fb9e3073bf04"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-execution-state.ts",
+      "r36": "100644 blob e3157d93e15934963fdbe1d0f373f4ae33bf800d",
+      "current": "100644 blob 0823b6fa2d81c3f346c1b7dae8873b672fa32d85"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+      "r36": "100644 blob 0603b7741436ab9c50c3da5eb52ac81ca978d255",
+      "current": "100644 blob f3b784214b80c173cc888da6363f166d83848c64"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+      "r36": "100644 blob 6c880d30b618bac6a067625c68d9ccffb88f5138",
+      "current": "100644 blob d942b7edc892c6d043bf81497fc65b9bc1730c7e"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
+      "r36": "100644 blob 0d53555cef0894dfd7e2d63c6c8848f2b267bf7f",
+      "current": "100644 blob 60e6ca26a55c608fcbdf5538e9f1d281ca8b1fef"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.ts",
+      "r36": "100644 blob 79aab6af688ef1b61c6e73e36814f9ceee71ff20",
+      "current": "100644 blob 8b13f527e1cdc1b0a0bd7a693401e0e06bb93059"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-library.tsx",
+      "r36": "100644 blob 8c40f8f89a0d790b8019b83fe30755fb77299971",
+      "current": "100644 blob 04bcff6fca66a2a26327fbeebed935e92ab98c6a"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "r36": "100644 blob 99c8618add67570346078098a8f434dc29cfbe57",
+      "current": "100644 blob 443edaa3f5c83cad7f66c299081fd2f89fff40b8"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+      "r36": "100644 blob 4aa7735287b1dcf68d063e767ef862129be1315e",
+      "current": "100644 blob f58cab16a1f32347adbdb276003b1242e3c2c762"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-primitives.tsx",
+      "r36": "100644 blob 842bbd74ff09f9a57256fb97b608c8da19eafe47",
+      "current": "100644 blob 645561ea90e68addcafa19aa47611644426371a2"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "r36": "100644 blob 9c3355fd0c1cf1335f0ac02432c59886058de8d1",
+      "current": "100644 blob fbaf8f246343c3d6c4ab6279c02698ad488e999a"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+      "r36": "100644 blob fc78506a699ec325522ee79f67476b5c81e72426",
+      "current": "100644 blob bd4bf2c4c153f61061902fc1c658a2af722d7b73"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.test.ts",
+      "r36": "100644 blob cd52bda68a983d86ff62d70dc4bb344fecbd9f39",
+      "current": "100644 blob 9e3755ad1f272e2be66e9b7df4d52d463d39bc08"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "r36": "100644 blob 5306f04ebc4b07e643449332268d3be39b264163",
+      "current": "100644 blob ebe1e49623a96c16d213a5e0082af6ccc32835d5"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+      "r36": "100644 blob 9408b507354af5e543067114154f4385269c2527",
+      "current": "100644 blob a91ae769221725f4855223e1299a4f0dadd93431"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts",
+      "r36": "100644 blob 06e41350886a80e6c6689e5e134bbfdbb0f9c436",
+      "current": "100644 blob 59d5718da8aeff5dd4aacb1962454852e217d742"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+      "r36": "100644 blob 6682aa48f1ba33526320878cd765666539ac12f4",
+      "current": "100644 blob c97179dc53490679c7bd024f1b0078f836e792e9"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/operation-recovery.tsx",
+      "r36": "100644 blob ad225f573b577523b5e943768bb481c21ba46fb0",
+      "current": "100644 blob b9c0b2d8e8d86bda47692ddc387608d069bea7e6"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "r36": "100644 blob e60d67359455cd8fa46d842b98cb5e2bc81e62ca",
+      "current": "100644 blob 5cc3fbc15a1428481cbf2e5d392ce106a5ed847f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+      "r36": null,
+      "current": "100644 blob 02a10ddf87531fd9386c76d6df62ba60d687c27a"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/perspectives.css",
+      "r36": "100644 blob d9b27bda45f2c973e4fa57312d9e7576fbaaa9f1",
+      "current": "100644 blob bdaf3188dde1ee9ffd3731a2e4f8db9654986a90"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+      "r36": "100644 blob 89821e1ff92ad87eddb8f4c73385be91fb3b9c04",
+      "current": "100644 blob 1659a8ca59c638251fa81ebeebbc54724fdd36ed"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+      "r36": "100644 blob 63419d5db570d30a40e122799c5fabb616a56059",
+      "current": "100644 blob 7de4a0fda945e2959e469fb386a035c23263c718"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/types.ts",
+      "r36": "100644 blob 5b9f3a81496caef5c75e68e1e99b0717fd903045",
+      "current": "100644 blob 24737186ef7ca13b78985f90fab18f7a055c5096"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "r36": "100644 blob f52c2b9047949c85da128765d9795ee3556a9db5",
+      "current": "100644 blob 7e81871bf92134577a696c18719da49f39a4e37a"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+      "r36": "100644 blob ea698ec46107fed0ec773932bd8f7b42edbfe765",
+      "current": "100644 blob ffd2aea273b39a4beb328fbd9c28ccfe647803ee"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+      "r36": "100644 blob 4c26f071a009773351f2b95ada1cf1394fda0ce6",
+      "current": "100644 blob a437d3e5f391c78dbfce1eb8d87ec3f49c985985"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "r36": "100644 blob a9dbcbcad3dded9809681d3cb618e0662e1b5916",
+      "current": "100644 blob f60797665dde7a4997d8c6fb102c86dca3f20c7b"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/views/genesis-index.ts",
+      "r36": null,
+      "current": "100644 blob 0ca19d502fcb1464538423b362054840d3b051d0"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/views/genesis-knowledge.tsx",
+      "r36": "100644 blob aa8ffbb9102c91ee4fff51d5e27e6194fdbe7507",
+      "current": "100644 blob 0e74f6052a54e41870d643545577ac550cf1ac48"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/views/genesis-library.css",
+      "r36": null,
+      "current": "100644 blob 3951175aa5a0cd04944f84830cd04be9b270157f"
+    }
+  ]
+}

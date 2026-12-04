@@ -1,4 +1,31 @@
-# Atlas 2.0 — estado atual R36
+# Atlas 2.0 — estado atual R36 e redesenho Desktop
+
+## Fechamento técnico do redesenho em 2026-12-04
+
+A [rodada de fechamento](UX-CLOSEOUT.md) qualifica a fonte `e3c461cf`:
+**41/41 jornadas de UI**, **dois percursos UI → HttpApi nativos** e tipos de
+sete pacotes passaram em GitHub Actions Linux. O incremento corrige a origem
+de retomadas históricas, conclui o acabamento delimitado de leitura e acrescenta
+provas de reinício normal de host isolado, troca de projeto/servidor e inglês
+padrão. A inspeção direta de 20 capturas finais não encontrou defeito novo
+no recorte revisado; isso não concede aceite visual do responsável.
+
+O candidato já contém o `dev` observado em `ac4f726c`, o produto R36 e o
+antigo HEAD de #1836. Os guards passaram também contra `dev`. O draft de
+integração [#1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836)
+foi atualizado por fast-forward para representar essa composição. Não houve
+merge em `dev`, release ou deploy.
+
+Faltam validação no Desktop instalado, aceite visual do responsável, as
+sessões humanas previstas e autorização explícita de integração. A tentativa
+atual no Desktop retornou `ERR_CONNECTION_REFUSED`; a instância foi preservada.
+Humanos **0/5**, aceite global **NOT_GRANTED**, C05 **CLOSED**, engenharia de
+performance **CLOSED / NOT_CERTIFIED** e meta de 2 s **PENDING_ACCEPTANCE**.
+O [recibo atual](evidence/ux-closeout/qualification.json) distingue as fontes,
+os resultados, a inspeção de agentes e os limites. O encerramento histórico
+R36 abaixo permanece como registro de sua própria fonte.
+
+## Encerramento histórico R36
 
 Contrato **AT2-R1**. **Execução técnica R33–R36 encerrada em 2026-12-03.** Aceite da campanha **NOT_GRANTED**. Performance **NOT_CERTIFIED**. **RES-05 pendente de aceite**. **C05 CLOSED**. **AT2-UX-FIND 0/5**.
 

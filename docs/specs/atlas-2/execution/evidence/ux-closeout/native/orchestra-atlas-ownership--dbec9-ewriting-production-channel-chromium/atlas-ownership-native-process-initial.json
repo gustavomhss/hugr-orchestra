@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "phase": "initial",
+  "processId": 4316,
+  "deadlineExpired": false,
+  "exit": {
+    "code": 0,
+    "signal": null
+  }
+}

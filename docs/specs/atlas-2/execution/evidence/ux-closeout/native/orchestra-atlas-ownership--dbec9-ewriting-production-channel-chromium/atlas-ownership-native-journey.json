@@ -1,0 +1,1931 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-ownership-native-httpapi-journey",
+  "state": "COMPLETED",
+  "revision": "9de648a563e035bcd78160aacfdff95cc655f83f",
+  "bundle": "production",
+  "sourceKind": "native-httpapi-on-derived-source-corpus",
+  "syntheticResponses": false,
+  "productionStore": false,
+  "humanSessions": 0,
+  "humanAcceptance": "NOT_GRANTED",
+  "processRestart": "GRACEFUL_RESTART_QUALIFIED",
+  "captures": [
+    {
+      "file": "atlas-own-native-reviewed-preview.png",
+      "sha256": "2a9927efa09c2bc031d85f9868ac1881b71ce8fc92dd42cccf1fa09306682ede",
+      "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e&preparationOpen=1",
+      "geometryChecks": "NOT_COLLECTED"
+    },
+    {
+      "file": "atlas-own-native-files-materialized.png",
+      "sha256": "a9e9dade2001501decd74821bd6ac89f4bbb6b915a3b04c65cffe597f48065d6",
+      "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e&preparationOpen=1&hostOperation=6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+      "geometryChecks": "NOT_COLLECTED"
+    },
+    {
+      "file": "atlas-own-native-activity-receipt.png",
+      "sha256": "2189542b9b377f52c5cf93e1753f093e262fa3c25ba9ebe64181975065cd8f80",
+      "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e&hostKind=ownership&hostOperation=6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+      "geometryChecks": "NOT_COLLECTED"
+    },
+    {
+      "file": "atlas-own-native-historical-recovery.png",
+      "sha256": "6bc6b957d9607a97bca6778a2b6c6899ded85dbd04c6d0f387d45f3d5a9acfd5",
+      "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostOperation=6b569b6c-8216-471e-81f4-6b037cd6fa7e&prepare=operation%3A6b569b6c-8216-471e-81f4-6b037cd6fa7e&preparationOpen=1",
+      "geometryChecks": "NOT_COLLECTED"
+    },
+    {
+      "file": "atlas-own-native-restarted-host-historical-recovery.png",
+      "sha256": "6bc6b957d9607a97bca6778a2b6c6899ded85dbd04c6d0f387d45f3d5a9acfd5",
+      "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostOperation=6b569b6c-8216-471e-81f4-6b037cd6fa7e&prepare=operation%3A6b569b6c-8216-471e-81f4-6b037cd6fa7e&preparationOpen=1",
+      "geometryChecks": "NOT_COLLECTED"
+    }
+  ],
+  "uiResponses": [
+    {
+      "action": "UI prepare click",
+      "method": "POST",
+      "path": "/api/atlas/workspace/prepare",
+      "status": 200,
+      "sha256": "5f0e6c520df58937ebf05b1bef8521160ee9c194a4f25c300810fbb9919e64da"
+    },
+    {
+      "action": "UI local file write click",
+      "method": "POST",
+      "path": "/api/atlas/workspace/execute",
+      "status": 200,
+      "sha256": "0eba8b089c303a8443906b24b508ef71c2f9181b8c4bae023f367d48313dd1b3"
+    },
+    {
+      "action": "UI Activity navigation",
+      "method": "GET",
+      "path": "/api/atlas/workspace/activity",
+      "status": 200,
+      "sha256": "1429d7d349675393932e5dd8a0e9610d517ed43b3170eb74fa3ccdc84f609787"
+    },
+    {
+      "action": "Fresh browser Activity read",
+      "method": "GET",
+      "path": "/api/atlas/workspace/activity",
+      "status": 200,
+      "sha256": "1429d7d349675393932e5dd8a0e9610d517ed43b3170eb74fa3ccdc84f609787"
+    },
+    {
+      "action": "Fresh browser opens original operation",
+      "method": "GET",
+      "path": "/api/atlas/workspace/operations/6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+      "status": 200,
+      "sha256": "e0f93164b53db12eccd1477c9ebc3aed714f91dbb2222f7c9432ee8a3d5d5151"
+    },
+    {
+      "action": "Restarted host Activity read",
+      "method": "GET",
+      "path": "/api/atlas/workspace/activity",
+      "status": 200,
+      "sha256": "1429d7d349675393932e5dd8a0e9610d517ed43b3170eb74fa3ccdc84f609787"
+    },
+    {
+      "action": "Restarted host opens persisted operation",
+      "method": "GET",
+      "path": "/api/atlas/workspace/operations/6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+      "status": 200,
+      "sha256": "e0f93164b53db12eccd1477c9ebc3aed714f91dbb2222f7c9432ee8a3d5d5151"
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Automation on an isolated source corpus; not installed Desktop or live owner data",
+    "The later file edit is a test control, not a human session",
+    "Host recovery covers one graceful isolated process restart; crash and power-loss recovery are not covered",
+    "Captures have no geometry audit or human visual acceptance",
+    "Local materialization does not qualify Git publication or agent delivery"
+  ],
+  "binding": {
+    "processId": 4316,
+    "origin": "http://127.0.0.1:41519",
+    "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+    "historyDirectory": "/tmp/atlas-ownership-native-Tkhx7l/data/orchestra/projects/9b044faa4639b943e4454a00c982956725593bfc1d0c4cdcdd572c7ce2665f8e/atlas-ui/v1",
+    "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+    "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+    "manifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e",
+    "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+    "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas"
+  },
+  "original": {
+    "intent": {
+      "operationId": "6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+      "preparedDigest": "77c5ecc92dcf5a8b1f002837411b943e7727e926fa9b01add989c10e9bd47b97",
+      "destination": "worktree",
+      "start": false
+    },
+    "receipt": {
+      "operationId": "6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+      "preparedDigest": "77c5ecc92dcf5a8b1f002837411b943e7727e926fa9b01add989c10e9bd47b97",
+      "kind": "ownership",
+      "state": "materialized",
+      "sessionId": null,
+      "messageId": null,
+      "started": false,
+      "paths": [
+        ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        ".orchestra/skills/own/OWN-COVERAGE.json",
+        "OWN-SNAPSHOT.json"
+      ],
+      "reason": null,
+      "recordedAt": "2026-12-04T15:30:01.351Z"
+    },
+    "manifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e",
+    "governanceManifestId": "55d40b21f6d1426f4ff886be893614c449a8b87546dab2f41080c7ee1d51b731",
+    "afterWrite": [
+      {
+        "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        "bytes": 1334,
+        "sha256": "76bb4671243d2f2ec7a63d1627728253022db03fe5e3e217e824340b99943911",
+        "inode": 5313200,
+        "modifiedMs": 1796398201343.5469
+      },
+      {
+        "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+        "bytes": 226,
+        "sha256": "b043ecf04c47b6c177ce2cbd8dd547022b2ac1155fe1fca2189914b977401136",
+        "inode": 5313201,
+        "modifiedMs": 1796398201344.3325
+      },
+      {
+        "path": "OWN-SNAPSHOT.json",
+        "bytes": 1713,
+        "sha256": "043cd3d2616ecd45728bd6dbff32edc68fb127a44f5f8844de645b0c409d1c21",
+        "inode": 5313202,
+        "modifiedMs": 1796398201344.508
+      }
+    ],
+    "readback": {
+      "state": "ready",
+      "sourceRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+      "units": [
+        {
+          "unit": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+          "sha256": "76bb4671243d2f2ec7a63d1627728253022db03fe5e3e217e824340b99943911"
+        }
+      ]
+    }
+  },
+  "recovery": {
+    "browserContext": "new",
+    "route": "Activity to original operation",
+    "operationId": "6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+    "editedPath": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+    "editOrigin": "explicit test control",
+    "afterEdit": [
+      {
+        "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        "bytes": 1395,
+        "sha256": "ccee1f2cba178dd259ee2ae08160cbcfcdd65b7ec97c13b38030191f30c8c263",
+        "inode": 5313200,
+        "modifiedMs": 1796398202345.7935
+      },
+      {
+        "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+        "bytes": 226,
+        "sha256": "b043ecf04c47b6c177ce2cbd8dd547022b2ac1155fe1fca2189914b977401136",
+        "inode": 5313201,
+        "modifiedMs": 1796398201344.3325
+      },
+      {
+        "path": "OWN-SNAPSHOT.json",
+        "bytes": 1713,
+        "sha256": "043cd3d2616ecd45728bd6dbff32edc68fb127a44f5f8844de645b0c409d1c21",
+        "inode": 5313202,
+        "modifiedMs": 1796398201344.508
+      }
+    ],
+    "afterRecovery": [
+      {
+        "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        "bytes": 1395,
+        "sha256": "ccee1f2cba178dd259ee2ae08160cbcfcdd65b7ec97c13b38030191f30c8c263",
+        "inode": 5313200,
+        "modifiedMs": 1796398202345.7935
+      },
+      {
+        "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+        "bytes": 226,
+        "sha256": "b043ecf04c47b6c177ce2cbd8dd547022b2ac1155fe1fca2189914b977401136",
+        "inode": 5313201,
+        "modifiedMs": 1796398201344.3325
+      },
+      {
+        "path": "OWN-SNAPSHOT.json",
+        "bytes": 1713,
+        "sha256": "043cd3d2616ecd45728bd6dbff32edc68fb127a44f5f8844de645b0c409d1c21",
+        "inode": 5313202,
+        "modifiedMs": 1796398201344.508
+      }
+    ],
+    "historicalPreviewRetained": true,
+    "operationReads": {
+      "before": 1,
+      "after": 2
+    },
+    "allFileBytesAndStatUnchangedOnRecovery": true,
+    "processRestart": "NOT_COLLECTED"
+  },
+  "restart": {
+    "mode": "graceful-isolated-process-restart",
+    "previousReady": {
+      "processId": 4316,
+      "origin": "http://127.0.0.1:41519",
+      "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+      "historyDirectory": "/tmp/atlas-ownership-native-Tkhx7l/data/orchestra/projects/9b044faa4639b943e4454a00c982956725593bfc1d0c4cdcdd572c7ce2665f8e/atlas-ui/v1",
+      "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+      "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+      "manifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e",
+      "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+      "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "scope": "packages/app-shell/src/orchestra/chapters/atlas"
+    },
+    "ready": {
+      "processId": 4572,
+      "origin": "http://127.0.0.1:41519",
+      "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+      "historyDirectory": "/tmp/atlas-ownership-native-Tkhx7l/data/orchestra/projects/9b044faa4639b943e4454a00c982956725593bfc1d0c4cdcdd572c7ce2665f8e/atlas-ui/v1",
+      "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+      "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+      "manifestId": "76e9d26c5e63f67fa82805d34def0277796403996fa1a3cc7e5329091510572b",
+      "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+      "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "scope": "packages/app-shell/src/orchestra/chapters/atlas"
+    },
+    "previousHost": {
+      "schemaVersion": 1,
+      "kind": "atlas-ownership-native-httpapi",
+      "state": "completed",
+      "revision": "9de648a563e035bcd78160aacfdff95cc655f83f",
+      "productionStore": false,
+      "humanSessions": 0,
+      "humanAcceptance": "NOT_GRANTED",
+      "processId": 4316,
+      "processRestart": "INITIAL_PROCESS",
+      "requests": [
+        {
+          "actor": "sessions-before",
+          "method": "GET",
+          "path": "/api/session",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "startup-snapshot",
+          "method": "GET",
+          "path": "/api/atlas/snapshot",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "ac6dd497637705d297d68c1d32b06116882cbaeab8866019079e34a357ff0cf4"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/health",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/config",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/provider",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model/default",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/location/paths",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/session/active",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/project",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/event",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/health",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/relay/run",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/agent",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/vcs",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model/default",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/provider",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/lsp",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/reference",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/location",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/permission/request",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/question/request",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/session",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/location/paths",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/snapshot",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "ac6dd497637705d297d68c1d32b06116882cbaeab8866019079e34a357ff0cf4"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/review",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "c9cb9e9d74dddc56330cef39b64a3039b6a61ff16f90323b88eeff69f332d1d3"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/genesis/knowledge",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "19e45641b4cdc071075ddd947f0f5ae264c2a2da0985209a93712c0f09c04302"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/location",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/permission/request",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/question/request",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/vcs",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/vcs",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/own",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "403c91bb621ae617e897f028b09066f491245b1e2ede0bbd00364d7248fe2cf0"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/command",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/mcp",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/mcp/resource",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "POST",
+          "path": "/api/atlas/workspace/prepare",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "request": {
+            "request": {
+              "kind": "ownership",
+              "scope": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "expectedManifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e"
+            }
+          },
+          "responseSha256": "5f0e6c520df58937ebf05b1bef8521160ee9c194a4f25c300810fbb9919e64da"
+        },
+        {
+          "actor": "browser",
+          "method": "POST",
+          "path": "/api/atlas/workspace/execute",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "request": {
+            "operationId": "6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+            "preparedDigest": "77c5ecc92dcf5a8b1f002837411b943e7727e926fa9b01add989c10e9bd47b97",
+            "destination": "worktree",
+            "start": false
+          },
+          "responseSha256": "0eba8b089c303a8443906b24b508ef71c2f9181b8c4bae023f367d48313dd1b3"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/workspace/operations/6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "15e030c32c9338c15af429100d1f980222bc7a595f71f6aa3d7ed2aa4966566b"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/genesis/knowledge",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "19e45641b4cdc071075ddd947f0f5ae264c2a2da0985209a93712c0f09c04302"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/snapshot",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "c5045107785c35ccda4b57bd3d030eec5fe98a419bcf3bb7d58516e09fe016bc"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/review",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "c9cb9e9d74dddc56330cef39b64a3039b6a61ff16f90323b88eeff69f332d1d3"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/own",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "403c91bb621ae617e897f028b09066f491245b1e2ede0bbd00364d7248fe2cf0"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/workspace/activity",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "1429d7d349675393932e5dd8a0e9610d517ed43b3170eb74fa3ccdc84f609787"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/health",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/config",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/provider",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model/default",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/location/paths",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/session/active",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/project",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/health",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/event",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/relay/run",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/agent",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/vcs",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/lsp",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/provider",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/model/default",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/location/paths",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/reference",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/location",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/permission/request",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/question/request",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/session",
+          "directory": null,
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/vcs",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/snapshot",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "9e536f68e9722c2476cb47df3b5f168c75c9082301aa4783a8f88c49c99bb543"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/review",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "c9cb9e9d74dddc56330cef39b64a3039b6a61ff16f90323b88eeff69f332d1d3"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/genesis/knowledge",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "19e45641b4cdc071075ddd947f0f5ae264c2a2da0985209a93712c0f09c04302"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/workspace/activity",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "1429d7d349675393932e5dd8a0e9610d517ed43b3170eb74fa3ccdc84f609787"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/atlas/workspace/operations/6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200,
+          "responseSha256": "e0f93164b53db12eccd1477c9ebc3aed714f91dbb2222f7c9432ee8a3d5d5151"
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/command",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/mcp",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "browser",
+          "method": "GET",
+          "path": "/api/mcp/resource",
+          "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+          "status": 200
+        },
+        {
+          "actor": "sessions-after",
+          "method": "GET",
+          "path": "/api/session",
+          "directory": null,
+          "status": 200
+        }
+      ],
+      "observationErrors": [],
+      "seedActions": [
+        "copy-source",
+        "git-init",
+        "install",
+        "territory",
+        "draft",
+        "emit"
+      ],
+      "previousProcess": null,
+      "ports": [
+        "openSurface.install",
+        "openSurface.territory",
+        "openSurface.draft",
+        "openSurface.emit",
+        "Server.createRoutes",
+        "HttpRouter.toWebHandler",
+        "HTTP atlas.snapshot",
+        "HTTP atlas.own",
+        "HTTP atlas.workspacePrepare",
+        "HTTP atlas.workspaceExecute",
+        "HTTP atlas.workspaceActivity",
+        "HTTP atlas.workspaceOperation",
+        "prepareWorkspaceOwn context readback"
+      ],
+      "limits": [
+        "One unchanged source file copied into an isolated Git corpus; no live owner store",
+        "No index is created; native coverage and verification remain as returned",
+        "The territory and advisory fact are explicit test declarations, not human authority",
+        "Local files do not prove Git publication or delivery to an agent",
+        "The local HttpApi has no password; authentication is not qualified by this journey",
+        "Restart coverage is a graceful isolated process replacement, not crash or power-loss recovery"
+      ],
+      "counts": {
+        "prepare": 1,
+        "execute": 1,
+        "operationReads": 2,
+        "activityReads": 2,
+        "sessionMutations": 0
+      },
+      "corpus": {
+        "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+        "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+        "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+        "install": {
+          "state": "ok",
+          "installed": true,
+          "refusal": null,
+          "actor": "atlas-ci@example.invalid",
+          "scopes": [
+            "atlas:mined",
+            "packages"
+          ],
+          "gitignore": "installed",
+          "index": {
+            "scipRel": ".atlas/index.scip",
+            "scip": {
+              "kind": "absent"
+            },
+            "dumps": [],
+            "siteRules": {
+              "defaults": [
+                "**/test/**",
+                "**/tests/**",
+                "**/e2e*/**",
+                "**/fixture*/**",
+                "**/__*__/**",
+                "*.test.*",
+                "*.spec.*",
+                "test_*.py",
+                "*_test.py",
+                "**/benches/**",
+                "**/generated*/**",
+                "bun.lock",
+                "package-lock.json",
+                "yarn.lock",
+                "pnpm-lock.yaml",
+                "Cargo.lock",
+                "uv.lock",
+                "poetry.lock",
+                "*.md",
+                "*.json",
+                "docs/**",
+                ".atlas/**",
+                "*.stories.*",
+                "modules/atlas/**",
+                "native/omni/qa/**"
+              ],
+              "operator": []
+            },
+            "configured": [
+              {
+                "plan": {
+                  "lang": "ts",
+                  "tool": "scip-typescript",
+                  "args": [
+                    "index",
+                    "--output",
+                    ".atlas/index.scip"
+                  ],
+                  "version": "0.4.0"
+                },
+                "files": 1
+              }
+            ],
+            "holes": []
+          }
+        },
+        "territory": {
+          "state": "ok",
+          "ok": true,
+          "data": {
+            "id": "/tmp/atlas-ownership-native-Tkhx7l/corpus/TERRITORY-CATALOG.json"
+          },
+          "guidance": {
+            "next": "'Ownership integration corpus' is declared in TERRITORY-CATALOG.json; commit the file — Orchestra reads the committed catalog",
+            "invariant": "TERRITORY (D22): a territory's tier is human-ratified — the catalog is written only through publishTerritoryCatalog with ATLAS_RATIFY_TOKEN naming a ratifier (billy for T0), and its version is the hash of its content"
+          }
+        },
+        "draft": {
+          "draft": {
+            "fact": {
+              "kind": "advisory",
+              "id": "0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6",
+              "tier": "T2",
+              "claimNorm": "This source defines Atlas route paths and query parsing.",
+              "grounding": {
+                "entries": [
+                  {
+                    "anchor": {
+                      "kind": "file",
+                      "qualifiedPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                      "subtreeHash": "f9e802a947e41974916b8f555e562384bf5fdee9535276ed2a7b7c985391412c"
+                    },
+                    "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+                  }
+                ]
+              },
+              "freshness": "FRESH",
+              "claims": [],
+              "authoring": "ADVISORY",
+              "scope": "packages",
+              "predicateSlot": "definition"
+            },
+            "rev": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+            "operation": "CREATE",
+            "route": "full-ratify",
+            "requires": "ATLAS_RATIFY_TOKEN"
+          },
+          "check": {
+            "wouldEmit": true,
+            "gates": [
+              {
+                "gate": "shape",
+                "pass": true
+              },
+              {
+                "gate": "truth",
+                "pass": true
+              },
+              {
+                "gate": "authz",
+                "pass": true
+              },
+              {
+                "gate": "ratify",
+                "pass": true
+              }
+            ]
+          }
+        },
+        "emitted": {
+          "emitted": true,
+          "id": "19a22a3e822d456da288f4aed85acb84ddd949932b6bab92a963ffeec6335221",
+          "nodeKey": "0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6"
+        },
+        "corpusTree": "1aadfdaf2930d2fed38e39a7d8a86a2d74e887ba",
+        "source": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "revision": "9de648a563e035bcd78160aacfdff95cc655f83f",
+          "tree": "8e716e28197601fd805bfa2fe5cb06858933a6ec",
+          "files": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "gitBlob": "cf0cb4d188c91949dcef1d79b514828669ccc010",
+              "bytes": 2343,
+              "sha256": "efb72b87c764f8d6e3cea4603f963d1730a8d9a6d9b819b0025a07c3ad1b01d2"
+            }
+          ]
+        },
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "indexed": false,
+        "declaredTestAuthority": {
+          "actor": "atlas-ci@example.invalid",
+          "owner": "atlas-integration-reviewer",
+          "tier": "T2",
+          "productionAuthority": false
+        }
+      },
+      "webUI": {
+        "root": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/web/dist",
+        "htmlSha256": "9d07e377574a3be3afb586b2a27c0ec1d97fd0defecc437670e957940b842f35",
+        "renderer": "Unchanged production bundle built by playwright.production.config.ts and served by Server.WebUi"
+      },
+      "sessionsBefore": {
+        "count": 0,
+        "status": 200
+      },
+      "ready": {
+        "processId": 4316,
+        "origin": "http://127.0.0.1:41519",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "historyDirectory": "/tmp/atlas-ownership-native-Tkhx7l/data/orchestra/projects/9b044faa4639b943e4454a00c982956725593bfc1d0c4cdcdd572c7ce2665f8e/atlas-ui/v1",
+        "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+        "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+        "manifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e",
+        "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+        "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas"
+      },
+      "initialReadManifest": {
+        "schemaVersion": 1,
+        "canonicalization": "atlas-read-tuples-v1",
+        "manifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e",
+        "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+        "code": {
+          "revision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+          "tree": "1aadfdaf2930d2fed38e39a7d8a86a2d74e887ba",
+          "trackedDigest": "1edf8bb9cde7d4b3e6b9e82cb1168145bcc3906db1ab3b157a53405be010bb44",
+          "mode": "git-index",
+          "enumeration": "complete",
+          "workingTreeConsumed": false
+        },
+        "index": {
+          "state": "missing",
+          "digest": "41c01116bb7e1b52c284dd680d5448f5d91da2dbc0f880fa7a3bce5f35675b78",
+          "sourceRevision": null,
+          "artifacts": [
+            {
+              "path": ".atlas/index.scip",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            }
+          ],
+          "extractors": []
+        },
+        "knowledge": {
+          "projection": {
+            "path": ".atlas/projection.json",
+            "state": "available",
+            "digest": "87bc9dc8c2d0a2e7d6ae4b8cc3b31858282528a0c63c6f9afd6252da76f51b22",
+            "bytes": 694,
+            "generation": 2,
+            "sourceRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a"
+          },
+          "staging": {
+            "path": ".atlas/staging.json",
+            "state": "missing",
+            "digest": null,
+            "bytes": null,
+            "generation": null,
+            "sourceRevision": null
+          },
+          "casDigest": "8fc676f6ab97e6a5dceb17e022a618be6bb4a53f0966b8b365ad4f692bf7ae38",
+          "casArtifacts": [
+            {
+              "path": ".atlas/cas/19/19a22a3e822d456da288f4aed85acb84ddd949932b6bab92a963ffeec6335221",
+              "state": "available",
+              "digest": "2cb93279b0efd14d8c2703c98a5639cf7a0b11b3db782e7af165f4547a72b7c7",
+              "bytes": 564
+            }
+          ],
+          "readMode": "inspection"
+        },
+        "ownership": {
+          "catalogVersion": "4cea8c8ee1cd17671b899986c8f7fbbb05b24d52a008c428f6f843444e3d4a76",
+          "catalogProjectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+          "snapshot": null,
+          "sourceRevision": null,
+          "artifacts": [
+            {
+              "path": "OWN-SNAPSHOT.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            },
+            {
+              "path": "TERRITORY-CATALOG.json",
+              "state": "available",
+              "digest": "de3529ddf33ece0c3854ff40249c18872cfce7f3b8df81c0e3f825a507a8ac9d",
+              "bytes": 442
+            }
+          ],
+          "verification": "not-performed"
+        },
+        "memory": {
+          "digest": "94b32726cc45c44396982bc10e2cc986dadb90bdf8443c73a9ce59185a3f87bf",
+          "eventIds": [],
+          "orientationEventIds": [],
+          "rejected": 0,
+          "unreadable": false
+        },
+        "policy": {
+          "digest": "6060d502be4f4c447d5f9e345d04dda33dd019d36a304a6716ae75da2ba1aa59",
+          "artifact": {
+            "path": ".atlas/policy.json",
+            "state": "available",
+            "digest": "a1b776e6c37d646dab4c844ecb2ce4b50424bab50eae7109914ef27f2cf78a5f",
+            "bytes": 216
+          },
+          "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read"
+        },
+        "observationDigest": "3d243fff80a54d020f8a30e6cc900a3ba6cba6f6ab26893f98b5683df4aa2de6",
+        "consistency": {
+          "state": "mixed",
+          "sources": [
+            "code",
+            "index",
+            "knowledge",
+            "ownership",
+            "memory",
+            "policy"
+          ],
+          "limitations": [
+            "independent-domain-reads-not-a-single-revision-proof",
+            "code-index-missing",
+            "own-snapshot-missing",
+            "missing:.atlas/index.scip",
+            "missing:.atlas/staging.json",
+            "missing:OWN-SNAPSHOT.json"
+          ]
+        }
+      },
+      "coverage": {
+        "classification": "partial",
+        "universe": {
+          "scope": ".",
+          "revisions": [
+            "95fe9296abcc2b459459ebeab3600507c488fb5a"
+          ],
+          "granularity": "file",
+          "relations": [
+            "contains",
+            "depends-on"
+          ],
+          "enumerated": true,
+          "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read"
+        },
+        "extraction": {
+          "trackedFiles": 3,
+          "indexedFiles": 0,
+          "unindexedFiles": 3,
+          "unsupportedFiles": null,
+          "failedArtifacts": 0,
+          "unresolvedReferences": 0,
+          "dynamicReferences": 0,
+          "unmappedReferences": 0,
+          "sourceRevisionKnown": false
+        },
+        "traversal": {
+          "direction": "none",
+          "maxDepth": null,
+          "reached": 10,
+          "completed": true,
+          "reason": null
+        },
+        "presentation": {
+          "returned": 10,
+          "aggregated": 0,
+          "omitted": 0,
+          "paginated": false
+        },
+        "reasons": [
+          "code-index-missing",
+          "tracked-files-without-index-coverage"
+        ]
+      },
+      "preparation": {
+        "state": "prepared",
+        "kind": "ownership",
+        "target": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "manifestId": "e2bb833fc2bc222b2fb39b176f3a0868a8a533b5cb6da3948c4990b7a2c5970e",
+        "preparedDigest": "77c5ecc92dcf5a8b1f002837411b943e7727e926fa9b01add989c10e9bd47b97",
+        "files": [
+          {
+            "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+            "beforeDigest": null,
+            "afterDigest": "1136e2e37029f5711b29e9e8e87c992281872756516c908d5a08a52014193110",
+            "bytes": 1334,
+            "sha256": "76bb4671243d2f2ec7a63d1627728253022db03fe5e3e217e824340b99943911"
+          },
+          {
+            "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+            "beforeDigest": null,
+            "afterDigest": "6eea7b95e7a106d8b4d4158da52265aac54d566733e46affbfbc6df6ad623cf6",
+            "bytes": 226,
+            "sha256": "b043ecf04c47b6c177ce2cbd8dd547022b2ac1155fe1fca2189914b977401136"
+          },
+          {
+            "path": "OWN-SNAPSHOT.json",
+            "beforeDigest": null,
+            "afterDigest": "42c8e7a93b14661004ecf4431ee15f2f3cb85d2ff21dc0f8df05ef9038e7089d",
+            "bytes": 1713,
+            "sha256": "043cd3d2616ecd45728bd6dbff32edc68fb127a44f5f8844de645b0c409d1c21"
+          }
+        ]
+      },
+      "execution": {
+        "state": "ok",
+        "receipt": {
+          "operationId": "6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+          "preparedDigest": "77c5ecc92dcf5a8b1f002837411b943e7727e926fa9b01add989c10e9bd47b97",
+          "kind": "ownership",
+          "state": "materialized",
+          "sessionId": null,
+          "messageId": null,
+          "started": false,
+          "paths": [
+            ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+            ".orchestra/skills/own/OWN-COVERAGE.json",
+            "OWN-SNAPSHOT.json"
+          ],
+          "reason": null,
+          "recordedAt": "2026-12-04T15:30:01.351Z"
+        },
+        "reconciled": false
+      },
+      "readback": {
+        "state": "ready",
+        "sourceRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+        "units": [
+          {
+            "unit": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+            "sha256": "76bb4671243d2f2ec7a63d1627728253022db03fe5e3e217e824340b99943911",
+            "bytes": 1334,
+            "drillUnits": []
+          }
+        ]
+      },
+      "sessionsAfter": {
+        "count": 0,
+        "status": 200
+      },
+      "hostJournal": {
+        "prepared": [
+          {
+            "file": "77c5ecc92dcf5a8b1f002837411b943e7727e926fa9b01add989c10e9bd47b97.json",
+            "bytes": 5556,
+            "sha256": "712c52a98ce82b23233e182b853ab58448713fc61c6438b9bc8a31ed8da50e00"
+          }
+        ],
+        "operations": [
+          {
+            "file": "f05c0bbe80a8c2e6f84a836924e29e7e57343cda01735c89156f6553392932a9.json",
+            "bytes": 834,
+            "sha256": "ce83aa4b0e19d52a1ac35de92bf85245b57616fc6f5d47db68c6403f906114a0"
+          }
+        ]
+      },
+      "corpusHeadAfter": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+      "serverClosed": true
+    },
+    "operationId": "6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+    "requestAndPreviewAndReceiptUnchanged": true,
+    "reseeded": false,
+    "afterEdit": [
+      {
+        "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        "bytes": 1395,
+        "sha256": "ccee1f2cba178dd259ee2ae08160cbcfcdd65b7ec97c13b38030191f30c8c263",
+        "inode": 5313200,
+        "modifiedMs": 1796398202345.7935
+      },
+      {
+        "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+        "bytes": 226,
+        "sha256": "b043ecf04c47b6c177ce2cbd8dd547022b2ac1155fe1fca2189914b977401136",
+        "inode": 5313201,
+        "modifiedMs": 1796398201344.3325
+      },
+      {
+        "path": "OWN-SNAPSHOT.json",
+        "bytes": 1713,
+        "sha256": "043cd3d2616ecd45728bd6dbff32edc68fb127a44f5f8844de645b0c409d1c21",
+        "inode": 5313202,
+        "modifiedMs": 1796398201344.508
+      }
+    ],
+    "afterRestartRecovery": [
+      {
+        "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        "bytes": 1395,
+        "sha256": "ccee1f2cba178dd259ee2ae08160cbcfcdd65b7ec97c13b38030191f30c8c263",
+        "inode": 5313200,
+        "modifiedMs": 1796398202345.7935
+      },
+      {
+        "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+        "bytes": 226,
+        "sha256": "b043ecf04c47b6c177ce2cbd8dd547022b2ac1155fe1fca2189914b977401136",
+        "inode": 5313201,
+        "modifiedMs": 1796398201344.3325
+      },
+      {
+        "path": "OWN-SNAPSHOT.json",
+        "bytes": 1713,
+        "sha256": "043cd3d2616ecd45728bd6dbff32edc68fb127a44f5f8844de645b0c409d1c21",
+        "inode": 5313202,
+        "modifiedMs": 1796398201344.508
+      }
+    ],
+    "allFileBytesAndStatUnchangedOnRecovery": true,
+    "newPrepareRequests": 0,
+    "newExecuteRequests": 0
+  },
+  "host": {
+    "schemaVersion": 1,
+    "kind": "atlas-ownership-native-httpapi",
+    "state": "completed",
+    "revision": "9de648a563e035bcd78160aacfdff95cc655f83f",
+    "productionStore": false,
+    "humanSessions": 0,
+    "humanAcceptance": "NOT_GRANTED",
+    "processId": 4572,
+    "processRestart": "REOPENED_EXISTING_STORE",
+    "requests": [
+      {
+        "actor": "sessions-before",
+        "method": "GET",
+        "path": "/api/session",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "startup-snapshot",
+        "method": "GET",
+        "path": "/api/atlas/snapshot",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200,
+        "responseSha256": "9e536f68e9722c2476cb47df3b5f168c75c9082301aa4783a8f88c49c99bb543"
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/health",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/config",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/provider",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/model",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/model/default",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/location/paths",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/session/active",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/project",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/event",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/health",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/relay/run",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/agent",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/vcs",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/lsp",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/provider",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/model",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/model/default",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/reference",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/location",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/permission/request",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/question/request",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/session",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/location/paths",
+        "directory": null,
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/atlas/review",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200,
+        "responseSha256": "c9cb9e9d74dddc56330cef39b64a3039b6a61ff16f90323b88eeff69f332d1d3"
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/atlas/snapshot",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200,
+        "responseSha256": "9e536f68e9722c2476cb47df3b5f168c75c9082301aa4783a8f88c49c99bb543"
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/atlas/genesis/knowledge",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200,
+        "responseSha256": "19e45641b4cdc071075ddd947f0f5ae264c2a2da0985209a93712c0f09c04302"
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/permission/request",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/question/request",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/vcs",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/vcs",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/atlas/workspace/activity",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200,
+        "responseSha256": "1429d7d349675393932e5dd8a0e9610d517ed43b3170eb74fa3ccdc84f609787"
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/atlas/workspace/operations/6b569b6c-8216-471e-81f4-6b037cd6fa7e",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200,
+        "responseSha256": "e0f93164b53db12eccd1477c9ebc3aed714f91dbb2222f7c9432ee8a3d5d5151"
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/command",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/mcp",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "browser",
+        "method": "GET",
+        "path": "/api/mcp/resource",
+        "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+        "status": 200
+      },
+      {
+        "actor": "sessions-after",
+        "method": "GET",
+        "path": "/api/session",
+        "directory": null,
+        "status": 200
+      }
+    ],
+    "observationErrors": [],
+    "seedActions": [],
+    "previousProcess": {
+      "processId": 4316,
+      "receiptSha256": "989dcaed953b65b7362d479c546ef891ac86ad0f0861e0e8ca0bd80a3f5427f0"
+    },
+    "ports": [
+      "openSurface.install",
+      "openSurface.territory",
+      "openSurface.draft",
+      "openSurface.emit",
+      "Server.createRoutes",
+      "HttpRouter.toWebHandler",
+      "HTTP atlas.snapshot",
+      "HTTP atlas.own",
+      "HTTP atlas.workspacePrepare",
+      "HTTP atlas.workspaceExecute",
+      "HTTP atlas.workspaceActivity",
+      "HTTP atlas.workspaceOperation",
+      "prepareWorkspaceOwn context readback"
+    ],
+    "limits": [
+      "One unchanged source file copied into an isolated Git corpus; no live owner store",
+      "No index is created; native coverage and verification remain as returned",
+      "The territory and advisory fact are explicit test declarations, not human authority",
+      "Local files do not prove Git publication or delivery to an agent",
+      "The local HttpApi has no password; authentication is not qualified by this journey",
+      "Restart coverage is a graceful isolated process replacement, not crash or power-loss recovery"
+    ],
+    "counts": {
+      "prepare": 0,
+      "execute": 0,
+      "operationReads": 1,
+      "activityReads": 1,
+      "sessionMutations": 0
+    },
+    "corpus": {
+      "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+      "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+      "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+      "corpusTree": "1aadfdaf2930d2fed38e39a7d8a86a2d74e887ba",
+      "emitted": {
+        "id": "19a22a3e822d456da288f4aed85acb84ddd949932b6bab92a963ffeec6335221"
+      },
+      "source": {
+        "repository": "gustavomhss/hugr-orchestra",
+        "revision": "9de648a563e035bcd78160aacfdff95cc655f83f",
+        "tree": "8e716e28197601fd805bfa2fe5cb06858933a6ec",
+        "files": [
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+            "gitBlob": "cf0cb4d188c91949dcef1d79b514828669ccc010",
+            "bytes": 2343,
+            "sha256": "efb72b87c764f8d6e3cea4603f963d1730a8d9a6d9b819b0025a07c3ad1b01d2"
+          }
+        ]
+      },
+      "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+      "indexed": false,
+      "declaredTestAuthority": {
+        "actor": "atlas-ci@example.invalid",
+        "owner": "atlas-integration-reviewer",
+        "tier": "T2",
+        "productionAuthority": false
+      }
+    },
+    "webUI": {
+      "root": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/web/dist",
+      "htmlSha256": "9d07e377574a3be3afb586b2a27c0ec1d97fd0defecc437670e957940b842f35",
+      "renderer": "Unchanged production bundle built by playwright.production.config.ts and served by Server.WebUi"
+    },
+    "sessionsBefore": {
+      "count": 0,
+      "status": 200
+    },
+    "ready": {
+      "processId": 4572,
+      "origin": "http://127.0.0.1:41519",
+      "directory": "/tmp/atlas-ownership-native-Tkhx7l/corpus",
+      "historyDirectory": "/tmp/atlas-ownership-native-Tkhx7l/data/orchestra/projects/9b044faa4639b943e4454a00c982956725593bfc1d0c4cdcdd572c7ce2665f8e/atlas-ui/v1",
+      "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+      "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read",
+      "manifestId": "76e9d26c5e63f67fa82805d34def0277796403996fa1a3cc7e5329091510572b",
+      "corpusRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+      "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "scope": "packages/app-shell/src/orchestra/chapters/atlas"
+    },
+    "initialReadManifest": {
+      "schemaVersion": 1,
+      "canonicalization": "atlas-read-tuples-v1",
+      "manifestId": "76e9d26c5e63f67fa82805d34def0277796403996fa1a3cc7e5329091510572b",
+      "projectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+      "code": {
+        "revision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+        "tree": "1aadfdaf2930d2fed38e39a7d8a86a2d74e887ba",
+        "trackedDigest": "1edf8bb9cde7d4b3e6b9e82cb1168145bcc3906db1ab3b157a53405be010bb44",
+        "mode": "git-index",
+        "enumeration": "complete",
+        "workingTreeConsumed": false
+      },
+      "index": {
+        "state": "missing",
+        "digest": "41c01116bb7e1b52c284dd680d5448f5d91da2dbc0f880fa7a3bce5f35675b78",
+        "sourceRevision": null,
+        "artifacts": [
+          {
+            "path": ".atlas/index.scip",
+            "state": "missing",
+            "digest": null,
+            "bytes": null
+          }
+        ],
+        "extractors": []
+      },
+      "knowledge": {
+        "projection": {
+          "path": ".atlas/projection.json",
+          "state": "available",
+          "digest": "87bc9dc8c2d0a2e7d6ae4b8cc3b31858282528a0c63c6f9afd6252da76f51b22",
+          "bytes": 694,
+          "generation": 2,
+          "sourceRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a"
+        },
+        "staging": {
+          "path": ".atlas/staging.json",
+          "state": "missing",
+          "digest": null,
+          "bytes": null,
+          "generation": null,
+          "sourceRevision": null
+        },
+        "casDigest": "8fc676f6ab97e6a5dceb17e022a618be6bb4a53f0966b8b365ad4f692bf7ae38",
+        "casArtifacts": [
+          {
+            "path": ".atlas/cas/19/19a22a3e822d456da288f4aed85acb84ddd949932b6bab92a963ffeec6335221",
+            "state": "available",
+            "digest": "2cb93279b0efd14d8c2703c98a5639cf7a0b11b3db782e7af165f4547a72b7c7",
+            "bytes": 564
+          }
+        ],
+        "readMode": "inspection"
+      },
+      "ownership": {
+        "catalogVersion": "4cea8c8ee1cd17671b899986c8f7fbbb05b24d52a008c428f6f843444e3d4a76",
+        "catalogProjectId": "8826539ea2cd2a8ed01fa3e9419e10a09376ff0d",
+        "snapshot": "atlas-own-export:95fe9296abcc2b459459ebeab3600507c488fb5a",
+        "sourceRevision": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+        "artifacts": [
+          {
+            "path": ".orchestra/skills/own/OWN-COVERAGE.json",
+            "state": "available",
+            "digest": "1878cb2621c4cb5aa3a6f95fd8acccc64b9f31a9176c4d7f63d0fbdad7dc2b32",
+            "bytes": 226
+          },
+          {
+            "path": ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+            "state": "available",
+            "digest": "703c5cf7ceb5ff110389e0bd53c24bb990910041ff3d7e11c87dc877d304c30a",
+            "bytes": 1395
+          },
+          {
+            "path": "OWN-SNAPSHOT.json",
+            "state": "available",
+            "digest": "7e3049d8b5ff3f8d73db6a74530313d68cf0ae22ea506fdfdc3388439b673918",
+            "bytes": 1713
+          },
+          {
+            "path": "TERRITORY-CATALOG.json",
+            "state": "available",
+            "digest": "de3529ddf33ece0c3854ff40249c18872cfce7f3b8df81c0e3f825a507a8ac9d",
+            "bytes": 442
+          }
+        ],
+        "verification": "not-performed"
+      },
+      "memory": {
+        "digest": "94b32726cc45c44396982bc10e2cc986dadb90bdf8443c73a9ce59185a3f87bf",
+        "eventIds": [],
+        "orientationEventIds": [],
+        "rejected": 0,
+        "unreadable": false
+      },
+      "policy": {
+        "digest": "6060d502be4f4c447d5f9e345d04dda33dd019d36a304a6716ae75da2ba1aa59",
+        "artifact": {
+          "path": ".atlas/policy.json",
+          "state": "available",
+          "digest": "a1b776e6c37d646dab4c844ecb2ce4b50424bab50eae7109914ef27f2cf78a5f",
+          "bytes": 216
+        },
+        "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read"
+      },
+      "observationDigest": "92b637dd99e7244346742aa68715fd588b73ee0b19e6e161a36d339d049336bc",
+      "consistency": {
+        "state": "mixed",
+        "sources": [
+          "code",
+          "index",
+          "knowledge",
+          "ownership",
+          "memory",
+          "policy"
+        ],
+        "limitations": [
+          "independent-domain-reads-not-a-single-revision-proof",
+          "code-index-missing",
+          "own-snapshot-not-host-verified",
+          "missing:.atlas/index.scip",
+          "missing:.atlas/staging.json"
+        ]
+      }
+    },
+    "coverage": {
+      "classification": "partial",
+      "universe": {
+        "scope": ".",
+        "revisions": [
+          "95fe9296abcc2b459459ebeab3600507c488fb5a"
+        ],
+        "granularity": "file",
+        "relations": [
+          "contains",
+          "depends-on"
+        ],
+        "enumerated": true,
+        "accessContextId": "project:8826539ea2cd2a8ed01fa3e9419e10a09376ff0d:local-project-read"
+      },
+      "extraction": {
+        "trackedFiles": 3,
+        "indexedFiles": 0,
+        "unindexedFiles": 3,
+        "unsupportedFiles": null,
+        "failedArtifacts": 0,
+        "unresolvedReferences": 0,
+        "dynamicReferences": 0,
+        "unmappedReferences": 0,
+        "sourceRevisionKnown": false
+      },
+      "traversal": {
+        "direction": "none",
+        "maxDepth": null,
+        "reached": 10,
+        "completed": true,
+        "reason": null
+      },
+      "presentation": {
+        "returned": 10,
+        "aggregated": 0,
+        "omitted": 0,
+        "paginated": false
+      },
+      "reasons": [
+        "code-index-missing",
+        "tracked-files-without-index-coverage"
+      ]
+    },
+    "sessionsAfter": {
+      "count": 0,
+      "status": 200
+    },
+    "hostJournal": {
+      "prepared": [
+        {
+          "file": "77c5ecc92dcf5a8b1f002837411b943e7727e926fa9b01add989c10e9bd47b97.json",
+          "bytes": 5556,
+          "sha256": "712c52a98ce82b23233e182b853ab58448713fc61c6438b9bc8a31ed8da50e00"
+        }
+      ],
+      "operations": [
+        {
+          "file": "f05c0bbe80a8c2e6f84a836924e29e7e57343cda01735c89156f6553392932a9.json",
+          "bytes": 834,
+          "sha256": "ce83aa4b0e19d52a1ac35de92bf85245b57616fc6f5d47db68c6403f906114a0"
+        }
+      ]
+    },
+    "corpusHeadAfter": "95fe9296abcc2b459459ebeab3600507c488fb5a",
+    "serverClosed": true
+  }
+}

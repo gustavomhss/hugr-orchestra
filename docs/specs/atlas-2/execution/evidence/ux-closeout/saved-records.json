@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "test-ci-evidence/request.json",
+      "savedPath": "ui/request.json",
+      "bytes": 1147,
+      "sha256": "d35a1bbf6a3fc0e8591af31f30c01481af40bca2297c18bc39b8bac8e57d79c4"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/stability.json",
+      "savedPath": "ui/stability.json",
+      "bytes": 13535,
+      "sha256": "7aff1b4a0a53cb896fce4b4af9556b8edf201bb9b646f9df6a0d346f98dc40b9"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "test-ci-evidence/request.json",
+      "savedPath": "native/request.json",
+      "bytes": 388,
+      "sha256": "314dec9bc9fe15fa478a383c6ce9b49d6b90e13d909a5a8590e4c3c48036afe1"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/stability.json",
+      "savedPath": "native/stability.json",
+      "bytes": 1041,
+      "sha256": "2ddec9f6885f0d8ddc5c01872728b2b12f4764d42d34ea875037876c459a299e"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-restart.json",
+      "savedPath": "native/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-restart.json",
+      "bytes": 147,
+      "sha256": "6d122e202f78a4d2a88e85cb41681082c7b7ff047545cfb78799de28f414d2e3"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+      "savedPath": "native/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+      "bytes": 68199,
+      "sha256": "2838902524928e33316102c3316657cb5173253d3e490350deac42f6cb103047"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.json",
+      "savedPath": "native/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.json",
+      "bytes": 16818,
+      "sha256": "011c6b5cdb6b08acb7bf330a7e972586ef3647f8a4934c2c4685be14b3167cca"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+      "savedPath": "native/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+      "bytes": 30728,
+      "sha256": "989dcaed953b65b7362d479c546ef891ac86ad0f0861e0e8ca0bd80a3f5427f0"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+      "savedPath": "native/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+      "bytes": 200,
+      "sha256": "01e55140f12cd17ea6badc351be45d2ced43db1adf890e2617b4ce08f3020de1"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-initial.json",
+      "savedPath": "native/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-initial.json",
+      "bytes": 147,
+      "sha256": "791bbdec6f0673104802f15dec212e7c57c6baa5425a4a2d3b5d0e80de64dc04"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.json",
+      "savedPath": "native/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.json",
+      "bytes": 21163,
+      "sha256": "df0ee7aa7b1be9e3d32673de4186b244cdba75b128fc33a07050a96096978f70"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-a.json",
+      "savedPath": "native/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-a.json",
+      "bytes": 147,
+      "sha256": "bd70abffe47082a7fdbf509ea1bda89e8a5893cc54a732c7c9e3947414ab0010"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-b.json",
+      "savedPath": "native/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-b.json",
+      "bytes": 137,
+      "sha256": "1e3abaa7500e621d5482ce4e2d0ff8f691351c36b0d27a71d2bdb40744ef50d5"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-a.json",
+      "savedPath": "native/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-a.json",
+      "bytes": 137,
+      "sha256": "d870d6408ddbf0dea4470eb19581b75f170e7c09cc99d88330f4036fd659739a"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.json",
+      "savedPath": "native/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.json",
+      "bytes": 22386,
+      "sha256": "c275ed8c557eb230375cbdd4376487ebac54cfec7b90742c81025fe8421e7a1a"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-journey.json",
+      "savedPath": "native/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-journey.json",
+      "bytes": 55309,
+      "sha256": "9a93f09cebdbf338baffdeac854e04b47aa6095ef659b56b46ebcf92756cfda4"
+    },
+    {
+      "sourceArtifactKind": "native",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-b.json",
+      "savedPath": "native/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-b.json",
+      "bytes": 147,
+      "sha256": "99f2dd4e81d8db20130a89f2b3d55654e16c5880e4f473f07f2b0175ee51bcd2"
+    },
+    {
+      "sourceArtifactKind": "historical-resume-baseline",
+      "sourceArtifactPath": "test-ci-evidence/request.json",
+      "savedPath": "historical-resume-baseline/request.json",
+      "bytes": 340,
+      "sha256": "bc4a3e5d7f2d24546969da58d2095d01b6094dbd777004eeb02f5e023772eef7"
+    },
+    {
+      "sourceArtifactKind": "historical-resume-baseline",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/stability.json",
+      "savedPath": "historical-resume-baseline/stability.json",
+      "bytes": 994,
+      "sha256": "79a3c3658f8cb029424fe3993161d0c25533f4a6212346ffdb2b6a05c541e326"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-1440-light.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-memory-1440-light.png",
+      "bytes": 231747,
+      "sha256": "86b9f2add82a696e73332ba5b36fb9d946ea2c1f766a941ffc2ba2f2eba47e13"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+      "bytes": 234625,
+      "sha256": "40ae360e53245b7cb7cf6676a95061f062f61c712fee1522751216ba4d0cc953"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-ownership-1440-light.png",
+      "bytes": 281091,
+      "sha256": "487ce6e74b7a19a8f15dbf520cfcc7477691ed9cde7dd79bdf27904e4646bbd1"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-dark.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-ownership-390-dark.png",
+      "bytes": 72475,
+      "sha256": "7f0ade9798ffabbc23c91663c5fcf94c5b0849d2358402726f01384396d884a9"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+      "bytes": 279567,
+      "sha256": "b7cdce514baca2d1f1e91b2afd70f26cd840fdc8072222e1e5a99b24551cb93d"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-dark.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-context-preview-1024-dark.png",
+      "bytes": 226905,
+      "sha256": "9f3f814998ea3189728b44ad5122a4befb6086063980245363490979f19d1422"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-1440.png",
+      "savedPath": "screenshots/atlas-v2-genesis-expanded-1440.png",
+      "bytes": 275994,
+      "sha256": "dbacc4a9ea24f3064592132c90a67b7c942d3003b3f9f9d521c6713c45ca5570"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-390.png",
+      "savedPath": "screenshots/atlas-v2-genesis-expanded-390.png",
+      "bytes": 68127,
+      "sha256": "03b29adc6b353b89e619a74088a13b82d2a630c0c72e922e90925cd50cb8d19c"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+      "bytes": 59343,
+      "sha256": "c9624eb42b25a667626760444a01ceeb1f86e3a5414c0bcdcf0965f2a12abe34"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "bytes": 325412,
+      "sha256": "3c50ef9e2fb1412ab08a25915ec7dc01324d5b22a7cf12f1be40052615da8f85"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+      "bytes": 328198,
+      "sha256": "8747cfa8c4a4df01c7306439e337c40cfe168493dc99712f3a614d191069acad"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-overview-1440.png",
+      "savedPath": "screenshots/atlas-v2-library-overview-1440.png",
+      "bytes": 226914,
+      "sha256": "1f2d4cd3c9d8ea8e7d8ca867cd317b6b6017cbcdba9153f248612067b55c6c26"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-results-1440.png",
+      "savedPath": "screenshots/atlas-v2-library-results-1440.png",
+      "bytes": 226548,
+      "sha256": "f2dc5d2176c529d0b5b37c62f108dd6e2f42e2d850a81265df3b0a272c0b7c77"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-observation-1440.png",
+      "savedPath": "screenshots/atlas-v2-library-observation-1440.png",
+      "bytes": 228059,
+      "sha256": "793c5340c56b1b513e4aaaae49a40242fda68e4e1d585c7df7f742c90156ce8a"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-source-1440.png",
+      "savedPath": "screenshots/atlas-v2-library-source-1440.png",
+      "bytes": 222772,
+      "sha256": "a44441a4f49e1928fad2c3a43ee591dfadf1f58a5c6c7e9a6b44795fa00722fc"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-library-source-390.png",
+      "savedPath": "screenshots/atlas-v2-library-source-390.png",
+      "bytes": 40618,
+      "sha256": "929f5383f7c219fc6c872c6503704bcc7f67bcf3bab09739ef5c8a5693a148f0"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-memory-1440-dark.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-memory-1440-dark.png",
+      "bytes": 226321,
+      "sha256": "d2e52ac688b5e1adc6c4836e3838783007efd6c460fac0b42cf9b880182984c5"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png",
+      "bytes": 225989,
+      "sha256": "6d3c1c3d67f14db3e9618e841c9d11c59e66394cf375f3a22c067616666c16ac"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+      "bytes": 302992,
+      "sha256": "db1562e1d949e59c1a2f38c0a6406c56b11bd318450c7bfff24f3a76d58961a2"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-activity-1440-dark.png",
+      "savedPath": "screenshots/atlas-v2-synthetic-english-default-activity-1440-dark.png",
+      "bytes": 251764,
+      "sha256": "dda505240d79120426c5eb64e032f77c391ef7678ed12244e0c48738488b5fb9"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 329648,
+      "sha256": "db3fb6d573eb3c2479f8e188e5fff78b99997e1525d156767a3a037362424572"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 233392,
+      "sha256": "4a1ed50feef377f8e57cace8cd13f867f77b9ba4612d658965667a657d09a550"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 219693,
+      "sha256": "b833e7ec2bc719de27b59ea51e06fbc60469f07b72e2d6ca0dd7c19433c5303e"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 29905,
+      "sha256": "1694169e409e0df25ca708f2c5e9f8d46572b1f7e8ce65c7169fdd6d7a460151"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 232953,
+      "sha256": "1263c936198898d4c9077eb2feac2125a294cfac605e923559be2d14b314c6d1"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 219784,
+      "sha256": "4a5b12617b991433989fe9db705366e0b9bbb786b48c87aac61a61f167cc971d"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 19011,
+      "sha256": "918c2cc7c61d0676692f039c2082296c63272cd42bcd17a36893d8c4591a3028"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 15931,
+      "sha256": "597cd4386bc5b23fcac793108ff5a68dfe70547683a4e49eb2fc9425248cc377"
+    },
+    {
+      "sourceArtifactKind": "ui",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "savedPath": "visual-manifests/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "bytes": 21237,
+      "sha256": "89058a9f818edfb83d5224ff5df731bc8066509cd319938ee6c1e22ab7122ec6"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-1440-light.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-memory-1440-light.png",
+      "bytes": 230920,
+      "sha256": "5ce8eb7be67a77cb639cf1f1211df64ff5f5e5130e8617021cc02fa93b84d082"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+      "bytes": 232501,
+      "sha256": "c53977a87f915c6c80e271fb754cfd4549c6c4386dbdaf5bd9c34a76c29d902e"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-ownership-1440-light.png",
+      "bytes": 283996,
+      "sha256": "ab58e609b65170b3914a7efa19838a465b1db60947fea2411d5a8af32b6d0a35"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-dark.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-ownership-390-dark.png",
+      "bytes": 73197,
+      "sha256": "6d19925764d216c18ce50c2bdc310dec4fe5493e97447682c6569b510112879d"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+      "bytes": 278892,
+      "sha256": "b2fc4fd2034b98ce2a888af8e066f7e2e2c02c2fef935a957311c5a2b0461184"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-dark.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-context-preview-1024-dark.png",
+      "bytes": 229971,
+      "sha256": "eaef5781a4e494317f4ab7bcc74f09152c260e21763c82b07dda48b71bfc6c97"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-1440.png",
+      "savedPath": "baseline-screenshots/atlas-v2-genesis-expanded-1440.png",
+      "bytes": 277717,
+      "sha256": "84ff95ce39d37ae8c2cfa19a51316572c58fbd3ad038eb65fa1c9a335dcb74e0"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-390.png",
+      "savedPath": "baseline-screenshots/atlas-v2-genesis-expanded-390.png",
+      "bytes": 67817,
+      "sha256": "b1ba70f2d848054737486f0188c88c995df182e99408f55d71a77570d2b8fac9"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+      "bytes": 58525,
+      "sha256": "02ed724c8f79b37bd5ce44c31bb434c11eec3482043c6b4be973566d06fcb6f1"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "bytes": 330242,
+      "sha256": "28926ce08e947931f450eac851b496462c469b06cc48b400210a9ca3db18900f"
+    },
+    {
+      "sourceArtifactKind": "prior-ui38",
+      "sourceArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+      "bytes": 326087,
+      "sha256": "46432a1a4624b82861ce0a92c627ae05eea65f9fea84a69ecff49864d8864e1d"
+    }
+  ]
+}

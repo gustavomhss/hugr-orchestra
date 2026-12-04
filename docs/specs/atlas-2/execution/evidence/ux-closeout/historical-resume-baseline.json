@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-resume-regression",
+  "state": "EXPECTED_NEGATIVE",
+  "source": "aff7ccce90ba31d6692c015cb65aff9018854201",
+  "sourceTree": "d23259a96060350e1e7182a0475e268a96e58950",
+  "productParent": "0879adac6b0d6b8b4483a8461bb5add5e9e39067",
+  "sourceDelta": [
+    "packages/app-shell/e2e/orchestra/atlas-v2-historical-resume.spec.ts"
+  ],
+  "snapshot": "46b7f3edef1fd5fe88b25ae66fa9f6930f1c5c9e",
+  "snapshotDelta": [
+    ".ci-run.json"
+  ],
+  "run": 47362950587,
+  "job": 145145063872,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47362950587",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-v2-historical-resume.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "cases": 2,
+  "failed": 2,
+  "retries": 0,
+  "observed": "Both absent and stale URL origin variants restore the historical checkpoint correctly, but the previous preparation panel remains after selecting a different checkpoint.",
+  "assertion": {
+    "file": "packages/app-shell/e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+    "line": 85,
+    "locator": ".atw-inspector",
+    "expected": 0,
+    "received": 1
+  },
+  "notReached": [
+    "Browser Back assertions after the failing panel check",
+    "Final zero-POST assertion"
+  ],
+  "artifact": {
+    "id": 15855737149,
+    "bytes": 14666427,
+    "sha256": "436c1c22b9a78c912992ec73172c58b5ea94ce2761c775ce7b0eb3010fb56322"
+  },
+  "correctionSource": "2c5b2fa52954aa81e1cb473817145ed79574338a",
+  "correctionTree": "b674a5fdea7b986c724274785063b174a26e0be1",
+  "limits": [
+    "Synthetic HTTP/SSE fixture",
+    "No native write, installed Desktop or human acceptance is claimed"
+  ],
+  "logExcerpt": {
+    "path": "historical-resume-baseline.log",
+    "transformations": [
+      "Selected test execution section",
+      "ANSI control sequences removed",
+      "Trailing whitespace removed"
+    ],
+    "originalJob": 145145063872
+  }
+}
