@@ -32,6 +32,7 @@ on:
           - windows-workload-control
           - macos-pid-control
           - macos-pid-ab
+          - macos-darwin-actions
 
 permissions:
   contents: read
@@ -112,6 +113,79 @@ jobs:
         with:
           name: omni-windows-x64-injected-fixture-clock
           path: orphan-clock/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+
+  macos-darwin-actions:
+    name: Darwin spawn action attribution (${{ matrix.cpu }})
+    if: inputs.scope == 'macos-darwin-actions' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, cpu: arm64, machine: arm64 }
+          - { os: macos-15-intel, cpu: x64, machine: x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      HUGR_DIAGNOSTIC_HEAD: ${{ inputs.variant }}
+      HUGR_PROOF_CPU: ${{ matrix.cpu }}
+      HUGR_PROOF_MACHINE: ${{ matrix.machine }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.variant }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind the native diagnostic to the candidate
+        run: |
+          test "$HUGR_PROOF_HEAD" = 4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29
+          test "$(git rev-parse HEAD)" = "$HUGR_DIAGNOSTIC_HEAD"
+          test "$(git rev-parse HEAD^)" = "$HUGR_PROOF_HEAD"
+          test "$(git diff --name-only HEAD^ HEAD)" = native/omni/scripts/k4-darwin-spawn-control.c
+          test "$(uname -m)" = "$HUGR_PROOF_MACHINE"
+          mkdir darwin-actions
+          printf '%s\n' "$HUGR_PROOF_HEAD" "$HUGR_DIAGNOSTIC_HEAD" "$GITHUB_RUN_ID" "$HUGR_PROOF_MACHINE" > darwin-actions/identity.txt
+          xcrun clang --version >> darwin-actions/identity.txt
+      - name: Build the original fixture and the standalone diagnostic
+        run: |
+          cargo build --locked --release -p omni-fixture
+          xcrun clang -std=c11 -O2 -Wall -Wextra -Werror scripts/k4-darwin-spawn-control.c -o "$RUNNER_TEMP/omni-darwin-spawn-control"
+      - name: Record and assert the complete paired spawn actions control
+        run: |
+          export HUGR_QA_ROOT="$PWD"
+          export HUGR_QA_FIXTURE="$PWD/target/release/omni-fixture"
+          export HUGR_QA_MODE=full
+          shasum -a 256 "$HUGR_QA_FIXTURE" "$RUNNER_TEMP/omni-darwin-spawn-control" > darwin-actions/before.sha256
+          "$RUNNER_TEMP/omni-darwin-spawn-control" "$HUGR_QA_FIXTURE" "$HUGR_QA_ROOT" > darwin-actions/posix-spawn.csv
+          shasum -a 256 "$HUGR_QA_FIXTURE" "$RUNNER_TEMP/omni-darwin-spawn-control" > darwin-actions/after.sha256
+          cmp darwin-actions/before.sha256 darwin-actions/after.sha256
+          python3 - <<'PYTHON'
+          from collections import Counter
+          from csv import DictReader
+          from os import environ
+          from pathlib import Path
+
+          lines = Path("darwin-actions/posix-spawn.csv").read_text().splitlines()
+          assert lines[0].startswith("# qualifying=false,arch=" + environ["HUGR_PROOF_CPU"] + ",")
+          assert sum(line.startswith("# control,") for line in lines) == 10
+          assert lines[-1] == "# complete,comparisons=9,pairs_each=48,warm_each=8,total_calls=864"
+          rows = list(DictReader(line for line in lines if not line.startswith("#")))
+          keys = Counter((row["comparison"], row["pair"]) for row in rows)
+          assert len(rows) == 864 and len(keys) == 432 and set(keys.values()) == {2}
+          assert all(int(row["pid"]) > 0 and row["spawn_errno"] == row["wait_status"] == row["timeout"] == "0"
+                     and row["io"] == "1" for row in rows)
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-darwin-actions-${{ matrix.cpu }}
+          path: native/omni/darwin-actions/
           if-no-files-found: error
           retention-days: 30
 
