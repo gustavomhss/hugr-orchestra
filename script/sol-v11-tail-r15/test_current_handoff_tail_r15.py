@@ -162,10 +162,14 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             self.H.active_review_path(self.hf.bound["state"], self.fixture.env))
         native_pin = self.package["dependencies"]["nativeSourceManifestSHA256"]
         self.assertEqual(native_pin, self.package["nativeEnv"]["manifestSHA256"])
-        if self.package["control"] is None:
-            self.assertEqual(native_pin, E.NATIVE_MANIFEST)
+        control_generation = "controlSourceManifestSHA256" in self.package["manifest"]["externalDependencies"]
+        if control_generation:
+            self.assertEqual(self.package["dependencies"]["controlSourceManifestSHA256"],
+                             self.package["nativeEnv"]["manifest"]["controlAddendumSourceManifestSHA256"])
+            self.assertIsNotNone(self.qualified_control_source)
         else:
-            self.assertNotEqual(native_pin, E.NATIVE_MANIFEST)
+            self.assertEqual(native_pin, E.NATIVE_MANIFEST)
+            self.assertIsNone(self.qualified_control_source)
         legacy = self.package["nativeEnv"]["external"]["legacyRestorer"][1]
         self.assertEqual(legacy["expectedTestCount"], 42)
         self.assertEqual(E.roster_paths(legacy), [row["file"] for row in legacy["files"]])

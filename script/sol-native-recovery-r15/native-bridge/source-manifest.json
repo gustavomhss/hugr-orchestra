@@ -119,9 +119,9 @@
       "sha256": "eb670f12ce5a7942d7272e71777ec39af57f71156c0c3339892fbf93a3da4a00"
     },
     {
-      "bytes": 33890,
+      "bytes": 34080,
       "path": "test_control_addendum_r15.py",
-      "sha256": "7c8f1dc36e77942d488bce588d0fe51f754a703948d1cd57468fbfb60ce1798c"
+      "sha256": "8510d1d5f9cc350f1998e1adaff96a5a36a5d437141bcee9e08b3b89c415748a"
     },
     {
       "bytes": 7618,

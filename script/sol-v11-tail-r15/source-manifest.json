@@ -6,7 +6,7 @@
     "controlSourceManifestSHA256": "a258e8c4929b1012f953572085a1cfce7b02966c9c1f5a283778ce46675cd7b3",
     "getterSourceManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
-    "nativeSourceManifestSHA256": "cf4805aa5c8af844b07869a14c28061a2c9d38c447612fecb8e37745a4b597fc"
+    "nativeSourceManifestSHA256": "912b313f34ea002a4a8e51dc9e3af0796df8e684ff03215bc957bbbb9e6e385f"
   },
   "files": [
     {
@@ -40,9 +40,9 @@
       "sha256": "5d2aea1f80eebbb9447bfa6d0d77789f4ed9cfe7343c540fde653f550021af3f"
     },
     {
-      "bytes": 54189,
+      "bytes": 54546,
       "path": "test_current_handoff_tail_r15.py",
-      "sha256": "b805aa4ba5d0d507400e7a85002858ec6709aa26fe109ba8abfa273d552d4c2a"
+      "sha256": "a276ee4a57ac48f30b7c60f88ba58c166af44358d06221358e77f56779b2b317"
     },
     {
       "bytes": 21881,

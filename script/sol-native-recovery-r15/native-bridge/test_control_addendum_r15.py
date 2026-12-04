@@ -42,6 +42,7 @@ class ControlAddendumFixture:
 
     def __init__(self, engine):
         self.engine = engine
+        self.watcher_sequence = 5
         self.owner_raw = b.encoded({"verbatim": "Synthetic authorized control-addendum request."})
         self.snapshot = {"worktree": CASE_IDENTITY, "cohort": {}, "entries": []}
         self.public_install_raw = b.encoded({
@@ -170,9 +171,12 @@ class ControlAddendumFixture:
         }
 
     def watcher_receipt(self, args):
-        state = self.watch_state(5, 600)
-        return {"before": state, "after": self.watch_state(6, 700),
-                "snapshotCompletedMonotonicNS": 650}
+        sequence = self.watcher_sequence
+        self.watcher_sequence += 1
+        drained = 600 + (sequence - 5) * 100
+        return {"before": self.watch_state(sequence, drained),
+                "after": self.watch_state(sequence + 1, drained + 100),
+                "snapshotCompletedMonotonicNS": drained + 50}
 
     def prelude(self, *, baseline=None):
         return b.encoded({
