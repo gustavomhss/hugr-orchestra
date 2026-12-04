@@ -103,7 +103,10 @@ fn saturated_eager_release_keeps_generation_alive_and_drop_releases() {
         let sup = sup.clone();
         std::thread::spawn(move || block(sup.ask(Want::Stop, id, Class::Cleanup, stop_other)))
     };
-    let Msg::Stop { req: oldest_req, id: 2, .. } = peer.recv() else {
+    let Msg::Stop {
+        req: oldest_req, id: 2, ..
+    } = peer.recv()
+    else {
         panic!("expected the oldest pending Stop");
     };
     for _ in 1..ADMIT_ALL {
@@ -113,7 +116,10 @@ fn saturated_eager_release_keeps_generation_alive_and_drop_releases() {
     tree.release_stopped();
     assert!(sup.alive(), "eager release must not end a saturated generation");
 
-    let Msg::Stop { req: second_req, id: 2, .. } = peer.recv() else {
+    let Msg::Stop {
+        req: second_req, id: 2, ..
+    } = peer.recv()
+    else {
         panic!("expected the second pending Stop");
     };
     for _ in 2..ADMIT_ALL {
