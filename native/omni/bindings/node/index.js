@@ -1,6 +1,11 @@
 "use strict";
-const { existsSync, readFileSync } = require("node:fs");
+const { existsSync, readFileSync, writeFileSync } = require("node:fs");
 const { dirname, join } = require("node:path");
+
+const traceDir = process.platform === "darwin" && process.env.GITHUB_ACTIONS === "true"
+  ? process.env.HUGR_OMNI_MAC_PID_TRACE : undefined;
+const bindingTimes = [];
+if (traceDir) process.once("exit", () => writeFileSync(join(traceDir, `binding-${process.pid}.json`), JSON.stringify(bindingTimes), { flag: "wx" }));
 
 // The platform packages (ADR-0004) each hold the addon, supervisor and service for one OS/CPU/libc.
 const PLATFORMS = {
@@ -308,6 +313,15 @@ function start(method, command, args, options) {
   started = true;
   if (options != null && "memberIsolation" in Object(options) && native.supportsMemberIsolation?.() !== true) {
     throw refused("member isolation requires a compatible native addon");
+  }
+  if (traceDir && method === "spawn" && bindingTimes.length < 48) {
+    const begin = process.hrtime.bigint();
+    const inherited = withEnv(options);
+    const envDone = process.hrtime.bigint();
+    const child = native[method](command, args ?? [], inherited, cancelOf(options?.signal));
+    const nativeDone = process.hrtime.bigint();
+    bindingTimes.push({ envNs: Number(envDone - begin), nativeNs: Number(nativeDone - envDone) });
+    return child;
   }
   return native[method](command, args ?? [], withEnv(options), cancelOf(options?.signal));
 }

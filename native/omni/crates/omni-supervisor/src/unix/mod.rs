@@ -16,6 +16,9 @@ mod executable_policy;
 mod exits;
 mod footprint;
 mod fork;
+#[cfg(target_os = "macos")]
+#[path = "../../../../scripts/k4-macos-pid-trace.rs"]
+mod mac_pid_trace;
 #[cfg(target_os = "linux")]
 mod isolated;
 #[cfg(target_os = "linux")]
@@ -63,6 +66,8 @@ pub(crate) fn run(args: &Args) -> ExitCode {
     match Sup::start(args) {
         Ok(Some(mut sup)) => {
             let code = sup.serve();
+            #[cfg(target_os = "macos")]
+            mac_pid_trace::finish("supervisor");
             sup.diag.finish();
             code
         }
@@ -182,6 +187,8 @@ impl Sup {
                 return code;
             }
             let ready = self.wait();
+            #[cfg(target_os = "macos")]
+            mac_pid_trace::mark("sup_wake", 0, u32::from(ready.chan));
             let now = Instant::now();
             #[cfg(target_os = "linux")]
             self.pending_stop.advance(now, &ready.stop_events, &mut self.out);
@@ -199,7 +206,11 @@ impl Sup {
             if let Err(closed) = self.advance_isolated(now) {
                 self.channel_closed(closed, now);
             }
+            #[cfg(target_os = "macos")]
+            mac_pid_trace::mark("sup_sweep_begin", 0, 0);
             self.trees.sweep(now, &mut self.out);
+            #[cfg(target_os = "macos")]
+            mac_pid_trace::mark("sup_sweep_end", 0, 0);
             if self.exit_by.is_none()
                 && !self.backlogged()
                 && let Err(closed) = self.requests(ready.chan)
@@ -273,7 +284,11 @@ impl Sup {
     /// read) and handles up to `BATCH` frames; `wait` returns at once while complete frames remain.
     fn requests(&mut self, readable: bool) -> Result<(), Closed> {
         if readable && !self.chan.has_frame() {
+            #[cfg(target_os = "macos")]
+            mac_pid_trace::mark("sup_receive_begin", 0, 0);
             self.chan.read()?;
+            #[cfg(target_os = "macos")]
+            mac_pid_trace::mark("sup_receive_end", 0, 0);
         }
         for _ in 0..BATCH {
             let Some(msg) = self.chan.next()? else { break };
@@ -339,11 +354,15 @@ impl Sup {
     /// Queues pending messages and sends what fits.
     fn emit(&mut self) {
         self.queue_out();
+        #[cfg(target_os = "macos")]
+        mac_pid_trace::mark("sup_flush_begin", 0, u32::from(self.chan.wants_write()));
         if self.exit_by.is_none()
             && let Err(closed) = self.chan.flush()
         {
             self.channel_closed(closed, Instant::now());
         }
+        #[cfg(target_os = "macos")]
+        mac_pid_trace::mark("sup_flush_end", 0, u32::from(self.chan.wants_write()));
     }
     /// Moves pending messages to the channel queue without sending (so it cannot notice host death). A list
     /// too large for one frame becomes `Ack error`.
