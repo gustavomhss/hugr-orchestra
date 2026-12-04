@@ -93,7 +93,7 @@ def select_model():
     # the model popup, instead of accepting the result row on its own.
     selected_area = (trigger[0] - 90, trigger[1] - 12, trigger[0] + 185, trigger[1] + 12)
     png = g.visible(DISPLAY_NAME, "stop-chat-qwen-selected", area=selected_area, timeout=15)
-    g.key("Escape")
+    g.click_xy(min(g.WIDTH - 300, trigger[0] + 290), trigger[1] - 190)
     g.record(CASE, "Select the trusted project's local model in Chat", "pass", DISPLAY_NAME, png)
 
 
@@ -161,6 +161,10 @@ def wait_for_start(executable, args, count):
 
 def start_task(executable, args, count):
     png, words, _ = g.capture("stop-chat-composer-" + executable)
+    picker = g.locate(words, "Connect provider", area=INPUT) or g.locate(words, "Manage models", area=INPUT)
+    if picker is not None:
+        g.click_xy(min(g.WIDTH - 200, picker[0] + 310), max(275, picker[1] - 130))
+        png, words, _ = g.capture("stop-model-picker-dismissed")
     editor = (g.locate(words, "Ask anything", area=INPUT)
               or g.locate(words, "Message Maestro", area=INPUT)
               or g.locate(words, "Ask", area=INPUT))
@@ -181,7 +185,8 @@ def start_task(executable, args, count):
         + argv
         + '}. Preserve the absolute pathname in argv[0]. A basename is invalid. Leave it running and report the tool result.'
     )
-    g.observe(["process_control tool with this exact"], "stop-draft-" + executable, timeout=8)
+    draft = "process_control tool" if executable == "sleep" else "/dev/null"
+    g.observe([draft], "stop-draft-" + executable, timeout=8)
     g.key("Return")
     wait_for_start(executable, args, count)
 
