@@ -16,6 +16,11 @@ use std::io;
 #[cfg(target_os = "macos")]
 use std::os::unix::ffi::OsStrExt;
 
+#[cfg(target_os = "macos")]
+mod macos_scan;
+#[cfg(target_os = "macos")]
+pub(super) use macos_scan::PidBuffer;
+
 /// One process of a scanned session.
 #[derive(Debug, Clone)]
 pub(super) struct Member {
@@ -55,20 +60,35 @@ enum Seen {
 
 /// Members of each session in `sids` (keyed by session id) and the exiting processes; `None` when the
 /// inventory is incomplete.
+#[cfg(target_os = "linux")]
 pub(super) fn scan(sids: &HashSet<i32>, names: bool) -> Option<Inventory> {
     scan_until(sids, names, None)
 }
 
+#[cfg(target_os = "linux")]
 pub(super) fn scan_until(sids: &HashSet<i32>, names: bool, deadline: Option<std::time::Instant>) -> Option<Inventory> {
-    let mut inv = Inventory::default();
     if sids.is_empty() {
-        return Some(inv);
+        return Some(Inventory::default());
     }
-    for pid in all_pids()? {
+    collect(all_pids()?, deadline, |pid| inspect(pid, sids, names))
+}
+
+#[cfg(target_os = "macos")]
+pub(super) fn scan_until(sids: &HashSet<i32>, names: bool, deadline: Option<std::time::Instant>) -> Option<Inventory> {
+    PidBuffer::default().scan(sids, names, deadline)
+}
+
+fn collect(
+    pids: impl IntoIterator<Item = i32>,
+    deadline: Option<std::time::Instant>,
+    mut inspect: impl FnMut(i32) -> io::Result<Seen>,
+) -> Option<Inventory> {
+    let mut inv = Inventory::default();
+    for pid in pids {
         if deadline.is_some_and(|deadline| std::time::Instant::now() >= deadline) {
             return None;
         }
-        match inspect(pid, sids, names).ok()? {
+        match inspect(pid).ok()? {
             Seen::Member(sid, member) => inv.members.entry(sid).or_default().push(member),
             #[cfg(target_os = "macos")]
             Seen::Exiting(e) => inv.exiting.push(e),
@@ -221,26 +241,7 @@ fn exe_name(pid: i32) -> Option<String> {
 // ---------------------------------------------------------------------------------------------- macOS
 
 #[cfg(target_os = "macos")]
-fn all_pids() -> Option<Vec<i32>> {
-    // SAFETY: a null buffer asks for the current count.
-    let hint = unsafe { libc::proc_listallpids(std::ptr::null_mut(), 0) };
-    let mut cap = usize::try_from(hint).ok().filter(|&n| n > 0)? * 2;
-    loop {
-        let mut pids = vec![0i32; cap];
-        let bytes = i32::try_from(cap * 4).ok()?;
-        // SAFETY: the buffer holds `bytes` writable bytes.
-        let n = unsafe { libc::proc_listallpids(pids.as_mut_ptr().cast(), bytes) };
-        let n = usize::try_from(n).ok().filter(|&n| n > 0)?;
-        if n < cap {
-            pids.truncate(n);
-            return Some(pids);
-        }
-        cap *= 2; // the list may have been cut: retry with room to spare
-    }
-}
-
-#[cfg(target_os = "macos")]
-fn inspect(pid: i32, sids: &HashSet<i32>, names: bool) -> io::Result<Seen> {
+fn inspect(pid: i32, contains: impl Fn(i32) -> bool, names: bool) -> io::Result<Seen> {
     if pid <= 0 {
         return Ok(Seen::Other);
     }
@@ -254,7 +255,7 @@ fn inspect(pid: i32, sids: &HashSet<i32>, names: bool) -> io::Result<Seen> {
             Err(io::Error::last_os_error())
         };
     }
-    if !sids.contains(&sid) {
+    if !contains(sid) {
         return Ok(Seen::Other);
     }
     // SAFETY: proc_bsdshortinfo is plain old data; all-zero is valid.

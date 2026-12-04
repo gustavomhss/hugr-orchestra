@@ -16,7 +16,7 @@ use std::time::{Duration, Instant};
 use omni_proto::{Ack, Msg, ProcEntry};
 
 use super::exits::{exited_msg, wait_exit};
-use super::procs::{self, Exiting, Inventory, Member};
+use super::procs::{Exiting, Inventory, Member};
 use super::sys::Reserve;
 use super::trees::{Exec, PIN_MAX, Stopping, Tree, Trees};
 use super::watch;
@@ -166,13 +166,24 @@ impl Trees {
 
     /// One inventory; if it is incomplete (e.g. EMFILE), once more with the descriptor reserve released.
     fn inventory(&mut self, sids: &HashSet<i32>, names: bool) -> Option<Inventory> {
-        procs::scan(sids, names).or_else(|| {
+        self.scan_inventory(sids, names).or_else(|| {
             if self.reserve.release() {
-                procs::scan(sids, names)
+                self.scan_inventory(sids, names)
             } else {
                 None
             }
         })
+    }
+
+    fn scan_inventory(&mut self, sids: &HashSet<i32>, names: bool) -> Option<Inventory> {
+        #[cfg(target_os = "linux")]
+        {
+            super::procs::scan(sids, names)
+        }
+        #[cfg(target_os = "macos")]
+        {
+            self.inventory_pids.scan(sids, names, None)
+        }
     }
 }
 

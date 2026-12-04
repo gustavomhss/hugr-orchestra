@@ -69,6 +69,8 @@ pub(super) struct Trees {
     /// Set at host death: every tree, including one inserted later, is stopped with its grace from here.
     host_dead: Option<Instant>,
     pub reserve: Reserve,
+    #[cfg(target_os = "macos")]
+    pub(super) inventory_pids: super::procs::PidBuffer,
     /// The last sweep's inventory was complete (for the exit report).
     pub complete: bool,
     /// The admission limit: `MAX_TREES` (smaller in unit tests).
@@ -89,6 +91,8 @@ impl Trees {
             pin_backoff: PIN_MIN,
             host_dead: None,
             reserve: Reserve::new(),
+            #[cfg(target_os = "macos")]
+            inventory_pids: super::procs::PidBuffer::default(),
             complete: true,
             cap: MAX_TREES,
         }
