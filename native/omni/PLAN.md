@@ -802,6 +802,12 @@ negativo. O Mac ARM64 ficou sem runner nas duas imagens hospedadas. Essas três 
 independentes das exceções de PID.
 [Matriz e recibos do candidato](docs/evidence/qualification-2026-12-03/runs/721b8df/README.md)
 
+O primeiro K4 do Mac ARM64 foi medido em `xcode-27` com RTT aprovado nas duas linguagens.
+O controle negativo Intel recebeu uma ordem que antecipa o K6 Node com os mesmos limites.
+No Windows ARM64, o controle contextual retém o QA completo e a sequência negativa até o
+Node REPL, com o K1 e o VT rastreados. O recibo diagnóstico tem finalidade causal.
+[Recuperação e recibos](docs/evidence/qualification-2026-12-03/runs/721b8df/qa-recovery.md)
+
 ### Histórico dos pacotes de trabalho
 
 | WP | Estado | Branch / PR | Notas |

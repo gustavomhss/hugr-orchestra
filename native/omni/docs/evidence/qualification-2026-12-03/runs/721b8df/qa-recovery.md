@@ -1,0 +1,63 @@
+# Native QA recovery on 2026-12-04
+
+PR #1843 retains the two approved merge exceptions for spawn-to-PID on macOS and for Rust on
+Windows x64. The original thresholds and raw K4 verdicts are still recorded. Publication is
+outside the campaign.
+[Original candidate matrix](README.md) · [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+
+## macOS ARM64 runner and first K4
+
+The GitHub-hosted standard `xcode-27` image assigned a native ARM64 runner after `macos-15` and
+`macos-26` expired in the queue. Run `47384051954` used workflow commit
+`951af020abbfd19eb0408365b038740ef59e903a` and candidate `721b8df9660734ec2e1cf05439acc939053d3389`.
+The first and only original K4 execution for this Mac produced both 1,000-sample records, each
+after 30 warmups. Input identities matched before and after the original measurement. Rust RTT
+was 2,993.542 µs against 3,226.094 µs. Node RTT was 4,864.542 µs against 5,681.146 µs.
+Both PID results exceeded their limits. The raw K4 receipt retains FAIL and separately records
+application of the Mac PID exception.
+[Native run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47384051954) ·
+[K4 archive](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47384051954/artifacts/15865254202) ·
+[Hosted image](https://blog.github.com/changelog/2026-10-15-xcode-27-runner-image-generally-available/)
+
+## Mac Intel negative QA
+
+The original negative phase reached Node K6 after at least 299.530 s. The outer 35-second and
+Node 30-second reserves made its effective measurement window empty. QA-only candidate
+`c842cff525a05426d6a938fa86fb4d5065f1b110` swaps the independent Node K6 and stdlib Vite
+invocations in this one native Intel negative phase. The validator requires the precise new
+order in this phase and the original order elsewhere. The overall and per-case limits, task counts,
+orphan expectations and K4 path are preserved. Applied to the original elapsed times, this gives
+K6 its 90-second outer cap and leaves about 10.6 s for the last stdlib Vite invocation, which
+took 2.268 s.
+
+The first hosted attempt stopped while downloading the common tarball. It performed no QA or K4.
+The recovery reads the already measured main package from its retained archive and checks the
+ZIP, both tarballs, fixture, Node, addon, supervisor and service hashes before running QA. The
+original Intel K4 result belongs to `721b8df` and remains the single official K4 observation.
+[QA repair candidate](https://github.com/gustavomhss/hugr-orchestra/commit/c842cff525a05426d6a938fa86fb4d5065f1b110) ·
+[Transfer failure](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47385116383) ·
+[QA recovery](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47387055585)
+
+## Windows ARM64 causal observations
+
+The two isolated controls used the exact archived signed package, fixture and Node bytes.
+The focused K6 completed 1,000 tasks and reported zero incomplete ownership observations.
+The focused Rust negative Node REPL received Ctrl-C and printed a fresh prompt about 3 ms
+after the input write was accepted. Both are diagnostic runs. The originally failed Windows
+full and negative QA remain failed.
+[Ownership trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47385116402/artifacts/15869335152) ·
+[Ctrl-C trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47385116242/artifacts/15869215239)
+
+The deterministic ownership control covers a distinct failure mechanism in the same oracle.
+The original missing-link branch could treat a reused PPID as a possible parent even when the
+child existed before every matching root's earliest admissible birth. The proposed repair excludes
+only those impossible links and preserves the 20 ms tolerance and every plausible earlier root.
+The original failed K6 report retained a count without the two process identities, so it cannot
+establish that this mechanism caused those observations.
+
+Diagnostic source `64c7660a941b0274239db854a2f5cdfb17b71c58` records the missing information in
+the original context. It runs the full QA workload first and then the chronological negative
+prefix through Rust QA-C on the same Windows ARM64 runner. It traces the existing K6 ownership
+classification and the original Node REPL VT sequence. The prefix and diagnostic traces are
+outside qualification and no K4 runs in this diagnostic.
+[Context observation](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47387128266)

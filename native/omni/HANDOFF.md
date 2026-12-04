@@ -22,6 +22,12 @@ em draft enquanto os gates nativos terminam.
   O QA completo e o negativo do Windows x64 passaram.
   [Matriz e recibos do candidato](docs/evidence/qualification-2026-12-03/runs/721b8df/README.md)
 
+- **Recuperação nativa** · A imagem hospedada `xcode-27` executou o primeiro K4 do Mac ARM64, com
+  RTT aprovado em Rust e Node. O Mac Intel tem um candidato de QA que antecipa o K6 Node dentro
+  do mesmo prazo da fase negativa. O QA Windows ARM64 conserva os dois vermelhos originais
+  enquanto a observação no contexto completo captura a identidade de processos e o VT do REPL.
+  [Recuperação e recibos](docs/evidence/qualification-2026-12-03/runs/721b8df/qa-recovery.md)
+
 Os recibos abaixo em `4d5b8b0` preservam a identidade do candidato anterior.
 
 - **Linux** · 6/6 jobs passaram no checkout `4d5b8b0`, incluindo K4 original, SDK instalado, QA completo e
