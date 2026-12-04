@@ -21,6 +21,7 @@ function global:Enable-OmniQaCommandTrace {
     [System.IO.File]::WriteAllText($global:OmniQaCommandTrace, 'armed' + [char]10)
 }
 if ((Get-Module -Name PSReadLine) -and $global:OmniQaOriginalReadLine) {
+    Enable-OmniQaCommandTrace
     function global:PSConsoleHostReadLine {
         if ($global:OmniQaReadLineSeen) {
             $global:OmniQaOriginalReadLine.Invoke()
@@ -38,7 +39,6 @@ if ((Get-Module -Name PSReadLine) -and $global:OmniQaOriginalReadLine) {
         }
         $marker = 'OMNI_QA_PSREADLINE returned length={0} equal={1}' -f $length, $same
         [System.IO.File]::AppendAllText($global:OmniQaReadLineTrace, $marker + [char]10)
-        if ($same) { Enable-OmniQaCommandTrace }
         $lines
     }
     [System.IO.File]::WriteAllText($global:OmniQaReadLineTrace, 'OMNI_QA_PSREADLINE armed' + [char]10)
