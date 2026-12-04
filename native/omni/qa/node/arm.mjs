@@ -7,6 +7,7 @@
 
 import { spawn as cpSpawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { originalQaTrace } from "./original-qa-trace.mjs";
 import { TerminalStream } from "./terminal-stream.mjs";
 
 const windows = process.platform === "win32";
@@ -46,7 +47,7 @@ export function spawnPty(spec, ctx) {
     throw e;
   }
   ctx.root(child.pid, from);
-  return new OmniProc(child, true);
+  return new OmniProc(child, true, originalQaTrace(spec.program));
 }
 
 /** omni `run()` in a terminal (the soak). */
@@ -198,11 +199,11 @@ class OmniProc extends Proc {
   #items;
   #pending;
   #terminal;
-  constructor(child, pty = false) {
+  constructor(child, pty = false, trace) {
     super();
     this.child = child;
     this.pid = child.pid;
-    if (pty) this.#terminal = new TerminalStream(child, (text) => this.seen.push(text));
+    if (pty) this.#terminal = new TerminalStream(child, (text) => this.seen.push(text), trace);
     else this.#items = child.output[Symbol.asyncIterator]();
   }
   async more(until) {

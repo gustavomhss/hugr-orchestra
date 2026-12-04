@@ -10,6 +10,9 @@ use crate::report::{Invocation, Run};
 use crate::setup::{Mode, Setup};
 use crate::{control, fetch, oracle, report};
 
+#[cfg(all(windows, target_arch = "aarch64"))]
+mod arm64_qa_c;
+
 /// The languages of v0.1. Python joins in v0.2 as one more runner speaking the same protocol (`qa/README.md`).
 const LANGS: [&str; 2] = ["rust", "ts"];
 
@@ -63,6 +66,12 @@ const AFTER: Duration = Duration::from_secs(25);
 const PHASE_OUT: &str = "HUGR_QA_PHASE_OUT";
 
 pub fn main(args: &[String]) -> ExitCode {
+    #[cfg(all(windows, target_arch = "aarch64"))]
+    if let [flag, output] = args
+        && flag == "--diagnose-arm64-original-qa-c"
+    {
+        return arm64_qa_c::main(Path::new(output));
+    }
     match plan(args) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::from(1),
@@ -106,9 +115,7 @@ fn plan(args: &[String]) -> Result<bool, String> {
     let mode = mode.ok_or("usage: qa/run --quick|--full [--lang rust,ts] [--inject-orphan] [--no-k4]")?;
     let started = Instant::now();
     let load = report::load_average(Duration::from_secs(3));
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let root = root.canonicalize().map_err(|e| format!("{}: {e}", root.display()))?;
-    let me = std::env::current_exe().map_err(|e| e.to_string())?;
+    let (root, me) = locations()?;
     let release = me.parent().ok_or("omni-qa has no directory")?.to_path_buf();
     build(&root, &release, langs.iter().any(|l| l == "ts"))?;
     let cache = fetch::cache_dir(&root);
@@ -147,18 +154,7 @@ fn plan(args: &[String]) -> Result<bool, String> {
                     run: format!("{}i{}", setup.run, invocations.len()),
                     ..setup.clone()
                 };
-                let mut cmd = runner(lang, &me, &root, workload, arm);
-                // Private CI inputs select the exact staged distribution; ordinary QA keeps its source build.
-                let supervisor = std::env::var_os("HUGR_QA_SUPERVISOR")
-                    .map(PathBuf::from)
-                    .unwrap_or_else(|| release.join(exe("hugr-omni-supervisor")));
-                let addon = std::env::var_os("HUGR_QA_ADDON")
-                    .map(PathBuf::from)
-                    .unwrap_or_else(|| release.join(addon()));
-                cmd.envs(own.to_env())
-                    .env_remove(PHASE_OUT)
-                    .env("HUGR_OMNI_SUPERVISOR", supervisor)
-                    .env("HUGR_OMNI_ADDON", addon);
+                let mut cmd = configured_runner(lang, &me, &release, &own, workload, arm);
                 let bound = cap(workload, mode).min(left);
                 let prefix = format!("{}-", own.run);
                 invocations.push(invoke(lang, workload, arm, &mut cmd, &log, (bound, &prefix))?);
@@ -177,6 +173,29 @@ fn plan(args: &[String]) -> Result<bool, String> {
         load,
     };
     report::write(&root, &out, &run)
+}
+
+fn locations() -> Result<(PathBuf, PathBuf), String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = root.canonicalize().map_err(|e| format!("{}: {e}", root.display()))?;
+    let me = std::env::current_exe().map_err(|e| e.to_string())?;
+    Ok((root, me))
+}
+
+fn configured_runner(lang: &str, me: &Path, release: &Path, setup: &Setup, workload: &str, arm: &str) -> Command {
+    let mut cmd = runner(lang, me, &setup.root, workload, arm);
+    // Private CI inputs select the exact staged distribution; ordinary QA keeps its source build.
+    let supervisor = std::env::var_os("HUGR_QA_SUPERVISOR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| release.join(exe("hugr-omni-supervisor")));
+    let addon = std::env::var_os("HUGR_QA_ADDON")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| release.join(addon()));
+    cmd.envs(setup.to_env())
+        .env_remove(PHASE_OUT)
+        .env("HUGR_OMNI_SUPERVISOR", supervisor)
+        .env("HUGR_OMNI_ADDON", addon);
+    cmd
 }
 
 fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Command {
