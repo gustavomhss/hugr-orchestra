@@ -4,6 +4,7 @@ import json
 import unittest
 
 import bridge_common_r15 as b
+import bridge_control_addendum_r15 as C
 import control_plan_phases_r15 as P
 
 
@@ -66,6 +67,40 @@ class ControlPlanPhaseTests(unittest.TestCase):
         changed = copy.deepcopy(draft); changed["createdAt"] = "different"
         with self.assertRaisesRegex(ValueError, "one owner draft save"):
             P._draft_chain(initial, changed, published)
+
+    def test_factory_comparison_allows_only_the_retained_start_label(self):
+        document = {"meta": {"relay": {"names": {"candidate": "Candidate"}, "sprint": {"brief": "exact"}}},
+                    "nodes": [{"id": "relay-start", "type": "relay.startTrigger", "name": "Workflow start"}],
+                    "name": "qualified"}
+        initial = copy.deepcopy(document)
+        actual = copy.deepcopy(document)
+        actual["meta"]["relay"]["names"]["relay-start"] = "Workflow start"
+        C.require_factory_document(actual, document, initial)
+
+        initial_mismatch = copy.deepcopy(initial)
+        initial_mismatch["meta"]["relay"]["names"]["candidate"] = "changed"
+        with self.assertRaisesRegex(ValueError, "differs from factory"):
+            C.require_factory_document(actual, document, initial_mismatch)
+
+        other_name = copy.deepcopy(actual)
+        other_name["meta"]["relay"]["names"]["unexpected"] = "Unexpected"
+        with self.assertRaisesRegex(ValueError, "differs from factory"):
+            C.require_factory_document(other_name, document, initial)
+
+        changed_name_value = copy.deepcopy(actual)
+        changed_name_value["meta"]["relay"]["names"]["candidate"] = "Changed"
+        with self.assertRaisesRegex(ValueError, "differs from factory"):
+            C.require_factory_document(changed_name_value, document, initial)
+
+        duplicate_start_id = copy.deepcopy(initial)
+        duplicate_start_id["nodes"].append({"id": "relay-start", "type": "other", "name": "Workflow start"})
+        with self.assertRaisesRegex(ValueError, "differs from factory"):
+            C.require_factory_document(actual, document, duplicate_start_id)
+
+        changed_sprint = copy.deepcopy(actual)
+        changed_sprint["meta"]["relay"]["sprint"]["brief"] = "changed"
+        with self.assertRaisesRegex(ValueError, "differs from factory"):
+            C.require_factory_document(changed_sprint, document, initial)
 
     def test_parent_tool_allowlist_rejects_shell_and_reordered_admission(self):
         calls = [{"seq": 0, "data": {"tool": "task"}},

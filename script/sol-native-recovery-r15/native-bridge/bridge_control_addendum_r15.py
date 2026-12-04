@@ -6,6 +6,40 @@ source qualification, publication, custody, or permission to execute a phase.
 import bridge_common_r15 as b
 
 
+def require_factory_document(actual, expected, initial):
+    """Validate a full workflow against factory source and the retained initial draft."""
+    b.need(type(actual) is dict and type(expected) is dict and type(initial) is dict,
+           'Actual and qualified workflow documents required')
+    names_path = ('meta', 'relay', 'names')
+    actual_names = actual.get('meta', {}).get('relay', {}).get('names')
+    expected_names = expected.get('meta', {}).get('relay', {}).get('names')
+    initial_names = initial.get('meta', {}).get('relay', {}).get('names')
+    initial_start = [node for node in initial.get('nodes', []) if node.get('id') == 'relay-start']
+    expected_start = [node for node in expected.get('nodes', []) if node.get('id') == 'relay-start']
+    start_anchor = (len(initial_start) == len(expected_start) == 1
+        and initial_start[0].get('type') == expected_start[0].get('type') == 'relay.startTrigger'
+        and initial_start[0].get('name') == expected_start[0].get('name') == 'Workflow start')
+    label_exception = (type(actual_names) is dict and type(expected_names) is dict
+        and 'relay-start' not in expected_names and initial_names == expected_names
+        and set(actual_names) == set(expected_names) | {'relay-start'}
+        and {key: value for key, value in actual_names.items() if key != 'relay-start'} == expected_names
+        and actual_names.get('relay-start') == 'Workflow start'
+        and start_anchor)
+
+    def equal(left, right, path=()):
+        if path == names_path:
+            return left == right or label_exception and left == actual_names and right == expected_names
+        if type(left) is dict and type(right) is dict:
+            return left.keys() == right.keys() and all(equal(left[key], right[key], path + (key,)) for key in left)
+        if type(left) is list and type(right) is list:
+            return len(left) == len(right) and all(equal(a, z, path + (index,)) for index, (a, z) in enumerate(zip(left, right)))
+        return left == right
+
+    b.need(start_anchor and type(actual_names) is dict and type(expected_names) is dict
+           and all(key in actual and equal(actual[key], value, (key,)) for key, value in expected.items()),
+           'Actual workflow differs from factory beyond the retained Relay UI label')
+
+
 def _one(events, kind, message):
     found = [event for event in events if event.get('type') == kind]
     b.need(len(found) == 1, message)
@@ -368,16 +402,19 @@ def check_proof(proof_raw, env):
            and watch['after']['drainedMonotonicNS'] > watch['snapshotCompletedMonotonicNS']
            and watch['after']['drainedMonotonicNS'] >= watch['before']['drainedMonotonicNS'],
            'Watcher must drain after completed baseline comparison')
-    draft = decoded['draft']; published = decoded['publication']; preview = decoded['preview']
+    initial = decoded['initialDraft']; draft = decoded['draft']; published = decoded['publication']; preview = decoded['preview']
     b.need(type(draft) is dict and type(published) is dict and type(preview) is dict
-           and all(draft.get(key) == document[key] for key in document)
+           and all(draft.get(key) == document[key] for key in document if key != 'meta')
            and draft.get('active') is False and draft.get('activeVersionId') is None
            and preview.get('refusal') is None and type(preview.get('sprint')) is dict
+           and draft.get('meta') == published.get('meta')
            and published.get('active') is True and published.get('isArchived') is False
            and published.get('id') == draft.get('id') and published.get('id') != original['documentID']
            and published.get('versionId') == draft.get('versionId') == published.get('activeVersionId')
-           and all(published.get(key) == document[key] for key in document),
+           and all(published.get(key) == document[key] for key in document if key != 'meta'),
            'Actual preview, draft and published document must preserve the exact derived graph')
+    require_factory_document(draft, document, initial)
+    require_factory_document(published, document, initial)
     expected_packages = document['meta']['relay']['sprint']['work_packages']
     actual_packages = preview['sprint'].get('work_packages')
     b.need(type(actual_packages) is list and len(actual_packages) == len(expected_packages)
@@ -387,9 +424,9 @@ def check_proof(proof_raw, env):
     version = published.get('activeVersion')
     b.need(type(version) is dict and version.get('workflowId') == draft['id'] == version.get('id')
            and version.get('versionId') == published['activeVersionId']
-           and all(version.get(key) == document[key] for key in document),
+           and all(version.get(key) == document[key] for key in document if key != 'meta'),
            'Actual immutable published version differs from the derived graph')
-    initial = decoded['initialDraft']; children = decoded['childEvents']
+    children = decoded['childEvents']
     b.need(type(initial) is dict and initial.get('id') == draft['id']
            and initial.get('active') is False and initial.get('activeVersionId') is None
            and type(initial.get('versionId')) is str and initial['versionId'] != draft['versionId']
@@ -1105,6 +1142,8 @@ def check_c6_response(response_raw, proof_raw, env):
         ("Exact existing driver output and source copies; not a new native review or qualification receipt.",
          "Exact derived control driver output and source copies; not a native review or qualification receipt."),
     )
+
+
     for old, new in changes:
         b.need(documentary.count(old) == 1 and new not in documentary, 'Unique documentary source seam required')
         documentary = documentary.replace(old, new, 1)

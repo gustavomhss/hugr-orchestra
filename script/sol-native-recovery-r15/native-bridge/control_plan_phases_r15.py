@@ -104,13 +104,16 @@ def _publication(values, prelude, env):
            and initial.get("versionId") and initial.get("versionId") != draft.get("versionId"),
            "Actual initial native draft and distinct owner-patched draft versions required")
     b.need(all(type(item) is dict for item in (draft, preview, published))
-           and all(draft.get(key) == document[key] == published.get(key) for key in document)
+           and all(draft.get(key) == published.get(key) for key in document if key != "meta")
+           and draft.get("meta") == published.get("meta")
            and draft.get("active") is False and draft.get("activeVersionId") is None
            and published.get("active") is True and published.get("isArchived") is False
            and published.get("id") == draft.get("id") and published.get("id") != original["documentID"]
            and published.get("versionId") == draft.get("versionId") == published.get("activeVersionId")
            and type(preview.get("sprint")) is dict and preview.get("refusal") is None,
            "Exact independent published factory graph and preview required")
+    env["controlAddendum"].require_factory_document(draft, document, initial)
+    env["controlAddendum"].require_factory_document(published, document, initial)
     actual = preview["sprint"].get("work_packages"); expected = document["meta"]["relay"]["sprint"]["work_packages"]
     b.need(type(actual) is list and len(actual) == len(expected) and all(
         a.get("id") == e.get("id") and a.get("checklist") == e.get("checklist") for a, e in zip(actual, expected)),
@@ -118,7 +121,7 @@ def _publication(values, prelude, env):
     version = published.get("activeVersion")
     b.need(type(version) is dict and version.get("workflowId") == draft["id"] == version.get("id")
            and version.get("versionId") == published["activeVersionId"]
-           and all(version.get(k) == document[k] for k in document), "Actual immutable version differs")
+           and all(version.get(k) == document[k] for k in document if k != "meta"), "Actual immutable version differs")
     live = {key: item for key, item in published.items() if key not in ("checksum", "activeVersion", "runnable")}
     b.need(not live["tags"] and b.sha(json.dumps(live, sort_keys=True, ensure_ascii=False).encode()) == published.get("checksum"),
            "Actual published document checksum differs")

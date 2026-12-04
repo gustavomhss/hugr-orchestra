@@ -14,9 +14,9 @@
   "entrypoint": "native_bridge_r15.py",
   "files": [
     {
-      "bytes": 3382,
+      "bytes": 4016,
       "path": "README.md",
-      "sha256": "6b0316e494550ed9e2522d699aa59da5b0479d74dfdc47235de154558968ed43"
+      "sha256": "35df24139d4ead694b16db70548ca9beb0282e4e5f13797d1c74978bd8a0f728"
     },
     {
       "bytes": 539,
@@ -49,9 +49,9 @@
       "sha256": "55efc3820f80b35ee28299c54c052c5dee2e8c021bde3691667f8ce7d6a45299"
     },
     {
-      "bytes": 114050,
+      "bytes": 116575,
       "path": "bridge_control_addendum_r15.py",
-      "sha256": "04ce9879f5cc9b15e12f6baf1f36f913d1f2bc090d13a172463c5d1e82f2e324"
+      "sha256": "887e6411abc0b0af5d73d5be051fdc6c64f66c92cce50f6d5dac41fab73a6350"
     },
     {
       "bytes": 17913,
@@ -69,14 +69,14 @@
       "sha256": "aac527b544f5cc6d187afdaae667f11f7f1a7fdf15328e316eb1ba07ff3a65de"
     },
     {
-      "bytes": 46441,
+      "bytes": 46674,
       "path": "control_plan_phases_r15.py",
-      "sha256": "8f2e8020d29ce7e82cb45ad7accbb6a2a78184bb6c74b52649e7597cdd3f1cf7"
+      "sha256": "0e6ca5c2a7753acb3f1cbd6ad2f5dda8c7c8cf76051d770279a819a670787956"
     },
     {
-      "bytes": 31853,
+      "bytes": 35995,
       "path": "control_publish_r15.py",
-      "sha256": "3981c1d999334a5128f884f1a1ac806cef32467e14faea5c49a9d39b6fca7c4b"
+      "sha256": "cea2a9dbe1d7036266824ab83d2c6468879ce65e24559f10687f156ed1787939"
     },
     {
       "bytes": 77198,
@@ -134,14 +134,14 @@
       "sha256": "0acc2dd089f8e8766d54634276034cb6280558a04a5b12c9dbd7ef974fef09d7"
     },
     {
-      "bytes": 8011,
+      "bytes": 10002,
       "path": "test_control_plan_phases_r15.py",
-      "sha256": "9254e03ff6f1e140ffe2df1a38976afd89ffee919936530677f59b27f3657af5"
+      "sha256": "67d5c093563505d04511c8ee5c7cbd215273095c3e2f6704f5e83855d35a51f4"
     },
     {
-      "bytes": 6100,
+      "bytes": 8882,
       "path": "test_control_publish_r15.py",
-      "sha256": "ad32ce579322a5361fd2f7765a9caa70274f11e9120105d6ea57fd0050fe3847"
+      "sha256": "b3653e37f037ca2c09a0ecefaa1787b3741df356f98a4d663abad17e9441dcca"
     },
     {
       "bytes": 38228,
@@ -172,7 +172,7 @@
   "schema": "sol-native-recovery-bridge-source-r15",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
   "status": "prepared-for-actual-linux-qualification",
-  "testCount": 119,
+  "testCount": 123,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"
 }

@@ -15,6 +15,7 @@ PHASES = ("patch", "preview", "publish")
 SCHEMA = "sol-native-control-publish-r15"
 ROOT = Path(b.ROOT) / "operator/native-control-addendum-r15"
 OLD_DOCUMENT = "894f3fb3-d039-4286-95b0-bc612a133ea1"
+RETAINED_PATCH_SOURCE = "bba18dede810c1424116bb429642d3701ef0b27d7d284c4dd08f3bdff53a898b"
 
 
 def _json(raw, env):
@@ -128,11 +129,18 @@ def _observation(asset, phase, env):
     return value
 
 
+def _retained_patch_mode(phase, source_manifest, mode):
+    if phase == "patch" and source_manifest == RETAINED_PATCH_SOURCE:
+        b.need(mode == "observe", "Retained owner PATCH permits observation only; never inspect or admit")
+
+
 def prepare(phase, campaign_raw, authoring_prepared_raw, authoring_observation_raw, initial_draft_raw,
-            child_events_raw, prior_raw, env, manifest, expected):
-    b.need(phase in PHASES, "Explicit patch, preview or publish phase required")
+            child_events_raw, prior_raw, env, manifest, expected, *, retained=False):
+    b.need(phase in PHASES and (manifest == env["manifestSHA256"]
+           or retained and phase == "patch" and manifest == RETAINED_PATCH_SOURCE),
+           "Explicit current phase or retained read-only PATCH reconstruction required")
     ctx = _context(campaign_raw, authoring_prepared_raw, authoring_observation_raw,
-                   initial_draft_raw, child_events_raw, env, manifest, expected)
+                   initial_draft_raw, child_events_raw, env, env["manifestSHA256"], expected)
     prior = {} if prior_raw is None else b.parsed(prior_raw)
     needed = {"patch": set(), "preview": {"patch"}, "publish": {"patch", "preview"}}[phase]
     b.need(type(prior) is dict and set(prior) == needed, "Exact prior observed phase packet required")
@@ -141,10 +149,11 @@ def prepare(phase, campaign_raw, authoring_prepared_raw, authoring_observation_r
     b.need(draft.get("id") == ctx["initialDraft"]["id"] and draft.get("active") is False
            and draft.get("activeVersionId") is None, "Actual same unpublished draft required")
     if phase != "patch":
-        b.need(all(draft.get(key) == value for key, value in ctx["document"].items())
+        b.need(all(draft.get(key) == value for key, value in ctx["document"].items() if key != "meta")
                and draft.get("versionCounter") == ctx["initialDraft"]["versionCounter"] + 1
                and draft.get("createdAt") == ctx["initialDraft"].get("createdAt")
                and draft.get("versionId") != ctx["initialDraft"].get("versionId"), "Exactly one owner draft save required")
+        env["controlAddendum"].require_factory_document(draft, ctx["document"], ctx["initialDraft"])
     if phase == "publish":
         _preview(previous["preview"]["view"], ctx["document"])
         b.need(previous["preview"]["draftSHA256"] == b.sha(b.encoded(draft)), "Preview binds another draft")
@@ -174,13 +183,18 @@ def _preview(view, document):
                    for a, e in zip(actual, expected)), "Preview lost qualified work-package controls")
 
 
-def _published_readback(initial, draft, view, payload, document, validate_chain):
+def _published_readback(initial, draft, view, payload, document, validate_chain, factory_check):
     """Require an actually active, checksum-valid publication of the exact patched version."""
     b.need(type(payload) is dict and set(payload) == {"versionId", "expectedChecksum"}
            and payload["versionId"] == draft.get("versionId")
            and payload["expectedChecksum"] == draft.get("checksum")
-           and all(draft.get(key) == value == view.get(key) for key, value in document.items()),
+           and draft.get("meta") == view.get("meta")
+           and all(draft.get(key) == value == view.get(key) for key, value in document.items() if key != "meta"),
            "Published view or exact version/checksum request differs from factory draft")
+    # Compare metadata against the factory using only the one label retained
+    # from the exact initial draft. Keep actual objects intact for chain/hash checks.
+    factory_check(draft, document, initial)
+    factory_check(view, document, initial)
     validate_chain(initial, draft, view)
     live = {key: value for key, value in view.items() if key not in ("checksum", "activeVersion", "runnable")}
     b.need(not live.get("tags") and type(view.get("checksum")) is str
@@ -247,7 +261,7 @@ def _guard(campaign_raw, prepared, transport, env):
         b.need(b.native_terminal(guard.parent_tail(db, current["parentHead"])), "Actual terminal authoring boundary required")
         child_id = _context(campaign_raw, authoring_raw, b.unpack(prepared["authoringObservation"]),
             b.unpack(prepared["initialDraft"]), b.unpack(prepared["childEvents"]), env,
-            prepared["sourceManifestSHA256"], prepared["expectedSequence"])["childID"]
+            env["manifestSHA256"], prepared["expectedSequence"])["childID"]
         rows = db.execute("SELECT id,seq,type,data FROM event WHERE aggregate_id=? ORDER BY seq", (child_id,)).fetchall()
         actual = [{"id": identity, "seq": seq, "type": kind, "data": json.loads(raw)}
                   for identity, seq, kind, raw in rows]
@@ -300,10 +314,13 @@ def _prior(prepared, env):
             b.need(prior_prepared.get("prior") is not None
                    and b.parsed(b.unpack(prior_prepared["prior"])) == {"patch": packet["patch"]},
                    "Actual preview must bind this exact patched observation")
+        producer_source = prior_prepared.get("sourceManifestSHA256")
         b.need(prior_prepared.get("schema") == SCHEMA and prior_prepared.get("phase") == phase
                and all(prior_prepared.get(key) == prepared.get(key) for key in
-                   ("executionHost", "sourceManifestSHA256", "expectedSequence", "campaign", "authoringPreparation",
+                   ("executionHost", "expectedSequence", "campaign", "authoringPreparation",
                     "authoringObservation", "initialDraft", "childEvents", "documentID"))
+               and (producer_source in (RETAINED_PATCH_SOURCE, prepared["sourceManifestSHA256"])
+                    if phase == "patch" else producer_source == prepared["sourceManifestSHA256"])
                and prior_prepared.get("payload") == b.asset(prior_request_raw)
                and prior_request_raw == b.encoded(expected_payload)
                and marker.get("preparationSHA256") == observation.get("preparationSHA256") == b.sha(prior_prepared_raw)
@@ -314,6 +331,19 @@ def _prior(prepared, env):
                and observation["executionHost"] == prepared["executionHost"]
                and observation["documentID"] == prepared["documentID"]
                and observation["parentHead"] == prepared["expectedSequence"], "Actual earlier owner marker differs")
+        if phase == "patch" and producer_source == RETAINED_PATCH_SOURCE:
+            b.need(observation.get("producerSourceManifestSHA256") == producer_source
+                   and marker.get("sourceManifestSHA256") == producer_source
+                   and marker.get("phase") == "patch" and marker.get("payloadSHA256") == b.sha(prior_request_raw)
+                   and prior_request_raw == b.encoded(expected_payload),
+                   "Retained owner PATCH bytes do not match the original qualified source payload")
+            response_raw, _ = env["controlSource"]["support"].read_regular(folder / "response.json")
+            response = b.parsed(response_raw)
+            b.need(response.get("state") == "responded" and response.get("response", {}).get("status") == 200
+                   and _json(b.unpack(response["response"]["raw"]), env) == response["response"]["wrapper"]
+                   and response["response"]["wrapper"].get("data") == response["response"].get("view") == observation["view"],
+                   "Retained PATCH must be observed from its exact successful API response")
+            env["controlAddendum"].require_factory_document(observation["view"], proposal["document"], initial)
         response_path = ROOT / ("owner-" + phase) / "response.json"
         if observation["responseSHA256"] is None:
             b.need(not os.path.lexists(response_path) and phase == "patch" and observation["status"] == "RECONCILED",
@@ -334,10 +364,21 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
     b.need(mode in ("inspect", "admit", "observe") and sys.platform.startswith("linux")
            and env.get("controlInstalled") is True, "Actual installed Linux owner operation required")
     prepared = b.parsed(prepared_raw); phase = prepared["phase"]
+    _retained_patch_mode(phase, prepared.get("sourceManifestSHA256"), mode)
     prior_raw = None if prepared["prior"] is None else b.unpack(prepared["prior"])
+    retained_patch = phase == "patch" and prepared.get("sourceManifestSHA256") == RETAINED_PATCH_SOURCE
     rebuilt = prepare(phase, campaign_raw, b.unpack(prepared["authoringPreparation"]),
         b.unpack(prepared["authoringObservation"]), b.unpack(prepared["initialDraft"]),
-        b.unpack(prepared["childEvents"]), prior_raw, env, prepared["sourceManifestSHA256"], prepared["expectedSequence"])
+        b.unpack(prepared["childEvents"]), prior_raw, env, prepared["sourceManifestSHA256"],
+        prepared["expectedSequence"], retained=retained_patch)
+    if retained_patch:
+        b.need(prepared_raw == b.encoded(rebuilt), "Retained PATCH preparation bytes must reconstruct exactly")
+        support = env["controlSource"]["support"]
+        physical_prepared_raw, _ = support.read_regular(ROOT / "owner-patch" / "prepared.json")
+        physical_request_raw, _ = support.read_regular(ROOT / "owner-patch" / "request.json")
+        b.need(physical_prepared_raw == prepared_raw
+               and physical_request_raw == b.unpack(prepared["payload"]),
+               "Retained PATCH preparation and request must match their original physical bytes")
     b.need(prepared == rebuilt, "Exact qualified owner operation preparation required")
     previous = _prior(prepared, env); folder = ROOT / ("owner-" + phase)
     before = _guard(campaign_raw, prepared, transport, env)
@@ -396,6 +437,10 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
            and marker.get("payloadSHA256") == prepared["payload"]["sha256"]
            and (response_raw is None or response.get("inspectionSHA256") == marker.get("inspectionSHA256")),
            "Actual exclusive attempt differs")
+    if retained_patch:
+        b.need(marker.get("sourceManifestSHA256") == RETAINED_PATCH_SOURCE
+               and response.get("state") == "responded" and response.get("response", {}).get("status") == 200,
+               "Retained PATCH can only be observed from its original successful response")
     after = _guard(campaign_raw, prepared, transport, env)
     b.need(after["eventPrefix"] == marker["before"]["eventPrefix"]
            and all(after["credentialCurrent"][key] == marker["before"]["credentialCurrent"][key]
@@ -410,33 +455,40 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
         view = response["response"]["view"]
         _preview(view, _context(campaign_raw, b.unpack(prepared["authoringPreparation"]),
             b.unpack(prepared["authoringObservation"]), b.unpack(prepared["initialDraft"]),
-            b.unpack(prepared["childEvents"]), env, prepared["sourceManifestSHA256"], prepared["expectedSequence"])["document"])
+            b.unpack(prepared["childEvents"]), env, env["manifestSHA256"], prepared["expectedSequence"])["document"])
         b.need(live_after["view"] == prior_draft, "Preview unexpectedly changed draft")
     else:
         view = live_after["view"]
         if phase == "patch":
+            if retained_patch:
+                b.need(_json(b.unpack(response["response"]["raw"]), env) == response["response"]["wrapper"]
+                       and response["response"]["wrapper"].get("data") == response["response"].get("view") == view,
+                       "Retained PATCH readback differs from its exact original HTTP 200 response")
             ctx = _context(campaign_raw, b.unpack(prepared["authoringPreparation"]), b.unpack(prepared["authoringObservation"]),
                            b.unpack(prepared["initialDraft"]), b.unpack(prepared["childEvents"]), env,
-                           prepared["sourceManifestSHA256"], prepared["expectedSequence"])
+                           env["manifestSHA256"], prepared["expectedSequence"])
             initial = ctx["initialDraft"]
             b.need(view.get("id") == initial["id"] and view.get("active") is False
                    and view.get("activeVersionId") is None and view.get("createdAt") == initial["createdAt"]
                    and view.get("versionCounter") == initial["versionCounter"] + 1
                    and view.get("versionId") != initial["versionId"]
-                   and all(view.get(key) == value for key, value in ctx["document"].items()),
+                   and all(view.get(key) == value for key, value in ctx["document"].items() if key != "meta"),
                    "Actual owner patch is not one exact factory save")
+            env["controlAddendum"].require_factory_document(view, ctx["document"], initial)
         else:
             ctx = _context(campaign_raw, b.unpack(prepared["authoringPreparation"]), b.unpack(prepared["authoringObservation"]),
                            b.unpack(prepared["initialDraft"]), b.unpack(prepared["childEvents"]), env,
-                           prepared["sourceManifestSHA256"], prepared["expectedSequence"])
+                           env["manifestSHA256"], prepared["expectedSequence"])
             _published_readback(ctx["initialDraft"], prior_draft, view, _json(b.unpack(prepared["payload"]), env),
-                                ctx["document"], env["controlPlanPhases"]._draft_chain)
+                                ctx["document"], env["controlPlanPhases"]._draft_chain,
+                                env["controlAddendum"].require_factory_document)
         if response.get("state") == "responded":
             b.need(response["response"]["status"] == 200 and response["response"]["view"] == view,
                    "Actual returned and reread owner results differ")
     return {"schema": SCHEMA + "-observation", "phase": phase,
             "status": "OBSERVED" if response.get("state") == "responded" else "RECONCILED",
-            "executionHost": prepared["executionHost"], "sourceManifestSHA256": prepared["sourceManifestSHA256"],
+            "executionHost": prepared["executionHost"], "sourceManifestSHA256": env["manifestSHA256"],
+            **({"producerSourceManifestSHA256": marker["sourceManifestSHA256"]} if retained_patch else {}),
             "documentID": prepared["documentID"], "parentHead": after["parentHead"],
             "preparationSHA256": b.sha(prepared_raw), "attemptSHA256": b.sha(marker_raw),
             "responseSHA256": b.sha(response_raw) if response_raw is not None else None,

@@ -41,7 +41,7 @@ class ControlPublishTests(unittest.TestCase):
         active = dict(stored, active=True, activeVersionId="second", updatedAt="published")
         view = dict(active, activeVersion=dict(stored, workflowId="actual-document"), runnable=True,
                     checksum=b.sha(json.dumps(active, sort_keys=True, ensure_ascii=False).encode()))
-        P._published_readback(initial, draft, view, payload, document, H._draft_chain)
+        P._published_readback(initial, draft, view, payload, document, H._draft_chain, lambda *_: None)
         for kind in ("unpublished", "body", "checksum", "wrong-version", "wrong-payload"):
             altered = copy.deepcopy(view); request = dict(payload)
             if kind == "unpublished":
@@ -55,7 +55,45 @@ class ControlPublishTests(unittest.TestCase):
             else:
                 request["expectedChecksum"] = "a" * 64
             with self.subTest(kind=kind), self.assertRaises(ValueError):
-                P._published_readback(initial, draft, altered, request, document, H._draft_chain)
+                P._published_readback(initial, draft, altered, request, document, H._draft_chain, lambda *_: None)
+
+    def test_retained_patch_producer_is_observation_only(self):
+        for mode in ("inspect", "admit"):
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "observation only"):
+                P._retained_patch_mode("patch", P.RETAINED_PATCH_SOURCE, mode)
+        P._retained_patch_mode("patch", P.RETAINED_PATCH_SOURCE, "observe")
+        P._retained_patch_mode("preview", P.RETAINED_PATCH_SOURCE, "admit")
+
+    def test_retained_patch_rebuild_keeps_original_packet_and_uses_current_context_pin(self):
+        current = "9" * 64
+        context = {"campaign": {"descriptor": {"campaign": "exact"}},
+                   "authoring": {"executionHost": {"host": "current"}},
+                   "document": {"name": "factory"},
+                   "initialDraft": {"id": "actual", "active": False, "activeVersionId": None,
+                                    "versionId": "version-1", "checksum": "checksum-1"}}
+        inputs = ("patch", b"campaign", b"authoring", b"observation", b"initial", b"child", None)
+        with mock.patch.object(P, "_context", return_value=context) as build:
+            original = P.prepare(*inputs, {"manifestSHA256": P.RETAINED_PATCH_SOURCE},
+                                 P.RETAINED_PATCH_SOURCE, 7812)
+        self.assertEqual(original["sourceManifestSHA256"], P.RETAINED_PATCH_SOURCE)
+        self.assertEqual(original["payload"], b.asset(b.encoded({
+            "name": "factory", "versionId": "version-1", "expectedChecksum": "checksum-1"})))
+        self.assertEqual(set(original), {"schema", "phase", "executionHost", "sourceManifestSHA256",
+            "expectedSequence", "campaign", "authoringPreparation", "authoringObservation", "initialDraft",
+            "childEvents", "prior", "documentID", "payload", "nativeInputSubmitted", "nativeAuthorityCreated"})
+        with mock.patch.object(P, "_context", return_value=context) as current_build:
+            rebuilt = P.prepare(*inputs, {"manifestSHA256": current}, P.RETAINED_PATCH_SOURCE,
+                                7812, retained=True)
+        self.assertEqual(build.call_args.args[-2], P.RETAINED_PATCH_SOURCE)
+        self.assertEqual(current_build.call_args.args[-2], current)
+        self.assertEqual(b.encoded(original), b.encoded(rebuilt))
+
+    def test_retained_patch_inspect_and_admit_reject_before_environment_access(self):
+        raw = b.encoded({"phase": "patch", "sourceManifestSHA256": P.RETAINED_PATCH_SOURCE})
+        for mode in ("inspect", "admit"):
+            with self.subTest(mode=mode), mock.patch.object(P.sys, "platform", "linux"), \
+                 self.assertRaisesRegex(ValueError, "observation only"):
+                P.execute(mode, b"campaign", raw, "transport", {"controlInstalled": True})
 
     def test_invalid_or_original_document_never_reaches_io(self):
         for value in ("../outside", P.OLD_DOCUMENT):
