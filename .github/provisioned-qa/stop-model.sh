@@ -4,7 +4,11 @@ set -euo pipefail
 [[ "${CI:-}" == true && "${GITHUB_ACTIONS:-}" == true && "$(uname -s)" == Linux ]] ||
   { echo "Only the ephemeral GitHub Actions Linux runner may start the model" >&2; exit 1; }
 
-model=qwen3:4b-instruct-2507-q4_K_M
+case "${QA_OLLAMA_VARIANT:-qwen3}" in
+  qwen3) model=qwen3:4b-instruct-2507-q4_K_M ;;
+  qwen2.5) model=qwen2.5:1.5b ;;
+  *) echo 'Unsupported hosted model variant' >&2; exit 1 ;;
+esac
 project=${QA_STOP_PROJECT:?set QA_STOP_PROJECT to a dedicated disposable project in /tmp}
 [[ "$project" == /tmp/* && "$project" != /tmp/ && ! -e "$project" ]] ||
   { echo "Expected an unused fixture directory under /tmp" >&2; exit 1; }
@@ -14,7 +18,7 @@ Disposable project for qualifying Activity Monitor Stop with an actual local mod
 The only declared provider is a loopback OpenAI-compatible Ollama server.
 The test asks the native process_control tool to start /usr/bin/sleep and /usr/bin/tail.
 READ_ME
-cat > "$project/orchestra.json" <<'CONFIG'
+cat > "$project/orchestra.json" <<CONFIG
 {
   "providers": {
     "qa-ollama": {
@@ -28,7 +32,7 @@ cat > "$project/orchestra.json" <<'CONFIG'
         }
       },
       "models": {
-        "qwen3:4b-instruct-2507-q4_K_M": {
+        "$model": {
           "name": "Omni QA Qwen",
           "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
           "limit": { "context": 16384, "input": 15872, "output": 512 }

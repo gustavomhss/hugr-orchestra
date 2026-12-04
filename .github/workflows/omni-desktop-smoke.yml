@@ -17,6 +17,10 @@ on:
         type: choice
         options: [all, batch]
         default: all
+      stop_model:
+        type: choice
+        options: [qwen3, qwen2.5]
+        default: qwen3
 permissions:
   actions: read
   contents: read
@@ -33,6 +37,7 @@ jobs:
       QA_SOURCE: ${{ inputs.source_sha }}
       QA_CASE: ${{ matrix.case }}
       QA_CUSTODY_PHASE: ${{ inputs.custody_phase }}
+      QA_OLLAMA_VARIANT: ${{ inputs.stop_model }}
       LANG: en_US.UTF-8
       OMP_THREAD_LIMIT: "1"
     steps:
