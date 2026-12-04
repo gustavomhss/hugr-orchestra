@@ -14,9 +14,9 @@
   "entrypoint": "native_bridge_r15.py",
   "files": [
     {
-      "bytes": 4016,
+      "bytes": 4301,
       "path": "README.md",
-      "sha256": "35df24139d4ead694b16db70548ca9beb0282e4e5f13797d1c74978bd8a0f728"
+      "sha256": "3caaa3227f0c55032d9dad97740cac7743a680532b159e2164de0f8d14539da3"
     },
     {
       "bytes": 539,
@@ -74,9 +74,9 @@
       "sha256": "0e6ca5c2a7753acb3f1cbd6ad2f5dda8c7c8cf76051d770279a819a670787956"
     },
     {
-      "bytes": 35995,
+      "bytes": 37642,
       "path": "control_publish_r15.py",
-      "sha256": "cea2a9dbe1d7036266824ab83d2c6468879ce65e24559f10687f156ed1787939"
+      "sha256": "ddc9221d8e3290b5e2e5b267eada41498f494fe16c18b624291f75d706cbd106"
     },
     {
       "bytes": 77198,
@@ -139,9 +139,9 @@
       "sha256": "67d5c093563505d04511c8ee5c7cbd215273095c3e2f6704f5e83855d35a51f4"
     },
     {
-      "bytes": 8882,
+      "bytes": 11898,
       "path": "test_control_publish_r15.py",
-      "sha256": "b3653e37f037ca2c09a0ecefaa1787b3741df356f98a4d663abad17e9441dcca"
+      "sha256": "cf82bee56fb83576c49d94eaba0873b048fcfeabfb7edaa1130a1baf15704f88"
     },
     {
       "bytes": 38228,
@@ -172,7 +172,7 @@
   "schema": "sol-native-recovery-bridge-source-r15",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
   "status": "prepared-for-actual-linux-qualification",
-  "testCount": 123,
+  "testCount": 125,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"
 }

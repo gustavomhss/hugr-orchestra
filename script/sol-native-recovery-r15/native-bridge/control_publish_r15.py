@@ -134,6 +134,29 @@ def _retained_patch_mode(phase, source_manifest, mode):
         b.need(mode == "observe", "Retained owner PATCH permits observation only; never inspect or admit")
 
 
+def _retained_custody_progress(before, after, env):
+    """Keep the original COLD identity while checking genuine later custody ACKs."""
+    dynamic = ("custody", "observedAtEpoch")
+    b.need({key: value for key, value in before.items() if key not in dynamic}
+           == {key: value for key, value in after.items() if key not in dynamic}
+           and type(before.get("observedAtEpoch")) in (int, float)
+           and type(after.get("observedAtEpoch")) in (int, float)
+           and after["observedAtEpoch"] >= before["observedAtEpoch"],
+           "Retained PATCH COLD identity or observation time changed")
+    old, current = before["custody"], after["custody"]
+    keys = {"format", "checkpointID", "ciphertextBytes", "ciphertextSHA256", "operatorFilesDurable", "receivedAt"}
+    b.need(set(old) == set(current) == keys, "Exact original and current custody ACKs required")
+    env["credentials"].ack(old, before["observedAtEpoch"])
+    env["credentials"].ack(current, after["observedAtEpoch"])
+    if old["checkpointID"] == current["checkpointID"]:
+        b.need({key: value for key, value in old.items() if key != "receivedAt"}
+               == {key: value for key, value in current.items() if key != "receivedAt"}
+               and current["receivedAt"] >= old["receivedAt"],
+               "Retried custody ACK changed its checkpoint or moved backwards")
+        return
+    b.need(current["receivedAt"] > old["receivedAt"], "New custody checkpoint must advance its durable ACK")
+
+
 def prepare(phase, campaign_raw, authoring_prepared_raw, authoring_observation_raw, initial_draft_raw,
             child_events_raw, prior_raw, env, manifest, expected, *, retained=False):
     b.need(phase in PHASES and (manifest == env["manifestSHA256"]
@@ -442,9 +465,11 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
                and response.get("state") == "responded" and response.get("response", {}).get("status") == 200,
                "Retained PATCH can only be observed from its original successful response")
     after = _guard(campaign_raw, prepared, transport, env)
+    if retained_patch:
+        _retained_custody_progress(marker["before"]["credentialCurrent"], after["credentialCurrent"], env)
     b.need(after["eventPrefix"] == marker["before"]["eventPrefix"]
-           and all(after["credentialCurrent"][key] == marker["before"]["credentialCurrent"][key]
-                   for key in ("process", "custody", "nativeBinary", "executionHost"))
+           and (retained_patch or all(after["credentialCurrent"][key] == marker["before"]["credentialCurrent"][key]
+                   for key in ("process", "custody", "nativeBinary", "executionHost")))
            and after["watcher"]["before"]["nonce"] == marker["before"]["watcher"]["after"]["nonce"]
            and after["watcher"]["before"]["sequence"] >= marker["before"]["watcher"]["after"]["sequence"],
            "Actual post-operation prefix/watcher differs")

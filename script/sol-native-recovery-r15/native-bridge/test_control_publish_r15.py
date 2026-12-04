@@ -1,6 +1,8 @@
 """Pure synthetic guards for the owner publication operator; no native execution."""
 import copy
 import json
+import importlib.util
+from pathlib import Path
 from contextlib import nullcontext
 import bridge_common_r15 as b
 import control_plan_phases_r15 as H
@@ -94,6 +96,43 @@ class ControlPublishTests(unittest.TestCase):
             with self.subTest(mode=mode), mock.patch.object(P.sys, "platform", "linux"), \
                  self.assertRaisesRegex(ValueError, "observation only"):
                 P.execute(mode, b"campaign", raw, "transport", {"controlInstalled": True})
+
+    def test_retained_patch_allows_fresh_advancing_custody_with_same_cold_identity(self):
+        spec = importlib.util.spec_from_file_location("actual_credentials", Path(__file__).resolve().parents[1] / "credentials/credentials_r15.py")
+        credentials = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(credentials)
+        old = {"process": {"pid": 1}, "gateSHA256": "e" * 64, "credentials": ["original-nine-rows"],
+               "observedAtEpoch": 1000, "custody": {"format": "orchestra-checkpoint-custody-v1",
+               "checkpointID": "a" * 32, "ciphertextBytes": 20, "ciphertextSHA256": "b" * 64,
+               "operatorFilesDurable": True, "receivedAt": 900}}
+        current = dict(old, observedAtEpoch=3000, custody=dict(old["custody"], checkpointID="c" * 32,
+                       ciphertextBytes=21, ciphertextSHA256="d" * 64, receivedAt=2900))
+        P._retained_custody_progress(old, current, {"credentials": credentials})
+        retry = dict(current, custody=dict(old["custody"], receivedAt=2900))
+        P._retained_custody_progress(old, retry, {"credentials": credentials})
+
+    def test_retained_patch_rejects_stale_custody_and_cold_identity_drift(self):
+        spec = importlib.util.spec_from_file_location("actual_credentials", Path(__file__).resolve().parents[1] / "credentials/credentials_r15.py")
+        credentials = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(credentials)
+        old = {"process": {"pid": 1}, "gateSHA256": "e" * 64, "credentials": ["original-nine-rows"],
+               "observedAtEpoch": 1000, "custody": {"format": "orchestra-checkpoint-custody-v1",
+               "checkpointID": "a" * 32, "ciphertextBytes": 20, "ciphertextSHA256": "b" * 64,
+               "operatorFilesDurable": True, "receivedAt": 900}}
+        current = dict(old, observedAtEpoch=3000, custody=dict(old["custody"], checkpointID="c" * 32,
+                       ciphertextBytes=21, ciphertextSHA256="d" * 64, receivedAt=2900))
+        changes = [dict(current, process={"pid": 2}), dict(current, gateSHA256="f" * 64),
+                   dict(current, credentials=["changed"]),
+                   dict(current, custody=dict(current["custody"], receivedAt=1000)),
+                   dict(current, custody=dict(current["custody"], checkpointID=old["custody"]["checkpointID"])),
+                   dict(current, observedAtEpoch=1001, custody=dict(current["custody"], receivedAt=900)),
+                   dict(current, observedAtEpoch=999, custody=dict(current["custody"], receivedAt=950))]
+        for changed in changes:
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                P._retained_custody_progress(old, changed, {"credentials": credentials})
+        stale = dict(old, custody=dict(old["custody"], receivedAt=0))
+        with self.assertRaises(ValueError):
+            P._retained_custody_progress(stale, current, {"credentials": credentials})
 
     def test_invalid_or_original_document_never_reaches_io(self):
         for value in ("../outside", P.OLD_DOCUMENT):

@@ -22,3 +22,5 @@ Completed authoring from the qualified `3fb7f1cd8a14eb1a20611abcc064e11ae1bcab63
 The owner PATCH readback permits only the exact `Workflow start` name which Relay derives for the unique retained `relay-start` start node. All executable factory fields and the complete actual publication checksums remain exact.
 
 The qualified `bba18dede810c1424116bb429642d3701ef0b27d7d284c4dd08f3bdff53a898b` PATCH producer is retained for observation of its existing definite HTTP 200 attempt only. A new consumer reconstructs its original preparation and request, reads the physical original marker and response, and reports observer and producer separately. It cannot inspect or admit another PATCH under that retained source.
+
+A retained PATCH observation may follow newer durable custody ACKs. Its complete COLD identity stays exact, both ACKs satisfy the original 900-second freshness guard at their actual observation times, and checkpoint/receipt progression is monotonic. The original marker is preserved.
