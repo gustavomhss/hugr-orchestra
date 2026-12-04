@@ -1180,7 +1180,6 @@
   .atw-layout.is-preparing > .atw-inspector {
     margin-block-start: var(--atw-compact-padding);
   }
-  .atw-layout.is-preparing .atw-panel-body { max-block-size: none; }
   .atw-investigation-bar {
     gap: 8px 12px;
     min-block-size: 60px;
