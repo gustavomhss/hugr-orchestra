@@ -943,8 +943,10 @@ jobs:
 
       - name: Prime the original QA build recipes before recording Windows input identity
         if: inputs.scope == 'windows-x64-qa-fixed' || inputs.scope == 'windows-arm64-qa-fixed' || (inputs.scope == 'final-qualification' && runner.os == 'Windows')
+        env:
+          QA_PREPARATION_REF: ${{ inputs.scope == 'final-qualification' && '721b8df9660734ec2e1cf05439acc939053d3389' || '57f94b8bc660c4e496a50e3e8f3b3b283719a98e' }}
         run: |
-          test "$HUGR_PROOF_HEAD" = 57f94b8bc660c4e496a50e3e8f3b3b283719a98e
+          test "$HUGR_PROOF_HEAD" = "$QA_PREPARATION_REF"
           cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --bin omni-qa windows_ts_injection -- --nocapture
           cargo build --locked --release --workspace --bins --target-dir "${CARGO_TARGET_DIR:-target}"
           cargo build --locked --release -p hugr-omni-node --target-dir "${CARGO_TARGET_DIR:-target}"
@@ -958,7 +960,7 @@ jobs:
         id: k4_macos
         if: inputs.scope == 'final-qualification' && runner.os == 'macOS'
         run: |
-          test "$HUGR_PROOF_HEAD" = 57f94b8bc660c4e496a50e3e8f3b3b283719a98e
+          test "$HUGR_PROOF_HEAD" = 721b8df9660734ec2e1cf05439acc939053d3389
           status=0
           node scripts/k4-ci.mjs || status=$?
           OMNI_K4_EXIT="$status" node --input-type=module <<'JS'
