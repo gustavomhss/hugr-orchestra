@@ -1,102 +1,72 @@
-name: SOL encrypted checkpoint streaming qualification
+name: UVA123 final archive transport
 on:
-  push:
-    branches: [sol-v11-operators]
-    paths:
-      - '.github/workflows/sol-checkpoint-stream-r15.yml'
-      - 'script/sol-checkpoint-stream-r15/**'
   workflow_dispatch:
-
 permissions:
   contents: read
-
+  actions: read
 jobs:
-  qualify:
+  acquire:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 12
     env:
-      SOURCE_DIR: script/sol-checkpoint-stream-r15
-      ORIGINAL_COMMIT: d32765ac6e1884554709de78fe5308ae236ae257
-      ORIGINAL_SHA256: 9bf491fe5ab0038ee3826abda6df2332a884d86adada1e303d947529388e6986
-      PYTHONDONTWRITEBYTECODE: '1'
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: gustavomhss/hugr-orchestra
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Install age and verify exact qualification source
+      - name: Acquire exact existing encrypted archive without decryption
         shell: bash
         run: |
           set -euo pipefail
           umask 077
-          sudo apt-get -o Acquire::Retries=3 update -qq
-          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends age
-          mkdir "$RUNNER_TEMP/checkpoint-stream-evidence" "$RUNNER_TEMP/checkpoint-stream-original"
-          git show "$ORIGINAL_COMMIT:script/sol-native-checkpoint.py"             > "$RUNNER_TEMP/checkpoint-stream-original/sol-native-checkpoint.py"
-          printf '%s  %s\n' "$ORIGINAL_SHA256" "$RUNNER_TEMP/checkpoint-stream-original/sol-native-checkpoint.py" | sha256sum -c -
-          python3 - <<'PY'
-          import hashlib
-          import json
-          import os
-          from pathlib import Path, PurePosixPath
-          import shutil
-
-          def sha(raw):
-              return hashlib.sha256(raw).hexdigest()
-
-          source = Path(os.environ['SOURCE_DIR'])
-          out = Path(os.environ['RUNNER_TEMP']) / 'checkpoint-stream-evidence'
-          path = source / 'source-manifest.json'
-          raw = path.read_bytes()
-          m = json.loads(raw)
-          assert m['schema'] == 'sol-checkpoint-stream-source-r15'
-          assert m['workflow'] == '.github/workflows/sol-checkpoint-stream-r15.yml'
-          assert sha(Path(m['workflow']).read_bytes()) == m['workflowSHA256']
-          assert m['legacyCommit'] == os.environ['ORIGINAL_COMMIT']
-          assert m['legacySourceSHA256'] == os.environ['ORIGINAL_SHA256']
-          assert m['testCount'] == 7
-          names = {r['path'] for r in m['files']}
-          assert len(names) == len(m['files'])
-          assert names == {p.name for p in source.iterdir()} - {'source-manifest.json'}
-          for row in m['files']:
-              name = PurePosixPath(row['path'])
-              assert len(name.parts) == 1 and name.name == row['path'] and not name.name.startswith('.')
-              member = source / name
-              assert member.is_file() and not member.is_symlink()
-              data = member.read_bytes()
-              assert len(data) == row['bytes'] and sha(data) == row['sha256']
-          shutil.copyfile(path, out / 'source-manifest.json')
-          (out / 'source-roster.json').write_text(json.dumps({
-              'schema': 'sol-r13-source-roster', 'status': 'PASS',
-              'sourceManifestSHA256': sha(raw), 'files': m['files'],
-              'nativeOperationPerformed': False, 'privatePayloadsIncluded': False,
-          }, indent=2) + '\n')
-          (out / 'run-metadata.json').write_text(json.dumps({
-              'schema': 'sol-github-qualification-context-r13',
-              'repository': os.environ['GITHUB_REPOSITORY'],
-              'runID': int(os.environ['GITHUB_RUN_ID']),
-              'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
-              'headSHA': os.environ['GITHUB_SHA'],
-              'jobKey': os.environ['GITHUB_JOB'],
-              'workflow': m['workflow'],
-              'workflowName': os.environ['GITHUB_WORKFLOW'],
-              'sourceManifestSHA256': sha(raw),
-          }, indent=2) + '\n')
-          PY
-
-      - name: Verify actual encrypted fixture recovery
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          python3 "$SOURCE_DIR/test_restore_checkpoint.py"             --original "$RUNNER_TEMP/checkpoint-stream-original/sol-native-checkpoint.py"             --evidence "$RUNNER_TEMP/checkpoint-stream-evidence"             --expected-tests 7
-
-      - name: Upload source-bound test evidence
-        if: always()
+          mkdir "$RUNNER_TEMP/uva123-transport"
+          gh api repos/gustavomhss/hugr-orchestra/actions/artifacts/15809861672/zip > "$RUNNER_TEMP/uva123-transport/original.zip"
+          python3 - <<'PYCODE'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'uva123-transport'
+          source=root/'original.zip'
+          expected='48badc2b907379fccc537268e810fd7bba6214d2960cb8ac026741347bf24814'
+          assert source.stat().st_size==1015718788
+          with source.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==expected
+          parts=[]
+          with source.open('rb') as f:
+              for i in range(3):
+                  data=f.read(350000000)
+                  assert data
+                  path=root/('part-'+str(i+1));path.mkdir()
+                  target=path/'archive.part';target.write_bytes(data)
+                  parts.append({'ordinal':i+1,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'artifactName':'uva123-final-15809861672-part-'+str(i+1)})
+              assert not f.read(1)
+          meta=root/'metadata';meta.mkdir()
+          (meta/'transport.json').write_text(json.dumps({'schema':'uva123-lossless-encrypted-artifact-transport','originalArtifactID':15809861672,'originalRunID':47229369213,'originalZIPBytes':1015718788,'originalZIPSHA256':expected,'parts':parts,'decrypted':False,'nativeInputSubmitted':False,'productQualificationClaimed':False,'transportRunID':int(os.environ['GITHUB_RUN_ID']),'transportAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'transportSource':os.environ['GITHUB_SHA']},indent=2)+'\n')
+          PYCODE
+      - name: Retain part one
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: sol-checkpoint-stream-r15-qualification
-          path: "${{ runner.temp }}/checkpoint-stream-evidence/"
+          name: uva123-final-15809861672-part-1
+          path: ${{ runner.temp }}/uva123-transport/part-1/archive.part
+          compression-level: 0
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
+      - name: Retain part two
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uva123-final-15809861672-part-2
+          path: ${{ runner.temp }}/uva123-transport/part-2/archive.part
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain part three
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uva123-final-15809861672-part-3
+          path: ${{ runner.temp }}/uva123-transport/part-3/archive.part
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain exact transport metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uva123-final-15809861672-transport
+          path: ${{ runner.temp }}/uva123-transport/metadata/transport.json
+          if-no-files-found: error
+          retention-days: 7
