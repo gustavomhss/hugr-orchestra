@@ -18,6 +18,7 @@ on:
           - static
           - macos-qa
           - windows-qa
+          - windows-qualification
           - windows-pid-control
           - windows-wire-control
           - native-source
@@ -32,7 +33,7 @@ permissions:
 jobs:
   canonical-main:
     name: Canonical main npm package for native qualification
-    if: (inputs.scope == 'macos-qa' || inputs.scope == 'windows-qa') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    if: (inputs.scope == 'macos-qa' || inputs.scope == 'windows-qa' || inputs.scope == 'windows-qualification') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -68,7 +69,7 @@ jobs:
   build:
     name: omni ${{ matrix.id }}
     needs: canonical-main
-    if: (inputs.scope == 'macos-qa' || inputs.scope == 'windows-qa') && needs.canonical-main.result == 'success'
+    if: (inputs.scope == 'macos-qa' || inputs.scope == 'windows-qa' || inputs.scope == 'windows-qualification') && needs.canonical-main.result == 'success'
     strategy:
       fail-fast: false
       matrix:
@@ -202,6 +203,20 @@ jobs:
         run: |
           cargo build --locked --release --workspace --bins
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
+
+      - name: Original K4 with the staged release binaries (Rust and Node)
+        id: k4
+        if: inputs.scope == 'windows-qualification'
+        run: node scripts/k4-ci.mjs
+
+      - name: Retain K4 before full QA begins
+        if: inputs.scope == 'windows-qualification' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-windows-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          path: native/omni/qa/out/k4-ci/
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Full native workloads and real orphan control (Rust and Node)
         if: ${{ !cancelled() && steps.qa_build.outcome == 'success' }}
@@ -397,6 +412,7 @@ jobs:
         if: ${{ !cancelled() && steps.diag_build.outcome == 'success' }}
         run: |
           cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa rendered_node_prompt_requires_fresh_cells_and_the_active_cursor -- --nocapture
+          cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir target --bin omni-qa conpty_primary_device_attributes_replies_in_order_without_moving_the_prompt -- --nocapture
           node --test qa/node/terminal.test.mjs
       - name: Trace the original Rust editor task in each arm
         if: ${{ !cancelled() && steps.diag_build.outcome == 'success' }}
