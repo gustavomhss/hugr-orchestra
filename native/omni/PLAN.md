@@ -748,7 +748,8 @@ O controle A/B do PowerShell legado no ARM64 falhou nos dois backends para Rust 
 W14 tem nove tarballs auditados e K9 verde nas 22 combinações aplicáveis. Os quatro jobs de contratos e
 hardening nativos passaram no fonte exato. O QA completo Windows x64 reprovou na observação de dois handshakes
 TypeScript. O controle negativo ficou sem execução após mudança no hash da fixture de QA. A correção isolada
-passou oito handshakes e dois testes de regressão. [QA x64 completo em 2594e892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47252753701) está em execução.
+passou oito handshakes e dois testes de regressão. O [QA x64 completo em 2594e892](docs/evidence/qualification-2026-12-03/runs/2594e89/windows-x64-qa.md)
+passou. O negativo observou sete dos dez órfãos injetados e reprovou.
 [Matriz de pacotes](docs/evidence/qualification-2026-12-03/runs/4d5b8b/package-matrix.md) · [Fonte nativo 47247619668](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47247619668) · [Recibo do QA x64](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md)
 
 ### Histórico dos pacotes de trabalho

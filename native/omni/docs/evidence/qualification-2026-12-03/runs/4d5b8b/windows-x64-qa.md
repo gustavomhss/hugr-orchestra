@@ -55,8 +55,8 @@ ZIP `15803066341` has SHA-256
 [Verified diagnostic artifact](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47251851753/artifacts/15803066341)
 
 The isolated QA correction is [commit 2594e892](https://github.com/gustavomhss/hugr-orchestra/commit/2594e892d29aaae6db3f91cbd59d8e5da92dc871),
-whose changed file matches the verified diagnostic variant. A separate
-[original-workload run at 2594e892](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47252753701)
-is running the complete Windows x64 QA and original negative control. Both follow-up runs leave original K4
+whose changed file matches the verified diagnostic variant. The separate
+[original-workload run at 2594e892](../2594e89/windows-x64-qa.md) passed full Windows x64 QA.
+Its original negative control observed seven of ten injected orphans and failed. Both follow-up runs leave original K4
 and the draft product head intact.
 

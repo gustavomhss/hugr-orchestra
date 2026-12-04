@@ -26,8 +26,9 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
 - **QA Windows x64** · O QA completo reprovou em dois handshakes TypeScript do console. O harness recompilou a
   fixture com o grafo completo depois do hash inicial e o controle negativo ficou sem execução. A preparação da
   fixture foi corrigida no workflow manual. A correção isolada do relógio nativo passou 8/8 handshakes e dois
-  testes de regressão. O QA completo e negativo da revisão de QA `2594e892` estão em execução.
-  [Recibo do QA x64](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md) · [Validação completa](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47252753701)
+  testes de regressão. Em `2594e892`, o QA completo passou com 498 tarefas Omni sem defeitos. O negativo
+  reprovou com sete dos dez órfãos injetados, cinco em Rust e dois em TypeScript.
+  [Recibo da rodada original](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md) · [Validação completa](docs/evidence/qualification-2026-12-03/runs/2594e89/windows-x64-qa.md)
 
 ### Rodadas anteriores
 
