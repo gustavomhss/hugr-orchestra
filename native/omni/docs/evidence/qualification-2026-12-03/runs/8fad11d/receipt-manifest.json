@@ -1,0 +1,190 @@
+{
+  "schema": "omni-arm64-powershell-backend-control-v1",
+  "runId": 47247955116,
+  "jobId": 144755968178,
+  "conclusion": "failure",
+  "qualifying": false,
+  "diagnosticCheckout": "4f14baa84e67e774c7e68048db517d149f6bd835",
+  "measuredSource": {
+    "headSHA": "8fad11df476d42afad403528f7d6404b833b0dd9",
+    "treeHash": "e425216f79d3a05d9aac82c3c63f554eadaf5430",
+    "omniTreeHash": "8429e6401337e48021cbff8b2899f34020440e92"
+  },
+  "archive": {
+    "artifactId": 15794823997,
+    "sha256": "77a5d9ca6c4dedfb5a6f39f741e425b1c5502a9b1bf136c198bb4a6ccba2ee88",
+    "bytes": 7292,
+    "members": [
+      {
+        "name": "identity.json",
+        "sha256": "5f67a458155da9fc7eee5064f6d828e44cd3a84cd6d1ebef69eb629972c1ce47",
+        "bytes": 1146
+      },
+      {
+        "name": "raw-summary.json",
+        "sha256": "9d717ed3c8289bc684d7c693703c708d1c1593d1d0e792f6924cb39d175a0804",
+        "bytes": 631
+      },
+      {
+        "name": "rust.json",
+        "sha256": "80e5bee242b3be2898e6057f463f453c28692f9fc8a8e37ce59530841adfe2b3",
+        "bytes": 653
+      },
+      {
+        "name": "rust.log",
+        "sha256": "a69d09eab2d1ea780b082d2422c35e780ba46284609490dfb673a27dae3c181b",
+        "bytes": 8375
+      },
+      {
+        "name": "rust.readline",
+        "sha256": "7436d9d376aae4542d1b439f453c483a9331c8a55faab57ff2291fc676d964e8",
+        "bytes": 101
+      },
+      {
+        "name": "stock/identity.json",
+        "sha256": "4e8e8f8a00e600e71069629dd7fa094d93299e5624523af0c2dd6bc5f2f97cea",
+        "bytes": 384
+      },
+      {
+        "name": "stock/raw-summary.json",
+        "sha256": "ee34fa624568aeb8e0e09e70f08b594fbff90410842014801f73f9c5aa9fb803",
+        "bytes": 596
+      },
+      {
+        "name": "stock/rust.json",
+        "sha256": "51494469f60aa8b9a06cdbd46ff2e37a7d89a96eedc54f8f413f3cd723d3925e",
+        "bytes": 485
+      },
+      {
+        "name": "stock/rust.log",
+        "sha256": "12dcbcc953f45e0fb090e12cb43d7dd302dbe25c4585386d95ac1969b9c611e3",
+        "bytes": 1252
+      },
+      {
+        "name": "stock/rust.readline",
+        "sha256": "7436d9d376aae4542d1b439f453c483a9331c8a55faab57ff2291fc676d964e8",
+        "bytes": 101
+      },
+      {
+        "name": "stock/ts.json",
+        "sha256": "2296a2023e6328f125d70ed9095f449a7568309581baaeb8cb1295f3064a2b4c",
+        "bytes": 1178
+      },
+      {
+        "name": "stock/ts.log",
+        "sha256": "3a10ae0fc91b7a9782194894ea18c4fa277ff9d65921e3419aaa76efff7bcc4a",
+        "bytes": 1354
+      },
+      {
+        "name": "stock/ts.readline",
+        "sha256": "7436d9d376aae4542d1b439f453c483a9331c8a55faab57ff2291fc676d964e8",
+        "bytes": 101
+      },
+      {
+        "name": "ts.json",
+        "sha256": "a0c1543cf70edc5b93c99ffe068e3c3da09542c50fd50ffb53bba07aede61141",
+        "bytes": 1324
+      },
+      {
+        "name": "ts.log",
+        "sha256": "4a6958a44023fa6f16f8c81f54441ce3ba7e2404022cf2d6e54eb34e56279dff",
+        "bytes": 8801
+      },
+      {
+        "name": "ts.readline",
+        "sha256": "7436d9d376aae4542d1b439f453c483a9331c8a55faab57ff2291fc676d964e8",
+        "bytes": 101
+      }
+    ]
+  },
+  "signedPackageInput": {
+    "runId": 47232227159,
+    "artifactId": 15789578793,
+    "archiveDigest": "sha256:7721098c9e32e4e918500ac73012c8f6f0bad8839e0a20cfc9589e7a757b9ed6",
+    "supervisorSha256": "17faf7104161c78aaa212b7b2c510a1a49dc4e909cd3877a17e6eefb0753941e",
+    "tarballs": [
+      {
+        "name": "hugr-omni",
+        "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+      },
+      {
+        "name": "hugr-omni-win32-arm64-msvc",
+        "sha256": "ceeca9a2c1af9cc19ec869b0d10a43171fad355de1f3ff606f03d2500960c47a"
+      }
+    ]
+  },
+  "inBoxSupervisor": {
+    "sha256": "99bfbc5acf9da14ccb73ff26c2f33dea8c628543e8da1dfb1c5f434c1b30af29",
+    "evidence": "hosted hash only"
+  },
+  "cases": [
+    {
+      "backend": "signed",
+      "language": "rust",
+      "taskReceipt": "rust.json",
+      "readlineReceipt": "rust.readline",
+      "trace": "rust.log",
+      "result": "timed out waiting for QA42",
+      "commandCharacters": 28,
+      "postSubmitPromptObserved": false,
+      "capturedDroppedBytes": 0,
+      "captureTruncated": false,
+      "eofObserved": false,
+      "da1QueryObserved": true,
+      "da1ResponseHex": "1b5b3f313b3063",
+      "taskOrphans": 0,
+      "finalLeftovers": 0
+    },
+    {
+      "backend": "signed",
+      "language": "ts",
+      "taskReceipt": "ts.json",
+      "readlineReceipt": "ts.readline",
+      "trace": "ts.log",
+      "result": "timed out waiting for QA42",
+      "commandCharacters": 28,
+      "postSubmitPromptObserved": false,
+      "capturedDroppedBytes": 0,
+      "captureTruncated": false,
+      "eofObserved": false,
+      "da1QueryObserved": true,
+      "da1ResponseHex": "1b5b3f313b3063",
+      "taskOrphans": 2,
+      "finalLeftovers": 0
+    },
+    {
+      "backend": "in-box",
+      "language": "rust",
+      "taskReceipt": "stock/rust.json",
+      "readlineReceipt": "stock/rust.readline",
+      "trace": "stock/rust.log",
+      "result": "timed out waiting for QA42",
+      "commandCharacters": 28,
+      "postSubmitPromptObserved": false,
+      "capturedDroppedBytes": 0,
+      "captureTruncated": false,
+      "eofObserved": false,
+      "da1QueryObserved": false,
+      "da1ResponseHex": null,
+      "taskOrphans": 0,
+      "finalLeftovers": 0
+    },
+    {
+      "backend": "in-box",
+      "language": "ts",
+      "taskReceipt": "stock/ts.json",
+      "readlineReceipt": "stock/ts.readline",
+      "trace": "stock/ts.log",
+      "result": "timed out waiting for QA42",
+      "commandCharacters": 28,
+      "postSubmitPromptObserved": false,
+      "capturedDroppedBytes": 0,
+      "captureTruncated": false,
+      "eofObserved": false,
+      "da1QueryObserved": false,
+      "da1ResponseHex": null,
+      "taskOrphans": 2,
+      "finalLeftovers": 0
+    }
+  ]
+}
