@@ -395,7 +395,7 @@ jobs:
           path: |
             native/omni/qa/out/windows-workload-identity/
             native/omni/qa/out/windows-node-repl-task-control/
-            native/omni/qa/out/windows-editor-control/
+            native/omni/qa/out/windows-editor-task-control/
           if-no-files-found: warn
           retention-days: 30
 
