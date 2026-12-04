@@ -2,6 +2,7 @@
 //! oracle too (`check`, `usage`, `arm`, `pin-console`); a `Watch` serves them and sends the answers to its stdin. A
 //! runner that misses its deadline is ended and counted as hung, and the records it printed are kept.
 
+use std::ffi::OsStr;
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::process::{ChildStdin, Command, Stdio};
@@ -14,7 +15,7 @@ use serde_json::{Value, json};
 use crate::oracle::{self, Ask, Found, Watch};
 use crate::record::Record;
 use crate::report::{Ended, Invocation};
-use crate::setup::SOAK_TASK_WITHIN;
+use crate::setup::{INJECT, SOAK_TASK_WITHIN};
 
 /// After a runner ended, how long its stdout may stay open (a leftover holding it) before the records are taken.
 const DRAIN: Duration = Duration::from_secs(5);
@@ -56,15 +57,29 @@ pub fn invoke(
     let seen = records.clone();
     let asks = watch.clone();
     let windows_ts = cfg!(windows) && lang == "ts";
+    let register_injection = windows_ts
+        && arm == "omni"
+        && cmd.get_envs().any(|(key, value)| key == INJECT && value == Some(OsStr::new("1")));
+    let mut injection = register_injection.then_some(InjectionRegistration::Awaiting);
     std::thread::spawn(move || {
         let mut junk = Vec::new();
         for line in BufReader::new(stdout).lines().map_while(Result::ok) {
             let value: Value = serde_json::from_str(&line).unwrap_or(Value::Null);
+            let kind = value["kind"].as_str();
+            if kind == Some("register-injection") {
+                if let Some(registration) = &mut injection {
+                    registration.receive(&value, oracle::filetime_now());
+                }
+                continue;
+            }
             // The Node clock can precede the native creation timestamp even after spawn returns.
             // This request is sent while the fixture is held and before the oracle can sample it.
-            let pin_received = (windows_ts && value["kind"].as_str() == Some("pin-console")).then(oracle::filetime_now);
+            let pin_received = (windows_ts && kind == Some("pin-console")).then(oracle::filetime_now);
             match ask_of(&value, pin_received) {
-                Some((ask, id)) => {
+                Some((mut ask, id)) => {
+                    if let (Some(registration), Ask::Check { probe, .. }) = (&mut injection, &mut ask) {
+                        registration.apply(probe);
+                    }
                     let within = if matches!(&ask, Ask::PinConsole { .. }) {
                         value["within_ms"]
                             .as_u64()
@@ -142,6 +157,38 @@ pub fn invoke(
     })
 }
 
+/// The injection marker is emitted just after the direct spawn, before running the task. Only the next
+/// check may use its native receipt as the upper bound, for a unique root with the same PID and lower bound.
+enum InjectionRegistration {
+    Awaiting,
+    Registered { pid: u32, from: u64, received: u64 },
+    Consumed,
+}
+
+impl InjectionRegistration {
+    fn receive(&mut self, line: &Value, received: u64) {
+        if matches!(self, Self::Awaiting) {
+            let pid = line["pid"].as_u64().and_then(|n| u32::try_from(n).ok());
+            *self = match (pid, line["from"].as_u64()) {
+                (Some(pid), Some(from)) if pid != 0 => Self::Registered { pid, from, received },
+                _ => Self::Consumed,
+            };
+        }
+    }
+
+    fn apply(&mut self, probe: &mut oracle::Probe) {
+        let Self::Registered { pid, from, received } = std::mem::replace(self, Self::Consumed) else {
+            return;
+        };
+        let mut matches = probe.roots.iter_mut().filter(|root| root.pid == pid && root.from == from);
+        if let Some(root) = matches.next()
+            && matches.next().is_none()
+        {
+            root.to = received;
+        }
+    }
+}
+
 /// A line that asks the oracle: `{"kind":"check","id":n,"probe":{..},"last":b,"batch_since":t}`,
 /// `{"kind":"usage","id":n}` or `{"kind":"arm","on":b}`.
 fn ask_of(line: &Value, pin_received: Option<u64>) -> Option<(Ask, Option<u64>)> {
@@ -186,8 +233,8 @@ mod tests {
 
     use serde_json::json;
 
-    use super::{ask_of, invoke};
-    use crate::oracle::{self, Ask, MARKER, Root, STAMP};
+    use super::{InjectionRegistration, ask_of, invoke};
+    use crate::oracle::{self, Ask, MARKER, Probe, Root, STAMP};
     use crate::report::Ended;
     use crate::setup::test_fixture as fixture;
 
@@ -240,6 +287,66 @@ mod tests {
         };
         assert_eq!(probe.roots.as_slice(), &[root]);
         assert!(!probe.roots[0].is(root.pid, root.to + 1));
+    }
+
+    #[test]
+    fn windows_ts_injection_receipt_updates_only_the_registered_root_on_the_next_check() {
+        let root = Root {
+            pid: 42,
+            from: 1_000_000,
+            to: 1_010_000,
+        };
+        let other = Root { pid: 43, ..root };
+        let later = Root {
+            from: root.from + 1,
+            ..root
+        };
+        let received = 1_040_000;
+        let created = root.to + 20_640;
+        let marker = json!({"pid": root.pid, "from": root.from});
+        let mut registration = InjectionRegistration::Awaiting;
+        let mut probe = Probe {
+            tag: "task".into(),
+            roots: vec![root, other, later],
+            since: root.from,
+        };
+        registration.receive(&marker, received);
+        registration.apply(&mut probe);
+        assert!(!root.is(root.pid, created));
+        assert_eq!(probe.roots, [Root { to: received, ..root }, other, later]);
+        assert!(probe.roots[0].is(root.pid, created));
+        assert!(!probe.roots[0].is(root.pid, received + 1));
+        assert!(!probe.roots[0].is(root.pid, root.from - STAMP - 1));
+
+        probe.roots[0] = root;
+        registration.receive(&marker, received);
+        registration.apply(&mut probe);
+        assert_eq!(probe.roots, [root, other, later]);
+    }
+
+    #[test]
+    fn windows_ts_injection_receipt_expires_on_an_unmatched_or_ambiguous_check() {
+        let root = Root {
+            pid: 42,
+            from: 1_000_000,
+            to: 1_010_000,
+        };
+        let marker = json!({"pid": root.pid, "from": root.from});
+        for roots in [vec![], vec![root, root]] {
+            let mut registration = InjectionRegistration::Awaiting;
+            registration.receive(&marker, 1_040_000);
+            let mut probe = Probe {
+                tag: "task".into(),
+                roots: roots.clone(),
+                since: root.from,
+            };
+            registration.apply(&mut probe);
+            assert_eq!(probe.roots, roots);
+
+            probe.roots = vec![root];
+            registration.apply(&mut probe);
+            assert_eq!(probe.roots, [root]);
+        }
     }
 
     /// A runner that blocks with live descendants of its own (as a std task leaves them) is ended at its limit; the

@@ -80,7 +80,7 @@ const FIXTURE: &str = "HUGR_QA_FIXTURE";
 const CACHE: &str = "HUGR_QA_CACHE";
 const MODE: &str = "HUGR_QA_MODE";
 const RUN: &str = "HUGR_QA_RUN";
-const INJECT: &str = "HUGR_QA_INJECT_ORPHAN";
+pub(super) const INJECT: &str = "HUGR_QA_INJECT_ORPHAN";
 
 impl Setup {
     /// The variables a runner is started with. `HUGR_QA_TASK_ENV` is `task_env` as a JSON object (without the

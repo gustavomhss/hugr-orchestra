@@ -227,6 +227,7 @@ function injectOrphan(ctx) {
     stdio: "ignore",
   });
   ctx.root(leak.pid, from);
+  if (setup.os === "windows") emit({ kind: "register-injection", pid: leak.pid, from });
   leak.unref();
   process.stderr.write(`qa: --inject-orphan left pid ${leak.pid} behind\n`);
 }
