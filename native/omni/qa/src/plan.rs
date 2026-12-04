@@ -197,7 +197,16 @@ fn diagnose_windows_powershell() -> Result<bool, String> {
     if [&supervisor, &addon, &stage.join("proof.json")].iter().any(|p| !p.is_file()) {
         return Err(format!("missing staged build in {}", stage.display()));
     }
-    let out = root.join("qa/out/windows-powershell-raw");
+    let mut out = root.join("qa/out/windows-powershell-raw");
+    let supervisor = if let Some(stock) = std::env::var_os("HUGR_QA_SUPERVISOR").map(PathBuf::from) {
+        if !stock.is_absolute() || stock == supervisor || !stock.is_file() {
+            return Err("HUGR_QA_SUPERVISOR must be a separate absolute path to a stock supervisor".into());
+        }
+        out.push("stock");
+        stock
+    } else {
+        supervisor
+    };
     std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
     let mut pass = true;
     for lang in LANGS {

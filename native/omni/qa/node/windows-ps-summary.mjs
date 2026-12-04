@@ -1,7 +1,7 @@
 // Report whether the original command's marker appears in contiguous captured bytes.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const dir = "qa/out/windows-powershell-raw";
+const dir = "qa/out/windows-powershell-raw" + (process.env.HUGR_QA_SUPERVISOR ? "/stock" : "");
 const prefix = "OMNI_QA_POWERSHELL_TRACE ";
 const workload = JSON.parse(readFileSync("qa/workloads/shells.json", "utf8")).shells
   .find(({ name }) => name === "powershell");
