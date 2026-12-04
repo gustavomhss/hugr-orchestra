@@ -18,7 +18,7 @@ pub fn run<'env>(
     options: Option<Js<'_, Object<'_>>>,
     cancel: Option<&Cancel>,
 ) -> napi::Result<Object<'env>> {
-    let (cmd, _) = convert::command(env, command, args, options, cancel)?;
+    let (cmd, _) = convert::command(env, command, args, options, cancel, None)?;
     let owned = error::owned(env);
     let run = async move {
         binding::run_owned(&cmd, move |handle| {
