@@ -54,7 +54,14 @@ def api(suffix, paginate=False):
     cmd = ["gh", "api", f"repos/{REPO}/{suffix}"]
     if paginate:
         cmd += ["--paginate", "--slurp"]
-    return json.loads(subprocess.check_output(cmd))
+    for attempt in range(5):
+        result = subprocess.run(cmd, capture_output=True)
+        if result.returncode == 0:
+            return json.loads(result.stdout)
+        error = result.stderr.decode(errors="replace").strip()
+        if attempt == 4 or not re.search(r"HTTP 50[234]|timed out|connection reset|unexpected EOF", error, re.IGNORECASE):
+            raise ValueError(f"GitHub API request failed for {suffix}: {error}")
+        time.sleep(2**attempt)
 
 
 def git(checkout, *args):
@@ -92,7 +99,7 @@ def verify_completed_full(run_id, sha):
 
 
 def collect_jobs(run):
-    pages = api(f"actions/runs/{run['id']}/jobs?per_page=100&filter=latest", paginate=True)
+    pages = api(f"actions/runs/{run['id']}/jobs?per_page=30&filter=latest", paginate=True)
     jobs = [job for page in pages for job in page["jobs"]]
     require(all(job["run_id"] == run["id"] and job["head_sha"] == run["head_sha"] for job in jobs),
             f"Unexpected job identities for {run['id']}")
