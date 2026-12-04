@@ -254,7 +254,8 @@ def _dialog(action, expected, destination, approve, name):
 
     _, point = _poll(name + "-same-dialog-confirm-button", confirm_button, timeout=6, with_png=True)
     g.click_xy(*point)
-    time.sleep(6)
+    # Let the complete two-object claimant scan finish before OCR spawns new host processes.
+    time.sleep(15 if action == "empty" else 6)
     return png
 
 
@@ -371,7 +372,20 @@ def _empty(paths, destination):
     show_filtered("empty-confirm")
     click_empty("empty-confirm")
     _dialog("empty", paths, destination, True, "empty-confirm")
-    png = _marker("Emptying verified for 2 entries", "empty-verified-receipt", timeout=26)
+    def read_empty_result(_, screen):
+        text = g.normalize(screen)
+        if "emptyingverifiedfor2entries" in text:
+            return "verified"
+        if "thequarantineisnotconfirmedempty" in text or "emptyingisunconfirmed" in text:
+            return "unconfirmed"
+        if "emptyingwasrefusedfor2entries" in text:
+            return "refused"
+        return None
+
+    png, verdict = _poll("empty-verified-receipt", read_empty_result, timeout=26)
+    if verdict != "verified":
+        g.record("MONITOR-06", "Confirm Empty for the exact two-object batch", "fail", verdict, png)
+        raise g.Blocked(f"Empty returned {verdict} after native confirmation ({png})")
     g.record("MONITOR-06", "Confirm Empty for the exact two-object batch", "pass",
              "Visible receipt verified both entries were emptied", png)
     _filter(QUARANTINE, "", "empty-confirm-clear-filter")
