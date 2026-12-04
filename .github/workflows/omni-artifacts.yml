@@ -19,6 +19,7 @@ on:
           - macos-qa
           - windows-qa
           - windows-pid-control
+          - windows-wire-control
 
 permissions:
   contents: read
@@ -259,37 +260,40 @@ jobs:
           node --test scripts/k4-ci.test.mjs scripts/artifacts.node-smoke.mjs
 
   windows-pid-control:
-    name: Paired Windows PID phase diagnostic (${{ matrix.cpu }})
-    if: inputs.scope == 'windows-pid-control' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
+    name: Windows PID phase diagnostic (${{ matrix.cpu }})
+    if: (inputs.scope == 'windows-pid-control' || inputs.scope == 'windows-wire-control') && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-final-gates'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-2022
-            cpu: x64
-            triple: x86_64-pc-windows-msvc
-          - os: windows-11-arm
-            cpu: arm64
-            triple: aarch64-pc-windows-msvc
+        include: >-
+          ${{ fromJSON(format('[{0}{1}]',
+            '{"os":"windows-2022","cpu":"x64","triple":"x86_64-pc-windows-msvc"}',
+            inputs.scope == 'windows-pid-control' &&
+            ',{"os":"windows-11-arm","cpu":"arm64","triple":"aarch64-pc-windows-msvc"}' || '')) }}
     env:
       CONTROL_SHA: ${{ inputs.ref }}
       VARIANT_SHA: ${{ inputs.variant }}
       NATIVE_RUST_HOST: ${{ matrix.triple }}
+      DIAGNOSTIC_VARIANTS: ${{ inputs.scope == 'windows-pid-control' && 'a b' || 'a' }}
     defaults:
       run:
         shell: bash
     steps:
-      - name: Require distinct immutable diagnostic revisions
+      - name: Require immutable diagnostic revisions
         run: |
-          [[ "$CONTROL_SHA" =~ ^[0-9a-f]{40}$ && "$VARIANT_SHA" =~ ^[0-9a-f]{40}$ && "$CONTROL_SHA" != "$VARIANT_SHA" ]]
+          [[ "$CONTROL_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$DIAGNOSTIC_VARIANTS" == "a b" ]]; then
+            [[ "$VARIANT_SHA" =~ ^[0-9a-f]{40}$ && "$CONTROL_SHA" != "$VARIANT_SHA" ]]
+          fi
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: ${{ env.CONTROL_SHA }}
           path: omni-a
           persist-credentials: false
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        if: inputs.scope == 'windows-pid-control'
         with:
           ref: ${{ env.VARIANT_SHA }}
           path: omni-b
@@ -307,9 +311,10 @@ jobs:
           rustup set default-host "$NATIVE_RUST_HOST"
           rustup toolchain install --no-self-update
           test "$(rustc -vV | sed -n 's/^host: //p')" = "$NATIVE_RUST_HOST"
-      - name: Build both diagnostic variants and one shared fixture
+      - name: Build the diagnostic revisions and one shared fixture
         run: |
-          for variant in a b; do
+          read -r -a variants <<< "$DIAGNOSTIC_VARIANTS"
+          for variant in "${variants[@]}"; do
             (
               cd "omni-$variant/native/omni"
               expected="$CONTROL_SHA"
@@ -319,12 +324,13 @@ jobs:
               cargo build --locked --release --manifest-path qa/Cargo.toml --example windows_pid_trace --target-dir target
             )
           done
-      - name: Observe both variants sequentially outside K4
+      - name: Observe the revisions sequentially outside K4
         run: |
           mkdir -p pid-control/{a,b}
           fixture="$(cygpath -aw "omni-a/native/omni/target/release/omni-fixture.exe")"
           printf 'qualifying=false\ncontrol=%s\nvariant=%s\nrunner_arch=%s\n' "$CONTROL_SHA" "$VARIANT_SHA" "$RUNNER_ARCH" > pid-control/identity.txt
-          for variant in a b; do
+          read -r -a variants <<< "$DIAGNOSTIC_VARIANTS"
+          for variant in "${variants[@]}"; do
             source="omni-$variant/native/omni"
             HUGR_OMNI_WIN_PID_TRACE="$(cygpath -aw "pid-control/$variant")"
             HUGR_OMNI_SUPERVISOR="$(cygpath -aw "$source/target/release/hugr-omni-supervisor.exe")"
@@ -343,12 +349,13 @@ jobs:
           done
           sha256sum omni-a/native/omni/target/release/omni-fixture.exe >> pid-control/identity.txt
       - name: Test the variant reply and exit ordering
+        if: inputs.scope == 'windows-pid-control'
         working-directory: omni-b/native/omni
         run: cargo test --locked -p omni-supervisor --bin hugr-omni-supervisor windows::tests::root_watch::a_spare_exit_watcher_keeps_spawned_before_exited -- --exact --nocapture
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: omni-windows-pid-control-${{ matrix.cpu }}
+          name: omni-${{ inputs.scope }}-${{ matrix.cpu }}
           path: pid-control/
           if-no-files-found: warn
           retention-days: 30
