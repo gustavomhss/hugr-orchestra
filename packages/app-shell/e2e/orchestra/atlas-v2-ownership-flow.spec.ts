@@ -1,0 +1,140 @@
+import { expect, test } from "@playwright/test"
+import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
+import { createCaptureHarness } from "./atlas-v2-capture.helpers"
+
+test.use({
+  viewport: { width: 390, height: 900 },
+  locale: "pt-BR",
+  colorScheme: "light",
+  contextOptions: { reducedMotion: "reduce" },
+})
+
+test("Atlas 2 exposes ownership actions without retargeting the investigation @production-channel", async ({
+  page,
+}, testInfo) => {
+  if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+  expect(testInfo.config.metadata.bundle).toBe("production")
+  const fixture = await setupSyntheticAtlas(page, "light")
+  const h = createCaptureHarness(page, testInfo, fixture, { width: 390, height: 900, theme: "light" })
+  let completed = false
+  try {
+    await h.go("explore", { surface: "map", object: SYNTHETIC.anchor, impact: SYNTHETIC.anchor })
+    const inspector = h.surface("inspector")
+    await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+    await inspector.getByRole("button", { name: "Ler ownership", exact: true }).click()
+    const ownership = h.surface("ownership-document")
+    const scope = ownership.getByRole("combobox", { name: "Escopo", exact: true })
+    await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+    await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+    await scope.selectOption(SYNTHETIC.scope)
+    await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
+    await scope.selectOption(SYNTHETIC.anchor)
+    await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+    await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+    h.identities({
+      own: SYNTHETIC.anchor,
+      scope: SYNTHETIC.scope,
+      target: SYNTHETIC.scope,
+      object: SYNTHETIC.anchor,
+      impact: SYNTHETIC.anchor,
+    })
+
+    const publication = ownership.getByRole("button", { name: "Preparar publicação", exact: true })
+    const territory = ownership.getByRole("button", { name: "Declarar território", exact: true })
+    await expect(publication).toBeVisible()
+    await expect(publication).toBeEnabled()
+    await expect(territory).toBeVisible()
+    await expect(territory).toBeEnabled()
+    await expect(ownership.getByRole("button", { name: "Preparar contexto", exact: true })).toHaveCount(0)
+    const context = h.workspace.getByRole("button", { name: "Preparar contexto", exact: true })
+    await expect(context).toHaveCount(1)
+    await expect(context).toBeEnabled()
+    await expect(h.workspace.locator(".atw-context-target code")).toHaveText("atlas")
+    await publication.scrollIntoViewIfNeeded()
+    await expect(publication).toBeInViewport({ ratio: 1 })
+    await expect(territory).toBeInViewport({ ratio: 1 })
+    await h.capture("ownership-actions", ownership.locator(".atv-page-head"))
+
+    await context.click()
+    const preview = h.surface("host-preparation")
+    await expect(preview.getByLabel("Agente que receberá o contexto", { exact: true })).toHaveValue("backend")
+    const contextRequest = page.waitForRequest(
+      (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/prepare",
+    )
+    await preview.getByRole("button", { name: "Preparar prévia", exact: true }).click()
+    expect((await contextRequest).postDataJSON()).toEqual({
+      request: {
+        kind: "context",
+        scope: SYNTHETIC.scope,
+        member: "backend",
+        expectedManifestId: SYNTHETIC.manifest,
+      },
+    })
+    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.scope)
+    await h.closePanel()
+
+    await publication.click()
+    h.identities({
+      hostKind: "ownership",
+      prepare: SYNTHETIC.anchor,
+      preparedRead: SYNTHETIC.manifest,
+      preparationOpen: "1",
+      own: SYNTHETIC.anchor,
+      scope: SYNTHETIC.scope,
+      target: SYNTHETIC.scope,
+      object: SYNTHETIC.anchor,
+      impact: SYNTHETIC.anchor,
+    })
+    await expect(preview.getByLabel("Agente que receberá o contexto", { exact: true })).toHaveCount(0)
+    const publicationRequest = page.waitForRequest(
+      (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/prepare",
+    )
+    await preview.getByRole("button", { name: "Preparar prévia", exact: true }).click()
+    expect((await publicationRequest).postDataJSON()).toEqual({
+      request: {
+        kind: "ownership",
+        scope: SYNTHETIC.anchor,
+        expectedManifestId: SYNTHETIC.manifest,
+      },
+    })
+    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.anchor)
+    await expect(preview.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeEnabled()
+    await expect(preview.getByRole("button", { name: "Criar sessão com contexto", exact: true })).toHaveCount(0)
+    await h.capture("ownership-publication-preview", preview)
+    await h.closePanel()
+    await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+    await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+    await expect(publication).toBeEnabled()
+    await expect(territory).toBeEnabled()
+
+    const reopen = h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true })
+    await expect(reopen).toHaveCount(1)
+    await reopen.click()
+    await expect(preview.locator(".ath-summary h3")).toHaveText(SYNTHETIC.anchor)
+    await expect(preview.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toBeEnabled()
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(2)
+    await h.closePanel()
+    h.identities({
+      hostKind: "ownership",
+      prepare: SYNTHETIC.anchor,
+      preparationOpen: null,
+      own: SYNTHETIC.anchor,
+      scope: SYNTHETIC.scope,
+      target: SYNTHETIC.scope,
+      object: SYNTHETIC.anchor,
+      impact: SYNTHETIC.anchor,
+    })
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+    h.journeys.push("ownership-context-publication")
+    h.healthy(["ownership-actions", "ownership-publication-preview"])
+    completed = true
+  } finally {
+    try {
+      await h.finish(completed)
+    } finally {
+      await page.close()
+      await fixture.dispose()
+    }
+  }
+})
