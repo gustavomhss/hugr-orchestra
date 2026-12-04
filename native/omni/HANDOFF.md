@@ -30,6 +30,18 @@ Candidato `0.1.0` no checkout `4d5b8b0047da8d0fbb00b9ce0d61837d0c897a29`. O PR #
   reprovou com sete dos dez órfãos injetados, cinco em Rust e dois em TypeScript.
   [Recibo da rodada original](docs/evidence/qualification-2026-12-03/runs/4d5b8b/windows-x64-qa.md) · [Validação completa](docs/evidence/qualification-2026-12-03/runs/2594e89/windows-x64-qa.md)
 
+### Controles em paralelo
+
+- **Windows x64** · O controle de relógio rejeitou 16/16 fixtures válidas pela janela original do Node. A
+  criação nativa ficou 10,324–13,064 ms acima do limite superior. A correção de QA `57f94b8` usa o relógio
+  nativo só para o órfão injetado do teste TypeScript. [Controle e correção](docs/evidence/qualification-2026-12-03/runs/57f94b8/windows-x64-orphan-clock.md) · [QA original em execução](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47262049639)
+- **Windows ARM64** · O Grok propôs observar lookup e despacho dentro do PowerShell. O controle instrumentado
+  capturou `QA42` e completou o cenário em Rust e TypeScript com as mesmas entradas e prazos. O resultado é
+  diagnóstico e preserva o A/B anterior. [Controle de comando](docs/evidence/qualification-2026-12-03/runs/8fad11d/arm64-command-boundary.md) · [Controle de inicialização](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47263282579)
+- **macOS** · O controle Darwin mediu 864 chamadas e dez verificações por arquitetura. Nenhuma ação
+  isolada gerou redução suficiente para o K4. As remoções de flags alteraram o comportamento do processo.
+  [Atribuição Darwin](docs/evidence/qualification-2026-12-03/runs/4d5b8b/macos-darwin-actions.md)
+
 ### Rodadas anteriores
 
 - O K4 nativo original no checkout `2343d319` passou nas quatro métricas nos dois macOS.
