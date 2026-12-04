@@ -40,12 +40,12 @@ cat > "$project/orchestra.json" <<'CONFIG'
 CONFIG
 container=orchestra-qa-ollama
 # This server listens only on loopback. No model credentials are provisioned.
-timeout 180s docker pull ollama/ollama:0.40.11
+timeout 180s docker pull ollama/ollama:0.11.10
 docker run --detach --rm --name "$container" \
   --publish 127.0.0.1:11434:11434 \
   --security-opt=no-new-privileges --pids-limit 512 \
   --env OLLAMA_CONTEXT_LENGTH=16384 --env OLLAMA_NUM_PARALLEL=1 \
-  ollama/ollama:0.40.11
+  ollama/ollama:0.11.10
 for attempt in {1..40}; do
   if docker exec "$container" ollama list >/dev/null 2>&1; then
     timeout 240s docker exec "$container" ollama pull "$model"

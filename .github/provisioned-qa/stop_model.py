@@ -140,8 +140,11 @@ def wait_for_start(executable, args, count):
             g.record(CASE, "Start " + executable + " from Chat", "observed", expected, proof)
             g.key("Escape")
             return
-        # This is only an early failure and never a fallback to command execution via the driver.
-        if "selectamodel" in g.normalize(screen) or "modelisunavailable" in g.normalize(screen):
+        # Use the provider error shown in the Chat as an explicit failure.
+        text = g.normalize(screen)
+        if "invalidrequesterror" in text or "unabletogenerateparser" in text:
+            raise g.Blocked(f"The local provider rejected the Chat request ({png}).")
+        if "selectamodel" in text or "modelisunavailable" in text:
             raise g.Blocked(f"The connected model could not run the supported Chat tool in {png}.")
         time.sleep(1.0)
     raise g.Blocked(f"Chat did not show a live {executable} tool result ({png}).")
