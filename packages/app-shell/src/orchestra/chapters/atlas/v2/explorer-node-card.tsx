@@ -17,6 +17,8 @@ function relativePath(path: string, scope: string | undefined) {
 export function ExplorerNodeCard(props: {
   node: AtlasExplorerNode
   selected?: boolean
+  disabled?: boolean
+  describedBy?: string
   related?: boolean
   scopePath?: string
   showPath?: boolean
@@ -46,6 +48,7 @@ export function ExplorerNodeCard(props: {
       data-related={props.related ? "true" : undefined}
       data-node-detail={props.detailLevel ?? "standard"}
       data-node-presentation={props.presentation ?? "map"}
+      data-path-required={props.showPath ? "true" : undefined}
       data-node-interaction="inspect"
       ref={props.register}
     >
@@ -62,9 +65,11 @@ export function ExplorerNodeCard(props: {
           path: props.node.path || props.node.id,
         })}
         aria-pressed={!!props.selected}
+        aria-describedby={props.describedBy}
+        disabled={props.disabled}
         tabindex={props.tabIndex}
         onFocus={() => props.onFocus?.(props.node.id)}
-        onClick={() => props.onSelect(props.node.id)}
+        onClick={() => { if (!props.disabled) props.onSelect(props.node.id) }}
       >
         <span class="atv-node-title">
           <span class="atv-node-icon">

@@ -797,6 +797,28 @@
   gap: var(--atv-small);
   padding: var(--atv-gutter);
 }
+.atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  padding-block: var(--atv-inset);
+}
+.atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > :is(h2, code, .atv-note) {
+  grid-column: 1 / -1;
+}
+.atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-kind {
+  grid-column: 1;
+  grid-row: 1;
+}
+.atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-identity {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-identity[open] {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  justify-self: stretch;
+}
 .atlas-v2 .atv-inspector-heading h2 {
   font: 600 var(--orchestra-font-size-2xl) / 1.35 var(--mx-emphasis);
   letter-spacing: -0.02em;
@@ -876,6 +898,9 @@
   scroll-padding-block: var(--atv-section-gap);
   scrollbar-width: thin;
   scrollbar-color: var(--mx-line) transparent;
+}
+.atv-inspector[data-atlas-v2="inspector"] .atv-inspector-body {
+  scroll-padding-block-start: calc(var(--atv-touch-height) + var(--atv-small) * 2 + var(--atv-gap));
 }
 .atv-inspector-section {
   min-inline-size: 0;
@@ -969,6 +994,36 @@
   text-underline-offset: var(--atv-tight);
 }
 .atv-text-action .wf-ic { inline-size: var(--atv-inset); block-size: var(--atv-inset); }
+.atv-relation-coverage {
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+  line-height: 1.5;
+}
+.atv-relation-coverage-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--atv-tight) var(--atv-small);
+}
+.atv-relation-coverage-label > .wf-ic { flex: none; }
+.atv-relation-coverage-label > strong {
+  color: var(--mx-strong);
+  font-weight: 500;
+}
+.atv-relation-coverage:not([data-atlas-relation-coverage="complete"]) .atv-relation-coverage-label > .wf-ic {
+  color: var(--mx-warm);
+}
+.atv-relation-coverage > p {
+  margin-block-start: var(--atv-small);
+  font-size: var(--atv-meta);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.atv-object-relations > .atv-relation-coverage { margin-block-end: var(--atv-gap); }
+.atv-relation-inspector .atv-inspector-body > .atv-relation-coverage {
+  padding: var(--atv-inset) var(--atv-gutter);
+}
 
 /* Facts and sources keep their native identities, with readable statements first. */
 .atv-owner-read > dl {
@@ -2352,8 +2407,8 @@
     gap: 18px 16px;
     padding: 14px;
   }
-  .atv-explorer .atv-canvas > .atv-lane-consumers,
-  .atv-explorer .atv-canvas > .atv-lane-dependencies {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane-consumers,
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane-dependencies {
     grid-row: 1;
     max-block-size: 145px;
   }
@@ -2372,26 +2427,26 @@
   .atv-explorer .atv-canvas[data-boundaries="none"] .atv-scope-boundary {
     grid-row: 1;
   }
-  .atv-explorer .atv-canvas > .atv-lane .atv-lane-heading {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane .atv-lane-heading {
     margin-block-end: 7px;
   }
-  .atv-explorer .atv-canvas > .atv-lane .atv-lane-heading p {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane .atv-lane-heading p {
     display: none;
   }
-  .atv-explorer .atv-canvas > .atv-lane .atv-node-select {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane .atv-node-select {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
     gap: 4px 8px;
   }
-  .atv-explorer .atv-canvas > .atv-lane .atv-node-title {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane .atv-node-title {
     grid-column: 1;
   }
-  .atv-explorer .atv-canvas > .atv-lane :is(.atv-node-path, .atv-node-purpose) {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane :is(.atv-node-path, .atv-node-purpose) {
     grid-column: 1;
     -webkit-line-clamp: 1;
   }
-  .atv-explorer .atv-canvas > .atv-lane .atv-node-meta {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane .atv-node-meta {
     grid-column: 2;
     grid-row: 1 / 3;
     justify-content: flex-end;

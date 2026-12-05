@@ -2,10 +2,10 @@ import { createEffect, createMemo, createUniqueId, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
-import { ReadContext } from "./read-context"
+import { ReadContext, RelationCoverage } from "./read-context"
 import { explorerPage, explorerRelationId, explorerWithin } from "./exploration"
 import type { ExplorerNativeRelation, ExplorerRelation } from "./exploration"
-import type { AtlasExplorerNode, AtlasReadView, AtlasSourceReference } from "./types"
+import type { AtlasCoverageView, AtlasExplorerNode, AtlasReadView, AtlasSourceReference } from "./types"
 
 export function ExplorerRelations(props: {
   relations: readonly ExplorerRelation[]
@@ -23,6 +23,7 @@ export function ExplorerRelations(props: {
 }) {
   const language = useLanguage()
   const heading = `atlas-relations-${createUniqueId()}`
+  let body: HTMLDivElement | undefined
   const [view, setView] = createStore({ page: 0 })
   const selected = createMemo(() => {
     const projected = props.relations.find((edge) => edge.id === props.selectedId)
@@ -34,7 +35,13 @@ export function ExplorerRelations(props: {
   const relationId = createMemo(() => selected()?.id)
   createEffect(() => {
     relationId()
+    props.selectedId
+    props.read.manifestId
+    props.read.revision
     setView("page", 0)
+    // A relation row can be reached below the list fold. Its new reading
+    // starts at the direction and coverage, independently of that list scroll.
+    queueMicrotask(() => { if (body?.isConnected) body.scrollTop = 0 })
   })
   const links = createMemo(() => explorerPage(selected()?.links ?? [], view.page, 12))
   const relations = createMemo(() => explorerPage(props.candidateIds?.length
@@ -100,7 +107,10 @@ export function ExplorerRelations(props: {
           </button>
         </Show>
       </div>
-      <div class="atv-inspector-body">
+      <div class="atv-inspector-body" ref={body}>
+        <section class="atv-inspector-section">
+          <RelationCoverage coverage={props.read.coverage} />
+        </section>
         <Show
           when={selected()}
           fallback={
@@ -238,6 +248,7 @@ export function ExplorerRelations(props: {
 
 export function ExplorerObjectRelations(props: {
   node: AtlasExplorerNode
+  coverage: AtlasCoverageView
   nativeEdges?: readonly ExplorerNativeRelation[]
   nodes: ReadonlyMap<string, AtlasExplorerNode>
   onSelectRelation: (id: string) => void
@@ -265,6 +276,7 @@ export function ExplorerObjectRelations(props: {
   const page = createMemo(() => explorerPage(adjacent(), view.page, 6))
   return (
     <section class="atv-inspector-section atv-object-relations">
+      <RelationCoverage coverage={props.coverage} />
       <details open={view.open} onToggle={(event) => setView("open", event.currentTarget.open)}>
         <summary>
           <h3>{language.t("orchestra.atlas.exploration.relations.title")}</h3>

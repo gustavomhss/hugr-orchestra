@@ -1,4 +1,7 @@
 export const ATLAS_EXPLORATION_V2_COPY = {
+  "orchestra.atlas.exploration.unavailable.title": "Object unavailable in this read",
+  "orchestra.atlas.exploration.unavailable.description": "This read does not contain the requested object. Its exact identity is kept below. Return to the explorer to continue in the same context.",
+  "orchestra.atlas.exploration.unavailable.identity": "Requested object identity",
   "orchestra.atlas.exploration.relations.ambiguous": "Several relations meet here. Choose the connection by its objects and paths.",
   "orchestra.atlas.exploration.canvas.restoreReading": "Return to reading",
   "orchestra.atlas.exploration.search.repository": "Search the whole repository",
@@ -83,6 +86,9 @@ export const ATLAS_EXPLORATION_V2_COPY = {
 }
 
 export const ATLAS_EXPLORATION_V2_COPY_BR = {
+  "orchestra.atlas.exploration.unavailable.title": "Objeto indisponível nesta leitura",
+  "orchestra.atlas.exploration.unavailable.description": "Esta leitura não contém o objeto solicitado. A identidade exata está preservada abaixo. Volte à exploração para continuar no mesmo contexto.",
+  "orchestra.atlas.exploration.unavailable.identity": "Identidade do objeto solicitado",
   "orchestra.atlas.exploration.relations.ambiguous": "Há mais de uma relação neste ponto. Escolha a conexão pelos objetos e caminhos.",
   "orchestra.atlas.exploration.canvas.restoreReading": "Voltar à leitura",
   "orchestra.atlas.exploration.search.repository": "Buscar no repositório inteiro",

@@ -25,6 +25,7 @@ export type ExplorerRelation = AtlasExplorerProps["edges"][number] & {
   nativeAvailable: boolean
 }
 export type ExplorerIntegration = {
+  requestedObjectId?: string
   catalogNodes?: readonly AtlasExplorerNode[]
   catalogEdges?: readonly ExplorerNativeRelation[]
   getDetail?: (id: string) => AtlasObjectDetail | undefined

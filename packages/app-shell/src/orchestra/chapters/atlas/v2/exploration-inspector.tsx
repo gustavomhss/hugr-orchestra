@@ -36,10 +36,17 @@ export function ExplorerObjectInspector(props: {
   const summarySources = () => props.detail.sources.filter((source) =>
     source.id !== (node().purpose?.source.id ?? codeSource()?.id),
   )
-  const saveReading = () => {
+  const saveReading = (captureScroll = false) => {
     if (!restored) return
+    // A pointer or keyboard action can scroll its trigger immediately before
+    // navigation, before the browser dispatches the corresponding scroll event.
+    if (captureScroll && body?.isConnected) scrollTop = body.scrollTop
     props.onReadingState?.({ tab: view.tab, scrollTop }, readingId, readingRevision, readingManifest)
   }
+  const close = () => { saveReading(true); props.onClose() }
+  const openSource: AtlasExplorerProps["onOpenSource"] = (source) => { saveReading(true); props.explorer.onOpenSource(source) }
+  const openFact: AtlasExplorerProps["onOpenFact"] = (key) => { saveReading(true); props.explorer.onOpenFact(key) }
+  const openOwnership = () => { saveReading(true); props.explorer.onOpenOwnership(node().id) }
   const selectTab = (tab: ExplorerReaderState["tab"]) => {
     if (view.tab === tab) return
     setView("tab", tab)
@@ -62,7 +69,7 @@ export function ExplorerObjectInspector(props: {
       restored = true
     })
   }))
-  onCleanup(saveReading)
+  onCleanup(() => saveReading(true))
 
   return (
     <aside
@@ -74,12 +81,12 @@ export function ExplorerObjectInspector(props: {
         if (event.key !== "Escape") return
         event.preventDefault()
         event.stopPropagation()
-        props.onClose()
+        close()
       }}
     >
       <header class="atv-inspector-top">
         <Show when={props.returnLabel} fallback={<span>{language.t("orchestra.atlas.v2.inspector")}</span>}>
-          {(label) => <button type="button" class="atv-inspector-return" onClick={props.onClose}>
+          {(label) => <button type="button" class="atv-inspector-return" onClick={close}>
             <Icon name="back" />
             <span>{label()}</span>
           </button>}
@@ -88,7 +95,7 @@ export function ExplorerObjectInspector(props: {
           type="button"
           class="atv-inline-icon"
           aria-label={language.t("orchestra.atlas.v2.inspector.close")}
-          onClick={props.onClose}
+          onClick={close}
         >
           <Icon name="close" />
         </button>
@@ -139,7 +146,7 @@ export function ExplorerObjectInspector(props: {
                 <Show when={codeSource()}>
                   {(source) => <div class="atv-reader-reference">
                     <span class="atv-note">{language.t("orchestra.atlas.v2.reader.codeReference")}</span>
-                    <SourceLink source={source()} onOpen={props.explorer.onOpenSource} />
+                    <SourceLink source={source()} onOpen={openSource} />
                   </div>}
                 </Show>
               </>}
@@ -147,7 +154,7 @@ export function ExplorerObjectInspector(props: {
               {(purpose) => <>
                 <p class="atv-purpose-copy">{purpose().text}</p>
                 <div class="atv-reader-reference">
-                  <SourceLink source={purpose().source} onOpen={props.explorer.onOpenSource} />
+                  <SourceLink source={purpose().source} onOpen={openSource} />
                 </div>
               </>}
             </Show>
@@ -167,7 +174,7 @@ export function ExplorerObjectInspector(props: {
                   </button>
                 </Show>
               </div>
-              <SourceList sources={summarySources().slice(0, 2)} onOpen={props.explorer.onOpenSource} />
+              <SourceList sources={summarySources().slice(0, 2)} onOpen={openSource} />
             </section>
           </Show>
           <section class="atv-inspector-section" data-reader-section="facts">
@@ -180,13 +187,13 @@ export function ExplorerObjectInspector(props: {
                 </button>
               </Show>
             </div>
-            <FactList facts={props.detail.facts?.slice(0, 2)} onOpen={props.explorer.onOpenFact} />
+            <FactList facts={props.detail.facts?.slice(0, 2)} onOpen={openFact} />
           </section>
           <section class="atv-inspector-section" data-reader-section="ownership">
             <h3>{language.t("orchestra.atlas.v2.ownership")}</h3>
-            <OwnerRead owners={props.detail.owners} policy={props.detail.policy} onOpenSource={props.explorer.onOpenSource} />
+            <OwnerRead owners={props.detail.owners} policy={props.detail.policy} onOpenSource={openSource} />
             <Show when={props.detail.ownershipAvailable} fallback={<p class="atv-note">{language.t("orchestra.atlas.v2.ownership.unavailable")}</p>}>
-              <Btn label={language.t("orchestra.atlas.v2.ownership.open")} icon="fact" onClick={() => props.explorer.onOpenOwnership(node().id)} />
+              <Btn label={language.t("orchestra.atlas.v2.ownership.open")} icon="fact" onClick={openOwnership} />
             </Show>
           </section>
         </Show>
@@ -195,13 +202,13 @@ export function ExplorerObjectInspector(props: {
             <h3>{language.t("orchestra.atlas.exploration.factEntries")}</h3>
             <p class="atv-note">{language.t("orchestra.atlas.exploration.factCountNote")}</p>
             <p class="atv-note">{language.t("orchestra.atlas.v2.facts.note")}</p>
-            <FactList facts={props.detail.facts} onOpen={props.explorer.onOpenFact} />
+            <FactList facts={props.detail.facts} onOpen={openFact} />
           </section>
         </Show>
         <Show when={view.tab === "sources"}>
           <section class="atv-inspector-section" data-reader-section="sources">
             <h3>{language.t("orchestra.atlas.v2.sources")}</h3>
-            <SourceList sources={props.detail.sources} onOpen={props.explorer.onOpenSource} />
+            <SourceList sources={props.detail.sources} onOpen={openSource} />
           </section>
         </Show>
         <section class="atv-inspector-section atv-inspector-context" data-reader-section="context">

@@ -57,6 +57,7 @@ export function createExplorerMap(input: {
   let frame = 0
   let focusFrame = 0
   let key = ""
+  let locationKey = ""
   let layoutKey = ""
   let layout = layoutExplorerNodes([], [])
   let previousNodes = ""
@@ -508,11 +509,16 @@ export function createExplorerMap(input: {
   }
 
   createEffect(() => {
+    const location = JSON.stringify([input.scope(), input.presentation()])
     const next = JSON.stringify([input.scope(), input.presentation(), input.revision()])
     if (next === key) return
     untrack(() => {
+      // Refreshing a read in the same place may remove the selected object.
+      // Retain the user's camera rather than reframe the remaining objects.
+      const retained = location === locationKey ? remember() : undefined
       key = next
-      pendingRestore = cache.get(key)
+      locationKey = location
+      pendingRestore = cache.get(key) ?? retained
       initial = !pendingRestore?.camera
       readingCamera = pendingRestore?.readingCamera ? { ...pendingRestore.readingCamera } : undefined
       cancel()
@@ -580,6 +586,33 @@ export function createExplorerMap(input: {
     window.removeEventListener("resize", onResize)
   })
 
+  function closeInspector(restoreOpener = true) {
+    const id = input.selection()
+    const origin = inspectorFocusOrigin
+    const closingFocus = document.activeElement
+    pendingInspectorFocus = false
+    inspectorFocusOrigin = undefined
+    cancelAnimationFrame(focusFrame)
+    input.onClearSelection()
+    focusFrame = requestAnimationFrame(() => {
+      focusFrame = 0
+      if (document.activeElement !== closingFocus && document.activeElement !== document.body) return
+      restoreListScroll()
+      const registered = id ? elements.get(id) : undefined
+      const element = registered?.isConnected ? registered : id ? root?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"]`) : undefined
+      const button = element?.querySelector<HTMLButtonElement>(".atv-node-select")
+      if (id && !manual && input.presentation() === "map") reveal([id])
+      if (button && input.presentation() !== "map") button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+      const visible = button && visibleElement(button)
+      const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
+      const opener = restoreOpener && (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected
+        && !origin.closest(".atv-inspector") && visibleElement(origin) ? origin : undefined
+      const fallback = viewport?.isConnected && input.presentation() === "map" ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
+      const target = (visible ? button : undefined) ?? (id ? undefined : caption) ?? opener ?? fallback
+      target?.focus({ preventScroll: true })
+    })
+  }
+
   return {
     view,
     registerRoot: (element: HTMLDivElement) => { root = element },
@@ -642,32 +675,8 @@ export function createExplorerMap(input: {
       if (id) pendingReveal = [id]
       schedule()
     },
-    closeInspector: () => {
-      const id = input.selection()
-      const origin = inspectorFocusOrigin
-      const closingFocus = document.activeElement
-      pendingInspectorFocus = false
-      inspectorFocusOrigin = undefined
-      cancelAnimationFrame(focusFrame)
-      input.onClearSelection()
-      focusFrame = requestAnimationFrame(() => {
-        focusFrame = 0
-        if (document.activeElement !== closingFocus && document.activeElement !== document.body) return
-        restoreListScroll()
-        const registered = id ? elements.get(id) : undefined
-        const element = registered?.isConnected ? registered : id ? root?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"]`) : undefined
-        const button = element?.querySelector<HTMLButtonElement>(".atv-node-select")
-        if (id && !manual && input.presentation() === "map") reveal([id])
-        if (button && input.presentation() !== "map") button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
-        const visible = button && visibleElement(button)
-        const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
-        const opener = (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected
-          && !origin.closest(".atv-inspector") && visibleElement(origin) ? origin : undefined
-        const fallback = viewport?.isConnected && input.presentation() === "map" ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
-        const target = (visible ? button : undefined) ?? (id ? undefined : caption) ?? opener ?? fallback
-        target?.focus({ preventScroll: true })
-      })
-    },
+    closeInspector: () => closeInspector(),
+    closeUnavailable: () => closeInspector(false),
     restoreExplorerFocus: (element?: HTMLElement | SVGElement) => {
       const target = element && visibleElement(element) ? element
         : viewport?.isConnected && input.presentation() === "map" ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")

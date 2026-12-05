@@ -25,6 +25,7 @@ import type { AtlasWorkspaceAPI } from "./workspace-api"
 import { AtlasQueryArtifactControls } from "./query-artifact-controls"
 import { AtlasQueryLibrary } from "./query-library"
 import { saveInvestigation } from "./query-artifacts"
+import { atlasObjectLocation } from "./reading-location"
 import "./query-workspace.css"
 
 const MODES: readonly AtlasReadMode[] = ["facts", "dependents", "briefing", "verify"]
@@ -110,10 +111,20 @@ export function AtlasQueryWorkspace(props: {
     [() => props.active, () => props.route.query.saved, () => props.route.query.execution],
     ([active, saved, id]) => {
       if (!active || saved) return
-      if (!id) return
       // Returning from a source or the map resumes this result and its edited form.
       // Re-hydration is only for a different execution selected through history.
       if (state.result?.executionId === id) return
+      // A history destination owns the result. A response for the abandoned
+      // execution must not replace it just because Queries is still active.
+      request.query?.abort()
+      request.query = undefined
+      request.plan?.abort()
+      request.plan = undefined
+      setState({ planning: false, persisting: false, error: "", persistError: "", cancelled: false })
+      if (!id) {
+        setState({ result: undefined, savedId: "", status: "idle", plan: undefined, planAccepted: false })
+        return
+      }
       const entry = history.get(id)
       if (!entry) {
         setState({
@@ -160,6 +171,9 @@ export function AtlasQueryWorkspace(props: {
     if (props.active && state.result) props.onRead?.(state.result)
   })
   const currentRead = () => props.workspace.manifest.manifestId
+  const objectLocation = (id: string) => atlasObjectLocation(
+    state.result?.manifest.manifestId, currentRead(), props.workspace.nodes.has(id),
+  )
   const editedResult = () => {
     const operation = state.result?.operation
     if (!operation) return false
@@ -321,7 +335,7 @@ export function AtlasQueryWorkspace(props: {
       console.error("Atlas query failed", error)
       setState({ status: "error", error: language.t("orchestra.atlas.workspace.queryError") })
     } finally {
-      setState("persisting", false)
+      if (request.query === controller) setState("persisting", false)
     }
   }
 
@@ -620,7 +634,8 @@ export function AtlasQueryWorkspace(props: {
                 const fact = captured && queryFacts(captured).find((row) => row.key === key)
                 if (captured && fact) props.onOpenFact(fact, captured)
               }}
-              onSelect={props.onSelect}
+              objectLocation={objectLocation}
+              onSelect={(id) => { if (objectLocation(id) === "available") props.onSelect(id) }}
               onOpenSource={props.onOpenSource}
             />
             <Show when={investigation()}>

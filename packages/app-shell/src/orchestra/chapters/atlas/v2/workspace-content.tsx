@@ -40,6 +40,7 @@ import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { createWorkspaceModel, nativeOwnershipDocument } from "./model"
 import { enterScope, investigationHref, investigationState, replaceExplorerSelection, selectObject } from "./state"
 import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
+import { atlasObjectLocation } from "./reading-location"
 
 type Workspace = NonNullable<ReturnType<typeof createWorkspaceModel>>
 type AtlasWorkspaceContentProps = AtlasViewProps & {
@@ -395,9 +396,16 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
                 <AtlasFactDetail
                   fact={fact()}
                   manifestId={props.current().manifest.manifestId}
+                  objectLocation={atlasObjectLocation(
+                    props.route.query.factRead ?? props.current().manifest.manifestId,
+                    props.current().manifest.manifestId, props.current().nodes.has(fact().file),
+                  )}
                   onOpenSource={props.onOpenSource}
                   onOpenFact={props.onOpenFact}
-                  onOpenObject={props.onSelect}
+                  onOpenObject={(id) => {
+                    if (atlasObjectLocation(props.route.query.factRead ?? props.current().manifest.manifestId, props.current().manifest.manifestId, props.current().nodes.has(id)) === "available")
+                      props.onSelect(id)
+                  }}
                 />
               )}
             </Show>
@@ -413,6 +421,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
               viewportCache={props.viewportCache}
               readerStateCache={props.readerStateCache}
               relationSelection={props.route.query.relation}
+              requestedObjectId={props.panel() ? undefined : props.route.query.object}
               onSelectRelation={(id) => atlas.setQuery(
                 { relation: id, object: undefined }, replaceExplorerSelection(props.route, props.panel()),
               )}

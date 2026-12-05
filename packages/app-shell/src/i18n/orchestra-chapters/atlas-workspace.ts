@@ -1,6 +1,9 @@
 // PT-BR terminology follows the existing Atlas copy, GitHub Docs dependency graph,
 // and Microsoft Learn's scope-of-query documentation. Native IDs and paths remain unchanged.
 export const ATLAS_WORKSPACE_COPY = {
+  "orchestra.atlas.workspace.mapReadingMismatch": "This object can only be located in the map of the same reading. The original reading's content and sources remain available.",
+  "orchestra.atlas.workspace.mapObjectMissing": "This object is not in this reading's catalogue. Its reference has been preserved.",
+  "orchestra.atlas.workspace.previewTarget": "Preview target",
   "orchestra.atlas.workspace.preparationContinue": "Continue preview for {{name}}",
   "orchestra.atlas.workspace.returnFact": "the fact",
   "orchestra.atlas.workspace.returnSearch": "search in {{name}}",
@@ -91,6 +94,9 @@ export const ATLAS_WORKSPACE_COPY = {
 }
 
 export const ATLAS_WORKSPACE_COPY_BR: Record<keyof typeof ATLAS_WORKSPACE_COPY, string> = {
+  "orchestra.atlas.workspace.mapReadingMismatch": "Este objeto só pode ser localizado no mapa da mesma leitura. O conteúdo e as fontes da leitura original continuam disponíveis.",
+  "orchestra.atlas.workspace.mapObjectMissing": "Este objeto não aparece no catálogo desta leitura. A referência foi mantida.",
+  "orchestra.atlas.workspace.previewTarget": "Alvo da prévia",
   "orchestra.atlas.workspace.preparationContinue": "Continuar prévia de {{name}}",
   "orchestra.atlas.workspace.returnFact": "a afirmação",
   "orchestra.atlas.workspace.returnSearch": "a busca em {{name}}",

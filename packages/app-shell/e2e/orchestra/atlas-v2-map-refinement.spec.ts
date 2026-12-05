@@ -260,12 +260,12 @@ test("Atlas Map retains keyboard, search, list and semantic-detail identities @p
     await listNode(listOrder[0].id).focus()
     await page.keyboard.press("ArrowDown")
     await expect(listNode(listOrder[1].id)).toBeFocused()
-    await expect(listNode(listOrder[1].id)).toBeInViewport({ ratio: 1 })
+    await expectListRowVisible(listNode(listOrder[1].id))
     await page.keyboard.press("Home")
     await expect(listNode(listOrder[0].id)).toBeFocused()
     await page.keyboard.press("End")
     await expect(listNode(listOrder.at(-1)!.id)).toBeFocused()
-    await expect(listNode(listOrder.at(-1)!.id)).toBeInViewport({ ratio: 1 })
+    await expectListRowVisible(listNode(listOrder.at(-1)!.id))
     await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLElement>("main.atw-main, .atv-canvas-scroll, .atv-lane-nodes")]
       .some((element) => element.scrollTop > 0))).toBe(true)
     await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
@@ -440,7 +440,7 @@ test("Atlas Map returns to its reading location and page after entering a dense 
     await expect(h.workspace.locator(".atw-map-scope").getByRole("heading", { name: "zz-map-reading-67", level: 1, exact: true })).toBeVisible()
     await expect(inside.locator("article[data-node-id]")).toHaveCount(1)
     await expect(node(explorer, `${branch}/index.ts`)).toBeEnabled()
-    h.identities({ scope: branch, target: branch, impact: SYNTHETIC.consumer })
+    h.identities({ scope: branch, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
     await h.workspace.locator(".atw-map-scope").getByRole("button", { name: "Subir um escopo", exact: true }).click()
     await expect(inside.locator("article[data-node-id]")).toHaveCount(35)
     await expect(pagination).toContainText("37–71 de 71")
@@ -466,7 +466,7 @@ test("Atlas Map returns to its reading location and page after entering a dense 
         contract: "Same page, semantic detail, stable world coordinates, actual camera and visible reading identity after scope return.",
       }, null, 2),
     })
-    h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, impact: SYNTHETIC.consumer })
+    h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
     h.healthy([])
     completed = true
   } finally {
@@ -624,6 +624,42 @@ function requireProductionCI(info: TestInfo) {
 
 function node(explorer: Locator, id: string) {
   return explorer.locator(`:is(.atv-map-positioned-node, .atv-lane-inside) article[data-node-id="${id}"] button.atv-node-select`)
+}
+
+async function expectListRowVisible(row: Locator) {
+  await expect.poll(() => row.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const area = { left: 0, top: 0, right: innerWidth, bottom: innerHeight }
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+      const style = getComputedStyle(parent)
+      const box = parent.getBoundingClientRect()
+      const sx = box.width / parent.offsetWidth || 1
+      const sy = box.height / parent.offsetHeight || 1
+      if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+        area.left = Math.max(area.left, box.left + parent.clientLeft * sx)
+        area.right = Math.min(area.right, box.left + (parent.clientLeft + parent.clientWidth) * sx)
+      }
+      if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+        area.top = Math.max(area.top, box.top + parent.clientTop * sy)
+        area.bottom = Math.min(area.bottom, box.top + (parent.clientTop + parent.clientHeight) * sy)
+      }
+    }
+    const title = element.querySelector<HTMLElement>(".atv-node-title strong")!
+    const range = document.createRange()
+    range.selectNodeContents(title)
+    const titleRects = [...range.getClientRects()]
+    const within = (box: DOMRect) => box.left >= area.left - 1 && box.right <= area.right + 1
+      && box.top >= area.top - 1 && box.bottom <= area.bottom + 1
+    return {
+      // Scroll offsets round to device pixels. This permits at most one CSS px
+      // on an edge, while still requiring every name fragment to be uncovered.
+      rowInside: bounds.width > 0 && bounds.height > 0 && within(bounds),
+      nameVisible: titleRects.length > 0 && titleRects.every((box) => {
+        const hit = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2)
+        return within(box) && !!hit && element.contains(hit)
+      }),
+    }
+  }), { message: "Focused List row and its complete name remain visible within one CSS pixel of clipping edges" }).toEqual({ rowInside: true, nameVisible: true })
 }
 
 async function setDetail(explorer: Locator, detail: "overview" | "standard" | "detail") {

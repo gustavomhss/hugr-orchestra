@@ -260,9 +260,14 @@ test("Atlas canvas frames a selected dependency and preserves its port alignment
       ].sort((a, b) => a.id.localeCompare(b.id)))
     await expect.poll(() => edgeViolations(page)).toEqual([])
     await captureCanvas(h, info, "relation-inspected")
+    const beforeClose = await observeCanvas(page)
     await page.keyboard.press("Escape")
     await expect(inspector).toHaveCount(0)
-    await expect(relation).toBeFocused()
+    // The SVG corridor is supplementary pointer access, outside the Tab order.
+    // Closing it returns to the visible map without moving the deliberate camera.
+    // The textual Relationships control has its own keyboard-return regression.
+    await expect(explorer.locator(".atv-canvas-scroll")).toBeFocused()
+    await expect.poll(async () => cameraDistance((await observeCanvas(page)).camera, beforeClose.camera)).toBeLessThanOrEqual(1)
     h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
   })
 })

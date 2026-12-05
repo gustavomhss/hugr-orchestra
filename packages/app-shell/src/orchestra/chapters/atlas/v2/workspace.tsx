@@ -24,11 +24,12 @@ import { AtlasFactDetail } from "./fact-detail"
 import { restoredPreparation } from "./host-restore"
 import { AtlasSourceInspector } from "./source-inspector"
 import { createWorkspaceModel, nativeOwnershipDocument } from "./model"
-import { enterScope, investigationHref, investigationState, prepareContext } from "./state"
+import { enterScope, investigationHref, investigationState, prepareContext, replaceExplorerSelection, selectObject } from "./state"
 import { nodeIcon, ReadContext } from "./read-context"
 import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
 import { AtlasWorkspaceContent } from "./workspace-content"
 import { queryFacts } from "./query-data"
+import { atlasObjectLocation } from "./reading-location"
 import { createWorkspacePanelFocus, createWorkspacePanelFocusState, workspaceFocusSelector } from "./workspace-panel-focus"
 import "./workspace.css"
 import "./perspectives.css"
@@ -57,6 +58,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     props.route.query.prepare
       ? language.t("orchestra.atlas.workspace.preparationContinue", { name: objectName(previewTarget() ?? "") })
       : language.t("orchestra.atlas.v2.prepare")
+  const preparationActionLabel = () => {
+    const preview = previewTarget()
+    return preview && props.route.query.prepare && preview !== context().preparationTarget && objectName(preview) === targetLabel()
+      ? language.t("orchestra.atlas.workspace.preparationContinue", { name: preview }) : preparationLabel()
+  }
   const spatial = createMemo(() => model()?.spatial(scope()))
   const exploring = () => ["explore", "unit", "how", "architecture"].includes(props.route.view)
   const surface = () =>
@@ -241,6 +247,13 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     if (manifests.size > 8) manifests.delete(manifests.keys().next().value!)
   })
   createEffect(() => {
+    if (props.active === false || props.route.query.factRead || (props.route.view !== "fact" && !props.route.query.fact)) return
+    const manifestId = props.model.R.readManifest?.manifestId
+    // A direct fact page or legacy inspector is bound once. A later refresh must not silently
+    // replace its reading when returning from the source inspector.
+    if (manifestId) atlas.setQuery({ factRead: manifestId }, true)
+  })
+  createEffect(() => {
     if (props.active === false) return
     const labels = {
       overview: "orchestra.atlas.v2.nav.overview",
@@ -325,7 +338,6 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const routeHref = () => atlasHref(props.route.view, props.route.param, props.route.query)
   const explorerKey = (route: AtlasRoute) => JSON.stringify([
     investigationState(route).scope,
-    route.query.mapMode ?? "map",
     route.query.read,
     route.query.revision,
   ])
@@ -380,8 +392,10 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       focus.origin = origin.main ? { main: origin.main, top: origin.mainTop, place: origin.place } : undefined
     }
     // Retained query/comparison workspaces have no panel transition of their own.
-    if (!origin.identity) queueMicrotask(() => {
-      if (!lifecycle.active || routeHref() !== origin.href) return
+    if (!origin.identity) requestAnimationFrame(() => {
+      // A closing panel consumes this restoration in the panel focus helper.
+      // Only retained workspaces without an identity transition reach here.
+      if (!lifecycle.active || routeHref() !== origin.href || !focus.restore) return
       origin.main?.scrollTo({ top: origin.mainTop, behavior: "instant" })
       const opener = origin.opener?.isConnected ? origin.opener : origin.selector
         ? focus.workspace?.querySelector<HTMLElement>(origin.selector) : undefined
@@ -713,7 +727,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                           onClick={() => {
                             const details = focus.workspace?.querySelector<HTMLDetailsElement>(".atw-map-scope-info")
                             if (details) details.open = false
-                            selectInMap(space().scope.id)
+                            const id = space().scope.id
+                            origins.selected = id
+                            atlas.go(selectObject(props.route, id), replaceExplorerSelection(props.route, panel()))
                           }}
                         />
                       </div>
@@ -840,11 +856,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                 type="button"
                 class="mx-btn atw-prepare"
                 classList={{ primary: !["overview", "ownership"].includes(props.route.view) && !preparationOpen() }}
-                aria-label={preparationLabel()}
+                aria-label={preparationActionLabel()}
                 aria-describedby={preparationPurposeId}
                 title={
                   props.route.query.prepare
-                    ? preparationLabel()
+                    ? preparationActionLabel()
                     : language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })
                 }
                 disabled={!props.route.query.prepare && !current().nodes.has(context().preparationTarget)}
@@ -980,8 +996,15 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                           fact={fact()}
                           onOpenFact={openRelatedFact}
                           manifestId={props.route.query.factRead ?? current().manifest.manifestId}
+                          objectLocation={atlasObjectLocation(
+                            props.route.query.factRead ?? current().manifest.manifestId,
+                            current().manifest.manifestId, current().nodes.has(fact().file),
+                          )}
                           onOpenSource={openSource}
-                          onOpenObject={selectInMap}
+                          onOpenObject={(id) => {
+                            if (atlasObjectLocation(props.route.query.factRead ?? current().manifest.manifestId, current().manifest.manifestId, current().nodes.has(id)) === "available")
+                              selectInMap(id)
+                          }}
                         />
                       )}
                     </Show>

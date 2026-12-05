@@ -346,6 +346,11 @@ for (const width of [1440, 390] as const) {
       await expect(sourceAction).toBeEnabled()
       await expect(purpose).toContainText("Examine a referência de código registrada.")
       await expect(purpose.locator(":scope > p")).toBeInViewport({ ratio: 1 })
+      const relationCoverage = inspector.locator('.atv-object-relations > [data-atlas-relation-coverage="partial"]')
+      await expect(relationCoverage).toContainText("Relações desta leitura")
+      await expect(relationCoverage).toContainText("Outras dependências podem não aparecer")
+      await expect(inspector.locator(".atv-object-relations > details")).toHaveJSProperty("open", false)
+      await expect(relationCoverage).toBeVisible()
       await h.firstReading("object-purpose-first", purpose.locator(":scope > p"))
       await h.capture("object-reader-initial", inspector)
       if (width === 390) {
@@ -382,14 +387,39 @@ for (const width of [1440, 390] as const) {
         await expect.poll(() => title.evaluate((element) => {
           const row = element.closest<HTMLElement>("article")!
           const column = row.parentElement!
-          return row.getBoundingClientRect().width >= column.clientWidth - 2
-            && parseFloat(getComputedStyle(element).fontSize) >= 16
-            && element.scrollWidth <= element.clientWidth + 1
-        })).toBe(true)
+          const style = getComputedStyle(column)
+          const available = column.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+          return {
+            fullWidth: row.getBoundingClientRect().width >= available - 1,
+            readableType: parseFloat(getComputedStyle(element).fontSize) >= 16,
+            unclippedTitle: element.scrollWidth <= element.clientWidth + 1,
+          }
+        })).toEqual({ fullWidth: true, readableType: true, unclippedTitle: true })
       }
+      await expect.poll(() => explorer.locator(".atv-canvas").evaluate((canvas) => {
+        const sections = [...canvas.children].filter((element): element is HTMLElement =>
+          element instanceof HTMLElement && element.matches(".atv-scope-boundary, .atv-lane"),
+        )
+        const bounds = sections.map((section) => {
+          const rows = [...section.querySelectorAll<HTMLElement>("article[data-node-id]")]
+            .map((row) => row.getBoundingClientRect())
+          return {
+            top: section.getBoundingClientRect().top,
+            bottom: Math.max(section.getBoundingClientRect().bottom, ...rows.map((row) => row.bottom)),
+            rowsSeparate: rows.every((row, index) => index === 0 || row.top >= rows[index - 1].bottom - 1),
+          }
+        })
+        return {
+          rowsSeparate: bounds.every((section) => section.rowsSeparate),
+          sectionsSeparate: bounds.every((section, index) => index === 0 || section.top >= bounds[index - 1].bottom - 1),
+        }
+      }), { message: "List rows and the following section heading have separate vertical bounds" })
+        .toEqual({ rowsSeparate: true, sectionsSeparate: true })
       await expect(inside.locator(`article[data-node-id="${SYNTHETIC.component}"]`))
         .toContainText("O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.")
-      await expect(explorer.locator("[data-map-coverage]")).toContainText("Outras dependências podem não aparecer")
+      const listCoverage = explorer.locator('.atv-map-footer > [data-atlas-relation-coverage="partial"]')
+      await expect(listCoverage).toContainText("Cobertura parcial")
+      await expect(listCoverage).toBeInViewport({ ratio: 1 })
       await h.capture("compact-comparative-list", explorer)
 
       if (width === 390) {

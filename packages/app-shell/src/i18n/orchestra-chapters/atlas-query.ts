@@ -38,7 +38,8 @@ export const ATLAS_QUERY_COPY = {
   "orchestra.atlas.query.worldPlaceholder": "Optional explicit world for the native oracle",
   "orchestra.atlas.query.depth": "Traversal depth",
   "orchestra.atlas.query.depthAll": "All known paths",
-  "orchestra.atlas.query.depthValue": "Up to {{depth}} relationships",
+  "orchestra.atlas.query.depthValue.one": "Up to {{count}} relationship",
+  "orchestra.atlas.query.depthValue.other": "Up to {{count}} relationships",
   "orchestra.atlas.query.traversalDone": "Traversal completed over the known relationships; {{count}} objects reached.",
   "orchestra.atlas.query.depthLimited": "Traversal stopped at depth {{depth}}; {{count}} objects reached.",
   "orchestra.atlas.query.historical":
@@ -104,7 +105,8 @@ export const ATLAS_QUERY_COPY_BR: Record<keyof typeof ATLAS_QUERY_COPY, string> 
   "orchestra.atlas.query.worldPlaceholder": "Universo explícito opcional para o verificador nativo",
   "orchestra.atlas.query.depth": "Profundidade da busca",
   "orchestra.atlas.query.depthAll": "Todos os caminhos conhecidos",
-  "orchestra.atlas.query.depthValue": "Até {{depth}} relações",
+  "orchestra.atlas.query.depthValue.one": "Até {{count}} relação",
+  "orchestra.atlas.query.depthValue.other": "Até {{count}} relações",
   "orchestra.atlas.query.traversalDone": "Busca concluída nas relações conhecidas; {{count}} objetos alcançados.",
   "orchestra.atlas.query.depthLimited": "Busca limitada à profundidade {{depth}}; {{count}} objetos alcançados.",
   "orchestra.atlas.query.historical":

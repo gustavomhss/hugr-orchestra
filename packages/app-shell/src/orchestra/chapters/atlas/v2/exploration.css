@@ -399,14 +399,14 @@
   .atv-explorer .atv-map-footer {
     padding-block: 8px;
   }
-  .atv-explorer .atv-canvas > .atv-lane .atv-node-select {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane .atv-node-select {
     display: flex;
     gap: 7px;
   }
-  .atv-explorer .atv-canvas > .atv-lane .atv-node-meta {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane .atv-node-meta {
     justify-content: flex-start;
   }
-  .atv-explorer .atv-canvas > .atv-lane :is(.atv-node-path, .atv-node-purpose) {
+  .atv-explorer[data-presentation="map"] .atv-canvas > .atv-lane :is(.atv-node-path, .atv-node-purpose) {
     -webkit-line-clamp: 2;
   }
   /* When the scope needs the outer reading scroll, retain its lateral boundary
@@ -454,37 +454,41 @@
 }
 .atv-explorer[data-presentation="list"] .atv-canvas,
 .atv-explorer[data-presentation="list"] .atv-canvas-scroll .atv-canvas[data-boundaries] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto;
-  align-content: start;
+  display: block;
+  block-size: auto;
+  min-block-size: 0;
   flex: none;
-  gap: var(--atv-list-section);
   padding: var(--atv-list-inset);
 }
 .atv-explorer[data-presentation="list"][data-contained="true"] .atv-canvas-scroll {
+  display: block;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
 .atv-explorer[data-presentation="list"] .atv-canvas .atv-scope-boundary {
-  grid-column: 1;
-  grid-row: 1;
-  order: -1;
+  display: block;
+  min-block-size: auto;
   padding: 0;
   border: 0;
   background: none;
 }
-.atv-explorer[data-presentation="list"] .atv-canvas > .atv-lane {
-  grid-column: 1;
-  grid-row: auto;
+.atv-explorer[data-presentation="list"] .atv-canvas .atv-lane {
+  display: block;
+  min-block-size: auto;
   max-block-size: none;
+}
+.atv-explorer[data-presentation="list"] .atv-canvas > .atv-lane {
+  margin-block-start: var(--atv-list-section);
 }
 .atv-explorer[data-presentation="list"] .atv-canvas .atv-lane .atv-lane-nodes {
   grid-template-columns: minmax(0, 1fr);
+  min-block-size: auto;
   max-block-size: none;
   gap: var(--atv-list-gap);
+  padding: 0;
   overflow: visible;
+  scrollbar-gutter: auto;
 }
 .atv-explorer[data-presentation="list"] .atv-lane-heading p { display: none; }
 .atv-explorer[data-presentation="list"] .atv-lane-heading h2 {

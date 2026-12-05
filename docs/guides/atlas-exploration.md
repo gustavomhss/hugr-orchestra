@@ -14,6 +14,8 @@ Use **Enter scope** inside a directory's reader to go deeper. Breadcrumbs return
 
 Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.
 
+If a link names an object absent from the loaded read, Atlas keeps the exact identity visible in an unavailable-object reader. Return to the explorer to continue with the same scope, target, filter and presentation. An equally named object is not substituted. The same explanation appears if a later read no longer contains an object you were inspecting.
+
 ## Change the amount of detail
 
 Open the map options menu to choose one of three detail levels:
@@ -58,7 +60,7 @@ record remain available from the document.
 
 Use **Code map** to investigate the repository structure. **Memory** opens the selected agent’s project rules or task checkpoints. **Activity** shows the project delivery log. **Facts** reads the project’s fact projection. In **Ownership**, choose a repository area
 to read its declared responsibility, policy and briefing. **Tools** contains
-queries, review, activity and operations. When the Genesis index cannot be verified, Knowledge shows its
+queries, review, activity and operations. When the Genesis index cannot be verified, Library shows its
 read status and offers a retry.
 
 ## Use the keyboard
@@ -84,3 +86,8 @@ The visible scope, selection, impact origin and preparation target remain separa
 A retained preview belongs to the object for which it was prepared. **Continue preview of …** names that object; a different **Next target** names the target for a subsequent preparation. The preparation panel offers an explicit action to discard the retained preview and prepare the next target. Opening a fact, source or query result does not silently add it to a preparation or change its receiving agent.
 
 Following consumers and comparing revisions remain separate actions. Editing a query or comparison form keeps the previous result labelled with the values used for that execution until another execution completes.
+
+
+A result and its evidence retain the identity of their original read. **Locate in map** is available only when that read matches the current catalogue and the exact object is present. Otherwise, Atlas explains why location is unavailable and keeps the original content and sources readable. Returning to an earlier query cancels a pending newer execution so that its late response cannot replace the result you returned to.
+
+For previews and next targets with the same filename, the complete paths distinguish the two objects next to the preparation actions.

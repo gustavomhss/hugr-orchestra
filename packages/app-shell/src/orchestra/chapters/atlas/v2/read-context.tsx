@@ -4,7 +4,7 @@ import type { AtlasFact } from "../atlas-model"
 import { FactConfidence } from "./fact-confidence"
 import { Icon } from "../kit/chips"
 import type { AtlasIconName } from "../kit/icons"
-import type { AtlasExplorerNode, AtlasOwnerDeclaration, AtlasReadView, AtlasSourceReference } from "./types"
+import type { AtlasCoverageView, AtlasExplorerNode, AtlasOwnerDeclaration, AtlasReadView, AtlasSourceReference } from "./types"
 
 const KINDS = {
   repo: "orchestra.atlas.v2.kind.repo",
@@ -113,6 +113,32 @@ export function SourceList(props: {
       <For each={props.sources} fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.sources.empty")}</p>}>
         {(source) => <SourceLink source={source} onOpen={props.onOpen} />}
       </For>
+    </div>
+  )
+}
+
+export function RelationCoverage(props: { coverage: AtlasCoverageView; compact?: boolean }) {
+  const language = useLanguage()
+  return (
+    <div
+      class="atv-relation-coverage"
+      classList={{ "atv-map-coverage-state": props.compact }}
+      data-atlas-relation-coverage={props.coverage.classification}
+    >
+      <div class="atv-relation-coverage-label">
+        <Icon name={props.coverage.classification === "complete" ? "info" : "warning"} />
+        <span>{language.t(props.compact ? "orchestra.atlas.exploration.relations.title" : "orchestra.atlas.v2.reader.relations.population")}</span>
+        <strong>{language.t(COVERAGE[props.coverage.classification])}</strong>
+      </div>
+      <Show when={!props.compact}>
+        <p>{language.t(
+          props.coverage.classification === "complete"
+            ? "orchestra.atlas.v2.reader.relations.complete"
+            : props.coverage.classification === "partial"
+              ? "orchestra.atlas.exploration.coverage.partialKnown"
+              : "orchestra.atlas.exploration.coverage.unknownKnown",
+        )}</p>
+      </Show>
     </div>
   )
 }

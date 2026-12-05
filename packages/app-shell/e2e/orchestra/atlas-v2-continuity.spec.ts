@@ -41,6 +41,33 @@ function replaceSnapshot(h: CaptureHarness, snapshot: typeof syntheticSnapshot, 
   h.fixture.provenance.declaration += ` ${declaration}`
 }
 
+async function refreshAnotherReading(h: CaptureHarness) {
+  const manifestId = "synthetic-ui-manifest-other-reading"
+  replaceSnapshot(h, {
+    ...syntheticSnapshot,
+    gen: syntheticSnapshot.gen + 1,
+    readManifest: {
+      ...syntheticManifest,
+      manifestId,
+      code: { ...syntheticManifest.code!, revision: "4444444444444444444444444444444444444444" },
+    },
+    catalog: { ...syntheticSnapshot.catalog!, manifestId },
+    facts: syntheticSnapshot.facts.map((fact) => fact.key === SYNTHETIC.fact
+      ? { ...fact, claim: "CURRENT READING ONLY: this replacement claim must not overwrite a retained fact." } : fact),
+  }, "This scenario changes the synthetic manifest, code revision and one fact claim while retaining identical code paths. Historical evidence must remain bound to its original reading; equal paths do not establish compatibility.")
+  await h.page.locator("main.atw-main").focus()
+  await h.page.keyboard.press("g")
+  await h.page.keyboard.press("a")
+  const refresh = h.surface("activity-workspace").getByRole("button", { name: "Atualizar leitura", exact: true })
+  await expect(refresh).toBeEnabled()
+  await refresh.click()
+  await expect(h.workspace).toHaveAttribute("data-manifest-id", manifestId)
+  await expect(refresh).toBeEnabled()
+  await h.page.goBack()
+  await expect(h.workspace).toHaveAttribute("data-manifest-id", manifestId)
+  return manifestId
+}
+
 test("Atlas keeps an explicitly chosen target before preparation and lets the default follow scope @production-channel", async ({ page }, testInfo) => {
   await withAtlas(page, testInfo, async (h) => {
     await h.go("explore", { surface: "map", mapMode: "list" })
@@ -170,7 +197,12 @@ test("Atlas returns from source to the same fact reading, position and source co
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
     await inspector.getByRole("button", { name: /^Fatos e candidatos/ }).click()
     const factRow = inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`)
-    await factRow.click()
+    await factRow.scrollIntoViewIfNeeded()
+    await factRow.focus()
+    const readerBody = inspector.locator(".atv-inspector-body")
+    const readerTop = await readerBody.evaluate((element) => element.scrollTop)
+    expect(readerTop).toBeGreaterThan(0)
+    await factRow.press("Enter")
     const panel = h.workspace.locator(".atw-inspector")
     const fact = panel.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
     const body = panel.locator(".atw-panel-body")
@@ -205,6 +237,7 @@ test("Atlas returns from source to the same fact reading, position and source co
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
     await expect(inspector.getByRole("button", { name: /^Fatos e candidatos/ })).toHaveAttribute("aria-pressed", "true")
     await expect(factRow).toBeFocused()
+    await expect.poll(async () => Math.abs((await readerBody.evaluate((element) => element.scrollTop)) - readerTop)).toBeLessThanOrEqual(1)
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     h.journeys.push("source-fact-reader-position-and-focus")
   })
@@ -232,16 +265,21 @@ test("Atlas keeps the executed query and edited form through semantic map naviga
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.consumer)
     await expect(inspector.getByRole("heading", { name: "atlas.ts", exact: true })).toBeFocused()
     h.identities({ object: SYNTHETIC.consumer, target: SYNTHETIC.scope, execution, queryScope: "." })
+    await h.surface("explorer").getByRole("button", { name: "Lista", exact: true }).click()
+    await expect(h.surface("explorer")).toHaveAttribute("data-presentation", "list")
+    await expect(h.workspace.locator(".atw-origin-return")).toBeVisible()
     await h.workspace.locator(".atw-origin-return").getByRole("button", { name: "Voltar para Consultas", exact: true }).click()
     await expect(page).toHaveURL(origin)
     await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.anchor)
     await expect(queries.getByRole("combobox", { name: "Escopo", exact: true })).toHaveValue(".")
     await expect(queries.getByRole("combobox", { name: "Profundidade da busca", exact: true })).toHaveValue("1")
+    await expect(queries.getByRole("combobox", { name: "Profundidade da busca", exact: true }).locator("option:checked")).toHaveText("Até 1 relação")
     await expect(queries.locator("[data-atlas-query-unexecuted]")).toBeVisible()
     await expect(selected).toBeFocused()
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(1)
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
-    await h.capture("continuity-query-map-return", queries)
+    await h.returnedFocus()
+    await h.capture("continuity-query-map-return", queries, { preserveViewport: true })
     h.journeys.push("executed-result-edited-form-map-return")
   })
 })
@@ -259,13 +297,18 @@ test("Atlas expands a scoped search explicitly and restores its origin @producti
     await expand.click()
     h.identities({ scope: ".", mapFilter: "README.md", mapMode: "list", target: SYNTHETIC.scope })
     await expect(explorer.locator('article[data-node-id="README.md"]')).toBeVisible()
+    await explorer.getByRole("button", { name: "Mapa", exact: true }).click()
+    await expect(explorer).toHaveAttribute("data-presentation", "map")
+    await expect(h.workspace.locator(".atw-origin-return")).toBeVisible()
     await h.workspace.locator(".atw-origin-return").getByRole("button", { name: "Voltar para a busca em atlas", exact: true }).click()
     await expect(page).toHaveURL(origin)
+    await expect(explorer).toHaveAttribute("data-presentation", "list")
     await expect(search).toHaveValue("README.md")
     await expect(search).toBeFocused()
     await expect(explorer.locator('article[data-node-id="README.md"]')).toHaveCount(0)
     await expect(expand).toBeEnabled()
-    await h.capture("continuity-scoped-search-return", explorer)
+    await h.returnedFocus()
+    await h.capture("continuity-scoped-search-return", explorer, { preserveViewport: true })
     h.journeys.push("scoped-search-repository-return")
   })
 })
@@ -302,5 +345,196 @@ test("Atlas palette and legacy links have canonical Map, List and Library destin
     }
     await h.capture("continuity-canonical-destinations", h.surface("explorer"))
     h.journeys.push("palette-map-list-library-and-legacy-destinations")
+  })
+})
+
+test("Atlas keeps historical query objects readable without locating them in a newer map @production-channel", async ({ page }, testInfo) => {
+  await withAtlas(page, testInfo, async (h) => {
+    await h.go("queries", { mode: "dependents", queryScope: SYNTHETIC.anchor })
+    const queries = h.surface("queries-workspace")
+    await queries.getByRole("button", { name: "Executar leitura", exact: true }).click()
+    const answer = queries.locator(".atv-answer")
+    const object = answer.locator(`article[data-node-id="${SYNTHETIC.consumer}"] button.atv-node-select`)
+    await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.anchor)
+    await expect(object).toBeEnabled()
+    const execution = new URL(page.url()).searchParams.get("execution")
+    expect(execution).toBeTruthy()
+    const origin = page.url()
+    await refreshAnotherReading(h)
+    await expect(page).toHaveURL(origin)
+    await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.anchor)
+    await expect(object).toBeDisabled()
+    await expect(answer.locator(`[data-node-id="${SYNTHETIC.consumer}"]`).locator("..").locator("[data-atlas-location-unavailable]"))
+      .toHaveAttribute("data-atlas-location-unavailable", "incompatible-reading")
+    await expect(queries).toContainText("Este resultado preserva uma leitura anterior.")
+    await expect(h.surface("explorer")).toHaveCount(0)
+    h.identities({ execution, object: null, queryScope: SYNTHETIC.anchor })
+    expect(syntheticSnapshot.catalog!.nodes.some((node) => node.id === SYNTHETIC.consumer)).toBe(true)
+    expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(1)
+    await h.capture("continuity-historical-query-location-blocked", queries)
+    h.journeys.push("historical-result-does-not-locate-equal-path-in-current-map")
+  })
+})
+
+test("Atlas keeps a retained fact and source bound to their old reading after refresh @production-channel", async ({ page }, testInfo) => {
+  await withAtlas(page, testInfo, async (h) => {
+    await h.go("queries", { mode: "facts", queryScope: SYNTHETIC.scope })
+    const queries = h.surface("queries-workspace")
+    await queries.getByRole("button", { name: "Executar leitura", exact: true }).click()
+    const resultFact = queries.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`)
+    await expect(resultFact).toBeEnabled()
+    await resultFact.click()
+    const panel = h.workspace.locator(".atw-inspector")
+    const fact = panel.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+    const locate = fact.getByRole("button", { name: "Localizar no mapa", exact: true })
+    const source = fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })
+    await expect(locate).toBeEnabled()
+    await source.click()
+    await expect(h.surface("source-reader")).toBeVisible()
+    const sourceUrl = page.url()
+    await refreshAnotherReading(h)
+    await expect(page).toHaveURL(sourceUrl)
+    await expect(h.surface("source-reader")).toBeVisible()
+    h.identities({ sourceRead: SYNTHETIC.manifest, sourceRevision: SYNTHETIC.head, factRead: SYNTHETIC.manifest })
+    await panel.getByRole("button", { name: "Voltar para a afirmação", exact: true }).click()
+    await expect(fact.getByRole("heading", { level: 2 })).toHaveText("A navegação preserva escopo, seleção e leitura como identidades independentes.")
+    await expect(locate).toBeDisabled()
+    await expect(fact.locator("[data-atlas-location-unavailable]")).toHaveAttribute("data-atlas-location-unavailable", "incompatible-reading")
+    await expect(source).toBeEnabled()
+    await expect(source).toBeFocused()
+    h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, object: null })
+    await source.click()
+    await expect(h.surface("source-reader")).toBeVisible()
+    await panel.getByRole("button", { name: "Voltar para a afirmação", exact: true }).click()
+    await expect(locate).toBeDisabled()
+    await expect(fact).not.toContainText("CURRENT READING ONLY")
+    await expect(h.surface("explorer")).toHaveCount(0)
+    expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(1)
+    await h.capture("continuity-historical-fact-location-blocked", fact)
+    h.journeys.push("retained-fact-source-reading-after-refresh")
+  })
+})
+
+test("Atlas binds a direct fact link before a source round trip can encounter a newer reading @production-channel", async ({ page }, testInfo) => {
+  await withAtlas(page, testInfo, async (h) => {
+    await h.go("fact", {}, SYNTHETIC.fact)
+    const factPage = h.surface("fact-page")
+    const fact = factPage.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+    await expect(fact).toBeVisible()
+    h.identities({ factRead: SYNTHETIC.manifest })
+    await fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true }).click()
+    await expect(h.surface("source-reader")).toBeVisible()
+    await refreshAnotherReading(h)
+    await expect(h.surface("source-reader")).toBeVisible()
+    await h.workspace.locator(".atw-panel-head").getByRole("button", { name: "Voltar para a afirmação", exact: true }).click()
+    await expect(fact).toHaveCount(0)
+    await expect(factPage.getByRole("status")).toContainText("Esta leitura registrada não está mais disponível")
+    await expect(factPage).not.toContainText("CURRENT READING ONLY")
+    await expect(factPage.locator(".atw-source-data code").filter({ hasText: SYNTHETIC.manifest })).toHaveText(SYNTHETIC.manifest)
+    h.identities({ factRead: SYNTHETIC.manifest, source: null, object: null })
+    await expect(factPage.getByRole("button", { name: "Localizar no mapa", exact: true })).toHaveCount(0)
+    await h.capture("continuity-direct-fact-reading-bound", factPage)
+    h.journeys.push("direct-fact-link-does-not-rebind-after-refresh")
+  })
+})
+
+test("Atlas distinguishes homonymous preview and next-target paths at the decision @production-channel", async ({ page }, testInfo) => {
+  await withAtlas(page, testInfo, async (h) => {
+    const preview = `${SYNTHETIC.scope}/index.ts`
+    const next = `${SYNTHETIC.scope}/v2/index.ts`
+    const template = syntheticSnapshot.catalog!.nodes.find((node) => node.id === SYNTHETIC.anchor)!
+    const additions = [preview, next].map((path) => ({
+      ...template, id: path, path, label: "index.ts", parentId: path.slice(0, path.lastIndexOf("/")), dependencyId: path,
+    }))
+    replaceSnapshot(h, {
+      ...syntheticSnapshot,
+      catalog: {
+        ...syntheticSnapshot.catalog!,
+        nodes: [...syntheticSnapshot.catalog!.nodes, ...additions],
+        edges: [...syntheticSnapshot.catalog!.edges, ...additions.map((node) => ({
+          from: node.parentId, to: node.id, relation: "contains" as const, source: "git-index" as const,
+        }))],
+      },
+    }, "This scenario adds two synthetic files named index.ts under distinct existing directories to qualify preview/target disambiguation; no native index or preparation evidence is implied.")
+    await h.go("explore", { surface: "map", mapMode: "list", target: preview })
+    await h.workspace.locator(".atw-prepare").click()
+    const preparation = h.surface("host-preparation")
+    await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
+    await expect(preparation.getByLabel("Contexto a entregar", { exact: true })).toBeVisible()
+    await h.closePanel()
+    const explorer = h.surface("explorer")
+    const inspector = h.surface("inspector")
+    await explorer.locator(`article[data-node-id="${SYNTHETIC.scope}/v2"] button.atv-node-select`).click()
+    await inspector.getByRole("button", { name: "Entrar no escopo", exact: true }).click()
+    await expect(explorer.getByRole("searchbox", { name: "Buscar em v2", exact: true })).toBeEditable()
+    await explorer.locator(`article[data-node-id="${next}"] button.atv-node-select`).click()
+    await inspector.getByRole("button", { name: "Usar como alvo do contexto", exact: true }).click()
+    const continuePreview = h.workspace.locator(".atw-prepare")
+    await expect(continuePreview).toHaveAccessibleName(`Continuar prévia de ${preview}`)
+    await expect(continuePreview).toHaveAttribute("title", `Continuar prévia de ${preview}`)
+    await continuePreview.click()
+    await expect(preparation).toHaveAttribute("data-preparation-target", preview)
+    await expect(preparation.locator("[data-preparation-target-identities] dd code")).toHaveText([preview, next])
+    const replace = preparation.getByRole("button", { name: `Descartar a prévia de ${preview} e preparar ${next}`, exact: true })
+    await expect(replace).toBeEnabled()
+    h.identities({ target: next, prepare: preview, preparedRead: SYNTHETIC.manifest })
+    await h.capture("continuity-homonymous-preview-target", preparation)
+    await replace.click()
+    await expect(preparation).toHaveAttribute("data-preparation-target", next)
+    expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
+    expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+    h.journeys.push("homonymous-preview-and-target-are-disambiguated")
+  })
+})
+
+test("Atlas abandons a pending query response when history restores an earlier execution @production-channel", async ({ page }, testInfo) => {
+  await withAtlas(page, testInfo, async (h) => {
+    await h.go("queries", { mode: "facts", queryScope: SYNTHETIC.anchor })
+    const queries = h.surface("queries-workspace")
+    const answer = queries.locator(".atv-answer")
+    await queries.getByRole("button", { name: "Executar leitura", exact: true }).click()
+    await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.anchor)
+    await expect(queries.getByRole("button", { name: "Editar consulta", exact: true })).toBeEnabled()
+    const executionA = new URL(page.url()).searchParams.get("execution")
+    expect(executionA).toBeTruthy()
+    await queries.getByRole("button", { name: "Editar consulta", exact: true }).click()
+    await queries.getByRole("combobox", { name: "Escopo", exact: true }).selectOption(".")
+    const originA = page.url()
+    await queries.getByRole("button", { name: "Executar leitura", exact: true }).click()
+    await expect(answer).toHaveAttribute("data-result-scope", ".")
+    await expect(queries.getByRole("button", { name: "Editar consulta", exact: true })).toBeEnabled()
+    const executionB = new URL(page.url()).searchParams.get("execution")
+    expect(executionB).not.toBe(executionA)
+    await queries.getByRole("button", { name: "Editar consulta", exact: true }).click()
+    await queries.getByRole("combobox", { name: "Leitura", exact: true }).selectOption("dependents")
+    const held = h.fixture.holdNext("POST", "/api/atlas/workspace/query")
+    try {
+      await queries.getByRole("button", { name: "Executar leitura", exact: true }).click()
+      const request = await held.requested
+      const executionC = (request.body as { executionId: string }).executionId
+      expect(executionC).toBeTruthy()
+      expect(executionC).not.toBe(executionA)
+      await expect(answer).toHaveAttribute("aria-busy", "true")
+      const aborted = page.waitForEvent("requestfailed", {
+        predicate: (request) => new URL(request.url()).pathname === "/api/atlas/workspace/query"
+          && (request.postDataJSON() as { executionId: string }).executionId === executionC,
+      })
+      await page.goBack()
+      await expect(page).toHaveURL(originA)
+      await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.anchor)
+      await expect(answer).toHaveAttribute("aria-busy", "false")
+      held.release()
+      await aborted
+      await expect.poll(() => request.responseDigest).toBeTruthy()
+      await expect(page).toHaveURL(originA)
+      await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.anchor)
+      h.identities({ execution: executionA })
+      await expect(answer.locator(`article[data-node-id="${SYNTHETIC.consumer}"]`)).toHaveCount(0)
+      expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(3)
+      await h.capture("continuity-pending-query-history-return", queries)
+      h.journeys.push("pending-query-c-cannot-replace-restored-execution-a")
+    } finally {
+      held.release()
+    }
   })
 })

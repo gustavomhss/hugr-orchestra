@@ -5,10 +5,11 @@ import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
 import { ExplorerNodeCard } from "./explorer-node-card"
 import { ExplorerObjectInspector } from "./exploration-inspector"
+import { AtlasIdentityValue } from "./exploration-identity"
 import { ExplorerObjectRelations, ExplorerPagination, ExplorerRelations } from "./exploration-relations"
 import { createExplorerMap } from "./exploration-map"
 import { EXPLORER_DETAIL_LEVELS, explorerPage, projectExplorerRelations, searchExplorerNodes } from "./exploration"
-import { NodeKind, nodeIcon, ReadContext, SourceLink } from "./read-context"
+import { NodeKind, nodeIcon, ReadContext, RelationCoverage, SourceLink } from "./read-context"
 import type { AtlasExplorerNode, AtlasExplorerProps } from "./types"
 import type { ExplorerDetailLevel, ExplorerIntegration, ExplorerLane, ExplorerReaderState } from "./exploration"
 import "./atlas-v2.css"
@@ -22,6 +23,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
   const language = useLanguage()
   const markerId = `atlas-arrow-${createUniqueId()}`
   const searchScopeId = `atlas-search-scope-${createUniqueId()}`
+  const unavailableHeadingId = `atlas-unavailable-object-${createUniqueId()}`
   let relationOpener: HTMLElement | SVGElement | undefined
   let relationButton: HTMLButtonElement | undefined
   const readingStates = props.readerStateCache ?? new Map<string, ExplorerReaderState>()
@@ -49,7 +51,13 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
   )
   const relations = () => projection().relations
   const selectedEdge = createMemo(() => relations().find((edge) => edge.id === selectedRelation()))
-  const selectedNode = () => view.activeNode ?? props.selection?.node.id
+  const selectedNode = () => props.requestedObjectId ?? view.activeNode ?? props.selection?.node.id
+  const unavailableObject = createMemo(() => {
+    const id = props.requestedObjectId
+    if (!id || props.selection || selectedRelation() || props.loading || props.error || props.getDetail?.(id)) return
+    return id
+  })
+  const inspecting = () => !!props.selection || !!selectedRelation() || !!unavailableObject()
   const mapNodes = createMemo(() => {
     const candidates = (["inside", "consumers", "dependencies"] as const).flatMap((name) =>
       explorerPage(props[name], view.pages[name]).items.map((node) => ({ node, id: node.id, lane: name })),
@@ -63,7 +71,8 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     setView("focusKey", undefined)
   })
   createEffect(() => {
-    if (props.selection) setView("activeNode", props.selection.node.id)
+    const id = props.requestedObjectId ?? props.selection?.node.id
+    if (id) setView("activeNode", id)
   })
   const searching = () => !!filter().trim()
   const search = createMemo(() => searchExplorerNodes(props.catalogNodes ?? visible(), props.scope.id, filter()))
@@ -102,7 +111,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     revision: () => props.read.revision,
     selection: selectedNode,
     nodes: mapNodes,
-    inspecting: () => !!props.selection || !!selectedRelation(),
+    inspecting,
     selectedRelation,
     presentation,
     detailLevel,
@@ -118,12 +127,16 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     viewportCache: props.viewportCache,
   })
   const zoomPercent = () => map.view.camera.k < 0.01 ? Math.round(map.view.camera.k * 1000) / 10 : Math.round(map.view.camera.k * 100)
-  const exclusiveReading = () => map.view.narrow && (!!props.selection || !!selectedRelation())
-  const returnLabel = () => exclusiveReading() ? language.t(searching()
+  const exclusiveReading = () => map.view.narrow && inspecting()
+  const explorerReturnLabel = () => language.t(searching()
     ? "orchestra.atlas.exploration.reader.returnResults"
     : presentation() === "list" ? "orchestra.atlas.exploration.reader.returnList"
-      : "orchestra.atlas.exploration.reader.returnMap") : undefined
+      : "orchestra.atlas.exploration.reader.returnMap")
+  const returnLabel = () => exclusiveReading() ? explorerReturnLabel() : undefined
   const readingKey = (id: string) => JSON.stringify([props.read.manifestId, props.read.revision, id])
+  createEffect(() => {
+    if (unavailableObject()) map.focusInspector()
+  })
 
   function saveReadingState(state: ExplorerReaderState, id: string, revision?: string, manifestId?: string) {
     readingStates.set(JSON.stringify([manifestId, revision, id]), state)
@@ -279,7 +292,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
   }
 
   const readerEntry = () => (
-    <Show when={props.selection && !exclusiveReading()}>
+    <Show when={(props.selection || unavailableObject()) && !exclusiveReading()}>
       <button type="button" class="atv-reader-entry" onClick={map.focusInspector}>
         <Icon name="arrow" />
         {language.t("orchestra.atlas.exploration.reader.enter")}
@@ -487,7 +500,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
           )}
         </Show>
       </div>
-      <div class="atv-workspace" classList={{ "has-inspector": !!props.selection || !!selectedRelation() }}>
+      <div class="atv-workspace" classList={{ "has-inspector": inspecting() }}>
         <main class="atv-map-area" ref={map.registerMap} inert={exclusiveReading()} aria-hidden={exclusiveReading() ? "true" : undefined}>
           <div class="atv-map-toolbar">
             <div class="atv-toolbar-start">
@@ -773,104 +786,153 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                   </For>
                 </div>
                 </Show>
-                <div class="atv-map-camera" role="group" aria-label={language.t("orchestra.atlas.exploration.canvas.navigation")}>
-                  <button type="button" onClick={() => map.zoom(1 / 1.2)} aria-label={language.t("orchestra.workflows.canvas.zoomOut")} title={language.t("orchestra.workflows.canvas.zoomOut")}>
-                    <Icon name="minus" />
-                  </button>
-                  <output aria-label={language.t("orchestra.atlas.exploration.canvas.zoom", { percent: zoomPercent() })}>
-                    {zoomPercent()}%
-                  </output>
-                  <button type="button" onClick={() => map.zoom(1.2)} aria-label={language.t("orchestra.workflows.canvas.zoomIn")} title={language.t("orchestra.workflows.canvas.zoomIn")}>
-                    <Icon name="plus" />
-                  </button>
-                  <span class="atv-map-camera-divider" aria-hidden="true" />
-                  <button type="button" class="atv-map-fit" onClick={map.resetViewport} aria-label={language.t("orchestra.atlas.exploration.canvas.fit")} title={language.t("orchestra.atlas.exploration.canvas.fit")}>
-                    <Icon name="expand" />
-                    <span>{language.t("orchestra.atlas.exploration.canvas.fit")}</span>
-                  </button>
-                  <Show when={map.view.camera.k < 1}>
-                    <button type="button" class="atv-map-restore-reading" onClick={map.restoreReading}>
-                      {language.t("orchestra.atlas.exploration.canvas.restoreReading")}
-                    </button>
-                  </Show>
-                  <button type="button" onClick={map.fitSelection} disabled={!selectedNode() && !selectedEdge()} aria-label={language.t("orchestra.atlas.exploration.canvas.focus")} title={language.t("orchestra.atlas.exploration.canvas.focus")}>
-                    <Icon name="pin" />
-                  </button>
-                </div>
               </Show>
-              <footer class="atv-map-footer">
-                <details
-                  class="atv-map-guide"
-                  onKeyDown={(event) => {
-                    if (event.key !== "Escape" || !event.currentTarget.open) return
-                    event.preventDefault()
-                    event.stopPropagation()
-                    event.currentTarget.open = false
-                    event.currentTarget.querySelector("summary")?.focus({ preventScroll: true })
-                  }}
-                >
-                  <summary title={language.t("orchestra.atlas.v2.map.legend")}>
-                    <Icon name="relations" />
-                    <span>{language.t("orchestra.atlas.v2.map.direction")}</span>
-                    <Icon name="info" />
-                  </summary>
-                  <div class="atv-map-guide-content">
-                    <p>{language.t("orchestra.atlas.v2.map.legend")}</p>
-                    <dl class="atv-map-guide-counts">
-                      <div><dt>{language.t("orchestra.atlas.v2.consumers")}</dt><dd>{props.consumers.length}</dd></div>
-                      <div><dt>{language.t("orchestra.atlas.v2.dependencies")}</dt><dd>{props.dependencies.length}</dd></div>
-                    </dl>
-                    <Show when={presentation() === "map"}>
-                      <p>{language.t("orchestra.atlas.exploration.canvas.instructions")}</p>
-                      <p>{language.t("orchestra.atlas.exploration.canvas.dependenciesOnly")}</p>
+              <div class="atv-map-dock">
+                <Show when={presentation() === "map"}>
+                  <div class="atv-map-camera" role="group" aria-label={language.t("orchestra.atlas.exploration.canvas.navigation")}>
+                    <button type="button" onClick={() => map.zoom(1 / 1.2)} aria-label={language.t("orchestra.workflows.canvas.zoomOut")} title={language.t("orchestra.workflows.canvas.zoomOut")}>
+                      <Icon name="minus" />
+                    </button>
+                    <output aria-label={language.t("orchestra.atlas.exploration.canvas.zoom", { percent: zoomPercent() })}>
+                      {zoomPercent()}%
+                    </output>
+                    <button type="button" onClick={() => map.zoom(1.2)} aria-label={language.t("orchestra.workflows.canvas.zoomIn")} title={language.t("orchestra.workflows.canvas.zoomIn")}>
+                      <Icon name="plus" />
+                    </button>
+                    <span class="atv-map-camera-divider" aria-hidden="true" />
+                    <button type="button" class="atv-map-fit" onClick={map.resetViewport} aria-label={language.t("orchestra.atlas.exploration.canvas.fit")} title={language.t("orchestra.atlas.exploration.canvas.fit")}>
+                      <Icon name="expand" />
+                      <span>{language.t("orchestra.atlas.exploration.canvas.fit")}</span>
+                    </button>
+                    <Show when={map.view.camera.k < 1}>
+                      <button type="button" class="atv-map-restore-reading" onClick={map.restoreReading}>
+                        {language.t("orchestra.atlas.exploration.canvas.restoreReading")}
+                      </button>
                     </Show>
-                    <Show when={props.read.coverage.classification !== "complete"}>
-                      <p class="atv-map-coverage" data-map-coverage={props.read.coverage.classification}>
-                        {language.t(props.read.coverage.classification === "partial"
-                          ? "orchestra.atlas.exploration.coverage.partialKnown"
-                          : "orchestra.atlas.exploration.coverage.unknownKnown")}
-                      </p>
-                    </Show>
-                    <Show when={projection().collapsed > 0}>
-                      <p>
-                        {language.plural("orchestra.atlas.exploration.relations.collapsed", projection().collapsed, {
-                          n: projection().collapsed,
-                        })}
-                      </p>
-                    </Show>
-                    <Show when={projection().omitted > 0}>
-                      <p>
-                        {language.plural("orchestra.atlas.exploration.relations.omitted", projection().omitted, {
-                          n: projection().omitted,
-                        })}
-                      </p>
-                    </Show>
+                    <button type="button" onClick={map.fitSelection} disabled={!selectedNode() && !selectedEdge()} aria-label={language.t("orchestra.atlas.exploration.canvas.focus")} title={language.t("orchestra.atlas.exploration.canvas.focus")}>
+                      <Icon name="pin" />
+                    </button>
                   </div>
-                </details>
-                <span class="atv-map-counts">
-                  <span>
-                    {language.t("orchestra.atlas.v2.consumers")} <b>{props.consumers.length}</b>
-                  </span>
-                  <span>
-                    {language.t("orchestra.atlas.v2.dependencies")} <b>{props.dependencies.length}</b>
-                  </span>
-                  <Show when={props.read.coverage.classification !== "complete"}>
-                    <span class="atv-map-coverage-state">
-                      <Icon name={props.read.coverage.classification === "partial" ? "warning" : "info"} />
-                      {language.t(props.read.coverage.classification === "partial"
-                        ? "orchestra.atlas.v2.coverage.partial"
-                        : "orchestra.atlas.v2.coverage.unknown")}
+                </Show>
+                <footer class="atv-map-footer">
+                  <details
+                    class="atv-map-guide"
+                    onKeyDown={(event) => {
+                      if (event.key !== "Escape" || !event.currentTarget.open) return
+                      event.preventDefault()
+                      event.stopPropagation()
+                      event.currentTarget.open = false
+                      event.currentTarget.querySelector("summary")?.focus({ preventScroll: true })
+                    }}
+                  >
+                    <summary title={language.t("orchestra.atlas.v2.map.legend")}>
+                      <Icon name="relations" />
+                      <span>{language.t("orchestra.atlas.v2.map.direction")}</span>
+                      <Icon name="info" />
+                    </summary>
+                    <div class="atv-map-guide-content">
+                      <p>{language.t("orchestra.atlas.v2.map.legend")}</p>
+                      <dl class="atv-map-guide-counts">
+                        <div><dt>{language.t("orchestra.atlas.v2.consumers")}</dt><dd>{props.consumers.length}</dd></div>
+                        <div><dt>{language.t("orchestra.atlas.v2.dependencies")}</dt><dd>{props.dependencies.length}</dd></div>
+                      </dl>
+                      <Show when={presentation() === "map"}>
+                        <p>{language.t("orchestra.atlas.exploration.canvas.instructions")}</p>
+                        <p>{language.t("orchestra.atlas.exploration.canvas.dependenciesOnly")}</p>
+                      </Show>
+                      <Show when={props.read.coverage.classification !== "complete"}>
+                        <p class="atv-map-coverage" data-map-coverage={props.read.coverage.classification}>
+                          {language.t(props.read.coverage.classification === "partial"
+                            ? "orchestra.atlas.exploration.coverage.partialKnown"
+                            : "orchestra.atlas.exploration.coverage.unknownKnown")}
+                        </p>
+                      </Show>
+                      <Show when={projection().collapsed > 0}>
+                        <p>
+                          {language.plural("orchestra.atlas.exploration.relations.collapsed", projection().collapsed, {
+                            n: projection().collapsed,
+                          })}
+                        </p>
+                      </Show>
+                      <Show when={projection().omitted > 0}>
+                        <p>
+                          {language.plural("orchestra.atlas.exploration.relations.omitted", projection().omitted, {
+                            n: projection().omitted,
+                          })}
+                        </p>
+                      </Show>
+                    </div>
+                  </details>
+                  <span class="atv-map-counts">
+                    <span>
+                      {language.t("orchestra.atlas.v2.consumers")} <b>{props.consumers.length}</b>
                     </span>
-                  </Show>
-                </span>
-              </footer>
+                    <span>
+                      {language.t("orchestra.atlas.v2.dependencies")} <b>{props.dependencies.length}</b>
+                    </span>
+                  </span>
+                  <RelationCoverage coverage={props.read.coverage} compact />
+                </footer>
+              </div>
             </Show>
           </Show>
         </main>
         <Show
           when={selectedRelation()}
           fallback={
-            <Show when={props.selection}>
+            <Show when={props.selection} fallback={
+              <Show when={unavailableObject()}>
+                {(id) => (
+                  <aside
+                    class="atv-inspector"
+                    data-atlas-v2="object-unavailable"
+                    data-requested-object={id()}
+                    aria-labelledby={unavailableHeadingId}
+                    onKeyDown={(event) => {
+                      if (event.key !== "Escape") return
+                      event.preventDefault()
+                      event.stopPropagation()
+                      map.closeUnavailable()
+                    }}
+                  >
+                    <header class="atv-inspector-top">
+                      <button type="button" class="atv-inspector-return" onClick={map.closeUnavailable}>
+                        <Icon name="back" />
+                        <span>{explorerReturnLabel()}</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="atv-inline-icon"
+                        aria-label={language.t("orchestra.atlas.v2.inspector.close")}
+                        onClick={map.closeUnavailable}
+                      >
+                        <Icon name="close" />
+                      </button>
+                    </header>
+                    <div class="atv-inspector-body">
+                      <div class="atv-inspector-heading">
+                        <h2 id={unavailableHeadingId} tabindex="-1" ref={map.registerHeading}>
+                          {language.t("orchestra.atlas.exploration.unavailable.title")}
+                        </h2>
+                        <p class="atv-note" role="status">
+                          {language.t("orchestra.atlas.exploration.unavailable.description")}
+                        </p>
+                      </div>
+                      <section class="atv-inspector-section">
+                        <h3>{language.t("orchestra.atlas.exploration.unavailable.identity")}</h3>
+                        <AtlasIdentityValue
+                          label={language.t("orchestra.atlas.exploration.unavailable.identity")}
+                          value={id()}
+                        />
+                      </section>
+                      <section class="atv-inspector-section">
+                        <ReadContext read={props.read} onOpenSource={props.onOpenSource} compact />
+                      </section>
+                    </div>
+                  </aside>
+                )}
+              </Show>
+            }>
               {(detail) => (
                 <ExplorerObjectInspector
                   detail={detail()}
@@ -884,6 +946,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                   relationships={
                     <ExplorerObjectRelations
                       node={detail().node}
+                      coverage={props.read.coverage}
                       nativeEdges={props.catalogEdges}
                       nodes={nodes()}
                       onSelectRelation={(id) => selectRelation(id, true)}

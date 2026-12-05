@@ -475,8 +475,16 @@ export function AtlasHostPreparation(props: {
             <div>
               <strong>{language.t("orchestra.atlas.workspace.previewAndTarget", { preview: targetName(), target: next().name })}</strong>
               <p>{language.t("orchestra.atlas.workspace.previewKeepsTarget")}</p>
+              <dl class="atw-source-data" data-preparation-target-identities>
+                <dt>{language.t("orchestra.atlas.workspace.previewTarget")}</dt>
+                <dd><code>{target()}</code></dd>
+                <dt>{language.t("orchestra.atlas.workspace.nextTarget")}</dt>
+                <dd><code>{next().id}</code></dd>
+              </dl>
               <Btn
                 label={language.t("orchestra.atlas.workspace.preparationReplace", { preview: targetName(), target: next().name })}
+                ariaLabel={targetName() === next().name
+                  ? language.t("orchestra.atlas.workspace.preparationReplace", { preview: target(), target: next().id }) : undefined}
                 disabled={state.executing || state.preparing || state.uncertain}
                 onClick={() => {
                   props.drafts.delete(state.activeKey)
