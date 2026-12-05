@@ -81,6 +81,9 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
       await expect(inspector).toHaveAttribute("data-selected-id", selected)
       await expect(inspector).toBeInViewport({ ratio: 0.5 })
       await expect(close).toBeInViewport({ ratio: 1 })
+      await expect(inspector.locator(".atv-identity > summary")).toBeInViewport({ ratio: 1 })
+      await expect(inspector.getByRole("button", { name: "Usar como alvo do contexto", exact: true }))
+        .toBeInViewport({ ratio: 1 })
       await expect.poll(async () => {
         const reading = await readInspector(page)
         return {

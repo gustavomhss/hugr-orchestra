@@ -11,6 +11,7 @@
   --atmap-space-node: 16px;
   --atmap-space-canvas: 20px;
   --atmap-space-lane: 32px;
+  --atmap-space-frame: 64px;
   --atmap-control-size: 34px;
   --atmap-control-mobile: 38px;
   --atmap-icon-size: 16px;
@@ -229,6 +230,7 @@
   block-size: max-content;
   gap: var(--atmap-space-lane);
   padding: var(--atmap-space-canvas);
+  padding-block-end: calc(var(--atmap-space-canvas) + var(--atmap-space-frame));
   overflow: visible;
   background-image: radial-gradient(circle, var(--atmap-grid-dot) var(--atmap-grid-dot-size), transparent var(--atmap-grid-dot-size));
   background-size: var(--atmap-grid-size) var(--atmap-grid-size);
@@ -677,10 +679,11 @@
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    flex: 0 1 auto;
+    flex: none;
     min-block-size: 0;
+    max-block-size: max(0px, calc(var(--atv-inspector-height, 100dvh) - var(--atmap-control-size) * 2 - var(--atmap-space-small) * 2 - var(--atmap-space-lane) - var(--atmap-space-canvas) - var(--atmap-line) * 2));
     gap: var(--atmap-space-tight) var(--atmap-space-inline);
-    padding: var(--atmap-space-inline) var(--atmap-space-content);
+    padding: var(--atmap-space-small) var(--atmap-space-content);
     overflow: auto;
     scrollbar-width: thin;
   }
@@ -704,26 +707,37 @@
     grid-row: 3;
   }
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-identity > summary {
-    padding-block: var(--atmap-space-tight);
+    padding-block: calc(var(--atmap-space-tight) / 2);
   }
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > :is(.atv-selection-target, .atv-note, .mx-btn) {
     grid-column: 1 / -1;
   }
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-selection-target {
     gap: var(--atmap-space-small);
-    margin-block-start: var(--atmap-space-tight);
+    margin-block-start: 0;
     padding: var(--atmap-space-small) 0 0;
     border-block-start: var(--atmap-line) solid var(--atv-line);
     border-radius: 0;
     background: none;
     line-height: 1.4;
   }
+  /* The current target remains in the workspace bar; preserve the action in this short reading. */
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-selection-target[data-is-target="false"] > [role="status"] {
+    position: absolute;
+    inline-size: var(--atmap-line);
+    block-size: var(--atmap-line);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-tabs > button {
     min-block-size: var(--atmap-control-size);
     padding-block: var(--atmap-space-small);
+    font-size: var(--orchestra-font-size-sm);
+    white-space: nowrap;
   }
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-body {
-    min-block-size: var(--atmap-space-lane);
+    min-block-size: calc(var(--atmap-space-lane) + var(--atmap-space-canvas));
   }
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-section {
     padding: var(--atmap-space-content);
@@ -734,6 +748,11 @@
   .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-actions > .mx-btn {
     min-block-size: var(--atmap-control-size);
     padding: var(--atmap-space-small);
+  }
+  @container atlas-v2 (max-width: 650px) {
+    .atv-explorer[data-contained="false"] .atv-inspector[data-atlas-v2="inspector"] {
+      position: relative;
+    }
   }
 }
 
