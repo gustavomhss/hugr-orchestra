@@ -1,11 +1,1 @@
-{
-  "schemaVersion": 1,
-  "studyId": "atlas-usage-20261205-r1",
-  "participantId": "P03",
-  "runId": "47578175283",
-  "runAttempt": "1",
-  "commandId": 4,
-  "taskId": null,
-  "action": "screenshot",
-  "value": "Tab"
-}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P03","runId":"47578175283","runAttempt":"1","commandId":5,"taskId":"T1","action":"start"}
