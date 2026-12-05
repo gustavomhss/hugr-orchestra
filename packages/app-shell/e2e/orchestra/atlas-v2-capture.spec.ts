@@ -115,6 +115,25 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await expect(explorer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
             await expect(explorer.locator('.atv-map-positioned-node[data-lane="consumers"] article[data-node-id]')).toHaveCount(1)
           })
+          // Preserve the actual native landing before selection or inspection moves the camera.
+          await page.evaluate(() => document.fonts.ready.then(() => undefined))
+          const initialFile = `atlas-v2-map-native-initial-${width}-${theme}.png`
+          const initialPath = testInfo.outputPath(initialFile)
+          const initialBytes = await page.screenshot({ path: initialPath, fullPage: false, animations: "disabled" })
+          await testInfo.attach(initialFile, { path: initialPath, contentType: "image/png" })
+          await testInfo.attach(initialFile.replace(".png", ".json"), {
+            contentType: "application/json",
+            body: JSON.stringify({
+              file: initialFile, sha256: createHash("sha256").update(initialBytes).digest("hex"),
+              provenance: "isolated-indexed-source-corpus", manifestId: corpus.snapshot.readManifest.manifestId,
+              width, height: 900, theme, adjustedByCapture: false,
+              camera: await explorer.locator(".atv-canvas-scroll").evaluate((element) => ({
+                x: Number((element as HTMLElement).dataset.cameraX),
+                y: Number((element as HTMLElement).dataset.cameraY),
+                k: Number((element as HTMLElement).dataset.cameraK),
+              })),
+            }, null, 2),
+          })
           await select.focus()
           await observe("local-node-selection", async () => {
             await page.keyboard.press("Enter")

@@ -167,7 +167,14 @@ export function createExplorerMap(input: {
   function reveal(ids: readonly string[]) {
     const area = freeFrame()
     const targets = view.positions.filter((node) => ids.includes(node.id))
-    if (!area.usable || !targets.length) return
+    if (!area.usable) return
+    if (input.inspecting() && !manual) {
+      const fitted = fitExplorerView({ x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }, area.size, area.inset)
+      // Keep small graphs readable beside the drawer instead of clipping their
+      // context to reveal one object. A manual camera keeps its chosen scale.
+      if (fitted.k >= 0.65 && fitted.k < view.camera.k) return setCamera(fitted)
+    }
+    if (!targets.length) return
     const union = contentBounds(ids)
     const room = { w: area.size.w - area.inset.left - area.inset.right, h: area.size.h - area.inset.top - area.inset.bottom }
     const node = targets[0]
