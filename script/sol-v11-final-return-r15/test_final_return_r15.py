@@ -84,11 +84,11 @@ class CurrentAuthorityTests(unittest.TestCase):
     def test_verified_control_plan_origin_is_the_current_execution_host(self):
         original = self.package.handoff.reconstruct
         def reconstruct(*args, **kwargs):
-            bundle, bound = original(*args, **kwargs)
+            bound = original(*args, **kwargs)
             current = bound["authority"]
             current["state"]["controlAddendum"] = {"qualified": True}
             current["planCurrentOrigin"] = current["executionHost"]
-            return bundle, bound
+            return bound
         with mock.patch.object(self.package.handoff, "reconstruct", side_effect=reconstruct):
             _, bound = self.package.r15_authority_evidence.checked_bundle(
                 self.package, self.x.links, self.x.evidence, self.x.host, self.x.pins)
