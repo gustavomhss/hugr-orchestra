@@ -9,9 +9,9 @@
 // What it does, exactly:
 //   - JavaScript: a raw-text scan of index.js and npm-names.cjs for the spellings in JS_DENIED. It does not strip
 //     comments or strings, so a denied word in a comment is a false failure. index.js may use its package-name helper.
-//     Other local loads (`require("./x")`, `from "./x"`) are refused because those files would not be read;
-//   - JavaScript also: a `require(` or `import(` whose argument is not a string literal is refused (it loads a file this
-//     check cannot name);
+//     Other relative and absolute local loads are refused because those files would not be read;
+//   - JavaScript also: require() and import() must have exactly one quoted string literal argument. Escaped module
+//     names are refused when the checker cannot otherwise classify them;
 //   - Rust: a binding that depends on the core and Node-API alone can still spawn through `std::process` (or its
 //     `std::os::*::process` extensions), so every path through `std` that reaches a `process` segment is refused, in these
 //     spellings: written out (`std::process::Command`, `std :: process`, `::std::process`), imported through any `use`
@@ -52,10 +52,12 @@ const JS_DENIED = [
   "Bun.spawn", "Bun.$", "Deno.Command", "Deno.run", "Deno.kill", "process.binding", "internalBinding",
   "cluster", "timers/promises", "scheduler.wait", "getBuiltinModule",
 ];
-/** A `require(` or `import(` whose argument is not a string literal: it could load anything, and is not read. */
-const JS_COMPUTED = /\b(?:require|import)\s*\(\s*(?!["'])/;
-const JS_LOCAL = /(?:require\s*\(\s*|\bimport\s*\(\s*|\b(?:from|import)\s+)["'`]\.{1,2}\//;
-const PACKAGE_NAMES_IMPORT = /^\s*const \{ nativePackageName \} = require\("\.\/npm-names\.cjs"\);/;
+const JS_CALL = /\b(?:require|import)\s*\(/g;
+const JS_STRING = String.raw`(["'])((?:(?!\1)[^\\\r\n]|\\[^\r\n])*)\1`;
+const JS_LITERAL_ARGUMENT = new RegExp(String.raw`^\s*${JS_STRING}\s*\)`);
+const JS_STATIC_IMPORT = new RegExp(String.raw`\b(?:from|import)\s*${JS_STRING}`, "g");
+const JS_LOCAL = /^(?:\.{1,2}(?:[\\/]|$)|[\\/]|[a-z]:|file:)/i;
+const PACKAGE_NAMES_IMPORT = /^[ \t]*const \{ nativePackageName \} = require\("\.\/npm-names\.cjs"\);/m;
 const RUST_DENIED = ["tokio::process", "libc", "nix::", "windows_sys", ".kill(", "run_script"];
 const ALLOWED_DEPS = { normal: ["hugr-omni", "napi", "napi-derive"], build: ["napi-build"] };
 
@@ -203,11 +205,18 @@ export function check(root) {
     const file = `${NODE}/${name}`;
     const js = read(root, file);
     scanRaw(file, js, JS_DENIED);
-    js.split("\n").forEach((line, i) => {
-      const remaining = name === "index.js" ? line.replace(PACKAGE_NAMES_IMPORT, "") : line;
-      if (JS_LOCAL.test(remaining)) out.push(`${file}:${i + 1}: loads another local file, which this check does not read`);
-      if (JS_COMPUTED.test(line)) out.push(`${file}:${i + 1}: a require() or import() whose argument is not a string literal loads a file this check cannot name`);
-    });
+    const loads = name === "index.js" ? js.replace(PACKAGE_NAMES_IMPORT, (match) => " ".repeat(match.length)) : js;
+    const where = (index) => `${file}:${loads.slice(0, index).split("\n").length}`;
+    const checkSpecifier = (path, index) => {
+      if (JS_LOCAL.test(path)) out.push(`${where(index)}: loads another local file, which this check does not read`);
+      else if (path.includes("\\")) out.push(`${where(index)}: an escaped module name cannot be checked`);
+    };
+    for (const call of loads.matchAll(JS_CALL)) {
+      const arg = JS_LITERAL_ARGUMENT.exec(loads.slice(call.index + call[0].length));
+      if (arg) checkSpecifier(arg[2], call.index);
+      else out.push(`${where(call.index)}: a require() or import() whose argument is not a string literal loads a file this check cannot name`);
+    }
+    for (const declaration of loads.matchAll(JS_STATIC_IMPORT)) checkSpecifier(declaration[2], declaration.index);
   }
   const { rust, other } = listing(root, `${NODE}/src`);
   if (rust.length === 0) throw new Unreadable(`${NODE}/src: no .rs file found (the scan came back EMPTY)`);

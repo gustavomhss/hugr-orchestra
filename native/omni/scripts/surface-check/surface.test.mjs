@@ -332,8 +332,9 @@ test("binding: more JavaScript process and timer APIs fail, and a require or imp
   ]) expects(binding(js(text)), 1, "index.js:5");
   expects(binding(js('const x = require(__dirname + "/x.js");')), 1, "not a string literal");
   expects(binding(js("const y = await import(name);")), 1, "not a string literal");
+  expects(binding(js('const y = import("node:" + name);')), 1, "not a string literal");
   expects(binding(js("const z = require(`./x.js`);")), 1, "not a string literal");
-  expects(binding(js('const ok = require("node:os");\nconst here = require.resolve(`pkg-${process.arch}`);')), 0);
+  expects(binding(js('const ok = require (\n"node:os"\n);\nconst lazy = import(\x27node:path\x27);\nconst here = require.resolve(`pkg-${process.arch}`);')), 0);
 });
 
 test("binding: a source the check cannot read is refused: a non-Rust file in src, a local require in index.js", () => {
@@ -346,7 +347,9 @@ test("binding: the checked package-name helper cannot hide another load or proce
   const helper = (text) => ({ "bindings/node/npm-names.cjs": (source) => `${source}${text}\n` });
   expects(binding(helper('require("node:child_process");')), 1, "npm-names.cjs:2", "child_process");
   expects(binding(helper("setTimeout(() => {}, 5);")), 1, "npm-names.cjs:2", "setTimeout");
-  expects(binding(helper('require ("./other.cjs");')), 1, "npm-names.cjs:2", "another local file");
+  for (const load of ['require ("./other.cjs");', 'require(\n"../other.cjs"\n);', 'import\n"/other.mjs";', String.raw`require("C:\\other.cjs");`]) {
+    expects(binding(helper(load)), 1, "npm-names.cjs:2", "another local file");
+  }
   expects(binding(helper("require(  name);")), 1, "npm-names.cjs:2", "not a string literal");
   const sameLine = (source) => source.replace('require("./npm-names.cjs");', 'require("./npm-names.cjs"); require("./other.cjs");');
   expects(binding({ "bindings/node/index.js": sameLine }), 1, "index.js:3", "another local file");
