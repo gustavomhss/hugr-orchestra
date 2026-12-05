@@ -1,5 +1,13 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Correções dos cinco perfis — C3 → C6 evidências compiladas
+
+O [registro da rodada](UX-AGENT-FIXES.md) preserva os 36 achados originais, seus 15 grupos e os cinco pareceres C3. A leitura C3 resultou em **24 resolvidos na amostra / 12 parcialmente resolvidos**. C5 ficou em **50/57 na UI**, com sete falhas, e não recebeu pareceres dos cinco perfis. C6 contém quatro caminhos adicionais sobre C5, incluindo a correção do foco do conector e três helpers/specs.
+
+**COMPILAÇÃO CONCLUÍDA:** Os cinco autores classificaram **36/36 achados como resolvidos na amostra C6**. 4/4 seleções executadas em C6 com recibo de aprovação; 2/2 seleções reutilizadas de C5 com prova de igualdade; 5/5 pareceres C6 preservados. A [matriz comparativa](evidence/ux-agent-fixes/FINDINGS-MATRIX.md) e o [agregado portátil](evidence/ux-agent-fixes/qualification.json) distinguem execução, reaproveitamento e revisão estática informada.
+
+T1/T2 permanecem **NOT_VERIFIABLE**, com sucesso e tempo individual **null**; mantém-se a meta de pelo menos 4/5 agentes por tarefa, objeto e evidência corretos, até 240s e sem orientação. O compilador não é um sexto perfil. Aceite visual **USER_REJECTED / OPEN**, global **NOT_GRANTED**, C05 **CLOSED**, desempenho **CLOSED / NOT_CERTIFIED** e meta de 2s **PENDING_ACCEPTANCE**. Sem release ou deploy.
+
 ## UX-FIND R2 — cinco perfis concluídos
 
 Por instrução explícita do usuário, cinco agentes distintos com perfis diferentes

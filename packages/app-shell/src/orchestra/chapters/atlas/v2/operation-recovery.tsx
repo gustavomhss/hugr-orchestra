@@ -86,6 +86,7 @@ export function AtlasOperationRecovery(props: { operationId: string; host: Atlas
           <div style={{ "max-width": "760px" }}>
             <AtlasHostPreparation
               input={value()}
+              project={atlas.model()?.R.project ?? sdk().directory}
               operationId={props.operationId}
               currentManifestId=""
               drafts={drafts}

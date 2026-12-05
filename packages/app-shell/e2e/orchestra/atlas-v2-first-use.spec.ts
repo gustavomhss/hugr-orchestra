@@ -134,7 +134,7 @@ for (const variant of [
       const detail = h.workspace.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
       const confidence = detail.locator(".atv-fact-confidence")
       await expect(confidence).toContainText("T1")
-      await expect(confidence).toContainText("ADVISORY")
+      await expect(detail.locator("details[data-fact-identity]")).toContainText("ADVISORY")
       await expect(confidence).toContainText("Afirmação descritiva")
       await expect(confidence).toContainText("Em dia")
       await expect(confidence).toContainText("Sem prova registrada")

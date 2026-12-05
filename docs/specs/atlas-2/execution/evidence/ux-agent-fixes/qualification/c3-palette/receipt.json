@@ -1,0 +1,35 @@
+{
+  "source": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "snapshot": "22759bcd857283f04915463650634c0ad3e83277",
+  "run": 47462580437,
+  "job": 145491456998,
+  "attempt": 1,
+  "runner": "ubuntu-24.04",
+  "conclusion": "success",
+  "sourceDelta": [
+    ".ci-run.json"
+  ],
+  "runtimeSummary": [
+    "2026-12-05T01:39:13.1584912Z  16 pass",
+    "2026-12-05T01:39:13.1585118Z  0 fail",
+    "2026-12-05T01:39:13.1585807Z  100 expect() calls",
+    "2026-12-05T01:39:13.1586070Z Ran 16 tests across 1 file. [575.00ms]"
+  ],
+  "artifactCount": 0,
+  "logSha256": "79b88bb5aea7c65ddcfbb0d0a532bb1ef67ee1f24ca67f7402ab7053656ad8e3",
+  "requestMatches": true,
+  "counts": {
+    "passed": 16,
+    "failed": 0,
+    "expects": 100
+  },
+  "cleanup": {
+    "id": 145491904796,
+    "conclusion": "success"
+  },
+  "omniControl": {
+    "status": "NOT_APPLICABLE_FOCUSED_TEST",
+    "bootstrapDeclared": true,
+    "positiveSpawnClaimed": false
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+    "sha256": "02ff289c236fac3127439eda703097db700fd36624311143259973643f45b2e3",
+    "matchesHandoff": true
+  },
+  {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+    "sha256": "b0fecff63949030663fb378fd5ca264729e7d8d3f303629a4f8d08721fd4a2d9",
+    "matchesHandoff": true
+  }
+]

@@ -1,7 +1,7 @@
 import { createEffect, createMemo, For, on, onCleanup, Show, Switch, Match } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { AtlasImpactInclusion, AtlasImpactReport } from "@orchestra/schema/atlas-impact"
-import { useLanguage } from "@/context/language"
+import { useLanguage } from "../../../../context/language"
 import { useAtlas } from "../atlas-context"
 import type { AtlasRoute } from "../atlas-route"
 import { Btn } from "../kit/controls"
@@ -14,6 +14,7 @@ import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasSourceReference } from "./types"
 import { ImpactHistoryReads, ImpactHistoryWitness } from "./impact-history"
 import { ImpactRevisionWitness } from "./impact-witness"
+import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
 import "./impact.css"
 
 const CAUSES = [
@@ -263,11 +264,15 @@ export function AtlasImpactWorkspace(props: {
         <label class="atv-field ati-scope">
           <span>{language.t("orchestra.atlas.impact.scope")}</span>
           <input
+            aria-label={language.t("orchestra.atlas.impact.scope")}
             value={state.scope}
             disabled={state.loading}
             list="atlas-impact-scopes"
             onInput={(event) => setState("scope", event.currentTarget.value)}
           />
+          <Show when={state.scope.trim()}>
+            <span class="ati-scope-summary" data-impact-scope-summary><AtlasPathSummary value={state.scope} /></span>
+          </Show>
           <datalist id="atlas-impact-scopes">
             <For
               each={[...props.workspace.nodes.keys()]
@@ -286,6 +291,15 @@ export function AtlasImpactWorkspace(props: {
           onClick={() => void run()}
         />
       </form>
+      <details class="ati-input-identities">
+        <summary>{language.t("orchestra.atlas.impact.inputDetails")}</summary>
+        <p>{language.t("orchestra.atlas.impact.inputNote")}</p>
+        <dl>
+          <div><dt>{language.t("orchestra.atlas.impact.base")}</dt><dd><AtlasIdentityValue label={language.t("orchestra.atlas.impact.base")} value={state.base} /></dd></div>
+          <div><dt>{language.t("orchestra.atlas.impact.head")}</dt><dd><AtlasIdentityValue label={language.t("orchestra.atlas.impact.head")} value={state.head} /></dd></div>
+          <div><dt>{language.t("orchestra.atlas.impact.scope")}</dt><dd><AtlasIdentityValue label={language.t("orchestra.atlas.impact.scope")} value={state.scope} sourcePath /></dd></div>
+        </dl>
+      </details>
       <p class="atn-muted ati-scope-note">{language.t("orchestra.atlas.impact.scopeNote")}</p>
       <Show when={state.loading}>
         <div class="ati-progress" role="status">
@@ -336,27 +350,36 @@ export function AtlasImpactWorkspace(props: {
                   <code title={result().revisions.head}>{result().revisions.head.slice(0, 10)}</code>
                 </div>
               </div>
-              <div class="ati-summary">
-                <span>
-                  <strong>{result().delta.changedUnits.length}</strong>
-                  {language.t("orchestra.atlas.impact.changed")}
-                </span>
-                <span>
-                  <strong>{result().delta.removedUnits.length}</strong>
-                  {language.t("orchestra.atlas.impact.removed")}
-                </span>
-                <span>
-                  <strong>
-                    {
-                      new Set(
-                        result()
-                          .inclusions.filter((entry) => entry.cause === "reverse-dependency")
-                          .map((entry) => entry.subjectRef),
-                      ).size
-                    }
-                  </strong>
-                  {language.t("orchestra.atlas.impact.consumers")}
-                </span>
+              <div class="ati-summary-group">
+                <p class="ati-known-totals">{language.t("orchestra.atlas.impact.knownTotals")}</p>
+                <div class="ati-summary">
+                  <span>
+                    <strong>{result().delta.changedUnits.length}</strong>
+                    {language.t("orchestra.atlas.impact.changed")}
+                  </span>
+                  <span>
+                    <strong>{result().delta.removedUnits.length}</strong>
+                    {language.t("orchestra.atlas.impact.removed")}
+                  </span>
+                  <span>
+                    <strong>
+                      {
+                        new Set(
+                          result()
+                            .inclusions.filter((entry) => entry.cause === "reverse-dependency")
+                            .map((entry) => entry.subjectRef),
+                        ).size
+                      }
+                    </strong>
+                    {language.t("orchestra.atlas.impact.consumers")}
+                  </span>
+                </div>
+                <Show when={result().coverage.comparison.classification !== "complete"}>
+                  <p class="ati-coverage-consequence" data-atlas-impact-coverage>
+                    <strong>{language.t(`orchestra.atlas.v2.coverage.${result().coverage.comparison.classification}`)}</strong>
+                    <span>{language.t("orchestra.atlas.impact.incompleteTotals")}</span>
+                  </p>
+                </Show>
               </div>
               <Btn
                 icon="download"
@@ -374,6 +397,16 @@ export function AtlasImpactWorkspace(props: {
                 }}
               />
             </header>
+            <details class="ati-captured-identities">
+              <summary>{language.t("orchestra.atlas.impact.capturedDetails")}</summary>
+              <dl>
+                <For each={["base", "head"] as const}>
+                  {(side) => <div><dt>{language.t(`orchestra.atlas.impact.${side}`)}</dt><dd>
+                    <AtlasIdentityValue label={language.t(`orchestra.atlas.impact.${side}`)} value={result().revisions[side]} />
+                  </dd></div>}
+                </For>
+              </dl>
+            </details>
             <details class="ati-coverage">
               <summary>
                 <span class="atv-status-dot" data-coverage={result().coverage.comparison.classification} />
@@ -572,7 +605,10 @@ export function AtlasImpactWorkspace(props: {
                       >
                         {subjectLabel(group().kind, group().ref)}
                       </h2>
-                      <code>{group().ref}</code>
+                      <details class="ati-record-identities" data-impact-object-identity>
+                        <summary>{language.t("orchestra.atlas.v2.identity.reference")}</summary>
+                        <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceReference")} value={group().ref} sourcePath={group().kind === "code"} />
+                      </details>
                       <Show when={group().kind !== "code" && group().kind !== "fact"}>
                         <span class="ati-object-kind">{language.t(`orchestra.atlas.impact.kind.${group().kind}`)}</span>
                       </Show>

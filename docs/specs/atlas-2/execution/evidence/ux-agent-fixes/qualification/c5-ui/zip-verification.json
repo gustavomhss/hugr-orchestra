@@ -1,0 +1,16 @@
+{
+  "source": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+  "snapshot": "994b780f48312539087014d8cad137b6104120f6",
+  "artifactId": 15910695748,
+  "runId": 47467879136,
+  "size": 148103287,
+  "digest": "6f71cdd9efda05e379d59b99e11a4521e51f904398bced18667c82fe50b83894",
+  "archive": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/atlas-review-c5-ui-47467879136.zip",
+  "actualSha256": "6f71cdd9efda05e379d59b99e11a4521e51f904398bced18667c82fe50b83894",
+  "actualBytes": 148103287,
+  "members": 673,
+  "uncompressedBytes": 154250281,
+  "verified": true,
+  "safePathsAndTypes": true,
+  "artifactCodeExecuted": false
+}

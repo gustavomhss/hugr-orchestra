@@ -1,0 +1,2743 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Map all five profiles findings to authorized implementation changes and observable closure evidence",
+  "status": "PLANNED_NOT_IMPLEMENTED",
+  "authorization": {
+    "source": "User instruction relayed by coordinator: ok poe fazer tudo o que aponaram",
+    "scope": "Implement all findings through a green merge; no production deployment. This phase creates the matrix and inventories source only."
+  },
+  "basis": {
+    "profiles": 5,
+    "findingCount": 36,
+    "bySeverity": {
+      "alta": 10,
+      "média": 23,
+      "baixa": 3
+    },
+    "deduplicatedChangeGroups": 15,
+    "primaryMappingOnePerFinding": true,
+    "staticReviewPreserved": true,
+    "sources": [
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P01.json",
+        "sha256": "5db03fb7031b22ca1690c0962e20a8dcb5f21530923d36ad90181fdab6632e47",
+        "bytes": 11649
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P01.md",
+        "sha256": "2d3fcc4687db299be6f18b29b55ad52647ea458467df64ce3fb3d87c7e538197",
+        "bytes": 18636
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.json",
+        "sha256": "2a521a2374de5f289b03f5e08bf8401f03b92296831baa6ebfcbf0f77d4bc5c0",
+        "bytes": 15597
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.md",
+        "sha256": "85346ea5647c00137cbe0ae864254ce6925f6de79cc5fa0b7eba3620033ee01d",
+        "bytes": 16912
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P03.json",
+        "sha256": "a172ceab70302b6cbc1bc5d34e99cc8d44a11b3864b68a38b8872cfadc9d2007",
+        "bytes": 18291
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P03.md",
+        "sha256": "d8c66cb0324085cf827c3fd410b2a2ffd5d7ced3e9c6e1f868cb4ad324c99f22",
+        "bytes": 19600
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P04.json",
+        "sha256": "9374bc38e4e90313efc73afdf81049b655b563177fed63765f6c2c02606b17fd",
+        "bytes": 19108
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P04.md",
+        "sha256": "a7cc91f7a0886fe70d06527bf33d360fb75d9da136c84b87f6269ca9668103b3",
+        "bytes": 20532
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P05.json",
+        "sha256": "0fe40bdc86539b6c2ac28828f693dff01aa3e43cb9c7453a8dd99dbd06699750",
+        "bytes": 19570
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P05.md",
+        "sha256": "8e9ac6089cd1fa97c183e3656735c67f050edd823fd40ce9ec7d7e4d1247460a",
+        "bytes": 20153
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-agent-review-docs/docs/specs/atlas-2/execution/UX-AGENT-REVIEW.md",
+        "sha256": "c7c579138ecc1abb11f2ebdc22297eaac044d99b105f08d0d7d41201511b980f",
+        "bytes": 10915
+      }
+    ]
+  },
+  "constraints": [
+    "Remote repository access only through GitHub MCP.",
+    "No Desktop Commander.",
+    "No local product tests, builds, typechecks or product runtime.",
+    "Actions validation uses Linux only; no Windows/macOS runners.",
+    "No remote mutations in this matrix task; coordinator owns later publication.",
+    "Baseline verification signal received; edit only assigned product paths.",
+    "Keep original reviews and gallery unchanged; no fabricated success, timing, execution, authority or language provenance."
+  ],
+  "changes": [
+    {
+      "id": "M01",
+      "title": "Finalidade funcional separada da autoridade da evidência",
+      "implementationPriority": "P1",
+      "primaryFindingIds": [
+        "P01-F01",
+        "P02-F01",
+        "P03-F01",
+        "P05-F01"
+      ],
+      "status": "PLANNED",
+      "change": "Rastrear a origem do texto mostrado em Finalidade e usar somente a finalidade funcional apropriada no mapa, lista e detalhe. Quando ausente, explicitar a ausência e oferecer investigação de fonte; manter autoridade junto ao fato correspondente.",
+      "evidenceBoundary": "A captura prova o aviso no campo funcional, mas não determina se veio da fixture, do conteúdo ou de seleção/fallback no código. Não corrigir apenas o exemplo para ocultar um erro de seleção nem inventar finalidade a partir do nome do arquivo.",
+      "observableClosureCriteria": [
+        {
+          "id": "M01-C1",
+          "criterion": "Registrar a cadeia fixture/fonte → modelo → campo de finalidade e identificar a causa concreta antes de alterá-la.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M01-C2",
+          "criterion": "Com finalidade válida, cartão, lista e detalhe mostram a descrição funcional e uma referência de origem verificável; uma ressalva de autoridade não pode ocupar esse papel.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M01-C3",
+          "criterion": "Sem finalidade funcional disponível, a interface apresenta ausência explícita e uma ação real para investigar; ausência de autoridade continua visível no contexto da evidência.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M01-C4",
+          "criterion": "Um caso significativo distingue descrição funcional, fato de autoridade e objeto sem finalidade; sua verificação roda em Actions, sem lógica duplicada no teste.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-inspector.spec.ts",
+        "atlas-v2-fact-relations.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "navigation_usability — exploração/fatos; caminho exato do seletor deve ser confirmado",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G13",
+        "G47"
+      ],
+      "sourceSeverities": {
+        "alta": 4
+      },
+      "profileIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P05"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Ligação da seção ao código que a implementa",
+      "implementationPriority": "P1",
+      "primaryFindingIds": [
+        "P01-F02",
+        "P02-F02",
+        "P03-F02",
+        "P05-F02"
+      ],
+      "status": "PLANNED",
+      "change": "Verificar e tornar acessível o percurso da seção Responsabilidades ao componente/montador real, com símbolo ou trecho e revisão. Tornar a subtela localizável sem confundir seu objeto documentado com sua implementação; ampliar a evidência do percurso existente se já houver a capacidade.",
+      "evidenceBoundary": "São quatro lacunas formais de amostra, não quatro provas de funcionalidade ausente. T1 também precisa de evidência específica, mas não ganhou um achado adicional na contagem de 36.",
+      "observableClosureCriteria": [
+        {
+          "id": "M02-C1",
+          "criterion": "A partir de Responsabilidades, uma ação com nome inequívoco abre a implementação da própria seção, distinguindo o arquivo analisado do montador.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M02-C2",
+          "criterion": "O destino identifica caminho, símbolo/trecho pertinente e revisão, e a ligação é sustentada por código ou dados reais da leitura; não usar um caminho de gabarito especial da fixture como implementação genérica.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M02-C3",
+          "criterion": "A busca/navegação por tela permite localizar Responsabilidades ou seguir uma cadeia explícita de seção e capítulo até esse destino; preservar identidade da seção e contexto de leitura.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M02-C4",
+          "criterion": "A evidência final inclui a abertura da ligação e o trecho alcançado em interação registrada, além do caso de vínculo indisponível explicado sem afirmar inexistência de código.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M02-C5",
+          "criterion": "T1 tem um percurso por finalidade até objeto e evidência corretos demonstrado no corpus atual. O protocolo separado T1/T2 continua NOT_VERIFIABLE até medir desempenho individual real dos cinco agentes.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/types.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-api.ts"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-capture.spec.ts",
+        "atlas-v2-inspector.spec.ts",
+        "atlas-v2-first-use.spec.ts"
+      ],
+      "dependencies": [
+        "M01",
+        "M07"
+      ],
+      "ownership": "Dono de telas/Responsabilidades; navigation_usability não altera screen-to-code",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G02",
+        "G16",
+        "G50",
+        "G51",
+        "G52"
+      ],
+      "sourceSeverities": {
+        "alta": 4
+      },
+      "profileIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P05"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Identidade e destino conferíveis junto à ação",
+      "implementationPriority": "P1",
+      "primaryFindingIds": [
+        "P01-F03",
+        "P01-F06",
+        "P02-F05",
+        "P04-F01",
+        "P05-F05"
+      ],
+      "status": "PLANNED",
+      "change": "Reunir projeto, objeto em leitura, escopo/alvo da preparação e agente destinatário. Repetir junto à gravação quantidade, nomes e destinos de arquivos novos/substituídos; manter lista/diff e semântica de descarte.",
+      "evidenceBoundary": "A amostra não demonstra troca de alvo nem gravação errada. Inspeção e alvo da operação continuam identidades independentes; não acoplá-las para reduzir texto.",
+      "observableClosureCriteria": [
+        {
+          "id": "M03-C1",
+          "criterion": "Antes de preparar, o usuário distingue objeto em leitura e alvo de preparação, com projeto e agente quando aplicáveis; inspecionar outro objeto não altera silenciosamente o alvo.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M03-C2",
+          "criterion": "Uma ação explícita permite usar o objeto atual como alvo quando suportado, e a prévia repete o alvo efetivamente usado; valores completos permanecem acessíveis por teclado.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M03-C3",
+          "criterion": "Junto ao botão de gravação aparecem projeto/escopo, quantidade real de arquivos e destinos a criar/substituir, com acesso à lista e às diferenças, inclusive a 390 px.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M03-C4",
+          "criterion": "A revisão de retomada identifica checkpoint escolhido versus memória atual, agente e alvo; uma nova seleção atualiza o resumo sem reutilizar identidade obsoleta.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M03-C5",
+          "criterion": "Os avisos de descarte continuam corretos após escrita ou entrega: descartar prévia não desfaz arquivos gravados, não exclui nem interrompe sessão criada.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-ownership-flow.spec.ts",
+        "atlas-v2-ownership-write.spec.ts",
+        "atlas-v2-execution-feedback.spec.ts",
+        "atlas-ownership-native.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "Dono de preparação; coordenação com telas e memória",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [
+        "P05-F04"
+      ],
+      "imageIds": [
+        "G07",
+        "G16",
+        "G18",
+        "G20",
+        "G42",
+        "G43",
+        "G45",
+        "G47",
+        "G54",
+        "G55",
+        "G57"
+      ],
+      "sourceSeverities": {
+        "alta": 2,
+        "média": 3
+      },
+      "profileIds": [
+        "P01",
+        "P02",
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Motivo visível e recuperação coerente com o resultado",
+      "implementationPriority": "P1",
+      "primaryFindingIds": [
+        "P01-F07",
+        "P02-F06",
+        "P03-F03",
+        "P04-F04",
+        "P05-F07"
+      ],
+      "status": "PLANNED",
+      "change": "Expor razão essencial, estado e próximo passo junto ao resultado não confirmado; reservar acordeão a dados técnicos. Nomear a ação segundo o efeito real e distinguir a operação anterior de uma nova tentativa.",
+      "evidenceBoundary": "Não houve prova de duplicação, violação de autorização ou defeito de execução. Não inventar uma causa específica se o backend só informa resultado desconhecido.",
+      "observableClosureCriteria": [
+        {
+          "id": "M04-C1",
+          "criterion": "Resultado não confirmado mostra motivo resumido e orientação antes da ação principal, sem exigir abrir detalhes para conhecer a causa essencial.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M04-C2",
+          "criterion": "Recusa, falha, ausência de comprovante e pendência só recebem rótulos específicos quando os dados os sustentam; estado desconhecido permanece explicitamente desconhecido.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M04-C3",
+          "criterion": "A ação seguinte deixa claro se revisa, corrige ou tenta criar novamente; conserva a referência à tentativa anterior e não dispara repetição automaticamente.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M04-C4",
+          "criterion": "A escolha de iniciar o agente permanece explícita e não muda por recuperação/reabertura; abrir o registro da operação continua uma leitura.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M04-C5",
+          "criterion": "Prévia e Atividade apresentam resultado/motivo compatíveis em português e inglês; detalhes originais da fonte permanecem recuperáveis.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-execution-state.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-restore.ts"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-execution-feedback.spec.ts",
+        "atlas-v2-execution-continuity.spec.ts",
+        "atlas-v2-activity-intent.spec.ts",
+        "atlas-v2-english.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "Dono de preparação, coordenado com Atividade",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G28",
+        "G47",
+        "G56"
+      ],
+      "sourceSeverities": {
+        "média": 5
+      },
+      "profileIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Verbos de memória anunciam a prévia e a etapa seguinte",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P01-F05",
+        "P02-F07",
+        "P03-F05",
+        "P05-F04"
+      ],
+      "status": "PLANNED",
+      "change": "Confirmar os handlers de retomada e nomear a primeira ação como preparação/prévia quando esse é seu efeito; reservar criar sessão/iniciar agente aos respectivos atos.",
+      "evidenceBoundary": "As capturas não demonstram o efeito real dos botões. Troca de rótulos deve ser guiada pelo fluxo existente, sem modificar admissão, execução ou identidade do checkpoint.",
+      "observableClosureCriteria": [
+        {
+          "id": "M05-C1",
+          "criterion": "Os botões de memória histórica e memória atual descrevem o efeito imediato verificado no handler, de modo consistente em PT/EN e nas capturas estreitas.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M05-C2",
+          "criterion": "A primeira ação abre a revisão da seleção correta; criar sessão e iniciar agente permanecem ações posteriores identificáveis quando esse é o fluxo real.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M05-C3",
+          "criterion": "Modo, checkpoint e agente selecionados são preservados na abertura/retorno; o texto de checkpoint continua distinto de prova de execução.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-memory-flow.spec.ts",
+        "atlas-v2-historical-resume.spec.ts",
+        "atlas-v2-english.spec.ts"
+      ],
+      "dependencies": [
+        "M03"
+      ],
+      "ownership": "Dono de memória; coordenação com preparação",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G20",
+        "G24",
+        "G47",
+        "G54"
+      ],
+      "sourceSeverities": {
+        "média": 3,
+        "baixa": 1
+      },
+      "profileIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P05"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Lista comparável e nomes preservados no mapa",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P02-F03",
+        "P04-F07"
+      ],
+      "status": "PLANNED",
+      "change": "Fazer Lista oferecer linhas de objetos com nome, caminho e finalidade úteis à comparação, mantendo o detalhe separado. Evitar que foco/posicionamento do mapa apresentem apenas corpos de cartões sem nome.",
+      "evidenceBoundary": "A amostra mostra recortes em estados concretos; não prova falha de rolagem ou de navegação. Preservar pistas de conteúdo fora da área e as relações do mapa.",
+      "observableClosureCriteria": [
+        {
+          "id": "M06-C1",
+          "criterion": "Na Lista, o cenário com múltiplos objetos permite ler seus nomes e comparar caminho/finalidade em linhas previsíveis; o objeto selecionado não consome sozinho a área de comparação.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M06-C2",
+          "criterion": "Seleção, foco e abertura de detalhe preservam o nome do objeto e das relações relevantes; o autoenquadramento não deixa como referência principal apenas a metade sem título de um cartão.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M06-C3",
+          "criterion": "Mudança entre mapa/lista e leitura ampliada preservam escopo, seleção e alvo independentes; as pistas de conteúdo fora do quadro continuam disponíveis.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M06-C4",
+          "criterion": "Capturas de 1440 e 390 px mostram o estado comparável após a interação pertinente, com nomes completos acessíveis e controles utilizáveis por teclado.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-inspector.spec.ts",
+        "atlas-v2-layout.spec.ts",
+        "atlas-v2-capture.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "navigation_usability — nomes exatos de arquivos auxiliares a confirmar na população",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G07",
+        "G08",
+        "G09",
+        "G14"
+      ],
+      "sourceSeverities": {
+        "média": 1,
+        "baixa": 1
+      },
+      "profileIds": [
+        "P02",
+        "P04"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Leitura ampla da fonte com evidência antes dos detalhes",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P02-F04",
+        "P03-F06"
+      ],
+      "status": "PLANNED",
+      "change": "Dar largura e área útil à fonte/resultado; apresentar arquivo, revisão e tipo de leitura em resumo, trecho pertinente em destaque e metadados integrais em detalhe/copiar.",
+      "evidenceBoundary": "Os identificadores são necessários à auditoria. A melhoria não pode ocultar diferenças entre revisão registrada e arquivo atual nem simular uma âncora inexistente.",
+      "observableClosureCriteria": [
+        {
+          "id": "M07-C1",
+          "criterion": "Ao abrir a fonte, o começo do código ou trecho pertinente é visível no mesmo quadro do resumo de arquivo/revisão; metadados repetidos não empurram toda a evidência para fora.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M07-C2",
+          "criterion": "Quando há referência de linha/símbolo, a leitura alcança o trecho real; sem âncora, indica arquivo/alcance disponível sem atribuir precisão inventada.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M07-C3",
+          "criterion": "Leitura ampliada ou painel largo é acessível por teclado e oferece retorno previsível; caminho e revisão completos podem ser expandidos/copied sem depender de tooltip.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M07-C4",
+          "criterion": "Identificadores extensos de mudanças, entregas e descarte recebem resumo legível, com valor integral preservado e revisão/origem sempre distinguíveis.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-inspector.spec.ts",
+        "atlas-v2-layout.spec.ts",
+        "atlas-v2-capture.spec.ts"
+      ],
+      "dependencies": [
+        "M08"
+      ],
+      "ownership": "navigation_usability em fatos/fonte; mudanças/entregas/descarte com os respectivos donos",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [
+        "P04-F02",
+        "P04-F07"
+      ],
+      "imageIds": [
+        "G08",
+        "G09",
+        "G11",
+        "G12",
+        "G14",
+        "G25",
+        "G33",
+        "G39",
+        "G40",
+        "G57"
+      ],
+      "sourceSeverities": {
+        "média": 2
+      },
+      "profileIds": [
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "Metadados de confiança e identidades completas legíveis",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P04-F02",
+        "P04-F03"
+      ],
+      "status": "PLANNED",
+      "change": "Elevar a leitura de qualificadores de prova/atualização, separar rótulo/valor e mostrar nome final mais diretório pai. Usar resumo humano e acesso ao caminho/revisão integral, sem diminuir texto para encaixar.",
+      "evidenceBoundary": "Não houve medição de contraste, zoom ou leitura assistiva. A auditoria técnica posterior deve medir o que afirmar; não declarar conformidade de acessibilidade a partir do tema ou dos contornos.",
+      "observableClosureCriteria": [
+        {
+          "id": "M08-C1",
+          "criterion": "Estados de atualização e prova permanecem independentes, legíveis em escala próxima ao corpo, com rótulos e valores identificáveis nos fatos, consulta e origem.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M08-C2",
+          "criterion": "Nos seletores de escopo/origem, o nome final do objeto e seu diretório pai ficam visíveis mesmo com caminho longo; revisões abreviadas são identificadas como tal.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M08-C3",
+          "criterion": "Caminho, hash e IDs integrais têm expansão/cópia utilizável por teclado; nenhuma identidade só fica disponível por hover ou texto reduzido.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M08-C4",
+          "criterion": "Nos estados alterados, contraste e ampliação são efetivamente conferidos segundo o design system existente e os controles permanecem legíveis a 200% sem perda de conteúdo.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-fact-relations.spec.ts",
+        "atlas-v2-inspector.spec.ts",
+        "atlas-v2-memory-flow.spec.ts",
+        "atlas-v2-layout.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "navigation_usability em fatos/fonte; escopo/impacto/memória com os donos correspondentes",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [
+        "P01-F04",
+        "P03-F06"
+      ],
+      "imageIds": [
+        "G02",
+        "G11",
+        "G12",
+        "G14",
+        "G16",
+        "G18",
+        "G25",
+        "G33",
+        "G37",
+        "G39",
+        "G40",
+        "G41",
+        "G50",
+        "G57"
+      ],
+      "sourceSeverities": {
+        "média": 2
+      },
+      "profileIds": [
+        "P04"
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "Cobertura limita explicitamente os totais conhecidos",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P03-F04"
+      ],
+      "status": "PLANNED",
+      "change": "Mostrar junto aos totais a limitação principal e o que ela impede concluir; delimitar também a abrangência da contagem de telas/lacunas.",
+      "evidenceBoundary": "Cobertura parcial não prova que os números mostrados estejam errados. Não substituir desconhecido por zero nem apresentar subconjunto conhecido como universo completo.",
+      "observableClosureCriteria": [
+        {
+          "id": "M09-C1",
+          "criterion": "Mapa, consulta e impacto qualificam totais como conhecidos na leitura quando a cobertura é parcial, com efeito principal da limitação visível.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M09-C2",
+          "criterion": "Detalhes completos continuam expansíveis; estado desconhecido/vazio é distinguido de cobertura completa com zero itens.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M09-C3",
+          "criterion": "Por tela explica a abrangência de telas/componentes reconhecidos e de zero lacunas; o total não sugere que toda subtela ou gerador foi descoberto.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-capture.spec.ts",
+        "atlas-v2-layout.spec.ts",
+        "atlas-v2-first-use.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "Donos de impacto/consulta/telas; coordenação de resumo no explorer",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [
+        "P01-F02"
+      ],
+      "imageIds": [
+        "G02",
+        "G07",
+        "G16",
+        "G33",
+        "G37",
+        "G50"
+      ],
+      "sourceSeverities": {
+        "média": 1
+      },
+      "profileIds": [
+        "P03"
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "Primeira evidência e próxima ação no viewport estreito",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P04-F05"
+      ],
+      "status": "PLANNED",
+      "change": "Reduzir repetições e recolher detalhes secundários dos resumos/filtros em fatos, responsabilidades, consulta e checkpoint; manter busca e estado atual visíveis, sem reduzir tipografia/controles.",
+      "evidenceBoundary": "A captura não mede número de rolagens. Medir a geometria real antes de rolar; não trocar acessibilidade por densidade nem prometer conteúdo inteiro em um quadro.",
+      "observableClosureCriteria": [
+        {
+          "id": "M10-C1",
+          "criterion": "A 390×900, nos cenários capturados, o título e uma parte útil da primeira evidência aparecem no quadro inicial; cabeçalhos/controles repetidos deixam de ocupar quase todo o espaço.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M10-C2",
+          "criterion": "No checkpoint, a ação de preparar a próxima sessão está no primeiro quadro útil de leitura ou tem acesso visível sem esconder o ponto de parada.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M10-C3",
+          "criterion": "Controles secundários podem ser abertos por teclado; busca, agente/escopo atual e contagem de filtros permanecem explícitos, sem controles duplicados para tecnologia assistiva.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M10-C4",
+          "criterion": "A evidência inclui bounding boxes antes de qualquer rolagem, altura do conteúdo útil e screenshot original; corpo legível, área de toque e desktop permanecem preservados.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-layout.spec.ts",
+        "atlas-v2-memory-flow.spec.ts",
+        "atlas-v2-capture.spec.ts"
+      ],
+      "dependencies": [
+        "M08"
+      ],
+      "ownership": "Donos dos respectivos workspaces; atlas-v2.css compartilhado requer coordenação prévia",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [
+        "P02-F03"
+      ],
+      "imageIds": [
+        "G07",
+        "G08",
+        "G09",
+        "G15",
+        "G18",
+        "G24",
+        "G36"
+      ],
+      "sourceSeverities": {
+        "média": 1
+      },
+      "profileIds": [
+        "P04"
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "Vazio filtrado e filtros reconhecíveis em Atividade",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P04-F06"
+      ],
+      "status": "PLANNED",
+      "change": "Distinguir ausência de histórico de ausência de correspondência; mostrar valores ativos e permitir limpar o recorte diretamente no estado vazio. Usar nomes de tarefa/sessão quando existirem, preservando IDs.",
+      "evidenceBoundary": "A ausência de resultados filtrados não significa histórico apagado. Os IDs podem ser a única identidade disponível; não inventar nomes.",
+      "observableClosureCriteria": [
+        {
+          "id": "M11-C1",
+          "criterion": "Com filtros ativos e zero resultados, o título informa ausência de correspondência aos filtros, e não ausência de histórico.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M11-C2",
+          "criterion": "Resumo recolhido mostra contagem e valores compreensíveis dos filtros; há Limpar filtros no estado vazio com atualização consistente da URL e retorno dos resultados.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M11-C3",
+          "criterion": "Limpar remove os filtros anunciados sem perder busca/estado não incluídos nessa ação; entrada manual de ID continua disponível como alternativa exata.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M11-C4",
+          "criterion": "Quando nomes de tarefa/sessão estão disponíveis, seleção e resumo usam nome mais ID de detalhe; quando ausentes, o fallback é explicitamente um identificador.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-activity-intent.spec.ts",
+        "atlas-v2-memory-navigation.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "Dono de Atividade; critério nominal também cobre P05-F08",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [
+        "P05-F08"
+      ],
+      "imageIds": [
+        "G02",
+        "G11",
+        "G28",
+        "G29",
+        "G53",
+        "G55",
+        "G56"
+      ],
+      "sourceSeverities": {
+        "média": 1
+      },
+      "profileIds": [
+        "P04"
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "Idioma da interface distinto do idioma da fonte",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P05-F03"
+      ],
+      "status": "PLANNED",
+      "change": "Auditar strings de interface versus conteúdo autoral. Localizar mensagens produzidas pela UI, identificar texto original e disponibilizar tradução identificada sem alterar a evidência.",
+      "evidenceBoundary": "Texto autoral em português numa tela inglesa não é automaticamente defeito de i18n. Não traduzir IDs, código, hashes ou nomes próprios; não inventar idioma original ausente dos dados.",
+      "observableClosureCriteria": [
+        {
+          "id": "M12-C1",
+          "criterion": "Navegação, ações, estados e mensagens geradas pela interface seguem o idioma selecionado por i18n tipado; PT/EN são conferidos nos quatro estados G53–G56.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M12-C2",
+          "criterion": "Texto de regra/checkpoint/operação é identificado como conteúdo de origem; idioma é indicado se conhecido, e metadado ausente é tratado sem falsa certeza.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M12-C3",
+          "criterion": "A opção de tradução produz tradução real explicitamente identificada e permite recuperar o original com sua referência. Se a capacidade estiver indisponível, registrar esse limite e manter o subitem pendente, sem apresentar tradução de fixture como solução genérica.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M12-C4",
+          "criterion": "Tradução/idioma não modifica conteúdo original, identidade, decisão de autorização ou resultado registrado; nenhum branch de gramática/locale é introduzido nos componentes de feature.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/types.ts"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-english.spec.ts",
+        "atlas-v2-memory-flow.spec.ts",
+        "atlas-v2-execution-feedback.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "Dono de localização e domínios de origem; capacidade de tradução exige investigação explícita",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G53",
+        "G54",
+        "G55",
+        "G56"
+      ],
+      "sourceSeverities": {
+        "média": 1
+      },
+      "profileIds": [
+        "P05"
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "Vocabulário de tarefa e confiança em linguagem comum",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P01-F04",
+        "P05-F08"
+      ],
+      "status": "PLANNED",
+      "change": "Padronizar um glossário PT/EN e preferir rótulos que expliquem regra, atualização, prova, limitações e atividade. Explicar termos técnicos na primeira ocorrência e usar nomes antes de IDs quando disponíveis.",
+      "evidenceBoundary": "Não converter autoridade em permissão nem atualização da fonte em prova. Mudança de vocabulário é apresentação: preservar a semântica independente dos estados e os valores técnicos de auditoria.",
+      "observableClosureCriteria": [
+        {
+          "id": "M13-C1",
+          "criterion": "Ownership, checkpoint, Advisory/Governante, âncora, T1/T2, Reading limits, Reads e Holds têm tradução contextual ou explicação curta na primeira ocorrência pertinente; nomes técnicos continuam acessíveis no detalhe.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M13-C2",
+          "criterion": "O resumo ajuda a distinguir regra/descrição, atualização e comprovação, inclusive estado Sem prova registrada, sem atribuir autoridade ausente.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M13-C3",
+          "criterion": "PT/EN usam frases completas e termos consistentes via i18n compartilhado; notas de revisão citam os corpora/terminologia usados e justificam empréstimos retidos.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M13-C4",
+          "criterion": "Filtros e registros usam nomes legíveis quando existentes e IDs como detalhe; nomes ausentes não são fabricados.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-english.spec.ts",
+        "atlas-v2-fact-relations.spec.ts",
+        "atlas-v2-activity-intent.spec.ts"
+      ],
+      "dependencies": [
+        "M08",
+        "M11"
+      ],
+      "ownership": "Dono de copy/localização; navigation_usability altera somente atlas-exploration-v2.ts e atlas-v2.ts",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G02",
+        "G11",
+        "G12",
+        "G16",
+        "G50",
+        "G53",
+        "G55",
+        "G56"
+      ],
+      "sourceSeverities": {
+        "média": 1,
+        "baixa": 1
+      },
+      "profileIds": [
+        "P01",
+        "P05"
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "Atividade encontrável e vinculada à memória",
+      "implementationPriority": "P2",
+      "primaryFindingIds": [
+        "P05-F06"
+      ],
+      "status": "PLANNED",
+      "change": "Dar a Atividade uma entrada persistente ou localização secundária clara e selecionada; ligar memória/checkpoint às operações relacionadas com filtros corretos.",
+      "evidenceBoundary": "O menu fechado não demonstra destino inalcançável. Uma associação por tarefa/agente não deve ser apresentada como prova de uso de um checkpoint específico.",
+      "observableClosureCriteria": [
+        {
+          "id": "M14-C1",
+          "criterion": "Partindo de Memória, há uma entrada reconhecível para Atividade em desktop e 390 px, com seção atual anunciada/selecionada e acesso por teclado.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M14-C2",
+          "criterion": "Memória/checkpoint oferece ligação a registros relacionados no nível de associação realmente disponível; a URL usa agente/tarefa/sessão corretos sem executar operação.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M14-C3",
+          "criterion": "O destino mostra os filtros aplicados e permite limpar/voltar preservando a leitura anterior; ausência de vínculo ou resultados tem mensagem verdadeira.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-memory-navigation.spec.ts",
+        "atlas-v2-activity-intent.spec.ts",
+        "atlas-v2-first-use.spec.ts"
+      ],
+      "dependencies": [
+        "M11"
+      ],
+      "ownership": "Dono de navegação/memória/Atividade",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G53",
+        "G54",
+        "G56",
+        "G57"
+      ],
+      "sourceSeverities": {
+        "média": 1
+      },
+      "profileIds": [
+        "P05"
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "Evidência interativa de teclado, foco e ampliação",
+      "implementationPriority": "P1-verificação",
+      "primaryFindingIds": [
+        "P04-F08"
+      ],
+      "status": "PLANNED",
+      "change": "Completar e registrar percursos reais somente por teclado nos controles e painéis relevantes, inclusive viewport estreito e ampliação, corrigindo somente falhas observadas.",
+      "evidenceBoundary": "É uma lacuna de verificação, não falha funcional demonstrada. Um screenshot de foco não prova sequência; teste automatizado de teclado não equivale a desempenho humano ou de cinco agentes em T1/T2.",
+      "observableClosureCriteria": [
+        {
+          "id": "M15-C1",
+          "criterion": "Um percurso registrado usa Tab/Shift+Tab, Enter/Space e Escape nos menus, seletores, acordeões, objetos e ações pertinentes sem cliques ou focus() para saltar etapas.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M15-C2",
+          "criterion": "A ordem de foco é previsível; foco permanece visível ao abrir painel, chegar ao resultado e retornar ao acionador ao fechar; nenhuma região importante fica inacessível por recorte ou rolagem interna.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M15-C3",
+          "criterion": "Os percursos são repetidos em 1440 e 390 px e a 200% de ampliação nos estados afetados; nomes acessíveis, estado expandido e seleção correspondem ao que se vê.",
+          "status": "PENDING",
+          "evidence": []
+        },
+        {
+          "id": "M15-C4",
+          "criterion": "Logs/trace e capturas do commit final são preservados; o parecer descreve o que foi efetivamente exercitado e não declara certificação ampla ou sucesso T1/T2 não medido.",
+          "status": "PENDING",
+          "evidence": []
+        }
+      ],
+      "candidateRepoPaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx"
+      ],
+      "existingTestCandidates": [
+        "atlas-v2-first-use.spec.ts",
+        "atlas-v2-inspector.spec.ts",
+        "atlas-v2-memory-flow.spec.ts",
+        "atlas-v2-ownership-flow.spec.ts",
+        "atlas-v2-execution-feedback.spec.ts"
+      ],
+      "dependencies": [],
+      "ownership": "Coordenador consolida evidência em Actions; cada dono preserva/corrige foco no seu domínio",
+      "closureRequires": "Implementação ou capacidade existente demonstrada, evidência vinculada ao commit final e verificação dos critérios pertinentes; não basta uma nova captura sem o estado ou uma nota de aprovação.",
+      "relatedFindingIds": [],
+      "imageIds": [
+        "G04",
+        "G07",
+        "G09",
+        "G20",
+        "G24",
+        "G45",
+        "G47"
+      ],
+      "sourceSeverities": {
+        "média": 1
+      },
+      "profileIds": [
+        "P04"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "P01-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "observation": "A seção Finalidade de atlas-route.ts e o cartão do arquivo mostram A fonte deste fato não registra autoridade, sem explicar a função do arquivo.",
+      "impact": "Uma pessoa que não conhece nomes de código perde a tradução entre necessidade e implementação e pode escolher pelo nome sem evidência.",
+      "recommendation": "Separar finalidade de autoridade; sinalizar finalidade não disponível e oferecer a fonte ou investigação necessária.",
+      "kind": "observed_issue",
+      "profileId": "P01",
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P01-F02",
+      "severity": "alta",
+      "imageIds": [
+        "G02",
+        "G16",
+        "G50"
+      ],
+      "observation": "A entrada promete encontrar a implementação de uma tela, mas a amostra de Por tela só mostra Atlas e Workflows; G16 não liga o documento ao seu montador. Zero lacunas na leitura pode parecer cobertura maior que a exibida.",
+      "impact": "T2 não pode ser sustentada; é difícil distinguir o arquivo de escopo do código que produz o documento.",
+      "recommendation": "Exibir em G16 Ver implementação deste documento com componente, arquivo e evidência; delimitar a cobertura contada; fornecer captura do percurso e destino.",
+      "kind": "sample_gap",
+      "profileId": "P01",
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [
+        "M09"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5",
+        "M09-C1",
+        "M09-C2",
+        "M09-C3"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P01-F03",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G16",
+        "G42",
+        "G43"
+      ],
+      "observation": "O alvo do contexto é atlas enquanto o documento mostra atlas-route.ts como escopo; a preparação apresenta diretório atlas e agente backend em outra área. A inspeção mantém o alvo segundo G07.",
+      "impact": "A pessoa precisa conciliar leitura, seleção e alvo para entender se a próxima ação vale para arquivo, diretório ou agente; não foi observada troca indevida de alvo.",
+      "recommendation": "Mostrar juntos Projeto, Você está lendo, Escopo desta operação e Agente destinatário perto da ação final, explicando divergências.",
+      "kind": "observed_issue",
+      "profileId": "P01",
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P01-F04",
+      "severity": "média",
+      "imageIds": [
+        "G02",
+        "G11",
+        "G12",
+        "G16",
+        "G50"
+      ],
+      "observation": "Ownership, checkpoint, Advisory, Governante, T1/T2 e âncora aparecem sem tradução imediata. Estado da fonte e Sem prova registrada têm menor destaque que a afirmação; a explicação das dimensões fica no detalhe.",
+      "impact": "Dificulta decidir se a informação é regra, descrição ou evidência, apesar de a interface explicar que as dimensões são independentes.",
+      "recommendation": "Resumir em português comum regra, atualização e comprovação; explicar siglas e termos na primeira ocorrência, mantendo categorias técnicas no detalhe.",
+      "kind": "observed_issue",
+      "profileId": "P01",
+      "primaryChangeId": "M13",
+      "relatedChangeIds": [
+        "M08"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M13-C1",
+        "M13-C2",
+        "M13-C3",
+        "M13-C4",
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P01-F05",
+      "severity": "média",
+      "imageIds": [
+        "G20",
+        "G24"
+      ],
+      "observation": "O texto anuncia prévia antes do início da sessão, mas os botões dizem Retomar deste checkpoint e Iniciar com memória atual, com ícone de reprodução.",
+      "impact": "Pode parecer que consultar a preparação já inicia trabalho, ou criar expectativa de início imediato. Efeito real não observado.",
+      "recommendation": "Se a próxima etapa for revisão, nomeá-la como Revisar retomada deste ponto ou Revisar início com memória atual; reservar Iniciar à confirmação efetiva.",
+      "kind": "observed_issue",
+      "profileId": "P01",
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P01-F06",
+      "severity": "média",
+      "imageIds": [
+        "G42",
+        "G45",
+        "G57"
+      ],
+      "observation": "Na área do botão de gravação, não há resumo completo de projeto e quantidade de arquivos novos/substituídos; G42 mostra um arquivo a substituir, e G57 esclarece que descarte não desfaz gravação.",
+      "impact": "A confirmação depende da memória de itens em outra parte do painel, com risco de interpretação incompleta do alcance da substituição.",
+      "recommendation": "Resumir projeto, escopo e quantidades de arquivos novos/substituídos junto ao botão, com acesso à lista e diferenças; manter a explicação do descarte.",
+      "kind": "observed_issue",
+      "profileId": "P01",
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P01-F07",
+      "severity": "média",
+      "imageIds": [
+        "G47"
+      ],
+      "observation": "Após A operação não foi confirmada, Motivo registrado fica recolhido, enquanto Criar sessão com contexto permanece destacado sem correção necessária visível.",
+      "impact": "Não fica claro se a pessoa deve corrigir, aguardar, consultar ou repetir; não foi testada duplicação nem autorização.",
+      "recommendation": "Expor razão resumida e próximo passo junto ao aviso; explicar o que será reavaliado quando a repetição for permitida.",
+      "kind": "observed_issue",
+      "profileId": "P01",
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P02-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G08",
+        "G47"
+      ],
+      "observation": "O campo “Finalidade” de atlas-route.ts e a descrição de seu cartão exibem “A fonte deste fato não registra autoridade.” Essa frase descreve a autoridade de um fato, sem informar a função do arquivo.",
+      "impact": "Para quem desconhece a base, a principal pista funcional desaparece. O nome atlas-route.ts ganha peso indevido e pode induzir a escolhê-lo para a tarefa sobre chamadas sem sustentação.",
+      "recommendation": "Exibir uma finalidade funcional identificada como tal. Quando não houver finalidade, dizer “Finalidade não informada” e manter o aviso de autoridade na área do fato ou da fonte, com sua origem.",
+      "kind": "observed_issue",
+      "profileId": "P02",
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P02-F02",
+      "severity": "alta",
+      "imageIds": [
+        "G16",
+        "G50",
+        "G52"
+      ],
+      "observation": "G16 apresenta o arquivo cuja responsabilidade é lida; G50 apresenta a ligação declarada ao capítulo Atlas; G52 referencia o componente amplo atlas.tsx. Nenhum recorte mostra a cadeia da subtela Responsabilidades até o montador do documento.",
+      "impact": "A tarefa tela para código permanece sem resposta defensável. Um desenvolvedor novo pode confundir o arquivo analisado com o arquivo que produz a análise.",
+      "recommendation": "Adicionar à amostra o percurso completo da subtela até componente, montador e trecho de fonte. Na interface, tornar essa cadeia acessível por uma ação explícita como “Código desta tela”, distinguindo o objeto analisado da implementação da tela.",
+      "kind": "sample_gap",
+      "profileId": "P02",
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P02-F03",
+      "severity": "média",
+      "imageIds": [
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "observation": "No estado “Lista” de G08, o objeto selecionado ocupa grande parte da área, com vizinhos recortados e indicações “1 objeto acima” e “Mais 1 objeto abaixo”. Em G09, dois cartões aparecem sem sua parte superior, escondendo seus nomes. Cabeçalhos e navegações deixam a comparação concentrada em uma área interna pequena.",
+      "impact": "Comparar arquivos de nomes parecidos exige recuperar itens fora da área visível e manter mentalmente a comparação. A leitura rápida do conjunto fica prejudicada mesmo no desktop.",
+      "recommendation": "Fazer a vista Lista priorizar linhas compactas com nome, caminho e finalidade completos; manter o detalhe selecionado ao lado. Reduzir o espaço ocupado pelos cabeçalhos durante exploração ou oferecer uma apresentação ampliada mais evidente para essa tarefa.",
+      "kind": "observed_issue",
+      "profileId": "P02",
+      "primaryChangeId": "M06",
+      "relatedChangeIds": [
+        "M10"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M06-C1",
+        "M06-C2",
+        "M06-C3",
+        "M06-C4",
+        "M10-C1",
+        "M10-C2",
+        "M10-C3",
+        "M10-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P02-F04",
+      "severity": "média",
+      "imageIds": [
+        "G14"
+      ],
+      "observation": "A referência da fonte distingue a revisão registrada do arquivo atual, mas caminho, revisão e explicação ocupam quase toda a gaveta. O código começa no limite inferior da captura e aparece recortado; o caminho também quebra em várias linhas.",
+      "impact": "O usuário entende a ressalva de versão, mas não consegue conferir a evidência de código no mesmo campo visual. Verificar um candidato exige mais reconstrução de contexto.",
+      "recommendation": "Dar à fonte uma área larga de leitura, com caminho copiável, metadados recolhíveis e revisão sempre identificada. Ao seguir uma afirmação, abrir o trecho ou símbolo pertinente quando disponível.",
+      "kind": "observed_issue",
+      "profileId": "P02",
+      "primaryChangeId": "M07",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P02-F05",
+      "severity": "média",
+      "imageIds": [
+        "G16",
+        "G42",
+        "G45"
+      ],
+      "observation": "A tela distingue o alvo geral atlas e o escopo atlas-route.ts. No bloco de gravação de G42, a ação diz que grava “neste projeto” e há um arquivo marcado para substituição acima. Em G45, o botão está visível sem os destinos dos arquivos. O bloco da ação não resume projeto, escopo usado e operações sobre os arquivos.",
+      "impact": "Para preparar arquivos sem alterar o alvo errado, o desenvolvedor precisa combinar informações espalhadas e recordar o que foi revisado. O escopo da leitura e o alvo geral podem ser confundidos na decisão final.",
+      "recommendation": "Manter junto à ação um resumo do projeto, escopo usado, quantidade de arquivos e destinos que serão criados ou substituídos, com acesso à diferença. Preservar a explicação explícita de que a ação grava arquivos.",
+      "kind": "observed_issue",
+      "profileId": "P02",
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P02-F06",
+      "severity": "média",
+      "imageIds": [
+        "G47",
+        "G28"
+      ],
+      "observation": "G47 mostra “A operação não foi confirmada”, deixa “Motivo registrado” recolhido e apresenta “Criar sessão com contexto” como ação principal. O texto visível não esclarece se essa ação tenta novamente, cria outra operação ou exige corrigir algo antes.",
+      "impact": "Quem valoriza o contexto preservado pode hesitar entre continuar e investigar, por não conseguir prever a relação entre a tentativa anterior e a próxima ação. Não há evidência de duplicação real de sessões.",
+      "recommendation": "Exibir o motivo relevante no bloco principal e nomear a ação de acordo com seu efeito: tentar novamente, corrigir a preparação ou criar nova sessão. Indicar o vínculo com a operação anterior, mantendo a separação entre abrir registro e executar já explicada em G28.",
+      "kind": "observed_issue",
+      "profileId": "P02",
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P02-F07",
+      "severity": "baixa",
+      "imageIds": [
+        "G20",
+        "G24"
+      ],
+      "observation": "A seção diz “Preparar a próxima sessão” e explica uma prévia; em G20 os botões dizem “Retomar deste checkpoint” e “Iniciar com memória atual”. Os verbos dos botões sugerem início imediato, enquanto a explicação sugere revisão prévia. A transição não está demonstrada.",
+      "impact": "O usuário pode evitar uma opção útil por não saber se apenas revisará o contexto ou já iniciará trabalho. A distinção entre checkpoint armazenado e memória atual está bem introduzida, mas a etapa seguinte fica menos previsível.",
+      "recommendation": "Se ambos abrirem uma prévia, usar “Preparar retomada deste checkpoint” e “Preparar sessão com memória atual”; reservar “Iniciar” para a ação que efetivamente inicia a sessão.",
+      "kind": "observed_issue",
+      "profileId": "P02",
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P03-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G08",
+        "G13"
+      ],
+      "observation": "No cartão de atlas-route.ts e no campo Finalidade do detalhe, a descrição é 'A fonte deste fato não registra autoridade.' G13 confirma que esse texto trata da autoridade de uma afirmação. A área que deveria explicar o papel do arquivo apresenta uma condição da evidência.",
+      "impact": "Como líder técnico novo na base, fico sem a informação semântica necessária para escolher o componente certo por finalidade. O nome route pode induzir uma associação não demonstrada com atendimento de chamadas. O aviso de autoridade é útil, mas não responde ao que o arquivo faz.",
+      "recommendation": "Reservar Finalidade para a descrição funcional do objeto. Quando ela não existir, exibir 'Finalidade não registrada' e uma ação de investigação; apresentar a ausência de autoridade em um bloco de evidência separado, ligado ao fato correspondente.",
+      "kind": "observed_ui_issue",
+      "profileId": "P03",
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P03-F02",
+      "severity": "alta",
+      "imageIds": [
+        "G16",
+        "G50",
+        "G52"
+      ],
+      "observation": "G16 identifica o arquivo cujas responsabilidades são exibidas. G50 oferece vínculo por capítulo, e G52 aponta o espaço de trabalho atlas.tsx. Nenhuma das capturas abertas identifica o montador do documento de responsabilidades nem a relação específica com G16. Trata-se de lacuna da amostra, não de prova de inexistência da capacidade.",
+      "impact": "Não consigo sustentar uma decisão de manutenção da tela com evidência do componente responsável. Há risco de tomar o alvo das responsabilidades ou o contêiner do capítulo como implementação específica do documento.",
+      "recommendation": "Expor uma ligação 'Implementação desta seção' com caminho, símbolo e relação que leve ao montador. Se essa ligação já existir fora dos recortes, incluir no material a abertura do vínculo e a evidência da implementação, preservando a identidade da seção e da revisão.",
+      "kind": "static_sample_gap",
+      "profileId": "P03",
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P03-F03",
+      "severity": "média",
+      "imageIds": [
+        "G47"
+      ],
+      "observation": "O painel reaberto diz que a operação não foi confirmada e pede que o motivo seja conferido. 'Motivo registrado' permanece recolhido, enquanto 'Criar sessão com contexto' continua visualmente destacado. A imagem não informa se o problema é uma recusa, uma validação ou uma indisponibilidade.",
+      "impact": "Preciso decidir se devo corrigir o contexto, pedir autorização ou tentar novamente, mas a ação dominante não explica o próximo passo adequado. Posso repetir a solicitação sem entender o problema; a amostra não demonstra o resultado de uma nova tentativa.",
+      "recommendation": "Mostrar o motivo resumido e a orientação de recuperação antes do botão. Usar uma ação coerente com a situação, como 'Revisar contexto' ou 'Tentar criar sessão novamente', e manter explícito se iniciar o agente continua desmarcado.",
+      "kind": "observed_ui_issue",
+      "profileId": "P03",
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P03-F04",
+      "severity": "média",
+      "imageIds": [
+        "G37",
+        "G07",
+        "G33"
+      ],
+      "observation": "G37 destaca números de unidades alteradas, removidas e consumidores alcançados, enquanto a explicação de 'Cobertura parcial' está recolhida. O mapa e a consulta também exibem cobertura parcial sem mostrar no recorte quais ausências limitam a conclusão.",
+      "impact": "Para avaliar risco arquitetural, preciso distinguir os consumidores conhecidos de todo o conjunto potencialmente afetado. Os números são legíveis, mas a importância prática da incompletude exige outra inspeção antes de servir a uma decisão.",
+      "recommendation": "Qualificar os totais como resultados conhecidos na leitura e resumir junto deles a principal limitação e seu efeito. Manter os detalhes expansíveis, mas tornar visível o que a cobertura parcial impede afirmar.",
+      "kind": "observed_ui_issue",
+      "profileId": "P03",
+      "primaryChangeId": "M09",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M09-C1",
+        "M09-C2",
+        "M09-C3"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P03-F05",
+      "severity": "média",
+      "imageIds": [
+        "G20",
+        "G24"
+      ],
+      "observation": "A seção 'Preparar a próxima sessão' explica que haverá uma prévia, mas os botões de G20 dizem 'Retomar deste checkpoint' e 'Iniciar com memória atual'. O texto de G24 repete a explicação da prévia. Os rótulos de ação usam verbos que sugerem execução imediata.",
+      "impact": "Mesmo entendendo checkpoints, hesito entre esperar uma revisão e iniciar um agente. A ressalva de que o checkpoint não comprova execução é clara, mas a passagem da leitura à ação ainda exige interpretar o parágrafo.",
+      "recommendation": "Nomear o primeiro passo como revisão ou preparação, por exemplo 'Revisar retomada deste checkpoint' e 'Preparar sessão com memória atual'. Reservar 'Iniciar' ou 'Retomar' para a ação que efetivamente produz esse resultado.",
+      "kind": "observed_ui_issue",
+      "profileId": "P03",
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P03-F06",
+      "severity": "média",
+      "imageIds": [
+        "G14",
+        "G39",
+        "G40",
+        "G57"
+      ],
+      "observation": "Os painéis de evidência apresentam caminhos e identificadores longos em colunas estreitas. Em G14, revisão e identidade ocupam a parte visível antes do código, cujo começo aparece junto à borda inferior. G39 e G40 dedicam grande área a IDs e digests; G57 quebra um caminho local em várias linhas.",
+      "impact": "Conferir rapidamente a implementação e a proveniência requer leitura vertical extensa e comparação de fragmentos. Como arquiteto, preciso dos identificadores completos para auditoria, mas a hierarquia torna mais difícil localizar primeiro a evidência que responde à pergunta.",
+      "recommendation": "Oferecer uma leitura ampla da evidência, com resumo de arquivo, revisão e tipo de leitura, seguida de trecho ancorado do código ou resultado. Mostrar identificadores curtos na visão principal e preservar o valor integral em expansão e cópia. Não depender de caminhos quebrados para distinguir objetos.",
+      "kind": "observed_ui_issue",
+      "profileId": "P03",
+      "primaryChangeId": "M07",
+      "relatedChangeIds": [
+        "M08"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4",
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G16",
+        "G18",
+        "G45"
+      ],
+      "observation": "Em G45, a área de decisão informa “A ação abaixo grava os arquivos listados neste projeto” e apresenta “Gravar arquivos revisados”, mas nenhum nome de arquivo ou caminho de destino está visível junto ao botão. “Responsabilidades e regras” e “Fontes e identidade” estão recolhidos. Em G16/G18, o documento inspecionado é atlas-route.ts, enquanto o alvo global continua atlas.",
+      "impact": "Ao conferir a gravação, P04 precisa reconstituir a relação entre arquivo inspecionado, escopo, alvo global e arquivos que serão escritos. Essa separação aumenta o esforço de leitura e o risco percebido de gravar no alcance errado; a captura não demonstra uma gravação errada.",
+      "recommendation": "Repetir imediatamente antes do botão um resumo legível do projeto, escopo, quantidade de arquivos e nomes dos destinos; permitir expandir os caminhos completos. Usar um rótulo específico, como “Gravar 3 arquivos em atlas”, quando essa informação corresponder à prévia.",
+      "kind": "observed",
+      "profileId": "P04",
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F02",
+      "severity": "média",
+      "imageIds": [
+        "G11",
+        "G12",
+        "G14",
+        "G25",
+        "G33",
+        "G57"
+      ],
+      "observation": "Informações que qualificam a evidência usam texto sensivelmente menor que o corpo: “Atualização da fonte Em dia / Prova Sem prova registrada” em G11/G33, os quatro metadados de G12 e os caminhos, hashes e identificadores de G14/G25/G57. Há quebras internas de segmentos e longos blocos monoespaçados. O título principal permanece muito mais fácil de ler.",
+      "impact": "Para o perfil que evita letra pequena, a parte mais custosa de ler é justamente a que permite distinguir uma afirmação de sua prova e conferir a origem de uma ação. Pode ser necessário ampliar a visualização ou reler várias linhas; isso é uma consequência esperada, não um comportamento observado.",
+      "recommendation": "Dar aos estados de prova e atualização escala de leitura próxima à do corpo, separar visualmente rótulo e valor e apresentar primeiro um resumo humano. Manter identificadores completos em detalhe expansível ou copiável, sem reduzir sua fonte para fazê-los caber. Verificar contraste e ampliação em avaliação interativa.",
+      "kind": "observed",
+      "profileId": "P04",
+      "primaryChangeId": "M08",
+      "relatedChangeIds": [
+        "M07"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4",
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F03",
+      "severity": "média",
+      "imageIds": [
+        "G18",
+        "G37",
+        "G41"
+      ],
+      "observation": "O seletor “Escopo” de G18 e o campo “Origem da mudança” de G37/G41 exibem apenas o começo de caminhos longos. Em G41, o nome final do objeto não fica visível antes de “Comparar revisões”. Os campos de revisão também não permitem conferir toda a sequência no quadro mostrado.",
+      "impact": "P04 consegue reconhecer o prefixo do projeto, mas não confirmar pelo campo a parte final que distingue um arquivo de outro. A preferência por teclado não resolve essa limitação visual por si só; deslocamento do cursor ou leitura integral desses campos não foram testados.",
+      "recommendation": "Mostrar nome final do objeto e diretório pai em uma linha de resumo abaixo do campo, com caminho integral expansível e acessível por teclado. Para revisões, oferecer identificador abreviado explícito acompanhado de acesso ao valor completo. Não depender apenas de tooltip por mouse.",
+      "kind": "observed",
+      "profileId": "P04",
+      "primaryChangeId": "M08",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F04",
+      "severity": "média",
+      "imageIds": [
+        "G47"
+      ],
+      "observation": "A prévia reaberta mostra “A operação não foi confirmada. Confira o motivo antes de continuar”, mantém “Motivo registrado” recolhido e apresenta o mesmo botão azul “Criar sessão com contexto”. A captura não mostra a causa nem um próximo passo específico de recuperação.",
+      "impact": "A ação mais saliente convida a repetir a operação antes de tornar legível a informação que explica por que ela não foi confirmada. Para P04, isso reduz a previsibilidade: não fica claro se precisa corrigir algo ou somente tentar novamente. Não há evidência de duplicação ou nova execução.",
+      "recommendation": "Exibir o motivo resumido e a ação necessária no próprio bloco de resultado; reservar o acordeão para detalhes. Se a ação for uma repetição, usar rótulo correspondente e indicar se alguma correção precisa ocorrer antes.",
+      "kind": "observed",
+      "profileId": "P04",
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F05",
+      "severity": "média",
+      "imageIds": [
+        "G15",
+        "G18",
+        "G24",
+        "G36"
+      ],
+      "observation": "Nas capturas de 390 × 900, o primeiro fato de G15 começa apenas na parte inferior; em G36, o primeiro cartão de fato está quase todo abaixo do limite visível. Em G18, o documento começa depois do cabeçalho, do caminho, do seletor e das ações. G24 conserva boa leitura do checkpoint, mas a ação da próxima sessão fica fora do quadro mostrado.",
+      "impact": "Cabeçalhos, resumos e controles competem com a leitura do conteúdo. P04 vê pouco da evidência por quadro e precisa manter o contexto entre áreas distantes. A quantidade real de rolagens ou movimentos de foco não pode ser medida aqui.",
+      "recommendation": "Reduzir repetições e agrupar totais e filtros em resumos compactos que possam ser abertos, mantendo busca e estado atual visíveis. Priorizar o início da evidência no primeiro quadro. Obter espaço pela estrutura, preservando tamanho de texto e área dos controles.",
+      "kind": "observed",
+      "profileId": "P04",
+      "primaryChangeId": "M10",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M10-C1",
+        "M10-C2",
+        "M10-C3",
+        "M10-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F06",
+      "severity": "média",
+      "imageIds": [
+        "G28",
+        "G29"
+      ],
+      "observation": "Em G29, “2 filtros ativos” aparece no controle recolhido e o estado vazio é intitulado “Nada registrado ainda”. O texto menor esclarece que nenhum recibo corresponde ao filtro. Os valores dos filtros e uma ação direta de limpá-los não estão visíveis.",
+      "impact": "A manchete favorece a interpretação de ausência de histórico, enquanto a explicação depende de uma segunda leitura e os filtros permanecem ocultos. P04 pode procurar operações em outra área ou duvidar do registro em vez de ajustar o recorte.",
+      "recommendation": "Trocar a manchete por “Nenhuma operação corresponde aos filtros”, mostrar os valores ativos como resumo legível e oferecer “Limpar filtros” no próprio estado vazio.",
+      "kind": "observed",
+      "profileId": "P04",
+      "primaryChangeId": "M11",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M11-C1",
+        "M11-C2",
+        "M11-C3",
+        "M11-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F08",
+      "severity": "média",
+      "imageIds": [
+        "G04",
+        "G07",
+        "G09",
+        "G20",
+        "G24",
+        "G45",
+        "G47"
+      ],
+      "observation": "Há contornos visuais de foco em controles, títulos e grupos de ação, incluindo o seletor de G04, o título de G20/G24 e a área de gravação de G45. As imagens não mostram a sequência de foco, sua origem ou o comportamento ao abrir e fechar painéis.",
+      "impact": "Os sinais visuais são promissores para P04, mas não sustentam a conclusão de que as tarefas podem ser completadas por teclado. Esta é uma lacuna de verificação, não um defeito funcional demonstrado.",
+      "recommendation": "Completar uma sessão real só com teclado, verificando ordem e visibilidade do foco, acionamento dos seletores e acordeões, chegada aos resultados e retorno ao acionador após fechar um painel; repetir em viewport estreito e com ampliação. Preservar os contornos já visíveis.",
+      "kind": "sample_gap",
+      "profileId": "P04",
+      "primaryChangeId": "M15",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M15-C1",
+        "M15-C2",
+        "M15-C3",
+        "M15-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P04-F07",
+      "severity": "baixa",
+      "imageIds": [
+        "G08",
+        "G09",
+        "G14"
+      ],
+      "observation": "Nos estados mostrados, quadros internos do mapa/lista deixam partes de cartões fora da área útil: G09 mostra porções de dois cartões sem seus nomes; G14 corta atlas.tsx; em G08, com “Lista” selecionada, há um objeto completo entre fragmentos acima e abaixo. As pistas “objetos acima” e “objeto abaixo” ajudam a reconhecer o recorte.",
+      "impact": "Mesmo com a pista de continuidade, P04 precisa reconstruir a relação entre os nomes e as conexões ao alternar a região examinada. O modo Lista oferece menos ganho de varredura visual do que o rótulo sugere nesses estados.",
+      "recommendation": "No modo Lista, favorecer linhas de objetos com nome sempre visível e um contêiner de leitura previsível; no mapa, evitar apresentar a metade sem título de um cartão como principal informação visível. Manter as pistas de conteúdo fora do quadro.",
+      "kind": "observed",
+      "profileId": "P04",
+      "primaryChangeId": "M06",
+      "relatedChangeIds": [
+        "M07"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M06-C1",
+        "M06-C2",
+        "M06-C3",
+        "M06-C4",
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G08"
+      ],
+      "observation": "O arquivo atlas-route.ts apresenta “A fonte deste fato não registra autoridade.” tanto no cartão quanto sob o título “Finalidade”. Essa frase descreve uma limitação de metadados; não explica a função do arquivo.",
+      "impact": "Para uma PM sem conhecimento da base, o campo que deveria permitir encontrar uma implementação pela finalidade não permite decidir o que esse arquivo faz. O nome route pode induzir uma hipótese sobre chamadas que a imagem não sustenta.",
+      "recommendation": "Separar a descrição funcional do estado de autoridade. Se não houver descrição funcional, mostrar “Finalidade ainda não descrita” e uma ação para inspecionar a fonte; quando houver descrição, apresentar a afirmação funcional e sua evidência identificável.",
+      "kind": "observed_issue",
+      "profileId": "P05",
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F02",
+      "severity": "alta",
+      "imageIds": [
+        "G16",
+        "G50",
+        "G51",
+        "G52"
+      ],
+      "observation": "G16 liga o documento de responsabilidades ao assunto atlas-route.ts e a synthetic-ui-briefing. A parte visível de Por tela, em G50, reconhece Atlas e Workflows em nível de capítulo. G51 e G52 referenciam navegação e espaço de trabalho, sem demonstrar a implementação que monta o documento específico de G16.",
+      "impact": "A amostra não permite distinguir com segurança o código descrito pelo documento do código que produz o documento. Não foi possível comprovar T2; isso é uma lacuna da amostra, não prova de inexistência da função no produto.",
+      "recommendation": "Oferecer na subtela uma entrada “Código que gera este documento”, com arquivo, símbolo e evidência da ligação; permitir localizar Responsabilidades como subtela em Por tela. Para validar a solução, incluir o percurso e a leitura da implementação efetivamente alcançada.",
+      "kind": "sample_gap",
+      "profileId": "P05",
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F03",
+      "severity": "média",
+      "imageIds": [
+        "G53",
+        "G54",
+        "G55",
+        "G56"
+      ],
+      "observation": "As quatro telas em inglês têm navegação e ações em inglês, mas o conteúdo decisivo permanece em português: a regra em G53, o ponto de parada em G54, a condição em G55 e a explicação do resultado em G56. Não há indicação visível de idioma original ou tradução.",
+      "impact": "Mesmo sendo bilíngue, preciso alternar a linguagem durante a decisão e não consigo distinguir imediatamente um conteúdo preservado da fonte de uma tradução incompleta da interface. A experiência em inglês deixa de ser coerente nas áreas que explicam o que ocorreu.",
+      "recommendation": "Traduzir mensagens produzidas pela interface. Para texto proveniente de regras, checkpoints e operações, preservar o original com um rótulo de idioma e oferecer tradução explicitamente identificada, sem alterar a evidência de origem.",
+      "kind": "observed_issue",
+      "profileId": "P05",
+      "primaryChangeId": "M12",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M12-C1",
+        "M12-C2",
+        "M12-C3",
+        "M12-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F04",
+      "severity": "média",
+      "imageIds": [
+        "G20",
+        "G54",
+        "G47"
+      ],
+      "observation": "Memória apresenta “Preparar a próxima sessão” e explica que haverá prévia, mas o botão principal diz “Retomar deste checkpoint” ou “Resume from this checkpoint”. A preparação tem uma ação posterior “Criar sessão com contexto” e uma escolha separada para iniciar o agente.",
+      "impact": "A linguagem permite duas expectativas: apenas abrir uma prévia ou iniciar trabalho. Como nova usuária, hesitaria por não saber se o primeiro botão já cria uma sessão ou aciona o agente. O efeito real do botão não foi observado.",
+      "recommendation": "Nomear a primeira ação pelo efeito imediato, por exemplo “Preview session from this checkpoint”, e reservar “Create session” e “Start agent” para os respectivos passos. Mostrar checkpoint escolhido e memória atual na revisão antes de executar.",
+      "kind": "observed_issue",
+      "profileId": "P05",
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [
+        "M03"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3",
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F05",
+      "severity": "média",
+      "imageIds": [
+        "G07",
+        "G16",
+        "G55"
+      ],
+      "observation": "Em Responsabilidades, o escopo é o arquivo atlas-route.ts enquanto o alvo do contexto no cabeçalho continua “atlas”. No mapa, o texto explica que inspecionar um objeto mantém o alvo e oferece “Usar como alvo do contexto”; essa explicação não aparece no mesmo nível na tela de responsabilidades.",
+      "impact": "Preciso manter mentalmente dois objetos distintos para prever o conteúdo de uma preparação. Posso esperar que a ação use o arquivo que estou lendo quando o alvo visível continua sendo o escopo atlas; nenhuma preparação incorreta foi observada.",
+      "recommendation": "Exibir junto à ação um resumo legível: “Viewing: atlas-route.ts; preparing context for: atlas”. Permitir usar o arquivo atual como alvo com uma ação explícita e repetir o alvo final no cabeçalho da prévia.",
+      "kind": "observed_issue",
+      "profileId": "P05",
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F06",
+      "severity": "média",
+      "imageIds": [
+        "G53",
+        "G54",
+        "G56",
+        "G57"
+      ],
+      "observation": "Memória é uma aba principal. Na tela Atividade, a localização aparece no breadcrumb e no título, mas não há item Atividade entre as abas principais nem link visível de Memória para os resultados de operações. Tools/Ferramentas permanece como entrada genérica; seu conteúdo fechado não foi verificado.",
+      "impact": "Consigo reconhecer Atividade quando a captura já está aberta, mas não reconstruir com confiança como chegar a ela a partir da memória que pretendo retomar. A relação entre uma lembrança e a operação que a usou exige descoberta adicional.",
+      "recommendation": "Dar a Atividade uma entrada persistente no Atlas ou um item secundário claramente selecionado. Acrescentar, na memória e no checkpoint, uma ligação para operações relacionadas com os filtros apropriados.",
+      "kind": "observed_issue",
+      "profileId": "P05",
+      "primaryChangeId": "M14",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M14-C1",
+        "M14-C2",
+        "M14-C3"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F07",
+      "severity": "média",
+      "imageIds": [
+        "G47",
+        "G56"
+      ],
+      "observation": "G47 informa que a operação não foi confirmada e pede conferir o motivo, porém “Motivo registrado” está recolhido e o botão azul “Criar sessão com contexto” permanece visível. Em G56, “Outcome not confirmed” também não identifica, no resumo, se houve recusa, falha ou apenas ausência de comprovante.",
+      "impact": "Não sei se devo corrigir a preparação, aguardar ou tentar novamente. O destaque da ação pode levar a uma tentativa sem compreender o estado anterior; não foi observada repetição de operação nem duplicação de sessão.",
+      "recommendation": "Abrir o motivo essencial por padrão quando o resultado não estiver confirmado. Mostrar estado específico, orientação concreta e rótulo correspondente para a próxima ação, distinguindo a operação anterior de uma eventual nova tentativa.",
+      "kind": "observed_issue",
+      "profileId": "P05",
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    },
+    {
+      "id": "P05-F08",
+      "severity": "baixa",
+      "imageIds": [
+        "G02",
+        "G11",
+        "G53",
+        "G55",
+        "G56"
+      ],
+      "observation": "A linguagem depende de termos como ownership, Governante, Advisory, “receipt of delivery to a session”, “Reading limits”, Reads e Holds. Na atividade, os campos pedem IDs de tarefa e sessão, sem alternativa nominal visível.",
+      "impact": "Minha familiaridade técnica intermediária ajuda com arquivos e agentes, mas não explica o vocabulário próprio do Atlas. Preciso traduzir conceitos de implementação para entender regras, histórico e filtros, mesmo nas telas em inglês.",
+      "recommendation": "Usar termos orientados à tarefa, como “Project rules”, “Source limitations” e nomes de tarefas/sessões com IDs como detalhe. Dar a Holds uma explicação curta do que representa e padronizar um glossário bilíngue para os conceitos que precisem permanecer técnicos.",
+      "kind": "observed_issue",
+      "profileId": "P05",
+      "primaryChangeId": "M13",
+      "relatedChangeIds": [
+        "M11"
+      ],
+      "status": "OPEN",
+      "closureCriteriaRefs": [
+        "M13-C1",
+        "M13-C2",
+        "M13-C3",
+        "M13-C4",
+        "M11-C1",
+        "M11-C2",
+        "M11-C3",
+        "M11-C4"
+      ],
+      "implementationEvidence": [],
+      "verificationEvidence": [],
+      "closureNote": null
+    }
+  ],
+  "taskEvidencePlan": {
+    "status": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+    "separateFromReviewCollection": true,
+    "retainedCriterion": {
+      "participants": "five distinct agents",
+      "minimumIndividualSuccessesPerTask": 4,
+      "participantsPerTask": 5,
+      "maximumSecondsPerTask": 240,
+      "correctObjectRequired": true,
+      "correctEvidenceRequired": true,
+      "guidanceAllowed": false,
+      "currentMeasuredTimes": null,
+      "currentSuccessRate": null
+    },
+    "T1": {
+      "changeRefs": [
+        "M01",
+        "M02",
+        "M06",
+        "M07"
+      ],
+      "closureEvidence": "A purpose-led route in the current corpus reaches the actual calls implementation and verifiable code evidence; route automation alone is not an individual agent performance result."
+    },
+    "T2": {
+      "changeRefs": [
+        "M02",
+        "M07",
+        "M14"
+      ],
+      "closureEvidence": "A section-led route reaches the real responsibilities document builder and verifiable code relation, keeping inspected object distinct from section implementation."
+    },
+    "liveAgentRound": "When an authorized interactive environment is available, five fresh agents receive task text without paths/symbols/answers; record individual object, evidence, interventions and actual elapsed time. Until executed, keep technical result unverified, even if code tests pass.",
+    "humanRequirementActive": false,
+    "noNewAcceptanceGate": true
+  },
+  "verificationPlan": {
+    "sourceFreeze": "Pin staged originals to the coordinator verified dev commit and give each product path one owner.",
+    "meaningfulTestsOnly": "Reuse existing scenario fixtures and suites, add assertions for concrete remaining risks; do not create mirror tests or execute product locally.",
+    "implementationEvidence": "For each change: commit, changed paths, reason/cause trace where needed, scoped Actions result and original screenshot/trace/geometry relevant to closure.",
+    "visualSamples": [
+      "390×900",
+      "1440×900",
+      "PT and EN where copy changes",
+      "light and dark for affected contrast/legibility",
+      "200% zoom for affected keyboard/readability paths"
+    ],
+    "noBlanketClaims": "A screenshot proves presentation; a trace proves its recorded interaction; metadata/hash proves provenance. Neither alone certifies broad accessibility or 4/5 task success.",
+    "statusDiscipline": "Close only criteria actually evidenced. Keep partial, unavailable or source-dependent subitems explicit instead of counting a group done because its main label changed."
+  },
+  "ownershipProposal": [
+    {
+      "area": "Exploração, finalidade, comparação, fonte e fatos",
+      "changes": [
+        "M01",
+        "M06",
+        "M07",
+        "M08 (facts/source)"
+      ],
+      "agent": "/root/navigation_usability",
+      "assigned": true
+    },
+    {
+      "area": "Preparação, destino, recuperação e retomada",
+      "changes": [
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "agent": null,
+      "assigned": false
+    },
+    {
+      "area": "Telas, impacto, consulta, memória e Atividade",
+      "changes": [
+        "M02",
+        "M09",
+        "M10",
+        "M11",
+        "M14"
+      ],
+      "agent": null,
+      "assigned": false
+    },
+    {
+      "area": "Copy, idioma de origem e evidência transversal",
+      "changes": [
+        "M12",
+        "M13",
+        "M15"
+      ],
+      "agent": null,
+      "assigned": false
+    }
+  ],
+  "sourceInventory": {
+    "newStagedRoot": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes",
+    "expectedBaseline": "db4b7894badbd705b116bf9501503e29cba9aacd",
+    "populationStatus": "READY: coordinator attests all 183 source files verified byte-for-byte by Git blob SHA against immutable db4b7894badbd705b116bf9501503e29cba9aacd; originals retained.",
+    "previousCaches": [
+      {
+        "root": "/workspace/scratch/aad0c8c8c61c/atlas-usability",
+        "role": "Cache parcial da implementação de usabilidade anterior; não é por si só novo baseline verificado.",
+        "files": [
+          {
+            "relativePath": "packages/app-shell/src/context/language.tsx",
+            "bytes": 13375
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+            "bytes": 15053
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+            "bytes": 36498
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+            "bytes": 26083
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+            "bytes": 11749
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas.ts",
+            "bytes": 4054
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+            "bytes": 14912
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx",
+            "bytes": 2874
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+            "bytes": 9697
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+            "bytes": 36278
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+            "bytes": 16135
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+            "bytes": 10849
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+            "bytes": 32904
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+            "bytes": 8226
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+            "bytes": 30140
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+            "bytes": 34980
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/first-paint.css",
+            "bytes": 4410
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-amoled.css",
+            "bytes": 193122
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-github.css",
+            "bytes": 194907
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-graphite.css",
+            "bytes": 195794
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-gruvbox.css",
+            "bytes": 194595
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-nord.css",
+            "bytes": 190461
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/swatches.css",
+            "bytes": 2492
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/palette.test.ts",
+            "bytes": 5946
+          }
+        ],
+        "sourceFileCount": 24
+      },
+      {
+        "root": "/workspace/scratch/aad0c8c8c61c/atlas-usability-originals",
+        "role": "Originais anteriores preservados; não usar como head de implementação.",
+        "files": [
+          {
+            "relativePath": "packages/app-shell/src/context/language.tsx",
+            "bytes": 13375
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+            "bytes": 14072
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+            "bytes": 36448
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+            "bytes": 25147
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+            "bytes": 11749
+          },
+          {
+            "relativePath": "packages/app-shell/src/i18n/orchestra-chapters/atlas.ts",
+            "bytes": 4054
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+            "bytes": 13805
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx",
+            "bytes": 2874
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+            "bytes": 9148
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+            "bytes": 33725
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+            "bytes": 14828
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+            "bytes": 9964
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+            "bytes": 31412
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+            "bytes": 6448
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+            "bytes": 28375
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+            "bytes": 34368
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/first-paint.css",
+            "bytes": 4410
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-amoled.css",
+            "bytes": 193122
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-github.css",
+            "bytes": 194907
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-graphite.css",
+            "bytes": 195794
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-gruvbox.css",
+            "bytes": 194595
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/palette-nord.css",
+            "bytes": 190461
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/generated/swatches.css",
+            "bytes": 2492
+          },
+          {
+            "relativePath": "packages/app-shell/src/orchestra/palette/palette.test.ts",
+            "bytes": 5946
+          }
+        ],
+        "sourceFileCount": 24
+      },
+      {
+        "root": "/workspace/scratch/aad0c8c8c61c/atlas-closeout-review/source",
+        "role": "Nove arquivos antigos de revisão, incluindo workspace-content.tsx e memory-records.tsx; referência de imports, não fonte canônica atual.",
+        "files": [
+          {
+            "relativePath": "host-preparation.css",
+            "bytes": 9149
+          },
+          {
+            "relativePath": "host-preparation.tsx",
+            "bytes": 33726
+          },
+          {
+            "relativePath": "knowledge-memory.css",
+            "bytes": 14829
+          },
+          {
+            "relativePath": "memory-records.tsx",
+            "bytes": 2841
+          },
+          {
+            "relativePath": "memory-workspace.tsx",
+            "bytes": 31413
+          },
+          {
+            "relativePath": "state.ts",
+            "bytes": 4203
+          },
+          {
+            "relativePath": "workspace-content.tsx",
+            "bytes": 19153
+          },
+          {
+            "relativePath": "workspace.css",
+            "bytes": 28376
+          },
+          {
+            "relativePath": "workspace.tsx",
+            "bytes": 34369
+          }
+        ],
+        "sourceFileCount": 9
+      }
+    ],
+    "candidatePaths": [
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "inNewStagingAtPlanning": false,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "inNewStagingAtPlanning": false,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "inNewStagingAtPlanning": false,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-execution-state.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-restore.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/types.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-api.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": false,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      },
+      {
+        "repoPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "inNewStagingAtPlanning": true,
+        "inPreviousCache": true,
+        "pathStatus": "candidate from source imports or role; confirm exact filename in staged tree before editing"
+      }
+    ],
+    "instructionsAvailable": [
+      "/workspace/scratch/aad0c8c8c61c/atlas-usability/AGENTS.md",
+      "/workspace/scratch/aad0c8c8c61c/atlas-usability/packages/app-shell/AGENTS.md",
+      "/workspace/scratch/aad0c8c8c61c/atlas-usability/packages/app-shell/src/orchestra/DESIGN.md"
+    ],
+    "localePaths": [
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+      "packages/app-shell/src/context/language.tsx"
+    ],
+    "existingEvidenceRoot": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/qualification/ui-final",
+    "testRoot": "packages/app-shell/e2e/orchestra"
+  },
+  "acceptanceBoundaries": {
+    "ownerVisual": "USER_REJECTED / OPEN until actual owner acceptance",
+    "global": "NOT_GRANTED until existing conditions are satisfied",
+    "reviewCollection": "5/5 completed with findings remains historical fact",
+    "noProductionDeployment": true
+  }
+}

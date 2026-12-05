@@ -33,6 +33,7 @@ const CONTEXT = [
   "surface",
   "screenMap",
   "screen",
+  "screenSection",
   "base",
   "head",
   "impactScope",

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "revisions": [
+    {
+      "receipt": "qualification.json",
+      "retainedRevision": "qualification/c5-ui/revisions/qualification.e5ccc208edead26838df341486be32023d384ed74d27ab7f99a3f72e9cda2526.json",
+      "sha256": "e5ccc208edead26838df341486be32023d384ed74d27ab7f99a3f72e9cda2526",
+      "bytes": 37126,
+      "reason": "Producer completed or enriched a previously observed receipt; earlier bytes retained."
+    }
+  ]
+}

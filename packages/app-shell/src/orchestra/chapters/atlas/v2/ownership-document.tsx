@@ -24,9 +24,15 @@ export function AtlasOwnershipDocument(
     scopeControl?: JSX.Element
     onPublish?: () => void
     onManage?: () => void
+    onInspectImplementation?: () => void
+    contextTarget?: { id: string; title: string }
+    onUseContextTarget?: () => void
   },
 ) {
   const language = useLanguage()
+  let scopeHeading: HTMLHeadingElement | undefined
+  const summaryIsScope = (summary: string | undefined) =>
+    !!summary && (summary === props.scope.id || summary === props.scope.path)
   const evidenceLabel = (state: "verified" | "unknown" | "unavailable") =>
     language.t(
       state === "verified"
@@ -87,13 +93,13 @@ export function AtlasOwnershipDocument(
         <ol class="atv-document-rules">
           <For each={rules} fallback={<li class="atv-document-empty">{empty}</li>}>
             {(rule) => (
-              <li>
+              <li data-document-rule={rule.id}>
                 <span class="atv-rule-tier">{rule.tier}</span>
                 <div>
-                  <Show when={rule.factKey} fallback={<p>{rule.claim}</p>}>
+                  <Show when={rule.factKey} fallback={<p class="atv-rule-claim">{rule.claim}</p>}>
                     {(key) => (
                       <button type="button" class="atv-rule-link" onClick={() => props.onOpenFact(key())}>
-                        <span>{rule.claim}</span>
+                        <span class="atv-rule-claim">{rule.claim}</span>
                         <Icon name="arrow" />
                       </button>
                     )}
@@ -106,6 +112,9 @@ export function AtlasOwnershipDocument(
             )}
           </For>
         </ol>
+        <Show when={rules.some((rule) => ["T0", "T1", "T2"].includes(rule.tier))}>
+          <p class="atv-note atv-rule-explanation">{language.t("orchestra.atlas.ownership.document.tiersNote")}</p>
+        </Show>
       </section>
     )
   }
@@ -123,9 +132,38 @@ export function AtlasOwnershipDocument(
             <div class="atv-ownership-identity">
               <div class="atv-ownership-target">
                 <NodeKind node={props.scope} />
-                <h2>{props.scope.title}</h2>
+                <h2 ref={scopeHeading} tabIndex={-1}>{props.scope.title}</h2>
               </div>
-              <code class="atv-ownership-path">{props.scope.path}</code>
+              <Show when={props.contextTarget}>
+                {(target) => <p class="atv-ownership-reading-target" data-ownership-context-target={target().id}>
+                  {language.t("orchestra.atlas.ownership.document.readingTargets", {
+                    object: props.scope.title, target: target().title,
+                  })}
+                </p>}
+              </Show>
+              <details class="atv-ownership-scope-details">
+                <summary>{language.t("orchestra.atlas.ownership.document.scopeDetails")}</summary>
+                <code class="atv-ownership-path">{props.scope.path}</code>
+                <Show when={props.contextTarget}>
+                  {(target) => <div class="atv-ownership-context-detail">
+                    <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                    <code>{target().id}</code>
+                    <Show when={props.onUseContextTarget && target().id !== props.scope.id}>
+                      <Btn icon="pin" label={language.t("orchestra.atlas.v2.prepare.use")} onClick={() => {
+                        props.onUseContextTarget?.()
+                        queueMicrotask(() => scopeHeading?.focus({ preventScroll: true }))
+                      }} />
+                    </Show>
+                  </div>}
+                </Show>
+                <Show when={props.onManage}>
+                  <Btn
+                    label={language.t("orchestra.atlas.sheets.territory.title")}
+                    icon="territory"
+                    onClick={() => props.onManage?.()}
+                  />
+                </Show>
+              </details>
             </div>
             <Show when={props.scopeControl}>
               <label class="atv-ownership-picker">
@@ -135,11 +173,8 @@ export function AtlasOwnershipDocument(
             </Show>
           </div>
         </div>
-        <Show when={props.onPublish || props.onManage}>
+        <Show when={props.onPublish || props.onInspectImplementation}>
           <div class="atv-ownership-actions">
-            <p class="atv-ownership-intro">{language.t(props.onPublish
-              ? "orchestra.atlas.host.ownershipPurpose"
-              : "orchestra.atlas.v2.document.description")}</p>
             <Show when={props.onPublish}>
               <Btn
                 primary={!props.preparationOpen}
@@ -148,13 +183,19 @@ export function AtlasOwnershipDocument(
                 onClick={() => props.onPublish?.()}
               />
             </Show>
-            <Show when={props.onManage}>
+            <Show when={props.onInspectImplementation}>
               <Btn
-                label={language.t("orchestra.atlas.sheets.territory.title")}
-                icon="territory"
-                onClick={() => props.onManage?.()}
+                label={language.t("orchestra.atlas.screens.sectionCode")}
+                icon="code"
+                onClick={() => props.onInspectImplementation?.()}
               />
             </Show>
+            <details class="atv-ownership-action-details">
+              <summary>{language.t("orchestra.atlas.ownership.document.filesNote")}</summary>
+              <p class="atv-ownership-intro">{language.t(props.onPublish
+                ? "orchestra.atlas.host.ownershipPurpose"
+                : "orchestra.atlas.v2.document.description")}</p>
+            </details>
           </div>
         </Show>
       </header>
@@ -188,15 +229,26 @@ export function AtlasOwnershipDocument(
             >
               {(document) => (
                 <>
-                  <p class="atv-document-lead" classList={{ "atv-muted": !document().summary }}>
-                    {document().summary ?? language.t("orchestra.atlas.v2.document.noSummary")}
-                  </p>
-                  <Show when={document().source}>
-                    {(source) => (
-                      <div class="atv-document-source">
-                        <SourceLink source={source()} onOpen={props.onOpenSource} />
-                      </div>
-                    )}
+                  <Show when={document().summary && !summaryIsScope(document().summary)}>
+                    <p class="atv-document-lead">{document().summary}</p>
+                  </Show>
+                  <Show when={document().source || summaryIsScope(document().summary) || !document().summary}>
+                    <details class="atv-document-origin">
+                      <summary>{language.t("orchestra.atlas.ownership.document.origin")}</summary>
+                      <Show when={summaryIsScope(document().summary)}>
+                        <code class="atv-document-unit" data-document-unit>{document().summary}</code>
+                      </Show>
+                      <Show when={!document().summary}>
+                        <p class="atv-muted">{language.t("orchestra.atlas.v2.document.noSummary")}</p>
+                      </Show>
+                      <Show when={document().source}>
+                        {(source) => (
+                          <div class="atv-document-source">
+                            <SourceLink source={source()} onOpen={props.onOpenSource} />
+                          </div>
+                        )}
+                      </Show>
+                    </details>
                   </Show>
 
                   {statements(
@@ -219,6 +271,7 @@ export function AtlasOwnershipDocument(
                       <h3>{language.t("orchestra.atlas.v2.document.advisory")}</h3>
                       <span>{document().advisory.length + (document().unlinkedAdvisory?.length ?? 0)}</span>
                     </div>
+                    <p class="atv-note atv-rule-explanation">{language.t("orchestra.atlas.ownership.document.advisoryNote")}</p>
                     <Show
                       when={document().advisory.length || document().unlinkedAdvisory?.length}
                       fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.document.noAdvisory")}</p>}

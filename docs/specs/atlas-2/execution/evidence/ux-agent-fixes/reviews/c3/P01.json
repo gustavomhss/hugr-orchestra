@@ -1,0 +1,245 @@
+{
+  "profileId": "P01",
+  "agent": "/root/atlas_profile_business",
+  "profile": "Analista de operações de negócio; conhece sistemas corporativos, não programa; português; desktop prioritário; baixa tolerância a siglas e termos sem explicação.",
+  "reviewMode": "informed_static_followup",
+  "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "productTree": "1c81f56fc94bcd308a9d77714bdd2784857db6ab",
+  "galleryManifest": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery/manifest.json",
+  "protocol": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol.json",
+  "originalReports": [
+    "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P01.json",
+    "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P01.md"
+  ],
+  "openedImageIds": [
+    "R02",
+    "R07",
+    "R08",
+    "R84",
+    "R50",
+    "R85",
+    "R86",
+    "R87",
+    "R06",
+    "R43",
+    "R68",
+    "R69",
+    "R42",
+    "R45",
+    "R46",
+    "R57",
+    "R20",
+    "R22",
+    "R24",
+    "R70",
+    "R47",
+    "R72",
+    "R27",
+    "R56",
+    "R11",
+    "R12",
+    "R13",
+    "R16",
+    "R33",
+    "R37",
+    "R76",
+    "R64"
+  ],
+  "integrity": {
+    "pngHashesChecked": 87,
+    "pngHashMismatches": [],
+    "visuallyOpened": 32,
+    "scope": "Hashes e tamanhos dos 87 PNGs conferidos contra o manifesto; somente os 32 IDs em openedImageIds foram inspecionados visualmente.",
+    "sourceBindingBasis": "Manifesto C3, protocolo atualizado e recibos UI/nativo concordam na fonte do produto; nenhum produto foi executado por este avaliador."
+  },
+  "findings": [
+    {
+      "id": "P01-F01",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R07",
+        "R08",
+        "R06",
+        "R13",
+        "R84"
+      ],
+      "observedChange": "Os cartões e o detalhe de finalidade agora declaram Finalidade não registrada ou Esta leitura não retornou uma declaração de finalidade para o objeto. R08 preserva uma finalidade funcional para atlas.tsx quando ela existe; o aviso de autoridade aparece no fato em R13. R06 mostra Investigar na fonte. R84 confirma o estado de ausência no corpus nativo.",
+      "residual": "Não persiste a troca observada entre finalidade e aviso de autoridade. A finalidade continua ausente na fonte nativa examinada, agora declarada como ausência.",
+      "sampleLimit": "A finalidade não foi inventada nem descoberta por este perfil. O recibo nativo registra zero declarações de finalidade, ação de fonte e leitura de bytes; isso não comprova sucesso individual na tarefa T1. Nos recortes desktop do detalhe, a ação de investigação não aparece inteiramente na primeira área visível; ela é visível em R06.",
+      "supplementalEvidence": [
+        "c3-native/receipt.json:purpose",
+        "c3-native/receipt.md"
+      ],
+      "nextCheck": "Nenhuma correção adicional requerida para o problema original de conteúdo/rótulo nesta amostra."
+    },
+    {
+      "id": "P01-F02",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R16",
+        "R50",
+        "R68",
+        "R76",
+        "R85",
+        "R86",
+        "R87",
+        "R33",
+        "R37"
+      ],
+      "observedChange": "Responsabilidades oferece Código desta seção (R16/R68). R85 distingue objeto analisado e implementação, identifica AtlasOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx e oferece a fonte. R87 mostra o arquivo atual e o início da função AtlasOwnershipDocument. R86 abre Importações e usos observados; o recibo nativo complementa a cadeia. R76 declara Vínculo da seção não estabelecido no caso indisponível. R50 limita os totais a registros de capítulos e explica que zero lacunas não significa descoberta de todas as seções, componentes ou manipuladores. R33/R37 também qualificam totais conhecidos e cobertura parcial.",
+      "residual": "A antiga lacuna visual de vínculo específico tem evidência concreta na amostra C3.",
+      "sampleLimit": "A cadeia completa não cabe no recorte R86; o recibo e a integridade dos seis arquivos complementam essa parte. A evidência refere-se aos arquivos atuais do projeto e não atesta bytes históricos ou o bundle em execução. Esta leitura informada não prova descoberta independente nem desempenho individual em T2.",
+      "supplementalEvidence": [
+        "c3-native/receipt.json:sectionImplementation",
+        "c3-native/receipt.json:sourceContentChecks",
+        "c3-native/source-content-integrity.json"
+      ],
+      "nextCheck": "Preservar os limites de fonte atual e o estado de vínculo indisponível."
+    },
+    {
+      "id": "P01-F03",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R06",
+        "R07",
+        "R16",
+        "R42",
+        "R43",
+        "R47",
+        "R68",
+        "R70"
+      ],
+      "observedChange": "R16/R68 colocam Em leitura: atlas-route.ts e Alvo do contexto: atlas na mesma linha. R06 explicita projeto, escopo e alvo completo; R07 mantém a ação explícita Usar como alvo do contexto. Destino e efeito reúne projeto e escopo efetivo na gravação (R42) e projeto, escopo e agente na preparação de sessão (R47); R70 identifica projeto, tarefa e agente na retomada. As identidades registradas distinguem own/object/target/prepare sem confundi-las.",
+      "residual": "O contraste entre arquivo em leitura e alvo global continua existindo, mas passa a ser explicado junto da seleção e confirmado no resumo da operação.",
+      "sampleLimit": "Não alterei nenhum alvo. A correspondência comportamental foi lida nos dados de captura e nas requisições automatizadas: ownership prepara o arquivo atlas-route.ts; contexto prepara o diretório atlas; retomada identifica tarefa e agente. Isso cobre os cenários registrados, não todos os projetos.",
+      "supplementalEvidence": [
+        "c3-ui/capture-provenance.json",
+        "proveniência de R42: identities e POST /api/atlas/workspace/prepare",
+        "proveniência de R47: identities e POST /api/atlas/workspace/prepare",
+        "proveniência de R70: identities e POST /api/atlas/workspace/prepare"
+      ],
+      "nextCheck": "Manter o resumo do objeto efetivo próximo à confirmação."
+    },
+    {
+      "id": "P01-F04",
+      "status": "PARTIALLY_RESOLVED",
+      "evidenceIds": [
+        "R02",
+        "R11",
+        "R12",
+        "R13",
+        "R16",
+        "R20",
+        "R24",
+        "R33",
+        "R50",
+        "R64"
+      ],
+      "observedChange": "Regras e Orientação substituem Governante e Advisory na lista. Atualização da fonte e Prova continuam separadas, com leitura mais direta em R64. R12/R13 explicam a independência entre fonte em dia e prova e traduzem Âncora no código como o local associado à afirmação. R16 explica os códigos de autoridade e separa permissão de gravação. R20/R24 definem checkpoint como o registro de onde o agente parou.",
+      "residual": "R02 ainda diz documento de ownership no cartão de responsabilidades e no percurso guiado, além de checkpoint sem explicação naquele ponto de entrada. O campo de busca de fatos em R11/R64 ainda pede âncoras antes da explicação apresentada no detalhe. A tradução melhorou dentro das áreas, mas não é consistente no início do percurso do perfil pouco técnico.",
+      "sampleLimit": "O conteúdo de R02 é visível em captura final C3, não inferido da fonte. Não medi compreensão humana nem contraste. Não considero automaticamente defeito a preservação de conteúdo autoral em outro idioma.",
+      "supplementalEvidence": [],
+      "nextCheck": "Trocar ownership por responsabilidades na entrada, explicar ponto de retomada na primeira menção e usar referência no código ou explicar âncora junto à busca; recapturar os estados de entrada afetados."
+    },
+    {
+      "id": "P01-F05",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R20",
+        "R22",
+        "R24",
+        "R70"
+      ],
+      "observedChange": "Os botões passam a Ver prévia deste checkpoint e Ver prévia da memória atual, com ícone de leitura. O texto diz que criar a sessão é ação separada após a revisão. R70 mostra Criar sessão com contexto como etapa posterior e a escolha separada de iniciar o agente. R22 e os dados de R70 identificam agente, tarefa e checkpoint.",
+      "residual": "Não permanece a sugestão anterior de início imediato nos botões de consulta da prévia.",
+      "sampleLimit": "Não executei a retomada. A proveniência de R70 contém um único POST de preparação kind resume, mode origin-bound, member backend, taskId e eventId correspondentes, sem POST de execução nesse percurso. Esse é um resultado automatizado lido como dado, sem atribuição de interação ao avaliador.",
+      "supplementalEvidence": [
+        "proveniência de R70: requests, identities e journeys",
+        "c3-ui/receipt.md"
+      ],
+      "nextCheck": "Preservar a separação entre consultar prévia, criar sessão e iniciar o agente."
+    },
+    {
+      "id": "P01-F06",
+      "status": "PARTIALLY_RESOLVED",
+      "evidenceIds": [
+        "R42",
+        "R45",
+        "R46",
+        "R57",
+        "R27"
+      ],
+      "observedChange": "R42 reúne projeto, escopo, 1 arquivo novo, 1 arquivo a substituir, nomes SKILL.md/OWN-SNAPSHOT.json e operações de criação/substituição junto de Gravar arquivos revisados. R46 mantém a identificação e os arquivos após reabertura. R57 informa que descartar remove apenas a prévia e preserva os arquivos já gravados; R27 distingue execução solicitada de conclusão.",
+      "residual": "No estado móvel R45, o bloco Destino e efeito aparece inteiro com projeto, escopo e botão de gravação, mas sem quantidades nem nomes/destinos dos arquivos. A frase arquivos listados não tem uma lista correspondente nessa área. Portanto, o aspecto original persiste nesse estado, apesar da boa correção em R42.",
+      "sampleLimit": "R45 pertence a um percurso sintético distinto de R42; não concluí que a causa seja o tamanho da tela. A captura e seus dados não mostram se a ausência vem da resposta preparada ou da apresentação. O registro de R45 contém preparação, sem execução: não há prova de gravação com destinos ausentes. R57 é evidência nativa em corpus isolado e não equivale a publicação no Git.",
+      "supplementalEvidence": [
+        "proveniência de R42: ownership-review-local-files-write-fixture-reopen-without-publication-or-delivery",
+        "proveniência de R45: requests e identities",
+        "c3-native/receipt.json:ownership"
+      ],
+      "nextCheck": "Manter quantidades e destinos junto ao botão em todos os estados aplicáveis. Se a fonte não os devolver, declarar explicitamente a ausência/incompletude e oferecer revisão da prévia; não remeter a arquivos listados inexistentes. Recapturar R45 equivalente."
+    },
+    {
+      "id": "P01-F07",
+      "status": "PARTIALLY_RESOLVED",
+      "evidenceIds": [
+        "R47",
+        "R72",
+        "R56"
+      ],
+      "observedChange": "R47/R72 distinguem Solicitação recusada, deixam o motivo essencial exposto e oferecem Tentar novamente após a revisão em vez do antigo botão genérico de criação. O texto informa que a nova tentativa verifica fontes e regras. O estado reaparece na prévia reaberta. R56 mantém resultado não confirmado como estado distinto de recusa.",
+      "residual": "No caso exibido em R47/R72, Motivo registrado contém synthetic-admission-feedback-blocked e Fixture: no receipt or session was created. Isso não explica em português qual condição deve ser corrigida. Confira o motivo continua remetendo a um conteúdo genérico. A recuperação tem estrutura melhor, mas ainda não dá ao perfil de negócio um próximo passo concreto quando a fonte não detalha a causa.",
+      "sampleLimit": "O motivo exibido é sintético e genérico. A observação não afirma que todas as recusas nativas tenham esse conteúdo nem autoriza inventar uma causa. O registro automatizado mostra primeira tentativa e repetição explícita com o mesmo operationId, preparedDigest, destination e start:false; isso não é uma tentativa efetuada por mim.",
+      "supplementalEvidence": [
+        "proveniência de R47/R72: journeys e requests",
+        "c3-ui/receipt.md"
+      ],
+      "nextCheck": "Quando a fonte não detalhar a causa, dizer isso explicitamente e indicar o que revisar — projeto, escopo, destinatário e regras/fontes da prévia — antes da nova tentativa. Manter o motivo original como dado verificável e recapturar o estado recusado e a reabertura."
+    }
+  ],
+  "newResidues": [],
+  "taskClaims": {
+    "T1": "NOT_VERIFIABLE",
+    "T2": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null
+  },
+  "summaryCounts": {
+    "RESOLVED_IN_SAMPLE": 4,
+    "PARTIALLY_RESOLVED": 3,
+    "RESIDUAL_OBSERVED": 0,
+    "NOT_VERIFIABLE_FROM_SAMPLE": 0,
+    "total": 7
+  },
+  "priorities": [
+    "P01-F04: linguagem de entrada consistente com as explicações das áreas.",
+    "P01-F06: destinos e quantidades de gravação também no estado R45, ou ausência explicitamente declarada.",
+    "P01-F07: orientação concreta de revisão quando a fonte de recusa não detalha a causa."
+  ],
+  "verdict": "Quatro problemas originais estão resolvidos nos estados inspecionados; três têm melhora demonstrada e resíduos específicos. A identificação da implementação, a distinção entre leitura e alvo e os verbos de prévia avançaram. A entrada ainda exige vocabulário técnico, o estado móvel R45 não permite conferir os arquivos na decisão e a recusa sintética continua genérica para orientar recuperação. Este parecer C3 não constitui voto, aceite ou validação de desempenho individual.",
+  "supplementalArtifactsRead": [
+    "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/receipt.md",
+    "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/priority-evidence.json",
+    "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/qualification.json",
+    "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/capture-provenance.json",
+    "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.md",
+    "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.json",
+    "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/source-content-integrity.json"
+  ],
+  "limitations": [
+    "Segunda leitura informada do mesmo agente e perfil; não é nova primeira impressão.",
+    "Inspeção de PNGs e de recibos/dados previamente produzidos; sem interação ao vivo.",
+    "Sem executar produto, teste ou build; sem Browser, Desktop Commander, GitHub ou edição do produto.",
+    "Os 55/55 casos UI e 3/3 nativos são resultados de automação dos recibos, não aceite visual deste perfil.",
+    "R57 e R84–R87 são evidência nativa em corpora isolados; as demais imagens abertas usam cenários sintéticos declarados.",
+    "Vínculos da seção sustentam fonte atual do projeto, sem atestar revisão histórica ou bytes do bundle em execução.",
+    "Nenhum sucesso, tempo individual ou atendimento do limiar de 4/5 agentes em 240 segundos foi inferido para T1/T2.",
+    "Nenhuma certificação de contraste, leitor de tela ou zoom nativo foi inferida das imagens.",
+    "Problema com conteúdo sintético genérico não foi generalizado para todos os dados nativos.",
+    "Relatórios originais preservados; nenhum voto, consenso ou aceite do responsável foi produzido."
+  ],
+  "liveInteraction": false,
+  "humanParticipant": false,
+  "taskTimingMeasured": false,
+  "ownerAcceptance": false
+}

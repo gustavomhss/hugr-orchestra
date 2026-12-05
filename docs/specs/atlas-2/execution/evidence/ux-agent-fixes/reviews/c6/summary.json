@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPLETE_DOCUMENTARY_COMPILATION",
+  "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "method": "Compilation of the same five original authors; no sixth opinion or acceptance vote.",
+  "profileCount": 5,
+  "originalFindingCount": 36,
+  "classifiedFindingCount": 36,
+  "primaryGroupCount": 15,
+  "C3Counts": {
+    "RESOLVED_IN_SAMPLE": 24,
+    "PARTIALLY_RESOLVED": 12
+  },
+  "C6Counts": {
+    "RESOLVED_IN_SAMPLE": 36
+  },
+  "newResidueCount": 0,
+  "uniqueOpenedImageCount": 67,
+  "galleryCount": 90,
+  "profiles": [
+    {
+      "profileId": "P01",
+      "label": "Negócio",
+      "agent": "/root/atlas_profile_business",
+      "C3Counts": {
+        "RESOLVED_IN_SAMPLE": 4,
+        "PARTIALLY_RESOLVED": 3
+      },
+      "C6Counts": {
+        "RESOLVED_IN_SAMPLE": 7
+      },
+      "openedImageIds": [
+        "R02",
+        "R11",
+        "R45",
+        "R88",
+        "R47",
+        "R72",
+        "R89",
+        "R90",
+        "R07",
+        "R08",
+        "R13",
+        "R84",
+        "R06",
+        "R16",
+        "R42",
+        "R43",
+        "R50",
+        "R85",
+        "R86",
+        "R87",
+        "R20",
+        "R22",
+        "R24",
+        "R70",
+        "R12",
+        "R64",
+        "R68",
+        "R76",
+        "R33",
+        "R57",
+        "R46",
+        "R27"
+      ],
+      "openedImageCount": 32,
+      "newResidues": [],
+      "reports": [
+        {
+          "path": "reviews/c6/P01.json",
+          "sha256": "aff84fecd618982a0ea9d774f113d1ea36c476afd20216db896fc1530913fafb",
+          "bytes": 40936,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P01.json",
+          "transformed": false
+        },
+        {
+          "path": "reviews/c6/P01.md",
+          "sha256": "c037278ae411d6e8de4552d992979c24c2b4e785b2edd93821108d5b5f7c9b43",
+          "bytes": 19523,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P01.md",
+          "transformed": false
+        }
+      ]
+    },
+    {
+      "profileId": "P02",
+      "label": "Desenvolvedor",
+      "agent": "/root/atlas_profile_developer",
+      "C3Counts": {
+        "RESOLVED_IN_SAMPLE": 5,
+        "PARTIALLY_RESOLVED": 2
+      },
+      "C6Counts": {
+        "RESOLVED_IN_SAMPLE": 7
+      },
+      "openedImageIds": [
+        "R02",
+        "R07",
+        "R08",
+        "R09",
+        "R13",
+        "R84",
+        "R42",
+        "R45",
+        "R88",
+        "R89",
+        "R90",
+        "R16",
+        "R68",
+        "R76",
+        "R85",
+        "R86",
+        "R87",
+        "R60",
+        "R61",
+        "R62",
+        "R63",
+        "R59",
+        "R46",
+        "R57",
+        "R47",
+        "R72",
+        "R20",
+        "R24",
+        "R25",
+        "R70",
+        "R71",
+        "R06",
+        "R58"
+      ],
+      "openedImageCount": 33,
+      "newResidues": [],
+      "reports": [
+        {
+          "path": "reviews/c6/P02.json",
+          "sha256": "f1e0d37db118b8ea69c378e76efb6da99902d098f76050f824fffae35956fa54",
+          "bytes": 70821,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P02.json",
+          "transformed": false
+        },
+        {
+          "path": "reviews/c6/P02.md",
+          "sha256": "e2dd8a369bf55ea1b6fdac54ccc0e5868bd61ceeee13f59ef4006f4cdb87c01f",
+          "bytes": 37095,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P02.md",
+          "transformed": false
+        }
+      ]
+    },
+    {
+      "profileId": "P03",
+      "label": "Liderança técnica",
+      "agent": "/root/atlas_profile_lead",
+      "C3Counts": {
+        "RESOLVED_IN_SAMPLE": 5,
+        "PARTIALLY_RESOLVED": 1
+      },
+      "C6Counts": {
+        "RESOLVED_IN_SAMPLE": 6
+      },
+      "openedImageIds": [
+        "R39",
+        "R40",
+        "R57",
+        "R02",
+        "R07",
+        "R08",
+        "R13",
+        "R84",
+        "R85",
+        "R86",
+        "R87",
+        "R68",
+        "R76",
+        "R47",
+        "R72",
+        "R37",
+        "R33",
+        "R50",
+        "R20",
+        "R24",
+        "R70",
+        "R60",
+        "R62"
+      ],
+      "openedImageCount": 23,
+      "newResidues": [],
+      "reports": [
+        {
+          "path": "reviews/c6/P03.json",
+          "sha256": "12b1197702f112374773000ea3767e840eed3854034214241c77a251a90c8958",
+          "bytes": 27454,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P03.json",
+          "transformed": false
+        },
+        {
+          "path": "reviews/c6/P03.md",
+          "sha256": "2a511a7784c1ce4a9fff257db10429d4ae093b960842f86db2b6df7f59d4351c",
+          "bytes": 33019,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P03.md",
+          "transformed": false
+        }
+      ]
+    },
+    {
+      "profileId": "P04",
+      "label": "Acessibilidade",
+      "agent": "/root/atlas_profile_accessibility",
+      "C3Counts": {
+        "PARTIALLY_RESOLVED": 5,
+        "RESOLVED_IN_SAMPLE": 3
+      },
+      "C6Counts": {
+        "RESOLVED_IN_SAMPLE": 8
+      },
+      "openedImageIds": [
+        "R04",
+        "R06",
+        "R09",
+        "R11",
+        "R12",
+        "R18",
+        "R25",
+        "R28",
+        "R29",
+        "R37",
+        "R39",
+        "R40",
+        "R41",
+        "R42",
+        "R45",
+        "R46",
+        "R47",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R67",
+        "R68",
+        "R70",
+        "R71",
+        "R72",
+        "R73",
+        "R75",
+        "R83",
+        "R84",
+        "R85",
+        "R86",
+        "R87",
+        "R88",
+        "R89",
+        "R90"
+      ],
+      "openedImageCount": 43,
+      "newResidues": [],
+      "reports": [
+        {
+          "path": "reviews/c6/P04.json",
+          "sha256": "66150ece7e4f68c02fab80a8124b03e2c1cf5e61823be6fe139dece881bcca29",
+          "bytes": 72078,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04.json",
+          "transformed": false
+        },
+        {
+          "path": "reviews/c6/P04.md",
+          "sha256": "faae0bb5e85dd2ac7ffe518e29fce8ade2bf766553495be90d0298adccce8d3c",
+          "bytes": 53669,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04.md",
+          "transformed": false
+        }
+      ]
+    },
+    {
+      "profileId": "P05",
+      "label": "Internacional",
+      "agent": "/root/atlas_profile_international",
+      "C3Counts": {
+        "RESOLVED_IN_SAMPLE": 7,
+        "PARTIALLY_RESOLVED": 1
+      },
+      "C6Counts": {
+        "RESOLVED_IN_SAMPLE": 8
+      },
+      "openedImageIds": [
+        "R02",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R77",
+        "R78",
+        "R79",
+        "R80",
+        "R81",
+        "R82",
+        "R07",
+        "R08",
+        "R13",
+        "R06",
+        "R84",
+        "R85",
+        "R86",
+        "R87",
+        "R16",
+        "R76",
+        "R50",
+        "R68",
+        "R20",
+        "R22",
+        "R24",
+        "R70",
+        "R43",
+        "R47",
+        "R72",
+        "R74",
+        "R75",
+        "R11",
+        "R29",
+        "R25",
+        "R69"
+      ],
+      "openedImageCount": 36,
+      "newResidues": [],
+      "reports": [
+        {
+          "path": "reviews/c6/P05.json",
+          "sha256": "161c12d563bcdf1f1ee52b57a1ca18a303b427c3cd9a8c3219cce1e76b19a84f",
+          "bytes": 63194,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P05.json",
+          "transformed": false
+        },
+        {
+          "path": "reviews/c6/P05.md",
+          "sha256": "6c225d4550bdd16fc8a233d911bb75657b54c174ba71ad92e0d5ee1532a71105",
+          "bytes": 24522,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P05.md",
+          "transformed": false
+        }
+      ]
+    }
+  ],
+  "taskAcceptance": {
+    "status": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null,
+    "retainedCriterion": {
+      "profiles": 5,
+      "minimumSuccessPerTask": 4,
+      "maximumSecondsPerTask": 240,
+      "unassisted": true,
+      "correctObjectAndEvidenceRequired": true
+    },
+    "humanRecruitmentRequirementActive": false,
+    "staticInformedReviewIsMeasurement": false
+  },
+  "acceptance": {
+    "ownerVisual": "USER_REJECTED / OPEN",
+    "global": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performanceEngineering": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "release": false,
+    "deployment": false
+  }
+}

@@ -7,6 +7,8 @@ import type { AtlasSourceReference } from "./types"
 import { AtlasFactActions } from "./knowledge-actions"
 import { AtlasFactReasoning } from "./fact-reasoning"
 import { FactConfidence } from "./fact-confidence"
+import { AtlasIdentityValue } from "./exploration-identity"
+import { RecordedContentNote } from "./knowledge-primitives"
 import "./knowledge.css"
 
 export function AtlasFactDetail(props: {
@@ -17,6 +19,7 @@ export function AtlasFactDetail(props: {
   onOpenFact?: (key: string) => void
 }) {
   const language = useLanguage()
+  const anchor = () => props.fact.anchor?.qualifiedPath ?? props.fact.file
   const reference = (): AtlasSourceReference => ({
     id: props.fact.key,
     label: props.fact.file,
@@ -31,8 +34,14 @@ export function AtlasFactDetail(props: {
         props.fact.kind === "candidate" ? "orchestra.atlas.v2.fact.candidate" : "orchestra.atlas.workspace.factContext",
       )}</span>
       <h2>{props.fact.claim}</h2>
+      <RecordedContentNote content={{ text: props.fact.claim, origin: reference() }} />
       <FactConfidence fact={props.fact} />
       <p class="atv-fact-confidence-note">{language.t("orchestra.atlas.workspace.factConfidenceNote")}</p>
+      <details class="atk-fact-help">
+        <summary>{language.t("orchestra.atlas.v2.fact.statesHelp")}</summary>
+        <p>{language.t("orchestra.atlas.v2.fact.authorityHelp")}</p>
+        <p>{language.t("orchestra.atlas.v2.fact.proofHelp")}</p>
+      </details>
       <Show when={props.fact.retired || props.fact.drift}>
         <p class="atk-notice">
           <span>
@@ -44,7 +53,12 @@ export function AtlasFactDetail(props: {
       </Show>
       <section>
         <h3>{language.t("orchestra.atlas.workspace.factAnchor")}</h3>
-        <code>{props.fact.anchor?.qualifiedPath ?? props.fact.file}</code>
+        <p class="atv-note">{language.t("orchestra.atlas.v2.fact.anchorHelp")}</p>
+        <strong class="atk-anchor-name">{props.fact.file.split("/").at(-1) || anchor()}</strong>
+        <details class="atv-identity" data-fact-anchor>
+          <summary>{language.t("orchestra.atlas.v2.identity.path")}</summary>
+          <AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.path")} value={anchor()} />
+        </details>
         <Btn
           label={language.t("orchestra.atlas.workspace.factLocate")}
           icon="atlas"
@@ -54,18 +68,6 @@ export function AtlasFactDetail(props: {
       <section>
         <h3>{language.t("orchestra.atlas.workspace.factEvidence")}</h3>
         <SourceLink source={reference()} onOpen={props.onOpenSource} />
-        <dl class="atw-source-data">
-          <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
-          <dd>
-            <code>{props.fact.derivedAt}</code>
-          </dd>
-          <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
-          <dd>
-            <code>{props.manifestId ?? language.t("orchestra.atlas.workspace.unknown")}</code>
-          </dd>
-          <dt>{language.t("orchestra.atlas.workspace.factStatus")}</dt>
-          <dd>{props.fact.storedFreshness ?? language.t("orchestra.atlas.workspace.unknown")}</dd>
-        </dl>
       </section>
       <Show when={props.fact.provenance && Object.keys(props.fact.provenance).length}>
         <section>
@@ -144,21 +146,31 @@ export function AtlasFactDetail(props: {
         </section>
       </Show>
       <Show when={props.fact.why}>{(id) => <AtlasFactReasoning id={id()} />}</Show>
-      <details class="atw-raw">
+      <details class="atw-raw atv-identity" data-fact-identity>
         <summary>{language.t("orchestra.atlas.workspace.factIdentity")}</summary>
         <dl class="atw-source-data">
           <dt>{language.t("orchestra.atlas.fact.tech.nodeKey")}</dt>
           <dd>
-            <code>{props.fact.key}</code>
+            <AtlasIdentityValue label={language.t("orchestra.atlas.fact.tech.nodeKey")} value={props.fact.key} />
           </dd>
           <dt>{language.t("orchestra.atlas.fact.tech.contentHash")}</dt>
           <dd>
-            <code>{props.fact.hash}</code>
+            <AtlasIdentityValue label={language.t("orchestra.atlas.fact.tech.contentHash")} value={props.fact.hash} />
           </dd>
           <dt>{language.t("orchestra.atlas.fact.tech.scope")}</dt>
           <dd>
-            <code>{props.fact.scope}</code>
+            <AtlasIdentityValue label={language.t("orchestra.atlas.fact.tech.scope")} value={props.fact.scope} />
           </dd>
+          <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
+          <dd><AtlasIdentityValue label={language.t("orchestra.atlas.v2.read.revision")} value={props.fact.derivedAt} /></dd>
+          <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
+          <dd><AtlasIdentityValue label={language.t("orchestra.atlas.v2.read.manifest")} value={props.manifestId ?? language.t("orchestra.atlas.workspace.unknown")} /></dd>
+          <dt>{language.t("orchestra.atlas.knowledge.authority")}</dt>
+          <dd><code>{props.fact.tier || language.t("orchestra.atlas.workspace.unknown")}</code></dd>
+          <dt>{language.t("orchestra.atlas.knowledge.authoring")}</dt>
+          <dd><code>{props.fact.authoring || language.t("orchestra.atlas.workspace.unknown")}</code></dd>
+          <dt>{language.t("orchestra.atlas.workspace.factStatus")}</dt>
+          <dd><code>{props.fact.storedFreshness ?? language.t("orchestra.atlas.workspace.unknown")}</code></dd>
           <Show when={props.fact.why}>
             <dt>{language.t("orchestra.atlas.fact.tech.answerRef")}</dt>
             <dd>

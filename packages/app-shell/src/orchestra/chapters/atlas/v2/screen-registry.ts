@@ -16,6 +16,69 @@ export type ScreenGapReason =
   | "ambiguous-import"
 export type ScreenGap = { reason: ScreenGapReason; line: number; key: string | null }
 
+export type ScreenBindingGap = "binding-missing" | "binding-ambiguous" | "usage-missing"
+
+// Source observation only: a supported literal import and a JSX opening tag (or direct call).
+// This neither executes the source nor attests that a particular branch ran in the installed app.
+export function readScreenBinding(source: string, symbol: string, usage: "jsx" | "call" = "jsx") {
+  const tokens = tokenizeRegistry(source)
+  const bindings: { importPath: string; line: number }[] = []
+  for (const [index, token] of tokens.entries()) {
+    if (source.slice(source.lastIndexOf("\n", token.offset - 1) + 1, token.offset).trim()) continue
+    if (token.value === "import" && token.kind === "word") {
+      if (
+        tokens[index + 1]?.value === symbol && tokens[index + 2]?.value === "from" &&
+        tokens[index + 3]?.kind === "string"
+      ) bindings.push({ importPath: tokens[index + 3].value, line: token.line })
+      if (tokens[index + 1]?.value !== "{") continue
+      const end = matching(tokens, index + 1)
+      if (end === undefined || tokens[end + 1]?.value !== "from" || tokens[end + 2]?.kind !== "string") continue
+      if (tokens.slice(index + 2, end).some((item, offset) =>
+        item.kind === "word" && item.value === symbol &&
+        ["{", ","].includes(tokens[index + 1 + offset].value) &&
+        ["}", ","].includes(tokens[index + 3 + offset].value),
+      )) bindings.push({ importPath: tokens[end + 2].value, line: token.line })
+    }
+    if (token.value !== "const" || tokens[index + 1]?.value !== symbol || !hasLazyImport(tokens)) continue
+    const expected = ["=", "lazy", "(", "(", ")", "=>", "import", "("]
+    if (
+      expected.every((value, offset) => tokens[index + 2 + offset]?.value === value) &&
+      tokens[index + 10]?.kind === "string" && tokens[index + 11]?.value === ")" &&
+      tokens[index + 12]?.value === ")" &&
+      (!tokens[index + 13] || tokens[index + 13].value === ";" || tokens[index + 13].line > tokens[index + 12].line)
+    ) bindings.push({ importPath: tokens[index + 10].value, line: token.line })
+  }
+  if (bindings.length !== 1) return {
+    state: "unavailable" as const,
+    reason: (bindings.length ? "binding-ambiguous" : "binding-missing") as ScreenBindingGap,
+  }
+  const observed = tokens.find((token, index) => {
+    if (token.kind !== "word" || token.value !== symbol) return false
+    if (usage === "call") return tokens[index + 1]?.value === "(" &&
+      ![".", "function", "new"].includes(tokens[index - 1]?.value)
+    if (tokens[index - 1]?.value !== "<") return false
+    // Reject comparisons, type assertions and ordinary regex text. The supported JSX form
+    // starts an expression/child and must close itself or have a matching closing tag.
+    if (tokens[index - 2] && !["return", "=>", "(", ":", "?", "=", "[", ",", ">", "}"].includes(tokens[index - 2].value))
+      return false
+    let depth = 0
+    for (let cursor = index + 1; cursor < tokens.length; cursor++) {
+      const next = tokens[cursor]
+      if (next.kind !== "symbol") continue
+      if (next.value === "{") depth++
+      if (next.value === "}") depth--
+      if (!depth && next.value === ">") return tokens[cursor - 1]?.value === "/" ||
+        tokens.slice(cursor + 1).some((close, offset) => close.value === "<" &&
+          tokens[cursor + 2 + offset]?.value === "/" && tokens[cursor + 3 + offset]?.value === symbol &&
+          tokens[cursor + 4 + offset]?.value === ">")
+      if (!depth && [";", "<"].includes(next.value)) return false
+    }
+    return false
+  })
+  if (!observed) return { state: "unavailable" as const, reason: "usage-missing" as const }
+  return { state: "bound" as const, ...bindings[0], usageLine: observed.line }
+}
+
 // This is a deliberately bounded reader for the real Orchestra chapterPages registry,
 // not a JavaScript evaluator. Unsupported entries remain coverage gaps.
 export function readScreenRegistry(source: string) {

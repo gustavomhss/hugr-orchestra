@@ -287,11 +287,19 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         await expect(range).not.toHaveText(before)
       }
       const card = results.locator(`article[data-node-id="${path}"]`)
+      const purposeSources = [...snapshot.facts, ...snapshot.candidates].filter((fact) =>
+        fact.slot === "definition" && (fact.file === path || fact.scope === path),
+      )
+      expect(purposeSources, "C01 has no purpose declaration in the native evaluation source").toEqual([])
       await expect(card).toHaveCount(1)
-      await expect(card.locator(".atv-node-purpose")).toHaveCount(0)
+      const missingPurpose = card.locator(".atv-node-purpose-missing")
+      await expect(missingPurpose).toHaveText("Finalidade não registrada")
+      await expect(missingPurpose).toBeVisible()
+      await expect(card.locator(".atv-node-purpose:not(.atv-node-purpose-missing)")).toHaveCount(0)
       await expect(card.locator("code.atv-node-path")).toHaveText(path)
-      purposePreparation.resultFallback = { kind: "name-and-path", title: await card.locator(".atv-node-title > strong").innerText(),
-        path: await card.locator("code.atv-node-path").innerText(), purposeDeclarationDisplayed: false }
+      purposePreparation.resultFallback = { kind: "name-path-and-explicit-purpose-gap", title: await card.locator(".atv-node-title > strong").innerText(),
+        path: await card.locator("code.atv-node-path").innerText(), purposeDeclarationDisplayed: false,
+        purposeSourceCount: purposeSources.length, missingPurposeText: await missingPurpose.innerText() }
       await card.locator("button.atv-node-select").click()
       const object = inspector(path)
       await expect(object).toHaveAttribute("data-selected-id", path)
@@ -301,15 +309,22 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       await expect(fallback).toHaveText("Esta leitura não retornou uma declaração de finalidade para o objeto.")
       await fallback.scrollIntoViewIfNeeded()
       await expect(fallback).toBeVisible()
+      const investigateSource = purpose.getByRole("button", { name: "Investigar na fonte", exact: true })
+      await expect(investigateSource).toBeVisible()
+      await expect(investigateSource).toBeEnabled()
       purposePreparation.purposeDeclaration = "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE"
       purposePreparation.purposeFallback = await fallback.innerText()
+      purposePreparation.sourceFallbackAction = await investigateSource.innerText()
       await captureT1("c01-purpose-fallback")
-      await object.getByRole("button", { name: "Fontes", exact: true }).click()
-      await object.getByRole("button", { name: `Abrir fonte: ${path}`, exact: true }).click()
-      await expect(sourcePanel.locator("code[data-source-path]")).toHaveText(path)
-      await expect(sourcePanel.locator(".atw-source-revision dd code")).toHaveText(readManifest.code!.revision!)
-      await sourcePanel.locator(".atw-source-identity summary").click()
-      await expect(sourcePanel.locator(".atw-source-identity dd code")).toHaveText(binding.manifestId)
+      await investigateSource.focus()
+      await investigateSource.press("Enter")
+      const identity = sourcePanel.locator("details[data-source-identity]")
+      await identity.locator("summary").focus()
+      await identity.locator("summary").press("Enter")
+      await expect(identity).toHaveAttribute("open", "")
+      await expect(identity.locator("code[data-source-path]")).toHaveText(path)
+      await expect(identity.locator("dd code").filter({ hasText: new RegExp(`^${escapeRegex(readManifest.code!.revision!)}$`) })).toHaveCount(1)
+      await expect(identity.locator("dd code").filter({ hasText: new RegExp(`^${escapeRegex(binding.manifestId)}$`) })).toHaveCount(1)
       const [response] = await Promise.all([
         page.waitForResponse((result) => matches(result, "/api/fs/read", path), { timeout: UI_TIMEOUT_MS }),
         sourcePanel.getByRole("button", { name: "Ler arquivo atual", exact: true }).click(),
@@ -355,7 +370,21 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       const own = page.locator('[data-atlas-v2="ownership-document"]')
       await expect(page).toHaveURL((url) => url.pathname === "/orchestra/atlas/ownership")
       await expect(own).toHaveAttribute("data-scope-id", binding.scopeA)
-      await expect(own.locator(".atv-document-lead")).toBeVisible()
+      await expect(own.locator(".atv-document-title h2")).toBeVisible()
+      const documentOrigin = own.locator(".atv-document-origin")
+      const originSummary = documentOrigin.locator("summary")
+      await expect(originSummary).toBeVisible()
+      await originSummary.focus()
+      await originSummary.press("Enter")
+      await expect(documentOrigin.locator("[data-document-unit]")).toBeVisible()
+      await expect(documentOrigin.locator("[data-document-unit]")).toHaveText(binding.scopeA)
+      await originSummary.press("Enter")
+      await expect(documentOrigin).not.toHaveAttribute("open", "")
+      const scopeDetails = own.locator(".atv-ownership-scope-details")
+      await scopeDetails.locator("summary").click()
+      await expect(scopeDetails.locator(".atv-ownership-path")).toBeVisible()
+      await expect(scopeDetails.locator(".atv-ownership-path")).toHaveText(binding.scopeA)
+      await scopeDetails.locator("summary").click()
       await expect(page.locator('[data-component="orchestra-atlas"] [data-atlas-experience="2"][data-manifest-id]')).toHaveAttribute("data-manifest-id", binding.manifestId)
       await capture("ownership-rendered-evaluation")
       const ownFile = testInfo.outputPath("atlas-t2-native-own.json")
@@ -368,22 +397,22 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       // unmasked sticky context bar. Capture the actual viewport and mask each separate identity.
       const chromeMaskSelectors = {
         project: '[data-component="orchestra-atlas"] .atw-investigation-bar .atw-project',
-        target: '[data-component="orchestra-atlas"] .atw-investigation-bar .atw-target code',
+        target: '[data-component="orchestra-atlas"] .atw-investigation-bar .atw-target > summary',
         breadcrumb: '[data-slot="orchestra-titlebar-breadcrumb"] span[title]',
         profile: '[data-slot="orchestra-profile"] .orchestra-profile-text',
       }
       const projectIdentity = page.locator(chromeMaskSelectors.project)
       const targetIdentity = page.locator(chromeMaskSelectors.target)
       const breadcrumbIdentity = page.locator(chromeMaskSelectors.breadcrumb)
-        .filter({ hasText: new RegExp(`^${escapeRegex(binding.scopeA)}$`) })
+        .filter({ hasText: new RegExp(`^${escapeRegex(basename(binding.scopeA))}$`) })
       const profileIdentity = page.locator(chromeMaskSelectors.profile)
       for (const identity of [projectIdentity, targetIdentity, breadcrumbIdentity, profileIdentity]) {
         await expect(identity).toHaveCount(1)
         await expect(identity).toBeVisible()
       }
       await expect(projectIdentity.locator("code")).toHaveAttribute("title", process.env.GITHUB_SHA!)
-      await expect(targetIdentity).toHaveText(binding.scopeA)
-      await expect(breadcrumbIdentity).toHaveAttribute("title", binding.scopeA)
+      await expect(targetIdentity.locator("strong")).toHaveText(basename(binding.scopeA))
+      await expect(breadcrumbIdentity).toHaveAttribute("title", basename(binding.scopeA))
       const viewport = page.viewportSize()
       expect(viewport).toEqual({ width: 1440, height: 900 })
       const bytes = await page.screenshot({ path: output, fullPage: false, animations: "disabled",
@@ -397,6 +426,53 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         url: page.url(), ownResponse: { file: basename(ownFile), sha256: digest(ownBytes), request: ownHTTP.url() },
         limitation: "New empty projection; current read only, no published ownership or human acceptance asserted." }
       checkpoint()
+
+      const inspected = own.getByRole("button", { name: "Código desta seção", exact: true })
+      await inspected.focus()
+      const [rendererHTTP] = await Promise.all([
+        page.waitForResponse((response) => matches(response, "/api/fs/read", CHAIN[3]), { timeout: UI_TIMEOUT_MS }),
+        inspected.press("Enter"),
+      ])
+      expect(rendererHTTP.request().method()).toBe("GET")
+      expect(rendererHTTP.status()).toBe(200)
+      expect(new URL(rendererHTTP.url()).searchParams.get("location[directory]")).toBe(binding.directory)
+      expect((await rendererHTTP.body()).equals(readFileSync(join(binding.directory, CHAIN[3])))).toBe(true)
+      await expect(page).toHaveURL((url) => url.pathname === "/orchestra/atlas/explore" &&
+        url.searchParams.get("surface") === "screens" && url.searchParams.get("screenSection") === "ownership" &&
+        url.searchParams.get("screen") === SCREEN && url.searchParams.get("scope") === binding.scopeA &&
+        url.searchParams.get("target") === binding.scopeA)
+      const section = page.locator('[data-atlas-v2="screen-section"]')
+      await expect(section).toHaveAttribute("data-section-state", "observed")
+      await expect(section.getByRole("heading", { name: "Código desta seção", exact: true })).toBeFocused()
+      await expect(section.locator("[data-section-renderer]")).toHaveAttribute("data-section-renderer", CHAIN[3])
+      await expect(section.locator("[data-section-adapter]")).toHaveAttribute("data-section-adapter", `${ATLAS}/v2/model.ts`)
+      const sectionSources: { path: string; file: string; sha256: string }[] = []
+      for (const path of [REGISTRY, ...CHAIN, `${ATLAS}/v2/model.ts`]) {
+        const captured = section.locator(`[data-section-source="${path}"]`)
+        const expected = readFileSync(join(binding.directory, path))
+        await expect(captured.locator("pre")).toHaveText(expected.toString("utf8"))
+        expect(await captured.locator("pre").textContent()).toBe(expected.toString("utf8"))
+        await expect(captured.locator("dd code")).toHaveText(digest(expected))
+        const file = `atlas-section-source-${sectionSources.length}-${basename(path)}.txt`
+        const output = testInfo.outputPath(file)
+        writeFileSync(output, expected)
+        await testInfo.attach(file, { path: output, contentType: "text/plain" })
+        sectionSources.push({ path, file, sha256: digest(expected) })
+      }
+      receipt.sectionImplementation = {
+        state: "CURRENT_SOURCE_BINDINGS_OBSERVED", section: "ownership", renderer: CHAIN[3],
+        adapter: `${ATLAS}/v2/model.ts`, sourceKind: "working-tree", catalogueManifestId: binding.manifestId,
+        rendererRequest: rendererHTTP.url(), sources: sectionSources,
+        limitation: "Literal import and JSX/call observations in the selected native project. No running-build or historical-revision attestation; no backend call chain inferred.",
+        taskAcceptance: "NOT_GRANTED",
+      }
+      await capture("section-ownership-binding")
+      await section.locator(".ats-section-chain > summary").click()
+      await expect(section.locator('[data-section-binding="AtlasOwnershipDocument"]')).toContainText(CHAIN[3])
+      await expect(section.locator('[data-section-binding="nativeOwnershipDocument"]')).toContainText(`${ATLAS}/v2/model.ts`)
+      await capture("section-ownership-chain")
+      await page.goBack()
+      await expect(own).toHaveAttribute("data-scope-id", binding.scopeA)
       await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="code-map"]').click()
       await page.locator('[data-atlas-perspective="screens"]').click()
       await expect(page.locator('[data-atlas-v2="screen-workspace"]')).toBeVisible()
@@ -428,10 +504,13 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         await expect(object).toHaveAttribute("data-selected-id", path)
         await object.getByRole("button", { name: "Fontes", exact: true }).click()
         await object.getByRole("button", { name: `Abrir fonte: ${path}`, exact: true }).click()
-        await expect(sourcePanel.locator("code[data-source-path]")).toHaveText(path)
-        await expect(sourcePanel.locator(".atw-source-revision dd code")).toHaveText(readManifest.code!.revision!)
-        await sourcePanel.locator(".atw-source-identity summary").click()
-        await expect(sourcePanel.locator(".atw-source-identity dd code")).toHaveText(binding.manifestId)
+        const identity = sourcePanel.locator("details[data-source-identity]")
+        await identity.locator("summary").focus()
+        await identity.locator("summary").press("Enter")
+        await expect(identity).toHaveAttribute("open", "")
+        await expect(identity.locator("code[data-source-path]")).toHaveText(path)
+        await expect(identity.locator("dd code").filter({ hasText: new RegExp(`^${escapeRegex(readManifest.code!.revision!)}$`) })).toHaveCount(1)
+        await expect(identity.locator("dd code").filter({ hasText: new RegExp(`^${escapeRegex(binding.manifestId)}$`) })).toHaveCount(1)
         const [response] = await Promise.all([
           page.waitForResponse((result) => matches(result, "/api/fs/read", path), { timeout: UI_TIMEOUT_MS }),
           sourcePanel.getByRole("button", { name: "Ler arquivo atual", exact: true }).click(),

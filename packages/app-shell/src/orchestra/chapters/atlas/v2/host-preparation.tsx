@@ -11,10 +11,14 @@ import { useModels } from "@/context/models"
 import { useSync } from "@/context/sync"
 import { agentKey } from "@/context/agent-identity"
 import { Btn } from "../kit/controls"
-import { Icon } from "../kit/chips"
+import { Icon, useAtlasWords } from "../kit/chips"
 import type { AtlasMemberId } from "../atlas-model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasHostDraft, AtlasHostExecutionState } from "./host-execution-state"
+import { AtlasHostActionSummary } from "./host-action-summary"
+import { AtlasIdentityValue } from "./exploration-identity"
+import { RecordedContentNote } from "./knowledge-primitives"
+import { elementVerticalScale } from "./workspace-panel-focus"
 import "./host-preparation.css"
 
 const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
@@ -22,6 +26,7 @@ const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestr
 // A prepared document is retained by its original request. Navigation and a newer snapshot never retarget it.
 export function AtlasHostPreparation(props: {
   input: AtlasHostPrepareInput
+  project: string
   currentManifestId: string
   drafts: Map<string, AtlasHostDraft>
   executions: AtlasHostExecutionState
@@ -36,6 +41,7 @@ export function AtlasHostPreparation(props: {
   const memberFieldId = createUniqueId()
   const discardNoteId = createUniqueId()
   const language = useLanguage()
+  const words = useAtlasWords()
   const models = useModels()
   const sync = useSync()
   const memberLabel = (id: string | null) => sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? id ?? ""
@@ -68,6 +74,7 @@ export function AtlasHostPreparation(props: {
   const request = {
     controller: undefined as AbortController | undefined,
     actions: undefined as HTMLDivElement | undefined,
+    files: new Map<string, HTMLDetailsElement>(),
     active: true,
   }
   const key = createMemo(() =>
@@ -81,18 +88,23 @@ export function AtlasHostPreparation(props: {
     (state.draft?.intent ? undefined : choices()[0])
   const stale = () => (state.draft?.preview.manifestId ?? props.input.expectedManifestId) !== props.currentManifestId
   const ownership = () => props.input.kind === "ownership"
+  const emptyInitialWrite = () =>
+    state.draft?.preview.kind === "ownership" && !state.draft.preview.files.length && !state.draft.intent
   const target = () => state.draft?.preview.target ?? (props.input.kind === "resume" ? props.input.taskId : props.input.scope)
   const targetName = () =>
     target() === "."
       ? language.t("orchestra.atlas.host.projectRoot")
       : target().split("/").filter(Boolean).at(-1) || target()
   const confirmed = () => state.draft?.receipt?.state === "delivered" || state.draft?.receipt?.state === "materialized"
+  const refused = () => !!state.draft?.rejection || state.draft?.receipt?.state === "blocked"
   const outcomeTitle = () =>
     language.t(
       state.draft?.receipt?.state === "blocked"
         ? "orchestra.atlas.knowledge.receiptBlocked"
         : state.draft?.receipt?.state === "materialized"
-          ? "orchestra.atlas.host.materialized"
+          ? state.draft.receipt.paths.length
+            ? "orchestra.atlas.host.materialized"
+            : "orchestra.atlas.host.operationRecorded"
           : state.draft?.receipt?.state === "delivered"
             ? "orchestra.atlas.host.delivered"
             : "orchestra.atlas.host.uncertainTitle",
@@ -220,6 +232,30 @@ export function AtlasHostPreparation(props: {
     }
   }
 
+  function revealActions(focus: boolean) {
+    const actions = request.actions
+    const body = actions?.closest<HTMLElement>(".atw-panel-body")
+    if (!actions?.isConnected || !actions.getClientRects().length) return
+    const error = actions.closest(".ath-preparation")?.querySelector<HTMLElement>(".ath-error")
+    if (!body) {
+      // Historical recovery can render without a workspace panel or a current catalog.
+      ;(error ?? actions).scrollIntoView({ block: "center", inline: "nearest" })
+      if (focus) actions.focus({ preventScroll: true })
+      return
+    }
+    const bounds = body.getBoundingClientRect()
+    const scale = elementVerticalScale(body)
+    const style = getComputedStyle(body)
+    const top = Math.max(bounds.top, 0) + (parseFloat(style.paddingTop) || 0) * scale
+    const bottom = Math.min(bounds.bottom, window.innerHeight) - (parseFloat(style.paddingBottom) || 0) * scale
+    if (bottom <= top) return
+    const action = actions.getBoundingClientRect()
+    const start = Math.min(action.top, error?.getBoundingClientRect().top ?? Infinity)
+    // Keep the reason and destination together when they fit. A taller summary remains scrollable above its action.
+    body.scrollTop += (action.bottom - start <= bottom - top ? start - top : action.bottom - bottom) / scale
+    if (focus) actions.focus({ preventScroll: true })
+  }
+
   async function execute() {
     const draft = state.draft
     if (
@@ -227,6 +263,8 @@ export function AtlasHostPreparation(props: {
       state.executing ||
       props.executions.pending(draft.operationId) ||
       confirmed() ||
+      // Empty initial previews cannot create a write intent; a retained intent must still be reconcilable.
+      emptyInitialWrite() ||
       draft.receipt?.state === "blocked"
     )
       return
@@ -241,18 +279,7 @@ export function AtlasHostPreparation(props: {
       (!props.operationId || props.operationId === draft.operationId)
     const revealFailure = () =>
       queueMicrotask(() => {
-        const actions = request.actions
-        const body = actions?.closest<HTMLElement>(".atw-panel-body")
-        if (!visible() || !actions?.isConnected || !actions.getClientRects().length || !body) return
-        const area = body.getBoundingClientRect()
-        const bounds = actions.getBoundingClientRect()
-        const style = getComputedStyle(body)
-        const top = Math.max(area.top, 0) + (parseFloat(style.paddingTop) || 0)
-        const bottom = Math.min(area.bottom, window.innerHeight) - (parseFloat(style.paddingBottom) || 0)
-        if (bottom <= top) return
-        // Keep the refusal and its next action visible together, within this panel and without moving focus.
-        if (bounds.height > bottom - top || bounds.top < top) body.scrollTop += bounds.top - top
-        else if (bounds.bottom > bottom) body.scrollTop += bounds.bottom - bottom
+        if (visible()) revealActions(false)
       })
     const intent = draft.intent ?? {
       operationId: draft.operationId,
@@ -342,15 +369,44 @@ export function AtlasHostPreparation(props: {
   }
 
   function Failure() {
+    const reason = () => state.reason || state.draft?.receipt?.reason
     return (
-      <Show when={state.error}>
+      <Show when={state.error || state.draft?.receipt?.state === "blocked"}>
         <div class="ath-error" role="alert">
-          <p>{state.error}</p>
-          <Show when={state.reason}>
+          <p>
+            {state.draft?.rejection
+              ? language.t("orchestra.atlas.host.requestRefused")
+              : state.error || language.t("orchestra.atlas.host.blockedReceipt")}
+          </p>
+          <Show when={reason()}>
+            {(value) => (
+              <div class="ath-error-reason">
+                <strong>{language.t("orchestra.atlas.host.reason")}</strong>
+                <Show when={words.refusal(value()) !== value()}>
+                  <p>{words.refusal(value())}</p>
+                </Show>
+                <code>{value()}</code>
+                <Show when={words.refusal(value()) === value()}>
+                  <p class="ath-reason-translation">{language.t("orchestra.atlas.host.untranslatedReason")}</p>
+                </Show>
+              </div>
+            )}
+          </Show>
+          <Show when={state.details[0]}>
+            <p class="ath-error-detail">{state.details[0]}</p>
+          </Show>
+          <Show when={state.draft?.rejection}>
+            <p class="ath-recovery-note">
+              {language.t(ownership() ? "orchestra.atlas.host.retryReviewFiles" : "orchestra.atlas.host.retryReview")}
+            </p>
+          </Show>
+          <Show when={state.draft?.receipt?.state === "blocked"}>
+            <p class="ath-recovery-note">{language.t("orchestra.atlas.host.blockedRecovery")}</p>
+          </Show>
+          <Show when={state.details.length > 1}>
             <details>
-              <summary>{language.t("orchestra.atlas.host.reason")}</summary>
-              <code>{state.reason}</code>
-              <For each={state.details}>{(detail) => <p>{detail}</p>}</For>
+              <summary>{language.t("orchestra.atlas.host.reasonDetails")}</summary>
+              <For each={state.details.slice(1)}>{(detail) => <p>{detail}</p>}</For>
             </details>
           </Show>
         </div>
@@ -370,33 +426,19 @@ export function AtlasHostPreparation(props: {
           <span class="ath-preparation-status">
             {state.preparing
               ? language.t("orchestra.atlas.host.preparing")
-              : state.draft?.intent
-                ? state.executing
-                  ? language.t("orchestra.atlas.host.executing")
-                  : outcomeTitle()
-                : language.t(state.draft ? "orchestra.atlas.host.preview" : "orchestra.atlas.host.reviewTarget")}
+              : state.draft?.rejection
+                ? language.t("orchestra.atlas.host.requestRefused")
+                : state.draft?.intent
+                  ? state.executing
+                    ? language.t("orchestra.atlas.host.executing")
+                    : outcomeTitle()
+                  : language.t(state.draft ? "orchestra.atlas.host.preview" : "orchestra.atlas.host.reviewTarget")}
           </span>
           <Show when={!confirmed() && (!props.operationId || state.draft)}>
             <Btn
               label={language.t("orchestra.atlas.host.viewNextAction")}
               icon="chev"
-              onClick={() => {
-                const actions = request.actions
-                const body = actions?.closest<HTMLElement>(".atw-panel-body")
-                if (!actions?.isConnected) return
-                const error = actions.closest(".ath-preparation")?.querySelector<HTMLElement>(".ath-error")
-                if (!body) {
-                  // Historical recovery can render without a workspace panel or a current catalog.
-                  ;(error ?? actions).scrollIntoView({ block: "center", inline: "nearest" })
-                  actions.focus({ preventScroll: true })
-                  return
-                }
-                body.scrollTop +=
-                  Math.min(actions.getBoundingClientRect().top, error?.getBoundingClientRect().top ?? Infinity) -
-                  body.getBoundingClientRect().top -
-                  (parseFloat(getComputedStyle(body).paddingTop) || 0)
-                actions.focus({ preventScroll: true })
-              }}
+              onClick={() => revealActions(true)}
             />
           </Show>
         </div>
@@ -520,13 +562,7 @@ export function AtlasHostPreparation(props: {
           </Show>
         </div>
       </Show>
-      <Show when={state.uncertain && !state.executing && !state.error}>
-        <div class="ath-notice" role="status">
-          <Icon name="info" />
-          <p>{language.t("orchestra.atlas.host.uncertain")}</p>
-        </div>
-      </Show>
-      <Show when={!state.errorAtAction}>
+      <Show when={!state.errorAtAction && !state.draft}>
         <Failure />
       </Show>
       <Show
@@ -565,7 +601,7 @@ export function AtlasHostPreparation(props: {
               </Show>
               <For each={draft().preview.files}>
                 {(file) => (
-                  <details class="ath-prompt">
+                  <details class="ath-prompt" ref={(element) => { request.files.set(file.path, element) }}>
                     <summary>
                       <span>
                         <strong class="ath-file-name">{file.path.split(/[\\/]/).at(-1) || file.path}</strong>
@@ -596,6 +632,14 @@ export function AtlasHostPreparation(props: {
                 )}
               </For>
               <Show when={draft().preview.prompt}>
+                <RecordedContentNote content={{
+                  text: draft().preview.prompt,
+                  origin: {
+                    id: draft().preview.preparedDigest,
+                    label: language.t(ownership() ? "orchestra.atlas.host.ownershipContent" : "orchestra.atlas.host.contextContent"),
+                    manifestId: draft().preview.manifestId,
+                  },
+                }} />
                 <details class="ath-prompt">
                   <summary>
                     {language.t(
@@ -679,42 +723,70 @@ export function AtlasHostPreparation(props: {
                   tabIndex={-1}
                   ref={(element) => { request.actions = element }}
                 >
-                  <Show when={state.errorAtAction}>
+                  <AtlasHostActionSummary
+                    project={props.project}
+                    preview={draft().preview}
+                    member={memberLabel(draft().preview.member)}
+                    onReviewFile={(path) => {
+                      const detail = request.files.get(path)
+                      if (!detail?.isConnected) return
+                      detail.open = true
+                      detail.querySelector("summary")?.focus()
+                    }}
+                  />
+                  <Show when={state.errorAtAction || draft().receipt?.state === "blocked"}>
                     <Failure />
                   </Show>
-                  <p class="ath-action-note">
-                    {language.t(
-                      state.uncertain
-                        ? "orchestra.atlas.host.reconcileEffect"
-                        : ownership()
-                          ? "orchestra.atlas.host.filesEffect"
-                          : state.start
-                            ? "orchestra.atlas.host.startEffect"
-                            : "orchestra.atlas.host.sessionEffect",
-                    )}
-                  </p>
-                  <Btn
-                    primary
-                    icon={ownership() ? "fact" : "play"}
-                    label={language.t(
-                      state.executing
-                        ? "orchestra.atlas.host.executing"
-                        : state.uncertain
-                          ? "orchestra.atlas.host.reconcile"
-                          : ownership()
-                            ? "orchestra.atlas.host.materialize"
-                            : state.start
-                              ? "orchestra.atlas.host.createAndStart"
-                              : "orchestra.atlas.host.createSession",
-                    )}
-                    disabled={
-                      state.executing ||
-                      draft().receipt?.state === "blocked" ||
-                      (!state.uncertain && stale()) ||
-                      (!draft().intent && state.start && !chosen())
+                  <Show when={state.uncertain && !state.executing && !state.error}>
+                    <div class="ath-notice" role="status">
+                      <Icon name="info" />
+                      <p>{draft().receipt?.reason || language.t("orchestra.atlas.host.uncertain")}</p>
+                    </div>
+                  </Show>
+                  <Show
+                    when={!emptyInitialWrite()}
+                    fallback={
+                      <p class="ath-empty-files" role="status">
+                        {language.t("orchestra.atlas.host.emptyFilesRecovery")}
+                      </p>
                     }
-                    onClick={() => void execute()}
-                  />
+                  >
+                    <p class="ath-action-note">
+                      {language.t(
+                        state.uncertain
+                          ? "orchestra.atlas.host.reconcileEffect"
+                          : ownership()
+                            ? "orchestra.atlas.host.filesEffect"
+                            : state.start
+                              ? "orchestra.atlas.host.startEffect"
+                              : "orchestra.atlas.host.sessionEffect",
+                      )}
+                    </p>
+                    <Btn
+                      primary={!refused()}
+                      icon={refused() ? "info" : ownership() ? "fact" : "play"}
+                      label={language.t(
+                        state.executing
+                          ? "orchestra.atlas.host.executing"
+                          : state.uncertain
+                            ? "orchestra.atlas.host.reconcile"
+                            : draft().rejection
+                              ? "orchestra.atlas.host.retryAfterReview"
+                              : ownership()
+                                ? "orchestra.atlas.host.materialize"
+                                : state.start
+                                  ? "orchestra.atlas.host.createAndStart"
+                                  : "orchestra.atlas.host.createSession",
+                      )}
+                      disabled={
+                        state.executing ||
+                        draft().receipt?.state === "blocked" ||
+                        (!state.uncertain && stale()) ||
+                        (!draft().intent && state.start && !chosen())
+                      }
+                      onClick={() => void execute()}
+                    />
+                  </Show>
                 </div>
               </div>
             </Show>
@@ -732,14 +804,37 @@ export function AtlasHostPreparation(props: {
                             : receipt().state === "blocked"
                               ? "orchestra.atlas.host.blockedReceipt"
                               : receipt().state === "materialized"
-                                ? "orchestra.atlas.host.localFiles"
+                                ? receipt().paths.length
+                                  ? "orchestra.atlas.host.localFiles"
+                                  : "orchestra.atlas.host.receiptNoPaths"
                                 : receipt().started
                                   ? "orchestra.atlas.host.started"
                                   : "orchestra.atlas.host.waitingSession",
                         )}
                     </p>
-                    <code>{receipt().operationId}</code>
-                    <For each={receipt().paths}>{(path) => <code class="ath-reference">{path}</code>}</For>
+                    <Show when={draft().preview.kind === "ownership"}>
+                      <span class="ath-receipt-count">
+                        {language.plural("orchestra.atlas.host.receiptFiles", receipt().paths.length, { n: receipt().paths.length })}
+                      </span>
+                    </Show>
+                    <For each={receipt().paths}>
+                      {(path) => (
+                        <details class="ath-receipt-file" data-receipt-path={path}>
+                          <summary aria-label={language.t("orchestra.atlas.host.fullDestinationNamed", { path })}>
+                            <strong>{path.split(/[\\/]/).at(-1) || path}</strong>
+                            <span>{language.t("orchestra.atlas.host.fullDestination")}</span>
+                          </summary>
+                          <AtlasIdentityValue label={path} value={path} sourcePath />
+                        </details>
+                      )}
+                    </For>
+                    <details class="ath-receipt-identities">
+                      <summary>{language.t("orchestra.atlas.host.receiptIdentity")}</summary>
+                      <AtlasIdentityValue
+                        label={language.t("orchestra.atlas.host.operation")}
+                        value={receipt().operationId}
+                      />
+                    </details>
                     <Show when={receipt().state === "delivered" && receipt().sessionId}>
                       {(session) => (
                         <Btn

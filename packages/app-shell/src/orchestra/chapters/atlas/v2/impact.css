@@ -1,3 +1,31 @@
+.ati-page {
+  --ati-detail-gap: 12px;
+  --ati-small-gap: 8px;
+  --ati-reading-width: 56ch;
+}
+.ati-input-identities,
+.ati-captured-identities {
+  margin-block-start: var(--ati-detail-gap);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
+}
+:is(.ati-input-identities, .ati-captured-identities) > summary { cursor: pointer; }
+:is(.ati-input-identities, .ati-captured-identities) dl { display: grid; gap: var(--ati-detail-gap); margin-block-start: var(--ati-detail-gap); }
+:is(.ati-input-identities, .ati-captured-identities) dd { margin: 0; color: var(--mx-strong); }
+.ati-input-identities > p { margin-block-start: var(--ati-small-gap); line-height: 1.6; }
+.ati-captured-identities { margin-block: 0 var(--ati-detail-gap); }
+.ati-scope-summary { min-inline-size: 0; margin-block-start: var(--ati-small-gap); }
+.ati-summary-group { min-inline-size: 0; max-inline-size: var(--ati-reading-width); }
+.ati-known-totals { margin-block-end: var(--ati-small-gap); color: var(--mx-dim); font-size: var(--orchestra-font-size-md); }
+.ati-coverage-consequence {
+  display: grid;
+  gap: var(--ati-small-gap);
+  margin-block-start: var(--ati-detail-gap);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.6;
+}
+.ati-coverage-consequence > strong { color: var(--mx-strong); }
 .ati-form {
   display: grid;
   grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr) minmax(120px, 1.2fr) auto;
@@ -481,13 +509,39 @@
   gap: 10px 14px;
   margin-block: 0;
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--orchestra-font-size-md);
   line-height: 1.7;
 }
 .ati-record-fields :is(dt, dd) {
   min-inline-size: 0;
   margin: 0;
   overflow-wrap: anywhere;
+}
+.ati-record-fields dd { color: var(--mx-strong); }
+.ati-record-identities {
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.65;
+}
+.ati-record-identities > summary {
+  color: var(--mx-strong);
+  cursor: pointer;
+}
+.ati-record-identities[open] > summary {
+  margin-block-end: var(--ati-detail-gap);
+}
+.ati-record-identities > .ati-record-sources {
+  margin-block-start: var(--ati-detail-gap);
+}
+.ati-artifact-summaries {
+  display: grid;
+  gap: var(--ati-detail-gap);
+}
+.ati-record-side,
+.ati-witness-relation {
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-md);
 }
 .ati-record-fields code,
 .ati-record-sources code,
@@ -578,6 +632,13 @@
 }
 
 @container atlas-narrative (max-width: 520px) {
+  .ati-page .ati-record-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ati-small-gap);
+  }
+  .ati-record-fields dd {
+    margin-block-end: var(--ati-small-gap);
+  }
   .ati-history {
     grid-template-columns: minmax(0, 1fr);
   }

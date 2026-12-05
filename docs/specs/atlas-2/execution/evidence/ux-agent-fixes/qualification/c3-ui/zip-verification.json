@@ -1,0 +1,14 @@
+{
+  "source": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "snapshot": "9bfe283a2253ce465d811b2f0ce30fe52c81ec86",
+  "artifactId": 15907897914,
+  "runId": 47462555535,
+  "size": 234303172,
+  "digest": "f1dc4af5153a24b5abd34f047e2e05be1b0162c72d565a2468a346a453d5127f",
+  "archive": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/atlas-review-c3-ui-47462555535.zip",
+  "actualSha256": "f1dc4af5153a24b5abd34f047e2e05be1b0162c72d565a2468a346a453d5127f",
+  "actualBytes": 234303172,
+  "members": 1365,
+  "uncompressedBytes": 245359989,
+  "verified": true
+}

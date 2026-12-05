@@ -1,4 +1,4 @@
-import { expect } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import type { CaptureHarness } from "./atlas-v2-capture.helpers"
 
@@ -41,12 +41,78 @@ export async function exploreFactSource(h: CaptureHarness) {
     impact: SYNTHETIC.anchor,
   })
   await expect(relation).toHaveCount(1)
+  const relationId = JSON.stringify(["depends-on", SYNTHETIC.component, SYNTHETIC.anchor])
+  await expect(relation).toHaveAttribute("data-relation-id", relationId)
   await relation.focus()
+  await expect(relation).toBeFocused()
   await page.keyboard.press("Enter")
-  await expect(h.surface("relation-inspector")).toHaveAttribute(
-    "data-selected-relation",
-    (await relation.getAttribute("data-relation-id")) ?? "",
+  const relationInspector = h.surface("relation-inspector")
+  await expect(relationInspector).toHaveAttribute("data-selected-relation", relationId)
+  await expect(relationInspector.locator(".atv-relation-direction .atv-relation-endpoint code"))
+    .toHaveText([SYNTHETIC.component, SYNTHETIC.anchor])
+  const relationHeading = relationInspector.getByRole("heading", { name: "Detalhes da relação", exact: true })
+  await expect(relationHeading).toBeFocused()
+  h.identities({
+    scope: SYNTHETIC.scope,
+    object: null,
+    relation: relationId,
+    target: SYNTHETIC.scope,
+    impact: SYNTHETIC.anchor,
+  })
+  const mapNames = () => explorer.locator(".atv-lane article[data-node-id]").evaluateAll((cards) =>
+    cards.map((card) => {
+      const lane = card.closest(".atv-lane-nodes")!
+      const viewport = lane.getBoundingClientRect()
+      const main = card.closest(".atw-main")!.getBoundingClientRect()
+      const bar = card.closest(".atw-workspace")?.querySelector(".atw-investigation-bar")?.getBoundingClientRect()
+      const box = card.getBoundingClientRect()
+      const name = card.querySelector(".atv-node-title strong")!
+      const title = name.getBoundingClientRect()
+      const top = Math.max(0, viewport.top, main.top, bar?.bottom ?? 0)
+      const bottom = Math.min(window.innerHeight, viewport.bottom, main.bottom)
+      const left = Math.max(0, viewport.left, main.left)
+      const right = Math.min(window.innerWidth, viewport.right, main.right)
+      const visible = box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
+      return {
+        id: card.getAttribute("data-node-id"),
+        name: name.textContent,
+        visible,
+        nameVisible: title.top >= top - 1 && title.bottom <= bottom + 1 && title.left >= left - 1 && title.right <= right + 1,
+        clippedAbove: visible && box.top < top - 1,
+        card: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
+        title: { top: title.top, bottom: title.bottom, left: title.left, right: title.right },
+        viewport: { top, bottom, left, right },
+        scrollTop: lane.scrollTop,
+        scrollHeight: lane.scrollHeight,
+        clientHeight: lane.clientHeight,
+      }
+    }),
   )
+  if (h.variant.width >= 1024) {
+    // capture() frames headings only when needed. R09 must already be readable
+    // in the product's landing position before that helper can adjust anything.
+    await expect(relationHeading).toBeInViewport({ ratio: 1 })
+    await expect(explorer.locator(`article[data-node-id="${SYNTHETIC.component}"] .atv-node-title strong`))
+      .toBeInViewport({ ratio: 1 })
+    await expect.poll(async () => (await mapNames()).filter((card) => card.visible && !card.nameVisible).map((card) => card.id), {
+      message: "The selected relation must not leave visible card fragments without their names",
+    }).toEqual([])
+  }
+  await test.info().attach(`atlas-map-relation-names-${h.variant.width}-${h.variant.theme}`, {
+    body: JSON.stringify({
+      relationId,
+      viewport: h.variant,
+      contained: await explorer.getAttribute("data-contained"),
+      method: "After relation focus and readiness; before capture; no corrective scrolling",
+      cards: await mapNames(),
+      scope: SYNTHETIC.scope,
+      object: null,
+      endpoints: { from: SYNTHETIC.component, to: SYNTHETIC.anchor },
+      target: SYNTHETIC.scope,
+      impact: SYNTHETIC.anchor,
+    }, null, 2),
+    contentType: "application/json",
+  })
   await h.capture("map-relation", h.surface("relation-inspector"))
   await select.click()
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
@@ -166,6 +232,11 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await h.go("facts")
   const facts = h.surface("knowledge-library")
   await expect(facts.locator(`[data-fact-key="${SYNTHETIC.fact}"]`)).toBeVisible()
+  if (h.variant.width === 390) {
+    const firstClaim = facts.locator(`[data-fact-key="${SYNTHETIC.fact}"] .atk-fact-copy > strong`)
+    await h.firstReading("facts", firstClaim)
+    await expect(firstClaim).toBeInViewport({ ratio: 1 })
+  }
   await h.capture("facts", facts)
   await h.go("review")
   const review = h.surface("review-workspace")
@@ -229,11 +300,11 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
     // Narrow preparation temporarily owns the content area; close it before using the retained reader.
     await expect(memory).toBeHidden()
     await h.closePanel()
-    await expect(memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true })).toBeFocused()
+    await expect(memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true })).toBeFocused()
     h.identities({ preparationOpen: null, resumeEvent })
   }
   const beforeExecutions = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").length
-  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({
     hostKind: "resume",
@@ -286,7 +357,7 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
     await expect(checkpointOrigin.locator(`[data-memory-origin-field="${field}"] code`)).toHaveText(value)
   await h.capture("memory-checkpoint-origin", checkpointOrigin)
   await checkpointOrigin.locator(":scope > summary").click()
-  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1" })
   await returnToMemory("synthetic-checkpoint-1")
@@ -301,7 +372,7 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await expect(checkpointHistory).toHaveJSProperty("open", false)
   await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
   await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
-  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-2", resumeSession: "synthetic-session-2" })
   await returnToMemory("synthetic-checkpoint-2")
@@ -392,6 +463,22 @@ export async function queryPlanResultSave(h: CaptureHarness) {
   await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
   await expect(answer.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`)).toBeVisible()
   await expect(answer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
+  await expect(answer.locator("[data-atlas-query-coverage]")).toContainText("Resultados conhecidos nesta leitura")
+  if (h.variant.width === 390) {
+    const firstClaim = answer.locator(`button[data-fact-key="${SYNTHETIC.fact}"] .atv-fact-claim`)
+    await h.firstReading("query-result", firstClaim)
+    await expect(firstClaim).toBeInViewport({ ratio: 1 })
+  }
+  const scopeIdentity = answer.locator(".atq-scope-details")
+  await expect(scopeIdentity).toHaveJSProperty("open", false)
+  await scopeIdentity.locator(":scope > summary").press("Enter")
+  await expect(scopeIdentity.locator("code")).toHaveText(SYNTHETIC.scope)
+  await expect(scopeIdentity.locator("code")).toBeVisible()
+  await scopeIdentity.locator(":scope > summary").press("Enter")
+  await expect(query.locator(".atq-question-details")).toHaveJSProperty("open", false)
+  await query.locator(".atq-question-details > summary").press("Enter")
+  await expect(query.locator(".atq-question-details > p")).toHaveText(question)
+  await query.locator(".atq-question-details > summary").press("Enter")
   await h.capture("query-result", query)
   await query.getByRole("button", { name: "Salvar investigação", exact: true }).click()
   const dialog = h.page.getByRole("dialog", { name: "Salvar investigação", exact: true })

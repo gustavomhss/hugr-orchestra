@@ -395,6 +395,9 @@
   }
 }
 @container atlas-v2 (max-width: 640px) {
+  .ats-section-code {
+    padding: 16px;
+  }
   .ats-workspace .atk-heading-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -428,4 +431,107 @@
   .ats-saved-notice {
     flex-wrap: wrap;
   }
+}
+.atlas-v2 .ats-counts-note {
+  margin-block: 0 12px;
+  max-inline-size: 85ch;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+  line-height: 1.7;
+}
+.ats-section-code {
+  margin-block-end: 26px;
+  padding: 24px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  min-inline-size: 0;
+}
+.atlas-v2 .ats-section-code h2 {
+  margin-block: 8px 12px;
+  font: 500 var(--orchestra-font-size-2xl) / 1.4 var(--mx-emphasis);
+}
+.atlas-v2 .ats-section-code h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--atv-control);
+  font-weight: 550;
+}
+.atlas-v2 .ats-section-code p {
+  max-inline-size: 85ch;
+  margin-block: 10px;
+  font-size: var(--atv-control);
+  line-height: 1.7;
+}
+.atlas-v2 .ats-section-code .ats-section-source-note {
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+.ats-section-renderer,
+.ats-section-adapter,
+.ats-section-chain li,
+.ats-section-gaps p {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.ats-section-renderer,
+.ats-section-adapter {
+  margin-block: 18px;
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.ats-section-renderer > span,
+.ats-section-chain li > span {
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+.ats-section-code code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.ats-section-code .mx-btn {
+  justify-self: start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ats-section-code details {
+  padding-block: 12px;
+  border-block-start: 1px solid var(--mx-line);
+  font-size: var(--atv-meta);
+}
+.ats-section-code summary {
+  cursor: pointer;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ats-section-chain ol {
+  display: grid;
+  gap: 16px;
+  margin-block: 16px;
+}
+.ats-section-capture dl {
+  display: grid;
+  gap: 6px;
+  margin-block: 14px;
+}
+.ats-section-capture dt {
+  color: var(--mx-dim);
+}
+.ats-section-capture pre {
+  max-inline-size: 100%;
+  max-block-size: 360px;
+  overflow: auto;
+  padding: 16px;
+  background: var(--mx-soft);
+  font: var(--atv-meta) / 1.7 var(--mx-mono);
+}
+.ats-section-gaps {
+  margin-block-start: 18px;
+  color: var(--mx-dim);
 }

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "TEST_ONLY_CORRECTION_READY",
+  "file": "packages/app-shell/src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+  "sourceBefore": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "sourceBeforeBlob": "3964c0f4a229c6e1ecce11ce9362520fb25a2edc",
+  "sourceAfter": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+  "sourceAfterBlob": "34e6742f17beb4814c48588cba98e93891f54820",
+  "sha256": "968f08a70e41423572f35d0019a2fa63afec500a73f2839c4c3b9ac059d695a1",
+  "testCount": 8,
+  "expectCalls": 26,
+  "checkpointWaits": 4,
+  "preserved": [
+    "provider error message",
+    "rejection requirement",
+    "archive identity assertion",
+    "all eight cases",
+    "all four fail-fast checkpoints"
+  ],
+  "change": "Capture pending fulfillment/rejection using Promise.then before releasing generation, then synchronously assert the already-received rejected outcome. No early Bun rejects matcher is invoked.",
+  "proof": "translation-bun-matcher-deadlock.json",
+  "localProductExecution": false
+}

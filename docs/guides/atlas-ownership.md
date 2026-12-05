@@ -1,12 +1,12 @@
-# Read ownership in Atlas 2
+# Read responsibilities in Atlas 2
 
-**Ownership** brings together an object's declared responsibility, policy access and returned briefing.
+**Responsibilities** brings together an object's declared responsibility, policy access and returned briefing.
 The object being read remains separate from the investigation's **Context target**.
 
 ## Choose a file or area
 
-From the [code map](atlas-exploration.md), select a file or area and choose **Read ownership** in its inspector.
-The Ownership header shows the object's type, name and complete path. Check that identity before reading its
+From the [code map](atlas-exploration.md), select a file or area and choose **Read responsibilities** in its inspector.
+The header shows the object's type and name, followed by the object being read and the current context target. **Full scope path and settings** exposes their complete identities and territory actions. **Use as context target** explicitly changes the preparation target to this object, without changing the investigation scope or an already retained preview. Check that identity before reading its
 responsibility or briefing, particularly when several files have the same name.
 
 Use **Scope** to choose an ancestor or a direct child of the displayed area. The choices include files as well
@@ -20,7 +20,7 @@ main navigation to return to **Facts** or **Memory** after entering from those s
 
 ## Read the document and its supporting context
 
-The header's purpose and **Prepare local files** action lead directly into the **Ownership document**. Read its
+The header's purpose and **Prepare local files** action lead directly into the **Responsibilities document**. Read its
 briefing, governing statements and advisory facts as the main content. Declared responsibility, policy access
 and relations share a supporting column on wider screens; they follow the document when the window is narrow.
 **Document evidence** keeps the reading, coverage, publication and delivery references together below it.
@@ -28,6 +28,8 @@ and relations share a supporting column on wider screens; they follow the docume
 Responsibility names the declared maintainer. Policy access describes identities for the scope; authorization
 is still checked for each action. Expand declared coverage or open the supplied source when you need to inspect
 either claim. These summaries do not establish publication or delivery by themselves.
+
+**Code of this section** opens the section's implementation investigation, separately from the object described by the document. It follows supported literal imports and observed component usage in the selected project's files. The renderer and document-data adapter have separate roles; neither is presented as a backend handler. Captured text carries its SHA-256 identity and is labeled as current source, not proof of a recorded Git revision. Missing or ambiguous links remain explicit gaps.
 
 ## Prepare local files for the intended object
 
@@ -45,6 +47,8 @@ ownership content has its own disclosure, initially closed. Reading limits are i
 decision, with original source details in a separate disclosure. Those limits belong to the preview's sources;
 the operation result is reported separately. **Sources and identity** keeps the exact reading and operation references available afterward.
 
+Beside the write decision, **Destination and effect** repeats the project and target, the number of new and replacement files and links to review each destination. **About local files** holds the longer explanation without pushing the document out of the first reading area.
+
 **Write reviewed files** requests the local write after your review. Opening a preview does not mark review or
 writing as complete. The write stage completes only when the receipt confirms the local files. Commit, branch
 publication, pull request and delivery to an agent remain separate actions with their own evidence.
@@ -58,7 +62,7 @@ After a write is requested, read the recorded outcome before deciding what to do
 | Recorded outcome | Meaning and next action |
 | --- | --- |
 | **Local files confirmed** | The receipt records the confirmed local write of the listed files. Git publication and delivery to a session remain separate. |
-| **Result not yet confirmed** | The write is not confirmed. **Reconcile operation** resends the original request with the same operation identity. It returns the recorded result or attempts the pending work after checking its sources again; a newer reading does not replace its files or sources. |
+| **Result not yet confirmed** | The write is not confirmed. **Check and continue operation** resends the original request with the same operation identity. It returns the recorded result or attempts the pending work after checking its sources again; a newer reading does not replace its files or sources. |
 | **Operation blocked** | The receipt records a block and shows its reason when supplied. It does not confirm changes. Review the available evidence before discarding the preparation and starting another one. |
 
 **Close** hides the panel and preserves the preparation. **Reopen preview** restores it. **Discard preview**,
@@ -71,7 +75,7 @@ request and recorded result; execution requires another explicit action in the p
 can restore that identity when the current catalog is unavailable. Reopening a confirmed receipt does not
 revalidate the files' current content or write them again.
 
-**Declare territory** is also available in this header when the project store is writable. Its form starts
+**Declare territory** is available in **Full scope path and settings** when the project store is writable. Its form starts
 from the selected Ownership scope. These object-specific actions remain available in narrow windows.
 
 ## Check each source separately

@@ -1,15 +1,18 @@
 import { For, Show } from "solid-js"
 import type { AtlasHostReceipt } from "@orchestra/schema/atlas-host"
-import { useLanguage } from "@/context/language"
+import { useLanguage } from "../../../../context/language"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
-import { KnowledgeEmpty } from "./knowledge-primitives"
+import { KnowledgeEmpty, RecordedContentNote } from "./knowledge-primitives"
 import { ActivityTime } from "./activity-time"
+import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
 
 export function AtlasOperationReceipts(props: {
   receipts: readonly AtlasHostReceipt[]
   available?: boolean
   loading?: boolean
+  filtered?: boolean
+  onClearFilters?: () => void
   onOpenSession?: (id: string) => void
   onOpenOperation?: (id: string) => void
 }) {
@@ -34,9 +37,10 @@ export function AtlasOperationReceipts(props: {
             fallback={
               !props.loading ? (
                 <KnowledgeEmpty
-                  title={language.t("orchestra.atlas.activity.empty")}
-                  description={language.t("orchestra.atlas.knowledge.activityEmptyHint")}
+                  title={language.t(props.filtered ? "orchestra.atlas.knowledge.activityFilteredEmpty" : "orchestra.atlas.activity.empty")}
+                  description={language.t(props.filtered ? "orchestra.atlas.knowledge.activityEmptyHint" : "orchestra.atlas.knowledge.activityUnfilteredEmptyHint")}
                   icon="history"
+                  action={<Show when={props.filtered && props.onClearFilters}><Btn label={language.t("orchestra.atlas.knowledge.clearActivityFilters")} onClick={props.onClearFilters} /></Show>}
                 />
               ) : undefined
             }
@@ -65,7 +69,9 @@ export function AtlasOperationReceipts(props: {
                         receipt.state === "delivered"
                           ? "orchestra.atlas.knowledge.receiptDelivered"
                           : receipt.state === "materialized"
-                            ? "orchestra.atlas.knowledge.receiptMaterialized"
+                            ? receipt.paths.length
+                              ? "orchestra.atlas.knowledge.receiptMaterialized"
+                              : "orchestra.atlas.knowledge.receiptRecorded"
                             : receipt.state === "blocked"
                               ? "orchestra.atlas.knowledge.receiptBlocked"
                               : "orchestra.atlas.knowledge.receiptUnknown",
@@ -75,20 +81,42 @@ export function AtlasOperationReceipts(props: {
                       <p class="atk-event-reason">{receipt.reason}</p>
                     </Show>
                   </div>
+                  <Show when={receipt.state === "materialized" && !receipt.paths.length}>
+                    <p class="atk-action-note">{language.t("orchestra.atlas.knowledge.receiptNoFiles")}</p>
+                  </Show>
+                  <Show when={receipt.reason}>
+                    {(reason) => <RecordedContentNote content={{
+                      text: reason(), origin: { id: receipt.operationId, label: receipt.operationId },
+                    }} />}
+                  </Show>
                   <Show when={receipt.sessionId || receipt.paths.length}>
                     <dl class="atk-event-context">
                       <Show when={receipt.sessionId}>
                         {(id) => (
                           <div>
                             <dt>{language.t("orchestra.atlas.activity.receiptSession")}</dt>
-                            <dd><code>{id()}</code></dd>
+                            <dd>
+                              <AtlasIdentityValue label={language.t("orchestra.atlas.activity.receiptSession")} value={id()} />
+                            </dd>
                           </div>
                         )}
                       </Show>
                       <Show when={receipt.paths.length}>
                         <div>
                           <dt>{language.t("orchestra.atlas.activity.receiptFiles")}</dt>
-                          <dd><For each={receipt.paths}>{(path) => <code>{path}</code>}</For></dd>
+                          <dd class="atk-receipt-paths">
+                            <For each={receipt.paths}>
+                              {(path) => (
+                                <div class="atk-receipt-path">
+                                  <AtlasPathSummary value={path} />
+                                  <details>
+                                    <summary>{language.t("orchestra.atlas.v2.identity.path")}</summary>
+                                    <AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.path")} value={path} sourcePath />
+                                  </details>
+                                </div>
+                              )}
+                            </For>
+                          </dd>
                         </div>
                       </Show>
                     </dl>
@@ -124,16 +152,16 @@ export function AtlasOperationReceipts(props: {
                     <dl class="atw-source-data">
                       <dt>{language.t("orchestra.atlas.knowledge.operationIdentity")}</dt>
                       <dd>
-                        <code>{receipt.operationId}</code>
+                        <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.operationIdentity")} value={receipt.operationId} />
                       </dd>
                       <dt>{language.t("orchestra.atlas.knowledge.preparationIdentity")}</dt>
                       <dd>
-                        <code>{receipt.preparedDigest}</code>
+                        <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.preparationIdentity")} value={receipt.preparedDigest} />
                       </dd>
                       <Show when={receipt.messageId}>
                         <dt>{language.t("orchestra.atlas.knowledge.deliveryIdentity")}</dt>
                         <dd>
-                          <code>{receipt.messageId}</code>
+                          <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.deliveryIdentity")} value={receipt.messageId!} />
                         </dd>
                       </Show>
                     </dl>

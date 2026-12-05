@@ -249,8 +249,9 @@ export const syntheticSnapshot = Schema.decodeUnknownSync(AtlasSnapshot)({
       authoring: "SUPERSEDED",
       supersededBy: SYNTHETIC.fact,
     }),
-    fact(SYNTHETIC.noAuthority, SYNTHETIC.anchor, "A fonte deste fato não registra autoridade.", { tier: "" }),
+    fact(SYNTHETIC.noAuthority, SYNTHETIC.anchor, "A fonte deste fato não registra autoridade.", { tier: "", slot: "gotcha" }),
     fact(SYNTHETIC.staleNoDiff, SYNTHETIC.anchor, "A leitura ficou desatualizada sem um diff disponível.", {
+      slot: "gotcha",
       storedFreshness: "STALE",
     }),
   ],

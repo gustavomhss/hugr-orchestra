@@ -6,12 +6,13 @@ import type {
   AtlasImpactReport,
   AtlasImpactWitness,
 } from "@orchestra/schema/atlas-impact"
-import { useLanguage } from "@/context/language"
+import { useLanguage } from "../../../../context/language"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import type { AtlasSourceReference } from "./types"
+import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
 
-function ImpactRecordFields(props: { rows: readonly (readonly [string, string | number | null | undefined])[] }) {
+function ImpactRecordFields(props: { rows: readonly (readonly [string, string | number | null | undefined])[]; identities?: boolean }) {
   const language = useLanguage()
   return (
     <dl class="ati-record-fields">
@@ -20,7 +21,10 @@ function ImpactRecordFields(props: { rows: readonly (readonly [string, string | 
           <>
             <dt>{row[0]}</dt>
             <dd>
-              <code>{row[1] ?? language.t("orchestra.atlas.impact.notRecorded")}</code>
+              <Show when={props.identities && row[1] !== null && row[1] !== undefined}
+                fallback={<span>{row[1] ?? language.t("orchestra.atlas.impact.notRecorded")}</span>}>
+                <AtlasIdentityValue label={row[0]} value={String(row[1])} />
+              </Show>
             </dd>
           </>
         )}
@@ -107,10 +111,12 @@ export function ImpactHistoryReads(props: {
                               : "orchestra.atlas.impact.notEnumerated",
                           ),
                         ],
-                        [language.t("orchestra.atlas.impact.readIdentity"), entry().id],
                       ]}
                     />
-                    <div class="ati-record-sources">
+                    <details class="ati-record-identities">
+                      <summary>{language.t("orchestra.atlas.impact.historyIdentityDetails")}</summary>
+                      <ImpactRecordFields identities rows={[[language.t("orchestra.atlas.impact.readIdentity"), entry().id]]} />
+                      <div class="ati-record-sources">
                       <h4>{language.t("orchestra.atlas.impact.sourceReads")}</h4>
                       <For each={entry().sourceManifestIds}>
                         {(id) => (
@@ -120,7 +126,7 @@ export function ImpactHistoryReads(props: {
                               props.report.manifests.head,
                               props.report.hostManifest,
                             ].some((manifest) => manifest?.manifestId === id)}
-                            fallback={<code>{id}</code>}
+                            fallback={<AtlasIdentityValue label={language.t("orchestra.atlas.impact.readIdentity")} value={id} />}
                           >
                             <Btn
                               label={language.t("orchestra.atlas.impact.openReading", { id })}
@@ -129,7 +135,8 @@ export function ImpactHistoryReads(props: {
                           </Show>
                         )}
                       </For>
-                    </div>
+                      </div>
+                    </details>
                     <ImpactReadLimits values={entry().limitations} />
                   </>
                 )}
@@ -153,15 +160,14 @@ export function ImpactHistoryWitness(props: {
   const prior = () => props.report.inclusions.find((entry) => entry.id === props.witness.viaInclusionId)
   return (
     <>
-      <ImpactRecordFields
+      <p class="ati-witness-relation">{language.t(`orchestra.atlas.impact.relation.${props.witness.relation}`)}</p>
+      <details class="ati-record-identities" data-impact-witness-identity>
+        <summary>{language.t("orchestra.atlas.impact.witnessIdentity")}</summary>
+        <ImpactRecordFields identities
         rows={[
           [
             language.t("orchestra.atlas.impact.recordIdentity"),
             props.witness.kind === "orientation" ? props.witness.orientationRef : props.witness.deliveryRef,
-          ],
-          [
-            language.t("orchestra.atlas.impact.relation"),
-            language.t(`orchestra.atlas.impact.relation.${props.witness.relation}`),
           ],
           [language.t("orchestra.atlas.impact.sourceReference"), props.witness.sourceRef],
           [language.t("orchestra.atlas.impact.sourceVersion"), props.witness.sourceVersion],
@@ -171,6 +177,7 @@ export function ImpactHistoryWitness(props: {
             : []),
         ]}
       />
+      </details>
       <Show when={prior()} fallback={<p>{language.t("orchestra.atlas.impact.priorMissing")}</p>}>
         {(entry) => (
           <Btn label={language.t("orchestra.atlas.impact.priorEvidence")} onClick={() => props.onInspect(entry())} />
@@ -226,7 +233,13 @@ function ImpactOrientationRecord(props: {
         </span>
       </header>
       <p>{language.t(`orchestra.atlas.impact.statusNote.${props.record.status}`)}</p>
-      <ImpactRecordFields
+      <p class="ati-record-side">{language.t("orchestra.atlas.impact.capturedSide", { side: language.t(`orchestra.atlas.impact.${props.record.revisionSide}`) })}</p>
+      <div class="ati-artifact-summaries">
+        <For each={props.record.artifacts}>{(artifact) => <AtlasPathSummary value={artifact.path} />}</For>
+      </div>
+      <details class="ati-record-identities" data-impact-record-identity>
+        <summary>{language.t("orchestra.atlas.impact.recordIdentityDetails")}</summary>
+        <ImpactRecordFields identities
         rows={[
           [language.t("orchestra.atlas.impact.nativeIdentity"), props.record.nativeId],
           [language.t("orchestra.atlas.impact.versionDigest"), props.record.version],
@@ -235,6 +248,7 @@ function ImpactOrientationRecord(props: {
           [language.t("orchestra.atlas.impact.readIdentity"), props.record.manifestId],
         ]}
       />
+      </details>
       <details class="ati-record-sources">
         <summary>{language.t("orchestra.atlas.impact.artifacts")}</summary>
         <ul>
@@ -242,8 +256,8 @@ function ImpactOrientationRecord(props: {
             {(artifact) => (
               <li>
                 <span>{language.t(`orchestra.atlas.impact.artifact.${artifact.state}`)}</span>
-                <code>{artifact.path}</code>
-                <ImpactRecordFields
+                <AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.path")} value={artifact.path} sourcePath />
+                <ImpactRecordFields identities
                   rows={[
                     [language.t("orchestra.atlas.impact.versionDigest"), artifact.digest],
                     [language.t("orchestra.atlas.impact.recordedBytes"), artifact.bytes],
@@ -291,13 +305,28 @@ function ImpactDeliveryRecord(props: {
       <p>{language.t("orchestra.atlas.impact.receiptNote")}</p>
       <ImpactRecordFields
         rows={[
+          [language.t("orchestra.atlas.impact.receiptKind"), language.t(
+            props.record.receipt.kind === "ownership"
+              ? "orchestra.atlas.knowledge.operationOwnership"
+              : props.record.receipt.kind === "resume"
+                ? "orchestra.atlas.knowledge.operationResume"
+                : "orchestra.atlas.knowledge.operationContext",
+          )],
+          [language.t("orchestra.atlas.impact.recipient"), props.record.member],
+          [language.t("orchestra.atlas.impact.recordedAt"), props.record.receipt.recordedAt],
+        ]}
+      />
+      <details class="ati-record-identities" data-impact-delivery-identity>
+        <summary>{language.t("orchestra.atlas.impact.deliveryIdentityDetails")}</summary>
+        <ImpactRecordFields identities
+        rows={[
           [language.t("orchestra.atlas.host.operation"), props.record.operationId],
           [language.t("orchestra.atlas.impact.preparedDigest"), props.record.preparedDigest],
           [language.t("orchestra.atlas.impact.kind.session"), props.record.receipt.sessionId],
           [language.t("orchestra.atlas.impact.message"), props.record.receipt.messageId],
-          [language.t("orchestra.atlas.impact.recordedAt"), props.record.receipt.recordedAt],
         ]}
       />
+      </details>
       <p>
         {language.t(
           props.record.receipt.started
@@ -312,7 +341,7 @@ function ImpactDeliveryRecord(props: {
       />
       <details class="ati-record-sources">
         <summary>{language.t("orchestra.atlas.impact.sourceReads")}</summary>
-        <ImpactRecordFields
+        <ImpactRecordFields identities
           rows={[
             [language.t("orchestra.atlas.impact.receiptRead"), props.record.sourceManifestId],
             [language.t("orchestra.atlas.impact.originalManifest"), props.record.originalManifestId],
@@ -354,8 +383,10 @@ function ImpactDeliveryRecord(props: {
                     `orchestra.atlas.impact.kind.${source.kind === "pack" ? "own-pack" : source.kind === "memory" ? "memory-record" : source.kind}`,
                   )}
                 </span>
-                <code>{source.id}</code>
-                <code>{source.version ?? language.t("orchestra.atlas.impact.notRecorded")}</code>
+                <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceReference")} value={source.id} />
+                <Show when={source.version} fallback={language.t("orchestra.atlas.impact.notRecorded")}>
+                  {(version) => <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceVersion")} value={version()} />}
+                </Show>
               </li>
             )}
           </For>

@@ -3,6 +3,9 @@ import { expect, test, type Page } from "@playwright/test"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import { readyView } from "../performance/atlas/atlas-measurement"
 import { ATLAS_CORPUS_ANCHOR, ATLAS_CORPUS_SCOPE, createAtlasCorpus } from "./atlas-v2-corpus.fixture"
+import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
+import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 
 // Exercise the desktop fallback in a shorter window with unchanged corpus and card detail.
 test.use({
@@ -211,6 +214,96 @@ async function readInspector(page: Page) {
       tabs: rect(tabs),
       actions: rect(actions),
       body: { ...rect(body), scrollTop: body.scrollTop, clientHeight: body.clientHeight, scrollHeight: body.scrollHeight },
+    }
+  })
+}
+
+
+for (const width of [1440, 390] as const) {
+  test(`Atlas distinguishes purpose and exposes code before source metadata at ${width} @production-channel`, async ({
+    page, context,
+  }, testInfo) => {
+    if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+    expect(testInfo.config.metadata.bundle).toBe("production")
+    const height = 900
+    await page.setViewportSize({ width, height })
+    await context.grantPermissions(["clipboard-read", "clipboard-write"])
+    const fixture = await setupSyntheticAtlas(page, "light")
+    const h = createCaptureHarness(page, testInfo, fixture, { width, height, theme: "light" })
+    let completed = false
+    try {
+      await h.go("explore", { object: SYNTHETIC.anchor, target: SYNTHETIC.component })
+      const explorer = h.surface("explorer")
+      const inspector = h.surface("inspector")
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      const purpose = inspector.locator("section").filter({ has: page.getByRole("heading", { name: "Finalidade", exact: true }) })
+      await expect(purpose).toContainText("Esta leitura não retornou uma declaração de finalidade")
+      await expect(purpose).not.toContainText("A fonte deste fato não registra autoridade")
+      await expect(purpose.getByRole("button", { name: "Investigar na fonte", exact: true })).toBeEnabled()
+      const identity = inspector.locator("details[data-object-identity]")
+      await identity.locator("summary").focus()
+      await page.keyboard.press("Enter")
+      await expect(identity.locator("code")).toHaveText(SYNTHETIC.anchor)
+      await expect(identity.locator("code")).toBeVisible()
+      await identity.getByRole("button", { name: "Copiar Caminho completo", exact: true }).focus()
+      await page.keyboard.press("Enter")
+      await expect(identity.getByRole("status")).toHaveText("Copiado")
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(SYNTHETIC.anchor)
+      h.identities({ object: SYNTHETIC.anchor, target: SYNTHETIC.component, scope: SYNTHETIC.scope })
+      await identity.locator("summary").press("Enter")
+
+      await explorer.getByRole("group", { name: "Apresentação", exact: true })
+        .getByRole("button", { name: "Lista", exact: true }).click()
+      await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
+      const inside = explorer.getByRole("region", { name: "Dentro deste escopo", exact: true })
+      await expect(inside.locator("article[data-node-id]")).toHaveCount(3)
+      for (const id of [SYNTHETIC.anchor, SYNTHETIC.component, `${SYNTHETIC.scope}/v2`]) {
+        const title = inside.locator(`article[data-node-id="${id}"] .atv-node-title strong`)
+        await expect(title).toBeVisible()
+        if (width === 1440) await expect(title).toBeInViewport({ ratio: 1 })
+      }
+      await expect(inside.locator(`article[data-node-id="${SYNTHETIC.component}"]`))
+        .toContainText("O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.")
+      await expect(explorer.locator("[data-map-coverage]")).toContainText("Outras dependências podem não aparecer")
+      await h.capture("compact-comparative-list", explorer)
+
+      await purpose.getByRole("button", { name: "Investigar na fonte", exact: true }).click()
+      const reader = h.surface("source-reader")
+      await expect(reader.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeInViewport({ ratio: 1 })
+      await reader.getByRole("button", { name: "Ler arquivo atual", exact: true }).click()
+      const code = reader.locator("pre.atw-code")
+      await expect(code).toContainText("CURRENT SYNTHETIC WORKING-TREE CONTENT")
+      await expect(code).toBeInViewport({ ratio: 1 })
+      await expect(reader.locator("[data-current-file-note]")).toContainText("não comprova a revisão registrada")
+      const sourceIdentity = reader.locator("details[data-source-identity]")
+      await expect(sourceIdentity).toHaveJSProperty("open", false)
+      await expect.poll(() => code.evaluate((element) => {
+        const body = element.closest<HTMLElement>(".atw-panel-body")!
+        return element.getBoundingClientRect().width >= body.clientWidth * 0.85
+      })).toBe(true)
+      if (width === 1440) {
+        await expect.poll(() => h.workspace.locator(".atw-inspector").evaluate((element) => element.getBoundingClientRect().width))
+          .toBeGreaterThanOrEqual(560)
+      }
+      await h.firstReading("source-code-first", code)
+      await h.capture("source-code-first", reader)
+      await sourceIdentity.locator("summary").focus()
+      await page.keyboard.press("Enter")
+      await expect(reader.locator("code[data-source-path]")).toBeVisible()
+      await expect(sourceIdentity.locator("code").filter({ hasText: SYNTHETIC.head })).toHaveText(SYNTHETIC.head)
+      await expect(sourceIdentity.locator("code").filter({ hasText: SYNTHETIC.manifest })).toHaveText(SYNTHETIC.manifest)
+      h.identities({ sourcePath: SYNTHETIC.anchor, sourceRevision: SYNTHETIC.head, sourceKind: "code", target: SYNTHETIC.component })
+      await h.capture("source-full-identity", reader)
+      expect(fixture.files).toEqual([SYNTHETIC.anchor])
+      h.healthy(["compact-comparative-list", "source-code-first", "source-full-identity"])
+      completed = true
+    } finally {
+      try {
+        await h.finish(completed)
+      } finally {
+        await page.close()
+        await fixture.dispose()
+      }
     }
   })
 }

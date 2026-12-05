@@ -1,0 +1,3857 @@
+[
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-d6e39f788bd0df5fa98530c23695347576c24721.json",
+    "variant": {
+      "width": 390,
+      "height": 900,
+      "theme": "light"
+    },
+    "automation": "COMPLETED",
+    "surfaces": [
+      "home",
+      "map-selection",
+      "map-list",
+      "map-relation",
+      "fact-authority-unknown",
+      "fact-detail",
+      "source-current-file",
+      "ownership",
+      "facts",
+      "review-changed",
+      "review-candidate",
+      "memory",
+      "memory-checkpoint",
+      "memory-checkpoint-origin",
+      "memory-agent-switch",
+      "activity",
+      "operations-health",
+      "discovery-empty",
+      "query-composer",
+      "query-plan",
+      "query-result",
+      "query-save-dialog",
+      "query-restored",
+      "screens",
+      "flow-step-one",
+      "flow-step-two",
+      "impact",
+      "impact-base-path",
+      "impact-removed-diff",
+      "impact-change-diff",
+      "impact-declared-intent",
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-historical-intent-own",
+      "impact-historical-intent-memory",
+      "impact-historical-intent-session",
+      "impact-historical-intent",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "proposal",
+      "proposal-comparison",
+      "context-preview"
+    ],
+    "missingRequiredSurfaces": [],
+    "journeys": [
+      "explore-fact-source-history",
+      "query-plan-result-save",
+      "impact-witness-diff-source-history",
+      "proposal-context-preview"
+    ],
+    "fileReads": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "docs/specs/atlas-2/execution/change-intent.json"
+    ],
+    "panelReadiness": [
+      {
+        "phase": "capture:fact-authority-unknown",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:fact-detail",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-reopen-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "source-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-back-fact-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-forward-source-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:source-current-file",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic%3A.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceLabel=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourcePath=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic-policy&sourceLabel=.atlas%2Fpolicy.json&sourcePath=.atlas%2Fpolicy.json&sourceRead=synthetic-ui-manifest-head&sourceKind=policy",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation&hostKind=resume&resumeMode=origin-bound&resumeMember=backend&resumeTask=synthetic-task-navigation&resumeEvent=synthetic-checkpoint-2&resumeSession=synthetic-session-2&prepare=synthetic-task-navigation&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 106,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 123,
+            "bottom": 177,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 133.5,
+            "bottom": 165.5,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation&checkpoint=synthetic-checkpoint-1&hostKind=resume&resumeMode=origin-bound&resumeMember=backend&resumeTask=synthetic-task-navigation&resumeEvent=synthetic-checkpoint-1&resumeSession=synthetic-session-1&prepare=synthetic-task-navigation&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 106,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 123,
+            "bottom": 177,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 133.5,
+            "bottom": 165.5,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation&hostKind=resume&resumeMode=origin-bound&resumeMember=backend&resumeTask=synthetic-task-navigation&resumeEvent=synthetic-checkpoint-2&resumeSession=synthetic-session-2&prepare=synthetic-task-navigation&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 106,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 123,
+            "bottom": 177,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 133.5,
+            "bottom": 165.5,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-result&source=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=code",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:impact-orientation-source",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=synthetic-historical-host-read&sourceLabel=synthetic-historical-host-read&sourceRead=synthetic-historical-host-read&sourceKind=manifest",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1,
+          "header": {
+            "top": 179,
+            "bottom": 233,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 189.5,
+            "bottom": 221.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&hostOperation=synthetic-impact-delivery-operation&prepare=operation%3Asynthetic-impact-delivery-operation&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 198.171875,
+            "bottom": 252.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 208.671875,
+            "bottom": 240.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-preview",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 198.171875,
+            "bottom": 252.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 208.671875,
+            "bottom": 240.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 198.171875,
+            "bottom": 252.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 208.671875,
+            "bottom": 240.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 17,
+          "header": {
+            "top": 181.171875,
+            "bottom": 235.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 191.671875,
+            "bottom": 223.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      }
+    ],
+    "firstReadings": [
+      {
+        "file": "atlas-v2-synthetic-facts-initial-390-light.png",
+        "surface": "facts",
+        "sha256": "600c3f0d42caf15748bb2b268bc1c48f5f7966ab94c17d2a197f3749a82c8f92",
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "theme": "light"
+        },
+        "evidence": {
+          "x": 74,
+          "y": 465.375,
+          "width": 250,
+          "height": 69.28125
+        },
+        "scrollTop": 0,
+        "adjustedByCapture": false
+      },
+      {
+        "file": "atlas-v2-synthetic-query-result-initial-390-light.png",
+        "surface": "query-result",
+        "sha256": "d9b96555eb66146309b9902ab07ba6ec1d4d6a445852772ff112dc05516a2e28",
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "theme": "light"
+        },
+        "evidence": {
+          "x": 61,
+          "y": 781.34375,
+          "width": 268,
+          "height": 79.171875
+        },
+        "scrollTop": 5,
+        "adjustedByCapture": false
+      }
+    ],
+    "browserErrors": [],
+    "unexpectedEndpoints": [],
+    "independentVisualReview": "PENDING",
+    "agentTaskTiming": "NOT_MEASURED_BY_THIS_UI_TEST",
+    "humanFormativeEvidence": "NOT_REQUESTED_FIVE_AGENT_REVIEW"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-9a4aafc7b602f9704bddd24ad14521195ef9309a.json",
+    "variant": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    "automation": "COMPLETED",
+    "surfaces": [
+      "home",
+      "map-selection",
+      "map-list",
+      "map-relation",
+      "fact-authority-unknown",
+      "fact-detail",
+      "source-current-file",
+      "ownership",
+      "facts",
+      "review-changed",
+      "review-candidate",
+      "memory",
+      "memory-checkpoint",
+      "memory-checkpoint-origin",
+      "memory-agent-switch",
+      "activity",
+      "operations-health",
+      "discovery-empty",
+      "review-mixed-receipt",
+      "query-composer",
+      "query-plan",
+      "query-result",
+      "query-save-dialog",
+      "query-restored",
+      "query-rename-conflict",
+      "query-linked-rerun",
+      "query-saved-as-explanation",
+      "screens",
+      "flow-step-one",
+      "flow-step-two",
+      "impact",
+      "impact-base-path",
+      "impact-removed-diff",
+      "impact-change-diff",
+      "impact-declared-intent",
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-historical-intent-own",
+      "impact-historical-intent-memory",
+      "impact-historical-intent-session",
+      "impact-historical-intent",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "proposal",
+      "proposal-comparison",
+      "context-preview",
+      "proposal-manual-review",
+      "proposal-review-restored",
+      "context-operation-pending",
+      "context-operation-reopened-pending",
+      "context-recovery-pending"
+    ],
+    "missingRequiredSurfaces": [],
+    "journeys": [
+      "explore-fact-source-history",
+      "review-mixed-promotion-receipt",
+      "query-plan-result-save",
+      "query-label-conflict-linked-rerun-flow",
+      "impact-witness-diff-source-history",
+      "proposal-context-preview",
+      "proposal-inspect-accept-save-reopen",
+      "host-operation-lifetime-and-stale-recovery"
+    ],
+    "fileReads": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+    ],
+    "panelReadiness": [
+      {
+        "phase": "capture:fact-authority-unknown",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:fact-detail",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-reopen-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "source-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-back-fact-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-forward-source-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:source-current-file",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic%3A.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceLabel=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourcePath=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic-policy&sourceLabel=.atlas%2Fpolicy.json&sourcePath=.atlas%2Fpolicy.json&sourceRead=synthetic-ui-manifest-head&sourceKind=policy",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 441,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-result&source=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=code",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 800,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:impact-orientation-source",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 1711,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 1711,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=synthetic-historical-host-read&sourceLabel=synthetic-historical-host-read&sourceRead=synthetic-historical-host-read&sourceKind=manifest",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 1762,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&hostOperation=synthetic-impact-delivery-operation&prepare=operation%3Asynthetic-impact-delivery-operation&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 2043,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-preview",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&proposal=synthetic-proposal-context&element=navigation&dataContext=compare&source=synthetic-source%3Apackages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=code",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 367,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-operation-pending",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1&hostOperation=8e5df0f0-c9c0-4de8-bf77-998f8f950f8b",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1&hostOperation=8e5df0f0-c9c0-4de8-bf77-998f8f950f8b",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-operation-reopened-pending",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&hostOperation=8e5df0f0-c9c0-4de8-bf77-998f8f950f8b&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&hostOperation=synthetic-recorded-operation&prepare=operation%3Asynthetic-recorded-operation&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-recovery-pending",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&hostOperation=synthetic-recorded-operation-b&prepare=operation%3Asynthetic-recorded-operation-b&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 596,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      }
+    ],
+    "firstReadings": [],
+    "browserErrors": [
+      {
+        "type": "console",
+        "message": "Atlas investigation label update refused conflict"
+      }
+    ],
+    "unexpectedEndpoints": [],
+    "independentVisualReview": "PENDING",
+    "agentTaskTiming": "NOT_MEASURED_BY_THIS_UI_TEST",
+    "humanFormativeEvidence": "NOT_REQUESTED_FIVE_AGENT_REVIEW"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-c969c1ffc0079eed0e679ba79ba7290d34a359e3.json",
+    "variant": {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    },
+    "automation": "COMPLETED",
+    "surfaces": [
+      "home",
+      "map-selection",
+      "map-list",
+      "map-relation",
+      "fact-authority-unknown",
+      "fact-detail",
+      "source-current-file",
+      "ownership",
+      "facts",
+      "review-changed",
+      "review-candidate",
+      "memory",
+      "memory-checkpoint",
+      "memory-checkpoint-origin",
+      "memory-agent-switch",
+      "activity",
+      "operations-health",
+      "discovery-empty",
+      "query-composer",
+      "query-plan",
+      "query-result",
+      "query-save-dialog",
+      "query-restored",
+      "screens",
+      "flow-step-one",
+      "flow-step-two",
+      "impact",
+      "impact-base-path",
+      "impact-removed-diff",
+      "impact-change-diff",
+      "impact-declared-intent",
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-historical-intent-own",
+      "impact-historical-intent-memory",
+      "impact-historical-intent-session",
+      "impact-historical-intent",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "proposal",
+      "proposal-comparison",
+      "context-preview"
+    ],
+    "missingRequiredSurfaces": [],
+    "journeys": [
+      "explore-fact-source-history",
+      "query-plan-result-save",
+      "impact-witness-diff-source-history",
+      "proposal-context-preview"
+    ],
+    "fileReads": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "docs/specs/atlas-2/execution/change-intent.json"
+    ],
+    "panelReadiness": [
+      {
+        "phase": "capture:fact-authority-unknown",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:fact-detail",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-reopen-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "source-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-back-fact-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-forward-source-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:source-current-file",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic%3A.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceLabel=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourcePath=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic-policy&sourceLabel=.atlas%2Fpolicy.json&sourcePath=.atlas%2Fpolicy.json&sourceRead=synthetic-ui-manifest-head&sourceKind=policy",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 441,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-result&source=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=code",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 800,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:impact-orientation-source",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 1711,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 1711,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=synthetic-historical-host-read&sourceLabel=synthetic-historical-host-read&sourceRead=synthetic-historical-host-read&sourceKind=manifest",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 1762,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 722.609375,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&hostOperation=synthetic-impact-delivery-operation&prepare=operation%3Asynthetic-impact-delivery-operation&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 2043,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-preview",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 1025.25,
+            "right": 1395,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 1347,
+            "right": 1379,
+            "usable": true
+          }
+        }
+      }
+    ],
+    "firstReadings": [],
+    "browserErrors": [],
+    "unexpectedEndpoints": [],
+    "independentVisualReview": "PENDING",
+    "agentTaskTiming": "NOT_MEASURED_BY_THIS_UI_TEST",
+    "humanFormativeEvidence": "NOT_REQUESTED_FIVE_AGENT_REVIEW"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-502d7a4c1a4ef517d644f165b56506e88ba9d632.json",
+    "variant": {
+      "width": 390,
+      "height": 900,
+      "theme": "dark"
+    },
+    "automation": "COMPLETED",
+    "surfaces": [
+      "home",
+      "map-selection",
+      "map-list",
+      "map-relation",
+      "fact-authority-unknown",
+      "fact-detail",
+      "source-current-file",
+      "ownership",
+      "facts",
+      "review-changed",
+      "review-candidate",
+      "memory",
+      "memory-checkpoint",
+      "memory-checkpoint-origin",
+      "memory-agent-switch",
+      "activity",
+      "operations-health",
+      "discovery-empty",
+      "query-composer",
+      "query-plan",
+      "query-result",
+      "query-save-dialog",
+      "query-restored",
+      "screens",
+      "flow-step-one",
+      "flow-step-two",
+      "impact",
+      "impact-base-path",
+      "impact-removed-diff",
+      "impact-change-diff",
+      "impact-declared-intent",
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-historical-intent-own",
+      "impact-historical-intent-memory",
+      "impact-historical-intent-session",
+      "impact-historical-intent",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "proposal",
+      "proposal-comparison",
+      "context-preview"
+    ],
+    "missingRequiredSurfaces": [],
+    "journeys": [
+      "explore-fact-source-history",
+      "query-plan-result-save",
+      "impact-witness-diff-source-history",
+      "proposal-context-preview"
+    ],
+    "fileReads": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "docs/specs/atlas-2/execution/change-intent.json"
+    ],
+    "panelReadiness": [
+      {
+        "phase": "capture:fact-authority-unknown",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:fact-detail",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-reopen-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "source-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-back-fact-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1203,
+          "header": {
+            "top": 179.484375,
+            "bottom": 233.484375,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 189.984375,
+            "bottom": 221.984375,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-forward-source-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:source-current-file",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic%3A.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceLabel=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourcePath=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic-policy&sourceLabel=.atlas%2Fpolicy.json&sourcePath=.atlas%2Fpolicy.json&sourceRead=synthetic-ui-manifest-head&sourceKind=policy",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation&hostKind=resume&resumeMode=origin-bound&resumeMember=backend&resumeTask=synthetic-task-navigation&resumeEvent=synthetic-checkpoint-2&resumeSession=synthetic-session-2&prepare=synthetic-task-navigation&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 106,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 123,
+            "bottom": 177,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 133.5,
+            "bottom": 165.5,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation&checkpoint=synthetic-checkpoint-1&hostKind=resume&resumeMode=origin-bound&resumeMember=backend&resumeTask=synthetic-task-navigation&resumeEvent=synthetic-checkpoint-1&resumeSession=synthetic-session-1&prepare=synthetic-task-navigation&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 106,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 123,
+            "bottom": 177,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 133.5,
+            "bottom": 165.5,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/memory/backend%2Ftask%2Fsynthetic-task-navigation?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&memorySearch=synthetic-task-navigation&hostKind=resume&resumeMode=origin-bound&resumeMember=backend&resumeTask=synthetic-task-navigation&resumeEvent=synthetic-checkpoint-2&resumeSession=synthetic-session-2&prepare=synthetic-task-navigation&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 106,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 123,
+            "bottom": 177,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 133.5,
+            "bottom": 165.5,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-result&source=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=code",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:impact-orientation-source",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 180,
+            "bottom": 234,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 190.5,
+            "bottom": 222.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=synthetic-historical-host-read&sourceLabel=synthetic-historical-host-read&sourceRead=synthetic-historical-host-read&sourceKind=manifest",
+        "measurement": {
+          "area": {
+            "top": 179,
+            "bottom": 891
+          },
+          "mainScrollTop": 1,
+          "header": {
+            "top": 179,
+            "bottom": 233,
+            "left": 26,
+            "right": 364,
+            "usable": true
+          },
+          "close": {
+            "top": 189.5,
+            "bottom": 221.5,
+            "left": 316,
+            "right": 348,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&hostOperation=synthetic-impact-delivery-operation&prepare=operation%3Asynthetic-impact-delivery-operation&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 198.171875,
+            "bottom": 252.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 208.671875,
+            "bottom": 240.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-preview",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 198.171875,
+            "bottom": 252.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 208.671875,
+            "bottom": 240.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 198.171875,
+            "bottom": 252.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 208.671875,
+            "bottom": 240.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 181.171875,
+            "bottom": 891
+          },
+          "mainScrollTop": 17,
+          "header": {
+            "top": 181.171875,
+            "bottom": 235.171875,
+            "left": 30,
+            "right": 360,
+            "usable": true
+          },
+          "close": {
+            "top": 191.671875,
+            "bottom": 223.671875,
+            "left": 312,
+            "right": 344,
+            "usable": true
+          }
+        }
+      }
+    ],
+    "firstReadings": [
+      {
+        "file": "atlas-v2-synthetic-facts-initial-390-dark.png",
+        "surface": "facts",
+        "sha256": "f517383460fe1005e655905cc57777bf4b58a6e1128d8509b8b39ebdf984a6e4",
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "theme": "dark"
+        },
+        "evidence": {
+          "x": 74,
+          "y": 465.375,
+          "width": 250,
+          "height": 69.28125
+        },
+        "scrollTop": 0,
+        "adjustedByCapture": false
+      },
+      {
+        "file": "atlas-v2-synthetic-query-result-initial-390-dark.png",
+        "surface": "query-result",
+        "sha256": "5006658e9345067f9a1717a19a2d650be0354e0b3b40a4013249e271c3e84fcf",
+        "viewport": {
+          "width": 390,
+          "height": 900,
+          "theme": "dark"
+        },
+        "evidence": {
+          "x": 61,
+          "y": 781.34375,
+          "width": 268,
+          "height": 79.171875
+        },
+        "scrollTop": 5,
+        "adjustedByCapture": false
+      }
+    ],
+    "browserErrors": [],
+    "unexpectedEndpoints": [],
+    "independentVisualReview": "PENDING",
+    "agentTaskTiming": "NOT_MEASURED_BY_THIS_UI_TEST",
+    "humanFormativeEvidence": "NOT_REQUESTED_FIVE_AGENT_REVIEW"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-91ef8f4381b62fc9e9400f97c73d3e361e7441ff.json",
+    "variant": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "automation": "COMPLETED",
+    "surfaces": [
+      "home",
+      "map-selection",
+      "map-list",
+      "map-relation",
+      "fact-authority-unknown",
+      "fact-detail",
+      "source-current-file",
+      "ownership",
+      "facts",
+      "review-changed",
+      "review-candidate",
+      "memory",
+      "memory-checkpoint",
+      "memory-checkpoint-origin",
+      "memory-agent-switch",
+      "activity",
+      "operations-health",
+      "discovery-empty",
+      "query-composer",
+      "query-plan",
+      "query-result",
+      "query-save-dialog",
+      "query-restored",
+      "screens",
+      "flow-step-one",
+      "flow-step-two",
+      "impact",
+      "impact-base-path",
+      "impact-removed-diff",
+      "impact-change-diff",
+      "impact-declared-intent",
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-historical-intent-own",
+      "impact-historical-intent-memory",
+      "impact-historical-intent-session",
+      "impact-historical-intent",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "proposal",
+      "proposal-comparison",
+      "context-preview"
+    ],
+    "missingRequiredSurfaces": [],
+    "journeys": [
+      "explore-fact-source-history",
+      "query-plan-result-save",
+      "impact-witness-diff-source-history",
+      "proposal-context-preview"
+    ],
+    "fileReads": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "docs/specs/atlas-2/execution/change-intent.json"
+    ],
+    "panelReadiness": [
+      {
+        "phase": "capture:fact-authority-unknown",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:fact-detail",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-reopen-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "source-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-back-fact-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-forward-source-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:source-current-file",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic%3A.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceLabel=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourcePath=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic-policy&sourceLabel=.atlas%2Fpolicy.json&sourcePath=.atlas%2Fpolicy.json&sourceRead=synthetic-ui-manifest-head&sourceKind=policy",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-result&source=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=code",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:impact-orientation-source",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=synthetic-historical-host-read&sourceLabel=synthetic-historical-host-read&sourceRead=synthetic-historical-host-read&sourceKind=manifest",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 14,
+          "header": {
+            "top": 205,
+            "bottom": 259,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 215.5,
+            "bottom": 247.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&hostOperation=synthetic-impact-delivery-operation&prepare=operation%3Asynthetic-impact-delivery-operation&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 2521,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-preview",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      }
+    ],
+    "firstReadings": [],
+    "browserErrors": [],
+    "unexpectedEndpoints": [],
+    "independentVisualReview": "PENDING",
+    "agentTaskTiming": "NOT_MEASURED_BY_THIS_UI_TEST",
+    "humanFormativeEvidence": "NOT_REQUESTED_FIVE_AGENT_REVIEW"
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-a71ddc4f844c2dd394cb2bf7adf8c58d67202497.json",
+    "variant": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "automation": "COMPLETED",
+    "surfaces": [
+      "home",
+      "map-selection",
+      "map-list",
+      "map-relation",
+      "fact-authority-unknown",
+      "fact-detail",
+      "source-current-file",
+      "ownership",
+      "facts",
+      "review-changed",
+      "review-candidate",
+      "memory",
+      "memory-checkpoint",
+      "memory-checkpoint-origin",
+      "memory-agent-switch",
+      "activity",
+      "operations-health",
+      "discovery-empty",
+      "query-composer",
+      "query-plan",
+      "query-result",
+      "query-save-dialog",
+      "query-restored",
+      "screens",
+      "flow-step-one",
+      "flow-step-two",
+      "impact",
+      "impact-base-path",
+      "impact-removed-diff",
+      "impact-change-diff",
+      "impact-declared-intent",
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-historical-intent-own",
+      "impact-historical-intent-memory",
+      "impact-historical-intent-session",
+      "impact-historical-intent",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched",
+      "proposal",
+      "proposal-comparison",
+      "context-preview"
+    ],
+    "missingRequiredSurfaces": [],
+    "journeys": [
+      "explore-fact-source-history",
+      "query-plan-result-save",
+      "impact-witness-diff-source-history",
+      "proposal-context-preview"
+    ],
+    "fileReads": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "docs/specs/atlas-2/execution/change-intent.json"
+    ],
+    "panelReadiness": [
+      {
+        "phase": "capture:fact-authority-unknown",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-no-authority&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:fact-detail",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "fact-reopen-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "source-open-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-back-fact-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "history-forward-source-before-capture",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:source-current-file",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&factRead=synthetic-ui-manifest-head&source=synthetic-fact-route-identity&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=knowledge",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic%3A.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceLabel=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourcePath=.atlas%2Fown%2FTERRITORY-CATALOG.json&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&mapMode=map&surface=map&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&source=synthetic-policy&sourceLabel=.atlas%2Fpolicy.json&sourcePath=.atlas%2Fpolicy.json&sourceRead=synthetic-ui-manifest-head&sourceKind=policy",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-result&source=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceLabel=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourcePath=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=code",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:impact-orientation-source",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceLabel=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourcePath=.orchestra%2Fskills%2Fown%2Fc3ludGhldGljLW93bi11bml0%2FSKILL.md&sourceRevision=2222222222222222222222222222222222222222&sourceRead=synthetic-ui-manifest-head&sourceKind=ownership",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&source=synthetic-historical-host-read&sourceLabel=synthetic-historical-host-read&sourceRead=synthetic-historical-host-read&sourceKind=manifest",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 14,
+          "header": {
+            "top": 205,
+            "bottom": 259,
+            "left": 110.65625,
+            "right": 975.34375,
+            "usable": true
+          },
+          "close": {
+            "top": 215.5,
+            "bottom": 247.5,
+            "left": 927.34375,
+            "right": 959.34375,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=changes&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&base=1111111111111111111111111111111111111111&head=2222222222222222222222222222222222222222&impactScope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&comparison=synthetic-impact-recorded&hostOperation=synthetic-impact-delivery-operation&prepare=operation%3Asynthetic-impact-delivery-operation&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 2521,
+          "header": {
+            "top": 202,
+            "bottom": 256,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 212.5,
+            "bottom": 244.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "capture:context-preview",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      },
+      {
+        "phase": "before-close-click",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=proposals&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&proposal=synthetic-proposal-context&dataContext=compare&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "measurement": {
+          "area": {
+            "top": 192,
+            "bottom": 880
+          },
+          "mainScrollTop": 0,
+          "header": {
+            "top": 219,
+            "bottom": 273,
+            "left": 665,
+            "right": 983,
+            "usable": true
+          },
+          "close": {
+            "top": 229.5,
+            "bottom": 261.5,
+            "left": 935,
+            "right": 967,
+            "usable": true
+          }
+        }
+      }
+    ],
+    "firstReadings": [],
+    "browserErrors": [],
+    "unexpectedEndpoints": [],
+    "independentVisualReview": "PENDING",
+    "agentTaskTiming": "NOT_MEASURED_BY_THIS_UI_TEST",
+    "humanFormativeEvidence": "NOT_REQUESTED_FIVE_AGENT_REVIEW"
+  }
+]

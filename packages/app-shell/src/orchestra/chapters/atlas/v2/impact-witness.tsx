@@ -1,6 +1,7 @@
-import { For, Switch, Match } from "solid-js"
+import { For, Show, Switch, Match } from "solid-js"
 import type { AtlasImpactInclusion, AtlasImpactReport, AtlasImpactWitness } from "@orchestra/schema/atlas-impact"
-import { useLanguage } from "@/context/language"
+import { useLanguage } from "../../../../context/language"
+import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
 
 export function ImpactRevisionWitness(props: {
   witness: Exclude<AtlasImpactWitness, { kind: "orientation" | "delivery" }>
@@ -18,7 +19,11 @@ export function ImpactRevisionWitness(props: {
               <For each={witness().nodes}>
                 {(id) => (
                   <li>
-                    <code>{id}</code>
+                    <AtlasPathSummary value={id} />
+                    <details class="ati-record-identities">
+                      <summary>{language.t("orchestra.atlas.v2.identity.reference")}</summary>
+                      <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceReference")} value={id} sourcePath />
+                    </details>
                   </li>
                 )}
               </For>
@@ -40,6 +45,23 @@ export function ImpactRevisionWitness(props: {
                 <code>{witness().after?.slice(0, 14) ?? "∅"}</code>
               </dd>
             </dl>
+            <details class="ati-record-identities">
+              <summary>{language.t("orchestra.atlas.impact.recordIdentityDetails")}</summary>
+              <dl>
+                <dt>{language.t("orchestra.atlas.impact.base")}</dt>
+                <dd>
+                  <Show when={witness().before} fallback="∅">
+                    {(value) => <AtlasIdentityValue label={language.t("orchestra.atlas.impact.base")} value={value()} />}
+                  </Show>
+                </dd>
+                <dt>{language.t("orchestra.atlas.impact.head")}</dt>
+                <dd>
+                  <Show when={witness().after} fallback="∅">
+                    {(value) => <AtlasIdentityValue label={language.t("orchestra.atlas.impact.head")} value={value()} />}
+                  </Show>
+                </dd>
+              </dl>
+            </details>
             <For each={witness().relationChanges}>
               {(relation) => (
                 <p>
@@ -67,13 +89,17 @@ export function ImpactRevisionWitness(props: {
                 )?.claim
               }
             </p>
-            <code>{witness().anchor}</code>
-            <dl>
-              <dt>{language.t("orchestra.atlas.narrative.version")}</dt>
-              <dd>
-                <code>{witness().version}</code>
-              </dd>
-            </dl>
+            <AtlasPathSummary value={witness().anchor} />
+            <details class="ati-record-identities">
+              <summary>{language.t("orchestra.atlas.impact.sourceFullReference")}</summary>
+              <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceReference")} value={witness().anchor} sourcePath />
+              <dl>
+                <dt>{language.t("orchestra.atlas.narrative.version")}</dt>
+                <dd>
+                  <AtlasIdentityValue label={language.t("orchestra.atlas.narrative.version")} value={witness().version} />
+                </dd>
+              </dl>
+            </details>
             <p>
               {language.t(
                 witness().change === "anchor-change"
@@ -90,12 +116,20 @@ export function ImpactRevisionWitness(props: {
             <p>{language.t("orchestra.atlas.impact.compositionNote")}</p>
             <ol class="ati-path">
               <li>
-                <code>{witness().child}</code>
+                <AtlasPathSummary value={witness().child} />
+                <details class="ati-record-identities">
+                  <summary>{language.t("orchestra.atlas.v2.identity.reference")}</summary>
+                  <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceReference")} value={witness().child} sourcePath />
+                </details>
               </li>
               <For each={witness().ancestors}>
                 {(id) => (
                   <li>
-                    <code>{id}</code>
+                    <AtlasPathSummary value={id} />
+                    <details class="ati-record-identities">
+                      <summary>{language.t("orchestra.atlas.v2.identity.reference")}</summary>
+                      <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceReference")} value={id} sourcePath />
+                    </details>
                   </li>
                 )}
               </For>

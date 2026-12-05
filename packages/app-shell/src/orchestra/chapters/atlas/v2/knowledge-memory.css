@@ -17,6 +17,11 @@
   --atm-surface: color-mix(in srgb, var(--mx-modal) 90%, var(--mx-raised));
   --atm-list-surface: color-mix(in srgb, var(--mx-modal) 64%, var(--mx-soft));
 }
+.atlas-v2[data-atlas-v2="memory-workspace"][data-memory-selected="true"] > .atk-heading {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--atm-space-md);
+}
 .atk-memory-surface {
   container: atlas-memory / inline-size;
   min-inline-size: 0;
@@ -463,6 +468,26 @@
 .atk-record-origin[open] > summary {
   margin-block-end: var(--atm-space-lg);
   color: var(--mx-strong);
+}
+.atk-record-origin .atw-source-data {
+  grid-template-columns: minmax(0, 1fr);
+}
+.atk-record-origin .atw-source-data > dt {
+  font-size: var(--orchestra-font-size-sm);
+}
+.atk-record-origin .atw-source-data > dd {
+  margin-block-end: var(--atm-space-md);
+}
+.atk-origin-identity {
+  margin-block-start: var(--atm-space-sm);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atk-origin-identity > summary {
+  cursor: pointer;
+}
+.atk-origin-identity[open] > summary {
+  margin-block-end: var(--atm-space-sm);
 }
 .atk-project-memory {
   display: grid;

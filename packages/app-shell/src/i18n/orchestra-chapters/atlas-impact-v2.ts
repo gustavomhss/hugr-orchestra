@@ -1,4 +1,12 @@
 export const ATLAS_IMPACT_V2_COPY = {
+  "orchestra.atlas.impact.inputNote": "These fields are used for the next comparison. Editing them does not change the captured result below.",
+  "orchestra.atlas.impact.capturedDetails": "Full captured revisions",
+  "orchestra.atlas.impact.capturedSide": "Captured on the {{side}} side",
+  "orchestra.atlas.impact.witnessIdentity": "Full evidence identity",
+  "orchestra.atlas.impact.recordIdentityDetails": "Record identity and revisions",
+  "orchestra.atlas.impact.deliveryIdentityDetails": "Operation and delivery identity",
+  "orchestra.atlas.impact.historyIdentityDetails": "Read identity and source references",
+  "orchestra.atlas.impact.sourceFullReference": "Full source reference",
   "orchestra.atlas.impact.eyebrow": "Understand a change",
   "orchestra.atlas.impact.title": "See what the change reaches.",
   "orchestra.atlas.impact.description":
@@ -22,6 +30,9 @@ export const ATLAS_IMPACT_V2_COPY = {
   "orchestra.atlas.impact.removed": "removed units",
   "orchestra.atlas.impact.consumers": "consumers reached",
   "orchestra.atlas.impact.coverageNote": "Sources and limits of this comparison",
+  "orchestra.atlas.impact.knownTotals": "Known totals in this reading",
+  "orchestra.atlas.impact.incompleteTotals": "Other affected objects may be missing. These totals do not establish the full impact.",
+  "orchestra.atlas.impact.inputDetails": "Current editable values",
   "orchestra.atlas.impact.coverageLimits":
     "A missing index limits dependency reach. Code impact does not establish an effect on orientation or delivered context without corresponding evidence.",
   "orchestra.atlas.impact.filter": "Reason for inclusion",
@@ -164,6 +175,14 @@ export const ATLAS_IMPACT_V2_COPY = {
 }
 
 export const ATLAS_IMPACT_V2_COPY_BR = {
+  "orchestra.atlas.impact.inputNote": "Estes campos serão usados na próxima comparação. Editá-los não altera o resultado capturado abaixo.",
+  "orchestra.atlas.impact.capturedDetails": "Revisões capturadas completas",
+  "orchestra.atlas.impact.capturedSide": "Capturado no lado {{side}}",
+  "orchestra.atlas.impact.witnessIdentity": "Identidade completa da evidência",
+  "orchestra.atlas.impact.recordIdentityDetails": "Identidade e revisões do registro",
+  "orchestra.atlas.impact.deliveryIdentityDetails": "Identidade da operação e da entrega",
+  "orchestra.atlas.impact.historyIdentityDetails": "Identidade da leitura e referências das fontes",
+  "orchestra.atlas.impact.sourceFullReference": "Referência completa da fonte",
   "orchestra.atlas.impact.eyebrow": "Entenda uma mudança",
   "orchestra.atlas.impact.title": "Veja o que a mudança alcança.",
   "orchestra.atlas.impact.description":
@@ -187,6 +206,9 @@ export const ATLAS_IMPACT_V2_COPY_BR = {
   "orchestra.atlas.impact.removed": "unidades removidas",
   "orchestra.atlas.impact.consumers": "consumidores alcançados",
   "orchestra.atlas.impact.coverageNote": "Fontes e limites desta comparação",
+  "orchestra.atlas.impact.knownTotals": "Totais conhecidos nesta leitura",
+  "orchestra.atlas.impact.incompleteTotals": "Outros objetos afetados podem estar ausentes. Estes totais não determinam o impacto completo.",
+  "orchestra.atlas.impact.inputDetails": "Valores atuais para edição",
   "orchestra.atlas.impact.coverageLimits":
     "A ausência de índice limita o alcance de dependências. O impacto de código não estabelece um efeito sobre orientação ou contexto entregue sem evidência correspondente.",
   "orchestra.atlas.impact.filter": "Motivo da inclusão",

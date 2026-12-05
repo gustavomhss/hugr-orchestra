@@ -1,0 +1,1088 @@
+{
+  "schemaVersion": 1,
+  "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "purpose": "Resolve original local report references to portable preserved files or exact artifact members without modifying any author report.",
+  "reportsAreByteExact": true,
+  "summaryIsAdditionalReview": false,
+  "additionalTestExecutions": 0,
+  "P04PortableSummary": {
+    "path": "reviews/c6/P04-evidence-ui-steps-summary.json",
+    "sha256": "ee1612c555323ccfa9329129fd692529865a41c907ca3092fae69d33e344e227",
+    "bytes": 73614,
+    "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04-evidence-ui-steps-summary.json",
+    "transformed": false
+  },
+  "records": [
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/receipt.md",
+      "sha256": "17af34d08f3a68fb82e586fc5036806458048fa644f36710365d3a751603b7d5",
+      "bytes": 11437,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "E01"
+        },
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-RECEIPT"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E04"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-UI-RECEIPT"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/receipt.md"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/capture-provenance.json",
+      "sha256": "965f7fcc0e87bc6317ccfaf4bd65ee849961441e34d3302d2e74bbf6b821699a",
+      "bytes": 1546292,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "E02"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-UI-PROVENANCE"
+        }
+      ],
+      "includedInRepository": false,
+      "portableIndex": "qualification/c6-ui/capture-provenance-index.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Original JSON members are individually indexed; the concatenated local analysis is omitted."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/receipt.md",
+      "sha256": "db1751c80624edeceb58d6b3d0cb8ec5a742120cd0db94a6a33497279db98a7f",
+      "bytes": 8659,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "E03"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-NATIVE-RECEIPT"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-native/receipt.md"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/receipt.json",
+      "sha256": "c67f543d159a506da51132c1d1cfdee0fd2c3cab7b69cd9af0abee4e5a2e672c",
+      "bytes": 22480,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "E04"
+        },
+        {
+          "profileId": "P02",
+          "evidenceId": "NATIVE-RECEIPT"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E12"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-NATIVE-CHAIN"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-native/receipt.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/source-content-integrity.json",
+      "sha256": "894ff8712e25499b91443e58d2a7b2e56b81b636d765cbeb9b49cb7823a509d6",
+      "bytes": 4538,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "E05"
+        },
+        {
+          "profileId": "P02",
+          "evidenceId": "NATIVE-SOURCE-INTEGRITY"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E13"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-NATIVE-INTEGRITY"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-native/source-content-integrity.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/receipt.md",
+      "sha256": "4adc40995e80d8cd85d895991904745e0556e92a42af2e9e9d11f395d145c5d8",
+      "bytes": 1658,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "E06"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-unit/receipt.md"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/receipt.md",
+      "sha256": "05a3f13806a6f7b7d4c7c4a702408b7fae8919023f25f3101589521d22ffc7d4",
+      "bytes": 1920,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "E07"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-types/receipt.md"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-9a4aafc7b602f9704bddd24ad14521195ef9309a.json",
+      "sha256": "8564206ee0437c01763e0f429bac0f2e8dbf910d41143259a0af06dcd1d2867b",
+      "bytes": 329512,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "I16"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-9a4aafc7b602f9704bddd24ad14521195ef9309a.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-5118403e543f63dbf070076a6e6971087b676dcc.json",
+      "sha256": "9938bb1d71fbc71c413df5cee0062c7cb08d67d0a2a3678ecd3c948b9ee4f5d1",
+      "bytes": 19178,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "I42"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-5118403e543f63dbf070076a6e6971087b676dcc.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-030666ed33bc268d239ae672bde8ab8eb860cea0.json",
+      "sha256": "8ac8a96742581db0d769cc7717452e8752bfda1d4e8a9d6aa648a29f0461dba4",
+      "bytes": 23496,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "I45"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-030666ed33bc268d239ae672bde8ab8eb860cea0.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-dd7f5ae68bc5598d266003e519b4a38550ca8db2.json",
+      "sha256": "e7a1fee03dc5f850ed2546fd118f7c19513cf44ad5ac90a6a27dce5615fc41a0",
+      "bytes": 20090,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "I47"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-dd7f5ae68bc5598d266003e519b4a38550ca8db2.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-e12909dc268177a28fbb9ef9a5614dc1cd685266.json",
+      "sha256": "44613007f9d6fbffe7b8efca87fdf312f2f1b38e885e3c6a3837482fa360e5a5",
+      "bytes": 7772,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "I70"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-e12909dc268177a28fbb9ef9a5614dc1cd685266.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-6eef0fa1f55b18b4d4537e4ad2e783ed95c11985.json",
+      "sha256": "d67e3c5067e7b9698788ac9ef1ca8c347b7e0a1b1640fe9122397ee53cbf983a",
+      "bytes": 13117,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "I88"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-6eef0fa1f55b18b4d4537e4ad2e783ed95c11985.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-16dc3188e53393fff7b4565531aa5aff6e20f1ca.json",
+      "sha256": "b9b35a81d64b205309026e6ad726264eb8c6cb12012b6276c2f030170ea12c7f",
+      "bytes": 15437,
+      "usedBy": [
+        {
+          "profileId": "P01",
+          "evidenceId": "I89_90"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-16dc3188e53393fff7b4565531aa5aff6e20f1ca.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/c6-profile-review-instructions.md",
+      "sha256": "07f118918854699a9dfc30c9da9ab6d84346a9f51010e1647eedb45ee8ad6af1",
+      "bytes": 6468,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "INSTRUCTIONS"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-INSTRUCTIONS"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "supporting-documents/c6-profile-review-instructions.md"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol-c6.json",
+      "sha256": "2433ce572442c47053b770471cd9b93268467457b682d07341f2743e111fba1b",
+      "bytes": 52070,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "PROTOCOL"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E01"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-PROTOCOL"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "review-protocol.c6.original.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/matrix.json",
+      "sha256": "1b466f266f305036156adf26a3a7fc902cec63d7ffbd6ea641856f071a196b62",
+      "bytes": 122532,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "MATRIX"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E03"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-MATRIX"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "matrix.plan.original.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/manifest.json",
+      "sha256": "5073d49ede5c453884a40105b300b29e355a4646609515bb1f4ee49d0039e58e",
+      "bytes": 88707,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "MANIFEST"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E02"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-GALLERY"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "captures/c6/manifest.original.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/priority-evidence.json",
+      "sha256": "cb30db8efe2eace9a10ff78404ac2102aefac48ada3a234083814906d79060c1",
+      "bytes": 142327,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-PRIORITY"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E06"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-UI-PRIORITY"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/priority-evidence.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/map-geometry.json",
+      "sha256": "add07416476c86cd3d61e5d51ace57f547840340eb8d5cb10accf8c0dd175898",
+      "bytes": 6099,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-MAP"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E08"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/map-geometry.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/relation-name-geometry.json",
+      "sha256": "98f5993733d2ca0597ddb753d638ebc4ab4de6af16fefd1ccf7fcda456306861",
+      "bytes": 22799,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-RELATION-GEOMETRY"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E09"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/relation-name-geometry.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/ownership-first-rule-reading.json",
+      "sha256": "d7a54e91d33998193e36de86d34cb84a63e91a8316c8adb21b0604bef5882e37",
+      "bytes": 563,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-FIRST-RULE"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E11"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/ownership-first-rule-reading.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/keyboard-geometry.json",
+      "sha256": "581e35d491a3436f93c553003d6a8d5dc4e3c4dbc3b48ecc4441ba8c5b8b1301",
+      "bytes": 6638,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-KEYBOARD"
+        },
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E07"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/keyboard-geometry.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-receipt.json",
+      "sha256": "e89b5f5157abbf637b9c9e2d86dd433bd07c66cb18b3daebcc790c5f18bdb1ca",
+      "bytes": 30629,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "NATIVE-CORPUS"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-receipt.json",
+      "sourceArtifact": {
+        "id": 15912015908,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15912015908",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15912015908/zip",
+        "sha256": "1f8a07078d91c0f0d94c9bf290c51b574ad4c8119833bc4890679677cb3082e3",
+        "bytes": 24199421,
+        "zipIncluded": false
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "9938bb1d71fbc71c413df5cee0062c7cb08d67d0a2a3678ecd3c948b9ee4f5d1",
+      "bytes": 19178,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-OWNERSHIP-DESKTOP"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "8ac8a96742581db0d769cc7717452e8752bfda1d4e8a9d6aa648a29f0461dba4",
+      "bytes": 23496,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-OWNERSHIP-EMPTY"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E18"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "d67e3c5067e7b9698788ac9ef1ca8c347b7e0a1b1640fe9122397ee53cbf983a",
+      "bytes": 13117,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-OWNERSHIP-POSITIVE-MOBILE"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E19"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "b9b35a81d64b205309026e6ad726264eb8c6cb12012b6276c2f030170ea12c7f",
+      "bytes": 15437,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-OWNERSHIP-RECONCILIATION"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E20"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "e7a1fee03dc5f850ed2546fd118f7c19513cf44ad5ac90a6a27dce5615fc41a0",
+      "bytes": 20090,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-REFUSAL"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E21"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "44613007f9d6fbffe7b8efca87fdf312f2f1b38e885e3c6a3837482fa360e5a5",
+      "bytes": 7772,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-KEYBOARD-DESKTOP"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "25d9e2d27d461215d465c859fbe0a7f8252d12ea1b74d6dd1c0fe81655f55514",
+      "bytes": 6570,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-KEYBOARD-MOBILE"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "daf3656c318364f94dfcdabf55b2bd053a94c3c2dea61f9c6c06a41762c95472",
+      "bytes": 18510,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-SOURCE-DESKTOP"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "ac94f662f44f0cec1b927e56afb85c4c32aa28c0c92b776e2b9350b9a67e0a0f",
+      "bytes": 11104,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-SECTION"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--88de8-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "93e49de1f22fc74b40c342068614c4f2666650a0f5e3766779a14aaacb6d39d7",
+      "bytes": 11632,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-MEMORY-DESKTOP"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--88de8-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "ecdb2588d3082b269f31183e5c704df6d06770c73bb4de7621f01e446276ba3e",
+      "bytes": 4680,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-MEMORY-ORIGIN"
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E24"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "8564206ee0437c01763e0f429bac0f2e8dbf910d41143259a0af06dcd1d2867b",
+      "bytes": 329512,
+      "usedBy": [
+        {
+          "profileId": "P02",
+          "evidenceId": "UI-MATRIX-DESKTOP"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/qualification.json",
+      "sha256": "41acdaba07d0cc1f8e6d2d87cadafe6b82a777f3b735b8187accd155ba9b6e44",
+      "bytes": 23057,
+      "usedBy": [
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E05"
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-UI-QUALIFICATION"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/qualification.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/matrix-journeys.json",
+      "sha256": "4618d46d969fa63c0de764f7b65713e2bfb71c3e589557fd97f75e4f003bf163",
+      "bytes": 170118,
+      "usedBy": [
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P04",
+          "evidenceId": "E10"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/matrix-journeys.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/receipt.json",
+      "sha256": "216e9604d5fc6b2576aa51250982bacbc61087bb4d00a299f048c36426d13dbe",
+      "bytes": 12229,
+      "usedBy": [
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-UNIT-RECEIPT"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-unit/receipt.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/receipt.json",
+      "sha256": "87f6e623af90ee847a9226ae2cae89f0c3fc3b8b9c80ef011c2e0eb25c33729c",
+      "bytes": 12997,
+      "usedBy": [
+        {
+          "profileId": "P03",
+          "evidenceId": null
+        },
+        {
+          "profileId": "P05",
+          "evidenceId": "E-TYPES-RECEIPT"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-types/receipt.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-palette/receipt.json",
+      "sha256": "e5ea04b239a8a9217316174013588de433b9ac54bdbad4f753217314e4059925",
+      "bytes": 8293,
+      "usedBy": [
+        {
+          "profileId": "P04",
+          "evidenceId": "E14"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c5-palette/receipt.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/c6-palette-reuse.json",
+      "sha256": "fd9caef8424013e00dac2a053444761eaad0116153a3f675c2b4ce634428e13e",
+      "bytes": 4942,
+      "usedBy": [
+        {
+          "profileId": "P04",
+          "evidenceId": "E15"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "c6-palette-reuse.original.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/native-evidence-summary.json",
+      "sha256": "c7ea78286fad4e1b3fc867fc6566e110ee4e2efab4fedcfaf5a38d67d0345b69",
+      "bytes": 1623,
+      "usedBy": [
+        {
+          "profileId": "P04",
+          "evidenceId": "E16"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "qualification/c6-ui/native-evidence-summary.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04-evidence-ui-steps-summary.json",
+      "sha256": "ee1612c555323ccfa9329129fd692529865a41c907ca3092fae69d33e344e227",
+      "bytes": 73614,
+      "usedBy": [
+        {
+          "profileId": "P04",
+          "evidenceId": "E17"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "reviews/c6/P04-evidence-ui-steps-summary.json"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-78462--filters-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "17a7baf92e6bd5a8858fe4e1cb2c811d3be79c8ac882fba6fe6d297308e0e73a",
+      "bytes": 8602,
+      "usedBy": [
+        {
+          "profileId": "P04",
+          "evidenceId": "E22"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-78462--filters-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sha256": "84de552417b20c4d77043ca88fb55ec2b4b8c662121897faa49607c25e23428b",
+      "bytes": 218575,
+      "usedBy": [
+        {
+          "profileId": "P04",
+          "evidenceId": "E23"
+        }
+      ],
+      "includedInRepository": false,
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "Read this byte-hashed member from the original artifact archive; no artifact code needs execution."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04-evidence-ui-steps.json",
+      "sha256": "b8267e89f746b618fece55d01f5d13b50a2042cce48e05bb5e7cbdf22684b785",
+      "bytes": 5939811,
+      "usedBy": [
+        {
+          "profileId": "P04",
+          "evidenceId": "E25"
+        }
+      ],
+      "includedInRepository": false,
+      "portableSummary": "reviews/c6/P04-evidence-ui-steps-summary.json",
+      "sourceArtifact": {
+        "id": 15911626345,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+        "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+        "bytes": 236429460,
+        "zipIncluded": false,
+        "verification": "qualification/c6-ui/zip-verification.json",
+        "verified": true
+      },
+      "recovery": "The author preserved the cited assertions and all 31 case outcomes in the portable summary; the raw 5.94 MB intermediate is intentionally omitted."
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/translation-contract.md",
+      "sha256": "1cc2a730044ff9804fdcdfb5ca7b2a282ef83c99b223a03d48f4cdc553ac6922",
+      "bytes": 9424,
+      "usedBy": [
+        {
+          "profileId": "P05",
+          "evidenceId": "E-TRANSLATION-CONTRACT"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "translation-contract.md"
+    },
+    {
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/translation-ready.json",
+      "sha256": "e8ab45c8920fd9f3c6ac9e02822bf65332c254de309131a180a81f0d41ce0c09",
+      "bytes": 1763,
+      "usedBy": [
+        {
+          "profileId": "P05",
+          "evidenceId": "E-TRANSLATION-READY"
+        }
+      ],
+      "includedInRepository": true,
+      "portablePath": "supporting-documents/translation-ready.json"
+    }
+  ]
+}

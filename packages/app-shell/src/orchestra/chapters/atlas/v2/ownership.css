@@ -37,6 +37,21 @@
   margin-block-start: var(--ato-gap);
 }
 
+.atv-ownership-reading-target {
+  margin: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.atv-ownership-context-detail {
+  display: grid;
+  gap: var(--ato-small);
+  margin-block: var(--ato-small);
+  overflow-wrap: anywhere;
+}
+
 .atv-ownership-target {
   display: flex;
   flex-wrap: wrap;
@@ -52,7 +67,8 @@
   font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-sans);
 }
 
-.atv-ownership-path {
+.atv-ownership-path,
+.atv-document-unit {
   display: block;
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -61,6 +77,34 @@
   font-size: var(--atv-meta);
   line-height: 1.6;
   user-select: all;
+}
+
+.atv-ownership-scope-details,
+.atv-ownership-action-details {
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+
+.atv-ownership-scope-details > summary,
+.atv-ownership-action-details > summary {
+  inline-size: fit-content;
+  cursor: pointer;
+  padding-block: 4px;
+}
+
+.atv-ownership-scope-details[open] > :not(summary),
+.atv-ownership-action-details[open] > :not(summary) {
+  margin-block-start: var(--ato-small);
+}
+
+.atv-ownership-action-details {
+  flex-basis: 100%;
+}
+
+.atv-ownership-page .atv-rule-explanation {
+  margin-block: var(--ato-small) var(--ato-gap);
+  line-height: 1.65;
 }
 
 .atv-ownership-picker {
@@ -181,6 +225,22 @@
   background: var(--mx-soft);
 }
 
+.atv-document-origin {
+  margin-block: var(--ato-gap);
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+
+.atv-document-origin > summary {
+  inline-size: fit-content;
+  padding-block: 4px;
+  cursor: pointer;
+}
+
+.atv-document-origin[open] > :not(summary) {
+  margin-block-start: var(--ato-small);
+}
+
 .atv-ownership-page .atv-document-section {
   margin-block-start: var(--ato-section);
 }
@@ -248,8 +308,18 @@
 }
 
 @container atlas-v2 (max-width: 620px) {
+  .atlas-v2.atv-ownership-page {
+    padding-block-start: var(--ato-gap);
+    --ato-section: 16px;
+    --ato-padding: 16px;
+  }
+
+  .atv-ownership-page > .atv-page-head {
+    gap: var(--ato-gap);
+  }
+
   .atv-ownership-actions > .mx-btn {
-    flex: 1 1 180px;
+    flex: 1 1 140px;
   }
 
   .atv-ownership-overview {
@@ -258,6 +328,10 @@
 
   .atv-ownership-page .atv-document-body {
     padding: var(--ato-padding);
+  }
+
+  .atlas-v2.atv-ownership-page .atv-document-title h2 {
+    font-size: var(--orchestra-font-size-lg);
   }
 
   .atv-ownership-overview > .atv-margin-section + .atv-margin-section {

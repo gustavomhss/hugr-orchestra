@@ -1,0 +1,12 @@
+[
+  {
+    "file": "job-145491388548.log",
+    "bytes": 137897,
+    "sha256": "565e2275dbd896292845c104bc44ea56ee289fe25a03b81e97cb93267d7ef8c7"
+  },
+  {
+    "file": "job-145495564487-cleanup.log",
+    "bytes": 2302,
+    "sha256": "fd13a7fabd4a102bb614d2daff906d0c2966056839d15246976b6b5ec31c52de"
+  }
+]

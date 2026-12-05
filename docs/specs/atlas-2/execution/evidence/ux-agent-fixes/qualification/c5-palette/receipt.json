@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "lane": "palette",
+  "status": "PASS",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+  "sourceTree": "0df08a5b9a26f0c51944487bf1465027b5e422d4",
+  "snapshot": "703f8c31fdd44a54b05e5a0f0f488c0a475cda2e",
+  "snapshotTree": "736453aa5f2c53852a43cb6820bef67831a8a0d4",
+  "branch": "ci-run-linux-atlas-review-c5-palette",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./src/orchestra/palette/palette.test.ts",
+      "--timeout",
+      "120000"
+    ],
+    "env": {}
+  },
+  "requestBlob": "4f33df7c9b368c3c939b48eccd78487740ed03f5",
+  "canonicalRequestVerified": true,
+  "run": {
+    "id": 47467910733,
+    "name": "test-ci",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 9850,
+    "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47467910733/jobs",
+    "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47467910733/logs",
+    "workflow_id": 375813162,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467910733",
+    "attempt": 1
+  },
+  "runner": "ubuntu-24.04",
+  "execution": {
+    "passed": 16,
+    "failed": 0,
+    "expectCalls": 100,
+    "files": 1,
+    "observedDuration": "579.00ms"
+  },
+  "jobs": [
+    {
+      "id": 145509182035,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47467910733,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Setup Go for the Lean native CLI proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55
+        }
+      ]
+    },
+    {
+      "id": 145509686031,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47467910733,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        }
+      ]
+    }
+  ],
+  "sourceBinding": {
+    "base": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+    "snapshot": "703f8c31fdd44a54b05e5a0f0f488c0a475cda2e",
+    "status": "ahead",
+    "aheadBy": 1,
+    "behindBy": 0,
+    "files": [
+      {
+        "path": ".ci-run.json",
+        "sha": "4f33df7c9b368c3c939b48eccd78487740ed03f5",
+        "status": "added"
+      }
+    ],
+    "verified": true
+  },
+  "logs": [
+    {
+      "file": "job.log",
+      "bytes": 68645,
+      "sha256": "f1fc26c85705a00e3c4e27f0bb43a77222882e6e47d771690d3c13a0a4d68643"
+    },
+    {
+      "file": "cleanup-job.log",
+      "bytes": 2303,
+      "sha256": "3a4e0cc0bfd04b3def4507cea0929980d8016724782fe0fe1b47c8c97e70de10"
+    }
+  ],
+  "omni": {
+    "control": "declared",
+    "functionalSpawnClaimed": false
+  },
+  "localProductExecution": false,
+  "acceptance": {
+    "T1T2": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTime": null,
+    "visual": "USER_REJECTED / OPEN",
+    "global": "NOT_GRANTED"
+  },
+  "scope": "16 palette tests, including existing contrast and generator equality checks; no whole-product WCAG certification."
+}

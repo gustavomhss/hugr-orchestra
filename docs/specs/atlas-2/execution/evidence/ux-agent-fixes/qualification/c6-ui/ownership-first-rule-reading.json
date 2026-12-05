@@ -1,0 +1,16 @@
+[
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/inline-evidence/477-ownership-first-rule-reading.json",
+    "ruleId": "synthetic-fact-route-identity",
+    "claim": "A navegação preserva escopo, seleção e leitura como identidades independentes.",
+    "bounds": {
+      "x": 92,
+      "y": 753.8125,
+      "width": 221,
+      "height": 75.5625
+    },
+    "scrollTop": 0,
+    "image": "atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+    "adjustedByCapture": false
+  }
+]

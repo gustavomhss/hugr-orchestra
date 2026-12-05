@@ -1,0 +1,273 @@
+{
+  "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/55e204e7d6107d675be3dc1f7ddd941f99bcd167...22759bcd857283f04915463650634c0ad3e83277",
+  "html_url": "https://github.com/gustavomhss/hugr-orchestra/compare/55e204e7d6107d675be3dc1f7ddd941f99bcd167...22759bcd857283f04915463650634c0ad3e83277",
+  "permalink_url": "https://github.com/gustavomhss/hugr-orchestra/compare/gustavomhss:55e204e...gustavomhss:22759bc",
+  "diff_url": "https://github.com/gustavomhss/hugr-orchestra/compare/55e204e7d6107d675be3dc1f7ddd941f99bcd167...22759bcd857283f04915463650634c0ad3e83277.diff",
+  "patch_url": "https://github.com/gustavomhss/hugr-orchestra/compare/55e204e7d6107d675be3dc1f7ddd941f99bcd167...22759bcd857283f04915463650634c0ad3e83277.patch",
+  "base_commit": {
+    "sha": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+    "node_id": "C_kwDOU78kOtoAKDU1ZTIwNGU3ZDYxMDdkNjc1YmUzZGMxZjdkZGQ5NDFmOTliY2QxNjc",
+    "commit": {
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-05T01:37:11Z"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-05T01:37:11Z"
+      },
+      "message": "fix(atlas): retain review actions and map context in constrained viewports",
+      "tree": {
+        "sha": "1c81f56fc94bcd308a9d77714bdd2784857db6ab",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/1c81f56fc94bcd308a9d77714bdd2784857db6ab"
+      },
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+    "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/55e204e7d6107d675be3dc1f7ddd941f99bcd167/comments",
+    "author": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "ff4220b77beebd290c907ef29e567a22d41885e6",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/ff4220b77beebd290c907ef29e567a22d41885e6",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ff4220b77beebd290c907ef29e567a22d41885e6"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+    "node_id": "C_kwDOU78kOtoAKDU1ZTIwNGU3ZDYxMDdkNjc1YmUzZGMxZjdkZGQ5NDFmOTliY2QxNjc",
+    "commit": {
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-05T01:37:11Z"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-05T01:37:11Z"
+      },
+      "message": "fix(atlas): retain review actions and map context in constrained viewports",
+      "tree": {
+        "sha": "1c81f56fc94bcd308a9d77714bdd2784857db6ab",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/1c81f56fc94bcd308a9d77714bdd2784857db6ab"
+      },
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+    "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/55e204e7d6107d675be3dc1f7ddd941f99bcd167/comments",
+    "author": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "ff4220b77beebd290c907ef29e567a22d41885e6",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/ff4220b77beebd290c907ef29e567a22d41885e6",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ff4220b77beebd290c907ef29e567a22d41885e6"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "commits": [
+    {
+      "sha": "22759bcd857283f04915463650634c0ad3e83277",
+      "node_id": "C_kwDOU78kOtoAKDIyNzU5YmNkODU3MjgzZjA0OTE1NDYzNjUwNjM0YzBhZDNlODMyNzc",
+      "commit": {
+        "author": {
+          "name": "gustavomhss",
+          "email": "gmhelmold@gmail.com",
+          "date": "2026-12-05T01:37:54Z"
+        },
+        "committer": {
+          "name": "gustavomhss",
+          "email": "gmhelmold@gmail.com",
+          "date": "2026-12-05T01:37:54Z"
+        },
+        "message": "test(atlas): qualify review fixes C3 palette on Linux",
+        "tree": {
+          "sha": "3e1f6e88f865f536c907c578d6021bad849e4215",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/3e1f6e88f865f536c907c578d6021bad849e4215"
+        },
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/22759bcd857283f04915463650634c0ad3e83277",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/22759bcd857283f04915463650634c0ad3e83277",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/22759bcd857283f04915463650634c0ad3e83277",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/22759bcd857283f04915463650634c0ad3e83277/comments",
+      "author": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "4f33df7c9b368c3c939b48eccd78487740ed03f5",
+      "filename": ".ci-run.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/gustavomhss/hugr-orchestra/blob/22759bcd857283f04915463650634c0ad3e83277/.ci-run.json",
+      "raw_url": "https://github.com/gustavomhss/hugr-orchestra/raw/22759bcd857283f04915463650634c0ad3e83277/.ci-run.json",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/.ci-run.json?ref=22759bcd857283f04915463650634c0ad3e83277",
+      "patch": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./src/orchestra/palette/palette.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}\n\\ No newline at end of file"
+    }
+  ]
+}

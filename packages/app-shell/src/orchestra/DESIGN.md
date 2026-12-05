@@ -356,7 +356,7 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 ### 7.1 Atlas reading and preparation
 
 This section records the implemented anatomy and local material vocabulary of the 2026-12-04 refinement.
-Visual approval by the owner and human task acceptance remain open; the
+Visual approval by the owner and measured task acceptance remain open; the user-authorized five-agent review replaces human recruitment for this round. The
 [implementation checkpoint](../../../../docs/specs/atlas-2/execution/UX-IMPLEMENTATION.md) tracks those gates
 separately from the original first-use assessment.
 
@@ -390,6 +390,10 @@ selection and its native identity. Project memory separates rules, proposals and
 offers project memory or another agent; an empty filtered result offers Clear search. Neither promises to create
 a checkpoint. An empty PR history stays compact.
 
+The first memory actions are **Preview this checkpoint** and **Preview current memory**. Keep the stopping point and primary preview action in the initial 390px reading. **Open Activity** is a persistent local action; task-related records preserve the actual agent/task filters. The original-language disclosure identifies recorded text without guessing its language or translating evidence in place. Escape closes the compact agent choices and returns focus to their toggle.
+
+Optional translation lives inside that disclosure. Require an explicit model, destination language and request; explain the temporary session and its configured start actions. Render the translation separately, retaining the original text and source identity. Label the submitted-text SHA-256 distinctly from native evidence digests. Cancel returns focus to the persistent retry control; a source, project, model or language change invalidates the result. Never write generated translation back as fact or memory.
+
 **Activity.** Categories and filters share a tool area. Below 600px, the filter summary shows the active-filter count and opens the existing controls without resetting their values. Each record reads in this order: identity and time,
 result and reason, contextual session/paths/scope, available actions, then receipt or origin. Delivery records
 label recorded work, decisions, trade-offs, risks and open items only when supplied. Date presentation is
@@ -398,12 +402,18 @@ native ordering and sequence; do not manufacture a merged chronology across inde
 that opens an operation only loads its recorded request and result. Reconciliation belongs to the preparation
 panel and can resend the original intent; its effect must be explained beside that action.
 
-**Ownership.** Lead with object type, short name, full path and scope selector, then document purpose and
+Show the active filter values outside the collapsed controls. Filtered empty states name the mismatch and offer a direct Clear filters action with focus return; they do not declare the source empty. Use recorded agent names when supplied and retain exact IDs where names are unavailable.
+
+**Ownership.** Lead with object type, short name and scope selector; keep the complete path and territory controls in **Full scope path and settings**, then document purpose and
 **Prepare local files**. The primary document uses a 20px title, 16px lead and 14px body. Declared responsibility,
 policy access and relations occupy a compact supporting column; document evidence follows below. Keep each
 source identifiable and reachable. Declared responsibility does not grant permission. Local materialization,
 Git publication and delivery to an agent retain separate labels, actions and evidence. Territory management
 keeps its existing permission condition. The workspace's context action is secondary on this view.
+
+The document keeps an authored summary visible when it differs from the full scope identity. An exact duplicate scope path and the source link belong to the initially closed, keyboard-accessible **Document source** disclosure. The first substantive rule precedes the authority-tier explanation. At the existing 620px container breakpoint, the repeated document heading uses the 14px emphasized-body role; rule text and source-authored content remain unchanged. Initial-reading evidence measures the actual rule claim before any capture adjustment, never the repeated path.
+
+**Code of this section** opens an independently identified section investigation. Only observed literal imports, component use and adapter calls in the selected project's files establish the displayed chain. Captured current source carries its digest and remains distinct from catalogue revision and installed-runtime evidence. **About local files** holds the longer explanation beneath the direct actions.
 
 **Preparation.** Show target and state before and after preview creation. Pair the short name with the exact
 path or task identity; show the receiving agent when a prepared context supplies one. Order the remainder as
@@ -412,6 +422,8 @@ Create or Replace before expansion; the filename precedes its complete path, and
 closed initially, and Sources and identity follows the decision/result. These disclosures preserve exact
 content. Reading limits identify the source reading and disclose its original details; they are separate from the operation result. A completed stage requires its recorded outcome. Place refusal and uncertain-result feedback near
 the relevant action. The header offers **View next action**, which moves focus to the existing decision group. A restored refusal stays with that group. Close preserves the retained draft; Discard preview remains a separate transition. Confirmed-result notes explain that written files remain and created sessions are neither deleted nor stopped.
+
+The decision includes **Destination and effect**: project, exact target, supplied agent and create/replace file counts with links to the existing file review. Show the essential refusal reason and first detail directly; collapse only additional technical details. A known rejected admission gets an explicit review-before-retry label, while an uncertain result retains reconciliation of the same intent.
 
 **Entry, Library and facts.** The simple Atlas entry opens Library; Overview remains available in the primary
 navigation, and the Library orientation link leads there and to the existing guided paths. Prepare context retains
@@ -423,6 +435,12 @@ authoring state, source freshness and recorded proof separately; known authoring
 original code visible below. Candidate lifecycle stays visible. Fresh sources do not imply proof. Map fact and
 relationship counts explain their respective populations. Selecting an object preserves the context target;
 the inspector and target disclosure state this distinction and expose the exact identities.
+
+List presentation uses comparable rows; every map detail level retains object names. In the contained map, selecting a relationship frames its recorded origin by the object name. The final inside row retains enough trailing space to align its name at the start of the effective reading region. Geometry updates retain the identity of a surviving connector so keyboard focus remains attached to that relationship. Scope, inspected object, context target and relationship identity remain separate; this does not promise that every graph object fits simultaneously or that manual scrolling cannot clip content. Missing functional purpose has its own message and source action. Fact search remains visible, state/authority controls share a disclosure with their current values, and repeated introductory statistics sit in About these facts. Technical codes and exact IDs are available through labeled keyboard-accessible disclosures/copy actions. Counts in map, query and impact describe the known reading and state the consequence of partial coverage.
+
+Source reading leads with filename, recorded revision and current code, with complete identities below. Its desktop panel uses the local 560–920px source width range; at workspace widths of 1050px or less it occupies the content area while preserving the underlying view. The current-file note remains beside the code. A query result folds the original question into a disclosure and keeps its evidence before secondary controls. First-reading evidence is recorded before capture framing or scrolling.
+
+The query result also exposes its full scope path in a labeled disclosure and avoids repeating the already visible query mode. Compact result padding must leave the first claim fully visible at 390px while the partial-coverage explanation stays beside the count.
 
 **Narrow layouts and continuity.** Below 580px, Atlas navigation presents the current section in a 44px-minimum control; its expanded destinations use the existing links inside a scroll region capped at 60dvh. Escape and destination selection restore focus to the control. The breadcrumb uses the section and readable scope name; full scope and preparation target remain distinct in the context details. The local geometry tokens are `--atw-nav-compact-height` and `--atw-nav-menu-limit`. At a Memory container width of 760px or below, selection shows the reader
 with Back to the filtered list; at 520px, agent choices and record groups stack further. Activity records become

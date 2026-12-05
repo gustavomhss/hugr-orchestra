@@ -1,0 +1,258 @@
+[
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/inline-evidence/025-atlas-explorer-viewport-1024-dark.json",
+    "width": 1024,
+    "theme": "dark",
+    "geometry": {
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "contained": "false",
+      "presentation": "map",
+      "main": {
+        "bounds": {
+          "x": 82,
+          "y": 119,
+          "width": 922,
+          "height": 761,
+          "right": 1004,
+          "bottom": 880
+        },
+        "scrollTop": 380,
+        "clientHeight": 761,
+        "scrollHeight": 1435
+      },
+      "local": {
+        "x": 302.34375,
+        "y": 758.390625,
+        "width": 336,
+        "height": 120.375,
+        "right": 638.34375,
+        "bottom": 878.765625
+      },
+      "external": {
+        "x": 124.65625,
+        "y": 234.296875,
+        "width": 142.6875,
+        "height": 145.375,
+        "right": 267.34375,
+        "bottom": 379.671875
+      },
+      "close": {
+        "x": 935.34375,
+        "y": 210,
+        "width": 28,
+        "height": 28,
+        "right": 963.34375,
+        "bottom": 238
+      },
+      "boundary": {
+        "bounds": {
+          "x": 120.65625,
+          "y": 204,
+          "width": 150.6875,
+          "height": 179.671875,
+          "right": 271.34375,
+          "bottom": 383.671875
+        },
+        "position": "sticky",
+        "scrollTop": 0,
+        "clientHeight": 152,
+        "scrollHeight": 152
+      }
+    }
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/inline-evidence/021-atlas-explorer-viewport-1024-light.json",
+    "width": 1024,
+    "theme": "light",
+    "geometry": {
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "contained": "false",
+      "presentation": "map",
+      "main": {
+        "bounds": {
+          "x": 82,
+          "y": 119,
+          "width": 922,
+          "height": 761,
+          "right": 1004,
+          "bottom": 880
+        },
+        "scrollTop": 380,
+        "clientHeight": 761,
+        "scrollHeight": 1435
+      },
+      "local": {
+        "x": 302.34375,
+        "y": 758.390625,
+        "width": 336,
+        "height": 120.375,
+        "right": 638.34375,
+        "bottom": 878.765625
+      },
+      "external": {
+        "x": 124.65625,
+        "y": 234.296875,
+        "width": 142.6875,
+        "height": 145.375,
+        "right": 267.34375,
+        "bottom": 379.671875
+      },
+      "close": {
+        "x": 935.34375,
+        "y": 210,
+        "width": 28,
+        "height": 28,
+        "right": 963.34375,
+        "bottom": 238
+      },
+      "boundary": {
+        "bounds": {
+          "x": 120.65625,
+          "y": 204,
+          "width": 150.6875,
+          "height": 179.671875,
+          "right": 271.34375,
+          "bottom": 383.671875
+        },
+        "position": "sticky",
+        "scrollTop": 0,
+        "clientHeight": 152,
+        "scrollHeight": 152
+      }
+    }
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/inline-evidence/017-atlas-explorer-viewport-1440-dark.json",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "contained": "false",
+      "presentation": "map",
+      "main": {
+        "bounds": {
+          "x": 256,
+          "y": 119,
+          "width": 1164,
+          "height": 761,
+          "right": 1420,
+          "bottom": 880
+        },
+        "scrollTop": 30,
+        "clientHeight": 761,
+        "scrollHeight": 1081
+      },
+      "local": {
+        "x": 791.015625,
+        "y": 758.328125,
+        "width": 225.984375,
+        "height": 120.375,
+        "right": 1017,
+        "bottom": 878.703125
+      },
+      "external": {
+        "x": 311,
+        "y": 502.0625,
+        "width": 197.03125,
+        "height": 123.6875,
+        "right": 508.03125,
+        "bottom": 625.75
+      },
+      "close": {
+        "x": 1347,
+        "y": 342.578125,
+        "width": 28,
+        "height": 28,
+        "right": 1375,
+        "bottom": 370.578125
+      },
+      "boundary": {
+        "bounds": {
+          "x": 307,
+          "y": 446.765625,
+          "width": 205.03125,
+          "height": 559.625,
+          "right": 512.03125,
+          "bottom": 1006.390625
+        },
+        "position": "relative",
+        "scrollTop": 0,
+        "clientHeight": 131,
+        "scrollHeight": 131
+      }
+    }
+  },
+  {
+    "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/inline-evidence/011-atlas-explorer-viewport-1440-light.json",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "contained": "false",
+      "presentation": "map",
+      "main": {
+        "bounds": {
+          "x": 256,
+          "y": 119,
+          "width": 1164,
+          "height": 761,
+          "right": 1420,
+          "bottom": 880
+        },
+        "scrollTop": 30,
+        "clientHeight": 761,
+        "scrollHeight": 1081
+      },
+      "local": {
+        "x": 791.015625,
+        "y": 758.328125,
+        "width": 225.984375,
+        "height": 120.375,
+        "right": 1017,
+        "bottom": 878.703125
+      },
+      "external": {
+        "x": 311,
+        "y": 502.0625,
+        "width": 197.03125,
+        "height": 123.6875,
+        "right": 508.03125,
+        "bottom": 625.75
+      },
+      "close": {
+        "x": 1347,
+        "y": 342.578125,
+        "width": 28,
+        "height": 28,
+        "right": 1375,
+        "bottom": 370.578125
+      },
+      "boundary": {
+        "bounds": {
+          "x": 307,
+          "y": 446.765625,
+          "width": 205.03125,
+          "height": 559.625,
+          "right": 512.03125,
+          "bottom": 1006.390625
+        },
+        "position": "relative",
+        "scrollTop": 0,
+        "clientHeight": 131,
+        "scrollHeight": 131
+      }
+    }
+  }
+]

@@ -58,7 +58,7 @@ An explicit association with a plan or work package adds its declared intent to 
 
 ## Read responsibilities and prepare local files
 
-Open **Responsibilities** for the current scope, or use an object's **Read responsibilities** action. Check the object's type, name and full path in the header. The purpose and **Prepare local files** action lead into the main document. Responsibility, access and relations supply supporting context beside it, or below it in a narrow window.
+Open **Responsibilities** for the current scope, or use an object's **Read responsibilities** action. Check the object's type and name; **Full scope path and settings** contains the full path and territory controls. The purpose and **Prepare local files** action lead into the main document. **About local files** contains the longer preparation explanation. Responsibility, access and relations supply supporting context beside it, or below it in a narrow window.
 
 Responsibility and access policy have different jobs. A responsibility declaration identifies who maintains a territory. The policy governs whether a particular action is permitted. Neither the displayed owner nor an ownership skill grants permission by itself.
 
@@ -112,6 +112,8 @@ Edited forms ask before discarding changes. A submitted operation stays protecte
 
 **Tools → By screen** connects recognizable Orchestra screens to code objects. Associations identify whether their source was extracted or declared, and show gaps where the available extractor cannot establish a mapping. Shared components retain one canonical code identity.
 
+From Responsibilities, **Code of this section** opens the corresponding section in **By screen**. It follows the chapter's literal import, observed component imports and JSX, and the separate document-data adapter call in the selected project's current files. Expand the chain for paths and observed line numbers; expand each captured source for its complete text and SHA-256. An unavailable or ambiguous link is reported as a gap. Registry counts cover the supported chapter registry, not every nested screen or backend call.
+
 **Paths** explains one sequence at a time. The built-in Orchestra guides follow a fact into context, code into review, ownership into publication, and a checkpoint into a session. They are available when their real source objects exist in the current catalogue. Pause at a step, inspect its implementation, and return to continue.
 
 An explanatory path describes how the implementation fits together. An observed execution needs a corresponding native receipt. Saving a path does not turn a declaration into execution evidence.
@@ -134,7 +136,7 @@ In a narrow Memory view, the selected agent stays visible beside the project/tas
 
 Choose whether to create a session ready for later work or request that the selected model start after delivery. The receipt identifies the operation, session and admitted context. A request to start is not a claim that the model completed its work.
 
-In **Memory**, select the exact checkpoint to resume with its recorded origin. **Start with current memory** is a separate choice. If the selected checkpoint's origin is missing or ambiguous, Atlas cannot present current memory as though it were the original context. The selected checkpoint retains its recorded fold, attempt and archived context; later memory is excluded. Both choices apply the receiving agent's current rules and permissions.
+In **Memory**, select the exact checkpoint and choose **Preview this checkpoint** to review its recorded origin. **Preview current memory** is a separate choice. If the selected checkpoint's origin is missing or ambiguous, Atlas cannot present current memory as though it were the original context. The selected checkpoint retains its recorded fold, attempt and archived context; later memory is excluded. Both choices apply the receiving agent's current rules and permissions. Creating a session remains a separate action after the preview.
 
 **View next action** moves to the existing preparation or execution controls and places keyboard focus on that group. Review any nearby refusal or limitation before using the action.
 

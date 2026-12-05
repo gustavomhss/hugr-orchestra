@@ -57,24 +57,26 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
 
   return (
     <div class="atlas-v2 atv-query-page" classList={{ "has-result": !!props.result }} data-atlas-v2="read-answer">
-      <header class="atv-page-head">
-        <div class="atv-page-heading">
-          <div class="atv-title-line">
-            <span class="atv-page-icon">
-              <Icon name="search" />
-            </span>
-            <div>
-              <Show when={!props.result}>
-                <span class="atv-eyebrow">{language.t("orchestra.atlas.v2.queries.deterministic")}</span>
-              </Show>
-              <h1>{language.t("orchestra.atlas.v2.queries")}</h1>
+      <Show when={editor()}>
+        <header class="atv-page-head">
+          <div class="atv-page-heading">
+            <div class="atv-title-line">
+              <span class="atv-page-icon">
+                <Icon name="search" />
+              </span>
+              <div>
+                <Show when={!props.result}>
+                  <span class="atv-eyebrow">{language.t("orchestra.atlas.v2.queries.deterministic")}</span>
+                </Show>
+                <h1>{language.t("orchestra.atlas.v2.queries")}</h1>
+              </div>
             </div>
+            <Show when={!props.result}>
+              <p class="atv-page-description">{language.t("orchestra.atlas.v2.queries.description")}</p>
+            </Show>
           </div>
-          <Show when={!props.result}>
-            <p class="atv-page-description">{language.t("orchestra.atlas.v2.queries.description")}</p>
-          </Show>
-        </div>
-      </header>
+        </header>
+      </Show>
 
       <Show when={!editor() && props.result}>
         {(result) => (
@@ -87,7 +89,10 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
                 <span title={result().scope.path || result().scope.id}>{result().scope.title}</span>
               </div>
               <Show when={result().question}>
-                <p>{result().question}</p>
+                <details class="atq-question-details">
+                  <summary>{language.t("orchestra.atlas.query.question")}</summary>
+                  <p>{result().question}</p>
+                </details>
               </Show>
             </div>
             <Btn
@@ -317,11 +322,16 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
           >
             <header class="atv-answer-head">
               <div>
-                <span class="atv-eyebrow">{language.t(LABELS[result().mode])}</span>
+                <Show when={editor()}>
+                  <span class="atv-eyebrow">{language.t(LABELS[result().mode])}</span>
+                </Show>
                 <h2 ref={resultHeading} tabindex="-1">
                   {result().scope.title}
                 </h2>
-                <code>{result().scope.path || result().scope.id}</code>
+                <details class="atq-scope-details">
+                  <summary>{language.t("orchestra.atlas.query.scopeIdentity")}</summary>
+                  <code>{result().scope.path || result().scope.id}</code>
+                </details>
               </div>
               <Show when={props.onPrepare}>
                 <Btn
@@ -337,6 +347,9 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
             </Show>
             <Show when={result().summary}>
               <p class="atv-answer-summary">{result().summary}</p>
+            </Show>
+            <Show when={result().read.coverage.classification !== "complete"}>
+              <p class="atq-known-results" data-atlas-query-coverage>{language.t("orchestra.atlas.query.knownResults")}</p>
             </Show>
             <Show when={result().verdict}>
               {(verdict) => (

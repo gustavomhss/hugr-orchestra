@@ -1,4 +1,6 @@
 export const ATLAS_EXPLORATION_V2_COPY = {
+  "orchestra.atlas.exploration.coverage.partialKnown": "Partial coverage: counts include only what is known in this read. Other dependencies may be missing.",
+  "orchestra.atlas.exploration.coverage.unknownKnown": "Coverage unknown: counts include only what is known in this read. Other dependencies may be missing.",
   "orchestra.atlas.exploration.detail.label": "Map detail",
   "orchestra.atlas.exploration.targetMatch": "This object is the context target.",
   "orchestra.atlas.exploration.targetDifferent": "Inspecting this object keeps the current context target.",
@@ -61,6 +63,8 @@ export const ATLAS_EXPLORATION_V2_COPY = {
 }
 
 export const ATLAS_EXPLORATION_V2_COPY_BR = {
+  "orchestra.atlas.exploration.coverage.partialKnown": "Cobertura parcial: as contagens incluem apenas o que foi identificado nesta leitura. Outras dependências podem não aparecer.",
+  "orchestra.atlas.exploration.coverage.unknownKnown": "Cobertura desconhecida: as contagens incluem apenas o que foi identificado nesta leitura. Outras dependências podem não aparecer.",
   "orchestra.atlas.exploration.detail.label": "Detalhe do mapa",
   "orchestra.atlas.exploration.targetMatch": "Este objeto é o alvo do contexto.",
   "orchestra.atlas.exploration.targetDifferent": "Inspecionar este objeto mantém o alvo atual do contexto.",

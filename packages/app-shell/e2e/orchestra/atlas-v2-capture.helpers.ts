@@ -25,6 +25,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   const errors: { type: string; message: string }[] = []
   const expectedConsoleErrors = new Map<string, number>()
   const captures: Record<string, unknown>[] = []
+  const firstReadings: Record<string, unknown>[] = []
   const geometryViolations: GeometryViolation[] = []
   const panelReadiness: Record<string, unknown>[] = []
   const journeys: string[] = []
@@ -71,10 +72,10 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   const surface = (name: string) => workspace.locator(`[data-atlas-v2="${name}"]`)
   const closeLabel = variant.locale === "en" ? "Close" : "Fechar"
 
-  async function ready() {
+  async function ready(locale = variant.locale ?? "pt-BR") {
     await expect(workspace).toHaveAttribute("data-manifest-id", SYNTHETIC.manifest)
     await expect(page.locator("html")).toHaveAttribute("data-color-scheme", variant.theme)
-    await expect(page.locator("html")).toHaveAttribute("lang", variant.locale ?? "pt-BR")
+    await expect(page.locator("html")).toHaveAttribute("lang", locale)
     // A chapter can render before the shell's deferred bootstrap finishes. Each
     // deep-link capture waits for those actual reads before another document load;
     // aborting the preceding document would manufacture a Transport console error.
@@ -307,6 +308,25 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       geometryViolations: captureViolations,
     })
   }
+  async function firstReading(name: string, evidence: Locator) {
+    // Record the actual landing position. Do not scroll, focus or frame the surface here.
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    const file = `atlas-v2-synthetic-${name}-initial-${variant.width}-${variant.theme}.png`
+    const path = testInfo.outputPath(file)
+    const box = await evidence.boundingBox()
+    const scrollTop = await page.locator(".atlas-main.atw-main").evaluate((element) => element.scrollTop)
+    const bytes = await page.screenshot({ path, fullPage: false, animations: "disabled" })
+    await testInfo.attach(file, { path, contentType: "image/png" })
+    firstReadings.push({
+      file,
+      surface: name,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+      viewport: variant,
+      evidence: box,
+      scrollTop,
+      adjustedByCapture: false,
+    })
+  }
   async function closePanel() {
     const panel = workspace.locator(".atw-inspector")
     await panelChrome("before-close-click")
@@ -330,11 +350,13 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           purpose: "Production UI review over declared synthetic scenarios. Not native evidence or visual acceptance.",
           automation: completed ? "COMPLETED" : "INCOMPLETE",
           independentVisualReview: "PENDING",
-          humanFormativeEvidence: "EXTERNAL_PENDING",
+          humanFormativeEvidence: "NOT_REQUESTED_FIVE_AGENT_REVIEW",
+          agentTaskTiming: "NOT_MEASURED_BY_THIS_UI_TEST",
           variant,
           provenance: fixture.provenance,
           eventTransport: fixture.eventStream.snapshot(),
           captures,
+          firstReadings,
           geometryViolations,
           panelReadiness,
           journeys,
@@ -403,6 +425,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     ready,
     go,
     capture,
+    firstReading,
     closePanel,
     panelChrome,
     returnedFocus,

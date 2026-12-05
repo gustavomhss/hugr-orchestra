@@ -26,6 +26,19 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     await expect(memory.getByRole("button", { name: "Project memory", exact: true })).toHaveAttribute("aria-pressed", "true")
     // Recorded content keeps its source language; only the application copy follows the selected locale.
     await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
+    await expect(memory.getByText(
+      "Rules selected for this project. This preview does not confirm that they were delivered to a session.",
+      { exact: true },
+    )).toBeVisible()
+    await expect(memory.getByText("Original language preserved", { exact: true })).toBeVisible()
+    const original = memory.locator("[data-atlas-original-content]")
+    await original.locator(":scope > summary").click()
+    await expect(original).toHaveAttribute("open", "")
+    await expect(original.getByText(
+      "Memory and evidence are shown as recorded. Changing the interface language does not translate this content.",
+      { exact: true },
+    )).toBeVisible()
+    await original.locator(":scope > summary").click()
     await h.capture("english-default-memory", memory)
 
     await memory.getByRole("button", { name: "Task memory", exact: true }).click()
@@ -68,11 +81,16 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     })
     await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
     await expect(preview.getByRole("list", { name: "Preparation stages", exact: true })).toContainText("Write files")
-    await expect(preview.getByRole("button", { name: "Write reviewed files", exact: true })).toBeEnabled()
+    await expect(preview.getByText("0 files in this preview", { exact: true })).toBeVisible()
+    await expect(preview.getByText("This preview includes no file destinations.", { exact: true })).toBeVisible()
+    await expect(preview.getByRole("button", { name: "Write reviewed files", exact: true })).toHaveCount(0)
     await nextAction.focus()
     await nextAction.press("Enter")
     await expect(actions).toBeFocused()
-    await expect(preview.getByRole("button", { name: "Write reviewed files", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(actions.getByText(
+      "Discard this preview, check the project and scope, then prepare a new preview.",
+      { exact: true },
+    )).toBeInViewport({ ratio: 1 })
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     await h.capture("english-default-ownership-preview", preview)
@@ -88,12 +106,58 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
       { exact: true },
     )).toBeVisible()
     await expect(receipt.getByRole("button", { name: "Open recorded operation", exact: true })).toBeEnabled()
-    await receipt.locator("details > summary").click()
+    await receipt.locator("details.atk-event-evidence > summary").click()
+    await expect(receipt.locator("details.atk-event-evidence")).toHaveJSProperty("open", true)
     await expect(receipt.getByText("synthetic-recorded-operation", { exact: true })).toBeVisible()
     await h.capture("english-default-activity", receipt)
 
+    await test.step("A selected language persists through reload without rewriting recorded content", async () => {
+      await h.go("memory", {}, "backend")
+      await page.keyboard.press("Control+,")
+      const settings = page.getByRole("dialog")
+      await expect(settings).toBeVisible()
+      const language = settings.locator('[data-action="settings-language"] [data-component="select-v2"]')
+      await language.click()
+      await expect(page.getByRole("option", { name: "Português (Brasil)", exact: true })).toBeVisible()
+      await page.keyboard.press("Escape")
+      await expect(page.getByRole("listbox")).toHaveCount(0)
+      await expect(settings).toBeVisible()
+      await expect(language).toHaveAttribute("aria-expanded", "false")
+      await expect(language).toBeFocused()
+      await expect(page.locator("html")).toHaveAttribute("lang", "en")
+      await language.click()
+      await page.getByRole("option", { name: "Português (Brasil)", exact: true }).click()
+      await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
+      await settings.getByRole("button", { name: "Fechar", exact: true }).click()
+      await expect(settings).toHaveCount(0)
+      await expect(memory.getByRole("button", { name: "Memória do projeto", exact: true })).toHaveAttribute("aria-pressed", "true")
+      await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
+      await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("orchestra.global.dat:language") ?? "null")?.locale))
+        .toBe("br")
+      await page.reload()
+      await h.ready("pt-BR")
+      await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
+      await expect(memory.getByRole("button", { name: "Memória do projeto", exact: true })).toHaveAttribute("aria-pressed", "true")
+      await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
+
+      await page.keyboard.press("Control+,")
+      await expect(settings).toBeVisible()
+      await language.click()
+      await page.getByRole("option", { name: "English", exact: true }).click()
+      await expect(page.locator("html")).toHaveAttribute("lang", "en")
+      await settings.getByRole("button", { name: "Close", exact: true }).click()
+      await expect(settings).toHaveCount(0)
+      await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("orchestra.global.dat:language") ?? "null")?.locale))
+        .toBe("en")
+      await page.reload()
+      await h.ready()
+      await expect(page.locator("html")).toHaveAttribute("lang", "en")
+      await expect(memory.getByRole("button", { name: "Project memory", exact: true })).toHaveAttribute("aria-pressed", "true")
+      await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
+    })
+
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
-    h.journeys.push("english-default-memory-ownership-activity")
+    h.journeys.push("english-default-memory-ownership-activity", "language-selection-persists")
     h.healthy([
       "english-default-memory",
       "english-default-memory-checkpoint",

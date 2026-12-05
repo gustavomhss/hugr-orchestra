@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "profileId": "P02",
+  "agent": "/root/atlas_profile_developer",
+  "profile": "Desenvolvedor pleno recém-chegado ao projeto; sabe Git e ler código, não conhecia Atlas nem esta base na primeira avaliação. Português, desktop, foco em finalidade, prova de fonte e preservação de contexto.",
+  "reviewMode": "informed_static_followup",
+  "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "sourceFrozen": true,
+  "sourceDirectory": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c3",
+  "uiSnapshot": "9bfe283a2253ce465d811b2f0ce30fe52c81ec86",
+  "nativeSnapshot": "5150c98cd3353cbaa5aba9522f83a5bd60d9c53f",
+  "openedImageIds": [
+    "R02",
+    "R07",
+    "R08",
+    "R09",
+    "R13",
+    "R84",
+    "R16",
+    "R50",
+    "R68",
+    "R69",
+    "R76",
+    "R85",
+    "R86",
+    "R87",
+    "R58",
+    "R59",
+    "R14",
+    "R60",
+    "R61",
+    "R62",
+    "R63",
+    "R06",
+    "R42",
+    "R43",
+    "R45",
+    "R46",
+    "R57",
+    "R47",
+    "R72",
+    "R20",
+    "R22",
+    "R24",
+    "R25",
+    "R70",
+    "R71",
+    "R73",
+    "R28"
+  ],
+  "evidenceDocuments": [
+    {
+      "id": "PROTOCOL",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol.json"
+    },
+    {
+      "id": "MANIFEST",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery/manifest.json"
+    },
+    {
+      "id": "ORIGINAL-JSON",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.json"
+    },
+    {
+      "id": "ORIGINAL-MD",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.md"
+    },
+    {
+      "id": "UI-RECEIPT",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/receipt.md"
+    },
+    {
+      "id": "UI-PRIORITY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/priority-evidence.json"
+    },
+    {
+      "id": "UI-KEYBOARD",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/keyboard-geometry.json"
+    },
+    {
+      "id": "UI-MAP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/map-geometry.json"
+    },
+    {
+      "id": "NATIVE-RECEIPT-MD",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.md"
+    },
+    {
+      "id": "NATIVE-RECEIPT",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.json"
+    },
+    {
+      "id": "NATIVE-SOURCE-INTEGRITY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/source-content-integrity.json"
+    },
+    {
+      "id": "UI-OWNERSHIP-DESKTOP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "id": "UI-OWNERSHIP-MOBILE",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "id": "UI-REFUSAL",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "id": "UI-KEYBOARD-DESKTOP",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "id": "UI-KEYBOARD-MOBILE",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "id": "UI-SECTION",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json"
+    },
+    {
+      "id": "NATIVE-CORPUS",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-receipt.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P02-F01",
+      "status": "RESOLVED_IN_SAMPLE",
+      "originalSeverity": "alta",
+      "originalKind": "observed_issue",
+      "evidenceIds": [
+        "R07",
+        "R08",
+        "R13",
+        "R84",
+        "R06"
+      ],
+      "receiptRefs": [
+        "NATIVE-RECEIPT#purpose",
+        "NATIVE-CORPUS#findabilityCorpusObservation"
+      ],
+      "observedChange": "O cartão e o detalhe de atlas-route.ts passaram a declarar ausência de finalidade: “Finalidade não registrada” e “Esta leitura não retornou uma declaração de finalidade para o objeto”. O aviso sobre autoridade aparece no detalhe do fato em R13. R06 mostra “Investigar na fonte”; R84 confirma a ausência explícita no corpus nativo, inclusive diante de vários atlas.ts com caminhos diferentes.",
+      "residual": "Nenhum resíduo do aviso de autoridade usado como finalidade foi confirmado nos estados vistos. A ausência de uma finalidade funcional continua real; ela agora é apresentada como ausência, sem inventar uma descrição.",
+      "sampleLimit": "O recibo nativo registra zero declarações de finalidade para C01. Isso comprova o tratamento desse estado de dados, sem provar encontrabilidade independente por finalidade ou sucesso individual em T1. Não atribuo a causa do defeito original ao produto ou à fixture apenas pelo PNG.",
+      "recommendation": "Preservar a separação entre finalidade funcional, ausência de declaração e autoridade do fato."
+    },
+    {
+      "id": "P02-F02",
+      "status": "RESOLVED_IN_SAMPLE",
+      "originalSeverity": "alta",
+      "originalKind": "sample_gap",
+      "evidenceIds": [
+        "R16",
+        "R50",
+        "R68",
+        "R69",
+        "R76",
+        "R85",
+        "R86",
+        "R87"
+      ],
+      "receiptRefs": [
+        "NATIVE-RECEIPT#sectionImplementation",
+        "NATIVE-SOURCE-INTEGRITY",
+        "UI-SECTION"
+      ],
+      "observedChange": "Responsabilidades oferece “Código desta seção” e identifica lado a lado o objeto em leitura e o alvo. R85 identifica AtlasOwnershipDocument e o caminho packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx, com ação de inspecionar fonte. R86 mostra a expansão de importações/usos; o recibo nativo registra os vínculos de fonte atuais e o adaptador v2/model.ts. R87 exibe código real de ownership-document.tsx, incluindo a declaração da função AtlasOwnershipDocument. R76 diferencia vínculo indisponível de vínculo estabelecido.",
+      "residual": "A antiga ausência de evidência técnica foi suprida para o estado nativo fornecido. O recorte de R86 não contém a cadeia inteira; a sustentação da cadeia depende também dos recibos e dos seis arquivos de fonte conferidos por hash.",
+      "sampleLimit": "Os vínculos são dos bytes atuais da árvore de trabalho do projeto selecionado. Não atestam revisão histórica, bundle em execução nem uma cadeia de backend. Conferi os hashes dos seis arquivos capturados e dos quatro disponíveis no C3 congelado; para os dois demais, a comparação independente com o snapshot exato permanece uma declaração do recibo. Nada disso mede descoberta independente, sucesso ou tempo de T2.",
+      "recommendation": "Preservar a distinção explícita entre objeto analisado, componente da seção e adaptador dos dados, junto dos limites de revisão."
+    },
+    {
+      "id": "P02-F03",
+      "status": "PARTIALLY_RESOLVED",
+      "originalSeverity": "média",
+      "originalKind": "observed_issue",
+      "residualSeverity": "baixa",
+      "evidenceIds": [
+        "R07",
+        "R08",
+        "R09",
+        "R58",
+        "R59",
+        "R68",
+        "R73"
+      ],
+      "receiptRefs": [
+        "UI-MAP",
+        "UI-PRIORITY#firstReadings"
+      ],
+      "observedChange": "A vista Lista deixou os cartões altos e passou a exibir linhas comparáveis. R08/R58 mostram v2, atlas-route.ts e atlas.tsx inteiros no mesmo quadro, com finalidade/ausência e tipo; o consumidor server também permanece identificável. A seleção e o alvo diferente atlas.tsx são distinguíveis em R58. R59 mantém os nomes na apresentação estreita.",
+      "residual": "O trecho do achado sobre o mapa persiste em R09: os dois cartões superiores estão recortados acima de seus nomes e aparece “2 objetos acima”. O painel lateral identifica origem e destino, o que reduz a consequência, mas o conjunto no mapa ainda exige reconstruir os nomes fora da área visível. A melhoria na lista não elimina esse estado do mapa.",
+      "sampleLimit": "map-geometry.json mede outros estados de corpus, com contained=false, e confirma botões local/externo e fechar visíveis em 1440/1024; não é medição do recorte de relação de R09. Nenhuma rolagem ou seleção foi executada por mim. Não exijo que todos os nós de um grafo grande caibam simultaneamente.",
+      "recommendation": "No estado de relação selecionada, manter identificáveis os nomes dos cartões envolvidos, por reposicionamento ou cabeçalho persistente. Conservar a lista compacta já melhorada."
+    },
+    {
+      "id": "P02-F04",
+      "status": "RESOLVED_IN_SAMPLE",
+      "originalSeverity": "média",
+      "originalKind": "observed_issue",
+      "evidenceIds": [
+        "R14",
+        "R60",
+        "R61",
+        "R62",
+        "R63",
+        "R87"
+      ],
+      "receiptRefs": [
+        "UI-PRIORITY#firstReadings",
+        "NATIVE-RECEIPT#sourceContentChecks",
+        "NATIVE-SOURCE-INTEGRITY"
+      ],
+      "observedChange": "A fonte ganhou área larga no desktop. Nome e aviso de arquivo atual precedem imediatamente o código; os metadados completos ficaram abaixo em expansão. R14/R60 mostram todo o pequeno conteúdo sintético antes dos detalhes. R61 repete essa ordem no celular. R62/R63 mostram caminho e revisão completos com ações de copiar. R87 apresenta fonte real e muitas linhas legíveis na área de leitura.",
+      "residual": "Nenhum resíduo do problema original de código relegado ao rodapé foi confirmado. Linhas longas no celular continuam além da largura visível, mas isso não reproduz a antiga prioridade de metadados sobre código.",
+      "sampleLimit": "Os firstReadings da fonte registram scrollTop=0 e adjustedByCapture=false em 1440 e 390. O conteúdo desses dois quadros é sintético; R87 fornece a fonte nativa, sem auditoria geométrica inicial separada. Não acionei copiar nem verifiquei navegação por linha ao vivo. A interface continua deixando claro que o arquivo atual não comprova a revisão registrada.",
+      "recommendation": "Manter código antes dos metadados e a identidade completa acessível; conferir fontes longas com a mesma distinção de versão."
+    },
+    {
+      "id": "P02-F05",
+      "status": "PARTIALLY_RESOLVED",
+      "originalSeverity": "média",
+      "originalKind": "observed_issue",
+      "residualSeverity": "média",
+      "evidenceIds": [
+        "R06",
+        "R16",
+        "R42",
+        "R43",
+        "R45",
+        "R46",
+        "R57",
+        "R68",
+        "R69"
+      ],
+      "receiptRefs": [
+        "UI-OWNERSHIP-DESKTOP",
+        "UI-OWNERSHIP-MOBILE",
+        "NATIVE-RECEIPT#ownership"
+      ],
+      "observedChange": "R42 reúne projeto, escopo exato, “1 arquivo novo”, “1 arquivo a substituir”, SKILL.md e OWN-SNAPSHOT.json, seus efeitos e o botão de gravação em “Destino e efeito”. R16/R68 identificam objeto lido e alvo lado a lado. R46 explica que commit/publicação são ações separadas. R57 mantém explícito que descartar a prévia não remove arquivos já gravados.",
+      "residual": "R45 mostra o projeto e o escopo no bloco da ação, mas continua sem quantidade, nomes/destinos ou mensagem de lista vazia junto de “Gravar arquivos revisados”. O bloco passa do escopo diretamente ao texto da gravação e ao botão. Portanto, o trecho móvel do achado original permanece aberto.",
+      "sampleLimit": "R42 e R45 são cenários sintéticos distintos. O manifesto de R45 registra uma preparação kind=ownership para atlas-route.ts, sem execute; ele não permite atribuir a ausência a CSS, dados vazios ou outra causa. A gravação/recuperação nativa do recibo qualifica outro percurso e não corrige a informação ausente neste quadro móvel.",
+      "recommendation": "Mostrar quantidade e destinos no bloco móvel quando houver arquivos. Se a preparação não tiver arquivos, declarar essa condição e tornar a indisponibilidade de gravação inequívoca. Conservar projeto, escopo e efeito explícitos."
+    },
+    {
+      "id": "P02-F06",
+      "status": "RESOLVED_IN_SAMPLE",
+      "originalSeverity": "média",
+      "originalKind": "observed_issue",
+      "evidenceIds": [
+        "R47",
+        "R72",
+        "R28"
+      ],
+      "receiptRefs": [
+        "UI-REFUSAL#requests",
+        "UI-REFUSAL#journeys",
+        "UI-RECEIPT"
+      ],
+      "observedChange": "R47/R72 exibem “Solicitação recusada”, o motivo registrado e a explicação de que a nova tentativa verifica as fontes e regras da prévia. A ação passou a “Tentar novamente após a revisão”. O motivo essencial permanece visível na reabertura. R28 continua distinguindo abrir registro de executar.",
+      "residual": "Nenhum resíduo da ação genérica de criar sessão diante de um motivo recolhido foi confirmado. O conteúdo do motivo nesta fixture inclui código técnico e frase em inglês; isso não foi tratado automaticamente como defeito de tradução do produto.",
+      "sampleLimit": "O manifesto registra uma preparação e duas tentativas explícitas de execute com o mesmo operationId, preparedDigest, destination=session e start=false, em percursos de recusa/reabertura. Essa é evidência automatizada do cenário sintético, sem generalizar para toda recusa de produção ou para uma execução por este avaliador.",
+      "recommendation": "Manter motivo, estado e efeito da nova tentativa no mesmo bloco; preservar a identidade da operação na reabertura."
+    },
+    {
+      "id": "P02-F07",
+      "status": "RESOLVED_IN_SAMPLE",
+      "originalSeverity": "baixa",
+      "originalKind": "observed_issue",
+      "evidenceIds": [
+        "R20",
+        "R22",
+        "R24",
+        "R25",
+        "R70",
+        "R71",
+        "R73"
+      ],
+      "receiptRefs": [
+        "UI-KEYBOARD",
+        "UI-KEYBOARD-DESKTOP#requests",
+        "UI-KEYBOARD-MOBILE#requests",
+        "UI-PRIORITY#firstReadings"
+      ],
+      "observedChange": "Os botões passaram a “Ver prévia deste checkpoint” e “Ver prévia da memória atual”. O texto informa que criar a sessão é uma ação separada após a revisão. R70/R71 mostram a etapa posterior com projeto, tarefa, agente e “Criar sessão com contexto”. Origem e evento do checkpoint ficam identificados em R22/R25.",
+      "residual": "Nenhum resíduo da promessa de início imediato nos rótulos foi confirmado. Checkpoint e memória atual permanecem opções distintas, com criação de sessão explicitamente posterior.",
+      "sampleLimit": "Os percursos de teclado lidos registram apenas um prepare origin-bound, com backend, tarefa e evento selecionados, sem execute. Isso sustenta a ausência de início automático nesses percursos de checkpoint; não substitui interação humana nem comprova todas as variantes do ramo de memória atual.",
+      "recommendation": "Preservar verbos de prévia na escolha da origem e reservar criar/iniciar para a etapa com efeito correspondente."
+    }
+  ],
+  "newResidues": [],
+  "taskClaims": {
+    "T1": "NOT_VERIFIABLE",
+    "T2": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null
+  },
+  "taskEvidenceUpdate": {
+    "T1": "R84 apresenta candidatos atlas.ts e o caminho packages/server/src/handlers/atlas.ts, com ausência de finalidade declarada. A seleção e o percurso técnico fornecidos não são uma descoberta independente deste avaliador. Não reivindico sucesso individual por nome, automação ou tempo.",
+    "T2": "A antiga lacuna técnica agora tem um destino específico: AtlasOwnershipDocument em v2/ownership-document.tsx, adaptador v2/model.ts e observações de vínculos da árvore de trabalho registradas em recibo. Isso permite reavaliar F02, sem converter a revisão informada em desempenho individual de T2."
+  },
+  "summaryCounts": {
+    "RESOLVED_IN_SAMPLE": 5,
+    "PARTIALLY_RESOLVED": 2,
+    "RESIDUAL_OBSERVED": 0,
+    "NOT_VERIFIABLE_FROM_SAMPLE": 0,
+    "total": 7
+  },
+  "verification": {
+    "pngHashesChecked": 37,
+    "allPngHashesMatchManifest": true,
+    "allPngProductSourcesMatch": true,
+    "sourceChecks": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+        "artifactPresent": true,
+        "artifactHashMatches": true,
+        "frozenC3Present": false,
+        "frozenC3HashMatches": null,
+        "independentRecordedBytesMatch": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "artifactPresent": true,
+        "artifactHashMatches": true,
+        "frozenC3Present": false,
+        "frozenC3HashMatches": null,
+        "independentRecordedBytesMatch": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "artifactPresent": true,
+        "artifactHashMatches": true,
+        "frozenC3Present": true,
+        "frozenC3HashMatches": true,
+        "independentRecordedBytesMatch": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "artifactPresent": true,
+        "artifactHashMatches": true,
+        "frozenC3Present": true,
+        "frozenC3HashMatches": true,
+        "independentRecordedBytesMatch": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "artifactPresent": true,
+        "artifactHashMatches": true,
+        "frozenC3Present": true,
+        "frozenC3HashMatches": true,
+        "independentRecordedBytesMatch": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+        "artifactPresent": true,
+        "artifactHashMatches": true,
+        "frozenC3Present": true,
+        "frozenC3HashMatches": true,
+        "independentRecordedBytesMatch": true
+      }
+    ],
+    "originalReports": [
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.md",
+        "sha256": "85346ea5647c00137cbe0ae864254ce6925f6de79cc5fa0b7eba3620033ee01d"
+      },
+      {
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.json",
+        "sha256": "2a521a2374de5f289b03f5e08bf8401f03b92296831baa6ebfcbf0f77d4bc5c0"
+      }
+    ],
+    "originalReportsPreserved": true,
+    "testResultsUsedAsSoleClosureCriterion": false
+  },
+  "liveInteraction": false,
+  "humanParticipant": false,
+  "taskTimingMeasured": false,
+  "acceptanceClaimed": false,
+  "limitations": [
+    "Segunda leitura informada do mesmo perfil; não é nova primeira impressão nem ensaio de descoberta sem orientação.",
+    "Somente leitura de arquivos/recibos, parsing, hashes e abertura de PNGs. Não executei produto, testes ou build; não usei navegador, Desktop Commander ou GitHub.",
+    "Os resultados UI 55/55 e native 3/3 foram lidos como qualificação automatizada, sem equivaler a fechamento visual ou aceite.",
+    "PNGs sintéticos e corpus nativo isolado são distinguidos. Nenhum deles equivale a sessão de usuário no ambiente de produção.",
+    "A revisão nativa de fonte trata de bytes atuais; não atesta revisão histórica ou bundle em execução.",
+    "Não medi sucesso, tempo, limiar de 4/5 agentes ou conclusão em 240 segundos. T1/T2 individuais permanecem NOT_VERIFIABLE; sucesso e tempo são null.",
+    "Dados de CSS zoom2 não equivalem a zoom nativo ou leitor de tela; cobertura estreita a 200% não foi demonstrada. Não emito certificação de acessibilidade.",
+    "Os dois resíduos são dos achados originais e não criam automaticamente novos critérios de aceite. Não há votação, consenso forçado, sexta persona ou aceite do responsável."
+  ],
+  "conclusion": "Cinco aspectos originais estão resolvidos nos estados examinados. A lista e a preparação de arquivos melhoraram, mas F03 conserva recorte de nomes no mapa de relações e F05 conserva ausência de resumo dos arquivos em R45. O percurso técnico até o código de Responsabilidades ficou documentado; desempenho individual T1/T2 continua não verificável."
+}

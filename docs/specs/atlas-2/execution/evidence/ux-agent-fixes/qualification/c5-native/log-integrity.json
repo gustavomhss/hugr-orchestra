@@ -1,0 +1,14 @@
+[
+  {
+    "file": "job-145509109965.log",
+    "bytes": 138244,
+    "sha256": "60d1b81ec6291911d2667e7bf181741fcefe8da8c8ef4fcdf13ec7255be36374",
+    "exactMCPContent": true
+  },
+  {
+    "file": "job-145512757167-cleanup.log",
+    "bytes": 2302,
+    "sha256": "26712b5fb4c07cbdea885f157145c3597c353d2b5a37e339aff39d1021a5cfad",
+    "exactMCPContent": true
+  }
+]

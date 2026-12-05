@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "note": "Reports preserved byte-for-byte. Absolute workspace paths inside historical reports identify the inspected local artifacts; final qualification and gallery manifests provide portable GitHub run/artifact bindings.",
+  "files": [
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P01.json",
+      "path": "reviews/c3/P01.json",
+      "sha256": "73403ced6c2e31e85eb043aeead411305d0e1f8d77c04257920a633ec3eb6094",
+      "bytes": 15995,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P01.md",
+      "path": "reviews/c3/P01.md",
+      "sha256": "9e711f3d864f8355ed055032d5c2093b5e502927f2448fa50e97a12dd3bfd289",
+      "bytes": 16770,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P02.json",
+      "path": "reviews/c3/P02.json",
+      "sha256": "cbe299621a436b3002e9182505cfe4115309a8c6c6f509c0d0264e536167af08",
+      "bytes": 21608,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P02.md",
+      "path": "reviews/c3/P02.md",
+      "sha256": "e54bd543c16d1d80b911f5799b99ef2b4d9c829e0b513cf95aad6bc7d126ba40",
+      "bytes": 21764,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P03.json",
+      "path": "reviews/c3/P03.json",
+      "sha256": "ce86c4d3f691a47516295d3f1735996b5248fd6b005cac7aa6feec46c48c3f1f",
+      "bytes": 30792,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P03.md",
+      "path": "reviews/c3/P03.md",
+      "sha256": "7c89a129f464757420385cdf20e878f584826b07d0b78c5784286d4a391208fd",
+      "bytes": 17380,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P04.json",
+      "path": "reviews/c3/P04.json",
+      "sha256": "1bd69120d95d0080230d5760e35cafda6a1d141d2a59ffd0f856251edee51868",
+      "bytes": 75171,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P04.md",
+      "path": "reviews/c3/P04.md",
+      "sha256": "f70f3a4ac82bc8d7dffc441ea85f407ed8c335f4862e1985f4b88cbc0585113c",
+      "bytes": 29061,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P05.json",
+      "path": "reviews/c3/P05.json",
+      "sha256": "16babffd4f189aadb2c98941e36f4f65e9a897cd106149255ca0e38d45cae29a",
+      "bytes": 19961,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/profiles/P05.md",
+      "path": "reviews/c3/P05.md",
+      "sha256": "2920879688f7b060726daf70adcb1cb539e0cc6e41b4b19899f886c4b18a5c0a",
+      "bytes": 21827,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/final-review/c3-summary.json",
+      "path": "reviews/c3/summary.json",
+      "sha256": "de612776894e9dd92bb2bc92b7bee42033b40cab8d0420463c53bfdad6ad420a",
+      "bytes": 68296,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/translation-contract.md",
+      "path": "translation-contract.md",
+      "sha256": "1cc2a730044ff9804fdcdfb5ca7b2a282ef83c99b223a03d48f4cdc553ac6922",
+      "bytes": 9424,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/translation-bun-matcher-deadlock.json",
+      "path": "translation-bun-matcher-deadlock.json",
+      "sha256": "2d935ce0f710e08616bdcf8fe2379a4fd250d04325e74645b59bd0cb26b0078c",
+      "bytes": 10021,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/translation-bun-matcher-resolution.json",
+      "path": "translation-bun-matcher-resolution.json",
+      "sha256": "f928c8a42b1d38de9a249ad839543d293997a249b2af2f2a7c42eb5f4f6b3515",
+      "bytes": 647,
+      "transformed": false
+    },
+    {
+      "source": "atlas-usability-notes/agent-findings-fix/translation-test-provider-order.json",
+      "path": "translation-test-provider-order.json",
+      "sha256": "90bd27363fb81e9eac4ece18815f52059949f4bf44154234e1fd321634eae6d4",
+      "bytes": 1038,
+      "transformed": false
+    }
+  ]
+}

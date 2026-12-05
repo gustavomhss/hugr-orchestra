@@ -22,6 +22,8 @@
   --atw-target-popup: 440px;
   --atw-nav-compact-height: 44px;
   --atw-nav-menu-limit: 60dvh;
+  --atw-source-min: 560px;
+  --atw-source-max: 920px;
   container: atlas-frame / inline-size;
   flex-direction: column;
   min-inline-size: 0;
@@ -427,6 +429,9 @@
 .atw-layout.has-panel,
 .atw-panels.has-panel {
   grid-template-columns: minmax(0, 1fr) clamp(340px, 34%, 440px);
+}
+.atw-layout.has-panel.is-reading-source {
+  grid-template-columns: minmax(0, 1fr) clamp(var(--atw-source-min), 60%, var(--atw-source-max));
 }
 .atw-content,
 .atw-surface {
@@ -1109,6 +1114,9 @@
   }
 }
 @container atlas-workspace (max-width: 1050px) {
+  .atw-layout.has-panel.is-reading-source { grid-template-columns: minmax(0, 1fr); }
+  .atw-layout.is-reading-source > .atw-content { display: none; }
+  .atw-layout.is-reading-source > .atw-inspector { margin-inline: var(--atw-gutter); }
   .atw-investigation-bar {
     gap: 16px;
     padding-inline: 22px;

@@ -22,6 +22,8 @@ Um objeto pode ter várias explicações. Ocultar uma categoria, selecionar um o
 
 O relatório conserva `primitiveCoverage`, o sinal recebido de `ownImpact`, e avalia separadamente universo, extração, travessia e apresentação. Um resultado nativo `COMPLETE` não basta para declarar completude do produto. Arquivos não extraídos, linguagens não suportadas, falhas de indexação e alvos não resolvidos fora do caminho conhecido podem esconder outros consumidores.
 
+As contagens aparecem como **Totais conhecidos nesta leitura**. Quando a cobertura não é completa, o resumo informa que outros objetos afetados podem estar ausentes. **Valores completos dos campos** mostra os valores editáveis da próxima comparação; os SHAs completos do resultado capturado ficam nos detalhes de cobertura. Alterar um campo, inclusive para `HEAD`, não muda a revisão da comparação que já foi executada.
+
 Pacotes de workspace instalados localmente são redirecionados para o checkout da revisão. Dependências de terceiros instaladas no host podem ser reutilizadas para a extração; esse ambiente não é considerado vinculado à revisão e a limitação permanece no relatório. O Atlas não altera lockfiles nem instala dependências do projeto como parte dessa comparação.
 
 O conhecimento histórico vem da projeção promovida efetivamente versionada naquele commit. Projeção ausente, conteúdo ilegível e versões CAS ausentes são situações distintas de uma projeção conhecida e vazia. Os rascunhos atuais não se tornam fatos históricos.

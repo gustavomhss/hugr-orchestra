@@ -30,6 +30,18 @@
   display: grid;
   gap: var(--atk-content-gap);
 }
+.atk-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--atk-tight-gap) var(--atk-content-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mx-strong);
+  font-size: var(--atv-control);
+  line-height: 1.5;
+}
+.atk-active-filters > li { overflow-wrap: anywhere; }
 .atk-activity-filter-toggle {
   display: none;
   align-items: center;
@@ -184,6 +196,23 @@
 }
 .atk-event-context dd {
   min-inline-size: 0;
+}
+.atk-receipt-paths,
+.atk-receipt-path {
+  display: grid;
+  gap: var(--atk-content-gap);
+  min-inline-size: 0;
+}
+.atk-receipt-path {
+  gap: var(--atk-tight-gap);
+}
+.atk-receipt-path summary {
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+  cursor: pointer;
+}
+.atk-receipt-path details[open] > summary {
+  margin-block-end: var(--atk-inline-gap);
 }
 .atk-event-actions {
   display: grid;

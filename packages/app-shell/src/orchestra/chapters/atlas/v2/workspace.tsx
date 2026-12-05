@@ -592,7 +592,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               </Show>
             </header>
           </Show>
-          <div class="atw-layout" classList={{ "has-panel": panel(), "is-preparing": preparationOpen() }}>
+          <div class="atw-layout" classList={{ "has-panel": panel(), "is-preparing": preparationOpen(), "is-reading-source": !!selectedSource() }}>
             <AtlasWorkspaceContent
               model={props.model}
               route={props.route}
@@ -730,6 +730,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                             </div>
                           </Show>
                           <AtlasHostPreparation
+                            project={props.model.R.project}
                             input={input()}
                             operationId={props.route.query.hostOperation}
                             currentManifestId={current().manifest.manifestId}

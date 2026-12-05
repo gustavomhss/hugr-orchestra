@@ -1,4 +1,5 @@
 import { Component, Show, createEffect, createMemo, createResource, createSignal } from "solid-js"
+import { createStore } from "solid-js/store"
 import { createMediaQuery } from "@solid-primitives/media"
 import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { SelectV2 } from "@orchestra/ui/v2/select-v2"
@@ -239,6 +240,8 @@ const SoundSetting: Component<{
 
 const LanguageSetting = () => {
   const language = useLanguage()
+  // Claim Escape while open so the dialog provider leaves Settings mounted.
+  const [menu, setMenu] = createStore({ open: false })
   const options = createMemo(() =>
     language.locales.map((locale) => ({
       value: locale,
@@ -253,6 +256,9 @@ const LanguageSetting = () => {
       <SelectV2
         appearance="inline"
         data-action="settings-language"
+        data-dialog-escape-claim={menu.open ? "" : undefined}
+        modal={true}
+        onOpenChange={(open) => setMenu("open", open)}
         options={options()}
         placement="bottom-end"
         gutter={6}

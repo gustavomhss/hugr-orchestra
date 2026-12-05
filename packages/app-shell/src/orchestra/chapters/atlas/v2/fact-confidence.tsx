@@ -47,9 +47,6 @@ export function FactConfidence(props: { fact: AtlasFact; compact?: boolean }) {
         <span>
           <small>{language.t("orchestra.atlas.knowledge.authoring")}</small>
           <strong>{language.t(authoring())}</strong>
-          <Show when={props.fact.authoring}>
-            {(code) => <code class="atv-fact-authoring-code">{code()}</code>}
-          </Show>
         </span>
       </Show>
       <span>

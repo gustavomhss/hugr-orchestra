@@ -1,0 +1,7 @@
+{
+  "content": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"args\":[\"./src/orchestra/chapters/atlas/v2/model.test.ts\",\"./src/orchestra/chapters/atlas/v2/exploration.test.ts\",\"./src/orchestra/chapters/atlas/v2/screen-data.test.ts\",\"./src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts\",\"./src/i18n/parity.test.ts\",\"--timeout\",\"30000\"],\"env\":{}}",
+  "encoding": "utf-8",
+  "sha": "69084b9b4bf48143a238d5d300ab75e413f3a844",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/707788c01bb9d908c54c7d8146b957993846dbf1/.ci-run.json",
+  "display_title": ".ci-run.json"
+}

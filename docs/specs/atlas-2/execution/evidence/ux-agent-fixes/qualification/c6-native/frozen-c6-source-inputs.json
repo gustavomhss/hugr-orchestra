@@ -1,0 +1,30 @@
+[
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+    "source": "frozen-c6",
+    "bytes": 35081,
+    "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+    "gitBlob": "9e95637b4ed5b589e706e2c5afbfeddc248beaca"
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+    "source": "frozen-c6",
+    "bytes": 19831,
+    "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+    "gitBlob": "0f7a5bd7961fc59e5b492ce20d56abaf1a40370f"
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+    "source": "frozen-c6",
+    "bytes": 16465,
+    "sha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+    "gitBlob": "8c1ea0fae0819e0519b9888a97c9ff153155b38c"
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+    "source": "frozen-c6",
+    "bytes": 13756,
+    "sha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+    "gitBlob": "ebe1e49623a96c16d213a5e0082af6ccc32835d5"
+  }
+]

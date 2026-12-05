@@ -19,6 +19,7 @@ export function ExplorerNodeCard(props: {
   selected?: boolean
   scopePath?: string
   detailLevel?: ExplorerDetailLevel
+  presentation?: "map" | "list"
   owners?: readonly AtlasOwnerDeclaration[]
   onSelect: (id: string) => void
   onDrill?: (id: string) => void
@@ -34,6 +35,7 @@ export function ExplorerNodeCard(props: {
       data-node-id={props.node.id}
       data-kind={props.node.kind}
       data-node-detail={props.detailLevel ?? "standard"}
+      data-node-presentation={props.presentation ?? "map"}
       ref={props.register}
     >
       <button
@@ -74,14 +76,14 @@ export function ExplorerNodeCard(props: {
         <Show
           when={props.node.purpose}
           fallback={
-            <Show when={path() !== props.node.title && path() !== "."}>
-              <code class="atv-node-path">{path()}</code>
-            </Show>
+            <span class="atv-node-purpose atv-node-purpose-missing">
+              {language.t("orchestra.atlas.v2.purpose.shortMissing")}
+            </span>
           }
         >
           {(purpose) => <span class="atv-node-purpose">{purpose().text}</span>}
         </Show>
-        <Show when={props.detailLevel === "detail" && props.node.purpose && path() !== "."}>
+        <Show when={path() !== props.node.title && path() !== "."}>
           <code class="atv-node-path">{path()}</code>
         </Show>
         <Show when={props.detailLevel === "detail" && props.owners?.length}>
@@ -119,7 +121,7 @@ export function ExplorerNodeCard(props: {
           aria-label={language.t("orchestra.atlas.v2.enter.named", { name: props.node.title })}
           onClick={() => props.onDrill?.(props.node.id)}
         >
-          {language.t("orchestra.atlas.v2.enter")}
+          <Show when={props.presentation !== "list"}>{language.t("orchestra.atlas.v2.enter")}</Show>
           <Icon name="arrow" />
         </button>
       </Show>

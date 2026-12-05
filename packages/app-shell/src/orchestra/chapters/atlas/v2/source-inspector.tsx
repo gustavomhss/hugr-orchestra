@@ -6,12 +6,14 @@ import { readFileContent } from "@/context/file/read"
 import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
+import { AtlasIdentityValue } from "./exploration-identity"
 import type { AtlasSourceReference } from "./types"
 
 export function AtlasSourceInspector(props: { source: AtlasSourceReference; manifest?: AtlasReadManifest }) {
   const sdk = useSDK()
   const language = useLanguage()
   const source = () => props.source
+  const revision = () => source().revision ?? language.t("orchestra.atlas.workspace.unknown")
   const [view, setView] = createStore({ readSource: false })
   createEffect(
     on(
@@ -33,41 +35,17 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
     },
   )
   return (
-    <>
-      <span class="atw-eyebrow">{language.t("orchestra.atlas.workspace.reference")}</span>
-      <h2 class="atw-source-title">{source().path?.split("/").at(-1) || source().label}</h2>
-      <Show when={source().path}>
-        <code class="atw-source-path" data-source-path>
-          {source().path}
-        </code>
-      </Show>
-      <dl class="atw-source-data atw-source-revision">
-        <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
-        <dd>
-          <code>{source().revision ?? language.t("orchestra.atlas.workspace.unknown")}</code>
-        </dd>
-      </dl>
-      <details class="atw-source-identity">
-        <summary>
-          {language.t("orchestra.atlas.v2.read.identity")}
-          <Icon name="chev" />
-        </summary>
-        <dl class="atw-source-data">
-          <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
-          <dd>
-            <code>{source().manifestId ?? language.t("orchestra.atlas.workspace.unknown")}</code>
-          </dd>
-        </dl>
-        <Show when={source().kind === "manifest"}>
-          <Show
-            when={props.manifest}
-            fallback={<p class="atw-note">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>}
-          >
-            {(manifest) => <pre class="atw-code">{JSON.stringify(manifest(), null, 2)}</pre>}
-          </Show>
-        </Show>
-      </details>
-      <Show when={source().path}>
+    <article class="atv-source-reader" data-atlas-v2="source-reader">
+      <header>
+        <span class="atw-eyebrow">{language.t("orchestra.atlas.workspace.reference")}</span>
+        <h2 class="atw-source-title">{source().path?.split("/").at(-1) || source().label}</h2>
+        <p class="atv-source-revision">
+          {language.t("orchestra.atlas.v2.read.revision")}
+          <code>{revision().length > 16 ? `${revision().slice(0, 12)}…` : revision()}</code>
+        </p>
+      </header>
+      <Show when={source().path && !view.readSource}>
+        <p class="atw-note">{language.t("orchestra.atlas.v2.source.openCurrentNote")}</p>
         <Btn
           label={language.t("orchestra.atlas.workspace.readCurrent")}
           icon="code"
@@ -75,31 +53,66 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
         />
       </Show>
       <Show when={view.readSource}>
-        <h3>{language.t("orchestra.atlas.workspace.currentFile")}</h3>
-        <p class="atw-note">
-          {language.t("orchestra.atlas.workspace.currentFileNote", {
-            revision: source().revision ?? language.t("orchestra.atlas.workspace.unknown"),
-          })}
-        </p>
-        <Show when={sourceFile.loading}>
-          <p role="status">{language.t("orchestra.atlas.v2.read.loading")}</p>
-        </Show>
-        <Show when={sourceFile.error}>
-          <p class="atw-error" role="alert">
-            {language.t("orchestra.atlas.workspace.sourceError")}
-            <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refreshSource()} />
-          </p>
-        </Show>
-        <Show when={!sourceFile.loading && !sourceFile.error && sourceFile()}>
-          {(file) =>
-            file().type === "text" ? (
-              <pre class="atw-code">{file().content}</pre>
-            ) : (
-              <p>{language.t("orchestra.atlas.workspace.binary")}</p>
-            )
-          }
+        <section class="atv-source-content" aria-label={language.t("orchestra.atlas.workspace.currentFile")}>
+          <h3>{language.t("orchestra.atlas.workspace.currentFile")}</h3>
+          <p class="atw-note" data-current-file-note>{language.t("orchestra.atlas.v2.source.currentNote")}</p>
+          <Show when={sourceFile.loading}>
+            <p role="status">{language.t("orchestra.atlas.v2.read.loading")}</p>
+          </Show>
+          <Show when={sourceFile.error}>
+            <p class="atw-error" role="alert">
+              {language.t("orchestra.atlas.workspace.sourceError")}
+              <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refreshSource()} />
+            </p>
+          </Show>
+          <Show when={!sourceFile.loading && !sourceFile.error && sourceFile()}>
+            {(file) =>
+              file().type === "text" ? (
+                <pre class="atw-code" tabindex="0" aria-label={language.t("orchestra.atlas.workspace.currentFile")}>
+                  {file().content}
+                </pre>
+              ) : (
+                <p>{language.t("orchestra.atlas.workspace.binary")}</p>
+              )
+            }
+          </Show>
+        </section>
+      </Show>
+      <Show when={source().kind === "manifest"}>
+        <Show
+          when={props.manifest}
+          fallback={<p class="atw-note">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>}
+        >
+          {(manifest) => <pre class="atw-code" tabindex="0">{JSON.stringify(manifest(), null, 2)}</pre>}
         </Show>
       </Show>
-    </>
+      <details class="atv-identity atw-source-identity" data-source-identity>
+        <summary>
+          {language.t("orchestra.atlas.v2.source.identity")}
+          <Icon name="chev" />
+        </summary>
+        <dl class="atw-source-data">
+          <Show when={source().path}>
+            {(path) => <>
+              <dt>{language.t("orchestra.atlas.v2.identity.path")}</dt>
+              <dd>
+                <AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.path")} value={path()} sourcePath />
+              </dd>
+            </>}
+          </Show>
+          <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
+          <dd><AtlasIdentityValue label={language.t("orchestra.atlas.v2.read.revision")} value={revision()} /></dd>
+          <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
+          <dd>
+            <AtlasIdentityValue
+              label={language.t("orchestra.atlas.v2.read.manifest")}
+              value={source().manifestId ?? language.t("orchestra.atlas.workspace.unknown")}
+            />
+          </dd>
+          <dt>{language.t("orchestra.atlas.v2.identity.source")}</dt>
+          <dd><AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.source")} value={source().id} /></dd>
+        </dl>
+      </details>
+    </article>
   )
 }
