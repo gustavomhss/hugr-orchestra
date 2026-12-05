@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import { readyView } from "../performance/atlas/atlas-measurement"
 import { ATLAS_CORPUS_ANCHOR, ATLAS_CORPUS_SCOPE, createAtlasCorpus } from "./atlas-v2-corpus.fixture"
@@ -193,20 +193,12 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
     await expect(explorer.locator(".atv-map-area")).toBeVisible()
     await expect(explorer.locator(".atv-map-area")).not.toHaveAttribute("inert", "")
     await expect(select).toHaveAttribute("aria-pressed", "true")
-    // Deliberate pan followed by a narrower viewport leaves this object outside
-    // the map's safe frame. Return to the visible map without changing that
-    // manual camera merely to make the old object a focus destination.
-    await expect(viewport).toBeFocused()
-    await expect(viewport).toBeInViewport({ ratio: 1 })
-    await expect.poll(() => viewport.evaluate((element) => {
-      const bounds = element.getBoundingClientRect()
-      const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
-      return !!hit && element.contains(hit)
-    }), { message: "Returned Map focus has an exposed area in the viewport" }).toBe(true)
-    await expect.poll(() => viewport.evaluate((element) => ({
-      x: Number(element.dataset.cameraX), y: Number(element.dataset.cameraY), k: Number(element.dataset.cameraK),
-      nativeTop: element.scrollTop, nativeLeft: element.scrollLeft,
-    }))).toEqual(reopened.camera)
+    // The object is exposed beside the dock despite being outside reveal's
+    // conservative rectangle. Return to that button without moving the camera.
+    await expect(select).toBeFocused()
+    await expect(select).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => mapObjectExposed(select)).toBe(true)
+    await expect.poll(() => readMapCamera(viewport)).toEqual(reopened.camera)
     const next = explorer.locator(`.atv-map-positioned-node article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
     await next.focus()
     await expect(next).toBeInViewport({ ratio: 1 })
@@ -215,9 +207,13 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
     await expect(next).toHaveAttribute("aria-pressed", "true")
     await expect(inspector.locator(".atv-inspector-heading h2")).toBeFocused()
     await expect(inspector.locator(".atv-inspector-heading h2")).toBeInViewport({ ratio: 1 })
+    const nextCamera = await readMapCamera(viewport)
     await close.click()
     await expect(inspector).toHaveCount(0)
     await expect(next).toBeFocused()
+    await expect(next).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => mapObjectExposed(next)).toBe(true)
+    await expect.poll(() => readMapCamera(viewport)).toEqual(nextCamera)
     expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
     await expect(workspace).toHaveAttribute("data-manifest-id", corpus.snapshot.readManifest.manifestId)
     expect(corpus.requests.some((request) => request.path === "/api/atlas/snapshot" && request.status === 200)).toBe(true)
@@ -330,6 +326,28 @@ async function readerHasVisibleFocus(page: Page) {
       && bounds.top >= Math.max(0, clip.top) - 1
       && bounds.bottom <= Math.min(innerHeight, clip.bottom) + 1
       && !!hit && active.contains(hit)
+  })
+}
+
+async function mapObjectExposed(button: Locator) {
+  return button.evaluate((element) => {
+    const box = element.getBoundingClientRect()
+    const x = (box.left + box.right) / 2
+    const y = (box.top + box.bottom) / 2
+    return ([[x, y], [box.left + 2, y], [box.right - 2, y], [x, box.top + 2], [x, box.bottom - 2]] as const)
+      .every(([x, y]) => element.contains(document.elementFromPoint(x, y)))
+  })
+}
+
+async function readMapCamera(viewport: Locator) {
+  return viewport.evaluate(async (element) => {
+    // Include queued focus/resize work in the observation; never repair the map.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    const map = element as HTMLElement
+    return {
+      x: Number(map.dataset.cameraX), y: Number(map.dataset.cameraY), k: Number(map.dataset.cameraK),
+      nativeTop: map.scrollTop, nativeLeft: map.scrollLeft,
+    }
   })
 }
 

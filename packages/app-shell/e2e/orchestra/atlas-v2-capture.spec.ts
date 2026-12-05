@@ -345,6 +345,10 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             expect(new URL(page.url()).searchParams.get("target")).toBe(ATLAS_CORPUS_SCOPE)
             expect(new URL(page.url()).searchParams.get("impact")).toBe(ATLAS_CORPUS_ANCHOR)
           })
+          const readerBody = inspector.locator(".atv-inspector-body")
+          await expect(readerBody).toHaveAttribute("data-reading-restored", "true")
+          const cachedReaderScroll = await readerBody.evaluate((element) => element.scrollTop)
+          expect(cachedReaderScroll).toBeGreaterThan(0)
           await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).focus()
           await page.keyboard.press("Escape")
           await expect(inspector).toHaveCount(0)
@@ -356,7 +360,25 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await explorer.getByRole("button", { name: "Ler objeto selecionado", exact: true }).focus()
             await page.keyboard.press("Enter")
           }
-          await expect(inspector.getByRole("heading", { level: 2 })).toBeFocused()
+          // Returning to a cached reading keeps the ownership section in view.
+          // The title is above that position; enter through the fixed, visible
+          // exit control instead of moving the reading back to the heading.
+          const readerExit = inspector.getByRole("button", {
+            name: await explorer.getAttribute("data-reading-layout") === "split"
+              ? "Fechar detalhes do objeto" : "Voltar ao mapa",
+            exact: true,
+          })
+          await expect(readerExit).toBeFocused()
+          await expect(readerExit).toBeInViewport({ ratio: 1 })
+          await expect(inspector.getByRole("heading", { level: 2 })).not.toBeInViewport()
+          await expect.poll(() => readerBody.evaluate((element) => element.scrollTop)).toBe(cachedReaderScroll)
+          captures.push(await capture(page, testInfo, {
+            surface: "explorer",
+            fileLabel: "native-cached-reader-focus",
+            width,
+            theme,
+            manifestId: corpus.snapshot.readManifest.manifestId,
+          }))
           await inspector.getByRole("button", { name: "Consultar este escopo", exact: true }).click()
           const query = workspace.locator('[data-atlas-v2="read-answer"]')
           await expect(query.getByLabel("Escopo", { exact: true })).toHaveValue(ATLAS_CORPUS_ANCHOR)
@@ -748,12 +770,12 @@ async function observeMapViewport(page: Page, localId: string, externalId: strin
 async function capture(
   page: Page,
   testInfo: TestInfo,
-  input: { surface: string; width: number; theme: "light" | "dark"; manifestId: string },
+  input: { surface: string; fileLabel?: string; width: number; theme: "light" | "dark"; manifestId: string },
 ): Promise<Capture> {
   await page.evaluate(() => document.fonts.ready.then(() => undefined))
   const surface = page.locator(`[data-atlas-v2="${input.surface}"]`)
   await expect(surface).toBeVisible()
-  const file = `atlas-v2-${input.surface}-${input.width}-${input.theme}.png`
+  const file = `atlas-v2-${input.fileLabel ?? input.surface}-${input.width}-${input.theme}.png`
   const path = testInfo.outputPath(file)
   const bytes = await page.screenshot({ path, fullPage: false, animations: "disabled" })
   await testInfo.attach(file, { path, contentType: "image/png" })

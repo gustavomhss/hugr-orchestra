@@ -21,14 +21,19 @@ export function ExplorerObjectInspector(props: {
   onReadingState?: (state: ExplorerReaderState, objectId: string, revision?: string, manifestId?: string) => void
 }) {
   const language = useLanguage()
-  const [view, setView] = createStore({ tab: "summary" as ExplorerReaderState["tab"] })
+  const initialReading = untrack(() => props.readingState)
+  const [view, setView] = createStore({
+    tab: (initialReading?.tab ?? "summary") as ExplorerReaderState["tab"],
+    restored: false,
+  })
   const titleId = "atlas-inspector-" + createUniqueId()
   let contextHeading: HTMLHeadingElement | undefined
   let body: HTMLDivElement | undefined
   let readingId = props.detail.node.id
   let readingRevision = props.explorer.read.revision
   let readingManifest = props.explorer.read.manifestId
-  let restored = false
+  let readingObserver: ResizeObserver | undefined
+  let restoreSequence = 0
   let departing = false
   let scrollTop = 0
   const node = () => props.detail.node
@@ -42,7 +47,7 @@ export function ExplorerObjectInspector(props: {
     source.id !== (node().purpose?.source.id ?? codeSource()?.id),
   )
   const saveReading = (captureScroll = false) => {
-    if (!restored) return
+    if (!view.restored) return
     // A pointer or keyboard action can scroll its trigger immediately before
     // navigation, before the browser dispatches the corresponding scroll event.
     if (captureScroll && body?.getClientRects().length) scrollTop = body.scrollTop
@@ -66,7 +71,9 @@ export function ExplorerObjectInspector(props: {
   }
   createEffect(on([selectedId, revision, manifest], ([id, revision, manifestId]) => {
     saveReading()
-    restored = false
+    readingObserver?.disconnect()
+    const sequence = ++restoreSequence
+    setView("restored", false)
     departing = false
     readingId = id
     readingRevision = revision
@@ -74,15 +81,38 @@ export function ExplorerObjectInspector(props: {
     const state = untrack(() => props.readingState)
     setView("tab", state?.tab ?? "summary")
     scrollTop = state?.scrollTop ?? 0
-    queueMicrotask(() => {
-      if (readingId !== id || readingRevision !== revision || readingManifest !== manifestId || !body?.isConnected) return
-      body.scrollTop = scrollTop
-      restored = true
+    const desiredScroll = scrollTop
+    // The requested tab must exist and the reader must have its actual box
+    // before assigning a scroll offset. A hidden or provisional body can clamp
+    // that offset and publish the wrong position back to the cache.
+    const observer = new ResizeObserver(() => {
+      if (sequence !== restoreSequence || !body?.isConnected || !body.clientHeight || !body.clientWidth) return
+      const explorer = body.closest<HTMLElement>('[data-atlas-v2="explorer"]')
+      // A side panel changes Explorer width before its measured reading mode
+      // updates. Wait for the same 928px split rule used by exploration-map;
+      // restoring into the temporary full-width reader can clamp a long tab.
+      if (explorer && explorer.dataset.readingLayout !== (explorer.clientWidth < 928 ? "exclusive" : "split")) return
+      observer.disconnect()
+      if (readingObserver === observer) readingObserver = undefined
+      body.scrollTop = desiredScroll
+      scrollTop = body.scrollTop
+      setView("restored", true)
+      saveReading()
     })
+    readingObserver = observer
+    if (body) {
+      observer.observe(body)
+      const explorer = body.closest<HTMLElement>('[data-atlas-v2="explorer"]')
+      if (explorer) observer.observe(explorer)
+    }
   }))
   // Child disposal can empty or hide this body before cleanup. Persist the
   // last live position; never sample teardown geometry and replace it with zero.
-  onCleanup(() => saveReading())
+  onCleanup(() => {
+    restoreSequence++
+    readingObserver?.disconnect()
+    saveReading()
+  })
 
   return (
     <aside
@@ -113,8 +143,8 @@ export function ExplorerObjectInspector(props: {
           <Icon name="close" />
         </button>
       </header>
-      <div class="atv-inspector-body" ref={body} onScroll={(event) => {
-        if (!restored || departing) return
+      <div class="atv-inspector-body" data-reading-restored={view.restored ? "true" : "false"} ref={body} onScroll={(event) => {
+        if (!view.restored || departing) return
         scrollTop = event.currentTarget.scrollTop
         saveReading()
       }}>

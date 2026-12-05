@@ -1,4 +1,4 @@
-import { createEffect, onCleanup } from "solid-js"
+import { createEffect, onCleanup, untrack } from "solid-js"
 
 // Client rectangles include CSS magnification; scroll offsets and CSS lengths do not.
 export function elementVerticalScale(element: HTMLElement) {
@@ -76,12 +76,26 @@ export function createWorkspacePanelFocus(
     active: () => boolean
     identity: () => string | undefined
     panel: () => boolean
+    location: () => string
     place: () => string
     selectedId: () => string | undefined
   },
 ) {
   let restoreFrame = 0
-  onCleanup(() => cancelAnimationFrame(restoreFrame))
+  let restoreObserver: MutationObserver | undefined
+  let restoration: { location: string; sequence: number } | undefined
+  function cancelRestoration() {
+    cancelAnimationFrame(restoreFrame)
+    restoreFrame = 0
+    restoreObserver?.disconnect()
+    restoreObserver = undefined
+    restoration = undefined
+  }
+  onCleanup(cancelRestoration)
+  createEffect(() => {
+    const location = options.location()
+    if (restoration && restoration.location !== location) cancelRestoration()
+  })
   function rememberPanelOrigin() {
     if (options.panel()) return
     focus.opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
@@ -99,7 +113,7 @@ export function createWorkspacePanelFocus(
       0,
     )
     const bottom = Math.min(bounds.bottom, window.innerHeight)
-    return { main, top, bottom }
+    return { main, top, bottom, left: Math.max(0, bounds.left), right: Math.min(window.innerWidth, bounds.right) }
   }
   function revealInMain(element: HTMLElement, alignStart = false) {
     const area = mainViewport(element)
@@ -114,22 +128,26 @@ export function createWorkspacePanelFocus(
     const bodyElement = element.closest<HTMLElement>(".atv-inspector-body")
     const body = bodyElement?.getBoundingClientRect()
     const bounds = element.getBoundingClientRect()
-    let top = Math.max(bounds.top, area?.top ?? 0, body?.top ?? 0)
-    let bottom = Math.min(bounds.bottom, area?.bottom ?? window.innerHeight, body?.bottom ?? window.innerHeight)
+    if (!bounds.width || !bounds.height) return false
+    let top = Math.max(area?.top ?? 0, body?.top ?? 0)
+    let bottom = Math.min(area?.bottom ?? window.innerHeight, body?.bottom ?? window.innerHeight)
     const tabs = bodyElement?.querySelector<HTMLElement>(".atv-inspector-tabs")
     if (tabs && !tabs.contains(element)) {
       const tabBounds = tabs.getBoundingClientRect()
       if (tabs.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) top = Math.max(top, tabBounds.bottom)
       else bottom = Math.min(bottom, tabBounds.top)
     }
-    const left = Math.max(0, bounds.left, body?.left ?? 0)
-    const right = Math.min(window.innerWidth, bounds.right, body?.right ?? window.innerWidth)
-    const scale = elementVerticalScale(element)
-    // A long fact can exceed the reading viewport. Its visible portion, not its
-    // offscreen center or full height, determines whether the original control
-    // is still usable without moving the user's reading position.
-    if (right - left < Math.min(bounds.width, 24 * scale) - 1 || bottom - top < Math.min(bounds.height, 24 * scale) - 1) return false
-    const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2)
+    const left = Math.max(area?.left ?? 0, body?.left ?? 0)
+    const right = Math.min(area?.right ?? window.innerWidth, body?.right ?? window.innerWidth)
+    if (bounds.left < left - 1 || bounds.right > right + 1) return false
+    const visibleTop = Math.max(top, bounds.top)
+    const visibleBottom = Math.min(bottom, bounds.bottom)
+    // A control that fits must be wholly visible. Only an oversized fact can
+    // retain focus on a visible portion without moving the reading position.
+    if (bounds.height <= bottom - top + 1) {
+      if (bounds.top < top - 1 || bounds.bottom > bottom + 1) return false
+    } else if (!element.matches("[data-fact-key]") || visibleBottom - visibleTop < 44 * elementVerticalScale(element) - 1) return false
+    const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (visibleTop + visibleBottom) / 2)
     return !!hit && element.contains(hit)
   }
   function fitPanel(header: HTMLElement) {
@@ -173,15 +191,40 @@ export function createWorkspacePanelFocus(
     if (!focus.restore || !options.active() || options.panel()) return
     focus.restore = false
     const origin = focus.origin
+    const originOpener = focus.opener
+    const originSelector = focus.openerSelector
     focus.origin = undefined
-    const sequence = focus.sequence
-    cancelAnimationFrame(restoreFrame)
-    // The object reader restores its tab and scroll in a microtask when it
-    // mounts. Resolve the opener after that restoration and the next layout.
-    restoreFrame = requestAnimationFrame(() => {
+    focus.opener = undefined
+    focus.openerSelector = undefined
+    cancelRestoration()
+    const request = { location: untrack(options.location), sequence: focus.sequence }
+    restoration = request
+    // Resolve the opener after the reader restores its tab/scroll and its
+    // containing Explorer has completed the first layout measurement.
+    const restore = () => {
       restoreFrame = 0
-      if (sequence !== focus.sequence || !options.active() || options.panel()) return
+      if (restoration !== request) return
+      if (request.sequence !== focus.sequence || request.location !== options.location() || !options.active() || options.panel())
+        return cancelRestoration()
       const samePlace = !origin || origin.place === options.place()
+      const explorer = samePlace ? focus.workspace?.querySelector<HTMLElement>('[data-atlas-v2="explorer"]') : undefined
+      const readingBody = explorer?.querySelector<HTMLElement>(".atv-inspector-body[data-reading-restored]")
+      const waitingForLayout = () => (explorer && parseFloat(explorer.style.getPropertyValue("--atv-viewport-height")) === 0)
+        || readingBody?.dataset.readingRestored === "false"
+      // Returning from another surface mounts a new Explorer. Its first camera
+      // measurement can be rescheduled by fonts/resize after this frame. A zero
+      // viewport is not a usable reading layout and must not consume the opener.
+      if (waitingForLayout()) {
+        restoreObserver = new MutationObserver(() => {
+          if (restoration !== request || waitingForLayout()) return
+          restoreObserver?.disconnect()
+          restoreObserver = undefined
+          restoreFrame = requestAnimationFrame(restore)
+        })
+        if (explorer) restoreObserver.observe(explorer, { attributes: true, attributeFilter: ["style"] })
+        if (readingBody) restoreObserver.observe(readingBody, { attributes: true, attributeFilter: ["data-reading-restored"] })
+        return
+      }
       if (samePlace) origin?.positions.forEach((position) => {
         if (position.element.isConnected)
           position.element.scrollTo({ top: position.top, left: position.left, behavior: "instant" })
@@ -195,10 +238,10 @@ export function createWorkspacePanelFocus(
       const readerControl = inspector?.closest<HTMLElement>('[data-atlas-v2="inspector"]')
         ?.querySelector<HTMLElement>(".atv-inspector-top button")
       const opener =
-        samePlace && focus.opener?.isConnected && visibleInReader(focus.opener)
-          ? focus.opener : undefined
-      const restored = samePlace && focus.openerSelector
-        ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
+        samePlace && originOpener?.isConnected && visibleInReader(originOpener)
+          ? originOpener : undefined
+      const restored = samePlace && originSelector
+        ? focus.workspace?.querySelector<HTMLElement>(originSelector) : undefined
       // Opening a fact unmounts its object inspector. Return to that restored
       // context before the canvas card, which a mobile drawer can fully cover.
       const element = opener ?? (visibleInReader(restored) ? restored : undefined)
@@ -206,14 +249,13 @@ export function createWorkspacePanelFocus(
         ?? (visibleInReader(readerControl) ? readerControl : undefined)
         ?? (visibleInReader(selected) ? selected : undefined)
         ?? focus.workspace?.closest<HTMLElement>(".atw-main")
-      focus.opener = undefined
-      focus.openerSelector = undefined
+      cancelRestoration()
       element?.focus({ preventScroll: true })
-    })
+    }
+    restoreFrame = requestAnimationFrame(restore)
   }
   createEffect(() => {
-    cancelAnimationFrame(restoreFrame)
-    restoreFrame = 0
+    cancelRestoration()
     const identity = options.identity()
     const continued =
       !!identity && focus.continuation?.from === focus.identity && focus.continuation?.to === identity

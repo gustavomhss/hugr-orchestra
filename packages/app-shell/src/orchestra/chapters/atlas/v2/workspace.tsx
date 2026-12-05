@@ -485,6 +485,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     active: () => props.active !== false,
     identity: panelIdentity,
     panel,
+    location: routeHref,
     place: panelPlace,
     selectedId: () => context().selectedId,
   })

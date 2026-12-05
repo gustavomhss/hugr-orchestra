@@ -72,6 +72,7 @@ export function createExplorerMap(input: {
   let readingCamera: View | undefined
   let inspectorFocusOrigin: Element | null | undefined
   let pendingInspectorFocus = false
+  let returningFocus = false
   let drag: { pointer: number; x: number; y: number; camera: View; moved: boolean } | undefined
   let suppressClick = false
 
@@ -242,6 +243,8 @@ export function createExplorerMap(input: {
     const frame = viewport.getBoundingClientRect()
     if (input.presentation() !== "map") return bounds.left >= frame.left && bounds.right <= frame.right
       && bounds.top >= frame.top && bounds.bottom <= frame.bottom
+    if (element instanceof HTMLElement && element.classList.contains("atv-node-select"))
+      return exposedObjectButton(element, bounds)
     const area = freeFrame()
     const sx = frame.width / area.size.w || 1
     const sy = frame.height / area.size.h || 1
@@ -249,6 +252,45 @@ export function createExplorerMap(input: {
       && bounds.right <= frame.right - area.inset.right * sx
       && bounds.top >= frame.top + area.inset.top * sy
       && bounds.bottom <= frame.bottom - area.inset.bottom * sy
+  }
+
+  function exposedObjectButton(element: HTMLElement, bounds: DOMRect) {
+    // Reveal reserves a generous reading rectangle. Returning focus only needs
+    // the existing button to be exposed: empty space beside the dock is usable.
+    const clip = { left: 0, right: window.innerWidth, top: 0, bottom: window.innerHeight }
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+      const style = getComputedStyle(parent)
+      const box = parent.getBoundingClientRect()
+      const sx = box.width / (parent.offsetWidth || box.width || 1)
+      const sy = box.height / (parent.offsetHeight || box.height || 1)
+      if (parent === viewport || /auto|scroll|hidden|clip/.test(style.overflowX)) {
+        const left = box.left + parent.clientLeft * sx
+        clip.left = Math.max(clip.left, left)
+        clip.right = Math.min(clip.right, left + parent.clientWidth * sx)
+      }
+      if (parent === viewport || /auto|scroll|hidden|clip/.test(style.overflowY)) {
+        const top = box.top + parent.clientTop * sy
+        clip.top = Math.max(clip.top, top)
+        clip.bottom = Math.min(clip.bottom, top + parent.clientHeight * sy)
+      }
+    }
+    if (bounds.left < clip.left - 1 || bounds.right > clip.right + 1
+      || bounds.top < clip.top - 1 || bounds.bottom > clip.bottom + 1) return false
+    const overlays = root?.querySelectorAll<HTMLElement>(".atv-explorer-bar, .atv-map-toolbar, .atv-map-pagination, .atv-map-controls, .atv-map-camera, .atv-map-footer, .atv-inspector, .atv-reader-entry:focus-visible, .atv-map-guide[open] .atv-map-guide-content") ?? []
+    for (const overlay of overlays) {
+      if (overlay.contains(element)) continue
+      const box = overlay.getBoundingClientRect()
+      const style = getComputedStyle(overlay)
+      if (!box.width || !box.height || style.visibility === "hidden" || Number(style.opacity) === 0) continue
+      if (box.left < bounds.right && box.right > bounds.left && box.top < bounds.bottom && box.bottom > bounds.top)
+        return false
+    }
+    const x = (bounds.left + bounds.right) / 2
+    const y = (bounds.top + bounds.bottom) / 2
+    const dx = Math.min(2, bounds.width / 2)
+    const dy = Math.min(2, bounds.height / 2)
+    return ([[x, y], [bounds.left + dx, y], [bounds.right - dx, y], [x, bounds.top + dy], [x, bounds.bottom - dy]] as const)
+      .every(([x, y]) => element.contains(document.elementFromPoint(x, y)))
   }
 
   function focusInspector() {
@@ -436,7 +478,7 @@ export function createExplorerMap(input: {
   }
 
   function focusIn(event: FocusEvent) {
-    if (input.presentation() !== "map" || !viewport || !(event.target instanceof Element)) return
+    if (returningFocus || input.presentation() !== "map" || !viewport || !(event.target instanceof Element)) return
     viewport.scrollTop = 0
     viewport.scrollLeft = 0
     const node = event.target.closest<HTMLElement>("[data-node-id]")
@@ -593,6 +635,7 @@ export function createExplorerMap(input: {
     pendingInspectorFocus = false
     inspectorFocusOrigin = undefined
     cancelAnimationFrame(focusFrame)
+    if (manual) pendingReveal = undefined
     input.onClearSelection()
     focusFrame = requestAnimationFrame(() => {
       focusFrame = 0
@@ -609,7 +652,14 @@ export function createExplorerMap(input: {
         && !origin.closest(".atv-inspector") && visibleElement(origin) ? origin : undefined
       const fallback = viewport?.isConnected && input.presentation() === "map" ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
       const target = (visible ? button : undefined) ?? (id ? undefined : caption) ?? opener ?? fallback
-      target?.focus({ preventScroll: true })
+      // The return itself is not a request to reveal the object again. In
+      // particular, preserve a deliberate camera beside overlapping chrome.
+      returningFocus = true
+      try {
+        target?.focus({ preventScroll: true })
+      } finally {
+        returningFocus = false
+      }
     })
   }
 
