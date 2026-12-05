@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P03","runId":"47578175283","runAttempt":"1","commandId":21,"taskId":"T2","action":"snapshot"}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P03","runId":"47578175283","runAttempt":"1","commandId":22,"taskId":"T2","action":"click","target":{"by":"text","name":"Importações e usos observados","exact":true}}
