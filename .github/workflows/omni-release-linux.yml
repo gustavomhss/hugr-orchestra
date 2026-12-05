@@ -11,12 +11,17 @@ on:
         description: Run only the Linux binding proof
         type: boolean
         default: false
+      pack_only:
+        description: Run only the npm package proofs
+        type: boolean
+        default: false
 permissions:
   contents: read
 env:
   HUGR_PROOF_HEAD: ${{ inputs.candidate_sha }}
 jobs:
   linux-binding:
+    if: ${{ !inputs.pack_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     defaults:
@@ -36,7 +41,7 @@ jobs:
           node scripts/surface-check/binding.mjs
           node --test scripts/surface-check/surface.test.mjs
   macos-runner:
-    if: ${{ !inputs.binding_only }}
+    if: ${{ !inputs.binding_only && !inputs.pack_only }}
     runs-on: macos-15
     timeout-minutes: 6
     steps:
@@ -96,10 +101,63 @@ jobs:
           const archive = 'gmhs-hugr-omni-win32-x64-msvc-0.1.0.tgz';
           const opts = { cwd: 'dist/npm/tarballs', encoding: 'utf8' };
           const verbose = execFileSync('tar', ['-tvzf', archive], opts);
-          const names = execFileSync('tar', ['-tzf', archive], opts).trim().split(/\r?\n/).sort();
+          const names = execFileSync('tar', ['-tzf', archive], opts).replace(/\r?\n$/, '').split(/\r?\n/).sort();
           assert.match(verbose, /\r\n/);
           assert.notDeepEqual(verbose.trim().split('\n').map(line => line.split(/\s+/).at(-1)).sort(), names);
           assert.deepEqual(verbose.trim().split(/\r?\n/).map(line => line.trim().split(/\s+/).at(-1)).sort(), names);
           console.log('Native Windows tar reproduced the CRLF listing and both archives passed the packer');
           '@ | node --input-type=module
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  linux-pack-names:
+    if: ${{ inputs.pack_only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.5
+      - name: Reject an archive member with an extra trailing space
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+          work="$(mktemp -d "$RUNNER_TEMP/omni-pack-review.XXXXXX")"
+          node bindings/node/npm/pack.mjs "$work/positive" --main-only
+          export OMNI_REAL_TAR="$(command -v tar)"
+          export OMNI_WRONG_TARBALL="$work/wrong.tgz"
+          python3 - "$work/positive/tarballs/hugr-omni-0.1.0.tgz" "$OMNI_WRONG_TARBALL" <<'PY'
+          import sys
+          import tarfile
+
+          renamed = 0
+          with tarfile.open(sys.argv[1], "r:gz") as source, tarfile.open(sys.argv[2], "w:gz") as out:
+              for entry in source:
+                  content = source.extractfile(entry) if entry.isfile() else None
+                  if entry.name == "package/cli/main.cjs":
+                      entry.name += " "
+                      entry.pax_headers.pop("path", None)
+                      renamed += 1
+                  out.addfile(entry, content)
+          assert renamed == 1
+          PY
+          "$OMNI_REAL_TAR" -tzf "$OMNI_WRONG_TARBALL" | grep -Fx 'package/cli/main.cjs '
+          mkdir "$work/bin"
+          cat > "$work/bin/tar" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            -tzf|-tvzf) exec "$OMNI_REAL_TAR" "$1" "$OMNI_WRONG_TARBALL" ;;
+          esac
+          exec "$OMNI_REAL_TAR" "$@"
+          SH
+          chmod +x "$work/bin/tar"
+          if PATH="$work/bin:$PATH" node bindings/node/npm/pack.mjs "$work/negative" --main-only >"$work/negative.log" 2>&1; then
+            echo "Packer accepted the wrong member name"
+            exit 1
+          fi
+          grep -F 'hugr-omni-0.1.0.tgz: unexpected contents' "$work/negative.log"
