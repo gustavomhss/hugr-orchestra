@@ -1,5 +1,5 @@
 import { createEffect, onCleanup, onMount } from "solid-js"
-import { createStore } from "solid-js/store"
+import { createStore, reconcile } from "solid-js/store"
 import { nextExplorerNode } from "./exploration"
 import { elementVerticalScale } from "./workspace-panel-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
@@ -298,9 +298,14 @@ export function createExplorerMap(input: {
           edge.id === input.selectedRelation() || edge.from === input.selection() || edge.to === input.selection(),
       })
     }
+    // Geometry can settle after a connector receives focus. Keep its keyed
+    // identity so updating the path does not replace the keyboard target.
     setView(
       "paths",
-      paths.sort((a, b) => Number(b.selected) - Number(a.selected) || a.id.localeCompare(b.id)).slice(0, 64),
+      reconcile(
+        paths.sort((a, b) => Number(b.selected) - Number(a.selected) || a.id.localeCompare(b.id)).slice(0, 64),
+        { key: "id" },
+      ),
     )
     finishMeasure()
   }

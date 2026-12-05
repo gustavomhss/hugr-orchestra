@@ -41,17 +41,24 @@ export async function exploreFactSource(h: CaptureHarness) {
     impact: SYNTHETIC.anchor,
   })
   await expect(relation).toHaveCount(1)
-  const relationId = await relation.getAttribute("data-relation-id")
-  expect(relationId).toBeTruthy()
+  const relationId = JSON.stringify(["depends-on", SYNTHETIC.component, SYNTHETIC.anchor])
+  await expect(relation).toHaveAttribute("data-relation-id", relationId)
   await relation.focus()
+  await expect(relation).toBeFocused()
   await page.keyboard.press("Enter")
-  await expect(h.surface("relation-inspector")).toHaveAttribute(
-    "data-selected-relation",
-    relationId!,
-  )
-  const relationHeading = h.surface("relation-inspector").getByRole("heading", { name: "Detalhes da relação", exact: true })
+  const relationInspector = h.surface("relation-inspector")
+  await expect(relationInspector).toHaveAttribute("data-selected-relation", relationId)
+  await expect(relationInspector.locator(".atv-relation-direction .atv-relation-endpoint code"))
+    .toHaveText([SYNTHETIC.component, SYNTHETIC.anchor])
+  const relationHeading = relationInspector.getByRole("heading", { name: "Detalhes da relação", exact: true })
   await expect(relationHeading).toBeFocused()
-  h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
+  h.identities({
+    scope: SYNTHETIC.scope,
+    object: null,
+    relation: relationId,
+    target: SYNTHETIC.scope,
+    impact: SYNTHETIC.anchor,
+  })
   const mapNames = () => explorer.locator(".atv-lane article[data-node-id]").evaluateAll((cards) =>
     cards.map((card) => {
       const lane = card.closest(".atv-lane-nodes")!
@@ -99,8 +106,10 @@ export async function exploreFactSource(h: CaptureHarness) {
       method: "After relation focus and readiness; before capture; no corrective scrolling",
       cards: await mapNames(),
       scope: SYNTHETIC.scope,
-      object: SYNTHETIC.anchor,
+      object: null,
+      endpoints: { from: SYNTHETIC.component, to: SYNTHETIC.anchor },
       target: SYNTHETIC.scope,
+      impact: SYNTHETIC.anchor,
     }, null, 2),
     contentType: "application/json",
   })

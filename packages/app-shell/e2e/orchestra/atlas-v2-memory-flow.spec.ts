@@ -169,6 +169,14 @@ test("Atlas 2 memory origin identifies its record without offering a directory a
     const origin = record.locator(".atk-record-origin")
     await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
     await origin.locator(":scope > summary").click()
+    const collection = origin.locator('[data-memory-origin-field="locator"]')
+    await expect(collection.locator("[data-path-name]")).toHaveText("task")
+    const collectionDetails = collection.locator(".atk-origin-identity")
+    const collectionSummary = collectionDetails.locator(":scope > summary")
+    await expect(collectionDetails).toHaveJSProperty("open", false)
+    await collectionSummary.focus()
+    await collectionSummary.press("Enter")
+    await expect(collectionDetails).toHaveJSProperty("open", true)
     await expect(origin.getByText(".atlas/members/backend/memory/task/", { exact: true })).toBeVisible()
     await expect(origin.getByRole("button", { name: "Abrir fonte", exact: true })).toHaveCount(0)
     await expect(origin.getByRole("button", { name: "Ler arquivo atual", exact: true })).toHaveCount(0)
@@ -188,6 +196,9 @@ test("Atlas 2 memory origin identifies its record without offering a directory a
         { exact: true },
       ),
     ).toBeVisible()
+    await collectionSummary.focus()
+    await collectionSummary.press("Enter")
+    await expect(collectionDetails).toHaveJSProperty("open", false)
     h.identities({
       checkpoint: "synthetic-checkpoint-1",
       source: null,
