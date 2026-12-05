@@ -1,0 +1,24 @@
+name: SOL Native Mac package verification
+run-name: ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        required: true
+        type: string
+      request_b64:
+        required: true
+        type: string
+      snapshot_commit:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  require-qualified-ref:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Require the qualified campaign workflow
+        run: |
+          echo 'Dispatch the reviewed sol-mac-native ref; dev only registers the manual entrypoint.' >&2
+          exit 1

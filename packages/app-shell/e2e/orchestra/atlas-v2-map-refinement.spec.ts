@@ -86,6 +86,17 @@ test("Atlas Map preserves a visible selection and shows both ends of a selected 
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     await captureMap(page, testInfo, "before-selection", variant, insideIds)
     await expect.poll(async () => (await observeMap(page, insideIds)).cards.every((card) => card.completeCard && card.completeName)).toBe(true)
+    await expect(explorer.locator("svg.atv-connectors path.atv-relation-line")).toHaveCount(3)
+    await testInfo.attach("atlas-map-wire-clearance.json", {
+      contentType: "application/json",
+      body: JSON.stringify({
+        method: "Sample rendered dependency paths in screen coordinates and compare against unrelated card interiors.",
+        crossings: await crossedCards(page),
+      }, null, 2),
+    })
+    await expect.poll(() => crossedCards(page), {
+      message: "Dependency connectors cannot pass through the interior of an unrelated object card",
+    }).toEqual([])
     const before = await observeMap(page, insideIds)
     await node(explorer, SYNTHETIC.component).click()
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.component)
@@ -133,12 +144,28 @@ test("Atlas Map preserves a visible selection and shows both ends of a selected 
     for (const width of [1024, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await expect(relationInspector).toHaveAttribute("data-selected-relation", relationId)
+      await captureMap(page, testInfo, `relation-resize-${width}`, { ...variant, width }, insideIds)
       await expect.poll(async () => pageBounds(await observeMap(page, insideIds))).toEqual({
         documentFits: true,
         mainFits: true,
         workspaceFits: true,
       })
-      await captureMap(page, testInfo, `relation-resize-${width}`, { ...variant, width }, insideIds)
+      await expect.poll(async () => {
+        const reading = await observeMap(page, [SYNTHETIC.component, SYNTHETIC.anchor])
+        const [source, target] = reading.cards
+        const union = {
+          width: Math.max(source.rect.right, target.rect.right) - Math.min(source.rect.left, target.rect.left),
+          height: Math.max(source.rect.bottom, target.rect.bottom) - Math.min(source.rect.top, target.rect.top),
+        }
+        const fits = union.width <= reading.readingArea.width + 1 && union.height <= reading.readingArea.height + 1
+        return {
+          sourceReadable: source.completeCard && source.completeName,
+          bothReadableWhenTheyFit: !fits || (target.completeCard && target.completeName),
+        }
+      }, { message: "Resize preserves a readable relation origin and both endpoints whenever their union fits the visible map area" }).toEqual({
+        sourceReadable: true,
+        bothReadableWhenTheyFit: true,
+      })
       h.identities({ scope: SYNTHETIC.scope, object: null, relation: relationId, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
     }
     h.healthy([])
@@ -207,12 +234,25 @@ test("Atlas Map retains keyboard, search, list and semantic-detail identities @p
     const results = h.surface("explorer-search")
     await expect(results.locator(`article[data-node-id="${SYNTHETIC.scope}/v2/workspace.tsx"]`)).toBeVisible()
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.component)
+    const found = results.locator(`article[data-node-id="${SYNTHETIC.scope}/v2/workspace.tsx"] button.atv-node-select`)
+    await found.focus()
+    await page.keyboard.press("Space")
+    await expect(inspector).toHaveAttribute("data-selected-id", `${SYNTHETIC.scope}/v2/workspace.tsx`)
+    await expect(inspector.getByRole("heading", { name: "workspace.tsx", exact: true })).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(inspector).toHaveCount(0)
+    await expect(found).toBeFocused()
+    await expect(search).toHaveValue("workspace.tsx")
     await search.fill("map-refinement-no-such-object")
     await expect(results.locator("article[data-node-id]")).toHaveCount(0)
     await expect(results.locator(".atv-read-state")).toBeVisible()
     await explorer.getByRole("button", { name: "Limpar filtro", exact: true }).click()
     await expect(results).toHaveCount(0)
     await expect(explorer.locator(".atv-lane-inside article[data-node-id]")).toHaveCount(3)
+
+    await node(explorer, SYNTHETIC.component).focus()
+    await page.keyboard.press("Space")
+    await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.component)
 
     for (const detail of ["overview", "detail", "standard"] as const) {
       await setDetail(explorer, detail)
@@ -268,7 +308,7 @@ test("Atlas Map returns to its reading location and page after entering a dense 
     await expect(explorer.getByRole("heading", { name: "zz-map-reading-67", level: 1, exact: true })).toBeVisible()
     await expect(inside.locator("article[data-node-id]")).toHaveCount(1)
     await expect(node(explorer, `${branch}/index.ts`)).toBeEnabled()
-    h.identities({ scope: branch, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
+    h.identities({ scope: branch, target: branch, impact: SYNTHETIC.consumer })
     await explorer.getByRole("button", { name: "Subir um escopo", exact: true }).click()
     await expect(inside.locator("article[data-node-id]")).toHaveCount(35)
     await expect(pagination).toContainText("37–71 de 71")
@@ -289,7 +329,72 @@ test("Atlas Map returns to its reading location and page after entering a dense 
         contract: "Same page, semantic detail and visible reading identity. Exact pixel offsets may change when the inspector closes.",
       }, null, 2),
     })
-    h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
+    h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, impact: SYNTHETIC.consumer })
+    h.healthy([])
+    completed = true
+  } finally {
+    try { await h.finish(completed) } finally {
+      try { await page.close() } finally { await fixture.dispose() }
+    }
+  }
+})
+
+test("Atlas Map keeps a mobile keyboard inspection and its return in the reading viewport @production-channel", async ({ page }, testInfo) => {
+  requireProductionCI(testInfo)
+  const variant = { width: 390, height: 900, theme: "light" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, testInfo, fixture, variant)
+  let completed = false
+  try {
+    await h.go("explore", { target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
+    const explorer = h.surface("explorer")
+    const select = node(explorer, SYNTHETIC.anchor)
+    const ancestors = explorer.locator("details.atv-breadcrumb-ancestors")
+    const summary = ancestors.locator("summary")
+    await expect(ancestors).toHaveJSProperty("open", false)
+    await summary.focus()
+    await page.keyboard.press("Enter")
+    await expect(ancestors).toHaveJSProperty("open", true)
+    const packages = ancestors.getByRole("button", { name: "packages", exact: true })
+    await expect(packages).toBeVisible()
+    await expect(packages).toBeInViewport({ ratio: 1 })
+    await packages.focus()
+    await page.keyboard.press("Escape")
+    await expect(ancestors).toHaveJSProperty("open", false)
+    await expect(summary).toBeFocused()
+    h.identities({ scope: SYNTHETIC.scope, object: null, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
+    await expect(select).toBeEnabled()
+    await select.focus()
+    await expect(select).toBeFocused()
+    await page.keyboard.press("Space")
+    const inspector = h.surface("inspector")
+    const heading = inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })
+    const close = inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true })
+    await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+    await expect(heading).toBeFocused()
+    await captureMap(page, testInfo, "mobile-keyboard-inspect", variant, insideIds)
+    await expect(heading).toBeInViewport({ ratio: 1 })
+    await expect(close).toBeInViewport({ ratio: 1 })
+    h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
+    await page.keyboard.press("Escape")
+    await expect(inspector).toHaveCount(0)
+    await expect(select).toBeFocused()
+    await captureMap(page, testInfo, "mobile-keyboard-return", variant, insideIds)
+    await expect.poll(async () => {
+      const selected = (await observeMap(page, [SYNTHETIC.anchor])).cards[0]
+      return selected.completeCard && selected.completeName
+    }, { message: "Closing the mobile inspector returns focus to a readable card without a capture helper scrolling it" }).toBe(true)
+    await select.click()
+    await expect(heading).toBeFocused()
+    await captureMap(page, testInfo, "mobile-pointer-inspect", variant, insideIds)
+    await expect(heading).toBeInViewport({ ratio: 1 })
+    await expect(close).toBeInViewport({ ratio: 1 })
+    await close.click()
+    await expect(inspector).toHaveCount(0)
+    await expect(select).toBeFocused()
+    await expect.poll(async () => (await observeMap(page, [SYNTHETIC.anchor])).cards[0].completeCard).toBe(true)
+    h.identities({ scope: SYNTHETIC.scope, object: null, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
     h.healthy([])
     completed = true
   } finally {
@@ -392,8 +497,8 @@ function denseMapSnapshot() {
       nodes: [...catalog.nodes, ...nodes],
       edges: [
         ...catalog.edges,
-        ...nodes.map((node) => ({ from: node.parentId, to: node.id, relation: "contains" as const, source: "git-index" })),
-        ...branches.map((branch) => ({ from: `${branch.id}/index.ts`, to: SYNTHETIC.anchor, relation: "depends-on" as const, source: "code-index" })),
+        ...nodes.map((node) => ({ from: node.parentId, to: node.id, relation: "contains" as const, source: "git-index" as const })),
+        ...branches.map((branch) => ({ from: `${branch.id}/index.ts`, to: SYNTHETIC.anchor, relation: "depends-on" as const, source: "code-index" as const })),
       ],
       coverage: {
         ...catalog.coverage,
@@ -418,6 +523,38 @@ function denseMapSnapshot() {
       [SYNTHETIC.anchor]: (syntheticSnapshot.dependentCount[SYNTHETIC.anchor] ?? 0) + branches.length,
     },
   }
+}
+
+async function crossedCards(page: Page) {
+  return page.evaluate(() => {
+    const explorer = document.querySelector<HTMLElement>('[data-atlas-v2="explorer"]')!
+    const cards = [...explorer.querySelectorAll<HTMLElement>(".atv-lane article[data-node-id]")]
+      .map((card) => ({ id: card.dataset.nodeId!, box: card.getBoundingClientRect() }))
+    return [...explorer.querySelectorAll<SVGGElement>("svg.atv-connectors g[data-relation-id]")].flatMap((group) => {
+      const relationId = group.dataset.relationId!
+      const identity: unknown = JSON.parse(relationId)
+      if (!Array.isArray(identity) || identity[0] !== "depends-on") return []
+      const unrelated = cards.filter((card) => card.id !== identity[1] && card.id !== identity[2])
+      const path = group.querySelector<SVGPathElement>("path.atv-relation-line")!
+      const transform = path.getScreenCTM()!
+      const length = path.getTotalLength()
+      const crossed = new Map<string, { relationId: string; card: string; x: number; y: number }>()
+      // This observes the painted SVG, independently of how the application
+      // routes it. Two-pixel sampling detects an interior crossing; the small
+      // inset excludes the card's border and subpixel contact with its edge.
+      for (let distance = 0; distance <= length; distance += 2) {
+        const point = path.getPointAtLength(distance)
+        const screen = new DOMPoint(point.x, point.y).matrixTransform(transform)
+        for (const card of unrelated) {
+          if (crossed.has(card.id)) continue
+          if (screen.x <= card.box.left + 2 || screen.x >= card.box.right - 2 ||
+              screen.y <= card.box.top + 2 || screen.y >= card.box.bottom - 2) continue
+          crossed.set(card.id, { relationId, card: card.id, x: screen.x, y: screen.y })
+        }
+      }
+      return [...crossed.values()]
+    })
+  })
 }
 
 async function readConnector(page: Page) {
@@ -496,11 +633,24 @@ async function observeMap(page: Page, ids: readonly string[]) {
     }
     const within = (box: { left: number; right: number; top: number; bottom: number; width: number; height: number }, area: ReturnType<typeof clip>) =>
       box.width > 0 && box.height > 0 && box.left >= area.left - 1 && box.right <= area.right + 1 && box.top >= area.top - 1 && box.bottom <= area.bottom + 1
+    const scrollBounds = rect(scroller)
+    const scrollClip = clip(scroller)
+    const scaleX = scrollBounds.width / scroller.offsetWidth || 1
+    const scaleY = scrollBounds.height / scroller.offsetHeight || 1
+    const startX = scrollBounds.left + scroller.clientLeft * scaleX
+    const startY = scrollBounds.top + scroller.clientTop * scaleY
+    const readingArea = {
+      left: Math.max(scrollClip.left, startX),
+      right: Math.min(scrollClip.right, startX + scroller.clientWidth * scaleX),
+      top: Math.max(scrollClip.top, startY),
+      bottom: Math.min(scrollClip.bottom, startY + scroller.clientHeight * scaleY),
+    }
     return {
       viewport: { width: innerWidth, height: innerHeight },
       documentWidth: document.documentElement.scrollWidth,
       workspace: rect(workspace),
       main: { ...rect(main), clientWidth: main.clientWidth, scrollWidth: main.scrollWidth, scrollTop: main.scrollTop },
+      readingArea: { ...readingArea, width: Math.max(0, readingArea.right - readingArea.left), height: Math.max(0, readingArea.bottom - readingArea.top) },
       scroll: { top: scroller.scrollTop, left: scroller.scrollLeft, height: scroller.clientHeight, width: scroller.clientWidth, contentHeight: scroller.scrollHeight },
       lanes: [...explorer.querySelectorAll<HTMLElement>(".atv-lane-nodes")].map((lane) => ({
         name: lane.closest(".atv-lane")?.className,

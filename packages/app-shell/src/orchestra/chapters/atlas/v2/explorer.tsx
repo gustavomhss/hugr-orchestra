@@ -100,21 +100,27 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
       if (element instanceof HTMLElement || element instanceof SVGElement) relationOpener = element
     }
     props.onSelectRelation ? props.onSelectRelation(id) : setView("relation", id)
-    if (keyboard && id) map.focusInspector()
+    if (id) keyboard ? map.focusInspector() : map.focusStackedInspector()
   }
 
   function closeRelation() {
+    const edge = selectedEdge()
     selectRelation(undefined)
     queueMicrotask(() => {
-      if (relationOpener?.isConnected) return relationOpener.focus({ preventScroll: true })
+      if (relationOpener?.isConnected) {
+        const returnToEdge = edge && relationOpener.matches("[data-relation-id]")
+        if (edge && returnToEdge) map.revealNodes([edge.from, edge.to])
+        return relationOpener.focus({ preventScroll: !!returnToEdge })
+      }
       if (props.selection) return map.focusInspector()
-      relationButton?.focus({ preventScroll: true })
+      relationButton?.focus()
     })
   }
 
   function selectNode(id: string) {
     if (!props.onSelectRelation) setView("relation", undefined)
     props.onSelect(id)
+    map.focusStackedInspector()
   }
 
   function drill(id: string) {
@@ -291,9 +297,46 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
       <header class="atv-page-head">
         <div class="atv-page-heading">
           <nav class="atv-breadcrumb" aria-label={language.t("orchestra.atlas.v2.breadcrumb")}>
+            <Show when={props.breadcrumbs.length > 2}>
+              <details
+                class="atv-breadcrumb-ancestors"
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape" || !event.currentTarget.open) return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  event.currentTarget.open = false
+                  event.currentTarget.querySelector("summary")?.focus({ preventScroll: true })
+                }}
+              >
+                <summary
+                  aria-label={language.t("orchestra.atlas.v2.breadcrumb")}
+                  title={language.t("orchestra.atlas.v2.breadcrumb")}
+                >
+                  <span aria-hidden="true">…</span>
+                  <Icon name="chev" />
+                </summary>
+                <div class="atv-breadcrumb-menu">
+                  <For each={props.breadcrumbs.slice(0, -2)}>
+                    {(node) => (
+                      <button
+                        type="button"
+                        title={node.path || node.id}
+                        onClick={(event) => {
+                          const details = event.currentTarget.closest("details")
+                          if (details) details.open = false
+                          drill(node.id)
+                        }}
+                      >
+                        {node.title}
+                      </button>
+                    )}
+                  </For>
+                </div>
+              </details>
+            </Show>
             <For each={props.breadcrumbs}>
               {(node, index) => (
-                <>
+                <span class="atv-breadcrumb-part" data-tail={index() >= props.breadcrumbs.length - 2 ? "true" : "false"}>
                   <Show when={index() > 0}>
                     <Icon name="arrow" />
                   </Show>
@@ -302,7 +345,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                       {node.title}
                     </button>
                   </Show>
-                </>
+                </span>
               )}
             </For>
           </nav>
