@@ -30,6 +30,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     relation: undefined as string | undefined,
     pages: { consumers: 0, inside: 0, dependencies: 0 },
     searchPage: 0,
+    activeNode: undefined as string | undefined,
   })
   const filter = () => props.filter ?? view.filter
   const presentation = () => props.presentation ?? view.presentation
@@ -44,6 +45,21 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
   )
   const relations = () => projection().relations
   const selectedEdge = createMemo(() => relations().find((edge) => edge.id === selectedRelation()))
+  const selectedNode = () => view.activeNode ?? props.selection?.node.id
+  const mapNodes = createMemo(() => {
+    const candidates = (["inside", "consumers", "dependencies"] as const).flatMap((name) =>
+      explorerPage(props[name], view.pages[name]).items.map((node) => ({ node, id: node.id, lane: name })),
+    )
+    // A cyclic dependency may appear at both boundaries; one object keeps one position in the map.
+    return candidates.filter((item, index) => candidates.findIndex((other) => other.id === item.id) === index)
+  })
+  createEffect(() => {
+    props.scope.id
+    setView("activeNode", undefined)
+  })
+  createEffect(() => {
+    if (props.selection) setView("activeNode", props.selection.node.id)
+  })
   const searching = () => !!filter().trim()
   const search = createMemo(() => searchExplorerNodes(props.catalogNodes ?? visible(), props.scope.id, filter()))
   const searchPage = createMemo(() => explorerPage(search(), view.searchPage, 12))
@@ -53,6 +69,8 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     setView("searchPage", 0)
   })
   const target = () => props.preparationTarget ?? props.scope
+  const paginatedLanes = createMemo(() => (["consumers", "inside", "dependencies"] as const)
+    .filter((name) => explorerPage(props[name], view.pages[name]).last > 0))
   const boundaries = () =>
     props.consumers.length
       ? props.dependencies.length
@@ -64,19 +82,24 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
   const map = createExplorerMap({
     scope: () => props.scope.id,
     revision: () => props.read.revision,
-    selection: () => props.selection?.node.id,
+    selection: selectedNode,
+    nodes: mapNodes,
+    inspecting: () => !!props.selection || !!selectedRelation(),
     selectedRelation,
     presentation,
     detailLevel,
     relations,
     pages: () => view.pages,
     onRestorePages: (pages) => setView("pages", pages),
+    onRestoreSelection: (id) => setView("activeNode", id),
     onRestoreDetail: (level) => {
-      if (!props.onChangeDetailLevel) setView("detailLevel", level)
+      if (level === detailLevel()) return
+      props.onChangeDetailLevel ? props.onChangeDetailLevel(level) : setView("detailLevel", level)
     },
     onClearSelection: props.onClearSelection,
     viewportCache: props.viewportCache,
   })
+  const zoomPercent = () => map.view.camera.k < 0.01 ? Math.round(map.view.camera.k * 1000) / 10 : Math.round(map.view.camera.k * 100)
 
   function changeFilter(value: string) {
     if (!searching()) map.remember()
@@ -118,13 +141,26 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
   }
 
   function selectNode(id: string) {
+    setView("activeNode", id)
     if (!props.onSelectRelation) setView("relation", undefined)
     props.onSelect(id)
     map.focusStackedInspector()
   }
 
+  function selectCanvasNode(id: string) {
+    setView("activeNode", id)
+    if (selectedRelation()) selectRelation(undefined)
+    if (props.selection) props.onClearSelection()
+  }
+
+  function inspectCanvasNode(id: string) {
+    selectNode(id)
+    map.focusInspector()
+  }
+
   function drill(id: string) {
     map.remember()
+    setView("activeNode", undefined)
     if (!props.onSelectRelation) setView("relation", undefined)
     props.onDrill(id)
   }
@@ -185,7 +221,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
               <ExplorerNodeCard
                 node={node}
                 scopePath={props.scope.path || props.scope.id}
-                selected={props.selection?.node.id === node.id}
+                selected={selectedNode() === node.id}
                 related={selectedEdge()?.from === node.id || selectedEdge()?.to === node.id}
                 detailLevel={presentation() === "list" ? "standard" : detailLevel()}
                 presentation={presentation()}
@@ -252,7 +288,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
               <ExplorerNodeCard
                 node={result.node}
                 scopePath={props.scope.path}
-                selected={props.selection?.node.id === result.node.id}
+                selected={selectedNode() === result.node.id}
                 detailLevel="detail"
                 owners={props.getDetail?.(result.node.id)?.owners}
                 onSelect={selectNode}
@@ -433,7 +469,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
               <input
                 type="search"
                 aria-label={language.t("orchestra.atlas.v2.filter")}
-                placeholder={language.t("orchestra.atlas.v2.filter")}
+                placeholder={language.t("orchestra.atlas.exploration.canvas.search")}
                 value={filter()}
                 onInput={(event) => changeFilter(event.currentTarget.value)}
               />
@@ -450,6 +486,16 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
             <Show when={!searching()}>
               <div class="atv-explorer-controls">
                 <Show when={presentation() === "map"}>
+                  <details class="atv-map-options" onKeyDown={(event) => {
+                    if (event.key !== "Escape") return
+                    event.preventDefault()
+                    event.stopPropagation()
+                    event.currentTarget.open = false
+                    event.currentTarget.querySelector("summary")?.focus({ preventScroll: true })
+                  }}>
+                    <summary aria-label={language.t("orchestra.atlas.exploration.detail.label")} title={language.t("orchestra.atlas.exploration.detail.label")}>
+                    <Icon name="adjust" />
+                    </summary>
                   <label class="atv-map-detail">
                     <span>{language.t("orchestra.atlas.exploration.detail.label")}</span>
                     <select
@@ -472,6 +518,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                       </For>
                     </select>
                   </label>
+                  </details>
                 </Show>
                 <button
                   type="button"
@@ -481,17 +528,8 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                   onClick={(event) => selectRelation(selectedRelation() ? undefined : "all", event.detail === 0)}
                 >
                   <Icon name="relations" />
-                  {language.t("orchestra.atlas.exploration.relations.title")}
+                  <span class="atv-control-label">{language.t("orchestra.atlas.exploration.relations.title")}</span>
                   <span>{relations().length}</span>
-                </button>
-                <button
-                  type="button"
-                  class="atv-explorer-frame"
-                  aria-label={language.t("orchestra.atlas.exploration.frame")}
-                  title={language.t("orchestra.atlas.exploration.frame")}
-                  onClick={map.resetViewport}
-                >
-                  <Icon name="expand" />
                 </button>
               </div>
             </Show>
@@ -516,15 +554,54 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
             }
           >
             <Show when={!searching()} fallback={searchResults()}>
-              <div class="atv-canvas-scroll" data-presentation={presentation()} onScroll={map.onScroll}>
+              <div
+                class="atv-canvas-scroll"
+                data-presentation={presentation()}
+                data-ready={map.view.ready ? "true" : "false"}
+                data-panning={map.view.panning ? "true" : "false"}
+                data-camera-k={map.view.camera.k}
+                data-camera-x={map.view.camera.x}
+                data-camera-y={map.view.camera.y}
+                ref={map.registerViewport}
+                tabindex={presentation() === "map" ? 0 : undefined}
+                aria-label={language.t("orchestra.atlas.v2.map.aria")}
+                aria-description={language.t(presentation() === "map"
+                  ? "orchestra.atlas.exploration.canvas.keyboard"
+                  : "orchestra.atlas.exploration.keyboard")}
+                onPointerDown={map.onPointerDown}
+                onPointerMove={map.onPointerMove}
+                onPointerUp={map.onPointerUp}
+                onPointerCancel={map.onPointerCancel}
+                onScroll={map.onScroll}
+                onKeyDown={(event) => {
+                  if (presentation() === "map" && event.key.toLowerCase() === "i" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                    const article = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-node-id]") : undefined
+                    if (article?.dataset.nodeId) {
+                      event.preventDefault()
+                      inspectCanvasNode(article.dataset.nodeId)
+                      return
+                    }
+                  }
+                  map.onKeyDown(event)
+                }}
+                style={{
+                  "--atmap-pan-x": `${map.view.camera.x}px`,
+                  "--atmap-pan-y": `${map.view.camera.y}px`,
+                  "--atmap-zoom": map.view.camera.k,
+                }}
+              >
                 <div
                   class="atv-canvas"
-                  data-boundaries={boundaries()}
+                  data-boundaries={presentation() === "list" ? boundaries() : undefined}
+                  data-ready={map.view.ready ? "true" : "false"}
                   ref={map.registerCanvas}
                   role="group"
                   aria-label={language.t("orchestra.atlas.v2.map.aria")}
-                  aria-description={language.t("orchestra.atlas.exploration.keyboard")}
-                  onKeyDown={map.onKeyDown}
+                  style={presentation() === "map" ? {
+                    width: `${map.view.worldWidth}px`,
+                    height: `${map.view.worldHeight}px`,
+                    transform: `translate(${map.view.camera.x}px, ${map.view.camera.y}px) scale(${map.view.camera.k})`,
+                  } : undefined}
                 >
                   <Show when={presentation() === "map"}>
                     <svg class="atv-connectors" aria-label={language.t("orchestra.atlas.exploration.relations.title")}>
@@ -568,6 +645,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                       </For>
                     </svg>
                   </Show>
+                  <Show when={presentation() === "map"} fallback={<>
                   <Show when={props.consumers.length}>{lane("consumers", props.consumers)}</Show>
                   <div class="atv-scope-boundary">
                     <div class="atv-scope-caption" ref={map.registerScope}>
@@ -590,8 +668,73 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                     {lane("inside", props.inside)}
                   </div>
                   <Show when={props.dependencies.length}>{lane("dependencies", props.dependencies)}</Show>
+                  </>}>
+                    <For each={mapNodes()}>
+                      {(item) => (
+                        <div
+                          class="atv-map-positioned-node"
+                          data-layout-node={item.id}
+                          data-lane={item.lane}
+                          style={map.nodeStyle(item.id)}
+                        >
+                          <ExplorerNodeCard
+                            node={item.node}
+                            scopePath={props.scope.path || props.scope.id}
+                            selected={selectedNode() === item.id}
+                            related={selectedEdge()?.from === item.id || selectedEdge()?.to === item.id}
+                            detailLevel={detailLevel()}
+                            presentation="map"
+                            owners={props.getDetail?.(item.id)?.owners}
+                            onSelect={selectCanvasNode}
+                            onInspect={inspectCanvasNode}
+                            onDrill={drill}
+                            register={(element) => map.registerNode(item.lane, item.id, element)}
+                          />
+                        </div>
+                      )}
+                    </For>
+                  </Show>
                 </div>
               </div>
+              <Show when={presentation() === "map"}>
+                <Show when={paginatedLanes().length}>
+                <div class="atv-map-pagination">
+                  <For each={paginatedLanes()}>
+                    {(name) => (
+                      <div data-map-pagination={name}>
+                        <span>{name === "inside" ? props.scope.title : language.t(name === "consumers" ? "orchestra.atlas.v2.consumers" : "orchestra.atlas.v2.dependencies")}</span>
+                        <ExplorerPagination
+                          page={explorerPage(props[name], view.pages[name])}
+                          onChange={(next) => {
+                            setView("pages", name, next)
+                            map.startLane(name)
+                          }}
+                        />
+                      </div>
+                    )}
+                  </For>
+                </div>
+                </Show>
+                <div class="atv-map-camera" role="group" aria-label={language.t("orchestra.atlas.exploration.canvas.navigation")}>
+                  <button type="button" onClick={() => map.zoom(1 / 1.2)} aria-label={language.t("orchestra.workflows.canvas.zoomOut")} title={language.t("orchestra.workflows.canvas.zoomOut")}>
+                    <Icon name="minus" />
+                  </button>
+                  <output aria-label={language.t("orchestra.atlas.exploration.canvas.zoom", { percent: zoomPercent() })}>
+                    {zoomPercent()}%
+                  </output>
+                  <button type="button" onClick={() => map.zoom(1.2)} aria-label={language.t("orchestra.workflows.canvas.zoomIn")} title={language.t("orchestra.workflows.canvas.zoomIn")}>
+                    <Icon name="plus" />
+                  </button>
+                  <span class="atv-map-camera-divider" aria-hidden="true" />
+                  <button type="button" class="atv-map-fit" onClick={map.resetViewport} aria-label={language.t("orchestra.atlas.exploration.canvas.fit")} title={language.t("orchestra.atlas.exploration.canvas.fit")}>
+                    <Icon name="expand" />
+                    <span>{language.t("orchestra.atlas.exploration.canvas.fit")}</span>
+                  </button>
+                  <button type="button" onClick={map.fitSelection} disabled={!selectedNode() && !selectedEdge()} aria-label={language.t("orchestra.atlas.exploration.canvas.focus")} title={language.t("orchestra.atlas.exploration.canvas.focus")}>
+                    <Icon name="pin" />
+                  </button>
+                </div>
+              </Show>
               <footer class="atv-map-footer">
                 <details
                   class="atv-map-guide"
@@ -610,6 +753,14 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                   </summary>
                   <div class="atv-map-guide-content">
                     <p>{language.t("orchestra.atlas.v2.map.legend")}</p>
+                    <dl class="atv-map-guide-counts">
+                      <div><dt>{language.t("orchestra.atlas.v2.consumers")}</dt><dd>{props.consumers.length}</dd></div>
+                      <div><dt>{language.t("orchestra.atlas.v2.dependencies")}</dt><dd>{props.dependencies.length}</dd></div>
+                    </dl>
+                    <Show when={presentation() === "map"}>
+                      <p>{language.t("orchestra.atlas.exploration.canvas.instructions")}</p>
+                      <p>{language.t("orchestra.atlas.exploration.canvas.dependenciesOnly")}</p>
+                    </Show>
                     <Show when={props.read.coverage.classification !== "complete"}>
                       <p class="atv-map-coverage" data-map-coverage={props.read.coverage.classification}>
                         {language.t(props.read.coverage.classification === "partial"

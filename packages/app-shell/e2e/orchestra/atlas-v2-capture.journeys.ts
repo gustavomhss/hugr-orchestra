@@ -8,12 +8,22 @@ export async function exploreFactSource(h: CaptureHarness) {
   const explorer = h.surface("explorer")
   const select = explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
   await expect(select).toBeEnabled()
+  await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
   await select.focus()
   await page.keyboard.press("Enter")
   const inspector = h.surface("inspector")
+  await expect(select).toHaveAttribute("aria-pressed", "true")
+  await expect(inspector).toHaveCount(0)
+  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
+  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
   await h.capture("map-selection", explorer)
+  if (h.variant.width < 680) {
+    await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+    await expect(inspector).toHaveCount(0)
+    await expect(select).toBeFocused()
+  }
   const presentation = explorer.getByRole("group", { name: "Apresentação", exact: true })
   await presentation.getByRole("button", { name: "Lista", exact: true }).click()
   await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
@@ -21,22 +31,28 @@ export async function exploreFactSource(h: CaptureHarness) {
   await h.capture("map-list", explorer)
   await presentation.getByRole("button", { name: "Mapa", exact: true }).click()
   await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "map")
-  await expect(select).toBeInViewport({ ratio: 1 })
+  await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
+  await expect.poll(async () => {
+    const selected = (await mapNames()).find((card) => card.id === SYNTHETIC.anchor)
+    return selected && {
+      completeCard: selected.completeCard,
+      completePrimary: selected.completePrimary,
+      completeText: selected.completeText,
+      unobstructed: selected.unobstructed,
+    }
+  }, { message: "Returning to Map keeps the selected card, control and full name readable without clipping or overlays" })
+    .toEqual({ completeCard: true, completePrimary: true, completeText: true, unobstructed: true })
   // The focusable SVG relation is a <g>, with separate hit and visible paths.
   const relation = explorer
     .locator("svg.atv-connectors g[data-relation-id]")
     .filter({ has: page.locator("path.atv-relation-line") })
     .and(explorer.getByRole("button", { name: /atlas\.tsx.*atlas-route\.ts/ }))
-  // Reveal the other endpoint through actual scrolling before asserting the
-  // connector. The selected card already had to fit fully; scrolling may not
-  // alter its identity or turn clipped relations into missing graph knowledge.
-  await explorer
-    .locator(`article[data-node-id="${SYNTHETIC.component}"] button.atv-node-select`)
-    .scrollIntoViewIfNeeded()
+  // Relation focus and activation own their camera reveal. No native scrolling
+  // or capture-time framing can hide an unreadable endpoint.
   await expect(select).toHaveAttribute("aria-pressed", "true")
   h.identities({
     scope: SYNTHETIC.scope,
-    object: SYNTHETIC.anchor,
+    object: h.variant.width < 680 ? null : SYNTHETIC.anchor,
     target: SYNTHETIC.scope,
     impact: SYNTHETIC.anchor,
   })
@@ -59,68 +75,140 @@ export async function exploreFactSource(h: CaptureHarness) {
     target: SYNTHETIC.scope,
     impact: SYNTHETIC.anchor,
   })
-  const mapNames = () => explorer.locator(".atv-lane article[data-node-id]").evaluateAll((cards) =>
-    cards.map((card) => {
-      const scroller = card.closest<HTMLElement>(".atv-canvas-scroll")!
-      const viewport = scroller.getBoundingClientRect()
-      const main = card.closest(".atw-main")!.getBoundingClientRect()
-      const bar = card.closest(".atw-workspace")?.querySelector(".atw-investigation-bar")?.getBoundingClientRect()
-      const box = card.getBoundingClientRect()
-      const name = card.querySelector(".atv-node-title strong")!
-      const title = name.getBoundingClientRect()
-      const reading = {
-        top: Math.max(0, viewport.top, main.top, bar?.bottom ?? 0),
-        bottom: Math.min(window.innerHeight, viewport.bottom, main.bottom),
-        left: Math.max(0, viewport.left, main.left),
-        right: Math.min(window.innerWidth, viewport.right, main.right),
-      }
-      // Lanes now describe content inside one shared map scrollport. Intersect
-      // actual clipping ancestors so a static lane cannot hide a clipped name
-      // from this assertion. This also observes the previous per-lane layout.
-      for (let parent = card.parentElement; parent; parent = parent.parentElement) {
-        const style = getComputedStyle(parent)
-        const bounds = parent.getBoundingClientRect()
-        const scaleX = bounds.width / parent.offsetWidth || 1
-        const scaleY = bounds.height / parent.offsetHeight || 1
-        if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
-          const start = bounds.left + parent.clientLeft * scaleX
-          reading.left = Math.max(reading.left, start)
-          reading.right = Math.min(reading.right, start + parent.clientWidth * scaleX)
+  function mapNames() {
+    return explorer.locator(".atv-map-positioned-node article[data-node-id]").evaluateAll((cards) =>
+      cards.map((card) => {
+        const scroller = card.closest<HTMLElement>(".atv-canvas-scroll")!
+        const viewport = scroller.getBoundingClientRect()
+        const main = card.closest(".atw-main")!.getBoundingClientRect()
+        const bar = card.closest(".atw-workspace")?.querySelector(".atw-investigation-bar")?.getBoundingClientRect()
+        const box = card.getBoundingClientRect()
+        const primary = card.querySelector<HTMLElement>(".atv-node-select")!
+        const primaryBox = primary.getBoundingClientRect()
+        const name = card.querySelector<HTMLElement>(".atv-node-title strong")!
+        const title = name.getBoundingClientRect()
+        const reading = {
+          top: Math.max(0, viewport.top, main.top, bar?.bottom ?? 0),
+          bottom: Math.min(window.innerHeight, viewport.bottom, main.bottom),
+          left: Math.max(0, viewport.left, main.left),
+          right: Math.min(window.innerWidth, viewport.right, main.right),
         }
-        if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
-          const start = bounds.top + parent.clientTop * scaleY
-          reading.top = Math.max(reading.top, start)
-          reading.bottom = Math.min(reading.bottom, start + parent.clientHeight * scaleY)
+        // Observe actual clipping ancestors and the inspector overlay; a name
+        // painted underneath the drawer does not count as a readable endpoint.
+        for (let parent = card.parentElement; parent; parent = parent.parentElement) {
+          const style = getComputedStyle(parent)
+          const bounds = parent.getBoundingClientRect()
+          const scaleX = bounds.width / parent.offsetWidth || 1
+          const scaleY = bounds.height / parent.offsetHeight || 1
+          if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+            const start = bounds.left + parent.clientLeft * scaleX
+            reading.left = Math.max(reading.left, start)
+            reading.right = Math.min(reading.right, start + parent.clientWidth * scaleX)
+          }
+          if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+            const start = bounds.top + parent.clientTop * scaleY
+            reading.top = Math.max(reading.top, start)
+            reading.bottom = Math.min(reading.bottom, start + parent.clientHeight * scaleY)
+          }
         }
-      }
-      const { top, bottom, left, right } = reading
-      const visible = bottom > top && right > left &&
-        box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
-      return {
-        id: card.getAttribute("data-node-id"),
-        name: name.textContent,
-        visible,
-        nameVisible: title.top >= top - 1 && title.bottom <= bottom + 1 && title.left >= left - 1 && title.right <= right + 1,
-        clippedAbove: visible && box.top < top - 1,
-        card: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
-        title: { top: title.top, bottom: title.bottom, left: title.left, right: title.right },
-        viewport: { top, bottom, left, right },
-        scrollContainer: "atv-canvas-scroll",
-        scrollTop: scroller.scrollTop,
-        scrollLeft: scroller.scrollLeft,
-        scrollHeight: scroller.scrollHeight,
-        scrollWidth: scroller.scrollWidth,
-        clientHeight: scroller.clientHeight,
-        clientWidth: scroller.clientWidth,
-      }
-    }),
-  )
+        const inspector = card.closest('[data-atlas-v2="explorer"]')?.querySelector(".atv-inspector")
+        const overlay = inspector?.getBoundingClientRect()
+        if (overlay && overlay.width > 0 && overlay.height > 0 && overlay.left < viewport.right && overlay.right > viewport.left) {
+          if (overlay.width > viewport.width * 0.75 && overlay.height > viewport.height * 0.65) reading.right = reading.left
+          else if (overlay.height > viewport.height * 0.55 && overlay.left > viewport.left + viewport.width / 3)
+            reading.right = Math.min(reading.right, overlay.left)
+          else if (overlay.width > viewport.width * 0.65 && overlay.top > viewport.top + viewport.height / 3)
+            reading.bottom = Math.min(reading.bottom, overlay.top)
+        }
+        const { top, bottom, left, right } = reading
+        const visible = bottom > top && right > left &&
+          box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
+        const clipWithinCard = (element: HTMLElement, includeSelf = false) => {
+          const area = { ...reading }
+          for (let parent: HTMLElement | null = includeSelf ? element : element.parentElement;
+            parent && parent !== card.parentElement; parent = parent.parentElement) {
+            const style = getComputedStyle(parent)
+            const bounds = parent.getBoundingClientRect()
+            const scaleX = bounds.width / parent.offsetWidth || 1
+            const scaleY = bounds.height / parent.offsetHeight || 1
+            if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+              const start = bounds.left + parent.clientLeft * scaleX
+              area.left = Math.max(area.left, start)
+              area.right = Math.min(area.right, start + parent.clientWidth * scaleX)
+            }
+            if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+              const start = bounds.top + parent.clientTop * scaleY
+              area.top = Math.max(area.top, start)
+              area.bottom = Math.min(area.bottom, start + parent.clientHeight * scaleY)
+            }
+          }
+          return area
+        }
+        const within = (rect: DOMRect, area: typeof reading) => rect.width > 0 && rect.height > 0 &&
+          rect.left >= area.left - 0.01 && rect.right <= area.right + 0.01 &&
+          rect.top >= area.top - 0.01 && rect.bottom <= area.bottom + 0.01
+        const primaryArea = clipWithinCard(primary)
+        const textArea = clipWithinCard(name, true)
+        const range = document.createRange()
+        range.selectNodeContents(name)
+        const textRects = [...range.getClientRects()]
+        // CSS transforms can round IntersectionObserver's ratio below 1 even
+        // when the title is wholly visible. Require every painted text box to fit
+        // its actual clipping area to 0.01 CSS px, including drawer occlusion.
+        const completeText = textRects.length > 0 && textRects.every((rect) => {
+          const hit = document.elementFromPoint((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2)
+          return rect.width > 0 && rect.height > 0 && rect.left >= textArea.left - 0.01 && rect.right <= textArea.right + 0.01 &&
+            rect.top >= textArea.top - 0.01 && rect.bottom <= textArea.bottom + 0.01 && !!hit && card.contains(hit)
+        }) && name.scrollWidth <= name.clientWidth
+        const hitInside = (x: number, y: number) => {
+          const hit = document.elementFromPoint(x, y)
+          return !!hit && card.contains(hit)
+        }
+        const inset = Math.min(8, box.width / 4, box.height / 4)
+        const xs = [box.left + inset, (box.left + box.right) / 2, box.right - inset]
+        const ys = [box.top + inset, (box.top + box.bottom) / 2, box.bottom - inset]
+        const occluders = [...(card.closest('[data-atlas-v2="explorer"]')?.querySelectorAll(
+          ".atv-inspector, .atv-map-toolbar, .atv-map-camera, .atv-map-footer",
+        ) ?? [])].map((element) => element.getBoundingClientRect()).filter((rect) => rect.width > 0 && rect.height > 0)
+        const occluded = occluders.some((rect) => Math.min(rect.right, box.right) - Math.max(rect.left, box.left) > 0.01 &&
+          Math.min(rect.bottom, box.bottom) - Math.max(rect.top, box.top) > 0.01)
+        return {
+          id: card.getAttribute("data-node-id"),
+          name: name.textContent,
+          visible,
+          nameVisible: title.top >= top - 1 && title.bottom <= bottom + 1 && title.left >= left - 1 && title.right <= right + 1,
+          completeText,
+          completeCard: within(box, reading),
+          completePrimary: within(primaryBox, primaryArea),
+          unobstructed: !occluded && xs.every((x) => ys.every((y) => hitInside(x, y))),
+          primary: { top: primaryBox.top, bottom: primaryBox.bottom, left: primaryBox.left, right: primaryBox.right },
+          primaryArea,
+          textArea,
+          textRects: textRects.map((rect) => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom })),
+          clippedAbove: visible && box.top < top - 1,
+          card: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
+          title: { top: title.top, bottom: title.bottom, left: title.left, right: title.right },
+          viewport: { top, bottom, left, right },
+          scrollContainer: "atv-canvas-scroll",
+          camera: { x: Number(scroller.dataset.cameraX), y: Number(scroller.dataset.cameraY), k: Number(scroller.dataset.cameraK) },
+          scrollTop: scroller.scrollTop,
+          scrollLeft: scroller.scrollLeft,
+          scrollHeight: scroller.scrollHeight,
+          scrollWidth: scroller.scrollWidth,
+          clientHeight: scroller.clientHeight,
+          clientWidth: scroller.clientWidth,
+        }
+      }),
+    )
+  }
   if (h.variant.width >= 1024) {
-    // capture() frames headings only when needed. R09 must already be readable
-    // in the product's landing position before that helper can adjust anything.
+    // The product must supply a readable relation and complete visible names.
     await expect(relationHeading).toBeInViewport({ ratio: 1 })
-    await expect(explorer.locator(`article[data-node-id="${SYNTHETIC.component}"] .atv-node-title strong`))
-      .toBeInViewport({ ratio: 1 })
+    await expect.poll(async () => {
+      const source = (await mapNames()).find((card) => card.id === SYNTHETIC.component)
+      return source && { visible: source.visible, nameVisible: source.nameVisible, completeText: source.completeText }
+    }, { message: "Every text box of the relation source is complete and unobstructed" })
+      .toEqual({ visible: true, nameVisible: true, completeText: true })
     await expect.poll(async () => (await mapNames()).filter((card) => card.visible && !card.nameVisible).map((card) => card.id), {
       message: "The selected relation must not leave visible card fragments without their names",
     }).toEqual([])
@@ -141,7 +229,16 @@ export async function exploreFactSource(h: CaptureHarness) {
     contentType: "application/json",
   })
   await h.capture("map-relation", h.surface("relation-inspector"))
-  await select.click()
+  if (h.variant.width < 680) {
+    await relationHeading.focus()
+    await page.keyboard.press("Escape")
+    await expect(relationInspector).toHaveCount(0)
+  }
+  await select.focus()
+  await page.keyboard.press("Space")
+  await expect(inspector).toHaveCount(0)
+  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
+  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: /^Fatos/ }).click()
   const panel = h.workspace.locator(".atw-inspector")

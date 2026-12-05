@@ -7,8 +7,8 @@ import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 
-// Exercise the desktop fallback in a deliberately short 600px window after Map
-// chrome compaction, preserving the corpus, detail and reading/pinning requirements.
+// A deliberately short window exercises the overlay's independent reading area
+// while Map retains its camera and world geometry.
 test.use({
   viewport: { width: 1440, height: 600 },
   deviceScaleFactor: 1,
@@ -18,8 +18,8 @@ test.use({
 })
 
 // Actual production UI over the existing indexed source corpus. This qualifies
-// reading and scrolling in the desktop fallback, never whole-checkout performance.
-test("Atlas keeps a long object inspector readable beside a scrolling desktop map @production-channel", async ({
+// inspector reading and camera independence, never whole-checkout performance.
+test("Atlas keeps a long object inspector readable over a desktop canvas @production-channel", async ({
   page,
   baseURL,
 }, testInfo) => {
@@ -54,7 +54,7 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
     const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
     const explorer = workspace.locator('[data-atlas-v2="explorer"]')
     const main = page.locator("main.atw-main")
-    const card = explorer.locator(`.atv-lane-inside article[data-node-id="${selected}"]`)
+    const card = explorer.locator(`.atv-map-positioned-node article[data-node-id="${selected}"]`)
     const select = card.locator("button.atv-node-select")
     const inspector = explorer.locator('[data-atlas-v2="inspector"]')
     const body = inspector.locator(".atv-inspector-body")
@@ -62,8 +62,14 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
     await expect(workspace).toHaveAttribute("data-manifest-id", corpus.snapshot.readManifest.manifestId)
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
     await expect(explorer.locator('[data-presentation="map"]')).toBeVisible()
+    const viewport = explorer.locator('.atv-canvas-scroll[data-presentation="map"]')
+    await expect(viewport).toHaveAttribute("data-ready", "true")
     await expect(select).toBeEnabled()
-    await select.click()
+    await select.focus()
+    await page.keyboard.press("Space")
+    await expect(inspector).toHaveCount(0)
+    await card.locator("button.atv-node-inspect").focus()
+    await page.keyboard.press("Enter")
 
     // Reuse the original completion assertion, including inspector intersection >=0.5.
     await readyView(page, {
@@ -72,10 +78,10 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
       card: selected,
       selection: selected,
     })
-    await expect(explorer).toHaveAttribute("data-contained", "false")
+    await expect(explorer).toHaveAttribute("data-contained", "true")
     await expect(inspector.getByRole("heading", { name: "atlas-api.ts", exact: true })).toBeVisible()
     await expect.poll(() => body.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true)
-    await expect.poll(() => main.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true)
+    await expect.poll(() => viewport.evaluate((element) => element.clientHeight > 200)).toBe(true)
 
     const capture = async (name: string) => {
       await expect(inspector).toHaveAttribute("data-selected-id", selected)
@@ -110,14 +116,18 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
     await expect(body.getByRole("heading", { name: "Finalidade", exact: true })).toBeInViewport({ ratio: 1 })
     await capture("selected")
 
-    // Scroll the real outer container, without changing CSS, DOM content or the selected object.
-    await main.evaluate((element) => element.scrollTo({ top: 0, behavior: "instant" }))
-    await expect.poll(() => main.evaluate((element) => element.scrollTop)).toBe(0)
-    const beforePin = await capture("before-pin")
-    expect(beforePin.map.top).toBeGreaterThan(beforePin.bar.bottom)
-    await main.evaluate((element) => element.scrollBy({ top: element.clientHeight / 2, behavior: "instant" }))
-    await expect.poll(() => main.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
-    await expect.poll(async () => (await readInspector(page)).inspector.height).toBeGreaterThan(beforePin.inspector.height)
+    // Move the camera through its keyboard control. The drawer keeps its frame
+    // and the document remains still; only the canvas transform may change.
+    const beforePan = await capture("before-camera-pan")
+    expect(beforePan.map.top).toBeGreaterThanOrEqual(beforePan.bar.bottom - 1)
+    await viewport.focus()
+    await page.keyboard.press("ArrowDown")
+    await expect.poll(async () => Math.abs((await readInspector(page)).camera.y - beforePan.camera.y)).toBeGreaterThan(1)
+    const afterPan = await capture("panned-map")
+    expect(afterPan.world).toEqual(beforePan.world)
+    expect(afterPan.main.scrollTop).toBe(beforePan.main.scrollTop)
+    expect(afterPan.inspector).toEqual(beforePan.inspector)
+    expect({ top: afterPan.camera.nativeTop, left: afterPan.camera.nativeLeft }).toEqual({ top: 0, left: 0 })
 
     // The lower section must be reachable inside the inspector; its chrome stays in view.
     const mainScroll = await main.evaluate((element) => element.scrollTop)
@@ -126,22 +136,30 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
     await expect(lowerReading).toBeInViewport({ ratio: 1 })
     await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
     expect(await main.evaluate((element) => element.scrollTop)).toBe(mainScroll)
-    await capture("scrolled-body")
+    const bodyReading = await capture("scrolled-body")
+    expect(bodyReading.camera).toEqual(afterPan.camera)
+    expect(bodyReading.world).toEqual(beforePan.world)
 
     // Resize the desktop viewport while retaining the selected object's reading controls.
     await page.setViewportSize({ width: 1024, height: 600 })
-    await expect(explorer).toHaveAttribute("data-contained", "false")
+    await expect(explorer).toHaveAttribute("data-contained", "true")
     await expect.poll(async () => (await readInspector(page)).viewport).toEqual({ width: 1024, height: 600 })
-    await capture("responsive-1024")
+    const resized = await capture("responsive-1024")
+    expect(resized.world).toEqual(beforePan.world)
     await close.click()
     await expect(inspector).toHaveCount(0)
-    await expect(select).toHaveAttribute("aria-pressed", "false")
-    const next = explorer.locator(`.atv-lane-inside article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
-    await next.click()
+    await expect(select).toHaveAttribute("aria-pressed", "true")
+    await expect(select).toBeFocused()
+    const next = explorer.locator(`.atv-map-positioned-node article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
+    await next.focus()
+    await page.keyboard.press("Space")
+    await expect(inspector).toHaveCount(0)
+    await page.keyboard.press("i")
     await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
     await expect(next).toHaveAttribute("aria-pressed", "true")
     await close.click()
     await expect(inspector).toHaveCount(0)
+    await expect(next).toBeFocused()
     expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
     await expect(workspace).toHaveAttribute("data-manifest-id", corpus.snapshot.readManifest.manifestId)
     expect(corpus.requests.some((request) => request.path === "/api/atlas/snapshot" && request.status === 200)).toBe(true)
@@ -194,12 +212,14 @@ async function readInspector(page: Page) {
     const bar = workspace?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
     const explorer = workspace?.querySelector<HTMLElement>('[data-atlas-v2="explorer"]')
     const map = explorer?.querySelector<HTMLElement>(".atv-map-area")
+    const viewport = explorer?.querySelector<HTMLElement>(".atv-canvas-scroll")
+    const world = explorer?.querySelector<HTMLElement>(".atv-canvas")
     const inspector = explorer?.querySelector<HTMLElement>('[data-atlas-v2="inspector"]')
     const heading = inspector?.querySelector<HTMLElement>(".atv-inspector-heading")
     const tabs = inspector?.querySelector<HTMLElement>(".atv-inspector-tabs")
     const actions = inspector?.querySelector<HTMLElement>(".atv-inspector-actions")
     const body = inspector?.querySelector<HTMLElement>(".atv-inspector-body")
-    if (!main || !workspace || !bar || !explorer || !map || !inspector || !heading || !tabs || !actions || !body)
+    if (!main || !workspace || !bar || !explorer || !map || !viewport || !world || !inspector || !heading || !tabs || !actions || !body)
       throw new Error("The selected Atlas object has no complete reading surface")
     const rect = (element: HTMLElement) => {
       const box = element.getBoundingClientRect()
@@ -213,6 +233,14 @@ async function readInspector(page: Page) {
       main: { ...rect(main), scrollTop: main.scrollTop, clientHeight: main.clientHeight, scrollHeight: main.scrollHeight },
       bar: rect(bar),
       map: rect(map),
+      camera: { x: Number(viewport.dataset.cameraX), y: Number(viewport.dataset.cameraY), k: Number(viewport.dataset.cameraK), nativeTop: viewport.scrollTop, nativeLeft: viewport.scrollLeft },
+      world: [...world.querySelectorAll<HTMLElement>(".atv-map-positioned-node")].map((node) => ({
+        id: node.dataset.layoutNode,
+        x: parseFloat(node.style.left),
+        y: parseFloat(node.style.top),
+        width: node.offsetWidth,
+        height: node.querySelector<HTMLElement>("article")!.offsetHeight,
+      })),
       inspector: rect(inspector),
       heading: rect(heading),
       tabs: rect(tabs),
@@ -256,6 +284,10 @@ for (const width of [1440, 390] as const) {
       h.identities({ object: SYNTHETIC.anchor, target: SYNTHETIC.component, scope: SYNTHETIC.scope })
       await identity.locator("summary").press("Enter")
 
+      if (width === 390) {
+        await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+        await expect(inspector).toHaveCount(0)
+      }
       await explorer.getByRole("group", { name: "Apresentação", exact: true })
         .getByRole("button", { name: "Lista", exact: true }).click()
       await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
@@ -271,6 +303,10 @@ for (const width of [1440, 390] as const) {
       await expect(explorer.locator("[data-map-coverage]")).toContainText("Outras dependências podem não aparecer")
       await h.capture("compact-comparative-list", explorer)
 
+      if (width === 390) {
+        await inside.locator(`article[data-node-id="${SYNTHETIC.anchor}"] .atv-node-select`).click()
+        await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      }
       await purpose.getByRole("button", { name: "Investigar na fonte", exact: true }).click()
       const reader = h.surface("source-reader")
       await expect(reader.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeInViewport({ ratio: 1 })

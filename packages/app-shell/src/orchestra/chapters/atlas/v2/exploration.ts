@@ -6,6 +6,8 @@ export type ExplorerViewport = {
   detailLevel: ExplorerDetailLevel
   pages: Record<ExplorerLane, number>
   scroll: Record<ExplorerLane, number>
+  camera?: { k: number; x: number; y: number }
+  selection?: string
   canvasScroll?: number
   canvasScrollLeft?: number
   canvasAnchor?: { key: string; left: number; top: number }

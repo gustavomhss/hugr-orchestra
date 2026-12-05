@@ -1,31 +1,45 @@
-import { createEffect, onCleanup, onMount } from "solid-js"
+import { createEffect, onCleanup, onMount, untrack } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
+import { modalActive } from "@/utils/modal-active"
+import { nudge, wheelFactor } from "../../../relay/geometry"
+import type { View } from "../../../relay/geometry"
 import { nextExplorerNode } from "./exploration"
+import { EXPLORER_NODE_WIDTH, fitExplorerView, layoutExplorerNodes, zoomExplorerAt } from "./exploration-layout"
+import type { ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
 import { elementVerticalScale } from "./workspace-panel-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
 
 type EdgePath = { id: string; path: string; selected: boolean }
-type Point = { x: number; y: number }
 
-// Viewport state belongs to this workspace instance, not the repository model or a global cache.
+// This camera belongs to the workspace. It changes neither the indexed graph nor
+// node coordinates when the viewport, inspector, or selected object changes.
 export function createExplorerMap(input: {
   scope: () => string
   revision: () => string | undefined
   selection: () => string | undefined
   selectedRelation: () => string | undefined
+  inspecting: () => boolean
+  nodes: () => readonly ExplorerLayoutNode[]
   presentation: () => "map" | "list"
   detailLevel: () => ExplorerDetailLevel
   relations: () => readonly ExplorerRelation[]
   pages: () => Record<ExplorerLane, number>
   onRestorePages: (pages: Record<ExplorerLane, number>) => void
   onRestoreDetail: (level: ExplorerDetailLevel) => void
+  onRestoreSelection?: (id: string | undefined) => void
   onClearSelection: () => void
   viewportCache?: Map<string, ExplorerViewport>
 }) {
   const [view, setView] = createStore({
+    camera: { k: 1, x: 0, y: 0 },
+    positions: [] as ExplorerPosition[],
     paths: [] as EdgePath[],
+    worldWidth: 400,
+    worldHeight: 260,
+    ready: false,
+    panning: false,
     viewportHeight: 0,
-    contained: false,
+    contained: true,
     inspectorInset: undefined as number | undefined,
     inspectorHeight: undefined as number | undefined,
   })
@@ -34,507 +48,208 @@ export function createExplorerMap(input: {
   const cache = input.viewportCache ?? new Map<string, ExplorerViewport>()
   let root: HTMLDivElement | undefined
   let mapArea: HTMLElement | undefined
+  let viewport: HTMLDivElement | undefined
   let canvas: HTMLDivElement | undefined
   let scopeCaption: HTMLDivElement | undefined
   let inspectorHeading: HTMLHeadingElement | undefined
+  let observer: ResizeObserver | undefined
   let frame = 0
   let focusFrame = 0
-  let stackedFocusFrame = 0
-  let pendingInspectorFocus = false
-  let inspectorFocusOrigin: Element | null = null
-  let previousSelection: string | undefined
-  let previousSelectedRelation: string | undefined
-  let previousPresentation: "map" | "list" | undefined
-  let pendingReveal: readonly string[] | undefined
-  let revealGeometry: string | undefined
-  let pendingRestore: ExplorerViewport | undefined
-  let previousRelations: readonly ExplorerRelation[] | undefined
   let key = ""
-  let observer: ResizeObserver | undefined
+  let layoutKey = ""
+  let layout = layoutExplorerNodes([], [])
+  let previousNodes = ""
+  let previousSelection: string | undefined
+  let previousRelation: string | undefined
+  let previousInspecting = false
+  let previousSize = { w: 0, h: 0 }
+  let pendingRestore: ExplorerViewport | undefined
+  let pendingReveal: readonly string[] | undefined
+  let initial = true
+  let manual = false
+  let inspectorFocusOrigin: Element | null | undefined
+  let pendingInspectorFocus = false
+  let drag: { pointer: number; x: number; y: number; camera: View; moved: boolean } | undefined
+  let suppressClick = false
 
   function remember() {
-    if (!key) return
-    const scroller = canvas?.parentElement
-    if (!canvas?.isConnected || !scroller) return cache.get(key)
-    const viewport = scroller.getBoundingClientRect()
-    const scaleX = viewport.width / scroller.offsetWidth || 1
-    const scaleY = elementVerticalScale(scroller)
-    const anchors = [...elements].filter(([id, element]) => {
-      if (id.startsWith("scope:") || !element.isConnected || !canvas?.contains(element)) return false
-      if (element.closest<HTMLElement>(".atv-lane")?.dataset.pinnedContext === "true") return false
-      const box = element.getBoundingClientRect()
-      return box.bottom > viewport.top && box.top < viewport.bottom && box.right > viewport.left && box.left < viewport.right
-    })
-    // Pinned context does not track the scrolling content. Restore the inspected
-    // card when it is visible, including after the inspector changes map width.
-    const anchor = anchors.find(([, element]) => element.dataset.nodeId === input.selection()) ?? anchors[0]
-    const box = anchor?.[1].getBoundingClientRect()
+    if (!key || (!view.ready && !pendingRestore)) return cache.get(key)
+    if (pendingRestore && !view.ready) return pendingRestore
     const saved: ExplorerViewport = {
       detailLevel: input.detailLevel(),
       pages: { ...input.pages() },
       scroll: { consumers: 0, inside: 0, dependencies: 0 },
-      canvasScroll: scroller.scrollTop,
-      canvasScrollLeft: scroller.scrollLeft,
-      canvasAnchor: anchor && box ? {
-        key: anchor[0],
-        left: (box.left - viewport.left) / scaleX,
-        top: (box.top - viewport.top) / scaleY,
-      } : undefined,
+      camera: { ...view.camera },
+      selection: input.selection(),
+      canvasScroll: input.presentation() === "list" ? viewport?.scrollTop : 0,
+      canvasScrollLeft: input.presentation() === "list" ? viewport?.scrollLeft : 0,
     }
     cache.set(key, saved)
     if (cache.size > 80) cache.delete(cache.keys().next().value!)
     return saved
   }
 
-  function nodeElement(id: string) {
-    return [...elements].find(
-      ([key, element]) => key.endsWith(`:${id}`) && element.isConnected && canvas?.contains(element),
-    )?.[1]
-  }
-
   function selectedTargets() {
-    const relation = input.selectedRelation()
-    const edge = input.relations().find((item) => item.id === relation)
+    const edge = input.relations().find((item) => item.id === input.selectedRelation())
     if (edge) return [edge.from, edge.to]
-    const selected = input.selection()
-    return selected ? [selected] : undefined
+    return input.selection() ? [input.selection()!] : []
   }
 
-  function mainViewport() {
-    const element = root?.closest<HTMLElement>(".atw-main, .atlas-main")
-    if (!element) return
-    const bounds = element.getBoundingClientRect()
-    const bar = root?.closest(".atw-workspace")?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
+  function local(event: { clientX: number; clientY: number }) {
+    const bounds = viewport!.getBoundingClientRect()
     return {
-      element,
-      top: Math.max(0, bounds.top, bar?.getBoundingClientRect().bottom ?? bounds.top),
-      bottom: Math.min(window.innerHeight, bounds.bottom),
+      x: (event.clientX - bounds.left) / (bounds.width / viewport!.clientWidth || 1),
+      y: (event.clientY - bounds.top) / (bounds.height / viewport!.clientHeight || 1),
+    }
+  }
+
+  function freeFrame() {
+    const size = { w: viewport?.clientWidth ?? 0, h: viewport?.clientHeight ?? 0 }
+    const inset = { left: 24, top: 64, right: 24, bottom: 56 }
+    if (!viewport?.isConnected) return { size, inset, usable: false }
+    const bounds = viewport.getBoundingClientRect()
+    const sx = bounds.width / size.w || 1
+    const sy = bounds.height / size.h || 1
+    root?.querySelectorAll<HTMLElement>(".atv-explorer-bar, .atv-map-toolbar, .atv-map-pagination, .atv-map-controls, .atv-map-camera, .atv-map-footer").forEach((element) => {
+      const box = element.getBoundingClientRect()
+      if (!box.width || !box.height || box.bottom <= bounds.top || box.top >= bounds.bottom || box.right <= bounds.left || box.left >= bounds.right) return
+      if (box.top < bounds.top + 140 * sy) inset.top = Math.max(inset.top, (box.bottom - bounds.top) / sy + 16)
+      if (box.bottom > bounds.bottom - 100 * sy) inset.bottom = Math.max(inset.bottom, (bounds.bottom - box.top) / sy + 16)
+    })
+    const inspector = input.inspecting() ? root?.querySelector<HTMLElement>(".atv-inspector") : undefined
+    if (inspector?.isConnected) {
+      const box = inspector.getBoundingClientRect()
+      const overlap = box.right > bounds.left && box.left < bounds.right && box.bottom > bounds.top && box.top < bounds.bottom
+      if (overlap && box.width > bounds.width * 0.75 && box.height > bounds.height * 0.65)
+        return { size, inset, usable: false }
+      if (overlap && box.height > bounds.height * 0.55) {
+        const compact = box.width / sx < 300
+        if (box.left > bounds.left + bounds.width / 3) {
+          if (compact) inset.left = 16
+          inset.right = Math.max(inset.right, (bounds.right - box.left) / sx + (compact ? 12 : 20))
+        }
+        if (box.right < bounds.right - bounds.width / 3) {
+          if (compact) inset.right = 16
+          inset.left = Math.max(inset.left, (box.right - bounds.left) / sx + (compact ? 12 : 20))
+        }
+      }
+      if (overlap && box.width > bounds.width * 0.65 && box.top > bounds.top + bounds.height / 3)
+        inset.bottom = Math.max(inset.bottom, (bounds.bottom - box.top) / sy + 16)
+    }
+    return { size, inset, usable: size.w - inset.left - inset.right >= 180 && size.h - inset.top - inset.bottom >= 100 }
+  }
+
+  function setCamera(camera: View, user = false) {
+    setView("camera", camera)
+    if (user) {
+      manual = true
+      pendingReveal = undefined
+      initial = false
+    }
+    remember()
+  }
+
+  function contentBounds(ids?: readonly string[], padding = { x: 24, y: 32 }) {
+    const nodes = ids ? view.positions.filter((node) => ids.includes(node.id)) : view.positions
+    if (!nodes.length) return { x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }
+    const left = Math.min(...nodes.map((node) => node.x)) - padding.x
+    const top = Math.min(...nodes.map((node) => node.y)) - padding.y
+    return {
+      x: left, y: top,
+      w: Math.max(...nodes.map((node) => node.x + node.width)) + padding.x - left,
+      h: Math.max(...nodes.map((node) => node.y + node.height)) + padding.y - top,
+    }
+  }
+
+  function fit(ids?: readonly string[]) {
+    const area = freeFrame()
+    if (!area.usable) return
+    const content = ids?.length ? contentBounds(ids) : { x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }
+    setCamera(fitExplorerView(content, area.size, area.inset))
+    manual = false
+    initial = false
+    pendingReveal = undefined
+  }
+
+  function inspectionCamera(ids: readonly string[], area: ReturnType<typeof freeFrame>, scale = 1): View | undefined {
+    if (ids.length !== 1 || ids[0] !== input.selection() || input.selectedRelation()
+      || !view.positions.some((node) => node.id === ids[0])) return
+    const consumers = new Set(input.relations().filter((edge) => edge.relation === "depends-on" && edge.to === ids[0]).map((edge) => edge.from))
+    const context = view.positions.filter((node) => node.id === ids[0] || consumers.has(node.id)).map((node) => node.id)
+    if (context.length < 2) return
+    // Direct entry and later inspection use the same real, present consumers.
+    // The viewport insets already supply breathing room around these bounds.
+    const content = contentBounds(context, { x: 0, y: 0 })
+    const fitted = fitExplorerView(content, area.size, area.inset)
+    if (fitted.k < 0.65) return
+    const k = Math.min(fitted.k, Math.max(0.65, scale))
+    return {
+      k,
+      x: area.inset.left + (area.size.w - area.inset.left - area.inset.right - content.w * k) / 2 - content.x * k,
+      y: area.inset.top + (area.size.h - area.inset.top - area.inset.bottom - content.h * k) / 2 - content.y * k,
     }
   }
 
   function reveal(ids: readonly string[]) {
-    const scroller = canvas?.parentElement
-    const targets = ids.flatMap((id) => {
-      const element = nodeElement(id)
-      return element ? [element] : []
-    })
-    if (!scroller || !targets.length) return
-    const viewport = scroller.getBoundingClientRect()
-    const scaleX = viewport.width / scroller.offsetWidth || 1
-    const scaleY = elementVerticalScale(scroller)
-    const boxes = targets.map((element) => element.getBoundingClientRect())
-    const union = {
-      left: Math.min(...boxes.map((box) => box.left)),
-      right: Math.max(...boxes.map((box) => box.right)),
-      top: Math.min(...boxes.map((box) => box.top)),
-      bottom: Math.max(...boxes.map((box) => box.bottom)),
+    const area = freeFrame()
+    const targets = view.positions.filter((node) => ids.includes(node.id))
+    if (!area.usable) return
+    if (input.inspecting() && !manual) {
+      const fitted = fitExplorerView({ x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }, area.size, area.inset)
+      // Keep small graphs readable beside the drawer instead of clipping their
+      // context to reveal one object. A manual camera keeps its chosen scale.
+      if (fitted.k >= 0.65 && fitted.k < view.camera.k) return setCamera(fitted)
+      const context = inspectionCamera(ids, area, view.camera.k)
+      if (context) return setCamera(context)
     }
-    const width = scroller.clientWidth * scaleX
-    const height = scroller.clientHeight * scaleY
-    // A relation keeps both endpoints in view when they fit. Larger relations
-    // reveal their origin without dragging an already visible card to the top.
-    const fits = union.right - union.left <= width && union.bottom - union.top <= height
-    const box = fits ? union : boxes[0]
-    const left = viewport.left + scroller.clientLeft * scaleX
-    const top = viewport.top + scroller.clientTop * scaleY
-    const marginX = Math.max(0, Math.min(12 * scaleX, (width - (box.right - box.left)) / 2))
-    const marginY = Math.max(0, Math.min(12 * scaleY, (height - (box.bottom - box.top)) / 2))
-    scroller.scrollLeft += revealOffset(box.left, box.right, left, left + width, marginX) / scaleX
-    const previousScroll = scroller.scrollTop
-    scroller.scrollTop += revealOffset(box.top, box.bottom, top, top + height, marginY) / scaleY
-    if (scroller.scrollTop !== previousScroll || (input.selectedRelation() && targets.length > 1))
-      alignRevealToCardGap(fits ? targets : [targets[0]])
-    if (view.contained || pendingInspectorFocus) return
-    const area = mainViewport()
-    if (!area) {
-      targets[0].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
-      return
-    }
-    const updated = targets.map((element) => element.getBoundingClientRect())
-    const first = Math.min(...updated.map((item) => item.top))
-    const last = Math.max(...updated.map((item) => item.bottom))
-    const target = last - first <= area.bottom - area.top ? { top: first, bottom: last } : updated[0]
-    const margin = Math.max(0, Math.min(12 * scaleY, (area.bottom - area.top - (target.bottom - target.top)) / 2))
-    area.element.scrollTop +=
-      revealOffset(target.top, target.bottom, area.top, area.bottom, margin) / elementVerticalScale(area.element)
+    if (!targets.length) return
+    const union = contentBounds(ids)
+    const room = { w: area.size.w - area.inset.left - area.inset.right, h: area.size.h - area.inset.top - area.inset.bottom }
+    const node = targets[0]
+    const box = union.w * view.camera.k <= room.w && union.h * view.camera.k <= room.h
+      ? union : { x: node.x - 12, y: node.y - 12, w: node.width + 24, h: node.height + 24 }
+    const x = box.x * view.camera.k + view.camera.x
+    const y = box.y * view.camera.k + view.camera.y
+    const dx = nudge(x, x + box.w * view.camera.k, area.inset.left, area.size.w - area.inset.right)
+    const dy = nudge(y, y + box.h * view.camera.k, area.inset.top, area.size.h - area.inset.bottom)
+    if (dx || dy) setCamera({ ...view.camera, x: view.camera.x + dx, y: view.camera.y + dy })
   }
 
-  function alignRevealToCardGap(targets: HTMLElement[]) {
-    const scroller = canvas?.parentElement
-    if (!scroller) return
-    const viewport = scroller.getBoundingClientRect()
-    const scaleX = viewport.width / scroller.offsetWidth || 1
-    const scaleY = elementVerticalScale(scroller)
-    const top = viewport.top + scroller.clientTop * scaleY
-    const bottom = top + scroller.clientHeight * scaleY
-    const left = viewport.left + scroller.clientLeft * scaleX
-    const right = left + scroller.clientWidth * scaleX
-    const boxes = targets.map((element) => element.getBoundingClientRect())
-    const minimum = Math.max(-scroller.scrollTop * scaleY, Math.max(...boxes.map((box) => box.bottom)) - bottom)
-    const maximum = Math.min(
-      (scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop) * scaleY,
-      Math.min(...boxes.map((box) => box.top)) - top,
-    )
-    if (minimum > maximum) return
-    const cards = [...elements].flatMap(([id, element]) => {
-      if (id.startsWith("scope:") || !element.isConnected || !canvas?.contains(element)) return []
-      const lane = element.closest<HTMLElement>(".atv-lane")
-      if (lane && getComputedStyle(lane).position === "sticky") return []
-      const title = element.querySelector(".atv-node-title strong")
-      const box = element.getBoundingClientRect()
-      if (!title || box.right <= left + 1 || box.left >= right - 1) return []
-      return [{ box, title: title.getBoundingClientRect() }]
-    })
-    // Refine automatic movement or an explicit relation reveal. Prefer a nearby
-    // card gap over an anonymous tail above the selected objects; keep the full
-    // target union visible and never snap ordinary reading scrolls.
-    const offsets = cards
-      .filter((card) => card.box.bottom > top + 1 && card.title.top < top - 1)
-      .flatMap((card) => [
-        Math.min(maximum, card.box.bottom - top + 12 * scaleY),
-        Math.max(minimum, card.box.top - top - 12 * scaleY),
-      ])
-      .filter((offset) => offset >= minimum && offset <= maximum && cards.every((card) =>
-        card.box.bottom - offset <= top + 1 || card.box.top - offset >= bottom - 1 ||
-        (card.title.top - offset >= top - 1 && card.title.bottom - offset <= bottom + 1 &&
-          card.title.left >= left - 1 && card.title.right <= right + 1),
-      ))
-      .sort((a, b) => Math.abs(a) - Math.abs(b))
-    if (offsets[0] !== undefined) scroller.scrollTop += offsets[0] / scaleY
-  }
-
-  function revealInspector(heading: HTMLHeadingElement) {
-    const area = mainViewport()
-    if (!area) {
-      heading.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
-      return
-    }
-    const bounds = heading.getBoundingClientRect()
-    const header = heading.closest(".atv-inspector")?.querySelector(".atv-inspector-top")?.getBoundingClientRect()
-    const top = Math.min(bounds.top, header?.top ?? bounds.top)
-    const bottom = Math.max(bounds.bottom, header?.bottom ?? bounds.bottom)
-    if (top >= area.top - 1 && bottom <= area.bottom + 1) return
-    const scale = elementVerticalScale(area.element)
-    const margin = Math.max(0, Math.min(12 * scale, area.bottom - area.top - (bottom - top)))
-    area.element.scrollTop += (top - area.top - margin) / scale
-  }
-
-  function finishMeasure() {
-    if (pendingReveal) {
-      const targets = pendingReveal.flatMap((id) => {
-        const element = nodeElement(id)
-        return element ? [element] : []
-      })
-      const scroller = canvas?.parentElement
-      const viewport = scroller?.getBoundingClientRect()
-      const geometry =
-        targets.length && viewport
-          ? JSON.stringify([
-              pendingReveal,
-              view.contained,
-              viewport.x,
-              viewport.y,
-              viewport.width,
-              viewport.height,
-              targets.map((element) => [element.offsetWidth, element.offsetHeight]),
-            ])
-          : undefined
-      if (!geometry || geometry === revealGeometry) {
-        pendingReveal = undefined
-        revealGeometry = undefined
-      } else {
-        // Inspector and responsive layout can settle after selection. Recheck
-        // that geometry once without turning ordinary scrolling into auto-fit.
-        revealGeometry = geometry
-        schedule()
-      }
-    }
-    remember()
-    if (pendingInspectorFocus && !pendingReveal && !focusFrame) {
-      focusFrame = requestAnimationFrame(() => {
-        focusFrame = 0
-        if (!pendingInspectorFocus || pendingReveal || !inspectorHeading?.isConnected) return
-        pendingInspectorFocus = false
-        // A deferred reveal must not take focus back from a control the reader
-        // reached while the responsive layout was settling.
-        if (document.activeElement !== inspectorFocusOrigin && document.activeElement !== document.body) return
-        inspectorHeading.focus({ preventScroll: true })
-        revealInspector(inspectorHeading)
-      })
-    }
-  }
-
-  function measure() {
-    if (root) {
-      const parent = root.closest<HTMLElement>(".atw-main, .atlas-main")
-      const bounds = root.getBoundingClientRect()
-      const parentBounds = parent?.getBoundingClientRect()
-      const mapBounds = mapArea?.getBoundingClientRect()
-      const bar = root.closest(".atw-workspace")?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
-      const style = getComputedStyle(root)
-      const scaleY = elementVerticalScale(root)
-      const paddingStart = Number.parseFloat(style.paddingBlockStart) || 0
-      const paddingEnd = Number.parseFloat(style.paddingBlockEnd) || 0
-      const bottom = Math.min(window.innerHeight, parentBounds?.bottom ?? window.innerHeight)
-      const height = Math.floor((bottom - bounds.top) / scaleY - (parent?.scrollTop ?? 0))
-      const parentTop = parentBounds?.top ?? 0
-      const stickyTop =
-        Math.max(0, parentTop, bar?.getBoundingClientRect().bottom ?? parentTop) +
-        paddingStart * scaleY
-      const inspectorInset = (stickyTop - parentTop) / elementVerticalScale(parent ?? root)
-      // The grid can still be below the sticky edge. Keep the actions in view
-      // before pinning as well as after the outer reading surface has scrolled.
-      const inspectorHeight = Math.max(
-        0,
-        Math.floor((bottom - Math.max(stickyTop, mapBounds?.top ?? bounds.top)) / scaleY - paddingEnd),
-      )
-      if (view.inspectorInset !== inspectorInset) setView("inspectorInset", inspectorInset)
-      if (view.inspectorHeight !== inspectorHeight) setView("inspectorHeight", inspectorHeight)
-      const scroller = canvas?.parentElement
-      const footer = mapArea?.querySelector<HTMLElement>(".atv-map-footer")
-      let minimumHeight = 420
-      if (scroller?.isConnected && footer) {
-        const cards = [...elements]
-          .filter(([id, element]) => !id.startsWith("scope:") && element.isConnected && canvas?.contains(element))
-          .map(([, element]) => element.offsetHeight)
-        const chrome =
-          (scroller.getBoundingClientRect().top - bounds.top) / scaleY + footer.offsetHeight + paddingEnd
-        // The shared viewport needs room for a complete card; the remaining
-        // rows belong to that viewport's content rather than separate scrolls.
-        minimumHeight = Math.max(minimumHeight, chrome + Math.max(0, ...cards) + 24)
-      }
-      const contained = root.clientWidth >= 680 && height >= minimumHeight
-      if (view.viewportHeight !== height) setView("viewportHeight", height)
-      if (view.contained !== contained) {
-        const restoring = !!pendingRestore
-        pendingRestore ??= remember()
-        if (!restoring) pendingReveal ??= selectedTargets()
-        setView("contained", contained)
-        schedule()
-        return
-      }
-    }
-    for (const [id, element] of elements) {
-      if (element.isConnected) continue
-      observer?.unobserve(element)
-      elements.delete(id)
-    }
-    for (const id of elements.keys()) if (id.startsWith("scope:")) elements.delete(id)
-    if (scopeCaption?.isConnected && canvas?.contains(scopeCaption)) elements.set(`scope:${input.scope()}`, scopeCaption)
-    if (canvas?.isConnected && canvas.parentElement) {
-      const style = getComputedStyle(canvas)
-      const padding = (Number.parseFloat(style.paddingBlockStart) || 0) + (Number.parseFloat(style.paddingBlockEnd) || 0)
-      for (const name of ["consumers", "dependencies"] as const) {
-        const lane = lanes.get(name)?.closest<HTMLElement>(".atv-lane")
-        if (!lane || lane.parentElement !== canvas) continue
-        // Pin only context that fits in the shared viewport; larger frontiers
-        // must remain reachable through its ordinary scroll.
-        lane.dataset.pinnedContext = lane.offsetHeight + padding <= canvas.parentElement.clientHeight ? "true" : "false"
-      }
-    }
-    if (pendingRestore && canvas?.isConnected && canvas.parentElement) {
-      const scroller = canvas.parentElement
-      scroller.scrollTop = pendingRestore.canvasScroll ?? 0
-      scroller.scrollLeft = pendingRestore.canvasScrollLeft ?? 0
-      const anchor = pendingRestore.canvasAnchor
-      const element = anchor ? elements.get(anchor.key) : undefined
-      if (anchor && element?.isConnected && canvas.contains(element)) {
-        const viewport = scroller.getBoundingClientRect()
-        const box = element.getBoundingClientRect()
-        scroller.scrollLeft += (box.left - viewport.left) / (viewport.width / scroller.offsetWidth || 1) - anchor.left
-        scroller.scrollTop += (box.top - viewport.top) / elementVerticalScale(scroller) - anchor.top
-      }
-      pendingRestore = undefined
-    }
-    if (pendingReveal) {
-      reveal(pendingReveal)
-    }
-    if (!canvas?.isConnected) {
-      finishMeasure()
-      return
-    }
-    if (input.presentation() !== "map") {
-      finishMeasure()
-      return
-    }
-    const bounds = canvas.getBoundingClientRect()
-    const scaleX = bounds.width / canvas.offsetWidth || 1
-    const scaleY = elementVerticalScale(canvas)
-    const positions = new Map<string, DOMRect[]>()
-    for (const [key, element] of elements) {
-      if (!element.isConnected || !canvas.contains(element)) continue
-      const id = key.slice(key.indexOf(":") + 1)
-      const rect = element.getBoundingClientRect()
-      if (!rect.width || !rect.height) continue
-      const found = positions.get(id) ?? []
-      // Nodes and connectors share canvas-local CSS pixels, including under
-      // CSS zoom. Scrolling clips the whole world, never an endpoint fragment.
-      found.push(new DOMRect(
-        (rect.left - bounds.left) / scaleX,
-        (rect.top - bounds.top) / scaleY,
-        rect.width / scaleX,
-        rect.height / scaleY,
-      ))
-      positions.set(id, found)
-    }
-    const paths: EdgePath[] = []
-    const cards = [...positions.values()].flat()
-    const selected = (edge: ExplorerRelation) =>
-      edge.id === input.selectedRelation() || edge.from === input.selection() || edge.to === input.selection()
-    const edges = input.relations().filter((edge) => edge.relation === "depends-on")
-      .sort((a, b) => Number(selected(b)) - Number(selected(a)) || a.id.localeCompare(b.id))
-    for (const edge of edges) {
-      const from = positions.get(edge.from)
-      const to = positions.get(edge.to)
-      if (!from?.length || !to?.length) continue
-      const pairs = from.flatMap((a) => to.map((b) => ({ a, b, distance: Math.abs(a.x - b.x) + Math.abs(a.y - b.y) })))
-      pairs.sort((a, b) => a.distance - b.distance)
-      const pair = pairs[0]
-      if (!pair) continue
-      const a = pair.a
-      const b = pair.b
-      const vertical =
-        Math.min(a.right, b.right) > Math.max(a.left, b.left) && (a.bottom + 8 < b.top || b.bottom + 8 < a.top)
-      const sameColumn = Math.abs(a.x - b.x) < 24
-      const forward = b.x > a.x
-      const downward = b.top > a.top
-      const x1 = vertical ? a.left + a.width / 2 : sameColumn || forward ? a.right + 2 : a.left - 2
-      const x2 = vertical ? b.left + b.width / 2 : sameColumn || !forward ? b.right + 2 : b.left - 2
-      const y1 = vertical ? (downward ? a.bottom + 2 : a.top - 2) : a.top + a.height / 2
-      const y2 = vertical ? (downward ? b.top - 3 : b.bottom + 3) : b.top + b.height / 2
-      const bend = sameColumn ? Math.max(x1, x2) + 28 : (x1 + x2) / 2
-      const middle = (y1 + y2) / 2
-      paths.push({
-        id: edge.id,
-        path: connectorPath(
-          [
-            { x: x1, y: y1 },
-            vertical ? { x: x1, y: middle } : { x: bend, y: y1 },
-            vertical ? { x: x2, y: middle } : { x: bend, y: y2 },
-            { x: x2, y: y2 },
-          ],
-          a, b, cards, vertical, vertical ? canvas.offsetWidth : canvas.offsetHeight,
-        ),
-        selected: selected(edge),
-      })
-      if (paths.length === 64) break
-    }
-    // Geometry can settle after a connector receives focus. Keep its keyed
-    // identity so updating the path does not replace the keyboard target.
-    setView("paths", reconcile(paths, { key: "id" }))
-    finishMeasure()
-  }
-
-  function schedule() {
-    if (root && !root.isConnected) return
-    cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(measure)
-  }
-
-  function onResize() {
+  function initialize() {
+    const area = freeFrame()
+    if (!area.size.w || !area.size.h) return
+    // A mobile inspector can cover the whole graph. Initialize against the
+    // canvas itself; closing that inspector then reveals the retained camera.
+    const inset = area.usable ? area.inset : { left: 24, top: 64, right: 24, bottom: 56 }
+    const fitted = fitExplorerView({ x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }, area.size, inset)
+    if (!view.positions.length || fitted.k >= 0.65) return setCamera(fitted)
+    const w = Math.max(1, area.size.w - inset.left - inset.right)
+    const h = Math.max(1, area.size.h - inset.top - inset.bottom)
     const targets = selectedTargets()
-    if (targets) {
-      pendingReveal = targets
-      revealGeometry = undefined
+    const entry = view.positions.find((node) => targets.includes(node.id))
+    if (entry) {
+      if (area.usable && input.inspecting() && !manual) {
+        const context = inspectionCamera(targets, area)
+        if (context) return setCamera(context)
+      }
+      const selected = fitExplorerView(contentBounds(targets), area.size, inset)
+      if (selected.k >= 0.65) return setCamera(selected)
+      const k = Math.min(1, Math.max(0.65, Math.min(w / (entry.width + 96), h / (entry.height + 96))))
+      return setCamera({ k, x: inset.left + (w - entry.width * k) / 2 - entry.x * k, y: inset.top + (h - entry.height * k) / 2 - entry.y * k })
     }
-    schedule()
-  }
-
-  createEffect(() => {
-    const presentation = input.presentation()
-    const changedPresentation = previousPresentation !== undefined && previousPresentation !== presentation
-    previousPresentation = presentation
-    const next = JSON.stringify([input.scope(), presentation, input.revision()])
-    if (next === key) return
-    key = next
-    const retained = cache.get(key)
-    const initial = retained ?? {
-      detailLevel: input.detailLevel(),
-      pages: { consumers: 0, inside: 0, dependencies: 0 },
-      scroll: { consumers: 0, inside: 0, dependencies: 0 },
-    }
-    input.onRestorePages(initial.pages)
-    if (retained) input.onRestoreDetail(retained.detailLevel)
-    pendingRestore = initial
-    const selected = input.selection()
-    const relation = input.selectedRelation()
-    const edge = input.relations().find((item) => item.id === relation)
-    previousSelection = selected
-    previousSelectedRelation = relation
-    pendingReveal = retained ? undefined : [input.scope()]
-    if (!retained || changedPresentation) {
-      if (edge) pendingReveal = [edge.from, edge.to]
-      else if (selected) pendingReveal = [selected]
-    }
-    schedule()
-  })
-  createEffect(() => {
-    const relations = input.relations()
-    if (relations !== previousRelations && !pendingRestore) pendingRestore = cache.get(key)
-    previousRelations = relations
-    input.pages().consumers
-    input.pages().inside
-    input.pages().dependencies
-    input.detailLevel()
-    const relation = input.selectedRelation()
-    const selected = input.selection()
-    if (selected !== previousSelection) {
-      previousSelection = selected
-      pendingReveal = selected ? [selected] : undefined
-    }
-    if (relation !== previousSelectedRelation) {
-      previousSelectedRelation = relation
-      const edge = relations.find((item) => item.id === relation)
-      if (edge) pendingReveal = [edge.from, edge.to]
-    }
-    schedule()
-  })
-  onMount(() => {
-    observer = new ResizeObserver(schedule)
-    if (root) observer.observe(root)
-    const parent = root?.closest<HTMLElement>(".atw-main, .atlas-main")
-    const bar = root?.closest(".atw-workspace")?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
-    if (parent) observer.observe(parent)
-    if (bar) observer.observe(bar)
-    if (mapArea) observer.observe(mapArea)
-    if (canvas) observer.observe(canvas)
-    if (canvas?.parentElement) observer.observe(canvas.parentElement)
-    if (scopeCaption) observer.observe(scopeCaption)
-    for (const element of elements.values()) observer.observe(element)
-    schedule()
-    window.addEventListener("resize", onResize)
-    parent?.addEventListener("scroll", schedule, { passive: true })
-    void document.fonts.ready.then(schedule)
-    onCleanup(() => {
-      observer?.disconnect()
-      observer = undefined
-      parent?.removeEventListener("scroll", schedule)
-      window.removeEventListener("resize", onResize)
-    })
-  })
-  onCleanup(() => {
-    remember()
-    cancelAnimationFrame(frame)
-    cancelAnimationFrame(focusFrame)
-    cancelAnimationFrame(stackedFocusFrame)
-  })
-
-  function focusStackedInspector() {
-    cancelAnimationFrame(stackedFocusFrame)
-    const origin = document.activeElement
-    stackedFocusFrame = requestAnimationFrame(() => {
-      stackedFocusFrame = 0
-      if (document.activeElement !== origin && document.activeElement !== document.body) return
-      const inspector = inspectorHeading?.closest<HTMLElement>(".atv-inspector")
-      if (!inspector?.isConnected || !mapArea?.isConnected) return
-      if (inspector.getBoundingClientRect().top < mapArea.getBoundingClientRect().bottom - 1) return
-      focusInspector()
-    })
+    // Start with a real dependency component when one is on this page. An
+    // isolated first directory must not hide an otherwise readable graph.
+    const region = layout.regions.find((region) => !region.disconnected && view.positions.some((node) => node.component === region.id && node.lane === "inside"))
+      ?? layout.regions.find((region) => !region.disconnected) ?? layout.regions[0]
+    const regionFit = fitExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, area.size, inset)
+    if (regionFit.k >= 0.65) return setCamera(regionFit)
+    // Large regions begin at their useful upper-left corner. Preserve readable
+    // type and show as many columns as fit instead of centering a single card.
+    const k = Math.min(1, Math.max(0.65, (w - 80) / region.width))
+    setCamera({ k, x: inset.left + 40 - region.x * k, y: inset.top + 40 - region.y * k })
   }
 
   function focusInspector() {
-    cancelAnimationFrame(stackedFocusFrame)
-    stackedFocusFrame = 0
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
     inspectorFocusOrigin = document.activeElement
@@ -542,235 +257,399 @@ export function createExplorerMap(input: {
     schedule()
   }
 
+  function finishFocus() {
+    if (!pendingInspectorFocus || !inspectorHeading?.isConnected || focusFrame) return
+    focusFrame = requestAnimationFrame(() => {
+      focusFrame = 0
+      if (!pendingInspectorFocus || !inspectorHeading?.isConnected) return
+      pendingInspectorFocus = false
+      if (document.activeElement !== inspectorFocusOrigin && document.activeElement !== document.body) return
+      inspectorHeading.focus({ preventScroll: true })
+      const inspector = inspectorHeading.closest<HTMLElement>(".atv-inspector")
+      if (inspector && input.presentation() !== "map") inspector.scrollIntoView({ block: "nearest", behavior: "instant" })
+    })
+  }
+
+  function measure() {
+    frame = 0
+    if (!root?.isConnected) return
+    const bounds = root.getBoundingClientRect()
+    const parent = root.closest<HTMLElement>(".atw-main, .atlas-main")
+    const bottom = Math.min(window.innerHeight, parent?.getBoundingClientRect().bottom ?? window.innerHeight)
+    // A stacked fact panel scrolls the outer reading area. Its scroll must not
+    // grow the map by the same distance and push that panel out of reach again.
+    const outerScroll = input.presentation() === "map" && parent ? parent.scrollTop * elementVerticalScale(parent) : 0
+    const available = Math.max(120, Math.floor((bottom - bounds.top - outerScroll) / elementVerticalScale(root)))
+    setView("viewportHeight", available)
+    setView("contained", input.presentation() === "map")
+    setView("inspectorInset", 0)
+    setView("inspectorHeight", viewport?.clientHeight ?? available)
+    for (const [id, element] of elements) {
+      if (element.isConnected) continue
+      observer?.unobserve(element)
+      elements.delete(id)
+    }
+    if (input.presentation() !== "map" || !canvas?.isConnected || !viewport?.isConnected) {
+      if (input.presentation() === "list" && pendingRestore && viewport) {
+        viewport.scrollTop = pendingRestore.canvasScroll ?? 0
+        viewport.scrollLeft = pendingRestore.canvasScrollLeft ?? 0
+        pendingRestore = undefined
+      }
+      if (input.presentation() === "list") {
+        setView("ready", true)
+        remember()
+      }
+      finishFocus()
+      return
+    }
+    const size = { w: viewport.clientWidth, h: viewport.clientHeight }
+    // A mobile workspace panel can hide this connected explorer. ResizeObserver
+    // resumes measurement when it becomes visible; no frame polling is needed.
+    if (!size.w || !size.h) return
+    if ((size.w !== previousSize.w || size.h !== previousSize.h) && view.ready && !manual && !pendingRestore)
+      pendingReveal ??= selectedTargets()
+    previousSize = size
+    viewport.scrollTop = 0
+    viewport.scrollLeft = 0
+    const heights = new Map(input.nodes().flatMap((node) => {
+      const element = elements.get(node.id)
+      return element?.isConnected && canvas?.contains(element) && element.offsetHeight ? [[node.id, element.offsetHeight] as const] : []
+    }))
+    const nextLayout = JSON.stringify([input.nodes(), input.relations().map((edge) => [edge.id, edge.from, edge.to, edge.relation]), [...heights]])
+    if (nextLayout !== layoutKey) {
+      layoutKey = nextLayout
+      layout = layoutExplorerNodes(input.nodes(), input.relations(), heights)
+      setView("positions", reconcile(layout.positions, { key: "id" }))
+      setView("worldWidth", layout.width)
+      setView("worldHeight", layout.height)
+    }
+    const selected = (edge: { id: string; from: string; to: string }) => input.selectedRelation()
+      ? edge.id === input.selectedRelation() : edge.from === input.selection() || edge.to === input.selection()
+    const paths = layout.paths.toSorted((a, b) => Number(selected(b)) - Number(selected(a)) || a.id.localeCompare(b.id)).slice(0, 64)
+      .map((edge) => ({ id: edge.id, path: edge.path, selected: selected(edge) }))
+    setView("paths", reconcile(paths, { key: "id" }))
+    if (heights.size < new Set(input.nodes().map((node) => node.id)).size) return
+    if (pendingRestore?.camera) {
+      setView("camera", { ...pendingRestore.camera })
+      initial = false
+    }
+    pendingRestore = undefined
+    if (initial) {
+      initialize()
+      initial = false
+    }
+    if (pendingReveal) {
+      reveal(pendingReveal)
+      pendingReveal = undefined
+    }
+    setView("ready", true)
+    remember()
+    finishFocus()
+  }
+
+  function schedule() {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(measure)
+  }
+
   function revealNodes(ids: readonly string[]) {
-    cancelAnimationFrame(stackedFocusFrame)
-    stackedFocusFrame = 0
+    pendingReveal = ids
+    pendingInspectorFocus = false
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
-    pendingInspectorFocus = false
-    pendingReveal = ids
-    revealGeometry = undefined
     schedule()
   }
 
-  function closeInspector() {
-    const id = input.selection()
-    cancelAnimationFrame(stackedFocusFrame)
-    stackedFocusFrame = 0
-    pendingInspectorFocus = false
-    input.onClearSelection()
-    cancelAnimationFrame(focusFrame)
-    focusFrame = requestAnimationFrame(() => {
-      focusFrame = 0
-      const element = [...elements].find(([key, item]) => key.endsWith(`:${id}`) && item.isConnected)?.[1] ??
-        (id ? root?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"]`) : undefined)
-      const button =
-        element?.querySelector<HTMLButtonElement>(".atv-node-select") ??
-        (id === input.scope() ? scopeCaption?.querySelector<HTMLButtonElement>("button") : undefined)
-      const inCanvas = !!button && !!canvas?.isConnected && canvas.contains(button)
-      button?.focus({ preventScroll: inCanvas })
-      if (id && inCanvas) revealNodes([id])
-    })
+  function cancel() {
+    if (drag && viewport?.hasPointerCapture?.(drag.pointer)) viewport.releasePointerCapture(drag.pointer)
+    drag = undefined
+    setView("panning", false)
+  }
+
+  function onPointerDown(event: PointerEvent) {
+    if (!viewport || input.presentation() !== "map" || ![0, 1].includes(event.button) || modalActive()) return
+    const target = event.target instanceof Element ? event.target : undefined
+    if (!target || target.closest("button,a,input,textarea,select,summary,[role=button],.atv-node,.atv-inspector,.atv-explorer-bar,.atv-map-pagination,.atv-map-controls,.atv-map-footer")) return
+    const point = local(event)
+    drag = { pointer: event.pointerId, x: point.x, y: point.y, camera: { ...view.camera }, moved: false }
+    viewport.focus({ preventScroll: true })
+    if (event.button === 1) event.preventDefault()
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    if (!drag || event.pointerId !== drag.pointer || !viewport) return
+    const point = local(event)
+    const dx = point.x - drag.x
+    const dy = point.y - drag.y
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) <= 3) return
+    if (!drag.moved) {
+      drag.moved = true
+      viewport.setPointerCapture?.(drag.pointer)
+      setView("panning", true)
+    }
+    setCamera({ k: drag.camera.k, x: drag.camera.x + dx, y: drag.camera.y + dy }, true)
+  }
+
+  function onPointerUp(event: PointerEvent) {
+    if (!drag || event.pointerId !== drag.pointer) return
+    suppressClick = drag.moved
+    cancel()
+  }
+
+  function stopDragClick(event: MouseEvent) {
+    if (!suppressClick) return
+    suppressClick = false
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
+  function wheel(event: WheelEvent) {
+    if (!viewport || input.presentation() !== "map" || event.defaultPrevented || modalActive()) return
+    if (event.target instanceof Element && event.target.closest("input,textarea,select,[role=dialog],dialog,.atv-inspector,.atv-map-guide-content")) return
+    event.preventDefault()
+    if (event.ctrlKey || event.metaKey) {
+      const point = local(event)
+      return setCamera(zoomExplorerAt(view.camera, wheelFactor(event.deltaY), point.x, point.y), true)
+    }
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1
+    setCamera({ ...view.camera, x: view.camera.x - event.deltaX * unit, y: view.camera.y - event.deltaY * unit }, true)
+  }
+
+  function focusIn(event: FocusEvent) {
+    if (input.presentation() !== "map" || !viewport || !(event.target instanceof Element)) return
+    viewport.scrollTop = 0
+    viewport.scrollLeft = 0
+    const node = event.target.closest<HTMLElement>("[data-node-id]")
+    const relation = event.target.closest<SVGElement>("[data-relation-id]")
+    const edge = relation && canvas?.contains(relation)
+      ? input.relations().find((item) => item.id === relation.dataset.relationId) : undefined
+    const targets = node && canvas?.contains(node) && node.dataset.nodeId ? [node.dataset.nodeId]
+      : edge ? [edge.from, edge.to] : undefined
+    if (!targets) return
+    pendingReveal = targets
+    schedule()
+  }
+
+  function onResize() {
+    if (!manual) pendingReveal = selectedTargets()
+    schedule()
+  }
+
+  function zoom(factor: number) {
+    const area = freeFrame()
+    const x = area.inset.left + (area.size.w - area.inset.left - area.inset.right) / 2
+    const y = area.inset.top + (area.size.h - area.inset.top - area.inset.bottom) / 2
+    setCamera(zoomExplorerAt(view.camera, factor, x, y), true)
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    if (!(event.target instanceof HTMLElement) || !event.target.classList.contains("atv-node-select")) return
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return
-    const current = event.target.closest<HTMLElement>("[data-node-id]")
-    if (!current) return
-    const candidates = [...elements].filter(
-      ([key, item]) => !key.startsWith("scope:") && item.isConnected && canvas?.contains(item),
-    )
-    const points = candidates.map(([id, element]) => {
-      const rect = element.getBoundingClientRect()
-      return { id, x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    })
-    const currentId = candidates.find(([, item]) => item === current)?.[0]
-    if (!currentId) return
-    const lane = currentId.slice(0, currentId.indexOf(":"))
-    const sameLane = candidates.filter(([id]) => id.startsWith(`${lane}:`))
-    const id =
-      event.key === "Home"
-        ? sameLane[0]?.[0]
-        : event.key === "End"
-          ? sameLane.at(-1)?.[0]
-          : nextExplorerNode(points, currentId, event.key as "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown")
-    const button = id ? elements.get(id)?.querySelector<HTMLButtonElement>(".atv-node-select") : undefined
+    if (!(event.target instanceof HTMLElement) || event.ctrlKey || event.metaKey || event.altKey || modalActive()) return
+    if (event.target.closest("input,textarea,select,[contenteditable]")) return
+    if (input.presentation() === "map" && ["+", "=", "-", "1"].includes(event.key)) {
+      event.preventDefault()
+      if (event.key === "1") return fit()
+      return zoom(event.key === "-" ? 1 / 1.2 : 1.2)
+    }
+    if (event.key === "Escape" && drag) { event.preventDefault(); cancel(); return }
+    if (event.target === viewport && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+      event.preventDefault()
+      const x = event.key === "ArrowLeft" ? 64 : event.key === "ArrowRight" ? -64 : 0
+      const y = event.key === "ArrowUp" ? 64 : event.key === "ArrowDown" ? -64 : 0
+      setCamera({ ...view.camera, x: view.camera.x + x, y: view.camera.y + y }, true)
+      return
+    }
+    if (!event.target.classList.contains("atv-node-select") || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return
+    if (input.presentation() === "list") {
+      // List can be opened before the map has ever laid out. Read its current
+      // rows, including CSS lane order, instead of stale world coordinates.
+      const buttons = [...(canvas?.querySelectorAll<HTMLButtonElement>(".atv-node-select") ?? [])]
+        .map((button) => ({ button, bounds: button.getBoundingClientRect() }))
+        .filter((item) => item.bounds.width && item.bounds.height)
+        .sort((a, b) => a.bounds.top - b.bounds.top || a.bounds.left - b.bounds.left)
+      const current = buttons.findIndex((item) => item.button === event.target)
+      const index = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1
+        : current + (["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1)
+      const button = buttons[index]?.button
+      if (current < 0 || !button) return
+      event.preventDefault()
+      button.focus({ preventScroll: true })
+      button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+      return
+    }
+    const id = event.target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId
+    if (!id) return
+    const positions = view.positions.toSorted((a, b) => a.rank - b.rank || a.y - b.y || a.id.localeCompare(b.id))
+    const next = event.key === "Home" ? positions[0]?.id : event.key === "End" ? positions.at(-1)?.id
+      : nextExplorerNode(positions, id, event.key as "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown")
+    const button = next ? elements.get(next)?.querySelector<HTMLButtonElement>(".atv-node-select") : undefined
     if (!button) return
     event.preventDefault()
     button.focus({ preventScroll: true })
-    const selected = elements.get(id!)?.dataset.nodeId
-    pendingReveal = selected ? [selected] : undefined
-    schedule()
+    revealNodes([next!])
   }
+
+  createEffect(() => {
+    const next = JSON.stringify([input.scope(), input.presentation(), input.revision()])
+    if (next === key) return
+    untrack(() => {
+      key = next
+      pendingRestore = cache.get(key)
+      initial = !pendingRestore?.camera
+      cancel()
+      manual = false
+      pendingReveal = undefined
+      pendingInspectorFocus = false
+      setView("ready", false)
+      input.onRestorePages(pendingRestore?.pages ?? { consumers: 0, inside: 0, dependencies: 0 })
+      if (pendingRestore) {
+        input.onRestoreDetail(pendingRestore.detailLevel)
+        input.onRestoreSelection?.(pendingRestore.selection)
+      }
+      previousSelection = input.selection()
+      previousRelation = input.selectedRelation()
+      previousInspecting = input.inspecting()
+      schedule()
+    })
+  })
+  createEffect(() => {
+    const nodes = input.nodes()
+    input.relations()
+    input.pages().consumers
+    input.pages().inside
+    input.pages().dependencies
+    input.detailLevel()
+    const selection = input.selection()
+    const relation = input.selectedRelation()
+    const inspecting = input.inspecting()
+    untrack(() => {
+      const identity = JSON.stringify(nodes.map((node) => node.id))
+      if (identity !== previousNodes) {
+        previousNodes = identity
+        setView("ready", false)
+      }
+      const changed = selection !== previousSelection || relation !== previousRelation
+      if (changed || (inspecting && !previousInspecting)) {
+        previousSelection = selection
+        previousRelation = relation
+        if (!pendingRestore) pendingReveal = selectedTargets()
+        // Returning from a fact reopens the same object's inspector. Reveal it
+        // without replacing the zoom the user explicitly chose before leaving.
+        if (changed) manual = false
+      }
+      previousInspecting = inspecting
+      schedule()
+    })
+  })
+  onMount(() => {
+    observer = new ResizeObserver(schedule)
+    for (const element of [root, mapArea, viewport, canvas, ...elements.values()]) if (element) observer.observe(element)
+    window.addEventListener("resize", onResize)
+    void document.fonts.ready.then(schedule)
+    schedule()
+  })
+  onCleanup(() => {
+    remember()
+    cancelAnimationFrame(frame)
+    cancelAnimationFrame(focusFrame)
+    observer?.disconnect()
+    viewport?.removeEventListener("wheel", wheel)
+    viewport?.removeEventListener("focusin", focusIn)
+    viewport?.removeEventListener("click", stopDragClick, true)
+    window.removeEventListener("resize", onResize)
+  })
 
   return {
     view,
-    registerRoot: (element: HTMLDivElement) => {
-      root = element
-    },
-    registerMap: (element: HTMLElement) => {
-      mapArea = element
+    registerRoot: (element: HTMLDivElement) => { root = element },
+    registerMap: (element: HTMLElement) => { mapArea = element },
+    registerViewport: (element: HTMLDivElement) => {
+      if (viewport) {
+        cancel()
+        observer?.unobserve(viewport)
+        viewport.removeEventListener("wheel", wheel)
+        viewport.removeEventListener("focusin", focusIn)
+        viewport.removeEventListener("click", stopDragClick, true)
+      }
+      viewport = element
+      element.addEventListener("wheel", wheel, { passive: false })
+      element.addEventListener("focusin", focusIn)
+      element.addEventListener("click", stopDragClick, true)
+      observer?.observe(element)
+      schedule()
     },
     registerCanvas: (element: HTMLDivElement) => {
       if (canvas) observer?.unobserve(canvas)
-      if (canvas?.parentElement) observer?.unobserve(canvas.parentElement)
       canvas = element
       observer?.observe(element)
-      if (element.parentElement) observer?.observe(element.parentElement)
       schedule()
     },
-    registerScope: (element: HTMLDivElement) => {
-      if (scopeCaption) observer?.unobserve(scopeCaption)
-      scopeCaption = element
-      observer?.observe(element)
-      schedule()
-    },
-    registerLane: (name: ExplorerLane, element: HTMLDivElement) => {
-      lanes.set(name, element)
-      schedule()
-    },
-    registerNode: (name: ExplorerLane, id: string, element: HTMLElement) => {
-      const previous = elements.get(`${name}:${id}`)
+    registerScope: (element: HTMLDivElement) => { scopeCaption = element },
+    registerLane: (name: ExplorerLane, element: HTMLDivElement) => { lanes.set(name, element) },
+    registerNode: (_name: ExplorerLane, id: string, element: HTMLElement) => {
+      const previous = elements.get(id)
       if (previous) observer?.unobserve(previous)
-      elements.set(`${name}:${id}`, element)
+      elements.set(id, element)
       observer?.observe(element)
       schedule()
     },
-    registerHeading: (element: HTMLHeadingElement) => {
-      inspectorHeading = element
-      if (pendingInspectorFocus) schedule()
+    registerHeading: (element: HTMLHeadingElement) => { inspectorHeading = element; schedule() },
+    nodeStyle: (id: string) => {
+      const node = view.positions.find((position) => position.id === id)
+      return { position: "absolute" as const, left: `${node?.x ?? 0}px`, top: `${node?.y ?? 0}px`, width: `${EXPLORER_NODE_WIDTH}px` }
     },
+    zoom,
+    resetZoom: () => {
+      const area = freeFrame()
+      setCamera(zoomExplorerAt(view.camera, 1 / view.camera.k, area.size.w / 2, area.size.h / 2), true)
+    },
+    fitSelection: () => fit(selectedTargets()),
+    resetViewport: () => fit(),
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerCancel: cancel,
     onScroll: () => {
-      if (!pendingRestore) remember()
-      schedule()
+      if (input.presentation() !== "map") return remember()
+      if (viewport) { viewport.scrollTop = 0; viewport.scrollLeft = 0 }
     },
-    preserveViewport: () => {
-      pendingRestore = remember()
-      schedule()
-    },
-    restoreViewport: () => {
-      pendingRestore = cache.get(key)
-      schedule()
-    },
-    resetViewport: () => {
-      input.onRestorePages({ consumers: 0, inside: 0, dependencies: 0 })
-      pendingRestore = undefined
-      pendingReveal = [input.scope()]
-      if (canvas?.parentElement) {
-        canvas.parentElement.scrollTop = 0
-        canvas.parentElement.scrollLeft = 0
-      }
-      remember()
-      schedule()
-    },
+    preserveViewport: () => { pendingRestore = remember(); schedule() },
+    restoreViewport: () => { pendingRestore = cache.get(key); schedule() },
     startLane: (name: ExplorerLane) => {
-      const node = lanes.get(name)?.querySelector<HTMLElement>("[data-node-id]")?.dataset.nodeId
-      pendingReveal = node ? [node] : undefined
-      remember()
+      const id = input.nodes().find((node) => node.lane === name)?.id ?? lanes.get(name)?.querySelector<HTMLElement>("[data-node-id]")?.dataset.nodeId
+      if (id) pendingReveal = [id]
       schedule()
+    },
+    closeInspector: () => {
+      const id = input.selection()
+      const origin = inspectorFocusOrigin
+      const closingFocus = document.activeElement
+      pendingInspectorFocus = false
+      inspectorFocusOrigin = undefined
+      cancelAnimationFrame(focusFrame)
+      input.onClearSelection()
+      focusFrame = requestAnimationFrame(() => {
+        focusFrame = 0
+        if (document.activeElement !== closingFocus && document.activeElement !== document.body) return
+        const registered = id ? elements.get(id) : undefined
+        const element = registered?.isConnected ? registered : id ? root?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"]`) : undefined
+        const button = element?.querySelector<HTMLButtonElement>(".atv-node-select")
+        const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
+        const opener = (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected
+          && !origin.closest(".atv-inspector") && origin.getBoundingClientRect().width && origin.getBoundingClientRect().height ? origin : undefined
+        const fallback = viewport?.isConnected ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
+        const target = button ?? caption ?? opener ?? fallback
+        target?.focus({ preventScroll: true })
+        if (id) revealNodes([id])
+      })
+    },
+    focusStackedInspector: () => {
+      if ((viewport?.clientWidth ?? root?.clientWidth ?? 0) < 680) focusInspector()
+      else schedule()
     },
     remember,
     schedule,
     focusInspector,
-    focusStackedInspector,
     revealNodes,
-    closeInspector,
     onKeyDown,
   }
-}
-
-function revealOffset(start: number, end: number, viewportStart: number, viewportEnd: number, margin: number) {
-  if (viewportEnd <= viewportStart) return 0
-  if (start >= viewportStart - 1 && end <= viewportEnd + 1) return 0
-  // A larger card already spanning the viewport must not bounce between edges.
-  if (start < viewportStart && end > viewportEnd) return 0
-  if (start < viewportStart) return start - viewportStart - margin
-  if (end > viewportEnd)
-    return end - start > viewportEnd - viewportStart ? start - viewportStart - margin : end - viewportEnd + margin
-  return 0
-}
-
-function crossesCard(from: Point, to: Point, box: DOMRect, padding = 4) {
-  const left = box.left - padding
-  const right = box.right + padding
-  const top = box.top - padding
-  const bottom = box.bottom + padding
-  if (Math.max(from.x, to.x) < left || Math.min(from.x, to.x) > right ||
-      Math.max(from.y, to.y) < top || Math.min(from.y, to.y) > bottom) return false
-  const dx = to.x - from.x
-  const dy = to.y - from.y
-  const sides = [
-    dx * (top - from.y) - dy * (left - from.x),
-    dx * (top - from.y) - dy * (right - from.x),
-    dx * (bottom - from.y) - dy * (left - from.x),
-    dx * (bottom - from.y) - dy * (right - from.x),
-  ]
-  return Math.min(...sides) <= 0 && Math.max(...sides) >= 0
-}
-
-function roundedPath(points: readonly Point[]) {
-  let path = `M ${points[0].x} ${points[0].y}`
-  for (let index = 1; index < points.length - 1; index++) {
-    const before = points[index - 1]
-    const point = points[index]
-    const after = points[index + 1]
-    const incoming = Math.hypot(point.x - before.x, point.y - before.y)
-    const outgoing = Math.hypot(after.x - point.x, after.y - point.y)
-    const radius = Math.min(6, incoming / 2, outgoing / 2)
-    if (!radius) continue
-    const start = { x: point.x + (before.x - point.x) * radius / incoming, y: point.y + (before.y - point.y) * radius / incoming }
-    const end = { x: point.x + (after.x - point.x) * radius / outgoing, y: point.y + (after.y - point.y) * radius / outgoing }
-    path += ` L ${start.x} ${start.y} Q ${point.x} ${point.y} ${end.x} ${end.y}`
-  }
-  const last = points[points.length - 1]
-  return `${path} L ${last.x} ${last.y}`
-}
-
-function connectorPath(
-  curve: readonly [Point, Point, Point, Point],
-  source: DOMRect,
-  target: DOMRect,
-  cards: readonly DOMRect[],
-  vertical: boolean,
-  limit: number,
-) {
-  const [start, first, second, end] = curve
-  const direct = `M ${start.x} ${start.y} C ${first.x} ${first.y}, ${second.x} ${second.y}, ${end.x} ${end.y}`
-  // Sample the cubic rather than its bounding rectangle: a clean curve keeps
-  // its original shape. At most 64 rendered paths reach this bounded routing.
-  const samples = Array.from({ length: 17 }, (_, index) => {
-    const t = index / 16
-    const s = 1 - t
-    return {
-      x: s ** 3 * start.x + 3 * s ** 2 * t * first.x + 3 * s * t ** 2 * second.x + t ** 3 * end.x,
-      y: s ** 3 * start.y + 3 * s ** 2 * t * first.y + 3 * s * t ** 2 * second.y + t ** 3 * end.y,
-    }
-  })
-  const blockers = cards.filter((box) => box !== source && box !== target &&
-    samples.some((point, index) => index > 0 && crossesCard(samples[index - 1], point, box)))
-  if (!blockers.length) return direct
-  const firstLead = vertical
-    ? { x: start.x, y: start.y + (start.y > source.bottom ? 8 : -8) }
-    : { x: start.x + (start.x > source.right ? 8 : -8), y: start.y }
-  const lastLead = vertical
-    ? { x: end.x, y: end.y + (end.y > target.bottom ? 8 : -8) }
-    : { x: end.x + (end.x > target.right ? 8 : -8), y: end.y }
-  const distance = (channel: number) => Math.abs(channel - (vertical ? start.x : start.y)) + Math.abs(channel - (vertical ? end.x : end.y))
-  const channels = [...new Set(blockers.flatMap((box) => vertical ? [box.left - 8, box.right + 8] : [box.top - 8, box.bottom + 8]))]
-    .filter((channel) => channel >= 8 && channel <= limit - 8)
-    .sort((a, b) => distance(a) - distance(b) || a - b)
-    .slice(0, 10)
-  // The two canvas margins are bounded fallbacks if the nearby row gaps are full.
-  for (const channel of [...channels, 8, limit - 8]) {
-    const route = [start, firstLead,
-      vertical ? { x: channel, y: firstLead.y } : { x: firstLead.x, y: channel },
-      vertical ? { x: channel, y: lastLead.y } : { x: lastLead.x, y: channel },
-      lastLead, end].filter((point, index, points) =>
-        index === 0 || point.x !== points[index - 1].x || point.y !== points[index - 1].y)
-    if (route.some((point, index) => index > 0 && cards.some((box) =>
-      crossesCard(route[index - 1], point, box, box === source || box === target ? 1 : 4)))) continue
-    return roundedPath(route)
-  }
-  return direct
 }

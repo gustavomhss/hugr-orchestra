@@ -91,6 +91,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
           const explorer = workspace.locator('[data-atlas-v2="explorer"]')
           const select = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
+          const inspect = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-inspect`)
           const inspector = explorer.locator('[data-atlas-v2="inspector"]')
           const observe = (action: string, run: () => Promise<void>) =>
             observeInteraction(page, interactions, { width, theme }, action, run)
@@ -110,14 +111,39 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await expect(page.locator("html")).toHaveAttribute("data-color-scheme", theme)
             await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
             await expect(select).toBeEnabled()
+            await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
             await expect(explorer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
-            await expect(explorer.locator(".atv-lane-consumers article[data-node-id]")).toHaveCount(1)
+            await expect(explorer.locator('.atv-map-positioned-node[data-lane="consumers"] article[data-node-id]')).toHaveCount(1)
+          })
+          // Preserve the actual native landing before selection or inspection moves the camera.
+          await page.evaluate(() => document.fonts.ready.then(() => undefined))
+          const initialFile = `atlas-v2-map-native-initial-${width}-${theme}.png`
+          const initialPath = testInfo.outputPath(initialFile)
+          const initialBytes = await page.screenshot({ path: initialPath, fullPage: false, animations: "disabled" })
+          await testInfo.attach(initialFile, { path: initialPath, contentType: "image/png" })
+          await testInfo.attach(initialFile.replace(".png", ".json"), {
+            contentType: "application/json",
+            body: JSON.stringify({
+              file: initialFile, sha256: createHash("sha256").update(initialBytes).digest("hex"),
+              provenance: "isolated-indexed-source-corpus", manifestId: corpus.snapshot.readManifest.manifestId,
+              width, height: 900, theme, adjustedByCapture: false,
+              camera: await explorer.locator(".atv-canvas-scroll").evaluate((element) => ({
+                x: Number((element as HTMLElement).dataset.cameraX),
+                y: Number((element as HTMLElement).dataset.cameraY),
+                k: Number((element as HTMLElement).dataset.cameraK),
+              })),
+            }, null, 2),
           })
           await select.focus()
           await observe("local-node-selection", async () => {
             await page.keyboard.press("Enter")
-            await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
+            await expect(inspector).toHaveCount(0)
             await expect(select).toHaveAttribute("aria-pressed", "true")
+          })
+          await observe("explicit-node-inspection", async () => {
+            await inspect.focus()
+            await page.keyboard.press("Enter")
+            await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
           })
           await expect(explorer.locator("[data-preparation-target]")).toHaveAttribute(
             "data-preparation-target",
@@ -128,16 +154,24 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             ATLAS_CORPUS_ANCHOR,
           )
           await expect(inspector).toContainText(ATLAS_CORPUS_OWNER)
-          const external = explorer.locator(".atv-lane-consumers article[data-node-id]")
+          const external = explorer.locator('.atv-map-positioned-node[data-lane="consumers"] article[data-node-id]')
           await expect(external).toHaveCount(1)
           const externalId = await external.getAttribute("data-node-id")
           expect(corpus.snapshot.catalog.nodes.some((node) => node.id === externalId)).toBe(true)
-          await external.locator("button.atv-node-select").click()
+          await external.locator("button.atv-node-select").focus()
+          await page.keyboard.press("Space")
+          await expect(inspector).toHaveCount(0)
+          await external.locator("button.atv-node-inspect").focus()
+          await page.keyboard.press("Enter")
           await expect(inspector).toHaveAttribute("data-selected-id", externalId!)
           expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
           expect(new URL(page.url()).searchParams.get("target")).toBe(ATLAS_CORPUS_SCOPE)
           expect(new URL(page.url()).searchParams.get("impact")).toBe(ATLAS_CORPUS_ANCHOR)
-          await select.click()
+          await select.focus()
+          await page.keyboard.press("Space")
+          await expect(inspector).toHaveCount(0)
+          await inspect.focus()
+          await page.keyboard.press("Enter")
           await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
           await inspector.getByRole("button", { name: /^Fatos/ }).click()
           for (const fact of corpus.snapshot.facts)
@@ -154,8 +188,11 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             body: JSON.stringify(mapViewport, null, 2),
             contentType: "application/json",
           })
-          await expect(select).toBeInViewport({ ratio: 1 })
-          await expect(external.locator("button.atv-node-select")).toBeInViewport({ ratio: 1 })
+          for (const key of ["localReading", "externalReading"] as const) {
+            await expect.poll(async () => (await observeMapViewport(page, ATLAS_CORPUS_ANCHOR, externalId!))[key].checks, {
+              message: `The ${key === "localReading" ? "inspected object" : "external consumer"} has its whole card, control and name inside the unobstructed reading area`,
+            }).toEqual({ completeCard: true, completePrimary: true, completeName: true, unobstructed: true })
+          }
           await expect(
             inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }),
           ).toBeInViewport({ ratio: 1 })
@@ -251,7 +288,13 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await expect(panel).toHaveCount(0)
             await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
             await expect(select).toHaveAttribute("aria-pressed", "true")
-            await expect(select).toBeFocused()
+            const restoredHeading = inspector.getByRole("heading", {
+              level: 2,
+              name: ATLAS_CORPUS_ANCHOR.split("/").at(-1)!,
+              exact: true,
+            })
+            await expect(restoredHeading).toBeFocused()
+            await expect(restoredHeading).toBeInViewport({ ratio: 1 })
             const query = new URL(page.url()).searchParams
             expect(query.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
             expect(query.get("object")).toBe(ATLAS_CORPUS_ANCHOR)
@@ -306,8 +349,9 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           await page.keyboard.press("Escape")
           await expect(inspector).toHaveCount(0)
           await expect(select).toBeFocused()
-          await page.keyboard.press("Enter")
+          await page.keyboard.press("i")
           await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
+          await expect(inspector.getByRole("heading", { level: 2 })).toBeFocused()
           await inspector.getByRole("button", { name: "Consultar este escopo", exact: true }).click()
           const query = workspace.locator('[data-atlas-v2="read-answer"]')
           await expect(query.getByLabel("Escopo", { exact: true })).toHaveValue(ATLAS_CORPUS_ANCHOR)
@@ -345,7 +389,8 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
       }
     expect(captures).toHaveLength(12)
     expect(layouts).toHaveLength(4)
-    expect(interactions).toHaveLength(40)
+    // Selection and explicit inspection are separate actions in each of four variants.
+    expect(interactions).toHaveLength(44)
     expect(corpus.requests.some((request) => request.path === "/api/atlas/snapshot" && request.status === 200)).toBe(
       true,
     )
@@ -587,12 +632,93 @@ async function observeMapViewport(page: Page, localId: string, externalId: strin
       return { x: box.x, y: box.y, width: box.width, height: box.height, right: box.right, bottom: box.bottom }
     }
     const main = root.closest(".atw-main, .atlas-main")
-    const boundary = root.querySelector(".atv-canvas > .atv-lane")
-    const boundaryScroll = boundary?.querySelector(".atv-lane-nodes")
+    const boundary = root.querySelector('.atv-map-positioned-node[data-lane="consumers"]')
+    const viewport = root.querySelector<HTMLElement>(".atv-canvas-scroll")
+    const world = root.querySelector<HTMLElement>(".atv-canvas")
+    const rect = (element: Element) => {
+      const box = element.getBoundingClientRect()
+      return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height }
+    }
+    const clip = (element: HTMLElement, includeSelf = false) => {
+      const area = { left: 0, right: innerWidth, top: 0, bottom: innerHeight }
+      for (let parent: HTMLElement | null = includeSelf ? element : element.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent)
+        const box = parent.getBoundingClientRect()
+        const sx = box.width / parent.offsetWidth || 1
+        const sy = box.height / parent.offsetHeight || 1
+        if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+          const left = box.left + parent.clientLeft * sx
+          area.left = Math.max(area.left, left)
+          area.right = Math.min(area.right, left + parent.clientWidth * sx)
+        }
+        if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+          const top = box.top + parent.clientTop * sy
+          area.top = Math.max(area.top, top)
+          area.bottom = Math.min(area.bottom, top + parent.clientHeight * sy)
+        }
+      }
+      return area
+    }
+    // A transformed, fully visible card can report an IntersectionObserver
+    // ratio fractionally below 1. Compare its actual clipping and text geometry
+    // to 0.01 CSS px; a covered or genuinely clipped object still fails.
+    const within = (box: ReturnType<typeof rect>, area: ReturnType<typeof clip>) =>
+      box.width > 0 && box.height > 0 && box.left >= area.left - 0.01 && box.right <= area.right + 0.01 &&
+      box.top >= area.top - 0.01 && box.bottom <= area.bottom + 0.01
+    const objectReading = (id: string) => {
+      const card = root.querySelector<HTMLElement>(`.atv-map-positioned-node article[data-node-id="${CSS.escape(id)}"]`)!
+      const primary = card.querySelector<HTMLElement>(".atv-node-select")!
+      const name = card.querySelector<HTMLElement>(".atv-node-title strong")!
+      const cardBox = rect(card)
+      const primaryBox = rect(primary)
+      const nameBox = rect(name)
+      const nameClip = clip(name, true)
+      const range = document.createRange()
+      range.selectNodeContents(name)
+      const textRects = [...range.getClientRects()].map((box) => ({
+        left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height,
+      }))
+      const hitInside = (x: number, y: number) => {
+        const hit = document.elementFromPoint(x, y)
+        return !!hit && card.contains(hit)
+      }
+      const inset = Math.min(8, cardBox.width / 4, cardBox.height / 4)
+      const xs = [cardBox.left + inset, (cardBox.left + cardBox.right) / 2, cardBox.right - inset]
+      const ys = [cardBox.top + inset, (cardBox.top + cardBox.bottom) / 2, cardBox.bottom - inset]
+      const drawer = root.querySelector<HTMLElement>(".atv-inspector")
+      const drawerBox = drawer ? rect(drawer) : null
+      const occluders = [...root.querySelectorAll<HTMLElement>(".atv-inspector, .atv-map-toolbar, .atv-map-camera, .atv-map-footer")]
+        .map((element) => ({ className: element.className, ...rect(element) }))
+        .filter((box) => box.width > 0 && box.height > 0)
+      const occluded = occluders.some((box) => Math.min(cardBox.right, box.right) - Math.max(cardBox.left, box.left) > 0.01 &&
+        Math.min(cardBox.bottom, box.bottom) - Math.max(cardBox.top, box.top) > 0.01)
+      return {
+        id,
+        name: name.textContent,
+        card: cardBox,
+        primary: primaryBox,
+        title: nameBox,
+        cardClip: clip(card),
+        primaryClip: clip(primary),
+        nameClip,
+        textRects,
+        drawer: drawerBox,
+        occluders,
+        checks: {
+          completeCard: within(cardBox, clip(card)),
+          completePrimary: within(primaryBox, clip(primary)),
+          completeName: textRects.length > 0 && name.scrollWidth <= name.clientWidth &&
+            textRects.every((box) => within(box, nameClip) && hitInside((box.left + box.right) / 2, (box.top + box.bottom) / 2)),
+          unobstructed: !occluded && xs.every((x) => ys.every((y) => hitInside(x, y))),
+        },
+      }
+    }
     return {
       viewport: { width: window.innerWidth, height: window.innerHeight },
       contained: root.getAttribute("data-contained"),
       presentation: root.getAttribute("data-presentation"),
+      camera: viewport ? { x: Number(viewport.dataset.cameraX), y: Number(viewport.dataset.cameraY), k: Number(viewport.dataset.cameraK), ready: viewport.dataset.ready } : null,
+      world: world ? { width: world.offsetWidth, height: world.offsetHeight, transform: getComputedStyle(world).transform } : null,
       main: {
         bounds: bounds(main),
         scrollTop: main?.scrollTop ?? null,
@@ -601,13 +727,14 @@ async function observeMapViewport(page: Page, localId: string, externalId: strin
       },
       local: bounds(root.querySelector(`article[data-node-id="${ids.localId}"] button.atv-node-select`)),
       external: bounds(root.querySelector(`article[data-node-id="${ids.externalId}"] button.atv-node-select`)),
+      localReading: objectReading(ids.localId),
+      externalReading: objectReading(ids.externalId),
       close: bounds(root.querySelector(".atv-inspector .atv-inspector-top button")),
       boundary: {
         bounds: bounds(boundary),
         position: boundary ? getComputedStyle(boundary).position : null,
-        scrollTop: boundaryScroll?.scrollTop ?? null,
-        clientHeight: boundaryScroll?.clientHeight ?? null,
-        scrollHeight: boundaryScroll?.scrollHeight ?? null,
+        nativeScrollTop: viewport?.scrollTop ?? null,
+        nativeScrollLeft: viewport?.scrollLeft ?? null,
       },
     }
   }, { localId, externalId })
@@ -649,9 +776,10 @@ async function capture(
       externalObjectIds:
         input.surface === "explorer"
           ? await surface
-              .locator(".atv-lane-consumers article[data-node-id]")
+              .locator('.atv-map-positioned-node[data-lane="consumers"] article[data-node-id]')
               .evaluateAll((elements) => elements.map((element) => element.getAttribute("data-node-id")!))
           : [],
     },
   }
 }
+

@@ -1,4 +1,14 @@
 export const ATLAS_EXPLORATION_V2_COPY = {
+  "orchestra.atlas.exploration.canvas.select": "Select {{name}}",
+  "orchestra.atlas.exploration.canvas.search": "Search",
+  "orchestra.atlas.exploration.canvas.fit": "Fit graph",
+  "orchestra.atlas.exploration.canvas.focus": "Focus selection",
+  "orchestra.atlas.exploration.canvas.zoom": "Zoom {{percent}}%",
+  "orchestra.atlas.exploration.canvas.navigation": "Map navigation",
+  "orchestra.atlas.exploration.canvas.scopeDetails": "Scope details",
+  "orchestra.atlas.exploration.canvas.keyboard": "Arrow keys move between objects. Space selects. I inspects. Enter opens a scope. Plus and minus zoom. 1 fits the graph.",
+  "orchestra.atlas.exploration.canvas.instructions": "Drag the background to move the map. Ctrl or ⌘ + scroll adjusts zoom. Select an object to highlight its dependencies; use Inspect to read its details.",
+  "orchestra.atlas.exploration.canvas.dependenciesOnly": "Lines show dependencies. Scope membership is available in the breadcrumb and the relationships panel.",
   "orchestra.atlas.exploration.coverage.partialKnown": "Partial coverage: counts include only what is known in this read. Other dependencies may be missing.",
   "orchestra.atlas.exploration.coverage.unknownKnown": "Coverage unknown: counts include only what is known in this read. Other dependencies may be missing.",
   "orchestra.atlas.exploration.detail.label": "Map detail",
@@ -63,6 +73,16 @@ export const ATLAS_EXPLORATION_V2_COPY = {
 }
 
 export const ATLAS_EXPLORATION_V2_COPY_BR = {
+  "orchestra.atlas.exploration.canvas.select": "Selecionar {{name}}",
+  "orchestra.atlas.exploration.canvas.search": "Buscar",
+  "orchestra.atlas.exploration.canvas.fit": "Ajustar mapa à tela",
+  "orchestra.atlas.exploration.canvas.focus": "Mostrar seleção",
+  "orchestra.atlas.exploration.canvas.zoom": "Zoom de {{percent}}%",
+  "orchestra.atlas.exploration.canvas.navigation": "Navegação do mapa",
+  "orchestra.atlas.exploration.canvas.scopeDetails": "Detalhes do escopo",
+  "orchestra.atlas.exploration.canvas.keyboard": "As setas percorrem os objetos. Espaço seleciona. I inspeciona. Enter abre um escopo. Mais e menos ajustam o zoom. 1 enquadra o mapa.",
+  "orchestra.atlas.exploration.canvas.instructions": "Arraste o fundo para mover o mapa. Ctrl ou ⌘ + rolagem ajusta o zoom. Selecione um objeto para destacar as dependências; use Inspecionar para ler os detalhes.",
+  "orchestra.atlas.exploration.canvas.dependenciesOnly": "As linhas mostram dependências. A hierarquia do escopo está no caminho de navegação e no painel de relações.",
   "orchestra.atlas.exploration.coverage.partialKnown": "Cobertura parcial: as contagens incluem apenas o que foi identificado nesta leitura. Outras dependências podem não aparecer.",
   "orchestra.atlas.exploration.coverage.unknownKnown": "Cobertura desconhecida: as contagens incluem apenas o que foi identificado nesta leitura. Outras dependências podem não aparecer.",
   "orchestra.atlas.exploration.detail.label": "Detalhe do mapa",

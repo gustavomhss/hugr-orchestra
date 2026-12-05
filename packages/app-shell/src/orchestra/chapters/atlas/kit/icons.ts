@@ -58,6 +58,7 @@ export const ATLAS_ICONS = {
   play: '<path d="m5 3 8 5-8 5Z"/>',
   download: '<path d="M8 1v10m-4-4 4 4 4-4M2 10v4h12v-4"/>',
   settings: '<circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M13 3l-1.4 1.4M4.4 11.6 3 13"/>',
+  adjust: '<path d="M1.5 4h2M7.5 4h7M1.5 12h7M12.5 12h2"/><circle cx="5.5" cy="4" r="2"/><circle cx="10.5" cy="12" r="2"/>',
   dot: '<circle cx="8" cy="8" r="2.5"/>',
   plus: '<path d="M8 3v10M3 8h10"/>',
   minus: '<path d="M3 8h10"/>',
