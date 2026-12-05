@@ -218,7 +218,9 @@ export async function runUsabilityBridge(input: {
   const order: TaskId[] = ["P02", "P04"].includes(config.participantId) ? ["T2", "T1"] : ["T1", "T2"]
   const attempts: Attempt[] = order.map((taskId) => ({ taskId, status: "pending" }))
   let context: BrowserContext | undefined
-  let page: Page
+  // freshPage completes before READY and the command loop; TypeScript does not
+  // infer the assignment performed inside that awaited setup closure.
+  let page!: Page
   let lastCommandId = 0
   let commandReceivedAt: string | null = null
   let screenshotCommandId: number | null = null
@@ -297,6 +299,7 @@ export async function runUsabilityBridge(input: {
     const document = page.locator('[data-atlas-v2="ownership-document"]')
     await expect(document).toHaveAttribute("data-scope-id", ".")
     await expect(document.locator(".atv-document-title h2")).toBeVisible()
+    await expect(document.locator(".atv-ownership-status")).toHaveCount(0)
     await expect(page.locator("aside.atw-inspector")).toHaveCount(0)
     const bytes = await page.screenshot({ type: "png", fullPage: false, animations: "disabled" })
     const sha256 = createHash("sha256").update(bytes).digest("hex")
