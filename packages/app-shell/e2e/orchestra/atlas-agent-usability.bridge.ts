@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { writeFileSync } from "node:fs"
 import { setTimeout } from "node:timers/promises"
-import { expect, type Browser, type BrowserContext, type Locator, type Page, type TestInfo } from "@playwright/test"
+import { expect, type Browser, type Locator, type Page, type TestInfo } from "@playwright/test"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import type { AtlasNativeReady } from "../performance/atlas/atlas-native.runtime"
 
@@ -204,6 +204,58 @@ function taskPrompt(task: TaskId, locale: "br" | "en") {
     : "Esta é a tela de responsabilidades do Atlas. Partindo dela, encontre a implementação que monta esse documento e mostre a evidência que liga a tela ao código."
 }
 
+export function usabilityError(error: unknown) {
+  return error instanceof Error
+    ? { name: error.name, message: error.message, stack: error.stack }
+    : { name: "NonErrorThrown", message: String(error) }
+}
+
+/** Used by the preflight and live contexts; only this helper owns their tracing. */
+export async function createUsabilityContext(input: {
+  browser: Browser
+  options: Parameters<Browser["newContext"]>[0]
+  tracePath: string
+  log: (value: unknown) => void
+}) {
+  const context = await input.browser.newContext(input.options)
+  let traceStarted = false
+  let closed = false
+  const close = async () => {
+    if (closed) return
+    // Consume the lifecycle before attempting cleanup. Never stop/close twice.
+    closed = true
+    const failures: unknown[] = []
+    if (traceStarted) {
+      traceStarted = false
+      try { await context.tracing.stop({ path: input.tracePath }) }
+      catch (error) {
+        failures.push(error)
+        input.log({ kind: "context-cleanup-error", stage: "trace-stop", tracePath: input.tracePath, error: usabilityError(error) })
+      }
+    }
+    try { await context.close() }
+    catch (error) {
+      failures.push(error)
+      input.log({ kind: "context-cleanup-error", stage: "context-close", tracePath: input.tracePath, error: usabilityError(error) })
+    }
+    if (failures.length === 1) throw failures[0]
+    if (failures.length > 1) throw new AggregateError(failures, "Manual context cleanup failed")
+  }
+  try {
+    await context.tracing.start({ screenshots: true, snapshots: true, sources: false })
+    traceStarted = true
+    return { context, close }
+  } catch (primary) {
+    input.log({ kind: "context-primary-error", stage: "trace-start", tracePath: input.tracePath, error: usabilityError(primary) })
+    // A failed start owns no manual trace. Closing may still fail; retain that
+    // separately and report the start failure as the original exception.
+    try { await close() } catch (cleanup) {
+      input.log({ kind: "context-secondary-error", stage: "cleanup-after-start", tracePath: input.tracePath, error: usabilityError(cleanup) })
+    }
+    throw primary
+  }
+}
+
 export async function runUsabilityBridge(input: {
   configuration: Configuration
   browser: Browser
@@ -217,7 +269,7 @@ export async function runUsabilityBridge(input: {
   const identity = { schemaVersion: 1, studyId: config.studyId, participantId: config.participantId, runId: config.runId, runAttempt: config.runAttempt }
   const order: TaskId[] = ["P02", "P04"].includes(config.participantId) ? ["T2", "T1"] : ["T1", "T2"]
   const attempts: Attempt[] = order.map((taskId) => ({ taskId, status: "pending" }))
-  let context: BrowserContext | undefined
+  let context: Awaited<ReturnType<typeof createUsabilityContext>> | undefined
   // freshPage completes before READY and the command loop; TypeScript does not
   // infer the assignment performed inside that awaited setup closure.
   let page!: Page
@@ -245,16 +297,20 @@ export async function runUsabilityBridge(input: {
     await mailbox.write(SESSION_PATH, value)
   }
   const closeContext = async () => {
-    if (!context) return
-    try { await context.tracing.stop({ path: testInfo.outputPath(`atlas-usability-context-${contextIndex}.zip`) }) }
-    finally { await context.close(); context = undefined }
+    const closing = context
+    context = undefined
+    await closing?.close()
   }
   const freshPage = async () => {
     await closeContext()
-    context = await browser.newContext({ viewport: config.viewport, locale: config.locale === "br" ? "pt-BR" : "en-US", colorScheme: config.scheme })
     contextIndex += 1
-    await context.tracing.start({ screenshots: true, snapshots: true, sources: false })
-    page = await context.newPage()
+    context = await createUsabilityContext({
+      browser,
+      options: { viewport: config.viewport, locale: config.locale === "br" ? "pt-BR" : "en-US", colorScheme: config.scheme },
+      tracePath: testInfo.outputPath(`atlas-usability-context-${contextIndex}.zip`),
+      log,
+    })
+    page = await context.context.newPage()
     page.setDefaultTimeout(30_000)
     page.setDefaultNavigationTimeout(30_000)
     page.on("pageerror", (error) => { pageErrors.push(error.message); log({ ...identity, kind: "pageerror", at: new Date().toISOString(), message: error.message }) })
@@ -375,6 +431,7 @@ export async function runUsabilityBridge(input: {
     return true
   }
 
+  let primaryFailed = false
   try {
     await freshPage()
     await prepareStimulus()
@@ -529,5 +586,15 @@ export async function runUsabilityBridge(input: {
       if (attempt.startedMono !== undefined) attempt.elapsedMs = performance.now() - attempt.startedMono
     }
     await saveSession()
-  } finally { await closeContext() }
+  } catch (primary) {
+    primaryFailed = true
+    log({ ...identity, kind: "bridge-primary-error", at: new Date().toISOString(), error: usabilityError(primary) })
+    throw primary
+  } finally {
+    try { await closeContext() }
+    catch (cleanup) {
+      log({ ...identity, kind: "bridge-cleanup-error", at: new Date().toISOString(), primaryPreserved: primaryFailed, error: usabilityError(cleanup) })
+      if (!primaryFailed) throw cleanup
+    }
+  }
 }

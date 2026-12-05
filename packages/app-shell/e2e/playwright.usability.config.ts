@@ -14,6 +14,9 @@ export default defineConfig({
   retries: 0,
   repeatEach: 1,
   timeout: 2_400_000,
+  // The harness owns one manual trace per context. Playwright Test otherwise
+  // starts tracing even for contexts created directly with browser.newContext.
+  use: { ...production.use, trace: "off" },
   webServer: {
     ...server,
     env: { ...server.env, GITHUB_TOKEN: "", ATLAS_USAGE_TOKEN: "" },

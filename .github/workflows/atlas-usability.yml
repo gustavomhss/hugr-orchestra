@@ -108,7 +108,7 @@ jobs:
           ATLAS_USAGE_HEIGHT: "900"
           ATLAS_USAGE_SCHEME: light
           PLAYWRIGHT_JSON_OUTPUT_NAME: e2e/test-results/atlas-usage-runtime.json
-        run: bun run test:e2e:local --config e2e/playwright.usability.config.ts e2e/orchestra/atlas-agent-usability.session.ts --project chromium --workers 1 --retries 0 --repeat-each 1 --trace on --reporter line,json
+        run: bun run test:e2e:local --config e2e/playwright.usability.config.ts e2e/orchestra/atlas-agent-usability.session.ts --project chromium --workers 1 --retries 0 --repeat-each 1 --trace off --reporter line,json
       - name: Preserve original actions, observations and native receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
