@@ -670,6 +670,19 @@
 .atv-explorer .atv-map-guide > summary:hover {
   color: var(--mx-strong);
 }
+.atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-footer {
+  inset-inline-end: calc(var(--atmap-inspector-width) + var(--atmap-content) * 2);
+  max-inline-size: var(--atmap-control);
+  padding: var(--atmap-tight);
+}
+.atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-counts,
+.atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-guide > summary > span,
+.atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-guide > summary > .wf-ic:first-child {
+  display: none;
+}
+.atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-guide > summary {
+  inline-size: var(--atmap-node-action);
+}
 .atv-explorer .atv-map-guide-content {
   position: absolute;
   z-index: 8;
@@ -787,10 +800,14 @@
   color: var(--mx-blue);
 }
 .atv-explorer .atv-node[data-node-interaction="select"] .atv-node-purpose {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
+  display: block;
+  -webkit-line-clamp: unset;
   font-size: var(--orchestra-font-size-md);
   line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
 }
 .atv-explorer .atv-node[data-node-interaction="select"] .atv-node-path {
   font-size: var(--orchestra-font-size-sm);
@@ -984,6 +1001,7 @@
 }
 
 @container atlas-v2 (max-width: 740px) {
+  .atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-footer,
   .atv-explorer[data-presentation="map"] .atv-map-footer .atv-map-counts,
   .atv-explorer[data-presentation="map"] .atv-map-guide > summary > span,
   .atv-explorer[data-presentation="map"] .atv-map-guide > summary > .wf-ic:first-child {

@@ -91,6 +91,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
           const explorer = workspace.locator('[data-atlas-v2="explorer"]')
           const select = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
+          const inspect = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-inspect`)
           const inspector = explorer.locator('[data-atlas-v2="inspector"]')
           const observe = (action: string, run: () => Promise<void>) =>
             observeInteraction(page, interactions, { width, theme }, action, run)
@@ -110,14 +111,20 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await expect(page.locator("html")).toHaveAttribute("data-color-scheme", theme)
             await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
             await expect(select).toBeEnabled()
+            await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
             await expect(explorer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
-            await expect(explorer.locator(".atv-lane-consumers article[data-node-id]")).toHaveCount(1)
+            await expect(explorer.locator('.atv-map-positioned-node[data-lane="consumers"] article[data-node-id]')).toHaveCount(1)
           })
           await select.focus()
           await observe("local-node-selection", async () => {
             await page.keyboard.press("Enter")
-            await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
+            await expect(inspector).toHaveCount(0)
             await expect(select).toHaveAttribute("aria-pressed", "true")
+          })
+          await observe("explicit-node-inspection", async () => {
+            await inspect.focus()
+            await page.keyboard.press("Enter")
+            await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
           })
           await expect(explorer.locator("[data-preparation-target]")).toHaveAttribute(
             "data-preparation-target",
@@ -128,16 +135,24 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             ATLAS_CORPUS_ANCHOR,
           )
           await expect(inspector).toContainText(ATLAS_CORPUS_OWNER)
-          const external = explorer.locator(".atv-lane-consumers article[data-node-id]")
+          const external = explorer.locator('.atv-map-positioned-node[data-lane="consumers"] article[data-node-id]')
           await expect(external).toHaveCount(1)
           const externalId = await external.getAttribute("data-node-id")
           expect(corpus.snapshot.catalog.nodes.some((node) => node.id === externalId)).toBe(true)
-          await external.locator("button.atv-node-select").click()
+          await external.locator("button.atv-node-select").focus()
+          await page.keyboard.press("Space")
+          await expect(inspector).toHaveCount(0)
+          await external.locator("button.atv-node-inspect").focus()
+          await page.keyboard.press("Enter")
           await expect(inspector).toHaveAttribute("data-selected-id", externalId!)
           expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
           expect(new URL(page.url()).searchParams.get("target")).toBe(ATLAS_CORPUS_SCOPE)
           expect(new URL(page.url()).searchParams.get("impact")).toBe(ATLAS_CORPUS_ANCHOR)
-          await select.click()
+          await select.focus()
+          await page.keyboard.press("Space")
+          await expect(inspector).toHaveCount(0)
+          await inspect.focus()
+          await page.keyboard.press("Enter")
           await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
           await inspector.getByRole("button", { name: /^Fatos/ }).click()
           for (const fact of corpus.snapshot.facts)
@@ -587,12 +602,15 @@ async function observeMapViewport(page: Page, localId: string, externalId: strin
       return { x: box.x, y: box.y, width: box.width, height: box.height, right: box.right, bottom: box.bottom }
     }
     const main = root.closest(".atw-main, .atlas-main")
-    const boundary = root.querySelector(".atv-canvas > .atv-lane")
-    const boundaryScroll = boundary?.querySelector(".atv-lane-nodes")
+    const boundary = root.querySelector('.atv-map-positioned-node[data-lane="consumers"]')
+    const viewport = root.querySelector<HTMLElement>(".atv-canvas-scroll")
+    const world = root.querySelector<HTMLElement>(".atv-canvas")
     return {
       viewport: { width: window.innerWidth, height: window.innerHeight },
       contained: root.getAttribute("data-contained"),
       presentation: root.getAttribute("data-presentation"),
+      camera: viewport ? { x: Number(viewport.dataset.cameraX), y: Number(viewport.dataset.cameraY), k: Number(viewport.dataset.cameraK), ready: viewport.dataset.ready } : null,
+      world: world ? { width: world.offsetWidth, height: world.offsetHeight, transform: getComputedStyle(world).transform } : null,
       main: {
         bounds: bounds(main),
         scrollTop: main?.scrollTop ?? null,
@@ -605,9 +623,8 @@ async function observeMapViewport(page: Page, localId: string, externalId: strin
       boundary: {
         bounds: bounds(boundary),
         position: boundary ? getComputedStyle(boundary).position : null,
-        scrollTop: boundaryScroll?.scrollTop ?? null,
-        clientHeight: boundaryScroll?.clientHeight ?? null,
-        scrollHeight: boundaryScroll?.scrollHeight ?? null,
+        nativeScrollTop: viewport?.scrollTop ?? null,
+        nativeScrollLeft: viewport?.scrollLeft ?? null,
       },
     }
   }, { localId, externalId })
@@ -649,9 +666,10 @@ async function capture(
       externalObjectIds:
         input.surface === "explorer"
           ? await surface
-              .locator(".atv-lane-consumers article[data-node-id]")
+              .locator('.atv-map-positioned-node[data-lane="consumers"] article[data-node-id]')
               .evaluateAll((elements) => elements.map((element) => element.getAttribute("data-node-id")!))
           : [],
     },
   }
 }
+

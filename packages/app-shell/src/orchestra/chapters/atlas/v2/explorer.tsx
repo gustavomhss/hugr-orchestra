@@ -69,6 +69,8 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     setView("searchPage", 0)
   })
   const target = () => props.preparationTarget ?? props.scope
+  const paginatedLanes = createMemo(() => (["consumers", "inside", "dependencies"] as const)
+    .filter((name) => explorerPage(props[name], view.pages[name]).last > 0))
   const boundaries = () =>
     props.consumers.length
       ? props.dependencies.length
@@ -91,7 +93,8 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     onRestorePages: (pages) => setView("pages", pages),
     onRestoreSelection: (id) => setView("activeNode", id),
     onRestoreDetail: (level) => {
-      if (!props.onChangeDetailLevel) setView("detailLevel", level)
+      if (level === detailLevel()) return
+      props.onChangeDetailLevel ? props.onChangeDetailLevel(level) : setView("detailLevel", level)
     },
     onClearSelection: props.onClearSelection,
     viewportCache: props.viewportCache,
@@ -491,7 +494,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                     event.currentTarget.querySelector("summary")?.focus({ preventScroll: true })
                   }}>
                     <summary aria-label={language.t("orchestra.atlas.exploration.detail.label")} title={language.t("orchestra.atlas.exploration.detail.label")}>
-                      <Icon name="settings" />
+                    <Icon name="adjust" />
                     </summary>
                   <label class="atv-map-detail">
                     <span>{language.t("orchestra.atlas.exploration.detail.label")}</span>
@@ -694,8 +697,9 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                 </div>
               </div>
               <Show when={presentation() === "map"}>
+                <Show when={paginatedLanes().length}>
                 <div class="atv-map-pagination">
-                  <For each={(["consumers", "inside", "dependencies"] as const).filter((name) => explorerPage(props[name], view.pages[name]).last > 0)}>
+                  <For each={paginatedLanes()}>
                     {(name) => (
                       <div data-map-pagination={name}>
                         <span>{name === "inside" ? props.scope.title : language.t(name === "consumers" ? "orchestra.atlas.v2.consumers" : "orchestra.atlas.v2.dependencies")}</span>
@@ -710,6 +714,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                     )}
                   </For>
                 </div>
+                </Show>
                 <div class="atv-map-camera" role="group" aria-label={language.t("orchestra.atlas.exploration.canvas.navigation")}>
                   <button type="button" onClick={() => map.zoom(1 / 1.2)} aria-label={language.t("orchestra.workflows.canvas.zoomOut")} title={language.t("orchestra.workflows.canvas.zoomOut")}>
                     <Icon name="minus" />

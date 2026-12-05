@@ -8,12 +8,22 @@ export async function exploreFactSource(h: CaptureHarness) {
   const explorer = h.surface("explorer")
   const select = explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
   await expect(select).toBeEnabled()
+  await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
   await select.focus()
   await page.keyboard.press("Enter")
   const inspector = h.surface("inspector")
+  await expect(select).toHaveAttribute("aria-pressed", "true")
+  await expect(inspector).toHaveCount(0)
+  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
+  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
   await h.capture("map-selection", explorer)
+  if (h.variant.width < 680) {
+    await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+    await expect(inspector).toHaveCount(0)
+    await expect(select).toBeFocused()
+  }
   const presentation = explorer.getByRole("group", { name: "Apresentação", exact: true })
   await presentation.getByRole("button", { name: "Lista", exact: true }).click()
   await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
@@ -27,16 +37,12 @@ export async function exploreFactSource(h: CaptureHarness) {
     .locator("svg.atv-connectors g[data-relation-id]")
     .filter({ has: page.locator("path.atv-relation-line") })
     .and(explorer.getByRole("button", { name: /atlas\.tsx.*atlas-route\.ts/ }))
-  // Reveal the other endpoint through actual scrolling before asserting the
-  // connector. The selected card already had to fit fully; scrolling may not
-  // alter its identity or turn clipped relations into missing graph knowledge.
-  await explorer
-    .locator(`article[data-node-id="${SYNTHETIC.component}"] button.atv-node-select`)
-    .scrollIntoViewIfNeeded()
+  // Relation focus and activation own their camera reveal. No native scrolling
+  // or capture-time framing can hide an unreadable endpoint.
   await expect(select).toHaveAttribute("aria-pressed", "true")
   h.identities({
     scope: SYNTHETIC.scope,
-    object: SYNTHETIC.anchor,
+    object: h.variant.width < 680 ? null : SYNTHETIC.anchor,
     target: SYNTHETIC.scope,
     impact: SYNTHETIC.anchor,
   })
@@ -59,7 +65,7 @@ export async function exploreFactSource(h: CaptureHarness) {
     target: SYNTHETIC.scope,
     impact: SYNTHETIC.anchor,
   })
-  const mapNames = () => explorer.locator(".atv-lane article[data-node-id]").evaluateAll((cards) =>
+  const mapNames = () => explorer.locator(".atv-map-positioned-node article[data-node-id]").evaluateAll((cards) =>
     cards.map((card) => {
       const scroller = card.closest<HTMLElement>(".atv-canvas-scroll")!
       const viewport = scroller.getBoundingClientRect()
@@ -74,9 +80,8 @@ export async function exploreFactSource(h: CaptureHarness) {
         left: Math.max(0, viewport.left, main.left),
         right: Math.min(window.innerWidth, viewport.right, main.right),
       }
-      // Lanes now describe content inside one shared map scrollport. Intersect
-      // actual clipping ancestors so a static lane cannot hide a clipped name
-      // from this assertion. This also observes the previous per-lane layout.
+      // Observe actual clipping ancestors and the inspector overlay; a name
+      // painted underneath the drawer does not count as a readable endpoint.
       for (let parent = card.parentElement; parent; parent = parent.parentElement) {
         const style = getComputedStyle(parent)
         const bounds = parent.getBoundingClientRect()
@@ -93,6 +98,15 @@ export async function exploreFactSource(h: CaptureHarness) {
           reading.bottom = Math.min(reading.bottom, start + parent.clientHeight * scaleY)
         }
       }
+      const inspector = card.closest('[data-atlas-v2="explorer"]')?.querySelector(".atv-inspector")
+      const overlay = inspector?.getBoundingClientRect()
+      if (overlay && overlay.width > 0 && overlay.height > 0 && overlay.left < viewport.right && overlay.right > viewport.left) {
+        if (overlay.width > viewport.width * 0.75 && overlay.height > viewport.height * 0.65) reading.right = reading.left
+        else if (overlay.height > viewport.height * 0.55 && overlay.left > viewport.left + viewport.width / 3)
+          reading.right = Math.min(reading.right, overlay.left)
+        else if (overlay.width > viewport.width * 0.65 && overlay.top > viewport.top + viewport.height / 3)
+          reading.bottom = Math.min(reading.bottom, overlay.top)
+      }
       const { top, bottom, left, right } = reading
       const visible = bottom > top && right > left &&
         box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
@@ -106,6 +120,7 @@ export async function exploreFactSource(h: CaptureHarness) {
         title: { top: title.top, bottom: title.bottom, left: title.left, right: title.right },
         viewport: { top, bottom, left, right },
         scrollContainer: "atv-canvas-scroll",
+        camera: { x: Number(scroller.dataset.cameraX), y: Number(scroller.dataset.cameraY), k: Number(scroller.dataset.cameraK) },
         scrollTop: scroller.scrollTop,
         scrollLeft: scroller.scrollLeft,
         scrollHeight: scroller.scrollHeight,
@@ -116,8 +131,7 @@ export async function exploreFactSource(h: CaptureHarness) {
     }),
   )
   if (h.variant.width >= 1024) {
-    // capture() frames headings only when needed. R09 must already be readable
-    // in the product's landing position before that helper can adjust anything.
+    // The product must supply a readable relation and complete visible names.
     await expect(relationHeading).toBeInViewport({ ratio: 1 })
     await expect(explorer.locator(`article[data-node-id="${SYNTHETIC.component}"] .atv-node-title strong`))
       .toBeInViewport({ ratio: 1 })
@@ -141,7 +155,16 @@ export async function exploreFactSource(h: CaptureHarness) {
     contentType: "application/json",
   })
   await h.capture("map-relation", h.surface("relation-inspector"))
-  await select.click()
+  if (h.variant.width < 680) {
+    await relationHeading.focus()
+    await page.keyboard.press("Escape")
+    await expect(relationInspector).toHaveCount(0)
+  }
+  await select.focus()
+  await page.keyboard.press("Space")
+  await expect(inspector).toHaveCount(0)
+  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
+  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: /^Fatos/ }).click()
   const panel = h.workspace.locator(".atw-inspector")

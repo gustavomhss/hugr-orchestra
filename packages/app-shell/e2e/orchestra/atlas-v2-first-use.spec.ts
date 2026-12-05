@@ -94,8 +94,13 @@ for (const variant of [
       await h.go("explore", { surface: "map" })
       const explorer = h.surface("explorer")
       const selected = explorer.locator(`[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
-      await selected.click()
+      await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
+      await selected.focus()
+      await page.keyboard.press("Space")
       const inspector = h.surface("inspector")
+      await expect(selected).toHaveAttribute("aria-pressed", "true")
+      await expect(inspector).toHaveCount(0)
+      await explorer.locator(`[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).click()
       const target = inspector.locator(".atv-selection-target")
       await expect(target).toHaveAttribute("data-is-target", "false")
       await expect(target).toContainText("Inspecionar este objeto mantém o alvo atual do contexto.")
@@ -111,7 +116,7 @@ for (const variant of [
         await expect(targetName).toBeVisible()
         expect(await targetName.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
       }
-      const context = h.workspace.locator(variant.width === 390 ? ".atw-context-compact" : ".atw-target")
+      const context = h.workspace.locator(".atw-context-compact")
       await context.locator("summary").click()
       const contextFields = context.locator("dl > div")
       await expect(contextFields.filter({ has: page.locator("dt", { hasText: /^Escopo$/ }) }).locator("dd code"))
@@ -162,3 +167,4 @@ for (const variant of [
     }
   })
 }
+

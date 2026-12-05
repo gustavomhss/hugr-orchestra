@@ -166,10 +166,12 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   async function capture(name: string, target: Locator) {
     await expect(target).toBeVisible()
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
-    // Keep the inspected content inside the captured viewport, including details below a narrow layout's fold.
+    // Other document surfaces retain their reading frame. Map geometry belongs
+    // to its camera and is never repaired by the capture helper.
     const framedPanel = await target.evaluate((element) => {
       // Panel position belongs to the product. Never repair it while capturing.
       if (element.closest(".atw-inspector")) return true
+      if (element.closest('[data-atlas-v2="explorer"][data-presentation="map"]')) return false
       const heading = element.querySelector("h1, h2, h3") ?? element
       heading.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
       return false

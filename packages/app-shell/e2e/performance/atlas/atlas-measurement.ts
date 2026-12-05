@@ -50,7 +50,7 @@ export const samplesPerOperation = 34
 
 export function nodeCard(page: Page, id: string) {
   return page
-    .locator('[data-atlas-v2="explorer"] .atv-lane-inside')
+    .locator('[data-atlas-v2="explorer"] :is(.atv-map-positioned-node[data-lane="inside"], .atv-lane-inside)')
     .locator(`article[data-node-id=${JSON.stringify(id)}]`)
 }
 
@@ -58,8 +58,22 @@ async function assertView(page: Page, expected: AtlasExpectedView) {
   const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
   const explorer = workspace.locator('[data-atlas-v2="explorer"]')
   await expect(workspace).toHaveAttribute("data-manifest-id", expected.manifestId)
-  await expect(explorer.getByRole("heading", { level: 1 })).toHaveAttribute("title", expected.scope)
-  await expect(explorer.locator('[data-presentation="map"]')).toBeVisible()
+  await expect(workspace.locator(".atw-map-breadcrumb > summary")).toHaveAttribute("title", expected.scope)
+  await expect(workspace.locator(".atw-map-breadcrumb h1")).toBeVisible()
+  const viewport = explorer.locator('.atv-canvas-scroll[data-presentation="map"]')
+  await expect(viewport).toBeVisible()
+  await expect(viewport).toHaveAttribute("data-ready", "true")
+  await expect.poll(() => viewport.evaluate((element) => {
+    const k = Number(element.dataset.cameraK)
+    const x = Number(element.dataset.cameraX)
+    const y = Number(element.dataset.cameraY)
+    const world = element.querySelector<HTMLElement>(".atv-canvas")
+    if (!world || ![k, x, y].every(Number.isFinite) || k <= 0 || !element.clientWidth || !element.clientHeight) return false
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(world).transform)
+    return world.offsetWidth > 0 && world.offsetHeight > 0 &&
+      Math.abs(matrix.a - k) < 0.001 && Math.abs(matrix.d - k) < 0.001 &&
+      Math.abs(matrix.e - x) < 0.01 && Math.abs(matrix.f - y) < 0.01
+  })).toBe(true)
   await expect(nodeCard(page, expected.card)).toBeInViewport({ ratio: 0.5 })
   const inspector = explorer.locator('[data-atlas-v2="inspector"]')
   if (expected.selection) {
@@ -144,7 +158,7 @@ async function inspectView(page: Page, waitForFonts = false) {
       const workspace = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
       const explorer = workspace?.querySelector('[data-atlas-v2="explorer"]')
       const inspector = explorer?.querySelector('[data-atlas-v2="inspector"]')
-      const cards = [...(explorer?.querySelectorAll(".atv-lane-inside article[data-node-id]") ?? [])].map((card) => {
+      const cards = [...(explorer?.querySelectorAll(':is(.atv-map-positioned-node[data-lane="inside"], .atv-lane-inside) article[data-node-id]') ?? [])].map((card) => {
         const rect = card.getBoundingClientRect()
         return {
           id: card.getAttribute("data-node-id"),
@@ -162,7 +176,7 @@ async function inspectView(page: Page, waitForFonts = false) {
         now: performance.now(),
         url: location.href,
         manifestId: workspace?.getAttribute("data-manifest-id") ?? null,
-        scope: explorer?.querySelector("h1")?.getAttribute("title") ?? null,
+        scope: workspace?.querySelector(".atw-map-breadcrumb > summary")?.getAttribute("title") ?? explorer?.querySelector("h1")?.getAttribute("title") ?? null,
         selection: inspector?.getAttribute("data-selected-id") ?? null,
         inspectorText: inspector?.textContent ?? null,
         presentation: explorer?.querySelector("[data-presentation]")?.getAttribute("data-presentation") ?? null,
@@ -228,4 +242,5 @@ export function summarizeAtlasSamples(samples: readonly AtlasSample[]) {
     }),
   )
 }
+
 

@@ -187,12 +187,27 @@ export function createExplorerMap(input: {
     // canvas itself; closing that inspector then reveals the retained camera.
     const inset = area.usable ? area.inset : { left: 24, top: 64, right: 24, bottom: 56 }
     const fitted = fitExplorerView({ x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }, area.size, inset)
-    const entry = view.positions.find((node) => node.id === input.selection()) ?? view.positions.find((node) => node.lane === "inside") ?? view.positions[0]
-    if (!entry || fitted.k >= 0.65) return setCamera(fitted)
+    if (!view.positions.length || fitted.k >= 0.65) return setCamera(fitted)
     const w = Math.max(1, area.size.w - inset.left - inset.right)
     const h = Math.max(1, area.size.h - inset.top - inset.bottom)
-    const k = Math.min(1, Math.max(0.65, Math.min(w / (entry.width + 96), h / (entry.height + 96))))
-    setCamera({ k, x: inset.left + (w - entry.width * k) / 2 - entry.x * k, y: inset.top + (h - entry.height * k) / 2 - entry.y * k })
+    const targets = selectedTargets()
+    const entry = view.positions.find((node) => targets.includes(node.id))
+    if (entry) {
+      const selected = fitExplorerView(contentBounds(targets), area.size, inset)
+      if (selected.k >= 0.65) return setCamera(selected)
+      const k = Math.min(1, Math.max(0.65, Math.min(w / (entry.width + 96), h / (entry.height + 96))))
+      return setCamera({ k, x: inset.left + (w - entry.width * k) / 2 - entry.x * k, y: inset.top + (h - entry.height * k) / 2 - entry.y * k })
+    }
+    // Start with a real dependency component when one is on this page. An
+    // isolated first directory must not hide an otherwise readable graph.
+    const region = layout.regions.find((region) => !region.disconnected && view.positions.some((node) => node.component === region.id && node.lane === "inside"))
+      ?? layout.regions.find((region) => !region.disconnected) ?? layout.regions[0]
+    const regionFit = fitExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, area.size, inset)
+    if (regionFit.k >= 0.65) return setCamera(regionFit)
+    // Large regions begin at their useful upper-left corner. Preserve readable
+    // type and show as many columns as fit instead of centering a single card.
+    const k = Math.min(1, Math.max(0.65, (w - 80) / region.width))
+    setCamera({ k, x: inset.left + 40 - region.x * k, y: inset.top + 40 - region.y * k })
   }
 
   function focusInspector() {
@@ -246,6 +261,9 @@ export function createExplorerMap(input: {
       return
     }
     const size = { w: viewport.clientWidth, h: viewport.clientHeight }
+    // A mobile workspace panel can hide this connected explorer. ResizeObserver
+    // resumes measurement when it becomes visible; no frame polling is needed.
+    if (!size.w || !size.h) return
     if ((size.w !== previousSize.w || size.h !== previousSize.h) && view.ready && !manual && !pendingRestore)
       pendingReveal ??= selectedTargets()
     previousSize = size
@@ -267,10 +285,7 @@ export function createExplorerMap(input: {
     const paths = layout.paths.toSorted((a, b) => Number(selected(b)) - Number(selected(a)) || a.id.localeCompare(b.id)).slice(0, 64)
       .map((edge) => ({ id: edge.id, path: edge.path, selected: selected(edge) }))
     setView("paths", reconcile(paths, { key: "id" }))
-    if (heights.size < new Set(input.nodes().map((node) => node.id)).size || !viewport.clientWidth || !viewport.clientHeight) {
-      schedule()
-      return
-    }
+    if (heights.size < new Set(input.nodes().map((node) => node.id)).size) return
     if (pendingRestore?.camera) {
       setView("camera", { ...pendingRestore.camera })
       initial = false
@@ -362,8 +377,13 @@ export function createExplorerMap(input: {
     viewport.scrollTop = 0
     viewport.scrollLeft = 0
     const node = event.target.closest<HTMLElement>("[data-node-id]")
-    if (!node || !canvas?.contains(node) || !node.dataset.nodeId) return
-    pendingReveal = [node.dataset.nodeId]
+    const relation = event.target.closest<SVGElement>("[data-relation-id]")
+    const edge = relation && canvas?.contains(relation)
+      ? input.relations().find((item) => item.id === relation.dataset.relationId) : undefined
+    const targets = node && canvas?.contains(node) && node.dataset.nodeId ? [node.dataset.nodeId]
+      : edge ? [edge.from, edge.to] : undefined
+    if (!targets) return
+    pendingReveal = targets
     schedule()
   }
 
@@ -396,6 +416,23 @@ export function createExplorerMap(input: {
       return
     }
     if (!event.target.classList.contains("atv-node-select") || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return
+    if (input.presentation() === "list") {
+      // List can be opened before the map has ever laid out. Read its current
+      // rows, including CSS lane order, instead of stale world coordinates.
+      const buttons = [...(canvas?.querySelectorAll<HTMLButtonElement>(".atv-node-select") ?? [])]
+        .map((button) => ({ button, bounds: button.getBoundingClientRect() }))
+        .filter((item) => item.bounds.width && item.bounds.height)
+        .sort((a, b) => a.bounds.top - b.bounds.top || a.bounds.left - b.bounds.left)
+      const current = buttons.findIndex((item) => item.button === event.target)
+      const index = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1
+        : current + (["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1)
+      const button = buttons[index]?.button
+      if (current < 0 || !button) return
+      event.preventDefault()
+      button.focus({ preventScroll: true })
+      button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+      return
+    }
     const id = event.target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId
     if (!id) return
     const positions = view.positions.toSorted((a, b) => a.rank - b.rank || a.y - b.y || a.id.localeCompare(b.id))
@@ -538,15 +575,24 @@ export function createExplorerMap(input: {
     },
     closeInspector: () => {
       const id = input.selection()
+      const origin = inspectorFocusOrigin
+      const closingFocus = document.activeElement
       pendingInspectorFocus = false
+      inspectorFocusOrigin = undefined
       cancelAnimationFrame(focusFrame)
       input.onClearSelection()
       focusFrame = requestAnimationFrame(() => {
         focusFrame = 0
+        if (document.activeElement !== closingFocus && document.activeElement !== document.body) return
         const registered = id ? elements.get(id) : undefined
         const element = registered?.isConnected ? registered : id ? root?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"]`) : undefined
-        const button = element?.querySelector<HTMLButtonElement>(".atv-node-select") ?? scopeCaption?.querySelector<HTMLButtonElement>("button")
-        button?.focus({ preventScroll: true })
+        const button = element?.querySelector<HTMLButtonElement>(".atv-node-select")
+        const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
+        const opener = (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected
+          && !origin.closest(".atv-inspector") && origin.getBoundingClientRect().width && origin.getBoundingClientRect().height ? origin : undefined
+        const fallback = viewport?.isConnected ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
+        const target = button ?? caption ?? opener ?? fallback
+        target?.focus({ preventScroll: true })
         if (id) revealNodes([id])
       })
     },

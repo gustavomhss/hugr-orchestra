@@ -2,7 +2,9 @@
 
 Status: implementation and scoped Linux qualification complete on
 48d6e325d01eee0708061049aa24c161a3fdc1b0; integration tracked in PR #1883.
-Owner visual acceptance remains open.
+The owner subsequently rejected the delivered canvas as unusable. Its structural
+replacement is tracked in [MAP-CANVAS.md](MAP-CANVAS.md) and PR #1884. The execution
+receipts below remain historical evidence, not acceptance of that composition.
 
 ## Request and starting point
 
@@ -154,3 +156,4 @@ Automated geometry and agent image review do not grant Gustavo's visual approval
 Historical C05, performance and task-acceptance statuses retain their recorded
 limits. This task does not certify the installed Desktop and includes no release
 or production deployment.
+

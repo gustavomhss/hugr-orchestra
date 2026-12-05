@@ -524,7 +524,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                         <code>{space().scope.path || space().scope.id}</code>
                         <Show when={space().scope.purpose}>{(purpose) => <p>{purpose().text}</p>}</Show>
                         <ReadContext read={space().read} onOpenSource={openSource} />
-                        <Show when={context().impactOrigin && current().nodes.get(context().impactOrigin!)}>
+                        <Show when={context().impactOrigin ? current().nodes.get(context().impactOrigin!) : undefined}>
                           {(origin) => (
                             <div class="atv-impact-origin" data-impact-origin={origin().id}>
                               <Icon name="relations" />
@@ -541,7 +541,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                         <Btn
                           icon="eye"
                           label={language.t("orchestra.atlas.v2.inspect", { name: space().scope.title })}
-                          onClick={() => selectInMap(space().scope.id)}
+                          onClick={() => {
+                            const details = focus.workspace?.querySelector<HTMLDetailsElement>(".atw-map-scope-info")
+                            if (details) details.open = false
+                            selectInMap(space().scope.id)
+                          }}
                         />
                       </div>
                     </details>
