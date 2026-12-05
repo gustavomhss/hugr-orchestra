@@ -15,6 +15,7 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
   const source = () => props.source
   const revision = () => source().revision ?? language.t("orchestra.atlas.workspace.unknown")
   const [view, setView] = createStore({ readSource: false })
+  let currentHeading: HTMLHeadingElement | undefined
   createEffect(
     on(
       [() => props.source.id, () => props.source.manifestId, () => props.source.path, () => props.source.revision],
@@ -49,12 +50,16 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
         <Btn
           label={language.t("orchestra.atlas.workspace.readCurrent")}
           icon="code"
-          onClick={() => setView("readSource", true)}
+          onClick={() => {
+            setView("readSource", true)
+            // Move focus with the explicit gesture, before the response can arrive or another control can be chosen.
+            currentHeading?.focus({ preventScroll: true })
+          }}
         />
       </Show>
       <Show when={view.readSource}>
         <section class="atv-source-content" aria-label={language.t("orchestra.atlas.workspace.currentFile")}>
-          <h3>{language.t("orchestra.atlas.workspace.currentFile")}</h3>
+          <h3 ref={currentHeading} tabindex="-1">{language.t("orchestra.atlas.workspace.currentFile")}</h3>
           <p class="atw-note" data-current-file-note>{language.t("orchestra.atlas.v2.source.currentNote")}</p>
           <Show when={sourceFile.loading}>
             <p role="status">{language.t("orchestra.atlas.v2.read.loading")}</p>

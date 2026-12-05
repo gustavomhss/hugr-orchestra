@@ -47,10 +47,13 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
     saveError: "",
   })
   const savedId = () => props.route.query.screenMap
+  const files = createMemo(() =>
+    [...props.workspace.nodes.values()].filter((node) => node.kind === "file").map((node) => node.id),
+  )
   const [live, { refetch: refreshLive }] = createResource(
     () => (props.active && !savedId() ? props.workspace.manifest.manifestId : undefined),
     async (manifestId) => {
-      const files = [...props.workspace.nodes.values()].filter((node) => node.kind === "file").map((node) => node.id)
+      const paths = files()
       try {
         const source = await readFileContent(sdk(), SCREEN_REGISTRY_PATH)
         if (!source || source.type !== "text" || source.content.length > 1_000_000)
@@ -60,7 +63,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
           path: SCREEN_REGISTRY_PATH,
           textDigest: await screenTextDigest(source.content),
           manifestId,
-          files,
+          files: paths,
         })
       } catch (error) {
         console.error("Atlas screen registry read failed", error)
@@ -296,7 +299,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
               <AtlasScreenSection
                 active={props.active}
                 map={mapping()}
-                files={[...props.workspace.nodes.values()].filter((node) => node.kind === "file").map((node) => node.id)}
+                files={files()}
                 project={props.model.R.project}
                 onOpenSource={props.onOpenSource}
               />

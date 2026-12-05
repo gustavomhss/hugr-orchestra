@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import { basename, join } from "node:path"
-import { expect, test, type CDPSession, type Locator, type Response } from "@playwright/test"
+import { expect, test, type CDPSession, type Locator, type Request, type Response } from "@playwright/test"
 import { Schema } from "effect"
 import { AtlasOwnResult, AtlasSnapshotResult } from "@orchestra/schema/atlas-screen"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
@@ -473,6 +473,143 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       await capture("section-ownership-chain")
       await page.goBack()
       await expect(own).toHaveAttribute("data-scope-id", binding.scopeA)
+
+      await test.step("Preserve section reading and keyboard focus across its source panel, then refresh changed native bytes", async () => {
+        const [sectionHTTP] = await Promise.all([
+          page.waitForResponse((response) => matches(response, "/api/fs/read", CHAIN[3]), { timeout: UI_TIMEOUT_MS }),
+          inspected.press("Enter"),
+        ])
+        expect(sectionHTTP.status()).toBe(200)
+        await expect(section).toHaveAttribute("data-section-state", "observed")
+        await expect(section.getByRole("heading", { name: "Código desta seção", exact: true })).toBeFocused()
+        const chain = section.locator("details.ats-section-chain")
+        const captured = section.locator(`[data-section-source="${CHAIN[3]}"]`)
+        await chain.locator("summary").click()
+        await captured.locator("summary").click()
+        await expect(chain).toHaveAttribute("open", "")
+        await expect(captured).toHaveAttribute("open", "")
+        const rendererPath = join(binding.directory, CHAIN[3])
+        const original = readFileSync(rendererPath)
+        const registryDigest = digest(readFileSync(join(binding.directory, REGISTRY)))
+        await expect(captured.locator("pre")).toHaveText(original.toString("utf8"))
+        const opener = section.getByRole("button", { name: `Inspecionar fonte: ${CHAIN[3]}`, exact: true })
+        await opener.scrollIntoViewIfNeeded()
+        await opener.focus()
+        await expect(opener).toBeFocused()
+        await expect(opener).toBeInViewport()
+        // Keep a node reference only to detect replacement; every UI action still uses a locator or keyboard.
+        const originalOpener = await opener.evaluateHandle((element) => element)
+        const main = page.locator(".atw-main")
+        const position = await main.evaluate((element) => ({ top: element.scrollTop, left: element.scrollLeft }))
+        const sectionURL = page.url()
+        const paths = [REGISTRY, ...CHAIN, `${ATLAS}/v2/model.ts`]
+        const requests: { path: string; url: string }[] = []
+        const observeRead = (request: Request) => {
+          const url = new URL(request.url())
+          const path = url.searchParams.get("path")
+          if (url.origin === binding.origin && url.pathname === "/api/fs/read" && path && paths.includes(path))
+            requests.push({ path, url: request.url() })
+        }
+        const counts = () => Object.fromEntries(paths.map((path) => [path, requests.filter((request) => request.path === path).length]))
+        const noReads = Object.fromEntries(paths.map((path) => [path, 0]))
+        const explicitRead = Object.fromEntries(paths.map((path) => [path, path === CHAIN[3] ? 1 : 0]))
+        const regression = {
+          state: "checking", source: CHAIN[3], url: sectionURL, manifestId: binding.manifestId,
+          requests, counts: {} as Record<string, Record<string, number>>, position,
+          openerRetained: false, focusReturned: false, disclosuresPreserved: false,
+          currentFileKeyboardFocus: false,
+          refresh: { changed: false, restored: false, before: digest(original), after: "", registryDigest },
+        }
+        receipt.sectionContinuity = regression
+        page.on("request", observeRead)
+        try {
+          await page.keyboard.press("Enter")
+          const panelHeading = sourcePanel.locator(".atw-panel-head > strong")
+          const readCurrent = sourcePanel.getByRole("button", { name: "Ler arquivo atual", exact: true })
+          await expect(readCurrent).toBeEnabled()
+          await expect(panelHeading).toBeFocused()
+          await expect(section).toHaveAttribute("data-section-state", "observed")
+          await expect(chain).toHaveAttribute("open", "")
+          await expect(captured).toHaveAttribute("open", "")
+          expect(await originalOpener.evaluate((element) => element.isConnected)).toBe(true)
+          expect(counts()).toEqual(noReads)
+          regression.counts.opened = counts()
+
+          await page.keyboard.press("Tab")
+          await expect(sourcePanel.getByRole("button", { name: "Fechar", exact: true })).toBeFocused()
+          await page.keyboard.press("Tab")
+          await expect(readCurrent).toBeFocused()
+          const currentHeading = sourcePanel.getByRole("heading", { level: 3, name: "Arquivo atual do projeto", exact: true })
+          const [currentHTTP] = await Promise.all([
+            page.waitForResponse((response) => matches(response, "/api/fs/read", CHAIN[3]), { timeout: UI_TIMEOUT_MS }),
+            (async () => {
+              await page.keyboard.press("Enter")
+              await expect(currentHeading).toBeFocused()
+            })(),
+          ])
+          expect(currentHTTP.status()).toBe(200)
+          expect((await currentHTTP.body()).equals(original)).toBe(true)
+          await expect(sourcePanel.locator("pre.atw-code")).toHaveText(original.toString("utf8"))
+          await expect(sourcePanel.locator("[data-current-file-note]")).toBeVisible()
+          await expect(currentHeading).toBeFocused()
+          expect(counts()).toEqual(explicitRead)
+          regression.currentFileKeyboardFocus = true
+          regression.counts.readCurrent = counts()
+
+          await sourcePanel.getByRole("button", { name: "Fechar", exact: true }).click()
+          await expect(sourcePanel).toHaveCount(0)
+          await expect(page).toHaveURL(sectionURL)
+          await expect(opener).toBeFocused()
+          expect(await originalOpener.evaluate((element) => element.isConnected && document.activeElement === element)).toBe(true)
+          await expect(section).toHaveAttribute("data-section-state", "observed")
+          await expect(chain).toHaveAttribute("open", "")
+          await expect(captured).toHaveAttribute("open", "")
+          await expect(captured.locator("pre")).toHaveText(original.toString("utf8"))
+          await expect(captured.locator("dd code")).toHaveText(digest(original))
+          await expect.poll(() => main.evaluate((element, before) => Math.max(
+            Math.abs(element.scrollTop - before.top), Math.abs(element.scrollLeft - before.left),
+          ), position)).toBeLessThanOrEqual(1)
+          expect(counts()).toEqual(explicitRead)
+          Object.assign(regression, { openerRetained: true, focusReturned: true, disclosuresPreserved: true })
+          regression.counts.closed = counts()
+
+          // The native API reads this disposable CI checkout. Keep registry/manifest identical while changing real source bytes.
+          const changed = Buffer.concat([original, Buffer.from("\n// Atlas section refresh regression.\n")])
+          regression.refresh.changed = true
+          writeFileSync(rendererPath, changed)
+          regression.refresh.after = digest(changed)
+          const [refreshed] = await Promise.all([
+            Promise.all(paths.map((path) => page.waitForResponse((response) => matches(response, "/api/fs/read", path), { timeout: UI_TIMEOUT_MS }))),
+            page.locator('[data-atlas-v2="screen-workspace"]').getByRole("button", { name: "Atualizar leitura", exact: true }).click(),
+          ])
+          for (const response of refreshed) {
+            expect(response.status()).toBe(200)
+            const path = new URL(response.url()).searchParams.get("path")!
+            expect((await response.body()).equals(readFileSync(join(binding.directory, path)))).toBe(true)
+          }
+          await expect(section).toHaveAttribute("data-section-state", "observed")
+          await expect(captured.locator("pre")).toHaveText(changed.toString("utf8"))
+          await expect(captured.locator("dd code")).toHaveText(digest(changed))
+          await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", binding.manifestId)
+          expect(digest(readFileSync(join(binding.directory, REGISTRY)))).toBe(registryDigest)
+          await expect(section.locator(`[data-section-source="${REGISTRY}"] dd code`)).toHaveText(registryDigest)
+          expect(counts()).toEqual(Object.fromEntries(paths.map((path) => [path, path === CHAIN[3] ? 2 : 1])))
+          regression.counts.refreshed = counts()
+          regression.state = "verified"
+          checkpoint()
+        } finally {
+          page.off("request", observeRead)
+          if (regression.refresh.changed) {
+            try {
+              writeFileSync(rendererPath, original)
+              expect(readFileSync(rendererPath).equals(original)).toBe(true)
+              regression.refresh.restored = true
+            } catch (error) { failures.push(error) }
+          }
+          try { await originalOpener.dispose() } catch (error) { failures.push(error) }
+          try { checkpoint() } catch (error) { failures.push(error) }
+        }
+      })
       await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="code-map"]').click()
       await page.locator('[data-atlas-perspective="screens"]').click()
       await expect(page.locator('[data-atlas-v2="screen-workspace"]')).toBeVisible()
