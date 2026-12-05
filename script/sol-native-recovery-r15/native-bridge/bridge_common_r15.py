@@ -3,9 +3,15 @@ import base64
 import hashlib
 import json
 import re
+import os
 
 ROOT = '/home/runner/work/_temp/sol-native-recovery'
 CASE = '/home/runner/work/hugr-orchestra/hugr-orchestra'
+if os.environ.get('ORCHESTRA_SOL_MAC_BINDING'):
+    import mac_host_r15
+    _mac_binding = mac_host_r15.read_binding(os.environ['ORCHESTRA_SOL_MAC_BINDING'], os.environ.get('ORCHESTRA_SOL_MAC_BINDING_SHA256'))
+    ROOT = _mac_binding['executionHost']['profileRoot']
+    CASE = _mac_binding['executionHost']['caseWorktree']
 SID = 'ses_ddcdd167effe1eV28PIu3oGtEJ'
 PROJECT = '6d2de99a197af9c167f4291bc31321b4dd341c0c'
 RUNTIME = '541ca9da4779a96a11eb6e0df36ec3c9aaf14127'
@@ -89,6 +95,9 @@ def unpack(value):
     return raw
 
 def host(value):
+    if isinstance(value, dict) and value.get('kind') == 'mac-local':
+        import mac_host_r15
+        return mac_host_r15.validate_host(value)
     need(isinstance(value, dict) and set(value) == {'runID', 'jobID', 'attempt', 'workflowSource', 'branch'}
          and all(type(value[key]) is int and value[key] > 0 for key in ('runID', 'jobID', 'attempt'))
          and isinstance(value['workflowSource'], str)
@@ -98,6 +107,9 @@ def host(value):
 
 def exact_hosts(restoration):
     host(restoration['executionHost'])
+    if restoration['executionHost'].get('kind') == 'mac-local':
+        need(restoration.get('checkpointSourceHost') == SOURCE_HOST and restoration.get('nativeProofHost') == SOURCE_HOST, 'Historical source hosts differ')
+        return restoration['executionHost']
     need(restoration.get('checkpointSourceHost') == SOURCE_HOST
          and restoration.get('nativeProofHost') == SOURCE_HOST
          and restoration['executionHost']['runID'] not in (SOURCE_HOST['runID'], HISTORICAL_EXECUTION_HOST['runID'], ARCHIVED_COPY_HOST['runID']),

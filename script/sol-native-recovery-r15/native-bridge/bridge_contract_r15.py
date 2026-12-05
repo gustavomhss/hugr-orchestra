@@ -107,6 +107,10 @@ def historical(bundle, env):
 
 def restoration(bundle, env):
     proof = env['restore'].validate_bundle(bundle)
+    return validate_restoration_proof(proof, env)
+
+
+def validate_restoration_proof(proof, env):
     b.need(proof.get('schema') == 'sol-transport-restoration-proof-r15',
            'Qualified R15 restoration proof required')
     b.exact_hosts(proof)
@@ -151,20 +155,33 @@ def campaign(campaign_raw, env):
            {'schema', 'history', 'archivedPlan', 'restoration', 'cold'}
            and value['schema'] == 'sol-native-recovery-campaign-r15', 'Complete successor campaign bundle required')
     history = historical(b.parsed(b.unpack(value['history'])), env)
-    restored = restoration(b.parsed(b.unpack(value['restoration'])), env)
+    restoration_value = b.parsed(b.unpack(value['restoration']))
+    mac = None
+    if restoration_value.get('schema') == 'sol-mac-restoration-bundle-r15-v1':
+        b.need('macCampaign' in env, 'Qualified Mac campaign adapter required')
+        mac = env['macCampaign'].bind(value, env,
+            lambda proof: validate_restoration_proof(proof, env))
+        restored, cold = mac['restoration'], mac['cold']
+    else:
+        restored = restoration(restoration_value, env)
+        cold = env['credentials'].validate_bundle(b.parsed(b.unpack(value['cold'])), restored,
+            source_manifest_sha=env['dependencyPins']['credentials'], qualifier=env['qualifier'])
     pins = restored['transportPins']
-    restore_contract = env['restorationContract']
-    b.need(pins['sourceDatabaseInventorySHA256'] == restore_contract.INVENTORY_SHA256
-           and pins['nativeBoundaryFactsSHA256'] == restore_contract.FACTS_SHA256,
-           'Exact active 7756 inventory and native boundary facts required')
+    if mac is None:
+        restore_contract = env['restorationContract']
+        b.need(pins['sourceDatabaseInventorySHA256'] == restore_contract.INVENTORY_SHA256
+               and pins['nativeBoundaryFactsSHA256'] == restore_contract.FACTS_SHA256,
+               'Exact active 7756 inventory and native boundary facts required')
+    else:
+        b.need(mac['macExecution']['schema'] == 'sol-mac-execution-state-r15-v1',
+               'Current Mac execution evidence required')
     archived_plan = archived.bind_assets(b.parsed(b.unpack(value['archivedPlan'])),
         restored, env['contract'].no_execution)
-    cold = env['credentials'].validate_bundle(b.parsed(b.unpack(value['cold'])), restored,
-        source_manifest_sha=env['dependencyPins']['credentials'], qualifier=env['qualifier'])
     b.need(cold['executionHost'] == restored['executionHost'] and b.digest(cold['gateSHA256']),
            'Successor executor requires fresh COLD evidence')
     return {'raw': campaign_raw, 'bundle': value, 'history': history, 'archivedPlan': archived_plan,
             'restoration': restored, 'cold': cold,
+            **({'macExecution': mac['macExecution'], 'macSources': mac['macSources']} if mac else {}),
             'descriptor': {'bytes': len(campaign_raw), 'sha256': b.sha(campaign_raw)}}
 
 
@@ -182,7 +199,8 @@ def base_preparation(phase, native_input, bound, manifest, expected, sources, en
             **({'request': b.asset(env['contract'].request(phase, native_input))} if phase != 'plan' else {}),
             'sources': sources,
             'nativeInputSubmitted': False, 'ownerConsentCreated': False,
-            'executionAuthorityCreated': False, 'taskCreated': False}
+            'executionAuthorityCreated': False, 'taskCreated': False,
+            **({'macExecution': copy.deepcopy(bound['macExecution'])} if 'macExecution' in bound else {})}
 
 def prepare_plan(campaign_raw, manifest, env):
     bound = campaign(campaign_raw, env)
@@ -245,6 +263,14 @@ def check_launch(report, plan, env):
     return launch
 
 def check_c6(report, plan, observed, modules, env):
+    if plan['executionHost'].get('kind') == 'mac-local':
+        b.need('controlProof' in plan.get('sources', {}) and 'macControl' in env
+               and 'controlC6Adapter' in env,
+               'Actual Mac plan proof and qualified control adapter required')
+        proof_raw = b.unpack(plan['sources']['controlProof'])
+        b.need(b.encoded(observed) == proof_raw, 'Mac C6 must use the exact qualified control continuation')
+        checked = env['macControl'].check(proof_raw, env)
+        return env['controlC6Adapter'].validate_mac_composite(report, checked, env['nativeModules'])
     result = env['documents'].check_c6(report, plan, observed, modules)
     check_launch(report, plan, env)
     b.need(report['campaign'] == plan['campaign'] and report['planCurrentOrigin'] == b.PLAN_SOURCE_HOST
@@ -489,6 +515,8 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
         r15SourceManifestSHA256=manifest, campaignSHA256=bound['descriptor']['sha256'],
         c2SupplementQualification=plan['c2Qualification'], c2ReviewerDelivery=report['c2Delivery'])
     state.update(b.checkpoint_lineage(bound['restoration']))
+    if 'macExecution' in bound:
+        state['macExecution'] = copy.deepcopy(bound['macExecution'])
     state.update(addition)
     value = {'planRevisionID': bindings['planRevisionID'], 'contextRecordID': bindings['contextRecordID'],
              'contextHash': bindings['contextHash'], 'projectID': b.PROJECT, 'workCardID': work_card_id,

@@ -360,7 +360,8 @@ def _catalog_calls(catalog, publication, expected_sequence, before_sequence):
 
 
 def _current(prepared, transport, env, *, expected=None, idle=True, admission=False, catalog_boundary=None):
-    b.need(sys.platform.startswith("linux") and env.get("controlInstalled") is True,
+    mac = bool(os.environ.get("ORCHESTRA_SOL_MAC_BINDING"))
+    b.need((sys.platform.startswith("linux") or mac and sys.platform == "darwin") and env.get("controlInstalled") is True,
            "Actual installed qualified Linux control source required")
     source, guard, helper = env["controlSource"], env["guard"], env["restore"]
     source["support"].recheck(source["records"])
@@ -369,27 +370,39 @@ def _current(prepared, transport, env, *, expected=None, idle=True, admission=Fa
     proposal, publication = _publication(values, prelude, env)
     b.need(publication == prepared["publication"] and proposal["binding"]["sourceDirectory"] == str(source["directory"]),
            "Actual installed source and publication differ")
-    context = helper.load_context(Path(transport), env["campaign"]["restoration"]["transportPins"])
-    b.need(context["proof"] == env["campaign"]["restoration"], "Original restored host changed")
-    helper._filesystem.host_readback(helper, context["binding"])
-    restoration = {"proof": context["proof"], "filesystem": helper.verify_cohort_files(context["binding"]),
-                   "currentState": helper.state(context["binding"], False)}
-    credential, credential_evidence = guard.current_credential(env["campaign"], env, require_valid=admission)
-    b.need(credential["executionHost"] == prepared["executionHost"]
-           and credential["gateSHA256"] == env["campaign"]["cold"]["gateSHA256"], "Actual credential or host differs")
-    modules = env["nativeModules"]; modules["permissions_v11"].new_arm_absent(modules["continuation_r11"])
-    args = types.SimpleNamespace(source_directory=proposal["binding"]["sourceDirectory"],
-        source_manifest_sha256=source["manifestSHA256"], baseline=prelude["baseline"]["path"],
-        baseline_sha256=prelude["baseline"]["sha256"], baseline_bytes=prelude["baseline"]["bytes"],
-        watch_state=proposal["binding"]["watchState"], phase="wp0", worktree=b.CASE)
-    watcher = env["controlGuard"].verify(args)
-    b.need(type(watcher) is dict and set(watcher) == {"before", "after", "snapshotCompletedMonotonicNS"},
-           "Actual fresh watcher comparison required")
+    if mac:
+        import mac_host_r15
+        binding = mac_host_r15.read_binding(os.environ["ORCHESTRA_SOL_MAC_BINDING"], os.environ.get("ORCHESTRA_SOL_MAC_BINDING_SHA256"))
+        b.need(prepared["executionHost"] == binding["executionHost"], "Mac host differs")
+        mac_before = mac_host_r15.observe(binding, expected_sequence=expected, idle=idle)
+        restoration = {"proof": env["campaign"]["restoration"], "macObservation": mac_before}
+        credential, credential_evidence = mac_before["credentialCurrent"], mac_before["credentialEvidence"]
+        modules = env["nativeModules"]; modules["permissions_v11"].new_arm_absent(modules["continuation_r11"])
+        lease = mac_before["lease"]
+        watcher = {"before": lease, "after": lease, "snapshotCompletedMonotonicNS": mac_before["observedMonotonicNS"]}
+    else:
+        context = helper.load_context(Path(transport), env["campaign"]["restoration"]["transportPins"])
+        b.need(context["proof"] == env["campaign"]["restoration"], "Original restored host changed")
+        helper._filesystem.host_readback(helper, context["binding"])
+        restoration = {"proof": context["proof"], "filesystem": helper.verify_cohort_files(context["binding"]),
+                       "currentState": helper.state(context["binding"], False)}
+        credential, credential_evidence = guard.current_credential(env["campaign"], env, require_valid=admission)
+        b.need(credential["executionHost"] == prepared["executionHost"]
+               and credential["gateSHA256"] == env["campaign"]["cold"]["gateSHA256"], "Actual credential or host differs")
+        modules = env["nativeModules"]; modules["permissions_v11"].new_arm_absent(modules["continuation_r11"])
+        args = types.SimpleNamespace(source_directory=proposal["binding"]["sourceDirectory"],
+            source_manifest_sha256=source["manifestSHA256"], baseline=prelude["baseline"]["path"],
+            baseline_sha256=prelude["baseline"]["sha256"], baseline_bytes=prelude["baseline"]["bytes"],
+            watch_state=proposal["binding"]["watchState"], phase="wp0", worktree=b.CASE)
+        watcher = env["controlGuard"].verify(args)
+        b.need(type(watcher) is dict and set(watcher) == {"before", "after", "snapshotCompletedMonotonicNS"},
+               "Actual fresh watcher comparison required")
     api = modules["continuation_r11"]
     actual_publication, publication_adapter = _relay_read(env, publication["documentID"])
     b.need(actual_publication == values["publication"], "Live published workflow differs from retained readback")
     with guard.database() as db:
-        restoration["nativeBoundary"] = helper.verify_preserved_prefixes(db, context["binding"])
+        if not mac:
+            restoration["nativeBoundary"] = helper.verify_preserved_prefixes(db, context["binding"])
         head = db.execute("SELECT max(seq) FROM event WHERE aggregate_id=?", (b.SID,)).fetchone()[0]
         b.need(type(head) is int and (expected is None or head == expected)
                and db.execute("SELECT seq FROM event_sequence WHERE aggregate_id=?", (b.SID,)).fetchone() == (head,)
@@ -502,6 +515,13 @@ def _current(prepared, transport, env, *, expected=None, idle=True, admission=Fa
     b.need(api.get_data("/api/session/" + b.SID + "/permission-rules") == env["campaign"]["restoration"]["currentPolicy"]["rules"],
            "Actual original permission rules changed")
     source["support"].recheck(source["records"])
+    if mac:
+        mac_after = mac_host_r15.observe(binding, expected_sequence=head, idle=idle)
+        mac_host_r15.check_pair(mac_before, mac_after)
+        b.need(mac_after["parentPrefix"] == prefix, "Mac native prefix differs")
+        watcher["after"] = mac_after["lease"]
+        watcher["snapshotCompletedMonotonicNS"] = mac_after["observedMonotonicNS"]
+        restoration["macObservationAfter"] = mac_after
     return {"head": head, "prefix": prefix, "originalPrefix": original, "watcher": watcher,
             "credential": credential, "credentialEvidence": credential_evidence, "restoration": restoration,
             "publication": actual_publication, "publicationReadAdapter": publication_adapter,

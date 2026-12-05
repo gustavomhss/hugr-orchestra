@@ -287,6 +287,14 @@ def verified_restoration(context, env, *, idle):
 
 
 def guard(prepared, context, env, *, expected=None, idle=False, admission=False, plan_observation=None):
+    if os.environ.get('ORCHESTRA_SOL_MAC_BINDING'):
+        import mac_host_r15
+        binding = mac_host_r15.read_binding(os.environ['ORCHESTRA_SOL_MAC_BINDING'], os.environ.get('ORCHESTRA_SOL_MAC_BINDING_SHA256'))
+        b.need(prepared['executionHost'] == binding['executionHost'], 'Mac execution host differs')
+        observation = mac_host_r15.observe(binding, expected_sequence=expected, idle=idle)
+        ancestor = next((p for p in observation['preservedPrefixes'] if p['aggregateID'] == b.SID and p['throughSequence'] == b.BASELINE), None)
+        b.need(ancestor is not None, 'Original ancestor absent')
+        return {'schema':'sol-native-recovery-guard-r15', 'observedAt':now(), 'executionHost':binding['executionHost'], 'checkpointSourceHost':dict(b.SOURCE_HOST), 'historicalNativeProofHost':dict(b.SOURCE_HOST), **b.checkpoint_lineage(prepared), 'sourceManifestSHA256':prepared['sourceManifestSHA256'], 'parentHead':observation['parentHead'], 'baselinePrefix':{k:v for k,v in ancestor.items() if k != 'aggregateID'}, 'currentRestoration':{'macObservation':observation, 'proof':env['campaign']['restoration']}, 'credentialCurrent':observation['credentialCurrent'], 'credentialEvidence':observation['credentialEvidence'], 'active':observation['active'], 'pendingInputs':observation['pendingInputs'], 'nativeInputSubmitted':False, 'canonicalIndexWritten':False, 'historicalEvidenceRelabeled':False, 'executionAuthorityCreated':False}
     if 'controlAddendum' in prepared.get('state', {}):
         b.need(plan_observation is None, 'Control VALID/review uses its separately verified proof')
         return env['controlAddendum'].validation_guard(prepared, context, env, expected=expected,

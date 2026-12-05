@@ -326,6 +326,9 @@ def check_proof(proof_raw, env):
     """
     import json
     value = b.parsed(proof_raw)
+    if value.get('schema') == 'sol-mac-control-continuation-r15-v1':
+        import mac_control_r15
+        return mac_control_r15.check(proof_raw, env)
     b.need(set(value) == {'schema', 'executionHost', 'baseline', *PROOF_ASSETS} and value['schema'] == PROOF_SCHEMA,
            'Complete explicit control-addendum proof required')
     host = b.host(value['executionHost'])
@@ -871,12 +874,56 @@ def stage_c6_adapter(proof_raw, transport, env, *, expected):
             'nativeInputSubmitted': False, 'executionAuthorityCreated': False}
 
 
-def bind_c6_readback(readback_raw, proof_raw, originals, adapter_metadata, env):
+def bind_c6_readback(readback_raw, proof_raw, originals, adapter_metadata, env, *, mac_fixture=None):
     """Replay the old C6 assertions with only the qualified derived fixture hashes."""
     import copy
     import json
     import types
     checked = env['checkControlAddendumProof'](proof_raw)
+    if checked['executionHost'].get('kind') == 'mac-local':
+        import mac_c6_r15
+        import mac_host_r15
+        host = mac_host_r15.validate_host(checked['executionHost'])
+        b.need(type(mac_fixture) is dict and set(mac_fixture) == {'result', 'run', 'job'},
+               'Exact authenticated Linux fixture result, run and job required')
+        result = mac_fixture['result']
+        mac_c6_r15.check_hosted_job(result, mac_fixture['run'], mac_fixture['job'], result['runtimeCommit'])
+        b.need(result.get('schema') == 'sol-mac-c6-linux-result-r15-v1'
+               and result.get('fixtureStatus') == 'PASS' and result.get('nativeEventsCreated') is False
+               and result.get('executionPlatform') == 'linux' and result.get('macHostID') == host['hostID']
+               and result.get('planID') == checked['planRevisionID']
+               and result.get('contextID') == checked['contextRecordID']
+               and result.get('runtimeCommit') == host['runtimeCommit']
+               and result.get('readbackSHA256') == b.sha(readback_raw),
+               'Actual Linux fixture and Mac native boundary differ')
+        bundle = mac_c6_r15.derive(originals, checked, host['caseWorktree'], result['runtimeCommit'])
+        b.need(mac_c6_r15.reverse(bundle) == originals and bundle['metadata'] == adapter_metadata
+               and bundle['adapterSHA256'] == result['adapterSHA256'], 'Mac C6 source adapter differs')
+        proof = b.parsed(proof_raw); catalog = json.loads(b.unpack(proof['catalog']))
+        bindings = {'sessionID': b.SID, 'projectID': b.PROJECT, 'runtimeRevision': result['runtimeCommit'],
+                    'planRevisionID': checked['planRevisionID'], 'contextRecordID': checked['contextRecordID'],
+                    'revisionHash': checked['revisionHash'], 'contextHash': checked['contextHash'],
+                    'catalogAfterSeq': checked['catalogAfterSeq'], 'catalogCallEventID': catalog['call']['id'],
+                    'catalogSuccessEventID': catalog['success']['id'], 'c6ReadbackSHA256': b.sha(readback_raw),
+                    'reviewerReadableOutputDirectory': host['profileRoot'] + '/data/orchestra/tool-output',
+                    'hostRun': result['runID'], 'hostJob': result['jobID'], 'hostAttempt': result['attempt']}
+        original = env['nativeModules']['c6_evidence_v5']
+        namespace = dict(vars(original))
+        namespace['SOURCE_PINS'] = {name: (field, bundle['sha256'][name])
+                                    for name, (field, _) in original.SOURCE_PINS.items()}
+        function = original.validate_readback
+        validator = types.FunctionType(function.__code__, namespace, function.__name__,
+                                       function.__defaults__, function.__closure__)
+        observed = validator(readback_raw, bindings, '3c199f8ba92a808da542b387ef869dacf73cf9a2',
+                             'e31ac27d009ee9112a62ebce499f7f0b12225614')
+        return {'schema': 'sol-mac-c6-readback-binding-r15-v1', 'proofSHA256': checked['proofSHA256'],
+                'executionHost': host, 'fixtureHostActions': {'runID': result['runID'], 'jobID': result['jobID'],
+                                                               'attempt': result['attempt']},
+                'adapterSHA256': bundle['adapterSHA256'], 'originalSourceSHA256': dict(original.SOURCE_PINS),
+                'derivedSourceSHA256': bundle['sha256'], 'bindings': bindings,
+                'readbackSHA256': b.sha(readback_raw), 'result': observed['result'],
+                'oldSourceRelabeled': False, 'executionAuthorityCreated': False}
+    b.need(mac_fixture is None, 'Mac fixture evidence cannot be used for a legacy Linux proof')
     adapter = env['controlC6Adapter']
     bundle = adapter.build_c6_adapter(adapter.RUNTIME_HEAD, originals, checked)
     b.need(adapter.reverse_c6_adapter(bundle) == originals and bundle['metadata'] == adapter_metadata,
@@ -1372,7 +1419,9 @@ def prepare_control_plan(campaign_raw, proof_raw, env, manifest, expected):
     events = b.parsed(b.unpack(proof['parentEvents']))
     calls = [event for event in events if event['type'] == 'session.next.tool.called.1'
              and event['data'].get('tool') == 'maestro_record_plan_revision']
-    b.need(len(calls) == 1 and checked['executionHost'] == campaign['restoration']['executionHost']
+    mac = proof.get('schema') == 'sol-mac-control-continuation-r15-v1'
+    actual_host = b.parsed(b.unpack(proof['macBinding']))['executionHost'] if mac else campaign['restoration']['executionHost']
+    b.need(len(calls) == 1 and checked['executionHost'] == actual_host
            and type(expected) is int and expected == b.parsed(b.unpack(proof['currentPrefix']))['throughSequence'],
            'Actual new control plan call and current executor required')
     current_input = calls[0]['data']['input']; historical_input = campaign['archivedPlan']['actualInput']
@@ -1384,7 +1433,9 @@ def prepare_control_plan(campaign_raw, proof_raw, env, manifest, expected):
            'Original mandatory C2 constraint must remain the final constraint')
     result = env['prepare'].base_preparation('plan', current_input, campaign, manifest, expected,
                                              {'controlProof': b.asset(proof_raw)}, env)
-    result['planCurrentOrigin'] = dict(checked['executionHost'])
+    if mac:
+        result['executionHost'] = dict(actual_host)
+    result['planCurrentOrigin'] = dict(checked['planCurrentOrigin'] if mac else checked['executionHost'])
     result['c2Qualification'] = campaign['history']['plan']['c2Qualification']
     return result
 
@@ -1394,6 +1445,14 @@ def bind_control_plan(plan, observed, env):
     b.need(b.encoded(observed) == proof_raw, 'Actual control plan proof must be retained as its observation')
     checked = env['checkControlAddendumProof'](proof_raw); proof = b.parsed(proof_raw)
     catalog = b.parsed(b.unpack(proof['catalog'])); host = checked['executionHost']
+    if host.get('kind') == 'mac-local':
+        import mac_host_r15
+        mac_host_r15.validate_host(host)
+        return {'sessionID': b.SID, 'projectID': b.PROJECT, 'runtimeRevision': host['runtimeCommit'],
+                'planRevisionID': checked['planRevisionID'], 'contextRecordID': checked['contextRecordID'],
+                'revisionHash': checked['revisionHash'], 'contextHash': checked['contextHash'],
+                'catalogAfterSeq': checked['catalogAfterSeq'], 'catalogCallEventID': catalog['call']['id'],
+                'catalogSuccessEventID': catalog['success']['id'], 'executionHost': host}
     return {'sessionID': b.SID, 'projectID': b.PROJECT, 'runtimeRevision': b.RUNTIME,
             'planRevisionID': checked['planRevisionID'], 'contextRecordID': checked['contextRecordID'],
             'revisionHash': checked['revisionHash'], 'contextHash': checked['contextHash'],
@@ -1406,6 +1465,9 @@ def control_check_c6(report, plan, observed, modules, env):
     import types
     proof_raw = b.unpack(plan['sources']['controlProof'])
     b.need(b.encoded(observed) == proof_raw, 'C6 must use the actual new-plan evidence')
+    if report.get('schema') == 'sol-mac-c6-composite-r15-v1':
+        checked = env['checkControlAddendumProof'](proof_raw)
+        return env['controlC6Adapter'].validate_mac_composite(report, checked, env['nativeModules'])
     verified = check_c6_response(b.encoded(report), proof_raw, env)
     delivery = b.parsed(b.unpack(report['delivery'])); bindings = delivery['bindings']
     original = env['nativeModules']['c6_evidence_v5']; namespace = dict(vars(original))
@@ -1438,6 +1500,7 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
              and node.name == 'prepare_validation']
     b.need(len(nodes) == 1, 'Unique current VALID compiler required')
     original = ast.get_source_segment(source, nodes[0]); adapted = original
+    is_mac = b.parsed(c6_raw).get('schema') == 'sol-mac-c6-composite-r15-v1'
     changes = (
         ("plan = validate_preparation(campaign_raw, plan, plan['sourceManifestSHA256'], env)",
          "plan = _control_validate_plan(campaign_raw, plan, plan['sourceManifestSHA256'], env)"),
@@ -1448,7 +1511,8 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
          "card = env['documents'].card_text(documentary_plan(plan, env), bindings, c6_text, report['c2Delivery'])\n    b.need(card.count('exact afterSequence ' + str(b.CATALOG_BASELINE) + '.') == 1, 'Unique historical catalog text required')\n    card = card.replace('exact afterSequence ' + str(b.CATALOG_BASELINE) + '.', 'exact afterSequence ' + str(bindings['catalogAfterSeq']) + '.', 1)"),
         ("'The original plan and grounded CURRENT were recorded on Actions '",
          "'The historical plan and grounded CURRENT were recorded on Actions '"),
-        ("planCurrentOrigin=dict(b.PLAN_SOURCE_HOST),", "planCurrentOrigin=dict(plan['executionHost']),"),
+        ("planCurrentOrigin=dict(b.PLAN_SOURCE_HOST),",
+         "planCurrentOrigin=dict(plan['planCurrentOrigin'])," if is_mac else "planCurrentOrigin=dict(plan['executionHost']),"),
         ("artifact_dir = '/validation-c2-additive'", "artifact_dir = '/control-addendum-validation'"),
         ("full_card = card.encode()", "card += _control_card_text\n    full_card = card.encode()"),
         ("result.update(state=state, c2Qualification=plan['c2Qualification'])",
@@ -1463,29 +1527,79 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
         restored = restored.replace(new, old, 1)
     b.need(restored == original, 'Original VALID compiler must remain byte-identical')
     space = dict(vars(env['prepare']))
+    if is_mac:
+        old = "The current host above produced fresh C6. "
+        new = "The current Mac executor and independently qualified Linux fixture produced fresh composite C6. "
+        b.need(adapted.count(old) == 1 and new not in adapted, 'Unique Mac C6 provenance sentence required')
+        prior = adapted
+        adapted = adapted.replace(old, new, 1)
+        b.need(adapted.replace(new, old, 1) == prior, 'Mac provenance sentence changed other compiler source')
+        old = "card = card.replace('exact afterSequence ' + str(b.CATALOG_BASELINE) + '.', 'exact afterSequence ' + str(bindings['catalogAfterSeq']) + '.', 1)"
+        new = (old + "\n    b.need(card.count('Actual current Actions: ') == 1, 'Unique hosted fixture label required')"
+               + "\n    card = card.replace('Actual current Actions: ', 'Actual hosted Linux C6 fixture Actions: ', 1)"
+               + "\n    card = card.replace('. Runtime ' + b.RUNTIME + '; case ', '. Historical Mac plan runtime ' + b.RUNTIME + '; case ', 1)")
+        b.need(adapted.count(old) == 1 and new not in adapted, 'Unique Mac documentary label seam required')
+        prior = adapted
+        adapted = adapted.replace(old, new, 1)
+        b.need(adapted.replace(new, old, 1) == prior, 'Mac documentary label changed other compiler source')
+        nodes = [node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef)
+                 and node.name == 'compact_work_card']
+        b.need(len(nodes) == 1, 'Unique compact card compiler required')
+        compact = ast.get_source_segment(source, nodes[0])
+        old_label = 'Fresh Actions executor {host}. C6 SHA-256'
+        new_label = 'Mac native executor; Linux C6 fixture Actions {host}. C6 SHA-256'
+        b.need(compact.count(old_label) == 1 and new_label not in compact, 'Unique compact C6 provenance required')
+        composed = compact.replace(old_label, new_label, 1)
+        b.need(composed.replace(new_label, old_label, 1) == compact, 'Compact card must reverse exactly')
+        exec(compile(composed, '<mac-control-compact-card>', 'exec'), space)
     def valid_plan(campaign_bytes, plan, source_sha, actual_env):
         proof = b.unpack(plan['sources']['controlProof'])
         rebuilt = prepare_control_plan(campaign_bytes, proof, actual_env, source_sha, plan['expectedSequence'])
         b.need(rebuilt == plan, 'New control plan evidence differs')
         return plan
     checked = env['checkControlAddendumProof'](proof_raw); proof = b.parsed(proof_raw)
-    checked_delivery = check_control_reviewer(b.parsed(c6_raw)['controlReviewerDelivery'], proof_raw, env)
+    if is_mac:
+        import mac_control_r15
+        checked_delivery = mac_control_r15.check_reviewer(b.parsed(c6_raw)['controlReviewerDelivery'], proof_raw)
+    else:
+        checked_delivery = check_control_reviewer(b.parsed(c6_raw)['controlReviewerDelivery'], proof_raw, env)
     reviewer_lines = ''.join('\n- ' + item['path'] + ' ; SHA-256 ' + item['sha256']
                              + ' ; ' + str(item['bytes']) + ' bytes.' for item in checked_delivery['files'])
-    card_text = ('\n\n## Current control addendum and independent review\n\n'
-        'The active native plan ' + checked['planRevisionID'] + ' and grounded CURRENT ' + checked['contextRecordID']
-        + ' bind separately published Relay document ' + checked['documentID'] + ' version '
-        + checked['publishedVersionID'] + '. The original plan, CURRENT, workflow and all refusals remain historical. '
-        'The new workflow retains the original six parameters, thirteen native permissions and two product write paths; '
-        'the operator retains immutable owner-baseline and ignored-path watcher observations as source and custody evidence only, '
-        'without adding their four verification commands to the product checklist. '
-        'The original blocking judge has explicit coercion and getter requirements; both original and TypeError C2 gates '
-        'remain mandatory before signing and before publication of the actual held candidate. '
-        'The baseline SHA-256 is ' + proof['baseline']['sha256'] + '; the qualified control source SHA-256 is '
-        + checked['sourceManifestSHA256'] + '; public-install provenance SHA-256 is ' + checked['publicInstallSHA256']
-        + '. The independent reviewer must assess the actual published graph, custody, fresh C6 and all retained '
-        'findings; no approval, Task execution or product result is implied by source qualification. '
-        'The following immutable files are available through the existing reviewer permissions:' + reviewer_lines + '\n')
+    if is_mac:
+        result = b.parsed(c6_raw)['linuxResult']
+        card_text = ('\n\n## Mac continuation and fresh C6 evidence\n\n'
+            'The prior Linux control proof and its watcher remain historical. The current Mac Session retains '
+            'the same immutable published workflow, original six parameters and exact two write paths. '
+            'The original non-Error and TypeError C2 gates remain mandatory at both held-candidate boundaries. '
+            'The owner collector checked the sealed history and actual Mac records; its observation is the trust boundary. '
+            'The independently qualified Linux C6 fixture ran in Actions run ' + result['runID'] + ', job '
+            + result['jobID'] + ', attempt ' + result['attempt'] + ', source ' + result['runtimeCommit']
+            + ', reversible adapter SHA-256 ' + result['adapterSHA256'] + '. Historical Linux C6 was not relabeled. '
+            'The following immutable files are available through the existing reviewer permissions:' + reviewer_lines + '\n')
+    else:
+        card_text = ('\n\n## Current control addendum and independent review\n\n'
+            'The active native plan ' + checked['planRevisionID'] + ' and grounded CURRENT ' + checked['contextRecordID']
+            + ' bind separately published Relay document ' + checked['documentID'] + ' version '
+            + checked['publishedVersionID'] + '. The original plan, CURRENT, workflow and all refusals remain historical. '
+            'The new workflow retains the original six parameters, thirteen native permissions and two product write paths; '
+            'the operator retains immutable owner-baseline and ignored-path watcher observations as source and custody evidence only, '
+            'without adding their four verification commands to the product checklist. '
+            'The original blocking judge has explicit coercion and getter requirements; both original and TypeError C2 gates '
+            'remain mandatory before signing and before publication of the actual held candidate. '
+            'The baseline SHA-256 is ' + proof['baseline']['sha256'] + '; the qualified control source SHA-256 is '
+            + checked['sourceManifestSHA256'] + '; public-install provenance SHA-256 is ' + checked['publicInstallSHA256']
+            + '. The independent reviewer must assess the actual published graph, custody, fresh C6 and all retained '
+            'findings; no approval, Task execution or product result is implied by source qualification. '
+            'The following immutable files are available through the existing reviewer permissions:' + reviewer_lines + '\n')
+        if b.parsed(c6_raw).get('schema') == 'sol-mac-c6-composite-r15-v1':
+            result = b.parsed(c6_raw)['linuxResult']
+            card_text += ('\n\n## Mac native C6 with independent Linux fixture\n\n'
+                'The original native Session, current plan and grounded CURRENT were observed on the Mac. '
+                'The qualified owner collector re-read the original Mac stores around the projection and checked '
+                'the sealed native prefix; it is the trust boundary for those observations. '
+                'The independent Linux fixture ran in Actions run ' + result['runID'] + ', job ' + result['jobID']
+                + ', attempt ' + result['attempt'] + ', source ' + result['runtimeCommit'] + ', adapter SHA-256 '
+                + result['adapterSHA256'] + '. The archived Linux C6 was not relabeled.\n')
     continuation = b.parsed(c6_raw).get('after', {}).get('continuationWindow')
     if continuation is not None:
         env['continuationWindow'].check_state({'continuationWindow': continuation}, env)
@@ -1524,6 +1638,41 @@ def validation_guard(prepared, context, env, *, expected=None, idle=False, admis
            and state['planRevisionID'] == checked['planRevisionID'] and state['contextRecordID'] == checked['contextRecordID']
            and state['revisionHash'] == checked['revisionHash'] and state['contextHash'] == checked['contextHash']
            and context['proof'] == env['campaign']['restoration'], 'Fresh VALID/review must bind the current control plan')
+    if b.parsed(proof_raw).get('schema') == 'sol-mac-control-continuation-r15-v1':
+        import mac_control_r15
+        proof = b.parsed(proof_raw)
+        binding = b.parsed(b.unpack(proof['macBinding']))
+        live = mac_control_r15.live(proof_raw, env, expected_sequence=expected, idle=idle)
+        validation = p.validation_of(prepared)
+        b.need(validation['state'] == state, 'Review must preserve exact Mac control validation state')
+        c6_raw = b.unpack(validation['sources']['c6'])
+        path = Path(binding['executionHost']['profileRoot']) / 'operator/native-control-addendum-r15/mac-c6/response.json'
+        b.need(g.regular(path, mode=0o600) == c6_raw, 'Actual Mac C6 composite changed')
+        report = b.parsed(c6_raw)
+        plan = b.parsed(b.unpack(validation['sources']['planPreparation']))
+        control_check_c6(report, plan, proof, env['nativeModules'], env)
+        env['contract'].check_c2_delivery(report['c2Delivery'], p.documentary_plan(plan, env))
+        reviewer = mac_control_r15.verify_reviewer_live(
+            proof_raw, report['controlReviewerDelivery'], binding, env['nativeModules'])
+        if prepared['phase'] == 'review':
+            b.need(g.regular(g.ROUND / p.phase_dir(validation) / 'prepared.json', mode=0o600) == b.encoded(validation),
+                   'Actual fresh Mac VALID preparation changed')
+            observed = b.parsed(b.unpack(prepared['sources']['validationObservation']))
+            env['contract'].bind_validation(validation, observed, env['nativeModules']['generate_native_finish_v11'].CHECKS)
+            with g.database() as db:
+                g.check_observation_records(db, observed)
+        current = live['after']
+        return {'schema': 'sol-native-mac-control-validation-guard-r15-v1', 'observedAt': g.now(),
+                'executionHost': checked['executionHost'], 'planCurrentOrigin': checked['planCurrentOrigin'],
+                'sourceManifestSHA256': prepared['sourceManifestSHA256'], 'parentHead': current['parentHead'],
+                'baselinePrefix': checked['originalPrefix'], 'originalPrefix': checked['originalPrefix'],
+                'macBaselinePrefix': checked['macBaselinePrefix'],
+                'currentPrefix': current['parentPrefix'], 'credentialCurrent': current['credentialCurrent'],
+                'credentialEvidence': current['credentialEvidence'], 'active': current['active'],
+                'pendingInputs': current['pendingInputs'], 'controlAddendumProofSHA256': checked['proofSHA256'],
+                'controlLiveGuard': live, 'controlReviewerDelivery': reviewer,
+                'nativeInputSubmitted': False, 'canonicalIndexWritten': False,
+                'historicalEvidenceRelabeled': False, 'executionAuthorityCreated': False}
     live = live_guard(proof_raw, Path(b.ROOT) / 'operator/transport-r15', env,
                       expected=expected, idle=idle, admission=admission)
     if 'continuationWindow' in state:

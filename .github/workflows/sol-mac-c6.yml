@@ -1,0 +1,102 @@
+name: SOL Mac C6 hosted fixture
+run-name: ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      nonce:
+        required: true
+        type: string
+      request_id:
+        required: true
+        type: string
+      source_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mac-c6:
+    name: Mac C6
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CI: 'true'
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+      PYTHONDONTWRITEBYTECODE: '1'
+      GH_TOKEN: ${{ github.token }}
+      MAC_C6_NONCE: ${{ inputs.nonce }}
+      MAC_C6_REQUEST_ID: ${{ inputs.request_id }}
+      MAC_C6_SOURCE_SHA: ${{ inputs.source_sha }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - uses: ./.github/actions/omni-binaries
+      - name: Install ciphertext transport and trace tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq age strace
+      - name: Preserve qualified source and prepare immutable Case
+        run: |
+          set -euo pipefail
+          [[ "$MAC_C6_NONCE" =~ ^[a-f0-9]{32}$ && "$MAC_C6_REQUEST_ID" =~ ^[a-f0-9]{64}$ && "$MAC_C6_SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$MAC_C6_SOURCE_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp -a "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mac-c6-runtime"
+          mkdir -p "$RUNNER_TEMP/mac-c6-omni"
+          cp "$HUGR_OMNI_ADDON" "$RUNNER_TEMP/mac-c6-omni/addon.node"
+          cp "$HUGR_OMNI_SUPERVISOR" "$RUNNER_TEMP/mac-c6-omni/supervisor"
+          chmod 0755 "$RUNNER_TEMP/mac-c6-omni/supervisor"
+          {
+            echo "HUGR_OMNI_ADDON=$RUNNER_TEMP/mac-c6-omni/addon.node"
+            echo "HUGR_OMNI_SUPERVISOR=$RUNNER_TEMP/mac-c6-omni/supervisor"
+            echo "MAC_C6_RUNTIME=$RUNNER_TEMP/mac-c6-runtime"
+          } >> "$GITHUB_ENV"
+          git checkout --detach 3c199f8ba92a808da542b387ef869dacf73cf9a2
+          test "$(git rev-parse 'HEAD^{tree}')" = e31ac27d009ee9112a62ebce499f7f0b12225614
+      - name: Create ephemeral transport recipient
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/mac-c6-transfer"
+          python3 "$MAC_C6_RUNTIME/script/sol-mac-native/c6_worker.py" keygen \
+            --nonce "$MAC_C6_NONCE" --key "$RUNNER_TEMP/mac-c6-transfer/identity.txt" \
+            --out "$RUNNER_TEMP/mac-c6-transfer/recipient.json"
+      - name: Publish recipient only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-mac-c6-recipient-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mac-c6-transfer/recipient.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Receive encrypted projection and run qualified C6
+        run: |
+          set -euo pipefail
+          python3 "$MAC_C6_RUNTIME/script/sol-mac-native/c6_worker.py" run \
+            --nonce "$MAC_C6_NONCE" --request-id "$MAC_C6_REQUEST_ID" \
+            --key "$RUNNER_TEMP/mac-c6-transfer/identity.txt" \
+            --out "$RUNNER_TEMP/mac-c6-transfer/result.json"
+      - name: Publish encrypted private C6 evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-mac-c6-private-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mac-c6-transfer/result.age
+          if-no-files-found: error
+          retention-days: 1
+      - name: Publish digest-only result
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-mac-c6-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mac-c6-transfer/result.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove private data
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/mac-c6-transfer" "$RUNNER_TEMP/mac-c6-${MAC_C6_REQUEST_ID}"

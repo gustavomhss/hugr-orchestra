@@ -348,12 +348,13 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_HOSTED_PROOF_MISSING", receiptID: code.id })
   if (proof.receipt.holdChallenge !== challenge)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_C_CHALLENGE_MISMATCH", receiptID: code.id })
-  const tests = proof.receipt.checks.find((check) => check.id === "repo:bun run test:ci" && check.status === "pass")?.testCases
+  const packageCheck = proof.receipt.checks.find((check) => check.id === "repo:bun run test:ci" && check.status === "pass")
+  const tests = packageCheck?.testCases
   if (!tests?.length)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_CASES_MISSING", receiptID: code.id })
   if (!expectedCases || !samePackageCases(expectedCases, tests))
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_CASE_ORACLE_MISMATCH", receiptID: code.id })
-  return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests: expectedCases, baseSHA: code.data.artifact.baseSHA }
+  return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests: expectedCases, baseSHA: code.data.artifact.baseSHA, snapshotCommit: packageCheck!.snapshot }
 })
 
 const legacyPlanValidation = Effect.fn("WorkflowSettlementV2.legacyPlanValidation")(function* (db: Db, binding: Binding) {

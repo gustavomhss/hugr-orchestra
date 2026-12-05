@@ -1,5 +1,6 @@
 export * as MaestroWorkflowHostV2 from "./host"
 
+import { createHash } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
 import path from "node:path"
 import { Context, Effect, Layer, Option, Schema } from "effect"
@@ -29,6 +30,7 @@ import { WorkflowArmV2 } from "./arm"
 import { WorkflowGitAuthority } from "./git-authority"
 import { WorkflowIndexV2 } from "./index-identity"
 import { WorkflowNativeJob } from "./native-job"
+import { WorkflowRemotePackage } from "./remote-package"
 import { WorkflowReceiptCustody } from "./receipt-custody"
 import { WorkflowRecordsV2 } from "./records"
 import { WorkflowRelayV2 } from "./relay"
@@ -127,6 +129,7 @@ const layer = Layer.effect(
         readonly checks: ReadonlyMap<string, Effect.Effect<WorkflowSettlementV2.Outcome, unknown>>
         readonly coldReview: (target?: RelayArm.WorkflowReviewTarget | null, challenge?: string) =>
           Effect.Effect<WorkflowSettlementV2.Outcome & { readonly hosted?: HostedReview }, unknown>
+        readonly authorizePackage: (command: string) => Effect.Effect<void, unknown>
         readonly verifyPackage: (expectedCases?: readonly RelayArm.WorkflowTestCase[]) => Effect.Effect<Effect.Success<ReturnType<typeof WorkflowSettlementV2.verification>>, unknown>
         readonly host: Pick<WorkflowSettlementV2.Binding, "projectID" | "sessionID" | "directory">
       }) => Effect.Effect<A, E>,
@@ -223,6 +226,7 @@ const layer = Layer.effect(
             ),
             host: binding,
             coldReview,
+            authorizePackage: (command) => permission.authorize({ sessionID: authority.id, action: "workflow_package_verification", resources: [command], metadata: { completionCheck: true } }),
             verifyPackage,
             checks: new Map([
               ["cold-review", coldReview()],
@@ -293,12 +297,52 @@ const layer = Layer.effect(
             const hostedPackage = Effect.gen(function* () {
               if (!hold?.target?.hostedProofRequired) return
               const passed = yield* coldReview
-              const run = process.env.GITHUB_RUN_ID
-              const job = process.env.ORCHESTRA_REVIEW_CI_JOB_ID
-              const attempt = process.env.GITHUB_RUN_ATTEMPT
-              if (!passed.hosted || !run || !/^\d+$/.test(run) || process.env.GITHUB_ACTIONS !== "true" ||
-                !job || !/^[1-9][0-9]*$/.test(job) || !attempt || !/^[1-9][0-9]*$/.test(attempt) ||
-                process.env.CI !== "true" || process.env.RUNNER_OS !== "Linux" || process.platform !== "linux")
+              if (!passed.hosted) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_PROOF_UNAVAILABLE" })
+              const mac = process.platform === "darwin"
+              const prior = mac ? yield* WorkflowRecordsV2.packageVerifiedAt(database.db, {
+                executionSessionID: bound.executionSessionID, token: bound.token, expected: settlement.expected,
+              }) : undefined
+              const remote = mac ? yield* Effect.gen(function* () {
+                yield* placement.verifyGit
+                yield* placement.verifyIndex()
+                const paths = bound.binding.definition.writePaths
+                const blobs = yield* git.run(["ls-tree", "-r", "-z", hold.target!.resultTree, "--", ...paths], { cwd: placement.host.directory })
+                const rows = blobs.text().split("\0").filter(Boolean).map((row) => /^(100644) blob ([a-f0-9]{40})\t(.+)$/.exec(row))
+                if (blobs.exitCode || blobs.truncated || paths.length !== 2 || rows.length !== 2 || rows.some((row) => !row) || !paths.every((file) => rows.some((row) => row?.[3] === file)))
+                  return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_PROOF_UNAVAILABLE" })
+                const sourceBlobs = Object.fromEntries(rows.map((row) => [row![3], row![2]]))
+                const repositoryID = Number(process.env.ORCHESTRA_SOL_PACKAGE_REPOSITORY_ID)
+                const workflowSource = process.env.ORCHESTRA_SOL_PACKAGE_SOURCE ?? ""
+                const workflowRef = process.env.ORCHESTRA_SOL_PACKAGE_REF ?? ""
+                if (repositoryID !== 1405035578 || !/^[a-f0-9]{40}$/.test(workflowSource) || !workflowRef || !hold.challenge)
+                  return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_PROOF_UNAVAILABLE" })
+                const request = {
+                  schema: "sol-native-package-request-v1" as const, repository: "gustavomhss/hugr-orchestra", repositoryID,
+                  workflowSource, workflowRef, workflowPath: ".github/workflows/sol-native-package-mac.yml" as const,
+                  snapshotCommit: passed.hosted!.snapshotCommit, candidateTree: hold.target!.resultTree, baseHead: passed.hosted!.baseSHA,
+                  sourceBlobs, writePaths: paths, expectedCases: passed.hosted!.tests,
+                  identity: { executionSessionID: bound.executionSessionID, assistantMessageID: settlement.assistantMessageID,
+                    tokenSHA256: createHash("sha256").update(bound.token).digest("hex"), expected: settlement.expected,
+                    reviewID: passed.hosted!.reviewID, hostedChecksDigest: passed.hosted!.hostedChecksDigest, holdChallenge: hold.challenge },
+                }
+                const canonical = (value: unknown): string => {
+                  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`
+                  if (value && typeof value === "object") return `{${Object.entries(value).toSorted(([a], [b]) => a.localeCompare(b)).map(([key, item]) => `${JSON.stringify(key)}:${canonical(item)}`).join(",")}}`
+                  return JSON.stringify(value)
+                }
+                const requestID = createHash("sha256").update(canonical(request)).digest("hex")
+                const actualRequest = { ...request, requestID }
+                const result = yield* WorkflowRemotePackage.verify({ request: actualRequest, authorize: placement.authorizePackage, observeOnly: !!prior }).pipe(
+                  Effect.provideService(AppProcess.Service, processes),
+                  Effect.mapError(() => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_PROOF_UNAVAILABLE" })),
+                )
+                return { ...result, request: actualRequest }
+              }) : undefined
+              const run = remote?.actionsRunID ?? process.env.GITHUB_RUN_ID
+              const job = remote?.actionsJobID ?? process.env.ORCHESTRA_REVIEW_CI_JOB_ID
+              const attempt = remote?.actionsRunAttempt ?? process.env.GITHUB_RUN_ATTEMPT
+              if (!run || !/^\d+$/.test(run) || !job || !/^[1-9][0-9]*$/.test(job) || !attempt || !/^[1-9][0-9]*$/.test(attempt) || (!mac && (process.env.GITHUB_ACTIONS !== "true" ||
+                process.env.CI !== "true" || process.env.RUNNER_OS !== "Linux" || process.platform !== "linux")))
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_PROOF_UNAVAILABLE" })
               const identity = {
                 executionSessionID: bound.executionSessionID,
@@ -312,13 +356,13 @@ const layer = Layer.effect(
                 actionsJobID: job,
                 actionsRunAttempt: attempt,
               }
-              const previous = yield* WorkflowRecordsV2.packageVerifiedAt(database.db, identity)
+              const previous = prior ?? (yield* WorkflowRecordsV2.packageVerifiedAt(database.db, identity))
               if (previous && (previous.actionsRunID !== run || previous.actionsJobID !== job || previous.actionsRunAttempt !== attempt))
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_ATTEMPT_CHANGED" })
-              yield* WorkflowNativeJob.check({ run, job, attempt })
+              if (!mac) yield* WorkflowNativeJob.check({ run, job, attempt })
               yield* placement.verifyGit
               const packet = { outcome: { status: "pass" as const, exitCode: 0 }, reviewID: identity.reviewID,
-                digest: identity.hostedChecksDigest, baseSHA: passed.hosted.baseSHA }
+                digest: identity.hostedChecksDigest, baseSHA: passed.hosted.baseSHA, ...(remote ? { remoteRequest: remote.request, run, job, attempt } : {}) }
               if (previous) {
                 const { reportSHA256, testCases, ...recorded } = previous
                 if (!isDeepStrictEqual(recorded, identity) || !WorkflowSettlementV2.samePackageCases(testCases, passed.hosted.tests))
@@ -326,11 +370,11 @@ const layer = Layer.effect(
                 yield* verifyRetainedReport(reportSHA256)
                 return { ...packet, reportSHA256 }
               }
-              const verified = yield* placement.verifyPackage(passed.hosted.tests)
+              const verified = remote ?? (yield* placement.verifyPackage(passed.hosted.tests))
               if (verified.outcome.status !== "pass" || !("proof" in verified) || !verified.proof)
                 return yield* new RelayWorkflowBinding.Held({
                   reason: "WORKFLOW_HOSTED_PACKAGE_VERIFICATION_FAILED",
-                  detail: verified.reason ?? verified.outcome.status,
+                  detail: ("reason" in verified ? verified.reason : undefined) ?? verified.outcome.status,
                 })
               const proof = verified.proof
               yield* WorkflowRecordsV2.recordPackageVerified(
@@ -351,6 +395,14 @@ const layer = Layer.effect(
                     ))
                     yield* placement.verifyGit
                     yield* placement.verifyIndex()
+                    if (remote) {
+                      const refreshed = yield* WorkflowRemotePackage.verify({ request: remote.request, authorize: placement.authorizePackage, observeOnly: true }).pipe(
+                        Effect.provideService(AppProcess.Service, processes),
+                        Effect.mapError(() => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED" })),
+                      )
+                      if (refreshed.actionsRunID !== run || refreshed.actionsJobID !== job || refreshed.actionsRunAttempt !== attempt || refreshed.proof.reportSHA256 !== proof.reportSHA256)
+                        return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED" })
+                    }
                     yield* verifyRetainedReport(proof.reportSHA256)
                   }),
                 },
@@ -390,6 +442,14 @@ const layer = Layer.effect(
                             yield* placement.verifyGit
                             yield* placement.verifyIndex()
                             yield* recheck
+                            if (packet.remoteRequest) {
+                              const refreshed = yield* WorkflowRemotePackage.verify({ request: packet.remoteRequest, authorize: placement.authorizePackage, observeOnly: true }).pipe(
+                                Effect.provideService(AppProcess.Service, processes),
+                                Effect.mapError(() => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED" })),
+                              )
+                              if (refreshed.actionsRunID !== packet.run || refreshed.actionsJobID !== packet.job || refreshed.actionsRunAttempt !== packet.attempt || refreshed.proof.reportSHA256 !== packet.reportSHA256)
+                                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED" })
+                            }
                             yield* verifyRetainedReport(packet.reportSHA256)
                           }))
                           return yield* invoke

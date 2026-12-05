@@ -1,7 +1,7 @@
 name: SOL Native Recovery R15 Qualification
 on:
   push:
-    branches: [sol-control-adendo]
+    branches: [sol-control-adendo, sol-mac-native]
     paths:
       - script/sol-native-recovery-r15/**
       - .github/workflows/sol-native-recovery-r15.yml
@@ -20,11 +20,11 @@ jobs:
       matrix:
         include:
           - component: native-bridge
-            manifest: 4158588cd9fd96586b2a9d0f3c51b35412f99330ea22b1e5b14843da9eafed62
+            manifest: 6a5b08b2d3921c957aa64e27f7c6c66609f9653d781f342f69b4c10ac3455fe9
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
-            tests: 142
+            tests: 167
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       SOL_R15_SOURCE_DIR: script/sol-native-recovery-r15/${{ matrix.component }}

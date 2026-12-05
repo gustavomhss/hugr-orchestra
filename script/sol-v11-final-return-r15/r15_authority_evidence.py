@@ -267,7 +267,8 @@ def check(package, links, evidence, observation, completion, host, pins, policie
     held = package.handoffSource.checked_held(package.handoffModules, package.handoffFiles,
                                               held_raw, state, host)
     package.handoffSource.checked_held_dispatch(held, state, dispatch)
-    native = native_authority(package, links, evidence, observation, completion, host, operator, bound["state"])
+    native = native_authority(package, links, evidence, observation, completion, host, operator, bound["state"],
+                              mac_mode=isinstance(host, dict) and host.get("kind") == "mac-local")
 
     def owner_sources(support, actual_links, actual_evidence, actual_owner):
         V.need(actual_owner == owner and actual_evidence.raw[actual_evidence.require(refs["preparationState"])] ==
@@ -313,7 +314,7 @@ def check(package, links, evidence, observation, completion, host, pins, policie
             "nativeQualificationCreated": False}, bound, owner, expected
 
 
-def native_authority(package, links, evidence, observation, completion, host, operator, state):
+def native_authority(package, links, evidence, observation, completion, host, operator, state, *, mac_mode=False):
     S, F = package.historical.support, package.historical.frozen
     V = S.base
     source = F.function_text(S.raw["validate_final_return_v11.py"], "check_v11_authority")
@@ -328,6 +329,13 @@ def native_authority(package, links, evidence, observation, completion, host, op
          "d.get('methodVersion') == pd['methodVersion'] == _current_state['methodVersion']"),
     ):
         source = unique(V, source, before, after)
+    if mac_mode:
+        source = unique(V, source,
+            "         and all(state.get(k) == host[v] for k, v in (('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),",
+            "         and state.get('executionHost') == host,")
+        source = unique(V, source,
+            "         and state.get('runtimeRevision') == RUNTIME and state.get('workCardID') == 'sol-native-scope-recovery-v11'",
+            "         and state.get('runtimeRevision') == host['runtimeCommit'] and state.get('workCardID') == 'sol-native-scope-recovery-v11'")
     namespace = dict(vars(V), _current_operator=operator, _current_state=state)
     exec(compile(source, "<r15-current-owner-task-authority>", "exec"), namespace)
     return namespace["check_v11_authority"](links, evidence, observation, completion, host)

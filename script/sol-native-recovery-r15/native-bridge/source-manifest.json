@@ -34,29 +34,29 @@
       "sha256": "b3f57b5357b6a119fe2541a651f4f805834f55a24dab1b36db9a0b00fb72e430"
     },
     {
-      "bytes": 7316,
+      "bytes": 8060,
       "path": "bridge_common_r15.py",
-      "sha256": "daefde4c74556a06e59aaac73347ac9465e95bb1538ae09a49e5195ed0def71c"
+      "sha256": "2cd93135b540f77eefff2d2047fb75ceae1d710d7033b99f815b27436011cb2b"
     },
     {
-      "bytes": 9047,
+      "bytes": 9351,
       "path": "bridge_composition_r15.py",
-      "sha256": "bb6bef4cd0dbb3fbe9ea582044c26935877fd26e68493c2d0b8e530ce25986f1"
+      "sha256": "0d8964dbee87358e231c12eb946419ea21f6b567729f72094902104324f31581"
     },
     {
-      "bytes": 47723,
+      "bytes": 49320,
       "path": "bridge_contract_r15.py",
-      "sha256": "55efc3820f80b35ee28299c54c052c5dee2e8c021bde3691667f8ce7d6a45299"
+      "sha256": "2df0474182cfd71a5bc996704b503722aaf73af5e60a187d951f29b3779df866"
     },
     {
-      "bytes": 127196,
+      "bytes": 139357,
       "path": "bridge_control_addendum_r15.py",
-      "sha256": "3bf1cf40ce93b3d7de64708287706b44be93e5bbafb87f1ec8410089b5009b6d"
+      "sha256": "ba5572d85649d0c8f6dcb8815bff159c93c461679b4962735a4d58f36df37dad"
     },
     {
-      "bytes": 24508,
+      "bytes": 25958,
       "path": "bridge_guard_r15.py",
-      "sha256": "aaccd8ac63a7fa6828008fa33fb66abec29227762cdb22e8dcaf6ec1acab9cb8"
+      "sha256": "d46ed9277a10dbb0077038295ab89523b4c967d0d1ff38062d7e76934082fe20"
     },
     {
       "bytes": 9101,
@@ -64,9 +64,14 @@
       "sha256": "275dbacf95c5ed47a7cb38feb113376a1cfa0eb29d640eef16e0eceadd527d0d"
     },
     {
-      "bytes": 13656,
+      "bytes": 29450,
       "path": "c6_control_addendum_r15.py",
-      "sha256": "aac527b544f5cc6d187afdaae667f11f7f1a7fdf15328e316eb1ba07ff3a65de"
+      "sha256": "3a41e6c03fca3310cefa2b01734e89108953b76c1514453666454b4b76e4fda8"
+    },
+    {
+      "bytes": 20102,
+      "path": "checkpoint_utility.py",
+      "sha256": "500242abe9c9edadf3c1ddb60008580cb898fb55595379505c8338646cc28095"
     },
     {
       "bytes": 25311,
@@ -84,9 +89,9 @@
       "sha256": "6c393b868f8df9899c379bd50d5720b5695dabd35f952c86e418a863bfa03558"
     },
     {
-      "bytes": 46723,
+      "bytes": 48161,
       "path": "control_plan_phases_r15.py",
-      "sha256": "c7de050f6b9b4b750aed55fb80b83bb6dd51ad1b2a1dd257d133208e5dfb72ad"
+      "sha256": "cf07a43c1f8c8a32f5b640a81918c2915c5b1e3898163608f16f361a6d562bfa"
     },
     {
       "bytes": 38893,
@@ -94,14 +99,39 @@
       "sha256": "c0b3374dbb326688283653b380d9c69a32cd8af73dec0e3c8e9719b8230340a7"
     },
     {
-      "bytes": 77518,
+      "bytes": 89745,
       "path": "handoff_bridge_r15.py",
-      "sha256": "656416183e6c68ed7d52f1390a8f0d58fa5a3377f83861577b5b6910b09c0c46"
+      "sha256": "d0300bc4ce882fd3b55decfe33e4456c56ad4183dbae7c247d8ecf1a41c18848"
     },
     {
-      "bytes": 48105,
+      "bytes": 7794,
+      "path": "historical_control_r15.py",
+      "sha256": "891d4f809ff532dba631fc54eca5ea70eff0c4780e4a5d5f4bc43b12fac73aa8"
+    },
+    {
+      "bytes": 14692,
+      "path": "mac_c6_r15.py",
+      "sha256": "d3d814b8c058a7463c0d4ed0e4daf7f20644cd47dd81c031d37b61f917ca8443"
+    },
+    {
+      "bytes": 11174,
+      "path": "mac_campaign_r15.py",
+      "sha256": "5168dafd643dc811481671744cc651d963bf7e6e033acab77205966721ea4f6e"
+    },
+    {
+      "bytes": 25404,
+      "path": "mac_control_r15.py",
+      "sha256": "1473361c5066e115dcb74c8d1da4496606a69ca11c75a7b0164df0b1fa3d38e7"
+    },
+    {
+      "bytes": 16955,
+      "path": "mac_host_r15.py",
+      "sha256": "170ab7e31fdc41c56a617893927f3e5fb0daa19768e6d8460164b71171bc1efc"
+    },
+    {
+      "bytes": 51205,
       "path": "native_bridge_r15.py",
-      "sha256": "671892dcd1be84486d8791fc60de202cb39b0422e9b4afbc882009f81d93f35a"
+      "sha256": "456ca06af53d3aeea20854f0c830de19816581497f1b370ffb8439d8f6517cb8"
     },
     {
       "bytes": 6453,
@@ -184,6 +214,31 @@
       "sha256": "61797cef5f381a9ce72c0c3bd828cb9288da82610cc864dca05fa4efbdef0d49"
     },
     {
+      "bytes": 8735,
+      "path": "test_mac_c6_r15.py",
+      "sha256": "91228e2bc27736f73f353f46ff539db5eb7cbce7d953d61ddd153ddf344a4f77"
+    },
+    {
+      "bytes": 5298,
+      "path": "test_mac_campaign_r15.py",
+      "sha256": "0f3eaf5d4f0b87a449dfeee77e5e78cb1471157e1dac476a5338e0dc59aa9ee3"
+    },
+    {
+      "bytes": 2226,
+      "path": "test_mac_control_r15.py",
+      "sha256": "f35949bf50c56e6a7c04935ae0d9913f2b40c0712b40a2447998bed285af4e21"
+    },
+    {
+      "bytes": 1296,
+      "path": "test_mac_historical_r15.py",
+      "sha256": "63fba8e1f0927dad45dc5c099a694c3e8253f626652d74ed05cf8b46ce8d366f"
+    },
+    {
+      "bytes": 6492,
+      "path": "test_mac_host_r15.py",
+      "sha256": "723d2f3fb7562be3dbf4a7fa06d74fa3629b9ac247e7a7604c4e7c56a40e505b"
+    },
+    {
       "bytes": 51268,
       "path": "test_native_bridge_r15.py",
       "sha256": "9bdb396b8ff46f2453642064ea9f9eb2bc37a0bff6bc58f9b47f39f4e2ee58b5"
@@ -207,7 +262,7 @@
   "schema": "sol-native-recovery-bridge-source-r15",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
   "status": "prepared-for-actual-linux-qualification",
-  "testCount": 142,
+  "testCount": 167,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"
 }

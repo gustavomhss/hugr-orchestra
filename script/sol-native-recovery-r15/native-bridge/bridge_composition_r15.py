@@ -65,6 +65,11 @@ def contract(env):
     for name in ('bind_plan', 'bind_validation', 'bind_review', 'observation_events'):
         space[name] = getattr(current, name)
     current.compositionSHA256 = hashes
+    if 'macCampaign' in env:
+        raw = env['ownFiles'].get('mac_campaign_r15.py')
+        b.need(isinstance(raw, bytes) and raw, 'Qualified Mac campaign module bytes required')
+        hashes['mac_campaign_r15.py'] = b.sha(raw)
+        current.macCampaignSourceSHA256 = hashes['mac_campaign_r15.py']
     return current
 
 def documents(env, current_contract):

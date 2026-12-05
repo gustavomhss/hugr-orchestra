@@ -1,0 +1,60 @@
+name: SOL Native Mac package verification
+run-name: ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: SHA-256 identity of the native package request
+        required: true
+        type: string
+      request_b64:
+        description: Bounded canonical request JSON; contains token digest only
+        required: true
+        type: string
+      snapshot_commit:
+        description: Signed C snapshot commit containing the held candidate tree
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sol-native-package-${{ inputs.request_id }}
+  cancel-in-progress: false
+jobs:
+  verify-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+      GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
+      - name: Linux sandbox dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install the qualified workflow source dependencies
+        run: bun install --frozen-lockfile
+      - name: Verify the exact held package through WorkflowSettlementV2
+        id: verify
+        run: bun script/sol-mac-native/package_worker.ts
+      - name: Upload the exact request, proof, and raw JUnit package report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-package-${{ inputs.request_id }}
+          path: ${{ steps.verify.outputs.artifact-directory }}
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Keep the authenticated Linux verification job observable
+        shell: bash
+        run: sleep 1200

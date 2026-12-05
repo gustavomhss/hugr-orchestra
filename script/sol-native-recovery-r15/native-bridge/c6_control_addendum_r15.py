@@ -227,3 +227,209 @@ def reverse_c6_adapter(adapter: dict) -> dict[str, bytes]:
     _need(_sha(_canonical({"metadata": metadata, "files": hashes})) == adapter["adapterSHA256"],
           "adapter metadata changed during reversal")
     return reverse
+
+
+def validate_mac_composite(report, checked, modules):
+    """Replay the Mac-collector/Linux-fixture C6 evidence without native writes.
+
+    Snapshot/row authenticity is bounded by the qualified owner collector, whose
+    live read-only SQLite comparison precedes dispatch and follows collection.
+    The Mac host and the Linux fixture executor remain separate identities.
+    """
+    import base64
+    import types
+    from pathlib import PurePosixPath
+    import bridge_common_r15 as b
+    import mac_c6_r15
+    import mac_host_r15
+
+    _need(type(report) is dict and report.get('schema') == 'sol-mac-c6-composite-r15-v1',
+          'actual Mac C6 composite required')
+    projection = report['projection']; result = report['linuxResult']; binding = report['binding']
+    _need(projection.get('schema') == 'sol-mac-c6-projection-r15-v1'
+          and projection['executionHost'] == binding['executionHost'] == checked['executionHost'], 'Mac host differs')
+    mac_host_r15.validate_host(binding['executionHost'])
+    request = _sha(_canonical({k: v for k, v in projection.items() if k != 'requestID'}))
+    _need(projection['requestID'] == request == result['requestID']
+          and result['projectionSHA256'] == _sha(_canonical(projection))
+          and result['schema'] == 'sol-mac-c6-linux-result-r15-v1' and result['fixtureStatus'] == 'PASS'
+          and result['executionPlatform'] == 'linux' and result['nativeEventsCreated'] is False
+          and result['macHostID'] == binding['executionHost']['hostID'], 'Mac projection or Linux result differs')
+    _need(projection['planID'] == checked['planRevisionID'] == result['planID']
+          and projection['contextID'] == checked['contextRecordID'] == result['contextID']
+          and projection['currentCatalogCallID'] == checked['catalogCallEventID']
+          and projection['afterSeq'] == checked['catalogAfterSeq'] and projection['sessionID'] == b.SID,
+          'actual Mac plan, CURRENT or discovery differs')
+    _need(projection['comparisonSessionID'] != b.SID and projection['caseManifest'] == {
+        'head': '3c199f8ba92a808da542b387ef869dacf73cf9a2',
+        'tree': 'e31ac27d009ee9112a62ebce499f7f0b12225614',
+        'originalSource': 'e1efeec56ffc06ecfadfd902911f1a42d6de13fd',
+        'originalTest': '58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17',
+        'guardBase': 'd9785b747627c52e97b7647e94872973fb840c80',
+        'worktree': binding['executionHost']['caseWorktree']}, 'exact Mac Case manifest differs')
+    source = projection['sourceReceipt']
+    names = ('nativeSchema', 'nativeRows', 'authoringSchema', 'authoringRows')
+    _need(source['executionHost'] == binding['executionHost'] and source['readOnly'] is True
+          and source['nativeEventsCreated'] is False and source['planID'] == projection['planID']
+          and source['contextID'] == projection['contextID']
+          and source['projectionHashes'] == {name: _sha(_canonical(projection[name])) for name in names}
+          and result['sourceReceiptSHA256'] == _sha(_canonical(source)), 'actual source projection differs')
+    head = report['parentHead']
+    for snapshot in (source['before'], source['after'], report['macBefore'], report['macAfter']):
+        mac_host_r15.check_snapshot(snapshot, binding, expected_sequence=head, idle=True)
+    mac_host_r15.check_pair(source['before'], source['after'])
+    mac_host_r15.check_pair(report['macBefore'], report['macAfter'])
+    _need(source['after']['parentPrefix'] == report['macBefore']['parentPrefix'], 'native sealed prefix changed')
+    mac_c6_r15.check_hosted_job(result, report['actualRun'], report['actualJob'], result['runtimeCommit'])
+    _need(result['runtimeCommit'] == binding['executionHost']['runtimeCommit'], 'qualified runtime lineage differs')
+    _need(result['negativeControls'] == ['judge-lost-blocking', 'judge-lost-diff', 'judge-context-changed', 'terminal-command-swapped']
+          and result['sessionControl'] == 'REJECTED_AT_SESSION_SCOPED_LOOKUP'
+          and result['bindingControl'] == 'REJECTED_AT_NATIVE_BINDING_COMPARISON'
+          and result['catalogCallControl'] == result['catalogSequenceControl'] == 'REJECTED_AT_PINNED_CATALOG_WINDOW',
+          'actual Linux negative controls differ')
+    raw_private = b.unpack(report['privateResult']); private = json.loads(raw_private)
+    _need(type(private) is dict and set(private) == {'schema', 'requestID', 'readbackB64'}
+          and private['schema'] == 'sol-mac-c6-private-r15-v1' and private['requestID'] == request
+          and _sha(raw_private) == result['privatePlainSHA256']
+          and _sha(b.unpack(report['encryptedResult'])) == result['privateCipherSHA256'], 'encrypted C6 evidence differs')
+    raw = base64.b64decode(private['readbackB64'], validate=True)
+    _need(_sha(raw) == result['readbackSHA256'], 'actual Linux readback bytes differ')
+    originals = {name: b.unpack(asset) for name, asset in report['originalFixtures'].items()}
+    proof = projection['publication']
+    _need(all(proof.get(name) == checked.get(name) for name in
+              ('planRevisionID', 'contextRecordID', 'revisionHash', 'contextHash', 'documentID', 'publishedVersionID',
+               'proofSHA256', 'sourceManifestSHA256', 'publication', 'authoredSprintSHA256', 'materialization')),
+          'Mac publication proof differs')
+    adapter = mac_c6_r15.derive(originals, proof, binding['executionHost']['caseWorktree'], result['runtimeCommit'])
+    _need(mac_c6_r15.reverse(adapter) == originals and adapter['adapterSHA256'] == result['adapterSHA256'],
+          'qualified reversible fixture source differs')
+    delivery = b.parsed(b.unpack(report['delivery'])); bindings = delivery['bindings']
+    _need(bindings['planRevisionID'] == projection['planID'] and bindings['contextRecordID'] == projection['contextID']
+          and bindings['catalogAfterSeq'] == projection['afterSeq']
+          and bindings['catalogCallEventID'] == projection['currentCatalogCallID']
+          and bindings['runtimeRevision'] == result['runtimeCommit']
+          and tuple(str(bindings[key]) for key in ('hostRun', 'hostJob', 'hostAttempt')) ==
+              (result['runID'], result['jobID'], result['attempt'])
+          and bindings['reviewerReadableOutputDirectory'] == binding['executionHost']['profileRoot'] + '/data/orchestra/tool-output',
+          'review delivery must bind actual Linux fixture and Mac saved output')
+    original = modules['c6_evidence_v5']; namespace = dict(vars(original))
+    namespace['SOURCE_PINS'] = {name: (field, adapter['sha256'][name]) for name, (field, _) in original.SOURCE_PINS.items()}
+    for name in ('validate_readback', 'checked_stage'):
+        fn = getattr(original, name)
+        namespace[name] = types.FunctionType(fn.__code__, namespace, fn.__name__, fn.__defaults__, fn.__closure__)
+    staged, stage_text = namespace['checked_stage'](delivery['stage'], raw, bindings,
+        '3c199f8ba92a808da542b387ef869dacf73cf9a2', 'e31ac27d009ee9112a62ebce499f7f0b12225614')
+    readable_module = modules['c6_readable_v11']; readable_namespace = dict(vars(readable_module))
+    readable_namespace['DIRECTORY'] = bindings['reviewerReadableOutputDirectory']
+    fn = readable_module.checked_c6_readable
+    reader = types.FunctionType(fn.__code__, readable_namespace, fn.__name__, fn.__defaults__, fn.__closure__)
+    readable, readable_text = reader(b.encoded(delivery['readable']), bindings, raw)
+    text = ('## Fresh Mac C6 and actual Linux fixture\n\n'
+            'The qualified owner collector compared the raw projection against the live Mac stores before dispatch '
+            'and after collection. This collector is the trust boundary; host identifiers and hashes alone do not authenticate it. '
+            'The Linux fixture ran in Actions run ' + result['runID'] + ', job ' + result['jobID'] + ', attempt '
+            + result['attempt'] + ', source ' + result['runtimeCommit'] + ', adapter ' + result['adapterSHA256'] + '. '
+            'The Mac host remained the native executor. Historical Linux C6 was not relabeled.\n\n'
+            + stage_text + '\n\n' + readable_text)
+    return bindings, staged, readable, text
+
+
+def stage_mac_composite(report, binding, modules):
+    """Install exact Mac-readable copies of the real Linux C6 and derivatives."""
+    import base64
+    import datetime
+    import os
+    from pathlib import Path
+    import urllib.parse
+    import urllib.request
+    import bridge_common_r15 as b
+    import mac_c6_r15
+    import mac_host_r15
+
+    projection = report['projection']; result = report['linuxResult']; host = binding['executionHost']
+    mac_c6_r15.check_result(binding, projection, result, report['actualRun'], report['actualJob'],
+        expected_sequence=report['parentHead'], workflow_source=result['runtimeCommit'],
+        live_before=report['macBefore'], live_after=report['macAfter'])
+    private_raw = b.unpack(report['privateResult']); private = json.loads(private_raw)
+    _need(private.get('schema') == 'sol-mac-c6-private-r15-v1' and private.get('requestID') == projection['requestID']
+          and _sha(private_raw) == result['privatePlainSHA256']
+          and _sha(b.unpack(report['encryptedResult'])) == result['privateCipherSHA256'], 'actual encrypted private result differs')
+    raw = base64.b64decode(private['readbackB64'], validate=True)
+    _need(_sha(raw) == result['readbackSHA256'], 'actual Linux C6 bytes differ')
+    originals = {name: b.unpack(item) for name, item in report['originalFixtures'].items()}
+    adapter = mac_c6_r15.derive(originals, projection['publication'], host['caseWorktree'], result['runtimeCommit'])
+    _need(mac_c6_r15.reverse(adapter) == originals and adapter['adapterSHA256'] == result['adapterSHA256'],
+          'actual derived fixture source differs')
+    original, readable = modules['c6_evidence_v5'], modules['c6_readable_v11']
+    directory = Path(host['profileRoot']) / 'data/orchestra/tool-output'
+    _need(directory.resolve(strict=True) == directory and directory.name == 'tool-output', 'actual reviewer directory required')
+    token = base64.b64encode(b'orchestra:' + mac_host_r15.private(binding['serverPasswordFile']).strip()).decode()
+    query = urllib.parse.urlencode({'location[directory]': host['caseWorktree']})
+    request = urllib.request.Request(binding['endpoint'] + '/api/agent?' + query,
+                                    headers={'Authorization': 'Basic ' + token})
+    with urllib.request.urlopen(request, timeout=10) as response:
+        agent = json.load(response)
+    _need(agent['location']['directory'] == host['caseWorktree'], 'actual agent location differs')
+    lucy = [row for row in agent['data'] if row.get('id') == 'lucy']
+    _need(len(lucy) == 1 and type(lucy[0].get('permissions')) is list, 'actual Lucy permissions required')
+    rules = lucy[0]['permissions']
+    prefix = 'sol-mac-c6-' + result['runID'] + '-' + result['jobID'] + '-' + result['attempt'] + '-' + _sha(raw)[:16]
+    metadata = b.encoded({'schema': 'sol-mac-c6-linux-fixture-attempt-r15-v1', 'linuxResult': result,
+                          'actualRun': report['actualRun'], 'actualJob': report['actualJob']})
+    files = {prefix + '.readback.json': raw, prefix + '.attempt.json': metadata}
+    files.update({prefix + '.' + name: data for name, data in adapter['files'].items()})
+    manifest_name = prefix + '.manifest.json'
+    derivative_names = [prefix + '.readable.json', prefix + '.fields.txt']
+    for name in [*files, manifest_name, *derivative_names]:
+        path = str(directory / name)
+        _need(original.effect(rules, 'read', path) == 'allow'
+              and original.effect(rules, 'external_directory', path) == 'allow', 'actual reviewer permissions differ')
+    fd = original.destination_fd(directory)
+    try:
+        observations = [{**original.install(fd, name, data), 'path': str(directory / name)} for name, data in files.items()]
+        c6 = json.loads(raw)
+        public = projection['publication']; run = result['runID']; job = result['jobID']; attempt = result['attempt']
+        manifest = {'schema': 'sol-c6-evidence-stage-v1', 'kind': 'operator-documentary-copy',
+            'observedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'runtimeRevision': result['runtimeCommit'], 'hostRun': run, 'hostJob': job, 'hostAttempt': attempt,
+            'sessionID': projection['sessionID'], 'projectID': b.PROJECT, 'planRevisionID': projection['planID'],
+            'contextRecordID': projection['contextID'], 'caseHead': '3c199f8ba92a808da542b387ef869dacf73cf9a2',
+            'caseTree': 'e31ac27d009ee9112a62ebce499f7f0b12225614', 'parentHeadBeforeValidation': report['parentHead'],
+            'catalogAfterSeq': projection['afterSeq'], 'catalogCallEventID': projection['currentCatalogCallID'],
+            'readbackPath': str(directory / (prefix + '.readback.json')), 'readbackSHA256': _sha(raw),
+            'reviewerReadableOutputDirectory': str(directory), 'files': observations,
+            'requiredControlEvidence': original.control_map(c6), 'restoredCatalogPair': c6['nativeCatalogPinControls']['restored'],
+            'profileAccess': {'source': 'GET /api/agent for actual Mac Case; effective registered Lucy profile',
+                'allFilesReadAllowed': True, 'allFilesExternalDirectoryAllowed': True},
+            'nativeEventsCreated': False, 'permissionChanges': False,
+            'claim': 'Exact Linux fixture output and source copies bound to the observed Mac projection.'}
+        path = directory / manifest_name
+        if path.exists():
+            existing = json.loads(mac_host_r15.private(path))
+            manifest['observedAt'] = existing['observedAt']
+        manifest_raw = original.encoded(manifest)
+        manifest_file = {**original.install(fd, manifest_name, manifest_raw), 'path': str(path)}
+        derivatives = []
+        for name, data, kind in zip(derivative_names, readable.derive(raw), ('json-structure', 'field-transcript')):
+            record = original.install(fd, name, data)
+            info = (directory / name).lstat()
+            derivatives.append(dict(record, path=str(directory / name), kind=kind, nlink=info.st_nlink, ownerUID=info.st_uid))
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    bindings = {'sessionID': projection['sessionID'], 'projectID': b.PROJECT, 'runtimeRevision': result['runtimeCommit'],
+        'planRevisionID': projection['planID'], 'contextRecordID': projection['contextID'],
+        'revisionHash': public['revisionHash'], 'contextHash': public['contextHash'],
+        'catalogAfterSeq': projection['afterSeq'], 'catalogCallEventID': projection['currentCatalogCallID'],
+        'catalogSuccessEventID': c6['nativeCatalogDiscovery']['success']['id'], 'c6ReadbackSHA256': _sha(raw),
+        'hostRun': run, 'hostJob': job, 'hostAttempt': attempt, 'reviewerReadableOutputDirectory': str(directory),
+        'c6ReviewerReadbackPath': manifest['readbackPath'], 'c6StageManifestPath': str(path),
+        'c6StageManifestSHA256': manifest_file['sha256'], 'c6ReadableJSONPath': derivatives[0]['path'],
+        'c6ReadableFieldsPath': derivatives[1]['path']}
+    source_record = dict(observations[0], nlink=1, ownerUID=os.getuid())
+    readable_stage = {'schema': 'sol-current-c6-readable-stage-v1', 'installed': True,
+        **{key: bindings[key] for key in readable.IDENTITY}, 'sourcePath': manifest['readbackPath'],
+        'sourceSHA256': _sha(raw), 'sourceRecord': source_record, 'files': derivatives,
+        'nativeEventsCreated': False, 'testsExecuted': False, 'originalsModified': False}
+    bindings['c6ReadableStageReadbackSHA256'] = _sha(readable.encoded(readable_stage))
+    return {'bindings': bindings, 'stage': {'manifest': manifest, 'manifestFile': manifest_file}, 'readable': readable_stage}

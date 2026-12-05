@@ -103,6 +103,9 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     pins = manifest['dependencies']
     need(set(pins) == {'nativeR6', 'historicalHandoff', 'handoffR14', 'restorer', 'credentials', 'legacyRestorer'},
          'Complete fixed external dependency graph required')
+    mac_host = None
+    if 'mac_host_r15.py' in files:
+        mac_host = load('mac_host_r15', files['mac_host_r15.py'], directory / 'mac_host_r15.py')
     common = load('bridge_common_r15', files['bridge_common_r15.py'], directory / 'bridge_common_r15.py')
     need(pins['nativeR6'] == common.NATIVE_MANIFEST and pins['historicalHandoff'] == common.HANDOFF_MANIFEST
          and pins['handoffR14'] == '0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97'
@@ -145,6 +148,9 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     if 'c6_control_addendum_r15.py' in files:
         own['c6_control_addendum_r15'] = load('c6_control_addendum_r15', files['c6_control_addendum_r15.py'],
                                               directory / 'c6_control_addendum_r15.py')
+    for name in ('mac_campaign_r15', 'mac_c6_r15', 'mac_control_r15', 'historical_control_r15'):
+        if name + '.py' in files:
+            own[name] = load(name, files[name + '.py'], directory / (name + '.py'))
     if 'control_plan_phases_r15.py' in files:
         own['control_plan_phases_r15'] = load('control_plan_phases_r15', files['control_plan_phases_r15.py'],
                                               directory / 'control_plan_phases_r15.py')
@@ -166,6 +172,16 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
         'prepare': own['bridge_contract_r15'], 'guard': own['bridge_guard_r15'],
         'runtime': own['bridge_runtime_r15'], 'common': common,
         'wrapperSHA256': sha(files['run_c6_r15.sh'])}
+    if mac_host is not None:
+        env['macHost'] = mac_host
+    if 'mac_campaign_r15' in own:
+        env['macCampaign'] = own['mac_campaign_r15']
+    if 'mac_c6_r15' in own:
+        env['macC6'] = own['mac_c6_r15']
+    if 'mac_control_r15' in own:
+        env['macControl'] = own['mac_control_r15']
+    if 'historical_control_r15' in own:
+        env['macHistoricalControl'] = own['historical_control_r15']
     if 'bridge_control_addendum_r15' in own:
         env['controlAddendum'] = own['bridge_control_addendum_r15']
     if 'c6_control_addendum_r15' in own:
@@ -192,7 +208,43 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     env['engine'] = composition.engine(env, env['contract'], facade, g)
     env['io'] = types.SimpleNamespace(regular=g.regular,
         output=lambda target, name, value: runtime.output(env, target, name, value))
+    configure_mac(env)
     return env
+
+def configure_mac(env):
+    """Install qualified read-only collectors for the explicitly bound Mac continuation."""
+    binding = getattr(env['common'], '_mac_binding', None)
+    if binding is None:
+        return
+    need({'macHost', 'macCampaign', 'macControl', 'macHistoricalControl'} <= set(env),
+         'Complete qualified Mac continuation source required')
+    history = {'campaign': {'restoration': {}}}
+    env['historicalControlEnv'] = history
+    handoff = load('r15_mac_qualification_handoff', env['files']['handoff_bridge_r15.py'],
+                   env['sourceDirectory'] / 'handoff_bridge_r15.py')
+    def source_qualification(raw):
+        return handoff.source_qualification(env['common'].parsed(raw), env, env['manifestSHA256'])
+    def owner_authorization(raw):
+        need(sha(raw) == 'c3c87386710f1c9383824ad54a44dde0836b16e08707cc3c8a480a7a6cb47ed0',
+             'Actual direct owner Mac addendum receipt required')
+        value = env['common'].parsed(raw)
+        need(value.get('ownerReply') == 'autorizo', 'Direct owner authorization differs')
+        return {'ownerAuthorized': True, 'receiptSHA256': sha(raw), 'nativeApprovalCreated': False}
+    def historical_control(raw):
+        reference = binding['historicalControlConfig']
+        need(type(reference) is dict and set(reference) == {'path', 'sha256'},
+             'Exact historical collector configuration reference required')
+        config_raw = env['macHost'].private(reference['path'])
+        need(sha(config_raw) == reference['sha256'], 'Historical collector configuration changed')
+        result = env['macHistoricalControl'].check(reference['path'], raw)
+        need(type(result) is dict and set(result) == {'schema', 'checked', 'campaignRestoration'}
+             and result['schema'] == 'sol-checked-historical-control-r15-v1',
+             'Original qualified historical verifier result required')
+        history['campaign']['restoration'] = result['campaignRestoration']
+        return result['checked']
+    env.update(checkMacSourceQualification=source_qualification,
+               checkMacOwnerAuthorization=owner_authorization,
+               checkHistoricalControlProof=historical_control)
 
 def bound(args, name):
     raw = read(getattr(args, name), LIMIT)
@@ -335,8 +387,10 @@ def require_installed_sources(env, directory):
     b = env['common']
     control = 'controlAddendumSourceManifestSHA256' in env['manifest']
     expected = Path(b.ROOT) / ('operator/native-control-source-r15' if control else 'operator/native-round-source-r15')
-    need(sys.platform.startswith('linux') and directory == expected and directory.resolve(strict=True) == directory,
-         'Exact installed qualified Linux native source required')
+    mac = getattr(b, '_mac_binding', None)
+    need((sys.platform.startswith('linux') or (sys.platform == 'darwin' and mac is not None))
+         and directory == expected and directory.resolve(strict=True) == directory,
+         'Exact installed qualified native source required')
     for root, (_, _, files) in [(directory, (env['manifestRaw'], env['manifest'], env['files'])),
                                 *[(env['directories'][key], value) for key, value in env['external'].items()]]:
         need(root.is_relative_to(Path(b.ROOT) / 'operator'), 'Installed owner source package required')

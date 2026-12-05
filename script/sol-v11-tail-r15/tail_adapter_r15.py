@@ -1,6 +1,7 @@
 """Explicit TailR15 composition over unchanged TailR3 and separately qualified current authority."""
 import ast
 import hashlib
+from pathlib import Path
 import types
 
 TAIL_MANIFEST_SHA256 = "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
@@ -49,13 +50,20 @@ def isolated(name, text, namespace):
 TAIL_PHASES = ("c-attest", "c-supplement", "c-gates", "c-official", "c-official-readback", "c-publish",
                "code-admit", "code-observe", "continuation-admit", "continuation-observe")
 
-def post_task_guard(handoff, authority_module, qualified_member):
+def post_task_guard(handoff, authority_module, qualified_member, *, host_mode="actions-linux",
+                    mac_host=None, mac_binding=None):
     """Explicit new function scope; the current Handoff module itself is never changed."""
+    need(host_mode in ("actions-linux", "mac-local"), "explicit qualified post-Task host mode required")
+    need((host_mode == "actions-linux" and mac_host is None and mac_binding is None)
+         or (host_mode == "mac-local" and callable(getattr(mac_host, "observe", None))
+             and type(mac_binding) is dict), "Mac mode requires the actual qualified host binding")
     original = authority_module.definition(qualified_member.decode(), "guard")
     changes = (
         ("    need(sys.platform.startswith('linux'), 'Actual Actions Linux required')\n",
          "    need(post_task is True, 'Tail may use only the protected post-Task boundary')\n"
-         "    need(sys.platform.startswith('linux'), 'Actual Actions Linux required')\n"),
+         "    need((_r15_host_mode == 'actions-linux' and sys.platform.startswith('linux')) or\n"
+         "         (_r15_host_mode == 'mac-local' and sys.platform == 'darwin'),\n"
+         "         'Actual qualified post-Task host required')\n"),
         ("    need(phase in PHASES, 'Explicit Handoff operation phase required')\n",
          "    need(phase in _r15_tail_phases, 'Explicit Tail operation phase required')\n"),
         ("    require_valid = not readback_only and not post_task and phase in ('presentation-inspect', 'presentation-apply', 'owner-inspect',\n"
@@ -69,25 +77,36 @@ def post_task_guard(handoff, authority_module, qualified_member):
     for old, new in reversed(changes):
         restored = replace(restored, new, old, "post-Task guard reverse boundary")
     need(restored == original, "current guard changed outside the explicit Tail policy")
-    namespace = {**vars(authority_module), "_r15_tail_phases": TAIL_PHASES}
+    namespace = {**vars(authority_module), "_r15_tail_phases": TAIL_PHASES, "_r15_host_mode": host_mode}
     exec(compile(composed, "<current-tail-r15-guard>", "exec"), namespace)
     function = namespace["guard"]
     facade = types.SimpleNamespace(**vars(handoff["guard"]))
     def guard(context, cold, modules, files, payload, **policy):
         need(policy.get("post_task") is True, "no pre-Task clean-case claim in Tail")
-        return function(context, modules, files, payload, handoff["env"], handoff["manifestSHA256"], **policy)
+        before = mac_host.observe(mac_binding, idle=policy.get("require_idle", False)) if host_mode == "mac-local" else None
+        result = function(context, modules, files, payload, handoff["env"], handoff["manifestSHA256"], **policy)
+        if host_mode == "mac-local":
+            after = mac_host.observe(mac_binding, idle=policy.get("require_idle", False))
+            need(before["executionHost"] == after["executionHost"] == mac_binding["executionHost"]
+                 and before["parentHead"] <= after["parentHead"], "Mac host or native history changed during guard")
+        return result
     facade.guard = guard
     proof = {"schema": "sol-native-tail-guard-composition-r15",
              "qualifiedMemberSHA256": sha(qualified_member),
              "originalFunctionSHA256": sha(original.encode()), "composedFunctionSHA256": sha(composed.encode()),
              "exactAnchors": 3, "postTaskOnly": True,
+             "hostMode": host_mode,
              "validCredentialAdmissionPhases": ["code-admit", "continuation-admit"],
              "historicalGuardModified": False}
     return facade, proof
 
 def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_operator, c2, c2_package, getter,
-            *, owner_reference=None, owner_resolver=None, control=None):
-    need(handoff["currentSourceDirectory"] == CURRENT_SOURCE_DIRECTORY, "current source directory differs")
+            *, owner_reference=None, owner_resolver=None, control=None, profile_root=None):
+    current_source = CURRENT_SOURCE_DIRECTORY
+    if profile_root is not None:
+        suffix = Path(CURRENT_SOURCE_DIRECTORY).relative_to("/home/runner/work/_temp/sol-native-recovery")
+        current_source = str(Path(profile_root) / suffix)
+    need(handoff["currentSourceDirectory"] == current_source, "current source directory differs")
     for path, digest in PINS.items():
         need(sha(tail_files[path]) == digest, "historical module bytes differ: " + path)
     source_text = tail_files["tail_source_r13.py"].decode()
@@ -215,7 +234,7 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
     prep = isolated("tail_prepare_r15_composed", prep_text,
         {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter, "_control": control,
          "_r14_historical_manifest": TAIL_MANIFEST_SHA256,
-         "_r14_current_source_directory": CURRENT_SOURCE_DIRECTORY,
+         "_r14_current_source_directory": current_source,
          "_owner_reference": owner_reference, "_owner_resolver": owner_resolver,
          "_r15_resume_boundary": handoff["env"]["common"].BASELINE})
 

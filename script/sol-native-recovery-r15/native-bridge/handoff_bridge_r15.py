@@ -180,10 +180,15 @@ def checked_current_state(state, env, manifest_sha):
     c = env['contract']
     control = None
     if 'controlAddendum' in state:
-        need('checkControlAddendumProof' in env, 'Qualified control proof checker required')
-        control = env['checkControlAddendumProof'](b.unpack(state['controlAddendum']))
+        if state.get('macExecution') is not None:
+            need('macControl' in env, 'Qualified Mac control continuation checker required')
+            control = env['macControl'].check(b.unpack(state['controlAddendum']), env)
+        else:
+            need('checkControlAddendumProof' in env, 'Qualified control proof checker required')
+            control = env['checkControlAddendumProof'](b.unpack(state['controlAddendum']))
+        plan_origin = control['planCurrentOrigin'] if state.get('macExecution') is not None else control['executionHost']
         need(state.get('r15SourceManifestSHA256') == manifest_sha
-             and state.get('planCurrentOrigin') == control['executionHost']
+             and state.get('planCurrentOrigin') == plan_origin
              and state.get('controlPlanMethodVersion') == control['methodVersion'],
              'New control state must name the actual current executor and source')
     for key, wanted in (('sessionID', b.SID), ('projectID', b.PROJECT), ('runtimeRevision', b.RUNTIME),
@@ -237,8 +242,17 @@ def checked_current_state(state, env, manifest_sha):
     need(state.get('intentSHA256') == c.INTENT_SHA
          and state.get('frozenTestSHA256') == c.FIXED_ASSETS['frozenN'],
          'Exact original worker intent and frozen N required')
-    for key in ('hostRun', 'hostJob', 'hostAttempt'):
-        need(type(state.get(key)) is int and state[key] > 0, 'Actual current host identity required')
+    if state.get('macExecution') is not None:
+        need('campaign' in env and env['campaign'].get('macExecution') is not None
+             and state['macExecution'] == env['campaign']['macExecution'],
+             'Mac execution-state asset map differs from the qualified campaign')
+        env['macCampaign'].check_execution_state(state['macExecution'],
+            env['campaign']['restoration']['executionHost'], manifest_sha)
+        need(not {'hostRun', 'hostJob', 'hostAttempt'} & set(state),
+             'Mac execution cannot invent Actions host identifiers')
+    else:
+        for key in ('hostRun', 'hostJob', 'hostAttempt'):
+            need(type(state.get(key)) is int and state[key] > 0, 'Actual current host identity required')
     for key in ('workCardHash', 'contextHash', 'revisionHash', 'campaignSHA256'):
         need(b.digest(state.get(key)), 'Current authority hash required: ' + key)
     return state
@@ -274,12 +288,23 @@ def reconstruct(bundle, env, manifest_sha):
          'The state must retain its actual validation admission source')
     host = value['executionHost']
     control_proof = b.parsed(b.unpack(state['controlAddendum'])) if 'controlAddendum' in state else None
-    need(all(state[key] == host[name] for key, name in (
-         ('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),
-         'Current state and execution host differ')
+    if host.get('kind') == 'mac-local':
+        need('macExecution' in state and 'macExecution' in campaign
+             and state['macExecution'] == campaign['macExecution'],
+             'Mac authority must carry its exact execution-state asset map')
+        env['macCampaign'].check_execution_state(state['macExecution'], host, manifest_sha)
+        need(not {'hostRun', 'hostJob', 'hostAttempt'} & set(state),
+             'Mac execution cannot invent Actions host identifiers')
+    else:
+        need(all(state[key] == host[name] for key, name in (
+             ('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),
+             'Current state and execution host differ')
     archived = campaign['archivedPlan']
+    plan_origin = (env['macControl'].check(b.unpack(state['controlAddendum']), env)['planCurrentOrigin']
+                   if control_proof and host.get('kind') == 'mac-local'
+                   else host if control_proof else b.PLAN_SOURCE_HOST)
     need(value['checkpointSourceHost'] == value['historicalNativeProofHost'] == b.SOURCE_HOST
-         and value['planCurrentOrigin'] == state['planCurrentOrigin'] == (host if control_proof else b.PLAN_SOURCE_HOST)
+         and value['planCurrentOrigin'] == state['planCurrentOrigin'] == plan_origin
          and value['c6ValidationReviewHost'] == host and host not in (b.SOURCE_HOST, b.HISTORICAL_EXECUTION_HOST)
          and value['archivedObserverStderrSHA256'] == archived['observerStderrSHA256'],
          'Archived plan provenance and current C6/VALID/review executor must match their sources')
@@ -431,6 +456,17 @@ def report_readback(state, observed, bundle, env, manifest_sha):
 def context_for_bundle(bundle, env, manifest_sha):
     bound = reconstruct(bundle, env, manifest_sha)
     campaign = bound['campaign']; proof = campaign['restoration']
+    if proof['executionHost'].get('kind') == 'mac-local':
+        sources = campaign['macSources']['values']
+        execution = campaign['macExecution']
+        values = {'binding': sources['binding'], 'mapping': sources['mapping'],
+                  'restoration': sources['restoration'], 'inventory': sources['inventory'],
+                  'facts': sources['facts'], 'macExecution': execution,
+                  'hashes': {key: proof['transportPins'][key] for key in
+                      ('bindingSHA256', 'transportMapSHA256', 'restorationReadbackSHA256')},
+                  'restorationProof': proof, 'coldGateSHA256': campaign['cold']['gateSHA256'],
+                  'helper': env['restore']}
+        return values
     raw = b.parsed(b.unpack(campaign['bundle']['restoration']))
     values = {name: b.parsed(b.unpack(raw['assets'][name])) for name in ('binding', 'mapping', 'restoration', 'inventory', 'facts')}
     values.update(hashes={key: proof['transportPins'][key] for key in
@@ -469,7 +505,17 @@ def predispatch_control_tasks(current_events, control):
 def native_preservation(db, context, payload, bound, env, modules, *, pre_dispatch=None):
     """Only the restored prefixes plus captured new authority; Task is separately checked."""
     g = env['guard']; value = bound['authority']; state = bound['state']
-    preserved = env['restore'].verify_preserved_prefixes(db, context['binding'])
+    mac = bound['authority']['executionHost'].get('kind') == 'mac-local'
+    if mac:
+        observation = env['macHost'].observe(context['binding'],
+            accepted_case=payload.get('r15AcceptedCase'))
+        need(observation['executionHost'] == bound['authority']['executionHost']
+             and observation['preservedPrefixes'] == context['macObservation']['preservedPrefixes'],
+             'Current Mac host or preserved native prefixes changed')
+        env['macHost'].check_pair(context['macObservation'], observation)
+        preserved = observation['preservedPrefixes']
+    else:
+        preserved = env['restore'].verify_preserved_prefixes(db, context['binding'])
     if 'continuationWindow' in state:
         env['continuationWindow'].check_state(state, env)
         need(env['captureContinuationState']() == state['continuationWindow'],
@@ -479,25 +525,41 @@ def native_preservation(db, context, payload, bound, env, modules, *, pre_dispat
     plan_dir = Path(ROUND_DIRECTORY) / 'plan'
     control = b.parsed(b.unpack(state['controlAddendum'])) if 'controlAddendum' in state else None
     control_watcher = None
+    mac_control = None
     if control:
         need(env.get('controlInstalled') is True, 'Installed qualified control source required for live Handoff')
-        proposal = b.parsed(b.unpack(control['proposal'])); binding = proposal['binding']
-        need(binding['sourceDirectory'] == str(env['controlSource']['directory']), 'Installed control source location differs')
-        control_watcher = env['controlGuard'].verify(types.SimpleNamespace(
-            source_directory=binding['sourceDirectory'], source_manifest_sha256=binding['sourceManifestSHA256'],
-            baseline=control['baseline']['path'], baseline_sha256=control['baseline']['sha256'],
-            baseline_bytes=control['baseline']['bytes'], watch_state=binding['watchState'], phase='wp0', worktree=b.CASE))
-        need(type(control_watcher) is dict and set(control_watcher) == {'before', 'after', 'snapshotCompletedMonotonicNS'},
-             'Actual Handoff control watcher progress required')
-        need(bound['planObservationRaw'] == b.unpack(state['controlAddendum']), 'Exact new control proof required')
-        env['controlAddendum'].check_live_records(db, b.parsed(b.unpack(control['parentEvents'])),
-            b.parsed(b.unpack(control['childEvents'])), bound['records']['native-plan.json'],
-            bound['records']['native-context.json'], b.parsed(b.unpack(control['originalPrefix'])),
-            b.parsed(b.unpack(control['currentPrefix'])), g)
-        catalog = b.parsed(b.unpack(control['catalog']))
-        need(g.prefix(db, catalog['beforeSequence']) == catalog['beforePrefix']
-             and g.regular(Path(b.ROOT) / 'operator/native-control-addendum-r15/catalog/attempt.json', mode=0o600)
-                 == b.unpack(catalog['attempt']), 'Actual control catalog attempt or prefix changed')
+        if mac:
+            control_raw = b.unpack(state['controlAddendum'])
+            mac_control = env['macControl'].check(control_raw, env)
+            live_control = env['macControl'].live(control_raw, env, expected_sequence=observation['parentHead'], idle=False)
+            need(mac_control['proofSHA256'] == b.sha(control_raw)
+                 and live_control['proofSHA256'] == b.sha(control_raw)
+                 and mac_control['executionHost'] == live_control['executionHost'] == value['executionHost'],
+                 'Actual Mac control continuation or host changed')
+            control_watcher = {'schema': 'sol-mac-control-custody-readback-r15',
+                'before': context['macObservation']['lease'], 'after': observation['lease'],
+                'snapshotCompletedMonotonicNS': observation['observedMonotonicNS']}
+        else:
+            proposal = b.parsed(b.unpack(control['proposal'])); binding = proposal['binding']
+            need(binding['sourceDirectory'] == str(env['controlSource']['directory']), 'Installed control source location differs')
+            control_watcher = env['controlGuard'].verify(types.SimpleNamespace(
+                source_directory=binding['sourceDirectory'], source_manifest_sha256=binding['sourceManifestSHA256'],
+                baseline=control['baseline']['path'], baseline_sha256=control['baseline']['sha256'],
+                baseline_bytes=control['baseline']['bytes'], watch_state=binding['watchState'], phase='wp0', worktree=b.CASE))
+            need(type(control_watcher) is dict and set(control_watcher) == {'before', 'after', 'snapshotCompletedMonotonicNS'},
+                 'Actual Handoff control watcher progress required')
+        if not mac:
+            need(bound['planObservationRaw'] == b.unpack(state['controlAddendum']), 'Exact new control proof required')
+        if not mac:
+            env['controlAddendum'].check_live_records(db, b.parsed(b.unpack(control['parentEvents'])),
+                b.parsed(b.unpack(control['childEvents'])), bound['records']['native-plan.json'],
+                bound['records']['native-context.json'], b.parsed(b.unpack(control['originalPrefix'])),
+                b.parsed(b.unpack(control['currentPrefix'])), g)
+        if not mac:
+            catalog = b.parsed(b.unpack(control['catalog']))
+            need(g.prefix(db, catalog['beforeSequence']) == catalog['beforePrefix']
+                 and g.regular(Path(b.ROOT) / 'operator/native-control-addendum-r15/catalog/attempt.json', mode=0o600)
+                     == b.unpack(catalog['attempt']), 'Actual control catalog attempt or prefix changed')
     else:
         need(g.regular(plan_dir / 'prepared.json', mode=0o600) == bound['planPreparationRaw']
              and g.regular(plan_dir / 'source-readback.json', mode=0o600) == bound['planObservationRaw'],
@@ -520,16 +582,21 @@ def native_preservation(db, context, payload, bound, env, modules, *, pre_dispat
                if control else Path(ROUND_DIRECTORY) / 'c6/response.json')
     need(g.regular(c6_path, mode=0o600) ==
          b.unpack(bound['validation']['sources']['c6']), 'Actual new-host C6 changed')
-    if control:
+    if control and not mac:
         c6 = b.parsed(b.unpack(bound['validation']['sources']['c6']))
         env['controlAddendum'].verify_control_reviewer_live(c6['controlReviewerDelivery'],
                                                             b.unpack(state['controlAddendum']), env)
+    if control and mac:
+        c6 = b.parsed(b.unpack(bound['validation']['sources']['c6']))
+        env['macControl'].verify_reviewer_live(b.unpack(state['controlAddendum']),
+            c6['controlReviewerDelivery'], context['binding'], modules)
     for name in ('native-plan.json', 'native-context.json', 'native-validation.json'):
         event = bound['records'][name]
         latest = db.execute('SELECT id FROM event WHERE aggregate_id=? AND type=? ORDER BY seq DESC LIMIT 1',
                             (b.SID, event['type'])).fetchone()
         need(latest == (event['id'],), 'Current native authority superseded: ' + name)
-    current_events = g.events_after(db, b.BASELINE)
+    event_baseline = mac_control['macBaselinePrefix']['throughSequence'] if mac else b.BASELINE
+    current_events = g.events_after(db, event_baseline)
     if control:
         permitted = [event for event in b.parsed(b.unpack(control['parentEvents']))
                      if event['type'] == 'session.next.tool.called.1'
@@ -576,8 +643,10 @@ def native_preservation(db, context, payload, bound, env, modules, *, pre_dispat
 
 def guard(context, modules, files, payload, env, manifest_sha, *,
           post_task, require_idle=False, require_terminal=False, expected_head=None, verify_staged=True,
-          readback_only=False):
-    need(sys.platform.startswith('linux'), 'Actual Actions Linux required')
+          readback_only=False, accepted_case=None):
+    mac = bool(os.environ.get('ORCHESTRA_SOL_MAC_BINDING'))
+    need((sys.platform == 'darwin' and mac) or (sys.platform.startswith('linux') and not mac),
+         'Actual qualified Mac host or Actions Linux required')
     need(all(type(x) is bool for x in (post_task, require_idle, require_terminal, verify_staged, readback_only)),
          'Explicit Handoff boundary policy required')
     bound = reconstruct(payload['r15Authority'], env, manifest_sha)
@@ -597,11 +666,34 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
     require_valid = not readback_only and not post_task and phase in ('presentation-inspect', 'presentation-apply', 'owner-inspect',
                               'owner-apply', 'fallback-inspect', 'fallback-apply')
     renewal = state.get('credentialRenewal')
-    current, credential = g.current_credential(bound['campaign'], env, require_valid=require_valid,
-                                               **({'renewal': renewal} if renewal is not None else {}))
+    if mac:
+        binding = context['binding']
+        current_binding = env['macHost'].read_binding(os.environ['ORCHESTRA_SOL_MAC_BINDING'],
+                                                      os.environ.get('ORCHESTRA_SOL_MAC_BINDING_SHA256'))
+        need(current_binding == binding, 'Owner Mac binding changed since campaign preparation')
+        need(binding['executionHost'] == proof['executionHost']
+             and state['macExecution'] == bound['campaign']['macExecution'],
+             'Mac execution binding differs from fresh authority')
+        observation = env['macHost'].observe(binding, expected_sequence=expected_head, idle=require_idle,
+                                             accepted_case=accepted_case)
+        context['macObservation'] = observation
+        credential = observation['credentialCurrent']
+        lineage = b.parsed(b.unpack(state['macExecution']['runtimeLineage']))
+        native_binary = lineage.get('nativeBinary')
+        need(isinstance(native_binary, dict) and native_binary.get('path')
+             and b.digest(native_binary.get('sha256')), 'Qualified Mac runtime binary lineage required')
+        current = {'executionHost': observation['executionHost'], 'gateSHA256': credential['gateSHA256'],
+            'process': {'pid': observation['executionHost']['runtimePID'],
+                        'startTime': observation['executionHost']['runtimeStartedAt'],
+                        'executableSHA256': native_binary['sha256']},
+            'nativeBinary': native_binary, 'custody': observation['lease'],
+            'credentialEvidence': observation['credentialEvidence']}
+    else:
+        current, credential = g.current_credential(bound['campaign'], env, require_valid=require_valid,
+                                                   **({'renewal': renewal} if renewal is not None else {}))
     need(current['executionHost'] == proof['executionHost']
          and current['gateSHA256'] == context['coldGateSHA256'], 'Current credential/custody host differs')
-    if post_task:
+    if post_task and not mac:
         filesystem = env['restore'].verify_protected_cohort(context['binding'])
         need(filesystem['excludedCurrentTaskPaths'] == POST_EXCLUSIONS,
              'Post-Task filesystem exclusions must be exactly index plus the two approved writes')
@@ -609,23 +701,39 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
         case = env['handoffGuardLegacy'].post_case(context, git)
         restoration = {'proof': proof, 'postTaskProtectedCohort': filesystem,
                        'preTaskCleanCaseClaimed': False}
-    else:
-        if 'controlAddendum' in state:
-            helper = env['restore']
-            fresh = helper.load_context(Path(b.ROOT) / 'operator/transport-r15', proof['transportPins'])
-            need(fresh['proof'] == proof and fresh['binding'] == context['binding'],
-                 'Current control transport and restored host differ')
-            helper._filesystem.host_readback(helper, fresh['binding'])
-            with g.database() as db:
-                boundary = helper.verify_preserved_prefixes(db, fresh['binding'])
-            restoration = {'proof': fresh['proof'], 'currentState': helper.state(fresh['binding'], False),
-                           'filesystem': helper.verify_cohort_files(fresh['binding']), 'nativeBoundary': boundary}
+    elif not post_task:
+        if mac:
+            restoration = {'proof': proof, 'macObservation': observation, 'preTaskCleanCaseClaimed': True}
+            case = {'filesystem': observation['filesystem'], 'parentPrefix': observation['parentPrefix'],
+                    'parentHead': observation['parentHead']}
+            filesystem = {'preTaskCurrentRestoration': restoration, 'excludedCurrentTaskPaths': []}
+            modules['permissions_v11'].new_arm_absent(modules['continuation_r11'])
         else:
-            restoration = g.verified_restoration(context, env, idle=require_idle)
-        need(restoration['proof'] == proof, 'Current pre-Task restoration differs')
-        case = restoration['currentState']
-        filesystem = {'preTaskCurrentRestoration': restoration, 'excludedCurrentTaskPaths': []}
-        modules['permissions_v11'].new_arm_absent(modules['continuation_r11'])
+            if 'controlAddendum' in state:
+                helper = env['restore']
+                fresh = helper.load_context(Path(b.ROOT) / 'operator/transport-r15', proof['transportPins'])
+                need(fresh['proof'] == proof and fresh['binding'] == context['binding'],
+                     'Current control transport and restored host differ')
+                helper._filesystem.host_readback(helper, fresh['binding'])
+                with g.database() as db:
+                    boundary = helper.verify_preserved_prefixes(db, fresh['binding'])
+                restoration = {'proof': fresh['proof'], 'currentState': helper.state(fresh['binding'], False),
+                               'filesystem': helper.verify_cohort_files(fresh['binding']), 'nativeBoundary': boundary}
+            else:
+                restoration = g.verified_restoration(context, env, idle=require_idle)
+            need(restoration['proof'] == proof, 'Current pre-Task restoration differs')
+            case = restoration['currentState']
+            filesystem = {'preTaskCurrentRestoration': restoration, 'excludedCurrentTaskPaths': []}
+            modules['permissions_v11'].new_arm_absent(modules['continuation_r11'])
+    else:
+        accepted_case = payload.get('r15AcceptedCase') if mac else None
+        observation = env['macHost'].observe(context['binding'], idle=False, accepted_case=accepted_case)
+        restoration = {'proof': proof, 'macObservation': observation, 'preTaskCleanCaseClaimed': False}
+        case = {'filesystem': observation['filesystem'], 'parentPrefix': observation['parentPrefix'],
+                'parentHead': observation['parentHead']}
+        filesystem = {'postTaskCurrentObservation': restoration,
+                      'excludedCurrentTaskPaths': sorted([str(Path(b.CASE) / '.git/index'),
+                          *(str(Path(b.CASE) / path) for path in WRITE_PATHS)])}
     pointer = g.regular(active_review_path(state, env), mode=0o600)
     review_guard(state, pointer, bound['authority'], env, manifest_sha)
     validation = bound['validation']
@@ -704,17 +812,18 @@ _r14_authority = _r13_modules['handoff_authority_r14']
 _r14_source = _r13_modules['handoff_source_r14']
 HOST = _r13_context['mapping']['executionHost']
 _r13_last_guard = None
-def _r13_run_guard(post_task, idle=False, terminal=False, expected=None):
+def _r13_run_guard(post_task, idle=False, terminal=False, expected=None, accepted_case=None):
     global _r13_last_guard
     _r13_last_guard = _r13_guard.guard(_r13_context, _r13_cold, _r13_modules, _r13_files, payload,
-        post_task=post_task, require_idle=idle, require_terminal=terminal, expected_head=expected)
+        post_task=post_task, require_idle=idle, require_terminal=terminal, expected_head=expected,
+        accepted_case=accepted_case)
     need(_r13_last_guard['coldGateSHA256'] == payload['r15Provenance']['coldGateSHA256'],
          'Actual new COLD gate changed')
     return _r13_last_guard
 def v11_preflight():
     return _r13_run_guard(False, True, True, payload['expectedSequence'])
-def v11_postflight():
-    return _r13_run_guard(True, True, False, payload['expectedSequence'])
+def v11_postflight(accepted_case=None):
+    return _r13_run_guard(True, True, False, payload['expectedSequence'], accepted_case)
 def r13_native_preservation(db):
     return _r13_guard.native_preservation(db, _r13_context, _r13_modules, payload,
         payload.get('executionState') or payload['state'], _r13_files)
@@ -726,8 +835,12 @@ def _r13_check_h3_hosts(state):
     bound = _r14_authority.reconstruct(payload['r15Authority'], _r13_files, _r13_modules)
     wanted = dict(bound['state'], validationRecordID=bound['authority']['bindings']['validationRecordID'])
     need(state == wanted and HOST == bound['authority']['executionHost'], 'Actual R15 H3 authority differs')
-    need(all(payload[name] == HOST[name] for name in ('runID', 'jobID', 'attempt')),
-         'Actual H3 transport differs')
+    if HOST.get('kind') == 'mac-local':
+        need(not {'runID', 'jobID', 'attempt'} & set(payload),
+             'Mac H3 cannot claim Actions transport identifiers')
+    else:
+        need(all(payload[name] == HOST[name] for name in ('runID', 'jobID', 'attempt')),
+             'Actual H3 transport differs')
 def v11_held_dispatch_readback(value):
     return _r14_source.checked_held_dispatch(value, payload['state'], payload['firstDispatch'])
 def _r15_active_review_path(state):
@@ -912,13 +1025,22 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
     imports['handoff_guard_r13'] = guard_module
     old_runtime = files['handoff_runtime_r13.py'].decode()
     body = old_runtime[:old_runtime.index('PRELUDE = r')]
+    body += '\nROOT = ' + repr(b.ROOT) + '\nCASE = ' + repr(b.CASE) + '\n'
     terminal_source = '\n'.join(definition(env['files']['bridge_common_r15.py'].decode(), name)
                                 for name in ('stopped', 'completed_terminal_compaction'))
     body += 'PRELUDE = ' + repr(PRELUDE + '\nSID = ' + repr(b.SID) + '\n' + terminal_source) + '\n'
     body += 'PRESENTATION_INSPECT = ' + repr(source.literal(old_runtime, 'PRESENTATION_INSPECT')) + '\n'
     for name in ('host_payload', 'check_inspection', 'checked_fallback', 'build', 'stage_current_sources'):
         value = definition(old_runtime, name)
+        if name == 'host_payload':
+            value = once(value, "**{k: host[k] for k in ('runID', 'jobID', 'attempt')}",
+                "**({k: host[k] for k in ('runID', 'jobID', 'attempt')} if host.get('kind') != 'mac-local' else {})",
+                'Mac execution identity never fabricates Actions host IDs')
         if name == 'build':
+            value = once(value,
+                'v11_postflight()\nheld_candidate_observation = _hc_acquire(payload[\'state\'], None, True)\nv11_held_dispatch_readback(held_candidate_observation)\nv11_postflight()\nprint(json.dumps(held_candidate_observation, ensure_ascii=False))',
+                'if HOST.get(\'kind\') == \'mac-local\':\n    held_candidate_observation = _hc_acquire(payload[\'state\'], None, True)\n    held_raw = json.dumps(held_candidate_observation, ensure_ascii=False).encode()\n    held_checked = _r14_source.checked_held(_r13_modules, _r13_files, held_raw, payload[\'state\'], HOST)\n    v11_held_dispatch_readback(held_checked)\n    payload[\'r15AcceptedCase\'] = {\'taskID\': held_checked[\'taskID\'], \'baseHead\': held_checked[\'artifact\'][\'baseSHA\'], \'resultTree\': held_checked[\'artifact\'][\'resultTree\'], \'writePaths\': held_checked[\'taskCall\'][\'data\'][\'input\'][\'writePaths\']}\n    v11_postflight(payload[\'r15AcceptedCase\'])\nelse:\n    v11_postflight()\n    held_candidate_observation = _hc_acquire(payload[\'state\'], None, True)\n    v11_held_dispatch_readback(held_candidate_observation)\n    v11_postflight()\nprint(json.dumps({\'heldCandidate\': held_candidate_observation, \'acceptedCase\': payload.get(\'r15AcceptedCase\')} if HOST.get(\'kind\') == \'mac-local\' else held_candidate_observation, ensure_ascii=False))',
+                'derive same-Task Mac postflight case only from the actual checked native held receipt')
             value = once(value, "source.literal(files['qualified/verify-native-handoff-v11.py'].decode(), 'REMOTE')",
                          "source.presentation_terminal_readback", "presentation uses the qualified terminal predicate")
             value = once(value, 'def build(packet, context, modules, files, manifest_sha, operator_sha):',
@@ -951,7 +1073,9 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
 
 def execute(packet, context, env, bridge):
     """One explicit native phase. Frozen remote controls own each irreversible admission."""
-    need(sys.platform.startswith('linux'), 'Actual Actions Linux required')
+    mac = bool(os.environ.get('ORCHESTRA_SOL_MAC_BINDING'))
+    need((sys.platform == 'darwin' and mac) or (sys.platform.startswith('linux') and not mac),
+         'Actual qualified Mac host or Actions Linux required')
     runtime, prep, modules, files = (bridge[key] for key in ('runtime', 'prep', 'modules', 'files'))
     manifest, operator = bridge['manifestSHA256'], bridge['operatorSHA256']
     program, payload, provenance = runtime.build(packet, context, modules, files, manifest, operator,
@@ -961,9 +1085,15 @@ def execute(packet, context, env, bridge):
     # No namespace write occurs until the full current guard passes.
     observing = packet['phase'] == 'dispatch-observe'
     held = packet['phase'] == 'held-observe'
-    guard(context, modules, files, payload, env, manifest, post_task=observing or held,
-          require_idle=not observing, require_terminal=not (observing or held),
-          expected_head=None if observing else payload['expectedSequence'], verify_staged=not allow_create)
+    if not (mac and held):
+        guard(context, modules, files, payload, env, manifest, post_task=observing or held,
+              require_idle=not observing, require_terminal=not (observing or held),
+              expected_head=None if observing else payload['expectedSequence'], verify_staged=not allow_create)
+    elif mac:
+        binding = context['binding']
+        need(env['macHost'].read_binding(os.environ['ORCHESTRA_SOL_MAC_BINDING'],
+            os.environ.get('ORCHESTRA_SOL_MAC_BINDING_SHA256')) == binding,
+            'Owner Mac binding changed before held-task acquisition')
     staged = runtime.stage_current_sources(bound, payload, modules, allow_create=allow_create)
     namespace = {'__name__': 'sol_native_handoff_r15_operation', '_r13_context': context,
         '_r13_cold': None, '_r13_modules': modules, '_r13_files': files, '_r13_guard': bridge['guard']}
@@ -980,8 +1110,25 @@ def execute(packet, context, env, bridge):
     post = packet['phase'] in ('owner-apply', 'fallback-apply', 'dispatch-observe', 'held-observe')
     # A native Task can begin immediately after owner/apply. Never use the clean
     # pre-Task restorer guard after that POST, even if the first observer is early.
+    held_checked = None
+    if packet['phase'] == 'held-observe':
+        if mac:
+            need(type(value) is dict and set(value) == {'heldCandidate', 'acceptedCase'},
+                 'Mac first held observation must return its exact validated receipt and same-Task case')
+            accepted_case = value['acceptedCase']; value = value['heldCandidate']
+        held_checked = bridge['source'].checked_held(modules, files, json.dumps(value).encode(), payload['state'],
+                                                     bound['authority']['executionHost'])
+        need(isinstance(held_checked, dict) and held_checked.get('firstHoldVerified') is True,
+             'Actual qualified native held Task must verify before Mac filesystem readback')
+        derived_case = {'taskID': held_checked['taskID'],
+            'baseHead': held_checked['artifact']['baseSHA'], 'resultTree': held_checked['artifact']['resultTree'],
+            'writePaths': held_checked['taskCall']['data']['input']['writePaths']}
+        if mac:
+            need(accepted_case == derived_case, 'Native pre-observation case differs from the checked held receipt')
+            payload['r15AcceptedCase'] = derived_case
     after = guard(context, modules, files, payload, env, manifest, post_task=post,
-                  require_idle=False, require_terminal=False, expected_head=None, verify_staged=True, readback_only=True)
+                  require_idle=False, require_terminal=False, expected_head=None, verify_staged=True, readback_only=True,
+                  accepted_case=payload.get('r15AcceptedCase') if mac else None)
     proof = dict(provenance, operationSourceSHA256=sha(program.encode()))
     value.update(r15Provenance=proof, operatorSourceSHA256=operator,
         executionHost=bound['authority']['executionHost'],
@@ -996,8 +1143,7 @@ def execute(packet, context, env, bridge):
             r15AuthorityBundleSHA256=sha(encoded(payload['r15Authority'])),
             r15CurrentGuard=after)
     if packet['phase'] == 'held-observe':
-        bridge['source'].checked_held(modules, files, json.dumps(value).encode(), payload['state'],
-                                     bound['authority']['executionHost'])
+        value['r15AcceptedCase'] = payload['r15AcceptedCase']
     return value
 
 def tail_bridge(env, source_manifest_sha, authority_bundle, context):
@@ -1024,6 +1170,18 @@ def prepare_authority_bundle(authority_raw, qualification, attempts, env, manife
 
 def live_context(bundle, env, manifest_sha):
     offline = context_for_bundle(bundle, env, manifest_sha)
+    if offline['restorationProof']['executionHost'].get('kind') == 'mac-local':
+        binding = offline['binding']
+        observation = env['macHost'].observe(binding)
+        expected = b.parsed(b.unpack(offline['macExecution']['observation']))
+        need(observation['executionHost'] == expected['executionHost']
+             and observation['parentHead'] >= expected['parentHead']
+             and observation['preservedPrefixes'] == expected['preservedPrefixes'],
+             'Mac host identity or original preserved history changed')
+        current = dict(offline, macObservation=observation)
+        current.update(restorationProof=offline['restorationProof'],
+                       coldGateSHA256=offline['coldGateSHA256'])
+        return current
     current = env['restore'].load_context(Path(b.ROOT) / 'operator/transport-r15', offline['hashes'])
     need(all(current[key] == offline[key] for key in ('binding', 'mapping', 'restoration', 'hashes')),
          'Installed current transport differs from the complete bundle')
@@ -1136,7 +1294,10 @@ def main():
         preparation_raw = installed_preparation(packet, env['guard'])
         _, prepared = packet_preparation(packet, p, preparation_raw)
         bundle = prepared_bundle(prepared, packet['phase'])
-        context = live_context(bundle, env, manifest)
+        mac_first_hold = (packet['phase'] == 'held-observe'
+            and b.parsed(b.unpack(bundle['authority']))['executionHost'].get('kind') == 'mac-local')
+        context = (context_for_bundle(bundle, env, manifest) if mac_first_hold
+                   else live_context(bundle, env, manifest))
         value = execute(packet, context, bridge['env'], bridge)
     result = entry.save(args.out, encoded(value))
     print(json.dumps(result, ensure_ascii=False))

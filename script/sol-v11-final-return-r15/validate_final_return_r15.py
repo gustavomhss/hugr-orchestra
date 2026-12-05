@@ -127,7 +127,10 @@ def core_validator(package, expected):
     def transport(index, links, evidence, host, mapping_sha, helper_sha):
         V.need(mapping_sha == expected["transportMapSHA256"]
                and helper_sha == expected["restorationHelperSHA256"], "Core current transport arguments differ")
-        result = package.r15_transport_evidence.check(package, index, links, evidence, host, expected)
+        mac_binding = package.nativeEnv.get("macBinding")
+        result = package.r15_transport_evidence.check(package, index, links, evidence, host, expected,
+            **({"mac_binding": mac_binding, "mac_binding_raw": package.nativeEnv.get("macBindingRaw")}
+               if isinstance(host, dict) and host.get("kind") == "mac-local" else {}))
         saved["transport"] = result
         return result
 
@@ -171,10 +174,46 @@ def core_validator(package, expected):
     V.need(source.count(before) == 1, "Unique bounded evidence snapshot seam required")
     source = source.replace(before,
         'evidence = _snapshot(root, index["evidence"], contract["evidenceRecordFields"], links_id)', 1)
-    namespace = dict(vars(V), check_transport=transport, check_source_qualifications=qualifications,
+    mac_mode = package.nativeEnv.get("macBinding") is not None
+    old_source = S.raw["validate_final_return_v11.py"]
+    host_aware = {}
+    def host_change(source, before, after):
+        V.need(source.count(before) == 1, "Unique host-specific predicate required for Mac branch")
+        return source.replace(before, after, 1)
+    if mac_mode:
+        for name in ("check_host", "projected_completion", "check_completion", "check_candidate_and_merge",
+                     "check_atlas", "check_v11_authority"):
+            host_aware[name] = F.function_text(old_source, name)
+        host_aware["check_host"] = (
+            "def check_host(host):\n"
+            "    need(isinstance(host, dict) and host == package.nativeEnv['macBinding']['executionHost']\n"
+            "         and package.nativeEnv['macHost'].validate_host(host) == host,\n"
+            "         'Tagged Mac execution host differs from the qualified binding')\n")
+        host_aware["projected_completion"] = host_change(host_aware["projected_completion"],
+            '"host": {k: observation[k] for k in ("runID", "jobID", "attempt", "runtimeRevision")},',
+            '"host": {"executionHost": observation["executionHost"], "runtimeRevision": observation["runtimeRevision"]},')
+        host_aware["check_completion"] = host_change(host_aware["check_completion"],
+            '    host4 = {k: host[k] for k in ("runID", "jobID", "attempt")}\n    host4["runtimeRevision"] = RUNTIME',
+            '    host4 = {"executionHost": host, "runtimeRevision": host["runtimeCommit"]}')
+        host_aware["check_candidate_and_merge"] = host_change(host_aware["check_candidate_and_merge"],
+            '    expected_host = {k: host[k] for k in ("runID", "jobID", "attempt")}\n    expected_host["runtimeRevision"] = RUNTIME',
+            '    expected_host = host')
+        for old, new in (("invocation.get(\"runtimeRevision\") == RUNTIME", "invocation.get(\"runtimeRevision\") == host[\"runtimeCommit\"]"),
+                         ("audit.get(\"runtimeRevision\") == RUNTIME", "audit.get(\"runtimeRevision\") == host[\"runtimeCommit\"]")):
+            host_aware["check_atlas"] = host_change(host_aware["check_atlas"], old, new)
+        host_aware["check_v11_authority"] = host_change(host_aware["check_v11_authority"],
+            "         and all(state.get(k) == host[v] for k, v in (('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),",
+            "         and state.get('executionHost') == host,")
+        host_aware["check_v11_authority"] = host_change(host_aware["check_v11_authority"],
+            "         and state.get('runtimeRevision') == RUNTIME and state.get('workCardID') == 'sol-native-scope-recovery-v11'",
+            "         and state.get('runtimeRevision') == host['runtimeCommit'] and state.get('workCardID') == 'sol-native-scope-recovery-v11'")
+    namespace = dict(vars(V), package=package, check_transport=transport, check_source_qualifications=qualifications,
         check_v11_authority=authority,
         _snapshot=lambda root, rows, fields, links_id: package.r15_evidence.snapshot(
             package, root, rows, fields, links_id))
+    if mac_mode:
+        for name, function_source in host_aware.items():
+            exec(compile(function_source, "<r15-mac-" + name + ">", "exec"), namespace)
     exec(compile(source, "<final-r15-original-contract-with-explicit-current-hooks>", "exec"), namespace)
     return namespace["validate"]
 
@@ -183,10 +222,21 @@ EXPECTED_PINS = {"bindingSHA256", "transportMapSHA256", "restorationReadbackSHA2
                  "sourceDatabaseInventorySHA256", "nativeBoundaryFactsSHA256", "restorationHelperSHA256"}
 
 
-def validate(package, root, index_raw, links_id, host, expected, previous_sha, packer_sha, projection=False):
+def validate(package, root, index_raw, links_id, host, expected, previous_sha, packer_sha, projection=False,
+             mac_binding=None, mac_binding_raw=None):
     old = package.historical; V = old.support.base
     V.need(set(expected) == EXPECTED_PINS and all(V.digest(value) for value in expected.values()),
            "Seven explicit actual current proof digests required")
+    if isinstance(host, dict) and host.get("kind") == "mac-local":
+        V.need(isinstance(mac_binding, dict) and isinstance(mac_binding_raw, bytes)
+               and mac_binding.get("executionHost") == host
+               and package.nativeEnv["macHost"].validate_host(host) == host,
+               "Tagged Mac host requires its hash-bound qualified binding")
+        package.nativeEnv["macBinding"] = mac_binding
+        package.nativeEnv["macBindingRaw"] = mac_binding_raw
+    else:
+        V.need(mac_binding is None and mac_binding_raw is None,
+               "Mac binding cannot be attached to an Actions execution")
     original = package.oldEntry
     contract = V.parse(old.support.raw["original-contract.json"])
     index = V.parse(index_raw)
@@ -263,12 +313,14 @@ def main():
     parser.add_argument("--index-sha256", required=True)
     parser.add_argument("--crosslinks-id", required=True)
     for name in ("run", "job", "attempt"):
-        parser.add_argument("--" + name, type=int, required=True)
+        parser.add_argument("--" + name, type=int)
     for name in ("workflow-source", "branch", "binding-sha256", "mapping-sha256",
                  "restoration-readback-sha256", "cold-gate-sha256", "restoration-helper-sha256",
                  "source-inventory-sha256", "native-boundary-facts-sha256", "previous-return-sha256"):
-        parser.add_argument("--" + name, required=True)
+        parser.add_argument("--" + name, required=name not in ("workflow-source", "branch"))
     parser.add_argument("--packer-source", type=Path, required=True)
+    parser.add_argument("--mac-binding", type=Path)
+    parser.add_argument("--mac-binding-sha256")
     parser.add_argument("--projection-only", action="store_true")
     args = parser.parse_args()
     dependency_raw = args.dependencies.read_bytes()
@@ -284,15 +336,31 @@ def main():
     V.need(root.is_absolute() and root.resolve(strict=True) == root and root.is_dir(), "Physical staging required")
     raw = V.file_bytes(root / "receipt-index.json")
     V.need(V.digest(args.index_sha256) and V.sha(raw) == args.index_sha256, "Actual reviewed index bytes changed")
-    host = {"runID": args.run, "jobID": args.job, "attempt": args.attempt,
-            "workflowSource": args.workflow_source, "branch": args.branch}
+    mac_binding = mac_binding_raw = None
+    if args.mac_binding is not None or args.mac_binding_sha256 is not None:
+        V.need(args.mac_binding is not None and V.digest(args.mac_binding_sha256),
+               "Explicit Mac mode requires a canonical binding path and SHA256")
+        V.need(all(getattr(args, name) is None for name in ("run", "job", "attempt", "workflow_source", "branch")),
+               "Mac mode cannot accept synthetic Actions coordinates")
+        mac_module = package.nativeEnv["macHost"]
+        mac_binding = mac_module.read_binding(args.mac_binding, args.mac_binding_sha256)
+        mac_binding_raw = V.file_bytes(args.mac_binding)
+        V.need(V.sha(mac_binding_raw) == args.mac_binding_sha256,
+               "Mac binding bytes changed after the qualified read")
+        host = mac_binding["executionHost"]
+    else:
+        V.need(all(getattr(args, name) is not None for name in ("run", "job", "attempt", "workflow_source", "branch")),
+               "Actions mode requires all five actual transport coordinates")
+        host = {"runID": args.run, "jobID": args.job, "attempt": args.attempt,
+                "workflowSource": args.workflow_source, "branch": args.branch}
     expected = {"bindingSHA256": args.binding_sha256, "transportMapSHA256": args.mapping_sha256,
         "restorationReadbackSHA256": args.restoration_readback_sha256, "coldGateSHA256": args.cold_gate_sha256,
         "restorationHelperSHA256": args.restoration_helper_sha256,
         "sourceDatabaseInventorySHA256": args.source_inventory_sha256,
         "nativeBoundaryFactsSHA256": args.native_boundary_facts_sha256}
     result = validate(package, root, raw, args.crosslinks_id, host, expected, args.previous_return_sha256,
-                      V.sha(V.file_bytes(args.packer_source)), args.projection_only)
+                      V.sha(V.file_bytes(args.packer_source)), args.projection_only,
+                      mac_binding=mac_binding, mac_binding_raw=mac_binding_raw)
     V.need(V.file_bytes(root / "receipt-index.json") == raw, "Actual index changed during validation")
     print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
 

@@ -1,7 +1,7 @@
 name: SOL V11 Final Return R15 Qualification
 on:
   push:
-    branches: [sol-control-adendo]
+    branches: [sol-control-adendo, sol-mac-native]
     paths:
       - script/sol-v11-final-return-r15/**
       - .github/workflows/sol-v11-final-return-r15.yml
@@ -29,7 +29,7 @@ jobs:
           source = Path("script/sol-v11-final-return-r15").resolve()
           evidence = Path("r15-final-return-evidence")
           evidence.mkdir()
-          expected = "48925c79a0b8a7cdb5b11b113af1a04e356373c6f561335c33a2495732d4e746"
+          expected = "61c84a186669c1f348484bcfecea539844614a0f9e1aab657200017c78fb53bb"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -48,7 +48,7 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-final-return-source-r15"
-          assert manifest["testCount"] == 36
+          assert manifest["testCount"] == 41
           assert len(manifest["files"]) == 12
           assert len({r["path"] for r in manifest["files"]}) == 12
           rows = []
@@ -124,7 +124,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 script/sol-parallel-unittest-r15.py --source script/sol-v11-final-return-r15 --pattern 'test_final_return_r15.py' --expected 36 --evidence r15-final-return-evidence 2>&1 | tee r15-final-return-evidence/tests.log
+          python3 script/sol-parallel-unittest-r15.py --source script/sol-v11-final-return-r15 --pattern 'test_*.py' --expected 41 --evidence r15-final-return-evidence 2>&1 | tee r15-final-return-evidence/tests.log
       - name: Retain source roster, actual outcomes and complete logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

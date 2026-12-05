@@ -1,0 +1,153 @@
+name: SOL Mac source qualification
+
+on:
+  push:
+    branches: [sol-mac-native]
+    paths:
+      - .github/workflows/sol-mac-source.yml
+      - script/sol-mac-native/**
+      - modules/maestro/coordination/src/v2/workflow/host.ts
+      - modules/maestro/coordination/src/v2/workflow/settlement.ts
+      - modules/maestro/coordination/src/v2/workflow/remote-package.ts
+      - modules/maestro/coordination/test/v2-remote-package.test.ts
+      - modules/maestro/coordination/test/v2-workflow-host.test.ts
+      - modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts
+      - modules/maestro/coordination/test/v2-workflow-package-ci.test.ts
+      - packages/core/test/relay-workflow-binding.test.ts
+      - packages/core/test/relay-workflow-evaluator.test.ts
+      - packages/core/test/session-runner-execution-host.test.ts
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sol-mac-source-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mac-source:
+    name: qualify-mac-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      SOL_MAC_MANIFEST_SHA256: 2a778a6e487317a71a42e655a5dfb5ba9041e952ad244492bc2a5c193b943b68
+      SOL_MAC_TEST_COUNT: 13
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify the exact source roster
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p mac-source-evidence
+          python3 - <<'PY'
+          import ast, hashlib, json, os, subprocess
+          from pathlib import Path, PurePosixPath
+
+          root = Path("script/sol-mac-native").resolve()
+          output = Path("mac-source-evidence")
+          manifest_raw = (root / "source-manifest.json").read_bytes()
+          manifest_sha = hashlib.sha256(manifest_raw).hexdigest()
+          assert manifest_sha == os.environ["SOL_MAC_MANIFEST_SHA256"], "Mac source manifest differs"
+          manifest = json.loads(manifest_raw)
+          assert manifest["schema"] == "sol-mac-native-source-r15"
+          assert manifest["entrypoint"] == "package_driver.py" and manifest["testPattern"] == "test_*.py"
+          assert manifest["workflow"] == ".github/workflows/sol-mac-source.yml"
+          tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "script/sol-mac-native"])
+          tracked = {str((Path(name.decode()).resolve()).relative_to(root)) for name in tracked.split(b"\0") if name}
+          expected = tracked - {"source-manifest.json", "WAVE.md"}
+          names = [item["path"] for item in manifest["files"]]
+          assert names == sorted(expected), "Mac source roster mismatch"
+          assert {"CONTRACT.json", "checkpoint_utility.py", manifest["entrypoint"]} <= set(names)
+          tests = 0
+          for item in manifest["files"]:
+              name = item["path"]
+              local = PurePosixPath(name)
+              assert not local.is_absolute() and str(local) == name and ".." not in local.parts
+              path = root / name
+              assert path.is_file() and path.resolve(strict=True) == path
+              data = path.read_bytes()
+              assert len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"], name
+              if name.endswith(".py"):
+                  syntax = ast.parse(data, filename=name)
+                  if local.match(manifest["testPattern"]):
+                      tests += sum(isinstance(node, ast.FunctionDef) and node.name.startswith("test_")
+                                   for node in ast.walk(syntax))
+          assert tests == manifest["testCount"] == int(os.environ["SOL_MAC_TEST_COUNT"])
+          roster = {"schema": "sol-r13-source-roster", "sourceManifestSHA256": manifest_sha,
+                    "files": manifest["files"], "status": "PASS", "sourceMembers": len(names),
+                    "testDefinitions": tests, "privatePayloadsIncluded": False, "nativeOperationsPerformed": False}
+          metadata = {"schema": "sol-github-qualification-context-r13",
+                      "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                      "headSHA": os.environ["GITHUB_SHA"], "jobKey": os.environ["GITHUB_JOB"],
+                      "workflow": manifest["workflow"], "workflowName": os.environ["GITHUB_WORKFLOW"],
+                      "repository": os.environ["GITHUB_REPOSITORY"], "platform": "Linux",
+                      "sourceManifestSHA256": manifest_sha}
+          (output / "source-manifest.json").write_bytes(manifest_raw)
+          for filename, value in (("source-roster.json", roster), ("run-metadata.json", metadata)):
+              (output / filename).write_text(json.dumps(value, sort_keys=True, indent=2) + "\n")
+          print(json.dumps({"sourceManifestSHA256": manifest_sha, "sourceMembers": len(names), "testDefinitions": tests}))
+          PY
+      - name: Run Mac source fixtures on hosted Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 script/sol-parallel-unittest-r15.py --source script/sol-mac-native --pattern 'test_*.py' \
+            --expected "$SOL_MAC_TEST_COUNT" --evidence mac-source-evidence 2>&1 | tee mac-source-evidence/tests.log
+      - name: Retain source qualification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-mac-source-qualification
+          path: mac-source-evidence
+          if-no-files-found: error
+          retention-days: 30
+
+  runtime:
+    name: qualify-mac-runtime-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: "true"
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+      ORCHESTRA_OMNI_CONTROL: declared
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - name: Install locked workspace dependencies without scripts
+        run: bun install --frozen-lockfile --ignore-scripts
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Check guards against dev
+        run: bun run check:guards --base origin/dev
+      - name: Typecheck Core
+        working-directory: packages/core
+        run: bun typecheck
+      - name: Typecheck Maestro coordination
+        working-directory: modules/maestro/coordination
+        run: bun typecheck
+      - name: Run Core workflow and execution fixtures
+        working-directory: packages/core
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun test --timeout 30000 test/relay-workflow-binding.test.ts test/relay-workflow-evaluator.test.ts \
+            test/session-runner-execution-host.test.ts 2>&1 | tee "$RUNNER_TEMP/sol-mac-core-tests.log"
+          test "$(grep -Ec '^omni positive control: (pass|not applicable) ' "$RUNNER_TEMP/sol-mac-core-tests.log")" = 1
+      - name: Run Maestro workflow and package fixtures
+        working-directory: modules/maestro/coordination
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun test --timeout 30000 test/v2-remote-package.test.ts test/v2-workflow-host.test.ts \
+            test/v2-workflow-hosted-resume.test.ts test/v2-workflow-package-ci.test.ts \
+            2>&1 | tee "$RUNNER_TEMP/sol-mac-coordination-tests.log"
+          test "$(grep -Ec '^omni positive control: (pass|not applicable) ' "$RUNNER_TEMP/sol-mac-coordination-tests.log")" = 1

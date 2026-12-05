@@ -1,0 +1,394 @@
+{
+  "schema": "sol-mac-addendum-contract-v1",
+  "baseline": "e8bab8bbde7e68810a2735a365e23b5c129d28b4",
+  "ownerAuthorization": "autorizo",
+  "legacyPreserved": true,
+  "case": {
+    "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+    "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614",
+    "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+    "sessionID": "ses_ddcdd167effe1eV28PIu3oGtEJ",
+    "reviewBase": "a20cdb9e3cdb60c1dba51cd525b1666c59d27a07",
+    "writePaths": [
+      "packages/tui/src/util/error.ts",
+      "packages/tui/test/util/error.test.ts"
+    ],
+    "productMayBeEditedOnlyByNativeTask": true
+  },
+  "macHostKeys": [
+    "kind",
+    "hostID",
+    "bootID",
+    "hostname",
+    "operatorUID",
+    "runtimePID",
+    "runtimeStartedAt",
+    "runtimeRoot",
+    "profileRoot",
+    "caseWorktree",
+    "runtimeCommit",
+    "runtimeTree"
+  ],
+  "macHost": {
+    "kind": "mac-local",
+    "hostID": "sha256 of canonical sorted compact JSON of all other host fields; no fake Actions IDs",
+    "bootID": "canonical UUID",
+    "hostname": "actual os.uname().nodename",
+    "operatorUID": "actual nonnegative uid",
+    "runtimePID": "actual positive serve PID",
+    "runtimeStartedAt": "exact ps lstart string",
+    "runtimeRoot": "canonical absolute source checkout",
+    "profileRoot": "canonical private owner profile",
+    "caseWorktree": "canonical absolute Case",
+    "runtimeCommit": "actual 40hex source commit",
+    "runtimeTree": "actual 40hex source tree"
+  },
+  "macBinding": {
+    "schema": "sol-mac-binding-r15-v1",
+    "executionHost": "MacHost above",
+    "sessionID": "actual same parent",
+    "endpoint": "http://127.0.0.1:43124",
+    "serverPasswordFile": "canonical mode0600 private path, never content in evidence",
+    "database": "canonical actual SQLite path",
+    "authoringDatabase": "canonical actual Relay database path",
+    "leaseFile": "canonical mode0600/0400 private live custody observation",
+    "sourceQualification": "actual new qualified-source receipt reference, not a fabricated pass",
+    "ownerAuthorization": "real owner adendum receipt reference",
+    "preservedPrefixes": "array of {aggregateID,throughSequence,eventCount,lastEventID,lastSealHash,rawEventsSHA256} from official original receipts or verified nativeDB (Root supplies actualvalues); fullstreaming prefix hash matches existing bridge_guard.prefix algorithm",
+    "currentPolicyRules": "actual expected ordered13 mapped Native permission rules, HTTPreadback mustequal exactly",
+    "credentialEvidenceFile": "mode0600/0400 canonical current qualified owner credential receipt, no symlink",
+    "credentialID": "actual selected native xai credentialID",
+    "credentialGateSHA256": "actual qualified ownerreader/source manifest pin",
+    "minimumCredentialValiditySeconds": 3600,
+    "custodian": {
+      "pid": "positiveactualownerwatcherPID",
+      "startedAt": "exactpslstart"
+    },
+    "credentialReaderSourceSHA256": "24d1df1bb15d7e205a9ea365359796e118a2534c195298981efa20635d630c79"
+  },
+  "macHostModuleSignatures": [
+    "validate_host(value) -> same validated dict or ValueError",
+    "read_binding(path, expected_sha256) -> validated binding dict",
+    "observe(binding, *, expected_sequence=None, idle=False) -> actual bounded snapshot",
+    "check_snapshot(snapshot, binding, *, expected_sequence=None, idle=False) -> same verified snapshot"
+  ],
+  "snapshotMustProve": [
+    "Darwin actual platform; exact pid/start/uid/native health; source commit/tree/clean tracked files; canonical owner-only paths and no symlinks; actual Session project/directory; exact event sequence/sealed history; live custody and current credential metadata without plaintext values; before/after invariants"
+  ],
+  "remotePackageRequest": {
+    "schema": "sol-native-package-request-v1",
+    "requestID": "sha256 of sorted compact UTF8 canonical request excluding requestID",
+    "repository": "gustavomhss/hugr-orchestra",
+    "repositoryID": "actual verified REST integer",
+    "workflowSource": "actual qualified 40hex commit containing worker workflow",
+    "workflowPath": ".github/workflows/sol-native-package-mac.yml",
+    "snapshotCommit": "actual signed C official test snapshot commit",
+    "candidateTree": "exact attested held tree",
+    "baseHead": "Case HEAD",
+    "sourceBlobs": "actual source/test Git blob map from signed held target",
+    "writePaths": "exact ordered 2 paths",
+    "expectedCases": "exact accepted {file,name} set",
+    "identity": {
+      "executionSessionID": "actual native holder",
+      "assistantMessageID": "actual settlement assistant",
+      "tokenSHA256": "sha256 native token, never raw capability in dispatch or repo",
+      "expected": "actual native position/attempt/ledgerSeq",
+      "reviewID": "actual native code review",
+      "hostedChecksDigest": "actual signed C digest",
+      "holdChallenge": "actual first-held challenge"
+    },
+    "workflowRef": "qualified source branch, head must equal workflowSource before POST and in actual run"
+  },
+  "remoteDriver": {
+    "path": "script/sol-mac-native/package_driver.py",
+    "input": "request JSON on stdin; no secret argv",
+    "output": {
+      "schema": "sol-native-package-result-v1",
+      "requestID": "exact request digest",
+      "actionsRunID": "actual decimal string",
+      "actionsJobID": "actual decimal string",
+      "actionsRunAttempt": "actual decimal string",
+      "job": "actual authenticated REST job payload",
+      "run": "actual authenticated REST run payload",
+      "artifact": "actual authenticated metadata and SHA256 archive verification",
+      "proof": "actual worker proof with requestID, source/snapshot/tree/blob/path identity, Linux runner facts and hold lease expiry",
+      "reportB64": "exact raw JUnit bytes",
+      "reportSHA256": "actual report digest"
+    },
+    "commands": "qualified owner helper only; native permission authorize exact action BEFORE dispatch; stdin over AppProcess; NO local tests",
+    "exclusiveOperation": "owner-only outside-Case state keyed requestID; O_EXCL attempt marker BEFORE POST; observe same operation on uncertain response, never erase/re-dispatch",
+    "jobLifetime": "real Linux Actions verify + artifact upload + bounded 20 minute hold; no LLM/auth credential from Mac on runner",
+    "workflowRef": "sol-mac-native unless explicit qualified ref; verify real branch head before dispatch and actual run.head_sha after",
+    "qualification": "worker calls real WorkflowSettlementV2.verification on Linux, not a duplicate test implementation; retains raw report. Real runner/job/source and request digest must match; job holds after artifact upload."
+  },
+  "remoteCore": {
+    "module": "modules/maestro/coordination/src/v2/workflow/remote-package.ts",
+    "export": "WorkflowRemotePackage",
+    "verify": "Effect acquisition + strict pure packet validation + readPackageReport counts/cases + trusted report retention",
+    "verifySignature": "verify(input: {request: RemoteRequest, authorize: (command:string)=>Effect<void,unknown>}) returns outcome/proof with actual remote job identity; use configured canonical owner driver and SHA pin",
+    "configuration": [
+      "ORCHESTRA_SOL_PACKAGE_DRIVER",
+      "ORCHESTRA_SOL_PACKAGE_DRIVER_SHA256",
+      "ORCHESTRA_SOL_PACKAGE_STATE",
+      "ORCHESTRA_REVIEW_CI_REPOSITORY",
+      "ORCHESTRA_SOL_PACKAGE_SOURCE",
+      "ORCHESTRA_SOL_PACKAGE_REPOSITORY_ID",
+      "ORCHESTRA_SOL_PACKAGE_REF"
+    ],
+    "hostIntegration": "Mac hostedPackage obtains remote actual job identity; preserve packageVerifiedAt idempotence, Git/index/review/custody/report transactional rechecks. Linux legacy unchanged. Native verification() dispatches to remote helper only on Darwin hosted scope, never CI env spoof.",
+    "rawCases": "Use exported readPackageReport; preserve raw XML. Resolve suite @file against actual runner cwd from verified worker proof, normalize to worktree-relative and require exact expectedCases. No Linux path lookup on Mac.",
+    "authorization": "native authorize callback must run BEFORE fixed qualified driver dispatch; all token capabilities hashed in request",
+    "linuxLegacy": "Existing Linux current-job path, parser, sandbox, report retention and custody fences remain unchanged.",
+    "snapshot": "coldReview retains snapshotCommit from the existing signed passing repo:bun run test:ci check, verified as GitOID. This already-attested official C snapshot is what remote worker checks out.",
+    "driverCall": "AppProcess.run fixed absolute python3/qualified driver with request on stdin, explicit env from trusted config, timeout bounded20min, output <=2MiB. Driver is qualified maintenance operator, not untrusted CASE code. authorize before invocation.",
+    "sourceBlobs": "Derive on trusted Mac from git ls-tree -r -z <held target.resultTree> -- <ordered writePaths> AFTER placement.verifyGit, require exactly regular100644 blobentries +40hex and paths. That object is the attested held tree already checked by coldReview. No unbound input guesses or currentfile fallback.",
+    "lookup": "packageVerifiedAt takes only executionSessionID/token/expected; lookup BEFORE driver. Prior proof never dispatches anew; preserve sticky job/attempt/source/report identity and freshchecks.",
+    "snapshotProjection": "test:ci adds only .ci-run.json to temporary index. Remote worker verifies original baseHead has no such tracked path, removes ONLY that transport metadata in independent temp index, write-tree must equal request.candidateTree, checks exact scoped blobmap; never changes actual native Case index."
+  },
+  "c6": {
+    "nativePositive": "actual same Mac Session discovery + new plan/context + publication/materialization + source/host/custody before/after",
+    "negativeControls": "existing pinned C6 fixture checks execute only in Actions/Linux against readonly exact copied native plan/context/publication and immutable Case; label their actual Linux execution",
+    "projection": "bounded exact raw native rows only, explicit readonly projection with hashes; no invented events, no credentials; original database untouched",
+    "transport": "Public repo, private native rows NEVER publish plaintext/base64 in branch/artifact/dispatch. GHA job generates ephemeral age encryption recipient (NOT a new signer), publishes only recipientartifact. Mac encrypts projection usingthatrecipient andqualifiedage; upload ONLY ciphertext viaexclusive tempref. Jobdecryptsprivately; plaintextsha=requestID input bindswholeprojection. Retain private artifacts encrypted if needed; publicC6result only digests/case/controlstatus/nativeIDs, never rawsessionrows. OriginalDarwinsignerunchanged.",
+    "workflow": ".github/workflows/sol-mac-c6.yml",
+    "worker": "script/sol-mac-native/c6_worker.py",
+    "noRelabel": "old Linux C6 remains historical; new composite binds current actual Mac records and new real C6 run"
+  },
+  "acceptance": [
+    "A1 truthful fresh Mac host/process/source/credential/placement with unchanged original history",
+    "A2 new operational-only mapped intent and hash, original preserved",
+    "A3 fresh C6 current Mac positive plus actual hosted negative controls, no local suites or historical relabel",
+    "A4 native authorized Actions package verification binds exact held tree/blobs/Task/token hash/review/challenge/cases; authentic job/source/rawJUnit; reject missing/mismatch/fail/skip/duplicate/uncertain or non-Omni source; never local tests or fakeCI",
+    "A5 real new plan/CURRENT/VALID/Standard/presentation/legitimate consent/grant/arm; actual first durable HOLD+fresh challenge; H3 actual native holder/pointer/pinned index and exact attested tree throughout candidate, both C2 gates, signer, envelope, native Standard code approval and sameTask settlement",
+    "A6 ordered two-path scope at Task/candidate/merge; green dev integration; fresh actually consumed Atlas-after; independent final 24-key20-stage ZIP with all eight mandatory PASS"
+  ],
+  "nonGoals": [
+    "No product change outside two CASE paths",
+    "No real user Desktop/server restart",
+    "No production deployment",
+    "No fake native events/authority/Actions IDs",
+    "No repeat unchanged qualification or old C6 as Mac pass",
+    "No custom new signer",
+    "Keep C22 deferred and C4/P2 C5/P2 dispositions"
+  ],
+  "ownership": {
+    "host": [
+      "mac_host_r15.py",
+      "test_mac_host_r15.py",
+      "bridge_common_r15.py",
+      "bridge_guard_r15.py",
+      "control_plan_phases_r15.py"
+    ],
+    "c6": [
+      "bridge_control_addendum_r15.py",
+      "c6_control_addendum_r15.py",
+      "mac_c6_r15.py",
+      "test_mac_c6_r15.py",
+      "script/sol-mac-native/c6_worker.py",
+      ".github/workflows/sol-mac-c6.yml"
+    ],
+    "runtime": [
+      "modules/maestro/coordination/src/v2/workflow/remote-package.ts",
+      "modules/maestro/coordination/src/v2/workflow/host.ts",
+      "modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "modules/maestro/coordination/test/v2-remote-package.test.ts"
+    ],
+    "driver": [
+      "script/sol-mac-native/package_driver.py",
+      "script/sol-mac-native/package_worker.ts",
+      "script/sol-mac-native/test_package_driver.py",
+      ".github/workflows/sol-native-package-mac.yml"
+    ],
+    "tail": [
+      "script/sol-v11-tail-r15/tail_r15.py",
+      "script/sol-v11-tail-r15/tail_adapter_r15.py"
+    ],
+    "final": [
+      "script/sol-v11-final-return-r15/r15_transport_evidence.py",
+      "script/sol-v11-final-return-r15/r15_history_evidence.py",
+      "script/sol-v11-final-return-r15/r15_authority_evidence.py",
+      "script/sol-v11-final-return-r15/validate_final_return_r15.py"
+    ]
+  },
+  "rootOnly": [
+    "manifest changes, CI publication/dispatch, commits, native operations, signing, source installation, integration"
+  ],
+  "testPolicy": "All actual tests/typecheck/guards on Actions/Linux, no local bun test/tsgo. Static syntax/hash/diff inspection allowed. New meaningful acceptance tests must cover tampering, source/Job mismatch, same-Task binding, exact-case counts and fail-closed behavior, not mirror implementation.",
+  "macLayout": {
+    "ROOT": "profileRoot",
+    "CASE": "executionHost.caseWorktree",
+    "runtime": "profileRoot/runtime (new qualified source installed only after CI)",
+    "database": "profileRoot/orchestra.sqlite (exact native backup before restart, originals retained)",
+    "authoring": "profileRoot/data/orchestra/relay/<projectID>/authoring.sqlite3",
+    "bindingEnvironment": [
+      "ORCHESTRA_SOL_MAC_BINDING",
+      "ORCHESTRA_SOL_MAC_BINDING_SHA256"
+    ],
+    "legacy": "No env binding => unchanged Linux paths/behavior; never invent Actions IDs for Mac."
+  },
+  "repositoryIdentity": {
+    "name": "gustavomhss/hugr-orchestra",
+    "id": 1405035578,
+    "visibility": "public"
+  },
+  "remoteWorkerProofExact": {
+    "schema": "sol-native-package-worker-v1",
+    "requestID": "exact64hex",
+    "repository": "exactrequestrepository",
+    "repositoryID": "exactrequestpositiveid",
+    "workflowSource": "exact40hex",
+    "snapshotCommit": "exact40hex",
+    "snapshotTree": "actual40hexGitHubSnapshotTree",
+    "candidateTree": "actual projected tree after ONLY removing .ci-run.json with temporary index; must equal request.candidateTree",
+    "baseHead": "request.baseHead",
+    "sourceBlobs": "actual git ls-tree of candidate tree for exactly orderedwritePaths",
+    "writePaths": "exactrequestorderedarray",
+    "runnerWorktree": "actual canonical absolute Linux Case root",
+    "runnerCwd": "actual verification cwd e.g.root/packages/tui",
+    "testFiles": "actual worktree-relative named test files matchingexpectedCases",
+    "platform": "linux",
+    "githubActions": true,
+    "ci": true,
+    "runnerOS": "Linux",
+    "runnerName": "actualRUNNER_NAME",
+    "runID": "actualGITHUB_RUN_ID decimalstring",
+    "runAttempt": "actualGITHUB_RUN_ATTEMPT decimalstring",
+    "leaseExpiresAt": "actual UTCepochmilliseconds fromworker +1200000ms hold, must be >=now+90000 at native acceptance",
+    "reportSHA256": "rawJUnit64hex",
+    "testCases": "actual native verification returncases",
+    "outcome": {
+      "status": "pass",
+      "exitCode": 0
+    },
+    "omniEnabled": "true only when actual AppProcess.omniEnabled===true; fail otherwise",
+    "authorizedCommand": "exact native verifier authorizationcallback command recorded before its run"
+  },
+  "remoteResultExact": {
+    "outerKeys": [
+      "schema",
+      "requestID",
+      "actionsRunID",
+      "actionsJobID",
+      "actionsRunAttempt",
+      "job",
+      "run",
+      "artifact",
+      "proof",
+      "reportB64",
+      "reportSHA256"
+    ],
+    "schema": "sol-native-package-result-v1",
+    "jobRequired": {
+      "id": "positive actual int =actionsJobID",
+      "run_id": "=actionsRunID int",
+      "run_attempt": "=actionsRunAttempt int",
+      "status": "in_progress",
+      "runner_group_name": "GitHub Actions",
+      "runner_name": "equals proof.runnerName nonempty",
+      "labels": "array includes ubuntu-latest or ubuntu-N.N"
+    },
+    "runRequired": {
+      "id": "=actionsRunID int",
+      "run_attempt": "=actionsRunAttempt int",
+      "head_sha": "=request.workflowSource",
+      "head_branch": "=request.workflowRef",
+      "event": "workflow_dispatch",
+      "path": "exactrequest.workflowPath (optionally @ref actualAPI only ifexactprefix)",
+      "status": "in_progress",
+      "repository.id": "request.repositoryID",
+      "repository.full_name": "request.repository"
+    },
+    "artifactRequired": {
+      "id": "positiveint",
+      "name": "native-package-<requestID>",
+      "expired": false,
+      "digest": "sha256:<actualZIPsha>",
+      "archiveSHA256": "same verified ZIPsha fromdriver",
+      "workflow_run.id": "actionsRunID int",
+      "workflow_run.head_sha": "workflowSource"
+    },
+    "restObjects": "retain real authenticated REST objects; parse required knownfields, allow realRESTextra fields; outer/proof schemasstrict",
+    "proof": "remoteWorkerProofExact above",
+    "report": "base64strict canonical, <=524288bytes, sha256 exact; readPackageReport + zero skip/fail/errors, exact counts/path/case set"
+  },
+  "macLeaseExact": {
+    "schema": "sol-mac-custody-lease-r15-v1",
+    "hostID": "binding.executionHost.hostID",
+    "custodianPID": "binding.custodian.pid",
+    "custodianStartedAt": "binding.custodian.startedAt",
+    "runtimePID": "binding.executionHost.runtimePID",
+    "runtimeStartedAt": "binding.executionHost.runtimeStartedAt",
+    "observedAtEpoch": "finite float seconds within15secs currentwallclock",
+    "validUntilEpoch": "observedAt+60seconds, no more90seconds and notexpired",
+    "nonce": "32hex randomperlease",
+    "sequence": "positive actual increasing integer",
+    "credentialReceiptSHA256": "actual hashcurrentcredentialEvidenceFile"
+  },
+  "macCredentialReceiptExact": {
+    "schema": "sol-mac-credential-current-r15-v1",
+    "hostID": "currentactualhostID",
+    "credentialID": "binding.credentialID",
+    "providerID": "xai",
+    "modelID": "grok-4.7",
+    "observedAtEpoch": "actual ownerqualificationtime seconds, <=600secs old",
+    "expiresAtEpoch": "actual existing qualified candidate reader expiry >=now+minimumvalidity",
+    "cipherSHA256": "sha256 native credential row.value bytes fromactualDB",
+    "equalityVerified": true,
+    "gateSHA256": "binding.credentialGateSHA256",
+    "nativeUpdatePerformed": "actualbool",
+    "readerSourceSHA256": "actualqualifiedownerreaderbytes",
+    "noPlaintextCredentialEmitted": true
+  },
+  "macObservationExact": {
+    "schema": "sol-mac-observation-r15-v1",
+    "executionHost": "fullvalidatedactualMacHost",
+    "observedAtEpoch": "finite currentwallclock",
+    "observedMonotonicNS": "actualmonotonicns",
+    "parentHead": "maxactualseq equals event_sequence.seq",
+    "parentPrefix": "actualcompleteparentprefix athead",
+    "preservedPrefixes": "eachcomplete sealed prefix observedandmatchesbinding; streamhash rows, do not fetchall/bjoin1GB",
+    "session": "actualGET/api/session/:id.data",
+    "health": "actualGET/api/health: {healthy:true,pid:runtimePID,version:string}",
+    "active": "actualGET/api/session/active.data",
+    "pendingInputs": "actualSQL session_input promoted_seqisNULL count (all relevantproject/sameoriginalguard)",
+    "scheduledEnabled": "actual scheduled_task enabled1 count",
+    "scheduledRunning": "actual scheduled_task_run staterunning count",
+    "policyRules": "actualGET/api/session/:id/permission-rules.data",
+    "filesystem": {
+      "caseHead": "actualGitHEAD",
+      "caseTree": "actualGitHEADtree",
+      "dirty": "gitstatusporcelainuntrackedall text, mustempty",
+      "indexSHA256": "actualcanonicalactualindex bytes, no writes"
+    },
+    "source": {
+      "commit": "actualruntimeHEAD",
+      "tree": "actualruntimeHEADtree",
+      "dirty": "actualtrackeddiffempty"
+    },
+    "lease": "verifiedcurrentMacLease",
+    "credentialCurrent": "verifiedactualMacCredentialReceipt",
+    "credentialEvidence": "{path,bytes,sha256} ofqualifiedreceipt"
+  },
+  "macGuardReturn": "Return existing generic sol-native-recovery-guard-r15 shape with actualMac executionHost,parentHead,baselinePrefix(actualpreservedancestor),active,pendingInputs,credentialCurrent+Evidence, sourceManifestSHA256, flagsfalse; currentRestoration holds actual Mac observation under macObservation and truthful bound Mac restoration descriptor Root provides. Never claim a Linux filesystem/watcher/COLD ran on Mac. Historicalcheckpoint fields remainoriginal. Root integrates orchestration/oldrestorecontext adapter, not HOSTowner.",
+  "macHTTP": "Only canonical loopback http://127.0.0.1:43124; Basic username orchestra, password memory-only read fromserverPasswordFile. endpoints return {data:...} except /health. No HTTP mutations fromobserver. NativeSession id/projectID,parentID absent/null,agentmaestro,directoryexact; policy13 exact. Authenticate before acceptinghealth/session.",
+  "c6ProjectionExact": {
+    "schema": "sol-mac-c6-projection-r15-v1",
+    "requestID": "sha256 canonical payload excludingrequestID",
+    "executionHost": "taggedMacHost",
+    "planID": "actual newnativePlanID",
+    "contextID": "actualnewCURRENTID",
+    "sessionID": "originalSID",
+    "comparisonSessionID": "actualdifferent sameproject Session",
+    "currentCatalogCallID": "actual event id ofmaestro_workflows betweenafterSeqandplanseq",
+    "afterSeq": "actual currentcataloglowerbound with olderrealrivalcall+success <=afterSeq",
+    "nativeSchema": "rawCREATE TABLE event,event_sequence,session only, no credential/auth tables",
+    "nativeRows": "exact rawcolumnarrays for currentplan/context, requiredmaestro_workflows calls+success (currentandolder), session rowsoriginal/comparison, needed upstream trace rows whenfixturequeriesrequirethem; sourceeventrawstrings+sealfieldsunmodified",
+    "authoringSchema": "actualrawCREATE tablesdocuments,versions,scopes requiredbyAuthoringStore",
+    "authoringRows": "exact actualpublished document/version/scope rows forB82/B1",
+    "sourceReceipt": "snapshotMACactualsource/prefix+SHA so projectiontruthful bounded readonly copy, no original DB mutation",
+    "caseManifest": "exactCase3c/e31/base sourcee1/test58d/guardd978; Maclogicalworktreebinding retained",
+    "publication": "actualcurrent immutablebody/publication+materializationmetadata"
+  },
+  "credentialObservationImplementation": "Actual native CredentialTable fromDriver, CredentialCipher.layer and Credential.Value decoder over readonly sqlite.bun layer. No Credential.node or Database.node acquisition. No Service.get execution claimed; same mapper and decoder as Service.get.",
+  "leaseNonce": "Stable32hex for custodian lifetime, refresh sequence increases, actual observedAt+60s expiry."
+}

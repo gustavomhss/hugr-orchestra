@@ -15,19 +15,29 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-ROOT = Path("/home/runner/work/_temp/sol-native-recovery")
+LINUX_ROOT = Path("/home/runner/work/_temp/sol-native-recovery")
+ROOT = LINUX_ROOT
 TAIL_MANIFEST = "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
 TAIL_ENTRY = "15a55b5efbcf0be6a803c280c1905096b7ecb76690211ad04fbecb43f2f978c5"
 C2_MANIFEST = "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
 NATIVE_MANIFEST = "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5"
 GETTER_MANIFEST = "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82"
-GETTER_DIRECTORY = ROOT / "operator/c2-typeerror-source-r15"
-CONTROL_DIRECTORY = ROOT / "operator/control-addendum-source-r15"
 SCHEMA = "sol-native-tail-source-r15"
-SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
-CONTROL_TAIL_DIRECTORY = ROOT / "operator/tail-control-source-r15"
-CONTROL_NATIVE_DIRECTORY = ROOT / "operator/native-control-source-r15"
-OWNER_REFERENCE_DIRECTORY = ROOT / "operator/tail-owner-sources-r15"
+MAC_BINDING_ENV = "ORCHESTRA_SOL_MAC_BINDING"
+MAC_BINDING_SHA_ENV = "ORCHESTRA_SOL_MAC_BINDING_SHA256"
+
+def configure_root(root):
+    global ROOT, GETTER_DIRECTORY, CONTROL_DIRECTORY, SOURCE_DIRECTORY
+    global CONTROL_TAIL_DIRECTORY, CONTROL_NATIVE_DIRECTORY, OWNER_REFERENCE_DIRECTORY
+    ROOT = root
+    GETTER_DIRECTORY = ROOT / "operator/c2-typeerror-source-r15"
+    CONTROL_DIRECTORY = ROOT / "operator/control-addendum-source-r15"
+    SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
+    CONTROL_TAIL_DIRECTORY = ROOT / "operator/tail-control-source-r15"
+    CONTROL_NATIVE_DIRECTORY = ROOT / "operator/native-control-source-r15"
+    OWNER_REFERENCE_DIRECTORY = ROOT / "operator/tail-owner-sources-r15"
+
+configure_root(LINUX_ROOT)
 
 def need(value, message):
     if not value:
@@ -35,6 +45,25 @@ def need(value, message):
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+def mac_request(environ=None):
+    environ = os.environ if environ is None else environ
+    path, pin = environ.get(MAC_BINDING_ENV), environ.get(MAC_BINDING_SHA_ENV)
+    if path is None and pin is None:
+        return None
+    need(sys.platform == "darwin" and path is not None and pin is not None
+         and re.fullmatch("[a-f0-9]{64}", pin) is not None,
+         "Mac binding path/hash must be paired and used on Darwin")
+    file = Path(path)
+    need(file.is_absolute() and file.resolve(strict=True) == file, "canonical owner Mac binding required")
+    raw = file.read_bytes()
+    need(sha(raw) == pin, "owner Mac binding digest differs")
+    value = json.loads(raw)
+    host = value.get("executionHost", {})
+    root = Path(host.get("profileRoot", ""))
+    need(value.get("schema") == "sol-mac-binding-r15-v1" and root.is_absolute()
+         and str(root) == host.get("profileRoot"), "qualified Mac profile root missing")
+    return {"path": file, "sha256": pin, "profileRoot": root}
 
 def load(name, raw, path):
     module = types.ModuleType(name)
@@ -83,6 +112,9 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
              "native and Tail control source pins differ")
     native_entry = load("qualified_native_r15_entry", nf["native_bridge_r15.py"],
                         native_bridge_dir / "native_bridge_r15.py")
+    mac_host = None
+    if "mac_host_r15.py" in nf:
+        mac_host = load("mac_host_r15", nf["mac_host_r15.py"], native_bridge_dir / "mac_host_r15.py")
     env = native_entry.bootstrap(native_bridge_dir, native_pin,
         restorer_directory=restorer_directory, credentials_directory=credentials_directory,
         native_directory=native_directory, historical_handoff_directory=historical_handoff_directory,
@@ -133,6 +165,7 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
             "tailDirectory": historical_dir, "nativeDirectory": native_bridge_dir,
             "nativeFiles": nf, "nativeEntry": native_entry, "nativeEnv": env, "nativePin": native_pin,
             "handoffModule": handoff_module, "handoffTemplate": template,
+            "macHost": mac_host,
             "dependencies": dependencies, "c2": c2, "adapter": adapter, "ownerReference": owner_reference,
             "getter": {"entry": getter_entry, "context": getter_context, "adapter": getter_adapter},
             "control": control,
@@ -162,19 +195,35 @@ def install_offline_control_resolvers(env, base, evidence):
     env["readControlBaseline"] = make_resolver("baseline")
     env["readControlPublicInstall"] = make_resolver("publicInstall")
 
+def checked_mac_binding(package, request):
+    if request is None:
+        return None
+    module = package.get("macHost")
+    need(module is not None and callable(getattr(module, "read_binding", None))
+         and callable(getattr(module, "observe", None)), "qualified Mac host source is required")
+    binding = module.read_binding(request["path"], request["sha256"])
+    host = binding["executionHost"]
+    need(host["profileRoot"] == str(ROOT) and host["runtimeRoot"] == str(ROOT / "runtime")
+         and binding["database"] == str(ROOT / "orchestra.sqlite"), "Mac binding profile differs")
+    snapshot = module.observe(binding)
+    module.check_snapshot(snapshot, binding)
+    return {"module": module, "binding": binding, "snapshot": snapshot, "sha256": request["sha256"]}
 
-def bridge(package, authority_bundle, context, *, owner_resolver=None):
+
+def bridge(package, authority_bundle, context, *, owner_resolver=None, mac=None):
     handoff = package["handoffModule"].tail_bridge(package["nativeEnv"], package["nativePin"],
                                                   authority_bundle, context)
     required = {"files", "source", "modules", "prep", "runtime", "guard", "io", "env",
                 "report_readback", "activeReviewPath", "currentSourceDirectory", "operatorSHA256"}
     need(required <= set(handoff), "complete current Handoff bridge required")
     facade, guard_proof = package["adapter"].post_task_guard(handoff, package["handoffModule"],
-        package["nativeFiles"]["handoff_bridge_r15.py"])
+        package["nativeFiles"]["handoff_bridge_r15.py"], host_mode="mac-local" if mac else "actions-linux",
+        mac_host=package.get("macHost") if mac else None, mac_binding=mac["binding"] if mac else None)
     handoff = dict(handoff, guard=facade)
     library = package["adapter"].compose(package["tailFiles"], package["tailDirectory"], handoff,
         package["nativePin"], handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"],
-        owner_reference=package["ownerReference"], owner_resolver=owner_resolver, control=package["control"])
+        owner_reference=package["ownerReference"], owner_resolver=owner_resolver, control=package["control"],
+        profile_root=ROOT if mac else None)
     library["composition"]["guard"] = guard_proof
     return handoff, library
 
@@ -204,10 +253,22 @@ def authority_context(package, authority_bundle, *, live=False):
 
 
 @contextlib.contextmanager
-def runtime_path(package, authority_bundle, phase):
+def runtime_path(package, authority_bundle, phase, mac=None):
     """Select the existing Serve binary from current credential/process proof; no restart."""
     env = package["nativeEnv"]
     bound = package["handoffModule"].reconstruct(authority_bundle, env, package["nativePin"])
+    if mac is not None:
+        before = mac["module"].observe(mac["binding"])
+        need(before["executionHost"] == mac["binding"]["executionHost"]
+             and before["parentHead"] >= mac["snapshot"]["parentHead"], "Mac runtime binding or history regressed")
+        try:
+            yield {"executionHost": before["executionHost"], "observation": before,
+                   "bindingSHA256": mac["sha256"], "existingProcessOnly": True}
+        finally:
+            after = mac["module"].observe(mac["binding"])
+            need(after["executionHost"] == before["executionHost"]
+                 and after["parentHead"] >= before["parentHead"], "Mac runtime changed during Tail operation")
+        return
     renewal = bound["state"].get("credentialRenewal")
     current, credential = env["guard"].current_credential(bound["campaign"], env,
         require_valid=phase in ("code-admit", "continuation-admit"), renewal=renewal)
@@ -334,10 +395,17 @@ def roster_paths(manifest):
     need(len(set(paths)) == len(paths), "duplicate qualified source path")
     return paths
 
-def canonical_sources(args, package):
+def canonical_sources(args, package, mac=None):
     expected_tail = CONTROL_TAIL_DIRECTORY if package["control"] is not None else SOURCE_DIRECTORY
     expected_native = CONTROL_NATIVE_DIRECTORY if package["control"] is not None else ROOT / "operator/native-round-source-r15"
-    need(sys.platform.startswith("linux") and args.source_dir == expected_tail
+    platform_ok = sys.platform.startswith("linux") if mac is None else sys.platform == "darwin"
+    if mac is not None:
+        expected_tail = CONTROL_TAIL_DIRECTORY
+        expected_native = CONTROL_NATIVE_DIRECTORY
+        need(package.get("macHost") is not None and mac["executionHost"]["profileRoot"] == str(ROOT)
+             and mac["executionHost"]["runtimeRoot"] == str(ROOT / "runtime"),
+             "qualified Mac host source binding differs")
+    need(platform_ok and args.source_dir == expected_tail
          and args.historical_tail_source_dir == ROOT / "operator/tail-source-r13"
          and args.native_bridge_source_dir == expected_native
          and args.c2_source_dir == ROOT / "operator/c2-supplement-source-r14"
@@ -373,7 +441,8 @@ def parser():
     cli.add_argument("--source-dir", type=Path, default=Path(__file__).resolve().parent)
     cli.add_argument("--source-manifest-sha256", required=True)
     cli.add_argument("--historical-tail-source-dir", type=Path, default=ROOT / "operator/tail-source-r13")
-    cli.add_argument("--native-bridge-source-dir", type=Path, default=ROOT / "operator/native-round-source-r15")
+    native_default = CONTROL_NATIVE_DIRECTORY if os.environ.get(MAC_BINDING_ENV) else ROOT / "operator/native-round-source-r15"
+    cli.add_argument("--native-bridge-source-dir", type=Path, default=native_default)
     for name, path in DEPENDENCY_DIRECTORIES.items():
         cli.add_argument("--" + name.replace("_", "-") + "-directory", type=Path, default=ROOT / "operator" / path)
     cli.add_argument("--c2-source-dir", type=Path, default=ROOT / "operator/c2-supplement-source-r14")
@@ -425,6 +494,9 @@ def parser():
     return cli
 
 def main():
+    request = mac_request()
+    if request is not None:
+        configure_root(request["profileRoot"])
     args = parser().parse_args()
     offline_values = (args.control_baseline_file, args.control_baseline_sha256,
                       args.control_public_install_file, args.control_public_install_sha256)
@@ -440,6 +512,7 @@ def main():
         args.native_bridge_source_dir, args.c2_source_dir, getter_directory=args.getter_source_dir,
         control_directory=args.control_source_dir, offline_control_evidence=offline,
         **{name + "_directory": getattr(args, name + "_directory") for name in DEPENDENCY_DIRECTORIES})
+    mac = checked_mac_binding(package, request)
     base, files = package["base"], package["tailFiles"]
     operator_sha = sha(package["files"]["tail_r15.py"])
     need(sha(base.regular(Path(__file__).resolve())) == operator_sha, "actual TailR15 entry differs")
@@ -460,7 +533,7 @@ def main():
     reference = package["ownerReference"]
     if args.command == "run":
         need(args.owner_reference_file is None, "live operations use only the installed owner source")
-        canonical_sources(args, package)
+        canonical_sources(args, package, mac["binding"] if mac else None)
         packet, token = read_private_frame(base, files, sys.stdin.buffer, args.packet_sha256)
         raw = base64.b64decode(packet["preparation"]["base64"], validate=True)
         need(sha(raw) == packet["preparation"]["sha256"], "exact prepared bytes required")
@@ -468,8 +541,8 @@ def main():
         resolve_owner = make_owner_resolver(package, live=True)
         authority = prepared_authority(prepared, reference, resolve_owner)
         context = authority_context(package, authority, live=True)
-        handoff, library = bridge(package, authority, context, owner_resolver=resolve_owner)
-        with runtime_path(package, authority, packet["phase"]) as process:
+        handoff, library = bridge(package, authority, context, owner_resolver=resolve_owner, mac=mac)
+        with runtime_path(package, authority, packet["phase"], mac=mac) as process:
             result = library["runtime"].execute(packet, context, None, handoff, library["modules"], files,
                 args.source_manifest_sha256, operator_sha, owner_token=token,
                 signing_stream=sys.stdin, output_stream=sys.stdout)

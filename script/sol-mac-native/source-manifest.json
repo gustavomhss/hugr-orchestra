@@ -1,0 +1,64 @@
+{
+  "entrypoint": "package_driver.py",
+  "files": [
+    {
+      "bytes": 23709,
+      "path": "CONTRACT.json",
+      "sha256": "92deb5df1b16268ed15b62eb2a7965bb1104da88b80ef7760d475695feebdba9"
+    },
+    {
+      "bytes": 7799,
+      "path": "c6_export.py",
+      "sha256": "6cd70964be4d9a9971a9ffb1eca1e7b8458240b6f5cc6cde6cc3a4ca3f6713cf"
+    },
+    {
+      "bytes": 19211,
+      "path": "c6_worker.py",
+      "sha256": "76defb095bc571c3d1579a08308b98b2a164872f748fb04f2084e6f92b9c5019"
+    },
+    {
+      "bytes": 20102,
+      "path": "checkpoint_utility.py",
+      "sha256": "500242abe9c9edadf3c1ddb60008580cb898fb55595379505c8338646cc28095"
+    },
+    {
+      "bytes": 2808,
+      "path": "credential_observer.ts",
+      "sha256": "f32d387d364b2232eba0fe3ee105986eed85daf11712b003d8285a6885692bc4"
+    },
+    {
+      "bytes": 6747,
+      "path": "custody_watch.py",
+      "sha256": "98187e0899b7328b921ebcaa33ec4dea80c5407f0357dc056221c06b084fb339"
+    },
+    {
+      "bytes": 7794,
+      "path": "historical_control.py",
+      "sha256": "891d4f809ff532dba631fc54eca5ea70eff0c4780e4a5d5f4bc43b12fac73aa8"
+    },
+    {
+      "bytes": 33211,
+      "path": "package_driver.py",
+      "sha256": "83b6d9e0d3545f8957883b2a1e2653a4b9d3cb2c72bc4a8b91e56dc2b0389d56"
+    },
+    {
+      "bytes": 12832,
+      "path": "package_worker.ts",
+      "sha256": "a6971da8ecd48c00ed2f34b03b439296d9592998670f1b9f429d06a9834865a1"
+    },
+    {
+      "bytes": 2104,
+      "path": "test_custody_watch.py",
+      "sha256": "abcf928bcf57f2cd6b18df6c2464df0d8b36bcc0120dd4a67d0d9358b2a8cf0c"
+    },
+    {
+      "bytes": 9559,
+      "path": "test_package_driver.py",
+      "sha256": "35750c7d9a49a0c18d293241ba6dce830ad17c915af2d7e00d4132a8dfb1351d"
+    }
+  ],
+  "schema": "sol-mac-native-source-r15",
+  "testCount": 13,
+  "testPattern": "test_*.py",
+  "workflow": ".github/workflows/sol-mac-source.yml"
+}
