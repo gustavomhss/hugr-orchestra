@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P01","runId":"47578175283","runAttempt":"1","commandId":13,"taskId":"T1","action":"click","target":{"by":"role","role":"button","name":"Ler arquivo atual","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P01","runId":"47578175283","runAttempt":"1","commandId":14,"taskId":"T1","action":"snapshot","target":{"by":"role","role":"complementary","name":"Detalhes do objeto","exact":true}}
