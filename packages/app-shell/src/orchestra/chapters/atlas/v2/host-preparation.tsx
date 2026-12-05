@@ -16,6 +16,7 @@ import type { AtlasMemberId } from "../atlas-model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasHostDraft, AtlasHostExecutionState } from "./host-execution-state"
 import { AtlasHostActionSummary } from "./host-action-summary"
+import { RecordedContentNote } from "./knowledge-primitives"
 import "./host-preparation.css"
 
 const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
@@ -621,7 +622,14 @@ export function AtlasHostPreparation(props: {
                 )}
               </For>
               <Show when={draft().preview.prompt}>
-                <p class="ath-source-note">{language.t("orchestra.atlas.knowledge.sourceLanguage")}</p>
+                <RecordedContentNote content={{
+                  text: draft().preview.prompt,
+                  origin: {
+                    id: draft().preview.preparedDigest,
+                    label: language.t(ownership() ? "orchestra.atlas.host.ownershipContent" : "orchestra.atlas.host.contextContent"),
+                    manifestId: draft().preview.manifestId,
+                  },
+                }} />
                 <details class="ath-prompt">
                   <summary>
                     {language.t(

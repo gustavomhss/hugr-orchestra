@@ -322,11 +322,16 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
           >
             <header class="atv-answer-head">
               <div>
-                <span class="atv-eyebrow">{language.t(LABELS[result().mode])}</span>
+                <Show when={editor()}>
+                  <span class="atv-eyebrow">{language.t(LABELS[result().mode])}</span>
+                </Show>
                 <h2 ref={resultHeading} tabindex="-1">
                   {result().scope.title}
                 </h2>
-                <code>{result().scope.path || result().scope.id}</code>
+                <details class="atq-scope-details">
+                  <summary>{language.t("orchestra.atlas.query.scopeIdentity")}</summary>
+                  <code>{result().scope.path || result().scope.id}</code>
+                </details>
               </div>
               <Show when={props.onPrepare}>
                 <Btn

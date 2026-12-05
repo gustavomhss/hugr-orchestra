@@ -403,6 +403,12 @@ export async function queryPlanResultSave(h: CaptureHarness) {
     await h.firstReading("query-result", firstClaim)
     await expect(firstClaim).toBeInViewport({ ratio: 1 })
   }
+  const scopeIdentity = answer.locator(".atq-scope-details")
+  await expect(scopeIdentity).toHaveJSProperty("open", false)
+  await scopeIdentity.locator(":scope > summary").press("Enter")
+  await expect(scopeIdentity.locator("code")).toHaveText(SYNTHETIC.scope)
+  await expect(scopeIdentity.locator("code")).toBeVisible()
+  await scopeIdentity.locator(":scope > summary").press("Enter")
   await expect(query.locator(".atq-question-details")).toHaveJSProperty("open", false)
   await query.locator(".atq-question-details > summary").press("Enter")
   await expect(query.locator(".atq-question-details > p")).toHaveText(question)

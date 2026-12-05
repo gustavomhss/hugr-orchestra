@@ -3,7 +3,7 @@ import type { AtlasHostReceipt } from "@orchestra/schema/atlas-host"
 import { useLanguage } from "@/context/language"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
-import { KnowledgeEmpty } from "./knowledge-primitives"
+import { KnowledgeEmpty, RecordedContentNote } from "./knowledge-primitives"
 import { ActivityTime } from "./activity-time"
 
 export function AtlasOperationReceipts(props: {
@@ -78,6 +78,11 @@ export function AtlasOperationReceipts(props: {
                       <p class="atk-event-reason">{receipt.reason}</p>
                     </Show>
                   </div>
+                  <Show when={receipt.reason}>
+                    {(reason) => <RecordedContentNote content={{
+                      text: reason(), origin: { id: receipt.operationId, label: receipt.operationId },
+                    }} />}
+                  </Show>
                   <Show when={receipt.sessionId || receipt.paths.length}>
                     <dl class="atk-event-context">
                       <Show when={receipt.sessionId}>

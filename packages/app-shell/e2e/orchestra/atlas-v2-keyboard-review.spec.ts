@@ -51,8 +51,10 @@ for (const variant of [
         const link = navigation.getByRole("link", { name: destination.label, exact: true })
         await tabTo(page, link, `navigate to ${destination.id}`, traversals)
         await page.keyboard.press("Enter")
-        await expect(link).toHaveAttribute("aria-current", "page")
+        await expect(page).toHaveURL((url) => url.pathname === `/orchestra/atlas/${destination.id}`)
+        if (variant.width === 1440) await expect(link).toHaveAttribute("aria-current", "page")
         if (variant.width === 390) {
+          await expect(sectionToggle).toContainText(destination.label)
           await expect(sectionToggle).toHaveAttribute("aria-expanded", "false")
           await focusedAndVisible(sectionToggle)
         }

@@ -37,6 +37,21 @@
   margin-block-start: var(--ato-gap);
 }
 
+.atv-ownership-reading-target {
+  margin: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.atv-ownership-context-detail {
+  display: grid;
+  gap: var(--ato-small);
+  margin-block: var(--ato-small);
+  overflow-wrap: anywhere;
+}
+
 .atv-ownership-target {
   display: flex;
   flex-wrap: wrap;

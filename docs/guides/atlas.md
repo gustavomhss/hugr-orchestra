@@ -58,6 +58,10 @@ In a narrow window, the agent summary keeps the selected agent visible. **Change
 
 **Original language preserved** identifies recorded memory and evidence. Changing the interface language translates interface labels and messages, while the recorded text retains its original bytes. No language is inferred when the record does not supply one.
 
+Where recorded text is available, the disclosure offers an optional translation. Choose a model and destination language, then explicitly request it. Atlas checks that the model can run through the selected Orchestra server and creates a separate temporary session; configured session-start actions still apply. Only the displayed source text is submitted to the text-generation endpoint, with no tool invocation or borrowed conversation history. The temporary session is archived after the attempt. Cancellation stops local waiting; a provider may still finish, but its late result is discarded.
+
+The translation appears separately from the original with its model, destination language and source identity. Its SHA-256 describes the submitted text, not a native evidence digest. It does not replace a fact, memory, responsibility document or source record. Changing the source, project, model or language invalidates the prior result; errors remain visible and permit a fresh attempt. Provider output still requires review.
+
 ### Inspect facts and their authority
 
 Fact details label **Authority**, **Authoring state**, **Source freshness** and **Proof** separately. Fact rows

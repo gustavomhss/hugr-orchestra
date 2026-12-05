@@ -392,6 +392,8 @@ a checkpoint. An empty PR history stays compact.
 
 The first memory actions are **Preview this checkpoint** and **Preview current memory**. Keep the stopping point and primary preview action in the initial 390px reading. **Open Activity** is a persistent local action; task-related records preserve the actual agent/task filters. The original-language disclosure identifies recorded text without guessing its language or translating evidence in place. Escape closes the compact agent choices and returns focus to their toggle.
 
+Optional translation lives inside that disclosure. Require an explicit model, destination language and request; explain the temporary session and its configured start actions. Render the translation separately, retaining the original text and source identity. Label the submitted-text SHA-256 distinctly from native evidence digests. Cancel returns focus to the persistent retry control; a source, project, model or language change invalidates the result. Never write generated translation back as fact or memory.
+
 **Activity.** Categories and filters share a tool area. Below 600px, the filter summary shows the active-filter count and opens the existing controls without resetting their values. Each record reads in this order: identity and time,
 result and reason, contextual session/paths/scope, available actions, then receipt or origin. Delivery records
 label recorded work, decisions, trade-offs, risks and open items only when supplied. Date presentation is
@@ -435,6 +437,8 @@ the inspector and target disclosure state this distinction and expose the exact 
 List presentation uses comparable rows; every map detail level retains object names. Missing functional purpose has its own message and source action. Fact search remains visible, state/authority controls share a disclosure with their current values, and repeated introductory statistics sit in About these facts. Technical codes and exact IDs are available through labeled keyboard-accessible disclosures/copy actions. Counts in map, query and impact describe the known reading and state the consequence of partial coverage.
 
 Source reading leads with filename, recorded revision and current code, with complete identities below. Its desktop panel uses the local 560–920px source width range; at workspace widths of 1050px or less it occupies the content area while preserving the underlying view. The current-file note remains beside the code. A query result folds the original question into a disclosure and keeps its evidence before secondary controls. First-reading evidence is recorded before capture framing or scrolling.
+
+The query result also exposes its full scope path in a labeled disclosure and avoids repeating the already visible query mode. Compact result padding must leave the first claim fully visible at 390px while the partial-coverage explanation stays beside the count.
 
 **Narrow layouts and continuity.** Below 580px, Atlas navigation presents the current section in a 44px-minimum control; its expanded destinations use the existing links inside a scroll region capped at 60dvh. Escape and destination selection restore focus to the control. The breadcrumb uses the section and readable scope name; full scope and preparation target remain distinct in the context details. The local geometry tokens are `--atw-nav-compact-height` and `--atw-nav-menu-limit`. At a Memory container width of 760px or below, selection shows the reader
 with Back to the filtered list; at 520px, agent choices and record groups stack further. Activity records become

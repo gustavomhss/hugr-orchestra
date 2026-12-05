@@ -141,6 +141,12 @@ export function AtlasNativeHistory(props: {
                               </For>
                             </dl>
                           </Show>
+                          <RecordedContentNote content={{
+                            text: [delivery?.shipped || record.text, delivery?.decisions, delivery?.tradeoffs,
+                              delivery?.risks, delivery?.openThreads].filter(Boolean).join("\n\n"),
+                            origin: { id: record.eventId, label: kind(record.kind),
+                              manifestId: props.model.R.readManifest?.manifestId },
+                          }} />
                           <Show when={record.scope || memoryTaskId(record.entry)}>
                             <dl class="atk-event-context">
                               <Show when={record.scope}>

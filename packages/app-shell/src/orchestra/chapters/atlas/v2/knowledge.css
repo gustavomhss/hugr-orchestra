@@ -91,6 +91,54 @@
   outline: var(--atm-focus, 2px) solid var(--mx-blue);
   outline-offset: var(--atm-focus-offset, 3px);
 }
+.atk-translation-options { margin-block-start: var(--atw-control-gap, 12px); }
+.atk-translation-options > summary,
+.atk-translation-identity > summary { cursor: pointer; }
+.atk-translation-options > summary:focus-visible,
+.atk-translation-identity > summary:focus-visible,
+.atk-translation select:focus-visible {
+  outline: var(--atm-focus, 2px) solid var(--mx-blue);
+  outline-offset: var(--atm-focus-offset, 3px);
+}
+.atk-translation {
+  display: grid;
+  gap: var(--atw-control-gap, 12px);
+  min-inline-size: 0;
+  margin-block-start: var(--atw-control-gap, 12px);
+  padding: var(--atw-control-gap, 12px);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+  color: var(--mx-strong);
+}
+.atk-translation :is(p, h3, h4) { margin: 0; }
+.atk-translation p {
+  max-inline-size: var(--atk-reading-width, 76ch);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.65;
+}
+.atk-translation-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--atw-control-gap, 12px);
+  min-inline-size: 0;
+}
+.atk-translation-fields .atk-select { flex: 1 1 220px; min-inline-size: 0; }
+.atk-translation-fields select { inline-size: 100%; max-inline-size: 100%; }
+.atk-translation-result { display: grid; gap: var(--atw-control-gap, 12px); min-inline-size: 0; }
+.atk-translation-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.75;
+  padding-block: var(--atw-control-gap, 12px);
+}
+.atk-translation-identity dl { display: grid; gap: 4px; min-inline-size: 0; margin-block: 12px; }
+.atk-translation-identity dt { color: var(--mx-dim); margin-block-start: 8px; }
+.atk-translation-identity dd { margin: 0; overflow-wrap: anywhere; }
+.atk-translation-identity code { overflow-wrap: anywhere; word-break: break-word; }
+.atk-translation .atk-translation-error { color: var(--mx-bad); }
 .atk-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

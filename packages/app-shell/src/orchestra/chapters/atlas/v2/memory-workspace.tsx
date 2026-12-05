@@ -498,7 +498,15 @@ export function AtlasMemoryWorkspace(
                                     <p class="atk-footnote">{language.t("orchestra.atlas.knowledge.resumeUnavailable")}</p>
                                   </Show>
                                 </section>
-                                <RecordedContentNote />
+                                <RecordedContentNote content={{
+                                  text: [record().stoppedAt, ...record().attempted, ...record().failedWith, record().lesson]
+                                    .filter(Boolean).join("\n\n"),
+                                  origin: {
+                                    id: record().eventId || record().ref || entry().taskId,
+                                    label: entry().taskId,
+                                    manifestId: props.model.R.readManifest?.manifestId,
+                                  },
+                                }} />
                                 <dl class="atk-record-fold">
                                   <div>
                                     <dt>{language.t("orchestra.atlas.memory.fold.tried")}</dt>
@@ -597,7 +605,14 @@ export function AtlasMemoryWorkspace(
                     <span>{language.plural("orchestra.atlas.memory.rules", rules().length, { n: rules().length })}</span>
                   </div>
                   <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.rulesDescription")}</p>
-                  <RecordedContentNote />
+                  <RecordedContentNote content={{
+                    text: rules().map((rule) => rule.rule).join("\n\n"),
+                    origin: {
+                      id: memoryRead()?.digest || member(),
+                      label: language.t("orchestra.atlas.memory.project.rules"),
+                      manifestId: props.model.R.readManifest?.manifestId,
+                    },
+                  }} />
                   <For
                     each={rules()}
                     fallback={

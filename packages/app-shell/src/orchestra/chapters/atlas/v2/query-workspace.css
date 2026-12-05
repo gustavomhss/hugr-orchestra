@@ -7,6 +7,9 @@
 }
 .atq-question-details > summary { cursor: pointer; }
 .atq-question-details > p { color: var(--mx-strong); white-space: pre-wrap; overflow-wrap: anywhere; }
+.atq-scope-details { margin-block-start: var(--atw-context-padding); color: var(--mx-dim); font-size: var(--atv-control); line-height: 1.5; }
+.atq-scope-details > summary { cursor: pointer; }
+.atq-scope-details code { overflow-wrap: anywhere; }
 .atq-known-results {
   margin-block-start: var(--atw-context-padding);
   color: var(--mx-dim);
@@ -59,4 +62,8 @@
   .atq-library { padding-inline: 18px; }
   .atq-result-actions { margin-inline: 18px; }
   .atq-notice { margin-inline: 18px !important; }
+}
+@container atlas-frame (max-width: 600px) {
+  .atq-workspace .atv-query-page.has-result .atv-answer { margin-block-start: 12px; padding: 16px; }
+  .atq-workspace .atv-query-page.has-result .atv-answer > .atv-read-context { margin-block: 12px; }
 }

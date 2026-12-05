@@ -41,6 +41,10 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     })
 
     const publication = ownership.getByRole("button", { name: "Preparar arquivos locais", exact: true })
+    const identities = ownership.locator(".atv-ownership-scope-details")
+    await expect(ownership.locator("[data-ownership-context-target]")).toHaveAttribute("data-ownership-context-target", SYNTHETIC.scope)
+    await expect(ownership.locator("[data-ownership-context-target]")).toContainText("Em leitura: atlas-route.ts · Alvo do contexto: atlas")
+    await identities.locator("summary").press("Enter")
     const territory = ownership.getByRole("button", { name: "Declarar território", exact: true })
     await expect(publication).toBeVisible()
     await expect(publication).toBeEnabled()
@@ -151,6 +155,12 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
       impact: SYNTHETIC.anchor,
     })
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+    const prepareCount = fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare").length
+    await ownership.getByRole("button", { name: "Usar como alvo do contexto", exact: true }).press("Enter")
+    await expect(ownership.getByRole("heading", { level: 2, name: "atlas-route.ts", exact: true })).toBeFocused()
+    await expect(ownership.locator("[data-ownership-context-target]")).toHaveAttribute("data-ownership-context-target", SYNTHETIC.anchor)
+    h.identities({ own: SYNTHETIC.anchor, target: SYNTHETIC.anchor, scope: SYNTHETIC.scope, prepare: SYNTHETIC.anchor })
+    expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(prepareCount)
     h.journeys.push("ownership-context-publication")
     h.journeys.push("next-action-keyboard-navigation-without-host-posts")
     h.healthy(["ownership-actions", "preparation-next-action-entry", "ownership-publication-preview", "ownership-next-action-keyboard"])

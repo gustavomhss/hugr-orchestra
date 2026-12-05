@@ -218,8 +218,10 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await expect(panel.getByRole("heading", { name: fact.file.split("/").at(-1)!, exact: true })).toBeVisible()
             await expect(panel.locator("code[data-source-path]")).toHaveText(fact.file)
             await expect(panel.locator(".atw-source-data code")).toHaveText([
+              fact.file,
               fact.derivedAt,
               corpus.snapshot.readManifest.manifestId,
+              fact.key,
             ])
             const query = new URL(page.url()).searchParams
             expect(query.get("source")).toBe(fact.key)

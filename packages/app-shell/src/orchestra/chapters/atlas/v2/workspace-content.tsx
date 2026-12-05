@@ -11,7 +11,7 @@ import {
   type ParentProps,
   type Resource,
 } from "solid-js"
-import { useLanguage } from "@/context/language"
+import { useLanguage } from "../../../../context/language"
 import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
 import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import { useAtlas } from "../atlas-context"
@@ -239,10 +239,16 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
               <AtlasOwnershipDocument
                 onInspectImplementation={() => atlas.go(investigationHref(props.route, "explore", {
                   surface: "screens", screen: "orchestra:chapter:atlas", screenSection: "ownership", screenMap: undefined,
+                  own: props.ownId(),
                 }))}
                 loading={props.own.loading}
                 preparationOpen={props.panel() && props.route.query.preparationOpen === "1"}
                 scope={owned().scope}
+                contextTarget={{
+                  id: props.context().preparationTarget,
+                  title: props.current().nodes.get(props.context().preparationTarget)?.title ?? props.context().preparationTarget,
+                }}
+                onUseContextTarget={() => atlas.setQuery({ target: props.ownId() })}
                 scopeControl={
                   <select
                     aria-label={language.t("orchestra.atlas.v2.scope")}
@@ -250,10 +256,10 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
                     onChange={(event) => props.onOpenOwnership(event.currentTarget.value)}
                   >
                     <For each={owned().breadcrumbs}>
-                      {(entry) => <option value={entry.id}>{entry.path === "." ? entry.title : entry.path}</option>}
+                      {(entry) => <option value={entry.id}>{entry.path === "." ? entry.title : entry.path.split("/").slice(-2).join("/")}</option>}
                     </For>
                     <For each={owned().inside}>
-                      {(entry) => <option value={entry.id}>{entry.path}</option>}
+                      {(entry) => <option value={entry.id}>{entry.path.split("/").slice(-2).join("/")}</option>}
                     </For>
                   </select>
                 }

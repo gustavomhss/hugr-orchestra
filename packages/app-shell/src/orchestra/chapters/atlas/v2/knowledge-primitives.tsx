@@ -1,4 +1,5 @@
 import { For, Show, type JSX } from "solid-js"
+import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import type { AtlasFact } from "../atlas-model"
 import type { AtlasViewProps } from "../views"
@@ -7,6 +8,8 @@ import type { AtlasIconName } from "../kit/icons"
 import { knowledgeAuthorityLabel, knowledgeState } from "./knowledge-data"
 import { FactConfidence } from "./fact-confidence"
 import type { AtlasSourceReference } from "./types"
+import { OriginalContentTranslation } from "./original-content-translation"
+import type { OriginalContentSource } from "./original-content-translation-data"
 import "./atlas-v2.css"
 import "./knowledge.css"
 
@@ -64,15 +67,28 @@ export function KnowledgeEmpty(props: {
   )
 }
 
-export function RecordedContentNote() {
+export function RecordedContentNote(props: { content?: OriginalContentSource }) {
   const language = useLanguage()
+  const [state, setState] = createStore({ open: false, translation: false })
   return (
-    <details class="atk-source-language" data-atlas-original-content>
+    <details class="atk-source-language" data-atlas-original-content onToggle={(event) => {
+      setState("open", event.currentTarget.open)
+      if (!event.currentTarget.open) setState("translation", false)
+    }}>
       <summary>
         <Icon name="info" />
         {language.t("orchestra.atlas.knowledge.sourceLanguage")}
       </summary>
       <p>{language.t("orchestra.atlas.knowledge.sourceLanguageNote")}</p>
+      <Show when={props.content?.text.trim()}>
+        <details class="atk-translation-options" data-atlas-translation-options open={state.translation}
+          onToggle={(event) => setState("translation", event.currentTarget.open)}>
+          <summary>{language.t("orchestra.atlas.knowledge.translationOpen")}</summary>
+          <Show when={state.open && state.translation && props.content}>
+            {(content) => <OriginalContentTranslation content={content()} />}
+          </Show>
+        </details>
+      </Show>
     </details>
   )
 }

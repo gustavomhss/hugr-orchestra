@@ -287,11 +287,19 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         await expect(range).not.toHaveText(before)
       }
       const card = results.locator(`article[data-node-id="${path}"]`)
+      const purposeSources = [...snapshot.facts, ...snapshot.candidates].filter((fact) =>
+        fact.slot === "definition" && (fact.file === path || fact.scope === path),
+      )
+      expect(purposeSources, "C01 has no purpose declaration in the native evaluation source").toEqual([])
       await expect(card).toHaveCount(1)
-      await expect(card.locator(".atv-node-purpose")).toHaveCount(0)
+      const missingPurpose = card.locator(".atv-node-purpose-missing")
+      await expect(missingPurpose).toHaveText("Finalidade não registrada")
+      await expect(missingPurpose).toBeVisible()
+      await expect(card.locator(".atv-node-purpose:not(.atv-node-purpose-missing)")).toHaveCount(0)
       await expect(card.locator("code.atv-node-path")).toHaveText(path)
-      purposePreparation.resultFallback = { kind: "name-and-path", title: await card.locator(".atv-node-title > strong").innerText(),
-        path: await card.locator("code.atv-node-path").innerText(), purposeDeclarationDisplayed: false }
+      purposePreparation.resultFallback = { kind: "name-path-and-explicit-purpose-gap", title: await card.locator(".atv-node-title > strong").innerText(),
+        path: await card.locator("code.atv-node-path").innerText(), purposeDeclarationDisplayed: false,
+        purposeSourceCount: purposeSources.length, missingPurposeText: await missingPurpose.innerText() }
       await card.locator("button.atv-node-select").click()
       const object = inspector(path)
       await expect(object).toHaveAttribute("data-selected-id", path)
@@ -301,11 +309,15 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       await expect(fallback).toHaveText("Esta leitura não retornou uma declaração de finalidade para o objeto.")
       await fallback.scrollIntoViewIfNeeded()
       await expect(fallback).toBeVisible()
+      const investigateSource = purpose.getByRole("button", { name: "Investigar na fonte", exact: true })
+      await expect(investigateSource).toBeVisible()
+      await expect(investigateSource).toBeEnabled()
       purposePreparation.purposeDeclaration = "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE"
       purposePreparation.purposeFallback = await fallback.innerText()
+      purposePreparation.sourceFallbackAction = await investigateSource.innerText()
       await captureT1("c01-purpose-fallback")
-      await object.getByRole("button", { name: "Fontes", exact: true }).click()
-      await object.getByRole("button", { name: `Abrir fonte: ${path}`, exact: true }).click()
+      await investigateSource.focus()
+      await investigateSource.press("Enter")
       const identity = sourcePanel.locator("details[data-source-identity]")
       await identity.locator("summary").focus()
       await identity.locator("summary").press("Enter")

@@ -25,9 +25,12 @@ export function AtlasOwnershipDocument(
     onPublish?: () => void
     onManage?: () => void
     onInspectImplementation?: () => void
+    contextTarget?: { id: string; title: string }
+    onUseContextTarget?: () => void
   },
 ) {
   const language = useLanguage()
+  let scopeHeading: HTMLHeadingElement | undefined
   const evidenceLabel = (state: "verified" | "unknown" | "unavailable") =>
     language.t(
       state === "verified"
@@ -127,11 +130,30 @@ export function AtlasOwnershipDocument(
             <div class="atv-ownership-identity">
               <div class="atv-ownership-target">
                 <NodeKind node={props.scope} />
-                <h2>{props.scope.title}</h2>
+                <h2 ref={scopeHeading} tabIndex={-1}>{props.scope.title}</h2>
               </div>
+              <Show when={props.contextTarget}>
+                {(target) => <p class="atv-ownership-reading-target" data-ownership-context-target={target().id}>
+                  {language.t("orchestra.atlas.ownership.document.readingTargets", {
+                    object: props.scope.title, target: target().title,
+                  })}
+                </p>}
+              </Show>
               <details class="atv-ownership-scope-details">
                 <summary>{language.t("orchestra.atlas.ownership.document.scopeDetails")}</summary>
                 <code class="atv-ownership-path">{props.scope.path}</code>
+                <Show when={props.contextTarget}>
+                  {(target) => <div class="atv-ownership-context-detail">
+                    <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                    <code>{target().id}</code>
+                    <Show when={props.onUseContextTarget && target().id !== props.scope.id}>
+                      <Btn icon="pin" label={language.t("orchestra.atlas.v2.prepare.use")} onClick={() => {
+                        props.onUseContextTarget?.()
+                        queueMicrotask(() => scopeHeading?.focus({ preventScroll: true }))
+                      }} />
+                    </Show>
+                  </div>}
+                </Show>
                 <Show when={props.onManage}>
                   <Btn
                     label={language.t("orchestra.atlas.sheets.territory.title")}

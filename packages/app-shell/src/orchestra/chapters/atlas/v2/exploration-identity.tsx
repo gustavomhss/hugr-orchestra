@@ -1,6 +1,6 @@
 import { createEffect, Show } from "solid-js"
 import { createStore } from "solid-js/store"
-import { useLanguage } from "@/context/language"
+import { useLanguage } from "../../../../context/language"
 
 // The displayed identity is also the copied value. Short reading labels never replace it.
 export function AtlasIdentityValue(props: { label: string; value: string; sourcePath?: boolean }) {

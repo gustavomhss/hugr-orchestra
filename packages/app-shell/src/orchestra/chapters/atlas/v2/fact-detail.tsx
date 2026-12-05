@@ -34,7 +34,7 @@ export function AtlasFactDetail(props: {
         props.fact.kind === "candidate" ? "orchestra.atlas.v2.fact.candidate" : "orchestra.atlas.workspace.factContext",
       )}</span>
       <h2>{props.fact.claim}</h2>
-      <RecordedContentNote />
+      <RecordedContentNote content={{ text: props.fact.claim, origin: reference() }} />
       <FactConfidence fact={props.fact} />
       <p class="atv-fact-confidence-note">{language.t("orchestra.atlas.workspace.factConfidenceNote")}</p>
       <details class="atk-fact-help">

@@ -28,13 +28,13 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
     await expect(memory.getByText("Original language preserved", { exact: true })).toBeVisible()
     const original = memory.locator("[data-atlas-original-content]")
-    await original.locator("summary").click()
+    await original.locator(":scope > summary").click()
     await expect(original).toHaveAttribute("open", "")
     await expect(original.getByText(
       "Memory and evidence are shown as recorded. Changing the interface language does not translate this content.",
       { exact: true },
     )).toBeVisible()
-    await original.locator("summary").click()
+    await original.locator(":scope > summary").click()
     await h.capture("english-default-memory", memory)
 
     await memory.getByRole("button", { name: "Task memory", exact: true }).click()
@@ -107,6 +107,14 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
       const settings = page.getByRole("dialog")
       await expect(settings).toBeVisible()
       const language = settings.locator('[data-action="settings-language"] [data-component="select-v2"]')
+      await language.click()
+      await expect(page.getByRole("option", { name: "Português (Brasil)", exact: true })).toBeVisible()
+      await page.keyboard.press("Escape")
+      await expect(page.getByRole("listbox")).toHaveCount(0)
+      await expect(settings).toBeVisible()
+      await expect(language).toHaveAttribute("aria-expanded", "false")
+      await expect(language).toBeFocused()
+      await expect(page.locator("html")).toHaveAttribute("lang", "en")
       await language.click()
       await page.getByRole("option", { name: "Português (Brasil)", exact: true }).click()
       await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")

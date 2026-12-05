@@ -1,5 +1,6 @@
 // Copy owned by the Atlas ownership view (A29). Keys: orchestra.atlas.ownership.<name>, English verbatim from specs/atlas-ui/mock.
 export const ATLAS_OWNERSHIP_COPY = {
+  "orchestra.atlas.ownership.document.readingTargets": "Reading: {{object}} · Context target: {{target}}",
   "orchestra.atlas.ownership.document.scopeDetails": "Full scope path and settings",
   "orchestra.atlas.ownership.document.filesNote": "About local files",
   "orchestra.atlas.ownership.document.tiersNote": "T0, T1 and T2 identify the authority class recorded with a rule. Access to write is defined separately by policy.",
@@ -172,6 +173,7 @@ export const ATLAS_OWNERSHIP_COPY = {
 }
 
 export const ATLAS_OWNERSHIP_COPY_BR: Record<keyof typeof ATLAS_OWNERSHIP_COPY, string> = {
+  "orchestra.atlas.ownership.document.readingTargets": "Em leitura: {{object}} · Alvo do contexto: {{target}}",
   "orchestra.atlas.ownership.document.scopeDetails": "Caminho completo do escopo e configurações",
   "orchestra.atlas.ownership.document.filesNote": "Sobre os arquivos locais",
   "orchestra.atlas.ownership.document.tiersNote": "T0, T1 e T2 identificam a classe de autoridade registrada com uma regra. A permissão para gravar é definida separadamente pela política.",

@@ -6,7 +6,7 @@ The object being read remains separate from the investigation's **Context target
 ## Choose a file or area
 
 From the [code map](atlas-exploration.md), select a file or area and choose **Read responsibilities** in its inspector.
-The header shows the object's type and name. **Full scope path and settings** exposes its complete path and territory actions. Check that identity before reading its
+The header shows the object's type and name, followed by the object being read and the current context target. **Full scope path and settings** exposes their complete identities and territory actions. **Use as context target** explicitly changes the preparation target to this object, without changing the investigation scope or an already retained preview. Check that identity before reading its
 responsibility or briefing, particularly when several files have the same name.
 
 Use **Scope** to choose an ancestor or a direct child of the displayed area. The choices include files as well
