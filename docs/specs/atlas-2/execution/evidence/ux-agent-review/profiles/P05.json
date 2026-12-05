@@ -1,0 +1,338 @@
+{
+  "profileId": "P05",
+  "profile": {
+    "role": "Product manager internacional",
+    "languages": [
+      "inglês",
+      "português"
+    ],
+    "preferredLanguage": "inglês",
+    "technicalFamiliarity": "intermediária",
+    "productFamiliarity": "primeiro contato com Atlas; nenhum conhecimento da base",
+    "device": "desktop",
+    "evaluationMode": "agente avaliador com capturas reais; sem participante humano"
+  },
+  "openedImages": [
+    "G02",
+    "G07",
+    "G09",
+    "G11",
+    "G14",
+    "G16",
+    "G20",
+    "G24",
+    "G28",
+    "G45",
+    "G47",
+    "G50",
+    "G57",
+    "G53",
+    "G54",
+    "G55",
+    "G56",
+    "G05",
+    "G08",
+    "G33",
+    "G51",
+    "G52",
+    "G42"
+  ],
+  "firstImpression": "Parece ser um guia para entender um projeto de software, suas partes, responsáveis e impacto de mudanças. Eu começaria pela busca por finalidade ou por “Fazer uma pergunta”. “Encontrar a implementação de uma tela” também comunica uma tarefa concreta. A entrada está em português; não identifico um seletor de idioma, embora prefira inglês. “Preparar contexto”, “Alvo do contexto”, “ownership” e “checkpoint” exigem conhecimento que ainda não tenho. A navegação do produto inteiro compete com a navegação do Atlas, mas o título e os cartões deixam clara a proposta geral. Ainda não entendo a diferença entre Biblioteca, Memória e Fatos nem o efeito de preparar contexto.",
+  "firstImpressionRecordedBeforeOtherImages": true,
+  "tasks": [
+    {
+      "id": "T1",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": "Partiria da busca por finalidade em G02. Como a ajuda diz que a busca é textual, tentaria “atende chamadas do Atlas” e, se necessário, usaria Fazer uma pergunta com “What handles Atlas requests in this project?”. No mapa, investigaria o diretório server e exigiria a leitura de uma implementação ou evidência funcional antes de escolher.",
+      "foundObject": "Nenhuma implementação foi confirmada. Os objetos localizados são apenas candidatos: o diretório server e packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts.",
+      "visibleEvidence": [
+        {
+          "imageId": "G02",
+          "evidence": "Busca por nome, caminho ou finalidade declarada e ação Fazer uma pergunta."
+        },
+        {
+          "imageId": "G05",
+          "evidence": "Compositor de pergunta com Interpretar pergunta; não mostra resultado para a finalidade pedida em T1."
+        },
+        {
+          "imageIds": [
+            "G07",
+            "G08"
+          ],
+          "evidence": "Diretório server sob Consumidores, com 1 arquivo; atlas-route.ts visível, mas sua finalidade contém aviso de autoridade ausente."
+        },
+        {
+          "imageId": "G09",
+          "evidence": "Relação atlas.tsx depende de atlas-route.ts; essa dependência não comprova atendimento de chamadas."
+        },
+        {
+          "imageId": "G14",
+          "evidence": "Referência e leitura do arquivo atual atlas-route.ts, sem trecho visível que demonstre um handler de chamadas."
+        },
+        {
+          "imageId": "G33",
+          "evidence": "Resultado de outra consulta, sobre fatos de navegação, sem resposta à finalidade solicitada."
+        }
+      ],
+      "missingEvidence": [
+        "Resultado da busca ou pergunta específica de T1.",
+        "Identificação de arquivo e símbolo que atendam às chamadas do Atlas no projeto.",
+        "Evidência de implementação, rota ou vínculo funcional correspondente ao atendimento dessas chamadas.",
+        "Interação real para abrir o diretório server, pesquisar e seguir as fontes."
+      ],
+      "reason": "Os nomes dos candidatos e as relações entre arquivos não demonstram a função pedida. Como não é possível executar a busca nem abrir novos estados além das capturas, não há base para declarar sucesso ou fracasso do produto na tarefa."
+    },
+    {
+      "id": "T2",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": "Em G16, distinguiria o assunto do documento de sua implementação. Voltaria à exploração e usaria Encontrar a implementação de uma tela em G02; em Por tela, procuraria Responsibilities/Responsabilidades e seguiria a referência até o arquivo e o símbolo que montam o documento.",
+      "foundObject": "Foram encontrados o assunto atlas-route.ts, a referência synthetic-ui-briefing e o registro de capítulos packages/app-shell/src/orchestra/chapter-route.tsx. Nenhum foi confirmado como a implementação que monta o documento de G16.",
+      "visibleEvidence": [
+        {
+          "imageId": "G16",
+          "evidence": "Tela Responsabilidades, escopo atlas-route.ts e link synthetic-ui-briefing dentro do Documento de responsabilidades."
+        },
+        {
+          "imageId": "G50",
+          "evidence": "Por tela lista Atlas e Workflows; aponta chapter-route.tsx como Registro de capítulos e declara uma ligação por importação literal. A parte visível não mostra a implementação específica do documento."
+        },
+        {
+          "imageId": "G51",
+          "evidence": "Percurso explicativo referencia atlas-route.ts para preservar intenção de leitura, não para montar o documento de responsabilidades."
+        },
+        {
+          "imageId": "G52",
+          "evidence": "Percurso explicativo referencia atlas.tsx para apresentar contexto e fontes; não demonstra o gerador específico do documento."
+        }
+      ],
+      "missingEvidence": [
+        "Correspondência específica entre a subtela Responsabilidades e seu componente ou função geradora.",
+        "Leitura de código que mostre a construção do documento.",
+        "Caminho navegável e resultado da busca por Responsabilidades em Por tela.",
+        "Evidência de que synthetic-ui-briefing identifica uma implementação e não apenas uma fonte de conteúdo."
+      ],
+      "reason": "A amostra mostra o objeto descrito e referências gerais de navegação, mas não liga visualmente a tela de G16 ao código que monta seu documento. A ausência no recorte não prova ausência da capacidade no produto."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P05-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G08"
+      ],
+      "observation": "O arquivo atlas-route.ts apresenta “A fonte deste fato não registra autoridade.” tanto no cartão quanto sob o título “Finalidade”. Essa frase descreve uma limitação de metadados; não explica a função do arquivo.",
+      "impact": "Para uma PM sem conhecimento da base, o campo que deveria permitir encontrar uma implementação pela finalidade não permite decidir o que esse arquivo faz. O nome route pode induzir uma hipótese sobre chamadas que a imagem não sustenta.",
+      "recommendation": "Separar a descrição funcional do estado de autoridade. Se não houver descrição funcional, mostrar “Finalidade ainda não descrita” e uma ação para inspecionar a fonte; quando houver descrição, apresentar a afirmação funcional e sua evidência identificável.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P05-F02",
+      "severity": "alta",
+      "imageIds": [
+        "G16",
+        "G50",
+        "G51",
+        "G52"
+      ],
+      "observation": "G16 liga o documento de responsabilidades ao assunto atlas-route.ts e a synthetic-ui-briefing. A parte visível de Por tela, em G50, reconhece Atlas e Workflows em nível de capítulo. G51 e G52 referenciam navegação e espaço de trabalho, sem demonstrar a implementação que monta o documento específico de G16.",
+      "impact": "A amostra não permite distinguir com segurança o código descrito pelo documento do código que produz o documento. Não foi possível comprovar T2; isso é uma lacuna da amostra, não prova de inexistência da função no produto.",
+      "recommendation": "Oferecer na subtela uma entrada “Código que gera este documento”, com arquivo, símbolo e evidência da ligação; permitir localizar Responsabilidades como subtela em Por tela. Para validar a solução, incluir o percurso e a leitura da implementação efetivamente alcançada.",
+      "kind": "sample_gap"
+    },
+    {
+      "id": "P05-F03",
+      "severity": "média",
+      "imageIds": [
+        "G53",
+        "G54",
+        "G55",
+        "G56"
+      ],
+      "observation": "As quatro telas em inglês têm navegação e ações em inglês, mas o conteúdo decisivo permanece em português: a regra em G53, o ponto de parada em G54, a condição em G55 e a explicação do resultado em G56. Não há indicação visível de idioma original ou tradução.",
+      "impact": "Mesmo sendo bilíngue, preciso alternar a linguagem durante a decisão e não consigo distinguir imediatamente um conteúdo preservado da fonte de uma tradução incompleta da interface. A experiência em inglês deixa de ser coerente nas áreas que explicam o que ocorreu.",
+      "recommendation": "Traduzir mensagens produzidas pela interface. Para texto proveniente de regras, checkpoints e operações, preservar o original com um rótulo de idioma e oferecer tradução explicitamente identificada, sem alterar a evidência de origem.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P05-F04",
+      "severity": "média",
+      "imageIds": [
+        "G20",
+        "G54",
+        "G47"
+      ],
+      "observation": "Memória apresenta “Preparar a próxima sessão” e explica que haverá prévia, mas o botão principal diz “Retomar deste checkpoint” ou “Resume from this checkpoint”. A preparação tem uma ação posterior “Criar sessão com contexto” e uma escolha separada para iniciar o agente.",
+      "impact": "A linguagem permite duas expectativas: apenas abrir uma prévia ou iniciar trabalho. Como nova usuária, hesitaria por não saber se o primeiro botão já cria uma sessão ou aciona o agente. O efeito real do botão não foi observado.",
+      "recommendation": "Nomear a primeira ação pelo efeito imediato, por exemplo “Preview session from this checkpoint”, e reservar “Create session” e “Start agent” para os respectivos passos. Mostrar checkpoint escolhido e memória atual na revisão antes de executar.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P05-F05",
+      "severity": "média",
+      "imageIds": [
+        "G07",
+        "G16",
+        "G55"
+      ],
+      "observation": "Em Responsabilidades, o escopo é o arquivo atlas-route.ts enquanto o alvo do contexto no cabeçalho continua “atlas”. No mapa, o texto explica que inspecionar um objeto mantém o alvo e oferece “Usar como alvo do contexto”; essa explicação não aparece no mesmo nível na tela de responsabilidades.",
+      "impact": "Preciso manter mentalmente dois objetos distintos para prever o conteúdo de uma preparação. Posso esperar que a ação use o arquivo que estou lendo quando o alvo visível continua sendo o escopo atlas; nenhuma preparação incorreta foi observada.",
+      "recommendation": "Exibir junto à ação um resumo legível: “Viewing: atlas-route.ts; preparing context for: atlas”. Permitir usar o arquivo atual como alvo com uma ação explícita e repetir o alvo final no cabeçalho da prévia.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P05-F06",
+      "severity": "média",
+      "imageIds": [
+        "G53",
+        "G54",
+        "G56",
+        "G57"
+      ],
+      "observation": "Memória é uma aba principal. Na tela Atividade, a localização aparece no breadcrumb e no título, mas não há item Atividade entre as abas principais nem link visível de Memória para os resultados de operações. Tools/Ferramentas permanece como entrada genérica; seu conteúdo fechado não foi verificado.",
+      "impact": "Consigo reconhecer Atividade quando a captura já está aberta, mas não reconstruir com confiança como chegar a ela a partir da memória que pretendo retomar. A relação entre uma lembrança e a operação que a usou exige descoberta adicional.",
+      "recommendation": "Dar a Atividade uma entrada persistente no Atlas ou um item secundário claramente selecionado. Acrescentar, na memória e no checkpoint, uma ligação para operações relacionadas com os filtros apropriados.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P05-F07",
+      "severity": "média",
+      "imageIds": [
+        "G47",
+        "G56"
+      ],
+      "observation": "G47 informa que a operação não foi confirmada e pede conferir o motivo, porém “Motivo registrado” está recolhido e o botão azul “Criar sessão com contexto” permanece visível. Em G56, “Outcome not confirmed” também não identifica, no resumo, se houve recusa, falha ou apenas ausência de comprovante.",
+      "impact": "Não sei se devo corrigir a preparação, aguardar ou tentar novamente. O destaque da ação pode levar a uma tentativa sem compreender o estado anterior; não foi observada repetição de operação nem duplicação de sessão.",
+      "recommendation": "Abrir o motivo essencial por padrão quando o resultado não estiver confirmado. Mostrar estado específico, orientação concreta e rótulo correspondente para a próxima ação, distinguindo a operação anterior de uma eventual nova tentativa.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P05-F08",
+      "severity": "baixa",
+      "imageIds": [
+        "G02",
+        "G11",
+        "G53",
+        "G55",
+        "G56"
+      ],
+      "observation": "A linguagem depende de termos como ownership, Governante, Advisory, “receipt of delivery to a session”, “Reading limits”, Reads e Holds. Na atividade, os campos pedem IDs de tarefa e sessão, sem alternativa nominal visível.",
+      "impact": "Minha familiaridade técnica intermediária ajuda com arquivos e agentes, mas não explica o vocabulário próprio do Atlas. Preciso traduzir conceitos de implementação para entender regras, histórico e filtros, mesmo nas telas em inglês.",
+      "recommendation": "Usar termos orientados à tarefa, como “Project rules”, “Source limitations” e nomes de tarefas/sessões com IDs como detalhe. Dar a Holds uma explicação curta do que representa e padronizar um glossário bilíngue para os conceitos que precisem permanecer técnicos.",
+      "kind": "observed_issue"
+    }
+  ],
+  "ratings": {
+    "orientation": {
+      "score": 3,
+      "scale": "1–5",
+      "reason": "A proposta em G02 é concreta, mas as camadas de navegação, o idioma inicial em português e o vocabulário exigem adaptação."
+    },
+    "findability": {
+      "score": 2,
+      "scale": "1–5",
+      "reason": "Existem entradas úteis por pergunta e por tela, porém a finalidade de atlas-route.ts não explica sua função e nenhuma tarefa pôde ser comprovada com os estados visíveis."
+    },
+    "actionClarity": {
+      "score": 3,
+      "scale": "1–5",
+      "reason": "Gravar arquivos, abrir operação e descartar prévia têm boas explicações; retomar checkpoint, alvo da preparação e recuperação de operação não confirmada deixam dúvidas."
+    },
+    "visualHierarchyAndPolish": {
+      "score": 4,
+      "scale": "1–5",
+      "reason": "Títulos, cartões e agrupamentos são consistentes e há destaque claro para ações; os painéis laterais e as múltiplas barras competem com a leitura da evidência."
+    },
+    "readability": {
+      "score": 4,
+      "scale": "1–5",
+      "reason": "Texto principal e espaçamento são bons nas capturas desktop. Caminhos longos, metadados menores e mistura de idiomas exigem esforço adicional; não houve medição de contraste."
+    }
+  },
+  "priorities": [
+    {
+      "rank": 1,
+      "findingIds": [
+        "P05-F01",
+        "P05-F02"
+      ],
+      "priority": "Fechar a ligação entre intenção, objeto e evidência: finalidade funcional no mapa e correspondência explícita da subtela Responsabilidades à implementação que monta seu documento."
+    },
+    {
+      "rank": 2,
+      "findingIds": [
+        "P05-F03",
+        "P05-F08"
+      ],
+      "priority": "Concluir uma experiência coerente em inglês: tornar o idioma acessível, localizar mensagens da interface e identificar o idioma dos conteúdos de origem, com tradução opcional e termos claros."
+    },
+    {
+      "rank": 3,
+      "findingIds": [
+        "P05-F04",
+        "P05-F05",
+        "P05-F06",
+        "P05-F07"
+      ],
+      "priority": "Tornar previsível a passagem de memória para preparação e atividade: mostrar alvo e checkpoint, nomear cada ação pelo efeito imediato e explicar resultados não confirmados."
+    }
+  ],
+  "verdict": "Atlas comunica um valor relevante para uma PM internacional: entender o sistema e rastrear conhecimento até evidências. O acabamento visual sustenta essa proposta, e os textos que separam prévia, gravação, execução e comprovante são um ponto forte. Nesta amostra, porém, eu ainda dependeria de orientação para completar a descoberta técnica e operar memória em inglês com confiança. Recomendo uma rodada focalizada após corrigir finalidade, ligação da subtela ao código e coerência de linguagem. Não considero as tarefas comprovadas nem a experiência aprovada por uma pessoa responsável.",
+  "languageAssessment": {
+    "initialVisibleLanguage": "pt-BR em G02",
+    "defaultLanguageVerified": false,
+    "languageSelectionVerified": false,
+    "languagePersistenceVerified": false,
+    "note": "G53–G56 demonstram estados em inglês, mas não mostram como escolher o idioma. A entrada em português não comprova o idioma padrão do produto, nem falha de detecção ou persistência."
+  },
+  "strengths": [
+    {
+      "imageIds": [
+        "G02",
+        "G05"
+      ],
+      "observation": "A proposta inicial é orientada a tarefas e a pergunta pode ser conferida antes de executar uma consulta."
+    },
+    {
+      "imageIds": [
+        "G53",
+        "G54"
+      ],
+      "observation": "Agente selecionado e divisão entre Project memory e Task memory ajudam a organizar a leitura."
+    },
+    {
+      "imageIds": [
+        "G28",
+        "G56"
+      ],
+      "observation": "Abrir operação registrada tem explicação explícita de que a execução exige outra ação."
+    },
+    {
+      "imageIds": [
+        "G42",
+        "G45",
+        "G55"
+      ],
+      "observation": "A preparação indica revisão antes de gravar arquivos e a ação de gravação tem nome específico."
+    },
+    {
+      "imageIds": [
+        "G57"
+      ],
+      "observation": "A confirmação distingue arquivos locais de publicação no Git e explica que descartar a prévia não remove arquivos já gravados."
+    }
+  ],
+  "limits": [
+    "Somente REVIEW-BRIEF.md, review-index.json e as 23 imagens listadas foram usados como material.",
+    "Inspeção estática sem interação ao vivo, navegação executada, mouse, teclado ou leitor de tela.",
+    "Caminhos de tentativa são intenções do agente, não cliques observados.",
+    "As imagens incluem cenários controlados e conteúdo explicitamente sintético; não foi generalizado comportamento real a partir deles.",
+    "Nenhum código, teste, log, relatório alheio ou recurso de rede foi consultado.",
+    "Não foi medido prazo humano de 240 segundos, nem qualquer tempo de tarefa.",
+    "Nenhum aceite do responsável pelo produto foi obtido."
+  ],
+  "liveInteraction": false,
+  "humanParticipant": false,
+  "taskTimingMeasured": false
+}

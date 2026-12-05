@@ -373,8 +373,16 @@
       ".rs": 251
     },
     "catalogGranularity": "Projeto, unidade/pasta e arquivo rastreado; símbolo somente onde o índice comprova.",
-    "dependencyKinds": ["resolved", "unresolved", "dynamic"],
-    "axes": ["spatial", "territory", "dependency"],
+    "dependencyKinds": [
+      "resolved",
+      "unresolved",
+      "dynamic"
+    ],
+    "axes": [
+      "spatial",
+      "territory",
+      "dependency"
+    ],
     "extractors": {
       "configured": [
         {
@@ -389,7 +397,10 @@
         }
       ],
       "sourceAst": "TS/TSX/MTS/CTS",
-      "knownUnconfiguredPresent": ["go", "rust"],
+      "knownUnconfiguredPresent": [
+        "go",
+        "rust"
+      ],
       "qualification": "Inventário de configuração no checkout-base. scip-typescript 0.4.0 foi executado no corpus isolado de integração; a extração Python e a indexação completa do projeto de produção não foram demonstradas."
     },
     "sourcePresence": {
@@ -414,7 +425,10 @@
       "status": "PASS",
       "owner": "Coordenação",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": ["SRC-PROFILE", "SRC-PORTS"],
+      "evidence": [
+        "SRC-PROFILE",
+        "SRC-PORTS"
+      ],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -428,7 +442,11 @@
       "status": "PASS",
       "owner": "Contratos",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": ["SRC-ROUTES", "SRC-PORTS", "SRC-GAPS"],
+      "evidence": [
+        "SRC-ROUTES",
+        "SRC-PORTS",
+        "SRC-GAPS"
+      ],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -462,7 +480,10 @@
       "status": "PASS",
       "owner": "Contratos",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": ["SRC-PORTS", "SRC-GAPS"],
+      "evidence": [
+        "SRC-PORTS",
+        "SRC-GAPS"
+      ],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -476,7 +497,9 @@
       "status": "PASS",
       "owner": "Integração do host",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": ["SRC-HOST"],
+      "evidence": [
+        "SRC-HOST"
+      ],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -490,7 +513,11 @@
       "status": "PASS",
       "owner": "Exploração",
       "preparationStatus": "ACCEPTED_BOUNDED_LAYOUT_DECISION",
-      "evidence": ["BASELINE-CHECKOUT", "BROWSER4-CAPTURE", "LAYOUT-DECISION"],
+      "evidence": [
+        "BASELINE-CHECKOUT",
+        "BROWSER4-CAPTURE",
+        "LAYOUT-DECISION"
+      ],
       "remaining_work": null,
       "review": {
         "reviewer": "/root",
@@ -504,7 +531,11 @@
       "status": "PASS",
       "owner": "Validação",
       "preparationStatus": "ACCEPTED_PROTOCOL_AND_CORPUS",
-      "evidence": ["SRC-CI", "SRC-CAPTURE-HARNESS", "INTEGRATION-CORPUS"],
+      "evidence": [
+        "SRC-CI",
+        "SRC-CAPTURE-HARNESS",
+        "INTEGRATION-CORPUS"
+      ],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -519,7 +550,11 @@
       "status": "PASS",
       "owner": "UX e exploração",
       "preparationStatus": "ACCEPTED_CAPTURED_SLICE",
-      "evidence": ["SRC-CAPTURE-HARNESS", "BROWSER4-CAPTURE", "BROWSER5-CAPTURE"],
+      "evidence": [
+        "SRC-CAPTURE-HARNESS",
+        "BROWSER4-CAPTURE",
+        "BROWSER5-CAPTURE"
+      ],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/atlas_experience",
@@ -1097,36 +1132,70 @@
   "hostContracts": [
     {
       "id": "prepare",
-      "inputs": ["projectId", "ReadManifest", "preparationTarget", "scope"],
+      "inputs": [
+        "projectId",
+        "ReadManifest",
+        "preparationTarget",
+        "scope"
+      ],
       "existingPort": "/api/atlas/own; buildOwnExport",
-      "outputs": ["pack/artefatos preparados", "fontes/limites", "digest"],
+      "outputs": [
+        "pack/artefatos preparados",
+        "fontes/limites",
+        "digest"
+      ],
       "authority": "Atlas",
       "remainingWork": "Adaptar pacote de investigação sem confundir preparação com entrega.",
       "wp": "AT2-ORQ-CONTEXT"
     },
     {
       "id": "validate",
-      "inputs": ["artefatos", "sourceRevision", "âncoras", "cobertura"],
+      "inputs": [
+        "artefatos",
+        "sourceRevision",
+        "âncoras",
+        "cobertura"
+      ],
       "existingPort": "verifyHostContext",
-      "outputs": ["resultado de verificação e motivos"],
+      "outputs": [
+        "resultado de verificação e motivos"
+      ],
       "authority": "Verificador de contexto",
       "remainingWork": "Expor resultado distinto de snapshot READY na UI.",
       "wp": "AT2-ORQ-PUBLISH"
     },
     {
       "id": "publish",
-      "inputs": ["artefatos preparados", "escopo/revisão esperados", "efeitos autorizados", "operationId"],
+      "inputs": [
+        "artefatos preparados",
+        "escopo/revisão esperados",
+        "efeitos autorizados",
+        "operationId"
+      ],
       "existingPort": "buildOwnExport + materialize-own-snapshot.mjs; ponte de produto ausente",
-      "outputs": ["recibo por etapa", "estado concluído/recusado/incerto"],
+      "outputs": [
+        "recibo por etapa",
+        "estado concluído/recusado/incerto"
+      ],
       "authority": "Host para efeitos; Atlas para preparação",
       "remainingWork": "Materializar/gravar/commit/branch/PR como efeitos separados e reconciliáveis.",
       "wp": "AT2-ORQ-PUBLISH"
     },
     {
       "id": "resume",
-      "inputs": ["operationId", "mode", "origin", "memoryManifestId", "governanceManifestId", "preparedDigest"],
+      "inputs": [
+        "operationId",
+        "mode",
+        "origin",
+        "memoryManifestId",
+        "governanceManifestId",
+        "preparedDigest"
+      ],
       "existingPort": "respawnBrief; createNativeMemory.resolveFold/listResumable; ponte de produto ausente",
-      "outputs": ["sessão e entrega ligadas ao operationId", "motivo de retenção/recusa"],
+      "outputs": [
+        "sessão e entrega ligadas ao operationId",
+        "motivo de retenção/recusa"
+      ],
       "authority": "Memória Atlas + host de sessões",
       "remainingWork": "Resolver tentativa/evento/arquivo, separar origin-bound de current-memory, reconciliar sem duplicação.",
       "wp": "AT2-ORQ-RESUME"
@@ -1149,7 +1218,10 @@
         "height": 900
       }
     ],
-    "themes": ["light", "dark"],
+    "themes": [
+      "light",
+      "dark"
+    ],
     "plannedCaptures": 12,
     "locale": "pt-BR",
     "dpr": 1,
@@ -1161,7 +1233,9 @@
       "Validar teclado e foco; inspeção humana independente das imagens.",
       "Estado degradado real é evidência desse estado, não substitui a fatia B08 completa."
     ],
-    "evidence": ["BROWSER5-CAPTURE"],
+    "evidence": [
+      "BROWSER5-CAPTURE"
+    ],
     "completedPrimaryCaptures": 12,
     "completedSupplementaryCaptures": 2,
     "reviewedCaptures": 14,
@@ -1170,55 +1244,162 @@
     "closedFinding": "Browser4 escondia as afirmações abaixo do viewport inicial. Browser5 mostra o primeiro fato e fonte completos nas quatro respostas, com Editar consulta visível."
   },
   "findabilityProtocol": {
-    "status": "ACCEPTED_PROTOCOL",
-    "corpus": [
+    "protocolRevision": "AT2-UX-FIND-R2",
+    "status": "AGENT_REVIEW_COMPLETED",
+    "plannedReviews": 5,
+    "completedReviews": 5,
+    "reviewResult": "COMPLETE_WITH_FINDINGS",
+    "authorization": {
+      "source": "Explicit user instruction in the working conversation, before the five reviews",
+      "instruction": "validacao com 5 pessoas voce faz com 5 agents diferentes, cada um com um profile diferente",
+      "authorizedChange": "Replace five human participants with five distinct agents, each with a different profile.",
+      "operationalAdaptation": "This execution used independent fresh-context agents to inspect static screenshot samples. This scope is an operational adaptation to the available captures; it is not attributed to the user as approval of T1/T2 or a change to their technical target.",
+      "technicalTaskCriteriaChanged": false
+    },
+    "mode": "STATIC_AGENT_REVIEW",
+    "reviewReport": "UX-AGENT-REVIEW.md",
+    "evaluationRecord": "evidence/ux-agent-review/evaluation.json",
+    "galleryManifest": "evidence/ux-agent-review/gallery-manifest.json",
+    "availableOriginalImages": 57,
+    "productSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "publishedIntegration": "6cdc9b1ed5c7d3a391fd31c2ae5e95ed528e9b34",
+    "sourceBoundary": "Use each image's provenance in the gallery manifest. Native evidence from 02b894b825caf5f962f161528f79fc1a3831744a retains its explicit reuse scope; the gallery is not a claim that every image was captured on the final merge.",
+    "profiles": [
       {
-        "path": "packages/server/src/handlers/atlas.ts",
-        "purpose": "Atender chamadas Atlas no Location do projeto.",
-        "caseType": "nome técnico",
-        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+        "id": "P01",
+        "profile": "Negócio",
+        "imagesInspected": 19,
+        "report": "evidence/ux-agent-review/profiles/P01.md",
+        "record": "evidence/ux-agent-review/profiles/P01.json"
       },
       {
-        "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
-        "purpose": "Compor a superfície de leitura e escrita Atlas.",
-        "caseType": "homônimo index.ts 1",
-        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+        "id": "P02",
+        "profile": "Desenvolvimento",
+        "imagesInspected": 21,
+        "report": "evidence/ux-agent-review/profiles/P02.md",
+        "record": "evidence/ux-agent-review/profiles/P02.json"
       },
       {
-        "path": "modules/atlas/packages/index/src/index.ts",
-        "purpose": "Exportar a superfície pública do índice Atlas.",
-        "caseType": "homônimo index.ts 2",
-        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+        "id": "P03",
+        "profile": "Liderança técnica",
+        "imagesInspected": 25,
+        "report": "evidence/ux-agent-review/profiles/P03.md",
+        "record": "evidence/ux-agent-review/profiles/P03.json"
       },
       {
-        "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
-        "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
-        "caseType": "componente compartilhado",
-        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+        "id": "P04",
+        "profile": "Legibilidade e teclado",
+        "imagesInspected": 32,
+        "report": "evidence/ux-agent-review/profiles/P04.md",
+        "record": "evidence/ux-agent-review/profiles/P04.json"
       },
       {
-        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
-        "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
-        "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
-        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
-      },
-      {
-        "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
-        "purpose": "Permitir começar pelo documento de ownership.",
-        "caseType": "entrada por tela",
-        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+        "id": "P05",
+        "profile": "Internacional",
+        "imagesInspected": 23,
+        "report": "evidence/ux-agent-review/profiles/P05.md",
+        "record": "evidence/ux-agent-review/profiles/P05.json"
       }
     ],
-    "plannedSessions": 5,
-    "completedSessions": [],
-    "tasks": [
-      "Encontrar parte pela finalidade sem caminho/ID/unidade fornecidos.",
-      "Partir de tela reconhecível até implementação e evidência."
+    "independentFreshContexts": true,
+    "humanRequirementActive": false,
+    "historicalHumanSessionsCompleted": 0,
+    "humanOutcomesClaimed": false,
+    "taskResults": {
+      "T1": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "T2": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+    },
+    "individualTaskResults": {
+      "total": 10,
+      "resultForAll": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+    },
+    "taskSuccessRate": null,
+    "elapsedSeconds": null,
+    "interactiveSuccess": null,
+    "interactionObserved": false,
+    "keyboardInteractionObserved": false,
+    "findingDisposition": "Open findings are tracked separately in the linked review and evaluation; completing five reviews does not close them.",
+    "ownerVisualAcceptance": "USER_REJECTED / OPEN",
+    "globalAcceptance": "NOT_GRANTED",
+    "evaluationStatus": "AGENT_REVIEW_COMPLETED",
+    "completionRule": "Five independent profile reviews and their synthesis are recorded. This completes the agent-review round only; it does not establish the historical interactive criterion or close visual acceptance.",
+    "protocolHistory": [
+      {
+        "contractRevision": "AT2-R1",
+        "sourceCommit": "6cdc9b1ed5c7d3a391fd31c2ae5e95ed528e9b34",
+        "humanSessionsCompleted": 0,
+        "disposition": "Original native corpus, human task criterion and sessions preserved; five-human collection is not an active blocker.",
+        "protocol": {
+          "status": "ACCEPTED_PROTOCOL",
+          "corpus": [
+            {
+              "path": "packages/server/src/handlers/atlas.ts",
+              "purpose": "Atender chamadas Atlas no Location do projeto.",
+              "caseType": "nome técnico",
+              "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+            },
+            {
+              "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+              "purpose": "Compor a superfície de leitura e escrita Atlas.",
+              "caseType": "homônimo index.ts 1",
+              "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+            },
+            {
+              "path": "modules/atlas/packages/index/src/index.ts",
+              "purpose": "Exportar a superfície pública do índice Atlas.",
+              "caseType": "homônimo index.ts 2",
+              "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+              "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
+              "caseType": "componente compartilhado",
+              "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+              "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+              "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+              "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+              "purpose": "Permitir começar pelo documento de ownership.",
+              "caseType": "entrada por tela",
+              "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+            }
+          ],
+          "plannedSessions": 5,
+          "completedSessions": [],
+          "tasks": [
+            "Encontrar parte pela finalidade sem caminho/ID/unidade fornecidos.",
+            "Partir de tela reconhecível até implementação e evidência."
+          ],
+          "pass": "Ao menos 4/5 participantes por tarefa, até 240 segundos, sem orientação, objeto/evidência corretos.",
+          "record": [
+            "tempo",
+            "intervenções",
+            "confusões",
+            "objeto e evidência encontrados"
+          ],
+          "qualification": "Amostra formativa. Validar o caso sem fato sobre projeção legível; fonte ausente não prova ausência de fato.",
+          "evaluationStatus": "PENDING_LATER_WORK_PACKAGES"
+        }
+      }
     ],
-    "pass": "Ao menos 4/5 participantes por tarefa, até 240 segundos, sem orientação, objeto/evidência corretos.",
-    "record": ["tempo", "intervenções", "confusões", "objeto e evidência encontrados"],
-    "qualification": "Amostra formativa. Validar o caso sem fato sobre projeção legível; fonte ausente não prova ausência de fato.",
-    "evaluationStatus": "PENDING_LATER_WORK_PACKAGES"
+    "technicalTaskValidation": {
+      "status": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "participantType": "five distinct agent profiles",
+      "minimumIndividualSuccessesPerTask": 4,
+      "participantsPerTask": 5,
+      "maximumSecondsPerTask": 240,
+      "correctObjectRequired": true,
+      "correctEvidenceRequired": true,
+      "guidanceAllowed": false,
+      "criterionSatisfied": null,
+      "observedTaskTimes": null,
+      "scope": "The original task target is retained with agent participants. Completion means demonstrated individual task execution, not votes or completion of review documents. This static review does not establish the target."
+    }
   },
   "budgets": {
     "status": "FIXED_TARGETS_BASELINE_MEASURED",
@@ -1272,10 +1453,21 @@
         "territory T2 de teste",
         "draft e emit de 3 claims verificadas contra funções de origem"
       ],
-      "nativeReads": ["snapshot", "review", "own", "reasoning", "health"],
+      "nativeReads": [
+        "snapshot",
+        "review",
+        "own",
+        "reasoning",
+        "health"
+      ],
       "transport": "Bridge HTTP real passa os retornos do bundle de produção sem fabricar JSON do domínio",
       "shell": "mockOrchestraServer apenas para serviços não Atlas",
-      "notProven": ["store de produção", "host HttpApi/auth/sessões", "publicação", "entrega ao agente"],
+      "notProven": [
+        "store de produção",
+        "host HttpApi/auth/sessões",
+        "publicação",
+        "entrega ao agente"
+      ],
       "runtimeStatus": "NATIVE_INDEX_HTTP_AND_FOUR_VARIANT_JOURNEY_CONFIRMED",
       "independentVisualReview": "PASS_CAPTURED_SLICE",
       "externalObject": "Confirmado em CI: agents.tsx → atlas/atlas-route.ts, extrator real e IDs nativos; cobertura parcial preservada."

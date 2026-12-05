@@ -1,0 +1,197 @@
+{
+  "profileId": "P02",
+  "profile": "Desenvolvedor pleno recém-chegado ao projeto; sabe Git e ler código, nunca usou Atlas e não conhece esta base. Usa português e desktop; procura implementação por finalidade, quer verificar fontes sem escolher por semelhança de nomes e valoriza navegação rápida com contexto preservado.",
+  "openedImages": [
+    "G02",
+    "G07",
+    "G09",
+    "G11",
+    "G14",
+    "G16",
+    "G20",
+    "G24",
+    "G28",
+    "G45",
+    "G47",
+    "G50",
+    "G57",
+    "G01",
+    "G05",
+    "G08",
+    "G33",
+    "G27",
+    "G42",
+    "G51",
+    "G52"
+  ],
+  "firstImpression": "O Atlas parece ser um guia para entender um projeto por código, responsabilidades e evidências. Eu começaria pela busca central, escrevendo a finalidade da parte que procuro; o texto “finalidade declarada” me faz pensar que a cobertura depende do cadastro. Para uma tela conhecida, tentaria “Encontrar a implementação de uma tela”. A proposta principal é clara, mas ainda não entendo a diferença entre Biblioteca, Fatos e Mapa de código, nem se “Alvo do contexto atlas” é o mesmo projeto mostrado à esquerda. “Preparar contexto” parece gerar uma prévia para outra sessão; eu não o usaria para uma simples consulta. A navegação global e a navegação do Atlas competem um pouco, embora a busca central tenha destaque suficiente.",
+  "tasks": [
+    {
+      "id": "T1",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": [
+        "Na busca de G02, tentar a finalidade “atende às chamadas do Atlas”, variando para “requisições do Atlas” se necessário.",
+        "Se os resultados não desambiguassem a implementação, usar “Fazer uma pergunta” e conferir o escopo da consulta, como sugere G05.",
+        "Inspecionar os candidatos no mapa, verificar caminho, finalidade e relações; abrir a fonte para buscar evidência de que recebe ou encaminha chamadas."
+      ],
+      "objectFound": "Nenhuma implementação foi identificada com segurança. Os objetos visíveis relevantes são atlas-route.ts, atlas.tsx e o diretório server; são pistas, não respostas confirmadas.",
+      "visibleEvidence": [
+        "G02 oferece busca em nomes, caminhos e finalidades registradas; não mostra resultado para a finalidade solicitada.",
+        "G07 e G08 mostram atlas-route.ts em packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts, mas sua finalidade exibida é “A fonte deste fato não registra autoridade.”",
+        "G07 e G09 mostram server como consumidor do escopo. Isso demonstra uma relação declarada, sem identificar o arquivo que atende chamadas.",
+        "G11 e G33 associam atlas-route.ts à afirmação sobre preservar escopo, seleção e leitura. Essa afirmação não prova atendimento de chamadas.",
+        "G14 mostra referência registrada e leitura do arquivo atual de atlas-route.ts; o conteúdo visível não contém um trecho que comprove o papel pedido.",
+        "G51 identifica atlas-route.ts como referência para preservar a intenção da leitura; G52 referencia atlas.tsx para contexto e fontes."
+      ],
+      "missingEvidence": [
+        "Resultado da busca pela finalidade da tarefa.",
+        "Implementação específica de tratamento de chamadas, com caminho completo e símbolo ou trecho correspondente.",
+        "Ligação verificável entre a finalidade solicitada e a implementação, incluindo a revisão da fonte efetivamente lida."
+      ],
+      "doubts": "O nome atlas-route.ts pode parecer relacionado a chamadas, mas a evidência mostrada é de navegação. O nome server também não basta. Não inferi responsabilidade pelo nome nem pela posição no grafo.",
+      "reason": "O caminho de investigação é plausível, mas as capturas não permitem executar a busca ou avançar até o código necessário. A tarefa não ficou demonstrada; isso não comprova incapacidade do produto."
+    },
+    {
+      "id": "T2",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": [
+        "Partindo de G16, reconhecer que atlas-route.ts é o objeto cujas responsabilidades estão sendo lidas.",
+        "Procurar “Encontrar a implementação de uma tela”, disponível na entrada G02, e localizar Atlas em “Por tela” (G50).",
+        "Seguir a ligação do capítulo ao componente e, a partir dele, procurar a implementação que monta o Documento de responsabilidades, conferindo chamadas, imports ou uma referência explícita."
+      ],
+      "objectFound": "G16 identifica o documento synthetic-ui-briefing e o objeto atlas-route.ts. G50 identifica o capítulo Atlas. G52 mostra atlas.tsx como referência de implementação de contexto e fontes. Nenhuma dessas evidências identifica o montador do documento.",
+      "visibleEvidence": [
+        "G16 exibe “Documento de responsabilidades”, “Briefing retornado nesta leitura”, synthetic-ui-briefing e o escopo packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts.",
+        "G50 declara uma ligação da tela Atlas à implementação por importação literal no registro packages/app-shell/src/orchestra/chapter-route.tsx. O recorte não mostra o destino completo nem a cadeia até a subtela Responsabilidades.",
+        "G52 referencia packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx ao explicar contexto e fontes, sem demonstrar montagem do documento de responsabilidades.",
+        "G11 e G51 atribuem a atlas-route.ts uma responsabilidade de navegação, sem mostrar que produz o documento de G16."
+      ],
+      "missingEvidence": [
+        "Destino visível da importação do capítulo Atlas e sua ligação à subtela Responsabilidades.",
+        "Nome e caminho da implementação que efetivamente monta o documento.",
+        "Trecho, símbolo, chamada ou relação de fonte que liga o conteúdo de G16 a essa implementação."
+      ],
+      "doubts": "O arquivo sob o título Responsabilidades é o alvo da leitura; tratá-lo como implementação da própria tela confundiria conteúdo com renderização ou montagem. atlas.tsx continua sendo apenas uma pista ampla.",
+      "reason": "Existe uma entrada de navegação por tela e uma alegação de ligação ao capítulo, mas a prova necessária para a subtela e seu montador não está visível. A navegação posterior é impossível de verificar nesta amostra estática."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P02-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G07",
+        "G08",
+        "G47"
+      ],
+      "observation": "O campo “Finalidade” de atlas-route.ts e a descrição de seu cartão exibem “A fonte deste fato não registra autoridade.” Essa frase descreve a autoridade de um fato, sem informar a função do arquivo.",
+      "impact": "Para quem desconhece a base, a principal pista funcional desaparece. O nome atlas-route.ts ganha peso indevido e pode induzir a escolhê-lo para a tarefa sobre chamadas sem sustentação.",
+      "recommendation": "Exibir uma finalidade funcional identificada como tal. Quando não houver finalidade, dizer “Finalidade não informada” e manter o aviso de autoridade na área do fato ou da fonte, com sua origem.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P02-F02",
+      "severity": "alta",
+      "imageIds": [
+        "G16",
+        "G50",
+        "G52"
+      ],
+      "observation": "G16 apresenta o arquivo cuja responsabilidade é lida; G50 apresenta a ligação declarada ao capítulo Atlas; G52 referencia o componente amplo atlas.tsx. Nenhum recorte mostra a cadeia da subtela Responsabilidades até o montador do documento.",
+      "impact": "A tarefa tela para código permanece sem resposta defensável. Um desenvolvedor novo pode confundir o arquivo analisado com o arquivo que produz a análise.",
+      "recommendation": "Adicionar à amostra o percurso completo da subtela até componente, montador e trecho de fonte. Na interface, tornar essa cadeia acessível por uma ação explícita como “Código desta tela”, distinguindo o objeto analisado da implementação da tela.",
+      "kind": "sample_gap"
+    },
+    {
+      "id": "P02-F03",
+      "severity": "média",
+      "imageIds": [
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "observation": "No estado “Lista” de G08, o objeto selecionado ocupa grande parte da área, com vizinhos recortados e indicações “1 objeto acima” e “Mais 1 objeto abaixo”. Em G09, dois cartões aparecem sem sua parte superior, escondendo seus nomes. Cabeçalhos e navegações deixam a comparação concentrada em uma área interna pequena.",
+      "impact": "Comparar arquivos de nomes parecidos exige recuperar itens fora da área visível e manter mentalmente a comparação. A leitura rápida do conjunto fica prejudicada mesmo no desktop.",
+      "recommendation": "Fazer a vista Lista priorizar linhas compactas com nome, caminho e finalidade completos; manter o detalhe selecionado ao lado. Reduzir o espaço ocupado pelos cabeçalhos durante exploração ou oferecer uma apresentação ampliada mais evidente para essa tarefa.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P02-F04",
+      "severity": "média",
+      "imageIds": [
+        "G14"
+      ],
+      "observation": "A referência da fonte distingue a revisão registrada do arquivo atual, mas caminho, revisão e explicação ocupam quase toda a gaveta. O código começa no limite inferior da captura e aparece recortado; o caminho também quebra em várias linhas.",
+      "impact": "O usuário entende a ressalva de versão, mas não consegue conferir a evidência de código no mesmo campo visual. Verificar um candidato exige mais reconstrução de contexto.",
+      "recommendation": "Dar à fonte uma área larga de leitura, com caminho copiável, metadados recolhíveis e revisão sempre identificada. Ao seguir uma afirmação, abrir o trecho ou símbolo pertinente quando disponível.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P02-F05",
+      "severity": "média",
+      "imageIds": [
+        "G16",
+        "G42",
+        "G45"
+      ],
+      "observation": "A tela distingue o alvo geral atlas e o escopo atlas-route.ts. No bloco de gravação de G42, a ação diz que grava “neste projeto” e há um arquivo marcado para substituição acima. Em G45, o botão está visível sem os destinos dos arquivos. O bloco da ação não resume projeto, escopo usado e operações sobre os arquivos.",
+      "impact": "Para preparar arquivos sem alterar o alvo errado, o desenvolvedor precisa combinar informações espalhadas e recordar o que foi revisado. O escopo da leitura e o alvo geral podem ser confundidos na decisão final.",
+      "recommendation": "Manter junto à ação um resumo do projeto, escopo usado, quantidade de arquivos e destinos que serão criados ou substituídos, com acesso à diferença. Preservar a explicação explícita de que a ação grava arquivos.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P02-F06",
+      "severity": "média",
+      "imageIds": [
+        "G47",
+        "G28"
+      ],
+      "observation": "G47 mostra “A operação não foi confirmada”, deixa “Motivo registrado” recolhido e apresenta “Criar sessão com contexto” como ação principal. O texto visível não esclarece se essa ação tenta novamente, cria outra operação ou exige corrigir algo antes.",
+      "impact": "Quem valoriza o contexto preservado pode hesitar entre continuar e investigar, por não conseguir prever a relação entre a tentativa anterior e a próxima ação. Não há evidência de duplicação real de sessões.",
+      "recommendation": "Exibir o motivo relevante no bloco principal e nomear a ação de acordo com seu efeito: tentar novamente, corrigir a preparação ou criar nova sessão. Indicar o vínculo com a operação anterior, mantendo a separação entre abrir registro e executar já explicada em G28.",
+      "kind": "observed_issue"
+    },
+    {
+      "id": "P02-F07",
+      "severity": "baixa",
+      "imageIds": [
+        "G20",
+        "G24"
+      ],
+      "observation": "A seção diz “Preparar a próxima sessão” e explica uma prévia; em G20 os botões dizem “Retomar deste checkpoint” e “Iniciar com memória atual”. Os verbos dos botões sugerem início imediato, enquanto a explicação sugere revisão prévia. A transição não está demonstrada.",
+      "impact": "O usuário pode evitar uma opção útil por não saber se apenas revisará o contexto ou já iniciará trabalho. A distinção entre checkpoint armazenado e memória atual está bem introduzida, mas a etapa seguinte fica menos previsível.",
+      "recommendation": "Se ambos abrirem uma prévia, usar “Preparar retomada deste checkpoint” e “Preparar sessão com memória atual”; reservar “Iniciar” para a ação que efetivamente inicia a sessão.",
+      "kind": "observed_issue"
+    }
+  ],
+  "ratings": {
+    "orientacao": 4,
+    "encontrabilidade": 2,
+    "clarezaDeAcoes": 3,
+    "hierarquiaAcabamento": 3,
+    "legibilidade": 4
+  },
+  "ratingNotes": {
+    "orientacao": "A entrada oferece caminhos por finalidade, pergunta e tela; breadcrumbs e estado selecionado ajudam. Ainda é necessário compreender o papel de várias seções.",
+    "encontrabilidade": "O material visível não permite defender os dois alvos específicos, e a finalidade exibida do candidato principal não descreve sua função. Esta é uma nota de julgamento das pistas visíveis, não uma taxa de sucesso do produto.",
+    "clarezaDeAcoes": "Gravar arquivos, abrir operação registrada e descartar prévia têm explicações úteis. Retomada e recuperação de operação não confirmada ainda geram dúvida sobre a próxima etapa.",
+    "hierarquiaAcabamento": "A linguagem visual é consistente, mas as camadas de navegação e os painéis com recortes reduzem a área útil para a investigação.",
+    "legibilidade": "Textos corridos e estados são legíveis nas capturas; caminhos longos e código ficam prejudicados nas gavetas estreitas."
+  },
+  "priorities": [
+    "P02-F01 — Corrigir a informação usada como finalidade e separar função do arquivo de autoridade do fato.",
+    "P02-F02 — Demonstrar e tornar acessível a ligação da subtela Responsabilidades ao montador, com fonte verificável.",
+    "P02-F03 — Facilitar comparação de candidatos e leitura de evidências em uma área de trabalho maior; combinar com a melhoria de fonte de P02-F04."
+  ],
+  "verdict": "O Atlas oferece uma entrada compreensível para exploração e distingue bem vários tipos de evidência e operação. Para este desenvolvedor recém-chegado, ainda não está demonstrado como chegar com segurança às implementações específicas das duas tarefas. Eu o usaria como apoio de orientação; para adotá-lo como caminho principal de investigação, precisaria comprovar a busca por finalidade e a ligação da subtela ao montador em interação real. Este parecer não constitui aceite do responsável.",
+  "liveInteraction": false,
+  "humanParticipant": false,
+  "taskTimingMeasured": false,
+  "limitations": [
+    "Inspeção exclusivamente de capturas estáticas.",
+    "Nenhum clique, digitação, rolagem, ação de teclado, execução ou tempo humano foi observado ou simulado.",
+    "Nenhum código, teste, log, relatório de outro avaliador ou fonte externa foi consultado.",
+    "A ausência de prova nos recortes não demonstra ausência de funcionalidade no produto.",
+    "Sem aceite do responsável."
+  ]
+}

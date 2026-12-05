@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "protocolRevision": "AT2-UX-FIND-R2",
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "mode": "STATIC_AGENT_REVIEW",
+  "status": "AGENT_REVIEW_COMPLETED",
+  "result": "COMPLETE_WITH_FINDINGS",
+  "reviewedMerge": "6cdc9b1ed5c7d3a391fd31c2ae5e95ed528e9b34",
+  "productSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+  "authorization": {
+    "source": "Explicit instruction from the responsible user in the active conversation, before these five reviews began.",
+    "instruction": "validacao com 5 pessoas voce faz com 5 agents diferentes, cada um com um profile diferente. Me da ai a galeria pra eu verificar as telas",
+    "decision": "Replace the requirement for five human participants in this round with five distinct independent agent profiles.",
+    "operationalScope": "The available original captures support static inspection; live interaction and task timing were not performed. This scope is not represented as user approval of technical task outcomes."
+  },
+  "plannedReviews": 5,
+  "completedReviews": 5,
+  "independence": {
+    "separateAgents": true,
+    "historyFork": "none",
+    "sameEvaluationBrief": true,
+    "implementationContextProvided": false,
+    "priorReportsProvided": false,
+    "ciResultsProvided": false,
+    "crossReviewerDiscussion": false,
+    "modelDiversityClaimed": false,
+    "provenanceBasis": "Coordinator attestation from the five collaboration.spawn_agent requests and returned canonical task names in this conversation, all explicitly fork_turns=none; reviewer reports separately attest their material restrictions. This is not a field independently emitted in the raw reviewer JSONs."
+  },
+  "gallery": {
+    "manifest": "gallery-manifest.json",
+    "availableImages": 57,
+    "distinctImagesOpened": 43,
+    "imageOpenDeclarations": 120,
+    "openedImageIds": [
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G18",
+      "G20",
+      "G24",
+      "G25",
+      "G27",
+      "G28",
+      "G29",
+      "G30",
+      "G31",
+      "G33",
+      "G36",
+      "G37",
+      "G39",
+      "G40",
+      "G41",
+      "G42",
+      "G43",
+      "G44",
+      "G45",
+      "G47",
+      "G50",
+      "G51",
+      "G52",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57"
+    ]
+  },
+  "profiles": [
+    {
+      "id": "P01",
+      "label": "Negócio / operações",
+      "agent": "/root/atlas_profile_business",
+      "historyFork": "none",
+      "report": "profiles/P01.md",
+      "data": "profiles/P01.json",
+      "openedImages": [
+        "G02",
+        "G07",
+        "G09",
+        "G11",
+        "G14",
+        "G16",
+        "G20",
+        "G24",
+        "G28",
+        "G45",
+        "G47",
+        "G50",
+        "G57",
+        "G05",
+        "G08",
+        "G12",
+        "G27",
+        "G42",
+        "G43"
+      ],
+      "imagesOpened": 19,
+      "findingCount": 7,
+      "ratings": {
+        "orientation": 4,
+        "findability": 2,
+        "actionClarity": 3,
+        "visualHierarchy": 4,
+        "legibility": 4
+      },
+      "tasks": [
+        {
+          "id": "T1",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        },
+        {
+          "id": "T2",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        }
+      ],
+      "reportSha256": "2d3fcc4687db299be6f18b29b55ad52647ea458467df64ce3fb3d87c7e538197",
+      "dataSha256": "5db03fb7031b22ca1690c0962e20a8dcb5f21530923d36ad90181fdab6632e47"
+    },
+    {
+      "id": "P02",
+      "label": "Desenvolvimento",
+      "agent": "/root/atlas_profile_developer",
+      "historyFork": "none",
+      "report": "profiles/P02.md",
+      "data": "profiles/P02.json",
+      "openedImages": [
+        "G02",
+        "G07",
+        "G09",
+        "G11",
+        "G14",
+        "G16",
+        "G20",
+        "G24",
+        "G28",
+        "G45",
+        "G47",
+        "G50",
+        "G57",
+        "G01",
+        "G05",
+        "G08",
+        "G33",
+        "G27",
+        "G42",
+        "G51",
+        "G52"
+      ],
+      "imagesOpened": 21,
+      "findingCount": 7,
+      "ratings": {
+        "orientation": 4,
+        "findability": 2,
+        "actionClarity": 3,
+        "visualHierarchy": 3,
+        "legibility": 4
+      },
+      "tasks": [
+        {
+          "id": "T1",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        },
+        {
+          "id": "T2",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        }
+      ],
+      "reportSha256": "85346ea5647c00137cbe0ae864254ce6925f6de79cc5fa0b7eba3620033ee01d",
+      "dataSha256": "2a521a2374de5f289b03f5e08bf8401f03b92296831baa6ebfcbf0f77d4bc5c0"
+    },
+    {
+      "id": "P03",
+      "label": "Liderança técnica",
+      "agent": "/root/atlas_profile_lead",
+      "historyFork": "none",
+      "report": "profiles/P03.md",
+      "data": "profiles/P03.json",
+      "openedImages": [
+        "G02",
+        "G07",
+        "G09",
+        "G11",
+        "G13",
+        "G14",
+        "G16",
+        "G20",
+        "G24",
+        "G28",
+        "G45",
+        "G47",
+        "G50",
+        "G57",
+        "G37",
+        "G40",
+        "G05",
+        "G08",
+        "G33",
+        "G27",
+        "G39",
+        "G42",
+        "G51",
+        "G52",
+        "G30"
+      ],
+      "imagesOpened": 25,
+      "findingCount": 6,
+      "ratings": {
+        "orientation": 4,
+        "findability": 2,
+        "actionClarity": 3,
+        "visualHierarchy": 4,
+        "legibility": 3
+      },
+      "tasks": [
+        {
+          "id": "T1",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        },
+        {
+          "id": "T2",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        }
+      ],
+      "reportSha256": "d8c66cb0324085cf827c3fd410b2a2ffd5d7ced3e9c6e1f868cb4ad324c99f22",
+      "dataSha256": "a172ceab70302b6cbc1bc5d34e99cc8d44a11b3864b68a38b8872cfadc9d2007"
+    },
+    {
+      "id": "P04",
+      "label": "Legibilidade / teclado",
+      "agent": "/root/atlas_profile_accessibility",
+      "historyFork": "none",
+      "report": "profiles/P04.md",
+      "data": "profiles/P04.json",
+      "openedImages": [
+        "G02",
+        "G04",
+        "G06",
+        "G07",
+        "G09",
+        "G10",
+        "G11",
+        "G14",
+        "G15",
+        "G16",
+        "G18",
+        "G20",
+        "G24",
+        "G25",
+        "G28",
+        "G29",
+        "G36",
+        "G41",
+        "G44",
+        "G45",
+        "G47",
+        "G50",
+        "G57",
+        "G05",
+        "G08",
+        "G12",
+        "G13",
+        "G31",
+        "G33",
+        "G37",
+        "G51",
+        "G52"
+      ],
+      "imagesOpened": 32,
+      "findingCount": 8,
+      "ratings": {
+        "orientation": 3,
+        "findability": 3,
+        "actionClarity": 3,
+        "visualHierarchy": 4,
+        "legibility": 3
+      },
+      "tasks": [
+        {
+          "id": "T1",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        },
+        {
+          "id": "T2",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        }
+      ],
+      "reportSha256": "a7cc91f7a0886fe70d06527bf33d360fb75d9da136c84b87f6269ca9668103b3",
+      "dataSha256": "9374bc38e4e90313efc73afdf81049b655b563177fed63765f6c2c02606b17fd"
+    },
+    {
+      "id": "P05",
+      "label": "Internacional / inglês",
+      "agent": "/root/atlas_profile_international",
+      "historyFork": "none",
+      "report": "profiles/P05.md",
+      "data": "profiles/P05.json",
+      "openedImages": [
+        "G02",
+        "G07",
+        "G09",
+        "G11",
+        "G14",
+        "G16",
+        "G20",
+        "G24",
+        "G28",
+        "G45",
+        "G47",
+        "G50",
+        "G57",
+        "G53",
+        "G54",
+        "G55",
+        "G56",
+        "G05",
+        "G08",
+        "G33",
+        "G51",
+        "G52",
+        "G42"
+      ],
+      "imagesOpened": 23,
+      "findingCount": 8,
+      "ratings": {
+        "orientation": 3,
+        "findability": 2,
+        "actionClarity": 3,
+        "visualHierarchy": 4,
+        "legibility": 4
+      },
+      "tasks": [
+        {
+          "id": "T1",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        },
+        {
+          "id": "T2",
+          "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+        }
+      ],
+      "reportSha256": "8e9ac6089cd1fa97c183e3656735c67f050edd823fd40ce9ec7d7e4d1247460a",
+      "dataSha256": "0fe40bdc86539b6c2ac28828f693dff01aa3e43cb9c7453a8dd99dbd06699750"
+    }
+  ],
+  "findings": {
+    "individualCount": 36,
+    "bySeverity": {
+      "alta": 10,
+      "média": 23,
+      "baixa": 3
+    },
+    "deduplicatedIssueCountClaimed": false,
+    "summary": "../../UX-AGENT-REVIEW.md"
+  },
+  "taskOutcomes": {
+    "T1": {
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "agentAssessments": 5,
+      "interactiveSuccessCount": null,
+      "successRate": null,
+      "elapsedSeconds": null
+    },
+    "T2": {
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "agentAssessments": 5,
+      "interactiveSuccessCount": null,
+      "successRate": null,
+      "elapsedSeconds": null
+    }
+  },
+  "historicalHumanEvaluation": {
+    "completedSessions": 0,
+    "sessions": [],
+    "requirementSupersededForThisRound": true,
+    "countsAsCurrentBlocker": false
+  },
+  "acceptance": {
+    "ownerVisual": "USER_REJECTED / OPEN",
+    "global": "NOT_GRANTED",
+    "agentReviewIsOwnerAcceptance": false
+  },
+  "limits": {
+    "liveInteraction": false,
+    "taskTimingMeasured": false,
+    "keyboardNavigationTestedByReviewers": false,
+    "screenReaderTestedByReviewers": false,
+    "numericContrastMeasuredByReviewers": false,
+    "installedDesktopValidated": false,
+    "sampleGapsAreConfirmedProductDefects": false,
+    "C05": "CLOSED",
+    "performanceEngineering": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE"
+  },
+  "technicalTaskValidation": {
+    "status": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+    "participantType": "five distinct agent profiles",
+    "minimumIndividualSuccessesPerTask": 4,
+    "participantsPerTask": 5,
+    "maximumSecondsPerTask": 240,
+    "correctObjectRequired": true,
+    "correctEvidenceRequired": true,
+    "guidanceAllowed": false,
+    "criterionSatisfied": null,
+    "observedTaskTimes": null,
+    "scope": "The original task target is retained with agent participants. Completion means demonstrated individual task execution, not votes or completion of review documents. This static review does not establish the target."
+  }
+}

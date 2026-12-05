@@ -538,6 +538,21 @@ A validação visual usa um conjunto limitado de telas e estados de referência,
 
 A avaliação de encontrabilidade inclui duas tarefas sem caminho, ID ou unidade fornecidos: encontrar a parte que cumpre uma finalidade de produto e partir de uma tela reconhecível para chegar à implementação. O corpus inicial contém seis objetos reais, incluindo nome técnico, dois arquivos homônimos, componente compartilhado e objeto sem fatos. A finalidade exibida registra fonte, revisão e responsável pela declaração; ausência de descrição tem fallback explícito.
 
+**Revisão delimitada AT2-UX-FIND-R2.** Por instrução explícita do usuário,
+cinco agentes distintos, com perfis diferentes, substituem a exigência de reunir
+cinco humanos nesta rodada. A [revisão vigente](execution/UX-FIND.md) e sua
+[síntese](execution/UX-AGENT-REVIEW.md) registram cinco pareceres concluídos
+(**AGENT_REVIEW_COMPLETED / COMPLETE_WITH_FINDINGS**).
+O uso de amostras estáticas é uma adaptação operacional desta execução às capturas
+disponíveis; não é aprovação de T1/T2 pelo usuário nem alteração de sua meta técnica.
+Os dez resultados T1/T2 são **NOT_VERIFIABLE_FROM_STATIC_SAMPLE**; não se infere
+tempo, sucesso interativo ou aprovação por voto de quatro entre cinco agentes.
+A meta técnica de objeto/evidência corretos, em até 240 s e sem orientação,
+permanece aplicada ao desempenho individual dos agentes, ainda sem comprovação.
+O corpus e o critério humano abaixo permanecem como histórico e referência
+técnica, com 0/5 humanos; a coleta humana não é bloqueio ativo. Achados e aceite
+visual de Gustavo continuam abertos, e o aceite global permanece NOT_GRANTED.
+
 A meta inicial do gate **AT2-UX-FIND** é cinco sessões formativas com pessoas que não conheçam os caminhos escolhidos, com pelo menos quatro concluindo cada tarefa em até quatro minutos, sem orientação, identificando o objeto correto e sua evidência. Registrar tempo, intervenções e confusões. A amostra é formativa, não prova estatística. BASE fixa corpus e protocolo; a prova da primeira tarefa acompanha EXPLORAR e a entrada por tela acompanha NARRAR. Mudança de meta exige revisão explícita antes da avaliação; não é ajustada depois para transformar falha em aprovação.
 
 # 19 Definição de pronto e limites
