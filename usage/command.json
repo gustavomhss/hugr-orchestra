@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P05","runId":"47581571283","runAttempt":"1","commandId":5,"taskId":"T1","action":"fill","target":{"by":"role","role":"searchbox","name":"Search in hugr-orchestra","exact":true},"value":"atlas-hand"}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P05","runId":"47581571283","runAttempt":"1","commandId":6,"taskId":"T1","action":"fill","target":{"by":"role","role":"searchbox","name":"Search in hugr-orchestra","exact":true},"value":"atlas.rs"}
