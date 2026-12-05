@@ -72,6 +72,7 @@ export function createExplorerMap(input: {
   let readingCamera: View | undefined
   let inspectorFocusOrigin: Element | null | undefined
   let pendingInspectorFocus = false
+  let pendingExplorerFocus: (() => void) | undefined
   let returningFocus = false
   let drag: { pointer: number; x: number; y: number; camera: View; moved: boolean } | undefined
   let suppressClick = false
@@ -296,12 +297,27 @@ export function createExplorerMap(input: {
   function focusInspector() {
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
+    pendingExplorerFocus = undefined
     inspectorFocusOrigin = document.activeElement
     pendingInspectorFocus = true
     schedule()
   }
 
   function finishFocus() {
+    if (pendingExplorerFocus) {
+      const ready = () => input.presentation() !== "map" || !viewport?.isConnected
+        || view.ready && !pendingRestore && viewport.clientWidth > 0 && viewport.clientHeight > 0
+      if (focusFrame || !ready()) return
+      const restore = pendingExplorerFocus
+      focusFrame = requestAnimationFrame(() => {
+        focusFrame = 0
+        if (pendingExplorerFocus !== restore) return
+        if (!ready()) { schedule(); return }
+        pendingExplorerFocus = undefined
+        restore()
+      })
+      return
+    }
     if (!pendingInspectorFocus || !inspectorHeading?.isConnected || focusFrame) return
     focusFrame = requestAnimationFrame(() => {
       focusFrame = 0
@@ -417,6 +433,7 @@ export function createExplorerMap(input: {
   function revealNodes(ids: readonly string[]) {
     pendingReveal = ids
     pendingInspectorFocus = false
+    pendingExplorerFocus = undefined
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
     schedule()
@@ -567,6 +584,7 @@ export function createExplorerMap(input: {
       manual = pendingRestore?.manualCamera ?? false
       pendingReveal = undefined
       pendingInspectorFocus = false
+      pendingExplorerFocus = undefined
       setView("ready", false)
       input.onRestorePages(pendingRestore?.pages ?? { consumers: 0, inside: 0, dependencies: 0 })
       if (pendingRestore) {
@@ -632,13 +650,17 @@ export function createExplorerMap(input: {
     const id = input.selection()
     const origin = inspectorFocusOrigin
     const closingFocus = document.activeElement
+    const closingKey = key
     pendingInspectorFocus = false
     inspectorFocusOrigin = undefined
     cancelAnimationFrame(focusFrame)
+    focusFrame = 0
     if (manual) pendingReveal = undefined
     input.onClearSelection()
-    focusFrame = requestAnimationFrame(() => {
-      focusFrame = 0
+    // A remounted exclusive reader can precede the map's first measurement.
+    // Decide where to return only after geometry and cached camera are ready.
+    pendingExplorerFocus = () => {
+      if (key !== closingKey || input.inspecting()) return
       if (document.activeElement !== closingFocus && document.activeElement !== document.body) return
       restoreListScroll()
       const registered = id ? elements.get(id) : undefined
@@ -660,7 +682,8 @@ export function createExplorerMap(input: {
       } finally {
         returningFocus = false
       }
-    })
+    }
+    schedule()
   }
 
   return {
@@ -733,6 +756,7 @@ export function createExplorerMap(input: {
       if (target?.isConnected && !target.closest("[inert]")) target.focus({ preventScroll: true })
     },
     focusStackedInspector: () => {
+      pendingExplorerFocus = undefined
       if ((root?.clientWidth ?? 0) < 928) focusInspector()
       else schedule()
     },
