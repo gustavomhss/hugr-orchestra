@@ -3,7 +3,7 @@ import { Effect } from "effect"
 import { Credential } from "@orchestra/core/credential"
 import { CredentialCipher } from "@orchestra/core/credential/cipher"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
-import { Database as ReadonlySQLite } from "bun:sqlite"
+import { Database } from "bun:sqlite"
 import { createHash } from "node:crypto"
 import { openSync, writeFileSync, fsyncSync, closeSync } from "node:fs"
 
@@ -24,7 +24,7 @@ function need(ok: unknown): asserts ok {
 }
 type Row = { id: string; integration_id: string | null; label: string; value: string }
 function sealedRows() {
-  const db = new ReadonlySQLite(ROOT + "/orchestra.sqlite", { readonly: true, create: false })
+  const db = new Database(ROOT + "/orchestra.sqlite", { readonly: true, create: false })
   try {
     const rows = db.query("SELECT id,integration_id,label,value FROM credential ORDER BY id").all() as Row[]
     need(rows.length === 9 && rows.every((row) => row.value.startsWith("enc:v1:")))

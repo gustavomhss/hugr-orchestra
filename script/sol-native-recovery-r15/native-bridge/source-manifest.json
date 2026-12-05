@@ -104,9 +104,9 @@
       "sha256": "671892dcd1be84486d8791fc60de202cb39b0422e9b4afbc882009f81d93f35a"
     },
     {
-      "bytes": 6477,
+      "bytes": 6453,
       "path": "native_refresh_continuation_r15.ts",
-      "sha256": "0cd2c9a26ade645cba235c946cfb1b680afb7ac09ec1c0111c89c2c599d48551"
+      "sha256": "ddf66724af7731a2d15416c682ad401221d4dacfdd898c1e61134681577c95b0"
     },
     {
       "bytes": 3166,
