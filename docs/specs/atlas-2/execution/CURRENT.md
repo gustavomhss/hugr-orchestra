@@ -1,5 +1,18 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Aceite visual e continuidade de usabilidade — 2026-12-05
+
+Gustavo concedeu o **aceite visual da entrega Cartografia com leitor**:
+“tem meu aceite visual. sim.” O [recibo de aceite](OWNER-VISUAL-ACCEPTANCE-2026-12-05.md)
+vincula a decisão à galeria apresentada e ao merge do PR #1887 em
+`016c813d989599aed0c8b3788b795072be6db878`.
+
+O responsável distinguiu esse aceite da avaliação de usabilidade e autorizou
+a próxima rodada de jornadas e correções com “Vamos em frente. Good work”.
+**T1/T2 continuam sem resultado individual cronometrado**; os 56 casos técnicos
+e os cinco pareceres conservam as fontes e os limites abaixo. As rejeições
+visuais nas seções históricas descrevem o estado de suas respectivas rodadas.
+
 ## Implementação R1/R2 — Cartografia com leitor — 2026-12-05
 
 As seis frentes do plano aprovado foram **implementadas e qualificadas** na
@@ -27,8 +40,9 @@ parecer final. Consulte a [qualificação](evidence/ux-implementation-2026-12-05
 
 A última pendência da sessão era a contagem obsoleta de 12 imagens no caso
 nativo, que produz 16. A execução final exige os nomes exatos e passou integralmente.
-A integração é acompanhada no estado da PR acima. Aceite visual do responsável
-segue aberto; T1/T2, performance e evidência assistiva mantêm seus limites.
+A integração foi confirmada na PR acima em 5 de dezembro, às 18h02 de Brasília.
+O aceite visual posterior está registrado no recibo acima; T1/T2, performance
+e evidência assistiva mantêm seus limites.
 Esta qualificação não equivale a release, deploy ou execução do Desktop instalado.
 
 ## Aprofundamento de experiência e direção visual R2 — 2026-12-05

@@ -2,7 +2,7 @@
 
 **5 de dezembro de 2026 · Cartografia com leitor**
 
-**Status: implementação qualificada.** As seis frentes aprovadas estão implementadas na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887), com **56/56 cenários de interface** e cinco pareceres de agentes concluídos nos respectivos recortes. A fonte de produto é `fbda53ccbaa9fcb027e3f896c766ff9e426f5b82`; `255fbe129b7bb2d42b3861f805210ea00866fde0` altera somente a conferência das capturas. A integração em `dev` é acompanhada pela própria PR. O aceite estético do responsável permanece aberto.
+**Status: implementação integrada, com aceite visual concedido.** As seis frentes aprovadas estão implementadas na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887), com **56/56 cenários de interface** e cinco pareceres de agentes concluídos nos respectivos recortes. A fonte de produto é `fbda53ccbaa9fcb027e3f896c766ff9e426f5b82`; `255fbe129b7bb2d42b3861f805210ea00866fde0` altera somente a conferência das capturas. A integração em `dev` foi confirmada no commit `016c813d989599aed0c8b3788b795072be6db878`. Em 5 de dezembro, Gustavo concedeu [aceite visual explícito](OWNER-VISUAL-ACCEPTANCE-2026-12-05.md) à entrega apresentada. T1/T2 continuam sem resultado individual cronometrado.
 
 O [refinamento anterior do PR #1877](UX-IMPLEMENTATION.md), de 4 de dezembro, permanece preservado como registro histórico de Memória, Atividade e responsabilidades.
 
@@ -86,7 +86,7 @@ A fonte 9 completou o comportamento das quatro variantes nativas, mas o manifest
 
 Unidades e paletas conservam sua origem na fonte 7: 100 testes, 1.741 asserções, um coletor e sete saídas idênticas. Desde então, apenas a medição/foco DOM de `exploration-map.ts` e instrumentos de captura mudaram. Os módulos cobertos pelas unidades e os CSS continuam iguais. A validação funcional dessas mudanças está nas execuções de mapa, fluxos e captura acima.
 
-A integração é registrada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887). Este registro consolida a qualificação anterior ao merge; o resultado e SHA de integração são conferidos no estado da PR.
+A integração foi confirmada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887), em `016c813d989599aed0c8b3788b795072be6db878`, às 18h02 de Brasília em 5 de dezembro. A qualificação acima foi produzida antes do merge. O aceite visual posterior é uma decisão própria do responsável, registrada separadamente, e não altera a origem das execuções.
 <!-- FINAL_RESULTS_END -->
 
 O histórico de qualificação permanece disponível. A [primeira rodada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47557415873) passou 24 de 42 cenários; a [segunda](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47560217301), 39 de 52. Na fonte 5, os três grupos passaram 49 de 55, com seis falhas concentradas em retorno de foco e leitura. A fonte 6 acrescentou somente o teste de homônimos: seu lote teve 11 aprovações, incluindo dez casos já existentes. A fonte 7 terminou com **55 de 56**: [Mapa 23/23](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564643971), [Fluxos 21/21](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564647757) e [Captura 11/12](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564651724). Restou o fechamento do leitor nativo em 1024 px, antes da primeira medição do mapa remontado, tratado pela candidata 9. Resultados de rodadas repetidas não são somados como testes únicos novos.
@@ -115,7 +115,7 @@ A execução usa o bundle de produção em **Linux Actions**, com corpus nativo 
 
 A continuidade de abas, rolagem e acionadores pertence à sessão viva. As URLs conservam identidades e referências; recarregar a aplicação não promete recompor posições transitórias ou conteúdo histórico que já saiu do cache. Essa distinção mantém a retomada útil sem apresentar o cache como arquivo permanente.
 
-Os cinco perfis são agentes, sem participação humana ou tarefa humana cronometrada. T1/T2 e o aceite estético de Gustavo não recebem resultados inferidos da automação. A campanha anterior de performance conserva seus limites; este retrabalho não certifica uma nova latência nem equivale a uma execução do Desktop instalado. A entrega autorizada termina na integração em `dev`, sem release ou deploy.
+Os cinco perfis são agentes; seus pareceres não são sessões humanas nem tarefas humanas cronometradas. O aceite visual de Gustavo foi concedido explicitamente depois da entrega. **T1/T2 continuam sem resultado individual cronometrado**, e a rodada seguinte de usabilidade e correções foi autorizada com “Vamos em frente. Good work”. A campanha anterior de performance conserva seus limites; este retrabalho não certifica uma nova latência nem equivale a uma execução do Desktop instalado. Este incremento foi integrado em `dev`, sem release ou deploy.
 
 
 ## Limites de evidência assistiva
