@@ -1,0 +1,66 @@
+{
+  "source": "fa976d2f99f19a6b8e649a35964e19c5bfd3e102",
+  "snapshot": "869adc07ca7109b5e9ffa040a58618e1c9f48c48",
+  "run": 47491091069,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47491091069",
+  "status": "PASS",
+  "unitTests": 43,
+  "paletteTests": 16,
+  "generatorCollectorTests": 1,
+  "expectCalls": 1509,
+  "omniControl": "not applicable (focused: no declaring test ran)",
+  "nonceVerdicts": 1,
+  "inputs": {
+    "atlas-v2.css": "639c9934671b52f74acbbb8194418c64917515c57af2215507f731e6f2e64312",
+    "exploration.css": "386b463bc23ffbbafb8c09b0f8753629a6a58269962252546fe62164a856db25",
+    "explorer-map.css": "e87faa412dc23e749da18afb23417115fe814adeda3c5322ba0e63672fa43127",
+    "host-preparation.css": "371d0d27570d17a01774388317915e9369f1d1c7b863e0241199c48cde68d1db",
+    "impact.css": "c5cace1ca95b4600f2917662c19458c1b8e47681b7ba23b6ecfdaa0684ba63c2",
+    "knowledge-detail.css": "222c51bf3a495bff77f9b270a4f36cf6c2027ad17724db0731df1b565b37135c",
+    "knowledge-memory.css": "1268a25382beef154ec46f2768fa4d6c97c622a266a83eabb1125a22e2837b87",
+    "knowledge-operations.css": "bbc3996127fcaad7f35c53303bdddc82d19f5fba92e28cc67e16b136bb90a35f",
+    "knowledge.css": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80",
+    "ownership.css": "be77851868ff1f76753a0ddb1ff31d906bb10c1cede229825273470c56ddd6ff",
+    "query-workspace.css": "135e469eec8b716bb7d4e73274b4bb730f951f11fb3aab18b0aa2b28d465fa87",
+    "screen-workspace.css": "3fec7690e368e94f47ffa39e0f05468015f563957ced7b41158c3046b851d0b8",
+    "workspace.css": "d0f3ead992d091cc8fae9ea90c57d555c2a21b9547c182885d8f35f6e52565ca"
+  },
+  "outputs": {
+    "first-paint.css": {
+      "bytes": 4410,
+      "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+      "gitBlob": "3bd6236d718f42d198acdaa44933e2408868aa2c"
+    },
+    "palette-amoled.css": {
+      "bytes": 193122,
+      "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+      "gitBlob": "4c9ba8067bc697b6fc7764ce4e1ffcaefd7a3582"
+    },
+    "palette-github.css": {
+      "bytes": 194907,
+      "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+      "gitBlob": "62cce4d5b5b798bed65580d4d368847c4c0258c0"
+    },
+    "palette-graphite.css": {
+      "bytes": 195794,
+      "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+      "gitBlob": "d88a34c3c6f333ad2b413a2607377873a456d4d7"
+    },
+    "palette-gruvbox.css": {
+      "bytes": 194595,
+      "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+      "gitBlob": "98268b5433f7ce9579cd041e43848c1eb7215086"
+    },
+    "palette-nord.css": {
+      "bytes": 190461,
+      "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+      "gitBlob": "3ed54bc4219def867b1f4f3501e635fa2a1b2f55"
+    },
+    "swatches.css": {
+      "bytes": 2492,
+      "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+      "gitBlob": "fc1ea96cdc9e428aef8f45af44df4a8fbaa81a6b"
+    }
+  },
+  "outputComparison": "All seven generated blobs equal the existing repository blobs; no generated file edited by hand."
+}

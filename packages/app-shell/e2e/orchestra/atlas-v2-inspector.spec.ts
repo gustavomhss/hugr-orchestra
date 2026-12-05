@@ -7,9 +7,10 @@ import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 
-// Exercise the desktop fallback in a shorter window with unchanged corpus and card detail.
+// Exercise the desktop fallback in a deliberately short 600px window after Map
+// chrome compaction, preserving the corpus, detail and reading/pinning requirements.
 test.use({
-  viewport: { width: 1440, height: 800 },
+  viewport: { width: 1440, height: 600 },
   deviceScaleFactor: 1,
   locale: "pt-BR",
   colorScheme: "light",
@@ -80,6 +81,9 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
       await expect(inspector).toHaveAttribute("data-selected-id", selected)
       await expect(inspector).toBeInViewport({ ratio: 0.5 })
       await expect(close).toBeInViewport({ ratio: 1 })
+      await expect(inspector.locator(".atv-identity > summary")).toBeInViewport({ ratio: 1 })
+      await expect(inspector.getByRole("button", { name: "Usar como alvo do contexto", exact: true }))
+        .toBeInViewport({ ratio: 1 })
       await expect.poll(async () => {
         const reading = await readInspector(page)
         return {
@@ -125,9 +129,9 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
     await capture("scrolled-body")
 
     // Resize the desktop viewport while retaining the selected object's reading controls.
-    await page.setViewportSize({ width: 1024, height: 800 })
+    await page.setViewportSize({ width: 1024, height: 600 })
     await expect(explorer).toHaveAttribute("data-contained", "false")
-    await expect.poll(async () => (await readInspector(page)).viewport).toEqual({ width: 1024, height: 800 })
+    await expect.poll(async () => (await readInspector(page)).viewport).toEqual({ width: 1024, height: 600 })
     await capture("responsive-1024")
     await close.click()
     await expect(inspector).toHaveCount(0)
@@ -307,3 +311,4 @@ for (const width of [1440, 390] as const) {
     }
   })
 }
+

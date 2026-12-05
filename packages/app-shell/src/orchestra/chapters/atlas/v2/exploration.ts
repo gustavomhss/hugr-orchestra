@@ -7,6 +7,8 @@ export type ExplorerViewport = {
   pages: Record<ExplorerLane, number>
   scroll: Record<ExplorerLane, number>
   canvasScroll?: number
+  canvasScrollLeft?: number
+  canvasAnchor?: { key: string; left: number; top: number }
   anchors?: Partial<Record<ExplorerLane, { id: string; offset: number }>>
 }
 export type ExplorerNativeRelation = AtlasExplorerProps["edges"][number] & {

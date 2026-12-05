@@ -61,18 +61,41 @@ export async function exploreFactSource(h: CaptureHarness) {
   })
   const mapNames = () => explorer.locator(".atv-lane article[data-node-id]").evaluateAll((cards) =>
     cards.map((card) => {
-      const lane = card.closest(".atv-lane-nodes")!
-      const viewport = lane.getBoundingClientRect()
+      const scroller = card.closest<HTMLElement>(".atv-canvas-scroll")!
+      const viewport = scroller.getBoundingClientRect()
       const main = card.closest(".atw-main")!.getBoundingClientRect()
       const bar = card.closest(".atw-workspace")?.querySelector(".atw-investigation-bar")?.getBoundingClientRect()
       const box = card.getBoundingClientRect()
       const name = card.querySelector(".atv-node-title strong")!
       const title = name.getBoundingClientRect()
-      const top = Math.max(0, viewport.top, main.top, bar?.bottom ?? 0)
-      const bottom = Math.min(window.innerHeight, viewport.bottom, main.bottom)
-      const left = Math.max(0, viewport.left, main.left)
-      const right = Math.min(window.innerWidth, viewport.right, main.right)
-      const visible = box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
+      const reading = {
+        top: Math.max(0, viewport.top, main.top, bar?.bottom ?? 0),
+        bottom: Math.min(window.innerHeight, viewport.bottom, main.bottom),
+        left: Math.max(0, viewport.left, main.left),
+        right: Math.min(window.innerWidth, viewport.right, main.right),
+      }
+      // Lanes now describe content inside one shared map scrollport. Intersect
+      // actual clipping ancestors so a static lane cannot hide a clipped name
+      // from this assertion. This also observes the previous per-lane layout.
+      for (let parent = card.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent)
+        const bounds = parent.getBoundingClientRect()
+        const scaleX = bounds.width / parent.offsetWidth || 1
+        const scaleY = bounds.height / parent.offsetHeight || 1
+        if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+          const start = bounds.left + parent.clientLeft * scaleX
+          reading.left = Math.max(reading.left, start)
+          reading.right = Math.min(reading.right, start + parent.clientWidth * scaleX)
+        }
+        if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+          const start = bounds.top + parent.clientTop * scaleY
+          reading.top = Math.max(reading.top, start)
+          reading.bottom = Math.min(reading.bottom, start + parent.clientHeight * scaleY)
+        }
+      }
+      const { top, bottom, left, right } = reading
+      const visible = bottom > top && right > left &&
+        box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
       return {
         id: card.getAttribute("data-node-id"),
         name: name.textContent,
@@ -82,9 +105,13 @@ export async function exploreFactSource(h: CaptureHarness) {
         card: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
         title: { top: title.top, bottom: title.bottom, left: title.left, right: title.right },
         viewport: { top, bottom, left, right },
-        scrollTop: lane.scrollTop,
-        scrollHeight: lane.scrollHeight,
-        clientHeight: lane.clientHeight,
+        scrollContainer: "atv-canvas-scroll",
+        scrollTop: scroller.scrollTop,
+        scrollLeft: scroller.scrollLeft,
+        scrollHeight: scroller.scrollHeight,
+        scrollWidth: scroller.scrollWidth,
+        clientHeight: scroller.clientHeight,
+        clientWidth: scroller.clientWidth,
       }
     }),
   )
@@ -542,3 +569,4 @@ export async function screensAndFlows(h: CaptureHarness) {
   await expect(flows.getByRole("heading", { name: "Abrir o contexto e suas fontes", exact: true })).toBeVisible()
   await h.capture("flow-step-two", flows)
 }
+

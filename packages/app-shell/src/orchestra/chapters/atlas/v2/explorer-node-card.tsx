@@ -17,6 +17,7 @@ function relativePath(path: string, scope: string | undefined) {
 export function ExplorerNodeCard(props: {
   node: AtlasExplorerNode
   selected?: boolean
+  related?: boolean
   scopePath?: string
   detailLevel?: ExplorerDetailLevel
   presentation?: "map" | "list"
@@ -27,13 +28,19 @@ export function ExplorerNodeCard(props: {
   register?: (element: HTMLElement) => void
 }) {
   const language = useLanguage()
-  const path = () => relativePath(props.node.path || props.node.id, props.scopePath)
+  const path = () => {
+    const relative = relativePath(props.node.path || props.node.id, props.scopePath)
+    // Repository paths keep external map nodes readable without a ladder of ../.
+    // Other presentations retain their existing relative-path comparison.
+    return props.presentation === "map" && relative.startsWith("../") ? props.node.path || props.node.id : relative
+  }
   return (
     <article
       class="atv-node"
       classList={{ selected: props.selected }}
       data-node-id={props.node.id}
       data-kind={props.node.kind}
+      data-related={props.related ? "true" : undefined}
       data-node-detail={props.detailLevel ?? "standard"}
       data-node-presentation={props.presentation ?? "map"}
       ref={props.register}
@@ -81,10 +88,16 @@ export function ExplorerNodeCard(props: {
             </span>
           }
         >
-          {(purpose) => <span class="atv-node-purpose">{purpose().text}</span>}
+          {(purpose) => (
+            <span class="atv-node-purpose" title={purpose().text}>
+              {purpose().text}
+            </span>
+          )}
         </Show>
         <Show when={path() !== props.node.title && path() !== "."}>
-          <code class="atv-node-path">{path()}</code>
+          <code class="atv-node-path" title={props.node.path || props.node.id}>
+            {path()}
+          </code>
         </Show>
         <Show when={props.detailLevel === "detail" && props.owners?.length}>
           <span class="atv-node-owner">

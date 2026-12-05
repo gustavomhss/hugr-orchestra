@@ -107,7 +107,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
   }
   return (
     <div class="atw-content">
-      <Show when={props.exploring() && props.surface() !== "knowledge"}>
+      <Show when={props.exploring() && props.surface() !== "knowledge" && props.surface() !== "map"}>
         <nav
           ref={bindPerspectives}
           class="atw-perspectives"

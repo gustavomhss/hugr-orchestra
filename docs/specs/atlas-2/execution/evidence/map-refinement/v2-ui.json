@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "round": "v2",
+  "source": "81ff803c8a76265c9665aebe5601891efcf0e9bd",
+  "snapshot": "a07f4970a47a46004f1f53882766b3d980fdf9da",
+  "run": 47489026587,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47489026587",
+  "artifact": {
+    "id": 15919882776,
+    "sha256": "5c7f410d7a5c9eddd18f56d01ec1e9b215b89ff01a2d672417192b5d23dad201",
+    "bytes": 219917512,
+    "zipVerified": true
+  },
+  "stats": {
+    "startTime": "2026-12-05T06:29:18.260Z",
+    "duration": 379854.65900000004,
+    "expected": 62,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "Atlas 2 preserves a requested start when Activity cannot confirm its outcome @production-channel",
+      "file": "orchestra/atlas-v2-activity-intent.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 compact Activity exposes its first action and preserves collapsed filters @production-channel",
+      "file": "orchestra/atlas-v2-activity-intent.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 does not turn a pre-admission lookup into a restoration failure after an uncertain receipt @production-channel",
+      "file": "orchestra/atlas-v2-admission-read.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('.atv-lane-consumers article[data-node-id]').locator('button.atv-node-select')\nExpected: in viewport\nReceived: viewport ratio 0.91263747215271\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('.atv-lane-consumers article[data-node-id]').locator('button.atv-node-select')\n    14 × locator resolved to <button type=\"button\" aria-pressed=\"false\" class=\"atv-node-select\" aria-label=\"Inspecionar agents.tsx\" title=\"packages/app-shell/src/orchestra/chapters/agents.tsx\">…</button>\n       - unexpected value \"viewport ratio 0.91263747215271\"\n\n\n  156 |           })\n  157 |           await expect(select).toBeInViewport({ ratio: 1 })\n> 158 |           await expect(external.locator(\"button.atv-node-select\")).toBeInViewport({ ratio: 1 })\n      |                                                                    ^\n  159 |           await expect(\n  160 |             inspector.getByRole(\"button\", { name: \"Fechar detalhes do objeto\", exact: true }),\n  161 |           ).toBeInViewport({ ratio: 1 })\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:158:68"
+      ]
+    },
+    {
+      "title": "Atlas 2 synthetic UI 1440/light › captures every workspace and critical journeys @production-channel",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 synthetic UI 1440/dark › captures every workspace and critical journeys @production-channel",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 synthetic UI 1024/light › captures every workspace and critical journeys @production-channel",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: The selected relation must not leave visible card fragments without their names\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"packages/server\",\n+ ]\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n   at orchestra/atlas-v2-capture.journeys.ts:124\n\n  122 |     await expect(explorer.locator(`article[data-node-id=\"${SYNTHETIC.component}\"] .atv-node-title strong`))\n  123 |       .toBeInViewport({ ratio: 1 })\n> 124 |     await expect.poll(async () => (await mapNames()).filter((card) => card.visible && !card.nameVisible).map((card) => card.id), {\n      |     ^\n  125 |       message: \"The selected relation must not leave visible card fragments without their names\",\n  126 |     }).toEqual([])\n  127 |   }\n    at exploreFactSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts:124:5)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:473:11"
+      ]
+    },
+    {
+      "title": "Atlas 2 synthetic UI 1024/dark › captures every workspace and critical journeys @production-channel",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: The selected relation must not leave visible card fragments without their names\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"packages/server\",\n+ ]\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n   at orchestra/atlas-v2-capture.journeys.ts:124\n\n  122 |     await expect(explorer.locator(`article[data-node-id=\"${SYNTHETIC.component}\"] .atv-node-title strong`))\n  123 |       .toBeInViewport({ ratio: 1 })\n> 124 |     await expect.poll(async () => (await mapNames()).filter((card) => card.visible && !card.nameVisible).map((card) => card.id), {\n      |     ^\n  125 |       message: \"The selected relation must not leave visible card fragments without their names\",\n  126 |     }).toEqual([])\n  127 |   }\n    at exploreFactSource (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts:124:5)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts:473:11"
+      ]
+    },
+    {
+      "title": "Atlas 2 synthetic UI 390/light › captures every workspace and critical journeys @production-channel",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 synthetic UI 390/dark › captures every workspace and critical journeys @production-channel",
+      "file": "orchestra/atlas-v2-capture.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 fact link keeps its reading identity: current @production-channel",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 fact link keeps its reading identity: unavailable-read @production-channel",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 fact link keeps its reading identity: missing-key @production-channel",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 refreshes the delivery log and host receipts together @production-channel",
+      "file": "orchestra/atlas-v2-coherence.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "file": "orchestra/atlas-v2-english.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 keeps the same preparation in place while recording and rejecting a first execution @production-channel",
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reopens a locally retained preview after its first admission was rejected while closed @production-channel",
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reconciles uncertain context against its original intent after the reading changed @production-channel",
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reconciles uncertain resume against its original intent after the reading changed @production-channel",
+      "file": "orchestra/atlas-v2-execution-continuity.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+      "file": "orchestra/atlas-v2-execution-feedback.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 preserves the reopened chapter when its previous instance receives a late admission rejection @production-channel",
+      "file": "orchestra/atlas-v2-execution-lifecycle.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 keeps the historical operation open when another first admission is rejected late @production-channel",
+      "file": "orchestra/atlas-v2-execution-race.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 related facts retain their originating read: retained @production-channel",
+      "file": "orchestra/atlas-v2-fact-relations.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 related facts retain their originating read: unavailable @production-channel",
+      "file": "orchestra/atlas-v2-fact-relations.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "file": "orchestra/atlas-v2-first-use.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "file": "orchestra/atlas-v2-first-use.spec.ts",
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"inspector\"]').locator('.atv-selection-target')\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"inspector\"]').locator('.atv-selection-target')\n    14 × locator resolved to <div data-is-target=\"false\" class=\"atv-selection-target\">…</div>\n       - unexpected value \"false\"\n\n\n  103 |       await target.getByRole(\"button\", { name: \"Usar como alvo do contexto\", exact: true }).focus()\n  104 |       await page.keyboard.press(\"Enter\")\n> 105 |       await expect(target).toHaveAttribute(\"data-is-target\", \"true\")\n      |                            ^\n  106 |       await expect(inspector.getByRole(\"heading\", { level: 2, name: \"atlas-route.ts\", exact: true })).toBeFocused()\n  107 |       h.identities({ object: SYNTHETIC.anchor, target: SYNTHETIC.anchor, scope: SYNTHETIC.scope })\n  108 |       if (variant.width === 390) {\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-first-use.spec.ts:105:28"
+      ]
+    },
+    {
+      "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 503 @production-channel",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 501 @production-channel",
+      "file": "orchestra/atlas-v2-genesis.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with absent URL origin @production-channel",
+      "file": "orchestra/atlas-v2-historical-resume.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with stale URL origin @production-channel",
+      "file": "orchestra/atlas-v2-historical-resume.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas keeps a long object inspector readable beside a scrolling desktop map @production-channel",
+      "file": "orchestra/atlas-v2-inspector.spec.ts",
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('[data-atlas-v2=\"inspector\"]').locator('.atv-inspector-body').getByRole('heading', { name: 'Finalidade', exact: true })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('[data-atlas-v2=\"inspector\"]').locator('.atv-inspector-body').getByRole('heading', { name: 'Finalidade', exact: true })\n    14 × locator resolved to <h3>Finalidade</h3>\n       - unexpected value \"viewport ratio 0\"\n\n\n  105 |     }\n  106 |\n> 107 |     await expect(body.getByRole(\"heading\", { name: \"Finalidade\", exact: true })).toBeInViewport({ ratio: 1 })\n      |                                                                                  ^\n  108 |     await capture(\"selected\")\n  109 |\n  110 |     // Scroll the real outer container, without changing CSS, DOM content or the selected object.\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts:107:82"
+      ]
+    },
+    {
+      "title": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+      "file": "orchestra/atlas-v2-inspector.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+      "file": "orchestra/atlas-v2-inspector.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 supports keyboard review and focus return at 1440px @production-channel",
+      "file": "orchestra/atlas-v2-keyboard-review.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 supports keyboard review and focus return at 390px @production-channel",
+      "file": "orchestra/atlas-v2-keyboard-review.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 1440 light @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 1440 dark @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 1024 light @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 390 light @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 390 dark @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map preserves a visible selection and shows both ends of a selected relation @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map retains keyboard, search, list and semantic-detail identities @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map returns to its reading location and page after entering a dense child scope @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map keeps a mobile keyboard inspection and its return in the reading viewport @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map connectors stay attached to their objects under CSS scale @production-channel",
+      "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 memory search opens the checkpoint whose content matched @production-channel",
+      "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 memory origin identifies its record without offering a directory as a file @production-channel",
+      "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 1440px @production-channel",
+      "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 390px @production-channel",
+      "file": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 opens an Activity checkpoint without retaining another checkpoint's resume @production-channel",
+      "file": "orchestra/atlas-v2-memory-navigation.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 preserves memory search through Activity and browser history @production-channel",
+      "file": "orchestra/atlas-v2-memory-navigation.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+      "file": "orchestra/atlas-v2-ownership-flow.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 1440px @production-channel",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 390px @production-channel",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with two preview files @production-channel",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with zero preview files @production-channel",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+      "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 reports a failed operation lookup without losing its uncertain local intent @production-channel",
+      "file": "orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 refreshes an uncertain operation from its host record after Activity reports delivery @production-channel",
+      "file": "orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 closes recovery without discarding and clears its origin before new context @production-channel",
+      "file": "orchestra/atlas-v2-recovery-flow.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 returns keyboard focus after discarding a context preview @production-channel",
+      "file": "orchestra/atlas-v2-recovery-flow.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+      "file": "orchestra/atlas-v2-screen-route.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 translates only after explicit model and language selection and preserves original identity @production-channel",
+      "file": "orchestra/atlas-v2-translation.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 cancels translation and rejects a late output after changing the recorded origin @production-channel",
+      "file": "orchestra/atlas-v2-translation.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas 2 shows a translation failure and retries explicitly in another empty session @production-channel",
+      "file": "orchestra/atlas-v2-translation.spec.ts",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/test-failed-1.png",
+      "sha256": "b82db2da4c375f4cd2fc53e63cf0ab1d88a03c00e9f8e5c577bd7b477f5e8d33",
+      "bytes": 345923
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "sha256": "1d22a357a553542fbe993a4b711c6d1a1053c8ab7e43627151ede40c053a3e5c",
+      "bytes": 223681
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "sha256": "ad277d45bb4818856995e4de037a07b240194554bdea09dd8e0c117263fb2a88",
+      "bytes": 232556
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "sha256": "223296ea21b239de67a1c717fef7afa0d1c860a7b07f57a1d615feb78f0ce835",
+      "bytes": 63825
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-17a32-90-light-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-light.png",
+      "sha256": "e2dc3117def13ea958949e7632088d8f4579bd032edd7b8f87a2e1954bbd458e",
+      "bytes": 67676
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-21135-SS-scale-production-channel-chromium/atlas-v2-map-refinement-after-scale-return-1440-light.png",
+      "sha256": "253aea4604dda83b902fb8d098576bdfe9be0e846fc3115bd0dcbdbde8a9b3e9",
+      "bytes": 332584
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-4ee35-40-light-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-light.png",
+      "sha256": "d9db712d777f2360a991496167fc83cfb5b507f2584f6f60c6cdf991ca1a1f31",
+      "bytes": 334272
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-53206-ld-scope-production-channel-chromium/atlas-v2-map-refinement-dense-after-return-1440-light.png",
+      "sha256": "4b35847511e4f7d5da9bb768a2f38420f710b0b4b81ea78fd38b9679ef97fd47",
+      "bytes": 313781
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-53206-ld-scope-production-channel-chromium/atlas-v2-map-refinement-dense-before-drill-1440-light.png",
+      "sha256": "aa7c0e90137ed445d8a9cc3e7310c284389b68eecc19bc8d6c14e2c161b38874",
+      "bytes": 346099
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-6893a-24-light-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1024-light.png",
+      "sha256": "545790ef909f89460aca5e78b42caa82172692f3eccb317b1451a91f4abb10de",
+      "bytes": 231290
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-after-selection-1440-light.png",
+      "sha256": "11b0c05b5e604f65672f4f94ab2e706983775e3137d625a8761e6e11e5eba737",
+      "bytes": 332774
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-before-selection-1440-light.png",
+      "sha256": "d9db712d777f2360a991496167fc83cfb5b507f2584f6f60c6cdf991ca1a1f31",
+      "bytes": 334272
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-relation-resize-1024-1024-light.png",
+      "sha256": "31c437cbe043b9525cda386746b130530c74fb39bfd3a7fcc2f9f00b0b463cd9",
+      "bytes": 231641
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-relation-resize-1440-1440-light.png",
+      "sha256": "7c429cf352020d3b31a1460337b1d1ef1f5ca8264d80a85ab84a24231a5defa7",
+      "bytes": 339789
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-relation-resize-390-390-light.png",
+      "sha256": "2acd29d1360045e3fd022e2da5dc65af99eecebb7a5f2b8ab15f349d98c1c9cb",
+      "bytes": 71000
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-relation-selected-1440-light.png",
+      "sha256": "597efb641f90203ea549a6a24dec89af701d5bd87f203c1cbce22add6900f2d7",
+      "bytes": 339791
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "sha256": "5957a9fa07e8cf30d6bc6eb861ef34d33fb786dd7cccb4f3af9a658b9be03f03",
+      "bytes": 67239
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "sha256": "ef5eee1c3384337867d56f1c40fecc80c3fbddccae4c458645ffd67d6df5910e",
+      "bytes": 316978
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-b009b-entities-production-channel-chromium/atlas-v2-map-refinement-keyboard-search-detail-return-1440-dark.png",
+      "sha256": "cd0dfad860594571091a985dc2f306fe1ce71498b291ab4ee14d087b423ad73e",
+      "bytes": 316148
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-e9d8e-viewport-production-channel-chromium/atlas-v2-map-refinement-mobile-keyboard-inspect-390-light.png",
+      "sha256": "ae680fddd7a36414c78c92e7ffa2517ba3e804f988d91186fdec673ca2b99518",
+      "bytes": 61271
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-e9d8e-viewport-production-channel-chromium/atlas-v2-map-refinement-mobile-keyboard-return-390-light.png",
+      "sha256": "38e1ea7e94c86ec99fc558d689d0b3776469c8d68b3adc60df838a2551c95ab7",
+      "bytes": 68285
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-e9d8e-viewport-production-channel-chromium/atlas-v2-map-refinement-mobile-pointer-inspect-390-light.png",
+      "sha256": "1d9359257437a601bb8ca2f82007313628994da4f8f848a982b8a4a97f9ef031",
+      "bytes": 61264
+    }
+  ],
+  "observedFailures": [
+    {
+      "case": "native corpus capture",
+      "observation": "At 1440px, selecting atlas-route.ts leaves the external agents.tsx selection button vertically clipped at the shared canvas top. Playwright intersection ratio: 0.91263747215271. Trace canvas scrollTop: 101.",
+      "status": "unresolved in this source snapshot"
+    },
+    {
+      "case": "synthetic capture 1024 light and dark",
+      "observation": "Selecting the atlas.tsx → atlas-route.ts relation leaves a visible packages/server card fragment with its name outside the shared viewport.",
+      "status": "unresolved in this source snapshot"
+    },
+    {
+      "case": "first-use 390",
+      "observation": "Explicit target-button focus is followed by Enter, but target remains false. Final screenshot focuses the object inspector heading. Trace records focus call12109 at251995.117ms and keyboardPress call12111 at252002.894ms. This is consistent with pending automatic inspector focus winning after explicit focus.",
+      "status": "unresolved in this source snapshot"
+    },
+    {
+      "case": "long inspector 1440×600",
+      "observation": "The fallback inspector cap is 360px and the heading, target controls, tabs and actions consume its reading area. The Finalidade heading has viewport intersection 0. Last trace frame shows no visible reading body.",
+      "status": "unresolved in this source snapshot"
+    }
+  ],
+  "qualification": "Negative full focused Atlas UI run. All ten new Map scenarios passed, but the five failures in existing journeys remain blockers. This receipt is not visual owner acceptance, performance qualification or a completion claim."
+}
