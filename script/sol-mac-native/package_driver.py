@@ -261,7 +261,9 @@ def archive_payload(raw):
         contents = {}
         for info in infos:
             mode = info.external_attr >> 16
-            need(not stat.S_ISLNK(mode) and info.filename in expected, 'artifact symlink or path rejected')
+            mode_type = stat.S_IFMT(mode)
+            need(mode_type in (0, stat.S_IFREG) and info.filename in expected,
+                 'artifact entry must be a regular file at an exact path')
             contents[info.filename] = archive.read(info)
     return contents
 

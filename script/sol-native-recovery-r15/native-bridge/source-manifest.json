@@ -114,9 +114,9 @@
       "sha256": "d3d814b8c058a7463c0d4ed0e4daf7f20644cd47dd81c031d37b61f917ca8443"
     },
     {
-      "bytes": 11174,
+      "bytes": 11195,
       "path": "mac_campaign_r15.py",
-      "sha256": "5168dafd643dc811481671744cc651d963bf7e6e033acab77205966721ea4f6e"
+      "sha256": "9344049aa004ae46580d802c9d32d39ecdd6198bd4d1e1bae05a1fc2b3e1a226"
     },
     {
       "bytes": 25404,
@@ -219,9 +219,9 @@
       "sha256": "91228e2bc27736f73f353f46ff539db5eb7cbce7d953d61ddd153ddf344a4f77"
     },
     {
-      "bytes": 5298,
+      "bytes": 5768,
       "path": "test_mac_campaign_r15.py",
-      "sha256": "0f3eaf5d4f0b87a449dfeee77e5e78cb1471157e1dac476a5338e0dc59aa9ee3"
+      "sha256": "c39549e63b4453018a01bdc6efe47ca2ef12cf2fc819fb676adfbf81f82c8610"
     },
     {
       "bytes": 2226,
@@ -262,7 +262,7 @@
   "schema": "sol-native-recovery-bridge-source-r15",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
   "status": "prepared-for-actual-linux-qualification",
-  "testCount": 167,
+  "testCount": 168,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"
 }

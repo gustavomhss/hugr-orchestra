@@ -1,6 +1,7 @@
 """Synthetic request, report, attempt, and artifact checks; no GitHub calls."""
 import io
 import json
+import stat
 import unittest
 import zipfile
 
@@ -110,9 +111,18 @@ class PackageDriverTests(unittest.TestCase):
             for name in ('request.json', 'proof.json', 'package-report.xml'):
                 archive.writestr(name, b'x')
         self.assertEqual(set(d.archive_payload(buffer.getvalue())), {'request.json', 'proof.json', 'package-report.xml'})
-        with zipfile.ZipFile(io.BytesIO(buffer.getvalue()), 'a') as archive:
+        bad_archive = io.BytesIO(buffer.getvalue())
+        with zipfile.ZipFile(bad_archive, 'a') as archive:
             archive.writestr('../escape', b'x')
-        with self.assertRaises(ValueError): d.archive_payload(buffer.getvalue())
+        with self.assertRaises(ValueError): d.archive_payload(bad_archive.getvalue())
+        special = io.BytesIO()
+        with zipfile.ZipFile(special, 'w') as archive:
+            info = zipfile.ZipInfo('request.json')
+            info.external_attr = (stat.S_IFIFO | 0o600) << 16
+            archive.writestr(info, b'x')
+            archive.writestr('proof.json', b'x')
+            archive.writestr('package-report.xml', b'x')
+        with self.assertRaises(ValueError): d.archive_payload(special.getvalue())
         proof = {'schema': 'sol-native-package-worker-v1', 'requestID': self.request['requestID'],
             'repository': d.REPOSITORY, 'repositoryID': d.REPOSITORY_ID,
             'workflowSource': self.request['workflowSource'], 'snapshotCommit': self.request['snapshotCommit'],

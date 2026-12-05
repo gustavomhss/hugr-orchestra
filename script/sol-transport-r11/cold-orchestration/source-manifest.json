@@ -25,8 +25,8 @@
     },
     {
       "path": "drive-cold-host-r12.py",
-      "bytes": 21039,
-      "sha256": "0c7345e66a7bb6b2e281d351f63b9f762a5e52fc0cbeb6b304382100953c0693"
+      "bytes": 21082,
+      "sha256": "ae7a14f2ed6dd3be3a42d58cde88526bf21bc66519fb95f8cc2be281e89cfaf1"
     },
     {
       "path": "test_cold_driver_r12.py",

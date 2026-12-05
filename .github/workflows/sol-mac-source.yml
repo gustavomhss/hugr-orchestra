@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 12
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      SOL_MAC_MANIFEST_SHA256: 2a778a6e487317a71a42e655a5dfb5ba9041e952ad244492bc2a5c193b943b68
+      SOL_MAC_MANIFEST_SHA256: 066a5eb7c23272327cbe118c19e09a06720300d228ca475bf0b152ca93e5957e
       SOL_MAC_TEST_COUNT: 13
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -128,6 +128,9 @@ jobs:
       - uses: ./.github/actions/omni-binaries
       - name: Check guards against dev
         run: bun run check:guards --base origin/dev
+      - name: Check preserved cold-driver cleanup behavior
+        working-directory: script/sol-transport-r11/cold-orchestration
+        run: python3 -m unittest -v test_cold_driver_r12.py
       - name: Typecheck Core
         working-directory: packages/core
         run: bun typecheck

@@ -136,7 +136,8 @@ def run_once(out,name,argv,timeout):
         try:status=child.wait(timeout=timeout)
         except BaseException:
             try:os.killpg(child.pid,signal.SIGKILL)
-            except ProcessLookupError:pass
+            except ProcessLookupError:
+                if child.poll() is None: raise
             child.wait()
             save(logs/(name+'.outcome.json'),{'finishedAt':now(),'completed':False,'uncertain':True,'automaticRetryPermitted':False})
             raise

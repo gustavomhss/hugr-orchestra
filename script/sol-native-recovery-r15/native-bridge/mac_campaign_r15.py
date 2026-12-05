@@ -105,7 +105,8 @@ def cold(bundle, restoration_proof, execution, env):
          {'schema', 'executionHost', 'gateSHA256', 'gate', 'inspection', 'receipt', 'history'}
          and bundle['schema'] == COLD_SCHEMA, 'exact current Mac COLD bundle required')
     host = env['macHost'].validate_host(bundle['executionHost'])
-    need(host == restoration_proof['executionHost'] == execution['binding']['executionHost'],
+    binding = json.loads(b.unpack(execution['binding']))
+    need(isinstance(binding, dict) and host == restoration_proof['executionHost'] == binding.get('executionHost'),
          'Mac COLD belongs to a different executor')
     gate_raw, inspection_raw, receipt_raw = (b.unpack(bundle[key]) for key in ('gate', 'inspection', 'receipt'))
     history = json.loads(b.unpack(bundle['history']))
@@ -115,7 +116,6 @@ def cold(bundle, restoration_proof, execution, env):
          'canonical Mac COLD receipt assets required')
     need(isinstance(gate, dict) and b.sha(gate_raw) == bundle['gateSHA256'],
          'current Mac qualified-reader gate hash differs')
-    binding = json.loads(b.unpack(execution['binding']))
     need(gate.get('executionHost') == host and b.digest(gate.get('sourceManifestSHA256'))
          and binding.get('credentialGateSHA256') == bundle['gateSHA256']
          and gate.get('readerSourceSHA256') == binding.get('credentialReaderSourceSHA256')

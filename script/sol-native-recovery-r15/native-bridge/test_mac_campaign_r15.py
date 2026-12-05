@@ -89,6 +89,15 @@ class MacCampaignTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             campaign.cold(altered, {'executionHost': self.host}, self.execution, self.env)
 
+    def test_cold_evidence_rejects_execution_binding_host_mismatch(self):
+        bundle = self.cold_bundle()
+        altered = copy.deepcopy(self.execution)
+        binding = json.loads(b.unpack(altered['binding']))
+        binding['executionHost'] = dict(self.host, hostID='0' * 64)
+        altered['binding'] = b.asset(b.encoded(binding))
+        with self.assertRaises(ValueError):
+            campaign.cold(bundle, {'executionHost': self.host}, altered, self.env)
+
 
 if __name__ == '__main__':
     unittest.main()

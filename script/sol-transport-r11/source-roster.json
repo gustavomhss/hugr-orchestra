@@ -1,6 +1,6 @@
 {
   "bindingSHA256": "fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09",
-  "coldOrchestrationSourceManifestSHA256": "20f82a61bcecd5d24ed858ef81959cad963e2b1230af114383bb0af84fde95ac",
+  "coldOrchestrationSourceManifestSHA256": "a9100ff7a403efc29f16c1ef9db013ce09983ef77c0ab80bf5d2a81892b4da66",
   "coldStagingSourceManifestSHA256": "63c88244a4c35237365f23c5eeb85d03673b01b5b752ce316bf9d463011f239f",
   "continuationSourceManifestSHA256": "c28b524045d311acbabe5928be0f114e81c5fc1e41fb4b58ea00b47903d6dbc1",
   "credentialSourceManifestSHA256": "f33700ca439c7e90307331090d52d68e8c62be01844d8e286e87db87ed160ab3",
@@ -27,14 +27,14 @@
       "sha256": "5efa4072d519f3b8e84ebabafb8700298c7d9baa08946cc717af8a505eb5ff2f"
     },
     {
-      "bytes": 21039,
+      "bytes": 21082,
       "path": "script/sol-transport-r11/cold-orchestration/drive-cold-host-r12.py",
-      "sha256": "0c7345e66a7bb6b2e281d351f63b9f762a5e52fc0cbeb6b304382100953c0693"
+      "sha256": "ae7a14f2ed6dd3be3a42d58cde88526bf21bc66519fb95f8cc2be281e89cfaf1"
     },
     {
       "bytes": 1630,
       "path": "script/sol-transport-r11/cold-orchestration/source-manifest.json",
-      "sha256": "20f82a61bcecd5d24ed858ef81959cad963e2b1230af114383bb0af84fde95ac"
+      "sha256": "a9100ff7a403efc29f16c1ef9db013ce09983ef77c0ab80bf5d2a81892b4da66"
     },
     {
       "bytes": 8213,

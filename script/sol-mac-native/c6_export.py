@@ -62,7 +62,9 @@ def export(binding, publication, recipient, host, checker):
                 break
         need(len(catalog) == 2 and catalog[1][1][1] < catalog[0][0][1], 'two distinct successful real catalog calls required')
         current, historical = catalog
-        after_seq = historical[1][1]
+        after_seq = publication['catalogAfterSeq']
+        need(type(after_seq) is int and historical[1][1] <= after_seq < current[0][1]
+             and current[0][0] == publication['catalogCallEventID'], 'independently captured catalog window differs')
         comparison = db.execute('SELECT id FROM session WHERE project_id=? AND id<>? AND time_archived IS NULL ORDER BY id LIMIT 1', (context_body['projectID'], sid)).fetchone()
         need(comparison is not None, 'actual comparison session required')
         identities = [plan[0], context[0], current[0][0], current[1][0], historical[0][0], historical[1][0]]
