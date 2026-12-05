@@ -123,8 +123,15 @@ export function createExplorerMap(input: {
       if (overlap && box.width > bounds.width * 0.75 && box.height > bounds.height * 0.65)
         return { size, inset, usable: false }
       if (overlap && box.height > bounds.height * 0.55) {
-        if (box.left > bounds.left + bounds.width / 3) inset.right = Math.max(inset.right, (bounds.right - box.left) / sx + 20)
-        if (box.right < bounds.right - bounds.width / 3) inset.left = Math.max(inset.left, (box.right - bounds.left) / sx + 20)
+        const compact = box.width / sx < 300
+        if (box.left > bounds.left + bounds.width / 3) {
+          if (compact) inset.left = 16
+          inset.right = Math.max(inset.right, (bounds.right - box.left) / sx + (compact ? 12 : 20))
+        }
+        if (box.right < bounds.right - bounds.width / 3) {
+          if (compact) inset.right = 16
+          inset.left = Math.max(inset.left, (box.right - bounds.left) / sx + (compact ? 12 : 20))
+        }
       }
       if (overlap && box.width > bounds.width * 0.65 && box.top > bounds.top + bounds.height / 3)
         inset.bottom = Math.max(inset.bottom, (bounds.bottom - box.top) / sy + 16)
@@ -142,15 +149,15 @@ export function createExplorerMap(input: {
     remember()
   }
 
-  function contentBounds(ids?: readonly string[]) {
+  function contentBounds(ids?: readonly string[], padding = { x: 24, y: 32 }) {
     const nodes = ids ? view.positions.filter((node) => ids.includes(node.id)) : view.positions
     if (!nodes.length) return { x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }
-    const left = Math.min(...nodes.map((node) => node.x)) - 24
-    const top = Math.min(...nodes.map((node) => node.y)) - 32
+    const left = Math.min(...nodes.map((node) => node.x)) - padding.x
+    const top = Math.min(...nodes.map((node) => node.y)) - padding.y
     return {
       x: left, y: top,
-      w: Math.max(...nodes.map((node) => node.x + node.width)) + 24 - left,
-      h: Math.max(...nodes.map((node) => node.y + node.height)) + 32 - top,
+      w: Math.max(...nodes.map((node) => node.x + node.width)) + padding.x - left,
+      h: Math.max(...nodes.map((node) => node.y + node.height)) + padding.y - top,
     }
   }
 
@@ -173,6 +180,24 @@ export function createExplorerMap(input: {
       // Keep small graphs readable beside the drawer instead of clipping their
       // context to reveal one object. A manual camera keeps its chosen scale.
       if (fitted.k >= 0.65 && fitted.k < view.camera.k) return setCamera(fitted)
+      if (targets.length === 1 && ids.length === 1 && ids[0] === input.selection() && !input.selectedRelation()) {
+        const consumers = new Set(input.relations().filter((edge) => edge.relation === "depends-on" && edge.to === ids[0]).map((edge) => edge.from))
+        const context = view.positions.filter((node) => ids.includes(node.id) || consumers.has(node.id)).map((node) => node.id)
+        if (context.length > targets.length) {
+          // Frame only real, present consumers with the inspected object. The
+          // viewport insets already supply breathing room around these bounds.
+          const content = contentBounds(context, { x: 0, y: 0 })
+          const fitted = fitExplorerView(content, area.size, area.inset)
+          if (fitted.k >= 0.65) {
+            const k = Math.min(fitted.k, Math.max(0.65, view.camera.k))
+            return setCamera({
+              k,
+              x: area.inset.left + (area.size.w - area.inset.left - area.inset.right - content.w * k) / 2 - content.x * k,
+              y: area.inset.top + (area.size.h - area.inset.top - area.inset.bottom - content.h * k) / 2 - content.y * k,
+            })
+          }
+        }
+      }
     }
     if (!targets.length) return
     const union = contentBounds(ids)

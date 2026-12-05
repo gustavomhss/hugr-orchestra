@@ -188,8 +188,11 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             body: JSON.stringify(mapViewport, null, 2),
             contentType: "application/json",
           })
-          await expect(select).toBeInViewport({ ratio: 1 })
-          await expect(external.locator("button.atv-node-select")).toBeInViewport({ ratio: 1 })
+          for (const key of ["localReading", "externalReading"] as const) {
+            await expect.poll(async () => (await observeMapViewport(page, ATLAS_CORPUS_ANCHOR, externalId!))[key].checks, {
+              message: `The ${key === "localReading" ? "inspected object" : "external consumer"} has its whole card, control and name inside the unobstructed reading area`,
+            }).toEqual({ completeCard: true, completePrimary: true, completeName: true, unobstructed: true })
+          }
           await expect(
             inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }),
           ).toBeInViewport({ ratio: 1 })
@@ -625,6 +628,84 @@ async function observeMapViewport(page: Page, localId: string, externalId: strin
     const boundary = root.querySelector('.atv-map-positioned-node[data-lane="consumers"]')
     const viewport = root.querySelector<HTMLElement>(".atv-canvas-scroll")
     const world = root.querySelector<HTMLElement>(".atv-canvas")
+    const rect = (element: Element) => {
+      const box = element.getBoundingClientRect()
+      return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height }
+    }
+    const clip = (element: HTMLElement, includeSelf = false) => {
+      const area = { left: 0, right: innerWidth, top: 0, bottom: innerHeight }
+      for (let parent: HTMLElement | null = includeSelf ? element : element.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent)
+        const box = parent.getBoundingClientRect()
+        const sx = box.width / parent.offsetWidth || 1
+        const sy = box.height / parent.offsetHeight || 1
+        if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+          const left = box.left + parent.clientLeft * sx
+          area.left = Math.max(area.left, left)
+          area.right = Math.min(area.right, left + parent.clientWidth * sx)
+        }
+        if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+          const top = box.top + parent.clientTop * sy
+          area.top = Math.max(area.top, top)
+          area.bottom = Math.min(area.bottom, top + parent.clientHeight * sy)
+        }
+      }
+      return area
+    }
+    // A transformed, fully visible card can report an IntersectionObserver
+    // ratio fractionally below 1. Compare its actual clipping and text geometry
+    // to 0.01 CSS px; a covered or genuinely clipped object still fails.
+    const within = (box: ReturnType<typeof rect>, area: ReturnType<typeof clip>) =>
+      box.width > 0 && box.height > 0 && box.left >= area.left - 0.01 && box.right <= area.right + 0.01 &&
+      box.top >= area.top - 0.01 && box.bottom <= area.bottom + 0.01
+    const objectReading = (id: string) => {
+      const card = root.querySelector<HTMLElement>(`.atv-map-positioned-node article[data-node-id="${CSS.escape(id)}"]`)!
+      const primary = card.querySelector<HTMLElement>(".atv-node-select")!
+      const name = card.querySelector<HTMLElement>(".atv-node-title strong")!
+      const cardBox = rect(card)
+      const primaryBox = rect(primary)
+      const nameBox = rect(name)
+      const nameClip = clip(name, true)
+      const range = document.createRange()
+      range.selectNodeContents(name)
+      const textRects = [...range.getClientRects()].map((box) => ({
+        left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height,
+      }))
+      const hitInside = (x: number, y: number) => {
+        const hit = document.elementFromPoint(x, y)
+        return !!hit && card.contains(hit)
+      }
+      const inset = Math.min(8, cardBox.width / 4, cardBox.height / 4)
+      const xs = [cardBox.left + inset, (cardBox.left + cardBox.right) / 2, cardBox.right - inset]
+      const ys = [cardBox.top + inset, (cardBox.top + cardBox.bottom) / 2, cardBox.bottom - inset]
+      const drawer = root.querySelector<HTMLElement>(".atv-inspector")
+      const drawerBox = drawer ? rect(drawer) : null
+      const occluders = [...root.querySelectorAll<HTMLElement>(".atv-inspector, .atv-map-toolbar, .atv-map-camera, .atv-map-footer")]
+        .map((element) => ({ className: element.className, ...rect(element) }))
+        .filter((box) => box.width > 0 && box.height > 0)
+      const occluded = occluders.some((box) => Math.min(cardBox.right, box.right) - Math.max(cardBox.left, box.left) > 0.01 &&
+        Math.min(cardBox.bottom, box.bottom) - Math.max(cardBox.top, box.top) > 0.01)
+      return {
+        id,
+        name: name.textContent,
+        card: cardBox,
+        primary: primaryBox,
+        title: nameBox,
+        cardClip: clip(card),
+        primaryClip: clip(primary),
+        nameClip,
+        textRects,
+        drawer: drawerBox,
+        occluders,
+        checks: {
+          completeCard: within(cardBox, clip(card)),
+          completePrimary: within(primaryBox, clip(primary)),
+          completeName: textRects.length > 0 && name.scrollWidth <= name.clientWidth &&
+            textRects.every((box) => within(box, nameClip) && hitInside((box.left + box.right) / 2, (box.top + box.bottom) / 2)),
+          unobstructed: !occluded && xs.every((x) => ys.every((y) => hitInside(x, y))),
+        },
+      }
+    }
     return {
       viewport: { width: window.innerWidth, height: window.innerHeight },
       contained: root.getAttribute("data-contained"),
@@ -639,6 +720,8 @@ async function observeMapViewport(page: Page, localId: string, externalId: strin
       },
       local: bounds(root.querySelector(`article[data-node-id="${ids.localId}"] button.atv-node-select`)),
       external: bounds(root.querySelector(`article[data-node-id="${ids.externalId}"] button.atv-node-select`)),
+      localReading: objectReading(ids.localId),
+      externalReading: objectReading(ids.externalId),
       close: bounds(root.querySelector(".atv-inspector .atv-inspector-top button")),
       boundary: {
         bounds: bounds(boundary),

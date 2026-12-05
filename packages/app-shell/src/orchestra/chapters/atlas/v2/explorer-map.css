@@ -1000,6 +1000,21 @@
   outline-offset: var(--atmap-focus);
 }
 
+@container atlas-v2 (min-width: 521px) and (max-width: 1000px) {
+  .atv-explorer[data-presentation="map"] .atv-workspace {
+    --atmap-inspector-width: 264px;
+  }
+  .atv-explorer[data-presentation="map"] :is(.atv-inspector-heading, .atv-inspector-section) {
+    padding-inline: var(--atmap-content);
+  }
+  .atv-explorer[data-presentation="map"] .atv-inspector-tabs {
+    padding-inline: var(--atmap-inline);
+  }
+  .atv-explorer[data-presentation="map"] .atv-inspector-tabs > button {
+    padding-inline: var(--atmap-tight);
+  }
+}
+
 @container atlas-v2 (max-width: 740px) {
   .atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-footer,
   .atv-explorer[data-presentation="map"] .atv-map-footer .atv-map-counts,

@@ -130,9 +130,19 @@ export function createWorkspacePanelFocus(
       const selected = focus.workspace?.querySelector<HTMLElement>(
         `[data-node-id="${CSS.escape(options.selectedId() ?? "")}"] .atv-node-select`,
       )
+      const inspector = focus.workspace?.querySelector<HTMLElement>(
+        `[data-atlas-v2="inspector"][data-selected-id="${CSS.escape(options.selectedId() ?? "")}"] .atv-inspector-heading h2`,
+      )
+      const openerBounds = focus.opener?.isConnected ? focus.opener.getBoundingClientRect() : undefined
+      const openerHit = openerBounds?.width && openerBounds.height
+        ? document.elementFromPoint((openerBounds.left + openerBounds.right) / 2, (openerBounds.top + openerBounds.bottom) / 2) : undefined
       const opener =
-        samePlace && focus.opener?.isConnected && focus.opener.getClientRects().length ? focus.opener : undefined
-      const element = opener ?? selected ?? focus.workspace?.closest<HTMLElement>(".atw-main")
+        samePlace && focus.opener?.isConnected && (!inspector || (openerHit && focus.opener.contains(openerHit)))
+          ? focus.opener : undefined
+      // Opening a fact unmounts its object inspector. Return to that restored
+      // context before the canvas card, which a mobile drawer can fully cover.
+      const element = opener ?? (inspector?.getClientRects().length ? inspector : undefined)
+        ?? selected ?? focus.workspace?.closest<HTMLElement>(".atw-main")
       focus.opener = undefined
       element?.focus({ preventScroll: true })
       if (element && !element.matches(".atw-main")) revealInMain(element)
@@ -140,3 +150,4 @@ export function createWorkspacePanelFocus(
   })
   return { rememberPanelOrigin, bindPanel }
 }
+
