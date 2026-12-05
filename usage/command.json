@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P04","runId":"47581571283","runAttempt":"1","commandId":4,"taskId":"T2","action":"press","target":{"by":"role","role":"button","name":"Código desta tela do Atlas","exact":true},"value":"Enter"}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P04","runId":"47581571283","runAttempt":"1","commandId":5,"taskId":"T2","action":"snapshot"}
