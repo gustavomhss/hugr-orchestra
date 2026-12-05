@@ -5,6 +5,7 @@ import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
 import { FactList, NodeKind, OwnerRead, SourceLink, SourceList } from "./read-context"
+import { AtlasIdentityValue } from "./exploration-identity"
 import type { AtlasExplorerProps, AtlasObjectDetail } from "./types"
 
 export function ExplorerObjectInspector(props: {
@@ -21,6 +22,7 @@ export function ExplorerObjectInspector(props: {
   let heading: HTMLHeadingElement | undefined
   const node = () => props.detail.node
   const selectedId = createMemo(() => node().id)
+  const codeSource = () => props.detail.sources.find((source) => source.kind === "code" && source.path === node().path)
   createEffect(() => {
     selectedId()
     setView("tab", "summary")
@@ -54,7 +56,10 @@ export function ExplorerObjectInspector(props: {
         <h2 id={titleId} tabindex="-1" ref={(element) => { heading = element; props.registerHeading(element) }}>
           {node().title}
         </h2>
-        <code title={node().path || node().id}>{node().path || node().id}</code>
+        <details class="atv-identity" data-object-identity>
+          <summary>{language.t("orchestra.atlas.v2.identity.path")}</summary>
+          <AtlasIdentityValue label={language.t("orchestra.atlas.v2.identity.path")} value={node().path || node().id} />
+        </details>
         <div class="atv-selection-target" data-is-target={props.preparationTarget === node().id ? "true" : "false"}>
           <span role="status">{language.t(props.preparationTarget === node().id ? "orchestra.atlas.exploration.targetMatch" : "orchestra.atlas.exploration.targetDifferent")}</span>
           <Show when={props.explorer.onSetPreparationTarget && props.preparationTarget !== node().id}>
@@ -98,7 +103,16 @@ export function ExplorerObjectInspector(props: {
             <h3>{language.t("orchestra.atlas.v2.purpose")}</h3>
             <Show
               when={node().purpose}
-              fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.purpose.missing")}</p>}
+              fallback={<>
+                <p class="atv-muted">{language.t("orchestra.atlas.v2.purpose.missing")}</p>
+                <Show when={codeSource()}>
+                  {(source) => <Btn
+                    label={language.t("orchestra.atlas.v2.purpose.investigate")}
+                    icon="code"
+                    onClick={() => props.explorer.onOpenSource(source())}
+                  />}
+                </Show>
+              </>}
             >
               {(purpose) => (
                 <>

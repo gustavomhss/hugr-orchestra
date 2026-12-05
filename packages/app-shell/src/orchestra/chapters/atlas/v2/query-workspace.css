@@ -1,4 +1,18 @@
 .atq-workspace.atlas-v2 { padding: 0; }
+.atq-question-details {
+  margin-block-start: var(--atw-context-padding);
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.6;
+}
+.atq-question-details > summary { cursor: pointer; }
+.atq-question-details > p { color: var(--mx-strong); white-space: pre-wrap; overflow-wrap: anywhere; }
+.atq-known-results {
+  margin-block-start: var(--atw-context-padding);
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.5;
+}
 .atq-workspace[hidden] { display: none; }
 .atq-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 30px; border-block-end: 1px solid var(--mx-line); }
 .atq-tabs { display: flex; gap: 4px; align-items: center; }

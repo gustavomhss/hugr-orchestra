@@ -2,12 +2,14 @@ import { createMemo, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Option, Schema } from "effect"
 import { useLanguage } from "@/context/language"
+import { agentKey } from "../../../../context/agent-identity"
+import { useSync } from "../../../../context/sync"
 import type { AtlasModel } from "../atlas-model"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import { seatName } from "../kit/format"
 import { memoryTaskId, nativeHistory } from "./knowledge-data"
-import { KnowledgeEmpty } from "./knowledge-primitives"
+import { KnowledgeEmpty, RecordedContentNote } from "./knowledge-primitives"
 import { ActivityTime } from "./activity-time"
 
 const deliveryEntry = Schema.decodeUnknownOption(
@@ -28,9 +30,12 @@ export function AtlasNativeHistory(props: {
   task?: string
   orientation?: boolean
   memory?: boolean
+  onClearFilters?: () => void
   onOpenTask: (member: string, task: string, eventId: string) => void
 }) {
   const language = useLanguage()
+  const sync = useSync()
+  const memberName = (id: string) => sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? seatName(id)
   const history = createMemo(() => nativeHistory(props.model, props.member, props.task))
   const [page, setPage] = createStore({ count: 40 })
   const kind = (value: string) =>
@@ -51,6 +56,7 @@ export function AtlasNativeHistory(props: {
         <h2>{language.t("orchestra.atlas.knowledge.nativeHistory")}</h2>
       </div>
       <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.nativeHistoryNote")}</p>
+      <Show when={history().memory.length}><RecordedContentNote /></Show>
       <Show when={!history().available || history().rejected}>
         <p class="atk-notice">
           <Icon name="warning" />
@@ -72,6 +78,7 @@ export function AtlasNativeHistory(props: {
               title={language.t("orchestra.atlas.knowledge.noNativeHistory")}
               description={language.t("orchestra.atlas.knowledge.noNativeHistoryNote")}
               icon="memory"
+              action={<Show when={props.onClearFilters}><Btn label={language.t("orchestra.atlas.knowledge.clearActivityFilters")} onClick={props.onClearFilters} /></Show>}
             />
           }
         >
@@ -81,7 +88,7 @@ export function AtlasNativeHistory(props: {
                 <h3>
                   {stream.member === "orch"
                     ? language.t("orchestra.atlas.memory.projectLogbook")
-                    : seatName(stream.member)}
+                    : memberName(stream.member)}
                 </h3>
                 <span>{language.t("orchestra.atlas.knowledge.recordCount", { count: stream.records.length })}</span>
               </div>

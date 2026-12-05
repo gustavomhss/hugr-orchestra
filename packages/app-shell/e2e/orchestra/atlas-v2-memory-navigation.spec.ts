@@ -28,7 +28,7 @@ test("Atlas 2 opens an Activity checkpoint without retaining another checkpoint'
     const panel = h.workspace.locator(".atw-inspector")
     await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
     await expect(record.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
-    await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+    await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
     const requested = page.waitForRequest(
       (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/atlas/workspace/prepare",
     )
@@ -155,9 +155,7 @@ test("Atlas 2 preserves memory search through Activity and browser history @prod
     const memoryUrl = page.url()
     await h.capture("memory-search-before-activity", memory)
 
-    const navigation = page.getByRole("navigation", { name: "Navegação do Atlas", exact: true })
-    await navigation.locator("summary", { hasText: "Ferramentas" }).click()
-    await navigation.getByRole("link", { name: "Atividade", exact: true }).click()
+    await memory.getByRole("button", { name: "Abrir Atividade", exact: true }).click()
     const activity = h.surface("activity-workspace")
     await expect(activity.getByRole("heading", { name: "Atividade", exact: true })).toBeVisible()
     await expect(activity.getByText(SYNTHETIC.delivery, { exact: true })).toBeVisible()
@@ -178,10 +176,20 @@ test("Atlas 2 preserves memory search through Activity and browser history @prod
     await row.press("Enter")
     await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
     await expect(record.locator("[data-memory-stopped]")).toHaveText("Aguardar revisão do contrato")
+    const selectedUrl = page.url()
+    await record.getByRole("button", { name: "Ver registros desta tarefa", exact: true }).click()
+    await expect(activity.getByRole("list", { name: "Filtros ativos", exact: true })).toContainText(`Tarefa: ${SYNTHETIC.task}`)
+    await expect(activity.locator('[data-native-event="synthetic-checkpoint-1"]')).toBeVisible()
+    await expect(activity.locator('[data-native-event="synthetic-checkpoint-2"]')).toBeVisible()
+    h.identities({ activityMember: "backend", activityTask: SYNTHETIC.task, show: "memory" })
+    await h.capture("memory-related-task-activity", activity)
+    await page.goBack()
+    await expect(page).toHaveURL(selectedUrl)
+    await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
     expect(documents, "Browser Back must restore the SPA route without replacing the document").toEqual([])
     expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
     h.journeys.push("memory-search-record-activity-browser-back-task-list-preserves-query-and-matching-checkpoint")
-    h.healthy(["memory-search-before-activity", "memory-search-returned-from-activity"])
+    h.healthy(["memory-search-before-activity", "memory-search-returned-from-activity", "memory-related-task-activity"])
     completed = true
   } finally {
     try {

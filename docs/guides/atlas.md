@@ -25,7 +25,7 @@ See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impac
 
 In **Memory**, choose an agent, then open **Project memory** or **Task memory**. Switching agents keeps that tab
 and clears the previous task and checkpoint. Choosing a different agent, task or checkpoint also closes the
-previous resume preparation. Choose **Resume from this checkpoint** again to prepare the newly selected origin;
+previous resume preparation. Choose **Preview this checkpoint** again to prepare the newly selected origin;
 existing host receipts remain available in **Activity**, alongside the project delivery log.
 
 Agent selection and the two memory views share one reading surface. In task memory, the task list sits beside
@@ -54,6 +54,10 @@ identify the loaded reading, not a Git revision or a receipt of delivery to a se
 
 In a narrow window, the agent summary keeps the selected agent visible. **Change** opens the other agent choices without changing the current project/task mode. Activity similarly keeps its active filter count visible while its filter controls are collapsed.
 
+**Preview this checkpoint** and **Preview current memory** open a review; creating a session is a later explicit action. A checkpoint records where an agent stopped and does not confirm the result of later work. **Open Activity** is available from Memory. **View this task's records** opens Activity filtered to the selected agent and task; records from that task are related history, not proof that a particular checkpoint was delivered.
+
+**Original language preserved** identifies recorded memory and evidence. Changing the interface language translates interface labels and messages, while the recorded text retains its original bytes. No language is inferred when the record does not supply one.
+
 ### Inspect facts and their authority
 
 Fact details label **Authority**, **Authoring state**, **Source freshness** and **Proof** separately. Fact rows
@@ -71,9 +75,13 @@ A direct fact link keeps the identity of its recorded reading. If that reading o
 shows the requested fact key and reading identity; **Facts** opens the available collection. Closing a source
 inspector on the fact page keeps the fact's reading identity.
 
+Facts keeps search visible and groups state and authority controls under **Filter facts by state**. The closed summary shows both selected values. **About these facts** explains rules, guidance and the distinction between authority, freshness and proof. Technical codes and full identifiers remain available in the fact's details.
+
 ### Keep a preparation or inspect its outcome
 
 Use **View next action** in a preparation header to move keyboard focus to its existing decision controls. It also brings a restored refusal into view beside the action. The action itself remains explicit.
+
+**Destination and effect** repeats the project, exact target, receiving agent when supplied, and file counts beside the decision. File links open their existing review and return focus there. A known rejected request shows **Request refused**, its essential reason and **Try again after review**. An uncertain result retains **Check and continue operation**, which uses the same operation identity.
 
 **Close** hides a preparation and preserves it for reopening, including during operation recovery without a
 catalog. **Discard preview**, when available, removes its preparation binding and returns keyboard focus to
@@ -84,6 +92,8 @@ checkpoint or publication type.
 In **Activity**, each record groups its identity and time, result and reason, relevant scope/session/paths,
 available actions and expandable receipt or origin. Native delivery entries label recorded work, decisions,
 trade-offs, risks and open items when those fields were supplied. Separate streams retain their own order.
+
+Active category, agent, task and session filters remain visible when the controls are closed. A filtered empty result says that no operation matches those filters and offers **Clear filters**. Clearing returns focus to the filter control and restores the available records. **Context reads** and **Held agent calls** describe agent activity; held calls are separate from facts kept during knowledge review.
 
 **Open recorded operation** loads the original request and its recorded result. **Check and continue operation**, in the
 preparation panel, resends the original request with the same operation identity: it returns the recorded result

@@ -166,6 +166,11 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await h.go("facts")
   const facts = h.surface("knowledge-library")
   await expect(facts.locator(`[data-fact-key="${SYNTHETIC.fact}"]`)).toBeVisible()
+  if (h.variant.width === 390) {
+    const firstClaim = facts.locator(`[data-fact-key="${SYNTHETIC.fact}"] .atk-fact-copy > strong`)
+    await h.firstReading("facts", firstClaim)
+    await expect(firstClaim).toBeInViewport({ ratio: 1 })
+  }
   await h.capture("facts", facts)
   await h.go("review")
   const review = h.surface("review-workspace")
@@ -229,11 +234,11 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
     // Narrow preparation temporarily owns the content area; close it before using the retained reader.
     await expect(memory).toBeHidden()
     await h.closePanel()
-    await expect(memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true })).toBeFocused()
+    await expect(memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true })).toBeFocused()
     h.identities({ preparationOpen: null, resumeEvent })
   }
   const beforeExecutions = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").length
-  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({
     hostKind: "resume",
@@ -286,7 +291,7 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
     await expect(checkpointOrigin.locator(`[data-memory-origin-field="${field}"] code`)).toHaveText(value)
   await h.capture("memory-checkpoint-origin", checkpointOrigin)
   await checkpointOrigin.locator(":scope > summary").click()
-  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1" })
   await returnToMemory("synthetic-checkpoint-1")
@@ -301,7 +306,7 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await expect(checkpointHistory).toHaveJSProperty("open", false)
   await expect(checkpointRecord).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-2")
   await expect(checkpointRecord.locator("[data-memory-stopped]")).toHaveText("Pronto para revisão visual")
-  await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+  await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
   await expect(panel.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
   h.identities({ resumeEvent: "synthetic-checkpoint-2", resumeSession: "synthetic-session-2" })
   await returnToMemory("synthetic-checkpoint-2")
@@ -392,6 +397,16 @@ export async function queryPlanResultSave(h: CaptureHarness) {
   await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
   await expect(answer.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`)).toBeVisible()
   await expect(answer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
+  await expect(answer.locator("[data-atlas-query-coverage]")).toContainText("Resultados conhecidos nesta leitura")
+  if (h.variant.width === 390) {
+    const firstClaim = answer.locator(`button[data-fact-key="${SYNTHETIC.fact}"] .atv-fact-claim`)
+    await h.firstReading("query-result", firstClaim)
+    await expect(firstClaim).toBeInViewport({ ratio: 1 })
+  }
+  await expect(query.locator(".atq-question-details")).toHaveJSProperty("open", false)
+  await query.locator(".atq-question-details > summary").press("Enter")
+  await expect(query.locator(".atq-question-details > p")).toHaveText(question)
+  await query.locator(".atq-question-details > summary").press("Enter")
   await h.capture("query-result", query)
   await query.getByRole("button", { name: "Salvar investigação", exact: true }).click()
   const dialog = h.page.getByRole("dialog", { name: "Salvar investigação", exact: true })

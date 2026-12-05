@@ -22,6 +22,9 @@ export const ATLAS_IMPACT_V2_COPY = {
   "orchestra.atlas.impact.removed": "removed units",
   "orchestra.atlas.impact.consumers": "consumers reached",
   "orchestra.atlas.impact.coverageNote": "Sources and limits of this comparison",
+  "orchestra.atlas.impact.knownTotals": "Known totals in this reading",
+  "orchestra.atlas.impact.incompleteTotals": "Other affected objects may be missing. These totals do not establish the full impact.",
+  "orchestra.atlas.impact.inputDetails": "Full form values",
   "orchestra.atlas.impact.coverageLimits":
     "A missing index limits dependency reach. Code impact does not establish an effect on orientation or delivered context without corresponding evidence.",
   "orchestra.atlas.impact.filter": "Reason for inclusion",
@@ -187,6 +190,9 @@ export const ATLAS_IMPACT_V2_COPY_BR = {
   "orchestra.atlas.impact.removed": "unidades removidas",
   "orchestra.atlas.impact.consumers": "consumidores alcançados",
   "orchestra.atlas.impact.coverageNote": "Fontes e limites desta comparação",
+  "orchestra.atlas.impact.knownTotals": "Totais conhecidos nesta leitura",
+  "orchestra.atlas.impact.incompleteTotals": "Outros objetos afetados podem estar ausentes. Estes totais não determinam o impacto completo.",
+  "orchestra.atlas.impact.inputDetails": "Valores completos dos campos",
   "orchestra.atlas.impact.coverageLimits":
     "A ausência de índice limita o alcance de dependências. O impacto de código não estabelece um efeito sobre orientação ou contexto entregue sem evidência correspondente.",
   "orchestra.atlas.impact.filter": "Motivo da inclusão",

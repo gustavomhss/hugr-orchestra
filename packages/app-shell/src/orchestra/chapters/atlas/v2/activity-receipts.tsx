@@ -10,6 +10,8 @@ export function AtlasOperationReceipts(props: {
   receipts: readonly AtlasHostReceipt[]
   available?: boolean
   loading?: boolean
+  filtered?: boolean
+  onClearFilters?: () => void
   onOpenSession?: (id: string) => void
   onOpenOperation?: (id: string) => void
 }) {
@@ -34,9 +36,10 @@ export function AtlasOperationReceipts(props: {
             fallback={
               !props.loading ? (
                 <KnowledgeEmpty
-                  title={language.t("orchestra.atlas.activity.empty")}
-                  description={language.t("orchestra.atlas.knowledge.activityEmptyHint")}
+                  title={language.t(props.filtered ? "orchestra.atlas.knowledge.activityFilteredEmpty" : "orchestra.atlas.activity.empty")}
+                  description={language.t(props.filtered ? "orchestra.atlas.knowledge.activityEmptyHint" : "orchestra.atlas.knowledge.activityUnfilteredEmptyHint")}
                   icon="history"
+                  action={<Show when={props.filtered && props.onClearFilters}><Btn label={language.t("orchestra.atlas.knowledge.clearActivityFilters")} onClick={props.onClearFilters} /></Show>}
                 />
               ) : undefined
             }

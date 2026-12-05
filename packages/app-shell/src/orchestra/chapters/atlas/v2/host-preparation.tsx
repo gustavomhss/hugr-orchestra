@@ -11,10 +11,11 @@ import { useModels } from "@/context/models"
 import { useSync } from "@/context/sync"
 import { agentKey } from "@/context/agent-identity"
 import { Btn } from "../kit/controls"
-import { Icon } from "../kit/chips"
+import { Icon, useAtlasWords } from "../kit/chips"
 import type { AtlasMemberId } from "../atlas-model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasHostDraft, AtlasHostExecutionState } from "./host-execution-state"
+import { AtlasHostActionSummary } from "./host-action-summary"
 import "./host-preparation.css"
 
 const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
@@ -22,6 +23,7 @@ const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestr
 // A prepared document is retained by its original request. Navigation and a newer snapshot never retarget it.
 export function AtlasHostPreparation(props: {
   input: AtlasHostPrepareInput
+  project: string
   currentManifestId: string
   drafts: Map<string, AtlasHostDraft>
   executions: AtlasHostExecutionState
@@ -36,6 +38,7 @@ export function AtlasHostPreparation(props: {
   const memberFieldId = createUniqueId()
   const discardNoteId = createUniqueId()
   const language = useLanguage()
+  const words = useAtlasWords()
   const models = useModels()
   const sync = useSync()
   const memberLabel = (id: string | null) => sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? id ?? ""
@@ -68,6 +71,7 @@ export function AtlasHostPreparation(props: {
   const request = {
     controller: undefined as AbortController | undefined,
     actions: undefined as HTMLDivElement | undefined,
+    files: new Map<string, HTMLDetailsElement>(),
     active: true,
   }
   const key = createMemo(() =>
@@ -87,6 +91,7 @@ export function AtlasHostPreparation(props: {
       ? language.t("orchestra.atlas.host.projectRoot")
       : target().split("/").filter(Boolean).at(-1) || target()
   const confirmed = () => state.draft?.receipt?.state === "delivered" || state.draft?.receipt?.state === "materialized"
+  const refused = () => !!state.draft?.rejection || state.draft?.receipt?.state === "blocked"
   const outcomeTitle = () =>
     language.t(
       state.draft?.receipt?.state === "blocked"
@@ -342,15 +347,39 @@ export function AtlasHostPreparation(props: {
   }
 
   function Failure() {
+    const reason = () => state.reason || state.draft?.receipt?.reason
     return (
-      <Show when={state.error}>
+      <Show when={state.error || state.draft?.receipt?.state === "blocked"}>
         <div class="ath-error" role="alert">
-          <p>{state.error}</p>
-          <Show when={state.reason}>
+          <p>
+            {state.draft?.rejection
+              ? language.t("orchestra.atlas.host.requestRefused")
+              : state.error || language.t("orchestra.atlas.host.blockedReceipt")}
+          </p>
+          <Show when={reason()}>
+            {(value) => (
+              <div class="ath-error-reason">
+                <strong>{language.t("orchestra.atlas.host.reason")}</strong>
+                <Show when={words.refusal(value()) !== value()}>
+                  <p>{words.refusal(value())}</p>
+                </Show>
+                <code>{value()}</code>
+              </div>
+            )}
+          </Show>
+          <Show when={state.details[0]}>
+            <p class="ath-error-detail">{state.details[0]}</p>
+          </Show>
+          <Show when={state.draft?.rejection}>
+            <p class="ath-recovery-note">{language.t("orchestra.atlas.host.retryReview")}</p>
+          </Show>
+          <Show when={state.draft?.receipt?.state === "blocked"}>
+            <p class="ath-recovery-note">{language.t("orchestra.atlas.host.blockedRecovery")}</p>
+          </Show>
+          <Show when={state.details.length > 1}>
             <details>
-              <summary>{language.t("orchestra.atlas.host.reason")}</summary>
-              <code>{state.reason}</code>
-              <For each={state.details}>{(detail) => <p>{detail}</p>}</For>
+              <summary>{language.t("orchestra.atlas.host.reasonDetails")}</summary>
+              <For each={state.details.slice(1)}>{(detail) => <p>{detail}</p>}</For>
             </details>
           </Show>
         </div>
@@ -370,11 +399,13 @@ export function AtlasHostPreparation(props: {
           <span class="ath-preparation-status">
             {state.preparing
               ? language.t("orchestra.atlas.host.preparing")
-              : state.draft?.intent
-                ? state.executing
-                  ? language.t("orchestra.atlas.host.executing")
-                  : outcomeTitle()
-                : language.t(state.draft ? "orchestra.atlas.host.preview" : "orchestra.atlas.host.reviewTarget")}
+              : state.draft?.rejection
+                ? language.t("orchestra.atlas.host.requestRefused")
+                : state.draft?.intent
+                  ? state.executing
+                    ? language.t("orchestra.atlas.host.executing")
+                    : outcomeTitle()
+                  : language.t(state.draft ? "orchestra.atlas.host.preview" : "orchestra.atlas.host.reviewTarget")}
           </span>
           <Show when={!confirmed() && (!props.operationId || state.draft)}>
             <Btn
@@ -520,13 +551,7 @@ export function AtlasHostPreparation(props: {
           </Show>
         </div>
       </Show>
-      <Show when={state.uncertain && !state.executing && !state.error}>
-        <div class="ath-notice" role="status">
-          <Icon name="info" />
-          <p>{language.t("orchestra.atlas.host.uncertain")}</p>
-        </div>
-      </Show>
-      <Show when={!state.errorAtAction}>
+      <Show when={!state.errorAtAction && !state.draft}>
         <Failure />
       </Show>
       <Show
@@ -565,7 +590,7 @@ export function AtlasHostPreparation(props: {
               </Show>
               <For each={draft().preview.files}>
                 {(file) => (
-                  <details class="ath-prompt">
+                  <details class="ath-prompt" ref={(element) => { request.files.set(file.path, element) }}>
                     <summary>
                       <span>
                         <strong class="ath-file-name">{file.path.split(/[\\/]/).at(-1) || file.path}</strong>
@@ -596,6 +621,7 @@ export function AtlasHostPreparation(props: {
                 )}
               </For>
               <Show when={draft().preview.prompt}>
+                <p class="ath-source-note">{language.t("orchestra.atlas.knowledge.sourceLanguage")}</p>
                 <details class="ath-prompt">
                   <summary>
                     {language.t(
@@ -679,8 +705,25 @@ export function AtlasHostPreparation(props: {
                   tabIndex={-1}
                   ref={(element) => { request.actions = element }}
                 >
-                  <Show when={state.errorAtAction}>
+                  <AtlasHostActionSummary
+                    project={props.project}
+                    preview={draft().preview}
+                    member={memberLabel(draft().preview.member)}
+                    onReviewFile={(path) => {
+                      const detail = request.files.get(path)
+                      if (!detail?.isConnected) return
+                      detail.open = true
+                      detail.querySelector("summary")?.focus()
+                    }}
+                  />
+                  <Show when={state.errorAtAction || draft().receipt?.state === "blocked"}>
                     <Failure />
+                  </Show>
+                  <Show when={state.uncertain && !state.executing && !state.error}>
+                    <div class="ath-notice" role="status">
+                      <Icon name="info" />
+                      <p>{draft().receipt?.reason || language.t("orchestra.atlas.host.uncertain")}</p>
+                    </div>
                   </Show>
                   <p class="ath-action-note">
                     {language.t(
@@ -694,18 +737,20 @@ export function AtlasHostPreparation(props: {
                     )}
                   </p>
                   <Btn
-                    primary
-                    icon={ownership() ? "fact" : "play"}
+                    primary={!refused()}
+                    icon={refused() ? "info" : ownership() ? "fact" : "play"}
                     label={language.t(
                       state.executing
                         ? "orchestra.atlas.host.executing"
                         : state.uncertain
                           ? "orchestra.atlas.host.reconcile"
-                          : ownership()
-                            ? "orchestra.atlas.host.materialize"
-                            : state.start
-                              ? "orchestra.atlas.host.createAndStart"
-                              : "orchestra.atlas.host.createSession",
+                          : draft().rejection
+                            ? "orchestra.atlas.host.retryAfterReview"
+                            : ownership()
+                              ? "orchestra.atlas.host.materialize"
+                              : state.start
+                                ? "orchestra.atlas.host.createAndStart"
+                                : "orchestra.atlas.host.createSession",
                     )}
                     disabled={
                       state.executing ||

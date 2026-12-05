@@ -63,27 +63,36 @@ export function createExplorerMap(input: {
       const id = element?.dataset.nodeId
       if (id && element) anchors[name] = { id, offset: element.getBoundingClientRect().top - top }
     }
-    const saved = { detailLevel: input.detailLevel(), pages: { ...input.pages() }, scroll, anchors }
+    const saved = {
+      detailLevel: input.detailLevel(), pages: { ...input.pages() }, scroll, anchors,
+      canvasScroll: canvas?.parentElement?.scrollTop ?? 0,
+    }
     cache.set(key, saved)
     if (cache.size > 80) cache.delete(cache.keys().next().value!)
     return saved
   }
 
+  const readingViewport = (element: HTMLElement | undefined) => element?.closest<HTMLElement>(
+    input.presentation() === "list" ? ".atv-canvas-scroll" : ".atv-lane-nodes",
+  )
+
   function reveal(id: string) {
     const element = [...elements].find(([key, item]) => key.endsWith(`:${id}`) && item.isConnected)?.[1]
-    const scroller = element?.closest<HTMLElement>(".atv-lane-nodes")
+    const scroller = readingViewport(element)
     if (!element || !scroller) return
     const box = element.getBoundingClientRect()
     const viewport = scroller.getBoundingClientRect()
-    if (box.top < viewport.top) scroller.scrollTop -= viewport.top - box.top + 4
-    else if (box.bottom > viewport.bottom) scroller.scrollTop += box.bottom - viewport.bottom + 4
+    // Align an obscured row at its start so its file names remain visible. Aligning
+    // only the bottom can hide the title of a taller card beside the selected one.
+    if (box.top < viewport.top || box.bottom > viewport.bottom)
+      scroller.scrollTop += box.top - viewport.top - 2
     if (!view.contained) element.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
   }
 
   function finishMeasure() {
     if (pendingReveal) {
       const element = [...elements].find(([id, item]) => id.endsWith(`:${pendingReveal}`) && item.isConnected)?.[1]
-      const scroller = element?.closest<HTMLElement>(".atv-lane-nodes")
+      const scroller = readingViewport(element)
       const viewport = scroller?.getBoundingClientRect()
       const geometry =
         element && viewport
@@ -190,6 +199,7 @@ export function createExplorerMap(input: {
             element.getBoundingClientRect().top - scroller.getBoundingClientRect().top - anchor.offset
         else scroller.scrollTop = pendingRestore.scroll[name]
       }
+      if (canvas?.parentElement) canvas.parentElement.scrollTop = pendingRestore.canvasScroll ?? 0
       pendingRestore = undefined
     }
     if (pendingReveal) {
@@ -429,12 +439,21 @@ export function createExplorerMap(input: {
     resetViewport: () => {
       input.onRestorePages({ consumers: 0, inside: 0, dependencies: 0 })
       for (const scroller of lanes.values()) scroller.scrollTop = 0
+      if (canvas?.parentElement) canvas.parentElement.scrollTop = 0
       remember()
       schedule()
     },
     scrollInside: (direction: -1 | 1) => {
       const scroller = lanes.get("inside")
-      if (scroller) scroller.scrollTop += direction * Math.max(100, scroller.clientHeight * 0.75)
+      if (scroller) {
+        const top = scroller.getBoundingClientRect().top
+        const starts = [...elements]
+          .filter(([id, item]) => id.startsWith("inside:") && item.isConnected && scroller.contains(item))
+          .map(([, item]) => item.getBoundingClientRect().top - top + scroller.scrollTop - 2)
+        const candidates = starts.filter((start) => direction > 0 ? start > scroller.scrollTop + 1 : start < scroller.scrollTop - 1)
+        const start = direction > 0 ? Math.min(...candidates) : Math.max(...candidates)
+        if (Number.isFinite(start)) scroller.scrollTop = start
+      }
       schedule()
     },
     startLane: (name: ExplorerLane) => {

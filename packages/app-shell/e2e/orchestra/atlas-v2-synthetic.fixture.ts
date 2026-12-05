@@ -307,10 +307,14 @@ export async function setupSyntheticAtlas(
       localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
       localStorage.setItem("orchestra-theme-id", "oc-2")
       localStorage.setItem("orchestra-color-scheme", theme)
-      if (locale === null) {
-        localStorage.removeItem("orchestra.global.dat:language")
-        localStorage.removeItem("language.v1")
-      } else localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
+      // Seed once; a language chosen through Settings must survive navigation and reload.
+      if (!sessionStorage.getItem("atlas-synthetic-language-seeded")) {
+        if (locale === null) {
+          localStorage.removeItem("orchestra.global.dat:language")
+          localStorage.removeItem("language.v1")
+        } else localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
+        sessionStorage.setItem("atlas-synthetic-language-seeded", "1")
+      }
       localStorage.setItem(
         "orchestra.global.dat:server",
         JSON.stringify({

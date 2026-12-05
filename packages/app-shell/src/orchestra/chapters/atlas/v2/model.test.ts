@@ -84,6 +84,32 @@ describe("Atlas workspace catalogue projections", () => {
     expect(published?.nodes.get(file)?.factCount).toBe(2)
   })
 
+  test("purpose follows the functional definition independently of recorded authority", () => {
+    const snapshot = fixture()
+    const seed = atlasFixture().facts[0]
+    const file = "core/api.ts"
+    const warning = {
+      ...seed, key: "authority-warning", file, scope: file, slot: "gotcha", tier: "",
+      claim: "The source has no recorded authority.",
+    } as const
+    const withoutPurpose = createWorkspaceModel(createAtlasModel({ ...snapshot, facts: [warning] }), translate)
+    expect(withoutPurpose?.nodes.get(file)?.purpose).toBeUndefined()
+    expect(withoutPurpose?.detail(file)?.facts?.map((fact) => fact.claim)).toEqual([warning.claim])
+
+    // A genuine definition can still describe a file whose authority has not been recorded.
+    // Excluding such definitions would conflate function with permission or confidence.
+    const definition = {
+      ...warning, key: "functional-definition", slot: "definition", claim: "Resolves API requests for this scope.",
+    } as const
+    const withPurpose = createWorkspaceModel(
+      createAtlasModel({ ...snapshot, facts: [warning, definition] }), translate,
+    )
+    expect(withPurpose?.nodes.get(file)?.purpose).toMatchObject({
+      text: definition.claim, source: { id: definition.key, path: file },
+    })
+    expect(withPurpose?.detail(file)?.facts?.find((fact) => fact.key === definition.key)?.tier).toBe("")
+  })
+
   test("known consumer paths use only returned dependency edges and retain partial coverage outside the closure", () => {
     const snapshot = fixture()
     const model = createWorkspaceModel(createAtlasModel(snapshot), translate)!

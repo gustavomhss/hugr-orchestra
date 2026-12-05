@@ -16,7 +16,7 @@ import { taskLog } from "../views/memory-data"
 import { AtlasMemoryOtherRules, AtlasMemoryPullRequests } from "./memory-records"
 import { investigationHref, memoryResumePatch } from "./state"
 import { memoryCheckpointKey, selectedCheckpoint } from "./knowledge-data"
-import { KnowledgeEmpty, KnowledgeHeader, type AtlasKnowledgeViewProps } from "./knowledge-primitives"
+import { KnowledgeEmpty, KnowledgeHeader, RecordedContentNote, type AtlasKnowledgeViewProps } from "./knowledge-primitives"
 
 export type AtlasResumeSelection = {
   member: AtlasMemberId
@@ -149,14 +149,33 @@ export function AtlasMemoryWorkspace(
     atlas.toast(language.t("orchestra.atlas.memory.discarded"), "checkc")
   }
   return (
-    <section class="atlas-v2 atk-page" data-atlas-v2="memory-workspace" ref={(element) => (elements.page = element)}>
+    <section class="atlas-v2 atk-page" data-atlas-v2="memory-workspace" data-memory-selected={!!taskId()} ref={(element) => (elements.page = element)}>
       <KnowledgeHeader
         title={language.t("orchestra.atlas.knowledge.memoryTitle")}
-        description={language.t("orchestra.atlas.memory.agent.description")}
+        description={taskId() ? undefined : language.t("orchestra.atlas.memory.agent.description")}
+        actions={
+          <Btn
+            icon="history"
+            label={language.t("orchestra.atlas.knowledge.openActivity")}
+            onClick={() => atlas.go(investigationHref(props.route, "activity", {
+              show: "all", activityMember: undefined, activityTask: undefined, activitySession: undefined,
+            }))}
+          />
+        }
       />
       <div class="atk-memory-surface">
         <div class="atk-memory-controls">
-          <div class="atk-memory-agents" data-expanded={view.agentsOpen || undefined}>
+          <div
+            class="atk-memory-agents"
+            data-expanded={view.agentsOpen || undefined}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || !view.agentsOpen) return
+              event.preventDefault()
+              event.stopPropagation()
+              setView("agentsOpen", false)
+              elements.memberToggle?.focus()
+            }}
+          >
             <button
               type="button"
               class="atk-memory-agent-toggle"
@@ -451,7 +470,7 @@ export function AtlasMemoryWorkspace(
                                     <Btn
                                       primary
                                       label={language.t("orchestra.atlas.knowledge.resumeOrigin")}
-                                      icon="play"
+                                      icon="eye"
                                       disabled={!props.onResume || !memory().bound || !record().eventId}
                                       onClick={() =>
                                         props.onResume?.({
@@ -479,6 +498,7 @@ export function AtlasMemoryWorkspace(
                                     <p class="atk-footnote">{language.t("orchestra.atlas.knowledge.resumeUnavailable")}</p>
                                   </Show>
                                 </section>
+                                <RecordedContentNote />
                                 <dl class="atk-record-fold">
                                   <div>
                                     <dt>{language.t("orchestra.atlas.memory.fold.tried")}</dt>
@@ -506,6 +526,16 @@ export function AtlasMemoryWorkspace(
                                     <dd>{record().lesson || "—"}</dd>
                                   </div>
                                 </dl>
+                                <div class="atk-actions">
+                                  <Btn
+                                    icon="history"
+                                    label={language.t("orchestra.atlas.knowledge.relatedActivity")}
+                                    onClick={() => atlas.go(investigationHref(props.route, "activity", {
+                                      show: "memory", activityMember: member(), activityTask: entry().taskId,
+                                      activitySession: undefined,
+                                    }))}
+                                  />
+                                </div>
                                 <details class="atk-record-origin">
                                   <summary>
                                     {language.t("orchestra.atlas.knowledge.origin")}
@@ -567,6 +597,7 @@ export function AtlasMemoryWorkspace(
                     <span>{language.plural("orchestra.atlas.memory.rules", rules().length, { n: rules().length })}</span>
                   </div>
                   <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.rulesDescription")}</p>
+                  <RecordedContentNote />
                   <For
                     each={rules()}
                     fallback={

@@ -12,6 +12,19 @@ export async function impactWitnessDiffSource(h: CaptureHarness) {
   await impact.getByRole("button", { name: "Comparar revisões", exact: true }).click()
   const objects = impact.getByRole("list", { name: "Objetos incluídos na comparação", exact: true })
   await expect(objects.getByRole("listitem")).toHaveCount(6)
+  await expect(impact.locator("[data-atlas-impact-coverage]")).toContainText("Cobertura parcial")
+  await expect(impact.locator("[data-atlas-impact-coverage]")).toContainText("Estes totais não determinam o impacto completo.")
+  await impact.locator(".ati-input-identities > summary").press("Enter")
+  await expect(impact.locator(".ati-input-identities")).toContainText(SYNTHETIC.base)
+  await expect(impact.locator(".ati-input-identities")).toContainText(SYNTHETIC.head)
+  await expect(impact.locator(".ati-input-identities")).toContainText(SYNTHETIC.scope)
+  await impact.locator(".ati-input-identities > summary").press("Enter")
+  // Editable aliases belong to a proposed comparison; the captured result keeps its full revision.
+  await impact.getByLabel("Destino", { exact: true }).fill("HEAD")
+  await impact.locator("details.ati-coverage > summary").press("Enter")
+  await expect(impact.locator("details.ati-coverage").getByText(SYNTHETIC.head, { exact: true })).toBeVisible()
+  await impact.locator("details.ati-coverage > summary").press("Enter")
+  await impact.getByLabel("Destino", { exact: true }).fill(SYNTHETIC.head)
   h.identities({
     comparison: "synthetic-impact-result",
     base: SYNTHETIC.base,

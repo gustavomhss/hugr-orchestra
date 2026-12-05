@@ -286,6 +286,14 @@ export function AtlasImpactWorkspace(props: {
           onClick={() => void run()}
         />
       </form>
+      <details class="ati-input-identities">
+        <summary>{language.t("orchestra.atlas.impact.inputDetails")}</summary>
+        <dl>
+          <div><dt>{language.t("orchestra.atlas.impact.base")}</dt><dd><code>{state.base}</code></dd></div>
+          <div><dt>{language.t("orchestra.atlas.impact.head")}</dt><dd><code>{state.head}</code></dd></div>
+          <div><dt>{language.t("orchestra.atlas.impact.scope")}</dt><dd><code>{state.scope}</code></dd></div>
+        </dl>
+      </details>
       <p class="atn-muted ati-scope-note">{language.t("orchestra.atlas.impact.scopeNote")}</p>
       <Show when={state.loading}>
         <div class="ati-progress" role="status">
@@ -336,27 +344,36 @@ export function AtlasImpactWorkspace(props: {
                   <code title={result().revisions.head}>{result().revisions.head.slice(0, 10)}</code>
                 </div>
               </div>
-              <div class="ati-summary">
-                <span>
-                  <strong>{result().delta.changedUnits.length}</strong>
-                  {language.t("orchestra.atlas.impact.changed")}
-                </span>
-                <span>
-                  <strong>{result().delta.removedUnits.length}</strong>
-                  {language.t("orchestra.atlas.impact.removed")}
-                </span>
-                <span>
-                  <strong>
-                    {
-                      new Set(
-                        result()
-                          .inclusions.filter((entry) => entry.cause === "reverse-dependency")
-                          .map((entry) => entry.subjectRef),
-                      ).size
-                    }
-                  </strong>
-                  {language.t("orchestra.atlas.impact.consumers")}
-                </span>
+              <div class="ati-summary-group">
+                <p class="ati-known-totals">{language.t("orchestra.atlas.impact.knownTotals")}</p>
+                <div class="ati-summary">
+                  <span>
+                    <strong>{result().delta.changedUnits.length}</strong>
+                    {language.t("orchestra.atlas.impact.changed")}
+                  </span>
+                  <span>
+                    <strong>{result().delta.removedUnits.length}</strong>
+                    {language.t("orchestra.atlas.impact.removed")}
+                  </span>
+                  <span>
+                    <strong>
+                      {
+                        new Set(
+                          result()
+                            .inclusions.filter((entry) => entry.cause === "reverse-dependency")
+                            .map((entry) => entry.subjectRef),
+                        ).size
+                      }
+                    </strong>
+                    {language.t("orchestra.atlas.impact.consumers")}
+                  </span>
+                </div>
+                <Show when={result().coverage.comparison.classification !== "complete"}>
+                  <p class="ati-coverage-consequence" data-atlas-impact-coverage>
+                    <strong>{language.t(`orchestra.atlas.v2.coverage.${result().coverage.comparison.classification}`)}</strong>
+                    <span>{language.t("orchestra.atlas.impact.incompleteTotals")}</span>
+                  </p>
+                </Show>
               </div>
               <Btn
                 icon="download"

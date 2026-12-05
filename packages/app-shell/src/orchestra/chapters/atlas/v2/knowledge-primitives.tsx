@@ -19,7 +19,7 @@ export type AtlasKnowledgeViewProps = AtlasViewProps & {
 export function KnowledgeHeader(props: {
   eyebrow?: string
   title: string
-  description: string
+  description?: string
   icon?: AtlasIconName
   actions?: JSX.Element
 }) {
@@ -34,7 +34,7 @@ export function KnowledgeHeader(props: {
             <span class="atv-eyebrow">{props.eyebrow}</span>
           </Show>
           <h1>{props.title}</h1>
-          <p>{props.description}</p>
+          <Show when={props.description}><p>{props.description}</p></Show>
         </div>
       </div>
       <Show when={props.actions}>
@@ -61,6 +61,19 @@ export function KnowledgeEmpty(props: {
       </Show>
       {props.action}
     </div>
+  )
+}
+
+export function RecordedContentNote() {
+  const language = useLanguage()
+  return (
+    <details class="atk-source-language" data-atlas-original-content>
+      <summary>
+        <Icon name="info" />
+        {language.t("orchestra.atlas.knowledge.sourceLanguage")}
+      </summary>
+      <p>{language.t("orchestra.atlas.knowledge.sourceLanguageNote")}</p>
+    </details>
   )
 }
 

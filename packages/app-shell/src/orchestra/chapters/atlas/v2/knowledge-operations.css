@@ -30,6 +30,18 @@
   display: grid;
   gap: var(--atk-content-gap);
 }
+.atk-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--atk-tight-gap) var(--atk-content-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mx-strong);
+  font-size: var(--atv-control);
+  line-height: 1.5;
+}
+.atk-active-filters > li { overflow-wrap: anywhere; }
 .atk-activity-filter-toggle {
   display: none;
   align-items: center;

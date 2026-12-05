@@ -78,7 +78,12 @@ for (const scenario of ["retained", "unavailable"] as const) {
       await expect(panel.getByRole("heading", { level: 2, name: currentClaim, exact: true })).toHaveCount(0)
       if (scenario === "retained") {
         await expect(panel.getByRole("heading", { level: 2, name: oldClaim, exact: true })).toBeVisible()
-        await expect(panel.locator(".atw-source-data code").filter({ hasText: previousRead })).toHaveText(previousRead)
+        const identity = panel.locator("details[data-fact-identity]")
+        await identity.locator("summary").focus()
+        await page.keyboard.press("Enter")
+        await expect(identity).toHaveJSProperty("open", true)
+        await expect(identity.locator("code").filter({ hasText: previousRead })).toHaveText(previousRead)
+        await expect(identity.locator("code").filter({ hasText: previousRead })).toBeVisible()
       }
       if (scenario === "unavailable") {
         await expect(panel.getByRole("status")).toContainText("Esta leitura registrada não está mais disponível")
@@ -97,7 +102,12 @@ for (const scenario of ["retained", "unavailable"] as const) {
       if (scenario === "retained") {
         await expect(panel.getByRole("heading", { level: 2, name: oldClaim, exact: true })).toBeVisible()
         await panel.getByRole("button", { name: `Abrir fonte: ${related.file}`, exact: true }).click()
+        const sourceIdentity = panel.locator("details[data-source-identity]")
+        await sourceIdentity.locator("summary").focus()
+        await page.keyboard.press("Enter")
         await expect(panel.locator("code[data-source-path]")).toHaveText(related.file)
+        await expect(panel.locator("code[data-source-path]")).toBeVisible()
+        await expect(sourceIdentity.locator("code").filter({ hasText: previousRead })).toHaveText(previousRead)
         h.identities({ source: relatedKey, sourceRead: previousRead, sourceRevision: SYNTHETIC.base, sourceKind: "knowledge" })
       }
       if (scenario === "unavailable") await expect(panel.getByRole("status")).toContainText("Esta leitura registrada")

@@ -1,5 +1,9 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Correções dos cinco perfis — candidato em qualificação
+
+O usuário autorizou implementar os apontamentos da revisão abaixo. A [rodada de correções](UX-AGENT-FIXES.md) registra 15 grupos derivados dos 36 achados, implementação e validação Linux dirigida, com novas capturas. O estado deste checkpoint é **IN_QUALIFICATION**; resultados, fonte exata e eventual merge serão vinculados aos recibos da rodada. Os pareceres originais, o protocolo T1/T2 e os estados de aceite abaixo permanecem preservados.
+
 ## UX-FIND R2 — cinco perfis concluídos
 
 Por instrução explícita do usuário, cinco agentes distintos com perfis diferentes

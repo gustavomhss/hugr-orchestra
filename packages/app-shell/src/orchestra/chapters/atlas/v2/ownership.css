@@ -63,6 +63,34 @@
   user-select: all;
 }
 
+.atv-ownership-scope-details,
+.atv-ownership-action-details {
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+
+.atv-ownership-scope-details > summary,
+.atv-ownership-action-details > summary {
+  inline-size: fit-content;
+  cursor: pointer;
+  padding-block: 4px;
+}
+
+.atv-ownership-scope-details[open] > :not(summary),
+.atv-ownership-action-details[open] > :not(summary) {
+  margin-block-start: var(--ato-small);
+}
+
+.atv-ownership-action-details {
+  flex-basis: 100%;
+}
+
+.atv-ownership-page .atv-rule-explanation {
+  margin-block: var(--ato-small) var(--ato-gap);
+  line-height: 1.65;
+}
+
 .atv-ownership-picker {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -248,8 +276,18 @@
 }
 
 @container atlas-v2 (max-width: 620px) {
+  .atlas-v2.atv-ownership-page {
+    padding-block-start: var(--ato-gap);
+    --ato-section: 16px;
+    --ato-padding: 16px;
+  }
+
+  .atv-ownership-page > .atv-page-head {
+    gap: var(--ato-gap);
+  }
+
   .atv-ownership-actions > .mx-btn {
-    flex: 1 1 180px;
+    flex: 1 1 140px;
   }
 
   .atv-ownership-overview {

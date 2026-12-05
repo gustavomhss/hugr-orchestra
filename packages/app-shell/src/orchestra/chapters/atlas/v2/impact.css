@@ -1,3 +1,28 @@
+.ati-page {
+  --ati-detail-gap: 12px;
+  --ati-small-gap: 8px;
+  --ati-reading-width: 56ch;
+}
+.ati-input-identities {
+  margin-block-start: var(--ati-detail-gap);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
+}
+.ati-input-identities > summary { cursor: pointer; }
+.ati-input-identities dl { display: grid; gap: var(--ati-detail-gap); margin-block-start: var(--ati-detail-gap); }
+.ati-input-identities dd { margin: 0; color: var(--mx-strong); }
+.ati-input-identities code { font-size: inherit; overflow-wrap: anywhere; }
+.ati-summary-group { min-inline-size: 0; max-inline-size: var(--ati-reading-width); }
+.ati-known-totals { margin-block-end: var(--ati-small-gap); color: var(--mx-dim); font-size: var(--orchestra-font-size-md); }
+.ati-coverage-consequence {
+  display: grid;
+  gap: var(--ati-small-gap);
+  margin-block-start: var(--ati-detail-gap);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.6;
+}
+.ati-coverage-consequence > strong { color: var(--mx-strong); }
 .ati-form {
   display: grid;
   grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr) minmax(120px, 1.2fr) auto;

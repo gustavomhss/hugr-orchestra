@@ -15,6 +15,8 @@ import type { AtlasReadMode, AtlasSourceReference } from "./types"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import { KnowledgeEmpty, KnowledgeHeader, KnowledgeStats } from "./knowledge-primitives"
 import { AtlasScreenDetail } from "./screen-detail"
+import { AtlasScreenSection } from "./screen-section-panel"
+import { screenSection } from "./screen-section-data"
 import { extractScreenMap, readSavedScreenMap, screenTextDigest, SCREEN_REGISTRY_PATH } from "./screen-data"
 import { screenLabel } from "./screen-label"
 import "./screen-workspace.css"
@@ -128,7 +130,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
     const index = library()
     return index?.state === "ok" ? index.entries.filter((entry) => entry.kind === "screen-map") : []
   }
-  const select = (id: string) => atlas.setQuery({ screen: id })
+  const select = (id: string) => atlas.setQuery({ screen: id, screenSection: undefined })
   const refresh = () => {
     if (savedId()) void refreshSaved()
     else void refreshLive()
@@ -290,6 +292,15 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
       <Show when={map()}>
         {(mapping) => (
           <>
+            <Show when={!savedId() && selected()?.key === "atlas" && screenSection(props.route.query.screenSection)}>
+              <AtlasScreenSection
+                active={props.active}
+                map={mapping()}
+                files={[...props.workspace.nodes.values()].filter((node) => node.kind === "file").map((node) => node.id)}
+                project={props.model.R.project}
+                onOpenSource={props.onOpenSource}
+              />
+            </Show>
             <KnowledgeStats
               items={[
                 { label: language.t("orchestra.atlas.screens.recognized"), value: mapping().coverage.recognized },
@@ -301,6 +312,7 @@ export function AtlasScreenWorkspace(props: AtlasScreenWorkspaceProps) {
                 },
               ]}
             />
+            <p class="ats-counts-note">{language.t("orchestra.atlas.screens.countsNote")}</p>
             <div class="ats-source-strip">
               <Icon name="code" />
               <div>

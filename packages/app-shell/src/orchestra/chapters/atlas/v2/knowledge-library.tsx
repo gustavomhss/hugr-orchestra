@@ -12,8 +12,10 @@ import {
   KnowledgeFactRow,
   KnowledgeHeader,
   KnowledgeStats,
+  RecordedContentNote,
   type AtlasKnowledgeViewProps,
 } from "./knowledge-primitives"
+import { AtlasIdentityValue } from "./exploration-identity"
 
 const FILTERS = [
   ["all", "orchestra.atlas.knowledge.filter.all"],
@@ -40,6 +42,14 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
     }),
   )
   const held = () => atlas.controller.state.review?.held ?? []
+  const filtered = () => !!props.route.query.factSearch?.trim() || state() !== "all" || !!props.route.query.factTier
+  const stateLabel = () => language.t(FILTERS.find(([id]) => id === state())![1])
+  const authorityLabel = () => language.t(
+    props.route.query.factTier === "T0" ? "orchestra.atlas.workspace.factAuthorityCore"
+      : props.route.query.factTier === "T1" ? "orchestra.atlas.workspace.factAuthorityRule"
+        : props.route.query.factTier === "T2" ? "orchestra.atlas.workspace.factAuthoritySuggestion"
+          : "orchestra.atlas.knowledge.filter.all",
+  )
   const knowledge = () => props.model.R.readManifest?.knowledge
   const unavailable = () => !knowledge() || knowledge()?.projection.state !== "available"
   const projectionMissing = () => unavailable() && props.model.facts.length === 0
@@ -48,11 +58,10 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
     atlas.setQuery(patch, true)
   }
   return (
-    <section class="atlas-v2 atk-page" data-atlas-v2="knowledge-library">
+    <section class="atlas-v2 atk-page atk-library" data-atlas-v2="knowledge-library">
       <KnowledgeHeader
-        eyebrow={scope() === "." ? undefined : scope()}
+        eyebrow={scope() === "." ? undefined : scope().split("/").at(-1)}
         title={language.t("orchestra.atlas.workspace.facts")}
-        description={language.t("orchestra.atlas.knowledge.description")}
         actions={
           <>
             <Show when={scope() !== "."}>
@@ -93,22 +102,27 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
           </div>
         }
       >
-        <KnowledgeStats
-          items={[
-            { label: language.t("orchestra.atlas.knowledge.stat.total"), value: scoped().length },
-            {
-              label: language.t("orchestra.atlas.v2.fact.governing"),
-              value: scoped().filter(
-                (fact) => fact.kind === "fact" && !fact.retired && (fact.tier === "T0" || fact.tier === "T1"),
-              ).length,
-            },
-            {
-              label: language.t("orchestra.atlas.knowledge.stat.attention"),
-              value: scoped().filter((fact) => ["candidate", "drifted"].includes(knowledgeState(fact))).length,
-              tone: "attention",
-            },
-          ]}
-        />
+        <details class="atk-library-about">
+          <summary>{language.t("orchestra.atlas.v2.facts.about")}</summary>
+          <p>{language.t("orchestra.atlas.knowledge.description")}</p>
+          <p>{language.t("orchestra.atlas.v2.fact.authorityHelp")}</p>
+          <KnowledgeStats
+            items={[
+              { label: language.t("orchestra.atlas.knowledge.stat.total"), value: scoped().length },
+              {
+                label: language.t("orchestra.atlas.v2.fact.governing"),
+                value: scoped().filter(
+                  (fact) => fact.kind === "fact" && !fact.retired && (fact.tier === "T0" || fact.tier === "T1"),
+                ).length,
+              },
+              {
+                label: language.t("orchestra.atlas.knowledge.stat.attention"),
+                value: scoped().filter((fact) => ["candidate", "drifted"].includes(knowledgeState(fact))).length,
+                tone: "attention",
+              },
+            ]}
+          />
+        </details>
         <div class="atk-toolbar">
           <label class="atk-search">
             <Icon name="search" />
@@ -120,44 +134,52 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
               onInput={(event) => change({ factSearch: event.currentTarget.value })}
             />
           </label>
-          <label class="atk-select">
-            <span>{language.t("orchestra.atlas.knowledge.authority")}</span>
-            <select
-              value={props.route.query.factTier ?? ""}
-              onChange={(event) => change({ factTier: event.currentTarget.value })}
-            >
-              <option value="">{language.t("orchestra.atlas.knowledge.filter.all")}</option>
-              <option value="T0">T0</option>
-              <option value="T1">T1</option>
-              <option value="T2">T2</option>
-            </select>
-          </label>
         </div>
-        <div class="atk-filter-row" aria-label={language.t("orchestra.atlas.knowledge.filter.label")}>
-          <For each={FILTERS}>
-            {([id, label]) => (
-              <button type="button" aria-pressed={state() === id} onClick={() => change({ factState: id })}>
-                {language.t(label)}
-                <span>
-                  {id === "all" ? scoped().length : scoped().filter((fact) => knowledgeState(fact) === id).length}
-                </span>
-              </button>
-            )}
-          </For>
-        </div>
+        <details class="atk-library-filters" data-atlas-fact-filters>
+          <summary>
+            <span>{language.t("orchestra.atlas.knowledge.filter.label")}</span>
+            <span>{language.t("orchestra.atlas.v2.facts.filterValues", { state: stateLabel(), authority: authorityLabel() })}</span>
+          </summary>
+          <div class="atk-library-filter-fields">
+            <label class="atk-select">
+              <span>{language.t("orchestra.atlas.v2.facts.stateFilter")}</span>
+              <select value={state()} onChange={(event) => change({ factState: event.currentTarget.value })}>
+                <For each={FILTERS}>
+                  {([id, label]) => <option value={id}>{language.t(label)}</option>}
+                </For>
+              </select>
+            </label>
+            <label class="atk-select">
+              <span>{language.t("orchestra.atlas.knowledge.authority")}</span>
+              <select value={props.route.query.factTier ?? ""} onChange={(event) => change({ factTier: event.currentTarget.value })}>
+                <option value="">{language.t("orchestra.atlas.knowledge.filter.all")}</option>
+                <option value="T0">{language.t("orchestra.atlas.workspace.factAuthorityCore")}</option>
+                <option value="T1">{language.t("orchestra.atlas.workspace.factAuthorityRule")}</option>
+                <option value="T2">{language.t("orchestra.atlas.workspace.factAuthoritySuggestion")}</option>
+              </select>
+            </label>
+            <Show when={filtered()}>
+              <Btn
+                label={language.t("orchestra.atlas.v2.filter.clear")}
+                onClick={() => change({ factSearch: "", factState: "all", factTier: "" })}
+              />
+            </Show>
+          </div>
+        </details>
         <Show when={unavailable()}>
           <p class="atk-notice">
             <Icon name="info" />
             {language.t("orchestra.atlas.knowledge.partial")}
           </p>
         </Show>
-        <div class="atk-collection">
+        <RecordedContentNote />
+        <div class="atk-collection" data-fact-results>
           <Show
             when={rows().length}
             fallback={
               <KnowledgeEmpty
-                title={language.t("orchestra.atlas.knowledge.empty")}
-                description={language.t("orchestra.atlas.knowledge.emptyHint")}
+                title={language.t(filtered() ? "orchestra.atlas.v2.facts.filteredEmpty" : "orchestra.atlas.knowledge.empty")}
+                description={language.t(filtered() ? "orchestra.atlas.v2.facts.filteredEmptyHint" : "orchestra.atlas.knowledge.emptyHint")}
                 action={
                   <Btn
                     label={language.t("orchestra.atlas.v2.filter.clear")}
@@ -191,14 +213,15 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
           </Show>
         </footer>
       </Show>
-      <p class="atk-footnote">
-        <Icon name="commit" />
-        <span>
-          {language.t("orchestra.atlas.knowledge.readAt", {
-            revision: props.model.R.head || language.t("orchestra.atlas.workspace.unknown"),
-          })}
-        </span>
-      </p>
+      <details class="atv-identity atk-library-identity">
+        <summary>{language.t("orchestra.atlas.v2.read.identity")}</summary>
+        <dl>
+          <dt>{language.t("orchestra.atlas.v2.scope")}</dt>
+          <dd><AtlasIdentityValue label={language.t("orchestra.atlas.v2.scope")} value={scope()} /></dd>
+          <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
+          <dd><AtlasIdentityValue label={language.t("orchestra.atlas.v2.read.revision")} value={props.model.R.head || language.t("orchestra.atlas.workspace.unknown")} /></dd>
+        </dl>
+      </details>
     </section>
   )
 }

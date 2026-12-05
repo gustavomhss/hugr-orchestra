@@ -6,6 +6,14 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
   "orchestra.atlas.knowledge.activityDescription":
     "Follow recorded operations and inspect the evidence behind each result.",
   "orchestra.atlas.knowledge.activityEmptyHint": "No receipts match this filter in the available source.",
+  "orchestra.atlas.knowledge.activityFilteredEmpty": "No operations match these filters",
+  "orchestra.atlas.knowledge.activityUnfilteredEmptyHint": "No operation receipts were found in the available source.",
+  "orchestra.atlas.knowledge.clearActivityFilters": "Clear filters",
+  "orchestra.atlas.knowledge.activeActivityFilters": "Active filters",
+  "orchestra.atlas.knowledge.activityCategoryFilter": "Category: {{value}}",
+  "orchestra.atlas.knowledge.activityMemberFilter": "Agent: {{value}}",
+  "orchestra.atlas.knowledge.activityTaskFilter": "Task: {{value}}",
+  "orchestra.atlas.knowledge.activitySessionFilter": "Session: {{value}}",
   "orchestra.atlas.knowledge.activityFilter": "Filter activity",
   "orchestra.atlas.knowledge.actor": "Writing identity",
   "orchestra.atlas.knowledge.add": "Add a fact",
@@ -22,7 +30,7 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
   "orchestra.atlas.knowledge.checkpointCount": "Checkpoints: {{count}}",
   "orchestra.atlas.knowledge.checkpointMissing": "Checkpoint unavailable",
   "orchestra.atlas.knowledge.checkpointNote":
-    "This is the stored checkpoint. Its text does not prove a session outcome or a later execution.",
+    "A checkpoint records where an agent stopped. It does not confirm the outcome of later work.",
   "orchestra.atlas.knowledge.checkpointUnresolved":
     "The selected origin cannot be identified uniquely. Choose a source with a native event identity.",
   "orchestra.atlas.knowledge.codeChanges": "Changes linked to facts",
@@ -121,11 +129,16 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
   "orchestra.atlas.knowledge.reject": "Reject proposal",
   "orchestra.atlas.knowledge.replacedBy": "Replaced by",
   "orchestra.atlas.knowledge.restricted": "Restricted access",
-  "orchestra.atlas.knowledge.resumeCurrent": "Start with current memory",
+  "orchestra.atlas.knowledge.resumeCurrent": "Preview current memory",
   "orchestra.atlas.knowledge.resumeNote":
-    "The preview verifies the selected origin and current governance before starting a new session. Current memory is a separate choice.",
-  "orchestra.atlas.knowledge.resumeOrigin": "Resume from this checkpoint",
+    "Review the selected origin and current rules in a preview. Creating a session is a separate action after that review.",
+  "orchestra.atlas.knowledge.resumeOrigin": "Preview this checkpoint",
   "orchestra.atlas.knowledge.resumeTitle": "Prepare the next session",
+  "orchestra.atlas.knowledge.openActivity": "Open Activity",
+  "orchestra.atlas.knowledge.relatedActivity": "View this task’s records",
+  "orchestra.atlas.knowledge.sourceLanguage": "Original language preserved",
+  "orchestra.atlas.knowledge.sourceLanguageNote":
+    "Memory and evidence are shown as recorded. Changing the interface language does not translate this content.",
   "orchestra.atlas.knowledge.resumeUnavailable": "The host has not provided a resume capability for this reading.",
   "orchestra.atlas.knowledge.retiredNote":
     "This statement was superseded. It is retained here with its identity and history.",
@@ -252,6 +265,14 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.activityDescription":
     "Acompanhe as operações registradas e consulte a evidência de cada resultado.",
   "orchestra.atlas.knowledge.activityEmptyHint": "Nenhum recibo corresponde a este filtro na fonte disponível.",
+  "orchestra.atlas.knowledge.activityFilteredEmpty": "Nenhuma operação corresponde aos filtros",
+  "orchestra.atlas.knowledge.activityUnfilteredEmptyHint": "Nenhum comprovante de operação foi encontrado na fonte disponível.",
+  "orchestra.atlas.knowledge.clearActivityFilters": "Limpar filtros",
+  "orchestra.atlas.knowledge.activeActivityFilters": "Filtros ativos",
+  "orchestra.atlas.knowledge.activityCategoryFilter": "Categoria: {{value}}",
+  "orchestra.atlas.knowledge.activityMemberFilter": "Agente: {{value}}",
+  "orchestra.atlas.knowledge.activityTaskFilter": "Tarefa: {{value}}",
+  "orchestra.atlas.knowledge.activitySessionFilter": "Sessão: {{value}}",
   "orchestra.atlas.knowledge.activityFilter": "Filtrar atividade",
   "orchestra.atlas.knowledge.actor": "Identidade de escrita",
   "orchestra.atlas.knowledge.add": "Adicionar fato",
@@ -268,7 +289,7 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.checkpointCount": "Checkpoints: {{count}}",
   "orchestra.atlas.knowledge.checkpointMissing": "Checkpoint indisponível",
   "orchestra.atlas.knowledge.checkpointNote":
-    "Este é o checkpoint armazenado. Seu texto não comprova o resultado de uma sessão nem uma execução posterior.",
+    "Um checkpoint registra onde o agente parou. Ele não confirma o resultado de um trabalho posterior.",
   "orchestra.atlas.knowledge.checkpointUnresolved":
     "Não foi possível identificar a origem selecionada de forma única. Escolha uma fonte com identidade nativa do evento.",
   "orchestra.atlas.knowledge.codeChanges": "Alterações vinculadas a fatos",
@@ -367,11 +388,16 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.reject": "Rejeitar proposta",
   "orchestra.atlas.knowledge.replacedBy": "Substituído por",
   "orchestra.atlas.knowledge.restricted": "Acesso restrito",
-  "orchestra.atlas.knowledge.resumeCurrent": "Iniciar com memória atual",
+  "orchestra.atlas.knowledge.resumeCurrent": "Ver prévia da memória atual",
   "orchestra.atlas.knowledge.resumeNote":
-    "A prévia verifica a origem selecionada e a governança atual antes de iniciar uma nova sessão. Usar a memória atual é uma escolha separada.",
-  "orchestra.atlas.knowledge.resumeOrigin": "Retomar deste checkpoint",
+    "Confira a origem selecionada e as regras atuais na prévia. A criação da sessão é uma ação separada após essa revisão.",
+  "orchestra.atlas.knowledge.resumeOrigin": "Ver prévia deste checkpoint",
   "orchestra.atlas.knowledge.resumeTitle": "Preparar a próxima sessão",
+  "orchestra.atlas.knowledge.openActivity": "Abrir Atividade",
+  "orchestra.atlas.knowledge.relatedActivity": "Ver registros desta tarefa",
+  "orchestra.atlas.knowledge.sourceLanguage": "Idioma original preservado",
+  "orchestra.atlas.knowledge.sourceLanguageNote":
+    "Memórias e evidências são exibidas como foram registradas. Mudar o idioma da interface não traduz esse conteúdo.",
   "orchestra.atlas.knowledge.resumeUnavailable": "O host não disponibilizou a retomada para esta leitura.",
   "orchestra.atlas.knowledge.retiredNote":
     "Esta afirmação foi substituída. Ela permanece aqui com sua identidade e seu histórico.",

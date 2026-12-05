@@ -1,4 +1,18 @@
 export const ATLAS_HOST_V2_COPY = {
+  "orchestra.atlas.host.destinationSummary": "Destination and effect",
+  "orchestra.atlas.host.newFiles.one": "{{n}} new file",
+  "orchestra.atlas.host.newFiles.other": "{{n}} new files",
+  "orchestra.atlas.host.replacedFiles.one": "{{n}} file to replace",
+  "orchestra.atlas.host.replacedFiles.other": "{{n}} files to replace",
+  "orchestra.atlas.host.reviewFile": "Review {{path}}",
+  "orchestra.atlas.host.reviewDestinations": "Select a file to review its full path and content.",
+  "orchestra.atlas.host.requestRefused": "Request refused",
+  "orchestra.atlas.host.reasonDetails": "Reason details",
+  "orchestra.atlas.host.retryAfterReview": "Retry after review",
+  "orchestra.atlas.host.retryReview":
+    "Review the reason. Retrying checks this preview's sources and current rules.",
+  "orchestra.atlas.host.blockedRecovery":
+    "This recorded operation is blocked. Review its reason before discarding the preview and preparing from the current reading.",
   "orchestra.atlas.host.viewNextAction": "View next action",
   "orchestra.atlas.host.nextAction": "Next action",
   "orchestra.atlas.host.discardFilesNote":
@@ -102,6 +116,20 @@ export const ATLAS_HOST_V2_COPY = {
 }
 
 export const ATLAS_HOST_V2_COPY_PT_BR = {
+  "orchestra.atlas.host.destinationSummary": "Destino e efeito",
+  "orchestra.atlas.host.newFiles.one": "{{n}} arquivo novo",
+  "orchestra.atlas.host.newFiles.other": "{{n}} arquivos novos",
+  "orchestra.atlas.host.replacedFiles.one": "{{n}} arquivo a substituir",
+  "orchestra.atlas.host.replacedFiles.other": "{{n}} arquivos a substituir",
+  "orchestra.atlas.host.reviewFile": "Revisar {{path}}",
+  "orchestra.atlas.host.reviewDestinations": "Selecione um arquivo para conferir seu caminho completo e conteúdo.",
+  "orchestra.atlas.host.requestRefused": "Solicitação recusada",
+  "orchestra.atlas.host.reasonDetails": "Detalhes do motivo",
+  "orchestra.atlas.host.retryAfterReview": "Tentar novamente após a revisão",
+  "orchestra.atlas.host.retryReview":
+    "Confira o motivo. A nova tentativa verifica as fontes e regras desta prévia.",
+  "orchestra.atlas.host.blockedRecovery":
+    "Esta operação registrada está bloqueada. Confira o motivo antes de descartar a prévia e preparar outra a partir da leitura atual.",
   "orchestra.atlas.host.viewNextAction": "Ver próxima ação",
   "orchestra.atlas.host.nextAction": "Próxima ação",
   "orchestra.atlas.host.discardFilesNote":

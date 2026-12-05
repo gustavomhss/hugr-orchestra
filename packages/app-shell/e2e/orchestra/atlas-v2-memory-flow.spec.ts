@@ -51,7 +51,7 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
     await row.click()
     await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
     await expect(record.getByText(lesson, { exact: true })).toBeVisible()
-    await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+    await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
     await expect(preparation.getByRole("button", { name: "Preparar prévia", exact: true })).toBeEnabled()
     h.identities({
       checkpoint: "synthetic-checkpoint-1",
@@ -111,7 +111,7 @@ test("Atlas 2 memory search opens the checkpoint whose content matched @producti
       await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
       h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1", preparationOpen: null })
       // Memory reopens the retained draft through its checkpoint action; it has no global context bar.
-      await record.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+      await record.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
       await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.task)
       h.identities({ resumeEvent: "synthetic-checkpoint-1", resumeSession: "synthetic-session-1", preparationOpen: "1" })
       await preparation.locator(".ath-identities summary").click()
@@ -199,7 +199,7 @@ test("Atlas 2 memory origin identifies its record without offering a directory a
     await origin.locator(":scope > summary").click()
     await expect(origin).toHaveJSProperty("open", false)
     await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
-    await memory.getByRole("button", { name: "Retomar deste checkpoint", exact: true }).click()
+    await memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true }).click()
     await expect(
       h.workspace.locator(".atw-inspector").getByRole("button", { name: "Preparar prévia", exact: true }),
     ).toBeEnabled()
@@ -291,13 +291,25 @@ for (const width of [1440, 390])
       await expect(record).toHaveAttribute("data-checkpoint-event", "synthetic-checkpoint-1")
       await expect(record.getByRole("heading", { name: SYNTHETIC.task, exact: true })).toBeFocused()
       await expect(record.locator("[data-memory-stopped]")).toHaveText("Aguardar revisão do contrato")
-      await expect(record.getByRole("button", { name: "Retomar deste checkpoint", exact: true })).toBeEnabled()
+      await expect(record.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true })).toBeEnabled()
       if (width === 390) {
         await expect(row).toBeHidden()
         await expect(search).toBeHidden()
         await expect(agentToggle).toContainText("Backend")
         await expect(agentToggle).toHaveAttribute("aria-expanded", "false")
         await expect(record.locator("[data-memory-stopped]")).toBeInViewport({ ratio: 1 })
+        const previewAction = record.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true })
+        await h.firstReading("memory-checkpoint", previewAction)
+        await expect(previewAction).toBeInViewport({ ratio: 1 })
+        await testInfo.attach("Memory first reading viewport", {
+          body: JSON.stringify({
+            stopped: await record.locator("[data-memory-stopped]").boundingBox(),
+            action: await previewAction.boundingBox(),
+            scrollTop: await page.locator(".atlas-main.atw-main").evaluate((element) => element.scrollTop),
+            viewport: page.viewportSize(),
+          }, null, 2),
+          contentType: "application/json",
+        })
       }
       if (width === 1440) {
         await expect(row).toBeVisible()

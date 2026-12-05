@@ -179,7 +179,8 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                 node={node}
                 scopePath={props.scope.path || props.scope.id}
                 selected={props.selection?.node.id === node.id}
-                detailLevel={presentation() === "list" ? "detail" : detailLevel()}
+                detailLevel={presentation() === "list" ? "standard" : detailLevel()}
+                presentation={presentation()}
                 owners={props.getDetail?.(node.id)?.owners}
                 onSelect={selectNode}
                 onDrill={drill}
@@ -297,6 +298,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
       class="atlas-v2 atv-explorer"
       data-atlas-v2="explorer"
       data-detail-level={detailLevel()}
+      data-presentation={presentation()}
       ref={map.registerRoot}
       data-contained={map.view.contained ? "true" : "false"}
       style={{
@@ -509,7 +511,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
             }
           >
             <Show when={!searching()} fallback={searchResults()}>
-              <div class="atv-canvas-scroll" data-presentation={presentation()}>
+              <div class="atv-canvas-scroll" data-presentation={presentation()} onScroll={map.onScroll}>
                 <div
                   class="atv-canvas"
                   data-boundaries={boundaries()}
@@ -586,6 +588,12 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                 </div>
               </div>
               <footer class="atv-map-footer">
+                <Show when={props.read.coverage.classification !== "complete"}>
+                  <p class="atv-map-coverage" data-map-coverage={props.read.coverage.classification}>
+                    <Icon name="info" />
+                    {language.t(props.read.coverage.classification === "partial" ? "orchestra.atlas.exploration.coverage.partialKnown" : "orchestra.atlas.exploration.coverage.unknownKnown")}
+                  </p>
+                </Show>
                 <p title={language.t("orchestra.atlas.v2.map.legend")}>
                   <Icon name="relations" />
                   {language.t("orchestra.atlas.v2.map.direction")}
@@ -620,9 +628,6 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                       { n: dependencyCount() - map.view.paths.length },
                     )}
                   </p>
-                </Show>
-                <Show when={!dependencyCount() && props.read.coverage.classification !== "complete"}>
-                  <p>{language.t("orchestra.atlas.v2.emptyCoverage")}</p>
                 </Show>
               </footer>
             </Show>

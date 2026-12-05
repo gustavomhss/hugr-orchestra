@@ -20,7 +20,7 @@ The minus and plus controls select three levels:
 | Name and purpose | The object and its declared purpose, when available.                  |
 | Details          | Paths, ownership, counts and index status in addition to the purpose. |
 
-The **List** presentation keeps detailed cards available independently of the map's level. Each lane is paginated when necessary, and its range shows how many objects remain. Pagination and visual detail do not change the analytical result or its coverage.
+The **List** presentation uses comparable rows with object names, parent paths, declared purposes and counts, independently of the map's level. The map keeps object names visible at every level. Each lane is paginated when necessary, and its range shows how many objects remain. Pagination and visual detail do not change the analytical result or its coverage.
 
 **Return to the start of this scope** resets the displayed pages and scroll positions. Ordinary fact updates do not request that reset.
 
@@ -29,6 +29,14 @@ The **List** presentation keeps detailed cards available independently of the ma
 The search box searches names, paths and declared purposes recursively inside the current scope. Start at the repository breadcrumb to search the whole available catalogue. Words may match a purpose and a name together; the search does not invent descriptions for objects without one.
 
 Results retain their canonical identities and full paths, so identically named files remain distinguishable. A purpose match includes its source reference. Open that reference to check the evidence, or inspect the object to continue into its facts and ownership. Clearing the search returns to the retained map position.
+
+A missing purpose is shown explicitly. A statement about a fact's authority is not a substitute for a functional description. **Full path** expands the object's exact identity, with keyboard-accessible copying. Counts describe the known reading; partial dependency coverage can leave other relationships unobserved.
+
+## Read source code
+
+Source reading uses a wider panel on desktop and the main content area in a narrow workspace. The filename and recorded revision lead into the current-file action and code; **Full path and read identity** preserves the complete path, revision, manifest and source identifier. Close or Escape returns to the original reading.
+
+**Read current file** reads the project's current bytes. Its visible note distinguishes them from the revision recorded by the original evidence. A missing line or symbol anchor is not replaced by an invented source location.
 
 ## Inspect a relationship
 

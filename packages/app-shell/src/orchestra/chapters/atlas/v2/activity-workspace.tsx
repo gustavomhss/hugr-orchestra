@@ -2,6 +2,8 @@ import { createMemo, createUniqueId, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { AtlasHostPrepareInput, AtlasHostReceipt } from "@orchestra/schema/atlas-host"
 import { useLanguage } from "@/context/language"
+import { agentKey } from "../../../../context/agent-identity"
+import { useSync } from "../../../../context/sync"
 import { useAtlas } from "../atlas-context"
 import type { AtlasEvent } from "../atlas-model"
 import { Icon } from "../kit/chips"
@@ -38,13 +40,23 @@ export type AtlasActivityWorkspaceProps = AtlasKnowledgeViewProps & {
 export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const sync = useSync()
+  const memberName = (id: string) => id === "orch"
+    ? language.t("orchestra.atlas.memory.projectLogbook")
+    : sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? seatName(id)
   const filtersId = createUniqueId()
+  const controls: { toggle?: HTMLButtonElement; all?: HTMLButtonElement } = {}
   const [page, setPage] = createStore({ count: 40, filtersOpen: false })
   const filter = () => FILTERS.find(([id]) => id === props.route.query.show)?.[0] ?? "all"
   const session = () => props.route.query.activitySession?.trim() ?? ""
   const member = () => props.route.query.activityMember
   const task = () => props.route.query.activityTask?.trim()
   const activeFilters = () => [filter() !== "all", !!member(), !!task(), !!session()].filter(Boolean).length
+  const clearFilters = () => {
+    setPage("count", 40)
+    atlas.setQuery({ show: "all", activityMember: undefined, activityTask: undefined, activitySession: undefined })
+    queueMicrotask(() => (controls.toggle?.getClientRects().length ? controls.toggle : controls.all)?.focus())
+  }
   const receipts = createMemo(() =>
     [...(props.receipts ?? [])]
       .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))
@@ -98,6 +110,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
           type="button"
           class="atk-activity-filter-toggle"
           data-atlas-activity-filters-toggle
+          ref={(element) => (controls.toggle = element)}
           aria-expanded={page.filtersOpen}
           aria-controls={filtersId}
           onClick={() => setPage("filtersOpen", !page.filtersOpen)}
@@ -117,6 +130,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
                 <button
                   type="button"
                   aria-pressed={filter() === id}
+                  ref={(element) => { if (id === "all") controls.all = element }}
                   onClick={() => {
                     setPage("count", 40)
                     atlas.setQuery({
@@ -141,7 +155,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
                 }
               >
                 <option value="">{language.t("orchestra.atlas.knowledge.allMembers")}</option>
-                <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id}>{seatName(id)}</option>}</For>
+                <For each={Object.keys(props.model.R.memory)}>{(id) => <option value={id}>{memberName(id)}</option>}</For>
               </select>
             </label>
             <label class="atk-search">
@@ -175,6 +189,18 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
             </label>
           </div>
         </div>
+        <Show when={activeFilters()}>
+          <ul class="atk-active-filters" aria-label={language.t("orchestra.atlas.knowledge.activeActivityFilters")}>
+            <Show when={filter() !== "all"}>
+              <li>{language.t("orchestra.atlas.knowledge.activityCategoryFilter", {
+                value: language.t(FILTERS.find(([id]) => id === filter())![1]),
+              })}</li>
+            </Show>
+            <Show when={member()}>{(value) => <li>{language.t("orchestra.atlas.knowledge.activityMemberFilter", { value: memberName(value()) })}</li>}</Show>
+            <Show when={task()}>{(value) => <li>{language.t("orchestra.atlas.knowledge.activityTaskFilter", { value: value() })}</li>}</Show>
+            <Show when={session()}>{(value) => <li>{language.t("orchestra.atlas.knowledge.activitySessionFilter", { value: value() })}</li>}</Show>
+          </ul>
+        </Show>
       </div>
       <Show when={props.error}>
         <div class="atk-error" role="alert">
@@ -197,6 +223,8 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
           receipts={receipts().slice(0, page.count)}
           available={props.receiptsAvailable}
           loading={props.loading}
+          filtered={activeFilters() > 0}
+          onClearFilters={clearFilters}
           onOpenSession={props.onOpenSession}
           onOpenOperation={props.onOpenOperation}
         />
@@ -228,9 +256,10 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
                 each={events().slice(0, page.count)}
                 fallback={
                   <KnowledgeEmpty
-                    title={language.t("orchestra.atlas.activity.empty")}
-                    description={language.t("orchestra.atlas.knowledge.activityEmptyHint")}
+                    title={language.t(activeFilters() ? "orchestra.atlas.knowledge.activityFilteredEmpty" : "orchestra.atlas.activity.empty")}
+                    description={language.t(activeFilters() ? "orchestra.atlas.knowledge.activityEmptyHint" : "orchestra.atlas.knowledge.activityUnfilteredEmptyHint")}
                     icon="history"
+                    action={<Show when={activeFilters()}><Btn label={language.t("orchestra.atlas.knowledge.clearActivityFilters")} onClick={clearFilters} /></Show>}
                   />
                 }
               >
@@ -304,6 +333,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
           model={props.model}
           member={member()}
           task={task()}
+          onClearFilters={activeFilters() ? clearFilters : undefined}
           onOpenTask={(id, taskId, eventId) =>
             atlas.go(
               investigationHref(

@@ -5,9 +5,9 @@ export const ATLAS_ACTIVITY_COPY = {
   "orchestra.atlas.activity.title": "Activity",
   "orchestra.atlas.activity.line": "What agents read from Atlas, what they saved, and when they were held.",
   "orchestra.atlas.activity.show.all": "All",
-  "orchestra.atlas.activity.show.reads": "Reads",
+  "orchestra.atlas.activity.show.reads": "Context reads",
   "orchestra.atlas.activity.show.memory": "Memory",
-  "orchestra.atlas.activity.show.holds": "Holds",
+  "orchestra.atlas.activity.show.holds": "Held agent calls",
   "orchestra.atlas.activity.show.code": "Code",
   "orchestra.atlas.activity.help":
     "From the receipts Orchestra keeps on each tool call: atlasContext for reads and holds, atlasMemory and atlasResume for memory. A held call returns its reason and evidence; the next step is Orchestra's own text. Atlas itself keeps no write log.",
@@ -47,9 +47,9 @@ export const ATLAS_ACTIVITY_COPY_BR: Record<keyof typeof ATLAS_ACTIVITY_COPY, st
   "orchestra.atlas.activity.title": "Atividade",
   "orchestra.atlas.activity.line": "O que os agentes leram do Atlas, o que salvaram e quando foram retidos.",
   "orchestra.atlas.activity.show.all": "Todos",
-  "orchestra.atlas.activity.show.reads": "Leituras",
+  "orchestra.atlas.activity.show.reads": "Leituras de contexto",
   "orchestra.atlas.activity.show.memory": "Memória",
-  "orchestra.atlas.activity.show.holds": "Retenções",
+  "orchestra.atlas.activity.show.holds": "Chamadas retidas",
   "orchestra.atlas.activity.show.code": "Código",
   "orchestra.atlas.activity.help":
     "A partir dos recibos que o Orchestra guarda de cada chamada de ferramenta: atlasContext para leituras e retenções, atlasMemory e atlasResume para memória. Uma chamada retida devolve o motivo e a evidência; o próximo passo é o texto do próprio Orchestra. O próprio Atlas não guarda log de escrita.",

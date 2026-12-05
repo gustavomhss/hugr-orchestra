@@ -6,7 +6,8 @@ import {
   screenTextDigest,
   SCREEN_REGISTRY_PATH,
 } from "./screen-data"
-import { readScreenRegistry } from "./screen-registry"
+import { readScreenBinding, readScreenRegistry } from "./screen-registry"
+import { readScreenSection } from "./screen-section-data"
 
 const source = `import { createMemo, lazy, Show } from "solid-js"
 export const chapterPages: Partial<Record<string, ChapterPage>> = {
@@ -104,4 +105,62 @@ test("saved screen maps revalidate text fingerprints, source bindings, coverage 
   expect(await readSavedScreenMap({ ...map, components: [...map.components, map.components[0]] })).toBeUndefined()
   const unresolved = await mapping(source, [])
   expect((await readSavedScreenMap(unresolved))?.coverage.classification).toBe("partial")
+})
+
+test("section bindings require a literal import and observed use, ignoring strings and comments", () => {
+  const imported = 'import { AtlasOwnershipDocument } from "./ownership-document"\n'
+  expect(readScreenBinding(imported + "export const Page = () => <AtlasOwnershipDocument />", "AtlasOwnershipDocument"))
+    .toEqual({ state: "bound", importPath: "./ownership-document", line: 1, usageLine: 2 })
+  expect(readScreenBinding(imported + '// <AtlasOwnershipDocument />\nconst example = "<AtlasOwnershipDocument />"',
+    "AtlasOwnershipDocument")).toEqual({ state: "unavailable", reason: "usage-missing" })
+  expect(readScreenBinding(imported + "const comparison = left < AtlasOwnershipDocument > right",
+    "AtlasOwnershipDocument")).toEqual({ state: "unavailable", reason: "usage-missing" })
+  expect(readScreenBinding(imported + "const pattern = /<AtlasOwnershipDocument>/",
+    "AtlasOwnershipDocument")).toEqual({ state: "unavailable", reason: "usage-missing" })
+  expect(readScreenBinding('const example = `import { AtlasOwnershipDocument } from "./ownership-document"`\n<AtlasOwnershipDocument />',
+    "AtlasOwnershipDocument")).toEqual({ state: "unavailable", reason: "binding-missing" })
+  expect(readScreenBinding(imported + imported + "<AtlasOwnershipDocument />", "AtlasOwnershipDocument"))
+    .toEqual({ state: "unavailable", reason: "binding-ambiguous" })
+  expect(readScreenBinding('import { Other as AtlasOwnershipDocument } from "./other"\n<AtlasOwnershipDocument />',
+    "AtlasOwnershipDocument")).toEqual({ state: "unavailable", reason: "binding-missing" })
+  expect(readScreenBinding('import { nativeOwnershipDocument } from "./model"\nconst read = nativeOwnershipDocument(value)',
+    "nativeOwnershipDocument", "call")).toMatchObject({ state: "bound", importPath: "./model", usageLine: 2 })
+})
+
+test("section code follows selected-project source and keeps the document adapter separate", async () => {
+  const root = "packages/app-shell/src/orchestra/chapters/atlas"
+  const sourceFiles: Record<string, string> = {
+    [`${root}/atlas.tsx`]: 'import { lazy } from "solid-js"\nconst AtlasWorkspace = lazy(() => import("./v2/workspace"))\nexport default () => <AtlasWorkspace />',
+    [`${root}/v2/workspace.tsx`]: 'import { AtlasWorkspaceContent } from "./workspace-content"\nimport { nativeOwnershipDocument } from "./model"\nconst document = nativeOwnershipDocument(value)\nexport default () => <AtlasWorkspaceContent />',
+    [`${root}/v2/workspace-content.tsx`]: 'import { AtlasOwnershipDocument } from "./ownership-document"\nexport const Page = () => <AtlasOwnershipDocument />',
+    [`${root}/v2/ownership-document.tsx`]: "export function AtlasOwnershipDocument() { return null }",
+    [`${root}/v2/model.ts`]: "export function nativeOwnershipDocument(value) { return value }",
+  }
+  const map = await mapping(source, [...files, ...Object.keys(sourceFiles)])
+  const requests: string[] = []
+  const result = await readScreenSection({ map, files: Object.keys(sourceFiles), read: async (path) => {
+    requests.push(path)
+    return sourceFiles[path]
+  } })
+  expect(result.renderer?.path).toBe(`${root}/v2/ownership-document.tsx`)
+  expect(result.adapter?.path).toBe(`${root}/v2/model.ts`)
+  expect(result.steps.map((step) => [step.symbol, step.usage])).toEqual([
+    ["AtlasWorkspace", "jsx"], ["AtlasWorkspaceContent", "jsx"],
+    ["AtlasOwnershipDocument", "jsx"], ["nativeOwnershipDocument", "call"],
+  ])
+  expect(result.steps[3].source.path).toBe(`${root}/v2/workspace.tsx`)
+  expect(result.failures).toEqual([])
+  expect(requests).toEqual(Object.keys(sourceFiles))
+  for (const captured of result.sources) {
+    expect(captured.content).toBe(sourceFiles[captured.path])
+    expect(captured.textDigest).toBe(await screenTextDigest(sourceFiles[captured.path]))
+    expect(captured).not.toHaveProperty("revision")
+  }
+  const missing = await readScreenSection({ map, files: Object.keys(sourceFiles), read: async () => "export const unrelated = true" })
+  expect(missing.renderer).toBeUndefined()
+  expect(missing.steps).toEqual([])
+  expect(missing.failures).toEqual([{ reason: "binding-missing", path: `${root}/atlas.tsx`, symbol: "AtlasWorkspace" }])
+  const outside = await readScreenSection({ map, files: [], read: async () => { throw new Error("must not read outside catalogue") } })
+  expect(outside.renderer).toBeUndefined()
+  expect(outside.failures).toEqual([{ reason: "source-unavailable", path: `${root}/atlas.tsx`, symbol: "AtlasWorkspace" }])
 })
