@@ -59,11 +59,15 @@ export function createExplorerMap(input: {
     const viewport = scroller.getBoundingClientRect()
     const scaleX = viewport.width / scroller.offsetWidth || 1
     const scaleY = elementVerticalScale(scroller)
-    const anchor = [...elements].find(([id, element]) => {
+    const anchors = [...elements].filter(([id, element]) => {
       if (id.startsWith("scope:") || !element.isConnected || !canvas?.contains(element)) return false
+      if (element.closest<HTMLElement>(".atv-lane")?.dataset.pinnedContext === "true") return false
       const box = element.getBoundingClientRect()
       return box.bottom > viewport.top && box.top < viewport.bottom && box.right > viewport.left && box.left < viewport.right
     })
+    // Pinned context does not track the scrolling content. Restore the inspected
+    // card when it is visible, including after the inspector changes map width.
+    const anchor = anchors.find(([, element]) => element.dataset.nodeId === input.selection()) ?? anchors[0]
     const box = anchor?.[1].getBoundingClientRect()
     const saved: ExplorerViewport = {
       detailLevel: input.detailLevel(),
