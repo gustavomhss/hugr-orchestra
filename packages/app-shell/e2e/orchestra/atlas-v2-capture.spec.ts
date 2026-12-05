@@ -414,7 +414,13 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           })
         }
       }
-    expect(captures).toHaveLength(12)
+    // Four variants retain exploration, ownership, cached reading focus and query.
+    expect(captures.map((capture) => capture.file).sort()).toEqual(
+      [1440, 1024].flatMap((width) => ["light", "dark"].flatMap((theme) =>
+        ["explorer", "ownership-document", "native-cached-reader-focus", "read-answer"]
+          .map((surface) => `atlas-v2-${surface}-${width}-${theme}.png`),
+      )).sort(),
+    )
     expect(layouts).toHaveLength(4)
     // Ordinary activation opens reading in one action in each of four variants.
     expect(interactions).toHaveLength(40)
@@ -592,7 +598,7 @@ for (const width of [1440, 1024, 390]) {
   }
 }
 
-// Two supplementary inspections of the new contextual panel; the three-reference matrix remains twelve PNGs.
+// Two supplementary contextual-panel inspections, separate from the sixteen native reading captures.
 async function capturePanel(page: Page, testInfo: TestInfo, kind: string) {
   await page.evaluate(() => document.fonts.ready.then(() => undefined))
   const file = `atlas-v2-${kind}-1440-light.png`
