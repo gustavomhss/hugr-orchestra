@@ -1,5 +1,41 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Aprofundamento de experiência e direção visual R2 — 2026-12-05
+
+O [estudo aprofundado](UX-DESIGN-DEPTH.md) e a
+[especificação visual e de interação](UX-VISUAL-SPEC.md) elevam a régua do
+retrabalho: investigação completa, hierarquia editorial, objetos legíveis,
+leitor sólido, fonte pertinente e continuidade de foco/retorno.
+**Estudo R2 concluído; implementação proposta e aceite visual ainda abertos.**
+
+Três agentes revisaram código/baseline, experiência e sistema; dois outros
+criticaram pessoalmente os três renders. Os pareceres completos estão no
+[índice da rodada](evidence/ux-design-depth-2026-12-05/manifest.json).
+São revisões de agentes e análise estática, sem nova medida de tarefa ou execução
+de produto. A fonte permanece `4f7a4c07d5d1f70f40fd925efd6bda706ee41b29`;
+as capturas R1 foram reaproveitadas, com origem e hashes preservados.
+
+A hipótese recomendada é **Cartografia com leitor**. Ficha de investigação e
+Panorama com leitura inferior são alternativas estudadas, não três novos modos
+a implementar. Os conceitos têm desvios registrados de topologia, conteúdo,
+marca e dimensões: os PNGs têm 1586×992 apesar do pedido de 1440×900. Não constituem
+capturas do produto, prova de dependências, ensaio controlado ou aceite visual.
+
+O R2 explicita foco conforme a origem, histórico de varredura e navegação
+semântica, alvo escolhido antes da prévia e conteúdo efetivo da preparação.
+Ler uma afirmação não prova inclusão automática no contexto. A referência da
+finalidade já existente no produto deve ser preservada; os renders a
+simplificaram excessivamente. A fonte pertinente ganha precedência na próxima
+anatomia do leitor.
+
+O [plano R1](UX-NAVIGATION-PLAN.md) continua como sequência detalhada; o R2
+acrescenta os contratos e agrupa o trabalho em leitura/continuidade,
+composição/câmera e material/acabamento. Nenhuma recomendação foi marcada como
+implementada. Aceite visual segue **USER_REJECTED / OPEN**, global
+**NOT_GRANTED**; metas de tarefa e performance conservam seus estados.
+Sem release ou deploy.
+
+
 ## Estudo de navegação e experiência — 2026-12-05
 
 O [novo estudo](UX-NAVIGATION-STUDY.md) examina a fonte atual
@@ -309,4 +345,5 @@ uma errata explícita de classificação do corpus. Permanece dívida visual de
 espaçamento em Atividade; acabamento **NOT_ACCEPTED**, uso humano **0/5** e
 nenhuma nova jornada no Desktop instalado. C05 e performance continuam
 encerrados, com a meta de 2 s pendente de aceite.
+
 

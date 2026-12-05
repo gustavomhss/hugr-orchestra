@@ -1,0 +1,800 @@
+{
+  "schema_version": "atlas-design-system-review.v2",
+  "date": "2026-12-05",
+  "agent": "design_system_r2",
+  "status": "study-complete-implementation-not-started",
+  "source_revision": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "source_tree": "adfb16f4bd88f493bb5deb36465499c52214b8dc",
+  "prior_documentation_merge": "95bfa44dd23ae88c73e32f0d4668734ddde99b1a",
+  "scope": {
+    "source_reads": true,
+    "original_baseline_images_reviewed": true,
+    "new_runtime": false,
+    "local_browser": false,
+    "product_tests": false,
+    "typecheck": false,
+    "product_changes": false,
+    "github_writes": false,
+    "owner_visual_approval": false,
+    "accessibility_conformance_claim": false,
+    "human_comprehension_or_timing_claim": false,
+    "image_390_is_400_percent_zoom_evidence": false
+  },
+  "recommendation": "Campo discreto, objetos sólidos, uma leitura contínua e ações com identidade explícita, usando a base do Orchestra.",
+  "claim_separation": {
+    "observed": "Source and seven original R1 PNGs; transformations and token ratios refer to R1 evidence.",
+    "proposed": "All new anatomy, sizes, fallbacks and state contracts in this review.",
+    "not_observed": "New interaction, screen measurements, keyboard, zoom 200/400, screen reader, reduced motion and owner approval.",
+    "corpus_distinction": "E02 is native integration over a derived eleven-source corpus; E21/E22 are synthetic missing-purpose cases; do not merge those statements."
+  },
+  "sources": [
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "git_blob": "e3de0994b090e3a56fdd086a28f0443e95c2c35e",
+      "local_path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/DESIGN.md",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/DESIGN.md"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/theme.css",
+      "git_blob": "5f557ab4917ba9a7c850cce8b265ac0900ca373d",
+      "local_path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/system/source/packages/app-shell/src/orchestra/theme.css",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/theme.css"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/kit.css",
+      "git_blob": "d90cfcf2b4b5063931b663fe74bb7b8a4bec85fe",
+      "local_path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/system/source/packages/app-shell/src/orchestra/chapters/kit.css",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/kit.css"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.css",
+      "git_blob": "bb6cafbb6869450884e83f06f69026dbfa5948d1",
+      "local_path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/system/source/packages/app-shell/src/orchestra/chapters/atlas/atlas.css",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas.css"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "git_blob": "891a9a4055f27f0a22dae2986087494598e6f311",
+      "local_path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/system/source/packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "git_blob": "07f87e7697505ef75cfb35f9a3fef571b27826e4",
+      "local_path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+      "git_blob": "06c1696e4ccec8cd0d94608045f00eae511a64ec",
+      "local_path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-layout.ts",
+      "git_blob": "dad9a6e9377d0c6afa2def57e7a0689107329bb6",
+      "local_path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-layout.ts",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-layout.ts"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+      "git_blob": "0fcdcd6c05900f6515f30e0660f6d04e5881cba5",
+      "local_path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "git_blob": "cdd3e2ffe46283812d8eab6a0f698dd779a33315",
+      "local_path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+      "git_blob": "26266f36b98a2a8027e9e592ccf3f980b57866c1",
+      "local_path": "/workspace/scratch/79696ea3bf92/map-canvas-rethink/repo/packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx",
+      "blob_verified": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/kit/chips.tsx"
+    }
+  ],
+  "input_reports": [
+    "atlas-ux-study/UX-NAVIGATION-PLAN.md",
+    "atlas-ux-study/craft/token-evidence.json",
+    "atlas-ux-study/report-evidence.json"
+  ],
+  "baseline_images": [
+    {
+      "id": "E02",
+      "title": "Mapa — leitura nativa inicial",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "sha256": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "fixture": "native-integration-on-derived-source-corpus",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "note": "Registro inicial do Mapa sobre corpus isolado derivado de fontes e indexado pelo produto. Não utiliza o armazenamento de produção do usuário.",
+      "reviewed_in_round_2": true,
+      "new_capture_round_2": false,
+      "hash_verified_round_2": true
+    },
+    {
+      "id": "E08",
+      "title": "Mesmo objeto na Lista",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "sha256": "4d9bd83cc59604f848ae0ceaf5f7fca1d18ba8b016a0fba06e03dca9a64985e1",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "fixture": "synthetic-ui-fixture",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "note": "Estado após ativar o mesmo objeto na apresentação Lista, dentro do percurso complementar.",
+      "reviewed_in_round_2": true,
+      "new_capture_round_2": false,
+      "hash_verified_round_2": true
+    },
+    {
+      "id": "E09",
+      "title": "Busca sem correspondências · 1024 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-03-search-no-match-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-03-search-no-match-1024.png",
+      "sha256": "d6856b7105b6021e303307b3fe6bedff6e0ae355f80414670f101c64d79c3ade",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "fixture": "synthetic-ui-fixture",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "note": "Consulta deliberadamente sem correspondência no escopo atlas. Mostra a explicação da busca e o estado vazio sem ação local de ampliação.",
+      "reviewed_in_round_2": true,
+      "new_capture_round_2": false,
+      "hash_verified_round_2": true
+    },
+    {
+      "id": "E11",
+      "title": "Afirmação e dimensões de evidência",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "sha256": "808e1ccbfc8f8b1148f5d6288aa3996ee34e5fcd5cb63eb268fef0c6c45e6d4d",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "fixture": "synthetic-ui-fixture",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "note": "Leitor de afirmação no cenário sintético, com autoridade, autoria, atualização da fonte e prova apresentadas separadamente.",
+      "reviewed_in_round_2": true,
+      "new_capture_round_2": false,
+      "hash_verified_round_2": true
+    },
+    {
+      "id": "E14",
+      "title": "Novo alvo B com prévia A preservada",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "sha256": "e74d388b289e31a1164e92a8dc5e821700237aa988b69276f46f803f3d756b75",
+      "dimensions": {
+        "width": 1024,
+        "height": 900
+      },
+      "fixture": "synthetic-ui-fixture",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+      "capture_record_present": true,
+      "capture_hash_match": true,
+      "note": "O alvo atlas.tsx aparece junto de Reabrir prévia depois da preparação de atlas-route.ts. A identidade da prévia permanece preservada.",
+      "reviewed_in_round_2": true,
+      "new_capture_round_2": false,
+      "hash_verified_round_2": true
+    },
+    {
+      "id": "E21",
+      "title": "Leitura do objeto · tema escuro · 1440 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "sha256": "4989445985bc57b402c85197f71b8fe9ed0bada2a6520ab4c3156dd3f1f0e596",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "fixture": "synthetic-ui-fixture",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "note": "Estado do teste de refinamento com leitura de atlas-route.ts no tema escuro. A imagem mostra 74% de zoom; o manifesto não fornece uma medição individual de câmera para este PNG.",
+      "reviewed_in_round_2": true,
+      "new_capture_round_2": false,
+      "hash_verified_round_2": true
+    },
+    {
+      "id": "E22",
+      "title": "Leitura do objeto · tema escuro · 390 px",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "sha256": "9ff07d9a3a4c41a60f598df283e8754ce74d515f3ed7a1d7375ecc19614a72f1",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "fixture": "synthetic-ui-fixture",
+      "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+      "capture_record_present": false,
+      "capture_hash_match": null,
+      "note": "Leitura de atlas-route.ts cobrindo grande parte da área do mapa no tema escuro. A câmera não está visível; não se transfere a escala do suplemento claro para esta imagem.",
+      "reviewed_in_round_2": true,
+      "new_capture_round_2": false,
+      "hash_verified_round_2": true
+    }
+  ],
+  "system_conflicts": [
+    {
+      "issue": "Modelo espacial",
+      "documented_rule_and_current_practice": "DESIGN descreve um scroll comum, grupos e coluna única até 716px. O produto atual posiciona nós num mundo com câmera; o layout não depende do viewport ou do leitor.",
+      "proposed_resolution": "Atualizar o contrato para a geometria atual. Largura estreita muda a composição da leitura, não reorganiza silenciosamente o grafo.",
+      "id": "SYS-01"
+    },
+    {
+      "issue": "Ativação do objeto",
+      "documented_rule_and_current_practice": "DESIGN diz que selecionar abre o inspector. No cartão espacial, o corpo seleciona; olho inspeciona; Enter em diretório entra no escopo.",
+      "proposed_resolution": "Incorporar a decisão da R1: clique/Enter/Espaço abrem o mesmo leitor; entrar no conteúdo é ação explícita. Não declarar isso comportamento já existente.",
+      "id": "SYS-02"
+    },
+    {
+      "issue": "Lista",
+      "documented_rule_and_current_practice": "DESIGN chama a Lista de linhas comparáveis; E08 e a composição atual mantêm lanes/cartões e desperdiçam largura.",
+      "proposed_resolution": "Definir linhas completas com identidade e finalidade, sem transpor a malha de cartões.",
+      "id": "SYS-03"
+    },
+    {
+      "issue": "Tokens apenas",
+      "documented_rule_and_current_practice": "Há dimensões literais em estilos antigos e constantes geométricas em TypeScript.",
+      "proposed_resolution": "Tokenizar os novos papéis locais tocados, manter um contrato entre geometria e CSS e documentar exceções algorítmicas. Não iniciar uma migração global de todos os literais.",
+      "id": "SYS-04"
+    },
+    {
+      "issue": "Grade",
+      "documented_rule_and_current_practice": "A grade global é de 2px, com 2/6/10/14/20 frequentes. A R1 sugeriu uma cadência 4/8/12/16/24.",
+      "proposed_resolution": "Tratar essa cadência como proposta de papéis locais, não como sistema global existente. Preservar 6, 14 e 20 onde cumprem funções claras.",
+      "id": "SYS-05"
+    },
+    {
+      "issue": "Meio pixel",
+      "documented_rule_and_current_practice": "“No half pixels” está no capítulo de tipografia. Atlas tem linha ativa 2.5px e Relay 3.5px.",
+      "proposed_resolution": "Manter tamanhos tipográficos e dimensões de layout inteiros; documentar espessuras fracionárias de traço como exceção ótica. Não arredondar todo SVG indiscriminadamente.",
+      "id": "SYS-06"
+    },
+    {
+      "issue": "Vidro e leitor",
+      "documented_rule_and_current_practice": "Float glass é reservado a camadas breves; leitor persistente aparece sobre o canvas com superfície opaca.",
+      "proposed_resolution": "Classificar leitor por sua função de conteúdo, não pela posição absoluta. Ele pode ser sólido; não aplicar blur/transparência ao texto longo.",
+      "id": "SYS-07"
+    },
+    {
+      "issue": "Volume local",
+      "documented_rule_and_current_practice": "Chrome sem rim/sheen convive com exceções locais documentadas em Inbox/Relay.",
+      "proposed_resolution": "Permitir estudo de volume local discreto no Atlas, sujeito a revisão visual própria. Não tratar a aprovação do Relay como aprovação do Atlas.",
+      "id": "SYS-08"
+    },
+    {
+      "issue": "Uma cor saturada",
+      "documented_rule_and_current_practice": "O princípio fala em um elemento saturado, mas a regra de cor especifica **um preenchimento saturado**, a ação principal.",
+      "proposed_resolution": "Seleção, foco e links podem usar o papel de acento. Não preencher seleção, estado, aviso e CTA como quatro focos concorrentes.",
+      "id": "SYS-09"
+    },
+    {
+      "issue": "Wire e zoom",
+      "documented_rule_and_current_practice": "A linha visível já declara `vector-effect: non-scaling-stroke` em exploration.css. O hit stroke de 14px não o declara.",
+      "proposed_resolution": "Medir a dimensão renderizada de ambos. Não vender a adição de uma propriedade existente como correção, nem presumir comportamento sob transform CSS apenas pela fonte.",
+      "id": "SYS-10"
+    },
+    {
+      "issue": "Motion",
+      "documented_rule_and_current_practice": "Tokens de 120/180ms coexistem com a exceção explícita de diálogos/overlay sem animação.",
+      "proposed_resolution": "Manter a exceção; não aplicar “entrada suave” global por estética.",
+      "id": "SYS-11"
+    },
+    {
+      "issue": "Corte e fade",
+      "documented_rule_and_current_practice": "Há regras de fade para conteúdo rolável, mas o problema inclui controles e foco encobertos.",
+      "proposed_resolution": "Fade não serve como solução de visibilidade de ação, identidade ou foco. Corrigir geometria e fluxo.",
+      "id": "SYS-12"
+    }
+  ],
+  "visual_contract": [
+    {
+      "role": "Família",
+      "existing_basis": "`--mx-sans`, Inter local",
+      "proposed_application_and_fallback": "Interface e nomes. Monospace `--mx-mono` só em caminho, código, revisão ou ID. Nenhuma nova fonte."
+    },
+    {
+      "role": "Nome de nó/linha",
+      "existing_basis": "`--orchestra-font-size-xl` = 16px",
+      "proposed_application_and_fallback": "Peso 600, linha 1.35–1.4. Permitir wrap. Em nomes repetidos, caminho discriminador sempre presente."
+    },
+    {
+      "role": "Título do leitor",
+      "existing_basis": "`--orchestra-font-size-2xl` = 20px",
+      "proposed_application_and_fallback": "Peso 600, sem tracking agressivo de título de marketing. Cresce em altura; Close mantém espaço próprio."
+    },
+    {
+      "role": "Texto de leitura",
+      "existing_basis": "`--orchestra-font-size-lg` = 14px",
+      "proposed_application_and_fallback": "Linha 1.5–1.6. Parágrafos alinhados à esquerda. Não reduzir para caber ao lado do mapa."
+    },
+    {
+      "role": "Finalidade no nó",
+      "existing_basis": "Atual 13px; token 14px já existe",
+      "proposed_application_and_fallback": "Propor 14px se a finalidade participa da leitura normal. Em overview, não fingir que texto microscópico é conteúdo legível."
+    },
+    {
+      "role": "Metadados",
+      "existing_basis": "`--orchestra-font-size-sm` = 12px",
+      "proposed_application_and_fallback": "Usar para tipo, contagem e proveniência secundária, em tamanho efetivo. Nunca mover sujeito da ação para microtexto."
+    },
+    {
+      "role": "Texto de ação/tab",
+      "existing_basis": "Token 14px existente",
+      "proposed_application_and_fallback": "Nomear o efeito. Se não cabe, quebrar composição antes de reduzir para 10/11px ou trocar tudo por ícones."
+    },
+    {
+      "role": "Ritmo local",
+      "existing_basis": "`--atmap-tight/small/inline/content/inset/space` = 4/6/8/12/14/16",
+      "proposed_application_and_fallback": "6 entre ícone/texto compacto; 8 entre ações; 12 entre unidades; 14/16 dentro de objetos. Se necessário, 20 para conteúdo do leitor e 24 para seções como novos papéis locais."
+    },
+    {
+      "role": "Cantos",
+      "existing_basis": "4/6/8/10/16 já disponíveis",
+      "proposed_application_and_fallback": "Nó 8; pequeno agrupamento 6; leitor 10. Raio 16 permanece shell/dialog. Evitar uma camada de bordas arredondadas a cada parágrafo."
+    },
+    {
+      "role": "Hairline",
+      "existing_basis": "`--atmap-line` = 1px; `--mx-line`",
+      "proposed_application_and_fallback": "Separar áreas reais. Não exigir que todo contorno decorativo tenha o contraste de uma relação significativa."
+    },
+    {
+      "role": "Face de objeto",
+      "existing_basis": "`--atmap-node-surface` = `--mx-modal`",
+      "proposed_application_and_fallback": "Sólida e previsível. Tonalidade local pode ser estudada por mistura de tokens existentes. Sem fotografia dentro do cartão."
+    },
+    {
+      "role": "Campo",
+      "existing_basis": "`--atmap-stage` e `--atmap-grid-dot`",
+      "proposed_application_and_fallback": "Campo recua; grade 24 unidades é estrutura auxiliar. Ajustar opacidade/visibilidade de grade apenas após comparar com fios e conteúdo."
+    },
+    {
+      "role": "Elevação base",
+      "existing_basis": "`--mx-card-shadow`",
+      "proposed_application_and_fallback": "Contato curto + sombra ambiente já disponíveis. Não empilhar dois shadows de componente e um glow de seleção."
+    },
+    {
+      "role": "Elevação de hover",
+      "existing_basis": "`--mx-pop-shadow` existente",
+      "proposed_application_and_fallback": "Pode ser forte para nós próximos; testar antes de aplicar a todos os hover. Preferir borda firme como primeiro sinal. Cartão não salta nem cresce."
+    },
+    {
+      "role": "Leitor",
+      "existing_basis": "`--mx-modal`, linha e raio 10 existentes",
+      "proposed_application_and_fallback": "Conteúdo denso. Sem novo blur. Uma única separação do campo; footer pertence ao leitor e não parece outra janela."
+    },
+    {
+      "role": "Texto",
+      "existing_basis": "`--mx-strong`, `--orchestra-body`, `--mx-dim`",
+      "proposed_application_and_fallback": "Três pesos perceptivos claros, respeitando o tema. Não obter “elegância” reduzindo a opacidade de todo o texto auxiliar."
+    },
+    {
+      "role": "Acento",
+      "existing_basis": "`--mx-blue`, `--mx-primary` e `--mx-primary-text`",
+      "proposed_application_and_fallback": "Acento para foco/seleção/links; um preenchimento saturado para decisão principal. Sem cores novas por extensão de arquivo."
+    },
+    {
+      "role": "Aviso/erro",
+      "existing_basis": "`--orchestra-warm`, `--mx-bad`",
+      "proposed_application_and_fallback": "Ícone + texto + contexto. Cobertura parcial não é erro vermelho nem sucesso verde."
+    },
+    {
+      "role": "Ícones",
+      "existing_basis": "`Icon` existente, SVG 16×16; `--atmap-icon` = 16px",
+      "proposed_application_and_fallback": "Mesma família e peso. Ícone 16 em ação textual; área de clique é maior que o glyph. Não gerar pequenos ícones de UI com ImageGen."
+    },
+    {
+      "role": "Área de ação",
+      "existing_basis": "Atual 36px de toolbar; 32px no nó",
+      "proposed_application_and_fallback": "Preservar 36px em ação de desktop fora do mundo; propor 44px para toque/estreito. Label permanece visível nas ações cuja identidade importa."
+    },
+    {
+      "role": "Foco",
+      "existing_basis": "`--atmap-focus` = 2px",
+      "proposed_application_and_fallback": "Indicador visível em pixels de tela, com separação da borda selecionada. Avaliar 2px de offset usando papel existente; não confundir contorno selected com keyboard focus."
+    },
+    {
+      "role": "Movimento",
+      "existing_basis": "120/180ms e ease-out existentes",
+      "proposed_application_and_fallback": "Cor/borda em hover; feedback de ação. Sem zoom ou deslocamento no hover. Mudanças de leitura não pedem slides decorativos. Redução de movimento respeita tokens 0ms e exceções existentes."
+    }
+  ],
+  "state_contract": [
+    {
+      "state": "Normal",
+      "appearance": "Face sólida, borda discreta, sombra base.",
+      "meaning_and_recovery": "Toda a identidade necessária está legível; não depende de hover.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Hover",
+      "appearance": "Borda firme e/ou preenchimento discreto.",
+      "meaning_and_recovery": "Não move objeto, não muda seleção, alvo ou câmera.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Selected",
+      "appearance": "Borda/acento e preenchimento de baixa intensidade.",
+      "meaning_and_recovery": "Identifica o objeto ativo mesmo com leitor fechado.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Focus",
+      "appearance": "Indicador distinto e visível além da borda do objeto.",
+      "meaning_and_recovery": "Foco por setas não implica ativação. Nenhuma parada fica atrás do leitor.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Selected + focus",
+      "appearance": "Os dois sinais coexistem.",
+      "meaning_and_recovery": "Não substituir focus pela cor selected; verificar em escala real.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Related",
+      "appearance": "Realce mais quieto que selected; direção visível.",
+      "meaning_and_recovery": "Não parece outro objeto selecionado.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Fora do escopo",
+      "appearance": "Texto/ícone “Fora deste escopo” junto da identidade quando pertinente.",
+      "meaning_and_recovery": "Não inferir ausência, indisponibilidade ou falta de permissão somente pelo estilo.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Disabled",
+      "appearance": "Controle estável, sem hover/press ativo; motivo com texto legível quando necessário.",
+      "meaning_and_recovery": "Motivo não fica dentro de um botão a 35% de opacidade. O estudo não atribui requisito universal de contraste a controles inativos.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Loading",
+      "appearance": "Estado local nomeado, região com dimensão estável quando previsível.",
+      "meaning_and_recovery": "Não piscar todo o mapa nem produzir um segundo logo; não apagar leitura anterior válida sem explicar atualização.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Erro",
+      "appearance": "Ícone e mensagem específica, ação de tentar novamente.",
+      "meaning_and_recovery": "Retém consulta e contexto recuperáveis. Distingue falha de leitura de resultado zero.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Zero resultados",
+      "appearance": "Consulta/escopo visíveis; mensagem curta; limpar ou ampliar busca.",
+      "meaning_and_recovery": "Não diz “não existe” quando só aquela consulta não encontrou correspondência.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Sem corpus",
+      "appearance": "Explica que a leitura necessária ainda não está disponível.",
+      "meaning_and_recovery": "Ação correspondente ao estado real; não desenha nós fictícios de exemplo como dados do usuário.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Cobertura parcial",
+      "appearance": "Rótulo discreto mas presente junto de contagens/conclusões.",
+      "meaning_and_recovery": "Nenhum “0 dependências” pode soar como prova de ausência integral.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Finalidade ausente",
+      "appearance": "Mensagem curta e honesta, sem bloco alarmista.",
+      "meaning_and_recovery": "“Finalidade não encontrada nesta leitura”; ação de investigar na fonte quando disponível.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Cópia concluída",
+      "appearance": "Feedback local e temporário, sem deslocar layout.",
+      "meaning_and_recovery": "Refere-se ao caminho/ID copiado; não implica validação de evidência.",
+      "status": "proposed-contract"
+    },
+    {
+      "state": "Prévia A preservada, alvo B",
+      "appearance": "Dois sujeitos nomeados em lugares e ações explícitos.",
+      "meaning_and_recovery": "Retomar A mantém sua leitura; preparar B não substitui A silenciosamente.",
+      "status": "proposed-contract"
+    }
+  ],
+  "acceptance_matrix": [
+    {
+      "dimension": "Hierarquia",
+      "rule": "Objeto e ação pertinente têm prioridade.",
+      "acceptance": "Em cada estado, título, sujeito da ação e próxima ação são localizáveis sem abrir tooltip.",
+      "verification": "Revisão da composição anotando os três elementos; registrar desacordo dos revisores, não porcentagem inventada de compreensão.",
+      "id": "CRAFT-01",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Tipografia",
+      "rule": "Escala vem dos tokens e permanece legível após câmera.",
+      "acceptance": "Leitor com corpo de pelo menos 14px; nome de nó de pelo menos 16px; metadados de pelo menos 12px efetivos na composição de leitura proposta.",
+      "verification": "Medidas computadas e transform real na futura implementação; conceito só confirma especificação visual.",
+      "id": "CRAFT-02",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Identidade",
+      "rule": "Nome e caminho discriminam homônimos.",
+      "acceptance": "atlas-route.ts e dois index.ts não se tornam indistinguíveis em Map/List/busca.",
+      "verification": "Fixture com nomes repetidos e path longo; abertura/cópia do caminho completo.",
+      "id": "CRAFT-03",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Wrap",
+      "rule": "Conteúdo cresce sem expulsar ações.",
+      "acceptance": "Nome, extensão, Close e ação principal permanecem acessíveis.",
+      "verification": "Capturas com texto longo nas larguras e alturas especificadas.",
+      "id": "CRAFT-04",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Ritmo",
+      "rule": "Distâncias correspondem a relações semânticas.",
+      "acceptance": "Elementos da mesma unidade ficam mais próximos que seções; nenhum padding arbitrário sem papel.",
+      "verification": "Overlay de medidas e mapa de tokens; registrar exceções.",
+      "id": "CRAFT-05",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Alinhamento",
+      "rule": "Eixos se repetem entre título, texto e ações.",
+      "acceptance": "Baselines e bordas de conteúdo têm alinhamento consistente; ícones não deslocam texto por estado.",
+      "verification": "Comparação em escala real e ampliada, sem editar PNG.",
+      "id": "CRAFT-06",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Densidade",
+      "rule": "A área disponível serve à tarefa.",
+      "acceptance": "Lista não concentra conteúdo em cartões estreitos com vazio lateral desproporcional; leitor não cai a 264px para preservar duas colunas.",
+      "verification": "Comparar E08 com o mesmo objeto e largura; verificar medidas futuras.",
+      "id": "CRAFT-07",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Material",
+      "rule": "Uma superfície de leitura, poucos níveis.",
+      "acceptance": "Sem vidro sobre vidro, blur no corpo, brilho cromado global ou quatro cards aninhados para uma informação.",
+      "verification": "Inventário de camadas/CSS + inspeção light/dark.",
+      "id": "CRAFT-08",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Elevação",
+      "rule": "Sombra separa objetos sem virar textura.",
+      "acceptance": "Seleção não soma glow, sombra de card e sombra de popover; hover não move o nó.",
+      "verification": "Estados lado a lado e inspeção de propriedades.",
+      "id": "CRAFT-09",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Cor",
+      "rule": "Papéis existentes, sem significado inventado.",
+      "acceptance": "Um preenchimento saturado principal; aviso, seleção e evidência distinguíveis por texto/forma.",
+      "verification": "Mapa de papéis e inspeção sem cor; aferição específica de contraste depois.",
+      "id": "CRAFT-10",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Contraste",
+      "rule": "Informação significativa não desaparece.",
+      "acceptance": "Texto e fios necessários satisfazem o critério aplicável à sua função; limites decorativos são classificados separadamente.",
+      "verification": "Medição renderizada por tema; cálculo de tokens é diagnóstico prévio, não laudo.",
+      "id": "CRAFT-11",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Ícones",
+      "rule": "Família e significado consistentes.",
+      "acceptance": "Glyphs existentes, alinhados e com rótulo acessível; ícone não substitui sujeito ambíguo.",
+      "verification": "Inventário de ícones; estados mouse/teclado/toque.",
+      "id": "CRAFT-12",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Wires",
+      "rule": "Direção e continuidade correspondem a dados.",
+      "acceptance": "Nenhuma relação fictícia; fios não cruzam faces; origem/destino legíveis na lista de relações.",
+      "verification": "Comparação com corpus e geometria; casos de ciclos e densidade.",
+      "id": "CRAFT-13",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Câmera",
+      "rule": "Leitura não piora a cada seleção.",
+      "acceptance": "Abrir/fechar leitor não refaz layout nem fit global; visão geral tem retorno à leitura.",
+      "verification": "Registrar coordenadas e câmera antes/depois; não inferir pela imagem.",
+      "id": "CRAFT-14",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Targets",
+      "rule": "Controles conservam área útil.",
+      "acceptance": "Ações essenciais fora do mundo; 36px desktop e 44px toque propostos; nenhum botão 20.8px da escala 0.65.",
+      "verification": "Retângulos após transform e interação real.",
+      "id": "CRAFT-15",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Focus",
+      "rule": "Foco existe além de selected.",
+      "acceptance": "Focus, selected e combinação identificáveis; nenhum foco encoberto pelo leitor.",
+      "verification": "Teclado do início ao retorno em cada origem; PNG apenas como apoio.",
+      "id": "CRAFT-16",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Estado ausente",
+      "rule": "Ausência informa com precisão.",
+      "acceptance": "Finalidade ausente não recebe texto inventado; zero/erro/sem corpus têm recuperação própria.",
+      "verification": "Fixture para cada estado e inspeção de copy/ação.",
+      "id": "CRAFT-17",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Cobertura",
+      "rule": "Limite acompanha conclusão.",
+      "acceptance": "Contagens/resultados não sugerem cobertura integral onde ela é parcial.",
+      "verification": "Revisão de dado → rótulo, inclusive quando a legenda é recolhida.",
+      "id": "CRAFT-18",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Prévia",
+      "rule": "A ação nomeia o sujeito real.",
+      "acceptance": "A, B e C permanecem distinguíveis; retomar A não aparenta preparar B.",
+      "verification": "Cenário R1 com nomes reais, incluindo largura estreita.",
+      "id": "CRAFT-19",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Responsividade",
+      "rule": "Conteúdo determina o fallback.",
+      "acceptance": "Uma leitura por vez quando necessário; volta conserva origem, consulta, posição e foco.",
+      "verification": "Fluxos Map/List/resultados em 390, 1024, 1440 e pouca altura.",
+      "id": "CRAFT-20",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Motion",
+      "rule": "Movimento explica mudança real.",
+      "acceptance": "Sem hover zoom, pulso estático ou diálogo animado; reduced motion respeitado.",
+      "verification": "Observação própria futura, incluindo preferências do sistema.",
+      "id": "CRAFT-21",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Locale",
+      "rule": "PT-BR e EN não sofrem corte estrutural.",
+      "acceptance": "Ações, tabs e nomes longos mantêm significado nas duas línguas.",
+      "verification": "Mesmas fixtures localizadas; IDs/fontes permanecem na língua original.",
+      "id": "CRAFT-22",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Assistivo",
+      "rule": "Cada capacidade tem prova própria.",
+      "acceptance": "Zoom 200%/400%, texto espaçado, leitor de tela e toque recebem registros separados.",
+      "verification": "Ensaios específicos futuros; 390px não substitui nenhum deles.",
+      "id": "CRAFT-23",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    },
+    {
+      "dimension": "Autenticidade",
+      "rule": "Conceito e produto não se confundem.",
+      "acceptance": "Imagens de direção são rotuladas; dados fictícios/alterados não são apresentados como captura real.",
+      "verification": "Manifesto com origem, conteúdo e status de cada imagem.",
+      "id": "CRAFT-24",
+      "result": "not-observed-on-new-implementation",
+      "concept_limit": "Static visual concept does not prove interaction or rendered accessibility"
+    }
+  ],
+  "hard_rejection_conditions": [
+    "Essential reading text or controls shrink below the agreed screen-size budget.",
+    "Preparation action hides or misstates A/B/C subject identity.",
+    "Partial coverage or absent purpose is concealed or replaced with invented completeness/content.",
+    "Concept introduces relations not present in its declared corpus.",
+    "Phone view is a scaled desktop composition with tiny controls.",
+    "Focus cannot be distinguished from selection or remains behind covered content.",
+    "No contextual return from reader to originating map/list/results."
+  ],
+  "art_direction_review": {
+    "method": "Independent qualitative critique tied to visible regions, not an aesthetic average.",
+    "dimensions": [
+      "hierarchy",
+      "object silhouette",
+      "field/material relationship",
+      "alignment",
+      "rhythm",
+      "long content",
+      "light/dark balance"
+    ],
+    "allowed_results": [
+      "satisfies",
+      "does-not-satisfy",
+      "not-observed"
+    ],
+    "score_out_of_ten": null,
+    "concept_is_runtime_proof": false
+  },
+  "fallback_contracts": {
+    "insufficient_width": "One reading at a time in Atlas content area, with named origin return and preserved state; do not squeeze persistent reader to 264px.",
+    "long_name": "Wrap and increase measured node height; never crop actionable identity.",
+    "long_path": "Break on separators, final fallback anywhere; full path disclosed/copied; repeated names discriminated without tooltip.",
+    "overview": "Explicit existing fit remains; restore readable camera by intent; no new three-mode selector.",
+    "dense_wires": "Named relationship list is reliable selection alternative; no ambiguous huge invisible touch corridors.",
+    "short_height": "Allow headings/actions to reflow and keep meaningful body area; never fix layout to 900px height."
+  },
+  "token_map": "token-map.json",
+  "report": {
+    "path": "review.md",
+    "sha256": "652df75c78c59bff972694e6284652265e0a108fc28d4457b9fdc9c065bb6df2"
+  },
+  "handoff": "Parent persists reports and performs independent concept review in next round; no product implementation implied."
+}

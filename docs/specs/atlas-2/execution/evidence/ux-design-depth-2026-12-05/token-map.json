@@ -1,0 +1,409 @@
+{
+  "schema_version": "atlas-design-system-token-map.v2",
+  "date": "2026-12-05",
+  "status": "proposal-only",
+  "source_revision": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "source_of_truth": "theme.css and chapter/local CSS; DESIGN.md must be reconciled where stale",
+  "units_policy": {
+    "layout": "CSS px or world units explicitly identified; global spacing grid is 2px",
+    "screen": "Readability and hit areas assessed after transforms",
+    "proposed_sizes": "Internal quality targets, not universal accessibility requirements",
+    "no_new_global_scale": true,
+    "no_palette_copy": true
+  },
+  "roles": [
+    {
+      "id": "font.interface",
+      "status": "reuse",
+      "existing": [
+        "--mx-sans",
+        "--orchestra-font-family-sans"
+      ],
+      "value": "Mx Inter / bundled Inter",
+      "use": "Interface, filenames, labels"
+    },
+    {
+      "id": "font.code",
+      "status": "reuse",
+      "existing": [
+        "--mx-mono"
+      ],
+      "value": "ui-monospace, SFMono-Regular, Menlo, monospace",
+      "use": "Paths, code, revision and IDs only"
+    },
+    {
+      "id": "type.node_title",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-font-size-xl"
+      ],
+      "value": "16px",
+      "proposed": "600; line-height 1.35–1.4",
+      "effective_screen_min_px": 16,
+      "condition": "Normal reading composition; overview is not certified as reading"
+    },
+    {
+      "id": "type.reader_title",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-font-size-2xl"
+      ],
+      "value": "20px",
+      "proposed": "600; natural tracking; wrap; Close owns its column"
+    },
+    {
+      "id": "type.body",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-font-size-lg",
+        "--atv-control"
+      ],
+      "value": "14px",
+      "proposed": "line-height 1.5–1.6; applies to reading body and useful action labels",
+      "effective_screen_min_px": 14
+    },
+    {
+      "id": "type.node_purpose",
+      "status": "existing_token_new_application",
+      "existing": [
+        "--orchestra-font-size-md",
+        "--orchestra-font-size-lg"
+      ],
+      "current": "13px / 1.5",
+      "proposed": "14px / 1.5 in normal reading",
+      "effective_screen_min_px": 14,
+      "new_token_required": false
+    },
+    {
+      "id": "type.meta",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-font-size-sm",
+        "--atv-meta"
+      ],
+      "value": "12px",
+      "use": "Secondary type, count and provenance; never action subject",
+      "effective_screen_min_px": 12
+    },
+    {
+      "id": "space.map_existing",
+      "status": "reuse",
+      "existing_values": {
+        "--atmap-tight": "4px",
+        "--atmap-small": "6px",
+        "--atmap-inline": "8px",
+        "--atmap-content": "12px",
+        "--atmap-inset": "14px",
+        "--atmap-space": "16px"
+      },
+      "use": "Small/inline/content/inset relationships; do not relabel as a universal 8px system"
+    },
+    {
+      "id": "space.reader_optional",
+      "status": "local_new_conditional",
+      "proposed_values": {
+        "--atmap-reader-inset": "20px",
+        "--atmap-reader-section-gap": "24px"
+      },
+      "condition": "Only create if selected direction uses distinct reader anatomy; retain existing 16px inset otherwise",
+      "global_token_required": false
+    },
+    {
+      "id": "radius.node",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-radius-md"
+      ],
+      "value": "8px"
+    },
+    {
+      "id": "radius.reader",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-radius-lg"
+      ],
+      "value": "10px"
+    },
+    {
+      "id": "radius.small_group",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-radius-sm"
+      ],
+      "value": "6px"
+    },
+    {
+      "id": "line.hairline",
+      "status": "reuse",
+      "existing": [
+        "--atmap-line",
+        "--mx-line"
+      ],
+      "value": "1px with chapter line color",
+      "note": "Decorative frame and significant relation have different evaluation roles"
+    },
+    {
+      "id": "material.node",
+      "status": "reuse",
+      "existing": [
+        "--atmap-node-surface",
+        "--mx-modal"
+      ],
+      "current": "--atmap-node-surface: var(--mx-modal)",
+      "use": "Solid local node face"
+    },
+    {
+      "id": "material.tonal_node_optional",
+      "status": "local_new_conditional",
+      "proposed_role": "--atmap-node-face",
+      "recipe": "Quiet tonal mix of existing --mx-modal, --mx-raised and --mx-strong; exact percentages only after visual direction choice",
+      "condition": "Atlas-specific visual review; Relay approval is not Atlas approval",
+      "prohibited": [
+        "global chrome rim",
+        "green luminous cast",
+        "new hard-coded palette",
+        "glass on glass"
+      ]
+    },
+    {
+      "id": "material.stage",
+      "status": "reuse",
+      "existing": [
+        "--atmap-stage"
+      ],
+      "value": "color-mix(in srgb, var(--mx-modal) 96%, var(--mx-strong))"
+    },
+    {
+      "id": "material.grid",
+      "status": "reuse_or_local_tuning",
+      "existing": [
+        "--atmap-grid",
+        "--atmap-grid-dot"
+      ],
+      "current": "24 world units; 12% --mx-strong with transparent",
+      "condition": "Grid must recede behind meaning; assess in light and dark"
+    },
+    {
+      "id": "material.reader",
+      "status": "reuse",
+      "existing": [
+        "--mx-modal",
+        "--mx-line",
+        "--orchestra-radius-lg"
+      ],
+      "use": "Dense persistent content, no extra backdrop-filter"
+    },
+    {
+      "id": "elevation.node",
+      "status": "reuse",
+      "existing": [
+        "--mx-card-shadow"
+      ],
+      "use": "Single shared contact/ambient shadow; no extra glow"
+    },
+    {
+      "id": "elevation.hover",
+      "status": "reuse_with_visual_review",
+      "existing": [
+        "--mx-rim",
+        "--mx-pop-shadow"
+      ],
+      "use": "Border first; review pop shadow against nearby nodes",
+      "note": "No translate/scale of the card"
+    },
+    {
+      "id": "color.text",
+      "status": "reuse",
+      "existing": [
+        "--mx-strong",
+        "--orchestra-body",
+        "--mx-dim"
+      ],
+      "use": "Title/body/secondary roles; preserve measured hierarchy, not broad opacity reduction"
+    },
+    {
+      "id": "color.accent",
+      "status": "reuse",
+      "existing": [
+        "--mx-blue",
+        "--mx-primary",
+        "--mx-primary-text"
+      ],
+      "primary_value": "#3873b0 with white",
+      "use": "Accent for focus/selection/link; a single saturated primary fill"
+    },
+    {
+      "id": "color.feedback",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-warm",
+        "--mx-bad",
+        "--mx-good"
+      ],
+      "use": "Partial/error/success only when actual data warrants; label required"
+    },
+    {
+      "id": "state.selected",
+      "status": "reuse_with_behavior_revision",
+      "existing": [
+        "--atmap-selected",
+        "--mx-blue",
+        "--atv-selection-outline"
+      ],
+      "current": "Map selected fill mixes 3% --mx-blue with --mx-modal; 1px selected border/inset",
+      "proposed": "Selection persists when reader is closed; independent of keyboard focus"
+    },
+    {
+      "id": "state.related",
+      "status": "reuse",
+      "existing": [
+        "--atmap-related"
+      ],
+      "current": "65% --mx-blue mixed with --atmap-node-line",
+      "proposed": "Quiet endpoint emphasis below selected; assess selected+related precedence"
+    },
+    {
+      "id": "focus.indicator",
+      "status": "reuse_with_screen_geometry_revision",
+      "existing": [
+        "--atmap-focus"
+      ],
+      "value": "2px",
+      "proposed": "2 screen px with separation from selection; 2px offset can reuse existing role",
+      "verification": "Measure actual rendered indicator after ancestor transform"
+    },
+    {
+      "id": "control.desktop",
+      "status": "reuse_outside_world",
+      "existing": [
+        "--atmap-control"
+      ],
+      "value": "36px",
+      "proposed": "Text action and toolbar outside transformed world"
+    },
+    {
+      "id": "control.coarse",
+      "status": "local_new_conditional",
+      "proposed_values": {
+        "--atmap-control-coarse": "44px"
+      },
+      "context": "44px already exists for Atlas compact navigation, but namespace is --atw-nav-compact-height; do not couple unrelated components",
+      "use": "Touch/narrow reader actions and relationship rows"
+    },
+    {
+      "id": "control.world_redundancy",
+      "status": "remove_or_relocate_behavior",
+      "existing": [
+        "--atmap-node-action"
+      ],
+      "current": "32px nominal -> 20.8px at k=0.65",
+      "proposed": "Remove redundant eye/enter controls from transformed cards; body opens reader, explicit Explore action lives in reader",
+      "new_token_required": false
+    },
+    {
+      "id": "icon.glyph",
+      "status": "reuse",
+      "existing": [
+        "--atmap-icon"
+      ],
+      "value": "16px",
+      "component": "Atlas Icon; SVG viewBox 0 0 16 16; finite ATLAS_ICONS",
+      "use": "One icon family; glyph size independent of hit area"
+    },
+    {
+      "id": "geometry.node",
+      "status": "existing_algorithm_contract",
+      "existing_constants": {
+        "EXPLORER_NODE_WIDTH": 240,
+        "COLUMN_GAP": 112,
+        "ROW_GAP": 48,
+        "MARGIN": 64
+      },
+      "units": "world units",
+      "proposed": "Preserve as baseline until composition/content evidence warrants change; synchronize measurement/positions/routing if changed"
+    },
+    {
+      "id": "geometry.reader",
+      "status": "existing_role_update_proposed",
+      "existing": [
+        "--atmap-inspector-width"
+      ],
+      "current": "320px; 264px at container 521–1000px",
+      "proposed": "360px reference; single-reader composition when two surfaces cannot remain useful",
+      "note": "No hard promise that 360px fits every container; remove squeeze policy, use content fit"
+    },
+    {
+      "id": "wire.visible",
+      "status": "reuse_and_measure",
+      "existing": [
+        "--atmap-wire-width",
+        "--atmap-wire-active-width"
+      ],
+      "current": "2px / 2.5px; .atv-relation-line already has vector-effect: non-scaling-stroke",
+      "proposed": "Preserve visible screen weight and direction; measure current render before any implementation change",
+      "note": "No assertion of effective dimension solely from source under transformed HTML ancestry"
+    },
+    {
+      "id": "wire.color",
+      "status": "existing_role_update_candidate",
+      "existing": [
+        "--atmap-wire"
+      ],
+      "current": "48% --mx-strong mixed with --mx-modal",
+      "candidate": "60% --mx-strong mixed with --mx-modal",
+      "evidence": "R1 source mix: light 2.5209 -> 3.4455; dark 3.8684 -> 5.3872",
+      "verification": "Rendered theme/surface/stroke measurement required"
+    },
+    {
+      "id": "wire.hit",
+      "status": "local_new_proposed",
+      "current": "14px literal transparent hit stroke; no vector-effect declaration on that path",
+      "proposed_values": {
+        "--atmap-relation-hit": "24px in screen coordinates for precise pointer"
+      },
+      "coarse_fallback": "Named relationship list with 44px rows; do not enlarge overlapping invisible corridors indiscriminately",
+      "verification": "Measure hit geometry and ambiguity after transforms; accessible alternative remains available"
+    },
+    {
+      "id": "motion.feedback",
+      "status": "reuse",
+      "existing": [
+        "--orchestra-duration-fast",
+        "--orchestra-duration-base",
+        "--orchestra-ease-out"
+      ],
+      "values": [
+        "120ms",
+        "180ms",
+        "cubic-bezier(0.22,1,0.36,1)"
+      ],
+      "use": "Color/border/local feedback",
+      "exceptions": [
+        "Dialogs and overlays intentionally unanimated",
+        "Reduced-motion durations become 0ms",
+        "No static-code pulse",
+        "No hover zoom or moving cards"
+      ]
+    }
+  ],
+  "change_budget": {
+    "global_palette_changes": 0,
+    "new_fonts": 0,
+    "new_icon_family": 0,
+    "mandatory_new_local_roles_if_selected": [
+      "control.coarse",
+      "wire.hit"
+    ],
+    "conditional_local_roles": [
+      "space.reader_optional",
+      "material.tonal_node_optional"
+    ],
+    "existing_role_revisions": [
+      "geometry.reader",
+      "wire.color",
+      "type.node_purpose",
+      "focus.indicator"
+    ],
+    "status": "No tokens implemented in this study"
+  }
+}

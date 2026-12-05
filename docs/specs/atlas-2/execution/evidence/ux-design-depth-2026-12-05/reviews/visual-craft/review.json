@@ -1,0 +1,395 @@
+{
+  "schema_version": "atlas-design-visual-craft-review.v2",
+  "date": "2026-12-05",
+  "reviewer": "/root/r2_visual_craft",
+  "status": "independent_concept_review_only",
+  "recommendation": {
+    "direction": "A",
+    "name": "Cartografia com leitor",
+    "status": "candidate_for_next_specification",
+    "visual_acceptance": false,
+    "owner_approval": false,
+    "reason": "Preserves visible continuity between exploratory map and object reading with the smallest hierarchy change.",
+    "required_refinement": [
+      "reader_grouping",
+      "primary_action_proportion",
+      "icon_semantics",
+      "canonical_assets",
+      "controlled_data_and_topology",
+      "difficult_content_states"
+    ]
+  },
+  "scope": {
+    "common_object": "atlas.tsx",
+    "purpose_available": true,
+    "active_preview": false,
+    "locale": "pt-BR",
+    "theme": "dark",
+    "layouts_are_alternatives_not_modes": true,
+    "product_source_baseline": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+    "doc_baseline": "95bfa44dd23ae88c73e32f0d4668734ddde99b1a",
+    "no_product_runtime": true,
+    "no_product_tests": true,
+    "no_browser": true,
+    "no_github_mutation": true,
+    "no_image_edit": true,
+    "no_new_generation": true
+  },
+  "images": [
+    {
+      "id": "A",
+      "name": "Cartografia com leitor",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-509c36a0-90c3-4fc9-9c7d-cb3b54ed6148.png",
+      "bytes": 1467912,
+      "sha256": "baaba0cbab8fbd95501154fa55dc951fb01a2bd96ba70918d2d4a7883fce1846",
+      "actual_raster_dimensions": [
+        1586,
+        992
+      ],
+      "requested_dimensions": [
+        1440,
+        900
+      ],
+      "viewed_personally": true,
+      "evidence_class": "generated_ui_concept",
+      "css_measurement": false,
+      "product_capture": false,
+      "topology_authoritative": false
+    },
+    {
+      "id": "B",
+      "name": "Ficha de investigação",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-6fb53f6a-7e1f-463c-898b-20f2b7d978be.png",
+      "bytes": 1459714,
+      "sha256": "9d181da39ecc508c1d2bb49390af909dc088c06096acc71b7e28e0740503eeea",
+      "actual_raster_dimensions": [
+        1586,
+        992
+      ],
+      "requested_dimensions": [
+        1440,
+        900
+      ],
+      "viewed_personally": true,
+      "evidence_class": "generated_ui_concept",
+      "css_measurement": false,
+      "product_capture": false,
+      "topology_authoritative": false
+    },
+    {
+      "id": "C",
+      "name": "Panorama com leitura inferior",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-33765b0e-9d64-4337-b445-2165a68a4ab0.png",
+      "bytes": 1536578,
+      "sha256": "5550c75f08b64827a64001d59bd7149c24df4b3d1ec0f2b7d03b26def4fa3ed1",
+      "actual_raster_dimensions": [
+        1586,
+        992
+      ],
+      "requested_dimensions": [
+        1440,
+        900
+      ],
+      "viewed_personally": true,
+      "evidence_class": "generated_ui_concept",
+      "css_measurement": false,
+      "product_capture": false,
+      "topology_authoritative": false
+    }
+  ],
+  "sources": [
+    {
+      "path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/visual-brief.md",
+      "sha256": "9f2761d937bf2b22fec0f7859d010a943ae3576f1678e3968f1e4a45c48f707d",
+      "read": true
+    },
+    {
+      "path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/art-direction/review.md",
+      "sha256": "e446653c7398725f58822be5a0c06b7cf07e40f4d74fbf3af4b2f280aaeded14",
+      "read": true
+    },
+    {
+      "path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/system/review.md",
+      "sha256": "652df75c78c59bff972694e6284652265e0a108fc28d4457b9fdc9c065bb6df2",
+      "read": true
+    },
+    {
+      "path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/system/token-map.json",
+      "sha256": "4aa3bcb0e5c09695ee90002072e7094b32045b4b934771a5889fd7ca2dc535c5",
+      "read": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "VC-01",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "observed_metadata",
+      "region": "whole_image",
+      "finding": "All generated files are 1586x992 raster pixels, not requested 1440x900.",
+      "consequence": "Apparent scale cannot be translated to CSS measurements.",
+      "proposal": "Reconstruct final geometry using tokens and effective screen coordinates."
+    },
+    {
+      "id": "VC-02",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "observed_visual",
+      "region": "global_shell",
+      "finding": "Brand/logo and active global navigation symbol vary between concepts; B repeats brand in header.",
+      "consequence": "Comparison includes branding changes beyond layout.",
+      "proposal": "Use actual production assets and one shell state for subsequent comparison."
+    },
+    {
+      "id": "VC-03",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "observed_visual",
+      "region": "map_nodes",
+      "finding": "B removes node purposes/counts that A and C show.",
+      "consequence": "B cleanliness partly comes from lower information density.",
+      "proposal": "Freeze content or explicitly classify contextual-map disclosure as a product decision."
+    },
+    {
+      "id": "VC-04",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "observed_visual",
+      "region": "map_edges",
+      "finding": "C has a high U-shaped route above central object that is absent from A and B.",
+      "consequence": "Graph rendering/topology is not controlled across concepts.",
+      "proposal": "Use exact fixture relations before evaluating routing or dependency comprehension."
+    },
+    {
+      "id": "VC-05",
+      "images": [
+        "A"
+      ],
+      "kind": "design_judgment",
+      "region": "map_reader",
+      "finding": "Map and reader preserve strongest visible continuity for exploratory work.",
+      "consequence": "A best matches the main map investigation task.",
+      "proposal": "Develop A as next specification hypothesis, not an approved implementation target."
+    },
+    {
+      "id": "VC-06",
+      "images": [
+        "A"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "reader_sections",
+      "finding": "Repeated dividers give identity, path, purpose, owner, sources and coverage similar structural weight.",
+      "consequence": "Reader feels like segmented form and weakens semantic hierarchy.",
+      "proposal": "Group identity, meaning and evidence/actions; use fewer separators and task-sensitive owner priority."
+    },
+    {
+      "id": "VC-07",
+      "images": [
+        "A"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "reader_footer",
+      "finding": "Large saturated source button dominates relative to its source reference.",
+      "consequence": "Action receives more visual attention than supporting content.",
+      "proposal": "Associate source action closely with evidence and use existing primary color role with restrained composition."
+    },
+    {
+      "id": "VC-08",
+      "images": [
+        "A"
+      ],
+      "kind": "observed_visual",
+      "region": "reader_path",
+      "finding": "Geographic pin icon appears beside code path.",
+      "consequence": "Icon suggests an inappropriate semantic category.",
+      "proposal": "Use actual file/path glyph or aligned text alone."
+    },
+    {
+      "id": "VC-09",
+      "images": [
+        "A",
+        "C"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "map_stage",
+      "finding": "Dot grid covers large sparse areas with high visual frequency.",
+      "consequence": "Texture competes for attention beyond its orienting role.",
+      "proposal": "Compare quieter/no-grid reading state without adding fictitious content."
+    },
+    {
+      "id": "VC-10",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "not_observed",
+      "region": "selected_object",
+      "finding": "Selected outline is visible, but independent focus and selected-plus-focus are not shown.",
+      "consequence": "No keyboard state acceptance is warranted.",
+      "proposal": "Specify and exercise independent focus states in later prototype."
+    },
+    {
+      "id": "VC-11",
+      "images": [
+        "B"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "left_document",
+      "finding": "Wide title, purpose and path create strongest editorial presence; source action is near reference.",
+      "consequence": "B supports concentrated reading but changes product hierarchy.",
+      "proposal": "Borrow evidence-action proximity as principle without importing a new mode."
+    },
+    {
+      "id": "VC-12",
+      "images": [
+        "B"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "right_context_panel",
+      "finding": "Large framed context column contains small graph and broad empty lower region.",
+      "consequence": "Surface weight exceeds current informational value.",
+      "proposal": "Reduce framing dominance or justify context content through actual task, not filler."
+    },
+    {
+      "id": "VC-13",
+      "images": [
+        "B"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "map_return_actions",
+      "finding": "Mostrar no mapa appears next to an already visible contextual map and alongside Voltar ao mapa.",
+      "consequence": "Two actions need distinct navigation contracts.",
+      "proposal": "Name return to full explorer explicitly and remove redundant action if effects coincide."
+    },
+    {
+      "id": "VC-14",
+      "images": [
+        "C"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "map_upper_route",
+      "finding": "High U-shaped route consumes vertical field above selected card.",
+      "consequence": "It works against the height tradeoff introduced by bottom reader.",
+      "proposal": "Rebuild route with exact data and economical geometry before judging panorama benefit."
+    },
+    {
+      "id": "VC-15",
+      "images": [
+        "C"
+      ],
+      "kind": "design_risk",
+      "region": "bottom_reader",
+      "finding": "Two-column bottom composition is illustrated only with short content.",
+      "consequence": "Long evidence or purpose may require expanded reading and cannot be assumed to fit.",
+      "proposal": "Specify deliberate expansion and one reading flow; avoid multiple miniature scrollers."
+    },
+    {
+      "id": "VC-16",
+      "images": [
+        "A",
+        "C"
+      ],
+      "kind": "observed_visual",
+      "region": "owner_source_actions",
+      "finding": "External-opening glyphs appear by owner/source; C repeats glyph in source button.",
+      "consequence": "Navigation modality is implied without observed contract.",
+      "proposal": "Map each actual action to existing icon semantics and keep consistent across surfaces."
+    },
+    {
+      "id": "VC-17",
+      "images": [
+        "C"
+      ],
+      "kind": "observed_visual_and_judgment",
+      "region": "coverage_note",
+      "finding": "Coverage note sits beside source row separated by a vertical line.",
+      "consequence": "It may be read as source attribute rather than corpus/relation scope.",
+      "proposal": "Attach coverage to the scope it actually qualifies, without indiscriminate duplicated warnings."
+    },
+    {
+      "id": "VC-18",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "design_risk",
+      "region": "materials",
+      "finding": "Rasters contain tonal gradients and synthesized shadows without a verifiable token mapping.",
+      "consequence": "Sampling artwork could introduce a parallel material system.",
+      "proposal": "Reconstruct solid planes with existing tokens and contact/ambient roles; review both themes."
+    },
+    {
+      "id": "VC-19",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "observed_visual",
+      "region": "context_action",
+      "finding": "Preparation action explicitly names atlas.tsx and is visually secondary to source action.",
+      "consequence": "The illustrated ordinary state has a clear action subject.",
+      "proposal": "Preserve subject naming; do not infer active preview, recipient, or fact inclusion from this image."
+    },
+    {
+      "id": "VC-20",
+      "images": [
+        "A",
+        "B",
+        "C"
+      ],
+      "kind": "not_observed",
+      "region": "edge_states",
+      "finding": "No absent purpose, homonyms, historical source, preview mismatch, narrow layout, long content or runtime feedback shown.",
+      "consequence": "Craft is unproven across difficult states.",
+      "proposal": "Require those compositions and interaction records before acceptance."
+    }
+  ],
+  "implementation_tradeoffs": {
+    "A": "Requires camera safe region, occlusion handling, focus contract and readable card scale; lateral reader can reuse existing general composition.",
+    "B": "Changes main hierarchy to document-first and needs explicit context-map/full-map transition; not a mere CSS refinement.",
+    "C": "Changes width/height tradeoff and needs bottom-reader expansion, low-height handling and focus/return policy."
+  },
+  "not_observable_from_raster": [
+    "effective CSS text sizes",
+    "computed contrast",
+    "hit areas",
+    "keyboard and screen reader navigation",
+    "focus restoration",
+    "camera preservation",
+    "browser back/forward",
+    "source retrieval correctness",
+    "preview recipient and manifest identity",
+    "fact inclusion in prepared context",
+    "loading/error behavior",
+    "reduced motion",
+    "mobile and zoom behavior",
+    "light theme"
+  ],
+  "next_design_gate": [
+    "canonical shell/assets and exact data",
+    "reader hierarchy refinement",
+    "absent purpose + duplicate names + long path",
+    "source provenance and historical source",
+    "preview A / target B state",
+    "narrow/low-height/locale composition",
+    "light/dark material reconstruction",
+    "later interactive focus/camera/return records"
+  ],
+  "no_arbitrary_scores": true,
+  "markdown_path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/visual-craft/review.md"
+}

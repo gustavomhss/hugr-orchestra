@@ -1,0 +1,25 @@
+{
+  "title": "Atlas — experiência, beleza e refinamento",
+  "subtitle": "Estudo aprofundado de navegação, composição e acabamento. Uma direção principal, três alternativas visuais e cinco pareceres para orientar a próxima implementação.",
+  "date": "5 de dezembro de 2026",
+  "product_commit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "docs_commit": "95bfa44dd23ae88c73e32f0d4668734ddde99b1a",
+  "scope": "Cena proposta: atlas.tsx com finalidade declarada existente, sem prévia ativa, no tema escuro. Os renders não são capturas de produto; não validam interação, medidas CSS, contraste ou dependências reais.",
+  "include_baseline": true,
+  "baseline_note": "E02, E08, E21 e E22 são capturas originais do R1, reaproveitadas com hashes conferidos. Não são novas capturas nem um antes/depois equivalente aos conceitos.",
+  "study_status": "COMPLETE_WITH_FINDINGS",
+  "implementation_status": "NOT_IMPLEMENTED",
+  "visual_acceptance": "USER_REJECTED / OPEN",
+  "global_acceptance": "NOT_GRANTED",
+  "review_method": "Três pareceres de código/baseline e dois pareceres dos renders; cinco agentes, sem participação humana ou medida de tarefa.",
+  "requested_canvas": {
+    "width": 1440,
+    "height": 900
+  },
+  "actual_rasters": {
+    "width": 1586,
+    "height": 992
+  },
+  "comparison_control": "NOT_CONTROLLED_RENDER_DEVIATIONS",
+  "new_product_execution": false
+}
