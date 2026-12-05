@@ -1,0 +1,24 @@
+name: SOL Mac C6 hosted fixture
+run-name: ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      nonce:
+        required: true
+        type: string
+      request_id:
+        required: true
+        type: string
+      source_sha:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  require-qualified-ref:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Require the qualified campaign workflow
+        run: |
+          echo 'Dispatch the reviewed sol-mac-native ref; dev only registers the manual entrypoint.' >&2
+          exit 1
