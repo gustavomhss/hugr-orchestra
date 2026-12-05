@@ -389,7 +389,8 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
       }
     expect(captures).toHaveLength(12)
     expect(layouts).toHaveLength(4)
-    expect(interactions).toHaveLength(40)
+    // Selection and explicit inspection are separate actions in each of four variants.
+    expect(interactions).toHaveLength(44)
     expect(corpus.requests.some((request) => request.path === "/api/atlas/snapshot" && request.status === 200)).toBe(
       true,
     )
