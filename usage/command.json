@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P01","runId":"47578175283","runAttempt":"1","commandId":5,"taskId":"T1","action":"click","target":{"by":"role","role":"button","name":"Entrar no escopo","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P01","runId":"47578175283","runAttempt":"1","commandId":6,"taskId":"T1","action":"fill","target":{"by":"role","role":"searchbox","name":"Buscar em atlas","exact":true},"value":"chamadas"}
