@@ -1,5 +1,6 @@
 export const ATLAS_EXPLORATION_V2_COPY = {
   "orchestra.atlas.exploration.canvas.select": "Select {{name}}",
+  "orchestra.atlas.exploration.canvas.search": "Search",
   "orchestra.atlas.exploration.canvas.fit": "Fit graph",
   "orchestra.atlas.exploration.canvas.focus": "Focus selection",
   "orchestra.atlas.exploration.canvas.zoom": "Zoom {{percent}}%",
@@ -73,6 +74,7 @@ export const ATLAS_EXPLORATION_V2_COPY = {
 
 export const ATLAS_EXPLORATION_V2_COPY_BR = {
   "orchestra.atlas.exploration.canvas.select": "Selecionar {{name}}",
+  "orchestra.atlas.exploration.canvas.search": "Buscar",
   "orchestra.atlas.exploration.canvas.fit": "Ajustar mapa à tela",
   "orchestra.atlas.exploration.canvas.focus": "Mostrar seleção",
   "orchestra.atlas.exploration.canvas.zoom": "Zoom de {{percent}}%",

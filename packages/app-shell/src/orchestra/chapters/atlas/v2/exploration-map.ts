@@ -495,11 +495,14 @@ export function createExplorerMap(input: {
         previousNodes = identity
         setView("ready", false)
       }
-      if (selection !== previousSelection || relation !== previousRelation || (inspecting && !previousInspecting)) {
+      const changed = selection !== previousSelection || relation !== previousRelation
+      if (changed || (inspecting && !previousInspecting)) {
         previousSelection = selection
         previousRelation = relation
         if (!pendingRestore) pendingReveal = selectedTargets()
-        manual = false
+        // Returning from a fact reopens the same object's inspector. Reveal it
+        // without replacing the zoom the user explicitly chose before leaving.
+        if (changed) manual = false
       }
       previousInspecting = inspecting
       schedule()

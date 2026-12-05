@@ -469,7 +469,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
               <input
                 type="search"
                 aria-label={language.t("orchestra.atlas.v2.filter")}
-                placeholder={language.t("orchestra.atlas.v2.filter")}
+                placeholder={language.t("orchestra.atlas.exploration.canvas.search")}
                 value={filter()}
                 onInput={(event) => changeFilter(event.currentTarget.value)}
               />

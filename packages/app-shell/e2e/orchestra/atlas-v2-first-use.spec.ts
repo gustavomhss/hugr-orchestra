@@ -14,6 +14,7 @@ for (const variant of [
     const fixture = await setupSyntheticAtlas(page, variant.theme)
     const h = createCaptureHarness(page, testInfo, fixture, variant)
     let completed = false
+    let factNavigation: Record<string, unknown> | undefined
     try {
       await h.go("explore", { surface: "knowledge", corpus: "genesis" })
       const library = page.locator('[data-atlas-reading="library"]')
@@ -135,6 +136,20 @@ for (const variant of [
       await expect(factRow).toContainText("Atualização da fonte")
       await expect(factRow).toContainText("Em dia")
       await expect(factRow).toContainText("Sem prova registrada")
+      const canvas = explorer.locator(".atv-canvas-scroll")
+      const readCanvas = () => canvas.evaluate((element) => ({
+        height: element.getBoundingClientRect().height,
+        k: Number((element as HTMLElement).dataset.cameraK),
+      }))
+      await expect(canvas).toHaveAttribute("data-ready", "true")
+      const initialCanvas = await readCanvas()
+      if (variant.width === 1440) {
+        await explorer.getByRole("button", { name: "Aproximar (+)", exact: true }).click()
+        await expect.poll(async () => (await readCanvas()).k).toBeGreaterThan(initialCanvas.k)
+      }
+      const beforeFact = await readCanvas()
+      expect(beforeFact.height).toBeGreaterThan(0)
+      factNavigation = { variant, initial: initialCanvas, beforeFact }
       await factRow.click()
       const detail = h.workspace.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
       const confidence = detail.locator(".atv-fact-confidence")
@@ -144,7 +159,24 @@ for (const variant of [
       await expect(confidence).toContainText("Em dia")
       await expect(confidence).toContainText("Sem prova registrada")
       await expect(detail.locator(".atv-fact-confidence-note")).toContainText("Fontes em dia não significam prova registrada.")
+      factNavigation.openedImmediately = await readCanvas()
+      await expect.poll(async () => Math.abs((await readCanvas()).height - beforeFact.height), {
+        message: "Opening a fact preserves the canvas height while the fact panel receives the reading viewport",
+      }).toBeLessThanOrEqual(0.01)
+      factNavigation.opened = await readCanvas()
       await h.capture("first-use-confidence", detail)
+      await h.closePanel()
+      await expect(detail).toHaveCount(0)
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      factNavigation.returnedImmediately = await readCanvas()
+      await expect.poll(async () => Math.abs((await readCanvas()).height - beforeFact.height)).toBeLessThanOrEqual(0.01)
+      if (variant.width === 1440) {
+        await expect.poll(async () => Math.abs((await readCanvas()).k - beforeFact.k), {
+          message: "Returning from a fact to the same inspected object preserves the user's explicit zoom",
+        }).toBeLessThanOrEqual(0.000001)
+      }
+      factNavigation.returned = await readCanvas()
+      h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.anchor, fact: null })
       await h.go("fact", { factRead: SYNTHETIC.manifest }, "synthetic-candidate")
       const candidate = h.workspace.locator('[data-fact-detail="synthetic-candidate"]')
       await expect(candidate.getByText("Candidato", { exact: true })).toBeVisible()
@@ -159,6 +191,10 @@ for (const variant of [
       completed = true
     } finally {
       try {
+        if (factNavigation) await testInfo.attach(`atlas-first-use-fact-canvas-${variant.width}.json`, {
+          contentType: "application/json",
+          body: JSON.stringify(factNavigation, null, 2),
+        })
         await h.finish(completed)
       } finally {
         await page.close()
