@@ -41,6 +41,7 @@ export function createExplorerMap(input: {
   let focusFrame = 0
   let stackedFocusFrame = 0
   let pendingInspectorFocus = false
+  let inspectorFocusOrigin: Element | null = null
   let previousSelection: string | undefined
   let previousSelectedRelation: string | undefined
   let previousPresentation: "map" | "list" | undefined
@@ -128,13 +129,16 @@ export function createExplorerMap(input: {
     const height = scroller.clientHeight * scaleY
     // A relation keeps both endpoints in view when they fit. Larger relations
     // reveal their origin without dragging an already visible card to the top.
-    const box = union.right - union.left <= width && union.bottom - union.top <= height ? union : boxes[0]
+    const fits = union.right - union.left <= width && union.bottom - union.top <= height
+    const box = fits ? union : boxes[0]
     const left = viewport.left + scroller.clientLeft * scaleX
     const top = viewport.top + scroller.clientTop * scaleY
     const marginX = Math.max(0, Math.min(12 * scaleX, (width - (box.right - box.left)) / 2))
     const marginY = Math.max(0, Math.min(12 * scaleY, (height - (box.bottom - box.top)) / 2))
     scroller.scrollLeft += revealOffset(box.left, box.right, left, left + width, marginX) / scaleX
+    const previousScroll = scroller.scrollTop
     scroller.scrollTop += revealOffset(box.top, box.bottom, top, top + height, marginY) / scaleY
+    if (scroller.scrollTop !== previousScroll) alignRevealToCardGap(fits ? targets : [targets[0]])
     if (view.contained || pendingInspectorFocus) return
     const area = mainViewport()
     if (!area) {
@@ -148,6 +152,50 @@ export function createExplorerMap(input: {
     const margin = Math.max(0, Math.min(12 * scaleY, (area.bottom - area.top - (target.bottom - target.top)) / 2))
     area.element.scrollTop +=
       revealOffset(target.top, target.bottom, area.top, area.bottom, margin) / elementVerticalScale(area.element)
+  }
+
+  function alignRevealToCardGap(targets: HTMLElement[]) {
+    const scroller = canvas?.parentElement
+    if (!scroller) return
+    const viewport = scroller.getBoundingClientRect()
+    const scaleX = viewport.width / scroller.offsetWidth || 1
+    const scaleY = elementVerticalScale(scroller)
+    const top = viewport.top + scroller.clientTop * scaleY
+    const bottom = top + scroller.clientHeight * scaleY
+    const left = viewport.left + scroller.clientLeft * scaleX
+    const right = left + scroller.clientWidth * scaleX
+    const boxes = targets.map((element) => element.getBoundingClientRect())
+    const minimum = Math.max(-scroller.scrollTop * scaleY, Math.max(...boxes.map((box) => box.bottom)) - bottom)
+    const maximum = Math.min(
+      (scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop) * scaleY,
+      Math.min(...boxes.map((box) => box.top)) - top,
+    )
+    if (minimum > maximum) return
+    const cards = [...elements].flatMap(([id, element]) => {
+      if (id.startsWith("scope:") || !element.isConnected || !canvas?.contains(element)) return []
+      const lane = element.closest<HTMLElement>(".atv-lane")
+      if (lane && getComputedStyle(lane).position === "sticky") return []
+      const title = element.querySelector(".atv-node-title strong")
+      const box = element.getBoundingClientRect()
+      if (!title || box.right <= left + 1 || box.left >= right - 1) return []
+      return [{ box, title: title.getBoundingClientRect() }]
+    })
+    // Only refine a reveal that already moved. Prefer a nearby card gap over
+    // leaving an anonymous tail above the selected objects; keep the complete
+    // target union visible and never snap ordinary reading scrolls.
+    const offsets = cards
+      .filter((card) => card.box.bottom > top + 1 && card.title.top < top - 1)
+      .flatMap((card) => [
+        Math.min(maximum, card.box.bottom - top + 12 * scaleY),
+        Math.max(minimum, card.box.top - top - 12 * scaleY),
+      ])
+      .filter((offset) => offset >= minimum && offset <= maximum && cards.every((card) =>
+        card.box.bottom - offset <= top + 1 || card.box.top - offset >= bottom - 1 ||
+        (card.title.top - offset >= top - 1 && card.title.bottom - offset <= bottom + 1 &&
+          card.title.left >= left - 1 && card.title.right <= right + 1),
+      ))
+      .sort((a, b) => Math.abs(a) - Math.abs(b))
+    if (offsets[0] !== undefined) scroller.scrollTop += offsets[0] / scaleY
   }
 
   function revealInspector(heading: HTMLHeadingElement) {
@@ -202,6 +250,9 @@ export function createExplorerMap(input: {
         focusFrame = 0
         if (!pendingInspectorFocus || pendingReveal || !inspectorHeading?.isConnected) return
         pendingInspectorFocus = false
+        // A deferred reveal must not take focus back from a control the reader
+        // reached while the responsive layout was settling.
+        if (document.activeElement !== inspectorFocusOrigin && document.activeElement !== document.body) return
         inspectorHeading.focus({ preventScroll: true })
         revealInspector(inspectorHeading)
       })
@@ -265,6 +316,17 @@ export function createExplorerMap(input: {
     }
     for (const id of elements.keys()) if (id.startsWith("scope:")) elements.delete(id)
     if (scopeCaption?.isConnected && canvas?.contains(scopeCaption)) elements.set(`scope:${input.scope()}`, scopeCaption)
+    if (canvas?.isConnected && canvas.parentElement) {
+      const style = getComputedStyle(canvas)
+      const padding = (Number.parseFloat(style.paddingBlockStart) || 0) + (Number.parseFloat(style.paddingBlockEnd) || 0)
+      for (const name of ["consumers", "dependencies"] as const) {
+        const lane = lanes.get(name)?.closest<HTMLElement>(".atv-lane")
+        if (!lane || lane.parentElement !== canvas) continue
+        // Pin only context that fits in the shared viewport; larger frontiers
+        // must remain reachable through its ordinary scroll.
+        lane.dataset.pinnedContext = lane.offsetHeight + padding <= canvas.parentElement.clientHeight ? "true" : "false"
+      }
+    }
     if (pendingRestore && canvas?.isConnected && canvas.parentElement) {
       const scroller = canvas.parentElement
       scroller.scrollTop = pendingRestore.canvasScroll ?? 0
@@ -454,8 +516,10 @@ export function createExplorerMap(input: {
 
   function focusStackedInspector() {
     cancelAnimationFrame(stackedFocusFrame)
+    const origin = document.activeElement
     stackedFocusFrame = requestAnimationFrame(() => {
       stackedFocusFrame = 0
+      if (document.activeElement !== origin && document.activeElement !== document.body) return
       const inspector = inspectorHeading?.closest<HTMLElement>(".atv-inspector")
       if (!inspector?.isConnected || !mapArea?.isConnected) return
       if (inspector.getBoundingClientRect().top < mapArea.getBoundingClientRect().bottom - 1) return
@@ -464,13 +528,18 @@ export function createExplorerMap(input: {
   }
 
   function focusInspector() {
+    cancelAnimationFrame(stackedFocusFrame)
+    stackedFocusFrame = 0
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
+    inspectorFocusOrigin = document.activeElement
     pendingInspectorFocus = true
     schedule()
   }
 
   function revealNodes(ids: readonly string[]) {
+    cancelAnimationFrame(stackedFocusFrame)
+    stackedFocusFrame = 0
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
     pendingInspectorFocus = false
@@ -481,6 +550,8 @@ export function createExplorerMap(input: {
 
   function closeInspector() {
     const id = input.selection()
+    cancelAnimationFrame(stackedFocusFrame)
+    stackedFocusFrame = 0
     pendingInspectorFocus = false
     input.onClearSelection()
     cancelAnimationFrame(focusFrame)

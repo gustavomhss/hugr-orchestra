@@ -257,6 +257,11 @@
   max-block-size: none;
   overflow: visible;
 }
+/* Frontier context follows the shared viewport without creating another scrollport. */
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries] > .atv-lane[data-pinned-context="true"] {
+  position: sticky;
+  inset-block-start: var(--atmap-space-canvas);
+}
 .atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries] .atv-lane .atv-lane-nodes {
   flex: none;
   min-block-size: 0;
@@ -627,7 +632,7 @@
   }
 }
 
-@container atlas-map (max-width: 520px) {
+@container atlas-map (max-width: 716px) {
   .atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries] {
     --atmap-scope-min: 260px;
     --atmap-space-canvas: 16px;
@@ -639,8 +644,96 @@
   .atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-inside .atv-lane-nodes {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@container atlas-map (max-width: 520px) {
   .atv-explorer .atv-map-counts > .atv-map-coverage-state {
     flex-basis: 100%;
+  }
+}
+
+/* Short desktop windows retain a reading body instead of spending it on repeated chrome. */
+@media (min-width: 900px) and (max-height: 740px) {
+  .atv-explorer[data-contained="true"] .atv-inspector[data-atlas-v2="inspector"] {
+    position: relative;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] > .atv-inspector-top {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: var(--atmap-space-small);
+    inset-inline-end: var(--atmap-space-small);
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] > .atv-inspector-top > span {
+    position: absolute;
+    inline-size: var(--atmap-line);
+    block-size: var(--atmap-line);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    flex: 0 1 auto;
+    min-block-size: 0;
+    gap: var(--atmap-space-tight) var(--atmap-space-inline);
+    padding: var(--atmap-space-inline) var(--atmap-space-content);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > h2 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-inline-end: var(--atmap-control-size);
+    font-size: var(--orchestra-font-size-xl);
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-kind {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-identity {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: var(--orchestra-font-size-sm);
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-identity[open] {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-identity > summary {
+    padding-block: var(--atmap-space-tight);
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > :is(.atv-selection-target, .atv-note, .mx-btn) {
+    grid-column: 1 / -1;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-selection-target {
+    gap: var(--atmap-space-small);
+    margin-block-start: var(--atmap-space-tight);
+    padding: var(--atmap-space-small) 0 0;
+    border-block-start: var(--atmap-line) solid var(--atv-line);
+    border-radius: 0;
+    background: none;
+    line-height: 1.4;
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-tabs > button {
+    min-block-size: var(--atmap-control-size);
+    padding-block: var(--atmap-space-small);
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-body {
+    min-block-size: var(--atmap-space-lane);
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-section {
+    padding: var(--atmap-space-content);
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-actions {
+    padding: var(--atmap-space-small);
+  }
+  .atv-explorer .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-actions > .mx-btn {
+    min-block-size: var(--atmap-control-size);
+    padding: var(--atmap-space-small);
   }
 }
 
