@@ -4,8 +4,8 @@
   "participantId": "P03",
   "runId": "47578175283",
   "runAttempt": "1",
-  "commandId": 3,
+  "commandId": 4,
   "taskId": null,
-  "action": "press",
+  "action": "screenshot",
   "value": "Tab"
 }
