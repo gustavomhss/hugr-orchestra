@@ -7,6 +7,10 @@ on:
         description: Exact commit of the scoped Omni CI fixes
         required: true
         type: string
+      binding_only:
+        description: Run only the Linux binding proof
+        type: boolean
+        default: false
 permissions:
   contents: read
 env:
@@ -32,6 +36,7 @@ jobs:
           node scripts/surface-check/binding.mjs
           node --test scripts/surface-check/surface.test.mjs
   macos-runner:
+    if: ${{ !inputs.binding_only }}
     runs-on: macos-15
     timeout-minutes: 6
     steps:
@@ -57,6 +62,7 @@ jobs:
           '
           printf 'Verified macOS %s arm64\n' "$version"
   windows-pack:
+    if: ${{ !inputs.binding_only }}
     runs-on: windows-2022
     timeout-minutes: 20
     defaults:
