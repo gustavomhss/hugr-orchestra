@@ -193,8 +193,20 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
     await expect(explorer.locator(".atv-map-area")).toBeVisible()
     await expect(explorer.locator(".atv-map-area")).not.toHaveAttribute("inert", "")
     await expect(select).toHaveAttribute("aria-pressed", "true")
-    await expect(select).toBeFocused()
-    await expect.poll(() => viewport.evaluate((element) => Number(element.dataset.cameraK))).toBe(reopened.camera.k)
+    // Deliberate pan followed by a narrower viewport leaves this object outside
+    // the map's safe frame. Return to the visible map without changing that
+    // manual camera merely to make the old object a focus destination.
+    await expect(viewport).toBeFocused()
+    await expect(viewport).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => viewport.evaluate((element) => {
+      const bounds = element.getBoundingClientRect()
+      const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
+      return !!hit && element.contains(hit)
+    }), { message: "Returned Map focus has an exposed area in the viewport" }).toBe(true)
+    await expect.poll(() => viewport.evaluate((element) => ({
+      x: Number(element.dataset.cameraX), y: Number(element.dataset.cameraY), k: Number(element.dataset.cameraK),
+      nativeTop: element.scrollTop, nativeLeft: element.scrollLeft,
+    }))).toEqual(reopened.camera)
     const next = explorer.locator(`.atv-map-positioned-node article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
     await next.focus()
     await expect(next).toBeInViewport({ ratio: 1 })

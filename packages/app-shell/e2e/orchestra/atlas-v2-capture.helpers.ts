@@ -182,20 +182,21 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       )
       .toBe(true)
   }
-  async function capture(name: string, target: Locator, options: { preserveViewport?: boolean } = {}) {
+  async function capture(name: string, target: Locator, options: { preserveViewport?: boolean; reviewViewport?: boolean } = {}) {
     await expect(target).toBeVisible()
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // Other document surfaces retain their reading frame. Map geometry belongs
     // to its camera and is never repaired by the capture helper.
-    const framing = await target.evaluate((element, preserveViewport) => {
+    const framing = await target.evaluate((element, options) => {
       // Panel position belongs to the product. Never repair it while capturing.
       if (element.closest(".atw-inspector")) return "product-panel-position"
-      if (preserveViewport) return "landing-viewport-preserved"
+      if (options.reviewViewport) return "detail-framed-for-review"
+      if (options.preserveViewport) return "landing-viewport-preserved"
       if (element.closest('[data-atlas-v2="explorer"][data-presentation="map"]')) return "map-camera-preserved"
       const heading = element.querySelector("h1, h2, h3") ?? element
       heading.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
       return "document-heading-framed"
-    }, options.preserveViewport === true)
+    }, options)
     if (framing === "product-panel-position") await panelChrome(`capture:${name}`)
     const layout = await page.evaluate(() => {
       const root = document.querySelector('.atw-workspace[data-atlas-experience="2"]')

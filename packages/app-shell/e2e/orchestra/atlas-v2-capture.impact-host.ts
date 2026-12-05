@@ -454,7 +454,7 @@ export async function proposalContextPreview(h: CaptureHarness) {
   h.identities({ prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest, object: SYNTHETIC.anchor })
   await h.workspace
     .locator(".atw-investigation-bar")
-    .getByRole("button", { name: "Reabrir prévia", exact: true })
+    .getByRole("button", { name: "Continuar prévia de atlas", exact: true })
     .click()
   await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
   expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
@@ -491,7 +491,7 @@ export async function hostOperationLifetime(h: CaptureHarness) {
     h.identities({ hostOperation: input.operationId, prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
     await h.workspace
       .locator(".atw-investigation-bar")
-      .getByRole("button", { name: "Reabrir prévia", exact: true })
+      .getByRole("button", { name: "Continuar prévia de atlas", exact: true })
       .click()
     await expect(preview).toHaveAttribute("aria-busy", "true")
     await expect(preview.getByRole("button", { name: "Confirmando operação…", exact: true })).toBeDisabled()

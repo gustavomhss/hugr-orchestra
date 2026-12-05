@@ -315,6 +315,7 @@ export async function exploreFactSource(h: CaptureHarness) {
   })
   await expect(ownershipTitle).toBeInViewport({ ratio: 1 })
   await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+  await expect(ownership.getByRole("button", { name: "Código desta tela do Atlas", exact: true })).toBeVisible()
   const ownershipScope = ownership.getByRole("combobox", { name: "Escopo", exact: true })
   await ownershipScope.selectOption(SYNTHETIC.scope)
   await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
@@ -426,8 +427,11 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await h.capture("memory-checkpoint", memory)
   const panel = h.workspace.locator(".atw-inspector")
   const returnToMemory = async (resumeEvent: string) => {
-    if (h.variant.width > 700) return
-    // Narrow preparation temporarily owns the content area; close it before using the retained reader.
+    // The effective workspace width determines whether preparation owns the
+    // content area. Observe that layout instead of assuming a viewport cutoff.
+    const exclusive = await h.workspace.locator(".atw-layout.has-panel > .atw-content")
+      .evaluate((element) => getComputedStyle(element).display === "none")
+    if (!exclusive) return
     await expect(memory).toBeHidden()
     await h.closePanel()
     await expect(memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true })).toBeFocused()

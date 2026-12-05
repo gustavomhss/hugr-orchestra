@@ -431,6 +431,12 @@ test("Atlas blocks a retained comparison from another manifest even when the cod
     })
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/impact")).toHaveLength(1)
     await h.capture("continuity-comparison-same-revision-other-manifest", comparison)
+    // A separate, explicitly framed record shows the disabled decision and its
+    // explanation; the preceding capture preserves the report's overall frame.
+    await reason.scrollIntoViewIfNeeded()
+    await expect(inspect).toBeInViewport({ ratio: 1 })
+    await expect(reason).toBeInViewport({ ratio: 1 })
+    await h.capture("continuity-comparison-incompatible-decision", detail, { reviewViewport: true })
     h.journeys.push("comparison-needs-exact-head-manifest-not-only-code-revision")
   })
 })

@@ -29,9 +29,14 @@ export function ExplorerObjectInspector(props: {
   let readingRevision = props.explorer.read.revision
   let readingManifest = props.explorer.read.manifestId
   let restored = false
+  let departing = false
   let scrollTop = 0
   const node = () => props.detail.node
   const selectedId = createMemo(() => node().id)
+  // Explorer passes a fresh props object on navigation. Equal native identity
+  // values must not rerun restoration after focus or target updates.
+  const revision = createMemo(() => props.explorer.read.revision)
+  const manifest = createMemo(() => props.explorer.read.manifestId)
   const codeSource = () => props.detail.sources.find((source) => source.kind === "code" && source.path === node().path)
   const summarySources = () => props.detail.sources.filter((source) =>
     source.id !== (node().purpose?.source.id ?? codeSource()?.id),
@@ -40,13 +45,18 @@ export function ExplorerObjectInspector(props: {
     if (!restored) return
     // A pointer or keyboard action can scroll its trigger immediately before
     // navigation, before the browser dispatches the corresponding scroll event.
-    if (captureScroll && body?.isConnected) scrollTop = body.scrollTop
+    if (captureScroll && body?.getClientRects().length) scrollTop = body.scrollTop
     props.onReadingState?.({ tab: view.tab, scrollTop }, readingId, readingRevision, readingManifest)
   }
-  const close = () => { saveReading(true); props.onClose() }
-  const openSource: AtlasExplorerProps["onOpenSource"] = (source) => { saveReading(true); props.explorer.onOpenSource(source) }
-  const openFact: AtlasExplorerProps["onOpenFact"] = (key) => { saveReading(true); props.explorer.onOpenFact(key) }
-  const openOwnership = () => { saveReading(true); props.explorer.onOpenOwnership(node().id) }
+  const leave = (navigate: () => void) => {
+    saveReading(true)
+    departing = true
+    navigate()
+  }
+  const close = () => leave(props.onClose)
+  const openSource: AtlasExplorerProps["onOpenSource"] = (source) => leave(() => props.explorer.onOpenSource(source))
+  const openFact: AtlasExplorerProps["onOpenFact"] = (key) => leave(() => props.explorer.onOpenFact(key))
+  const openOwnership = () => leave(() => props.explorer.onOpenOwnership(node().id))
   const selectTab = (tab: ExplorerReaderState["tab"]) => {
     if (view.tab === tab) return
     setView("tab", tab)
@@ -54,9 +64,10 @@ export function ExplorerObjectInspector(props: {
     if (body) body.scrollTop = 0
     saveReading()
   }
-  createEffect(on([selectedId, () => props.explorer.read.revision, () => props.explorer.read.manifestId], ([id, revision, manifestId]) => {
+  createEffect(on([selectedId, revision, manifest], ([id, revision, manifestId]) => {
     saveReading()
     restored = false
+    departing = false
     readingId = id
     readingRevision = revision
     readingManifest = manifestId
@@ -69,7 +80,9 @@ export function ExplorerObjectInspector(props: {
       restored = true
     })
   }))
-  onCleanup(() => saveReading(true))
+  // Child disposal can empty or hide this body before cleanup. Persist the
+  // last live position; never sample teardown geometry and replace it with zero.
+  onCleanup(() => saveReading())
 
   return (
     <aside
@@ -101,7 +114,7 @@ export function ExplorerObjectInspector(props: {
         </button>
       </header>
       <div class="atv-inspector-body" ref={body} onScroll={(event) => {
-        if (!restored) return
+        if (!restored || departing) return
         scrollTop = event.currentTarget.scrollTop
         saveReading()
       }}>

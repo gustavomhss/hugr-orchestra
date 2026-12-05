@@ -6,13 +6,23 @@ export function elementVerticalScale(element: HTMLElement) {
   return height > 0 && element.offsetHeight > 0 ? height / element.offsetHeight : 1
 }
 
+export function captureWorkspaceScroll(workspace: HTMLElement | undefined, place: string) {
+  return {
+    place,
+    // Magnified layouts can scroll the document while the main surface stays at zero.
+    positions: [workspace?.closest<HTMLElement>(".atw-main"), document.scrollingElement]
+      .filter((element): element is Element => !!element)
+      .map((element) => ({ element, top: element.scrollTop, left: element.scrollLeft })),
+  }
+}
+
 export function createWorkspacePanelFocusState() {
   return {
     workspace: undefined as HTMLElement | undefined,
     opener: undefined as HTMLElement | undefined,
     openerSelector: undefined as string | undefined,
     heading: undefined as HTMLElement | undefined,
-    origin: undefined as { main: HTMLElement; top: number; place: string } | undefined,
+    origin: undefined as ReturnType<typeof captureWorkspaceScroll> | undefined,
     identity: undefined as string | undefined,
     continuation: undefined as { from: string; to: string } | undefined,
     resume: undefined as { identity: string; top: number; details: number[]; opener?: HTMLElement; selector?: string } | undefined,
@@ -42,6 +52,20 @@ export function workspaceFocusSelector(element: Element | null) {
   }
   const node = element?.closest<HTMLElement>("[data-node-id]")
   if (node) return `[data-node-id="${CSS.escape(node.dataset.nodeId ?? "")}"] .atv-node-select`
+  const ownership = element?.closest<HTMLElement>('[data-reader-section="ownership"] > button')
+  const inspector = ownership?.closest<HTMLElement>("[data-atlas-v2=inspector][data-selected-id]")
+  if (inspector)
+    return `[data-atlas-v2=inspector][data-selected-id="${CSS.escape(inspector.dataset.selectedId ?? "")}"] [data-reader-section="ownership"] > button`
+  const resume = element?.closest<HTMLButtonElement>(".atk-resume .atk-actions > button")
+  const record = resume?.closest<HTMLElement>(".atk-memory-record[aria-label]")
+  if (resume && record) {
+    const action = Array.from(resume.parentElement?.children ?? [])
+      .filter((element) => element instanceof HTMLButtonElement).indexOf(resume) + 1
+    const checkpoint = record.dataset.checkpointEvent
+    return `.atk-memory-record[aria-label="${CSS.escape(record.getAttribute("aria-label") ?? "")}"]${
+      checkpoint ? `[data-checkpoint-event="${CSS.escape(checkpoint)}"]` : ":not([data-checkpoint-event])"
+    } .atk-resume .atk-actions > button:nth-of-type(${action})`
+  }
   if (element?.id) return `#${CSS.escape(element.id)}`
 }
 
@@ -62,8 +86,7 @@ export function createWorkspacePanelFocus(
     if (options.panel()) return
     focus.opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
     focus.openerSelector = workspaceFocusSelector(document.activeElement)
-    const main = focus.workspace?.closest<HTMLElement>(".atw-main")
-    focus.origin = main ? { main, top: main.scrollTop, place: options.place() } : undefined
+    focus.origin = captureWorkspaceScroll(focus.workspace, options.place())
   }
   function mainViewport(element: HTMLElement) {
     const main = element.closest<HTMLElement>(".atw-main")
@@ -146,6 +169,48 @@ export function createWorkspacePanelFocus(
       observer.disconnect()
     })
   }
+  function restoreReadingFocus() {
+    if (!focus.restore || !options.active() || options.panel()) return
+    focus.restore = false
+    const origin = focus.origin
+    focus.origin = undefined
+    const sequence = focus.sequence
+    cancelAnimationFrame(restoreFrame)
+    // The object reader restores its tab and scroll in a microtask when it
+    // mounts. Resolve the opener after that restoration and the next layout.
+    restoreFrame = requestAnimationFrame(() => {
+      restoreFrame = 0
+      if (sequence !== focus.sequence || !options.active() || options.panel()) return
+      const samePlace = !origin || origin.place === options.place()
+      if (samePlace) origin?.positions.forEach((position) => {
+        if (position.element.isConnected)
+          position.element.scrollTo({ top: position.top, left: position.left, behavior: "instant" })
+      })
+      const selected = focus.workspace?.querySelector<HTMLElement>(
+        `[data-node-id="${CSS.escape(options.selectedId() ?? "")}"] .atv-node-select`,
+      )
+      const inspector = focus.workspace?.querySelector<HTMLElement>(
+        `[data-atlas-v2="inspector"][data-selected-id="${CSS.escape(options.selectedId() ?? "")}"] .atv-inspector-heading h2`,
+      )
+      const readerControl = inspector?.closest<HTMLElement>('[data-atlas-v2="inspector"]')
+        ?.querySelector<HTMLElement>(".atv-inspector-top button")
+      const opener =
+        samePlace && focus.opener?.isConnected && visibleInReader(focus.opener)
+          ? focus.opener : undefined
+      const restored = samePlace && focus.openerSelector
+        ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
+      // Opening a fact unmounts its object inspector. Return to that restored
+      // context before the canvas card, which a mobile drawer can fully cover.
+      const element = opener ?? (visibleInReader(restored) ? restored : undefined)
+        ?? (visibleInReader(inspector) ? inspector : undefined)
+        ?? (visibleInReader(readerControl) ? readerControl : undefined)
+        ?? (visibleInReader(selected) ? selected : undefined)
+        ?? focus.workspace?.closest<HTMLElement>(".atw-main")
+      focus.opener = undefined
+      focus.openerSelector = undefined
+      element?.focus({ preventScroll: true })
+    })
+  }
   createEffect(() => {
     cancelAnimationFrame(restoreFrame)
     restoreFrame = 0
@@ -184,41 +249,8 @@ export function createWorkspacePanelFocus(
       focus.openerSelector = undefined
       return
     }
-    focus.restore = false
-    const origin = focus.origin
-    focus.origin = undefined
-    // The object reader restores its tab and scroll in a microtask when it
-    // mounts. Resolve the opener after that restoration and the next layout.
-    restoreFrame = requestAnimationFrame(() => {
-      restoreFrame = 0
-      if (sequence !== focus.sequence || options.panel()) return
-      const samePlace = !origin || origin.place === options.place()
-      if (samePlace && origin?.main.isConnected) origin.main.scrollTo({ top: origin.top, behavior: "instant" })
-      const selected = focus.workspace?.querySelector<HTMLElement>(
-        `[data-node-id="${CSS.escape(options.selectedId() ?? "")}"] .atv-node-select`,
-      )
-      const inspector = focus.workspace?.querySelector<HTMLElement>(
-        `[data-atlas-v2="inspector"][data-selected-id="${CSS.escape(options.selectedId() ?? "")}"] .atv-inspector-heading h2`,
-      )
-      const readerControl = inspector?.closest<HTMLElement>('[data-atlas-v2="inspector"]')
-        ?.querySelector<HTMLElement>(".atv-inspector-top button")
-      const opener =
-        samePlace && focus.opener?.isConnected && visibleInReader(focus.opener)
-          ? focus.opener : undefined
-      const restored = samePlace && focus.openerSelector
-        ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
-      // Opening a fact unmounts its object inspector. Return to that restored
-      // context before the canvas card, which a mobile drawer can fully cover.
-      const element = opener ?? (visibleInReader(restored) ? restored : undefined)
-        ?? (visibleInReader(inspector) ? inspector : undefined)
-        ?? (visibleInReader(readerControl) ? readerControl : undefined)
-        ?? (visibleInReader(selected) ? selected : undefined)
-        ?? focus.workspace?.closest<HTMLElement>(".atw-main")
-      focus.opener = undefined
-      focus.openerSelector = undefined
-      element?.focus({ preventScroll: true })
-    })
+    restoreReadingFocus()
   })
-  return { rememberPanelOrigin, bindPanel }
+  return { rememberPanelOrigin, restoreReadingFocus, bindPanel }
 }
 

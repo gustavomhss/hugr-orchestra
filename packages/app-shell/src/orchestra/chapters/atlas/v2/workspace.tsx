@@ -30,7 +30,7 @@ import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types
 import { AtlasWorkspaceContent } from "./workspace-content"
 import { queryFacts } from "./query-data"
 import { atlasObjectLocation } from "./reading-location"
-import { createWorkspacePanelFocus, createWorkspacePanelFocusState, workspaceFocusSelector } from "./workspace-panel-focus"
+import { captureWorkspaceScroll, createWorkspacePanelFocus, createWorkspacePanelFocusState, workspaceFocusSelector } from "./workspace-panel-focus"
 import "./workspace.css"
 import "./perspectives.css"
 
@@ -338,14 +338,12 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     identity?: string
     top: number
     details: number[]
-    main?: HTMLElement
-    mainTop: number
-    place: string
+    scroll: ReturnType<typeof captureWorkspaceScroll>
     opener?: HTMLElement
     selector?: string
   }
   const origins = {
-    panels: new Map<string, ReadingOrigin>(),
+    readings: new Map<string, ReadingOrigin>(),
     explorers: new Map<string, ReadingOrigin>(),
     selected: undefined as string | undefined,
     previousHref: undefined as string | undefined,
@@ -364,7 +362,6 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     return objectName(scope())
   }
   const captureOrigin = (): ReadingOrigin => {
-    const main = focus.workspace?.closest<HTMLElement>(".atw-main") ?? undefined
     return {
       href: routeHref(),
       name: originName(),
@@ -372,9 +369,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       top: focus.workspace?.querySelector<HTMLElement>(".atw-panel-body")?.scrollTop ?? 0,
       details: [...(focus.workspace?.querySelectorAll<HTMLDetailsElement>(".atw-panel-body details") ?? [])]
         .flatMap((details, index) => details.open ? [index] : []),
-      main,
-      mainTop: main?.scrollTop ?? 0,
-      place: panelPlace(),
+      scroll: captureWorkspaceScroll(focus.workspace, panelPlace()),
       opener: document.activeElement instanceof HTMLElement ? document.activeElement : undefined,
       selector: workspaceFocusSelector(document.activeElement),
     }
@@ -389,7 +384,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     destinations.set(key, origin)
     while (destinations.size > 32) destinations.delete(destinations.keys().next().value!)
   }
-  const panelOrigin = () => origins.panels.get(routeHref())
+  const panelOrigin = () => origins.readings.get(routeHref())
   const explorerOrigin = () => exploring() && surface() === "map"
     ? origins.explorers.get(explorerKey(props.route)) : undefined
   const restoreOriginFocus = (origin: ReadingOrigin) => {
@@ -404,18 +399,14 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       focus.restore = true
       focus.opener = origin.opener
       focus.openerSelector = origin.selector
-      focus.origin = origin.main ? { main: origin.main, top: origin.mainTop, place: origin.place } : undefined
+      focus.origin = origin.scroll
     }
     // Retained query/comparison workspaces have no panel transition of their own.
-    if (!origin.identity) requestAnimationFrame(() => {
+    if (!origin.identity) queueMicrotask(() => {
       // A closing panel consumes this restoration in the panel focus helper.
       // Only retained workspaces without an identity transition reach here.
       if (!lifecycle.active || routeHref() !== origin.href || !focus.restore) return
-      origin.main?.scrollTo({ top: origin.mainTop, behavior: "instant" })
-      const opener = origin.opener?.isConnected ? origin.opener : origin.selector
-        ? focus.workspace?.querySelector<HTMLElement>(origin.selector) : undefined
-      opener?.focus({ preventScroll: true })
-      focus.restore = false
+      restoreReadingFocus()
     })
   }
   const restoreOrigin = (origin: ReadingOrigin) => {
@@ -425,7 +416,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const openReading = (patch: Record<string, string | undefined>) => {
     rememberPanelOrigin()
     const href = atlasHref(props.route.view, props.route.param, { ...props.route.query, ...patch })
-    rememberOrigin(origins.panels, href)
+    rememberOrigin(origins.readings, href)
     atlas.go(href)
   }
   const selectInMap = (id: string) => {
@@ -482,7 +473,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const previous = origins.previousHref
     origins.previousHref = href
     if (!previous || previous === href) return
-    const parent = origins.panels.get(previous)
+    const parent = origins.readings.get(previous)
     if (parent?.href === href) return restoreOriginFocus(parent)
     const url = new URL(previous, "https://atlas.local")
     const route = parseAtlasRoute(url.pathname, url.search)
@@ -490,7 +481,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const origin = origins.explorers.get(explorerKey(route))
     if (origin?.href === href) restoreOriginFocus(origin)
   })
-  const { rememberPanelOrigin, bindPanel } = createWorkspacePanelFocus(focus, {
+  const { rememberPanelOrigin, restoreReadingFocus, bindPanel } = createWorkspacePanelFocus(focus, {
     active: () => props.active !== false,
     identity: panelIdentity,
     panel,
@@ -559,8 +550,17 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       preparationOpen: undefined,
     })
   }
-  const back = () => atlas.go(investigationHref(props.route, "explore"))
-  const openOwnership = (id: string) => atlas.go(investigationHref(props.route, "ownership", { own: id }))
+  const back = () => {
+    const origin = origins.readings.get(routeHref())
+    if (origin) return restoreOrigin(origin)
+    atlas.go(investigationHref(props.route, "explore"))
+  }
+  const openOwnership = (id: string) => {
+    const href = investigationHref(props.route, "ownership", { own: id })
+    const origin = props.route.view === "ownership" ? origins.readings.get(routeHref()) : captureOrigin()
+    if (origin) rememberOrigin(origins.readings, href, origin)
+    atlas.go(href)
+  }
   const prepare = () => {
     rememberPanelOrigin()
     atlas.go(prepareContext(props.route, model()?.manifest.manifestId))

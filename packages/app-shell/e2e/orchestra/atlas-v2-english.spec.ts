@@ -76,6 +76,8 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
     await expect(ownership.getByRole("combobox", { name: "Scope", exact: true })).toHaveValue(SYNTHETIC.anchor)
     await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+    await expect(ownership.getByRole("button", { name: "Code for this Atlas view", exact: true })).toBeVisible()
+    await h.capture("english-default-ownership-identity", ownership)
     await ownership.getByRole("button", { name: "Prepare local files", exact: true }).click()
     const preview = h.surface("host-preparation")
     const nextAction = preview.getByRole("button", { name: "View next action", exact: true })

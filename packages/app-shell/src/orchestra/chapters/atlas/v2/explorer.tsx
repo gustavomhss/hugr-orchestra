@@ -38,7 +38,9 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     focusKey: undefined as string | undefined,
     relationCandidates: [] as string[],
   })
-  const filter = () => props.filter ?? view.filter
+  // Selecting an object replaces the route query without changing its search.
+  // Keep result identities stable so the focused row survives that navigation.
+  const filter = createMemo(() => props.filter ?? view.filter)
   const presentation = () => props.presentation ?? view.presentation
   const detailLevel = () => props.detailLevel ?? view.detailLevel
   const selectedRelation = () => (props.onSelectRelation ? props.relationSelection : view.relation)
