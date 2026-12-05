@@ -100,8 +100,7 @@ for (const variant of [
       await page.keyboard.press("Space")
       const inspector = h.surface("inspector")
       await expect(selected).toHaveAttribute("aria-pressed", "true")
-      await expect(inspector).toHaveCount(0)
-      await explorer.locator(`[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).click()
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
       const target = inspector.locator(".atv-selection-target")
       await expect(target).toHaveAttribute("data-is-target", "false")
       await expect(target).toContainText("Inspecionar este objeto mantém o alvo atual do contexto.")
@@ -109,7 +108,8 @@ for (const variant of [
       await target.getByRole("button", { name: "Usar como alvo do contexto", exact: true }).focus()
       await page.keyboard.press("Enter")
       await expect(target).toHaveAttribute("data-is-target", "true")
-      await expect(inspector.getByRole("heading", { level: 2, name: "atlas-route.ts", exact: true })).toBeFocused()
+      await expect(inspector.getByRole("heading", { name: "Contexto de trabalho", exact: true })).toBeFocused()
+      await expect(inspector.getByRole("heading", { name: "Contexto de trabalho", exact: true })).toBeInViewport({ ratio: 1 })
       h.identities({ object: SYNTHETIC.anchor, target: SYNTHETIC.anchor, scope: SYNTHETIC.scope })
       if (variant.width === 390) {
         const targetName = h.workspace.locator(".atw-context-labels > strong")
@@ -148,7 +148,12 @@ for (const variant of [
         await expect.poll(async () => (await readCanvas()).k).toBeGreaterThan(initialCanvas.k)
       }
       const beforeFact = await readCanvas()
-      expect(beforeFact.height).toBeGreaterThan(0)
+      if (variant.width === 390) {
+        await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+        await expect(explorer.locator(".atv-map-area")).toBeHidden()
+        await expect(explorer.locator(".atv-map-area")).toHaveAttribute("inert", "")
+        expect(beforeFact.height).toBe(0)
+      } else expect(beforeFact.height).toBeGreaterThan(0)
       factNavigation = { variant, initial: initialCanvas, beforeFact }
       await factRow.click()
       const detail = h.workspace.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
@@ -164,6 +169,26 @@ for (const variant of [
         message: "Opening a fact preserves the canvas height while the fact panel receives the reading viewport",
       }).toBeLessThanOrEqual(0.01)
       factNavigation.opened = await readCanvas()
+      if (variant.width === 1440) {
+        const fit = explorer.getByRole("button", { name: "Ajustar mapa à tela", exact: true })
+        await expect(fit).toBeInViewport({ ratio: 1 })
+        await expect.poll(() => explorer.evaluate((root) => {
+          const camera = root.querySelector(".atv-map-camera")?.getBoundingClientRect()
+          const footer = root.querySelector(".atv-map-footer")?.getBoundingClientRect()
+          if (!camera?.width || !camera.height || !footer?.width || !footer.height) return false
+          const area = root.querySelector(".atv-map-area")!.getBoundingClientRect()
+          const contained = [camera, footer].every((rect) => rect.left >= area.left - 1 && rect.right <= area.right + 1 &&
+            rect.top >= area.top - 1 && rect.bottom <= area.bottom + 1)
+          const overlapX = Math.min(camera.right, footer.right) - Math.max(camera.left, footer.left)
+          const overlapY = Math.min(camera.bottom, footer.bottom) - Math.max(camera.top, footer.top)
+          return contained && (overlapX <= 1 || overlapY <= 1)
+        }), { message: "The fact panel leaves camera controls and coverage footer separate at the actual remaining map width" }).toBe(true)
+        await expect.poll(() => fit.evaluate((element) => {
+          const bounds = element.getBoundingClientRect()
+          const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
+          return !!hit && element.contains(hit)
+        })).toBe(true)
+      }
       await h.capture("first-use-confidence", detail)
       await h.closePanel()
       await expect(detail).toHaveCount(0)

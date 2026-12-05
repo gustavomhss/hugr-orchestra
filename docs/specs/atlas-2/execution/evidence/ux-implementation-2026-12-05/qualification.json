@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "product_source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+  "status": "PASS",
+  "ui_passed": 56,
+  "ui_total": 56,
+  "pr": 1887,
+  "pr_url": "https://github.com/gustavomhss/hugr-orchestra/pull/1887",
+  "target": "dev",
+  "runtime": "Linux GitHub Actions, production bundle",
+  "runs": [
+    {
+      "lane": "types",
+      "name": "Tipos de sete pacotes e dos testes de interface",
+      "status": "PASS",
+      "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+      "snapshot": "53fc9084d894c15cc0a2d809219cae2c7703335d",
+      "run": 47566186728,
+      "round": 9,
+      "log_sha256": "57719308875aed679a15df9f91d44c5033e4045ce0d5c2b479463aa1bdd5676e",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47566186728",
+      "passed": 2,
+      "failed": 0,
+      "detail": "Schema, Core, Client, Server, app, session-ui, ui e tipos E2E; dois gates aprovados na fonte final."
+    },
+    {
+      "lane": "types-e2e",
+      "name": "Tipos E2E após a matriz final de capturas",
+      "status": "PASS",
+      "source": "255fbe129b7bb2d42b3861f805210ea00866fde0",
+      "snapshot": "1d26d3645437020d1d68a8f3b807cedd5850486b",
+      "run": 47567080828,
+      "round": 10,
+      "log_sha256": "7f40889780bd32f67f14161c4f799f53d09f4d7f8908e771235a59b2968ff546",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47567080828",
+      "passed": 1,
+      "failed": 0,
+      "detail": "Tipos de todos os E2E após a correção da matriz de 16 capturas nativas; código de produção igual à fonte 9."
+    },
+    {
+      "lane": "units",
+      "name": "Unidades, traduções e paletas",
+      "status": "PASS",
+      "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+      "snapshot": "7397a94cf3b6231af35db27448ef9a0af588e424",
+      "run": 47564639970,
+      "round": 7,
+      "log_sha256": "70ae831be3691ea6a0235abb36a10fc6b71ff886d4a9bfc8396aae59099d768f",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564639970",
+      "passed": 100,
+      "failed": 0,
+      "assertions": 1741,
+      "collector_passed": 1,
+      "reused": true,
+      "reuse_reason": "Desde a fonte 7, apenas a ordem de foco no motor DOM do mapa e duas opções de captura mudaram. CSS, módulos de unidade e saídas de paleta permanecem iguais.",
+      "detail": "100 testes / 1.741 asserções, coletor separado e sete paletas. Execução da fonte 7 reutilizada com delta documentado."
+    },
+    {
+      "lane": "ui-map",
+      "name": "Mapa, câmera, homônimos e objetos ausentes",
+      "status": "PASS",
+      "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+      "snapshot": "d8a954ea042422a42b05a0868ef391bdfa1ed2c7",
+      "run": 47566190237,
+      "round": 9,
+      "log_sha256": "d9591d9594ada1f1dbd475a6c06295ae1e4bd2f75f39a861d9366447283ff0fe",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47566190237",
+      "passed": 23,
+      "failed": 0,
+      "detail": "23/23 cenários aprovados na fonte final, sem retries.",
+      "gallery": "original-artifacts/ui-map-round-9-gallery.json",
+      "artifact": 15952227310,
+      "artifact_sha256": "a3cfb01bdea1c9e59b8dc76efc490de94493b2fdec6365c5be8884ce76f422ef",
+      "images": 45,
+      "manifests": 23
+    },
+    {
+      "lane": "ui-flow",
+      "name": "Navegação, continuidade, leitor e teclado",
+      "status": "PASS",
+      "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+      "snapshot": "bf02d083aaa3d96c7fd88f8c2a4bce2ee4671667",
+      "run": 47566193416,
+      "round": 9,
+      "log_sha256": "1785004a3ab5d398e8965f03f069ece22ddd1a90f1ce32af6144c219754ff304",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47566193416",
+      "passed": 21,
+      "failed": 0,
+      "detail": "21/21 cenários aprovados na fonte final, sem retries.",
+      "gallery": "original-artifacts/ui-flow-round-9-gallery.json",
+      "artifact": 15952630526,
+      "artifact_sha256": "712910e5f8437ea162b9c87d2ac63f7f1e55ba2c772a95624a7a832277d9e633",
+      "images": 57,
+      "manifests": 20
+    },
+    {
+      "lane": "ui-capture",
+      "name": "Corpus nativo, jornadas completas, inglês e coerência",
+      "status": "PASS",
+      "source": "255fbe129b7bb2d42b3861f805210ea00866fde0",
+      "snapshot": "fd492a9cbe0f0e19be0f4fe1f1b0bd4d4aff35cc",
+      "run": 47567075838,
+      "round": 10,
+      "log_sha256": "714f702e0cb46f3ec1db58c26c6d02e8ef7833d4d30227a73864dba1d47de12e",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47567075838",
+      "production_equivalent_to": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+      "passed": 12,
+      "failed": 0,
+      "detail": "12/12 cenários aprovados na fonte final, sem retries.",
+      "gallery": "original-artifacts/ui-capture-round-10-gallery.json",
+      "artifact": 15953235506,
+      "artifact_sha256": "be9f630a00dd164afcc05afa98fe6a0c8e675aca767f6fb2ef81db1e26ea010e",
+      "images": 316,
+      "manifests": 12
+    }
+  ],
+  "reviews": [
+    {
+      "profile": "first-contact",
+      "markdown_sha256": "55f287d703a872f24a3dff9589782f947dc423a2918e0810b56f2717ca5296a5",
+      "json_sha256": "7068c69e4bc612c3d0eb3bbe135177dafd8fefbff564edc7e9b96c6112838207",
+      "record": "reviews/first-contact/final-review.json",
+      "scope": "Agent review; exact source and visual limits remain in its original record."
+    },
+    {
+      "profile": "expert",
+      "markdown_sha256": "3d319224c5389f0c403c31c544ccb42e1dee6b63b8f576ed722b6ec22e37f026",
+      "json_sha256": "0b239e761bb0ff040581e6c366a87fa8968628d8987fcebb359cea8a9b7229bb",
+      "record": "reviews/expert/final-review.json",
+      "scope": "Agent review; exact source and visual limits remain in its original record."
+    },
+    {
+      "profile": "craft",
+      "markdown_sha256": "834b52ebd0d58a3fda6f2a0151af0c817dc2b4c9447ca447e518772eab56c3dd",
+      "json_sha256": "534d6223aab1b3bba8084a2041ca5dbb270caab20e89955e8cc5f6bed34433b4",
+      "record": "reviews/craft/final-review.json",
+      "scope": "Agent review; exact source and visual limits remain in its original record."
+    },
+    {
+      "profile": "decisions",
+      "markdown_sha256": "89bc672a5ec376e995f60fa95508d4a7eea652c99025ce7da834b2c37bcb7065",
+      "json_sha256": "ae6c541dd076df13911f806fc3d1311d16ba087c28753a16c8c322883dd0927e",
+      "record": "reviews/decisions/final-review.json",
+      "scope": "Agent review; exact source and visual limits remain in its original record."
+    },
+    {
+      "profile": "navigation",
+      "markdown_sha256": "15548e3a5a5edf44561eb3b646dbfd8565dbc4e685aae638478801d563e20ad3",
+      "json_sha256": "2bff9252ac72b962a9574dbd5d2e76b07acb82ee30795385432053ca557323f3",
+      "record": "reviews/navigation/final-review.json",
+      "scope": "Agent review; exact source and visual limits remain in its original record."
+    }
+  ],
+  "history": [
+    {
+      "source": "a8f7154c02cab9d7028032ba593bf26a5b49a53c",
+      "passed": 24,
+      "total": 42,
+      "runs": [
+        47557415873
+      ]
+    },
+    {
+      "source": "df62fdfe814752915c2e9b443c1c607f37a79bac",
+      "passed": 39,
+      "total": 52,
+      "runs": [
+        47560217301
+      ]
+    },
+    {
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "passed": 41,
+      "total": 55,
+      "runs": [
+        47561788518,
+        47561792401,
+        47561796721
+      ]
+    },
+    {
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "passed": 49,
+      "total": 55,
+      "runs": [
+        47562969135,
+        47562972043,
+        47562975803
+      ]
+    },
+    {
+      "source": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+      "passed": 11,
+      "total": 11,
+      "runs": [
+        47563428611
+      ],
+      "scope": "map-refinement only; one new case, ten existing cases; test-only source"
+    },
+    {
+      "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+      "passed": 55,
+      "total": 56,
+      "runs": [
+        47564643971,
+        47564647757,
+        47564651724
+      ]
+    },
+    {
+      "source": "4d6efb64285532c6055a885dac565eecd1d220b0",
+      "passed": 3,
+      "total": 3,
+      "runs": [
+        47565355561
+      ],
+      "scope": "inspector capture correction only; no production delta"
+    },
+    {
+      "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+      "passed": 55,
+      "total": 56,
+      "runs": [
+        47566190237,
+        47566193416,
+        47566197129
+      ],
+      "scope": "All four native behavior variants completed; remaining failure was obsolete capture count 12 versus 16, corrected in test-only source10."
+    }
+  ],
+  "limits": {
+    "human_participants": 0,
+    "timed_human_tasks": "not observed",
+    "owner_visual_acceptance": "open",
+    "desktop_installed_runtime": "not exercised in this implementation campaign",
+    "new_performance_certification": false,
+    "release": false,
+    "deployment": false,
+    "assistive_evidence": [
+      "real browser zoom 200/400%",
+      "screen reader",
+      "custom text spacing",
+      "touch/pinch",
+      "reduced motion in an assistive session"
+    ],
+    "assistive_status": "Not certified by this automated sample; no unobserved defect or conformity is inferred."
+  },
+  "capture_rules": "Return captures use landing-viewport-preserved; detail-framed-for-review and older document-heading-framed captures retain their distinct scope.",
+  "tested_commit": "255fbe129b7bb2d42b3861f805210ea00866fde0",
+  "source_branch": "atlas-experience-craft",
+  "context_recovered_from": "k11k11",
+  "composition": "23 map and 21 flow cases at source9; 12 capture/coherence cases at source10. Source10 changes only the screenshot manifest assertion; production bytes match source9.",
+  "integration_tracking": {
+    "target": "dev",
+    "pr_url": "https://github.com/gustavomhss/hugr-orchestra/pull/1887",
+    "record_kind": "qualification recorded before integration; the PR is the authoritative merge record"
+  },
+  "verification_at_recovery": {
+    "local_paths_checked": 55,
+    "sha256_mismatches": 0,
+    "head_matched_github": true
+  }
+}

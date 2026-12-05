@@ -1,5 +1,6 @@
 import type { AtlasFact, AtlasUnit } from "../atlas-model"
 import type { AtlasQueryOperation } from "@orchestra/schema/atlas-query"
+import type { AtlasObjectLocation } from "./reading-location"
 
 // Presentation contracts only. Adapters preserve native identities and calculate reads;
 // these components never infer publication, authority or completeness from appearance.
@@ -155,6 +156,8 @@ export type AtlasReadAnswerProps = {
   onRun: () => void
   onOpenFact: (key: string) => void
   onSelect: (id: string) => void
+  // Without an explicit compatibility decision a historical object is read-only.
+  objectLocation?: (id: string) => AtlasObjectLocation
   onOpenSource: (source: AtlasSourceReference) => void
   onPrepare?: (id: string) => void
   preparationTarget?: AtlasExplorerNode

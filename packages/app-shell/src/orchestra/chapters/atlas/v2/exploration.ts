@@ -1,12 +1,15 @@
 import type { AtlasExplorerNode, AtlasExplorerProps, AtlasObjectDetail } from "./types"
 
 export type ExplorerDetailLevel = "overview" | "standard" | "detail"
+export type ExplorerReaderState = { tab: "summary" | "facts" | "sources"; scrollTop: number }
 export type ExplorerLane = "consumers" | "inside" | "dependencies"
 export type ExplorerViewport = {
   detailLevel: ExplorerDetailLevel
   pages: Record<ExplorerLane, number>
   scroll: Record<ExplorerLane, number>
   camera?: { k: number; x: number; y: number }
+  readingCamera?: { k: number; x: number; y: number }
+  manualCamera?: boolean
   selection?: string
   canvasScroll?: number
   canvasScrollLeft?: number
@@ -22,6 +25,7 @@ export type ExplorerRelation = AtlasExplorerProps["edges"][number] & {
   nativeAvailable: boolean
 }
 export type ExplorerIntegration = {
+  requestedObjectId?: string
   catalogNodes?: readonly AtlasExplorerNode[]
   catalogEdges?: readonly ExplorerNativeRelation[]
   getDetail?: (id: string) => AtlasObjectDetail | undefined
@@ -30,6 +34,8 @@ export type ExplorerIntegration = {
   detailLevel?: ExplorerDetailLevel
   onChangeDetailLevel?: (level: ExplorerDetailLevel) => void
   viewportCache?: Map<string, ExplorerViewport>
+  readerStateCache?: Map<string, ExplorerReaderState>
+  onSearchRepository?: (query: string) => void
 }
 
 export const EXPLORER_PAGE_SIZE = 36

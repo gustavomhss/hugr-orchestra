@@ -1,4 +1,4 @@
-import { createEffect, createMemo, For, on, onCleanup, Show, Switch, Match } from "solid-js"
+import { createEffect, createMemo, createUniqueId, For, on, onCleanup, Show, Switch, Match } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { AtlasImpactInclusion, AtlasImpactReport } from "@orchestra/schema/atlas-impact"
 import { useLanguage } from "../../../../context/language"
@@ -15,6 +15,7 @@ import type { AtlasSourceReference } from "./types"
 import { ImpactHistoryReads, ImpactHistoryWitness } from "./impact-history"
 import { ImpactRevisionWitness } from "./impact-witness"
 import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
+import { atlasObjectLocation } from "./reading-location"
 import "./impact.css"
 
 const CAUSES = [
@@ -39,6 +40,7 @@ export function AtlasImpactWorkspace(props: {
 }) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const locationReasonId = `atlas-impact-location-${createUniqueId()}`
   const [state, setState] = createStore({
     base: props.route.query.base ?? "",
     head: props.route.query.head ?? "HEAD",
@@ -139,6 +141,11 @@ export function AtlasImpactWorkspace(props: {
   const selected = () => shown().find((group) => group.id === state.selected) ?? shown()[0]
   const node = () =>
     selected()?.kind === "code" ? state.result?.nodes.find((node) => node.id === selected()?.ref) : undefined
+  const objectLocation = (id: string) => atlasObjectLocation(
+    state.result?.manifests.head.manifestId,
+    props.workspace.manifest.manifestId,
+    props.workspace.nodes.has(id),
+  )
   const diff = () =>
     selected()?.kind === "code" ? state.result?.diffs.find((diff) => diff.path === selected()?.ref) : undefined
   const subjectLabel = (kind: AtlasImpactInclusion["subjectKind"], ref: string) =>
@@ -341,6 +348,11 @@ export function AtlasImpactWorkspace(props: {
       <Show when={state.result}>
         {(result) => (
           <>
+            <Show when={state.base !== props.route.query.base || state.head !== props.route.query.head || state.scope !== props.route.query.impactScope}>
+              <p class="atn-origin-note" role="status" data-atlas-comparison-unexecuted>
+                {language.t("orchestra.atlas.impact.editedResult")}
+              </p>
+            </Show>
             <header class="ati-result-head">
               <div>
                 <span class="atw-eyebrow">{language.t("orchestra.atlas.impact.result")}</span>
@@ -349,6 +361,9 @@ export function AtlasImpactWorkspace(props: {
                   <Icon name="arrow" />
                   <code title={result().revisions.head}>{result().revisions.head.slice(0, 10)}</code>
                 </div>
+                <p class="atn-muted" data-atlas-comparison-result-scope>
+                  {language.t("orchestra.atlas.impact.scope")}: <code>{props.route.query.impactScope ?? "."}</code>
+                </p>
               </div>
               <div class="ati-summary-group">
                 <p class="ati-known-totals">{language.t("orchestra.atlas.impact.knownTotals")}</p>
@@ -618,18 +633,25 @@ export function AtlasImpactWorkspace(props: {
                           {language.t("orchestra.atlas.impact.removedInHead")}
                         </p>
                       </Show>
-                      <Show
-                        when={
-                          group().kind === "code" &&
-                          props.workspace.nodes.has(group().ref) &&
-                          props.workspace.manifest.code?.revision === result().revisions.head
-                        }
-                      >
-                        <Btn
-                          label={language.t("orchestra.atlas.narrative.inspect")}
-                          icon="eye"
-                          onClick={() => props.onSelect(group().ref)}
-                        />
+                      <Show when={group().kind === "code"}>
+                        <button
+                          type="button"
+                          class="mx-btn"
+                          disabled={objectLocation(group().ref) !== "available"}
+                          aria-describedby={objectLocation(group().ref) !== "available" ? locationReasonId : undefined}
+                          onClick={() => {
+                            if (objectLocation(group().ref) === "available") props.onSelect(group().ref)
+                          }}
+                        >
+                          <Icon name="eye" />
+                          {language.t("orchestra.atlas.narrative.inspect")}
+                        </button>
+                        <Show when={objectLocation(group().ref) !== "available"}>
+                          <p class="atv-note" id={locationReasonId} data-atlas-location-unavailable={objectLocation(group().ref)}>
+                            {language.t(objectLocation(group().ref) === "missing-object"
+                              ? "orchestra.atlas.workspace.mapObjectMissing" : "orchestra.atlas.workspace.mapReadingMismatch")}
+                          </p>
+                        </Show>
                       </Show>
                     </header>
                     <nav class="ati-detail-tabs" aria-label={language.t("orchestra.atlas.impact.detailTabs")}>

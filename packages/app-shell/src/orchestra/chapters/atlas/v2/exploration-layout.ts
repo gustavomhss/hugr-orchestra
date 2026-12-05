@@ -18,6 +18,18 @@ export function fitExplorerView(content: Rect, size: { w: number; h: number }, i
   return { k, x: inset.left + (w - content.w * k) / 2 - content.x * k, y: inset.top + (h - content.h * k) / 2 - content.y * k }
 }
 
+// Reading keeps text at its authored size. Oversized regions start at their
+// useful leading edge; only the explicit overview is allowed to shrink them.
+export function readingExplorerView(content: Rect, size: { w: number; h: number }, inset: { left: number; top: number; right: number; bottom: number }): View {
+  const w = Math.max(1, size.w - inset.left - inset.right)
+  const h = Math.max(1, size.h - inset.top - inset.bottom)
+  return {
+    k: 1,
+    x: inset.left + Math.max(0, (w - content.w) / 2) - content.x,
+    y: inset.top + Math.max(0, (h - content.h) / 2) - content.y,
+  }
+}
+
 export function zoomExplorerAt(view: View, factor: number, x: number, y: number): View {
   if (view.k * factor >= 0.1) return zoomAt(view, factor, x, y)
   const k = Math.max(0.001, view.k * factor)

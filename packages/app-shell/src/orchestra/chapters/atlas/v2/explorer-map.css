@@ -9,34 +9,33 @@
   --atmap-inset: 14px;
   --atmap-space: 16px;
   --atmap-control: 36px;
-  --atmap-node-action: 32px;
-  --atmap-node-icon: 28px;
+  --atmap-node-action: 36px;
+  --atmap-node-icon: 32px;
   --atmap-icon: 16px;
   --atmap-port: 8px;
   --atmap-node-min-height: 96px;
   --atmap-toolbar-top: 12px;
-  --atmap-toolbar-clearance: 66px;
-  --atmap-inspector-width: 320px;
+  --atmap-toolbar-clearance: 108px;
+  --atmap-inspector-width: var(--atv-reader-width);
   --atmap-header-height: 44px;
   --atmap-breadcrumb-menu: 360px;
   --atmap-guide-width: 420px;
   --atmap-popup-height: 280px;
   --atmap-grid: 24px;
   --atmap-options-width: 220px;
-  --atmap-camera-reserve: 280px;
   --atmap-wire-width: 2px;
   --atmap-wire-active-width: 2.5px;
   --atmap-viewport-fallback: 70dvh;
-  --atmap-inspector-heading-limit: 45%;
   --atmap-stage: color-mix(in srgb, var(--mx-modal) 96%, var(--mx-strong));
   --atmap-node-surface: var(--mx-modal);
   --atmap-node-line: color-mix(in srgb, var(--mx-strong) 20%, var(--mx-modal));
   --atmap-node-mark: color-mix(in srgb, var(--mx-strong) 6%, var(--mx-modal));
+  --atmap-warm-mark: color-mix(in srgb, var(--mx-warm) 10%, var(--mx-modal));
   --atmap-accent-mark: color-mix(in srgb, var(--mx-blue) 10%, var(--mx-modal));
   --atmap-node-selected: color-mix(in srgb, var(--mx-blue) 3%, var(--mx-modal));
   --atmap-node-related: color-mix(in srgb, var(--mx-blue) 65%, var(--atmap-node-line));
-  --atmap-grid-dot: color-mix(in srgb, var(--mx-strong) 12%, transparent);
-  --atmap-wire: color-mix(in srgb, var(--mx-strong) 48%, var(--mx-modal));
+  --atmap-grid-dot: color-mix(in srgb, var(--mx-strong) 7%, transparent);
+  --atmap-wire: color-mix(in srgb, var(--mx-strong) 60%, var(--mx-modal));
 }
 
 /* A hosted Map combines scope and context in one row. Source details stay in disclosures. */
@@ -388,7 +387,7 @@
   align-items: center;
   gap: var(--atmap-inline);
   color: var(--mx-dim);
-  font: 500 var(--orchestra-font-size-md) / 1.5 var(--mx-sans);
+  font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-sans);
   pointer-events: none;
 }
 .atv-explorer[data-presentation="map"] .atv-map-world-label .wf-ic {
@@ -469,9 +468,9 @@
   background: var(--mx-soft);
 }
 .atv-explorer .atv-map-toolbar .atv-segmented > button {
-  min-block-size: var(--atmap-node-icon);
+  min-block-size: var(--atmap-control);
   padding: var(--atmap-tight) var(--atmap-inline);
-  font-size: var(--orchestra-font-size-md);
+  font-size: var(--orchestra-font-size-lg);
 }
 .atv-explorer .atv-map-toolbar .atv-search {
   flex: 1;
@@ -561,13 +560,32 @@
   min-block-size: var(--atmap-control);
   padding: var(--atmap-small) var(--atmap-inline);
 }
+.atv-map-dock { display: contents; }
+.atv-explorer[data-presentation="map"] .atv-map-dock {
+  position: absolute;
+  z-index: 6;
+  inset-inline: var(--atmap-inset);
+  inset-block-end: var(--atmap-inset);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--atmap-inline);
+  pointer-events: none;
+}
+.atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-dock {
+  inset-inline-end: calc(var(--atmap-inspector-width) + var(--atmap-content) * 2);
+}
 .atv-explorer[data-presentation="map"] .atv-map-camera,
 .atv-explorer[data-presentation="map"] .atv-map-footer,
 .atv-explorer[data-presentation="map"] .atv-map-pagination {
-  position: absolute;
+  position: relative;
   z-index: 6;
   display: flex;
   align-items: center;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   gap: var(--atmap-tight);
   min-block-size: var(--atmap-control);
   padding: var(--atmap-tight);
@@ -575,10 +593,7 @@
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-modal);
   box-shadow: var(--mx-card-shadow);
-}
-.atv-explorer[data-presentation="map"] .atv-map-camera {
-  inset-inline-start: var(--atmap-inset);
-  inset-block-end: var(--atmap-inset);
+  pointer-events: auto;
 }
 .atv-explorer .atv-map-camera > button {
   display: inline-flex;
@@ -615,6 +630,7 @@
   background: var(--mx-line);
 }
 .atv-explorer[data-presentation="map"] .atv-map-pagination {
+  position: absolute;
   inset-inline-start: var(--atmap-content);
   inset-block-start: var(--atmap-toolbar-clearance);
 }
@@ -633,12 +649,15 @@
   padding-inline: var(--atmap-inline);
 }
 .atv-explorer[data-presentation="map"] .atv-map-footer {
-  inset-inline-end: var(--atmap-inset);
-  inset-block-end: var(--atmap-inset);
-  max-inline-size: calc(100% - var(--atmap-camera-reserve));
   gap: var(--atmap-inline);
   padding-inline: var(--atmap-inline);
 }
+.atv-explorer[data-presentation="list"] .atv-map-footer { position: relative; }
+.atv-explorer[data-presentation="list"] .atv-map-guide > summary {
+  justify-content: flex-start;
+  text-align: start;
+}
+.atv-explorer[data-presentation="list"] .atv-map-guide > summary > .wf-ic { flex: none; }
 .atv-explorer .atv-map-footer .atv-map-counts {
   flex-wrap: wrap;
   align-items: center;
@@ -650,8 +669,17 @@
   font-weight: 600;
 }
 .atv-explorer .atv-map-coverage-state {
+  display: flex;
   align-items: center;
-  color: var(--mx-warm);
+  min-inline-size: 0;
+}
+.atv-explorer .atv-map-coverage-state .atv-relation-coverage-label {
+  flex-wrap: wrap;
+  gap: var(--atmap-tight) var(--atmap-small);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atv-explorer .atv-map-coverage-state .atv-relation-coverage-label > strong {
+  font-weight: 500;
 }
 .atv-explorer .atv-map-guide > summary {
   display: flex;
@@ -671,9 +699,7 @@
   color: var(--mx-strong);
 }
 .atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-footer {
-  inset-inline-end: calc(var(--atmap-inspector-width) + var(--atmap-content) * 2);
-  max-inline-size: var(--atmap-control);
-  padding: var(--atmap-tight);
+  padding: var(--atmap-tight) var(--atmap-inline);
 }
 .atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-counts,
 .atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-guide > summary > span,
@@ -688,7 +714,7 @@
   z-index: 8;
   inset-inline-end: 0;
   inset-block-end: calc(100% + var(--atmap-inline));
-  inline-size: min(var(--atmap-guide-width), calc(100vw - var(--atmap-space) * 2));
+  inline-size: min(var(--atmap-guide-width), calc(100cqw - var(--atmap-space) * 2));
   max-block-size: var(--atmap-popup-height);
   padding: var(--atmap-space);
   border: var(--atmap-line) solid var(--mx-rim);
@@ -735,7 +761,7 @@
   background: var(--mx-modal);
 }
 
-/* Solid, compact nodes with explicit ports and a separate inspection affordance. */
+/* Solid objects have one inspection action; ports only mark existing relationships. */
 .atv-explorer[data-presentation="map"] .atv-map-positioned-node .atv-node {
   min-block-size: var(--atmap-node-min-height);
   border-color: var(--atmap-node-line);
@@ -756,22 +782,22 @@
   background: var(--atmap-node-selected);
   box-shadow: inset 0 0 0 var(--atmap-line) var(--mx-blue), var(--mx-card-shadow);
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-select {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-select {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
   min-block-size: var(--atmap-node-min-height);
   gap: var(--atmap-small);
-  padding: var(--atmap-content);
+  padding: var(--atmap-space);
   border-radius: inherit;
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-title {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-title {
   display: flex;
   align-items: center;
   gap: var(--atmap-inline);
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-title strong {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-title strong {
   flex: 1;
   min-inline-size: 0;
   font: 600 var(--orchestra-font-size-xl) / 1.35 var(--mx-sans);
@@ -780,7 +806,7 @@
   overflow: visible;
   text-overflow: clip;
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-icon {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-icon {
   display: grid;
   place-items: center;
   flex: none;
@@ -791,79 +817,69 @@
   background: var(--atmap-node-mark);
   color: var(--mx-dim);
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-icon .wf-ic {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-icon .wf-ic {
   inline-size: var(--atmap-icon);
   block-size: var(--atmap-icon);
 }
-.atv-explorer .atv-node[data-node-interaction="select"]:is([data-kind="directory"], .selected, [data-related="true"]) .atv-node-icon {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"]:is([data-kind="directory"], .selected, [data-related="true"]) .atv-node-icon {
   background: var(--atmap-accent-mark);
   color: var(--mx-blue);
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-purpose {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-purpose {
   display: block;
   -webkit-line-clamp: unset;
-  font-size: var(--orchestra-font-size-md);
+  font-size: var(--orchestra-font-size-lg);
   line-height: 1.5;
   white-space: normal;
   overflow-wrap: anywhere;
   overflow: visible;
   text-overflow: clip;
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-path {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-path {
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
 }
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-meta {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  min-block-size: var(--atmap-node-action);
+  min-block-size: 0;
+  flex-wrap: wrap;
   gap: var(--atmap-tight) var(--atmap-inline);
-  padding-inline-end: calc(var(--atmap-node-action) + var(--atmap-tight));
+  padding: 0;
   font-size: var(--orchestra-font-size-sm);
 }
-.atv-explorer .atv-node[data-node-interaction="select"]:has(.atv-node-drill) .atv-node-meta {
-  padding-inline-end: calc(var(--atmap-node-action) * 2 + var(--atmap-inline));
-}
-.atv-explorer .atv-node[data-node-interaction="select"] .atv-node-meta > span + span {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta > span + span {
   padding-inline-start: var(--atmap-inline);
   border-inline-start: var(--atmap-line) solid var(--mx-line);
 }
-.atv-explorer .atv-node[data-node-interaction="select"]:is([data-node-detail="overview"], [data-node-detail="standard"]) .atv-node-path,
-.atv-explorer .atv-node[data-node-interaction="select"][data-node-detail="overview"] :is(.atv-node-purpose, .atv-node-owner, .atv-node-meta > span:not(.atv-kind)) {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"]:not([data-path-required="true"]):is([data-node-detail="overview"], [data-node-detail="standard"]) .atv-node-path,
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"][data-node-detail="overview"] :is(.atv-node-purpose, .atv-node-owner, .atv-node-meta > span:not(.atv-kind)) {
   display: none;
 }
-.atv-explorer .atv-node[data-node-interaction="select"][data-node-detail="detail"] :is(.atv-node-purpose, .atv-node-path) {
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"][data-node-detail="detail"] :is(.atv-node-purpose, .atv-node-path) {
   display: block;
   -webkit-line-clamp: unset;
   overflow: visible;
 }
-.atv-explorer .atv-node[data-node-interaction="select"] :is(.atv-node-inspect, .atv-node-drill) {
-  position: absolute;
-  inset-block-end: var(--atmap-inline);
-  inset-inline-end: var(--atmap-inline);
-  display: grid;
-  place-items: center;
-  inline-size: var(--atmap-node-action);
-  min-inline-size: var(--atmap-node-action);
-  block-size: var(--atmap-node-action);
-  min-block-size: var(--atmap-node-action);
-  padding: var(--atmap-inline);
-  border: 0;
-  border-radius: var(--orchestra-radius-sm);
-  background: none;
-  color: var(--mx-dim);
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"][data-path-required="true"] .atv-node-path {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-.atv-explorer .atv-node[data-node-interaction="select"]:has(.atv-node-drill) .atv-node-inspect {
-  inset-inline-end: calc(var(--atmap-inline) + var(--atmap-node-action));
+.atv-explorer[data-presentation="map"] .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-select:focus-visible {
+  outline: calc(var(--atmap-focus) / var(--atmap-zoom, 1)) solid var(--mx-blue);
+  outline-offset: calc(var(--atmap-tight) / var(--atmap-zoom, 1));
 }
-.atv-explorer .atv-node[data-node-interaction="select"] :is(.atv-node-inspect, .atv-node-drill):hover {
-  color: var(--mx-strong);
-  background: var(--mx-soft);
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"][data-kind="file"] .atv-node-icon {
+  color: var(--mx-blue);
+  background: var(--atmap-accent-mark);
 }
-.atv-explorer .atv-node[data-node-interaction="select"] :is(.atv-node-select, .atv-node-inspect, .atv-node-drill):focus-visible {
-  outline: var(--atmap-focus) solid var(--mx-blue);
-  outline-offset: calc(var(--atmap-focus) * -1);
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"][data-kind="directory"] .atv-node-icon {
+  color: var(--mx-warm);
+  background: var(--atmap-warm-mark);
 }
 .atv-explorer .atv-node-port {
   position: absolute;
@@ -887,13 +903,13 @@
   background: var(--mx-blue);
 }
 
-/* A drawer is an obstacle to the camera, never a new grid column. */
-.atv-explorer[data-presentation="map"][data-contained] .atv-workspace > .atv-inspector {
+/* The wide reader is a solid surface beside the camera's usable field. */
+.atv-explorer[data-presentation="map"][data-reading-layout="split"] .atv-workspace > .atv-inspector {
   position: absolute;
   z-index: 7;
   inset-inline-start: auto;
   inset-inline-end: var(--atmap-content);
-  inset-block-start: var(--atmap-toolbar-clearance);
+  inset-block-start: var(--atmap-toolbar-top);
   inset-block-end: var(--atmap-content);
   inline-size: var(--atmap-inspector-width);
   block-size: auto;
@@ -904,119 +920,120 @@
   background: var(--mx-modal);
   box-shadow: var(--mx-pop-shadow);
 }
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] > .atv-inspector-top {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: var(--atmap-small);
-  inset-inline-end: var(--atmap-small);
-  min-block-size: 0;
-  padding: 0;
-  border: 0;
+.atv-explorer[data-presentation="map"][data-reading-layout="split"] .atv-workspace.has-inspector .atv-map-toolbar {
+  inset-inline-end: calc(var(--atmap-inspector-width) + var(--atmap-content) * 2);
 }
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] > .atv-inspector-top > span,
-.atv-explorer[data-presentation="map"] .atv-selection-target[data-is-target="false"] > [role="status"] {
+.atv-explorer[data-reading-layout="exclusive"] > .atv-workspace.has-inspector {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  gap: 0;
+}
+.atv-explorer[data-reading-layout="exclusive"] .atv-map-area {
+  display: none;
+}
+.atv-explorer[data-reading-layout="exclusive"][data-contained] .atv-workspace > .atv-inspector {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.atv-explorer[data-reading-layout="exclusive"] .atv-inspector-body {
+  max-block-size: none;
+}
+.atv-explorer .atv-map-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+}
+.atv-explorer .atv-toolbar-start,
+.atv-explorer .atv-explorer-controls { align-self: start; }
+.atv-search-field {
+  display: grid;
+  gap: var(--atmap-tight);
+  min-inline-size: 0;
+}
+.atv-explorer .atv-search-field .atv-search { min-inline-size: 0; }
+.atv-explorer .atv-search-field .atv-search input {
+  font-size: var(--orchestra-font-size-lg);
+}
+.atlas-v2 .atv-search-scope {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-inline-size: 0;
+  padding-inline: var(--atmap-inline);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.atv-search-repository {
+  display: grid;
+  gap: var(--atmap-inline);
+  padding: var(--atmap-space);
+  border-block-start: var(--atmap-line) solid var(--mx-line);
+}
+.atv-search-repository > p {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.6;
+}
+.atv-search-repository > .mx-btn { justify-self: start; }
+.atv-reader-entry {
   position: absolute;
+  z-index: 8;
+  inset-inline-start: var(--atmap-space);
+  inset-block-start: calc(var(--atmap-toolbar-clearance) + var(--atmap-inline));
   inline-size: var(--atmap-line);
   block-size: var(--atmap-line);
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.atv-explorer[data-presentation="map"] .atv-inspector-heading {
-  flex: none;
-  min-block-size: 0;
-  max-block-size: var(--atmap-inspector-heading-limit);
-  padding: var(--atmap-content) var(--atmap-space);
-  overflow: auto;
-  scrollbar-width: thin;
-}
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--atmap-small) var(--atmap-inline);
-}
-.atv-explorer[data-presentation="map"] .atv-inspector-heading h2 {
-  font-size: var(--orchestra-font-size-2xl);
-}
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > h2 {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  padding-inline-end: var(--atmap-node-action);
-}
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-kind {
-  grid-column: 1;
-  grid-row: 2;
-}
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-identity {
-  grid-column: 2;
-  grid-row: 2;
-  font-size: var(--orchestra-font-size-sm);
-}
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > .atv-identity[open] {
-  grid-column: 1 / -1;
-  grid-row: 3;
-}
-.atv-explorer[data-presentation="map"] .atv-inspector .atv-identity > summary {
-  padding-block: var(--atmap-tight);
-}
-.atv-explorer[data-presentation="map"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-heading > :is(.atv-selection-target, .atv-note, .mx-btn) {
-  grid-column: 1 / -1;
-}
-.atv-explorer[data-presentation="map"] .atv-selection-target {
-  gap: var(--atmap-small);
-  margin-block-start: 0;
-  padding: var(--atmap-small) 0 0;
-  border-block-start: var(--atmap-line) solid var(--mx-line);
-  border-radius: 0;
-  background: none;
-}
-.atv-explorer[data-presentation="map"] .atv-inspector-tabs > button {
+.atv-reader-entry:focus-visible {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: calc(100% - var(--atmap-space) * 2);
   min-block-size: var(--atmap-control);
-  padding-block: var(--atmap-small);
-  font-size: var(--orchestra-font-size-sm);
-  white-space: nowrap;
+  padding: var(--atmap-inline) var(--atmap-content);
+  border: var(--atmap-line) solid var(--mx-rim);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-card-shadow);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
 }
-.atv-explorer[data-presentation="map"] .atv-inspector-body {
-  flex: 1;
-  min-block-size: 0;
+.atv-explorer .atv-map-camera { flex-wrap: wrap; }
+.atv-explorer .atv-map-camera > .atv-map-restore-reading {
+  flex-basis: 100%;
+  inline-size: auto;
+  color: var(--mx-blue);
+  font-size: var(--orchestra-font-size-lg);
 }
-.atv-explorer[data-presentation="map"] .atv-inspector-section {
-  padding: var(--atmap-content) var(--atmap-space);
-}
-.atv-explorer[data-presentation="map"] .atv-inspector-actions {
-  padding: var(--atmap-inline);
-}
-.atv-explorer[data-presentation="map"] .atv-inspector-actions > .mx-btn {
-  min-block-size: var(--atmap-control);
-  padding: var(--atmap-small);
-}
-.atv-explorer .atv-inspector-heading h2:focus:not(:focus-visible) {
-  outline: none;
-}
-.atv-explorer .atv-inspector-heading h2:focus-visible {
-  border-radius: var(--orchestra-radius-xs);
-  outline: var(--atmap-focus) solid var(--mx-blue);
-  outline-offset: var(--atmap-focus);
+.atv-explorer .atv-relation-ambiguity {
+  margin-block-end: var(--atmap-space);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
 }
 
-@container atlas-v2 (min-width: 521px) and (max-width: 1000px) {
-  .atv-explorer[data-presentation="map"] .atv-workspace {
-    --atmap-inspector-width: 264px;
-  }
-  .atv-explorer[data-presentation="map"] :is(.atv-inspector-heading, .atv-inspector-section) {
-    padding-inline: var(--atmap-content);
-  }
-  .atv-explorer[data-presentation="map"] .atv-inspector-tabs {
-    padding-inline: var(--atmap-inline);
-  }
-  .atv-explorer[data-presentation="map"] .atv-inspector-tabs > button {
-    padding-inline: var(--atmap-tight);
-  }
+@container atlas-v2 (max-width: 620px) {
+  .atv-explorer .atv-workspace { --atmap-toolbar-clearance: 152px; }
+  .atv-explorer .atv-map-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .atv-explorer .atv-search-field { grid-column: 1 / -1; grid-row: 2; }
+  .atv-explorer .atv-explorer-controls { grid-column: 2; grid-row: 1; }
 }
-
 @container atlas-v2 (max-width: 740px) {
-  .atv-explorer[data-presentation="map"] .atv-workspace.has-inspector .atv-map-footer,
   .atv-explorer[data-presentation="map"] .atv-map-footer .atv-map-counts,
   .atv-explorer[data-presentation="map"] .atv-map-guide > summary > span,
   .atv-explorer[data-presentation="map"] .atv-map-guide > summary > .wf-ic:first-child {
@@ -1026,10 +1043,9 @@
     display: none;
   }
   .atv-explorer[data-presentation="map"] .atv-map-footer {
-    max-inline-size: var(--atmap-control);
-    padding: var(--atmap-tight);
+    padding: var(--atmap-tight) var(--atmap-inline);
   }
-  .atv-explorer .atv-map-guide > summary {
+  .atv-explorer[data-presentation="map"] .atv-map-guide > summary {
     inline-size: var(--atmap-node-action);
   }
   .atv-explorer .atv-breadcrumb-ancestors {
@@ -1044,19 +1060,13 @@
   }
 }
 @container atlas-v2 (max-width: 520px) {
-  .atv-explorer[data-presentation="map"][data-contained] .atv-workspace > .atv-inspector {
-    inset-inline: var(--atmap-inline);
-    inset-block-start: var(--atmap-inline);
-    inset-block-end: var(--atmap-inline);
-    inline-size: auto;
-  }
   .atv-explorer .atv-map-toolbar {
     gap: var(--atmap-tight);
   }
   .atv-explorer .atv-map-toolbar .atv-segmented > button {
     gap: var(--atmap-tight);
     padding-inline: var(--atmap-small);
-    font-size: var(--orchestra-font-size-sm);
+    font-size: var(--orchestra-font-size-lg);
   }
   .atv-explorer .atv-map-options > summary {
     padding-inline: var(--atmap-small);
@@ -1068,10 +1078,10 @@
     padding-inline: var(--atmap-tight);
   }
   .atv-explorer .atv-map-toolbar .atv-search input {
-    font-size: var(--orchestra-font-size-sm);
+    font-size: var(--orchestra-font-size-lg);
   }
-  .atv-explorer[data-presentation="map"] .atv-map-camera {
-    inset-inline-start: var(--atmap-inline);
+  .atv-explorer[data-presentation="map"] .atv-map-dock {
+    inset-inline: var(--atmap-inline);
     inset-block-end: var(--atmap-inline);
   }
   .atv-explorer .atv-map-camera > button {
@@ -1080,10 +1090,6 @@
   }
   .atv-explorer .atv-map-fit > span {
     display: none;
-  }
-  .atv-explorer[data-presentation="map"] .atv-map-footer {
-    inset-inline-end: var(--atmap-inline);
-    inset-block-end: var(--atmap-inline);
   }
 }
 @container atlas-workspace (max-width: 650px) {
@@ -1108,20 +1114,47 @@
   .atw-workspace[data-map-canvas="true"] .atw-context-labels > strong {
     max-inline-size: var(--atw-map-compact-target);
     font-size: var(--orchestra-font-size-sm);
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .atw-workspace[data-map-canvas="true"] .atw-context-target-label {
-    display: none;
+    display: block;
   }
   .atw-workspace[data-map-canvas="true"] .atw-prepare {
+    flex-basis: 100%;
     min-inline-size: var(--atw-map-control);
+    max-inline-size: 100%;
+    justify-content: flex-start;
     padding: var(--atw-map-inline);
   }
   .atw-workspace[data-map-canvas="true"] .atw-prepare-copy {
-    position: absolute;
-    inline-size: var(--atw-map-line);
-    block-size: var(--atw-map-line);
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
+}
+
+@media (pointer: coarse) {
+  .atv-explorer {
+    --atmap-control: 44px;
+    --atmap-node-action: 44px;
+    --atmap-toolbar-clearance: 120px;
+  }
+  .atv-explorer .atv-map-toolbar :is(button, summary) { min-block-size: var(--atmap-control); }
+  .atw-workspace[data-map-canvas="true"] { --atw-map-control: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atv-explorer :is(.atv-node, .atv-node-select, .atv-inspector, .atv-map-toolbar) {
+    transition: none;
+    animation: none;
+  }
+}
+
+.atv-explorer .atv-map-toolbar .atv-search > button {
+  inline-size: var(--atmap-control);
+  min-inline-size: var(--atmap-control);
+  block-size: var(--atmap-control);
 }

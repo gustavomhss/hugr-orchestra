@@ -37,6 +37,8 @@ export function AtlasHostPreparation(props: {
   onOperation?: (id: string | undefined, expectedOperationId?: string) => void
   operationId?: string
   onOpenSession: (id: string) => void
+  nextTarget?: { id: string; name: string }
+  onReplacePreparation?: () => void
 }) {
   const memberFieldId = createUniqueId()
   const discardNoteId = createUniqueId()
@@ -466,6 +468,33 @@ export function AtlasHostPreparation(props: {
           </p>
         </Show>
       </header>
+      <Show when={props.nextTarget}>
+        {(next) => (
+          <div class="ath-notice" data-next-preparation-target={next().id}>
+            <Icon name="info" />
+            <div>
+              <strong>{language.t("orchestra.atlas.workspace.previewAndTarget", { preview: targetName(), target: next().name })}</strong>
+              <p>{language.t("orchestra.atlas.workspace.previewKeepsTarget")}</p>
+              <dl class="atw-source-data" data-preparation-target-identities>
+                <dt>{language.t("orchestra.atlas.workspace.previewTarget")}</dt>
+                <dd><code>{target()}</code></dd>
+                <dt>{language.t("orchestra.atlas.workspace.nextTarget")}</dt>
+                <dd><code>{next().id}</code></dd>
+              </dl>
+              <Btn
+                label={language.t("orchestra.atlas.workspace.preparationReplace", { preview: targetName(), target: next().name })}
+                ariaLabel={targetName() === next().name
+                  ? language.t("orchestra.atlas.workspace.preparationReplace", { preview: target(), target: next().id }) : undefined}
+                disabled={state.executing || state.preparing || state.uncertain}
+                onClick={() => {
+                  props.drafts.delete(state.activeKey)
+                  props.onReplacePreparation?.()
+                }}
+              />
+            </div>
+          </div>
+        )}
+      </Show>
       <Show when={!state.draft}>
         <p class="ath-introduction">
           {language.t(
@@ -614,7 +643,7 @@ export function AtlasHostPreparation(props: {
                       </span>
                       <Icon name="chev" />
                     </summary>
-                    <pre>{file.content}</pre>
+                    <pre tabindex="0" aria-label={file.path}>{file.content}</pre>
                     <details class="ath-file-identity">
                       <summary>{language.t("orchestra.atlas.host.fileDigests")}</summary>
                       <dl>
@@ -632,6 +661,9 @@ export function AtlasHostPreparation(props: {
                 )}
               </For>
               <Show when={draft().preview.prompt}>
+                <Show when={props.input.kind === "context"}>
+                  <p class="ath-action-note">{language.t("orchestra.atlas.host.contextContentsNote")}</p>
+                </Show>
                 <RecordedContentNote content={{
                   text: draft().preview.prompt,
                   origin: {
@@ -640,14 +672,16 @@ export function AtlasHostPreparation(props: {
                     manifestId: draft().preview.manifestId,
                   },
                 }} />
-                <details class="ath-prompt">
+                <details class="ath-prompt" open>
                   <summary>
                     {language.t(
                       ownership() ? "orchestra.atlas.host.ownershipContent" : "orchestra.atlas.host.contextContent",
                     )}
                     <Icon name="chev" />
                   </summary>
-                  <pre>{draft().preview.prompt}</pre>
+                  <pre tabindex="0" aria-label={language.t(ownership() ? "orchestra.atlas.host.ownershipContent" : "orchestra.atlas.host.contextContent")}>
+                    {draft().preview.prompt}
+                  </pre>
                 </details>
               </Show>
             </section>

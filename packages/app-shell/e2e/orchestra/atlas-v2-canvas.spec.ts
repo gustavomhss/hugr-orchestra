@@ -28,8 +28,8 @@ for (const variant of [standard, { width: 1024, height: 900, theme: "dark" as co
         return {
           beginsNearContext: scene.viewport.top <= 300,
           ownsUsefulHeight: scene.viewport.height >= variant.height * 0.55,
-          readableScale: scene.camera.k >= 0.65,
-          completeObjects: scene.nodes.filter((node) => node.complete && node.readable).length,
+          readableScale: scene.camera.k >= 1,
+          readableObject: scene.nodes.some((node) => node.complete && node.readable),
           nativeScroll: scene.nativeScroll,
           documentFits: scene.document.width <= variant.width + 1,
         }
@@ -37,25 +37,24 @@ for (const variant of [standard, { width: 1024, height: 900, theme: "dark" as co
         beginsNearContext: true,
         ownsUsefulHeight: true,
         readableScale: true,
-        completeObjects: 4,
+        readableObject: true,
         nativeScroll: { x: 0, y: 0 },
         documentFits: true,
       })
       await expect.poll(() => edgeViolations(page), {
         message: "Dependency edges meet the middle ports, retain routing space, and never cross unrelated cards",
       }).toEqual([])
-      await node(explorer, SYNTHETIC.anchor).locator(".atv-node-select").click()
+      await node(explorer, SYNTHETIC.anchor).locator(".atv-node-select").focus()
+      await page.keyboard.press("Enter")
       await expect(node(explorer, SYNTHETIC.anchor).locator(".atv-node-select")).toHaveAttribute("aria-pressed", "true")
-      await expect(h.surface("inspector")).toHaveCount(0)
-      await node(explorer, SYNTHETIC.anchor).locator(".atv-node-inspect").click()
       await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
       await expect(h.surface("inspector").getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeInViewport({ ratio: 1 })
-      await captureCanvas(h, info, "explicit-inspection")
+      await captureCanvas(h, info, "object-reading")
     })
   })
 }
 
-test("Atlas canvas pans and zooms around the pointer without scrolling the page, then fits the graph exactly @production-channel", async ({ page }, info) => {
+test("Atlas canvas pans and zooms around the pointer, frames the graph and restores readable scale @production-channel", async ({ page }, info) => {
   await canvasJourney(page, info, standard, async (h) => {
     const initial = await observeCanvas(page)
     const point = await blankPoint(h.surface("explorer"))
@@ -100,11 +99,17 @@ test("Atlas canvas pans and zooms around the pointer without scrolling the page,
     await captureCanvas(h, info, "pointer-zoom")
 
     await h.surface("explorer").getByRole("button", { name: "Ajustar mapa à tela", exact: true }).click()
-    await expect.poll(async () => cameraDistance((await observeCanvas(page)).camera, initial.camera), {
-      message: "Fit graph deterministically recovers the initial camera after arbitrary navigation",
-    }).toBeLessThanOrEqual(0.5)
-    await expect.poll(async () => (await observeCanvas(page)).nodes.every((node) => node.complete && node.readable)).toBe(true)
-    await captureCanvas(h, info, "fit-recovered")
+    await expect.poll(async () => (await observeCanvas(page)).nodes.every((node) => node.complete), {
+      message: "Explicit overview contains the graph; it does not claim that reduced text is a reading size",
+    }).toBe(true)
+    await captureCanvas(h, info, "graph-overview")
+    const overview = await observeCanvas(page)
+    if (overview.camera.k < 1) {
+      await h.surface("explorer").getByRole("button", { name: "Voltar à leitura", exact: true }).click()
+    }
+    await expect.poll(async () => (await observeCanvas(page)).camera.k).toBeGreaterThanOrEqual(1)
+    await expect.poll(async () => (await observeCanvas(page)).nodes.some((node) => node.complete && node.readable)).toBe(true)
+    await captureCanvas(h, info, "reading-recovered")
   })
 })
 
@@ -113,20 +118,21 @@ test("Atlas canvas keeps world coordinates stable through selection, inspection 
     const explorer = h.surface("explorer")
     const original = await observeCanvas(page)
     const selected = node(explorer, SYNTHETIC.component)
-    await selected.locator(".atv-node-select").click()
+    await selected.locator(".atv-node-select").focus()
+    const focused = await observeCanvas(page)
+    await page.keyboard.press("Enter")
     await expect(selected.locator(".atv-node-select")).toHaveAttribute("aria-pressed", "true")
-    await expect(h.surface("inspector")).toHaveCount(0)
-    await expect.poll(async () => cameraDistance((await observeCanvas(page)).camera, original.camera)).toBeLessThanOrEqual(0.5)
-    await selected.locator(".atv-node-inspect").click()
+    await expect.poll(async () => (await observeCanvas(page)).camera.k).toBe(focused.camera.k)
     await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.component)
     await expect(h.surface("inspector").getByRole("heading", { name: "atlas.tsx", exact: true })).toBeInViewport({ ratio: 1 })
     expect((await observeCanvas(page)).layout).toEqual(original.layout)
     await captureCanvas(h, info, "stable-open")
     await page.setViewportSize({ width: 1024, height: 900 })
-    await expect.poll(async () => (await observeCanvas(page)).viewport.width).toBeLessThan(original.viewport.width - 100)
+    await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+    await expect(explorer.locator(".atv-map-area")).toBeHidden()
+    await expect(explorer.locator(".atv-map-area")).toHaveAttribute("inert", "")
     await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.component)
     await expect(h.surface("inspector").getByRole("button", { name: "Fechar detalhes do objeto", exact: true })).toBeInViewport({ ratio: 1 })
-    await expect.poll(async () => (await observeCanvas(page)).layout).toEqual(original.layout)
     await captureCanvas(h, info, "stable-resized")
     await h.surface("inspector").getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
     await expect(h.surface("inspector")).toHaveCount(0)
@@ -156,8 +162,8 @@ test("Atlas canvas restores dense-scope camera, page and detail after entering a
     await expect(pagination).toContainText("1–36 de 71")
     await captureCanvas(h, info, "dense-initial")
     const initial = await observeCanvas(page)
-    expect(initial.camera.k, "Dense scopes retain a useful reading scale instead of fitting names into microscopic cards").toBeGreaterThanOrEqual(0.65)
-    expect(initial.nodes.filter((node) => node.complete && node.readable).length).toBeGreaterThanOrEqual(3)
+    expect(initial.camera.k, "Dense scopes retain nominal reading size").toBeGreaterThanOrEqual(1)
+    expect(initial.nodes.filter((node) => node.complete && node.readable).length).toBeGreaterThanOrEqual(1)
     await pagination.getByRole("button", { name: "Próxima página", exact: true }).click()
     await expect(pagination).toContainText("37–71 de 71")
     await expect.poll(async () => (await observeCanvas(page)).nodes.filter((node) => node.id.startsWith(`${SYNTHETIC.scope}/`)).length).toBe(35)
@@ -170,20 +176,20 @@ test("Atlas canvas restores dense-scope camera, page and detail after entering a
     await select.focus()
     await page.keyboard.press("Space")
     await expect(select).toHaveAttribute("aria-pressed", "true")
-    await expect(h.surface("inspector")).toHaveCount(0)
+    await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", branch)
     await explorer.getByRole("button", { name: "Mostrar seleção", exact: true }).click()
     await expect.poll(async () => {
       const scene = await observeCanvas(page)
       const chosen = scene.nodes.find((node) => node.id === branch)
-      return scene.camera.k >= 0.65 && chosen?.complete && chosen.readable
+      return scene.camera.k >= 1 && chosen?.complete && chosen.readable
     }).toBe(true)
     const before = await observeCanvas(page)
     await captureCanvas(h, info, "dense-before-drill")
-    await node(explorer, branch).getByRole("button", { name: "Entrar em zz-map-reading-67", exact: true }).click()
+    await h.surface("inspector").getByRole("button", { name: "Entrar no escopo", exact: true }).click()
     await expect(h.workspace.locator(".atw-map-scope").getByRole("heading", { name: "zz-map-reading-67", exact: true, level: 1 })).toBeVisible()
     await expect(node(explorer, `${branch}/index.ts`).locator(".atv-node-select")).toBeEnabled()
     await expect(explorer.locator('.atv-canvas-scroll[data-ready="true"]')).toBeVisible()
-    h.identities({ scope: branch, target: branch, impact: SYNTHETIC.consumer })
+    h.identities({ scope: branch, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
     await explorer.locator("details.atv-map-options > summary").click()
     await explorer.getByRole("combobox", { name: "Detalhe do mapa", exact: true }).selectOption("overview")
     await explorer.getByRole("combobox", { name: "Detalhe do mapa", exact: true }).press("Escape")
@@ -197,25 +203,25 @@ test("Atlas canvas restores dense-scope camera, page and detail after entering a
     }).toBeLessThanOrEqual(1)
     await expect.poll(async () => (await observeCanvas(page)).nodes.find((node) => node.id === branch)?.readable).toBe(true)
     await captureCanvas(h, info, "dense-return")
-    h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, impact: SYNTHETIC.consumer })
+    h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
   }, true)
 })
 
-test("Atlas canvas opens details only on the explicit keyboard action and returns focus on a phone @production-channel", async ({ page }, info) => {
+test("Atlas canvas opens a single reader on ordinary keyboard activation and restores phone map focus @production-channel", async ({ page }, info) => {
   await canvasJourney(page, info, { width: 390, height: 900, theme: "light" }, async (h) => {
     const explorer = h.surface("explorer")
     const selected = node(explorer, SYNTHETIC.anchor)
     await selected.locator(".atv-node-select").focus()
+    await expect.poll(async () => (await observeCanvas(page)).nodes.find((node) => node.id === SYNTHETIC.anchor)?.readable).toBe(true)
+    const before = await observeCanvas(page)
+    await captureCanvas(h, info, "mobile-focused")
     await page.keyboard.press("Space")
     await expect(selected.locator(".atv-node-select")).toHaveAttribute("aria-pressed", "true")
-    await expect(h.surface("inspector")).toHaveCount(0)
-    await explorer.getByRole("button", { name: "Mostrar seleção", exact: true }).click()
-    await expect.poll(async () => (await observeCanvas(page)).nodes.find((node) => node.id === SYNTHETIC.anchor)?.readable).toBe(true)
-    await captureCanvas(h, info, "mobile-selected")
-    await selected.locator(".atv-node-inspect").focus()
-    await page.keyboard.press("Enter")
     const inspector = h.surface("inspector")
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+    await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+    await expect(explorer.locator(".atv-map-area")).toBeHidden()
+    await expect(explorer.locator(".atv-map-area")).toHaveAttribute("inert", "")
     const heading = inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })
     await expect(heading).toBeFocused()
     await expect(heading).toBeInViewport({ ratio: 1 })
@@ -224,6 +230,8 @@ test("Atlas canvas opens details only on the explicit keyboard action and return
     await page.keyboard.press("Escape")
     await expect(inspector).toHaveCount(0)
     await expect(selected.locator(".atv-node-select")).toBeFocused()
+    await expect.poll(async () => (await observeCanvas(page)).layout).toEqual(before.layout)
+    await expect.poll(async () => cameraDistance((await observeCanvas(page)).camera, before.camera)).toBeLessThanOrEqual(1)
     await expect.poll(async () => (await observeCanvas(page)).nodes.find((node) => node.id === SYNTHETIC.anchor)?.readable).toBe(true)
     await captureCanvas(h, info, "mobile-return")
     h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
@@ -252,9 +260,14 @@ test("Atlas canvas frames a selected dependency and preserves its port alignment
       ].sort((a, b) => a.id.localeCompare(b.id)))
     await expect.poll(() => edgeViolations(page)).toEqual([])
     await captureCanvas(h, info, "relation-inspected")
+    const beforeClose = await observeCanvas(page)
     await page.keyboard.press("Escape")
     await expect(inspector).toHaveCount(0)
-    await expect(relation).toBeFocused()
+    // The SVG corridor is supplementary pointer access, outside the Tab order.
+    // Closing it returns to the visible map without moving the deliberate camera.
+    // The textual Relationships control has its own keyboard-return regression.
+    await expect(explorer.locator(".atv-canvas-scroll")).toBeFocused()
+    await expect.poll(async () => cameraDistance((await observeCanvas(page)).camera, beforeClose.camera)).toBeLessThanOrEqual(1)
     h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.component, impact: SYNTHETIC.consumer })
   })
 })

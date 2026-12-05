@@ -17,20 +17,23 @@ function relativePath(path: string, scope: string | undefined) {
 export function ExplorerNodeCard(props: {
   node: AtlasExplorerNode
   selected?: boolean
+  disabled?: boolean
+  describedBy?: string
   related?: boolean
   scopePath?: string
+  showPath?: boolean
   detailLevel?: ExplorerDetailLevel
   presentation?: "map" | "list"
   owners?: readonly AtlasOwnerDeclaration[]
   onSelect: (id: string) => void
-  onInspect?: (id: string) => void
-  onDrill?: (id: string) => void
-  onInspectKeyboard?: () => void
+  onFocus?: (id: string) => void
+  tabIndex?: number
   register?: (element: HTMLElement) => void
 }) {
   const language = useLanguage()
-  const spatial = () => props.presentation === "map" && !!props.onInspect
+  const spatial = () => props.presentation === "map"
   const path = () => {
+    if (props.showPath) return props.node.path || props.node.id
     const relative = relativePath(props.node.path || props.node.id, props.scopePath)
     // Repository paths keep external map nodes readable without a ladder of ../.
     // Other presentations retain their existing relative-path comparison.
@@ -45,7 +48,8 @@ export function ExplorerNodeCard(props: {
       data-related={props.related ? "true" : undefined}
       data-node-detail={props.detailLevel ?? "standard"}
       data-node-presentation={props.presentation ?? "map"}
-      data-node-interaction={spatial() ? "select" : "inspect"}
+      data-path-required={props.showPath ? "true" : undefined}
+      data-node-interaction="inspect"
       ref={props.register}
     >
       <Show when={spatial()}>
@@ -56,34 +60,16 @@ export function ExplorerNodeCard(props: {
         type="button"
         class="atv-node-select"
         title={props.node.path || props.node.id}
-        aria-label={language.t(
-          spatial() ? "orchestra.atlas.exploration.canvas.select" : "orchestra.atlas.v2.inspect",
-          { name: props.node.title },
-        )}
+        aria-label={language.t("orchestra.atlas.exploration.reader.inspectPath", {
+          name: props.node.title,
+          path: props.node.path || props.node.id,
+        })}
         aria-pressed={!!props.selected}
-        aria-keyshortcuts={props.node.kind !== "file" && props.onDrill ? "Enter" : undefined}
-        onDblClick={() => {
-          if (props.node.kind !== "file") props.onDrill?.(props.node.id)
-          if (props.node.kind === "file") props.onInspect?.(props.node.id)
-        }}
-        onKeyDown={(event) => {
-          if (
-            event.key !== "Enter" ||
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey ||
-            props.node.kind === "file" ||
-            !props.onDrill
-          )
-            return
-          event.preventDefault()
-          props.onDrill(props.node.id)
-        }}
-        onClick={(event) => {
-          props.onSelect(props.node.id)
-          if (event.detail === 0 && !spatial()) props.onInspectKeyboard?.()
-        }}
+        aria-describedby={props.describedBy}
+        disabled={props.disabled}
+        tabindex={props.tabIndex}
+        onFocus={() => props.onFocus?.(props.node.id)}
+        onClick={() => { if (!props.disabled) props.onSelect(props.node.id) }}
       >
         <span class="atv-node-title">
           <span class="atv-node-icon">
@@ -107,7 +93,7 @@ export function ExplorerNodeCard(props: {
             </span>
           )}
         </Show>
-        <Show when={(!spatial() || props.detailLevel === "detail") && path() !== props.node.title && path() !== "."}>
+        <Show when={props.showPath || (path() !== props.node.title && path() !== ".")}>
           <code class="atv-node-path" title={props.node.path || props.node.id}>
             {path()}
           </code>
@@ -140,32 +126,6 @@ export function ExplorerNodeCard(props: {
           </Show>
         </span>
       </button>
-      <Show when={spatial()}>
-        <button
-          type="button"
-          class="atv-node-inspect"
-          aria-label={language.t("orchestra.atlas.v2.inspect", { name: props.node.title })}
-          title={language.t("orchestra.atlas.v2.inspect", { name: props.node.title })}
-          onClick={(event) => {
-            props.onInspect?.(props.node.id)
-            if (event.detail === 0) props.onInspectKeyboard?.()
-          }}
-        >
-          <Icon name="eye" />
-        </button>
-      </Show>
-      <Show when={props.node.kind !== "file" && props.onDrill}>
-        <button
-          type="button"
-          class="atv-node-drill"
-          aria-label={language.t("orchestra.atlas.v2.enter.named", { name: props.node.title })}
-          title={language.t("orchestra.atlas.v2.enter.named", { name: props.node.title })}
-          onClick={() => props.onDrill?.(props.node.id)}
-        >
-          <Show when={props.presentation !== "list" && !spatial()}>{language.t("orchestra.atlas.v2.enter")}</Show>
-          <Icon name="arrow" />
-        </button>
-      </Show>
     </article>
   )
 }

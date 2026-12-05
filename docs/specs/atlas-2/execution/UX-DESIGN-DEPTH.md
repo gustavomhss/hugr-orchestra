@@ -1,5 +1,7 @@
 # Atlas — estudo aprofundado de experiência e direção visual
 
+> **Atualização de execução — 2026-12-05:** a implementação aprovada está qualificada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887). O [registro de implementação](UX-EXPERIENCE-IMPLEMENTATION.md) contém as seis frentes, 56/56 cenários de UI e cinco pareceres com fontes próprias. As descrições de proposta abaixo são o estudo histórico que orientou a entrega; aceite visual e limites de evidência permanecem explícitos.
+
 **Rodada 2 · 5 de dezembro de 2026 · Estudo concluído; proposta de design, sem implementação ou aceite visual.**
 
 ## 1. Direção recomendada
@@ -208,4 +210,5 @@ O aceite anterior permanece aberto. As metas de tarefa, desempenho e performance
 - [n8n — atalhos de canvas](https://github.com/n8n-io/n8n-docs/blob/main/docs/build/keyboard-shortcuts.md): comparação de navegação espacial. A semântica de edição de workflow não foi adotada para o Atlas.
 
 Os pareceres completos, mapa de tokens, prompts, hashes das imagens e desvios dos renders acompanham este estudo. Eles preservam a distinção entre observação do produto, leitura de código, proposta de design e conceito ilustrativo.
+
 

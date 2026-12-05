@@ -25,6 +25,7 @@ import type { AtlasWorkspaceAPI } from "./workspace-api"
 import { AtlasQueryArtifactControls } from "./query-artifact-controls"
 import { AtlasQueryLibrary } from "./query-library"
 import { saveInvestigation } from "./query-artifacts"
+import { atlasObjectLocation } from "./reading-location"
 import "./query-workspace.css"
 
 const MODES: readonly AtlasReadMode[] = ["facts", "dependents", "briefing", "verify"]
@@ -106,38 +107,54 @@ export function AtlasQueryWorkspace(props: {
       mode: MODES.includes(mode as AtlasReadMode) ? (mode as AtlasReadMode) : "facts",
     })
   })
-  createEffect(() => {
-    if (!props.active || props.route.query.saved) return
-    const id = props.route.query.execution
-    if (!id) return
-    const entry = history.get(id)
-    if (!entry) {
+  createEffect(on(
+    [() => props.active, () => props.route.query.saved, () => props.route.query.execution],
+    ([active, saved, id]) => {
+      if (!active || saved) return
+      // Returning from a source or the map resumes this result and its edited form.
+      // Re-hydration is only for a different execution selected through history.
+      if (state.result?.executionId === id) return
+      // A history destination owns the result. A response for the abandoned
+      // execution must not replace it just because Queries is still active.
+      request.query?.abort()
+      request.query = undefined
+      request.plan?.abort()
+      request.plan = undefined
+      setState({ planning: false, persisting: false, error: "", persistError: "", cancelled: false })
+      if (!id) {
+        setState({ result: undefined, savedId: "", status: "idle", plan: undefined, planAccepted: false })
+        return
+      }
+      const entry = history.get(id)
+      if (!entry) {
+        setState({
+          result: undefined,
+          savedId: "",
+          status: "unavailable",
+          error: language.t("orchestra.atlas.query.artifact.executionMissing"),
+        })
+        return
+      }
+      const stored = entry.document
       setState({
-        result: undefined,
-        savedId: "",
-        status: "unavailable",
-        error: language.t("orchestra.atlas.query.artifact.executionMissing"),
+        result: stored.result,
+        question: stored.question,
+        previous: stored.previous,
+        schemaVersion: stored.schemaVersion,
+        status: "ready",
+        savedId: entry.artifactId,
+        planAccepted: false,
+        maxDepth: stored.result.operation.maxDepth,
+        query: {
+          mode: MODES.includes(props.route.query.mode as AtlasReadMode)
+            ? props.route.query.mode as AtlasReadMode : stored.result.operation.mode,
+          scopeId: props.route.query.queryScope ?? stored.result.operation.scope,
+          text: props.route.query.queryText ?? stored.result.operation.verification?.target ?? stored.result.operation.text,
+        },
+        ...(stored.result.operation.verification ? { verification: stored.result.operation.verification } : {}),
       })
-      return
-    }
-    const stored = entry.document
-    setState({
-      result: stored.result,
-      question: stored.question,
-      previous: stored.previous,
-      schemaVersion: stored.schemaVersion,
-      status: "ready",
-      savedId: entry.artifactId,
-      planAccepted: false,
-      maxDepth: stored.result.operation.maxDepth,
-      query: {
-        mode: stored.result.operation.mode,
-        scopeId: stored.result.operation.scope,
-        text: stored.result.operation.verification?.target ?? stored.result.operation.text,
-      },
-      ...(stored.result.operation.verification ? { verification: stored.result.operation.verification } : {}),
-    })
-  })
+    },
+  ))
   createEffect(
     on([() => props.active, () => props.route.query.saved], ([active, id]) => {
       request.saved?.abort()
@@ -154,6 +171,17 @@ export function AtlasQueryWorkspace(props: {
     if (props.active && state.result) props.onRead?.(state.result)
   })
   const currentRead = () => props.workspace.manifest.manifestId
+  const objectLocation = (id: string) => atlasObjectLocation(
+    state.result?.manifest.manifestId, currentRead(), props.workspace.nodes.has(id),
+  )
+  const editedResult = () => {
+    const operation = state.result?.operation
+    if (!operation) return false
+    return state.query.mode !== operation.mode || state.query.scopeId !== operation.scope ||
+      state.query.text !== (operation.verification?.target ?? operation.text) ||
+      (operation.mode === "dependents" && state.maxDepth !== operation.maxDepth) ||
+      (operation.mode === "verify" && JSON.stringify({ ...state.verification, target: state.query.text }) !== JSON.stringify(operation.verification))
+  }
   const investigation = (): AtlasInvestigation | undefined =>
     state.result
       ? { schemaVersion: state.schemaVersion, question: state.question, result: state.result, previous: state.previous }
@@ -307,7 +335,7 @@ export function AtlasQueryWorkspace(props: {
       console.error("Atlas query failed", error)
       setState({ status: "error", error: language.t("orchestra.atlas.workspace.queryError") })
     } finally {
-      setState("persisting", false)
+      if (request.query === controller) setState("persisting", false)
     }
   }
 
@@ -570,6 +598,12 @@ export function AtlasQueryWorkspace(props: {
             >
               <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={retrySaved} />
             </Show>
+            <Show when={editedResult()}>
+              <p class="atq-notice" role="status" data-atlas-query-unexecuted>
+                <Icon name="info" />
+                {language.t("orchestra.atlas.query.editedResult")}
+              </p>
+            </Show>
             <AtlasReadAnswer
               query={state.query}
               scopes={[...props.workspace.nodes.values()].filter(
@@ -600,7 +634,8 @@ export function AtlasQueryWorkspace(props: {
                 const fact = captured && queryFacts(captured).find((row) => row.key === key)
                 if (captured && fact) props.onOpenFact(fact, captured)
               }}
-              onSelect={props.onSelect}
+              objectLocation={objectLocation}
+              onSelect={(id) => { if (objectLocation(id) === "available") props.onSelect(id) }}
               onOpenSource={props.onOpenSource}
             />
             <Show when={investigation()}>

@@ -9,11 +9,13 @@ import { AtlasFactReasoning } from "./fact-reasoning"
 import { FactConfidence } from "./fact-confidence"
 import { AtlasIdentityValue } from "./exploration-identity"
 import { RecordedContentNote } from "./knowledge-primitives"
+import type { AtlasObjectLocation } from "./reading-location"
 import "./knowledge.css"
 
 export function AtlasFactDetail(props: {
   fact: AtlasFact
   manifestId?: string
+  objectLocation?: AtlasObjectLocation
   onOpenSource: (source: AtlasSourceReference) => void
   onOpenObject: (id: string) => void
   onOpenFact?: (key: string) => void
@@ -35,6 +37,10 @@ export function AtlasFactDetail(props: {
       )}</span>
       <h2>{props.fact.claim}</h2>
       <RecordedContentNote content={{ text: props.fact.claim, origin: reference() }} />
+      <section>
+        <h3>{language.t("orchestra.atlas.workspace.factEvidence")}</h3>
+        <SourceLink source={reference()} onOpen={props.onOpenSource} />
+      </section>
       <FactConfidence fact={props.fact} />
       <p class="atv-fact-confidence-note">{language.t("orchestra.atlas.workspace.factConfidenceNote")}</p>
       <details class="atk-fact-help">
@@ -62,12 +68,15 @@ export function AtlasFactDetail(props: {
         <Btn
           label={language.t("orchestra.atlas.workspace.factLocate")}
           icon="atlas"
-          onClick={() => props.onOpenObject(props.fact.file)}
+          disabled={props.objectLocation !== "available"}
+          onClick={() => { if (props.objectLocation === "available") props.onOpenObject(props.fact.file) }}
         />
-      </section>
-      <section>
-        <h3>{language.t("orchestra.atlas.workspace.factEvidence")}</h3>
-        <SourceLink source={reference()} onOpen={props.onOpenSource} />
+        <Show when={props.objectLocation !== "available"}>
+          <p class="atv-note" data-atlas-location-unavailable={props.objectLocation ?? "incompatible-reading"}>
+            {language.t(props.objectLocation === "missing-object"
+              ? "orchestra.atlas.workspace.mapObjectMissing" : "orchestra.atlas.workspace.mapReadingMismatch")}
+          </p>
+        </Show>
       </section>
       <Show when={props.fact.provenance && Object.keys(props.fact.provenance).length}>
         <section>

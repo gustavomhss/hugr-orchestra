@@ -13,17 +13,12 @@ export async function exploreFactSource(h: CaptureHarness) {
   await page.keyboard.press("Enter")
   const inspector = h.surface("inspector")
   await expect(select).toHaveAttribute("aria-pressed", "true")
-  await expect(inspector).toHaveCount(0)
-  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
-  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
   await h.capture("map-selection", explorer)
-  if (h.variant.width < 680) {
-    await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
-    await expect(inspector).toHaveCount(0)
-    await expect(select).toBeFocused()
-  }
+  await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+  await expect(inspector).toHaveCount(0)
+  await expect(select).toBeFocused()
   const presentation = explorer.getByRole("group", { name: "Apresentação", exact: true })
   await presentation.getByRole("button", { name: "Lista", exact: true }).click()
   await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
@@ -52,7 +47,7 @@ export async function exploreFactSource(h: CaptureHarness) {
   await expect(select).toHaveAttribute("aria-pressed", "true")
   h.identities({
     scope: SYNTHETIC.scope,
-    object: h.variant.width < 680 ? null : SYNTHETIC.anchor,
+    object: null,
     target: SYNTHETIC.scope,
     impact: SYNTHETIC.anchor,
   })
@@ -201,17 +196,21 @@ export async function exploreFactSource(h: CaptureHarness) {
       }),
     )
   }
-  if (h.variant.width >= 1024) {
-    // The product must supply a readable relation and complete visible names.
+  if (await explorer.getAttribute("data-reading-layout") === "split") {
+    // Relation reading reveals both endpoints at the current readable scale.
+    // Peripheral objects remain in the pannable world; fitting every margin
+    // would undo the explicit zoom and camera contract of the reading mode.
     await expect(relationHeading).toBeInViewport({ ratio: 1 })
-    await expect.poll(async () => {
-      const source = (await mapNames()).find((card) => card.id === SYNTHETIC.component)
-      return source && { visible: source.visible, nameVisible: source.nameVisible, completeText: source.completeText }
-    }, { message: "Every text box of the relation source is complete and unobstructed" })
-      .toEqual({ visible: true, nameVisible: true, completeText: true })
-    await expect.poll(async () => (await mapNames()).filter((card) => card.visible && !card.nameVisible).map((card) => card.id), {
-      message: "The selected relation must not leave visible card fragments without their names",
-    }).toEqual([])
+    for (const id of [SYNTHETIC.component, SYNTHETIC.anchor]) {
+      await expect.poll(async () => {
+        const endpoint = (await mapNames()).find((card) => card.id === id)
+        return endpoint && {
+          completeCard: endpoint.completeCard, completePrimary: endpoint.completePrimary,
+          completeText: endpoint.completeText, unobstructed: endpoint.unobstructed,
+        }
+      }, { message: `Relation endpoint ${id} keeps its complete card, control and text unobstructed` })
+        .toEqual({ completeCard: true, completePrimary: true, completeText: true, unobstructed: true })
+    }
   }
   await test.info().attach(`atlas-map-relation-names-${h.variant.width}-${h.variant.theme}`, {
     body: JSON.stringify({
@@ -229,23 +228,21 @@ export async function exploreFactSource(h: CaptureHarness) {
     contentType: "application/json",
   })
   await h.capture("map-relation", h.surface("relation-inspector"))
-  if (h.variant.width < 680) {
-    await relationHeading.focus()
-    await page.keyboard.press("Escape")
-    await expect(relationInspector).toHaveCount(0)
-  }
+  await relationHeading.focus()
+  await page.keyboard.press("Escape")
+  await expect(relationInspector).toHaveCount(0)
   await select.focus()
   await page.keyboard.press("Space")
-  await expect(inspector).toHaveCount(0)
-  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
-  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: /^Fatos/ }).click()
   const panel = h.workspace.locator(".atw-inspector")
   const noAuthority = inspector.locator(`button[data-fact-key="${SYNTHETIC.noAuthority}"]`)
   await expect(noAuthority).toContainText("Autoridade não registrada")
   await expect(noAuthority).not.toContainText("Governante")
-  await expect(inspector.locator(`button[data-fact-key="${SYNTHETIC.staleNoDiff}"]`)).toContainText("Código alterado")
+  const changedSource = inspector.locator(`button[data-fact-key="${SYNTHETIC.staleNoDiff}"]`)
+  await expect(changedSource).toContainText("Atualização da fonte")
+  await expect(changedSource).toContainText("Alterado")
+  await expect(changedSource).toContainText("Sem prova registrada")
   await noAuthority.click()
   const unclassifiedDetail = panel.locator(`[data-fact-detail="${SYNTHETIC.noAuthority}"]`)
   await expect(unclassifiedDetail).toContainText("Autoridade não registrada")
@@ -272,7 +269,11 @@ export async function exploreFactSource(h: CaptureHarness) {
   await inspector.getByRole("button", { name: /^Fatos/ }).click()
   await inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`).click()
   await h.panelChrome("fact-reopen-before-capture")
-  await fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true }).click()
+  const sourceOpener = fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })
+  await sourceOpener.focus()
+  await expect(sourceOpener).toBeInViewport({ ratio: 1 })
+  const factScrollTop = await panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)
+  await sourceOpener.click()
   await expect(panel.locator("code[data-source-path]")).toHaveText(SYNTHETIC.anchor)
   await h.panelChrome("source-open-before-capture")
   await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBe(0)
@@ -286,8 +287,9 @@ export async function exploreFactSource(h: CaptureHarness) {
   await page.goBack()
   await expect(fact).toBeVisible()
   await h.panelChrome("history-back-fact-before-capture")
-  await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBe(0)
-  await expect(fact.getByRole("heading", { level: 2 })).toBeInViewport({ ratio: 1 })
+  await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBeCloseTo(factScrollTop, 0)
+  await expect(sourceOpener).toBeFocused()
+  await expect(sourceOpener).toBeInViewport({ ratio: 1 })
   await page.goForward()
   await expect(panel.locator("code[data-source-path]")).toHaveText(SYNTHETIC.anchor)
   await h.panelChrome("history-forward-source-before-capture")
@@ -296,6 +298,10 @@ export async function exploreFactSource(h: CaptureHarness) {
   await expect(panel.getByRole("heading", { name: "Arquivo atual do projeto", exact: true })).toBeVisible()
   h.identities({ sourceRevision: SYNTHETIC.head, sourceRead: SYNTHETIC.manifest, target: SYNTHETIC.scope })
   await h.capture("source-current-file", panel)
+  await panel.getByRole("button", { name: "Voltar para a afirmação", exact: true }).click()
+  await expect(fact).toBeVisible()
+  h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, sourceRead: null })
+  await expect(fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })).toBeFocused()
   await h.closePanel()
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: "Resumo", exact: true }).click()
@@ -309,6 +315,7 @@ export async function exploreFactSource(h: CaptureHarness) {
   })
   await expect(ownershipTitle).toBeInViewport({ ratio: 1 })
   await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+  await expect(ownership.getByRole("button", { name: "Código desta tela do Atlas", exact: true })).toBeVisible()
   const ownershipScope = ownership.getByRole("combobox", { name: "Escopo", exact: true })
   await ownershipScope.selectOption(SYNTHETIC.scope)
   await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
@@ -420,8 +427,11 @@ export async function knowledgeSurfaces(h: CaptureHarness) {
   await h.capture("memory-checkpoint", memory)
   const panel = h.workspace.locator(".atw-inspector")
   const returnToMemory = async (resumeEvent: string) => {
-    if (h.variant.width > 700) return
-    // Narrow preparation temporarily owns the content area; close it before using the retained reader.
+    // The effective workspace width determines whether preparation owns the
+    // content area. Observe that layout instead of assuming a viewport cutoff.
+    const exclusive = await h.workspace.locator(".atw-layout.has-panel > .atw-content")
+      .evaluate((element) => getComputedStyle(element).display === "none")
+    if (!exclusive) return
     await expect(memory).toBeHidden()
     await h.closePanel()
     await expect(memory.getByRole("button", { name: "Ver prévia deste checkpoint", exact: true })).toBeFocused()

@@ -51,11 +51,33 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     await expect(memory.getByText("Checkpoint history", { exact: true })).toBeVisible()
     await h.capture("english-default-memory-checkpoint", memory)
 
+    await h.go("explore", { surface: "map", object: SYNTHETIC.anchor })
+    const explorer = h.surface("explorer")
+    const reader = h.surface("inspector")
+    await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
+    await expect(reader).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+    await expect(explorer.getByRole("searchbox", { name: "Search in atlas", exact: true })).toBeEditable()
+    await expect(reader.getByRole("heading", { name: "Purpose", exact: true })).toBeVisible()
+    await expect(reader.getByRole("heading", { name: "Work context", exact: true })).toHaveText("Work context")
+    await h.capture("english-default-map", explorer)
+    await explorer.getByRole("button", { name: "Read selected object", exact: true }).focus()
+    await page.keyboard.press("Enter")
+    await expect(reader.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeFocused()
+    await reader.getByRole("button", { name: "Close object details", exact: true }).click()
+    await expect(reader).toHaveCount(0)
+    await explorer.getByRole("group", { name: "Presentation", exact: true }).getByRole("button", { name: "List", exact: true }).click()
+    await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
+    await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`).click()
+    await expect(reader).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+    await h.capture("english-default-list", explorer)
+
     await h.go("ownership", { own: SYNTHETIC.anchor })
     const ownership = h.surface("ownership-document")
     await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
     await expect(ownership.getByRole("combobox", { name: "Scope", exact: true })).toHaveValue(SYNTHETIC.anchor)
     await expect(ownership.locator(".atv-ownership-path")).toHaveText(SYNTHETIC.anchor)
+    await expect(ownership.getByRole("button", { name: "Code for this Atlas view", exact: true })).toBeVisible()
+    await h.capture("english-default-ownership-identity", ownership)
     await ownership.getByRole("button", { name: "Prepare local files", exact: true }).click()
     const preview = h.surface("host-preparation")
     const nextAction = preview.getByRole("button", { name: "View next action", exact: true })
@@ -161,6 +183,8 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     h.healthy([
       "english-default-memory",
       "english-default-memory-checkpoint",
+      "english-default-map",
+      "english-default-list",
       "english-default-ownership-preview",
       "english-default-activity",
     ])

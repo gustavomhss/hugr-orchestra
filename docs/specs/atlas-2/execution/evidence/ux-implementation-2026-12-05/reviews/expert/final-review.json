@@ -1,0 +1,127 @@
+{
+  "profile": "Experienced user: investigation, simplicity and efficiency",
+  "phase": "final scoped visual review",
+  "status": "PROFILE_REVIEW_COMPLETE_NO_OPEN_FINDINGS",
+  "renderedSource": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+  "run": 47562972043,
+  "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+  "gallery": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4-gallery.json",
+  "archive": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4.zip",
+  "archive_sha256": "e7d8de1767dc70530c11b5fcb69eb8e7907a5af4b144a81d499895ba1ee8186c",
+  "groupOutcome": {
+    "passed": 18,
+    "failed": 3,
+    "allPassed": false
+  },
+  "continuityOutcome": {
+    "passed": 14,
+    "failed": 0,
+    "basis": "Coordinator report; the specific query and A/B/C cases are expected in the inspected gallery."
+  },
+  "imagesPersonallyViewed": [
+    {
+      "index": 46,
+      "name": "atlas-v2-synthetic-compact-comparative-list-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/atlas-v2-synthetic-compact-comparative-list-390-light.png",
+      "sha256": "f2c35b7ffe272fbc61290368fc4c89547add0cc9f26b08fef9d9c407a3e9c148",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium",
+      "test_title": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "30cc5e22400e7aec6d4c-31d752df7f7272c66e47",
+      "hashIndependentlyVerified": true,
+      "sameBytesAsSource4": true
+    },
+    {
+      "index": 38,
+      "name": "atlas-v2-synthetic-compact-comparative-list-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-compact-comparative-list-1440-light.png",
+      "sha256": "4badfa7a2fc2f5758f484f30c904632e6b7af9629a294cafd4ba16c6faa408ea",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium",
+      "test_title": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "30cc5e22400e7aec6d4c-4776f84bc3605ac7de3a",
+      "hashIndependentlyVerified": true,
+      "sameBytesAsSource4": true
+    },
+    {
+      "index": 15,
+      "name": "atlas-v2-synthetic-continuity-preview-a-target-b-read-c-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-fa34e-eading-C-production-channel-chromium/atlas-v2-synthetic-continuity-preview-a-target-b-read-c-1440-light.png",
+      "sha256": "87f46ac73a475723bcf46237b2c644278b36f6c17d4df976e38edd7da762435a",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-fa34e-eading-C-production-channel-chromium",
+      "test_title": "Atlas distinguishes preview A, next target B and current reading C @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-db6bb7219c22a901d76d",
+      "hashIndependentlyVerified": true,
+      "sameBytesAsSource4": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXP-01",
+      "status": "CLOSED_VISUALLY",
+      "basis": "Personally viewed source5 List390 original PNG",
+      "evidence": "f2c35b7ffe272fbc61290368fc4c89547add0cc9f26b08fef9d9c407a3e9c148",
+      "summary": "Relationship direction is fully visible, followed by counts and coverage."
+    },
+    {
+      "id": "EXP-02",
+      "status": "CLOSED_SOURCE_AND_REMOTE_TEST",
+      "basis": "Singular/plural implementation and assertion documented in round3; source5 query continuity case expected.",
+      "testId": "bb6b21477a10fe0ac479-2124d760555691c1b707",
+      "testTitle": "Atlas keeps the executed query and edited form through semantic map navigation @production-channel",
+      "limitation": "The final query screenshot was not reopened; it is scrolled to the result and does not show the depth selector. No personal visual claim about the phrase."
+    },
+    {
+      "id": "OBS-01",
+      "status": "NONBLOCKING_TRADEOFF",
+      "basis": "Visual judgment",
+      "summary": "The narrow List contextual header consumes substantial first-viewport height; readable rows remain. No new requirement."
+    }
+  ],
+  "sharedDefectsConfirmed": [
+    {
+      "id": "List overlap",
+      "status": "CLOSED_IN_REVIEWED_COMPOSITION",
+      "evidence": "4badfa7a2fc2f5758f484f30c904632e6b7af9629a294cafd4ba16c6faa408ea",
+      "observation": "Three independent object rows and Consumers below atlas.tsx."
+    },
+    {
+      "id": "FC-01 preparation panel extension",
+      "status": "CLOSED_IN_REVIEWED_COMPOSITION",
+      "evidence": "87f46ac73a475723bcf46237b2c644278b36f6c17d4df976e38edd7da762435a",
+      "observation": "Camera controls and relationship footer remain in separate rows while preparation is open."
+    }
+  ],
+  "visualConclusions": [
+    "A/B/C retain distinguishable names and visual locations.",
+    "The final three PNGs are byte-identical to the previously inspected source4 versions and were personally reopened.",
+    "No new blocking visual finding within this profile."
+  ],
+  "globalGate": "PENDING_NOT_APPROVED_BY_THIS_REVIEW",
+  "globalGateContext": "The group remains 18 passed / 3 failed. The two inspected List PNGs belong to unexpected parent tests. Coordinator identifies remaining focus and source-return-after-pan issues.",
+  "ownerVisualAcceptance": "NOT_GRANTED",
+  "localProductExecution": false,
+  "localTestsRun": false,
+  "productFilesEdited": false,
+  "taskResults": {
+    "timed": false,
+    "humanParticipant": false,
+    "T1": null,
+    "T2": null
+  },
+  "remainingProfileEvidence": [],
+  "futureSourceCaveat": "Coordinator reports source6 has identical product files and only C1 test changes. Future trigger-return changes are outside these screenshots; this review does not claim visual observation of an unrendered source.",
+  "previousReports": [
+    "round-1-review.md",
+    "round-1-review.json",
+    "round-3-review.md",
+    "round-3-review.json"
+  ]
+}

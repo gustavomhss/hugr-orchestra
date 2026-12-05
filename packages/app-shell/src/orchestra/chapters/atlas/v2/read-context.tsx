@@ -1,17 +1,32 @@
 import { For, Show } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import type { AtlasFact } from "../atlas-model"
-import { knowledgeAuthorityLabel } from "./knowledge-data"
 import { FactConfidence } from "./fact-confidence"
 import { Icon } from "../kit/chips"
 import type { AtlasIconName } from "../kit/icons"
-import type { AtlasExplorerNode, AtlasOwnerDeclaration, AtlasReadView, AtlasSourceReference } from "./types"
+import type { AtlasCoverageView, AtlasExplorerNode, AtlasOwnerDeclaration, AtlasReadView, AtlasSourceReference } from "./types"
 
 const KINDS = {
   repo: "orchestra.atlas.v2.kind.repo",
   unit: "orchestra.atlas.v2.kind.unit",
   directory: "orchestra.atlas.v2.kind.directory",
   file: "orchestra.atlas.v2.kind.file",
+} as const
+
+const SOURCE_KINDS = {
+  code: "orchestra.atlas.v2.reader.source.code",
+  knowledge: "orchestra.atlas.v2.reader.source.knowledge",
+  ownership: "orchestra.atlas.v2.reader.source.ownership",
+  policy: "orchestra.atlas.v2.reader.source.policy",
+  manifest: "orchestra.atlas.v2.reader.source.manifest",
+} as const
+
+const SOURCE_ICONS = {
+  code: "code",
+  knowledge: "fact",
+  ownership: "agents",
+  policy: "shield",
+  manifest: "atlas",
 } as const
 
 const COVERAGE = {
@@ -64,20 +79,25 @@ export function SourceLink(props: { source: AtlasSourceReference; onOpen: (sourc
     <button
       type="button"
       class="atv-source"
+      data-atlas-source-id={props.source.id}
+      data-source-kind={props.source.kind}
       title={props.source.path ?? props.source.label}
       aria-label={language.t("orchestra.atlas.v2.source.open", { name: props.source.label })}
       onClick={() => props.onOpen(props.source)}
     >
-      <Icon name={props.source.kind === "code" ? "code" : "fact"} />
+      <Icon name={props.source.kind ? SOURCE_ICONS[props.source.kind] : "fact"} />
       <span>
         <strong>{label()}</strong>
+        <span class="atv-source-details">
+          <Show when={props.source.kind}>{(kind) => <span>{language.t(SOURCE_KINDS[kind()])}</span>}</Show>
+          <Show when={props.source.revision}>
+            <code class="atv-source-revision">{props.source.revision?.slice(0, 10)}</code>
+          </Show>
+        </span>
         <Show when={context()}>
           <code class="atv-source-context">{context()}</code>
         </Show>
       </span>
-      <Show when={props.source.revision}>
-        <code class="atv-source-revision">{props.source.revision?.slice(0, 10)}</code>
-      </Show>
       <Icon name="arrow" />
     </button>
   )
@@ -93,6 +113,32 @@ export function SourceList(props: {
       <For each={props.sources} fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.sources.empty")}</p>}>
         {(source) => <SourceLink source={source} onOpen={props.onOpen} />}
       </For>
+    </div>
+  )
+}
+
+export function RelationCoverage(props: { coverage: AtlasCoverageView; compact?: boolean }) {
+  const language = useLanguage()
+  return (
+    <div
+      class="atv-relation-coverage"
+      classList={{ "atv-map-coverage-state": props.compact }}
+      data-atlas-relation-coverage={props.coverage.classification}
+    >
+      <div class="atv-relation-coverage-label">
+        <Icon name={props.coverage.classification === "complete" ? "info" : "warning"} />
+        <span>{language.t(props.compact ? "orchestra.atlas.exploration.relations.title" : "orchestra.atlas.v2.reader.relations.population")}</span>
+        <strong>{language.t(COVERAGE[props.coverage.classification])}</strong>
+      </div>
+      <Show when={!props.compact}>
+        <p>{language.t(
+          props.coverage.classification === "complete"
+            ? "orchestra.atlas.v2.reader.relations.complete"
+            : props.coverage.classification === "partial"
+              ? "orchestra.atlas.exploration.coverage.partialKnown"
+              : "orchestra.atlas.exploration.coverage.unknownKnown",
+        )}</p>
+      </Show>
     </div>
   )
 }
@@ -204,10 +250,11 @@ export function OwnerRead(props: {
                       <button
                         type="button"
                         class="atv-inline-icon"
+                        data-atlas-source-id={source().id}
                         aria-label={language.t("orchestra.atlas.v2.source.open", { name: source().label })}
                         onClick={() => props.onOpenSource(source())}
                       >
-                        <Icon name="external" />
+                        <Icon name="fact" />
                       </button>
                     )}
                   </Show>
@@ -231,10 +278,11 @@ export function OwnerRead(props: {
                       <button
                         type="button"
                         class="atv-inline-icon"
+                        data-atlas-source-id={source().id}
                         aria-label={language.t("orchestra.atlas.v2.source.open", { name: source().label })}
                         onClick={() => props.onOpenSource(source())}
                       >
-                        <Icon name="external" />
+                        <Icon name="fact" />
                       </button>
                     )}
                   </Show>
@@ -265,14 +313,10 @@ export function FactList(props: { facts?: readonly AtlasFact[]; onOpen: (key: st
                 aria-label={language.t("orchestra.atlas.v2.fact.open", { claim: fact.claim })}
               >
                 <span class="atv-fact-heading">
-                  <span class="atv-fact-authority">
-                    {fact.tier}
-                    <span>{language.t(knowledgeAuthorityLabel(fact))}</span>
-                  </span>
+                  <span class="atv-fact-claim">{fact.claim}</span>
                   <Icon name="arrow" />
                 </span>
-                <span class="atv-fact-claim">{fact.claim}</span>
-                <FactConfidence fact={fact} compact />
+                <FactConfidence fact={fact} />
                 <span class="atv-fact-source">
                   <Icon name="code" />
                   <code>{fact.file}</code>

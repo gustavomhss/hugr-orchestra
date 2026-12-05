@@ -35,11 +35,12 @@ import { AtlasMemoryWorkspace, type AtlasResumeSelection } from "./memory-worksp
 import { AtlasActivityWorkspace } from "./activity-workspace"
 import { AtlasOperationsWorkspace } from "./operations-workspace"
 import { AtlasFactDetail } from "./fact-detail"
-import type { ExplorerViewport } from "./exploration"
+import type { ExplorerReaderState, ExplorerViewport } from "./exploration"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { createWorkspaceModel, nativeOwnershipDocument } from "./model"
-import { enterScope, investigationHref, investigationState, selectObject } from "./state"
+import { enterScope, investigationHref, investigationState, replaceExplorerSelection, selectObject } from "./state"
 import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
+import { atlasObjectLocation } from "./reading-location"
 
 type Workspace = NonNullable<ReturnType<typeof createWorkspaceModel>>
 type AtlasWorkspaceContentProps = AtlasViewProps & {
@@ -58,7 +59,11 @@ type AtlasWorkspaceContentProps = AtlasViewProps & {
   preparation?: AtlasHostPrepareInput
   api: AtlasWorkspaceAPI
   viewportCache: Map<string, ExplorerViewport>
+  readerStateCache: Map<string, ExplorerReaderState>
   onSelect: (id: string) => void
+  originName?: string
+  onReturnToOrigin: () => void
+  onSearchRepository: (query: string) => void
   onOpenSource: (source: AtlasSourceReference) => void
   onOpenFact: (key: string, observed?: AtlasModel) => void
   onOpenQueryFact: ComponentProps<typeof AtlasQueryWorkspace>["onOpenFact"]
@@ -107,6 +112,15 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
   }
   return (
     <div class="atw-content">
+      <Show when={props.exploring() && props.surface() === "map" && props.originName}>
+        <nav class="atw-origin-return" aria-label={language.t("orchestra.atlas.workspace.origin")}>
+          <Btn
+            icon="back"
+            label={language.t("orchestra.atlas.workspace.returnTo", { name: props.originName ?? "" })}
+            onClick={props.onReturnToOrigin}
+          />
+        </nav>
+      </Show>
       <Show when={props.exploring() && props.surface() !== "knowledge" && props.surface() !== "map"}>
         <nav
           ref={bindPerspectives}
@@ -382,9 +396,16 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
                 <AtlasFactDetail
                   fact={fact()}
                   manifestId={props.current().manifest.manifestId}
+                  objectLocation={atlasObjectLocation(
+                    props.route.query.factRead ?? props.current().manifest.manifestId,
+                    props.current().manifest.manifestId, props.current().nodes.has(fact().file),
+                  )}
                   onOpenSource={props.onOpenSource}
                   onOpenFact={props.onOpenFact}
-                  onOpenObject={props.onSelect}
+                  onOpenObject={(id) => {
+                    if (atlasObjectLocation(props.route.query.factRead ?? props.current().manifest.manifestId, props.current().manifest.manifestId, props.current().nodes.has(id)) === "available")
+                      props.onSelect(id)
+                  }}
                 />
               )}
             </Show>
@@ -398,8 +419,12 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
               catalogEdges={props.current().catalog.edges}
               getDetail={props.current().detail}
               viewportCache={props.viewportCache}
+              readerStateCache={props.readerStateCache}
               relationSelection={props.route.query.relation}
-              onSelectRelation={(id) => atlas.setQuery({ relation: id, object: undefined })}
+              requestedObjectId={props.panel() ? undefined : props.route.query.object}
+              onSelectRelation={(id) => atlas.setQuery(
+                { relation: id, object: undefined }, replaceExplorerSelection(props.route, props.panel()),
+              )}
               detailLevel={
                 props.route.query.mapDetail === "overview"
                   ? "overview"
@@ -416,10 +441,11 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
               filter={props.route.query.mapFilter ?? ""}
               presentation={props.route.query.mapMode === "list" ? "list" : "map"}
               onChangeFilter={(filter) => atlas.setQuery({ mapFilter: filter }, true)}
-              onChangePresentation={(presentation) => atlas.setQuery({ mapMode: presentation })}
-              onSelect={(id) => atlas.go(selectObject(props.route, id))}
+              onChangePresentation={(presentation) => atlas.setQuery({ mapMode: presentation }, true)}
+              onSearchRepository={props.onSearchRepository}
+              onSelect={(id) => atlas.go(selectObject(props.route, id), replaceExplorerSelection(props.route, props.panel()))}
               onDrill={(id) => atlas.go(enterScope(props.route, id))}
-              onClearSelection={() => atlas.go(selectObject(props.route, undefined))}
+              onClearSelection={() => atlas.go(selectObject(props.route, undefined), true)}
               onBack={
                 space().breadcrumbs.length > 1
                   ? () => atlas.go(enterScope(props.route, space().breadcrumbs[space().breadcrumbs.length - 2].id))

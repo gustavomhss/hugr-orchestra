@@ -119,13 +119,25 @@ export function selectObject(route: AtlasRoute, id: string | undefined) {
   })
 }
 
+// Scanning objects is one reading step only while the same Explorer is visible.
+// Entering from a query, source, comparison or another scope still creates an origin.
+export function replaceExplorerSelection(route: AtlasRoute, panelOpen: boolean) {
+  return (
+    !panelOpen &&
+    ["explore", "unit"].includes(route.view) &&
+    (!route.query.surface || route.query.surface === "map") &&
+    route.query.corpus !== "genesis" &&
+    !!(route.query.object || route.query.relation)
+  )
+}
+
 export function enterScope(route: AtlasRoute, id: string) {
-  const state = investigationState(route)
   return investigationHref(route, "explore", {
     scope: id,
     object: undefined,
     relation: undefined,
-    target: route.query.prepare ? state.preparationTarget : id,
+    // Presence of target records an explicit choice. The default follows scope.
+    target: route.query.target,
     prepare: route.query.prepare,
     preparedRead: route.query.preparedRead,
   })
@@ -135,7 +147,7 @@ export function prepareContext(route: AtlasRoute, manifestId?: string) {
   const state = investigationState(route)
   return atlasHref(route.view, route.param, {
     ...route.query,
-    target: state.preparationTarget,
+    target: route.query.target,
     prepare: route.query.prepare ?? state.preparationTarget,
     preparedRead: route.query.preparedRead ?? manifestId,
     preparationOpen: "1",

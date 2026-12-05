@@ -149,34 +149,55 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           const bar = root.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
           const area = main.getBoundingClientRect()
           const bounds = active.getBoundingClientRect()
-          const top = bar?.contains(active) ? area.top : Math.max(area.top, bar?.getBoundingClientRect().bottom ?? area.top)
-          const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
-          return (
-            bounds.width > 0 &&
-            bounds.height > 0 &&
-            bounds.top >= top - 1 &&
-            bounds.bottom <= Math.min(area.bottom, innerHeight) + 1 &&
-            !!hit &&
-            active.contains(hit)
-          )
+          const clip = {
+            left: Math.max(0, area.left), right: Math.min(innerWidth, area.right),
+            top: bar?.contains(active) ? Math.max(0, area.top) : Math.max(0, area.top, bar?.getBoundingClientRect().bottom ?? area.top),
+            bottom: Math.min(area.bottom, innerHeight),
+          }
+          for (let parent = active.parentElement; parent; parent = parent.parentElement) {
+            const style = getComputedStyle(parent)
+            const rect = parent.getBoundingClientRect()
+            if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+              clip.left = Math.max(clip.left, rect.left)
+              clip.right = Math.min(clip.right, rect.right)
+            }
+            if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+              clip.top = Math.max(clip.top, rect.top)
+              clip.bottom = Math.min(clip.bottom, rect.bottom)
+            }
+          }
+          const tabs = active.closest(".atv-inspector-body")?.querySelector<HTMLElement>(".atv-inspector-tabs")
+          if (tabs && !tabs.contains(active) && tabs.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING)
+            clip.top = Math.max(clip.top, tabs.getBoundingClientRect().bottom)
+          const visibleTop = Math.max(clip.top, bounds.top)
+          const visibleBottom = Math.min(clip.bottom, bounds.bottom)
+          const oversizedFact = active.hasAttribute("data-fact-key") && bounds.height > clip.bottom - clip.top
+          const vertical = oversizedFact
+            ? visibleBottom - visibleTop >= Math.min(44, clip.bottom - clip.top)
+            : bounds.top >= clip.top - 1 && bounds.bottom <= clip.bottom + 1
+          const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (visibleTop + visibleBottom) / 2)
+          return bounds.width > 0 && bounds.height > 0 && clip.bottom > clip.top &&
+            bounds.left >= clip.left - 1 && bounds.right <= clip.right + 1 && vertical && !!hit && active.contains(hit)
         }),
       )
       .toBe(true)
   }
-  async function capture(name: string, target: Locator) {
+  async function capture(name: string, target: Locator, options: { preserveViewport?: boolean; reviewViewport?: boolean } = {}) {
     await expect(target).toBeVisible()
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // Other document surfaces retain their reading frame. Map geometry belongs
     // to its camera and is never repaired by the capture helper.
-    const framedPanel = await target.evaluate((element) => {
+    const framing = await target.evaluate((element, options) => {
       // Panel position belongs to the product. Never repair it while capturing.
-      if (element.closest(".atw-inspector")) return true
-      if (element.closest('[data-atlas-v2="explorer"][data-presentation="map"]')) return false
+      if (element.closest(".atw-inspector")) return "product-panel-position"
+      if (options.reviewViewport) return "detail-framed-for-review"
+      if (options.preserveViewport) return "landing-viewport-preserved"
+      if (element.closest('[data-atlas-v2="explorer"][data-presentation="map"]')) return "map-camera-preserved"
       const heading = element.querySelector("h1, h2, h3") ?? element
       heading.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
-      return false
-    })
-    if (framedPanel) await panelChrome(`capture:${name}`)
+      return "document-heading-framed"
+    }, options)
+    if (framing === "product-panel-position") await panelChrome(`capture:${name}`)
     const layout = await page.evaluate(() => {
       const root = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
       if (!(root instanceof HTMLElement)) throw new Error("Atlas workspace is not mounted")
@@ -304,7 +325,8 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       url: url.pathname + url.search,
       viewport: variant,
       provenance: "synthetic-ui-fixture",
-      catalogManifestId: SYNTHETIC.manifest,
+      framing,
+      catalogManifestId: await workspace.getAttribute("data-manifest-id"),
       identities: Object.fromEntries(url.searchParams),
       layout,
       geometryViolations: captureViolations,

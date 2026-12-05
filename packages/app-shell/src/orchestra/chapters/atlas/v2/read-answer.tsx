@@ -24,6 +24,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
   let modeField: HTMLSelectElement | undefined
   let resultHeading: HTMLHeadingElement | undefined
   let focusAfterRead = false
+  const location = (id: string) => props.objectLocation?.(id) ?? "incompatible-reading"
   const editor = () => {
     const result = props.result
     return (
@@ -269,7 +270,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
                 <option value="all">{language.t("orchestra.atlas.query.depthAll")}</option>
                 <For each={[1, 2, 3, 5]}>
                   {(value) => (
-                    <option value={value}>{language.t("orchestra.atlas.query.depthValue", { depth: value })}</option>
+                    <option value={value}>{language.plural("orchestra.atlas.query.depthValue", value, { count: value })}</option>
                   )}
                 </For>
               </select>
@@ -394,9 +395,20 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
                     <span>{result().objects.length}</span>
                   </div>
                   <For each={result().objects}>
-                    {(node) => (
+                    {(node, index) => (
                       <div class="atw-impact-result">
-                        <ExplorerNodeCard node={node} onSelect={props.onSelect} />
+                        <ExplorerNodeCard
+                          node={node}
+                          disabled={location(node.id) !== "available"}
+                          describedBy={location(node.id) !== "available" ? `${formId}-location-${index()}` : undefined}
+                          onSelect={(id) => { if (location(id) === "available") props.onSelect(id) }}
+                        />
+                        <Show when={location(node.id) !== "available"}>
+                          <p class="atv-note" id={`${formId}-location-${index()}`} data-atlas-location-unavailable={location(node.id)}>
+                            {language.t(location(node.id) === "missing-object"
+                              ? "orchestra.atlas.workspace.mapObjectMissing" : "orchestra.atlas.workspace.mapReadingMismatch")}
+                          </p>
+                        </Show>
                         <Show when={result().paths?.find((item) => item.objectId === node.id)}>
                           {(witness) => (
                             <details class="atw-dependency-path">

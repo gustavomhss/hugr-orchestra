@@ -4,7 +4,7 @@ import { modalActive } from "@/utils/modal-active"
 import { nudge, wheelFactor } from "../../../relay/geometry"
 import type { View } from "../../../relay/geometry"
 import { nextExplorerNode } from "./exploration"
-import { EXPLORER_NODE_WIDTH, fitExplorerView, layoutExplorerNodes, zoomExplorerAt } from "./exploration-layout"
+import { EXPLORER_NODE_WIDTH, fitExplorerView, layoutExplorerNodes, readingExplorerView, zoomExplorerAt } from "./exploration-layout"
 import type { ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
 import { elementVerticalScale } from "./workspace-panel-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
@@ -40,6 +40,7 @@ export function createExplorerMap(input: {
     panning: false,
     viewportHeight: 0,
     contained: true,
+    narrow: false,
     inspectorInset: undefined as number | undefined,
     inspectorHeight: undefined as number | undefined,
   })
@@ -56,6 +57,7 @@ export function createExplorerMap(input: {
   let frame = 0
   let focusFrame = 0
   let key = ""
+  let locationKey = ""
   let layoutKey = ""
   let layout = layoutExplorerNodes([], [])
   let previousNodes = ""
@@ -67,19 +69,26 @@ export function createExplorerMap(input: {
   let pendingReveal: readonly string[] | undefined
   let initial = true
   let manual = false
+  let readingCamera: View | undefined
   let inspectorFocusOrigin: Element | null | undefined
   let pendingInspectorFocus = false
+  let pendingExplorerFocus: (() => void) | undefined
+  let returningFocus = false
   let drag: { pointer: number; x: number; y: number; camera: View; moved: boolean } | undefined
   let suppressClick = false
 
   function remember() {
     if (!key || (!view.ready && !pendingRestore)) return cache.get(key)
     if (pendingRestore && !view.ready) return pendingRestore
+    if (input.presentation() === "list" && (!viewport?.isConnected || !viewport.clientWidth || !viewport.clientHeight))
+      return pendingRestore ?? cache.get(key)
     const saved: ExplorerViewport = {
       detailLevel: input.detailLevel(),
       pages: { ...input.pages() },
       scroll: { consumers: 0, inside: 0, dependencies: 0 },
       camera: { ...view.camera },
+      readingCamera: readingCamera ? { ...readingCamera } : undefined,
+      manualCamera: manual,
       selection: input.selection(),
       canvasScroll: input.presentation() === "list" ? viewport?.scrollTop : 0,
       canvasScrollLeft: input.presentation() === "list" ? viewport?.scrollLeft : 0,
@@ -87,6 +96,13 @@ export function createExplorerMap(input: {
     cache.set(key, saved)
     if (cache.size > 80) cache.delete(cache.keys().next().value!)
     return saved
+  }
+
+  function restoreListScroll() {
+    if (input.presentation() !== "list" || !pendingRestore || !viewport?.isConnected || !viewport.clientWidth || !viewport.clientHeight) return
+    viewport.scrollTop = pendingRestore.canvasScroll ?? 0
+    viewport.scrollLeft = pendingRestore.canvasScrollLeft ?? 0
+    pendingRestore = undefined
   }
 
   function selectedTargets() {
@@ -110,7 +126,7 @@ export function createExplorerMap(input: {
     const bounds = viewport.getBoundingClientRect()
     const sx = bounds.width / size.w || 1
     const sy = bounds.height / size.h || 1
-    root?.querySelectorAll<HTMLElement>(".atv-explorer-bar, .atv-map-toolbar, .atv-map-pagination, .atv-map-controls, .atv-map-camera, .atv-map-footer").forEach((element) => {
+    root?.querySelectorAll<HTMLElement>(".atv-explorer-bar, .atv-map-toolbar, .atv-map-pagination, .atv-map-controls, .atv-map-camera, .atv-map-footer, .atv-reader-entry").forEach((element) => {
       const box = element.getBoundingClientRect()
       if (!box.width || !box.height || box.bottom <= bounds.top || box.top >= bounds.bottom || box.right <= bounds.left || box.left >= bounds.right) return
       if (box.top < bounds.top + 140 * sy) inset.top = Math.max(inset.top, (box.bottom - bounds.top) / sy + 16)
@@ -141,6 +157,7 @@ export function createExplorerMap(input: {
 
   function setCamera(camera: View, user = false) {
     setView("camera", camera)
+    if (camera.k >= 1) readingCamera = { ...camera }
     if (user) {
       manual = true
       pendingReveal = undefined
@@ -169,39 +186,13 @@ export function createExplorerMap(input: {
     manual = false
     initial = false
     pendingReveal = undefined
-  }
-
-  function inspectionCamera(ids: readonly string[], area: ReturnType<typeof freeFrame>, scale = 1): View | undefined {
-    if (ids.length !== 1 || ids[0] !== input.selection() || input.selectedRelation()
-      || !view.positions.some((node) => node.id === ids[0])) return
-    const consumers = new Set(input.relations().filter((edge) => edge.relation === "depends-on" && edge.to === ids[0]).map((edge) => edge.from))
-    const context = view.positions.filter((node) => node.id === ids[0] || consumers.has(node.id)).map((node) => node.id)
-    if (context.length < 2) return
-    // Direct entry and later inspection use the same real, present consumers.
-    // The viewport insets already supply breathing room around these bounds.
-    const content = contentBounds(context, { x: 0, y: 0 })
-    const fitted = fitExplorerView(content, area.size, area.inset)
-    if (fitted.k < 0.65) return
-    const k = Math.min(fitted.k, Math.max(0.65, scale))
-    return {
-      k,
-      x: area.inset.left + (area.size.w - area.inset.left - area.inset.right - content.w * k) / 2 - content.x * k,
-      y: area.inset.top + (area.size.h - area.inset.top - area.inset.bottom - content.h * k) / 2 - content.y * k,
-    }
+    remember()
   }
 
   function reveal(ids: readonly string[]) {
     const area = freeFrame()
     const targets = view.positions.filter((node) => ids.includes(node.id))
     if (!area.usable) return
-    if (input.inspecting() && !manual) {
-      const fitted = fitExplorerView({ x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }, area.size, area.inset)
-      // Keep small graphs readable beside the drawer instead of clipping their
-      // context to reveal one object. A manual camera keeps its chosen scale.
-      if (fitted.k >= 0.65 && fitted.k < view.camera.k) return setCamera(fitted)
-      const context = inspectionCamera(ids, area, view.camera.k)
-      if (context) return setCamera(context)
-    }
     if (!targets.length) return
     const union = contentBounds(ids)
     const room = { w: area.size.w - area.inset.left - area.inset.right, h: area.size.h - area.inset.top - area.inset.bottom }
@@ -217,62 +208,146 @@ export function createExplorerMap(input: {
 
   function initialize() {
     const area = freeFrame()
-    if (!area.size.w || !area.size.h) return
-    // A mobile inspector can cover the whole graph. Initialize against the
-    // canvas itself; closing that inspector then reveals the retained camera.
-    const inset = area.usable ? area.inset : { left: 24, top: 64, right: 24, bottom: 56 }
-    const fitted = fitExplorerView({ x: 0, y: 0, w: view.worldWidth, h: view.worldHeight }, area.size, inset)
-    if (!view.positions.length || fitted.k >= 0.65) return setCamera(fitted)
-    const w = Math.max(1, area.size.w - inset.left - inset.right)
-    const h = Math.max(1, area.size.h - inset.top - inset.bottom)
+    if (!area.usable) return
+    const content = contentBounds()
+    const w = area.size.w - area.inset.left - area.inset.right
+    const h = area.size.h - area.inset.top - area.inset.bottom
+    // Reading starts at the authored size. Overview is an explicit action;
+    // neither a larger graph nor opening the reader may shrink the typography.
+    if (!view.positions.length || (content.w <= w && content.h <= h))
+      return setCamera(readingExplorerView(content, area.size, area.inset))
     const targets = selectedTargets()
     const entry = view.positions.find((node) => targets.includes(node.id))
-    if (entry) {
-      if (area.usable && input.inspecting() && !manual) {
-        const context = inspectionCamera(targets, area)
-        if (context) return setCamera(context)
-      }
-      const selected = fitExplorerView(contentBounds(targets), area.size, inset)
-      if (selected.k >= 0.65) return setCamera(selected)
-      const k = Math.min(1, Math.max(0.65, Math.min(w / (entry.width + 96), h / (entry.height + 96))))
-      return setCamera({ k, x: inset.left + (w - entry.width * k) / 2 - entry.x * k, y: inset.top + (h - entry.height * k) / 2 - entry.y * k })
-    }
+    if (entry) return setCamera(readingExplorerView(contentBounds([entry.id]), area.size, area.inset))
     // Start with a real dependency component when one is on this page. An
     // isolated first directory must not hide an otherwise readable graph.
     const region = layout.regions.find((region) => !region.disconnected && view.positions.some((node) => node.component === region.id && node.lane === "inside"))
       ?? layout.regions.find((region) => !region.disconnected) ?? layout.regions[0]
-    const regionFit = fitExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, area.size, inset)
-    if (regionFit.k >= 0.65) return setCamera(regionFit)
-    // Large regions begin at their useful upper-left corner. Preserve readable
-    // type and show as many columns as fit instead of centering a single card.
-    const k = Math.min(1, Math.max(0.65, (w - 80) / region.width))
-    setCamera({ k, x: inset.left + 40 - region.x * k, y: inset.top + 40 - region.y * k })
+    if (region) return setCamera(readingExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, area.size, area.inset))
+    setCamera(readingExplorerView(content, area.size, area.inset))
+  }
+
+  function restoreReading() {
+    const area = freeFrame()
+    if (!area.usable) return
+    const targets = selectedTargets()
+    if (readingCamera) setCamera({ ...readingCamera }, true)
+    else setCamera(readingExplorerView(contentBounds(targets.length ? targets : undefined), area.size, area.inset), true)
+    if (targets.length) reveal(targets)
+  }
+
+  function visibleElement(element: HTMLElement | SVGElement) {
+    if (!element.isConnected || element.closest("[inert]")) return false
+    const bounds = element.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return false
+    if (!viewport?.contains(element)) return true
+    const frame = viewport.getBoundingClientRect()
+    if (input.presentation() !== "map") return bounds.left >= frame.left && bounds.right <= frame.right
+      && bounds.top >= frame.top && bounds.bottom <= frame.bottom
+    if (element instanceof HTMLElement && element.classList.contains("atv-node-select"))
+      return exposedObjectButton(element, bounds)
+    const area = freeFrame()
+    const sx = frame.width / area.size.w || 1
+    const sy = frame.height / area.size.h || 1
+    return bounds.left >= frame.left + area.inset.left * sx
+      && bounds.right <= frame.right - area.inset.right * sx
+      && bounds.top >= frame.top + area.inset.top * sy
+      && bounds.bottom <= frame.bottom - area.inset.bottom * sy
+  }
+
+  function exposedObjectButton(element: HTMLElement, bounds: DOMRect) {
+    // Reveal reserves a generous reading rectangle. Returning focus only needs
+    // the existing button to be exposed: empty space beside the dock is usable.
+    const clip = { left: 0, right: window.innerWidth, top: 0, bottom: window.innerHeight }
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+      const style = getComputedStyle(parent)
+      const box = parent.getBoundingClientRect()
+      const sx = box.width / (parent.offsetWidth || box.width || 1)
+      const sy = box.height / (parent.offsetHeight || box.height || 1)
+      if (parent === viewport || /auto|scroll|hidden|clip/.test(style.overflowX)) {
+        const left = box.left + parent.clientLeft * sx
+        clip.left = Math.max(clip.left, left)
+        clip.right = Math.min(clip.right, left + parent.clientWidth * sx)
+      }
+      if (parent === viewport || /auto|scroll|hidden|clip/.test(style.overflowY)) {
+        const top = box.top + parent.clientTop * sy
+        clip.top = Math.max(clip.top, top)
+        clip.bottom = Math.min(clip.bottom, top + parent.clientHeight * sy)
+      }
+    }
+    if (bounds.left < clip.left - 1 || bounds.right > clip.right + 1
+      || bounds.top < clip.top - 1 || bounds.bottom > clip.bottom + 1) return false
+    const overlays = root?.querySelectorAll<HTMLElement>(".atv-explorer-bar, .atv-map-toolbar, .atv-map-pagination, .atv-map-controls, .atv-map-camera, .atv-map-footer, .atv-inspector, .atv-reader-entry:focus-visible, .atv-map-guide[open] .atv-map-guide-content") ?? []
+    for (const overlay of overlays) {
+      if (overlay.contains(element)) continue
+      const box = overlay.getBoundingClientRect()
+      const style = getComputedStyle(overlay)
+      if (!box.width || !box.height || style.visibility === "hidden" || Number(style.opacity) === 0) continue
+      if (box.left < bounds.right && box.right > bounds.left && box.top < bounds.bottom && box.bottom > bounds.top)
+        return false
+    }
+    const x = (bounds.left + bounds.right) / 2
+    const y = (bounds.top + bounds.bottom) / 2
+    const dx = Math.min(2, bounds.width / 2)
+    const dy = Math.min(2, bounds.height / 2)
+    return ([[x, y], [bounds.left + dx, y], [bounds.right - dx, y], [x, bounds.top + dy], [x, bounds.bottom - dy]] as const)
+      .every(([x, y]) => element.contains(document.elementFromPoint(x, y)))
   }
 
   function focusInspector() {
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
+    pendingExplorerFocus = undefined
     inspectorFocusOrigin = document.activeElement
     pendingInspectorFocus = true
     schedule()
   }
 
   function finishFocus() {
+    if (pendingExplorerFocus) {
+      const ready = () => input.presentation() !== "map" || !viewport?.isConnected
+        || view.ready && !pendingRestore && viewport.clientWidth > 0 && viewport.clientHeight > 0
+      if (focusFrame || !ready()) return
+      const restore = pendingExplorerFocus
+      focusFrame = requestAnimationFrame(() => {
+        focusFrame = 0
+        if (pendingExplorerFocus !== restore) return
+        if (!ready()) { schedule(); return }
+        pendingExplorerFocus = undefined
+        restore()
+      })
+      return
+    }
     if (!pendingInspectorFocus || !inspectorHeading?.isConnected || focusFrame) return
     focusFrame = requestAnimationFrame(() => {
       focusFrame = 0
       if (!pendingInspectorFocus || !inspectorHeading?.isConnected) return
       pendingInspectorFocus = false
       if (document.activeElement !== inspectorFocusOrigin && document.activeElement !== document.body) return
-      inspectorHeading.focus({ preventScroll: true })
       const inspector = inspectorHeading.closest<HTMLElement>(".atv-inspector")
-      if (inspector && input.presentation() !== "map") inspector.scrollIntoView({ block: "nearest", behavior: "instant" })
+      const body = inspector?.querySelector<HTMLElement>(".atv-inspector-body")
+      const title = inspectorHeading.getBoundingClientRect()
+      const area = body?.getBoundingClientRect()
+      const titleVisible = !body?.contains(inspectorHeading) || !!area
+        && title.top >= area.top && title.bottom <= area.bottom
+        && title.left >= area.left && title.right <= area.right
+      // A cached reading may be midway down the body. Preserve that location
+      // and enter through visible reader chrome instead of focusing hidden text.
+      const target = titleVisible ? inspectorHeading : inspector?.querySelector<HTMLButtonElement>(".atv-inspector-top button")
+      target?.focus({ preventScroll: true })
     })
   }
 
   function measure() {
     frame = 0
     if (!root?.isConnected) return
+    if (!root.clientWidth) return
+    const narrow = root.clientWidth < 928
+    const focusHiddenMap = narrow && !view.narrow && input.inspecting()
+      && !!document.activeElement && !!mapArea?.contains(document.activeElement)
+    if (narrow && !view.narrow && input.inspecting() && input.presentation() === "list") pendingRestore ??= remember()
+    setView("narrow", narrow)
+    if (focusHiddenMap) focusInspector()
     const bounds = root.getBoundingClientRect()
     const parent = root.closest<HTMLElement>(".atw-main, .atlas-main")
     const bottom = Math.min(window.innerHeight, parent?.getBoundingClientRect().bottom ?? window.innerHeight)
@@ -281,21 +356,17 @@ export function createExplorerMap(input: {
     const outerScroll = input.presentation() === "map" && parent ? parent.scrollTop * elementVerticalScale(parent) : 0
     const available = Math.max(120, Math.floor((bottom - bounds.top - outerScroll) / elementVerticalScale(root)))
     setView("viewportHeight", available)
-    setView("contained", input.presentation() === "map")
+    setView("contained", true)
     setView("inspectorInset", 0)
-    setView("inspectorHeight", viewport?.clientHeight ?? available)
+    setView("inspectorHeight", viewport?.clientHeight || available)
     for (const [id, element] of elements) {
       if (element.isConnected) continue
       observer?.unobserve(element)
       elements.delete(id)
     }
     if (input.presentation() !== "map" || !canvas?.isConnected || !viewport?.isConnected) {
-      if (input.presentation() === "list" && pendingRestore && viewport) {
-        viewport.scrollTop = pendingRestore.canvasScroll ?? 0
-        viewport.scrollLeft = pendingRestore.canvasScrollLeft ?? 0
-        pendingRestore = undefined
-      }
-      if (input.presentation() === "list") {
+      if (input.presentation() === "list" && viewport?.isConnected && viewport.clientWidth && viewport.clientHeight) {
+        restoreListScroll()
         setView("ready", true)
         remember()
       }
@@ -303,9 +374,13 @@ export function createExplorerMap(input: {
       return
     }
     const size = { w: viewport.clientWidth, h: viewport.clientHeight }
-    // A mobile workspace panel can hide this connected explorer. ResizeObserver
-    // resumes measurement when it becomes visible; no frame polling is needed.
-    if (!size.w || !size.h) return
+    // Exclusive reading hides the connected map. Its zero-sized cards are not
+    // new layout measurements: preserve world geometry and camera until return.
+    // Reader focus still completes while the map is absent from the focus tree.
+    if (!size.w || !size.h) {
+      finishFocus()
+      return
+    }
     if ((size.w !== previousSize.w || size.h !== previousSize.h) && view.ready && !manual && !pendingRestore)
       pendingReveal ??= selectedTargets()
     previousSize = size
@@ -331,10 +406,13 @@ export function createExplorerMap(input: {
     if (heights.size < new Set(input.nodes().map((node) => node.id)).size) return
     if (pendingRestore?.camera) {
       setView("camera", { ...pendingRestore.camera })
+      readingCamera = pendingRestore.readingCamera ? { ...pendingRestore.readingCamera }
+        : pendingRestore.camera.k >= 1 ? { ...pendingRestore.camera } : undefined
+      manual = pendingRestore.manualCamera ?? false
       initial = false
     }
     pendingRestore = undefined
-    if (initial) {
+    if (initial && freeFrame().usable) {
       initialize()
       initial = false
     }
@@ -355,6 +433,7 @@ export function createExplorerMap(input: {
   function revealNodes(ids: readonly string[]) {
     pendingReveal = ids
     pendingInspectorFocus = false
+    pendingExplorerFocus = undefined
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
     schedule()
@@ -416,7 +495,7 @@ export function createExplorerMap(input: {
   }
 
   function focusIn(event: FocusEvent) {
-    if (input.presentation() !== "map" || !viewport || !(event.target instanceof Element)) return
+    if (returningFocus || input.presentation() !== "map" || !viewport || !(event.target instanceof Element)) return
     viewport.scrollTop = 0
     viewport.scrollLeft = 0
     const node = event.target.closest<HTMLElement>("[data-node-id]")
@@ -489,16 +568,23 @@ export function createExplorerMap(input: {
   }
 
   createEffect(() => {
+    const location = JSON.stringify([input.scope(), input.presentation()])
     const next = JSON.stringify([input.scope(), input.presentation(), input.revision()])
     if (next === key) return
     untrack(() => {
+      // Refreshing a read in the same place may remove the selected object.
+      // Retain the user's camera rather than reframe the remaining objects.
+      const retained = location === locationKey ? remember() : undefined
       key = next
-      pendingRestore = cache.get(key)
+      locationKey = location
+      pendingRestore = cache.get(key) ?? retained
       initial = !pendingRestore?.camera
+      readingCamera = pendingRestore?.readingCamera ? { ...pendingRestore.readingCamera } : undefined
       cancel()
-      manual = false
+      manual = pendingRestore?.manualCamera ?? false
       pendingReveal = undefined
       pendingInspectorFocus = false
+      pendingExplorerFocus = undefined
       setView("ready", false)
       input.onRestorePages(pendingRestore?.pages ?? { consumers: 0, inside: 0, dependencies: 0 })
       if (pendingRestore) {
@@ -528,13 +614,15 @@ export function createExplorerMap(input: {
         setView("ready", false)
       }
       const changed = selection !== previousSelection || relation !== previousRelation
+      const closing = !inspecting && previousInspecting
       if (changed || (inspecting && !previousInspecting)) {
         previousSelection = selection
         previousRelation = relation
-        if (!pendingRestore) pendingReveal = selectedTargets()
-        // Returning from a fact reopens the same object's inspector. Reveal it
-        // without replacing the zoom the user explicitly chose before leaving.
-        if (changed) manual = false
+        if (!pendingRestore && !closing) pendingReveal = selectedTargets()
+        if (inspecting && input.presentation() === "list" && (root?.clientWidth ?? 0) < 928)
+          pendingRestore ??= cache.get(key)
+        // Revealing another object is a minimum pan at the user's current scale.
+        // It does not reset the deliberate camera choice used on later resize.
       }
       previousInspecting = inspecting
       schedule()
@@ -557,6 +645,46 @@ export function createExplorerMap(input: {
     viewport?.removeEventListener("click", stopDragClick, true)
     window.removeEventListener("resize", onResize)
   })
+
+  function closeInspector(restoreOpener = true) {
+    const id = input.selection()
+    const origin = inspectorFocusOrigin
+    const closingFocus = document.activeElement
+    const closingKey = key
+    pendingInspectorFocus = false
+    inspectorFocusOrigin = undefined
+    cancelAnimationFrame(focusFrame)
+    focusFrame = 0
+    if (manual) pendingReveal = undefined
+    input.onClearSelection()
+    // A remounted exclusive reader can precede the map's first measurement.
+    // Decide where to return only after geometry and cached camera are ready.
+    pendingExplorerFocus = () => {
+      if (key !== closingKey || input.inspecting()) return
+      if (document.activeElement !== closingFocus && document.activeElement !== document.body) return
+      restoreListScroll()
+      const registered = id ? elements.get(id) : undefined
+      const element = registered?.isConnected ? registered : id ? root?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"]`) : undefined
+      const button = element?.querySelector<HTMLButtonElement>(".atv-node-select")
+      if (id && !manual && input.presentation() === "map") reveal([id])
+      if (button && input.presentation() !== "map") button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+      const visible = button && visibleElement(button)
+      const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
+      const opener = restoreOpener && (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected
+        && !origin.closest(".atv-inspector") && visibleElement(origin) ? origin : undefined
+      const fallback = viewport?.isConnected && input.presentation() === "map" ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
+      const target = (visible ? button : undefined) ?? (id ? undefined : caption) ?? opener ?? fallback
+      // The return itself is not a request to reveal the object again. In
+      // particular, preserve a deliberate camera beside overlapping chrome.
+      returningFocus = true
+      try {
+        target?.focus({ preventScroll: true })
+      } finally {
+        returningFocus = false
+      }
+    }
+    schedule()
+  }
 
   return {
     view,
@@ -602,8 +730,9 @@ export function createExplorerMap(input: {
       const area = freeFrame()
       setCamera(zoomExplorerAt(view.camera, 1 / view.camera.k, area.size.w / 2, area.size.h / 2), true)
     },
-    fitSelection: () => fit(selectedTargets()),
+    fitSelection: () => { revealNodes(selectedTargets()) },
     resetViewport: () => fit(),
+    restoreReading,
     onPointerDown,
     onPointerMove,
     onPointerUp,
@@ -619,31 +748,16 @@ export function createExplorerMap(input: {
       if (id) pendingReveal = [id]
       schedule()
     },
-    closeInspector: () => {
-      const id = input.selection()
-      const origin = inspectorFocusOrigin
-      const closingFocus = document.activeElement
-      pendingInspectorFocus = false
-      inspectorFocusOrigin = undefined
-      cancelAnimationFrame(focusFrame)
-      input.onClearSelection()
-      focusFrame = requestAnimationFrame(() => {
-        focusFrame = 0
-        if (document.activeElement !== closingFocus && document.activeElement !== document.body) return
-        const registered = id ? elements.get(id) : undefined
-        const element = registered?.isConnected ? registered : id ? root?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"]`) : undefined
-        const button = element?.querySelector<HTMLButtonElement>(".atv-node-select")
-        const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
-        const opener = (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected
-          && !origin.closest(".atv-inspector") && origin.getBoundingClientRect().width && origin.getBoundingClientRect().height ? origin : undefined
-        const fallback = viewport?.isConnected ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
-        const target = button ?? caption ?? opener ?? fallback
-        target?.focus({ preventScroll: true })
-        if (id) revealNodes([id])
-      })
+    closeInspector: () => closeInspector(),
+    closeUnavailable: () => closeInspector(false),
+    restoreExplorerFocus: (element?: HTMLElement | SVGElement) => {
+      const target = element && visibleElement(element) ? element
+        : viewport?.isConnected && input.presentation() === "map" ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
+      if (target?.isConnected && !target.closest("[inert]")) target.focus({ preventScroll: true })
     },
     focusStackedInspector: () => {
-      if ((viewport?.clientWidth ?? root?.clientWidth ?? 0) < 680) focusInspector()
+      pendingExplorerFocus = undefined
+      if ((root?.clientWidth ?? 0) < 928) focusInspector()
       else schedule()
     },
     remember,

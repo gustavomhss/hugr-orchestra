@@ -17,7 +17,7 @@ Atlas also renders the merge queue's pull request bodies and record commits. Abo
 
 Atlas 2's **Explore** workspace presents the structural catalogue as a map or list. Repository, directory and file objects retain canonical identities even when they have no facts. The map separates consumers, the current scope and dependencies; an arrow points toward what its origin depends on. Containment remains distinct from code dependency.
 
-Select an object to read its purpose, ownership, facts and sources. The relationship inspector preserves the original links behind an aggregate, while the impact view follows known consumers with revision-specific witnesses and explicit coverage. Missing extraction is visible rather than interpreted as an empty dependency graph.
+Click an object or press Enter or Space to read its purpose and source, relationships, facts and ownership. Map, List and search use the same activation. The reader sits beside the map when there is enough usable space and becomes the main reading area in a narrower workspace; returning restores the exploration position. Arrow keys move focus without changing the selected reading. The relationship inspector preserves the original links behind an aggregate, while the impact view follows known consumers with revision-specific witnesses and explicit coverage. Missing extraction remains visible.
 
 See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impact](atlas-impact.md) for blast radius and comparisons.
 
@@ -92,6 +92,11 @@ catalog. **Discard preview**, when available, removes its preparation binding an
 the opening control in the workspace. It does not undo an already recorded delivery or remove other receipts.
 The next **Prepare context** uses the current context target and reading, without inheriting a discarded
 checkpoint or publication type.
+
+The workspace names the object of a retained preview and the next context target separately. An explicitly
+chosen target survives scope navigation. Reading another object does not retarget an existing preview.
+Use the preparation panel's named discard-and-prepare action to replace a retained preview with a preparation
+for the next target; receiving-agent selection and execution remain explicit.
 
 In **Activity**, each record groups its identity and time, result and reason, relevant scope/session/paths,
 available actions and expandable receipt or origin. Native delivery entries label recorded work, decisions,

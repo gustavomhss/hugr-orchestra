@@ -1,5 +1,36 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Implementação R1/R2 — Cartografia com leitor — 2026-12-05
+
+As seis frentes do plano aprovado foram **implementadas e qualificadas** na
+[PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887).
+Comece pelo [registro de implementação](UX-EXPERIENCE-IMPLEMENTATION.md), que reúne o
+comportamento entregue, os resultados e seus limites. A
+[recuperação de k11k11](RECUPERACAO-K11K11-2026-12-05.md) registra a cadeia de
+sessões, o ponto de parada e o fechamento. As seções abaixo preservam a cronologia.
+
+| Frente aprovada | Estado técnico |
+| --- | --- |
+| A. Destinos, identidade e preparação | Implementada e qualificada |
+| B. Leitor consistente e retorno | Implementada e qualificada |
+| C. Câmera legível e composição | Implementada e qualificada |
+| D. Busca, fontes e evidência | Implementada e qualificada |
+| E. Responsabilidade, consulta e comparação | Implementada e qualificada, incluindo PC-01 |
+| F. Acabamento e responsividade | Implementada e revisada nos recortes registrados |
+
+**56/56 cenários únicos de UI**: mapa 23/23 e fluxos 21/21 na fonte
+`fbda53ccbaa9fcb027e3f896c766ff9e426f5b82`; captura/coerência 12/12 na fonte
+`255fbe129b7bb2d42b3861f805210ea00866fde0`. A última alteração é apenas de teste;
+a produção é idêntica. Tipos aprovados. As 100 unidades e sete paletas conservam
+a fonte 7, com delta de reutilização explícito. Cinco perfis de agentes têm
+parecer final. Consulte a [qualificação](evidence/ux-implementation-2026-12-05/qualification.json).
+
+A última pendência da sessão era a contagem obsoleta de 12 imagens no caso
+nativo, que produz 16. A execução final exige os nomes exatos e passou integralmente.
+A integração é acompanhada no estado da PR acima. Aceite visual do responsável
+segue aberto; T1/T2, performance e evidência assistiva mantêm seus limites.
+Esta qualificação não equivale a release, deploy ou execução do Desktop instalado.
+
 ## Aprofundamento de experiência e direção visual R2 — 2026-12-05
 
 O [estudo aprofundado](UX-DESIGN-DEPTH.md) e a
@@ -345,5 +376,6 @@ uma errata explícita de classificação do corpus. Permanece dívida visual de
 espaçamento em Atividade; acabamento **NOT_ACCEPTED**, uso humano **0/5** e
 nenhuma nova jornada no Desktop instalado. C05 e performance continuam
 encerrados, com a meta de 2 s pendente de aceite.
+
 
 

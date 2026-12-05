@@ -1,0 +1,1462 @@
+{
+  "reviewer": "atlas_review_craft — independent agent reviewer; did not implement the product",
+  "phase": "final visual craft review",
+  "candidate_source_for_new_evidence": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+  "verdict": {
+    "visual_profile": "closed_no_remaining_concrete_visual_blocker_in_inspected_states",
+    "C1": "closed",
+    "C2": "closed",
+    "C3": "closed",
+    "global_release_gate": "not_assessed_as_pass; six focus/scroll cases still await source7 CI per coordinator",
+    "owner_visual_acceptance": false,
+    "independent_agent_visual_review_complete": true
+  },
+  "source_relationship": {
+    "source6": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+    "source6_scope": "Tests only; production identical to source5, as reported by coordinator",
+    "source7_scope": "Focus/scroll changes only, no CSS, as reported by coordinator; results pending at this review",
+    "source4_carryover": "C2, C3, List, reader at 600px, relation layout and contrast/typography measurements retained at their actual captured source4 provenance; not relabelled as source6/7 captures",
+    "css_local_byte_check": [
+      {
+        "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+        "sha256_source4_read": "72605e830aad5d46cd337ae2f29f14018395af03096a70577f8ecee854ade49b",
+        "sha256_local_at_closure": "72605e830aad5d46cd337ae2f29f14018395af03096a70577f8ecee854ade49b",
+        "equal": true
+      },
+      {
+        "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+        "sha256_source4_read": "7880d04f24fb1ae9e621e19c189f03201a8e60ef4bc1c4d25494a13ddf36df54",
+        "sha256_local_at_closure": "7880d04f24fb1ae9e621e19c189f03201a8e60ef4bc1c4d25494a13ddf36df54",
+        "equal": true
+      },
+      {
+        "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+        "sha256_source4_read": "7c3459af5e00afbeb391f918930af241f375f8eecc969e75bc8e51a6d123a34a",
+        "sha256_local_at_closure": "7c3459af5e00afbeb391f918930af241f375f8eecc969e75bc8e51a6d123a34a",
+        "equal": true
+      },
+      {
+        "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/repo/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+        "sha256_source4_read": "7c75a309b30c8f1cc1decb22ac9f2592a2df679a6d21e9a47125fb741bd15bd7",
+        "sha256_local_at_closure": "7c75a309b30c8f1cc1decb22ac9f2592a2df679a6d21e9a47125fb741bd15bd7",
+        "equal": true
+      }
+    ],
+    "css_check_limit": "Checks current local mirror bytes against source4 review manifest; does not independently establish remote source7 commit ancestry"
+  },
+  "galleries": [
+    {
+      "run": 47561788518,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+      "status": "21 passed / 1 failed; diagnostic sample",
+      "archive": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3.zip",
+      "archive_sha256": "2586c4e0089acd9924eec5578f1540007ff7c1720df7422015047b8cde5fd7d4",
+      "gallery": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3-gallery.json",
+      "gallery_sha256": "15ba7ca6bd2ec8ba79a77641b59cf0735107748d5742b2624057e0b1a6e2c4b4",
+      "image_total": 43
+    },
+    {
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "status": "15 passed / 6 failed; diagnostic sample",
+      "archive": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3.zip",
+      "archive_sha256": "02987155feb8a77746adba48ab9ada7591f822174308a5b2d47f46ac571bd4d9",
+      "gallery": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3-gallery.json",
+      "gallery_sha256": "4b62ec4b19c5d49fe068da51fce7d61f7e8cc0f069b987101d6678a5a8cadbef",
+      "image_total": 54
+    },
+    {
+      "run": 47563428611,
+      "source": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+      "snapshot": "5884360723c4ccd3d59fda6743d65f01a962ecfb",
+      "status": "11 passed / 0 failed",
+      "archive": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-homonyms-round-6.zip",
+      "archive_sha256": "5b55f6a50a7f3d1301028fcd5a93b1f5e6baf58e44f61af7875230614c16258f",
+      "gallery": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-homonyms-round-6-gallery.json",
+      "gallery_sha256": "2c215553553feac4234cffd42f87e5276ebe8308ea8381c14bce9129351812d8",
+      "image_total": 22,
+      "archive_actual_sha256": "5b55f6a50a7f3d1301028fcd5a93b1f5e6baf58e44f61af7875230614c16258f"
+    }
+  ],
+  "test_results": {
+    "prior_source4": {
+      "map": {
+        "passed": 21,
+        "failed": 1
+      },
+      "flow": {
+        "passed": 15,
+        "failed": 6
+      },
+      "continuity": {
+        "passed": 14,
+        "failed": 0
+      },
+      "whole_batch_green": false
+    },
+    "source6_map_refinement": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "file": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-homonyms-round-6-test-results.json",
+      "sha256": "eb5761f53c2eca1ba19d6022b36c832028f793981f978544d6181efcee4e11aa",
+      "homonym_test": {
+        "testId": "80a72655eefed2c55571-20a59a3362f0dd52378c",
+        "title": "Atlas Map distinguishes simultaneous homonyms at standard and overview detail @production-channel",
+        "location": {
+          "file": "orchestra/atlas-v2-map-refinement.spec.ts",
+          "line": 626,
+          "column": 1
+        },
+        "outcome": "expected"
+      }
+    },
+    "source7_remaining_cases_reported": 6,
+    "global_gate_pass": false
+  },
+  "images_personally_viewed": [
+    {
+      "name": "atlas-v2-canvas-dense-initial-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--bf091-irectory-production-channel-chromium/atlas-v2-canvas-dense-initial-1440-light.png",
+      "sha256": "19f54ee4aaf3b2e4403d484651613849a3fe758f6763e7c5f59a62c47497a14e",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-canvas--bf091-irectory-production-channel-chromium",
+      "test_title": "Atlas canvas restores dense-scope camera, page and detail after entering a directory @production-channel",
+      "test_outcome": "expected",
+      "test_id": "4c3959dc0a3b7ca6816b-49ef3347cc25ee5e2ebc",
+      "gallery_name": "ui-map-round-3-gallery.json",
+      "gallery_index": 13,
+      "run": 47561788518,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+      "actual_sha256": "19f54ee4aaf3b2e4403d484651613849a3fe758f6763e7c5f59a62c47497a14e",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "review_id": "M13",
+      "personally_viewed": true,
+      "observation": "Campo denso em escala 100%: nomes são legíveis, cartões mantêm material sólido e paginação está separada da câmera; não é uma captura de cartões homônimos simultâneos."
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-17a32-90-light-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-light.png",
+      "sha256": "665860b417919faa786bfd121d82753e9d4545505a323604fb1982773d7b865f",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-map-ref-17a32-90-light-production-channel-chromium",
+      "test_title": "Atlas Map exposes its actual first reading with an inspector at 390 light @production-channel",
+      "test_outcome": "expected",
+      "test_id": "80a72655eefed2c55571-0ca40e421e54a9eba369",
+      "gallery_name": "ui-map-round-3-gallery.json",
+      "gallery_index": 18,
+      "run": 47561788518,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+      "actual_sha256": "665860b417919faa786bfd121d82753e9d4545505a323604fb1982773d7b865f",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        390,
+        900
+      ],
+      "review_id": "M18",
+      "personally_viewed": true,
+      "observation": "390 claro: Alvo do contexto e Preparar contexto estão visíveis; leitura exclusiva com Voltar ao mapa; cobertura parcial e explicação junto de Relações recolhido."
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-4ee35-40-light-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-light.png",
+      "sha256": "22710a0ef4f0424d9ffa61011cfbb27c5623f42efdbfc4ec5c2b2f83bbdb2d74",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-map-ref-4ee35-40-light-production-channel-chromium",
+      "test_title": "Atlas Map preserves a visible selection and shows both ends of a selected relation @production-channel",
+      "test_outcome": "expected",
+      "test_id": "80a72655eefed2c55571-514b00fc9903e3a8bee0",
+      "gallery_name": "ui-map-round-3-gallery.json",
+      "gallery_index": 20,
+      "run": 47561788518,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+      "actual_sha256": "22710a0ef4f0424d9ffa61011cfbb27c5623f42efdbfc4ec5c2b2f83bbdb2d74",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "review_id": "M20",
+      "personally_viewed": true,
+      "observation": "1440 claro: leitor com hierarquia clara, identidade compactada, referência de código junto da finalidade e cobertura fora do disclosure; dock sem sobreposição visível."
+    },
+    {
+      "name": "atlas-v2-map-refinement-relation-selected-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-relation-selected-1440-light.png",
+      "sha256": "4f2ef0b83c1917697365affc9128168924b28aa24e20540f4ddf2b2a4c96a5f7",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium",
+      "test_title": "Atlas Map preserves a visible selection and shows both ends of a selected relation @production-channel",
+      "test_outcome": "expected",
+      "test_id": "80a72655eefed2c55571-514b00fc9903e3a8bee0",
+      "gallery_name": "ui-map-round-3-gallery.json",
+      "gallery_index": 31,
+      "run": 47561788518,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+      "actual_sha256": "4f2ef0b83c1917697365affc9128168924b28aa24e20540f4ddf2b2a4c96a5f7",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "review_id": "M31",
+      "personally_viewed": true,
+      "observation": "Relação selecionada começa pela cobertura e mostra origem/destino inteiros; contorno de foco aparece no título, separado da seleção no mapa."
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "sha256": "ed8321afc2b23f3275c22f466a18f35f02b36562db829ce9a6ef63a7d85e39c6",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium",
+      "test_title": "Atlas Map exposes its actual first reading with an inspector at 390 dark @production-channel",
+      "test_outcome": "expected",
+      "test_id": "80a72655eefed2c55571-9a0c41304f20516e9c6b",
+      "gallery_name": "ui-map-round-3-gallery.json",
+      "gallery_index": 32,
+      "run": 47561788518,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+      "actual_sha256": "ed8321afc2b23f3275c22f466a18f35f02b36562db829ce9a6ef63a7d85e39c6",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        390,
+        900
+      ],
+      "review_id": "M32",
+      "personally_viewed": true,
+      "observation": "390 escuro: mesmas identidades, ação de preparação textual, retorno e limite de cobertura legíveis."
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "sha256": "1b9d5cd2915032ad234db0b4e7eb0fbd1b43dbb28d018e98a64d0cb740c0680e",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium",
+      "test_title": "Atlas Map exposes its actual first reading with an inspector at 1440 dark @production-channel",
+      "test_outcome": "expected",
+      "test_id": "80a72655eefed2c55571-eeeeb351822a50340bd1",
+      "gallery_name": "ui-map-round-3-gallery.json",
+      "gallery_index": 33,
+      "run": 47561788518,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+      "actual_sha256": "1b9d5cd2915032ad234db0b4e7eb0fbd1b43dbb28d018e98a64d0cb740c0680e",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "review_id": "M33",
+      "personally_viewed": true,
+      "observation": "1440 escuro: contraste perceptivo e separação de campo/objeto/leitor consistentes; cobertura e contagem adjacentes."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-homonymous-header-decision-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-a17a0--at-1440-production-channel-chromium/atlas-v2-synthetic-continuity-homonymous-header-decision-1440-light.png",
+      "sha256": "ff666cd1b1a5be4531e0ea4a89e623e8be63ff6777fd714244cdd61ce9104056",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-a17a0--at-1440-production-channel-chromium",
+      "test_title": "Atlas distinguishes homonymous preview and next-target paths before the decision at 1440 @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-3a0fc4f28e553eff4a0c",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 9,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "ff666cd1b1a5be4531e0ea4a89e623e8be63ff6777fd714244cdd61ce9104056",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "review_id": "F9",
+      "personally_viewed": true,
+      "observation": "Cabeçalho amplo distingue próximo alvo v2/index.ts da ação Continuar prévia de atlas/index.ts; só um cartão index.ts aparece no escopo mostrado."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-mobile-preview-a-target-b-decision-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-d8c10-decision-production-channel-chromium/atlas-v2-synthetic-continuity-mobile-preview-a-target-b-decision-390-light.png",
+      "sha256": "5f78e5a28a8b882a8979fbd4d610462797ffeee33bbcbf7b68c7559a2b6566ee",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-d8c10-decision-production-channel-chromium",
+      "test_title": "Atlas names the existing preview and different next target before a mobile decision @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-ba02a9927fd4c5a3b356",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 12,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "5f78e5a28a8b882a8979fbd4d610462797ffeee33bbcbf7b68c7559a2b6566ee",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        390,
+        900
+      ],
+      "review_id": "F12",
+      "personally_viewed": true,
+      "observation": "390: próximo alvo atlas-route.ts e ação Continuar prévia de atlas permanecem textuais, sem ícone como única identificação."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-homonymous-header-decision-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium/atlas-v2-synthetic-continuity-homonymous-header-decision-390-light.png",
+      "sha256": "dffb7f83fc7337d28ee25105e30a644e6ca5d94c4a43a19d73c6536a0b2d4339",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium",
+      "test_title": "Atlas distinguishes homonymous preview and next-target paths before the decision at 390 @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-58a930371434179bd31c",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 15,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "dffb7f83fc7337d28ee25105e30a644e6ca5d94c4a43a19d73c6536a0b2d4339",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        390,
+        900
+      ],
+      "review_id": "F15",
+      "personally_viewed": true,
+      "observation": "390: homônimos distinguidos antes da ação por v2/index.ts e atlas/index.ts; a ação cabe inteira em linha própria."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-homonymous-preview-target-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium/atlas-v2-synthetic-continuity-homonymous-preview-target-390-light.png",
+      "sha256": "a712c17bcfee78ead88acddf864fe7e302b6e18572218cb747b2a572a2dadaf1",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium",
+      "test_title": "Atlas distinguishes homonymous preview and next-target paths before the decision at 390 @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-58a930371434179bd31c",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 16,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "a712c17bcfee78ead88acddf864fe7e302b6e18572218cb747b2a572a2dadaf1",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        390,
+        900
+      ],
+      "review_id": "F16",
+      "personally_viewed": true,
+      "observation": "390 com prévia aberta: cabeçalho mantém sujeitos discriminados; leitor de preparação apresenta identidade e caminho de origem."
+    },
+    {
+      "name": "atlas-v2-inspector-last-action-reachable.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-05099-p-canvas-production-channel-chromium/atlas-v2-inspector-last-action-reachable.png",
+      "sha256": "41edde3f438509b65898b3b640b16b4557ec4a6576c0df36f504a10167911777",
+      "width": 1440,
+      "height": 600,
+      "test": "orchestra-atlas-v2-inspect-05099-p-canvas-production-channel-chromium",
+      "test_title": "Atlas keeps a long object inspector readable over a desktop canvas @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "30cc5e22400e7aec6d4c-73bc77789b495f9b72cc",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 30,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "41edde3f438509b65898b3b640b16b4557ec4a6576c0df36f504a10167911777",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        600
+      ],
+      "review_id": "F30",
+      "personally_viewed": true,
+      "observation": "1440x600 nativo: após scroll, Impacto e Consultar estão inteiros; captura válida de passo de um teste que falhou depois."
+    },
+    {
+      "name": "atlas-v2-inspector-purpose-first.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-05099-p-canvas-production-channel-chromium/atlas-v2-inspector-purpose-first.png",
+      "sha256": "ad05be1198ab83829b1ff2978137b489dcf47ec7b6a7dca3af926dcef365c011",
+      "width": 1440,
+      "height": 600,
+      "test": "orchestra-atlas-v2-inspect-05099-p-canvas-production-channel-chromium",
+      "test_title": "Atlas keeps a long object inspector readable over a desktop canvas @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "30cc5e22400e7aec6d4c-73bc77789b495f9b72cc",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 32,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "ad05be1198ab83829b1ff2978137b489dcf47ec7b6a7dca3af926dcef365c011",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        600
+      ],
+      "review_id": "F32",
+      "personally_viewed": true,
+      "observation": "1440x600 nativo: parágrafo inicial de ausência de finalidade aparece inteiro, título e Close preservados; captura válida de passo de um teste que falhou depois."
+    },
+    {
+      "name": "atlas-v2-synthetic-compact-comparative-list-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-compact-comparative-list-1440-light.png",
+      "sha256": "4badfa7a2fc2f5758f484f30c904632e6b7af9629a294cafd4ba16c6faa408ea",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium",
+      "test_title": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "30cc5e22400e7aec6d4c-4776f84bc3605ac7de3a",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 34,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "4badfa7a2fc2f5758f484f30c904632e6b7af9629a294cafd4ba16c6faa408ea",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "review_id": "F34",
+      "personally_viewed": true,
+      "observation": "Lista1440: terceira linha termina antes do título Consumidores, sem sobreposição anterior; finalidade em coluna útil. Teste completo tem outcome unexpected."
+    },
+    {
+      "name": "atlas-v2-synthetic-compact-comparative-list-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/atlas-v2-synthetic-compact-comparative-list-390-light.png",
+      "sha256": "f2c35b7ffe272fbc61290368fc4c89547add0cc9f26b08fef9d9c407a3e9c148",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium",
+      "test_title": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "30cc5e22400e7aec6d4c-31d752df7f7272c66e47",
+      "gallery_name": "ui-flow-round-3-gallery.json",
+      "gallery_index": 42,
+      "run": 47561792401,
+      "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+      "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+      "actual_sha256": "f2c35b7ffe272fbc61290368fc4c89547add0cc9f26b08fef9d9c407a3e9c148",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        390,
+        900
+      ],
+      "review_id": "F42",
+      "personally_viewed": true,
+      "observation": "Lista390: linhas separadas, texto da legenda inteiro e cobertura visível; a área abaixo é rolável. Teste completo tem outcome unexpected."
+    },
+    {
+      "name": "atlas-v2-synthetic-map-simultaneous-homonyms-standard-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-homonyms-round-6/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-30c04-w-detail-production-channel-chromium/atlas-v2-synthetic-map-simultaneous-homonyms-standard-1440-light.png",
+      "sha256": "f70a3a486dd656e76788a1ea5433524b6f1c732d0b5e673a9f95a11c175f2b3d",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-map-ref-30c04-w-detail-production-channel-chromium",
+      "test_title": "Atlas Map distinguishes simultaneous homonyms at standard and overview detail @production-channel",
+      "test_outcome": "expected",
+      "test_id": "80a72655eefed2c55571-20a59a3362f0dd52378c",
+      "review_id": "H6S",
+      "detail": "standard",
+      "gallery_name": "ui-homonyms-round-6-gallery.json",
+      "gallery_index": 3,
+      "run": 47563428611,
+      "source": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+      "snapshot": "5884360723c4ccd3d59fda6743d65f01a962ecfb",
+      "actual_sha256": "f70a3a486dd656e76788a1ea5433524b6f1c732d0b5e673a9f95a11c175f2b3d",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "personally_viewed": true,
+      "observation": "Os dois cartões v2 aparecem simultaneamente; modules/v2 e packages/app-shell/src/orchestra/chapters/atlas/v2 estão completos. O caminho longo quebra em linhas, sem corte ou sobreposição. A leitura standard preserva o discriminador junto dos metadados."
+    },
+    {
+      "name": "atlas-v2-synthetic-map-simultaneous-homonyms-overview-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-homonyms-round-6/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-30c04-w-detail-production-channel-chromium/atlas-v2-synthetic-map-simultaneous-homonyms-overview-1440-light.png",
+      "sha256": "8dfcbc066c6b599a245138c3d640259311c6844454661bf47d7f6bdd57387fca",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-map-ref-30c04-w-detail-production-channel-chromium",
+      "test_title": "Atlas Map distinguishes simultaneous homonyms at standard and overview detail @production-channel",
+      "test_outcome": "expected",
+      "test_id": "80a72655eefed2c55571-20a59a3362f0dd52378c",
+      "review_id": "H6O",
+      "detail": "overview",
+      "gallery_name": "ui-homonyms-round-6-gallery.json",
+      "gallery_index": 2,
+      "run": 47563428611,
+      "source": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+      "snapshot": "5884360723c4ccd3d59fda6743d65f01a962ecfb",
+      "actual_sha256": "8dfcbc066c6b599a245138c3d640259311c6844454661bf47d7f6bdd57387fca",
+      "hash_matches_gallery": true,
+      "actual_image_pixels": [
+        1440,
+        900
+      ],
+      "personally_viewed": true,
+      "observation": "Os dois cartões v2 aparecem simultaneamente; modules/v2 e packages/app-shell/src/orchestra/chapters/atlas/v2 estão completos. O caminho longo quebra em linhas, sem corte ou sobreposição. Overview reduz a informação secundária, preservando integralmente os dois discriminadores."
+    }
+  ],
+  "image_inventory_note": "16 originals supporting this closure: 14 inspected in the prior source4 review and two additional originals inspected personally now. No other source6 gallery image is claimed as personally inspected in this phase.",
+  "homonym_capture_manifest": {
+    "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-homonyms-round-6/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-30c04-w-detail-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+    "sha256": "5a44afb7333edf7ff3f4f540e56d31040b21e9747a5c053f8ec0426f20db9ef4",
+    "automation": "COMPLETED",
+    "provenance": {
+      "kind": "synthetic-ui-fixture",
+      "productionStore": false,
+      "nativeEvidence": false,
+      "localePreference": "br",
+      "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+      "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses. This synthetic scenario adds modules/v2/index.ts as a consumer of atlas-route.ts, exposing two directories named v2 with distinct full paths in the same Map.",
+      "snapshotDigest": "c0d6183f20f53eb7d1224fe07d56ea337a5e5ac2daabffefbf0ae629cedb4f1e"
+    },
+    "captures": [
+      {
+        "file": "atlas-v2-synthetic-map-simultaneous-homonyms-standard-1440-light.png",
+        "surface": "map-simultaneous-homonyms-standard",
+        "sha256": "f70a3a486dd656e76788a1ea5433524b6f1c732d0b5e673a9f95a11c175f2b3d",
+        "url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "framing": "map-camera-preserved",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "atlas",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "600",
+              "lineHeight": "22.4px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "explorer",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "hidden",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "overview",
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "code-map"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      },
+      {
+        "file": "atlas-v2-synthetic-map-simultaneous-homonyms-overview-1440-light.png",
+        "surface": "map-simultaneous-homonyms-overview",
+        "sha256": "8dfcbc066c6b599a245138c3d640259311c6844454661bf47d7f6bdd57387fca",
+        "url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&mapDetail=overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "provenance": "synthetic-ui-fixture",
+        "framing": "map-camera-preserved",
+        "catalogManifestId": "synthetic-ui-manifest-head",
+        "identities": {
+          "experience": "2",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "mapDetail": "overview"
+        },
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420
+          },
+          "fonts": {
+            "status": "loaded",
+            "loaded": [
+              "Inter",
+              "Mx Inter",
+              "Mx Inter Medium"
+            ]
+          },
+          "typography": [
+            {
+              "text": "atlas",
+              "family": "\"Mx Inter\", \"Mx Inter\", \"SF Pro Text\", \"SF Pro Display\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+              "size": "16px",
+              "weight": "600",
+              "lineHeight": "22.4px"
+            }
+          ],
+          "containers": [
+            {
+              "name": "atw-content",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "visible",
+              "containerName": "none",
+              "readingSurface": false
+            },
+            {
+              "name": "explorer",
+              "width": 1164,
+              "scrollWidth": 1164,
+              "overflowX": "hidden",
+              "containerName": "atlas-v2",
+              "readingSurface": false
+            }
+          ],
+          "primaryNavigation": {
+            "options": [
+              "overview",
+              "explore",
+              "memory",
+              "facts",
+              "ownership",
+              "code-map"
+            ],
+            "active": [
+              "code-map"
+            ]
+          },
+          "perspectiveNavigation": null
+        },
+        "geometryViolations": []
+      }
+    ],
+    "geometryViolations": [],
+    "browserErrors": [],
+    "note": "The original automated manifest retains independentVisualReview=PENDING. This signed-off agent review is a separate artifact and does not modify that original evidence."
+  },
+  "measurements": {
+    "map_file": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-map-round-3-attached-json.json",
+    "map_file_sha256": "874cca9a3e59113e6e6e49563c4c565e42ec5509e58c6e292c03d89514c4791b",
+    "flow_file": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-3-attached-json.json",
+    "flow_file_sha256": "93693ca3666523d6f73e14fb5c2db76cf484845099a97760dbaf7d1a7aee2306",
+    "original_attached_map_records": [
+      {
+        "test": "Atlas Map exposes its actual first reading with an inspector at 1440 light @production-channel",
+        "name": "atlas-map-craft-first-reading-light.json",
+        "data": {
+          "method": "Computed colors composited on the map surface; authored font size multiplied by actual world screen scale.",
+          "craft": {
+            "cameraScale": 1,
+            "screenScale": 1,
+            "surface": [
+              240,
+              242,
+              245,
+              255
+            ],
+            "names": [
+              {
+                "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+                "authoredPx": 16,
+                "screenPx": 16
+              },
+              {
+                "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                "authoredPx": 16,
+                "screenPx": 16
+              },
+              {
+                "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+                "authoredPx": 16,
+                "screenPx": 16
+              },
+              {
+                "id": "packages/server",
+                "authoredPx": 16,
+                "screenPx": 16
+              }
+            ],
+            "relations": [
+              {
+                "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                "selected": true,
+                "stroke": "rgb(0, 62, 114)",
+                "compositedStroke": [
+                  0,
+                  62,
+                  114,
+                  255
+                ],
+                "contrast": 9.691574193451514,
+                "hitScreenPx": 24
+              },
+              {
+                "id": "[\"depends-on\",\"packages/server\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                "selected": true,
+                "stroke": "rgb(0, 62, 114)",
+                "compositedStroke": [
+                  0,
+                  62,
+                  114,
+                  255
+                ],
+                "contrast": 9.691574193451514,
+                "hitScreenPx": 24
+              },
+              {
+                "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/v2\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\"]",
+                "selected": false,
+                "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                "compositedStroke": [
+                  122,
+                  131,
+                  140,
+                  255
+                ],
+                "contrast": 3.433956479204381,
+                "hitScreenPx": 24
+              }
+            ]
+          }
+        }
+      },
+      {
+        "test": "Atlas Map exposes its actual first reading with an inspector at 1440 dark @production-channel",
+        "name": "atlas-map-craft-first-reading-dark.json",
+        "data": {
+          "method": "Computed colors composited on the map surface; authored font size multiplied by actual world screen scale.",
+          "craft": {
+            "cameraScale": 1,
+            "screenScale": 1,
+            "surface": [
+              25,
+              33,
+              42,
+              255
+            ],
+            "names": [
+              {
+                "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+                "authoredPx": 16,
+                "screenPx": 16
+              },
+              {
+                "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                "authoredPx": 16,
+                "screenPx": 16
+              },
+              {
+                "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+                "authoredPx": 16,
+                "screenPx": 16
+              },
+              {
+                "id": "packages/server",
+                "authoredPx": 16,
+                "screenPx": 16
+              }
+            ],
+            "relations": [
+              {
+                "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                "selected": true,
+                "stroke": "rgb(157, 194, 232)",
+                "compositedStroke": [
+                  157,
+                  194,
+                  232,
+                  255
+                ],
+                "contrast": 8.756078279052673,
+                "hitScreenPx": 24
+              },
+              {
+                "id": "[\"depends-on\",\"packages/server\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                "selected": true,
+                "stroke": "rgb(157, 194, 232)",
+                "compositedStroke": [
+                  157,
+                  194,
+                  232,
+                  255
+                ],
+                "contrast": 8.756078279052673,
+                "hitScreenPx": 24
+              },
+              {
+                "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/v2\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\"]",
+                "selected": false,
+                "stroke": "color(srgb 0.556078 0.587451 0.618039)",
+                "compositedStroke": [
+                  142,
+                  150,
+                  158,
+                  255
+                ],
+                "contrast": 5.421621716601589,
+                "hitScreenPx": 24
+              }
+            ]
+          }
+        }
+      },
+      {
+        "test": "Atlas Map preserves a visible selection and shows both ends of a selected relation @production-channel",
+        "name": "atlas-map-wire-clearance.json",
+        "data": {
+          "method": "Sample rendered dependency paths in screen coordinates and compare against unrelated card interiors.",
+          "crossings": []
+        }
+      },
+      {
+        "test": "Atlas Map connectors stay attached to their objects under CSS scale @production-channel",
+        "name": "atlas-map-connector-scale-1.json",
+        "data": {
+          "environment": {
+            "cssZoom": 1
+          },
+          "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+          "observed": {
+            "scale": 1,
+            "cameraScale": 1,
+            "start": {
+              "x": 958,
+              "y": 538.5
+            },
+            "end": {
+              "x": 1070,
+              "y": 538.5
+            },
+            "sourceBox": {
+              "left": 718,
+              "right": 958,
+              "top": 459,
+              "bottom": 618
+            },
+            "targetBox": {
+              "left": 1070,
+              "right": 1310,
+              "top": 489.5,
+              "bottom": 587.5
+            },
+            "sourceDistance": 0,
+            "targetDistance": 0
+          }
+        }
+      },
+      {
+        "test": "Atlas Map connectors stay attached to their objects under CSS scale @production-channel",
+        "name": "atlas-map-connector-scale-0.8.json",
+        "data": {
+          "environment": {
+            "cssZoom": 0.8
+          },
+          "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+          "observed": {
+            "scale": 0.7999942267118995,
+            "cameraScale": 1,
+            "start": {
+              "x": 817.5999956130981,
+              "y": 465.800008893013
+            },
+            "end": {
+              "x": 907.1999969482422,
+              "y": 465.800008893013
+            },
+            "sourceBox": {
+              "left": 625.5968627929688,
+              "right": 817.5968627929688,
+              "top": 402.1937561035156,
+              "bottom": 529.7562255859375
+            },
+            "targetBox": {
+              "left": 907.1906127929688,
+              "right": 1099.190673828125,
+              "top": 426.6000061035156,
+              "bottom": 505.3968811035156
+            },
+            "sourceDistance": 0.0031328201293945312,
+            "targetDistance": 0.0093841552734375
+          }
+        }
+      },
+      {
+        "test": "Atlas Map connectors stay attached to their objects under CSS scale @production-channel",
+        "name": "atlas-map-connector-scale-1.25.json",
+        "data": {
+          "environment": {
+            "cssZoom": 1.25
+          },
+          "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+          "observed": {
+            "scale": 1.25,
+            "cameraScale": 1,
+            "start": {
+              "x": 1133.5,
+              "y": 629.375
+            },
+            "end": {
+              "x": 1273.5,
+              "y": 629.375
+            },
+            "sourceBox": {
+              "left": 833.5,
+              "right": 1133.5,
+              "top": 530,
+              "bottom": 728.25
+            },
+            "targetBox": {
+              "left": 1273.5,
+              "right": 1573.5,
+              "top": 568.125,
+              "bottom": 690.125
+            },
+            "sourceDistance": 0,
+            "targetDistance": 0
+          }
+        }
+      },
+      {
+        "test": "Atlas Map connectors stay attached to their objects under CSS scale @production-channel",
+        "name": "atlas-map-hit-corridors.json",
+        "data": {
+          "method": "Computed hit stroke multiplied by the rendered SVG screen transform, at authored, enlarged and minimum camera scale.",
+          "limitation": "This is a line corridor, not a claim of a 24 by 24 target. Named relation rows provide the equivalent keyboard and touch action.",
+          "measurements": [
+            {
+              "phase": "reading",
+              "craft": {
+                "cameraScale": 1,
+                "screenScale": 1,
+                "surface": [
+                  240,
+                  242,
+                  245,
+                  255
+                ],
+                "names": [
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+                    "authoredPx": 16,
+                    "screenPx": 16
+                  },
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                    "authoredPx": 16,
+                    "screenPx": 16
+                  },
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+                    "authoredPx": 16,
+                    "screenPx": 16
+                  },
+                  {
+                    "id": "packages/server",
+                    "authoredPx": 16,
+                    "screenPx": 16
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24
+                  },
+                  {
+                    "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/v2\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24
+                  },
+                  {
+                    "id": "[\"depends-on\",\"packages/server\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24
+                  }
+                ]
+              }
+            },
+            {
+              "phase": "zoomed",
+              "craft": {
+                "cameraScale": 1.44,
+                "screenScale": 1.4400000501034864,
+                "surface": [
+                  240,
+                  242,
+                  245,
+                  255
+                ],
+                "names": [
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+                    "authoredPx": 16,
+                    "screenPx": 23.040000801655783
+                  },
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                    "authoredPx": 16,
+                    "screenPx": 23.040000801655783
+                  },
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+                    "authoredPx": 16,
+                    "screenPx": 23.040000801655783
+                  },
+                  {
+                    "id": "packages/server",
+                    "authoredPx": 16,
+                    "screenPx": 23.040000801655783
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24.00004895367622
+                  },
+                  {
+                    "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/v2\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24.00004895367622
+                  },
+                  {
+                    "id": "[\"depends-on\",\"packages/server\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24.00004895367622
+                  }
+                ]
+              }
+            },
+            {
+              "phase": "minimum",
+              "craft": {
+                "cameraScale": 0.001,
+                "screenScale": 0.0010000200413945895,
+                "surface": [
+                  240,
+                  242,
+                  245,
+                  255
+                ],
+                "names": [
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+                    "authoredPx": 16,
+                    "screenPx": 0.01600032066231343
+                  },
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                    "authoredPx": 16,
+                    "screenPx": 0.01600032066231343
+                  },
+                  {
+                    "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+                    "authoredPx": 16,
+                    "screenPx": 0.01600032066231343
+                  },
+                  {
+                    "id": "packages/server",
+                    "authoredPx": 16,
+                    "screenPx": 0.01600032066231343
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24.00000113993883
+                  },
+                  {
+                    "id": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/v2\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24.00000113993883
+                  },
+                  {
+                    "id": "[\"depends-on\",\"packages/server\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+                    "selected": false,
+                    "stroke": "color(srgb 0.478431 0.512157 0.548235)",
+                    "compositedStroke": [
+                      122,
+                      131,
+                      140,
+                      255
+                    ],
+                    "contrast": 3.433956479204381,
+                    "hitScreenPx": 24.00000113993883
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "native_reader": {
+      "name": "atlas-v2-inspector-reading.json",
+      "test": "Atlas keeps a long object inspector readable over a desktop canvas @production-channel",
+      "outcome": {
+        "completed": false,
+        "primaryFailed": true,
+        "cleanupJoined": true
+      },
+      "provenance_kind": "native-integration-on-derived-source-corpus",
+      "captures": [
+        {
+          "name": "purpose-first",
+          "file": "atlas-v2-inspector-purpose-first.png",
+          "sha256": "ad05be1198ab83829b1ff2978137b489dcf47ec7b6a7dca3af926dcef365c011",
+          "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-api.ts",
+          "geometry": {
+            "viewport": {
+              "width": 1440,
+              "height": 600
+            },
+            "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+            "readingLayout": "split",
+            "camera": {
+              "x": -2372,
+              "y": -659,
+              "k": 1,
+              "nativeTop": 0,
+              "nativeLeft": 0
+            },
+            "inspector": {
+              "top": 187,
+              "bottom": 568,
+              "left": 1048,
+              "right": 1408,
+              "width": 360,
+              "height": 381
+            },
+            "header": {
+              "top": 188,
+              "bottom": 233,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 45
+            },
+            "heading": {
+              "top": 233,
+              "bottom": 401.5625,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 168.5625
+            },
+            "tabs": {
+              "top": 401.5625,
+              "bottom": 460.5625,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 59
+            },
+            "actions": {
+              "top": 1660.765625,
+              "bottom": 1726.359375,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 65.59375
+            },
+            "body": {
+              "top": 233,
+              "bottom": 567,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 334,
+              "scrollTop": 0,
+              "clientHeight": 334,
+              "scrollHeight": 1493
+            }
+          }
+        },
+        {
+          "name": "last-action-reachable",
+          "file": "atlas-v2-inspector-last-action-reachable.png",
+          "sha256": "41edde3f438509b65898b3b640b16b4557ec4a6576c0df36f504a10167911777",
+          "url": "http://127.0.0.1:3000/orchestra/atlas/explore?scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&experience=2&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-api.ts",
+          "geometry": {
+            "viewport": {
+              "width": 1440,
+              "height": 600
+            },
+            "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+            "readingLayout": "split",
+            "camera": {
+              "x": -2372,
+              "y": -723,
+              "k": 1,
+              "nativeTop": 0,
+              "nativeLeft": 0
+            },
+            "inspector": {
+              "top": 187,
+              "bottom": 568,
+              "left": 1048,
+              "right": 1408,
+              "width": 360,
+              "height": 381
+            },
+            "header": {
+              "top": 188,
+              "bottom": 233,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 45
+            },
+            "heading": {
+              "top": -926,
+              "bottom": -757.4375,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 168.5625
+            },
+            "tabs": {
+              "top": 233,
+              "bottom": 292,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 59
+            },
+            "actions": {
+              "top": 501.765625,
+              "bottom": 567.359375,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 65.59375
+            },
+            "body": {
+              "top": 233,
+              "bottom": 567,
+              "left": 1049,
+              "right": 1407,
+              "width": 358,
+              "height": 334,
+              "scrollTop": 1159,
+              "clientHeight": 334,
+              "scrollHeight": 1493
+            }
+          }
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "C1",
+      "title": "Required discriminator paths on homonymous map nodes",
+      "status": "closed_by_personal_visual_review_source6",
+      "source_status": "confirmed_corrected_in_prior_source_review",
+      "evidence": [
+        "H6S",
+        "H6O"
+      ],
+      "note": "Two v2 cards with complete, distinct paths are simultaneously visible in both standard and overview. The exact missing visual case is now covered."
+    },
+    {
+      "id": "C2",
+      "title": "Relation population coverage visible with folds closed",
+      "status": "closed_in_source_4_inspected_ui",
+      "evidence": [
+        "M18",
+        "M20",
+        "M31",
+        "M32",
+        "M33"
+      ],
+      "note": "Population label, native partial coverage and its limit are outside the relationship fold; map has persistent compact coverage."
+    },
+    {
+      "id": "C3",
+      "title": "Named mobile preparation and preview action",
+      "status": "closed_in_source_4_inspected_ui",
+      "evidence": [
+        "M18",
+        "M32",
+        "F12",
+        "F15",
+        "F16"
+      ],
+      "note": "The mobile header preserves the target role and a separate textual action; atlas/index.ts and v2/index.ts are distinguished before activating continuation."
+    },
+    {
+      "id": "LIST",
+      "title": "List overlap and narrow legend",
+      "status": "visual_correction_confirmed_full_test_still_failed",
+      "evidence": [
+        "F34",
+        "F42"
+      ]
+    },
+    {
+      "id": "READER600",
+      "title": "First-purpose and final-action geometry",
+      "status": "visual_and_checkpoint_geometry_correction_confirmed_full_test_still_failed",
+      "evidence": [
+        "F32",
+        "F30"
+      ]
+    },
+    {
+      "id": "RELATION_SCROLL",
+      "title": "Relation starts with coverage and complete endpoints",
+      "status": "closed_in_source_4_inspected_ui",
+      "evidence": [
+        "M31"
+      ]
+    }
+  ],
+  "subjective_aesthetic_judgment": "Material, visual hierarchy and map/reader separation are coherent with Cartografia com leitor. The required homonym paths add necessary identity at the point of choice; overview retains this identity while reducing secondary text. No further palette, shadow, rounding or density change is required by the inspected cases.",
+  "post_focus_only_image_requirement": {
+    "requires_new_aesthetic_capture": false,
+    "reason": "The remaining changes target focus and scroll behavior, while the reviewed composition, content identity and CSS remain in the stated unchanged scope. Repeating aesthetic captures would not close those behavioral assertions. The final CI result for the existing six affected cases remains required by the coordinator; this visual review does not waive or claim it.",
+    "not_a_new_gate": "No additional screenshot matrix or hypothetical scenario requested."
+  },
+  "supporting_previous_review": {
+    "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/reviews/craft/source-4-visual-review.json",
+    "sha256": "47ba67331f630121db7e19fb4c53beef2169db1c244d71f86bc2aa9a4a6c0d7a",
+    "markdown": "/workspace/scratch/79696ea3bf92/atlas-implementation/reviews/craft/source-4-visual-review.md"
+  },
+  "limitations": [
+    "The final C1 evidence is a declared synthetic UI fixture in the production bundle at 1440x900 light, standard and overview, with preserved map camera. It is not native repository/indexer evidence.",
+    "Previously inspected native reader evidence used a derived isolated source corpus, not the user production store.",
+    "Synthetic fixtures and the isolated corpus support the exercised cases only; no completeness claim for arbitrary repositories, names, themes or zoom levels.",
+    "Source4 failed journeys remain failed even when earlier PNG checkpoints prove a layout correction. The 11/11 source6 map refinement result is not a global gate pass.",
+    "Contrast measurements use computed colors composited on the map surface, not every antialiased pixel. Node-name font measurements are not a blanket typography certification; 24px hit corridors are not a claimed 24 by 24 WCAG target.",
+    "No local app/runtime, browser, tests or typecheck was executed, and product/test files were not modified by this reviewer.",
+    "No human participant, human timed test or owner visual acceptance is claimed.",
+    "Source7 focus/scroll behavior remains pending final CI; the visual profile is closed within the inspected and explicitly unchanged composition scope."
+  ]
+}

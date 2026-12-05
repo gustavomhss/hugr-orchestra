@@ -1,5 +1,7 @@
 # Handoff para Astra — Atlas 2.0 no Orchestra Desktop
 
+> **Continuidade posterior — 2026-12-05:** consulte [CURRENT](CURRENT.md), [a recuperação de k11k11](RECUPERACAO-K11K11-2026-12-05.md) e [a implementação R1/R2](UX-EXPERIENCE-IMPLEMENTATION.md) para o estado atual. A branch e os PRs citados abaixo são o registro histórico de 3 de dezembro.
+
 Transferência de 3 de dezembro de 2026, horário de Brasília. O responsável
 continua esta frente pelo Astra no navegador. A referência de trabalho é a
 branch [`atlas-ux-redesign`](https://github.com/gustavomhss/hugr-orchestra/tree/atlas-ux-redesign)
@@ -132,3 +134,4 @@ O responsável encerrou as otimizações de performance. Preserve a meta de
 meta primária, e a coleta representativa permanece `NOT_CERTIFIED`. Preserve
 os contratos, as garantias de segurança e os critérios originais. A coleta
 humana segue [UX-FIND](UX-FIND.md).
+
