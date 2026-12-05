@@ -1215,14 +1215,23 @@ def current_qualifier(env):
            'Exact historical qualifier and new control source pin required')
     original = raw.decode()
     old = 'run.get("head_branch") == "sol-v11-operators"'
-    new = 'run.get("head_branch") == "sol-control-adendo"'
+    branches = env['manifest'].get('macQualificationBranches')
+    if branches is None:
+        new = 'run.get("head_branch") == "sol-control-adendo"'
+    else:
+        expected = ('sol-mac-native', 'mac-tail-fix', 'mac-operator-fix')
+        b.need(type(branches) is list and len(branches) == len(expected) and set(branches) == set(expected),
+               'Exact manifest-pinned Mac qualification branch set required')
+        allowed = ('sol-control-adendo', *sorted(branches))
+        new = 'run.get("head_branch") in ' + repr(allowed)
     b.need(original.count(old) == 1 and new not in original, 'Unique historical branch qualification anchor required')
     changed = original.replace(old, new, 1)
     b.need(changed.replace(new, old, 1) == original, 'Qualifier branch adapter must reverse exactly')
     module = types.ModuleType('r15_control_generation_qualifier')
     exec(compile(changed, '<verified-control-qualification-adapter>', 'exec'), module.__dict__)
     module.adapterProvenance = {'originalSHA256': b.sha(raw), 'adapterSHA256': b.sha(changed.encode()),
-                                'requiredBranch': 'sol-control-adendo', 'historicalSourceChanged': False}
+        **({'requiredBranch': 'sol-control-adendo'} if branches is None else {'allowedBranches': list(allowed)}),
+        'historicalSourceChanged': False}
     return module
 
 

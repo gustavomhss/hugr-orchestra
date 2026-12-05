@@ -83,3 +83,38 @@ class MacHostTests(unittest.TestCase):
         s['filesystem']['caseUntracked'] = []; s['filesystem']['caseWorktreeClean'] = False
         with self.assertRaises(ValueError): host.check_snapshot(s,b,accepted_case=held)
         with self.assertRaises(ValueError): host.accepted(dict(held,writePaths=list(reversed(host.CASE_PATHS))))
+
+    def test_heartbeat_allows_refresh_and_rejects_nonce_sequence_or_cipher_tamper(self):
+        import copy
+        before,_ = self.snapshot(); after = copy.deepcopy(before)
+        after['lease']['sequence'] = 2; after['lease']['observedAtEpoch'] = 1005; after['lease']['validUntilEpoch'] = 1065
+        host.check_heartbeat(before['lease'],after['lease'],before['credentialCurrent'],after['credentialCurrent'])
+        after['lease']['nonce'] = '0'*32
+        with self.assertRaises(ValueError): host.check_heartbeat(before['lease'],after['lease'],before['credentialCurrent'],after['credentialCurrent'])
+        after = copy.deepcopy(before); after['lease']['sequence'] = 0
+        with self.assertRaises(ValueError): host.check_heartbeat(before['lease'],after['lease'],before['credentialCurrent'],after['credentialCurrent'])
+        after = copy.deepcopy(before); after['credentialCurrent']['cipherSHA256'] = 'f'*64
+        with self.assertRaises(ValueError): host.check_heartbeat(before['lease'],after['lease'],before['credentialCurrent'],after['credentialCurrent'])
+
+    def test_multiple_prefixes_hash_full_distinct_boundaries(self):
+        import sqlite3
+        db = sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE event (aggregate_id TEXT,id TEXT,seq INTEGER,type TEXT,data TEXT,seal_hash TEXT)')
+        db.executemany('INSERT INTO event VALUES (?,?,?,?,?,?)', [('a',str(i),i,'kind','{}','s'+str(i)) for i in range(4)])
+        result = host.prefixes(db,[('a',1),('a',3)])
+        self.assertEqual(result[('a',1)],host.prefix(db,'a',1))
+        self.assertEqual(result[('a',3)],host.prefix(db,'a',3))
+        db.execute("UPDATE event SET data='tampered' WHERE seq=0")
+        self.assertNotEqual(result[('a',1)],host.prefixes(db,[('a',1)])[('a',1)])
+        db.execute('DELETE FROM event WHERE seq=2')
+        with self.assertRaises(ValueError): host.prefixes(db,[('a',3)])
+
+    def test_pair_rejects_credential_changes_across_heartbeat(self):
+        import copy
+        before,_ = self.snapshot()
+        before['credentialCurrent']['cipherSHA256'] = 'a'*64
+        after = copy.deepcopy(before); after['lease']['sequence'] += 1
+        host.check_pair(before,after)
+        for field in ('cipherSHA256','gateSHA256','credentialID'):
+            changed = copy.deepcopy(after); changed['credentialCurrent'][field] = 'changed'
+            with self.subTest(field=field), self.assertRaises(ValueError): host.check_pair(before,changed)

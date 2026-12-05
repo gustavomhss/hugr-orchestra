@@ -15,7 +15,7 @@ import bridge_common_r15 as b
 import mac_host_r15
 
 SCHEMA = 'sol-mac-control-continuation-r15-v1'
-ASSETS = ('historicalControlProof', 'macBinding', 'sourceQualification', 'ownerAuthorization',
+ASSETS = ('historicalControlProof', 'macBinding', 'sourceQualification', 'runtimeQualification', 'ownerAuthorization',
           'originalPrefix', 'preAdmissionPrefix', 'currentPrefix', 'parentEvents', 'admission',
           'plan', 'context', 'catalog', 'livePublication', 'macBefore', 'macAfter',
           'planCurrentOrigin', 'originalLaunchReceipt')
@@ -32,6 +32,55 @@ def read(asset):
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+
+
+def check_runtime_qualification(raw, host):
+    """Replay the exact acquired Linux runtime job independently of helper CI."""
+    value = json.loads(raw)
+    need(type(value) is dict and set(value) == {'schema', 'run', 'jobs', 'log'}
+         and value['schema'] == 'sol-mac-runtime-qualification-r15-v1', 'exact runtime qualification evidence required')
+    mac_host_r15.validate_host(host)
+    run_raw, jobs_raw, log_raw = (b.unpack(value[name]) for name in ('run', 'jobs', 'log'))
+    run, jobs = json.loads(run_raw), json.loads(jobs_raw)
+    need(type(run) is dict and type(run.get('id')) is int and run['id'] > 0 and type(run.get('run_attempt')) is int
+         and run['run_attempt'] > 0 and run.get('head_sha') == host['runtimeCommit']
+         and run.get('head_branch') == 'sol-mac-native' and run.get('event') == 'push'
+         and run.get('path', '').split('@', 1)[0] == '.github/workflows/sol-mac-source.yml'
+         and run.get('repository', {}).get('id') == 1405035578 and run.get('status') == 'completed'
+         and run.get('conclusion') == 'success', 'actual successful runtime source run differs')
+    entries = jobs.get('jobs') if type(jobs) is dict else None
+    need(type(entries) is list, 'actual runtime jobs payload required')
+    selected = [job for job in entries if job.get('name') == 'qualify-mac-runtime-contracts']
+    need(len(selected) == 1 and type(selected[0].get('id')) is int and selected[0]['id'] > 0,
+         'exact unambiguous runtime job required')
+    job = selected[0]
+    need(job.get('name') == 'qualify-mac-runtime-contracts' and job.get('run_id') == run['id']
+         and job.get('run_attempt') == run['run_attempt'] and job.get('head_sha') == run['head_sha']
+         and job.get('status') == 'completed' and job.get('conclusion') == 'success'
+         and isinstance(job.get('labels'), list) and 'ubuntu-24.04' in job['labels'],
+         'actual successful Linux runtime job differs')
+    steps = job.get('steps')
+    required = ('Typecheck Core', 'Typecheck Maestro coordination', 'Run Core workflow and execution fixtures',
+                'Run Maestro workflow and package fixtures')
+    need(type(steps) is list and all(len([step for step in steps if step.get('name') == name
+         and step.get('status') == 'completed' and step.get('conclusion') == 'success']) == 1
+         for name in required), 'each actual runtime qualification step must succeed')
+    need(type(log_raw) is bytes and 0 < len(log_raw) <= b.PRIVATE_LIMIT, 'actual acquired runtime job log required')
+    return {'schema': 'sol-mac-runtime-qualification-checked-r15-v1', 'sourceCommit': run['head_sha'],
+            'runID': run['id'], 'jobID': job['id'], 'attempt': run['run_attempt'],
+            'runSHA256': b.sha(run_raw), 'jobsSHA256': b.sha(jobs_raw), 'logSHA256': b.sha(log_raw),
+            'nativeAuthorityCreated': False}
+
+
+def check_source_runtime_binding(qualification, qualification_ref, env, host):
+    """Bind the qualified helper and application runtime to the same source commit."""
+    need(type(qualification) is dict and isinstance(qualification.get('sourceCommit'), str)
+         and re.fullmatch('[a-f0-9]{40}', qualification['sourceCommit']) is not None
+         and b.digest(qualification.get('sourceManifestSHA256'))
+         and qualification['sourceManifestSHA256'] == qualification_ref.get('sourceManifestSHA256') == env['manifestSHA256']
+         and qualification['sourceCommit'] == host['runtimeCommit'],
+         'qualified helper and application runtime source differ')
+    return {'helperSourceCommit': qualification['sourceCommit'], 'runtimeSourceCommit': host['runtimeCommit']}
 
 
 def check_prefixes(original, baseline, binding, history):
@@ -55,21 +104,25 @@ def check(proof_raw, env):
     host = mac_host_r15.validate_host(value['executionHost'])
     binding = read(value['macBinding'])
     qualification_raw = b.unpack(value['sourceQualification'])
+    runtime_qualification_raw = b.unpack(value['runtimeQualification'])
     owner_raw = b.unpack(value['ownerAuthorization'])
-    qualification_ref = binding['sourceQualification']; owner_ref = binding['ownerAuthorization']
+    need(callable(env.get('checkMacBoundEvidence')), 'Trusted installed Mac binding checker required')
+    env['checkMacBoundEvidence'](b.unpack(value['macBinding']), runtime_qualification_raw)
+    qualification_ref = binding['sourceQualification']; runtime_ref = binding['runtimeQualification']
+    owner_ref = binding['ownerAuthorization']
     need(binding['schema'] == 'sol-mac-binding-r15-v1' and binding['executionHost'] == host
-         and binding['sessionID'] == b.SID and type(qualification_ref) is dict and type(owner_ref) is dict
+         and binding['sessionID'] == b.SID and type(qualification_ref) is dict
+         and type(runtime_ref) is dict and type(owner_ref) is dict
          and qualification_ref.get('sha256') == b.sha(qualification_raw)
+         and runtime_ref.get('sha256') == b.sha(runtime_qualification_raw)
          and owner_ref.get('sha256') == b.sha(owner_raw), 'qualified Mac binding or owner authorization differs')
     need(callable(env.get('checkMacSourceQualification')) and callable(env.get('checkMacOwnerAuthorization')),
          'qualified Mac source and direct owner authorization checkers required')
     qualification = env['checkMacSourceQualification'](qualification_raw)
     owner = env['checkMacOwnerAuthorization'](owner_raw)
-    need(type(qualification) is dict and qualification.get('sourceCommit') == host['runtimeCommit']
-         and b.digest(qualification.get('sourceManifestSHA256'))
-         and qualification['sourceManifestSHA256'] == qualification_ref.get('sourceManifestSHA256')
-         and type(owner) is dict and owner.get('ownerAuthorized') is True,
-         'actual source qualification or direct owner authorization differs')
+    check_source_runtime_binding(qualification, qualification_ref, env, host)
+    need(type(owner) is dict and owner.get('ownerAuthorized') is True, 'actual direct owner authorization differs')
+    runtime_qualification = check_runtime_qualification(runtime_qualification_raw, host)
     history = env['historicalControlEnv']
     need(callable(env.get('checkHistoricalControlProof')), 'qualified historical Linux checker required')
     old = env['checkHistoricalControlProof'](b.unpack(value['historicalControlProof']))
@@ -201,6 +254,7 @@ def check(proof_raw, env):
             'authoredSprintSHA256': old['authoredSprintSHA256'], 'materialization': workflow['materialization'],
             'planRevisionID': plan['id'], 'contextRecordID': context['id'], 'revisionHash': p['revisionHash'],
             'contextHash': c['contextHash'], 'methodVersion': p['methodVersion'], 'planCurrentOrigin': origin_host,
+            'runtimeQualification': runtime_qualification, 'helperSourceCommit': qualification['sourceCommit'],
             'planCurrentOriginSHA256': b.sha(origin_raw), 'catalogAfterSeq': catalog['beforeSequence'],
             'catalogCallEventID': catalog['call']['id'], 'originalPrefix': original, 'macBaselinePrefix': baseline,
             'currentPrefix': current, 'historicalProofRelabeled': False, 'nativeAuthorityCreated': False}

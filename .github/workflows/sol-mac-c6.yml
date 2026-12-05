@@ -36,6 +36,8 @@ jobs:
       - uses: ./.github/actions/setup-bun
         with:
           install-flags: --frozen-lockfile
+      - name: Link installed Core dependencies for Mac maintenance scripts
+        run: python3 -B script/sol-mac-native/link_dependencies.py
       - uses: ./.github/actions/omni-binaries
       - name: Install ciphertext transport and trace tools
         run: |

@@ -44,6 +44,8 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install the qualified workflow source dependencies
         run: bun install --frozen-lockfile
+      - name: Link installed Core dependencies for the package worker
+        run: python3 -B script/sol-mac-native/link_dependencies.py
       - name: Verify the exact held package through WorkflowSettlementV2
         id: verify
         run: bun script/sol-mac-native/package_worker.ts

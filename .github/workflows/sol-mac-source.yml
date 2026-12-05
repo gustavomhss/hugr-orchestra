@@ -2,7 +2,7 @@ name: SOL Mac source qualification
 
 on:
   push:
-    branches: [sol-mac-native]
+    branches: [sol-mac-native, mac-tail-fix, mac-operator-fix]
     paths:
       - .github/workflows/sol-mac-source.yml
       - script/sol-mac-native/**
@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 12
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      SOL_MAC_MANIFEST_SHA256: 066a5eb7c23272327cbe118c19e09a06720300d228ca475bf0b152ca93e5957e
+      SOL_MAC_MANIFEST_SHA256: 6d1530be9dd90aa551388f82f2dcf22da1d67521415a4b41815783be401d1ce0
       SOL_MAC_TEST_COUNT: 13
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -124,8 +124,34 @@ jobs:
           bun-version-file: package.json
       - name: Install locked workspace dependencies without scripts
         run: bun install --frozen-lockfile --ignore-scripts
+      - name: Link installed Core dependencies for Mac maintenance scripts
+        run: python3 -B script/sol-mac-native/link_dependencies.py
       - uses: ./.github/actions/ripgrep
       - uses: ./.github/actions/omni-binaries
+      - name: Resolve credential observer and package worker imports
+        working-directory: script/sol-mac-native
+        env:
+          ORCHESTRA_INHERIT_CREDENTIALS: "0"
+        run: |
+          bun -e '
+            import { Effect } from "effect"
+            import { ChildProcess } from "effect/unstable/process"
+            import { NodeServices } from "@effect/platform-node"
+            import { EffectDrizzleSqlite } from "@orchestra/effect-drizzle-sqlite"
+            import { eq } from "drizzle-orm"
+            import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+            import { AppProcess } from "@orchestra/core/process"
+            import { FSUtil } from "@orchestra/core/fs-util"
+            import { Credential } from "../../packages/core/src/credential"
+            import { CredentialCipher } from "../../packages/core/src/credential/cipher"
+            import { CredentialTable } from "../../packages/core/src/credential/sql"
+            import { layer } from "../../packages/core/src/database/sqlite.bun"
+            import { WorkflowSettlementV2 } from "../../modules/maestro/coordination/src/v2/workflow/settlement"
+            if ([Effect, ChildProcess, NodeServices, EffectDrizzleSqlite, eq, AppNodeBuilder,
+                 AppProcess, FSUtil, Credential, CredentialCipher, CredentialTable, layer,
+                 WorkflowSettlementV2].some((value) => value == null)) throw new Error("missing maintenance import")
+            console.log("Mac maintenance imports resolved")
+          '
       - name: Check guards against dev
         run: bun run check:guards --base origin/dev
       - name: Check preserved cold-driver cleanup behavior

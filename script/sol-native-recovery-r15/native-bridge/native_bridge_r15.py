@@ -230,6 +230,21 @@ def configure_mac(env):
         value = env['common'].parsed(raw)
         need(value.get('ownerReply') == 'autorizo', 'Direct owner authorization differs')
         return {'ownerAuthorized': True, 'receiptSHA256': sha(raw), 'nativeApprovalCreated': False}
+    def bound_evidence(binding_raw, runtime_raw):
+        path = os.environ.get('ORCHESTRA_SOL_MAC_BINDING')
+        pin = os.environ.get('ORCHESTRA_SOL_MAC_BINDING_SHA256')
+        need(isinstance(path, str) and isinstance(pin, str), 'Actual Mac binding environment required')
+        verified = env['macHost'].read_binding(path, pin)
+        actual = env['macHost'].private(path)
+        need(verified == binding and actual == binding_raw and sha(actual) == pin,
+             'Mac continuation binding is not the installed trusted binding')
+        reference = binding['runtimeQualification']
+        need(type(reference) is dict and type(reference.get('path')) is str
+             and re.fullmatch('[a-f0-9]{64}', reference.get('sha256', '')) is not None,
+             'Exact runtime qualification reference required')
+        qualified = env['macHost'].private(reference['path'])
+        need(qualified == runtime_raw and sha(qualified) == reference['sha256'],
+             'Mac continuation runtime qualification differs from trusted file')
     def historical_control(raw):
         reference = binding['historicalControlConfig']
         need(type(reference) is dict and set(reference) == {'path', 'sha256'},
@@ -242,7 +257,8 @@ def configure_mac(env):
              'Original qualified historical verifier result required')
         history['campaign']['restoration'] = result['campaignRestoration']
         return result['checked']
-    env.update(checkMacSourceQualification=source_qualification,
+    env.update(checkMacBoundEvidence=bound_evidence,
+               checkMacSourceQualification=source_qualification,
                checkMacOwnerAuthorization=owner_authorization,
                checkHistoricalControlProof=historical_control)
 

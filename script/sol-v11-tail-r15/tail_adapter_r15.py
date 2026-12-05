@@ -2,6 +2,7 @@
 import ast
 import hashlib
 from pathlib import Path
+import sys
 import types
 
 TAIL_MANIFEST_SHA256 = "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"

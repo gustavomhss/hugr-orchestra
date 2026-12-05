@@ -1,7 +1,7 @@
 name: SOL Current Tail R15 Qualification
 on:
   push:
-    branches: [sol-control-adendo, sol-mac-native, mac-tail-fix]
+    branches: [sol-control-adendo, sol-mac-native, mac-tail-fix, mac-operator-fix]
     paths:
       - script/sol-v11-tail-r15/**
       - .github/workflows/sol-v11-tail-r15.yml
@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "86fc83a92b0cb1b290f932cc3ac06773e05da6703070c11e3bcc27da193c8428"
+          expected = "04608dd08d95ab8de06118d477f11b291d9cc4ef580b159408b5f5bd929b4dbf"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -74,7 +74,7 @@ jobs:
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "e3a6be750c0a9fa3f89d546f4a8153b067401539a3d1bd0cf33730a9e7fd8337"
+          assert dependencies["nativeSourceManifestSHA256"] == "221e13f4c959785a8171cf31de33ebeb369cdc16827435ff3b5dbcd53c83321c"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -108,7 +108,7 @@ jobs:
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 168
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 177
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}

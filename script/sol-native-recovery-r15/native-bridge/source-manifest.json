@@ -49,9 +49,9 @@
       "sha256": "2df0474182cfd71a5bc996704b503722aaf73af5e60a187d951f29b3779df866"
     },
     {
-      "bytes": 139357,
+      "bytes": 139889,
       "path": "bridge_control_addendum_r15.py",
-      "sha256": "ba5572d85649d0c8f6dcb8815bff159c93c461679b4962735a4d58f36df37dad"
+      "sha256": "6bafe13fa1bc9c145baf956360da744925d39fbd9e347b9f5254c79db04b9fd2"
     },
     {
       "bytes": 25958,
@@ -119,19 +119,19 @@
       "sha256": "9344049aa004ae46580d802c9d32d39ecdd6198bd4d1e1bae05a1fc2b3e1a226"
     },
     {
-      "bytes": 25404,
+      "bytes": 29482,
       "path": "mac_control_r15.py",
-      "sha256": "1473361c5066e115dcb74c8d1da4496606a69ca11c75a7b0164df0b1fa3d38e7"
+      "sha256": "e3486724dcd5f92122e908b3f4f9db34472f8e27ba5370fb95e18417b01ebb21"
     },
     {
-      "bytes": 16955,
+      "bytes": 19948,
       "path": "mac_host_r15.py",
-      "sha256": "170ab7e31fdc41c56a617893927f3e5fb0daa19768e6d8460164b71171bc1efc"
+      "sha256": "f26f8821f6d9ee27c59f1d495e0aa234f5877935e2363a48dc7eece352ccc64d"
     },
     {
-      "bytes": 51205,
+      "bytes": 52304,
       "path": "native_bridge_r15.py",
-      "sha256": "456ca06af53d3aeea20854f0c830de19816581497f1b370ffb8439d8f6517cb8"
+      "sha256": "b2b304b76764298da2da0f5513bd4049bc4cb2925e0dc6f692e7fd19dc8fd30d"
     },
     {
       "bytes": 6453,
@@ -224,9 +224,9 @@
       "sha256": "c39549e63b4453018a01bdc6efe47ca2ef12cf2fc819fb676adfbf81f82c8610"
     },
     {
-      "bytes": 2226,
+      "bytes": 10421,
       "path": "test_mac_control_r15.py",
-      "sha256": "f35949bf50c56e6a7c04935ae0d9913f2b40c0712b40a2447998bed285af4e21"
+      "sha256": "0fefe5865e4c9430cb7e4233e9330a3a3fa7416d719b76e3869e965d99dd804f"
     },
     {
       "bytes": 1296,
@@ -234,9 +234,9 @@
       "sha256": "63fba8e1f0927dad45dc5c099a694c3e8253f626652d74ed05cf8b46ce8d366f"
     },
     {
-      "bytes": 6492,
+      "bytes": 8953,
       "path": "test_mac_host_r15.py",
-      "sha256": "723d2f3fb7562be3dbf4a7fa06d74fa3629b9ac247e7a7604c4e7c56a40e505b"
+      "sha256": "3fa972bfc6aeba8339f70dad4f067f7195cf2f388c74b7617aa91925194c947e"
     },
     {
       "bytes": 51268,
@@ -246,6 +246,11 @@
   ],
   "historicalNativeSourceManifestSHA256": "aede72be56cab2948c662caa840ff0989ed7272508426425f8428810f43195a5",
   "historicalResultsRelabeled": false,
+  "macQualificationBranches": [
+    "sol-mac-native",
+    "mac-tail-fix",
+    "mac-operator-fix"
+  ],
   "nativeExecutionPerformed": false,
   "retainedAuthoringProducer": {
     "acceptedFor": "reconstruction of retained authoring preparation and completed observation; no new authoring admission",
@@ -262,7 +267,7 @@
   "schema": "sol-native-recovery-bridge-source-r15",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
   "status": "prepared-for-actual-linux-qualification",
-  "testCount": 168,
+  "testCount": 177,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"
 }

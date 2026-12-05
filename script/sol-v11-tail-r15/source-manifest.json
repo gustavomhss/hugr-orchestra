@@ -6,7 +6,7 @@
     "controlSourceManifestSHA256": "5fa81338ff16138da3503d4fda5fa93249a49f503700bd11cd08316a166f4c61",
     "getterSourceManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
-    "nativeSourceManifestSHA256": "e3a6be750c0a9fa3f89d546f4a8153b067401539a3d1bd0cf33730a9e7fd8337"
+    "nativeSourceManifestSHA256": "221e13f4c959785a8171cf31de33ebeb369cdc16827435ff3b5dbcd53c83321c"
   },
   "files": [
     {
@@ -20,9 +20,9 @@
       "sha256": "55d3356cfa7de24d9b2cc5a9e87ef7c5b9fd4987298aa2856c3cc29686ed2a53"
     },
     {
-      "bytes": 23690,
+      "bytes": 23701,
       "path": "tail_adapter_r15.py",
-      "sha256": "a2a638339f669bcd9fdd6af2382d774ad0b9261880fd71675ef1e0900e6fb212"
+      "sha256": "f8b4ad89f0bf85c1f8e5b0a9797127c5ec1b3042d9ebf59ab7d314afa397751c"
     },
     {
       "bytes": 18379,
