@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P01","runId":"47578175283","runAttempt":"1","commandId":16,"taskId":"T1","action":"fill","target":{"by":"role","role":"searchbox","name":"Buscar em atlas","exact":true},"value":"packages/tools/src/handler.ts"}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P01","runId":"47578175283","runAttempt":"1","commandId":17,"taskId":"T1","action":"click","target":{"by":"role","role":"button","name":"Ler handler.ts · modules/atlas/packages/tools/src/handler.ts","exact":true}}
