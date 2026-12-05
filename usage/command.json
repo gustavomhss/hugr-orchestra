@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P04","runId":"47581571283","runAttempt":"1","commandId":18,"taskId":"T1","action":"fill","target":{"by":"role","role":"searchbox","name":"Buscar em hugr-orchestra","exact":true},"value":"atlas.ts"}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P04","runId":"47581571283","runAttempt":"1","commandId":19,"taskId":"T1","action":"press","target":{"by":"role","role":"button","name":"Ler atlas.ts · packages/server/src/handlers/atlas.ts","exact":true},"value":"Enter"}
