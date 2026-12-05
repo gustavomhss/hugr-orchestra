@@ -4,7 +4,9 @@
   "participantId": "P04",
   "runId": "47578175283",
   "runAttempt": "1",
-  "commandId": 1,
+  "commandId": 2,
   "taskId": null,
-  "action": "ready"
+  "action": "stop",
+  "coordinator": true,
+  "reason": "Coordinator ends preparation before any START to correct fractional AbortSignal.timeout in the control transport. The original participant tasks remain unstarted and will use the corrected continuation instrument."
 }
