@@ -18,6 +18,7 @@ for (const variant of [
     const h = createCaptureHarness(page, testInfo, fixture, variant)
     const traversals: { target: string; direction: string; tabs: number }[] = []
     const magnifiedCaptures: Record<string, unknown>[] = []
+    const magnifiedGeometry: Record<string, unknown>[] = []
     let completed = false
     try {
       await h.go("memory", { memoryTab: "tasks" }, "backend")
@@ -165,12 +166,33 @@ for (const variant of [
           await expect(sectionToggle).toHaveAttribute("aria-expanded", "false")
           await focusedAndVisible(sectionToggle)
         }
+        await tabTo(page, opener, "retained checkpoint preview at 200% CSS magnification", traversals)
+        await page.keyboard.press("Enter")
+        await expect(panel.locator(".atw-panel-head strong")).toBeFocused()
+        await expect(destination).toContainText(SYNTHETIC.task)
+        await tabTo(page, nextAction, "reviewed decision at 200% CSS magnification", traversals)
+        await page.keyboard.press("Enter")
+        const decision = preparation.getByRole("group", { name: "Próxima ação", exact: true })
+        const createSession = preparation.getByRole("button", { name: "Criar sessão com contexto", exact: true })
+        const geometry = await reviewGeometry(decision)
+        magnifiedGeometry.push(geometry)
+        await expect(decision).toBeFocused()
+        // At this magnification a destination summary can be taller than the panel; its action must still be fully visible.
+        await expect(decision).toBeInViewport()
+        expect(geometry.groupUncovered).toBe(true)
+        await expect(createSession).toBeInViewport({ ratio: 1 })
+        expect(geometry.actionUncovered).toBe(true)
+        await tabTo(page, createSession, "create-session action at 200% CSS magnification", traversals)
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(variant.width + 1)
         const file = "atlas-v2-keyboard-css-magnification-200-1440-light.png"
         const path = testInfo.outputPath(file)
         const bytes = await page.screenshot({ path, fullPage: false, animations: "disabled" })
         await testInfo.attach(file, { path, contentType: "image/png" })
-        magnifiedCaptures.push({ file, sha256: createHash("sha256").update(bytes).digest("hex"), viewport: variant, cssZoom: 2, nativeBrowserZoom: false, compactNavigation: compact })
+        magnifiedCaptures.push({ file, sha256: createHash("sha256").update(bytes).digest("hex"), viewport: variant, cssZoom: 2, nativeBrowserZoom: false, compactNavigation: compact, surface: "reviewed-preparation" })
+        await page.keyboard.press("Escape")
+        await expect(panel).toHaveCount(0)
+        await focusedAndVisible(opener)
+        h.journeys.push("keyboard-only-css-magnification-retained-preview-and-focus-return")
       }
       expect(fixture.requests.filter((request) => request.method === "POST").map((request) => request.path)).toEqual([
         "/api/atlas/workspace/prepare",
@@ -180,7 +202,7 @@ for (const variant of [
       completed = true
     } finally {
       await testInfo.attach("Atlas keyboard review evidence", {
-        body: JSON.stringify({ variant, completed, method: "keyboard events after initial deep link", humanParticipant: false, traversals, magnifiedCaptures }, null, 2),
+        body: JSON.stringify({ variant, completed, method: "keyboard events after initial deep link", humanParticipant: false, traversals, magnifiedCaptures, magnifiedGeometry }, null, 2),
         contentType: "application/json",
       })
       try {
@@ -189,6 +211,34 @@ for (const variant of [
         await page.close()
         await fixture.dispose()
       }
+    }
+  })
+}
+
+async function reviewGeometry(target: Locator) {
+  return target.evaluate((element) => {
+    const body = element.closest<HTMLElement>(".atw-panel-body")!
+    const button = element.querySelector<HTMLButtonElement>(":scope > button")!
+    const bounds = element.getBoundingClientRect()
+    const area = body.getBoundingClientRect()
+    const action = button.getBoundingClientRect()
+    const clip = {
+      top: Math.max(bounds.top, area.top, 0),
+      bottom: Math.min(bounds.bottom, area.bottom, window.innerHeight),
+      left: Math.max(bounds.left, area.left, 0),
+      right: Math.min(bounds.right, area.right, window.innerWidth),
+    }
+    const groupHit = document.elementFromPoint((clip.left + clip.right) / 2, (clip.top + clip.bottom) / 2)
+    const actionHit = document.elementFromPoint((action.left + action.right) / 2, (action.top + action.bottom) / 2)
+    return {
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      cssZoom: getComputedStyle(document.documentElement).zoom,
+      group: bounds.toJSON(),
+      action: action.toJSON(),
+      panelBody: { ...area.toJSON(), scrollTop: body.scrollTop, clientHeight: body.clientHeight, scrollHeight: body.scrollHeight, offsetHeight: body.offsetHeight },
+      visibleGroupHeight: Math.max(0, clip.bottom - clip.top),
+      groupUncovered: clip.bottom > clip.top && clip.right > clip.left && !!groupHit && element.contains(groupHit),
+      actionUncovered: !!actionHit && button.contains(actionHit),
     }
   })
 }

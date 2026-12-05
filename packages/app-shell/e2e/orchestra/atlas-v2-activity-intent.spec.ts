@@ -159,9 +159,11 @@ test("Atlas 2 preserves a requested start when Activity cannot confirm its outco
     await h.capture("activity-recovered-requested-start", preparation)
     await h.closePanel()
 
-    await recorded.locator("details > summary").click()
-    await expect(recorded.locator("details")).toContainText(intent.operationId)
-    await expect(recorded.locator("details")).toContainText(preview.preparedDigest)
+    const receiptDetails = recorded.locator("details.atk-event-evidence")
+    await receiptDetails.locator(":scope > summary").click()
+    await expect(receiptDetails).toHaveJSProperty("open", true)
+    await expect(receiptDetails).toContainText(intent.operationId)
+    await expect(receiptDetails).toContainText(preview.preparedDigest)
     await expect(recorded.getByRole("button", { name: "Abrir operação registrada", exact: true })).toBeEnabled()
     // Retain both states and their CTAs for direct visual review; no assertion prescribes CSS or a gap size.
     await recorded.scrollIntoViewIfNeeded()

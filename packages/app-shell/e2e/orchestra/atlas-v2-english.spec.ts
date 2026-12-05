@@ -97,7 +97,8 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
       { exact: true },
     )).toBeVisible()
     await expect(receipt.getByRole("button", { name: "Open recorded operation", exact: true })).toBeEnabled()
-    await receipt.locator("details > summary").click()
+    await receipt.locator("details.atk-event-evidence > summary").click()
+    await expect(receipt.locator("details.atk-event-evidence")).toHaveJSProperty("open", true)
     await expect(receipt.getByText("synthetic-recorded-operation", { exact: true })).toBeVisible()
     await h.capture("english-default-activity", receipt)
 

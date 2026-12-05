@@ -17,6 +17,7 @@ import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasHostDraft, AtlasHostExecutionState } from "./host-execution-state"
 import { AtlasHostActionSummary } from "./host-action-summary"
 import { RecordedContentNote } from "./knowledge-primitives"
+import { elementVerticalScale } from "./workspace-panel-focus"
 import "./host-preparation.css"
 
 const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
@@ -423,10 +424,15 @@ export function AtlasHostPreparation(props: {
                   actions.focus({ preventScroll: true })
                   return
                 }
-                body.scrollTop +=
-                  Math.min(actions.getBoundingClientRect().top, error?.getBoundingClientRect().top ?? Infinity) -
-                  body.getBoundingClientRect().top -
-                  (parseFloat(getComputedStyle(body).paddingTop) || 0)
+                const bounds = body.getBoundingClientRect()
+                const scale = elementVerticalScale(body)
+                const style = getComputedStyle(body)
+                const top = bounds.top + (parseFloat(style.paddingTop) || 0) * scale
+                const bottom = Math.min(bounds.bottom, window.innerHeight) - (parseFloat(style.paddingBottom) || 0) * scale
+                const action = actions.getBoundingClientRect()
+                const start = Math.min(action.top, error?.getBoundingClientRect().top ?? Infinity)
+                // Keep the reason and destination together when they fit. A taller summary remains scrollable above its action.
+                body.scrollTop += (action.bottom - start <= bottom - top ? start - top : action.bottom - bottom) / scale
                 actions.focus({ preventScroll: true })
               }}
             />

@@ -66,6 +66,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
   const panelCaptures: { file: string; sha256: string; sourceRead: string | null; factRead: string | null }[] = []
   const interactions: InteractionObservation[] = []
   const layouts: LayoutExperiment[] = []
+  const mapViewports: (Variant & { geometry: Awaited<ReturnType<typeof observeMapViewport>> })[] = []
   const fact = corpus.snapshot.facts.find((entry) => entry.file === ATLAS_CORPUS_ANCHOR)
   const outcome = { completed: false }
   const errors: string[] = []
@@ -143,6 +144,16 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await expect(inspector.locator(`button[data-fact-key="${fact.key}"]`)).toContainText(fact.claim)
           await inspector.getByRole("button", { name: "Resumo", exact: true }).click()
           await expect(explorer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
+          const mapViewport = {
+            width,
+            theme,
+            geometry: await observeMapViewport(page, ATLAS_CORPUS_ANCHOR, externalId!),
+          }
+          mapViewports.push(mapViewport)
+          await testInfo.attach(`atlas-explorer-viewport-${width}-${theme}`, {
+            body: JSON.stringify(mapViewport, null, 2),
+            contentType: "application/json",
+          })
           await expect(select).toBeInViewport({ ratio: 1 })
           await expect(external.locator("button.atv-node-select")).toBeInViewport({ ratio: 1 })
           await expect(
@@ -397,6 +408,11 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             repetitionsPerVariant: 1,
             results: layouts,
           },
+          mapViewportObservations: {
+            method:
+              "Bounding rectangles and scroll state after external-to-local selection and Facts-to-Summary, before the three viewport assertions and without corrective scrolling",
+            results: mapViewports,
+          },
           sourceJourney: {
             factKey: fact?.key ?? null,
             manifestId: corpus.snapshot.readManifest.manifestId,
@@ -561,6 +577,40 @@ async function observeLayout(page: Page, presentation: "map" | "list"): Promise<
     return { nodeCards: shown.length, uniqueObjects: objectIds.length, objectIds }
   })
   return { presentation, ...objects }
+}
+
+async function observeMapViewport(page: Page, localId: string, externalId: string) {
+  return page.locator('[data-atlas-v2="explorer"]').evaluate((root, ids) => {
+    const bounds = (element: Element | null) => {
+      if (!element) return null
+      const box = element.getBoundingClientRect()
+      return { x: box.x, y: box.y, width: box.width, height: box.height, right: box.right, bottom: box.bottom }
+    }
+    const main = root.closest(".atw-main, .atlas-main")
+    const boundary = root.querySelector(".atv-canvas > .atv-lane")
+    const boundaryScroll = boundary?.querySelector(".atv-lane-nodes")
+    return {
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      contained: root.getAttribute("data-contained"),
+      presentation: root.getAttribute("data-presentation"),
+      main: {
+        bounds: bounds(main),
+        scrollTop: main?.scrollTop ?? null,
+        clientHeight: main?.clientHeight ?? null,
+        scrollHeight: main?.scrollHeight ?? null,
+      },
+      local: bounds(root.querySelector(`article[data-node-id="${ids.localId}"] button.atv-node-select`)),
+      external: bounds(root.querySelector(`article[data-node-id="${ids.externalId}"] button.atv-node-select`)),
+      close: bounds(root.querySelector(".atv-inspector .atv-inspector-top button")),
+      boundary: {
+        bounds: bounds(boundary),
+        position: boundary ? getComputedStyle(boundary).position : null,
+        scrollTop: boundaryScroll?.scrollTop ?? null,
+        clientHeight: boundaryScroll?.clientHeight ?? null,
+        scrollHeight: boundaryScroll?.scrollHeight ?? null,
+      },
+    }
+  }, { localId, externalId })
 }
 
 async function capture(

@@ -24,6 +24,13 @@ function deferred<T>() {
   return { promise, resolve: (value: T) => state.resolve!(value) }
 }
 
+function atCheckpoint(checkpoint: Promise<void>, pending: Promise<unknown>, phase: string) {
+  return Promise.race([
+    checkpoint,
+    pending.then(() => { throw new Error(`Translation completed before the ${phase} checkpoint`) }),
+  ])
+}
+
 function fixture(options: {
   assessment?: ModelsExecutionOutput
   creation?: Promise<void>
@@ -123,7 +130,7 @@ test("cancelling during creation retains the fresh identity for cleanup and neve
   const creation = deferred<void>()
   const f = fixture({ creation: creation.promise })
   const pending = translateOriginalContent(f.input)
-  await f.creating.promise
+  await atCheckpoint(f.creating.promise, pending, "session creation")
   f.abort.abort()
   creation.resolve()
   expect(await pending).toBeUndefined()
@@ -137,7 +144,7 @@ test("late completion after cancellation or origin departure cannot produce a tr
     const f = fixture({ generation: generation.promise })
     const owner = { current: true }
     const pending = translateOriginalContent({ ...f.input, current: () => owner.current })
-    await f.generated.promise
+    await atCheckpoint(f.generated.promise, pending, "generation")
     if (cancel) f.abort.abort()
     owner.current = false
     generation.resolve({ text: "SYNTHETIC LATE OUTPUT" })
@@ -151,7 +158,7 @@ test("departure while cleanup is pending also suppresses the completed output", 
   const f = fixture({ archive: archive.promise })
   const owner = { current: true }
   const pending = translateOriginalContent({ ...f.input, current: () => owner.current })
-  await f.archiving.promise
+  await atCheckpoint(f.archiving.promise, pending, "session archive")
   owner.current = false
   archive.resolve()
   expect(await pending).toBeUndefined()
@@ -162,7 +169,7 @@ test("provider failure archives the new session and remains an error available f
   const f = fixture({ generation: generation.promise.then(() => { throw new Error("Synthetic provider unavailable") }) })
   const pending = translateOriginalContent(f.input)
   const failure = expect(pending).rejects.toThrow("Synthetic provider unavailable")
-  await f.generated.promise
+  await atCheckpoint(f.generated.promise, pending, "generation")
   generation.resolve({ text: "" })
   await failure
   expect(f.calls.at(-1)?.input).toEqual({ sessionID: "synthetic-new-translation-session", archived: true })

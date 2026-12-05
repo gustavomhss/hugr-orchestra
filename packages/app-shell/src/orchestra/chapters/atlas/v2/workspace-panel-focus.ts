@@ -1,5 +1,11 @@
 import { createEffect, onCleanup } from "solid-js"
 
+// Client rectangles include CSS magnification; scroll offsets and CSS lengths do not.
+export function elementVerticalScale(element: HTMLElement) {
+  const height = element.getBoundingClientRect().height
+  return height > 0 && element.offsetHeight > 0 ? height / element.offsetHeight : 1
+}
+
 export function createWorkspacePanelFocusState() {
   return {
     workspace: undefined as HTMLElement | undefined,
@@ -48,7 +54,7 @@ export function createWorkspacePanelFocus(
     if (!area) return
     const target = element.getBoundingClientRect()
     if (alignStart || target.top < area.top || target.bottom > area.bottom)
-      area.main.scrollBy({ top: target.top - area.top, behavior: "instant" })
+      area.main.scrollBy({ top: (target.top - area.top) / elementVerticalScale(area.main), behavior: "instant" })
   }
   function fitPanel(header: HTMLElement) {
     const area = mainViewport(header)
@@ -57,7 +63,10 @@ export function createWorkspacePanelFocus(
     const style = getComputedStyle(panel)
     const border = (parseFloat(style.borderBlockStartWidth) || 0) + (parseFloat(style.borderBlockEndWidth) || 0)
     const bounds = header.getBoundingClientRect()
-    const height = Math.max(0, area.bottom - Math.max(area.top, bounds.top) - bounds.height - border)
+    const height = Math.max(
+      0,
+      (area.bottom - Math.max(area.top, bounds.top) - bounds.height) / elementVerticalScale(panel) - border,
+    )
     panel.style.setProperty("--atw-panel-body-limit", `${height}px`)
   }
   function bindPanel(panel: HTMLElement) {
