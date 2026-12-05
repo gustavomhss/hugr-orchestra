@@ -1,4 +1,5 @@
 export const ATLAS_QUERY_COPY = {
+  "orchestra.atlas.query.editedResult": "The form has changed. The result below still belongs to the previous execution. Run the query to update it.",
   "orchestra.atlas.query.verifyScope":
     "Choose a directory or file for native verification. Repository-wide verification is not supported by this oracle.",
   "orchestra.atlas.query.workspace": "Query workspace",
@@ -62,6 +63,7 @@ export const ATLAS_QUERY_COPY = {
 }
 
 export const ATLAS_QUERY_COPY_BR: Record<keyof typeof ATLAS_QUERY_COPY, string> = {
+  "orchestra.atlas.query.editedResult": "O formulário foi alterado. O resultado abaixo continua sendo da execução anterior. Execute a consulta para atualizá-lo.",
   "orchestra.atlas.query.verifyScope":
     "Escolha um diretório ou arquivo para a verificação nativa. Este verificador não aceita o repositório inteiro como escopo.",
   "orchestra.atlas.query.workspace": "Área de consultas",

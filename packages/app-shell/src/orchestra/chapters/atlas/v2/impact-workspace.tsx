@@ -341,6 +341,11 @@ export function AtlasImpactWorkspace(props: {
       <Show when={state.result}>
         {(result) => (
           <>
+            <Show when={state.base !== props.route.query.base || state.head !== props.route.query.head || state.scope !== props.route.query.impactScope}>
+              <p class="atn-origin-note" role="status" data-atlas-comparison-unexecuted>
+                {language.t("orchestra.atlas.impact.editedResult")}
+              </p>
+            </Show>
             <header class="ati-result-head">
               <div>
                 <span class="atw-eyebrow">{language.t("orchestra.atlas.impact.result")}</span>
@@ -349,6 +354,9 @@ export function AtlasImpactWorkspace(props: {
                   <Icon name="arrow" />
                   <code title={result().revisions.head}>{result().revisions.head.slice(0, 10)}</code>
                 </div>
+                <p class="atn-muted" data-atlas-comparison-result-scope>
+                  {language.t("orchestra.atlas.impact.scope")}: <code>{props.route.query.impactScope ?? "."}</code>
+                </p>
               </div>
               <div class="ati-summary-group">
                 <p class="ati-known-totals">{language.t("orchestra.atlas.impact.knownTotals")}</p>

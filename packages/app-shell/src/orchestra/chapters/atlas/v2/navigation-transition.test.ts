@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { atlasHref, parseAtlasRoute } from "../atlas-route"
+import { atlasExploreQuery, atlasHref, parseAtlasRoute } from "../atlas-route"
 import { migrateAtlasHref } from "./navigation-transition"
 import { investigationHref } from "./state"
 
@@ -121,4 +121,24 @@ describe("Atlas route migration", () => {
     const returned = route(investigationHref(route(investigationHref(source, "ownership")), "explore"))
     expect(returned.query).toMatchObject(source.query)
   })
+  test.each(["map", "list"] as const)("legacy %s destination overrides the previous surface and representation", (destination) => {
+    for (const source of [current, route("/orchestra/atlas/explore?surface=knowledge&corpus=genesis")]) {
+      for (const version of ["", "&experience=1", "&experience=2"]) {
+        const next = route(migrateAtlasHref(source, `/orchestra/atlas/explore?view=${destination}${version}`))
+        expect(next.query.surface).toBe("map")
+        expect(next.query.mapMode).toBe(destination)
+        expect(next.query.view).toBeUndefined()
+        expect(next.query.corpus).toBeUndefined()
+      }
+    }
+  })
+
+  test.each(["map", "list", "knowledge"] as const)("canonical %s commands match their visible destination", (destination) => {
+    const next = route(migrateAtlasHref(current, atlasHref("explore", "", atlasExploreQuery(destination))))
+    expect(next.query.surface).toBe(destination === "knowledge" ? "knowledge" : "map")
+    if (destination !== "knowledge") expect(next.query.mapMode).toBe(destination)
+    expect(next.query.target).toBe(current.query.target)
+    expect(next.query.prepare).toBe(current.query.prepare)
+  })
+
 })

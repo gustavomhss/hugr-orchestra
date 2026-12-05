@@ -1,7 +1,8 @@
 .atlas-v2.atv-ownership-page {
   --atv-body: var(--orchestra-font-size-lg);
-  --atv-control: var(--orchestra-font-size-md);
+  --atv-control: var(--orchestra-font-size-lg);
   --ato-hairline: 1px;
+  --ato-control-height: 36px;
   --ato-small: 8px;
   --ato-gap: 12px;
   --ato-padding: 20px;
@@ -90,7 +91,8 @@
 .atv-ownership-action-details > summary {
   inline-size: fit-content;
   cursor: pointer;
-  padding-block: 4px;
+  min-block-size: var(--ato-control-height);
+  padding-block: var(--ato-small);
 }
 
 .atv-ownership-scope-details[open] > :not(summary),
@@ -233,7 +235,8 @@
 
 .atv-document-origin > summary {
   inline-size: fit-content;
-  padding-block: 4px;
+  min-block-size: var(--ato-control-height);
+  padding-block: var(--ato-small);
   cursor: pointer;
 }
 
@@ -331,11 +334,16 @@
   }
 
   .atlas-v2.atv-ownership-page .atv-document-title h2 {
-    font-size: var(--orchestra-font-size-lg);
+    font-size: var(--orchestra-font-size-xl);
   }
 
   .atv-ownership-overview > .atv-margin-section + .atv-margin-section {
     padding-block-start: var(--ato-section);
     border-block-start: var(--ato-hairline) solid var(--atv-line);
   }
+}
+
+@media (pointer: coarse) {
+  .atlas-v2.atv-ownership-page { --ato-control-height: 44px; }
+  .atv-ownership-scope select { min-block-size: var(--ato-control-height); }
 }

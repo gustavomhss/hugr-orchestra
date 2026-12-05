@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { parseAtlasRoute } from "../atlas-route"
-import { enterScope, investigationHref, investigationState, prepareContext, selectObject } from "./state"
+import { enterScope, investigationHref, investigationState, prepareContext, replaceExplorerSelection, selectObject } from "./state"
 
 const route = (href: string) => {
   const url = new URL(href, "http://atlas.test")
@@ -36,5 +36,38 @@ describe("Atlas investigation context", () => {
     expect(ownership.query).toMatchObject({ scope: "D", target: "C", prepare: "C", preparedRead: "read-original" })
     const reopened = route(prepareContext(ownership, "read-new"))
     expect(reopened.query).toMatchObject({ prepare: "C", preparedRead: "read-original", preparationOpen: "1" })
+  })
+  test("an explicit target survives scope changes before the first preview", () => {
+    const initial = route("/orchestra/atlas/explore?scope=A&target=C&object=B")
+    const drilled = route(enterScope(initial, "D"))
+    expect(investigationState(drilled).preparationTarget).toBe("C")
+    expect(drilled.query.prepare).toBeUndefined()
+    expect(drilled.query.object).toBeUndefined()
+  })
+
+  test("the default target follows scope while an existing preview keeps its original scope", () => {
+    const initial = route("/orchestra/atlas/explore?scope=A")
+    const prepared = route(prepareContext(initial, "read-a"))
+    expect(prepared.query.target).toBeUndefined()
+    const drilled = route(enterScope(prepared, "B"))
+    expect(investigationState(drilled).preparationTarget).toBe("B")
+    expect(drilled.query).toMatchObject({ prepare: "A", preparedRead: "read-a" })
+    const reopened = route(prepareContext(drilled, "read-b"))
+    expect(reopened.query).toMatchObject({ prepare: "A", preparedRead: "read-a" })
+  })
+
+  test("object scans share a history entry only inside the same visible explorer", () => {
+    const initial = route("/orchestra/atlas/explore?surface=map&scope=A&target=C&read=read-a")
+    expect(replaceExplorerSelection(initial, false)).toBe(false)
+    const selected = route(selectObject(initial, "A/file.ts"))
+    expect(replaceExplorerSelection(selected, false)).toBe(true)
+    const next = route(selectObject(selected, "A/next.ts"))
+    expect(replaceExplorerSelection(next, false)).toBe(true)
+    expect(next.query).toMatchObject({ scope: "A", target: "C", read: "read-a" })
+    expect(replaceExplorerSelection(next, true)).toBe(false)
+    expect(replaceExplorerSelection(route(enterScope(next, "B")), false)).toBe(false)
+    expect(replaceExplorerSelection(route(investigationHref(next, "queries")), false)).toBe(false)
+    expect(replaceExplorerSelection(route(investigationHref(next, "explore", { surface: "knowledge", corpus: "genesis" })), false)).toBe(false)
+    expect(replaceExplorerSelection(route(investigationHref(next, "explore", { surface: "changes" })), false)).toBe(false)
   })
 })

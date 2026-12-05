@@ -10,6 +10,7 @@ import type { AtlasExplorerNode, AtlasReadView, AtlasSourceReference } from "./t
 export function ExplorerRelations(props: {
   relations: readonly ExplorerRelation[]
   selectedId?: string
+  candidateIds?: readonly string[]
   nativeEdges?: readonly ExplorerNativeRelation[]
   nodes: ReadonlyMap<string, AtlasExplorerNode>
   read: AtlasReadView
@@ -17,6 +18,7 @@ export function ExplorerRelations(props: {
   onSelectObject: (id: string) => void
   onOpenSource: (source: AtlasSourceReference) => void
   onClose: () => void
+  returnLabel?: string
   registerHeading: (element: HTMLHeadingElement) => void
 }) {
   const language = useLanguage()
@@ -35,7 +37,8 @@ export function ExplorerRelations(props: {
     setView("page", 0)
   })
   const links = createMemo(() => explorerPage(selected()?.links ?? [], view.page, 12))
-  const relations = createMemo(() => explorerPage(props.relations, view.page, 18))
+  const relations = createMemo(() => explorerPage(props.candidateIds?.length
+    ? props.relations.filter((edge) => props.candidateIds!.includes(edge.id)) : props.relations, view.page, 18))
   const label = (id: string) => props.nodes.get(id)?.title ?? id
   const endpoint = (id: string) => (
     <button type="button" class="atv-relation-endpoint" onClick={() => props.onSelectObject(id)}>
@@ -49,6 +52,7 @@ export function ExplorerRelations(props: {
       class="atv-inspector atv-relation-inspector"
       data-atlas-v2="relation-inspector"
       data-selected-relation={selected()?.id ?? "all"}
+      data-relation-candidates={props.candidateIds?.length || undefined}
       aria-labelledby={heading}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return
@@ -58,7 +62,12 @@ export function ExplorerRelations(props: {
       }}
     >
       <header class="atv-inspector-top">
-        <span>{language.t("orchestra.atlas.exploration.relations.title")}</span>
+        <Show when={props.returnLabel} fallback={<span>{language.t("orchestra.atlas.exploration.relations.title")}</span>}>
+          <button type="button" class="atv-inspector-return" onClick={props.onClose}>
+            <Icon name="back" />
+            {props.returnLabel}
+          </button>
+        </Show>
         <button
           type="button"
           class="atv-inline-icon"
@@ -96,6 +105,11 @@ export function ExplorerRelations(props: {
           when={selected()}
           fallback={
             <section class="atv-inspector-section">
+              <Show when={(props.candidateIds?.length ?? 0) > 1}>
+                <p class="atv-note atv-relation-ambiguity">
+                  {language.t("orchestra.atlas.exploration.relations.ambiguous")}
+                </p>
+              </Show>
               <Show when={props.selectedId && props.selectedId !== "all"}>
                 <p class="atv-note" role="status">
                   {language.t("orchestra.atlas.exploration.relations.unavailableSelection")}
@@ -118,6 +132,11 @@ export function ExplorerRelations(props: {
                       <strong>{label(edge.from)}</strong>
                       <Icon name="arrow" />
                       <strong>{label(edge.to)}</strong>
+                    </span>
+                    <span class="atv-relation-row-paths">
+                      <code>{props.nodes.get(edge.from)?.path ?? edge.from}</code>
+                      <Icon name="arrow" />
+                      <code>{props.nodes.get(edge.to)?.path ?? edge.to}</code>
                     </span>
                     <small>
                       {language.t(

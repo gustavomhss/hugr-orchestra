@@ -1,4 +1,5 @@
 export const ATLAS_HOST_V2_COPY = {
+  "orchestra.atlas.host.contextContentsNote": "The content below is what this preview will send. Opening a fact or query does not add it to the preview.",
   "orchestra.atlas.host.destinationSummary": "Destination and effect",
   "orchestra.atlas.host.previewFiles.one": "{{n}} file in this preview",
   "orchestra.atlas.host.previewFiles.other": "{{n}} files in this preview",
@@ -131,6 +132,7 @@ export const ATLAS_HOST_V2_COPY = {
 }
 
 export const ATLAS_HOST_V2_COPY_PT_BR = {
+  "orchestra.atlas.host.contextContentsNote": "O conteúdo abaixo é o que esta prévia vai enviar. Abrir uma afirmação ou consulta não a acrescenta à prévia.",
   "orchestra.atlas.host.destinationSummary": "Destino e efeito",
   "orchestra.atlas.host.previewFiles.one": "Arquivos nesta prévia: {{n}}",
   "orchestra.atlas.host.previewFiles.other": "Arquivos nesta prévia: {{n}}",

@@ -1,4 +1,5 @@
 export const ATLAS_IMPACT_V2_COPY = {
+  "orchestra.atlas.impact.editedResult": "The comparison fields have changed. The result below keeps the revisions and scope of the completed comparison. Compare again to update it.",
   "orchestra.atlas.impact.inputNote": "These fields are used for the next comparison. Editing them does not change the captured result below.",
   "orchestra.atlas.impact.capturedDetails": "Full captured revisions",
   "orchestra.atlas.impact.capturedSide": "Captured on the {{side}} side",
@@ -8,7 +9,7 @@ export const ATLAS_IMPACT_V2_COPY = {
   "orchestra.atlas.impact.historyIdentityDetails": "Read identity and source references",
   "orchestra.atlas.impact.sourceFullReference": "Full source reference",
   "orchestra.atlas.impact.eyebrow": "Understand a change",
-  "orchestra.atlas.impact.title": "See what the change reaches.",
+  "orchestra.atlas.impact.title": "Revision comparison",
   "orchestra.atlas.impact.description":
     "Compare two revisions and inspect the reason each object is included. Every dependency path stays attached to the side that supports it.",
   "orchestra.atlas.impact.base": "Base",
@@ -175,6 +176,7 @@ export const ATLAS_IMPACT_V2_COPY = {
 }
 
 export const ATLAS_IMPACT_V2_COPY_BR = {
+  "orchestra.atlas.impact.editedResult": "Os campos da comparação foram alterados. O resultado abaixo mantém as revisões e o escopo da comparação concluída. Compare novamente para atualizá-lo.",
   "orchestra.atlas.impact.inputNote": "Estes campos serão usados na próxima comparação. Editá-los não altera o resultado capturado abaixo.",
   "orchestra.atlas.impact.capturedDetails": "Revisões capturadas completas",
   "orchestra.atlas.impact.capturedSide": "Capturado no lado {{side}}",
@@ -184,7 +186,7 @@ export const ATLAS_IMPACT_V2_COPY_BR = {
   "orchestra.atlas.impact.historyIdentityDetails": "Identidade da leitura e referências das fontes",
   "orchestra.atlas.impact.sourceFullReference": "Referência completa da fonte",
   "orchestra.atlas.impact.eyebrow": "Entenda uma mudança",
-  "orchestra.atlas.impact.title": "Veja o que a mudança alcança.",
+  "orchestra.atlas.impact.title": "Comparação de revisões",
   "orchestra.atlas.impact.description":
     "Compare duas revisões e inspecione por que cada objeto foi incluído. Cada caminho de dependência permanece vinculado ao lado que o sustenta.",
   "orchestra.atlas.impact.base": "Base",

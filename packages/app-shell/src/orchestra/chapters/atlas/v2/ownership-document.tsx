@@ -232,7 +232,12 @@ export function AtlasOwnershipDocument(
                   <Show when={document().summary && !summaryIsScope(document().summary)}>
                     <p class="atv-document-lead">{document().summary}</p>
                   </Show>
-                  <Show when={document().source || summaryIsScope(document().summary) || !document().summary}>
+                  <Show when={document().source}>
+                    {(source) => <div class="atv-document-source">
+                      <SourceLink source={source()} onOpen={props.onOpenSource} />
+                    </div>}
+                  </Show>
+                  <Show when={summaryIsScope(document().summary) || !document().summary}>
                     <details class="atv-document-origin">
                       <summary>{language.t("orchestra.atlas.ownership.document.origin")}</summary>
                       <Show when={summaryIsScope(document().summary)}>
@@ -240,13 +245,6 @@ export function AtlasOwnershipDocument(
                       </Show>
                       <Show when={!document().summary}>
                         <p class="atv-muted">{language.t("orchestra.atlas.v2.document.noSummary")}</p>
-                      </Show>
-                      <Show when={document().source}>
-                        {(source) => (
-                          <div class="atv-document-source">
-                            <SourceLink source={source()} onOpen={props.onOpenSource} />
-                          </div>
-                        )}
                       </Show>
                     </details>
                   </Show>

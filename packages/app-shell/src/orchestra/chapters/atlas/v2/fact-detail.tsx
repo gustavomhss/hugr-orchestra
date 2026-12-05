@@ -35,6 +35,10 @@ export function AtlasFactDetail(props: {
       )}</span>
       <h2>{props.fact.claim}</h2>
       <RecordedContentNote content={{ text: props.fact.claim, origin: reference() }} />
+      <section>
+        <h3>{language.t("orchestra.atlas.workspace.factEvidence")}</h3>
+        <SourceLink source={reference()} onOpen={props.onOpenSource} />
+      </section>
       <FactConfidence fact={props.fact} />
       <p class="atv-fact-confidence-note">{language.t("orchestra.atlas.workspace.factConfidenceNote")}</p>
       <details class="atk-fact-help">
@@ -64,10 +68,6 @@ export function AtlasFactDetail(props: {
           icon="atlas"
           onClick={() => props.onOpenObject(props.fact.file)}
         />
-      </section>
-      <section>
-        <h3>{language.t("orchestra.atlas.workspace.factEvidence")}</h3>
-        <SourceLink source={reference()} onOpen={props.onOpenSource} />
       </section>
       <Show when={props.fact.provenance && Object.keys(props.fact.provenance).length}>
         <section>

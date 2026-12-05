@@ -6,11 +6,13 @@ The exploration workspace connects the structural catalogue, ownership, facts an
 
 The map places objects from left to right according to their dependencies. A dependency arrow means that its origin depends on its destination. Connected objects have space for their wires; objects without visible dependencies occupy a separate region. Containment remains available in the breadcrumb and Relationships panel.
 
-Click an object to select it and highlight its dependencies. Use its eye button or press I to inspect it. The inspector shows its identity, declared purpose, ownership, relationships, facts and sources. Selecting an object preserves the scope, the origin of an impact investigation and the preparation target. The inspector overlays the map without changing object positions. Close it to return to the selected object.
+Click an object, or press Enter or Space on it, to open its reader. This works the same way in Map, List and search results. The reader starts with the object's identity and declared purpose, including the purpose's original source. Relationships, sources and facts follow; ownership and context actions remain available below. Opening a reader preserves the scope, impact origin and explicitly chosen preparation target.
 
-Use **Enter scope**, double-click a container, or press Enter on its focused card to go deeper. Breadcrumbs return to an ancestor. Browser back and forward restore the route; the workspace retains each scope's camera, page, detail and selection while it remains open.
+When the workspace has room for both, the reader sits beside the map. Keyboard focus remains on the object while you compare nearby objects; **Read selected object** moves into the reader. In a narrower workspace, the reader becomes the main content and receives focus. Its return action restores Map, List or the search results you came from. The hidden exploration area is removed from keyboard navigation.
 
-Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** frames the selected object or relationship. A large scope opens at a readable scale, so some objects may initially be outside the viewport.
+Use **Enter scope** inside a directory's reader to go deeper. Breadcrumbs return to an ancestor. Browser Back and Forward preserve meaningful navigation steps; scanning objects within the same visible exploration surface updates its current reading. Each scope retains its camera, page, detail and selection while the workspace remains open. Reopening the same object and revision retains its reader tab and scroll position.
+
+Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.
 
 ## Change the amount of detail
 
@@ -28,15 +30,15 @@ The **List** presentation uses comparable rows with object names, parent paths, 
 
 ## Find an object by its purpose
 
-The search box searches names, paths and declared purposes recursively inside the current scope. Start at the repository breadcrumb to search the whole available catalogue. Words may match a purpose and a name together; the search does not invent descriptions for objects without one.
+The search box names the area it searches. It searches names, paths and declared purposes recursively inside the current scope. **Search repository** broadens the same query to the available repository catalogue and retains a return to the local search. Words may match a purpose and a name together; the search does not invent descriptions for objects without one.
 
 Results retain their canonical identities and full paths, so identically named files remain distinguishable. A purpose match includes its source reference. Open that reference to check the evidence, or inspect the object to continue into its facts and ownership. Clearing the search returns to the retained map position.
 
-The object inspector identifies a missing purpose explicitly. The spatial map leaves that placeholder out of its cards. A statement about a fact's authority is not a substitute for a functional description. **Full path** expands the object's exact identity, with keyboard-accessible copying. Counts describe the known reading; partial dependency coverage can leave other relationships unobserved.
+The object reader identifies a missing purpose explicitly and offers the recorded code reference when one exists. That reference opens before any separate current-file read. The spatial map leaves the missing-purpose placeholder out of its cards. A statement about a fact's authority is not a functional description. **Full identity** expands the object's exact identity, with keyboard-accessible copying. Counts describe their named population: object cards count non-retired facts, while the facts tab also includes candidates and retired records associated with that object. Partial dependency coverage can leave other relationships unobserved.
 
 ## Read source code
 
-Source reading uses a wider panel on desktop and the main content area in a narrow workspace. The filename and recorded revision lead into the current-file action and code; **Full path and read identity** preserves the complete path, revision, manifest and source identifier. Close or Escape returns to the original reading.
+Source reading uses a wider panel on desktop and the main content area in a narrow workspace. The filename and recorded revision lead into the current-file action and code; **Full path and read identity** preserves the complete path, revision, manifest and source identifier. The named return action restores the parent fact or reading with its identity, scroll and focus. Close or Escape closes the contextual panel.
 
 **Read current file** reads the project's current bytes. Its visible note distinguishes them from the revision recorded by the original evidence. A missing line or symbol anchor is not replaced by an invented source location.
 
@@ -44,7 +46,7 @@ Source reading uses a wider panel on desktop and the main content area in a narr
 
 Select an arrow or choose **Relationships** to inspect direction, revision and the original links behind a displayed relationship. Aggregated relationships preserve their original endpoint paths and identify whether they came from the code index or the Git index.
 
-The relationship list remains available when an arrow is outside the current viewport. Dependencies entirely inside a grouped node are counted separately; enter that scope to inspect them. If original links are unavailable, Atlas says that their composition cannot be verified from that read.
+The **Relationships** list provides the keyboard route to the same relationships, including arrows outside the viewport. Wires do not create an extra Tab stop for every edge. Dependencies entirely inside a grouped node are counted separately; enter that scope to inspect them. If original links are unavailable, Atlas says that their composition cannot be verified from that read.
 
 The object inspector also has an expandable relationship section. It opens individual incoming and outgoing links without changing the origin of an impact investigation.
 
@@ -65,12 +67,20 @@ read status and offers a retry.
 | ------------------------------- | -------------------------------------------------------------------------------- |
 | Arrow keys                      | Move between object cards according to their position.                           |
 | Home / End                      | Move to the first or last object on the displayed map page.                     |
-| Enter                           | Enter the focused container, or select a file.                                  |
-| Space                           | Select the focused object on Map; inspect it in List or search.                  |
-| I                               | Inspect the focused Map object.                                                  |
+| Enter / Space on an object       | Open its reader in Map, List or search.                                          |
+| Tab                             | Leave the object group; the reader entry is reachable without visiting every object or wire. |
+| I on a Map object               | Open its reader and move focus directly into reading.                            |
 | + / −                           | Zoom in or out.                                                                  |
 | 1                               | Fit the current graph to the available canvas.                                    |
 | Enter / Space on a relationship | Open its details.                                                                |
 | Escape in an inspector          | Close it and return focus to the originating control when it is still available. |
 
 The visible scope, selection, impact origin and preparation target remain separate throughout these actions.
+
+## Keep the context target and preview distinct
+
+**Use as context target** explicitly chooses the object for a future preparation. Changing scope or reading another object keeps that choice. Until you make an explicit choice, the default target follows the scope.
+
+A retained preview belongs to the object for which it was prepared. **Continue preview of …** names that object; a different **Next target** names the target for a subsequent preparation. The preparation panel offers an explicit action to discard the retained preview and prepare the next target. Opening a fact, source or query result does not silently add it to a preparation or change its receiving agent.
+
+Following consumers and comparing revisions remain separate actions. Editing a query or comparison form keeps the previous result labelled with the values used for that execution until another execution completes.

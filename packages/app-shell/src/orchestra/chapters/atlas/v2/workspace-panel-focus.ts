@@ -10,13 +10,33 @@ export function createWorkspacePanelFocusState() {
   return {
     workspace: undefined as HTMLElement | undefined,
     opener: undefined as HTMLElement | undefined,
+    openerSelector: undefined as string | undefined,
     heading: undefined as HTMLElement | undefined,
     origin: undefined as { main: HTMLElement; top: number; place: string } | undefined,
     identity: undefined as string | undefined,
     continuation: undefined as { from: string; to: string } | undefined,
+    resume: undefined as { identity: string; top: number; details: number[]; opener?: HTMLElement; selector?: string } | undefined,
     sequence: 0,
     restore: false,
   }
+}
+
+export function workspaceFocusSelector(element: Element | null) {
+  const source = element?.closest<HTMLElement>("[data-atlas-source-id]")
+  if (source) {
+    const inspector = source.closest<HTMLElement>("[data-atlas-v2=inspector][data-selected-id]")
+    const section = source.closest<HTMLElement>("[data-reader-section]")
+    return [
+      inspector ? `[data-atlas-v2=inspector][data-selected-id="${CSS.escape(inspector.dataset.selectedId ?? "")}"]` : "",
+      section ? `[data-reader-section="${CSS.escape(section.dataset.readerSection ?? "")}"]` : "",
+      `[data-atlas-source-id="${CSS.escape(source.dataset.atlasSourceId ?? "")}"]`,
+    ].filter(Boolean).join(" ")
+  }
+  const fact = element?.closest<HTMLElement>("[data-fact-key]")
+  if (fact) return `[data-fact-key="${CSS.escape(fact.dataset.factKey ?? "")}"]`
+  const node = element?.closest<HTMLElement>("[data-node-id]")
+  if (node) return `[data-node-id="${CSS.escape(node.dataset.nodeId ?? "")}"] .atv-node-select`
+  if (element?.id) return `#${CSS.escape(element.id)}`
 }
 
 // The inspector owns only its focus and main-viewport mechanics; URL and reading state stay in the shell.
@@ -33,6 +53,7 @@ export function createWorkspacePanelFocus(
   function rememberPanelOrigin() {
     if (options.panel()) return
     focus.opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
+    focus.openerSelector = workspaceFocusSelector(document.activeElement)
     const main = focus.workspace?.closest<HTMLElement>(".atw-main")
     focus.origin = main ? { main, top: main.scrollTop, place: options.place() } : undefined
   }
@@ -106,18 +127,27 @@ export function createWorkspacePanelFocus(
     if (identity)
       return queueMicrotask(() => {
         if (sequence !== focus.sequence || !focus.heading?.isConnected) return
-        focus.heading.focus({ preventScroll: true })
+        const resume = focus.resume?.identity === identity ? focus.resume : undefined
+        focus.resume = undefined
         const header = focus.heading.closest<HTMLElement>(".atw-panel-head")
         if (header) {
           const body = header.parentElement?.querySelector<HTMLElement>(".atw-panel-body")
-          if (changed && body) body.scrollTop = 0
+          if (resume) body?.querySelectorAll<HTMLDetailsElement>("details").forEach((details, index) => {
+            details.open = resume.details.includes(index)
+          })
+          if (body && (changed || resume)) body.scrollTop = resume?.top ?? 0
           revealInMain(header, getComputedStyle(header.parentElement!).position === "static")
           fitPanel(header)
+          const opener = resume?.opener?.isConnected ? resume.opener : resume?.selector
+            ? body?.querySelector<HTMLElement>(resume.selector) : undefined
+          const destination = opener?.getClientRects().length ? opener : focus.heading
+          destination.focus({ preventScroll: true })
         }
       })
     if (!focus.restore) {
       focus.origin = undefined
       focus.opener = undefined
+      focus.openerSelector = undefined
       return
     }
     focus.restore = false
@@ -139,11 +169,15 @@ export function createWorkspacePanelFocus(
       const opener =
         samePlace && focus.opener?.isConnected && (!inspector || (openerHit && focus.opener.contains(openerHit)))
           ? focus.opener : undefined
+      const restored = samePlace && focus.openerSelector
+        ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
       // Opening a fact unmounts its object inspector. Return to that restored
       // context before the canvas card, which a mobile drawer can fully cover.
-      const element = opener ?? (inspector?.getClientRects().length ? inspector : undefined)
+      const element = opener ?? (restored?.getClientRects().length ? restored : undefined)
+        ?? (inspector?.getClientRects().length ? inspector : undefined)
         ?? selected ?? focus.workspace?.closest<HTMLElement>(".atw-main")
       focus.opener = undefined
+      focus.openerSelector = undefined
       element?.focus({ preventScroll: true })
       if (element && !element.matches(".atw-main")) revealInMain(element)
     })

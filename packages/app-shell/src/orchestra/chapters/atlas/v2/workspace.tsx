@@ -11,10 +11,11 @@ import { useAtlas } from "../atlas-context"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import type { AtlasFact, AtlasModel } from "../atlas-model"
+import { atlasHref, parseAtlasRoute, type AtlasRoute } from "../atlas-route"
 import type { AtlasViewProps } from "../views"
 import { atlasSheetState, closeAtlasSheet } from "../sheets/state"
 import { createAtlasWorkspaceAPI } from "./workspace-api"
-import type { ExplorerViewport } from "./exploration"
+import type { ExplorerReaderState, ExplorerViewport } from "./exploration"
 import type { AtlasResumeSelection } from "./memory-workspace"
 import { AtlasHostPreparation } from "./host-preparation"
 import type { AtlasHostState } from "./host-execution-state"
@@ -28,7 +29,7 @@ import { nodeIcon, ReadContext } from "./read-context"
 import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
 import { AtlasWorkspaceContent } from "./workspace-content"
 import { queryFacts } from "./query-data"
-import { createWorkspacePanelFocus, createWorkspacePanelFocusState } from "./workspace-panel-focus"
+import { createWorkspacePanelFocus, createWorkspacePanelFocusState, workspaceFocusSelector } from "./workspace-panel-focus"
 import "./workspace.css"
 import "./perspectives.css"
 
@@ -40,16 +41,22 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const serverSDK = useServerSDK()
   const workspaceAPI = createAtlasWorkspaceAPI(sdk(), serverSDK().orchestra)
   const viewportCache = new Map<string, ExplorerViewport>()
+  const readerStateCache = new Map<string, ExplorerReaderState>()
   const retainedFacts = new Map<string, AtlasFact>()
   const model = createMemo(() => createWorkspaceModel(props.model, language.t))
   const context = createMemo(() => investigationState(props.route))
   const scope = createMemo(() => context().scope)
-  const targetLabel = () =>
-    context().preparationTarget === "."
-      ? props.model.R.project
-      : context().preparationTarget.split("/").filter(Boolean).at(-1) || context().preparationTarget
+  const objectName = (id: string) => model()?.nodes.get(id)?.title ??
+    (id === "." ? props.model.R.project : id.split("/").filter(Boolean).at(-1) || id)
+  const targetLabel = () => objectName(context().preparationTarget)
+  const previewTarget = () => {
+    const input = preparationInput()
+    return input ? input.kind === "resume" ? input.taskId : input.scope : props.route.query.prepare
+  }
   const preparationLabel = () =>
-    language.t(props.route.query.prepare ? "orchestra.atlas.workspace.preparationReopen" : "orchestra.atlas.v2.prepare")
+    props.route.query.prepare
+      ? language.t("orchestra.atlas.workspace.preparationContinue", { name: objectName(previewTarget() ?? "") })
+      : language.t("orchestra.atlas.v2.prepare")
   const spatial = createMemo(() => model()?.spatial(scope()))
   const exploring = () => ["explore", "unit", "how", "architecture"].includes(props.route.view)
   const surface = () =>
@@ -58,8 +65,6 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       : (["map", "knowledge", "screens", "flows", "changes", "proposals"] as const).find(
           (value) => value === props.route.query.surface,
         ) ?? (props.route.query.corpus === "genesis" ? "knowledge" : "map")
-  const selectInMap = (id: string) =>
-    atlas.go(investigationHref(props.route, "explore", { surface: "map", object: id }))
   const mapCanvas = () => exploring() && surface() === "map" && props.route.query.mapMode !== "list"
   const ownId = () => props.route.query.own ?? context().scope
   const ownScope = () => (props.route.view === "ownership" ? ownId() : undefined)
@@ -299,6 +304,142 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     if (preparationOpen()) return preparationPanelIdentity(query)
   })
   const panel = () => !!panelIdentity()
+  type ReadingOrigin = {
+    href: string
+    name: string
+    identity?: string
+    top: number
+    details: number[]
+    main?: HTMLElement
+    mainTop: number
+    place: string
+    opener?: HTMLElement
+    selector?: string
+  }
+  const origins = {
+    panels: new Map<string, ReadingOrigin>(),
+    explorers: new Map<string, ReadingOrigin>(),
+    selected: undefined as string | undefined,
+    previousHref: undefined as string | undefined,
+  }
+  const routeHref = () => atlasHref(props.route.view, props.route.param, props.route.query)
+  const explorerKey = (route: AtlasRoute) => JSON.stringify([
+    investigationState(route).scope,
+    route.query.mapMode ?? "map",
+    route.query.read,
+    route.query.revision,
+  ])
+  const originName = () => {
+    if (props.route.query.fact || props.route.view === "fact") return language.t("orchestra.atlas.workspace.returnFact")
+    if (props.route.view === "queries") return language.t("orchestra.atlas.v2.queries")
+    if (surface() === "changes") return language.t("orchestra.atlas.impact.title")
+    if (context().selectedId) return objectName(context().selectedId!)
+    return objectName(scope())
+  }
+  const captureOrigin = (): ReadingOrigin => {
+    const main = focus.workspace?.closest<HTMLElement>(".atw-main")
+    return {
+      href: routeHref(),
+      name: originName(),
+      identity: panelIdentity(),
+      top: focus.workspace?.querySelector<HTMLElement>(".atw-panel-body")?.scrollTop ?? 0,
+      details: [...(focus.workspace?.querySelectorAll<HTMLDetailsElement>(".atw-panel-body details") ?? [])]
+        .flatMap((details, index) => details.open ? [index] : []),
+      main,
+      mainTop: main?.scrollTop ?? 0,
+      place: panelPlace(),
+      opener: document.activeElement instanceof HTMLElement ? document.activeElement : undefined,
+      selector: workspaceFocusSelector(document.activeElement),
+    }
+  }
+  const rememberOrigin = (destinations: Map<string, ReadingOrigin>, key: string, origin = captureOrigin()) => {
+    const visited = new Set<string>()
+    for (let ancestor: ReadingOrigin | undefined = origin; ancestor; ancestor = destinations.get(ancestor.href)) {
+      if (key === ancestor.href || visited.has(ancestor.href)) return
+      visited.add(ancestor.href)
+    }
+    destinations.delete(key)
+    destinations.set(key, origin)
+    while (destinations.size > 32) destinations.delete(destinations.keys().next().value!)
+  }
+  const panelOrigin = () => origins.panels.get(routeHref())
+  const explorerOrigin = () => exploring() && surface() === "map"
+    ? origins.explorers.get(explorerKey(props.route)) : undefined
+  const restoreOriginFocus = (origin: ReadingOrigin) => {
+    if (origin.identity) focus.resume = {
+      identity: origin.identity,
+      top: origin.top,
+      details: origin.details,
+      opener: origin.opener,
+      selector: origin.selector,
+    }
+    else {
+      focus.restore = true
+      focus.opener = origin.opener
+      focus.openerSelector = origin.selector
+      focus.origin = origin.main ? { main: origin.main, top: origin.mainTop, place: origin.place } : undefined
+    }
+    // Retained query/comparison workspaces have no panel transition of their own.
+    if (!origin.identity) queueMicrotask(() => {
+      if (!lifecycle.active || routeHref() !== origin.href) return
+      origin.main?.scrollTo({ top: origin.mainTop, behavior: "instant" })
+      const opener = origin.opener?.isConnected ? origin.opener : origin.selector
+        ? focus.workspace?.querySelector<HTMLElement>(origin.selector) : undefined
+      opener?.focus({ preventScroll: true })
+      focus.restore = false
+    })
+  }
+  const restoreOrigin = (origin: ReadingOrigin) => {
+    restoreOriginFocus(origin)
+    atlas.go(origin.href, true)
+  }
+  const openReading = (patch: Record<string, string | undefined>) => {
+    rememberPanelOrigin()
+    const href = atlasHref(props.route.view, props.route.param, { ...props.route.query, ...patch })
+    rememberOrigin(origins.panels, href)
+    atlas.go(href)
+  }
+  const selectInMap = (id: string) => {
+    const node = model()?.catalog.nodes.find((node) => node.id === id)
+    const href = investigationHref(props.route, "explore", {
+      surface: "map", mapMode: "map", object: id, relation: undefined,
+      scope: node?.parentId ?? scope(), mapFilter: undefined, preparationOpen: undefined,
+    })
+    const url = new URL(href, "https://atlas.local")
+    if (!exploring() || surface() !== "map" || panel())
+      rememberOrigin(origins.explorers, explorerKey(parseAtlasRoute(url.pathname, url.search)))
+    origins.selected = id
+    atlas.go(href)
+  }
+  const searchRepository = (query: string) => {
+    const href = investigationHref(props.route, "explore", {
+      surface: "map", scope: ".", mapFilter: query, object: undefined, relation: undefined,
+      preparationOpen: undefined,
+    })
+    const url = new URL(href, "https://atlas.local")
+    rememberOrigin(origins.explorers, explorerKey(parseAtlasRoute(url.pathname, url.search)), {
+      ...captureOrigin(),
+      name: language.t("orchestra.atlas.workspace.returnSearch", { name: objectName(scope()) }),
+      opener: undefined,
+      selector: ".atv-search input",
+    })
+    atlas.go(href)
+    queueMicrotask(() => focus.workspace?.querySelector<HTMLInputElement>(".atv-search input")?.focus({ preventScroll: true }))
+  }
+  createEffect(() => {
+    const id = props.route.query.object
+    if (!exploring() || surface() !== "map" || !id || id !== origins.selected || panel() || !model()) return
+    queueMicrotask(() => {
+      if (!lifecycle.active || props.route.query.object !== id || origins.selected !== id) return
+      const heading = focus.workspace?.querySelector<HTMLElement>(
+        `[data-atlas-v2="inspector"][data-selected-id="${CSS.escape(id)}"] .atv-inspector-heading h2`,
+      )
+      if (!heading) return
+      origins.selected = undefined
+      heading.focus({ preventScroll: true })
+      heading.scrollIntoView({ block: "nearest", behavior: "instant" })
+    })
+  })
   const panelPlace = () =>
     JSON.stringify([
       props.route.view,
@@ -307,6 +448,19 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       props.route.query.own,
       props.route.query.surface,
     ])
+  createEffect(() => {
+    const href = routeHref()
+    const previous = origins.previousHref
+    origins.previousHref = href
+    if (!previous || previous === href) return
+    const parent = origins.panels.get(previous)
+    if (parent?.href === href) return restoreOriginFocus(parent)
+    const url = new URL(previous, "https://atlas.local")
+    const route = parseAtlasRoute(url.pathname, url.search)
+    if (!["explore", "unit"].includes(route.view) || route.query.surface !== "map") return
+    const origin = origins.explorers.get(explorerKey(route))
+    if (origin?.href === href) restoreOriginFocus(origin)
+  })
   const { rememberPanelOrigin, bindPanel } = createWorkspacePanelFocus(focus, {
     active: () => props.active !== false,
     identity: panelIdentity,
@@ -326,9 +480,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     atlas.setQuery({ hostOperation: id }, true)
   }
   const openFact = (key: string, observed = props.model) => {
-    rememberPanelOrigin()
     reading.factModel = observed
-    atlas.setQuery({
+    const fact = observed.byKey[key]
+    if (fact) retainedFacts.set(`${observed.R.readManifest?.manifestId}\0${key}`, fact)
+    while (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
+    openReading({
       fact: key,
       factRead: observed.R.readManifest?.manifestId,
       source: undefined,
@@ -338,7 +494,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const openRelatedFact = (key: string) => {
     // A relationship belongs to the displayed reading, including retained query results.
     // Missing related content must not be substituted from the current projection.
-    atlas.setQuery({
+    openReading({
       fact: key,
       factRead: props.route.query.factRead ?? props.model.R.readManifest?.manifestId,
       source: undefined,
@@ -346,8 +502,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     })
   }
   const openSource = (source: AtlasSourceReference) => {
-    rememberPanelOrigin()
-    atlas.setQuery({
+    openReading({
       source: source.id,
       sourceLabel: source.label,
       sourcePath: source.path,
@@ -359,6 +514,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     })
   }
   const closePanel = () => {
+    const origin = panelOrigin()
+    if (origin) return restoreOrigin(origin)
     focus.restore = true
     atlas.setQuery({
       source: undefined,
@@ -379,6 +536,18 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     rememberPanelOrigin()
     atlas.go(prepareContext(props.route, model()?.manifest.manifestId))
   }
+  const replacePreparation = () => atlas.setQuery({
+    prepare: context().preparationTarget,
+    preparedRead: model()?.manifest.manifestId,
+    preparationOpen: "1",
+    hostKind: undefined,
+    hostOperation: undefined,
+    resumeMode: undefined,
+    resumeMember: undefined,
+    resumeTask: undefined,
+    resumeEvent: undefined,
+    resumeSession: undefined,
+  })
   const openOperation = (id: string) => {
     rememberPanelOrigin()
     atlas.setQuery({
@@ -578,7 +747,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                 }}
               >
                 <summary>
-                  <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                  <span>{language.t(props.route.query.prepare ? "orchestra.atlas.workspace.nextTarget" : "orchestra.atlas.v2.prepare.target")}</span>
                   <strong>{targetLabel()}</strong>
                   <Icon name="chev" />
                 </summary>
@@ -601,6 +770,12 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                     <dt>{language.t("orchestra.atlas.workspace.targetSelection")}</dt>
                     <dd class="atw-context-explanation">{language.t("orchestra.atlas.workspace.targetUnchanged")}</dd>
                   </div>
+                  <Show when={props.route.query.target}>
+                    <div>
+                      <dt>{language.t("orchestra.atlas.workspace.targetChoice")}</dt>
+                      <dd><Btn label={language.t("orchestra.atlas.workspace.targetFollowScope")} onClick={() => atlas.setQuery({ target: undefined })} /></dd>
+                    </div>
+                  </Show>
                 </dl>
               </details>
               <details
@@ -619,7 +794,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               >
                 <summary>
                   <span class="atw-context-labels">
-                    <span class="atw-context-target-label">{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                    <span class="atw-context-target-label">{language.t(props.route.query.prepare ? "orchestra.atlas.workspace.nextTarget" : "orchestra.atlas.v2.prepare.target")}</span>
                     <strong title={context().preparationTarget}>{targetLabel()}</strong>
                   </span>
                   <Icon name="chev" />
@@ -653,6 +828,12 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                       <dd><code>{context().selectedId}</code></dd>
                     </div>
                   </Show>
+                  <Show when={props.route.query.target}>
+                    <div>
+                      <dt>{language.t("orchestra.atlas.workspace.targetChoice")}</dt>
+                      <dd><Btn label={language.t("orchestra.atlas.workspace.targetFollowScope")} onClick={() => atlas.setQuery({ target: undefined })} /></dd>
+                    </div>
+                  </Show>
                 </dl>
               </details>
               <button
@@ -666,7 +847,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                     ? preparationLabel()
                     : language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })
                 }
-                disabled={!current().nodes.has(context().preparationTarget)}
+                disabled={!props.route.query.prepare && !current().nodes.has(context().preparationTarget)}
                 onClick={prepare}
               >
                 <Icon name="stack" />
@@ -706,7 +887,14 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               hostActivity={hostActivity}
               api={workspaceAPI}
               viewportCache={viewportCache}
+              readerStateCache={readerStateCache}
               onSelect={selectInMap}
+              originName={explorerOrigin()?.name}
+              onReturnToOrigin={() => {
+                const origin = explorerOrigin()
+                if (origin) restoreOrigin(origin)
+              }}
+              onSearchRepository={searchRepository}
               onOpenSource={openSource}
               onOpenFact={openFact}
               onOpenOperation={openOperation}
@@ -722,7 +910,6 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               onBack={back}
               onRead={(manifest) => manifests.set(manifest.manifestId, manifest)}
               onOpenQueryFact={(fact, result) => {
-                rememberPanelOrigin()
                 for (const related of queryFacts(result).slice(-199)) {
                   const key = `${result.manifest.manifestId}\0${related.key}`
                   retainedFacts.delete(key)
@@ -731,7 +918,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                 retainedFacts.delete(`${result.manifest.manifestId}\0${fact.key}`)
                 retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
                 while (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
-                atlas.setQuery({
+                openReading({
                   fact: fact.key,
                   factRead: result.manifest.manifestId,
                   source: undefined,
@@ -752,6 +939,15 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                 }}
               >
                 <header class="atw-panel-head">
+                  <Show when={panelOrigin()}>
+                    {(origin) => (
+                      <Btn
+                        icon="back"
+                        label={language.t("orchestra.atlas.workspace.returnTo", { name: origin().name })}
+                        onClick={() => restoreOrigin(origin())}
+                      />
+                    )}
+                  </Show>
                   <strong ref={(element) => (focus.heading = element)} tabindex="-1">
                     {language.t(
                       preparationOpen()
@@ -836,6 +1032,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                             onOpenSession={openSession}
                             onOperation={retainOperation}
                             onRefreshReading={() => atlas.setQuery({ preparedRead: current().manifest.manifestId })}
+                            nextTarget={input().kind === "context" && previewTarget() !== context().preparationTarget
+                              && current().nodes.has(context().preparationTarget) ? { id: context().preparationTarget, name: targetLabel() } : undefined}
+                            onReplacePreparation={replacePreparation}
                             onExecuted={() => {
                               if (props.route.view === "activity") void refreshHostActivity()
                               atlas.refresh()

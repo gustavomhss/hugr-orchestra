@@ -2,7 +2,7 @@ import { createEffect, createUniqueId, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "../../../../context/language"
 import type { AtlasModel } from "../atlas-model"
-import type { AtlasRoute, AtlasViewId } from "../atlas-route"
+import { atlasExploreQuery, type AtlasRoute, type AtlasViewId } from "../atlas-route"
 import { Icon } from "../kit/chips"
 import { num } from "../kit/format"
 import type { AtlasIconName } from "../kit/icons"
@@ -70,14 +70,14 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
   // The investigation adapter preserves scope, selection, reading and preparation.
   // A selected object is never converted into a destination's scope or filter.
   const href = (view: DestinationId) => {
-    if (view === "code-map") return investigationHref(props.route, "explore", { surface: "map" })
+    if (view === "code-map") return investigationHref(props.route, "explore", atlasExploreQuery("map"))
     if (view === "screens" || view === "flows" || view === "changes" || view === "proposals")
       return investigationHref(props.route, "explore", { surface: view })
     if (view === "explore")
       return investigationHref(
         props.route,
         view,
-        library() ? props.route.query : { surface: "knowledge", corpus: "genesis" },
+        library() ? props.route.query : atlasExploreQuery("knowledge"),
       )
     return investigationHref(props.route, view)
   }

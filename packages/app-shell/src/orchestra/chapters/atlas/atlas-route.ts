@@ -27,6 +27,13 @@ export type AtlasQueryPatch = Record<string, string | undefined>
 
 export const ATLAS_BASE = "/orchestra/atlas"
 
+// One destination contract for navigation, palette commands and legacy links.
+export function atlasExploreQuery(destination: "map" | "list" | "knowledge"): AtlasQueryPatch {
+  return destination === "knowledge"
+    ? { surface: "knowledge", corpus: "genesis", view: undefined }
+    : { surface: "map", mapMode: destination, corpus: undefined, view: undefined }
+}
+
 export function parseAtlasRoute(pathname: string, search: string): AtlasRoute {
   const rest = pathname.startsWith(ATLAS_BASE) ? pathname.slice(ATLAS_BASE.length) : ""
   const parts = rest.split("/").filter(Boolean).map(decode)

@@ -184,7 +184,7 @@
 .atv-explorer-search-results {
   display: grid;
   flex: 1;
-  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 14px;
   min-block-size: 0;
@@ -442,20 +442,25 @@
   }
 }
 
-/* List mode compares rows across the reading width. The map keeps its spatial lanes. */
+/* List and search are full-width reading rows, independent of the map camera. */
 .atv-explorer {
   --atv-list-gap: 8px;
-  --atv-list-inset: 10px;
-  --atv-list-name-min: 112px;
-  --atv-list-action-size: 36px;
+  --atv-list-inset: 16px;
+  --atv-list-section: 24px;
+  --atv-list-name-min: 160px;
+  --atv-list-meta-max: 140px;
+  --atv-list-icon: 28px;
   --atv-list-divider: 1px;
 }
-.atv-explorer[data-presentation="list"] .atv-canvas {
+.atv-explorer[data-presentation="list"] .atv-canvas,
+.atv-explorer[data-presentation="list"] .atv-canvas-scroll .atv-canvas[data-boundaries] {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto;
   align-content: start;
   flex: none;
-  gap: var(--atv-list-gap);
+  gap: var(--atv-list-section);
+  padding: var(--atv-list-inset);
 }
 .atv-explorer[data-presentation="list"][data-contained="true"] .atv-canvas-scroll {
   overflow: auto;
@@ -466,72 +471,133 @@
   grid-column: 1;
   grid-row: 1;
   order: -1;
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .atv-explorer[data-presentation="list"] .atv-canvas > .atv-lane {
   grid-column: 1;
   grid-row: auto;
   max-block-size: none;
 }
-.atv-explorer[data-presentation="list"] .atv-canvas > .atv-lane .atv-lane-nodes {
+.atv-explorer[data-presentation="list"] .atv-canvas .atv-lane .atv-lane-nodes {
+  grid-template-columns: minmax(0, 1fr);
   max-block-size: none;
+  gap: var(--atv-list-gap);
   overflow: visible;
 }
-.atv-explorer[data-presentation="list"] .atv-lane-heading p {
-  display: none;
-}
-.atv-explorer[data-presentation="list"] .atv-lane-nodes {
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--atv-list-gap);
+.atv-explorer[data-presentation="list"] .atv-lane-heading p { display: none; }
+.atv-explorer[data-presentation="list"] .atv-lane-heading h2 {
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 600;
 }
 .atv-node[data-node-presentation="list"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-modal);
   box-shadow: none;
+  overflow: visible;
+}
+.atv-node[data-node-presentation="list"]:hover { background: var(--atv-reader-well); }
+.atv-node[data-node-presentation="list"].selected {
+  border-color: var(--mx-blue);
+  background: var(--atv-selected);
+  box-shadow: inset 0 0 0 var(--atv-list-divider) var(--mx-blue);
 }
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-select {
   display: grid;
   grid-template-columns: minmax(var(--atv-list-name-min), 0.9fr) minmax(0, 1.4fr) auto;
   align-items: start;
-  gap: var(--atv-list-gap);
+  gap: var(--atv-list-gap) var(--atv-list-inset);
   padding: var(--atv-list-inset);
 }
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-title {
+  display: flex;
   grid-column: 1;
   grid-row: 1;
+  align-items: flex-start;
+  gap: var(--atv-list-gap);
+  min-inline-size: 0;
 }
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-title strong {
-  font-size: var(--orchestra-font-size-lg);
+  min-inline-size: 0;
+  font-size: var(--orchestra-font-size-xl);
+  line-height: 1.45;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
 }
+.atv-explorer .atv-node[data-node-presentation="list"] .atv-node-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--atv-list-icon);
+  block-size: var(--atv-list-icon);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-blue);
+}
+.atv-explorer .atv-node[data-node-presentation="list"][data-kind="directory"] .atv-node-icon { color: var(--mx-warm); }
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-purpose {
+  display: -webkit-box;
   grid-column: 2;
   grid-row: 1;
-  font-size: var(--orchestra-font-size-md);
-  -webkit-line-clamp: 2;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.6;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
 }
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-path {
+  display: block;
   grid-column: 1 / 3;
   grid-row: 2;
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
 }
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-meta {
   grid-column: 3;
   grid-row: 1 / 3;
   display: grid;
   justify-content: start;
+  gap: var(--atv-list-gap);
+  max-inline-size: var(--atv-list-meta-max);
+  padding: 0;
   font-size: var(--orchestra-font-size-sm);
 }
-.atv-explorer .atv-node[data-node-presentation="list"] .atv-node-drill {
-  inline-size: var(--atv-list-action-size);
-  justify-content: center;
-  padding: 0;
-  border-block-start: 0;
-  border-inline-start: var(--atv-list-divider) solid var(--atv-line);
+.atv-explorer .atv-node[data-node-presentation="list"] .atv-node-select:focus-visible {
+  outline: var(--atv-focus) solid var(--mx-blue);
+  outline-offset: var(--atv-tight);
 }
 .atv-explorer .atv-map-footer > .atv-map-coverage {
   flex-basis: 100%;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-strong);
 }
-@container atlas-map (max-width: 460px) {
+.atv-inspector .atv-relation-row {
+  margin-block-start: var(--atv-small);
+  padding: var(--atv-gap) 0;
+  border-width: 0 0 var(--atv-hairline);
+  border-radius: 0;
+  background: none;
+}
+.atv-inspector .atv-relation-row:hover { color: var(--mx-strong); }
+.atv-inspector .atv-relation-row strong {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.atv-inspector .atv-relation-endpoint {
+  min-block-size: var(--atv-control-height);
+  background: var(--atv-reader-well);
+}
+.atv-inspector .atv-object-relations summary { min-block-size: var(--atv-control-height); }
+@container atlas-map (max-width: 620px) {
   .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-select {
     grid-template-columns: minmax(0, 1fr) auto;
   }

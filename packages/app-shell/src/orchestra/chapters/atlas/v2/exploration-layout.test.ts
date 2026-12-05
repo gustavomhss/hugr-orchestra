@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { fitExplorerView, layoutExplorerNodes, zoomExplorerAt } from "./exploration-layout"
+import { fitExplorerView, layoutExplorerNodes, readingExplorerView, zoomExplorerAt } from "./exploration-layout"
 import type { ExplorerLayoutEdge, ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
 
 const nodes = (ids: string[]): ExplorerLayoutNode[] => ids.map((id) => ({ id, lane: "inside" }))
@@ -78,7 +78,32 @@ describe("Atlas dependency canvas layout", () => {
     expect(layout.paths[0].path).not.toMatch(/NaN|Infinity/)
   })
 
-  test("explicit Fit includes a108-node chain in a narrow viewport below10%", () => {
+  test("ordinary reading of a 108-node chain keeps authored typography and begins at the leading edge", () => {
+    const ids = Array.from({ length: 108 }, (_, index) => `node-${String(index).padStart(3, "0")}`)
+    const layout = layoutExplorerNodes(nodes(ids), ids.slice(1).map((id, index) => dependency(ids[index], id)))
+    const region = layout.regions[0]
+    const inset = { left: 24, right: 24, top: 100, bottom: 64 }
+    const view = readingExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, { w: 390, h: 600 }, inset)
+    expect(view.k).toBe(1)
+    expect(region.x + view.x).toBe(inset.left)
+    expect(layout.positions[0].width * view.k).toBe(240)
+    expect(region.y + view.y).toBeGreaterThanOrEqual(inset.top)
+  })
+
+  test("readable selection is centered only in the available frame without depending on graph size", () => {
+    const content = { x: 1872, y: 480, w: 288, h: 240 }
+    const inset = { left: 24, right: 24, top: 100, bottom: 64 }
+    const view = readingExplorerView(content, { w: 600, h: 600 }, inset)
+    expect(view.k).toBe(1)
+    expect(view.x + content.x).toBe(156)
+    expect(view.y + content.y).toBe(198)
+    const narrow = readingExplorerView(content, { w: 260, h: 240 }, inset)
+    expect(narrow.k).toBe(1)
+    expect(narrow.x + content.x).toBe(inset.left)
+    expect(narrow.y + content.y).toBe(inset.top)
+  })
+
+  test("explicit Fit includes a 108-node chain in a narrow viewport below 10%", () => {
     const ids = Array.from({ length: 108 }, (_, index) => `node-${String(index).padStart(3, "0")}`)
     const layout = layoutExplorerNodes(nodes(ids), ids.slice(1).map((id, index) => dependency(ids[index], id)))
     const inset = { left: 24, right: 24, top: 100, bottom: 64 }
