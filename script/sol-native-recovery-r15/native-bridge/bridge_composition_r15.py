@@ -45,8 +45,17 @@ def contract(env):
                  native_terminal=b.native_terminal,
                  HISTORICAL_PLAN=b.SOURCE_PLAN_ID, HISTORICAL_CONTEXT=b.SOURCE_CONTEXT_ID,
                  HISTORICAL_VALID=b.VALIDATION_RECORD_ID, C6_WRAPPER_SHA256=env['wrapperSHA256'])
+    mac = bool(os.environ.get('ORCHESTRA_SOL_MAC_BINDING'))
+    if mac:
+        b.need('macHost' in env and b.ROOT.startswith('/Users/') and b.CASE.startswith('/Users/'),
+               'Authenticated private Mac binding required')
+        space.update(ROOT=b.ROOT, CASE=b.CASE)
     current = types.SimpleNamespace(**space)
     hashes = {}
+    if mac:
+        function, hashes['check_c2_delivery'] = compile_function(env['nativeFiles']['round_contract_r14.py'], 'check_c2_delivery', space)
+        current.check_c2_delivery = function
+        space['check_c2_delivery'] = function
     for name, key in (('bind_validation', 'round_contract_r14.py'),
                       ('bind_review', 'round_contract_r14.py'),
                       ('observation_events', 'round_contract_r14.py')):
@@ -92,7 +101,18 @@ def engine(env, current_contract, prepare, guard):
     values, hashes = {}, {}
     for name in ('directory', 'exclusive', 'post', 'c2_delivery'):
         values[name], hashes[name] = compile_function(raw, name, space)
+    def phase_active(actual_env):
+        if not os.environ.get('ORCHESTRA_SOL_MAC_BINDING'):
+            return actual_env['modules']['continuation_r11'].get_data('/api/session/active')
+        binding = actual_env['macHost'].read_binding(os.environ['ORCHESTRA_SOL_MAC_BINDING'],
+                                                       os.environ.get('ORCHESTRA_SOL_MAC_BINDING_SHA256'))
+        b.need(binding['executionHost']['profileRoot'] == b.ROOT
+               and binding['executionHost']['caseWorktree'] == b.CASE, 'Current Mac binding differs')
+        return actual_env['macHost'].observe(binding)['active']
+    space['_phase_active'] = phase_active
     values['phase_observe'], hashes['phase_observe'] = compile_function(raw, 'phase_observe', space, (
+        ("env['modules']['continuation_r11'].get_data('/api/session/active')",
+         "_phase_active(env)", 'read active sessions through current bound host'),
         ("path = g.ROUND / prepared['phase']", "path = g.ROUND / prep.phase_dir(prepared)",
          'resolve exact original or additive attempt namespace'),
         ("pending = db.execute('SELECT count(*) FROM session_input WHERE promoted_seq IS NULL').fetchone()[0]",
@@ -104,7 +124,30 @@ def engine(env, current_contract, prepare, guard):
          "b.native_terminal(events)", 'recognize a completed native automatic compaction after stop'),))
     original_delivery = values['c2_delivery']
     def delivery(plan, modules, *, create):
-        return original_delivery(prepare.documentary_plan(plan, env), modules, create=create)
+        if not os.environ.get('ORCHESTRA_SOL_MAC_BINDING'):
+            return original_delivery(prepare.documentary_plan(plan, env), modules, create=create)
+        binding = env['macHost'].read_binding(os.environ['ORCHESTRA_SOL_MAC_BINDING'],
+                                              os.environ.get('ORCHESTRA_SOL_MAC_BINDING_SHA256'))
+        host = binding['executionHost']
+        b.need(host['profileRoot'] == b.ROOT and host['caseWorktree'] == b.CASE
+               and b.ROOT.startswith('/Users/') and b.CASE.startswith('/Users/'), 'Current Mac binding differs')
+        source = env['handoffFiles']['qualified/c6_evidence_v5.py']
+        original = modules['c6_evidence_v5']
+        local = dict(vars(original), ROOT=Path(b.ROOT), CASE=Path(b.CASE))
+        def get_api(path):
+            password = env['macHost'].private(binding['serverPasswordFile']).strip()
+            authorization = base64.b64encode(b'orchestra:' + password).decode()
+            request = urllib.request.Request(binding['endpoint'] + path, headers={'Authorization': 'Basic ' + authorization})
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return json.load(response)
+        local['get_api'] = get_api
+        registered, hashes['mac_registered_permissions'] = compile_function(source, 'registered_permissions', local)
+        clone = types.SimpleNamespace(**vars(original))
+        clone.registered_permissions = registered
+        adapted = dict(modules, c6_evidence_v5=clone)
+        result = original_delivery(prepare.documentary_plan(plan, env), adapted, create=create)
+        current_contract.check_c2_delivery(result, prepare.documentary_plan(plan, env))
+        return result
     space['c2_delivery'] = delivery
     values['c2_delivery'] = delivery
     # Current R15 C6 uses the original four drivers and the exact existing stage/readable validators.

@@ -70,7 +70,7 @@ def restoration(bundle, env, validate_original):
     owner = env['checkMacOwnerAuthorization'](owner_raw)
     need(type(source) is dict and type(owner) is dict
          and source.get('sourceManifestSHA256') == bundle['sourceManifestSHA256']
-         and source.get('sourceCommit') == host['runtimeCommit']
+         and env['manifest'].get('macRuntimeSourceCommit', source.get('sourceCommit')) == host['runtimeCommit']
          and owner.get('ownerAuthorized') is True,
          'current Mac source qualification or direct owner authorization differs')
     need(values['mapping'].get('executionHost') == host

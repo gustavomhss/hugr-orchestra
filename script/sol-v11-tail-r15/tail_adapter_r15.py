@@ -250,6 +250,12 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
     runtime_text = tail_files["tail_runtime_r13.py"].decode()
     runtime_text = replace(runtime_text, "import tail_prepare_r13 as prep\n", "", "isolated preparation dependency")
     runtime_text = replace(runtime_text, "import tail_source_r13 as source\n", "", "isolated source dependency")
+    runtime_text = replace(runtime_text,
+        "        \"return _r13_run_guard(True, True, False, payload['expectedSequence'])\",\n"
+        "        \"return _r13_run_guard(True, payload['tailIdleRequired'], False, payload.get('expectedSequence'))\",\n",
+        "        \"return _r13_run_guard(True, True, False, payload['expectedSequence'], accepted_case)\",\n"
+        "        \"return _r13_run_guard(True, payload['tailIdleRequired'], False, payload.get('expectedSequence'), accepted_case)\",\n",
+        "preserve current Handoff accepted-case binding in Tail observation guard")
     runtime_text = assignment(runtime_text, "REPORT_ADAPTER", "REPORT_ADAPTER = _r14_report_adapter")
     runtime_text = replace(runtime_text,
         "    payload.update(handoff['runtime'].host_payload(state, host))\n",
