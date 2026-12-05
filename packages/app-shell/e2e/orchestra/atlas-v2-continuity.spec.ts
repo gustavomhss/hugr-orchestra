@@ -15,8 +15,10 @@ test.use({
 async function withAtlas(page: Page, testInfo: TestInfo, run: (h: CaptureHarness) => Promise<void>) {
   if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
   expect(testInfo.config.metadata.bundle).toBe("production")
+  const viewport = page.viewportSize()
+  if (!viewport) throw new Error("Atlas continuity captures require an explicit viewport")
   const fixture = await setupSyntheticAtlas(page, "light")
-  const h = createCaptureHarness(page, testInfo, fixture, { width: 1440, height: 900, theme: "light" })
+  const h = createCaptureHarness(page, testInfo, fixture, { ...viewport, theme: "light" })
   let completed = false
   try {
     await run(h)
@@ -41,7 +43,26 @@ function replaceSnapshot(h: CaptureHarness, snapshot: typeof syntheticSnapshot, 
   h.fixture.provenance.declaration += ` ${declaration}`
 }
 
-async function refreshAnotherReading(h: CaptureHarness) {
+async function preparationDecision(h: CaptureHarness, preview: string, next: string) {
+  const bar = h.workspace.locator(":scope > .atw-investigation-bar")
+  const target = bar.locator(".atw-target > summary:visible, .atw-context-compact > summary:visible")
+  const targetLabel = target.getByText("Próximo alvo", { exact: true })
+  const targetName = target.locator("strong")
+  const continuation = bar.locator(".atw-prepare-label")
+  await expect(target).toHaveCount(1)
+  await expect(targetName).toHaveText(next)
+  await expect(continuation).toHaveText(`Continuar prévia de ${preview}`)
+  for (const label of [targetLabel, targetName, continuation]) {
+    await expect(label).toBeVisible()
+    await expect(label).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => label.evaluate((element) =>
+      element.scrollWidth <= element.clientWidth + 1 && element.scrollHeight <= element.clientHeight + 1,
+    ), { message: "The preview and next target are readable without hover, clipping or an expanded disclosure" }).toBe(true)
+  }
+  return bar
+}
+
+async function refreshAnotherReading(h: CaptureHarness, codeRevision = "4444444444444444444444444444444444444444") {
   const manifestId = "synthetic-ui-manifest-other-reading"
   replaceSnapshot(h, {
     ...syntheticSnapshot,
@@ -49,12 +70,14 @@ async function refreshAnotherReading(h: CaptureHarness) {
     readManifest: {
       ...syntheticManifest,
       manifestId,
-      code: { ...syntheticManifest.code!, revision: "4444444444444444444444444444444444444444" },
+      code: { ...syntheticManifest.code!, revision: codeRevision },
     },
     catalog: { ...syntheticSnapshot.catalog!, manifestId },
     facts: syntheticSnapshot.facts.map((fact) => fact.key === SYNTHETIC.fact
       ? { ...fact, claim: "CURRENT READING ONLY: this replacement claim must not overwrite a retained fact." } : fact),
-  }, "This scenario changes the synthetic manifest, code revision and one fact claim while retaining identical code paths. Historical evidence must remain bound to its original reading; equal paths do not establish compatibility.")
+  }, codeRevision === SYNTHETIC.head
+    ? "This scenario changes the synthetic manifest and one fact claim while preserving the exact code revision and code paths. Equal code revisions do not make retained comparison evidence compatible with another reading."
+    : "This scenario changes the synthetic manifest, code revision and one fact claim while retaining identical code paths. Historical evidence must remain bound to its original reading; equal paths do not establish compatibility.")
   await h.page.locator("main.atw-main").focus()
   await h.page.keyboard.press("g")
   await h.page.keyboard.press("a")
@@ -161,6 +184,7 @@ test("Atlas distinguishes preview A, next target B and current reading C @produc
     h.identities({ object: SYNTHETIC.component, target: SYNTHETIC.anchor, prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
     const continuePreview = h.workspace.getByRole("button", { name: "Continuar prévia de atlas", exact: true })
     await expect(continuePreview).toBeEnabled()
+    await h.capture("continuity-preview-a-target-b-decision", await preparationDecision(h, "atlas", "atlas-route.ts"))
     await continuePreview.click()
     await expect(preparation).toHaveAttribute("data-preparation-target", SYNTHETIC.scope)
     await expect(prompt).toHaveText(originalPrompt)
@@ -376,6 +400,41 @@ test("Atlas keeps historical query objects readable without locating them in a n
   })
 })
 
+test("Atlas blocks a retained comparison from another manifest even when the code revision is unchanged @production-channel", async ({ page }, testInfo) => {
+  await withAtlas(page, testInfo, async (h) => {
+    await h.go("explore", {
+      surface: "changes", base: SYNTHETIC.base, head: SYNTHETIC.head, impactScope: SYNTHETIC.anchor,
+    })
+    const comparison = h.surface("impact-workspace")
+    await comparison.getByRole("button", { name: "Comparar revisões", exact: true }).click()
+    const detail = comparison.locator(".ati-detail")
+    await expect(detail.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
+    const inspect = detail.getByRole("button", { name: "Inspecionar objeto", exact: true })
+    await expect(inspect).toBeEnabled()
+    await expect(page).toHaveURL(/comparison=synthetic-impact-result/)
+    const origin = page.url()
+    await refreshAnotherReading(h, SYNTHETIC.head)
+    await expect(page).toHaveURL(origin)
+    await expect(h.workspace.locator(".atw-project .atw-revision code")).toHaveAttribute("title", SYNTHETIC.head)
+    await expect(comparison.locator(`.ati-revisions code[title="${SYNTHETIC.head}"]`)).toHaveText(SYNTHETIC.head.slice(0, 10))
+    await expect(comparison.locator("[data-atlas-comparison-result-scope] code")).toHaveText(SYNTHETIC.anchor)
+    await expect(detail.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
+    await expect(inspect).toBeDisabled()
+    const reason = detail.locator("[data-atlas-location-unavailable]")
+    await expect(reason).toHaveAttribute("data-atlas-location-unavailable", "incompatible-reading")
+    await expect(reason).toBeVisible()
+    await expect(inspect).toHaveAccessibleDescription("Este objeto só pode ser localizado no mapa da mesma leitura. O conteúdo e as fontes da leitura original continuam disponíveis.")
+    await expect(h.surface("explorer")).toHaveCount(0)
+    h.identities({
+      comparison: "synthetic-impact-result", base: SYNTHETIC.base, head: SYNTHETIC.head,
+      impactScope: SYNTHETIC.anchor, object: null,
+    })
+    expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/impact")).toHaveLength(1)
+    await h.capture("continuity-comparison-same-revision-other-manifest", comparison)
+    h.journeys.push("comparison-needs-exact-head-manifest-not-only-code-revision")
+  })
+})
+
 test("Atlas keeps a retained fact and source bound to their old reading after refresh @production-channel", async ({ page }, testInfo) => {
   await withAtlas(page, testInfo, async (h) => {
     await h.go("queries", { mode: "facts", queryScope: SYNTHETIC.scope })
@@ -438,52 +497,92 @@ test("Atlas binds a direct fact link before a source round trip can encounter a 
   })
 })
 
-test("Atlas distinguishes homonymous preview and next-target paths at the decision @production-channel", async ({ page }, testInfo) => {
+for (const width of [1440, 390]) {
+  test(`Atlas distinguishes homonymous preview and next-target paths before the decision at ${width} @production-channel`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 })
+    await withAtlas(page, testInfo, async (h) => {
+      const preview = `${SYNTHETIC.scope}/index.ts`
+      const next = `${SYNTHETIC.scope}/v2/index.ts`
+      const template = syntheticSnapshot.catalog!.nodes.find((node) => node.id === SYNTHETIC.anchor)!
+      const additions = [preview, next].map((path) => ({
+        ...template, id: path, path, label: "index.ts", parentId: path.slice(0, path.lastIndexOf("/")), dependencyId: path,
+      }))
+      replaceSnapshot(h, {
+        ...syntheticSnapshot,
+        catalog: {
+          ...syntheticSnapshot.catalog!,
+          nodes: [...syntheticSnapshot.catalog!.nodes, ...additions],
+          edges: [...syntheticSnapshot.catalog!.edges, ...additions.map((node) => ({
+            from: node.parentId, to: node.id, relation: "contains" as const, source: "git-index" as const,
+          }))],
+        },
+      }, "This scenario adds two synthetic files named index.ts under distinct existing directories to qualify preview/target disambiguation; no native index or preparation evidence is implied.")
+      await h.go("explore", { surface: "map", mapMode: "list", target: preview })
+      await h.workspace.locator(".atw-prepare").click()
+      const preparation = h.surface("host-preparation")
+      await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
+      await expect(preparation.getByLabel("Contexto a entregar", { exact: true })).toBeVisible()
+      await h.closePanel()
+      const explorer = h.surface("explorer")
+      const inspector = h.surface("inspector")
+      await explorer.locator(`article[data-node-id="${SYNTHETIC.scope}/v2"] button.atv-node-select`).click()
+      await inspector.getByRole("button", { name: "Entrar no escopo", exact: true }).click()
+      await expect(explorer.getByRole("searchbox", { name: "Buscar em v2", exact: true })).toBeEditable()
+      await explorer.locator(`article[data-node-id="${next}"] button.atv-node-select`).click()
+      await inspector.getByRole("button", { name: "Usar como alvo do contexto", exact: true }).click()
+      await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+      await explorer.getByRole("button", { name: "Mapa", exact: true }).click()
+      await expect(explorer).toHaveAttribute("data-presentation", "map")
+      await expect(h.workspace).toHaveAttribute("data-map-canvas", "true")
+      const continuePreview = h.workspace.locator(".atw-prepare")
+      await expect(continuePreview).toHaveAccessibleName(`Continuar prévia de ${preview}`)
+      await expect(continuePreview).toHaveAttribute("title", `Continuar prévia de ${preview}`)
+      const header = await preparationDecision(h, "atlas/index.ts", "v2/index.ts")
+      h.identities({ target: next, prepare: preview, preparedRead: SYNTHETIC.manifest })
+      await h.capture("continuity-homonymous-header-decision", header)
+      await continuePreview.click()
+      await expect(preparation).toHaveAttribute("data-preparation-target", preview)
+      await expect(preparation.locator("[data-preparation-target-identities] dd code")).toHaveText([preview, next])
+      const replace = preparation.getByRole("button", { name: `Descartar a prévia de ${preview} e preparar ${next}`, exact: true })
+      await expect(replace).toBeEnabled()
+      h.identities({ target: next, prepare: preview, preparedRead: SYNTHETIC.manifest })
+      await h.capture("continuity-homonymous-preview-target", preparation)
+      await replace.click()
+      await expect(preparation).toHaveAttribute("data-preparation-target", next)
+      expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
+      expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
+      h.journeys.push("homonymous-preview-and-target-are-disambiguated")
+    })
+  })
+}
+
+test("Atlas names the existing preview and different next target before a mobile decision @production-channel", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 900 })
   await withAtlas(page, testInfo, async (h) => {
-    const preview = `${SYNTHETIC.scope}/index.ts`
-    const next = `${SYNTHETIC.scope}/v2/index.ts`
-    const template = syntheticSnapshot.catalog!.nodes.find((node) => node.id === SYNTHETIC.anchor)!
-    const additions = [preview, next].map((path) => ({
-      ...template, id: path, path, label: "index.ts", parentId: path.slice(0, path.lastIndexOf("/")), dependencyId: path,
-    }))
-    replaceSnapshot(h, {
-      ...syntheticSnapshot,
-      catalog: {
-        ...syntheticSnapshot.catalog!,
-        nodes: [...syntheticSnapshot.catalog!.nodes, ...additions],
-        edges: [...syntheticSnapshot.catalog!.edges, ...additions.map((node) => ({
-          from: node.parentId, to: node.id, relation: "contains" as const, source: "git-index" as const,
-        }))],
-      },
-    }, "This scenario adds two synthetic files named index.ts under distinct existing directories to qualify preview/target disambiguation; no native index or preparation evidence is implied.")
-    await h.go("explore", { surface: "map", mapMode: "list", target: preview })
-    await h.workspace.locator(".atw-prepare").click()
+    await h.go("explore", { surface: "map", mapMode: "list" })
     const preparation = h.surface("host-preparation")
+    await h.workspace.locator(".atw-prepare").click()
+    await expect(preparation).toHaveAttribute("data-preparation-target", SYNTHETIC.scope)
     await preparation.getByRole("button", { name: "Preparar prévia", exact: true }).click()
-    await expect(preparation.getByLabel("Contexto a entregar", { exact: true })).toBeVisible()
+    await expect(preparation.getByLabel("Contexto a entregar", { exact: true })).toContainText("Contexto sintético para revisão da interface")
     await h.closePanel()
-    const explorer = h.surface("explorer")
+    await h.surface("explorer").locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`).click()
     const inspector = h.surface("inspector")
-    await explorer.locator(`article[data-node-id="${SYNTHETIC.scope}/v2"] button.atv-node-select`).click()
-    await inspector.getByRole("button", { name: "Entrar no escopo", exact: true }).click()
-    await expect(explorer.getByRole("searchbox", { name: "Buscar em v2", exact: true })).toBeEditable()
-    await explorer.locator(`article[data-node-id="${next}"] button.atv-node-select`).click()
+    await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
     await inspector.getByRole("button", { name: "Usar como alvo do contexto", exact: true }).click()
-    const continuePreview = h.workspace.locator(".atw-prepare")
-    await expect(continuePreview).toHaveAccessibleName(`Continuar prévia de ${preview}`)
-    await expect(continuePreview).toHaveAttribute("title", `Continuar prévia de ${preview}`)
-    await continuePreview.click()
-    await expect(preparation).toHaveAttribute("data-preparation-target", preview)
-    await expect(preparation.locator("[data-preparation-target-identities] dd code")).toHaveText([preview, next])
-    const replace = preparation.getByRole("button", { name: `Descartar a prévia de ${preview} e preparar ${next}`, exact: true })
-    await expect(replace).toBeEnabled()
-    h.identities({ target: next, prepare: preview, preparedRead: SYNTHETIC.manifest })
-    await h.capture("continuity-homonymous-preview-target", preparation)
-    await replace.click()
-    await expect(preparation).toHaveAttribute("data-preparation-target", next)
+    await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+    await h.surface("explorer").getByRole("button", { name: "Mapa", exact: true }).click()
+    await expect(h.surface("explorer")).toHaveAttribute("data-presentation", "map")
+    await expect(h.workspace).toHaveAttribute("data-map-canvas", "true")
+    const header = await preparationDecision(h, "atlas", "atlas-route.ts")
+    h.identities({ target: SYNTHETIC.anchor, prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
+    await h.capture("continuity-mobile-preview-a-target-b-decision", header)
+    await h.workspace.getByRole("button", { name: "Continuar prévia de atlas", exact: true }).click()
+    await expect(preparation).toHaveAttribute("data-preparation-target", SYNTHETIC.scope)
+    await expect(preparation.locator(`[data-next-preparation-target="${SYNTHETIC.anchor}"]`)).toContainText("Prévia: atlas · Próximo alvo: atlas-route.ts")
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
-    h.journeys.push("homonymous-preview-and-target-are-disambiguated")
+    h.journeys.push("mobile-preview-a-next-target-b-visible-before-decision")
   })
 })
 

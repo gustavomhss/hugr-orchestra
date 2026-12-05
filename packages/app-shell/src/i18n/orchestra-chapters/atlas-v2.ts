@@ -1,4 +1,5 @@
 export const ATLAS_V2_COPY = {
+  "orchestra.atlas.v2.reader.atlasViewCode": "Code for this Atlas view",
   "orchestra.atlas.v2.reader.relations.population": "Relationships in this read",
   "orchestra.atlas.v2.reader.relations.complete": "Counts are limited to the declared universe of this read.",
   "orchestra.atlas.v2.reader.identity": "Full identity",
@@ -231,6 +232,7 @@ export const ATLAS_V2_COPY = {
 }
 
 export const ATLAS_V2_COPY_BR: Record<keyof typeof ATLAS_V2_COPY, string> = {
+  "orchestra.atlas.v2.reader.atlasViewCode": "Código desta tela do Atlas",
   "orchestra.atlas.v2.reader.relations.population": "Relações desta leitura",
   "orchestra.atlas.v2.reader.relations.complete": "As contagens se limitam ao universo declarado desta leitura.",
   "orchestra.atlas.v2.reader.identity": "Identidade completa",

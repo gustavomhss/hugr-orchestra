@@ -185,7 +185,7 @@ export function AtlasOwnershipDocument(
             </Show>
             <Show when={props.onInspectImplementation}>
               <Btn
-                label={language.t("orchestra.atlas.screens.sectionCode")}
+                label={language.t("orchestra.atlas.v2.reader.atlasViewCode")}
                 icon="code"
                 onClick={() => props.onInspectImplementation?.()}
               />

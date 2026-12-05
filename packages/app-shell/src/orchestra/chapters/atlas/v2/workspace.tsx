@@ -49,18 +49,33 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const scope = createMemo(() => context().scope)
   const objectName = (id: string) => model()?.nodes.get(id)?.title ??
     (id === "." ? props.model.R.project : id.split("/").filter(Boolean).at(-1) || id)
-  const targetLabel = () => objectName(context().preparationTarget)
   const previewTarget = () => {
     const input = preparationInput()
     return input ? input.kind === "resume" ? input.taskId : input.scope : props.route.query.prepare
   }
+  const preparationNames = () => {
+    const preview = previewTarget()
+    const target = context().preparationTarget
+    const names = { preview: preview ? objectName(preview) : "", target: objectName(target), ambiguous: false }
+    if (!preview || preview === target || names.preview !== names.target) return names
+    const previewPath = preview.split("/").filter(Boolean)
+    const targetPath = target.split("/").filter(Boolean)
+    const length = Array.from({ length: Math.max(previewPath.length, targetPath.length) }, (_, index) => index + 1)
+      .find((length) => previewPath.slice(-length).join("/") !== targetPath.slice(-length).join("/"))
+    return {
+      preview: length ? previewPath.slice(-length).join("/") : preview,
+      target: length ? targetPath.slice(-length).join("/") : target,
+      ambiguous: true,
+    }
+  }
+  const targetLabel = () => preparationNames().target
   const preparationLabel = () =>
     props.route.query.prepare
-      ? language.t("orchestra.atlas.workspace.preparationContinue", { name: objectName(previewTarget() ?? "") })
+      ? language.t("orchestra.atlas.workspace.preparationContinue", { name: preparationNames().preview })
       : language.t("orchestra.atlas.v2.prepare")
   const preparationActionLabel = () => {
     const preview = previewTarget()
-    return preview && props.route.query.prepare && preview !== context().preparationTarget && objectName(preview) === targetLabel()
+    return preview && props.route.query.prepare && preparationNames().ambiguous
       ? language.t("orchestra.atlas.workspace.preparationContinue", { name: preview }) : preparationLabel()
   }
   const spatial = createMemo(() => model()?.spatial(scope()))
@@ -764,7 +779,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               >
                 <summary>
                   <span>{language.t(props.route.query.prepare ? "orchestra.atlas.workspace.nextTarget" : "orchestra.atlas.v2.prepare.target")}</span>
-                  <strong>{targetLabel()}</strong>
+                  <strong title={context().preparationTarget}>{targetLabel()}</strong>
                   <Icon name="chev" />
                 </summary>
                 <dl class="atw-context-details atw-target-details" tabindex="0">
@@ -868,7 +883,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               >
                 <Icon name="stack" />
                 <span class="atw-prepare-copy">
-                  <span>{preparationLabel()}</span>
+                  <span class="atw-prepare-label">{preparationLabel()}</span>
                   <small id={preparationPurposeId}>
                     {language.t(props.route.query.prepare
                       ? "orchestra.atlas.host.reopenPurpose"
@@ -1056,7 +1071,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                             onOperation={retainOperation}
                             onRefreshReading={() => atlas.setQuery({ preparedRead: current().manifest.manifestId })}
                             nextTarget={input().kind === "context" && previewTarget() !== context().preparationTarget
-                              && current().nodes.has(context().preparationTarget) ? { id: context().preparationTarget, name: targetLabel() } : undefined}
+                              && current().nodes.has(context().preparationTarget) ? { id: context().preparationTarget, name: objectName(context().preparationTarget) } : undefined}
                             onReplacePreparation={replacePreparation}
                             onExecuted={() => {
                               if (props.route.view === "activity") void refreshHostActivity()

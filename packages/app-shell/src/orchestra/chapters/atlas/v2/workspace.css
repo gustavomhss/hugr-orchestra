@@ -330,8 +330,13 @@
 }
 .atw-prepare-copy {
   display: grid;
+  min-inline-size: 0;
   gap: 1px;
   text-align: start;
+}
+.atw-prepare-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .atw-prepare-copy > small {
   color: inherit;

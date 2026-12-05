@@ -1114,21 +1114,26 @@
   .atw-workspace[data-map-canvas="true"] .atw-context-labels > strong {
     max-inline-size: var(--atw-map-compact-target);
     font-size: var(--orchestra-font-size-sm);
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .atw-workspace[data-map-canvas="true"] .atw-context-target-label {
-    display: none;
+    display: block;
   }
   .atw-workspace[data-map-canvas="true"] .atw-prepare {
+    flex-basis: 100%;
     min-inline-size: var(--atw-map-control);
+    max-inline-size: 100%;
+    justify-content: flex-start;
     padding: var(--atw-map-inline);
   }
   .atw-workspace[data-map-canvas="true"] .atw-prepare-copy {
-    position: absolute;
-    inline-size: var(--atw-map-line);
-    block-size: var(--atw-map-line);
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
