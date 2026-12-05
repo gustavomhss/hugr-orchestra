@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P02","runId":"47578175283","runAttempt":"1","commandId":19,"taskId":"T1","action":"fill","target":{"by":"role","role":"searchbox","name":"Buscar em hugr-orchestra","exact":true},"value":"atlas"}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P02","runId":"47578175283","runAttempt":"1","commandId":20,"taskId":"T1","action":"fill","target":{"by":"role","role":"searchbox","name":"Buscar em hugr-orchestra","exact":true},"value":"atlas.ts"}
