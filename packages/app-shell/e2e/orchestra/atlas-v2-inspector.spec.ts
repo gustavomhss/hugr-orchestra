@@ -7,8 +7,8 @@ import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 
-// A deliberately short window exercises the overlay's independent reading area
-// while Map retains its camera and world geometry.
+// A deliberately short window exercises one complete reader scroll while Map
+// retains its camera/world; a narrower Explorer uses exclusive reading.
 test.use({
   viewport: { width: 1440, height: 600 },
   deviceScaleFactor: 1,
@@ -66,9 +66,7 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
     await expect(viewport).toHaveAttribute("data-ready", "true")
     await expect(select).toBeEnabled()
     await select.focus()
-    await page.keyboard.press("Space")
-    await expect(inspector).toHaveCount(0)
-    await card.locator("button.atv-node-inspect").focus()
+    await expect(select).toBeInViewport({ ratio: 1 })
     await page.keyboard.press("Enter")
 
     // Reuse the original completion assertion, including inspector intersection >=0.5.
@@ -79,7 +77,11 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
       selection: selected,
     })
     await expect(explorer).toHaveAttribute("data-contained", "true")
-    await expect(inspector.getByRole("heading", { name: "atlas-api.ts", exact: true })).toBeVisible()
+    await expect(select).toBeFocused()
+    await select.press("i")
+    await expect(inspector.getByRole("heading", { name: "atlas-api.ts", exact: true })).toBeFocused()
+    await expect(inspector.getByRole("heading", { name: "atlas-api.ts", exact: true })).toBeInViewport({ ratio: 1 })
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
     await expect.poll(() => body.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true)
     await expect.poll(() => viewport.evaluate((element) => element.clientHeight > 200)).toBe(true)
 
@@ -87,23 +89,17 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
       await expect(inspector).toHaveAttribute("data-selected-id", selected)
       await expect(inspector).toBeInViewport({ ratio: 0.5 })
       await expect(close).toBeInViewport({ ratio: 1 })
-      await expect(inspector.locator(".atv-identity > summary")).toBeInViewport({ ratio: 1 })
-      await expect(inspector.getByRole("button", { name: "Usar como alvo do contexto", exact: true }))
-        .toBeInViewport({ ratio: 1 })
       await expect.poll(async () => {
         const reading = await readInspector(page)
         return {
           bodyHasReadingSpace: reading.body.clientHeight > 0,
-          controlsInsideReadingViewport: [reading.heading, reading.tabs, reading.actions].every(
-            (box) =>
-              box.height > 0 &&
-              box.top >= Math.max(0, reading.main.top, reading.bar.bottom) &&
-              box.bottom <= Math.min(reading.viewport.height, reading.main.bottom) &&
-              box.left >= Math.max(0, reading.main.left) &&
-              box.right <= Math.min(reading.viewport.width, reading.main.right),
-          ),
+          exitInsideReadingViewport: reading.header.height > 0
+            && reading.header.top >= Math.max(0, reading.main.top, reading.bar.bottom) - 1
+            && reading.header.bottom <= Math.min(reading.viewport.height, reading.main.bottom) + 1,
+          readerInsideHorizontalViewport: reading.inspector.left >= reading.main.left - 1
+            && reading.inspector.right <= Math.min(reading.viewport.width, reading.main.right) + 1,
         }
-      }).toEqual({ bodyHasReadingSpace: true, controlsInsideReadingViewport: true })
+      }).toEqual({ bodyHasReadingSpace: true, exitInsideReadingViewport: true, readerInsideHorizontalViewport: true })
       const geometry = await readInspector(page)
       const file = `atlas-v2-inspector-${name}.png`
       const path = testInfo.outputPath(file)
@@ -113,8 +109,22 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
       return geometry
     }
 
-    await expect(body.getByRole("heading", { name: "Finalidade", exact: true })).toBeInViewport({ ratio: 1 })
-    await capture("selected")
+    const purpose = body.locator('[data-reader-section="purpose"]')
+    const lastAction = inspector.getByRole("button", { name: "Consultar este escopo", exact: true })
+    await expect(purpose.getByRole("heading", { name: "Finalidade", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(purpose.locator(":scope > p")).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBe(0)
+    await expect.poll(() => body.evaluate((element) => {
+      const purpose = element.querySelector('[data-reader-section="purpose"]')!
+      const context = element.querySelector('[data-reader-section="context"]')!
+      const actions = element.querySelector(".atv-inspector-actions")!
+      return Boolean(purpose.compareDocumentPosition(context) & Node.DOCUMENT_POSITION_FOLLOWING)
+        && Boolean(context.compareDocumentPosition(actions) & Node.DOCUMENT_POSITION_FOLLOWING)
+    })).toBe(true)
+    await expect(explorer).toHaveAttribute("data-reading-layout", "split")
+    await expect.poll(() => inspector.evaluate((element) => element.getBoundingClientRect().width)).toBe(360)
+    // This first reading is captured before any inspector scroll or framing adjustment.
+    await capture("purpose-first")
 
     // Move the camera through its keyboard control. The drawer keeps its frame
     // and the document remains still; only the canvas transform may change.
@@ -129,34 +139,70 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
     expect(afterPan.inspector).toEqual(beforePan.inspector)
     expect({ top: afterPan.camera.nativeTop, left: afterPan.camera.nativeLeft }).toEqual({ top: 0, left: 0 })
 
-    // The lower section must be reachable inside the inspector; its chrome stays in view.
+    // The final real action belongs to the reader scroll, not a fixed footer
+    // that hides content. Trial action checks visibility and lack of occlusion.
     const mainScroll = await main.evaluate((element) => element.scrollTop)
-    const lowerReading = body.getByRole("heading", { name: "Fatos", exact: true })
     await body.evaluate((element) => element.scrollTo({ top: element.scrollHeight, behavior: "instant" }))
-    await expect(lowerReading).toBeInViewport({ ratio: 1 })
+    await expect(lastAction).toBeInViewport({ ratio: 1 })
+    await lastAction.click({ trial: true })
+    await expect(body.getByRole("heading", { name: "Contexto de trabalho", exact: true })).toBeInViewport({ ratio: 1 })
     await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
     expect(await main.evaluate((element) => element.scrollTop)).toBe(mainScroll)
-    const bodyReading = await capture("scrolled-body")
+    const bodyReading = await capture("last-action-reachable")
     expect(bodyReading.camera).toEqual(afterPan.camera)
     expect(bodyReading.world).toEqual(beforePan.world)
 
-    // Resize the desktop viewport while retaining the selected object's reading controls.
-    await page.setViewportSize({ width: 1024, height: 600 })
-    await expect(explorer).toHaveAttribute("data-contained", "true")
-    await expect.poll(async () => (await readInspector(page)).viewport).toEqual({ width: 1024, height: 600 })
-    const resized = await capture("responsive-1024")
-    expect(resized.world).toEqual(beforePan.world)
+    // Reopen the same object at the retained reading position. A cached title
+    // above the scroll must not receive invisible focus.
+    await viewport.focus()
+    await page.keyboard.press("ArrowUp")
+    await expect.poll(async () => (await readInspector(page)).camera).toEqual(beforePan.camera)
+    await expect(select).toBeInViewport({ ratio: 1 })
+    const retainedScroll = await body.evaluate((element) => element.scrollTop)
+    const retainedCamera = (await readInspector(page)).camera
     await close.click()
     await expect(inspector).toHaveCount(0)
+    await expect(select).toBeFocused()
+    await select.press("Enter")
+    await expect(inspector).toHaveAttribute("data-selected-id", selected)
+    await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeCloseTo(retainedScroll, 0)
+    await expect(lastAction).toBeInViewport({ ratio: 1 })
+    await expect(select).toBeFocused()
+    await select.press("i")
+    await expect.poll(() => readerHasVisibleFocus(page)).toBe(true)
+    await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeCloseTo(retainedScroll, 0)
+    await expect.poll(async () => (await readInspector(page)).camera).toEqual(retainedCamera)
+    const reopened = await capture("reopened-reading")
+
+    // Effective width, including the global sidebar, determines exclusive reading.
+    // Hiding the map must not overwrite the stored camera or its world coordinates.
+    await page.setViewportSize({ width: 1024, height: 600 })
+    await expect(explorer).toHaveAttribute("data-contained", "true")
+    await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+    await expect(explorer.locator(".atv-map-area")).toBeHidden()
+    await expect(explorer.locator(".atv-map-area")).toHaveAttribute("inert", "")
+    const returnToMap = inspector.getByRole("button", { name: "Voltar ao mapa", exact: true })
+    await expect(returnToMap).toBeInViewport({ ratio: 1 })
+    await expect(lastAction).toBeInViewport({ ratio: 1 })
+    await lastAction.click({ trial: true })
+    await expect.poll(async () => (await readInspector(page)).camera).toEqual(reopened.camera)
+    const resized = await capture("exclusive-1024")
+    expect(resized.positions).toEqual(beforePan.positions)
+    await returnToMap.click()
+    await expect(inspector).toHaveCount(0)
+    await expect(explorer.locator(".atv-map-area")).toBeVisible()
+    await expect(explorer.locator(".atv-map-area")).not.toHaveAttribute("inert", "")
     await expect(select).toHaveAttribute("aria-pressed", "true")
     await expect(select).toBeFocused()
+    await expect.poll(() => viewport.evaluate((element) => Number(element.dataset.cameraK))).toBe(reopened.camera.k)
     const next = explorer.locator(`.atv-map-positioned-node article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
     await next.focus()
+    await expect(next).toBeInViewport({ ratio: 1 })
     await page.keyboard.press("Space")
-    await expect(inspector).toHaveCount(0)
-    await page.keyboard.press("i")
     await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
     await expect(next).toHaveAttribute("aria-pressed", "true")
+    await expect(inspector.locator(".atv-inspector-heading h2")).toBeFocused()
+    await expect(inspector.locator(".atv-inspector-heading h2")).toBeInViewport({ ratio: 1 })
     await close.click()
     await expect(inspector).toHaveCount(0)
     await expect(next).toBeFocused()
@@ -186,7 +232,7 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
     await testInfo.attach("atlas-v2-inspector-reading.json", {
       contentType: "application/json",
       body: Buffer.from(JSON.stringify({
-        schemaVersion: 1,
+        schemaVersion: 2,
         qualification: "FOCAL_PRODUCTION_UI_READING_NOT_PERFORMANCE_OR_BASE_ACCEPTANCE",
         outcome,
         bundle: testInfo.config.metadata.bundle,
@@ -215,11 +261,12 @@ async function readInspector(page: Page) {
     const viewport = explorer?.querySelector<HTMLElement>(".atv-canvas-scroll")
     const world = explorer?.querySelector<HTMLElement>(".atv-canvas")
     const inspector = explorer?.querySelector<HTMLElement>('[data-atlas-v2="inspector"]')
+    const header = inspector?.querySelector<HTMLElement>(".atv-inspector-top")
     const heading = inspector?.querySelector<HTMLElement>(".atv-inspector-heading")
     const tabs = inspector?.querySelector<HTMLElement>(".atv-inspector-tabs")
     const actions = inspector?.querySelector<HTMLElement>(".atv-inspector-actions")
     const body = inspector?.querySelector<HTMLElement>(".atv-inspector-body")
-    if (!main || !workspace || !bar || !explorer || !map || !viewport || !world || !inspector || !heading || !tabs || !actions || !body)
+    if (!main || !workspace || !bar || !explorer || !map || !viewport || !world || !inspector || !header || !heading || !tabs || !actions || !body)
       throw new Error("The selected Atlas object has no complete reading surface")
     const rect = (element: HTMLElement) => {
       const box = element.getBoundingClientRect()
@@ -230,6 +277,7 @@ async function readInspector(page: Page) {
       manifestId: workspace.dataset.manifestId,
       selectedId: inspector.dataset.selectedId,
       contained: explorer.dataset.contained,
+      readingLayout: explorer.dataset.readingLayout,
       main: { ...rect(main), scrollTop: main.scrollTop, clientHeight: main.clientHeight, scrollHeight: main.scrollHeight },
       bar: rect(bar),
       map: rect(map),
@@ -241,7 +289,14 @@ async function readInspector(page: Page) {
         width: node.offsetWidth,
         height: node.querySelector<HTMLElement>("article")!.offsetHeight,
       })),
+      positions: [...world.querySelectorAll<HTMLElement>(".atv-map-positioned-node")].map((node) => ({
+        id: node.dataset.layoutNode,
+        x: parseFloat(node.style.left),
+        y: parseFloat(node.style.top),
+        width: parseFloat(node.style.width),
+      })),
       inspector: rect(inspector),
+      header: rect(header),
       heading: rect(heading),
       tabs: rect(tabs),
       actions: rect(actions),
@@ -250,6 +305,21 @@ async function readInspector(page: Page) {
   })
 }
 
+
+async function readerHasVisibleFocus(page: Page) {
+  return page.locator('[data-atlas-v2="inspector"]').evaluate((reader) => {
+    const active = document.activeElement
+    if (!(active instanceof HTMLElement) || !reader.contains(active)) return false
+    const body = active.closest<HTMLElement>(".atv-inspector-body")
+    const clip = (body ?? reader).getBoundingClientRect()
+    const bounds = active.getBoundingClientRect()
+    const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
+    return bounds.width > 0 && bounds.height > 0
+      && bounds.top >= Math.max(0, clip.top) - 1
+      && bounds.bottom <= Math.min(innerHeight, clip.bottom) + 1
+      && !!hit && active.contains(hit)
+  })
+}
 
 for (const width of [1440, 390] as const) {
   test(`Atlas distinguishes purpose and exposes code before source metadata at ${width} @production-channel`, async ({
@@ -268,10 +338,22 @@ for (const width of [1440, 390] as const) {
       const explorer = h.surface("explorer")
       const inspector = h.surface("inspector")
       await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
-      const purpose = inspector.locator("section").filter({ has: page.getByRole("heading", { name: "Finalidade", exact: true }) })
+      const body = inspector.locator(".atv-inspector-body")
+      const purpose = inspector.locator('[data-reader-section="purpose"]')
+      const sourceAction = purpose.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })
       await expect(purpose).toContainText("Esta leitura não retornou uma declaração de finalidade")
       await expect(purpose).not.toContainText("A fonte deste fato não registra autoridade")
-      await expect(purpose.getByRole("button", { name: "Investigar na fonte", exact: true })).toBeEnabled()
+      await expect(sourceAction).toBeEnabled()
+      await expect(purpose).toContainText("Examine a referência de código registrada.")
+      await expect(purpose.locator(":scope > p")).toBeInViewport({ ratio: 1 })
+      await h.firstReading("object-purpose-first", purpose.locator(":scope > p"))
+      await h.capture("object-reader-initial", inspector)
+      if (width === 390) {
+        await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+        await expect(explorer.locator(".atv-map-area")).toBeHidden()
+        await expect(explorer.locator(".atv-map-area")).toHaveAttribute("inert", "")
+        await expect(inspector.getByRole("button", { name: "Voltar ao mapa", exact: true })).toBeInViewport({ ratio: 1 })
+      }
       const identity = inspector.locator("details[data-object-identity]")
       await identity.locator("summary").focus()
       await page.keyboard.press("Enter")
@@ -290,13 +372,20 @@ for (const width of [1440, 390] as const) {
       }
       await explorer.getByRole("group", { name: "Apresentação", exact: true })
         .getByRole("button", { name: "Lista", exact: true }).click()
-      await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
+      await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-presentation", "list")
+      await expect(explorer).toHaveAttribute("data-contained", "true")
       const inside = explorer.getByRole("region", { name: "Dentro deste escopo", exact: true })
       await expect(inside.locator("article[data-node-id]")).toHaveCount(3)
       for (const id of [SYNTHETIC.anchor, SYNTHETIC.component, `${SYNTHETIC.scope}/v2`]) {
         const title = inside.locator(`article[data-node-id="${id}"] .atv-node-title strong`)
         await expect(title).toBeVisible()
-        if (width === 1440) await expect(title).toBeInViewport({ ratio: 1 })
+        await expect.poll(() => title.evaluate((element) => {
+          const row = element.closest<HTMLElement>("article")!
+          const column = row.parentElement!
+          return row.getBoundingClientRect().width >= column.clientWidth - 2
+            && parseFloat(getComputedStyle(element).fontSize) >= 16
+            && element.scrollWidth <= element.clientWidth + 1
+        })).toBe(true)
       }
       await expect(inside.locator(`article[data-node-id="${SYNTHETIC.component}"]`))
         .toContainText("O Atlas conecta o mapa de código às fontes de conhecimento e às decisões.")
@@ -307,7 +396,10 @@ for (const width of [1440, 390] as const) {
         await inside.locator(`article[data-node-id="${SYNTHETIC.anchor}"] .atv-node-select`).click()
         await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
       }
-      await purpose.getByRole("button", { name: "Investigar na fonte", exact: true }).click()
+      await sourceAction.scrollIntoViewIfNeeded()
+      await expect(sourceAction).toBeInViewport({ ratio: 1 })
+      const sourceOriginScroll = await body.evaluate((element) => element.scrollTop)
+      await sourceAction.click()
       const reader = h.surface("source-reader")
       await expect(reader.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeInViewport({ ratio: 1 })
       await reader.getByRole("button", { name: "Ler arquivo atual", exact: true }).click()
@@ -335,7 +427,55 @@ for (const width of [1440, 390] as const) {
       h.identities({ sourcePath: SYNTHETIC.anchor, sourceRevision: SYNTHETIC.head, sourceKind: "code", target: SYNTHETIC.component })
       await h.capture("source-full-identity", reader)
       expect(fixture.files).toEqual([SYNTHETIC.anchor])
-      h.healthy(["compact-comparative-list", "source-code-first", "source-full-identity"])
+      await sourceIdentity.locator("summary").press("Enter")
+      await h.closePanel()
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await expect(sourceAction).toBeFocused()
+      await expect(sourceAction).toBeInViewport({ ratio: 1 })
+      await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeCloseTo(sourceOriginScroll, 0)
+      const tabs = inspector.getByRole("group", { name: "Detalhes do objeto", exact: true })
+      const sourcesTab = tabs.getByRole("button", { name: "Fontes", exact: true })
+      await sourcesTab.click()
+      await expect(sourcesTab).toHaveAttribute("aria-pressed", "true")
+      const tabSource = inspector.locator('[data-reader-section="sources"]')
+        .getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })
+      await tabSource.scrollIntoViewIfNeeded()
+      const tabOriginScroll = await body.evaluate((element) => element.scrollTop)
+      await tabSource.click()
+      await expect(reader.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
+      await h.closePanel()
+      await expect(sourcesTab).toHaveAttribute("aria-pressed", "true")
+      await expect(tabSource).toBeFocused()
+      await expect(tabSource).toBeInViewport({ ratio: 1 })
+      await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeCloseTo(tabOriginScroll, 0)
+      await h.capture("source-return-retained", inspector)
+
+      // Ownership is a navigation detour; returning restores the same list,
+      // object, preparation target and object-reader position.
+      await tabs.getByRole("button", { name: "Resumo", exact: true }).click()
+      const ownershipAction = inspector.getByRole("button", { name: "Ler responsabilidades", exact: true })
+      await ownershipAction.scrollIntoViewIfNeeded()
+      await expect(ownershipAction).toBeInViewport({ ratio: 1 })
+      const ownershipScroll = await body.evaluate((element) => element.scrollTop)
+      const listScroll = await explorer.locator(".atv-canvas-scroll").evaluate((element) => element.scrollTop)
+      await ownershipAction.click()
+      const ownership = h.surface("ownership-document")
+      await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
+      await expect(ownership.getByText("A navegação preserva escopo, seleção e leitura como identidades independentes.", { exact: true })).toBeVisible()
+      await ownership.getByRole("button", { name: "Voltar à exploração", exact: true }).click()
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-presentation", "list")
+      await expect(tabs.getByRole("button", { name: "Resumo", exact: true })).toHaveAttribute("aria-pressed", "true")
+      await expect(ownershipAction).toBeFocused()
+      await expect(ownershipAction).toBeInViewport({ ratio: 1 })
+      await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeCloseTo(ownershipScroll, 0)
+      await expect.poll(() => explorer.locator(".atv-canvas-scroll").evaluate((element) => element.scrollTop)).toBeCloseTo(listScroll, 0)
+      h.identities({ object: SYNTHETIC.anchor, target: SYNTHETIC.component, scope: SYNTHETIC.scope })
+      if (width === 390) {
+        await expect(inspector.getByRole("button", { name: "Voltar à lista", exact: true })).toBeInViewport({ ratio: 1 })
+      }
+      await h.capture("ownership-return-retained", inspector)
+      h.healthy(["object-reader-initial", "compact-comparative-list", "source-code-first", "source-full-identity", "source-return-retained", "ownership-return-retained"])
       completed = true
     } finally {
       try {

@@ -337,7 +337,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     return objectName(scope())
   }
   const captureOrigin = (): ReadingOrigin => {
-    const main = focus.workspace?.closest<HTMLElement>(".atw-main")
+    const main = focus.workspace?.closest<HTMLElement>(".atw-main") ?? undefined
     return {
       href: routeHref(),
       name: originName(),

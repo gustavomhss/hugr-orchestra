@@ -304,7 +304,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       url: url.pathname + url.search,
       viewport: variant,
       provenance: "synthetic-ui-fixture",
-      catalogManifestId: SYNTHETIC.manifest,
+      catalogManifestId: await workspace.getAttribute("data-manifest-id"),
       identities: Object.fromEntries(url.searchParams),
       layout,
       geometryViolations: captureViolations,

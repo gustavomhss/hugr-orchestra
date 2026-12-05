@@ -13,17 +13,12 @@ export async function exploreFactSource(h: CaptureHarness) {
   await page.keyboard.press("Enter")
   const inspector = h.surface("inspector")
   await expect(select).toHaveAttribute("aria-pressed", "true")
-  await expect(inspector).toHaveCount(0)
-  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
-  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
   await h.capture("map-selection", explorer)
-  if (h.variant.width < 680) {
-    await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
-    await expect(inspector).toHaveCount(0)
-    await expect(select).toBeFocused()
-  }
+  await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+  await expect(inspector).toHaveCount(0)
+  await expect(select).toBeFocused()
   const presentation = explorer.getByRole("group", { name: "Apresentação", exact: true })
   await presentation.getByRole("button", { name: "Lista", exact: true }).click()
   await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
@@ -52,7 +47,7 @@ export async function exploreFactSource(h: CaptureHarness) {
   await expect(select).toHaveAttribute("aria-pressed", "true")
   h.identities({
     scope: SYNTHETIC.scope,
-    object: h.variant.width < 680 ? null : SYNTHETIC.anchor,
+    object: null,
     target: SYNTHETIC.scope,
     impact: SYNTHETIC.anchor,
   })
@@ -201,7 +196,7 @@ export async function exploreFactSource(h: CaptureHarness) {
       }),
     )
   }
-  if (h.variant.width >= 1024) {
+  if (await explorer.getAttribute("data-reading-layout") === "split") {
     // The product must supply a readable relation and complete visible names.
     await expect(relationHeading).toBeInViewport({ ratio: 1 })
     await expect.poll(async () => {
@@ -229,16 +224,11 @@ export async function exploreFactSource(h: CaptureHarness) {
     contentType: "application/json",
   })
   await h.capture("map-relation", h.surface("relation-inspector"))
-  if (h.variant.width < 680) {
-    await relationHeading.focus()
-    await page.keyboard.press("Escape")
-    await expect(relationInspector).toHaveCount(0)
-  }
+  await relationHeading.focus()
+  await page.keyboard.press("Escape")
+  await expect(relationInspector).toHaveCount(0)
   await select.focus()
   await page.keyboard.press("Space")
-  await expect(inspector).toHaveCount(0)
-  await explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-inspect`).focus()
-  await page.keyboard.press("Enter")
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: /^Fatos/ }).click()
   const panel = h.workspace.locator(".atw-inspector")
@@ -272,7 +262,11 @@ export async function exploreFactSource(h: CaptureHarness) {
   await inspector.getByRole("button", { name: /^Fatos/ }).click()
   await inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`).click()
   await h.panelChrome("fact-reopen-before-capture")
-  await fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true }).click()
+  const sourceOpener = fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })
+  await sourceOpener.focus()
+  await expect(sourceOpener).toBeInViewport({ ratio: 1 })
+  const factScrollTop = await panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)
+  await sourceOpener.click()
   await expect(panel.locator("code[data-source-path]")).toHaveText(SYNTHETIC.anchor)
   await h.panelChrome("source-open-before-capture")
   await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBe(0)
@@ -286,8 +280,9 @@ export async function exploreFactSource(h: CaptureHarness) {
   await page.goBack()
   await expect(fact).toBeVisible()
   await h.panelChrome("history-back-fact-before-capture")
-  await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBe(0)
-  await expect(fact.getByRole("heading", { level: 2 })).toBeInViewport({ ratio: 1 })
+  await expect.poll(() => panel.locator(".atw-panel-body").evaluate((element) => element.scrollTop)).toBeCloseTo(factScrollTop, 0)
+  await expect(sourceOpener).toBeFocused()
+  await expect(sourceOpener).toBeInViewport({ ratio: 1 })
   await page.goForward()
   await expect(panel.locator("code[data-source-path]")).toHaveText(SYNTHETIC.anchor)
   await h.panelChrome("history-forward-source-before-capture")
@@ -296,6 +291,10 @@ export async function exploreFactSource(h: CaptureHarness) {
   await expect(panel.getByRole("heading", { name: "Arquivo atual do projeto", exact: true })).toBeVisible()
   h.identities({ sourceRevision: SYNTHETIC.head, sourceRead: SYNTHETIC.manifest, target: SYNTHETIC.scope })
   await h.capture("source-current-file", panel)
+  await panel.getByRole("button", { name: "Voltar para a afirmação", exact: true }).click()
+  await expect(fact).toBeVisible()
+  h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, sourceRead: null })
+  await expect(fact.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })).toBeFocused()
   await h.closePanel()
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
   await inspector.getByRole("button", { name: "Resumo", exact: true }).click()

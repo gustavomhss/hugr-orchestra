@@ -77,6 +77,14 @@ export function createWorkspacePanelFocus(
     if (alignStart || target.top < area.top || target.bottom > area.bottom)
       area.main.scrollBy({ top: (target.top - area.top) / elementVerticalScale(area.main), behavior: "instant" })
   }
+  function visibleInReader(element: HTMLElement | undefined) {
+    if (!element?.getClientRects().length) return false
+    const area = mainViewport(element)
+    const body = element.closest<HTMLElement>(".atv-inspector-body")?.getBoundingClientRect()
+    const bounds = element.getBoundingClientRect()
+    return bounds.top >= Math.max(area?.top ?? 0, body?.top ?? 0) &&
+      bounds.bottom <= Math.min(area?.bottom ?? window.innerHeight, body?.bottom ?? window.innerHeight)
+  }
   function fitPanel(header: HTMLElement) {
     const area = mainViewport(header)
     const panel = header.closest<HTMLElement>(".atw-inspector")
@@ -163,6 +171,8 @@ export function createWorkspacePanelFocus(
       const inspector = focus.workspace?.querySelector<HTMLElement>(
         `[data-atlas-v2="inspector"][data-selected-id="${CSS.escape(options.selectedId() ?? "")}"] .atv-inspector-heading h2`,
       )
+      const readerControl = inspector?.closest<HTMLElement>('[data-atlas-v2="inspector"]')
+        ?.querySelector<HTMLElement>(".atv-inspector-top button")
       const openerBounds = focus.opener?.isConnected ? focus.opener.getBoundingClientRect() : undefined
       const openerHit = openerBounds?.width && openerBounds.height
         ? document.elementFromPoint((openerBounds.left + openerBounds.right) / 2, (openerBounds.top + openerBounds.bottom) / 2) : undefined
@@ -173,8 +183,8 @@ export function createWorkspacePanelFocus(
         ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
       // Opening a fact unmounts its object inspector. Return to that restored
       // context before the canvas card, which a mobile drawer can fully cover.
-      const element = opener ?? (restored?.getClientRects().length ? restored : undefined)
-        ?? (inspector?.getClientRects().length ? inspector : undefined)
+      const element = opener ?? (visibleInReader(restored) ? restored : undefined)
+        ?? (visibleInReader(inspector) ? inspector : readerControl)
         ?? selected ?? focus.workspace?.closest<HTMLElement>(".atw-main")
       focus.opener = undefined
       focus.openerSelector = undefined

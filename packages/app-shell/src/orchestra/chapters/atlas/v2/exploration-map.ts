@@ -265,9 +265,17 @@ export function createExplorerMap(input: {
       if (!pendingInspectorFocus || !inspectorHeading?.isConnected) return
       pendingInspectorFocus = false
       if (document.activeElement !== inspectorFocusOrigin && document.activeElement !== document.body) return
-      inspectorHeading.focus({ preventScroll: true })
       const inspector = inspectorHeading.closest<HTMLElement>(".atv-inspector")
-      if (inspector && input.presentation() !== "map") inspector.scrollIntoView({ block: "nearest", behavior: "instant" })
+      const body = inspector?.querySelector<HTMLElement>(".atv-inspector-body")
+      const title = inspectorHeading.getBoundingClientRect()
+      const area = body?.getBoundingClientRect()
+      const titleVisible = !body?.contains(inspectorHeading) || !!area
+        && title.top >= area.top && title.bottom <= area.bottom
+        && title.left >= area.left && title.right <= area.right
+      // A cached reading may be midway down the body. Preserve that location
+      // and enter through visible reader chrome instead of focusing hidden text.
+      const target = titleVisible ? inspectorHeading : inspector?.querySelector<HTMLButtonElement>(".atv-inspector-top button")
+      target?.focus({ preventScroll: true })
     })
   }
 
@@ -540,10 +548,11 @@ export function createExplorerMap(input: {
         setView("ready", false)
       }
       const changed = selection !== previousSelection || relation !== previousRelation
+      const closing = !inspecting && previousInspecting
       if (changed || (inspecting && !previousInspecting)) {
         previousSelection = selection
         previousRelation = relation
-        if (!pendingRestore) pendingReveal = selectedTargets()
+        if (!pendingRestore && !closing) pendingReveal = selectedTargets()
         if (inspecting && input.presentation() === "list" && (root?.clientWidth ?? 0) < 928)
           pendingRestore ??= cache.get(key)
         // Revealing another object is a minimum pan at the user's current scale.

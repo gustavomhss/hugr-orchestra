@@ -91,7 +91,6 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
           const explorer = workspace.locator('[data-atlas-v2="explorer"]')
           const select = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
-          const inspect = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-inspect`)
           const inspector = explorer.locator('[data-atlas-v2="inspector"]')
           const observe = (action: string, run: () => Promise<void>) =>
             observeInteraction(page, interactions, { width, theme }, action, run)
@@ -135,14 +134,9 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             }, null, 2),
           })
           await select.focus()
-          await observe("local-node-selection", async () => {
+          await observe("open-object-reader", async () => {
             await page.keyboard.press("Enter")
-            await expect(inspector).toHaveCount(0)
             await expect(select).toHaveAttribute("aria-pressed", "true")
-          })
-          await observe("explicit-node-inspection", async () => {
-            await inspect.focus()
-            await page.keyboard.press("Enter")
             await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
           })
           await expect(explorer.locator("[data-preparation-target]")).toHaveAttribute(
@@ -158,20 +152,18 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           await expect(external).toHaveCount(1)
           const externalId = await external.getAttribute("data-node-id")
           expect(corpus.snapshot.catalog.nodes.some((node) => node.id === externalId)).toBe(true)
+          await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+          await expect(inspector).toHaveCount(0)
           await external.locator("button.atv-node-select").focus()
           await page.keyboard.press("Space")
-          await expect(inspector).toHaveCount(0)
-          await external.locator("button.atv-node-inspect").focus()
-          await page.keyboard.press("Enter")
           await expect(inspector).toHaveAttribute("data-selected-id", externalId!)
           expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
           expect(new URL(page.url()).searchParams.get("target")).toBe(ATLAS_CORPUS_SCOPE)
           expect(new URL(page.url()).searchParams.get("impact")).toBe(ATLAS_CORPUS_ANCHOR)
+          await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+          await expect(inspector).toHaveCount(0)
           await select.focus()
           await page.keyboard.press("Space")
-          await expect(inspector).toHaveCount(0)
-          await inspect.focus()
-          await page.keyboard.press("Enter")
           await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
           await inspector.getByRole("button", { name: /^Fatos/ }).click()
           for (const fact of corpus.snapshot.facts)
@@ -188,10 +180,13 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             body: JSON.stringify(mapViewport, null, 2),
             contentType: "application/json",
           })
-          for (const key of ["localReading", "externalReading"] as const) {
-            await expect.poll(async () => (await observeMapViewport(page, ATLAS_CORPUS_ANCHOR, externalId!))[key].checks, {
-              message: `The ${key === "localReading" ? "inspected object" : "external consumer"} has its whole card, control and name inside the unobstructed reading area`,
+          if (await explorer.getAttribute("data-reading-layout") === "split") {
+            await expect.poll(async () => (await observeMapViewport(page, ATLAS_CORPUS_ANCHOR, externalId!)).localReading.checks, {
+              message: "The inspected object retains its whole card, control and name in the map's reading area",
             }).toEqual({ completeCard: true, completePrimary: true, completeName: true, unobstructed: true })
+          } else {
+            await expect(explorer.locator(".atv-map-area")).toBeHidden()
+            await expect(explorer.locator(".atv-map-area")).toHaveAttribute("inert", "")
           }
           await expect(
             inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }),
@@ -205,6 +200,8 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           captures.push(explorerCapture)
 
           // One reversible layout comparison per viewport/theme, with the same native data and selected object.
+          await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+          await expect(inspector).toHaveCount(0)
           const before = await observeLayout(page, "map")
           const presentation = explorer.getByRole("group", { name: "Apresentação", exact: true })
           const toList = await observe("map-to-list", async () => {
@@ -214,9 +211,8 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
               "aria-pressed",
               "true",
             )
-            await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
             expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
-            expect(new URL(page.url()).searchParams.get("object")).toBe(ATLAS_CORPUS_ANCHOR)
+            expect(new URL(page.url()).searchParams.get("object")).toBe(null)
           })
           const list = await observeLayout(page, "list")
           expect(list.objectIds).toEqual(before.objectIds)
@@ -227,10 +223,9 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
               "aria-pressed",
               "true",
             )
-            await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
             await expect(select).toHaveAttribute("aria-pressed", "true")
             expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
-            expect(new URL(page.url()).searchParams.get("object")).toBe(ATLAS_CORPUS_ANCHOR)
+            expect(new URL(page.url()).searchParams.get("object")).toBe(null)
           })
           const after = await observeLayout(page, "map")
           expect(after).toEqual(before)
@@ -246,6 +241,9 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             interactions: [toList.id, toMap.id],
           })
 
+          await select.focus()
+          await page.keyboard.press("Enter")
+          await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
           await inspector.getByRole("button", { name: /^Fatos/ }).click()
           const panel = workspace.locator(".atw-inspector")
           const detail = panel.locator(`[data-fact-detail="${fact.key}"]`)
@@ -285,16 +283,17 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           // Only the native reference and its manifest are exercised; this bridge does not read file contents.
           await observe("close-source-reference", async () => {
             await panel.getByRole("button", { name: "Fechar", exact: true }).click()
+            await expect(detail).toBeVisible()
+            expect(new URL(page.url()).searchParams.get("factRead")).toBe(corpus.snapshot.readManifest.manifestId)
+            expect(new URL(page.url()).searchParams.get("fact")).toBe(fact.key)
+            await expect(detail.locator(`[data-atlas-source-id="${fact.key}"]`)).toBeFocused()
+            await panel.getByRole("button", { name: "Fechar", exact: true }).click()
             await expect(panel).toHaveCount(0)
             await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
             await expect(select).toHaveAttribute("aria-pressed", "true")
-            const restoredHeading = inspector.getByRole("heading", {
-              level: 2,
-              name: ATLAS_CORPUS_ANCHOR.split("/").at(-1)!,
-              exact: true,
-            })
-            await expect(restoredHeading).toBeFocused()
-            await expect(restoredHeading).toBeInViewport({ ratio: 1 })
+            const restoredFact = inspector.locator(`button[data-fact-key="${fact.key}"]`)
+            await expect(restoredFact).toBeFocused()
+            await expect(restoredFact).toBeInViewport({ ratio: 1 })
             const query = new URL(page.url()).searchParams
             expect(query.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
             expect(query.get("object")).toBe(ATLAS_CORPUS_ANCHOR)
@@ -315,6 +314,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           })
           const ownership = workspace.locator('[data-atlas-v2="ownership-document"]')
           await observe("open-native-ownership", async () => {
+            await inspector.getByRole("button", { name: "Resumo", exact: true }).click()
             await inspector.getByRole("button", { name: "Ler responsabilidades", exact: true }).click()
             const response = await ownershipResponse
             expect(response.status()).toBe(200)
@@ -349,8 +349,13 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           await page.keyboard.press("Escape")
           await expect(inspector).toHaveCount(0)
           await expect(select).toBeFocused()
-          await page.keyboard.press("i")
+          await page.keyboard.press("Enter")
           await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
+          if (await explorer.getAttribute("data-reading-layout") === "split") {
+            await expect(select).toBeFocused()
+            await explorer.getByRole("button", { name: "Ler objeto selecionado", exact: true }).focus()
+            await page.keyboard.press("Enter")
+          }
           await expect(inspector.getByRole("heading", { level: 2 })).toBeFocused()
           await inspector.getByRole("button", { name: "Consultar este escopo", exact: true }).click()
           const query = workspace.locator('[data-atlas-v2="read-answer"]')
@@ -389,8 +394,8 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
       }
     expect(captures).toHaveLength(12)
     expect(layouts).toHaveLength(4)
-    // Selection and explicit inspection are separate actions in each of four variants.
-    expect(interactions).toHaveLength(44)
+    // Ordinary activation opens reading in one action in each of four variants.
+    expect(interactions).toHaveLength(40)
     expect(corpus.requests.some((request) => request.path === "/api/atlas/snapshot" && request.status === 200)).toBe(
       true,
     )
