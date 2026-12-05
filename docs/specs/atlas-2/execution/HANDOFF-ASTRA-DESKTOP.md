@@ -1,6 +1,6 @@
 # Handoff para Astra — Atlas 2.0 no Orchestra Desktop
 
-> **Continuidade posterior — 2026-12-05:** consulte [CURRENT](CURRENT.md), [a recuperação de k11k11](RECUPERACAO-K11K11-2026-12-05.md) e [a implementação R1/R2](UX-IMPLEMENTATION.md) para o estado atual. A branch e os PRs citados abaixo são o registro histórico de 3 de dezembro.
+> **Continuidade posterior — 2026-12-05:** consulte [CURRENT](CURRENT.md), [a recuperação de k11k11](RECUPERACAO-K11K11-2026-12-05.md) e [a implementação R1/R2](UX-EXPERIENCE-IMPLEMENTATION.md) para o estado atual. A branch e os PRs citados abaixo são o registro histórico de 3 de dezembro.
 
 Transferência de 3 de dezembro de 2026, horário de Brasília. O responsável
 continua esta frente pelo Astra no navegador. A referência de trabalho é a

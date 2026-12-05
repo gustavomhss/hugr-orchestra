@@ -1,6 +1,6 @@
 # Atlas — especificação de composição, interação e acabamento
 
-> **Atualização de execução — 2026-12-05:** a implementação aprovada está qualificada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887). O [registro de implementação](UX-IMPLEMENTATION.md) contém as seis frentes, 56/56 cenários de UI e cinco pareceres com fontes próprias. As descrições de proposta abaixo são o estudo histórico que orientou a entrega; aceite visual e limites de evidência permanecem explícitos.
+> **Atualização de execução — 2026-12-05:** a implementação aprovada está qualificada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887). O [registro de implementação](UX-EXPERIENCE-IMPLEMENTATION.md) contém as seis frentes, 56/56 cenários de UI e cinco pareceres com fontes próprias. As descrições de proposta abaixo são o estudo histórico que orientou a entrega; aceite visual e limites de evidência permanecem explícitos.
 
 **Rodada 2 · 5 de dezembro de 2026 · Proposta para a próxima implementação.**
 

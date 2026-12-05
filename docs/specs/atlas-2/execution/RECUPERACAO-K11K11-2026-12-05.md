@@ -111,6 +111,6 @@ C05 continua encerrado. A campanha anterior de performance continua encerrada co
 
 A auditoria do plano A–F não encontrou nova lacuna funcional. O quinto parecer foi concluído como **PASS_IN_REVIEWED_SCOPE**: o revisor examinou 16 PNGs originais, verificou os logs e o manifesto nativo final e encerrou `RETURN-NATIVE-1024`. Os quatro pareceres anteriores conservam as fontes e os recortes que realmente examinaram.
 
-O [registro final de implementação](UX-IMPLEMENTATION.md) e a [qualificação agregada](evidence/ux-implementation-2026-12-05/qualification.json) substituem as marcações desatualizadas de implementação proposta como ponto de entrada. A galeria reúne 20 capturas originais e os cinco pareceres; o pacote complementar preserva estudos, histórico, recibos e imagens por hash.
+O [registro final de implementação](UX-EXPERIENCE-IMPLEMENTATION.md) e a [qualificação agregada](evidence/ux-implementation-2026-12-05/qualification.json) substituem as marcações desatualizadas de implementação proposta como ponto de entrada. A galeria reúne 20 capturas originais e os cinco pareceres; o pacote complementar preserva estudos, histórico, recibos e imagens por hash.
 
 O fechamento documental preserva todos os arquivos de produto da fonte 10. O resultado definitivo da integração e seu SHA ficam no [registro da PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887), que é a fonte de verdade para o merge em `dev`. O recibo pós-merge acompanha a entrega visual quando a integração for confirmada. Não há release ou deploy nesta frente.

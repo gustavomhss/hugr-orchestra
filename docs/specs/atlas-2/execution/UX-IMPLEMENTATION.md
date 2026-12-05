@@ -1,121 +1,152 @@
-# Atlas — experiência implementada
+# Atlas — implementação do refinamento de UX
 
-**5 de dezembro de 2026 · Cartografia com leitor**
+**Data:** 4 de dezembro de 2026. **Estado:** **TECHNICALLY_QUALIFIED**.
+Este é o checkpoint de evidências preparado para integração; o
+[PR #1877](https://github.com/gustavomhss/hugr-orchestra/pull/1877)
+é a referência para o resultado do merge.
 
-**Status: implementação qualificada.** As seis frentes aprovadas estão implementadas na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887), com **56/56 cenários de interface** e cinco pareceres de agentes concluídos nos respectivos recortes. A fonte de produto é `fbda53ccbaa9fcb027e3f896c766ff9e426f5b82`; `255fbe129b7bb2d42b3861f805210ea00866fde0` altera somente a conferência das capturas. A integração em `dev` é acompanhada pela própria PR. O aceite estético do responsável permanece aberto.
+O incremento implementa a [direção de desenho](UX-DESIGN-DIRECTION.md)
+autorizada após o [relatório de primeiro uso](UX-FIRST-USE.md). A fonte
+inicial foi `d36b41f45a6ce76e95202003da6d859bb7dd885e`; a fonte final de
+interface qualificada é `4be7b70609c36b08948a16fb94bfd283a4f0dc1a`.
+O [índice de evidências](evidence/ux-refinement/qualification.json)
+separa a primeira rodada, o resultado final e a composição com dev.
 
-## A experiência que foi construída
+Implementar uma intervenção não encerra automaticamente o achado de
+usabilidade nem demonstra que uma pessoa compreendeu o fluxo.
+O diagnóstico original e sua rejeição visual foram preservados.
 
-O Atlas recebeu o retrabalho de navegação e acabamento definido pelo [estudo R1](https://github.com/gustavomhss/hugr-orchestra/pull/1885) e pela [especificação R2](https://github.com/gustavomhss/hugr-orchestra/pull/1886). A direção escolhida, **Cartografia com leitor**, organiza a interface em torno de um percurso concreto: encontrar um objeto, compreender sua finalidade, examinar relações e evidências, investigar uma referência e voltar ao ponto de leitura.
+## 1. Estado dos gates
 
-O mapa oferece orientação espacial. O leitor oferece espaço, hierarquia e continuidade para entender o conteúdo. A Lista permite comparar objetos por nome, caminho, finalidade e metadados. Essas apresentações compartilham a identidade do objeto e o contexto da investigação; cada uma usa uma composição adequada à sua tarefa.
+| Dimensão | Estado neste checkpoint |
+| --- | --- |
+| Código do refinamento | Entrada, confiança, Memória, Atividade, Ownership, preparação e adaptação estreita implementadas e qualificadas. |
+| CI Linux da fonte final | UI **45/45**, nativos **2/2**, tipos combinados de sete pacotes e paletas **16/16** passaram. [Recibo](evidence/ux-refinement/QUALIFICATION-FINAL-ROUND.md). |
+| Histórico da qualificação | Primeira rodada **34/45**, com **11 falhas**, preservada integralmente em [qualification.initial.json](evidence/ux-refinement/qualification.initial.json). |
+| Revisões | [Revisão adversarial de código](evidence/ux-refinement/PR-1877-ADVERSARIAL-REVIEW.md) e [nova revisão visual](evidence/ux-refinement/NOVICE-REVIEW-RESUME.md), cada uma com fonte e limites próprios. |
+| Composição para integração | `aded2449` reúne o delta Atlas qualificado e o dev `ba79d1dd`, com [recibo próprio](evidence/ux-refinement/INTEGRATION-COMPOSITION.md). |
+| Aceite visual pelo responsável | **USER_REJECTED / OPEN**, até nova decisão explícita. |
+| Avaliação humana AT2-UX-FIND | **0/5 sessões**; aceite global **NOT_GRANTED**. Agente avaliador não conta como participante humano. |
+| C05 e performance | C05 **CLOSED**; engenharia **CLOSED / NOT_CERTIFIED**; meta de 2 s **PENDING_ACCEPTANCE**. Nenhum desses trabalhos foi reaberto. |
 
-O refinamento aparece tanto na imagem quanto no comportamento: texto legível na escala inicial, ações fora do mundo ampliado, controles que não se sobrepõem quando um painel abre, caminhos que distinguem homônimos e retornos que preservam a leitura. A implementação está organizada nas seis frentes do plano.
+Nenhum produto, teste, build, typecheck ou geração de paleta foi executado
+localmente nesta retomada. A leitura e a preparação documental local não
+substituem a qualificação de produto em Actions Linux.
 
-## A. Destinos, identidade e decisões claras
+## 2. Anatomia implementada
 
-Biblioteca, Mapa de código e Lista usam destinos canônicos. A paleta de comandos, os atalhos e os links antigos chegam à apresentação anunciada, preservando o contexto pertinente. A navegação compacta identifica a seção atual e permite alcançar as demais pelo teclado. Os textos seguem o inglês padrão do produto e têm correspondência em português brasileiro.
-
-Três sujeitos permanecem distintos durante a preparação: **a prévia já existente, o próximo alvo escolhido e o objeto que está sendo lido**. É possível continuar uma prévia de A, escolher B para uma preparação futura e inspecionar C. Ler C não modifica silenciosamente a prévia de A. Mudar de escopo conserva um alvo escolhido explicitamente; enquanto não houver escolha, o alvo padrão acompanha o escopo.
-
-O cabeçalho nomeia a prévia a continuar e o próximo alvo antes da ação. Quando os dois têm o mesmo nome, mostra o menor trecho de caminho que os distingue, como `atlas/index.ts` e `v2/index.ts`, e conserva a identidade completa na leitura detalhada. Na composição estreita, a ação textual ocupa uma segunda linha e o rótulo do alvo continua visível. A troca de prévia explica o descarte e nomeia o novo sujeito; seleção, geração e entrega continuam sendo decisões próprias. [Implementação de navegação e preparação](https://github.com/gustavomhss/hugr-orchestra/blob/fbda53ccbaa9fcb027e3f896c766ff9e426f5b82/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx).
-
-## B. Um gesto principal para ler, com retorno previsível
-
-Clique, Enter e Espaço abrem o leitor do objeto em Mapa, Lista e resultados de busca. Entrar no conteúdo de um diretório é uma ação explícita dentro do leitor. As setas movem o foco entre objetos; a entrada direta no leitor permanece disponível fora da área transformada do grafo. A lista textual de relações oferece escolha precisa sem obrigar o teclado a percorrer uma segunda sequência inteira de fios.
-
-Em uma área ampla, o leitor tem referência de **360 px** e fica ao lado do mapa. Abaixo de **928 px de largura útil do Explorer**, a leitura ocupa a área principal e o mapa fica oculto e inerte. O cálculo considera o espaço real disponível depois da navegação global e de outros painéis. O retorno identifica Mapa, Lista ou resultados, conforme a origem.
-
-Um único corpo de rolagem reúne identidade, abas, finalidade, relações, referências, fatos, responsabilidade, contexto e próximas ações. O cabeçalho mantém a saída acessível. Tipo e identidade expandida compartilham a primeira linha, enquanto nome e caminho conservam largura própria. Esse arranjo aproxima a finalidade da primeira tela, inclusive com pouca altura.
-
-Reabrir o mesmo objeto conserva a aba e a posição. Se o título estiver acima da leitura retomada, o foco entra pelo controle fixo visível do leitor. A candidata final monta a aba salva desde o início e aguarda a largura correta antes de aplicar a rolagem, evitando que uma geometria transitória encurte o percurso restaurado. [Leitor e restauração](https://github.com/gustavomhss/hugr-orchestra/blob/fbda53ccbaa9fcb027e3f896c766ff9e426f5b82/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx).
-
-## C. Câmera legível e composição que acompanha o uso
-
-O mapa começa em escala de leitura **1**. Os nomes usam **16 px**, a finalidade curta **14 px** e os metadados **12 px**, antes de qualquer transformação escolhida pelo usuário. **Ajustar mapa à tela** oferece uma visão geral explícita; **Voltar à leitura** recupera o tamanho útil. Abrir um leitor não provoca uma redução automática de todo o grafo.
-
-A câmera preserva a posição deliberada do usuário. Ao navegar, desloca apenas o necessário para revelar o objeto relevante. Na leitura de uma relação, procura mostrar suas duas pontas em escala legível quando o espaço permite; a periferia continua explorável por pan. O mundo mantém suas coordenadas durante a leitura.
-
-Os controles de câmera e o rodapé distribuem seus grupos conforme o espaço efetivo, inclusive quando um fato ou uma prévia reduz a largura do mapa. A cobertura permanece visível, e a legenda detalhada tem uma ação identificada. As capturas revisadas mostram a separação entre câmera e rodapé também com ampliação de 120% e painel aberto.
-
-O retorno de foco usa o recorte e a sobreposição física real do botão. Um objeto exposto à direita da câmera continua elegível; o espaço vazio ao lado do dock não é tratado como obstáculo. Retornar a esse botão não solicita um novo enquadramento e conserva a câmera manual. Na fonte 9, fechar um leitor que havia remontado com o mapa oculto também aguarda a primeira medição e a recuperação da câmera antes de escolher o destino de foco; o comportamento está coberto pela qualificação final. [Motor de câmera e foco](https://github.com/gustavomhss/hugr-orchestra/blob/fbda53ccbaa9fcb027e3f896c766ff9e426f5b82/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts).
-
-## D. Busca, fontes e evidências sem perder a origem
-
-A busca informa o escopo e os campos pesquisados antes de digitar. Ampliar para o repositório é uma ação explícita; o retorno recupera o termo, a área original e o campo de busca. Alterar somente o objeto selecionado preserva a instância do resultado focado, mantendo a operação por teclado.
-
-Dois cartões com o mesmo título mostram caminhos discriminadores completos, inclusive nos níveis padrão e resumido do mapa. O caso com `modules/v2` e `packages/app-shell/src/orchestra/chapters/atlas/v2` foi exercitado com ambos simultaneamente visíveis. Se o objeto solicitado estiver ausente, o leitor preserva seu identificador e explica a ausência; outro arquivo com o mesmo nome não assume seu lugar. [Prova específica de homônimos](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47563428611).
-
-A finalidade conserva a referência que a sustenta. Sua ausência é informada, acompanhada de referência de código quando ela existe. Fontes distinguem código, conhecimento, responsabilidade, política e manifesto. Os fatos começam pela afirmação e apresentam separadamente **autoridade, estado de autoria, atualização da fonte e prova**. Uma fonte atualizada não transforma uma afirmação em verificada.
-
-Abrir uma fonte a partir de uma afirmação mantém a leitura original. Ao voltar, a interface recupera a afirmação, os detalhes abertos, a rolagem e o acionador. **Ler arquivo atual** é uma ação nomeada, com a distinção entre os bytes atuais e a referência registrada. Se o conteúdo histórico já não estiver disponível, a interface conserva sua referência e informa a indisponibilidade.
-
-## E. Responsabilidades, consultas e comparação com identidade
-
-A página de responsabilidades identifica o objeto lido, seu responsável declarado e a política registrada. A ação que abre a implementação da própria interface chama-se **Código desta tela do Atlas**; ela não sugere abrir a implementação do objeto investigado. Voltar à exploração retoma a mesma leitura e o acionador correspondente.
-
-Consulta e comparação mantêm o resultado executado separado das alterações posteriores no formulário. Revisões e escopo apresentados pertencem ao resultado efetivo. Sair para o mapa, alternar Mapa/Lista e retornar conserva a origem. Quando o histórico restaura uma execução anterior, uma solicitação abandonada é invalidada; sua resposta tardia não pode substituir o resultado retomado.
-
-A localização de um resultado histórico no mapa exige duas condições: **o manifesto deve ser exatamente o mesmo da leitura disponível e o objeto exato deve existir**. Caminho ou revisão de código coincidentes não bastam. Esse contrato vale para consulta, fato e comparação, tanto no estado do controle quanto na ação executada. A indisponibilidade tem motivo visível e descrição associada ao botão; o resultado histórico continua identificado. A auditoria de completude encontrou a comparação ainda usando apenas a revisão de código; a correção de PC-01 alinhou esse percurso aos demais. [Contrato de localização](https://github.com/gustavomhss/hugr-orchestra/blob/fbda53ccbaa9fcb027e3f896c766ff9e426f5b82/packages/app-shell/src/orchestra/chapters/atlas/v2/reading-location.ts).
-
-## F. Acabamento integrado e atenção aos detalhes
-
-As superfícies usam os materiais e as paletas do Orchestra: cartões sólidos, sombras discretas, grade suave e ícones SVG com funções reconhecíveis. Seleção, relação destacada e foco de teclado têm papéis distintos. Hover não desloca os objetos nem suas conexões. A interface deixa a hierarquia e o ritmo entre seções organizar a leitura.
-
-Os controles comuns têm referência mínima de **36 px**, ampliada para **44 px** com ponteiro de toque. O contorno de foco compensa a escala do mapa. Os fios também têm um corredor de interação compensado pelo zoom; sua espessura de 24 px é registrada como corredor, sem ser confundida com um alvo quadrado. Relações textuais continuam disponíveis para escolhas precisas em cruzamentos.
-
-A Lista usa linhas de largura útil e seções em fluxo normal. Uma sobreposição real entre a última linha interna e o grupo de consumidores foi corrigida durante a revisão. Em 390 px, direção, contagens e cobertura distribuem-se sem cortar a legenda. O leitor a 600 px de altura mantém a finalidade inicial e permite alcançar suas ações finais. As verificações de composição estão registradas nos pareceres de primeiro contato, uso experiente e acabamento, cada uma vinculada às capturas que o respectivo agente examinou.
-
-## Qualificação e resultados
-
-<!-- FINAL_RESULTS_START -->
-**Qualificação técnica concluída: 56/56 cenários únicos de UI, sem retries nas três execuções finais.** A matriz combina 23 casos de mapa e 21 de fluxos na fonte 9 com 12 de captura/coerência na fonte 10. O código de produção das duas fontes é idêntico. A matriz não é apresentada como uma única execução de 56 casos no mesmo SHA.
-
-| Verificação | Fonte executada | Resultado | Execução |
-| --- | --- | --- | --- |
-| Tipos de sete pacotes e dos testes de interface | `fbda53ccbaa9` | 2/2 PASS | [47566186728](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47566186728) |
-| Tipos E2E após a matriz final de capturas | `255fbe129b7b` | 1/1 PASS | [47567080828](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47567080828) |
-| Unidades, traduções e paletas | `4eb4a5e08e78` | 100/100 PASS; coletor 1/1 e sete paletas; reutilizado da fonte 7 | [47564639970](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564639970) |
-| Mapa, câmera, homônimos e objetos ausentes | `fbda53ccbaa9` | 23/23 PASS | [47566190237](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47566190237) |
-| Navegação, continuidade, leitor e teclado | `fbda53ccbaa9` | 21/21 PASS | [47566193416](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47566193416) |
-| Corpus nativo, jornadas completas, inglês e coerência | `255fbe129b7b` | 12/12 PASS | [47567075838](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47567075838) |
-
-A fonte 9 completou o comportamento das quatro variantes nativas, mas o manifesto ainda esperava 12 capturas quando o caso produzia 16. A fonte 10 exige os 16 nomes exatos: quatro superfícies × 1440/1024 × claro/escuro. A execução final passou 12/12, incluindo as verificações posteriores do caso. Os 16 PNGs pertencem a um desses casos; não são 16 cenários adicionais.
-
-Unidades e paletas conservam sua origem na fonte 7: 100 testes, 1.741 asserções, um coletor e sete saídas idênticas. Desde então, apenas a medição/foco DOM de `exploration-map.ts` e instrumentos de captura mudaram. Os módulos cobertos pelas unidades e os CSS continuam iguais. A validação funcional dessas mudanças está nas execuções de mapa, fluxos e captura acima.
-
-A integração é registrada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887). Este registro consolida a qualificação anterior ao merge; o resultado e SHA de integração são conferidos no estado da PR.
-<!-- FINAL_RESULTS_END -->
-
-O histórico de qualificação permanece disponível. A [primeira rodada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47557415873) passou 24 de 42 cenários; a [segunda](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47560217301), 39 de 52. Na fonte 5, os três grupos passaram 49 de 55, com seis falhas concentradas em retorno de foco e leitura. A fonte 6 acrescentou somente o teste de homônimos: seu lote teve 11 aprovações, incluindo dez casos já existentes. A fonte 7 terminou com **55 de 56**: [Mapa 23/23](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564643971), [Fluxos 21/21](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564647757) e [Captura 11/12](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47564651724). Restou o fechamento do leitor nativo em 1024 px, antes da primeira medição do mapa remontado, tratado pela candidata 9. Resultados de rodadas repetidas não são somados como testes únicos novos.
-
-As falhas conduziram a correções de sobreposição, rolagem, foco, identidade e composição. Os oráculos também foram revistos quando contrariavam o contrato pretendido, com o motivo preservado. Na reabertura de uma leitura rolada, exige-se agora o controle fixo visível e a posição exata, em vez do título fora da tela. No mapa, a aceitação anterior de foco genérico foi superada pelo exame do trace: os botões estavam expostos e voltaram a ser exigidos nominalmente, junto da igualdade de câmera e scroll.
-
-A fonte 8 (`4d6efb64285532c6055a885dac565eecd1d220b0`) alterou somente duas opções de captura para preservar o viewport, sem mudar o produto. A [execução dirigida 47565355561](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47565355561) passou **3/3**. O revisor de navegação examinou pessoalmente os quatro retornos de fonte e Responsabilidades, em 1440 e 390 px, com `landing-viewport-preserved`. Os PNGs anteriores da fonte 7 eram `document-heading-framed`: as assertions de foco e rolagem passavam antes da imagem, mas o helper reenquadrava depois. Essas imagens anteriores qualificam composição, não posição de chegada.
-
-## Cinco perspectivas de revisão
-
-<!-- FINAL_REVIEWS_START -->
-| Perfil independente de agente | Recorte principal | Situação registrada |
+| Superfície | Ordem de leitura e ação | Continuidade preservada |
 | --- | --- | --- |
-| Primeiro contato | Entrada, identificação, confiança e controles do mapa | Concluído no recorte visual; colisão original encerrada |
-| Uso experiente | Comparação em Lista, eficiência e prévia/alvo/leitura | Concluído, sem achado aberto no recorte |
-| Acabamento visual | Hierarquia, materiais, responsividade e homônimos | Concluído; C1, C2 e C3 encerrados |
-| Decisões e evidência | Identidade histórica, preparação e responsabilidade | Concluído no recorte; ações abaixo de alguns enquadramentos têm limite visual registrado |
-| Navegação e continuidade | Retornos, foco, rolagem e identidade | Concluído: retornos da fonte 9 e quatro variantes nativas da fonte 10 examinados; bloqueio RETURN-NATIVE-1024 encerrado |
-<!-- FINAL_REVIEWS_END -->
+| Memória | Agente e escolha Projeto/Tarefa compartilham o cabeçalho da superfície. Lista de tarefas e leitor ficam lado a lado quando há espaço. O registro começa por agente, tarefa, checkpoint e **Parou em**; retomada acompanha esse resumo. Tentativas, falhas e lição formam grupos próprios; histórico e origem têm expansões identificadas. | Busca mantém agente e registros carregados como escopo. Um resultado pode selecionar um checkpoint antigo. Histórico fecha após seleção e o foco acompanha o leitor. **Voltar** mantém o filtro e devolve foco à tarefa, ou à busca quando a tarefa não é mais um resultado disponível. Origem histórica e memória atual continuam escolhas distintas. |
+| Memória vazia | Ausência de checkpoints oferece memória de projeto e troca de agente. Busca sem resultado oferece limpar a busca. Histórico de PR vazio ocupa uma área compacta. | Indisponível, vazio e filtro sem correspondência permanecem estados diferentes. Nenhuma ação de leitura promete criar um checkpoint. |
+| Atividade | Ferramentas agrupam categorias e filtros. O registro completo reúne identidade/horário, resultado/razão, contexto, ações e evidência. Entregas nomeiam trabalho registrado, decisões, trade-offs, riscos e pendências quando fornecidos. | Cada fonte mantém sua ordem nativa. A página não fabrica uma cronologia global. Recibo e origem exatos continuam expansíveis. Abertura da operação lê seu registro; reconciliação exige ação explícita no painel. |
+| Ownership | Objeto e escopo precedem propósito e **Preparar arquivos locais**. O documento é a superfície principal. Responsabilidade declarada, acesso da política e relações ficam no contexto complementar; evidência do documento vem abaixo. | Identidade completa permanece selecionável. A declaração de responsabilidade não concede permissão. Gestão de território conserva a condição de permissão existente. Escopo lido, seleção do mapa e alvo de contexto continuam independentes. |
+| Preparação | Alvo e estado aparecem antes e depois do preview. Conteúdo/arquivos, limites e decisão formam a sequência principal. Cada arquivo informa criar/substituir; conteúdo antecede os hashes em expansão interna. Prompt integral e identidades ficam em expansões secundárias. | Preview conserva alvo, fontes e intenção originais. **Fechar** oculta e preserva o rascunho; **Descartar prévia** remove o rascunho ativo e seu vínculo. Recusa e resultado incerto continuam próximos da ação, com o efeito real da reconciliação explicado. |
 
-Cada parecer identifica os PNGs originais pessoalmente examinados, seus hashes, a fonte e o resultado do teste de origem. Um checkpoint visual de uma jornada que falhou depois conserva esse limite. As revisões estéticas já encerradas não são reatribuídas à fonte final: sua composição permanece documentada nas versões efetivamente vistas, enquanto as mudanças de foco e rolagem recebem validação funcional própria.
+As implementações estão em
+[`memory-workspace.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx),
+[`activity-workspace.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx),
+[`activity-receipts.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/activity-receipts.tsx),
+[`ownership-document.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx) e
+[`host-preparation.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx).
 
-## Como interpretar a entrega
+## 3. Significados e orientação
 
-A execução usa o bundle de produção em **Linux Actions**, com corpus nativo derivado e isolado e fixtures sintéticas declaradas. Os cenários sintéticos permitem reproduzir homônimos, leituras antigas, respostas retidas e objetos removidos; não representam conteúdo real do projeto do usuário. As imagens incorporadas conservam seus bytes originais. Somente capturas marcadas `landing-viewport-preserved` sustentam a posição real de chegada. Imagens `document-heading-framed` e detalhes enquadrados para revisão conservam essa identificação e não são usados como prova de retorno.
+A entrada simples do Atlas continua abrindo **Biblioteca**. **Visão geral** é um destino permanente da navegação
+principal. O convite de primeiro uso também abre essa orientação, com objetivos e acesso aos percursos, inclusive
+quando a Biblioteca está vazia ou indisponível.
+Cada observação mostra o documento de origem próximo ao texto; tipo e caminho complementam essa identidade.
 
-A continuidade de abas, rolagem e acionadores pertence à sessão viva. As URLs conservam identidades e referências; recarregar a aplicação não promete recompor posições transitórias ou conteúdo histórico que já saiu do cache. Essa distinção mantém a retomada útil sem apresentar o cache como arquivo permanente.
+Na visão geral, a busca informa seu conjunto ativo: documentos, observações e caminhos de fontes da Biblioteca,
+ou nomes, caminhos e finalidades registradas do código quando aquele conhecimento está indisponível. A capacidade
+é busca textual. **Fazer uma pergunta** abre o compositor por intenção explícita, separadamente da busca, sem
+herdar a seleção de uma investigação ou execução salva; o campo da pergunta recebe foco.
 
-Os cinco perfis são agentes, sem participação humana ou tarefa humana cronometrada. T1/T2 e o aceite estético de Gustavo não recebem resultados inferidos da automação. A campanha anterior de performance conserva seus limites; este retrabalho não certifica uma nova latência nem equivale a uma execução do Desktop instalado. A entrega autorizada termina na integração em `dev`, sem release ou deploy.
+A barra de contexto distingue projeto, revisão e alvo de preparação. A expansão mostra o alvo completo e o
+objeto em inspeção quando eles diferem. **Preparar contexto** mantém o nome completo no celular e antecipa a
+prévia para uma nova sessão; na visão geral tem peso secundário. Ownership descreve a revisão de arquivos locais
+junto de sua ação própria. O inspector explica que selecionar um objeto mantém o alvo; a ação de
+alvo fornece confirmação e continuidade de foco. Um preview aberto conserva sua própria identidade.
 
+A confiança dos fatos separa **autoridade T0/T1/T2**, **estado de autoria**, **atualização da fonte** e **prova
+registrada**. Estados conhecidos de autoria têm descrição humana e código original visível; estado desconhecido
+continua explícito. Um candidato continua identificado como candidato. Fonte em dia não significa prova. As contagens explicam seus conjuntos: cards contam fatos não
+retirados; o inspector também pode listar candidatos e registros retirados do objeto ou de seus descendentes.
+Relações incluem contenção e dependências; as contagens laterais representam objetos consumidores e dependências.
 
-## Limites de evidência assistiva
+As fontes principais são
+[`home-workspace.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx),
+[`reading/library.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx),
+[`workspace.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx),
+[`exploration-inspector.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx) e
+[`fact-confidence.tsx`](../../../../packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx).
 
-As amostras de largura, teclado e tema não certificam zoom real de navegador a 200/400%, leitor de tela, espaçamento de texto personalizado, toque/pinch ou uma sessão assistiva com redução de movimento. Os critérios R1/R2 permanecem identificados. A ausência desses ensaios não é convertida em defeito presumido nem em conformidade aprovada.
+## 4. Materiais e adaptação
+
+O [DESIGN, seção 7.1](../../../../packages/app-shell/src/orchestra/DESIGN.md#71-atlas-reading-and-preparation)
+registra valores, responsáveis e papéis dos tokens locais:
+
+| Namespace | Responsabilidade |
+| --- | --- |
+| `--atm-*` | Superfície, lista, seleção de agente e ritmo de leitura de Memória. |
+| `--atk-*` | Registro completo, ferramentas, contexto e evidência de Atividade. |
+| `--ato-*` | Documento de Ownership e coluna de contexto complementar. |
+| `--ath-*` | Alvo, revisão e decisão da preparação. |
+| `--athome-*` | Objetivos, orientação e contexto da visão geral. |
+| `--atr-*` | Convite de orientação e leitura da Biblioteca. |
+| `--atw-*` | Geometria do workspace, barra de contexto e composição do painel. |
+
+Os materiais derivam de `--mx-modal`, `--mx-raised` e `--mx-soft`. `--mx-card-shadow` dá volume ao objeto
+inteiro; `--mx-pop-shadow` e `--mx-rim` reforçam o foco nos registros pertinentes. Contexto e evidência usam
+preenchimento, espaçamento e hairlines internos. Não foi adicionada uma camada de blur ao conteúdo.
+
+Memória passa a lista/leitor alternados em 760 px de container; Atividade organiza o registro em uma coluna em
+600 px; Ownership coloca contexto abaixo do documento em 940 px e empilha suas seções em 620 px. Na preparação,
+o workspace de até 700 px prioriza o painel e mantém a vista subjacente montada; em painel de até 400 px, conteúdo
+expandido deixa de ter limite de altura interno. Essas regras receberam inspeção nas capturas finais e cobertura de foco nas jornadas Linux;
+a avaliação de interação no ambiente real permanece separada. Em particular, um documento longo pode afastar o contexto de Ownership em largura estreita.
+
+## 5. Qualificação final e continuidade da evidência
+
+A [qualificação final](evidence/ux-refinement/QUALIFICATION-FINAL-ROUND.md)
+vincula UI 45/45, nativos 2/2, tipos e paletas 16/16 à fonte
+`4be7b70609c36b08948a16fb94bfd283a4f0dc1a`. Os quatro snapshots são filhos
+diretos dessa fonte e acrescentam somente `.ci-run.json`.
+As falhas da primeira rodada e suas identidades foram preservadas no
+[recibo inicial](evidence/ux-refinement/qualification.initial.json).
+A segunda rodada 44/45 e a correção de coleta de Memória continuam
+identificadas no histórico do PR; não são reescritas como sucesso contínuo.
+
+A [revisão visual da retomada](evidence/ux-refinement/NOVICE-REVIEW-RESUME.md)
+é um novo parecer sobre capturas finais. Sua primeira impressão foi
+congelada antes do conjunto restante. O inventário registra as imagens
+efetivamente vistas, origens, dimensões e hashes; uma seleção permanece
+no repositório para não depender da expiração dos artefatos de CI.
+Essa inspeção não registra cliques, rolagem real ou participantes humanos.
+
+A [revisão adversarial](evidence/ux-refinement/PR-1877-ADVERSARIAL-REVIEW.md)
+não encontrou regressão concreta bloqueadora nos contratos examinados de
+Memória, Atividade, Ownership, preparação e identidade. As verificações
+de recibo, payload, histórico, quantidade de POSTs e visibilidade foram
+preservadas. Novo código de produto exigiria revisão própria.
+
+A [composição com dev](evidence/ux-refinement/INTEGRATION-COMPOSITION.md)
+preserva os caminhos do Atlas e incorpora a integração independente do
+Omni; os dois percursos nativos receberam execução própria nessa composição.
+A comparação de árvores é prova de identidade do conteúdo, não de todos
+os comportamentos do monorepo. O resultado de integração fica no recibo do PR.
+
+A validação humana conserva o protocolo [AT2-UX-FIND](UX-FIND.md):
+cinco pessoas, duas tarefas, pelo menos quatro sucessos por tarefa em
+até 240 segundos, sem orientação, com objeto e evidência corretos.
+Nenhuma sessão humana foi realizada nesta etapa. O aceite visual
+continua sendo uma decisão do responsável.
+
+## 6. Guias atualizados
+
+- [Atlas](../../../guides/atlas.md): memória, autoridade, preparação retida e inspeção de resultados.
+- [The Atlas screen](../../../guides/atlas-screen.md): entrada pela Biblioteca, busca com escopo, anatomia das telas e fluxo de recuperação.
+- [Read ownership](../../../guides/atlas-ownership.md): documento, fontes, revisão de arquivos e efeitos das ações.
+
+O [estado geral](CURRENT.md) permanece a referência para integração e aceite da campanha; este registro acrescenta
+o inventário do novo incremento sem reescrever o diagnóstico original.

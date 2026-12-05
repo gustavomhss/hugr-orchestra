@@ -4,7 +4,7 @@
 
 As seis frentes do plano aprovado foram **implementadas e qualificadas** na
 [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887).
-Comece pelo [registro de implementação](UX-IMPLEMENTATION.md), que reúne o
+Comece pelo [registro de implementação](UX-EXPERIENCE-IMPLEMENTATION.md), que reúne o
 comportamento entregue, os resultados e seus limites. A
 [recuperação de k11k11](RECUPERACAO-K11K11-2026-12-05.md) registra a cadeia de
 sessões, o ponto de parada e o fechamento. As seções abaixo preservam a cronologia.

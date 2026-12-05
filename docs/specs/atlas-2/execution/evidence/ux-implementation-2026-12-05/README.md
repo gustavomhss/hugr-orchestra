@@ -1,6 +1,6 @@
 # Atlas R1/R2 — implementação e qualificação
 
-Comece por [UX-IMPLEMENTATION](../../UX-IMPLEMENTATION.md). `qualification.json`
+Comece por [UX-EXPERIENCE-IMPLEMENTATION](../../UX-EXPERIENCE-IMPLEMENTATION.md). `qualification.json`
 é o agregado técnico; cada lane conserva fonte, snapshot, run e hash de log.
 `source-integrity.json` fixa os 55 arquivos da fonte 10. Os dois comparativos
 explicam a reutilização delimitada das unidades e a igualdade de produção 9→10.
