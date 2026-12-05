@@ -55,7 +55,7 @@ test("Atlas autonomous agent usability session @production-channel", async ({}, 
       hardDeadline: nativeStarted + 1_500_000 - 45_000,
     })
   } finally {
-    await browser?.close()
-    try { await native?.close() } finally { store?.close() }
+    try { await browser?.close() }
+    finally { try { await native?.close() } finally { store?.close() } }
   }
 })
