@@ -168,10 +168,13 @@ test("provider failure archives the new session and remains an error available f
   const generation = deferred<{ text: string }>()
   const f = fixture({ generation: generation.promise.then(() => { throw new Error("Synthetic provider unavailable") }) })
   const pending = translateOriginalContent(f.input)
-  const failure = expect(pending).rejects.toThrow("Synthetic provider unavailable")
+  const failure = pending.then(
+    (value) => ({ status: "fulfilled" as const, value }),
+    (reason: unknown) => ({ status: "rejected" as const, reason }),
+  )
   await atCheckpoint(f.generated.promise, pending, "generation")
   generation.resolve({ text: "" })
-  await failure
+  expect(await failure).toMatchObject({ status: "rejected", reason: { message: "Synthetic provider unavailable" } })
   expect(f.calls.at(-1)?.input).toEqual({ sessionID: "synthetic-new-translation-session", archived: true })
 })
 
