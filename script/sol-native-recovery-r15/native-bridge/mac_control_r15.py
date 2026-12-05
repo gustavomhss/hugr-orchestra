@@ -78,8 +78,8 @@ def check_source_runtime_binding(qualification, qualification_ref, env, host):
          and re.fullmatch('[a-f0-9]{40}', qualification['sourceCommit']) is not None
          and b.digest(qualification.get('sourceManifestSHA256'))
          and qualification['sourceManifestSHA256'] == qualification_ref.get('sourceManifestSHA256') == env['manifestSHA256']
-         and env.get('manifest', {}).get('macRuntimeSourceCommit', qualification['sourceCommit']) == host['runtimeCommit'],
-         'qualified helper or manifest-pinned application runtime source differs')
+         and qualification['sourceCommit'] == host['runtimeCommit'],
+         'qualified helper and application runtime source differ')
     return {'helperSourceCommit': qualification['sourceCommit'], 'runtimeSourceCommit': host['runtimeCommit']}
 
 

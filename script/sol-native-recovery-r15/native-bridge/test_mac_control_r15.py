@@ -81,14 +81,6 @@ class RuntimeQualificationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mac.check_source_runtime_binding(qualification, reference, env, dict(self.host, runtimeCommit='e' * 40))
 
-    def test_manifest_pins_separately_qualified_application_runtime(self):
-        qualification = {'sourceCommit': 'b' * 40, 'sourceManifestSHA256': 'd' * 64}
-        reference = {'sourceManifestSHA256': 'd' * 64}
-        env = {'manifestSHA256': 'd' * 64, 'manifest': {'macRuntimeSourceCommit': self.host['runtimeCommit']}}
-        mac.check_source_runtime_binding(qualification, reference, env, self.host)
-        with self.assertRaises(ValueError):
-            mac.check_source_runtime_binding(qualification, reference, env, dict(self.host, runtimeCommit='c' * 40))
-
     def test_rejects_branch_source_job_and_step_failures(self):
         changed_run = [dict(self.run, head_branch='mac-tail-fix'), dict(self.run, head_sha='b' * 40)]
         for run in changed_run:

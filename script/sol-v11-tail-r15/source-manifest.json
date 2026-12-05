@@ -6,7 +6,7 @@
     "controlSourceManifestSHA256": "5fa81338ff16138da3503d4fda5fa93249a49f503700bd11cd08316a166f4c61",
     "getterSourceManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
-    "nativeSourceManifestSHA256": "e8dd12c722874e64ef04e8dd7af9701c3c1829af5c86b007e7e8d5292d078307"
+    "nativeSourceManifestSHA256": "308c169bb98715694464156e040d50f477a4b17ba9ed1ce8470273b1f2ebb5e3"
   },
   "files": [
     {

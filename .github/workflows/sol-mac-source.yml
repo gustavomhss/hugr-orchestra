@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/sol-mac-source.yml
       - script/sol-mac-native/**
+      - script/sol-native-recovery-r15/native-bridge/**
       - modules/maestro/coordination/src/v2/workflow/host.ts
       - modules/maestro/coordination/src/v2/workflow/settlement.ts
       - modules/maestro/coordination/src/v2/workflow/remote-package.ts
