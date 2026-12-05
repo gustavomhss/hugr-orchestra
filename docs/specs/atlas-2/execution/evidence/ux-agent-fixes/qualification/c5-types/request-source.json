@@ -1,0 +1,1 @@
+{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"bun","args":["./test-browser/lean-types.test.ts","--timeout","600000","-t","^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"],"env":{}}

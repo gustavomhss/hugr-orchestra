@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-review-fixes-c5-native-qualification",
+  "status": "PASS",
+  "repository": "gustavomhss/hugr-orchestra",
+  "productSource": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+  "productTree": "0df08a5b9a26f0c51944487bf1465027b5e422d4",
+  "snapshot": "9d28a5af34d90da77d37aeaa05b18c653e5353d2",
+  "snapshotTree": "e0ef7de1f67aa03dba21f032d24da1740a207dc4",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-ownership-native.spec.ts",
+      "e2e/orchestra/atlas-native-project-switch.spec.ts",
+      "e2e/orchestra/atlas-native-finding.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "requestBlob": "255846a160c95fbe5c859a5f2fc15943469e291f",
+  "run": {
+    "id": 47467885425,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467885425",
+    "attempt": 1,
+    "event": "push",
+    "branch": "ci-run-linux-atlas-review-c5-native",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "sourceBinding": {
+    "checkoutConfirmedFromJobLog": true,
+    "runtimeCommitMatches": true,
+    "snapshotDeltaFromProduct": [
+      ".ci-run.json"
+    ],
+    "compareEvidence": "source-compare.json",
+    "canonicalRequestVerified": true,
+    "executableProductUnchangedInSnapshot": true
+  },
+  "jobs": [
+    {
+      "id": 145509109965,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-05T02:30:04Z",
+      "completedAt": "2026-12-05T02:41:19Z",
+      "executedSteps": [
+        "Set up job",
+        "Checkout repository",
+        "Setup request validator Node",
+        "Read request",
+        "Setup Bun",
+        "ripgrep",
+        "Setup Playwright Node",
+        "Install Chromium",
+        "Linux sandbox dependencies",
+        "Configure git identity",
+        "Export requested environment",
+        "omni binaries",
+        "Omni control nonce",
+        "Run tests",
+        "Upload Playwright evidence",
+        "Post Setup Playwright Node",
+        "Post Setup Bun",
+        "Post Setup request validator Node",
+        "Post Checkout repository",
+        "Complete job"
+      ],
+      "skippedSteps": [
+        "Assert Linux ARM64",
+        "Assert macOS arm64",
+        "Setup Java for the ORT evaluator fixture",
+        "Fetch source history for Script fixtures",
+        "Setup Go for the Lean native CLI proof",
+        "Setup Python",
+        "Install Python test dependencies",
+        "Rust toolchain (rust-toolchain.toml)",
+        "Upload Client generation qualification evidence",
+        "Upload Atlas boundary qualification evidence",
+        "Upload configuration schema qualification evidence",
+        "Upload Lean dashboard previews (extension)"
+      ]
+    },
+    {
+      "id": 145512757167,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-05T02:41:22Z",
+      "completedAt": "2026-12-05T02:41:30Z",
+      "executedSteps": [
+        "Set up job",
+        "Delete the snapshot branch",
+        "Complete job"
+      ],
+      "skippedSteps": []
+    }
+  ],
+  "execution": {
+    "runner": "ubuntu-24.04",
+    "bundle": "production",
+    "browser": "chromium",
+    "workers": 1,
+    "selected": 3,
+    "executed": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 3,
+    "runtimeStats": {
+      "startTime": "2026-12-05T02:31:36.217Z",
+      "duration": 576248.5349999999,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "file": "orchestra/atlas-native-finding.spec.ts",
+        "title": "Atlas 2 binds a new evaluation store to native Ownership preparation @production-channel",
+        "outcome": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "automationDurationMs": 521055,
+            "errors": []
+          }
+        ]
+      },
+      {
+        "file": "orchestra/atlas-native-project-switch.spec.ts",
+        "title": "Atlas 2 keeps the selected native project and preparation after the previous server returns a late admission refusal @production-channel",
+        "outcome": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "automationDurationMs": 6409,
+            "errors": []
+          }
+        ]
+      },
+      {
+        "file": "orchestra/atlas-ownership-native.spec.ts",
+        "title": "Atlas 2 writes reviewed Ownership files and recovers the historical receipt across browser and host restart without rewriting @production-channel",
+        "outcome": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "automationDurationMs": 13417,
+            "errors": []
+          }
+        ]
+      }
+    ],
+    "stability": {
+      "schemaVersion": 1,
+      "result": "clean",
+      "admitted": true,
+      "executed": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 3,
+      "unapproved": [],
+      "cases": [
+        {
+          "id": "8640f7da3899a0e1020e-460148bc02df7c0dc09e",
+          "file": "e2e/orchestra/atlas-native-finding.spec.ts",
+          "title": "Atlas 2 binds a new evaluation store to native Ownership preparation @production-channel",
+          "critical": false,
+          "outcome": "expected",
+          "attempts": 1
+        },
+        {
+          "id": "7b5f28021b4d74368cda-96c0fdc2db7614eb8204",
+          "file": "e2e/orchestra/atlas-native-project-switch.spec.ts",
+          "title": "Atlas 2 keeps the selected native project and preparation after the previous server returns a late admission refusal @production-channel",
+          "critical": false,
+          "outcome": "expected",
+          "attempts": 1
+        },
+        {
+          "id": "df70e368e9ec2b0d34f7-731b6b1352457467f1bf",
+          "file": "e2e/orchestra/atlas-ownership-native.spec.ts",
+          "title": "Atlas 2 writes reviewed Ownership files and recovers the historical receipt across browser and host restart without rewriting @production-channel",
+          "critical": false,
+          "outcome": "expected",
+          "attempts": 1
+        }
+      ],
+      "sourceSha": "9d28a5af34d90da77d37aeaa05b18c653e5353d2",
+      "runId": 47467885425,
+      "runAttempt": 1,
+      "shard": "local"
+    },
+    "selectionNote": "The selection listing has three skipped placeholders; those are not execution skips. Runtime and stability record three passes and zero actual skips. The stability shard label local describes the reporter, not a local product execution."
+  },
+  "logs": [
+    {
+      "file": "job-145509109965.log",
+      "bytes": 138244,
+      "sha256": "60d1b81ec6291911d2667e7bf181741fcefe8da8c8ef4fcdf13ec7255be36374",
+      "exactMCPContent": true
+    },
+    {
+      "file": "job-145512757167-cleanup.log",
+      "bytes": 2302,
+      "sha256": "26712b5fb4c07cbdea885f157145c3597c353d2b5a37e339aff39d1021a5cfad",
+      "exactMCPContent": true
+    }
+  ],
+  "artifact": {
+    "artifactId": 15910188516,
+    "name": "playwright-ubuntu-24.04-1",
+    "zip": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/c5-native-15910188516.zip",
+    "bytes": 24204406,
+    "sha256": "4f2237e894117263761bbe23c29811f15727ef6392e8871bd6582228a4f07b43",
+    "githubDigest": "sha256:4f2237e894117263761bbe23c29811f15727ef6392e8871bd6582228a4f07b43",
+    "digestMatches": true,
+    "fileCount": 159,
+    "pathTraversalAndSymlinkChecks": true
+  },
+  "preservation": {
+    "fullZipPreserved": true,
+    "allEntriesExtractedAsData": true,
+    "pathTraversalAndSymlinkChecks": true,
+    "artifactCodeExecuted": false,
+    "originalPngs": 18,
+    "pngIndex": "original-png-index.json",
+    "priorityCaptureIndex": "priority-captures.json",
+    "runtime": "artifact/test-ci-evidence/playwright-runtime.json",
+    "selection": "artifact/test-ci-evidence/playwright-selection.json",
+    "stability": "artifact/packages/app-shell/e2e/test-results/stability.json",
+    "integrity": "artifact-integrity.json",
+    "technicalChecks": "technical-checks.json",
+    "technicalCheckCount": 249
+  },
+  "purpose": {
+    "state": "search-and-source-path-executable-without-purpose-declaration",
+    "sourceDeclarations": 0,
+    "declarationDisplayed": false,
+    "visibleFallback": "Finalidade não registrada",
+    "sourceAction": "Investigar na fonte",
+    "sourceBytes": 10123,
+    "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+    "inventedFacts": false
+  },
+  "sectionImplementation": {
+    "state": "CURRENT_SOURCE_BINDINGS_OBSERVED",
+    "section": "ownership",
+    "renderer": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+    "adapter": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+    "sourceKind": "working-tree",
+    "catalogueManifestId": "1a0228341cc73f215401e9915d7050c82b1dbb2933a74e400428d814db51c208",
+    "limitation": "Literal import and JSX/call observations in the selected native project. No running-build or historical-revision attestation; no backend call chain inferred.",
+    "taskAcceptance": "NOT_GRANTED",
+    "chain": [
+      "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+    ],
+    "traversed": [
+      {
+        "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "relation": "depends-on",
+        "source": "code-index",
+        "pages": [
+          "1–6 de 24"
+        ]
+      },
+      {
+        "from": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "relation": "depends-on",
+        "source": "code-index",
+        "pages": [
+          "1–6 de 28"
+        ]
+      },
+      {
+        "from": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "relation": "depends-on",
+        "source": "code-index",
+        "pages": []
+      }
+    ],
+    "finalSelection": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+  },
+  "sourceContentChecks": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+      "file": "atlas-section-source-0-chapter-route.tsx.txt",
+      "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+      "bytes": 7484,
+      "artifactHashMatches": true,
+      "independentSource": "GitHub MCP exact snapshot",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/remote-source-files/chapter-route.tsx.txt",
+      "independentBytesMatch": true,
+      "independentSha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+      "independentGitBlob": "37ccf8052aa6033118eb5d6bf34d5a35f2973c07"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "file": "atlas-section-source-1-atlas.tsx.txt",
+      "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+      "bytes": 13347,
+      "artifactHashMatches": true,
+      "independentSource": "GitHub MCP exact snapshot",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/remote-source-files/atlas.tsx.txt",
+      "independentBytesMatch": true,
+      "independentSha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+      "independentGitBlob": "20711e4e9f36fea599cd251b4e382cae13dc0584"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "file": "atlas-section-source-2-workspace.tsx.txt",
+      "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+      "bytes": 35081,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c5",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c5/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "independentBytesMatch": true,
+      "independentSha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+      "independentGitBlob": "9e95637b4ed5b589e706e2c5afbfeddc248beaca"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "file": "atlas-section-source-3-workspace-content.tsx.txt",
+      "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+      "bytes": 19831,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c5",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c5/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "independentBytesMatch": true,
+      "independentSha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+      "independentGitBlob": "0f7a5bd7961fc59e5b492ce20d56abaf1a40370f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "file": "atlas-section-source-4-ownership-document.tsx.txt",
+      "sha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+      "bytes": 16465,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c5",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c5/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "independentBytesMatch": true,
+      "independentSha256": "c8defc2f607786d01fdafabbb6417b0119ea04d104c53355188342df3bbd8fdf",
+      "independentGitBlob": "8c1ea0fae0819e0519b9888a97c9ff153155b38c"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "file": "atlas-section-source-5-model.ts.txt",
+      "sha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+      "bytes": 13756,
+      "artifactHashMatches": true,
+      "independentSource": "frozen-c5",
+      "independentFile": "/workspace/scratch/aad0c8c8c61c/atlas-review-fixes-c5/packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "independentBytesMatch": true,
+      "independentSha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+      "independentGitBlob": "ebe1e49623a96c16d213a5e0082af6ccc32835d5"
+    }
+  ],
+  "ownership": {
+    "state": "COMPLETED",
+    "nativeHttp": "native-httpapi-on-derived-source-corpus",
+    "processRestart": "GRACEFUL_RESTART_QUALIFIED",
+    "originalIntent": {
+      "operationId": "1fd323d0-4ac6-425b-a250-5b9036532fb4",
+      "preparedDigest": "ee5aff160df94e14569c4fa4b4c57edb54029e67f46f7ab3d938a308e1d60610",
+      "destination": "worktree",
+      "start": false
+    },
+    "originalReceipt": {
+      "operationId": "1fd323d0-4ac6-425b-a250-5b9036532fb4",
+      "preparedDigest": "ee5aff160df94e14569c4fa4b4c57edb54029e67f46f7ab3d938a308e1d60610",
+      "kind": "ownership",
+      "state": "materialized",
+      "sessionId": null,
+      "messageId": null,
+      "started": false,
+      "paths": [
+        ".orchestra/skills/own/cGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHM/SKILL.md",
+        ".orchestra/skills/own/OWN-COVERAGE.json",
+        "OWN-SNAPSHOT.json"
+      ],
+      "reason": null,
+      "recordedAt": "2026-12-05T02:41:03.348Z"
+    },
+    "fileNames": [
+      "SKILL.md",
+      "OWN-COVERAGE.json",
+      "OWN-SNAPSHOT.json"
+    ],
+    "initialHostCounts": {
+      "prepare": 1,
+      "execute": 1,
+      "operationReads": 2,
+      "activityReads": 2,
+      "sessionMutations": 0
+    },
+    "readbackMatchesWrittenBytes": true,
+    "recoveryBytesAndStatsUnchanged": true,
+    "restartBytesAndStatsUnchanged": true,
+    "discardBytesAndStatsUnchanged": true,
+    "requestPreviewReceiptUnchangedAfterRestart": true,
+    "reseeded": false,
+    "sameOperationRetained": true,
+    "newPrepareRequestsAfterRestart": 0,
+    "newExecuteRequestsAfterRestart": 0,
+    "newPrepareRequestsOnDiscard": 0,
+    "newExecuteRequestsOnDiscard": 0,
+    "finalHostCounts": {
+      "prepare": 0,
+      "execute": 0,
+      "operationReads": 1,
+      "activityReads": 1,
+      "sessionMutations": 0
+    },
+    "pageErrors": [],
+    "receiptIdentityControls": {
+      "keyboardEnterOpensAndClosesFullDestinations": true,
+      "fullDestinationAndOperationIdViewportAssertionsPassed": true,
+      "copyControlsVisibleAndFocusable": true,
+      "clipboardRoundTrip": "NOT_COLLECTED_BY_NATIVE_LANE",
+      "basis": "Passed current atlas-ownership-native.spec.ts reviewReceiptDetails in initial, browser recovery and host restart states; full identity details are closed in final PNG."
+    },
+    "limits": [
+      "Automation on an isolated source corpus; not installed Desktop or live owner data",
+      "The later file edit is a test control, not a human session",
+      "Host recovery covers one graceful isolated process restart; crash and power-loss recovery are not covered",
+      "Captures have no geometry audit or human visual acceptance",
+      "Local materialization does not qualify Git publication or agent delivery"
+    ]
+  },
+  "coldOwn": {
+    "responseState": "ok",
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "responseSha256": "e98ea2bb7c6976e98b4b185f44547c4b034ab674122b85cef7f8ef5eb6c2c37b",
+    "readRefusal": null,
+    "owner": "",
+    "invariants": 0,
+    "gotchas": 0,
+    "memory": null,
+    "dependents": 0,
+    "dependencies": 0,
+    "grounding": {
+      "source": "tree"
+    },
+    "shapeContentsCount": 20,
+    "note": "No declared owner, invariants, gotchas, memory or edges in this read. Shape contents and drill pointers are present; the entire pack is not empty.",
+    "originDisclosure": {
+      "openedAndClosedWithEnter": true,
+      "fullUnitVisibleAndExact": true,
+      "basis": "Assertions in passed current atlas-native-finding.spec.ts; this disclosure interaction is keyboard based, while the complete journey also uses pointer actions."
+    },
+    "readQualification": "COLD_NATIVE_PREPARATION_ONLY",
+    "performanceAcceptance": "NOT_GRANTED"
+  },
+  "projectSwitch": {
+    "state": "COMPLETED",
+    "previousIntent": {
+      "operationId": "c9294b73-6844-4f48-956d-0a8491af8d30",
+      "preparedDigest": "eb6328db1f123764ecac1777253c26fac3c10a9bca9231686dbd795dc9f3d8d3",
+      "destination": "worktree",
+      "start": false
+    },
+    "nativeRefusal": {
+      "location": {
+        "directory": "/tmp/atlas-ownership-native-Wl7Q0y/project-a",
+        "project": {
+          "id": "f4474d5aa976da2fdac374beb745e7a0941c6b7e",
+          "directory": "/tmp/atlas-ownership-native-Wl7Q0y/project-a"
+        }
+      },
+      "data": {
+        "state": "blocked",
+        "reason": "preparation-unavailable",
+        "details": []
+      }
+    },
+    "responseSha256": "9e8ff9023a093d86ad7f31ef90474282f07ae94cbeea54317f0e25807bf2989f",
+    "selectedProjectId": "73f5225d8a765257bafad8634cac51f4e37b68b2",
+    "selectedManifestId": "4b4356915588ffb3fc4cf41956828f7fad6bef1f313a69a8011878220d5110a5",
+    "selectedPreparedDigest": "e766d988398fc49d22f45a9b81a8ede0ec3e67de84cc9c62ff6f7ad557018c7c",
+    "selectedUrl": "http://127.0.0.1:46455/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=4b4356915588ffb3fc4cf41956828f7fad6bef1f313a69a8011878220d5110a5&preparationOpen=1",
+    "navigationPreserved": true,
+    "secondProjectExecuteRequests": 0,
+    "noGeneratedFiles": true,
+    "controlRestored": true,
+    "hostsClosed": true,
+    "pageErrors": []
+  },
+  "cleanup": {
+    "native": "completed",
+    "evaluationStore": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyNewProjectionRemoved": true
+    },
+    "ownershipServerClosed": true,
+    "projectSwitchServersClosed": true,
+    "workflowCleanupJobConclusion": "success"
+  },
+  "omni": {
+    "binarySetup": "success",
+    "nonceSetup": "success",
+    "control": "suite",
+    "positiveControlVerdict": "NOT_SEPARATELY_ASSERTED_BY_THIS_LANE",
+    "note": "Setup success is not a separate Omni product qualification."
+  },
+  "visualReview": {
+    "note": "visual-review.md",
+    "viewedOriginals": [
+      "atlas-own-native-confirmed-discard-explained.png",
+      "atlas-t1-c01-purpose-fallback.png",
+      "atlas-t2-section-ownership-binding.png",
+      "atlas-t2-section-ownership-chain.png",
+      "atlas-t2-ownership-implementation-source.png",
+      "atlas-t2-ownership-rendered-evaluation.png"
+    ],
+    "kind": "agent visual inspection of recorded PNGs",
+    "humanAcceptance": "NOT_GRANTED",
+    "expandedIdentityComputedFontSize": "NOT_COLLECTED",
+    "newNativeProductDefectObserved": false
+  },
+  "limits": [
+    "Automated isolated native or derived corpora, not production data or installed Desktop.",
+    "T1/T2 individual task outcomes and times remain NOT_VERIFIABLE. Automation durations are not participant task times. No 4/5 threshold or 240-second outcome is inferred.",
+    "Current source bindings attest literal imports and JSX/calls in the selected working tree, not historical bytes, the running bundle or a backend call chain.",
+    "Native PASS does not change C5 UI failures or any prior failed lane.",
+    "Screenshot dimensions are recorded; these captures do not supply a full first-viewport geometry or computed-font audit. Targeted full-destination and operation-ID viewport assertions passed in the native test.",
+    "No local product, test, build, typecheck, generator or browser execution was performed during qualification. Read-only MCP metadata/artifact retrieval and local data inspection only."
+  ],
+  "taskAcceptance": {
+    "T1": "NOT_VERIFIABLE",
+    "T2": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null
+  }
+}

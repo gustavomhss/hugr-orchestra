@@ -1,0 +1,1005 @@
+{
+  "kind": "artifact-data-verification-only",
+  "snapshot": "9d28a5af34d90da77d37aeaa05b18c653e5353d2",
+  "checks": [
+    {
+      "check": "selected exact three requested files",
+      "passed": true
+    },
+    {
+      "check": "executed exact three requested files",
+      "passed": true
+    },
+    {
+      "check": "runtime three passes with one result and retry zero",
+      "passed": true
+    },
+    {
+      "check": "runtime stats no skip flaky failure",
+      "passed": true
+    },
+    {
+      "check": "stability clean admitted 3 executed 3 attempts no retries",
+      "passed": true
+    },
+    {
+      "check": "stability identity matches current run",
+      "passed": true
+    },
+    {
+      "check": "production build one worker retry zero repeat one",
+      "passed": true
+    },
+    {
+      "check": "runtime commit matches exact snapshot",
+      "passed": true
+    },
+    {
+      "check": "run completed success first push attempt exact snapshot",
+      "passed": true
+    },
+    {
+      "check": "test and cleanup jobs succeeded",
+      "passed": true
+    },
+    {
+      "check": "snapshot product delta only normalized request",
+      "passed": true
+    },
+    {
+      "check": "checkout recorded exact snapshot",
+      "passed": true
+    },
+    {
+      "check": "runner log contains actual count and fixed execution flags",
+      "passed": true
+    },
+    {
+      "check": "log bytes and digest job-145509109965.log",
+      "passed": true
+    },
+    {
+      "check": "log bytes and digest job-145512757167-cleanup.log",
+      "passed": true
+    },
+    {
+      "check": "full ZIP GitHub digest and size",
+      "passed": true
+    },
+    {
+      "check": "safe extraction recorded",
+      "passed": true
+    },
+    {
+      "check": "extracted member test-ci-evidence/benchmark-runtime.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member test-ci-evidence/playwright-runtime.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member test-ci-evidence/playwright-selection.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member test-ci-evidence/request.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-process-exit.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-receipt.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-t2-preparation.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-0-chapter-route.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-1-atlas.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-2-workspace.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-3-workspace-content.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-4-ownership-document.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-5-model.ts.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-c01-purpose-fallback.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-clean-start.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-source-c01-atlas.ts.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-native-own.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-native-snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-implementation-source.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-native-relation.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-rendered-evaluation.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-route-source.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-screen-registration.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-binding.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-chain.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-0-chapter-route.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-1-atlas.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-2-workspace.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-3-workspace-content.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-4-ownership-document.tsx.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-stimulus-candidate.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-log-d13317481b047bd13595f42dd8061386d0bec400.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-process-exit-107c09c34bfc1cf605514b02b7eae85c16cfa42a.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-receipt-1dcdf220beada508b739623ca9c232f2273e2a2f.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-0-chapter-route-tsx-txt-e6ce322ceb9cd868d7b82dca7898e68733515a41.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-t2-preparation-26657e8f01bed4bf61b45859995c260a20724d82.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-1-atlas-tsx-txt-860efe74d559f6382eb0d0ed2e71bdd7df994031.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-2-workspace-tsx-txt-7964a2cb0e1323308552c6cb4a819835e0b2cbbd.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-3-workspace-content-tsx-txt-2c478b7f7fe083468fa2e180741b8b54ce1854ae.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-4-ownership-document-tsx-txt-c15907cbd618e06e6cb18d0bde04949456121dfd.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-5-model-ts-txt-034a86413a41c96b6501446fe713507c08e64da0.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t1-c01-purpose-fallback-png-f37cc145976ed7bc12a8b3097e1104fa1b6779be.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t1-clean-start-png-9fac0a74a048a182ea491d449594c7d59b2d704c.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t1-source-c01-atlas-ts-txt-138aaed48ed6a3dd77f183f75309a081c1e1b714.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-native-own-0c8fb1b146d8499ef86ad5919727647d50fe82c2.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-native-snapshot-77008377ebde2a9aa8840dd941507368994bee0b.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-implementation-source-png-d95a4a0ddf9ad39eccc57c9f16832e671892b277.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-native-relation-png-de3928f111bbe3dceb2aee544f2a01c053d1dadb.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-rendered-evaluation-png-12e21b565ab639ed90aa0167f194c51c930fa71e.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-route-source-png-0c4c642e8009cab642072986e621a1278cf31e73.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-screen-registration-png-7ec393a459d6438a53e1c4311b6885c1549b4abc.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-section-ownership-binding-png-6d83b0e08469395e45de2f383f20ced73960f517.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-section-ownership-chain-png-1589befb275e72f60a19a09775a63cf5e61e50be.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-0-chapter-route-tsx-txt-0fd90214aadcc077ec72e4bf864a2320e08950be.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-1-atlas-tsx-txt-8e62d7cc724c0d546f7184f09bcc213763342ab5.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-2-workspace-tsx-txt-37201b81d554210d16d05d132abb5b9221794da1.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-3-workspace-content-tsx-txt-cf18712a771c756962b8e561cac7c69cbc4fba78.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-4-ownership-document-tsx-txt-753a7bdfd50fcb6bfead6f268a1ad85f85b05716.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-stimulus-candidate-png-a65be6d839e9e7ba05cf3ca802f2b76408543020.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-journey.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-selected-project-after-late-response.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-selected-project-before-late-response.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-a.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-b.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-a.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-b.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-native-project-switch-journey-2bdf2ba934cb7324035a87143d3ee0d02b5b9c6f.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-native-project-switch-selected-project-after-late-response-png-76be21464e46c99e7066d5e102d0d1085f11ad3a.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-native-project-switch-selected-project-before-late-response-png-0c069cf68685c6a76daedaae220dd3899dcc4e68.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-log-project-a-dfca3c531206cb0f05a445e132be83871626c6b0.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-log-project-b-1c024892628bc8a3f9f8203c920031f4723b9771.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-project-a-af64ab20caddd2733bb6795b7dce06fe3cdfd73a.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-project-b-67c1c8142efe2ebc25164db68b8cab47067e396d.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-lifecycle-project-a-e580a332b56b458426b7927bb00153d5ea827248.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-lifecycle-project-b-3c653ff08f663140ccea33bb765907f456147be2.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-process-initial-project-a-f99c00dc52aaab70db1f1b2bc4aeb1a2369d9279.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-process-initial-project-b-060572f66b93119914801b2a891325dba6446d0f.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-confirmed-discard-explained.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-restarted-host-historical-recovery.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-initial.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-restart.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-activity-receipt-png-5ee6c6617e0e1755a06d725423f482e1367f1280.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-confirmed-discard-explained-png-3e455d76fa97e67f9e15331d90b2f06b3de207a2.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-files-materialized-png-651acc10329a6eb90262d8b9e4dc63d02b5a25bf.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-restarted-host-historical-recovery-png-7ab47b96e25071943a43505740d66e41f3f225a1.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-historical-recovery-png-ea32d94abd2740528c8122095a09c2a1f92d5586.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-reviewed-preview-png-ec66889d52c5110293f6fbecb6bfd04066eaaaef.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-153a75486332e8bb6c9c404b9366b017cba370bd.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-log-327cbe25a5fdc48ea362d16cd749809eee7ea364.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-log-restart-58140dedf7b8dcc646662b08c5246b873b07b665.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-restart-a343ce2a816d25ed09388e91bbf2e3d6d17f873c.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-journey-922961b886c9dbe6310e60f44f9f507b59d5b2b2.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-lifecycle-267bfbdc9de7f1f31a80862df832497bcdd2f59e.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-process-initial-22713f9550f2ec2cac7ba7b11ac94270a6464d04.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-process-restart-603455c8eadafb6b6e30b6cbb677426076e05cdb.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/test-results/stability.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/01ba52df172990d8b76631d552cf0fc5b3636560.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/0e96c61b08fda5029d4f6adbc8bd5f973c5e3246.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/16f13cb99541db54613312a74b498fcea740e7f1.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/19244f6ad8bcaa55a0c17643d796afe5c2927762.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/19a4fd70d79e945a25f1070403616804c0e7caad.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/2098c0988f20b4b0b19d1b0eee32b5a24e886f69.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/233f23ce4f7c1370ac7b1ad9e2a6a8d25f8c3931.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/29f40e1cb429e9b7e3031ed7ee149db4583825e5.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/2d1507ca0f032ecc1d689efbaadc9a16b64e3e8e.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/32b408710e6ab26f128e55b4e93f04539932b20c.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/43d3c8591543d4a8d1713b4963df30c24fb8cc7d.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/43e58f8a00960994805078d6bab1b78f7c0ae2f8.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/4b7ff66b900d8c8e5b63ac7ea53911b62e93d3c9.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/4b689c7e84aeeda1eb54da8af40454ecace324f3.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/4cfa2f5cf26f92043533ac68628113a6a61ddd2e.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/4dd7a77ff9a7cfce813f5f7d401c21fd81ab1f00.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/58ae6f36356ec08bf658fb7346f6b92eee4527ae.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/5c89f1ffd1c86039b206de8dbe08ad5f0f9f4ebb.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/62948925385c4b8528684f7966c1978525da148a.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/62d6b597ec9205a21495ac4ccd28f7ed1bfbd72e.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/6ccc3e99c8f3d140b5170dc5347e5abff499cd41.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/71af6ad876304c9efe225ff3efdc14ce9ef494b5.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/74325279419c784d18a65d0f7bef82ba5cafc406.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/765529832450d751a8220ef150ce776bd9096016.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/7f53e4a4ab70b5bf0fd13e74d4f595154bfbccd6.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/773b1d1a83ae8a53b0ecdac6073c939831c739a6.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/7fc08257e21cedbe99bebb425e47cc84160d286e.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/833c158ac5fbe06431ce49f7f91a4ee3a71f8eca.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/83b9bf22beca5922701c1efa0d283f0aa05ff5f9.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/869085c56af0a2bdb0003f3c3a4b20668da46f76.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/8552d8ec3fe7bf719e22c3dcaea19ae10b9ac4fc.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/86964f00648900a2124c1a5bdc69e4832b5b2d09.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/95341770dc6796d18a8b89705522bd512cf3d1d6.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/a5e7fd1d5855f28caa51662dda9cb15f46da4523.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/af7314359c24184581df6876d9a129995807e189.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/c36fec4beebae4c9c8634ca8a45d75416ba4bd38.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/c573e7a5b25be48a243737fee2976955162162b5.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/ca5751623a7d6e936ac5ea7ff76c5564e31fb51c.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/cb5f43a23e62f78e521843083d2683ae7683778f.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/cdc97ce36689171fbb03a567c43e7b00e428c7f5.log",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/d645bf0290c3445265ebd5b82f6b7ff092a1f7bd.txt",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/ea505f62308a76a30f19b085e810ba0721a1e48d.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/efb56484b9df78a653ad1e59d4b0756841fcaa05.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/f37f05d0c2a961422a7b3f705f88be9f1f093297.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/fc0f91d0b233738c234bda683091a3c6536e6b81.json",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/data/fd6cbc5879ed0b70d2f4aa7fdd74bca45889f232.png",
+      "passed": true
+    },
+    {
+      "check": "extracted member packages/app-shell/e2e/playwright-report/index.html",
+      "passed": true
+    },
+    {
+      "check": "18 unique original PNGs",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t1-c01-purpose-fallback.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t1-clean-start.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-ownership-implementation-source.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-ownership-native-relation.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-ownership-rendered-evaluation.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-ownership-route-source.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-screen-registration.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-section-ownership-binding.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-section-ownership-chain.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-t2-stimulus-candidate.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-native-project-switch-selected-project-after-late-response.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-native-project-switch-selected-project-before-late-response.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-own-native-activity-receipt.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-own-native-confirmed-discard-explained.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-own-native-files-materialized.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-own-native-historical-recovery.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-own-native-restarted-host-historical-recovery.png",
+      "passed": true
+    },
+    {
+      "check": "PNG index atlas-own-native-reviewed-preview.png",
+      "passed": true
+    },
+    {
+      "check": "all journey revisions match C5 snapshot",
+      "passed": true
+    },
+    {
+      "check": "native finding technical proof completed no errors",
+      "passed": true
+    },
+    {
+      "check": "native evaluation original store tracked sources preserved",
+      "passed": true
+    },
+    {
+      "check": "cold own current read successful no refusal",
+      "passed": true
+    },
+    {
+      "check": "cold own declared owner rules memory and edges absent",
+      "passed": true
+    },
+    {
+      "check": "cold own response exact bytes",
+      "passed": true
+    },
+    {
+      "check": "purpose fallback honest and source bytes intact",
+      "passed": true
+    },
+    {
+      "check": "native materialization completed no synthetic response",
+      "passed": true
+    },
+    {
+      "check": "original intent receipt identity destination and three paths",
+      "passed": true
+    },
+    {
+      "check": "readback units match original written bytes",
+      "passed": true
+    },
+    {
+      "check": "initial host one prepare one execute zero session mutations",
+      "passed": true
+    },
+    {
+      "check": "recovery historical preview and every byte stat unchanged",
+      "passed": true
+    },
+    {
+      "check": "graceful restart same request preview receipt no reseed",
+      "passed": true
+    },
+    {
+      "check": "restart every byte stat unchanged zero new prepare execute",
+      "passed": true
+    },
+    {
+      "check": "discard only removes preview no file byte stat changes or posts",
+      "passed": true
+    },
+    {
+      "check": "same operation preserved through recovery restart discard",
+      "passed": true
+    },
+    {
+      "check": "final host zero prepare execute session changes closed",
+      "passed": true
+    },
+    {
+      "check": "project switch navigation and preparation preserved zero second execute",
+      "passed": true
+    },
+    {
+      "check": "both project switch hosts closed with no observation errors",
+      "passed": true
+    },
+    {
+      "check": "refusal retained as native preparation unavailable",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-ownership-rendered-evaluation.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-section-ownership-binding.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-section-ownership-chain.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-screen-registration.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-ownership-route-source.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-ownership-native-relation.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-ownership-implementation-source.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t1-clean-start.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t1-c01-purpose-fallback.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-t2-stimulus-candidate.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-own-native-reviewed-preview.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-own-native-files-materialized.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-own-native-activity-receipt.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-own-native-historical-recovery.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-own-native-restarted-host-historical-recovery.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-own-native-confirmed-discard-explained.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-native-project-switch-selected-project-before-late-response.png",
+      "passed": true
+    },
+    {
+      "check": "capture receipt hash atlas-native-project-switch-selected-project-after-late-response.png",
+      "passed": true
+    },
+    {
+      "check": "all original PNGs covered by current journey receipts",
+      "passed": true
+    },
+    {
+      "check": "remote source exact snapshot packages/app-shell/src/orchestra/chapter-route.tsx",
+      "passed": true
+    },
+    {
+      "check": "section source exact bytes packages/app-shell/src/orchestra/chapter-route.tsx",
+      "passed": true
+    },
+    {
+      "check": "traversed source bytes packages/app-shell/src/orchestra/chapter-route.tsx",
+      "passed": true
+    },
+    {
+      "check": "remote source exact snapshot packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "passed": true
+    },
+    {
+      "check": "section source exact bytes packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "passed": true
+    },
+    {
+      "check": "traversed source bytes packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "passed": true
+    },
+    {
+      "check": "section source exact bytes packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "passed": true
+    },
+    {
+      "check": "traversed source bytes packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "passed": true
+    },
+    {
+      "check": "section source exact bytes packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "passed": true
+    },
+    {
+      "check": "traversed source bytes packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "passed": true
+    },
+    {
+      "check": "section source exact bytes packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "passed": true
+    },
+    {
+      "check": "traversed source bytes packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "passed": true
+    },
+    {
+      "check": "section source exact bytes packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "passed": true
+    },
+    {
+      "check": "section source count six",
+      "passed": true
+    },
+    {
+      "check": "section chain actual renderer current working tree",
+      "passed": true
+    }
+  ],
+  "checkCount": 249,
+  "failed": [],
+  "productCodeExecutedLocally": false
+}

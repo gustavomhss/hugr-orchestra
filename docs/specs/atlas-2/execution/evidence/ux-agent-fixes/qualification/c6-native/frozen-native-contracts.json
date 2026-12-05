@@ -1,0 +1,24 @@
+{
+  "source": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "snapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+      "bytes": 26211,
+      "sha256": "5a192afd7414b8dea1456b12742d015950f0c20ef38ff1c99d0a6691ef38edb5",
+      "byteEqualToC5": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-project-switch.spec.ts",
+      "bytes": 14812,
+      "sha256": "113476266ed4825eda743b33da430b9fd61fe0ed24a78d5cb665f8e34943603f",
+      "byteEqualToC5": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+      "bytes": 43771,
+      "sha256": "aaba5802882690b80d911c98b8f74b3eb2b8cb59171ff13f3a249e6c1134a1e1",
+      "byteEqualToC5": true
+    }
+  ]
+}

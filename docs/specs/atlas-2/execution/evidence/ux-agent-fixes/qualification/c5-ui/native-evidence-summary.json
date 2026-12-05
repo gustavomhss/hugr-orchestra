@@ -1,0 +1,41 @@
+{
+  "attachment": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/attachments/Atlas-native-corpus-and-capture-provenance-9153a5cb302122ad7721ba7be1cea4f12915efe5.json",
+  "automatedCapture": "PASS",
+  "visualReview": "PENDING",
+  "baseGate": "PENDING",
+  "kind": "native-integration-on-derived-source-corpus",
+  "productionStore": false,
+  "sourceRevision": "994b780f48312539087014d8cad137b6104120f6",
+  "sourceTree": "0ce99eefe02142c46c0498a9e0ef4e1e3bf7e2d1",
+  "sourceFileCount": 11,
+  "captureCount": 12,
+  "panelCaptureCount": 2,
+  "sourceJourney": {
+    "factKey": "0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6",
+    "manifestId": "931dc505f4d71eea153ae3f48727c379ac6aaa7baece29889d5c1070ed40368b",
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+    "method": "Native fact detail to SourceLink reference, revision/sourceRead/manifest validation, then close and restore the same selection and scope",
+    "completedVariants": [
+      {
+        "width": 1440,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "theme": "dark"
+      },
+      {
+        "width": 1024,
+        "theme": "light"
+      },
+      {
+        "width": 1024,
+        "theme": "dark"
+      }
+    ],
+    "limit": "No current-file-content read; the bridge supports native Atlas reads only"
+  },
+  "layoutExperiments": 4,
+  "browserErrors": []
+}

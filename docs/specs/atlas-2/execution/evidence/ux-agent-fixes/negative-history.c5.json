@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 2,
+  "purpose": "C5 failed intermediate stage. Evidence completes the same attempt; no recorded attempt is removed. Original eight-record history remains byte-preserved.",
+  "records": [
+    {
+      "lane": "c5-ui",
+      "source": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+      "snapshot": "994b780f48312539087014d8cad137b6104120f6",
+      "run": {
+        "id": 47467879136,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467879136",
+        "conclusion": "failure"
+      },
+      "status": "FAIL",
+      "counts": {
+        "selectedSpecs": 23,
+        "selectedCases": 57,
+        "executed": 57,
+        "passed": 50,
+        "failed": 7,
+        "skipped": 0,
+        "flaky": 0,
+        "retried": 0
+      },
+      "diagnosis": {
+        "status": "DOCUMENTED_FROM_RECORDED_EVIDENCE",
+        "executedFailures": 7,
+        "groups": [
+          {
+            "cases": 2,
+            "kind": "PRODUCT_FOCUS",
+            "scope": "Map relation at 1440 light/dark",
+            "evidence": {
+              "cases": 2,
+              "variants": [
+                "1440/light",
+                "1440/dark"
+              ],
+              "failure": "Relation inspector not opened after Enter",
+              "cause": "Geometry measurement replaces edge objects used as keyed For items, remounting the focused SVG connector. The1440light trace marker disappears while path y coordinates move by-111, matching lane scrollTop111; selected object URL remains and no relation is selected.",
+              "confidence": "Direct trace observation plus source mechanism; C6 repair remains unqualified until remote CI."
+            }
+          },
+          {
+            "cases": 4,
+            "kind": "HELPER_RELATION_CONTRACT",
+            "scope": "Map relations at 1024/390 light/dark",
+            "evidence": {
+              "cases": 4,
+              "variants": [
+                "1024/light",
+                "1024/dark",
+                "390/light",
+                "390/dark"
+              ],
+              "failure": "New expectation requires object=anchor after opening relation; actual is null",
+              "cause": "Existing C4/C5 onSelectRelation sets relation and clears object. This is an assertion mismatch; selection handler must remain unchanged."
+            }
+          },
+          {
+            "cases": 1,
+            "kind": "HELPER_MEMORY_DISCLOSURE",
+            "scope": "Memory record origin",
+            "findingId": "4466ec74b6fd6b231d23-94d3a68bbcc199d2337c",
+            "observed": "The existing assertion expected a full source path visible after opening only the outer disclosure; the path remained in the closed nested identity disclosure.",
+            "evidence": "qualification/c5-ui/qualification.json"
+          }
+        ],
+        "additionalImpactHelperChange": {
+          "executedFailure": false,
+          "additionalFailureCount": 0,
+          "basis": "implementation/c6-impact-helper-handoff.md"
+        },
+        "originalFailureEvidence": "qualification/c5-ui/failure-evidence.json",
+        "originalRelationDiagnosis": "qualification/c5-ui/relation-failure-diagnosis.json"
+      },
+      "diagnosisStatus": "DOCUMENTED",
+      "jobs": [
+        {
+          "id": 145509091917,
+          "name": "test (ubuntu-24.04)",
+          "conclusion": "failure",
+          "failedSteps": [
+            "Run tests"
+          ]
+        },
+        {
+          "id": 145511074383,
+          "name": "cleanup",
+          "conclusion": "success",
+          "failedSteps": []
+        }
+      ],
+      "artifact": {
+        "id": 15910695748,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910695748",
+        "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910695748/zip",
+        "sha256": "6f71cdd9efda05e379d59b99e11a4521e51f904398bced18667c82fe50b83894",
+        "bytes": 148103287,
+        "zipIncluded": false,
+        "verification": "qualification/c5-ui/zip-verification.json",
+        "verified": true
+      },
+      "failureEvidenceIndex": [
+        {
+          "errorContextMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/error-context.md",
+          "errorContextSha256": "7b95f77439daeaddb60551319be2f10cbd60afeeb5002ebd6a5a7a37922c8a3a",
+          "traceMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/trace.zip",
+          "traceSha256": "67794793090ebf5d4ced03a35995e208ae21c4973672c551696fefff0c6f7839",
+          "screens": [
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-home-390-light-png-d91d1d0459c05b973842119e3604470010c6cc03.png",
+              "sha256": "e2184090fe378920b4c01a2c79820f1c80acdb354f41c52710b379c71579f4d6",
+              "width": 390,
+              "height": 900,
+              "bytes": 71846
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-selection-390-light-png-fcf8b997b353c46dfc415289c1a15abd3bc65223.png",
+              "sha256": "9f8faa5d412feec73956a4641b15ce56ca8b6eb09627442ebdf1ae9c591c826e",
+              "width": 390,
+              "height": 900,
+              "bytes": 65332
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-list-390-light-png-71276c7f296f316d054d0376cca6bbe5caaeee1c.png",
+              "sha256": "d5052815bcc1279472ee603bd1bba6b83adab0c5f5337686d79bd1ec95af74e0",
+              "width": 390,
+              "height": 900,
+              "bytes": 65264
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-ff0ab985c743b11a29d97475bf4bc24a16ffdcea.png",
+              "sha256": "654a7a1bf00c89a0805f4501df7d0dcf51dad6d04e8996fa16c86b6427becf97",
+              "width": 390,
+              "height": 900,
+              "bytes": 68714
+            }
+          ]
+        },
+        {
+          "errorContextMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/error-context.md",
+          "errorContextSha256": "43412c0e4ef136d4a41210f21f3e95e2c036b763c0cc7704e71fcf1f2e17299f",
+          "traceMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/trace.zip",
+          "traceSha256": "fb163428549d8d14d91583ac02541d21bb18e424ae25e484cf8c0e767fa6f187",
+          "screens": [
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-home-1440-light-png-76c139204933db610ef0539afdd5d5df2a5ac427.png",
+              "sha256": "f517b4aaa8e68f566bebb8d25e95cf5ff74a3e9d8d935a52898ed6c4aad02105",
+              "width": 1440,
+              "height": 900,
+              "bytes": 314231
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-selection-1440-light-png-a1e6a8781c65967631b1aeeea68745f9f67c7e3f.png",
+              "sha256": "88166e1f0becd8ae8b586df51e432e4a9717560de756c1d765729e7915f49056",
+              "width": 1440,
+              "height": 900,
+              "bytes": 326276
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-list-1440-light-png-4430d1bd432ee1e106813421247ce896503ef0fb.png",
+              "sha256": "d9ee23a94d07ab0ac07db229cb38b2444f098b1be7d66914580d8d96afb67747",
+              "width": 1440,
+              "height": 900,
+              "bytes": 314114
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-dad242198bf2670045db586b0a7246ff59eafdd1.png",
+              "sha256": "f7bcd1170e4ec694734f8e764aa0ca639343aa64c0bb9abd53db8fe8cbc1bf94",
+              "width": 1440,
+              "height": 900,
+              "bytes": 326880
+            }
+          ]
+        },
+        {
+          "errorContextMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/error-context.md",
+          "errorContextSha256": "d8f474aaf98a1a4767b76cc5f1d49747f1c3dc7bafa32e537885a49da146cf86",
+          "traceMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/trace.zip",
+          "traceSha256": "fbd65b3d0d57473a9c63e6b13344c019952b1dde9d795e5dc835473f35a61122",
+          "screens": [
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-home-1440-dark-png-54988786aa1550f568abf72b599b720fde203ed3.png",
+              "sha256": "c7ca4a6dd47bb0e4bf70ad300ded99f740b6f33fc9448494ff0311eeea5ec260",
+              "width": 1440,
+              "height": 900,
+              "bytes": 296829
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-selection-1440-dark-png-09be49c6824381f661bf90135dd97a1c56c2044d.png",
+              "sha256": "a5772f8ed0daa2725e0d1750d0aa359950471aa3fb48b610c05820e2684e0322",
+              "width": 1440,
+              "height": 900,
+              "bytes": 311846
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-list-1440-dark-png-7dfa9b4bdfdad98ec34179e274d11d4fccb464b8.png",
+              "sha256": "8330911f1f3295c5d675712d98a24bf82c7265d2da4080893e948465ebaef9c7",
+              "width": 1440,
+              "height": 900,
+              "bytes": 298600
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-8356f970cec6636d92732450f4b0ad017cf32261.png",
+              "sha256": "7e369020a6cda451923cfe33aa799ff3c3539d00da47a43997a2c540ee96dd14",
+              "width": 1440,
+              "height": 900,
+              "bytes": 311485
+            }
+          ]
+        },
+        {
+          "errorContextMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/error-context.md",
+          "errorContextSha256": "b4ea822211135d4f290b35fe53e906103e3eb7b4f87d37cc625c0d36f97e31b4",
+          "traceMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/trace.zip",
+          "traceSha256": "0825be4e34f8c08d876ba65782296042c7dbea590d95de17f2e8408efeba87c4",
+          "screens": [
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-home-390-dark-png-0b33270a57b88c092a947db10f7595c8a159f77f.png",
+              "sha256": "461891d2260fc6c72328701cc56a214444ef26e5e3b199c07e15d6acc64b3f2e",
+              "width": 390,
+              "height": 900,
+              "bytes": 71235
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-selection-390-dark-png-bc635733fc264809ad295acbb83f0f53e041d568.png",
+              "sha256": "341f6f2c0e564fd5a57c8b131dad2ef4bc6f51b37805e08d89e89f49a61a6d86",
+              "width": 390,
+              "height": 900,
+              "bytes": 65135
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-list-390-dark-png-691f1d2cf802dabff62b7e61046cdbeb1ace2809.png",
+              "sha256": "1d96d18beb3a995c7bb75d074d7238eae981804b3a8307c4c94c0331bf98e1e5",
+              "width": 390,
+              "height": 900,
+              "bytes": 65362
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-b164f9b17f2220f667386eed02cdcfff5624ec1b.png",
+              "sha256": "2ec0c56a7eda4eb9ec8f6d4efa561df0607b138f2f856b8f638e2d682de02060",
+              "width": 390,
+              "height": 900,
+              "bytes": 69071
+            }
+          ]
+        },
+        {
+          "errorContextMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/error-context.md",
+          "errorContextSha256": "4b9a1e89bd6265d56f0a6c3612e80b4a5b37c6547f628c4c8f3a114e9126ce35",
+          "traceMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/trace.zip",
+          "traceSha256": "fb53420cf9361881e376b6587e57a414f6c05599932ba5e09a8d739b7eaf3212",
+          "screens": [
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-home-1024-dark-png-baf5efc08cf5fa2ce8075c877a1ecd7ed76be4fc.png",
+              "sha256": "b33e4504a8952f9da7f5b2bb5164e04751c2074a665138aa1e24138ebc867a18",
+              "width": 1024,
+              "height": 900,
+              "bytes": 218128
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-selection-1024-dark-png-bc6d073e96d8e06c7f5d7757a2db50bc18f41757.png",
+              "sha256": "b8b5fe3290308ed2e70c16df2fad7885507448338afb3e315eeaae855531ec50",
+              "width": 1024,
+              "height": 900,
+              "bytes": 234002
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-list-1024-dark-png-45aa461bfec75975bdf7657a39566860aa1284ca.png",
+              "sha256": "bdcb1e5d03b3d5e0214f97dea61525a6707698f44c31c9ab528762da0be4f251",
+              "width": 1024,
+              "height": 900,
+              "bytes": 197838
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-88e2a26e48fe4b2b2a11859685fe2eda81034776.png",
+              "sha256": "8768a8bdde0a969092d572bcef030533ce44139a035ed3fbf80ac302d9366c7a",
+              "width": 1024,
+              "height": 900,
+              "bytes": 235168
+            }
+          ]
+        },
+        {
+          "errorContextMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/error-context.md",
+          "errorContextSha256": "e8835d79b6f57c7aa81e1be28e2c6913518802e9a4f92fbe5c75072faf729398",
+          "traceMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/trace.zip",
+          "traceSha256": "4dd0f7ac9f4e1f49c2686c5a37e0c20d155bc30e5ae53042c15411d4b316ae7e",
+          "screens": [
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-home-1024-light-png-43b061762eef87e65b8793f8dcd9b0fbe8b46064.png",
+              "sha256": "d44a13fd6fce53e0279d1ec78f62ba0c36ebc818a3b4e6bb927a5144ee38b821",
+              "width": 1024,
+              "height": 900,
+              "bytes": 227924
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-selection-1024-light-png-f9abb0f386f5af6e28216bd44daa4698a468050e.png",
+              "sha256": "83aba4ddcd2a197a5701a205a4ba4824d839ba5b2759852d377b46166d8b28fe",
+              "width": 1024,
+              "height": 900,
+              "bytes": 242223
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-list-1024-light-png-0b3d6f55004e417a4c9f3ded43cb51c8a64cd9dd.png",
+              "sha256": "f8fe8363c2f8b2d3a34a7217b5526c026b642b3697ff802ec07a12364f3868ae",
+              "width": 1024,
+              "height": 900,
+              "bytes": 205280
+            },
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-031346097edb52a6a55d0b27c91d003cccbf7d1d.png",
+              "sha256": "d079288ca597838011f3e493e37ec798d20867ef4b33e022e1291ef1ce53cfa1",
+              "width": 1024,
+              "height": 900,
+              "bytes": 243328
+            }
+          ]
+        },
+        {
+          "errorContextMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/error-context.md",
+          "errorContextSha256": "d913089c01a11ac52a81188caf67728db8cc22aee56519809193d8cd8ebb4382",
+          "traceMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/trace.zip",
+          "traceSha256": "83de89ac7fd4912e80e75b923d6e3560cdc72239f9bc110a3c7257bbd6bcc9b4",
+          "screens": [
+            {
+              "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/attachments/Atlas-incomplete-synthetic-journey-e2beaea78493708c2d4e3a6d90e88350f296ac7f.png",
+              "sha256": "f154ea94cce9e1176a75c00483f288265600a69fff1a85bde14424d148e7938c",
+              "width": 390,
+              "height": 900,
+              "bytes": 61825
+            }
+          ]
+        }
+      ],
+      "qualifiedAsPass": false,
+      "profileReview": "NOT_PERFORMED",
+      "originalC1C2HistoryRewritten": false
+    }
+  ],
+  "localProductExecution": false
+}

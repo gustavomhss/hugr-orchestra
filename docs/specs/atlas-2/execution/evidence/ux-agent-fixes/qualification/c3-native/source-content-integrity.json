@@ -1,0 +1,50 @@
+[
+  {
+    "path": "packages/app-shell/src/orchestra/chapter-route.tsx",
+    "file": "atlas-section-source-0-chapter-route.tsx.txt",
+    "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55",
+    "artifactHashMatches": true,
+    "independentSource": "GitHub MCP exact snapshot",
+    "independentBytesMatch": true
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+    "file": "atlas-section-source-1-atlas.tsx.txt",
+    "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057",
+    "artifactHashMatches": true,
+    "independentSource": "GitHub MCP exact snapshot",
+    "independentBytesMatch": true
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+    "file": "atlas-section-source-2-workspace.tsx.txt",
+    "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008",
+    "artifactHashMatches": true,
+    "independentSource": "frozen-c3",
+    "independentBytesMatch": true
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+    "file": "atlas-section-source-3-workspace-content.tsx.txt",
+    "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c",
+    "artifactHashMatches": true,
+    "independentSource": "frozen-c3",
+    "independentBytesMatch": true
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+    "file": "atlas-section-source-4-ownership-document.tsx.txt",
+    "sha256": "f10337c0988b527b43971b434ff14e179955e5bd4daef735e93659cb18153d09",
+    "artifactHashMatches": true,
+    "independentSource": "frozen-c3",
+    "independentBytesMatch": true
+  },
+  {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+    "file": "atlas-section-source-5-model.ts.txt",
+    "sha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243",
+    "artifactHashMatches": true,
+    "independentSource": "frozen-c3",
+    "independentBytesMatch": true
+  }
+]

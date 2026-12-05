@@ -1,0 +1,2128 @@
+{
+  "source": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "snapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+  "runId": 47469483592,
+  "result": "success",
+  "stats": {
+    "startTime": "2026-12-05T02:48:08.122Z",
+    "duration": 370031.173,
+    "expected": 57,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "firstReadings": [
+    {
+      "file": "atlas-v2-synthetic-facts-initial-390-light.png",
+      "surface": "facts",
+      "sha256": "600c3f0d42caf15748bb2b268bc1c48f5f7966ab94c17d2a197f3749a82c8f92",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "evidence": {
+        "x": 74,
+        "y": 465.375,
+        "width": 250,
+        "height": 69.28125
+      },
+      "scrollTop": 0,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-facts-initial-390-light.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/600c3f0d42caf157-atlas-v2-synthetic-facts-initial-390-light.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-light-png-2094268e080a6d5ce079245aa7f647cda3ed5ea0.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-light-png-2094268e080a6d5ce079245aa7f647cda3ed5ea0.png",
+        "sha256": "600c3f0d42caf15748bb2b268bc1c48f5f7966ab94c17d2a197f3749a82c8f92",
+        "bytes": 66984,
+        "width": 390,
+        "height": 900,
+        "test": "captures every workspace and critical journeys @production-channel",
+        "testFile": "orchestra/atlas-v2-capture.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    },
+    {
+      "file": "atlas-v2-synthetic-query-result-initial-390-light.png",
+      "surface": "query-result",
+      "sha256": "d9b96555eb66146309b9902ab07ba6ec1d4d6a445852772ff112dc05516a2e28",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "evidence": {
+        "x": 61,
+        "y": 781.34375,
+        "width": 268,
+        "height": 79.171875
+      },
+      "scrollTop": 5,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-query-result-initial-390-light.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/d9b96555eb661463-atlas-v2-synthetic-query-result-initial-390-light.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-light-png-8b281aa36538df8e9ca086ae02211c05ad865ed8.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-light-png-8b281aa36538df8e9ca086ae02211c05ad865ed8.png",
+        "sha256": "d9b96555eb66146309b9902ab07ba6ec1d4d6a445852772ff112dc05516a2e28",
+        "bytes": 67011,
+        "width": 390,
+        "height": 900,
+        "test": "captures every workspace and critical journeys @production-channel",
+        "testFile": "orchestra/atlas-v2-capture.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    },
+    {
+      "file": "atlas-v2-synthetic-facts-initial-390-dark.png",
+      "surface": "facts",
+      "sha256": "f517383460fe1005e655905cc57777bf4b58a6e1128d8509b8b39ebdf984a6e4",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "evidence": {
+        "x": 74,
+        "y": 465.375,
+        "width": 250,
+        "height": 69.28125
+      },
+      "scrollTop": 0,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-facts-initial-390-dark.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/f517383460fe1005-atlas-v2-synthetic-facts-initial-390-dark.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-dark-png-066d6fe60bf7baefd04e6ce9378fb5108f20bbc4.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-dark-png-066d6fe60bf7baefd04e6ce9378fb5108f20bbc4.png",
+        "sha256": "f517383460fe1005e655905cc57777bf4b58a6e1128d8509b8b39ebdf984a6e4",
+        "bytes": 66152,
+        "width": 390,
+        "height": 900,
+        "test": "captures every workspace and critical journeys @production-channel",
+        "testFile": "orchestra/atlas-v2-capture.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    },
+    {
+      "file": "atlas-v2-synthetic-query-result-initial-390-dark.png",
+      "surface": "query-result",
+      "sha256": "5006658e9345067f9a1717a19a2d650be0354e0b3b40a4013249e271c3e84fcf",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "evidence": {
+        "x": 61,
+        "y": 781.34375,
+        "width": 268,
+        "height": 79.171875
+      },
+      "scrollTop": 5,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-query-result-initial-390-dark.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/5006658e9345067f-atlas-v2-synthetic-query-result-initial-390-dark.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-dark-png-ee5bc9df1a52d0b034a6f8e17e0cefad58b84544.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-dark-png-ee5bc9df1a52d0b034a6f8e17e0cefad58b84544.png",
+        "sha256": "5006658e9345067f9a1717a19a2d650be0354e0b3b40a4013249e271c3e84fcf",
+        "bytes": 67210,
+        "width": 390,
+        "height": 900,
+        "test": "captures every workspace and critical journeys @production-channel",
+        "testFile": "orchestra/atlas-v2-capture.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    },
+    {
+      "file": "atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "surface": "source-code-first",
+      "sha256": "4d91b3583e8d186bfd3feb0ef94424a7a0601ce5628cfc61eef62c77c7a78f8d",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "evidence": {
+        "x": 746.609375,
+        "y": 448.9375,
+        "width": 624.390625,
+        "height": 111.75
+      },
+      "scrollTop": 0,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/4d91b3583e8d186b-atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-1440-light-png-ed9f40d2eebb092fd42714a4f8e9bbc69431a3f4.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-1440-light-png-ed9f40d2eebb092fd42714a4f8e9bbc69431a3f4.png",
+        "sha256": "4d91b3583e8d186bfd3feb0ef94424a7a0601ce5628cfc61eef62c77c7a78f8d",
+        "bytes": 304734,
+        "width": 1440,
+        "height": 900,
+        "test": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+        "testFile": "orchestra/atlas-v2-inspector.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    },
+    {
+      "file": "atlas-v2-synthetic-source-code-first-initial-390-light.png",
+      "surface": "source-code-first",
+      "sha256": "7eda93f43eec838a9404336e8642fe9107d1f2d6285bebad7cc7b412da311e59",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "evidence": {
+        "x": 47,
+        "y": 452.4375,
+        "width": 296,
+        "height": 111.75
+      },
+      "scrollTop": 0,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-source-code-first-initial-390-light.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/7eda93f43eec838a-atlas-v2-synthetic-source-code-first-initial-390-light.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-390-light-png-8eb4c3abf67d75953a7be4a3078e2a42b9144724.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-390-light-png-8eb4c3abf67d75953a7be4a3078e2a42b9144724.png",
+        "sha256": "7eda93f43eec838a9404336e8642fe9107d1f2d6285bebad7cc7b412da311e59",
+        "bytes": 55299,
+        "width": 390,
+        "height": 900,
+        "test": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+        "testFile": "orchestra/atlas-v2-inspector.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    },
+    {
+      "file": "atlas-v2-synthetic-memory-checkpoint-initial-390-light.png",
+      "surface": "memory-checkpoint",
+      "sha256": "433dae9b7ae74859302ddf8b586cc78a583fd2b1fe4022ade3d1394c3d436b49",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "evidence": {
+        "x": 42,
+        "y": 825.03125,
+        "width": 221.65625,
+        "height": 38
+      },
+      "scrollTop": 0,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-memory-checkpoint-initial-390-light.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/433dae9b7ae74859-atlas-v2-synthetic-memory-checkpoint-initial-390-light.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--bd738-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-memory-checkpoint-initial-390-light-png-c30098c305f6f8a53514f802522fd7fb45552c39.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--bd738-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-memory-checkpoint-initial-390-light-png-c30098c305f6f8a53514f802522fd7fb45552c39.png",
+        "sha256": "433dae9b7ae74859302ddf8b586cc78a583fd2b1fe4022ade3d1394c3d436b49",
+        "bytes": 62553,
+        "width": 390,
+        "height": 900,
+        "test": "Atlas 2 memory offers a scoped continuation and preserves task reading at 390px @production-channel",
+        "testFile": "orchestra/atlas-v2-memory-flow.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    },
+    {
+      "file": "atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+      "surface": "ownership-compact-document",
+      "sha256": "b0a6b46e5e7dca1f5f2ef9275e46b70632ba1be9ed9eba33d9d277ffb3ec2c51",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "evidence": {
+        "x": 92,
+        "y": 753.8125,
+        "width": 221,
+        "height": 75.5625
+      },
+      "scrollTop": 0,
+      "adjustedByCapture": false,
+      "originalImage": {
+        "name": "atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+        "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/b0a6b46e5e7dca1f-atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+        "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-initial-390-dark-png-2494ea60517d9b0a9460c6d80879c950c394c7c2.png",
+        "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-initial-390-dark-png-2494ea60517d9b0a9460c6d80879c950c394c7c2.png",
+        "sha256": "b0a6b46e5e7dca1f5f2ef9275e46b70632ba1be9ed9eba33d9d277ffb3ec2c51",
+        "bytes": 72618,
+        "width": 390,
+        "height": 900,
+        "test": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+        "testFile": "orchestra/atlas-v2-screen-route.spec.ts",
+        "outcome": "expected",
+        "retry": 0
+      }
+    }
+  ],
+  "screens": [
+    {
+      "name": "atlas-v2-synthetic-activity-compact-first-action-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/47c0d4fe99e1cf32-atlas-v2-synthetic-activity-compact-first-action-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-78462--filters-production-channel-chromium/attachments/atlas-v2-synthetic-activity-compact-first-action-390-dark-png-f23f29ccab1c5a588b0f93a527e19a0e35580904.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-78462--filters-production-channel-chromium/attachments/atlas-v2-synthetic-activity-compact-first-action-390-dark-png-f23f29ccab1c5a588b0f93a527e19a0e35580904.png",
+      "sha256": "47c0d4fe99e1cf322c422f66b3519d00baa95cc0b0dba65f7a0b96e85657184b",
+      "bytes": 66971,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 compact Activity exposes its first action and preserves collapsed filters @production-channel",
+      "testFile": "orchestra/atlas-v2-activity-intent.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-activity-compact-filtered-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/bb8fe9a2c12e8c6a-atlas-v2-synthetic-activity-compact-filtered-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-78462--filters-production-channel-chromium/attachments/atlas-v2-synthetic-activity-compact-filtered-390-dark-png-6d6b5d2667d8fd0a3b688ccf4f40c076ea50d784.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-78462--filters-production-channel-chromium/attachments/atlas-v2-synthetic-activity-compact-filtered-390-dark-png-6d6b5d2667d8fd0a3b688ccf4f40c076ea50d784.png",
+      "sha256": "bb8fe9a2c12e8c6abfe61358723e63c4b064ac42b34147187b353cb8452cb00f",
+      "bytes": 57895,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 compact Activity exposes its first action and preserves collapsed filters @production-channel",
+      "testFile": "orchestra/atlas-v2-activity-intent.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-map-relation-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/a3e96d05af82a9b6-atlas-v2-synthetic-map-relation-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1440-light-png-a07fc5465bf87a00b7dfde646be880333961d2f0.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1440-light-png-a07fc5465bf87a00b7dfde646be880333961d2f0.png",
+      "sha256": "a3e96d05af82a9b6f3415146616e24c6e90204699cf2cbfe12b039fc45dff28b",
+      "bytes": 327842,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-own-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/4f870815df2b12da-atlas-v2-synthetic-impact-historical-intent-own-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1440-light-png-9c099b47474654acb4d52f6e46a306f7c9e9f1f4.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1440-light-png-9c099b47474654acb4d52f6e46a306f7c9e9f1f4.png",
+      "sha256": "4f870815df2b12da4f10c2588dee185405b1ddaaa5022eab2fb729155e4e008d",
+      "bytes": 282792,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-memory-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/2658ae13da605411-atlas-v2-synthetic-impact-historical-intent-memory-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1440-light-png-4a42ff8e688e29a6cf4a9b26213c3935cb473027.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1440-light-png-4a42ff8e688e29a6cf4a9b26213c3935cb473027.png",
+      "sha256": "2658ae13da60541162dd9a3afabb6e65bd3cea82bb16fb1204cd5707433705d6",
+      "bytes": 296069,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-session-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/3133d756bbdf65ff-atlas-v2-synthetic-impact-historical-intent-session-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1440-light-png-f660dcff8c51bae2c09e2fa29c14b5ecfe65ffe7.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1440-light-png-f660dcff8c51bae2c09e2fa29c14b5ecfe65ffe7.png",
+      "sha256": "3133d756bbdf65ff2b0720e95a56e8dee1fb05857feec4be660354e618795455",
+      "bytes": 292089,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/27116df527163d6d-atlas-v2-synthetic-impact-historical-intent-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1440-light-png-ac88de24822be4a0b4bbaf962d50655aa9cfb5ea.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1440-light-png-ac88de24822be4a0b4bbaf962d50655aa9cfb5ea.png",
+      "sha256": "27116df527163d6db8e666436b80bc99d087991deeeb766a6bf68608d1df1e65",
+      "bytes": 277525,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-map-relation-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/3a6fdba8567ed5d4-atlas-v2-synthetic-map-relation-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1440-dark-png-457433e4700e73da9c824a7c849f079a8f566730.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1440-dark-png-457433e4700e73da9c824a7c849f079a8f566730.png",
+      "sha256": "3a6fdba8567ed5d4d20bfdde0b1c41ea16838497789253532482aab31f66025c",
+      "bytes": 312849,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-own-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/05196cbdbe0e2ac1-atlas-v2-synthetic-impact-historical-intent-own-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1440-dark-png-b57478e0e780ef467c1189e49fd11d8283e34927.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1440-dark-png-b57478e0e780ef467c1189e49fd11d8283e34927.png",
+      "sha256": "05196cbdbe0e2ac154c6b206b190455de61583dbfa3e059e57f66a12a07120b2",
+      "bytes": 267670,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-memory-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/779a48512f857dc1-atlas-v2-synthetic-impact-historical-intent-memory-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1440-dark-png-34a46e7dc608c70a8881dca3490dc4ada0334f5c.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1440-dark-png-34a46e7dc608c70a8881dca3490dc4ada0334f5c.png",
+      "sha256": "779a48512f857dc142c562fef8f73fdb55349535d4020959e610ec60f25215a4",
+      "bytes": 280731,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-session-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/7c8f734d1a6ed9a6-atlas-v2-synthetic-impact-historical-intent-session-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1440-dark-png-de5791a9e8a29583afd1f3176df4ab1d903d5f8c.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1440-dark-png-de5791a9e8a29583afd1f3176df4ab1d903d5f8c.png",
+      "sha256": "7c8f734d1a6ed9a6b3198cd4e13778190d17d95dfbc386f1bb8a5a629512c8c0",
+      "bytes": 276686,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/7caf6d75bb09fd0d-atlas-v2-synthetic-impact-historical-intent-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1440-dark-png-882d75d64ef68e03031f13788378beb2ab81e9f0.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1440-dark-png-882d75d64ef68e03031f13788378beb2ab81e9f0.png",
+      "sha256": "7caf6d75bb09fd0db4cc9dc6f6e9184bc24ef85e14902fb58a66325619527665",
+      "bytes": 261344,
+      "width": 1440,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-map-relation-1024-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/4699f0cee3cf5d85-atlas-v2-synthetic-map-relation-1024-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1024-light-png-eadb4d196f9df00c1c022b42494cc92e7025f014.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1024-light-png-eadb4d196f9df00c1c022b42494cc92e7025f014.png",
+      "sha256": "4699f0cee3cf5d85873a1b9a9b3069647390fe245d8dc9d8273a480fbc9f7195",
+      "bytes": 243327,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-own-1024-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/4b5230af96e5f0dd-atlas-v2-synthetic-impact-historical-intent-own-1024-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1024-light-png-1da6db7e631f8eb53b2f6498035acddcfc9aba3b.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1024-light-png-1da6db7e631f8eb53b2f6498035acddcfc9aba3b.png",
+      "sha256": "4b5230af96e5f0ddebc9285a8f807d38cc996c2bcc605af76fcb8e1936808bb9",
+      "bytes": 196868,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-memory-1024-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/b39dbc5b43bbe695-atlas-v2-synthetic-impact-historical-intent-memory-1024-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1024-light-png-ebd85ebb6be5f5a06258ffedda4e4062614eebfa.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1024-light-png-ebd85ebb6be5f5a06258ffedda4e4062614eebfa.png",
+      "sha256": "b39dbc5b43bbe695bc75c99b45923668ef58f36af389a33b4e1bbc89217c24fc",
+      "bytes": 209935,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-session-1024-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/0622e328a9913c54-atlas-v2-synthetic-impact-historical-intent-session-1024-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1024-light-png-664b3bf8b9e86a2dbe2ca2f501d37da7876bbf6e.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1024-light-png-664b3bf8b9e86a2dbe2ca2f501d37da7876bbf6e.png",
+      "sha256": "0622e328a9913c54f9c99bc0fa8c42a612b46e4085ec937eeb5b7fb218062e34",
+      "bytes": 206923,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-1024-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/2f12eb78426f5efb-atlas-v2-synthetic-impact-historical-intent-1024-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1024-light-png-246932e88fea18d7693b7bd516d7b1b69a97a355.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1024-light-png-246932e88fea18d7693b7bd516d7b1b69a97a355.png",
+      "sha256": "2f12eb78426f5efb70b6ce08edb93fc2aa728261b6cb722de8f2a822f8094678",
+      "bytes": 186030,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-map-relation-1024-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/8768a8bdde0a9690-atlas-v2-synthetic-map-relation-1024-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1024-dark-png-1ed3fd2eb90dce377f5c56c6dab68296cd8bba4d.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-1024-dark-png-1ed3fd2eb90dce377f5c56c6dab68296cd8bba4d.png",
+      "sha256": "8768a8bdde0a969092d572bcef030533ce44139a035ed3fbf80ac302d9366c7a",
+      "bytes": 235168,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-own-1024-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/40402b739623f585-atlas-v2-synthetic-impact-historical-intent-own-1024-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1024-dark-png-63748de137238de49b51c201bfa3afaf426349cc.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-1024-dark-png-63748de137238de49b51c201bfa3afaf426349cc.png",
+      "sha256": "40402b739623f5852ee6261bd8fed7da1ac2cc0769c8c1849ab9bdc87709cc01",
+      "bytes": 189357,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-memory-1024-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/3a49705b35377677-atlas-v2-synthetic-impact-historical-intent-memory-1024-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1024-dark-png-a40fa4f8dc628f6a3d4de095c10e400b15051219.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-1024-dark-png-a40fa4f8dc628f6a3d4de095c10e400b15051219.png",
+      "sha256": "3a49705b353776777b02c82fe01c030995f9228442e417415dc493a214e47153",
+      "bytes": 202054,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-session-1024-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/a9f713bd16ac6b8d-atlas-v2-synthetic-impact-historical-intent-session-1024-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1024-dark-png-a3bd215f511222d29c5d5dc5846f46a7682115c0.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-1024-dark-png-a3bd215f511222d29c5d5dc5846f46a7682115c0.png",
+      "sha256": "a9f713bd16ac6b8d5d2987912916dd72aa79c400876f9d76f0cddc72dcce94c5",
+      "bytes": 199373,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-1024-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/e6834fee9fac179b-atlas-v2-synthetic-impact-historical-intent-1024-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1024-dark-png-111e38f07005eb67d2148e4e22097f24c437ea73.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-1024-dark-png-111e38f07005eb67d2148e4e22097f24c437ea73.png",
+      "sha256": "e6834fee9fac179beb24c872acb9edb563b2f36124a9d1dde83e0908a501ae54",
+      "bytes": 179135,
+      "width": 1024,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-map-relation-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/8dc7e9447bd27e16-atlas-v2-synthetic-map-relation-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-390-light-png-fd65a19ddf60e8500fa93132d212d13d4d5384fc.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-390-light-png-fd65a19ddf60e8500fa93132d212d13d4d5384fc.png",
+      "sha256": "8dc7e9447bd27e16debe05c73d217d6104d93554f5e869b6cb145dc73682277d",
+      "bytes": 68720,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-facts-initial-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/600c3f0d42caf157-atlas-v2-synthetic-facts-initial-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-light-png-2094268e080a6d5ce079245aa7f647cda3ed5ea0.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-light-png-2094268e080a6d5ce079245aa7f647cda3ed5ea0.png",
+      "sha256": "600c3f0d42caf15748bb2b268bc1c48f5f7966ab94c17d2a197f3749a82c8f92",
+      "bytes": 66984,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-query-result-initial-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/d9b96555eb661463-atlas-v2-synthetic-query-result-initial-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-light-png-8b281aa36538df8e9ca086ae02211c05ad865ed8.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-light-png-8b281aa36538df8e9ca086ae02211c05ad865ed8.png",
+      "sha256": "d9b96555eb66146309b9902ab07ba6ec1d4d6a445852772ff112dc05516a2e28",
+      "bytes": 67011,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-own-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/94b555317be94dd1-atlas-v2-synthetic-impact-historical-intent-own-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-390-light-png-c2309488f75ac307401c82bda323c5c97f0ace03.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-390-light-png-c2309488f75ac307401c82bda323c5c97f0ace03.png",
+      "sha256": "94b555317be94dd1c6ff9792b027814df2d1892d3f691e112c294c9286952e2c",
+      "bytes": 57096,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-memory-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/6d89859e419aca06-atlas-v2-synthetic-impact-historical-intent-memory-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-390-light-png-9dcbffa25afc99cfcad3b4c79cd02ede69c22a82.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-390-light-png-9dcbffa25afc99cfcad3b4c79cd02ede69c22a82.png",
+      "sha256": "6d89859e419aca06f676a69b17b579c1c3bf6c74a82e0d8c3b3429c9fef7751b",
+      "bytes": 57598,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-session-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/f89366381cdaa007-atlas-v2-synthetic-impact-historical-intent-session-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-390-light-png-1eed85c79cb396f47ccc0afcda778bbdf4fc93ac.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-390-light-png-1eed85c79cb396f47ccc0afcda778bbdf4fc93ac.png",
+      "sha256": "f89366381cdaa0076b6627e64aa3f0a5720db4c1d68811aa7b6cd11fde5a63b5",
+      "bytes": 60493,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/07327cfeff22b371-atlas-v2-synthetic-impact-historical-intent-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-390-light-png-a87c178fdd08657b6989e083b3c192eee0ce1462.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-390-light-png-a87c178fdd08657b6989e083b3c192eee0ce1462.png",
+      "sha256": "07327cfeff22b371672537d702ffde63314d2bdf2169342f9983d81f644b4b85",
+      "bytes": 55577,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-map-relation-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/d5d434391743962b-atlas-v2-synthetic-map-relation-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-390-dark-png-535a58c57a013b8381f77717925ee3cebca00a12.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-map-relation-390-dark-png-535a58c57a013b8381f77717925ee3cebca00a12.png",
+      "sha256": "d5d434391743962be5b424c6eabf2cb6ae2306a6ac42dfe2dd5268d72115db49",
+      "bytes": 69074,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-facts-initial-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/f517383460fe1005-atlas-v2-synthetic-facts-initial-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-dark-png-066d6fe60bf7baefd04e6ce9378fb5108f20bbc4.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-facts-initial-390-dark-png-066d6fe60bf7baefd04e6ce9378fb5108f20bbc4.png",
+      "sha256": "f517383460fe1005e655905cc57777bf4b58a6e1128d8509b8b39ebdf984a6e4",
+      "bytes": 66152,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-query-result-initial-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/5006658e9345067f-atlas-v2-synthetic-query-result-initial-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-dark-png-ee5bc9df1a52d0b034a6f8e17e0cefad58b84544.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-query-result-initial-390-dark-png-ee5bc9df1a52d0b034a6f8e17e0cefad58b84544.png",
+      "sha256": "5006658e9345067f9a1717a19a2d650be0354e0b3b40a4013249e271c3e84fcf",
+      "bytes": 67210,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-own-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/aabe59016e994b75-atlas-v2-synthetic-impact-historical-intent-own-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-390-dark-png-69189bfadb6c570f74ec0f3e3fc27a8c47f87171.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-own-390-dark-png-69189bfadb6c570f74ec0f3e3fc27a8c47f87171.png",
+      "sha256": "aabe59016e994b758e883310212bd18cb95315dc56825d9680505c9145585b4b",
+      "bytes": 56836,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-memory-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/5f4bddbfb92370f1-atlas-v2-synthetic-impact-historical-intent-memory-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-390-dark-png-05506a611d8f6ed66b9ccbb261548fe4d21ccfe6.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-memory-390-dark-png-05506a611d8f6ed66b9ccbb261548fe4d21ccfe6.png",
+      "sha256": "5f4bddbfb92370f165206a820a257577410b82bfa7b0e4eb3c70aeebbc662056",
+      "bytes": 57413,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-session-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/f2200457251fe2ac-atlas-v2-synthetic-impact-historical-intent-session-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-390-dark-png-7244fd5a1ccbc9d83e268548eb08a373ef02c189.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-session-390-dark-png-7244fd5a1ccbc9d83e268548eb08a373ef02c189.png",
+      "sha256": "f2200457251fe2ac7e76c2c6327a466623c6be2c5dece714ed9e608c489ab614",
+      "bytes": 60330,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-impact-historical-intent-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/e156e9260f2d682d-atlas-v2-synthetic-impact-historical-intent-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-390-dark-png-a2a867e30bd29a342f0647490fa23f850684254e.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/atlas-v2-synthetic-impact-historical-intent-390-dark-png-a2a867e30bd29a342f0647490fa23f850684254e.png",
+      "sha256": "e156e9260f2d682dd5c4a7666a1f098b77d344300bb9e1e2ba5fb1a3d4bede85",
+      "bytes": 56014,
+      "width": 390,
+      "height": 900,
+      "test": "captures every workspace and critical journeys @production-channel",
+      "testFile": "orchestra/atlas-v2-capture.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-english-default-memory-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/2d8aad089e7fbbf6-atlas-v2-synthetic-english-default-memory-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-memory-1440-dark-png-589eeb3ca0d78bc94fa96b9ccc88cf0d0b1aac8c.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-memory-1440-dark-png-589eeb3ca0d78bc94fa96b9ccc88cf0d0b1aac8c.png",
+      "sha256": "2d8aad089e7fbbf62e6ce6feca0c25ef74aa271197a1ba2faad8261bd65531ec",
+      "bytes": 227518,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "testFile": "orchestra/atlas-v2-english.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/a95a915e6bb29d7f-atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark-png-a5b3b3cc851eb46ba498a3c2c6fe43a33c217c10.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-memory-checkpoint-1440-dark-png-a5b3b3cc851eb46ba498a3c2c6fe43a33c217c10.png",
+      "sha256": "a95a915e6bb29d7fad5a3203aea3d4de6f84beda564d78c98d17a95675a7d2fa",
+      "bytes": 253295,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "testFile": "orchestra/atlas-v2-english.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/775fe011f583902d-atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-ownership-preview-1440-dark-png-6ca27a343079e0eca63d59e07f8854db50daa0c0.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-ownership-preview-1440-dark-png-6ca27a343079e0eca63d59e07f8854db50daa0c0.png",
+      "sha256": "775fe011f583902dc0d2606846715bebc3f3032afc2553df4fe3e73e7491b895",
+      "bytes": 297462,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "testFile": "orchestra/atlas-v2-english.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-english-default-activity-1440-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/9c4db60075bd7fa8-atlas-v2-synthetic-english-default-activity-1440-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-activity-1440-dark-png-910dc4bf57da3a85d32d9ab4217b90b8e6d2de1f.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/atlas-v2-synthetic-english-default-activity-1440-dark-png-910dc4bf57da3a85d32d9ab4217b90b8e6d2de1f.png",
+      "sha256": "9c4db60075bd7fa80420d667418b0597441117892df854b2660f685f5d7d0567",
+      "bytes": 249536,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "testFile": "orchestra/atlas-v2-english.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-execution-feedback-reopened-next-action-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/e7fbbc8a7bd855a5-atlas-v2-synthetic-execution-feedback-reopened-next-action-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/attachments/atlas-v2-synthetic-execution-feedback-reopened-next-action-1440-light-png-1343785511d26184583c96f9bc1b88ad75e2b843.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/attachments/atlas-v2-synthetic-execution-feedback-reopened-next-action-1440-light-png-1343785511d26184583c96f9bc1b88ad75e2b843.png",
+      "sha256": "e7fbbc8a7bd855a57ba3069b910b5e2dde5bdeaf8928f02e67e0b70f7cf6496b",
+      "bytes": 356306,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+      "testFile": "orchestra/atlas-v2-execution-feedback.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/9a88f254c1a9d810-atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-entry-1440-light-png-39648edcea2c27d1ead36223050ec2575b3e2bdd.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-entry-1440-light-png-39648edcea2c27d1ead36223050ec2575b3e2bdd.png",
+      "sha256": "9a88f254c1a9d8106c847165d33f8b5e4bafe2ff5da65df27b18a754bf39262f",
+      "bytes": 314227,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-question-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/27ca3db270638494-atlas-v2-synthetic-first-use-question-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-question-1440-light-png-572183327604c5d5dbddfce6fd7870af60e3cf4b.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-question-1440-light-png-572183327604c5d5dbddfce6fd7870af60e3cf4b.png",
+      "sha256": "27ca3db270638494aa9eb8ff90bcdd33ac5caec9ca611cd6b5dc193f421939ef",
+      "bytes": 271162,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-screen-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/c8951beeda28832b-atlas-v2-synthetic-first-use-screen-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-screen-1440-light-png-9196522e586d9cca1e46607ec147d265a794ce77.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-screen-1440-light-png-9196522e586d9cca1e46607ec147d265a794ce77.png",
+      "sha256": "c8951beeda28832bc3cab4d7817507b04b27a30001920e64d36f4e34f4ab87c2",
+      "bytes": 284986,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-scope-target-details-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/571bcfc72ab5caee-atlas-v2-synthetic-first-use-scope-target-details-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-scope-target-details-1440-light-png-927ea8af4e0b0baff2d7b761522cd92986cc4fe6.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-scope-target-details-1440-light-png-927ea8af4e0b0baff2d7b761522cd92986cc4fe6.png",
+      "sha256": "571bcfc72ab5caeef677f3defc6256af36b13a58bb16cc2d211555afad724869",
+      "bytes": 342744,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-target-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/b93b37a93e013fe8-atlas-v2-synthetic-first-use-target-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-target-1440-light-png-e6aaa4359ef0f07287f1a6e7393cd85c15c761f0.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-target-1440-light-png-e6aaa4359ef0f07287f1a6e7393cd85c15c761f0.png",
+      "sha256": "b93b37a93e013fe844863e21a83c7321d7a0e01c777599f4b3707159e216b7ac",
+      "bytes": 320058,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/098712b4cfb89ed6-atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-confidence-1440-light-png-16b49b805fedeab333e68d9615db3ab010e21d0c.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-confidence-1440-light-png-16b49b805fedeab333e68d9615db3ab010e21d0c.png",
+      "sha256": "098712b4cfb89ed609e40726a3563a96efb13ff2a90c016b095e98c29739ed8c",
+      "bytes": 350431,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-candidate-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/2ca4cadecedd645b-atlas-v2-synthetic-first-use-candidate-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-candidate-1440-light-png-84900ac32c909f227814d0c33483be39b82ad03e.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-candidate-1440-light-png-84900ac32c909f227814d0c33483be39b82ad03e.png",
+      "sha256": "2ca4cadecedd645b06f4533ca24280b9180e4e0f48d8640348200f80250cbe84",
+      "bytes": 249497,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-entry-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/0567d3e7840ff43f-atlas-v2-synthetic-first-use-entry-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-entry-390-dark-png-192c98fd47a7b9479d669f920400925a5fee443c.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-entry-390-dark-png-192c98fd47a7b9479d669f920400925a5fee443c.png",
+      "sha256": "0567d3e7840ff43f5c10ee835bc3b598f36424eea9bdb95bbd825920d694c8a0",
+      "bytes": 71925,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-question-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/453c59a8826dbf35-atlas-v2-synthetic-first-use-question-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-question-390-dark-png-5c5e32e593e1f7a207bd45f81fced9947ed4404b.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-question-390-dark-png-5c5e32e593e1f7a207bd45f81fced9947ed4404b.png",
+      "sha256": "453c59a8826dbf35a7a0673cbb86be9ecd025bc7c5aad65b4cb081bdc9f0f38a",
+      "bytes": 64899,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-screen-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/ea1fb2965fdda072-atlas-v2-synthetic-first-use-screen-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-screen-390-dark-png-0e2dd5d599c0698e1ac7fb8cdabb9574f9cbda76.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-screen-390-dark-png-0e2dd5d599c0698e1ac7fb8cdabb9574f9cbda76.png",
+      "sha256": "ea1fb2965fdda072785597f3caa3070583f1cb21e7bd0405828c89c095bae9d3",
+      "bytes": 59975,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-scope-target-details-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/70678afd99d0774a-atlas-v2-synthetic-first-use-scope-target-details-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-scope-target-details-390-dark-png-284a4b251fbf482e2835e3cb6a9ad463b25b654e.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-scope-target-details-390-dark-png-284a4b251fbf482e2835e3cb6a9ad463b25b654e.png",
+      "sha256": "70678afd99d0774a35aad448d9ac63c4646ae9233a991623ce542ca94ad3b2c1",
+      "bytes": 59620,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-target-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/19916e054efd47b6-atlas-v2-synthetic-first-use-target-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-target-390-dark-png-4f7e26db748f0ac2ece953a136cd2281a899b800.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-target-390-dark-png-4f7e26db748f0ac2ece953a136cd2281a899b800.png",
+      "sha256": "19916e054efd47b67219cf45a53b070ecfd6a966f40690fa38bb1863baf3712c",
+      "bytes": 63415,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-confidence-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/31a16e6c9683f87b-atlas-v2-synthetic-first-use-confidence-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-confidence-390-dark-png-e80a18dc4ed1e9fee5995a1a2b81d2e7428f9a3e.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-confidence-390-dark-png-e80a18dc4ed1e9fee5995a1a2b81d2e7428f9a3e.png",
+      "sha256": "31a16e6c9683f87b235c7779e11a18c4f68d1bedfb433267a6b0fd6861d6959a",
+      "bytes": 67702,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-first-use-candidate-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/edbbad2928bd572d-atlas-v2-synthetic-first-use-candidate-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-candidate-390-dark-png-0348de35fbf3413dfe37229627b97bb9b9e1ed10.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-first-use-candidate-390-dark-png-0348de35fbf3413dfe37229627b97bb9b9e1ed10.png",
+      "sha256": "edbbad2928bd572d260f07ac62ef5b1c45afe560e8fba6515b56e7c25d25b59b",
+      "bytes": 61642,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-first-use.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/4d91b3583e8d186b-atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-1440-light-png-ed9f40d2eebb092fd42714a4f8e9bbc69431a3f4.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-1440-light-png-ed9f40d2eebb092fd42714a4f8e9bbc69431a3f4.png",
+      "sha256": "4d91b3583e8d186bfd3feb0ef94424a7a0601ce5628cfc61eef62c77c7a78f8d",
+      "bytes": 304734,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-inspector.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-source-code-first-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/0b72135b7fee7fdf-atlas-v2-synthetic-source-code-first-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-1440-light-png-f351baf7909acbc95eee1d9eade929a8e8ee7c33.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-1440-light-png-f351baf7909acbc95eee1d9eade929a8e8ee7c33.png",
+      "sha256": "0b72135b7fee7fdf3e717e3555a3b21694299d89f1f1955dc734f16e24697c82",
+      "bytes": 304729,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+      "testFile": "orchestra/atlas-v2-inspector.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-source-code-first-initial-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/7eda93f43eec838a-atlas-v2-synthetic-source-code-first-initial-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-390-light-png-8eb4c3abf67d75953a7be4a3078e2a42b9144724.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-initial-390-light-png-8eb4c3abf67d75953a7be4a3078e2a42b9144724.png",
+      "sha256": "7eda93f43eec838a9404336e8642fe9107d1f2d6285bebad7cc7b412da311e59",
+      "bytes": 55299,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-inspector.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-source-code-first-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/7eda93f43eec838a-atlas-v2-synthetic-source-code-first-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-390-light-png-a1a58d1d88db84659dc10c914f959d40f9611c95.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/atlas-v2-synthetic-source-code-first-390-light-png-a1a58d1d88db84659dc10c914f959d40f9611c95.png",
+      "sha256": "7eda93f43eec838a9404336e8642fe9107d1f2d6285bebad7cc7b412da311e59",
+      "bytes": 55299,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+      "testFile": "orchestra/atlas-v2-inspector.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-keyboard-reviewed-preparation-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/dcb4cff60fe5e284-atlas-v2-synthetic-keyboard-reviewed-preparation-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-keyboard-reviewed-preparation-1440-light-png-908be76f02486b4e9effea5a56d4f3b3cca5ed5f.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-keyboard-reviewed-preparation-1440-light-png-908be76f02486b4e9effea5a56d4f3b3cca5ed5f.png",
+      "sha256": "dcb4cff60fe5e2847514b534a246fef3e9058ac89dea08079b69b8fe321ac701",
+      "bytes": 309428,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 supports keyboard review and focus return at 1440px @production-channel",
+      "testFile": "orchestra/atlas-v2-keyboard-review.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-keyboard-css-magnification-200-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/a30de22ce60603ad-atlas-v2-keyboard-css-magnification-200-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/atlas-v2-keyboard-css-magnification-200-1440-light-png-07d79c56bc767f05a1acc30c9d195087a6442253.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/atlas-v2-keyboard-css-magnification-200-1440-light-png-07d79c56bc767f05a1acc30c9d195087a6442253.png",
+      "sha256": "a30de22ce60603ad8f84833243b16721869aed02089b2c05f66e40cf82cd447d",
+      "bytes": 287261,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 supports keyboard review and focus return at 1440px @production-channel",
+      "testFile": "orchestra/atlas-v2-keyboard-review.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-keyboard-reviewed-preparation-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/56dbd596c9b4a531-atlas-v2-synthetic-keyboard-reviewed-preparation-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-keyboard-reviewed-preparation-390-dark-png-74712a66007c426afa40d55588227603d66a86c2.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-keyboard-reviewed-preparation-390-dark-png-74712a66007c426afa40d55588227603d66a86c2.png",
+      "sha256": "56dbd596c9b4a531a5980357e5b8ef0eda0bda71462c98783991fcb301eb03af",
+      "bytes": 55360,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 supports keyboard review and focus return at 390px @production-channel",
+      "testFile": "orchestra/atlas-v2-keyboard-review.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-memory-checkpoint-initial-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/433dae9b7ae74859-atlas-v2-synthetic-memory-checkpoint-initial-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--bd738-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-memory-checkpoint-initial-390-light-png-c30098c305f6f8a53514f802522fd7fb45552c39.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--bd738-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-memory-checkpoint-initial-390-light-png-c30098c305f6f8a53514f802522fd7fb45552c39.png",
+      "sha256": "433dae9b7ae74859302ddf8b586cc78a583fd2b1fe4022ade3d1394c3d436b49",
+      "bytes": 62553,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 memory offers a scoped continuation and preserves task reading at 390px @production-channel",
+      "testFile": "orchestra/atlas-v2-memory-flow.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-preparation-next-action-entry-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/52f2904f99155426-atlas-v2-synthetic-preparation-next-action-entry-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/atlas-v2-synthetic-preparation-next-action-entry-390-light-png-f0b071083ea39f687a715e2424f984a2ce085b3e.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/atlas-v2-synthetic-preparation-next-action-entry-390-light-png-f0b071083ea39f687a715e2424f984a2ce085b3e.png",
+      "sha256": "52f2904f9915542665b2a2513583e6ee5f89dfef9afea57d2bfda2f8df46197b",
+      "bytes": 54488,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+      "testFile": "orchestra/atlas-v2-ownership-flow.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-next-action-keyboard-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/31c642b6297745b0-atlas-v2-synthetic-ownership-next-action-keyboard-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-next-action-keyboard-390-light-png-09ecb309e10aea648b4f6cef8d12d5cd69e9cf4d.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-next-action-keyboard-390-light-png-09ecb309e10aea648b4f6cef8d12d5cd69e9cf4d.png",
+      "sha256": "31c642b6297745b0b29220112c8e6d416bc53c1db9ca61724f47fcb0abd10869",
+      "bytes": 65219,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+      "testFile": "orchestra/atlas-v2-ownership-flow.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/f28f1853e1bcaff7-atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-1440-light-png-5f4418e6e75f5e5ead6e2b7b7c6cd0c9bffecc73.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-1440-light-png-5f4418e6e75f5e5ead6e2b7b7c6cd0c9bffecc73.png",
+      "sha256": "f28f1853e1bcaff7e8bce10a453018161bbc7ae4a5a776349251d160e571d48c",
+      "bytes": 326618,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 1440px @production-channel",
+      "testFile": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-files-reviewed-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/a41bcb8de140aa47-atlas-v2-synthetic-ownership-files-reviewed-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-390-light-png-02959bdf66d9ab7fee165286ef78cd4a5e3c1af9.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-390-light-png-02959bdf66d9ab7fee165286ef78cd4a5e3c1af9.png",
+      "sha256": "a41bcb8de140aa471e34fe87fa4d884dca5e4e8730d197f6bd2333e18ca626c3",
+      "bytes": 69788,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 390px @production-channel",
+      "testFile": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/0696111cd291a841-atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light-png-ccf628d55c81e6491f721c8b26a7a1733a216a4d.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light-png-ccf628d55c81e6491f721c8b26a7a1733a216a4d.png",
+      "sha256": "0696111cd291a84128bb60dc96045a799e5966cf565d527bf99cf4339d3ea87f",
+      "bytes": 338669,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with zero preview files @production-channel",
+      "testFile": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/be5c4277e9fb34ff-atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light-png-dd6d6c8ed58f9a7a6a571c79c839e373e3dc1a7b.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light-png-dd6d6c8ed58f9a7a6a571c79c839e373e3dc1a7b.png",
+      "sha256": "be5c4277e9fb34ff29b9e693142b0b9a2ddc8667708bcf53e96bc0eb96141a92",
+      "bytes": 325199,
+      "width": 1440,
+      "height": 900,
+      "test": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with zero preview files @production-channel",
+      "testFile": "orchestra/atlas-v2-ownership-write.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/b0a6b46e5e7dca1f-atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-initial-390-dark-png-2494ea60517d9b0a9460c6d80879c950c394c7c2.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-initial-390-dark-png-2494ea60517d9b0a9460c6d80879c950c394c7c2.png",
+      "sha256": "b0a6b46e5e7dca1f5f2ef9275e46b70632ba1be9ed9eba33d9d277ffb3ec2c51",
+      "bytes": 72618,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+      "testFile": "orchestra/atlas-v2-screen-route.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-compact-document-390-dark.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/aabf0e4eac156292-atlas-v2-synthetic-ownership-compact-document-390-dark.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-390-dark-png-be6299e873921458f7f2300725cf5a36e7966af7.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-390-dark-png-be6299e873921458f7f2300725cf5a36e7966af7.png",
+      "sha256": "aabf0e4eac1562927a39c87eabe189adbf5a4d694611e3b75d1f3e4b6dee46cf",
+      "bytes": 72695,
+      "width": 390,
+      "height": 900,
+      "test": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+      "testFile": "orchestra/atlas-v2-screen-route.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-translation-opt-in-result-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/3f7c6b18dfcbd6b0-atlas-v2-synthetic-translation-opt-in-result-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-ecd0d-identity-production-channel-chromium/attachments/atlas-v2-synthetic-translation-opt-in-result-390-light-png-bc54b7e89c05cf9d27d1e57af0d94558227dee13.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-ecd0d-identity-production-channel-chromium/attachments/atlas-v2-synthetic-translation-opt-in-result-390-light-png-bc54b7e89c05cf9d27d1e57af0d94558227dee13.png",
+      "sha256": "3f7c6b18dfcbd6b0deffae35f13650fb7b1967833d2b14a351236f429c0e09db",
+      "bytes": 65283,
+      "width": 390,
+      "height": 844,
+      "test": "Atlas 2 translates only after explicit model and language selection and preserves original identity @production-channel",
+      "testFile": "orchestra/atlas-v2-translation.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-translation-cancelled-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/ff1839e5eb312ad8-atlas-v2-synthetic-translation-cancelled-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-3c137-d-origin-production-channel-chromium/attachments/atlas-v2-synthetic-translation-cancelled-390-light-png-b3f36da1dfd19c832e212ff6b09c674831e11dd9.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-3c137-d-origin-production-channel-chromium/attachments/atlas-v2-synthetic-translation-cancelled-390-light-png-b3f36da1dfd19c832e212ff6b09c674831e11dd9.png",
+      "sha256": "ff1839e5eb312ad8f04c9e37dd018aed36e63cd83a0f88669fd0dc7d22e761ad",
+      "bytes": 59820,
+      "width": 390,
+      "height": 844,
+      "test": "Atlas 2 cancels translation and rejects a late output after changing the recorded origin @production-channel",
+      "testFile": "orchestra/atlas-v2-translation.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-translation-new-origin-after-cancel-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/2e4e51e0cc63eb8a-atlas-v2-synthetic-translation-new-origin-after-cancel-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-3c137-d-origin-production-channel-chromium/attachments/atlas-v2-synthetic-translation-new-origin-after-cancel-390-light-png-ed1968e69fc41d9fc7f1f9e1110bb62185bef769.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-3c137-d-origin-production-channel-chromium/attachments/atlas-v2-synthetic-translation-new-origin-after-cancel-390-light-png-ed1968e69fc41d9fc7f1f9e1110bb62185bef769.png",
+      "sha256": "2e4e51e0cc63eb8a93a35596fd5b2af76e0524cc41849ec409fc9912a81e0906",
+      "bytes": 59698,
+      "width": 390,
+      "height": 844,
+      "test": "Atlas 2 cancels translation and rejects a late output after changing the recorded origin @production-channel",
+      "testFile": "orchestra/atlas-v2-translation.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-translation-model-unavailable-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/354a9885ba86a3a8-atlas-v2-synthetic-translation-model-unavailable-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-98687--session-production-channel-chromium/attachments/atlas-v2-synthetic-translation-model-unavailable-390-light-png-77ab9c869579257a70e540add56f51941bd17cf0.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-98687--session-production-channel-chromium/attachments/atlas-v2-synthetic-translation-model-unavailable-390-light-png-77ab9c869579257a70e540add56f51941bd17cf0.png",
+      "sha256": "354a9885ba86a3a8b8c94a95ff00b7e1c9566afb29e9c69ac8b5a5ee0be74719",
+      "bytes": 62076,
+      "width": 390,
+      "height": 844,
+      "test": "Atlas 2 shows a translation failure and retries explicitly in another empty session @production-channel",
+      "testFile": "orchestra/atlas-v2-translation.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-translation-error-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/6224b833412b10b0-atlas-v2-synthetic-translation-error-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-98687--session-production-channel-chromium/attachments/atlas-v2-synthetic-translation-error-390-light-png-56aa3127b2d85efb3f2ed956f2520b62b81a52fa.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-98687--session-production-channel-chromium/attachments/atlas-v2-synthetic-translation-error-390-light-png-56aa3127b2d85efb3f2ed956f2520b62b81a52fa.png",
+      "sha256": "6224b833412b10b06ad29ea03973c3a912bab0bcd9c11c11be64bd19c2ff0317",
+      "bytes": 60372,
+      "width": 390,
+      "height": 844,
+      "test": "Atlas 2 shows a translation failure and retries explicitly in another empty session @production-channel",
+      "testFile": "orchestra/atlas-v2-translation.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    },
+    {
+      "name": "atlas-v2-synthetic-translation-explicit-retry-390-light.png",
+      "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/097999352ab9cda5-atlas-v2-synthetic-translation-explicit-retry-390-light.png",
+      "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-98687--session-production-channel-chromium/attachments/atlas-v2-synthetic-translation-explicit-retry-390-light-png-5e55832635307f1da66e7855ef5d3c700a475d14.png",
+      "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-98687--session-production-channel-chromium/attachments/atlas-v2-synthetic-translation-explicit-retry-390-light-png-5e55832635307f1da66e7855ef5d3c700a475d14.png",
+      "sha256": "097999352ab9cda58740b7a13fe69cde4906948defbedc58f8cf037041209040",
+      "bytes": 63235,
+      "width": 390,
+      "height": 844,
+      "test": "Atlas 2 shows a translation failure and retries explicitly in another empty session @production-channel",
+      "testFile": "orchestra/atlas-v2-translation.spec.ts",
+      "outcome": "expected",
+      "retry": 0
+    }
+  ],
+  "keyboardEvidence": "keyboard-geometry.json",
+  "mapEvidence": "map-geometry.json",
+  "relationNameEvidence": "relation-name-geometry.json",
+  "nativeEvidence": "native-evidence-summary.json",
+  "matrixEvidence": "matrix-journeys.json",
+  "priorityStates": {
+    "R45": {
+      "screens": [
+        {
+          "name": "atlas-v2-synthetic-ownership-next-action-keyboard-390-light.png",
+          "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/31c642b6297745b0-atlas-v2-synthetic-ownership-next-action-keyboard-390-light.png",
+          "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-next-action-keyboard-390-light-png-09ecb309e10aea648b4f6cef8d12d5cd69e9cf4d.png",
+          "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-next-action-keyboard-390-light-png-09ecb309e10aea648b4f6cef8d12d5cd69e9cf4d.png",
+          "sha256": "31c642b6297745b0b29220112c8e6d416bc53c1db9ca61724f47fcb0abd10869",
+          "bytes": 65219,
+          "width": 390,
+          "height": 900,
+          "test": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+          "testFile": "orchestra/atlas-v2-ownership-flow.spec.ts",
+          "outcome": "expected",
+          "retry": 0
+        }
+      ],
+      "available": true,
+      "casePassed": true
+    },
+    "R68": {
+      "screens": [
+        {
+          "name": "atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+          "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/b0a6b46e5e7dca1f-atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+          "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-initial-390-dark-png-2494ea60517d9b0a9460c6d80879c950c394c7c2.png",
+          "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-compact-document-initial-390-dark-png-2494ea60517d9b0a9460c6d80879c950c394c7c2.png",
+          "sha256": "b0a6b46e5e7dca1f5f2ef9275e46b70632ba1be9ed9eba33d9d277ffb3ec2c51",
+          "bytes": 72618,
+          "width": 390,
+          "height": 900,
+          "test": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+          "testFile": "orchestra/atlas-v2-screen-route.spec.ts",
+          "outcome": "expected",
+          "retry": 0
+        }
+      ],
+      "available": true,
+      "casePassed": true
+    },
+    "R88": {
+      "screens": [
+        {
+          "name": "atlas-v2-synthetic-ownership-files-reviewed-390-light.png",
+          "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/a41bcb8de140aa47-atlas-v2-synthetic-ownership-files-reviewed-390-light.png",
+          "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-390-light-png-02959bdf66d9ab7fee165286ef78cd4a5e3c1af9.png",
+          "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-files-reviewed-390-light-png-02959bdf66d9ab7fee165286ef78cd4a5e3c1af9.png",
+          "sha256": "a41bcb8de140aa471e34fe87fa4d884dca5e4e8730d197f6bd2333e18ca626c3",
+          "bytes": 69788,
+          "width": 390,
+          "height": 900,
+          "test": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 390px @production-channel",
+          "testFile": "orchestra/atlas-v2-ownership-write.spec.ts",
+          "outcome": "expected",
+          "retry": 0
+        }
+      ],
+      "available": true,
+      "casePassed": true
+    },
+    "R89": {
+      "screens": [
+        {
+          "name": "atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light.png",
+          "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/0696111cd291a841-atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light.png",
+          "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light-png-ccf628d55c81e6491f721c8b26a7a1733a216a4d.png",
+          "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-unknown-receipt-1440-light-png-ccf628d55c81e6491f721c8b26a7a1733a216a4d.png",
+          "sha256": "0696111cd291a84128bb60dc96045a799e5966cf565d527bf99cf4339d3ea87f",
+          "bytes": 338669,
+          "width": 1440,
+          "height": 900,
+          "test": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with zero preview files @production-channel",
+          "testFile": "orchestra/atlas-v2-ownership-write.spec.ts",
+          "outcome": "expected",
+          "retry": 0
+        }
+      ],
+      "available": true,
+      "casePassed": true
+    },
+    "R90": {
+      "screens": [
+        {
+          "name": "atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light.png",
+          "file": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screens/be5c4277e9fb34ff-atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light.png",
+          "original": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light-png-dd6d6c8ed58f9a7a6a571c79c839e373e3dc1a7b.png",
+          "artifactMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/atlas-v2-synthetic-ownership-empty-reconciled-same-operation-1440-light-png-dd6d6c8ed58f9a7a6a571c79c839e373e3dc1a7b.png",
+          "sha256": "be5c4277e9fb34ff29b9e693142b0b9a2ddc8667708bcf53e96bc0eb96141a92",
+          "bytes": 325199,
+          "width": 1440,
+          "height": 900,
+          "test": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with zero preview files @production-channel",
+          "testFile": "orchestra/atlas-v2-ownership-write.spec.ts",
+          "outcome": "expected",
+          "retry": 0
+        }
+      ],
+      "available": true,
+      "casePassed": true
+    },
+    "R09": {
+      "geometryRecords": 6,
+      "allSixJourneysCompleted": true,
+      "desktopObservations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "theme": "light"
+          },
+          "contained": "true",
+          "visibleCards": [
+            "packages/server",
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          ],
+          "unnamedVisibleCards": [],
+          "object": null,
+          "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+          "endpoints": {
+            "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "theme": "dark"
+          },
+          "contained": "true",
+          "visibleCards": [
+            "packages/server",
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          ],
+          "unnamedVisibleCards": [],
+          "object": null,
+          "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+          "endpoints": {
+            "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 900,
+            "theme": "light"
+          },
+          "contained": "true",
+          "visibleCards": [
+            "packages/server",
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          ],
+          "unnamedVisibleCards": [],
+          "object": null,
+          "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+          "endpoints": {
+            "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 900,
+            "theme": "dark"
+          },
+          "contained": "true",
+          "visibleCards": [
+            "packages/server",
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+          ],
+          "unnamedVisibleCards": [],
+          "object": null,
+          "relationId": "[\"depends-on\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx\",\"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\"]",
+          "endpoints": {
+            "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+          },
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "target": "packages/app-shell/src/orchestra/chapters/atlas",
+          "impact": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        }
+      ],
+      "evidence": "relation-name-geometry.json"
+    },
+    "impactEditableVersusRecorded": {
+      "allSixJourneysCompleted": true,
+      "impactAndHistoricalIntentCaptures": [
+        {
+          "variant": {
+            "width": 390,
+            "height": 900,
+            "theme": "light"
+          },
+          "impact": true,
+          "historicalIntent": true
+        },
+        {
+          "variant": {
+            "width": 1440,
+            "height": 900,
+            "theme": "light"
+          },
+          "impact": true,
+          "historicalIntent": true
+        },
+        {
+          "variant": {
+            "width": 1440,
+            "height": 900,
+            "theme": "dark"
+          },
+          "impact": true,
+          "historicalIntent": true
+        },
+        {
+          "variant": {
+            "width": 390,
+            "height": 900,
+            "theme": "dark"
+          },
+          "impact": true,
+          "historicalIntent": true
+        },
+        {
+          "variant": {
+            "width": 1024,
+            "height": 900,
+            "theme": "dark"
+          },
+          "impact": true,
+          "historicalIntent": true
+        },
+        {
+          "variant": {
+            "width": 1024,
+            "height": 900,
+            "theme": "light"
+          },
+          "impact": true,
+          "historicalIntent": true
+        }
+      ],
+      "evidence": "matrix-journeys.json"
+    },
+    "englishNoExecute": {
+      "cases": [
+        {
+          "id": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+          "file": "e2e/orchestra/atlas-v2-english.spec.ts",
+          "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+          "project": "chromium",
+          "outcome": "expected",
+          "attempts": 1,
+          "results": [
+            {
+              "status": "passed",
+              "duration": 9773,
+              "retry": 0,
+              "errors": []
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    "memoryReference14pxAndCopy": {
+      "cases": [
+        {
+          "id": "6afb000081446adac45c-8415402e2a4a6cafb339",
+          "file": "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+          "title": "Atlas 2 opens an Activity checkpoint without retaining another checkpoint's resume @production-channel",
+          "project": "chromium",
+          "outcome": "expected",
+          "attempts": 1,
+          "results": [
+            {
+              "status": "passed",
+              "duration": 2822,
+              "retry": 0,
+              "errors": []
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  },
+  "priorityCases": [
+    {
+      "id": "334b202d7884efa02e29-50bc20301b6b00908ea2",
+      "file": "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+      "title": "Atlas 2 preserves a requested start when Activity cannot confirm its outcome @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "334b202d7884efa02e29-775e0665388de8951d2e",
+      "file": "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+      "title": "Atlas 2 compact Activity exposes its first action and preserves collapsed filters @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "3f0464bd77256a2e9614-03c3d600a7d782f0f2db",
+      "file": "e2e/orchestra/atlas-v2-admission-read.spec.ts",
+      "title": "Atlas 2 does not turn a pre-admission lookup into a restoration failure after an uncertain receipt @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+      "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "29293f73aac3a65f2e93-add0c9a6525d2ce0ac95",
+      "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "29293f73aac3a65f2e93-299b0d76f8f1f26644a8",
+      "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "29293f73aac3a65f2e93-568fbddc8a01d52a5e26",
+      "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "29293f73aac3a65f2e93-c62e193902a204966c15",
+      "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "29293f73aac3a65f2e93-61a1a8b28ff57e1740b0",
+      "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "29293f73aac3a65f2e93-5f5eb6116ecea4adb7be",
+      "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+      "title": "captures every workspace and critical journeys @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-9a5f92d4ae96f8a8c349",
+      "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: current @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-a4ca04619de55d00332b",
+      "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: unavailable-read @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-8e5b7f5d5dd22e2d6af4",
+      "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 fact link keeps its reading identity: missing-key @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ae8ef72cd6c7a7b12816-772cd7b1c75bea89882c",
+      "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+      "title": "Atlas 2 refreshes the delivery log and host receipts together @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+      "file": "e2e/orchestra/atlas-v2-english.spec.ts",
+      "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "c0a261b364f359508d95-9b7a19c0fd1a736334e9",
+      "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 keeps the same preparation in place while recording and rejecting a first execution @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "c0a261b364f359508d95-866ef777b65cbf18bb0c",
+      "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 reopens a locally retained preview after its first admission was rejected while closed @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "c0a261b364f359508d95-1787400aefea7f432d9e",
+      "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 reconciles uncertain context against its original intent after the reading changed @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "c0a261b364f359508d95-becd71394074a6ff4936",
+      "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "title": "Atlas 2 reconciles uncertain resume against its original intent after the reading changed @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "54a33da79ce44cffc125-9778c3a8696d5480938d",
+      "file": "e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+      "title": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ad713359dee72ffed1fe-338848a7c91402e83960",
+      "file": "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+      "title": "Atlas 2 preserves the reopened chapter when its previous instance receives a late admission rejection @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0128f088e3062dd36ab4-faf631a49b7cf4caca28",
+      "file": "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+      "title": "Atlas 2 keeps the historical operation open when another first admission is rejected late @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "6206a3651fc4308be1fe-c732b69892dc02b31977",
+      "file": "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+      "title": "Atlas 2 related facts retain their originating read: retained @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "6206a3651fc4308be1fe-aaf215fd99e749b85f26",
+      "file": "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+      "title": "Atlas 2 related facts retain their originating read: unavailable @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "fcdc9f1b0e071f230528-2e6e610a3965481cad67",
+      "file": "e2e/orchestra/atlas-v2-first-use.spec.ts",
+      "title": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "fcdc9f1b0e071f230528-f37def17221590823b71",
+      "file": "e2e/orchestra/atlas-v2-first-use.spec.ts",
+      "title": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ec0125db72492b5683bb-38410acbbbcbc3234130",
+      "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ec0125db72492b5683bb-07760dc89f1cdbabc6d0",
+      "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ec0125db72492b5683bb-e5e194e59e7286313365",
+      "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 503 @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "ec0125db72492b5683bb-0f9a03d9315eebd09cbf",
+      "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "title": "Atlas 2 reads Genesis independently of projection HTTP 501 @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "26dd29af45486992ef33-ba878f3dee4f63e18ca0",
+      "file": "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with absent URL origin @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "26dd29af45486992ef33-02261d3b553ee039de0c",
+      "file": "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+      "title": "Atlas 2 releases a historical resume before opening another checkpoint with stale URL origin @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "30cc5e22400e7aec6d4c-097ee7149822376b77c2",
+      "file": "e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "title": "Atlas keeps a long object inspector readable beside a scrolling desktop map @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "30cc5e22400e7aec6d4c-4776f84bc3605ac7de3a",
+      "file": "e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "title": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "30cc5e22400e7aec6d4c-31d752df7f7272c66e47",
+      "file": "e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "title": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "3a400157b3fd9e8d9a02-1edcfdb962493809523f",
+      "file": "e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+      "title": "Atlas 2 supports keyboard review and focus return at 1440px @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "3a400157b3fd9e8d9a02-0cb983563f9202997144",
+      "file": "e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+      "title": "Atlas 2 supports keyboard review and focus return at 390px @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4466ec74b6fd6b231d23-539cb7b0bb1ea890eaea",
+      "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "title": "Atlas 2 memory search opens the checkpoint whose content matched @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4466ec74b6fd6b231d23-94d3a68bbcc199d2337c",
+      "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "title": "Atlas 2 memory origin identifies its record without offering a directory as a file @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4466ec74b6fd6b231d23-18fd50aabfd49d2054a5",
+      "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 1440px @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4466ec74b6fd6b231d23-491f69a66d447391cebc",
+      "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 390px @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "6afb000081446adac45c-8415402e2a4a6cafb339",
+      "file": "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+      "title": "Atlas 2 opens an Activity checkpoint without retaining another checkpoint's resume @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "6afb000081446adac45c-6b47959b357d507ecc51",
+      "file": "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+      "title": "Atlas 2 preserves memory search through Activity and browser history @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "790eb02234e910a1f0d4-a0823928d3f5fae288f0",
+      "file": "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+      "title": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-ba2736bee753d761c1a1",
+      "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 1440px @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-68167e407bfe6fc6c0de",
+      "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication at 390px @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-b642b80d09b79d09e872",
+      "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with two preview files @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-6d1d65344fe356e892a7",
+      "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation with zero preview files @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+      "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0c5f7439a1acf3b76f9b-178ca070597f869d6cc1",
+      "file": "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "title": "Atlas 2 reports a failed operation lookup without losing its uncertain local intent @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0c5f7439a1acf3b76f9b-6b7fa4097b01e1b05a6b",
+      "file": "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "title": "Atlas 2 refreshes an uncertain operation from its host record after Activity reports delivery @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0b5d9df47da4349cf5b2-9a9ebac654ab214cb4e8",
+      "file": "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+      "title": "Atlas 2 closes recovery without discarding and clears its origin before new context @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0b5d9df47da4349cf5b2-6a47cdda6f0adb554579",
+      "file": "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+      "title": "Atlas 2 returns keyboard focus after discarding a context preview @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "bd5e910ff75b7b8f82cb-b46c542e3d2df6b829ee",
+      "file": "e2e/orchestra/atlas-v2-screen-route.spec.ts",
+      "title": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0b2d2786529a4513120a-4fa2542f36d393d6aed9",
+      "file": "e2e/orchestra/atlas-v2-translation.spec.ts",
+      "title": "Atlas 2 translates only after explicit model and language selection and preserves original identity @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0b2d2786529a4513120a-a0b795fa0a6e828136a0",
+      "file": "e2e/orchestra/atlas-v2-translation.spec.ts",
+      "title": "Atlas 2 cancels translation and rejects a late output after changing the recorded origin @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    },
+    {
+      "id": "0b2d2786529a4513120a-198364fec3b543f29aef",
+      "file": "e2e/orchestra/atlas-v2-translation.spec.ts",
+      "title": "Atlas 2 shows a translation failure and retries explicitly in another empty session @production-channel",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": 1
+    }
+  ],
+  "settingsAssertionsCompleted": true,
+  "firstReadingsExpected": 8,
+  "firstReadingsActual": 8,
+  "limits": [
+    "Automated Linux production Chromium evidence; five-profile static review remains a distinct judgment.",
+    "No individual T1/T2 agent success or task time is inferred from this UI run.",
+    "Keyboard CSS200 does not establish native browser zoom or screen-reader behavior.",
+    "Synthetic fixtures and the derived native corpus have productionStore:false; do not represent them as production evidence.",
+    "No product/test/build/typecheck/browser replay was executed locally; artifact files were processed only as data."
+  ]
+}

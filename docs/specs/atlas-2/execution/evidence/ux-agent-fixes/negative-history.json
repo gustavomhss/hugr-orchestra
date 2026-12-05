@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Preserve observed failures and incomplete runs without retrospectively presenting them as passes. Only final qualification lanes are used for merge.",
+  "records": [
+    {
+      "lane": "c1-ui",
+      "source": "2f7b8e636ca0ebfccbf02d43ffc28e80747f9dc0",
+      "snapshot": "040085c9a0b30569d33f168c36dd38012f5ed355",
+      "run": 47457615899,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47457615899",
+      "classification": "RECORDED_UI_FAILURES",
+      "stats": {
+        "startTime": "2026-12-05T00:54:48.472Z",
+        "duration": 551452.0769999999,
+        "expected": 45,
+        "skipped": 0,
+        "unexpected": 7,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "testId": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+          "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+                "column": 66,
+                "line": 220
+              },
+              "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('.atw-inspector').locator('.atw-source-data code')\nTimeout: 10000ms\n- Expected  - 0\n+ Received  + 2\n\n  Array [\n+   \"packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts\",\n    \"d21542d0\",\n    \"5c4ee1d4700b907aede9b3366d70db48c597a42581d9e7d9ef04e6d14519f91d\",\n+   \"0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6\",\n  ]"
+            }
+          ]
+        },
+        {
+          "testId": "29293f73aac3a65f2e93-61a1a8b28ff57e1740b0",
+          "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "title": "captures every workspace and critical journeys @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+                "column": 30,
+                "line": 404
+              },
+              "message": "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"queries-workspace\"]').locator('.atv-answer').locator('button[data-fact-key=\"synthetic-fact-route-identity\"] .atv-fact-claim')\nExpected: in viewport\nReceived: viewport ratio 0.6350898146629333\nTimeout:  10000ms"
+            }
+          ]
+        },
+        {
+          "testId": "29293f73aac3a65f2e93-5f5eb6116ecea4adb7be",
+          "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "title": "captures every workspace and critical journeys @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+                "column": 30,
+                "line": 404
+              },
+              "message": "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"queries-workspace\"]').locator('.atv-answer').locator('button[data-fact-key=\"synthetic-fact-route-identity\"] .atv-fact-claim')\nExpected: in viewport\nReceived: viewport ratio 0.6350898146629333\nTimeout:  10000ms"
+            }
+          ]
+        },
+        {
+          "testId": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+          "file": "e2e/orchestra/atlas-v2-english.spec.ts",
+          "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": null,
+              "message": "Test timeout of 60000ms exceeded."
+            },
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-english.spec.ts",
+                "column": 83,
+                "line": 111
+              },
+              "message": "Error: locator.click: Test timeout of 60000ms exceeded."
+            }
+          ]
+        },
+        {
+          "testId": "3a400157b3fd9e8d9a02-0cb983563f9202997144",
+          "file": "e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+          "title": "Atlas 2 supports keyboard review and focus return at 390px @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+                "column": 28,
+                "line": 54
+              },
+              "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('navigation', { name: 'Navegação do Atlas', exact: true }).getByRole('link', { name: 'Visão geral', exact: true })\nExpected: \"page\"\nTimeout: 10000ms\nError: element(s) not found"
+            }
+          ]
+        },
+        {
+          "testId": "790eb02234e910a1f0d4-a0823928d3f5fae288f0",
+          "file": "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+          "title": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+                "column": 29,
+                "line": 47
+              },
+              "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"ownership-document\"]').getByRole('button', { name: 'Declarar território', exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found"
+            }
+          ]
+        },
+        {
+          "testId": "bd5e910ff75b7b8f82cb-b46c542e3d2df6b829ee",
+          "file": "e2e/orchestra/atlas-v2-screen-route.spec.ts",
+          "title": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-screen-route.spec.ts",
+                "column": 24,
+                "line": 36
+              },
+              "message": "Error: expect(page).toHaveURL(expected) failed\n\nExpected: predicate to succeed\nReceived: \"http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&object=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts&surface=screens&screen=orchestra%3Achapter%3Aatlas&screenSection=ownership\"\nTimeout:  10000ms\n\n\n  34 |     await inspect.focus()\n  35 |     await inspect.press(\"Enter\")\n> 36 |     await expect(page).toHaveURL((url) => url.pathname === \"/orchestra/atlas/explore\" &&\n     |                        ^\n  37 |       url.searchParams.get(\"surface\") === \"screens\" && url.searchParams.get(\"screen\") === \"orchestra:chapter:atlas\" &&\n  38 |       url.searchParams.get(\"screenSection\") === \"ownership\" && url.searchParams.get(\"object\") === SYNTHETIC.consumer &&\n  39 |       url.searchParams.get(\"own\") === SYNTHETIC.anchor && !url.searchParams.has(\"screenMap\"))\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-screen-route.spec.ts:36:24"
+            }
+          ]
+        }
+      ],
+      "artifact": {
+        "id": 15905047904,
+        "sha256": "a303f3ed59a3e9d0e1b75d5b78c5a0499bb4263be27a4633bd53ceaa9223622a",
+        "bytes": 288622583,
+        "verified": true
+      }
+    },
+    {
+      "lane": "c2-ui",
+      "source": "ff4220b77beebd290c907ef29e567a22d41885e6",
+      "snapshot": "0aee1bde32e2624d2525941e2f817842690152c6",
+      "run": 47460520524,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47460520524",
+      "classification": "RECORDED_UI_FAILURES",
+      "stats": {
+        "startTime": "2026-12-05T01:20:34.535Z",
+        "duration": 348479.23,
+        "expected": 52,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "testId": "334b202d7884efa02e29-50bc20301b6b00908ea2",
+          "file": "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+          "title": "Atlas 2 preserves a requested start when Activity cannot confirm its outcome @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+                "column": 49,
+                "line": 162
+              },
+              "message": "Error: locator.click: Error: strict mode violation: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"activity-workspace\"]').locator('article[data-operation-id=\"1d1a458d-c37c-4c70-a6fd-fbd4536c6b7a\"]').locator('details > summary') resolved to 3 elements:\n    1) <summary>…</summary> aka getByLabel('Comprovantes de operações').getByText('Idioma original preservado')\n    2) <summary>Traduzir este conteúdo…</summary> aka getByLabel('Comprovantes de operações').getByText('Traduzir este conteúdo…')\n    3) <summary>…</summary> aka getByRole('group').filter({ hasText: 'Recibo da operaçãoOperação1d1a458d-c37c-4c70-a6fd-fbd4536c6b7aConteúdo' }).locator('summary')"
+            }
+          ]
+        },
+        {
+          "testId": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+          "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+                "column": 68,
+                "line": 147
+              },
+              "message": "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('.atv-lane-consumers article[data-node-id]').locator('button.atv-node-select')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  10000ms"
+            }
+          ]
+        },
+        {
+          "testId": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+          "file": "e2e/orchestra/atlas-v2-english.spec.ts",
+          "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+          "outcome": "unexpected",
+          "attempts": 1,
+          "errors": [
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-english.spec.ts",
+                "column": 48,
+                "line": 100
+              },
+              "message": "Error: locator.click: Error: strict mode violation: locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"activity-workspace\"]').locator('article[data-operation-id=\"synthetic-recorded-operation\"]').locator('details > summary') resolved to 3 elements:\n    1) <summary>…</summary> aka getByText('Original language preserved').first()\n    2) <summary>Translate this content…</summary> aka getByText('Translate this content…').first()\n    3) <summary>…</summary> aka getByRole('group').filter({ hasText: 'Operation receiptOperationsynthetic-recorded-operationPrepared contentsynthetic' }).locator('summary')"
+            }
+          ]
+        }
+      ],
+      "artifact": {
+        "id": 15908135036,
+        "sha256": "3c8317038d2bcea18e0ae59079b81d4d8ec05f0e0b1ad5c422711e6096df6f12",
+        "bytes": 268379625,
+        "verified": true
+      }
+    },
+    {
+      "lane": "c2-unit",
+      "record": {
+        "schemaVersion": 1,
+        "lane": "c2-unit",
+        "source": "ff4220b77beebd290c907ef29e567a22d41885e6",
+        "snapshot": "624cf6166bf447253708f6ae6df865d480e43d30",
+        "run": {
+          "id": 47460542305,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47460542305",
+          "lastObservedStatus": "in_progress",
+          "finalConclusion": null
+        },
+        "lastObservation": {
+          "at": "2026-12-05T01:44:27.494Z",
+          "jobs": [
+            {
+              "id": 145484728864,
+              "name": "test (ubuntu-24.04)",
+              "status": "in_progress",
+              "conclusion": null,
+              "activeStep": "Run tests",
+              "activeStepStartedAt": "2026-12-05T01:20:20Z"
+            }
+          ]
+        },
+        "qualification": "NOT_COMPLETED_NOT_USED_FOR_MERGE",
+        "selection": {
+          "expectedTests": 43,
+          "files": 5,
+          "timeoutMs": 120000
+        },
+        "result": null,
+        "logs": {
+          "completeLogAvailableAtLastAttempt": false,
+          "finalErrorOrCountClaimed": false
+        },
+        "diagnosis": {
+          "status": "SOURCE_CONFIRMED_TEST_HARNESS_CIRCULAR_WAIT",
+          "proof": "../../translation-bun-matcher-deadlock.json",
+          "correction": "../../translation-test-provider-order.json",
+          "qualifiedReplacement": "../c4-unit/receipt.json",
+          "productChangeRequired": false
+        },
+        "monitoringClosed": "Parent explicitly authorized closing monitoring at this last observation after C4's 43-case replacement passed; no final conclusion is inferred for this old run.",
+        "remoteCancellationAttempted": false,
+        "localProductExecution": false
+      }
+    },
+    {
+      "lane": "c3-unit",
+      "record": {
+        "schemaVersion": 1,
+        "lane": "c3-unit",
+        "source": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+        "snapshot": "ca003abff4ebbfbb4e8c265c6a2e84f0fe668045",
+        "run": {
+          "id": 47462570034,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47462570034",
+          "lastObservedStatus": "in_progress",
+          "finalConclusion": null
+        },
+        "lastObservation": {
+          "at": "2026-12-05T01:44:27.494Z",
+          "jobs": [
+            {
+              "id": 145491423680,
+              "name": "test (ubuntu-24.04)",
+              "status": "in_progress",
+              "conclusion": null,
+              "activeStep": "Run tests",
+              "activeStepStartedAt": "2026-12-05T01:38:56Z"
+            }
+          ]
+        },
+        "qualification": "NOT_COMPLETED_NOT_USED_FOR_MERGE",
+        "selection": {
+          "expectedTests": 43,
+          "files": 5,
+          "timeoutMs": 30000
+        },
+        "result": null,
+        "logs": {
+          "completeLogAvailableAtLastAttempt": false,
+          "finalErrorOrCountClaimed": false
+        },
+        "diagnosis": {
+          "status": "SOURCE_CONFIRMED_TEST_HARNESS_CIRCULAR_WAIT",
+          "proof": "../../translation-bun-matcher-deadlock.json",
+          "correction": "../../translation-test-provider-order.json",
+          "qualifiedReplacement": "../c4-unit/receipt.json",
+          "productChangeRequired": false
+        },
+        "monitoringClosed": "Parent explicitly authorized closing monitoring at this last observation after C4's 43-case replacement passed; no final conclusion is inferred for this old run.",
+        "remoteCancellationAttempted": false,
+        "localProductExecution": false
+      }
+    },
+    {
+      "lane": "c3-collector",
+      "record": {
+        "source": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+        "snapshot": "1d8117894f6ac9ee70231b9242bc2168575456a7",
+        "run": 47462575130,
+        "job": 145491438457,
+        "conclusion": "failure",
+        "classification": "INFRASTRUCTURE_BEFORE_TEST_EXECUTION",
+        "failedStep": "Linux sandbox dependencies",
+        "reason": "apt could not locate bubblewrap and socat",
+        "testExecutionReached": false,
+        "testCounts": null,
+        "artifactCount": 0,
+        "cleanup": {
+          "id": 145491796997,
+          "conclusion": "success"
+        },
+        "retryRun": 47462744977,
+        "retrySameSnapshot": true,
+        "logSha256": "7617f611a5e8330a57b661cdab90b9ccb8af740086bc4eb6d928caf3f0f3488f"
+      }
+    },
+    {
+      "lane": "c1-native",
+      "source": "2f7b8e636ca0ebfccbf02d43ffc28e80747f9dc0",
+      "snapshot": "5c5284a6669bd169470cf1bc439dfb4200429b0e",
+      "run": 47457620995,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47457620995",
+      "classification": "REQUEST_NORMALIZATION_DIRTIED_CHECKOUT",
+      "counts": {
+        "passed": 2,
+        "failed": 1
+      },
+      "reason": "The non-normalized .ci-run.json was rewritten by the workflow. The clean-checkout guard stopped native-finding before the journey. The guard was preserved; later requests use compact canonical JSON."
+    },
+    {
+      "lane": "c1-finding-retry",
+      "source": "2f7b8e636ca0ebfccbf02d43ffc28e80747f9dc0",
+      "snapshot": "d190e6354cd1fbcacfff31ee4c61d16a774a7a8a",
+      "run": 47458064969,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47458064969",
+      "classification": "STALE_EXPECTATION_AFTER_EXPLICIT_PURPOSE_FALLBACK",
+      "counts": {
+        "passed": 0,
+        "failed": 1
+      },
+      "reason": "Clean checkout passed, then the old count-zero expectation failed because absence of functional purpose is now rendered explicitly. No T2 pass was claimed. The follow-up expects the truthful absence and investigation action."
+    },
+    {
+      "lane": "c2-keyboard",
+      "source": "ff4220b77beebd290c907ef29e567a22d41885e6",
+      "snapshot": "cfba83f125a2ffd92194a14a46f106bf22c6bf1c",
+      "run": 47461023453,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47461023453",
+      "classification": "ACTION_OUTSIDE_VIEWPORT_AT_CSS_ZOOM_2",
+      "counts": {
+        "passed": 1,
+        "failed": 1
+      },
+      "reason": "Visual coordinates were used as CSS scroll offsets and panel heights. The action was offscreen. C3 converts through the measured scale and validates action visibility and hit tests before tabbing to it."
+    }
+  ],
+  "localProductExecution": false,
+  "guardRelaxations": false
+}

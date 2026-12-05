@@ -1,0 +1,524 @@
+{
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceCommit": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "snapshotCommit": "9bfe283a2253ce465d811b2f0ce30fe52c81ec86",
+  "branch": "ci-run-linux-atlas-review-c3-ui",
+  "runId": 47462555535,
+  "runAttempt": 1,
+  "scope": "Automated Linux production Chromium; human acceptance separate",
+  "requestMatches": true,
+  "checkoutMatchesSnapshot": true,
+  "platform": "linux",
+  "arch": "x64",
+  "requestedSpecCount": 23,
+  "selectedSpecCount": 23,
+  "selectedSpecs": [
+    "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+    "e2e/orchestra/atlas-v2-admission-read.spec.ts",
+    "e2e/orchestra/atlas-v2-capture.spec.ts",
+    "e2e/orchestra/atlas-v2-coherence.spec.ts",
+    "e2e/orchestra/atlas-v2-english.spec.ts",
+    "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+    "e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+    "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+    "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+    "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+    "e2e/orchestra/atlas-v2-first-use.spec.ts",
+    "e2e/orchestra/atlas-v2-genesis.spec.ts",
+    "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+    "e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+    "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+    "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+    "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+    "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+    "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+    "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+    "e2e/orchestra/atlas-v2-screen-route.spec.ts",
+    "e2e/orchestra/atlas-v2-translation.spec.ts"
+  ],
+  "selectedCases": 55,
+  "runtimeCases": 55,
+  "stats": {
+    "startTime": "2026-12-05T01:38:58.842Z",
+    "duration": 399018.363,
+    "expected": 55,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "workers": 1,
+  "actualWorkers": 1,
+  "configuredRetries": [
+    0
+  ],
+  "repeatEach": [
+    1
+  ],
+  "stability": {
+    "schemaVersion": 1,
+    "result": "clean",
+    "admitted": true,
+    "executed": 55,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 55,
+    "unapproved": [],
+    "cases": [
+      {
+        "id": "334b202d7884efa02e29-50bc20301b6b00908ea2",
+        "file": "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+        "title": "Atlas 2 preserves a requested start when Activity cannot confirm its outcome @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "334b202d7884efa02e29-775e0665388de8951d2e",
+        "file": "e2e/orchestra/atlas-v2-activity-intent.spec.ts",
+        "title": "Atlas 2 compact Activity exposes its first action and preserves collapsed filters @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "3f0464bd77256a2e9614-03c3d600a7d782f0f2db",
+        "file": "e2e/orchestra/atlas-v2-admission-read.spec.ts",
+        "title": "Atlas 2 does not turn a pre-admission lookup into a restoration failure after an uncertain receipt @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "29293f73aac3a65f2e93-add0c9a6525d2ce0ac95",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 synthetic UI 1440/light > captures every workspace and critical journeys @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "29293f73aac3a65f2e93-299b0d76f8f1f26644a8",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 synthetic UI 1440/dark > captures every workspace and critical journeys @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "29293f73aac3a65f2e93-568fbddc8a01d52a5e26",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 synthetic UI 1024/light > captures every workspace and critical journeys @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "29293f73aac3a65f2e93-c62e193902a204966c15",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 synthetic UI 1024/dark > captures every workspace and critical journeys @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "29293f73aac3a65f2e93-61a1a8b28ff57e1740b0",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 synthetic UI 390/light > captures every workspace and critical journeys @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "29293f73aac3a65f2e93-5f5eb6116ecea4adb7be",
+        "file": "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "title": "Atlas 2 synthetic UI 390/dark > captures every workspace and critical journeys @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ae8ef72cd6c7a7b12816-9a5f92d4ae96f8a8c349",
+        "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+        "title": "Atlas 2 fact link keeps its reading identity: current @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ae8ef72cd6c7a7b12816-a4ca04619de55d00332b",
+        "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+        "title": "Atlas 2 fact link keeps its reading identity: unavailable-read @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ae8ef72cd6c7a7b12816-8e5b7f5d5dd22e2d6af4",
+        "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+        "title": "Atlas 2 fact link keeps its reading identity: missing-key @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ae8ef72cd6c7a7b12816-772cd7b1c75bea89882c",
+        "file": "e2e/orchestra/atlas-v2-coherence.spec.ts",
+        "title": "Atlas 2 refreshes the delivery log and host receipts together @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+        "file": "e2e/orchestra/atlas-v2-english.spec.ts",
+        "title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "c0a261b364f359508d95-9b7a19c0fd1a736334e9",
+        "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+        "title": "Atlas 2 keeps the same preparation in place while recording and rejecting a first execution @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "c0a261b364f359508d95-866ef777b65cbf18bb0c",
+        "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+        "title": "Atlas 2 reopens a locally retained preview after its first admission was rejected while closed @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "c0a261b364f359508d95-1787400aefea7f432d9e",
+        "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+        "title": "Atlas 2 reconciles uncertain context against its original intent after the reading changed @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "c0a261b364f359508d95-becd71394074a6ff4936",
+        "file": "e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+        "title": "Atlas 2 reconciles uncertain resume against its original intent after the reading changed @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "54a33da79ce44cffc125-9778c3a8696d5480938d",
+        "file": "e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+        "title": "Atlas 2 shows a rejected admission beside its retry without losing the reviewed content @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ad713359dee72ffed1fe-338848a7c91402e83960",
+        "file": "e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+        "title": "Atlas 2 preserves the reopened chapter when its previous instance receives a late admission rejection @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0128f088e3062dd36ab4-faf631a49b7cf4caca28",
+        "file": "e2e/orchestra/atlas-v2-execution-race.spec.ts",
+        "title": "Atlas 2 keeps the historical operation open when another first admission is rejected late @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "6206a3651fc4308be1fe-c732b69892dc02b31977",
+        "file": "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+        "title": "Atlas 2 related facts retain their originating read: retained @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "6206a3651fc4308be1fe-aaf215fd99e749b85f26",
+        "file": "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+        "title": "Atlas 2 related facts retain their originating read: unavailable @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "fcdc9f1b0e071f230528-2e6e610a3965481cad67",
+        "file": "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "title": "Atlas first use explains entry, selection and confidence at 1440 @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "fcdc9f1b0e071f230528-f37def17221590823b71",
+        "file": "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "title": "Atlas first use explains entry, selection and confidence at 390 @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ec0125db72492b5683bb-38410acbbbcbc3234130",
+        "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "title": "Atlas 2 reads approved Genesis documents beside an indexed project @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ec0125db72492b5683bb-07760dc89f1cdbabc6d0",
+        "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "title": "Atlas 2 replaces Genesis generations and recovers an unavailable reading @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ec0125db72492b5683bb-e5e194e59e7286313365",
+        "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "title": "Atlas 2 reads Genesis independently of projection HTTP 503 @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "ec0125db72492b5683bb-0f9a03d9315eebd09cbf",
+        "file": "e2e/orchestra/atlas-v2-genesis.spec.ts",
+        "title": "Atlas 2 reads Genesis independently of projection HTTP 501 @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "26dd29af45486992ef33-ba878f3dee4f63e18ca0",
+        "file": "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+        "title": "Atlas 2 releases a historical resume before opening another checkpoint with absent URL origin @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "26dd29af45486992ef33-02261d3b553ee039de0c",
+        "file": "e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+        "title": "Atlas 2 releases a historical resume before opening another checkpoint with stale URL origin @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "30cc5e22400e7aec6d4c-097ee7149822376b77c2",
+        "file": "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "title": "Atlas keeps a long object inspector readable beside a scrolling desktop map @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "30cc5e22400e7aec6d4c-4776f84bc3605ac7de3a",
+        "file": "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "title": "Atlas distinguishes purpose and exposes code before source metadata at 1440 @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "30cc5e22400e7aec6d4c-31d752df7f7272c66e47",
+        "file": "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "title": "Atlas distinguishes purpose and exposes code before source metadata at 390 @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "3a400157b3fd9e8d9a02-1edcfdb962493809523f",
+        "file": "e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+        "title": "Atlas 2 supports keyboard review and focus return at 1440px @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "3a400157b3fd9e8d9a02-0cb983563f9202997144",
+        "file": "e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+        "title": "Atlas 2 supports keyboard review and focus return at 390px @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "4466ec74b6fd6b231d23-539cb7b0bb1ea890eaea",
+        "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+        "title": "Atlas 2 memory search opens the checkpoint whose content matched @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "4466ec74b6fd6b231d23-94d3a68bbcc199d2337c",
+        "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+        "title": "Atlas 2 memory origin identifies its record without offering a directory as a file @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "4466ec74b6fd6b231d23-18fd50aabfd49d2054a5",
+        "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+        "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 1440px @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "4466ec74b6fd6b231d23-491f69a66d447391cebc",
+        "file": "e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+        "title": "Atlas 2 memory offers a scoped continuation and preserves task reading at 390px @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "6afb000081446adac45c-8415402e2a4a6cafb339",
+        "file": "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+        "title": "Atlas 2 opens an Activity checkpoint without retaining another checkpoint's resume @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "6afb000081446adac45c-6b47959b357d507ecc51",
+        "file": "e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+        "title": "Atlas 2 preserves memory search through Activity and browser history @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "790eb02234e910a1f0d4-a0823928d3f5fae288f0",
+        "file": "e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+        "title": "Atlas 2 exposes ownership actions without retargeting the investigation @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "4014e33b4550ce9bd40d-8db7aeb516f2e8ca0870",
+        "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "4014e33b4550ce9bd40d-c0dd404cef0d9efef3c9",
+        "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+        "file": "e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0c5f7439a1acf3b76f9b-178ca070597f869d6cc1",
+        "file": "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+        "title": "Atlas 2 reports a failed operation lookup without losing its uncertain local intent @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0c5f7439a1acf3b76f9b-6b7fa4097b01e1b05a6b",
+        "file": "e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+        "title": "Atlas 2 refreshes an uncertain operation from its host record after Activity reports delivery @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0b5d9df47da4349cf5b2-9a9ebac654ab214cb4e8",
+        "file": "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+        "title": "Atlas 2 closes recovery without discarding and clears its origin before new context @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0b5d9df47da4349cf5b2-6a47cdda6f0adb554579",
+        "file": "e2e/orchestra/atlas-v2-recovery-flow.spec.ts",
+        "title": "Atlas 2 returns keyboard focus after discarding a context preview @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "bd5e910ff75b7b8f82cb-b46c542e3d2df6b829ee",
+        "file": "e2e/orchestra/atlas-v2-screen-route.spec.ts",
+        "title": "Atlas 2 section code preserves the analysed object and refuses a filename-only binding @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0b2d2786529a4513120a-4fa2542f36d393d6aed9",
+        "file": "e2e/orchestra/atlas-v2-translation.spec.ts",
+        "title": "Atlas 2 translates only after explicit model and language selection and preserves original identity @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0b2d2786529a4513120a-a0b795fa0a6e828136a0",
+        "file": "e2e/orchestra/atlas-v2-translation.spec.ts",
+        "title": "Atlas 2 cancels translation and rejects a late output after changing the recorded origin @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "0b2d2786529a4513120a-198364fec3b543f29aef",
+        "file": "e2e/orchestra/atlas-v2-translation.spec.ts",
+        "title": "Atlas 2 shows a translation failure and retries explicitly in another empty session @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      }
+    ],
+    "sourceSha": "9bfe283a2253ce465d811b2f0ce30fe52c81ec86",
+    "runId": 47462555535,
+    "runAttempt": 1,
+    "shard": "local"
+  },
+  "failures": [],
+  "screenCount": 408,
+  "provenanceManifests": 49,
+  "captureCount": 374,
+  "firstReadingCount": 8,
+  "geometryViolationCount": 0,
+  "unexpectedEndpointCount": 0,
+  "allProvenanceCompleted": true,
+  "reportErrors": []
+}

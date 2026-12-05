@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "profileId": "P03",
+  "agent": "/root/atlas_profile_lead",
+  "profile": "Liderança técnica / arquitetura — português, desktop",
+  "reviewMode": "informed_static_followup",
+  "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "productTree": "5becbddbed0fcb0fc1527e2fbf898f375cd2e4f6",
+  "candidate": "C6",
+  "protocolPath": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol-c6.json",
+  "galleryManifestPath": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/manifest.json",
+  "sourceSnapshots": {
+    "ui": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+    "native": "61e90dc3e61b07e2ebb862debbf9880164fb41ad"
+  },
+  "priorReports": [
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P03.json",
+      "sha256": "a172ceab70302b6cbc1bc5d34e99cc8d44a11b3864b68a38b8872cfadc9d2007"
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P03.md",
+      "sha256": "d8c66cb0324085cf827c3fd410b2a2ffd5d7ced3e9c6e1f868cb4ad324c99f22"
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P03.json",
+      "sha256": "ce86c4d3f691a47516295d3f1735996b5248fd6b005cac7aa6feec46c48c3f1f"
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P03.md",
+      "sha256": "7c89a129f464757420385cdf20e878f584826b07d0b78c5784286d4a391208fd"
+    }
+  ],
+  "priorReportsUnchanged": true,
+  "openedImageIds": [
+    "R39",
+    "R40",
+    "R57",
+    "R02",
+    "R07",
+    "R08",
+    "R13",
+    "R84",
+    "R85",
+    "R86",
+    "R87",
+    "R68",
+    "R76",
+    "R47",
+    "R72",
+    "R37",
+    "R33",
+    "R50",
+    "R20",
+    "R24",
+    "R70",
+    "R60",
+    "R62"
+  ],
+  "imageIntegrity": {
+    "method": "SHA-256 e tamanho dos 23 PNGs originais abertos, comparados ao manifesto C6; sem recorte ou transformação.",
+    "checkedCount": 23,
+    "allMatch": true,
+    "images": [
+      {
+        "id": "R39",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R39.png",
+        "sha256": "a0b58d5d31a9ae122c6fe7c27740809b1b2240e4c2ec7cc7ee81ab9a65a2c179",
+        "bytes": 275684,
+        "matchesManifest": true
+      },
+      {
+        "id": "R40",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R40.png",
+        "sha256": "aab296637f9db722088ba8d51376a490cdbebbd3dff6fdbc9d85734b9367f4f4",
+        "bytes": 282641,
+        "matchesManifest": true
+      },
+      {
+        "id": "R57",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R57.png",
+        "sha256": "b008895868a48b548e0dc8504266c005d5568a10ac33f279e5800fab2c126a13",
+        "bytes": 366282,
+        "matchesManifest": true
+      },
+      {
+        "id": "R02",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R02.png",
+        "sha256": "9a88f254c1a9d8106c847165d33f8b5e4bafe2ff5da65df27b18a754bf39262f",
+        "bytes": 314227,
+        "matchesManifest": true
+      },
+      {
+        "id": "R07",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R07.png",
+        "sha256": "defa6632b41a64d64da4f89f67295079c8b52bc8129531d4a28287c685f148fa",
+        "bytes": 311841,
+        "matchesManifest": true
+      },
+      {
+        "id": "R08",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R08.png",
+        "sha256": "d9ee23a94d07ab0ac07db229cb38b2444f098b1be7d66914580d8d96afb67747",
+        "bytes": 314114,
+        "matchesManifest": true
+      },
+      {
+        "id": "R13",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R13.png",
+        "sha256": "8165a1abb42e1185657d67f6c2a202ea8dfa7d692ddfc1c4b43efedc8035cd7f",
+        "bytes": 352128,
+        "matchesManifest": true
+      },
+      {
+        "id": "R84",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R84.png",
+        "sha256": "1e907245b0120858e8930e157908a8386191b9d80e87fb8cecd9a5df7a2a5201",
+        "bytes": 311620,
+        "matchesManifest": true
+      },
+      {
+        "id": "R85",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R85.png",
+        "sha256": "b1cd7b4b091d32b148ffb90cb0fcc3e5eb935f4639ce8f69b978358fa1c2b966",
+        "bytes": 292254,
+        "matchesManifest": true
+      },
+      {
+        "id": "R86",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R86.png",
+        "sha256": "1f9b1d46c547f3726a3e3324108aa4da393bc859473c8188725e8ff285b8ac34",
+        "bytes": 295858,
+        "matchesManifest": true
+      },
+      {
+        "id": "R87",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R87.png",
+        "sha256": "a90ef38103253996be2c18ebcf05ebf859a6d864b66a6727807348a48f067d9e",
+        "bytes": 379890,
+        "matchesManifest": true
+      },
+      {
+        "id": "R68",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R68.png",
+        "sha256": "b0a6b46e5e7dca1f5f2ef9275e46b70632ba1be9ed9eba33d9d277ffb3ec2c51",
+        "bytes": 72618,
+        "matchesManifest": true
+      },
+      {
+        "id": "R76",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R76.png",
+        "sha256": "d9789f868774b4967d0573137ea489eb2d5efa04a120187ef3153b0fcd7b39ed",
+        "bytes": 79100,
+        "matchesManifest": true
+      },
+      {
+        "id": "R47",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R47.png",
+        "sha256": "e7fbbc8a7bd855a57ba3069b910b5e2dde5bdeaf8928f02e67e0b70f7cf6496b",
+        "bytes": 356306,
+        "matchesManifest": true
+      },
+      {
+        "id": "R72",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R72.png",
+        "sha256": "15626b9cdd577431cdaa6a4974c6a3f4f03bf370b609765b41d2eef6c4e00d67",
+        "bytes": 356316,
+        "matchesManifest": true
+      },
+      {
+        "id": "R37",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R37.png",
+        "sha256": "00ea662509199df10f1402f821221d51d51d16c42d2f3bb1142fe7ac4d719030",
+        "bytes": 263080,
+        "matchesManifest": true
+      },
+      {
+        "id": "R33",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R33.png",
+        "sha256": "6c60fa28338f0573d6f53845bf9bf9aac3a0e1ffb1efd525b11ec7d63b6162b7",
+        "bytes": 254756,
+        "matchesManifest": true
+      },
+      {
+        "id": "R50",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R50.png",
+        "sha256": "c8951beeda28832bc3cab4d7817507b04b27a30001920e64d36f4e34f4ab87c2",
+        "bytes": 284986,
+        "matchesManifest": true
+      },
+      {
+        "id": "R20",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R20.png",
+        "sha256": "7adb52808fbd46ae9873b88e293eeb3fe130134433a629fbdf1991fbf86bf247",
+        "bytes": 281348,
+        "matchesManifest": true
+      },
+      {
+        "id": "R24",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R24.png",
+        "sha256": "433dae9b7ae74859302ddf8b586cc78a583fd2b1fe4022ade3d1394c3d436b49",
+        "bytes": 62553,
+        "matchesManifest": true
+      },
+      {
+        "id": "R70",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R70.png",
+        "sha256": "dcb4cff60fe5e2847514b534a246fef3e9058ac89dea08079b69b8fe321ac701",
+        "bytes": 309428,
+        "matchesManifest": true
+      },
+      {
+        "id": "R60",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R60.png",
+        "sha256": "4d91b3583e8d186bfd3feb0ef94424a7a0601ce5628cfc61eef62c77c7a78f8d",
+        "bytes": 304734,
+        "matchesManifest": true
+      },
+      {
+        "id": "R62",
+        "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/screens/R62.png",
+        "sha256": "dfa167ae55947c288505f9486eea2a81b983e823f916a42ce3caa0349bf0165e",
+        "bytes": 328798,
+        "matchesManifest": true
+      }
+    ]
+  },
+  "requiredStateEvidence": {
+    "V01": [
+      "R02"
+    ],
+    "V02": [
+      "R07",
+      "R08",
+      "R84"
+    ],
+    "V03": [
+      "R68",
+      "R76",
+      "R85",
+      "R86",
+      "R87"
+    ],
+    "V06": [
+      "R20",
+      "R24",
+      "R70"
+    ],
+    "V07": [
+      "R47",
+      "R72"
+    ],
+    "V09": [
+      "R60",
+      "R62",
+      "R87"
+    ],
+    "V10": [
+      "R13",
+      "R33"
+    ],
+    "V11": [
+      "R37",
+      "R39",
+      "R40",
+      "R57"
+    ],
+    "V12": [
+      "R07",
+      "R33",
+      "R37",
+      "R50"
+    ]
+  },
+  "findings": [
+    {
+      "id": "P03-F01",
+      "severity": "alta",
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "originalKind": "observed_ui_issue",
+      "priorC3Status": "RESOLVED_IN_SAMPLE",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R07",
+        "R08",
+        "R13",
+        "R84"
+      ],
+      "observedChange": "R07/R08 substituem o aviso de autoridade no cartão e no campo funcional por 'Finalidade não registrada' quando falta declaração, preservando a finalidade existente de outro objeto. R13 mantém autoridade, autoria, atualização e prova no contexto do fato. R84 e o recibo nativo confirmam o caso sem declaração: sourceDeclarations=0, declarationDisplayed=false, visibleFallback='Finalidade não registrada', sourceAction='Investigar na fonte' e inventedFacts=false. A separação semântica observada em C3 permanece em C6.",
+      "residual": "Não observei a antiga substituição de finalidade por autoridade. A ausência real de finalidade no corpus nativo continua explícita; isso não fornece uma descrição funcional nem autoriza inferi-la pelo nome atlas.ts.",
+      "sampleLimit": "A correção resolve a apresentação da informação disponível. Não comprova que este perfil encontraria o handler por finalidade, nem que todo objeto do projeto possua descrição. R84 não é evidência de sucesso individual T1.",
+      "technicalEvidenceRefs": [
+        "qualification/c6-native/receipt.json#purpose",
+        "qualification/c6-ui/priority-evidence.json#priorityCases"
+      ]
+    },
+    {
+      "id": "P03-F02",
+      "severity": "alta",
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "originalKind": "static_sample_gap",
+      "priorC3Status": "RESOLVED_IN_SAMPLE",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R68",
+        "R76",
+        "R85",
+        "R86",
+        "R87"
+      ],
+      "observedChange": "A seção distingue o objeto documentado da sua própria implementação. R68 mostra 'Código desta seção'; R85 identifica AtlasOwnershipDocument e ownership-document.tsx, com indicação de leitura do arquivo atual. R86 apresenta importações/usos observados e R87 exibe o arquivo com o símbolo pertinente. O registro nativo aponta a cadeia chapter-route.tsx → atlas.tsx → workspace.tsx → workspace-content.tsx → ownership-document.tsx e três relações depends-on efetivamente percorridas entre atlas.tsx e o destino final. O relatório de integridade registra seis fontes com igualdade de bytes. R76 explica vínculo não estabelecido no projeto sem bindings, sem concluir inexistência do código.",
+      "residual": "A lacuna original da amostra foi suprida. Não observei confusão entre arquivo cujas responsabilidades são lidas e montador do documento. Não há afirmação de cadeia de backend ou de atestação do executável em uso.",
+      "sampleLimit": "R86 mostra só parte da cadeia no enquadramento; o percurso completo vem do registro nativo, não de uma sequência que eu tenha executado. São observações literais do working tree, sem prova de revisão histórica ou build em execução. A descoberta independente e o tempo individual T2 seguem não verificados.",
+      "technicalEvidenceRefs": [
+        "qualification/c6-native/receipt.json#sectionImplementation",
+        "qualification/c6-native/source-content-integrity.json"
+      ]
+    },
+    {
+      "id": "P03-F03",
+      "severity": "média",
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "originalKind": "observed_ui_issue",
+      "priorC3Status": "RESOLVED_IN_SAMPLE",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R47",
+        "R72",
+        "R70"
+      ],
+      "observedChange": "R47/R72 apresentam 'Solicitação recusada', código e motivo original visíveis antes da nova ação. O texto distingue explicitamente a falta de tradução na interface da mensagem original da fonte. Orienta conferir projeto, alvo, agente e regras e informa que nova tentativa revalida as fontes da prévia. O botão passa a 'Tentar novamente após a revisão'. R70 mostra separadamente destino/efeito, 'Criar sessão com contexto' e a opção desmarcada de iniciar o agente. Os casos registrados de feedback e continuidade dão suporte técnico ao estado de recusa com conteúdo revisado preservado.",
+      "residual": "Não observei o motivo essencial oculto nem o antigo convite genérico para criar sessão junto a um resultado sem classificação. O código sintético continua sem tradução específica, agora com limitação explícita e mensagem original recuperável; não invento uma causa de política para ele.",
+      "sampleLimit": "O enquadramento de R47/R72 não mostra a opção de iniciar agente; não infiro seu estado nesse recorte a partir de R70, que é outra prévia. Esta leitura não executou tentativa, não demonstra qual correção resolveria toda recusa e não oferece garantia geral contra duplicação. Os casos automatizados são evidência técnica, não minha interação.",
+      "technicalEvidenceRefs": [
+        "qualification/c6-ui/priority-evidence.json#priorityCases",
+        "qualification/c6-ui/matrix-journeys.json",
+        "qualification/c6-ui/receipt.md"
+      ]
+    },
+    {
+      "id": "P03-F04",
+      "severity": "média",
+      "primaryChangeId": "M09",
+      "relatedChangeIds": [],
+      "originalKind": "observed_ui_issue",
+      "priorC3Status": "RESOLVED_IN_SAMPLE",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R07",
+        "R33",
+        "R37",
+        "R50"
+      ],
+      "observedChange": "R37 qualifica os totais de Impacto como conhecidos e diz, junto dos números, que outros objetos afetados podem estar ausentes e que os totais não determinam o impacto completo. R07 e R33 tornam visível a limitação da leitura no mapa/consulta. R50 explica o alcance dos capítulos/componentes reconhecidos e que zero lacunas não significa descoberta de toda seção, componente ou handler.",
+      "residual": "Não observei apresentação dos números parciais como universo completo. A cobertura permanece parcial e a leitura ainda precisa ser complementada para uma decisão arquitetural abrangente; esse é o limite agora comunicado.",
+      "sampleLimit": "As imagens comprovam a comunicação do limite, não a completude nem a correção de todos os dados do grafo. Não trato dependências não capturadas como inexistentes ou zero lacunas como prova de cobertura total.",
+      "technicalEvidenceRefs": [
+        "qualification/c6-ui/receipt.md",
+        "qualification/c6-ui/matrix-journeys.json"
+      ]
+    },
+    {
+      "id": "P03-F05",
+      "severity": "média",
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "originalKind": "observed_ui_issue",
+      "priorC3Status": "RESOLVED_IN_SAMPLE",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R20",
+        "R24",
+        "R70"
+      ],
+      "observedChange": "Os botões de memória dizem 'Ver prévia deste checkpoint' e 'Ver prévia da memória atual'. O parágrafo informa que a criação da sessão acontece separadamente depois da revisão; checkpoint é explicado como ponto de retomada e não confirma resultado posterior. R70 mostra a etapa seguinte com projeto, tarefa, agente, efeito e ação de criar sessão, além da escolha separada de iniciar o agente. As travessias por teclado registradas passam por checkpoint, prévia, preparação, identidades e retorno; os casos de memória incluem preservação da leitura em 1440 e 390.",
+      "residual": "Não observei os verbos iniciais que sugeriam início/retomada imediatos. As imagens preservam a distinção entre ler memória, preparar, criar sessão e permitir início do agente.",
+      "sampleLimit": "Não cliquei nos botões. O resultado é sobre rótulos e etapas observados, complementado pelos registros automatizados de navegação. Não alego ausência universal de mutações, execução de agente nem equivalência entre a duração dos testes e tempo individual.",
+      "technicalEvidenceRefs": [
+        "qualification/c6-ui/keyboard-geometry.json",
+        "qualification/c6-ui/priority-evidence.json#priorityCases"
+      ]
+    },
+    {
+      "id": "P03-F06",
+      "severity": "média",
+      "primaryChangeId": "M07",
+      "relatedChangeIds": [
+        "M08"
+      ],
+      "originalKind": "observed_ui_issue",
+      "priorC3Status": "PARTIALLY_RESOLVED",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R37",
+        "R39",
+        "R40",
+        "R57",
+        "R60",
+        "R62",
+        "R87"
+      ],
+      "observedChange": "C6 corrige a parte que mantive parcial em C3. Em R39, SKILL.md, pasta pai e lado capturado precedem detalhes de identidade/revisão, artefatos e limitações recolhidos. R40 apresenta tipo, evidência e origem antes das referências completas. Em R57, 'Arquivos locais confirmados', os três nomes e 'Destino completo' substituem o caminho extenso obrigatório; a identidade da operação fica em detalhe próprio, e a distinção entre gravação local, publicação em Git e descarte de prévia continua explícita. R60/R62 preservam o painel largo com código visível antes dos metadados, tipo de leitura e cópia dos valores completos. R87 faz o mesmo com fonte nativa real. R37 distingue edição da comparação capturada. O recibo UI documenta identidade exata e cópia de Impacto; o recibo nativo registra abertura/fechamento por Enter, nomes completos, foco nos controles de cópia e operação preservada após reabertura, reinício controlado e descarte.",
+      "residual": "Não observei o bloqueio de hierarquia que restava em C3. Ainda há identificadores e uma pasta pai opaca no resumo de R57; eles deixaram de substituir o nome e não exigem percorrer a parede de IDs anterior para reconhecer o resultado. Conservar o valor completo atende a auditoria, sem reabrir o escopo para eliminar toda identidade técnica.",
+      "sampleLimit": "R40 não enquadra todo o recibo inferior; não afirmo tê-lo visto completo. O suporte a valores integrais e cópia de Impacto vem do registro técnico, além das imagens. A lane nativa não coletou round-trip do clipboard: comprova expansão e foco, não cópia nativa efetiva. Não afirmo mínimo tipográfico universal de 14px; há override local de 13px para identidades abertas no host. O reinício registrado foi isolado e gracioso, sem cobrir falha de energia. Arquivos materializados não comprovam publicação em Git nem entrega a agente.",
+      "technicalEvidenceRefs": [
+        "qualification/c6-ui/receipt.md",
+        "qualification/c6-ui/priority-evidence.json#priorityStates.impactEditableVersusRecorded",
+        "qualification/c6-ui/matrix-journeys.json",
+        "qualification/c6-native/receipt.json#ownership.receiptIdentityControls",
+        "qualification/c6-native/receipt.json#ownership",
+        "qualification/c6-native/source-content-integrity.json"
+      ]
+    }
+  ],
+  "newResidues": [],
+  "taskClaims": {
+    "T1": "NOT_VERIFIABLE",
+    "T2": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null
+  },
+  "summaryCounts": {
+    "RESOLVED_IN_SAMPLE": 6,
+    "PARTIALLY_RESOLVED": 0,
+    "RESIDUAL_OBSERVED": 0,
+    "NOT_VERIFIABLE_FROM_SAMPLE": 0,
+    "total": 6
+  },
+  "evidenceRead": [
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/c6-profile-review-instructions.md",
+      "sha256": "07f118918854699a9dfc30c9da9ab6d84346a9f51010e1647eedb45ee8ad6af1",
+      "scope": "Instruções da revisão, lidas integralmente."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol-c6.json",
+      "sha256": "2433ce572442c47053b770471cd9b93268467457b682d07341f2743e111fba1b",
+      "scope": "Identidade C6, perfil P03, seis vínculos, vocabulário, estados, limites e reportShape."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/matrix.json",
+      "sha256": "1b466f266f305036156adf26a3a7fc902cec63d7ffbd6ea641856f071a196b62",
+      "scope": "Grupos M01, M02, M04, M05, M07, M08 e M09 e seus critérios originais."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/receipt.md",
+      "sha256": "17af34d08f3a68fb82e586fc5036806458048fa644f36710365d3a751603b7d5",
+      "scope": "Recibo integral; distinção entre execução C6, limite de automação e registro histórico C5."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/qualification.json",
+      "sha256": "41acdaba07d0cc1f8e6d2d87cadafe6b82a777f3b735b8187accd155ba9b6e44",
+      "scope": "Estrutura e metadados de qualificação; os totais usados abaixo vêm do recibo."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/priority-evidence.json",
+      "sha256": "cb30db8efe2eace9a10ff78404ac2102aefac48ada3a234083814906d79060c1",
+      "scope": "Estados de Impacto, referência de Memória, casos de recusa/continuidade, memória e inspetor, evidência apontada e limites."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/matrix-journeys.json",
+      "sha256": "4618d46d969fa63c0de764f7b65713e2bfb71c3e589557fd97f75e4f003bf163",
+      "scope": "Seis variantes e estados; jornadas, URLs/identidades e prontidão dos painéis de 1440×900 claro."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/keyboard-geometry.json",
+      "sha256": "581e35d491a3436f93c553003d6a8d5dc4e3c4dbc3b48ecc4441ba8c5b8b1301",
+      "scope": "Duas travessias por teclado, leitura da prévia e detalhes; geometria de ampliação CSS 200% em desktop."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/receipt.md",
+      "sha256": "db1751c80624edeceb58d6b3d0cb8ec5a742120cd0db94a6a33497279db98a7f",
+      "scope": "Recibo integral nativo, preservação de arquivo/operação e limites."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/receipt.json",
+      "sha256": "c67f543d159a506da51132c1d1cfdee0fd2c3cab7b69cd9af0abee4e5a2e672c",
+      "scope": "Finalidade ausente, bindings e cadeia percorrida, integridade vinculada, preservação da operação e controles de identidade."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/source-content-integrity.json",
+      "sha256": "894ff8712e25499b91443e58d2a7b2e56b81b636d765cbeb9b49cb7823a509d6",
+      "scope": "Seis arquivos, igualdade de bytes e proveniência independente registrada; não executei nem li código como instrução."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/receipt.json",
+      "sha256": "216e9604d5fc6b2576aa51250982bacbc61087bb4d00a299f048c36426d13dbe",
+      "scope": "Identidade e resultados: 43 testes aprovados; contexto técnico, sem inferência de usabilidade."
+    },
+    {
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/receipt.json",
+      "sha256": "87f6e623af90ee847a9226ae2cae89f0c3fc3b8b9c80ef011c2e0eb25c33729c",
+      "scope": "Identidade e resultado combinado de sete pacotes; contexto técnico, sem inferência de usabilidade."
+    }
+  ],
+  "technicalContext": {
+    "ui": {
+      "selected": 57,
+      "passed": 57,
+      "failed": 0,
+      "runId": "47469483592"
+    },
+    "native": {
+      "selected": 3,
+      "passed": 3,
+      "runId": "47469483697"
+    },
+    "unit": {
+      "passed": 43,
+      "total": 43
+    },
+    "types": {
+      "packages": 7
+    },
+    "role": "Resultados de automação usados como suporte técnico delimitado; nenhuma contagem determina o parecer visual."
+  },
+  "preservedExternalStates": {
+    "userVisualAcceptance": "USER_REJECTED / OPEN",
+    "globalAcceptance": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performanceEngineering": "CLOSED / NOT_CERTIFIED",
+    "twoSecondGoal": "PENDING_ACCEPTANCE",
+    "releaseOrDeploy": false,
+    "voteOrAcceptanceIssued": false
+  },
+  "limitations": [
+    "Segunda leitura informada C6 por agente, sobre capturas e recibos. A primeira impressão original é preservada; não há nova primeira impressão ou participante humano.",
+    "Abri 23 PNGs C6 por view_image. Não reivindico inspeção visual dos outros 67 PNGs, de recortes fora do enquadramento nem do Desktop instalado.",
+    "T1/T2 individuais não foram medidos; sucesso e tempo permanecem null. O requisito de 4/5 agentes em até 240 segundos não é aferido por esta revisão.",
+    "Não executei produto, teste, build, typecheck, navegador, Desktop Commander, código ou HTML de artefato; não consultei GitHub nem editei o produto.",
+    "As fontes de UI são sintéticas e o corpus nativo é isolado. Leitura de working tree não atesta revisão histórica, cadeia de backend ou build em uso.",
+    "Os resumos de resultados automatizados não constituem aceite visual, conformidade completa de acessibilidade ou aprovação global.",
+    "CSS200 é ampliação por CSS no desktop registrado, sem zoom nativo, leitor de tela ou qualificação estreita em 200%. Não afirmo WCAG completa nem mínimo universal de 14px.",
+    "Paletas e coletor são execução C5 reaproveitada por identidade de bytes conforme instruções; não os tratei como nova execução C6 nem usei essa reutilização como julgamento visual.",
+    "O histórico C5 continua 50/57 falho: duas perdas reais de foco, quatro expectativas incorretas de seleção de objeto após relação e um disclosure antigo de Memória. O helper de Impacto foi ajustado a partir de inspeção estática, sem oitava falha executada.",
+    "A decisão é RESOLVED_IN_SAMPLE para os seis aspectos originais observados. Aceite do usuário USER_REJECTED / OPEN, global NOT_GRANTED, C05 CLOSED, engenharia CLOSED / NOT_CERTIFIED e meta de 2s PENDING_ACCEPTANCE permanecem intactos; sem voto, release ou deploy."
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "profileId": "P05",
+  "agent": "/root/atlas_profile_international",
+  "reviewMode": "informed_static_followup",
+  "profile": {
+    "role": "Product manager internacional",
+    "languages": [
+      "inglês",
+      "português"
+    ],
+    "preferredLanguage": "inglês",
+    "technicalFamiliarity": "intermediária",
+    "device": "desktop",
+    "sameOriginalAgent": true
+  },
+  "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "qualificationComposition": {
+    "uiSnapshot": "9bfe283a2253ce465d811b2f0ce30fe52c81ec86",
+    "uiRunId": 47462555535,
+    "nativeSnapshot": "5150c98cd3353cbaa5aba9522f83a5bd60d9c53f",
+    "nativeRunId": 47462559780,
+    "unitHarnessHead": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+    "unitRunId": 47463078115,
+    "productDeltaInUnitCorrection": false
+  },
+  "openedImageIds": [
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R77",
+    "R78",
+    "R79",
+    "R80",
+    "R81",
+    "R82",
+    "R07",
+    "R08",
+    "R13",
+    "R16",
+    "R20",
+    "R22",
+    "R43",
+    "R47",
+    "R72",
+    "R74",
+    "R75",
+    "R11",
+    "R29",
+    "R02",
+    "R76",
+    "R84",
+    "R85",
+    "R86",
+    "R87",
+    "R57",
+    "R70",
+    "R06",
+    "R50"
+  ],
+  "findings": [
+    {
+      "id": "P05-F01",
+      "originalSeverity": "alta",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R07",
+        "R08",
+        "R13",
+        "R06",
+        "R84",
+        "E-NATIVE-RECEIPT",
+        "E-NATIVE-CHAIN"
+      ],
+      "observedChange": "Mapa e lista agora mostram “Finalidade não registrada” para atlas-route.ts; o painel explica que a leitura não retornou uma declaração de finalidade. A ressalva de autoridade aparece no fato em R13, separada da finalidade. R08 ainda apresenta a finalidade existente de atlas.tsx. R06 mostra a ação “Investigar na fonte”. No corpus nativo, R84 reproduz a ausência explícita e o recibo registra zero declarações de finalidade, sem fatos inventados.",
+      "residual": "O conteúdo de uma finalidade não pode ser criado quando a origem não o fornece. Essa ausência remanescente é apresentada honestamente e não mantém o defeito original de usar um aviso de autoridade como descrição funcional.",
+      "sampleLimit": "Capturas demonstram a apresentação; o percurso nativo e a leitura da fonte são evidência automatizada. A seleção C01 usou um oráculo do roteiro, não descoberta independente da P05. Não inferi a causa do aviso original somente pelos PNGs."
+    },
+    {
+      "id": "P05-F02",
+      "originalSeverity": "alta",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R16",
+        "R50",
+        "R76",
+        "R85",
+        "R86",
+        "R87",
+        "E-NATIVE-RECEIPT",
+        "E-NATIVE-INTEGRITY",
+        "E-NATIVE-CHAIN"
+      ],
+      "observedChange": "Responsabilidades oferece “Código desta seção”. O estado nativo identifica AtlasOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx e oferece inspeção da fonte. R87 mostra o arquivo e o início da função exportada. R86 abre a cadeia; o registro nativo documenta chapter-route.tsx → atlas.tsx → workspace.tsx → workspace-content.tsx → ownership-document.tsx, além do adaptador model.ts. O recibo registra CURRENT_SOURCE_BINDINGS_OBSERVED e seis verificações de bytes independentes. R76 explica o caso sem vínculo, sem inventar uma correspondência por nome.",
+      "residual": "O recorte de R86 mostra apenas o início da cadeia aberta; a cadeia completa está no JSON nativo, e a integridade dos seis arquivos está no recibo. O vínculo é com os arquivos atuais do projeto, não uma prova de revisão histórica ou do bundle em execução.",
+      "sampleLimit": "Fecho a lacuna da amostra sobre a ligação da seção à implementação com evidência C3, sem usar C2. Isso não mede a descoberta espontânea da P05 nem converte T2 em sucesso individual."
+    },
+    {
+      "id": "P05-F03",
+      "originalSeverity": "média",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R77",
+        "R78",
+        "R79",
+        "R80",
+        "R81",
+        "R82",
+        "E-UI-RECEIPT",
+        "E-UI-PRIORITY",
+        "E-UI-QUALIFICATION",
+        "E-UI-PROVENANCE",
+        "E-UNIT-RECEIPT",
+        "E-TRANSLATION-CONTRACT",
+        "E-TRANSLATION-READY"
+      ],
+      "observedChange": "Os estados em inglês distinguem interface e conteúdo preservado com “Original language preserved”; não substituem automaticamente o texto registrado. A tradução exige abrir a opção, escolher modelo e idioma e solicitar geração. R77/R82 identificam o resultado como machine translation temporária, suscetível a erro e não salva como fato ou evidência. R78 identifica cancelamento sem prometer interrupção do provedor; R79 mostra outra origem; R80/R81/R82 apresentam indisponibilidade, falha e nova tentativa explícita. O recibo C3 documenta inglês inicial para navegador pt-BR sem preferência, troca EN↔PT, Escape e persistência após reload, com conteúdo original preservado.",
+      "residual": "As fontes continuam em seu idioma original por decisão explícita, sem inferir qual idioma seria quando falta metadado. Isso deixou de parecer uma tradução incompleta silenciosa. A qualidade linguística de uma resposta real de modelo não foi medida e não é um bloqueio deste fechamento na amostra.",
+      "sampleLimit": "Os três E2E C3 e oito testes unitários C4 de tradução usaram respostas sintéticas. O SHA-256 apresentado é do texto enviado, separado de digest/revisão/manifesto da fonte. O contrato declara sessão técnica temporária com arquivamento solicitado; a criação normal pode executar ações de início configuradas. A geração não grava fato ou autoridade. Os PNGs não demonstram sozinhos cancelamento, persistência ou ausência de escrita; essas afirmações vêm dos recibos."
+    },
+    {
+      "id": "P05-F04",
+      "originalSeverity": "média",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R20",
+        "R22",
+        "R54",
+        "R70",
+        "E-UI-RECEIPT",
+        "E-UI-QUALIFICATION",
+        "E-UI-PROVENANCE"
+      ],
+      "observedChange": "“Retomar deste checkpoint”/“Resume” foi substituído por “Ver prévia deste checkpoint”/“Preview this checkpoint”. A alternativa também anuncia prévia da memória atual. O texto diz que criar sessão é uma ação posterior. R22 identifica agente, tarefa e evento do checkpoint. R70 mostra tarefa e agente no destino, o botão separado “Criar sessão com contexto” e a opção distinta para iniciar o agente.",
+      "residual": "Não observei a ambiguidade original entre abrir uma prévia e começar a executar nos estados equivalentes examinados.",
+      "sampleLimit": "Não pressionei os botões. O recibo C3 documenta a travessia por teclado com um POST de preparação e nenhuma execução; os casos de memória passaram. Isso sustenta o comportamento automatizado, sem simular uma ação minha."
+    },
+    {
+      "id": "P05-F05",
+      "originalSeverity": "média",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R07",
+        "R16",
+        "R55",
+        "R06",
+        "R43",
+        "R47",
+        "R70",
+        "E-UI-PROVENANCE",
+        "E-UI-RECEIPT"
+      ],
+      "observedChange": "Responsabilidades apresenta lado a lado “Em leitura: atlas-route.ts · Alvo do contexto: atlas” e a versão inglesa equivalente. R06 expõe projeto, escopo e alvo completo; o mapa mantém a ação explícita de usar o objeto como alvo. A preparação mostra escopo efetivo e agente; o grupo “Destino e efeito” repete projeto e efeito perto da ação. Os registros de URL distinguem own, target e prepare: preparar arquivos usa o arquivo analisado, enquanto preparar contexto pode continuar usando atlas.",
+      "residual": "A existência de escopos distintos permanece, mas a interface agora os explicita antes da decisão. Não é necessário tratá-los como um único objeto.",
+      "sampleLimit": "Não executei troca de alvo ou preparação. A preservação das identidades é documentada nos recibos e URLs; não afirmei que todo efeito potencial foi visualmente exercitado."
+    },
+    {
+      "id": "P05-F06",
+      "originalSeverity": "média",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R53",
+        "R54",
+        "R20",
+        "R22",
+        "R74",
+        "R75",
+        "R56",
+        "E-UI-QUALIFICATION",
+        "E-UI-PROVENANCE"
+      ],
+      "observedChange": "Memória ganhou “Open Activity”/“Abrir Atividade”. O checkpoint oferece “Ver registros desta tarefa”. R74 mostra o destino com categoria Memória, agente Backend e tarefa selecionados; R75 mostra o retorno com a busca “Preservar o contexto” conservada. As URLs de proveniência registram activityMember, activityTask e memorySearch, e o caso de navegação/histórico terminou com resultado esperado.",
+      "residual": "Atividade não virou uma aba principal fixa, mas o caminho explícito a partir de Memória e a ligação contextual atendem à necessidade que motivou o achado. Não classifico essa escolha de arquitetura de navegação, isoladamente, como defeito persistente.",
+      "sampleLimit": "R75 mostra retorno à lista, não uma reprodução visual de todos os estados históricos possíveis. As afirmações de continuidade de navegação são documentais; não houve navegação ao vivo pela P05."
+    },
+    {
+      "id": "P05-F07",
+      "originalSeverity": "média",
+      "status": "RESOLVED_IN_SAMPLE",
+      "evidenceIds": [
+        "R47",
+        "R72",
+        "R56",
+        "E-UI-RECEIPT",
+        "E-UI-PRIORITY",
+        "E-UI-QUALIFICATION",
+        "E-UI-PROVENANCE"
+      ],
+      "observedChange": "A recusa agora é “Solicitação recusada”; o motivo essencial fica aberto junto à ação. O resumo explica que uma nova tentativa verifica fontes e regras da mesma prévia, e a ação passa a “Tentar novamente após a revisão”. R47 e R72 preservam destino e efeito nesse ponto de decisão. O recibo C3 documenta recuperação e continuidade; as URLs antes/depois mantêm o mesmo prepare/preparedRead.",
+      "residual": "R56 conserva “Outcome not confirmed” para o cenário sem comprovação de resultado. Isso é adequado à incerteza registrada, não um motivo para converter ausência de prova em recusa ou sucesso. O motivo sintético visto não permite avaliar a qualidade de todos os motivos reais.",
+      "sampleLimit": "Não fiz uma tentativa de execução nem de repetição. A evidência funcional vem da sequência automatizada e do recibo; nenhuma duplicação ou ausência universal de duplicações foi inferida de um PNG."
+    },
+    {
+      "id": "P05-F08",
+      "originalSeverity": "baixa",
+      "status": "PARTIALLY_RESOLVED",
+      "evidenceIds": [
+        "R02",
+        "R11",
+        "R13",
+        "R20",
+        "R53",
+        "R55",
+        "R56",
+        "R29",
+        "R74"
+      ],
+      "observedChange": "“Governante” e “Advisory” foram substituídos por “Regras” e “Orientação”. Âncora no código e checkpoint receberam explicações. “Reads” e “Holds” viraram “Context reads” e “Held agent calls”. Os filtros ativos mostram categoria, agente/tarefa quando conhecidos, e o vazio explica o filtro com “Limpar filtros”.",
+      "residual": "Ainda aparecem ownership sem explicação imediata na entrada R02, “receipt of delivery to a session” em R53 e “Reading limits” com explicação centrada em reading/operation em R55. São expressões da interface, não texto autoral preservado. Para o perfil técnico intermediário, ainda exigem traduzir conceitos internos para uma decisão simples. Filtros por ID continuam visíveis, mas não os classifico como defeito quando a fonte não fornece nomes.",
+      "sampleLimit": "A avaliação é de clareza dos textos visíveis, não de qualidade da tradução por modelo nem de disponibilidade de nomes fora da amostra.",
+      "recommendation": {
+        "ownershipPt": "Trocar “documento de ownership” por “documento de responsabilidades”; no cartão, “Veja quem mantém esta parte e quais regras se aplicam.”",
+        "projectRulesEn": "Rules selected for this project. This preview does not confirm that they were delivered to a session.",
+        "projectRulesPt": "Regras selecionadas para este projeto. Esta prévia não confirma que elas foram entregues a uma sessão.",
+        "sourceLimitsHeadingEn": "Source limitations",
+        "sourceLimitsHeadingPt": "Limitações das fontes",
+        "sourceLimitsEn": "These limits describe what Atlas could read from the sources used in this preview. The operation result is shown separately.",
+        "sourceLimitsPt": "Estes limites descrevem o que o Atlas conseguiu ler das fontes usadas nesta prévia. O resultado da operação aparece separadamente."
+      }
+    }
+  ],
+  "newResidues": [],
+  "newResiduesNote": "Nenhum resíduo novo distinto dos oito achados foi elevado a achado neste parecer. O vocabulário remanescente pertence ao P05-F08 original. Não foram criados novos critérios de aceite.",
+  "taskClaims": {
+    "T1": "NOT_VERIFIABLE",
+    "T2": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null
+  },
+  "summaryCounts": {
+    "RESOLVED_IN_SAMPLE": 7,
+    "PARTIALLY_RESOLVED": 1,
+    "RESIDUAL_OBSERVED": 0,
+    "NOT_VERIFIABLE_FROM_SAMPLE": 0,
+    "total": 8
+  },
+  "languageAssessment": {
+    "defaultAndSettingsEvidence": "O caso C3 documenta inglês para navegador pt-BR sem preferência configurada, EN→PT→EN, Escape com retorno de foco e persistência após reload; são fatos do recibo, não ações executadas pela P05.",
+    "originalContent": "O texto autoral permanece preservado e distinguido da interface; não foi inferido idioma da origem sem metadado.",
+    "translationFlow": "Opt-in com modelo e idioma explícitos, resultado temporário rotulado, cancelamento, mudança de origem, indisponibilidade, falha e retry observados em PNGs e sustentados por testes sintéticos.",
+    "realModelLinguisticQualityMeasured": false
+  },
+  "documentEvidence": [
+    {
+      "id": "E-BASELINE",
+      "paths": [
+        "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P05.json",
+        "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P05.md"
+      ],
+      "kind": "own_original_review"
+    },
+    {
+      "id": "E-PROTOCOL",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol.json",
+      "kind": "review_protocol"
+    },
+    {
+      "id": "E-MANIFEST",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery/manifest.json",
+      "kind": "final_image_manifest"
+    },
+    {
+      "id": "E-UI-RECEIPT",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/receipt.md",
+      "kind": "automated_qualification_receipt"
+    },
+    {
+      "id": "E-UI-PRIORITY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/priority-evidence.json",
+      "kind": "automated_evidence_summary"
+    },
+    {
+      "id": "E-UI-QUALIFICATION",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/qualification.json",
+      "kind": "automated_case_results"
+    },
+    {
+      "id": "E-UI-PROVENANCE",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/capture-provenance.json",
+      "kind": "capture_urls_and_identities"
+    },
+    {
+      "id": "E-UNIT-RECEIPT",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/receipt.json",
+      "kind": "automated_unit_receipt_test_only_delta"
+    },
+    {
+      "id": "E-TRANSLATION-CONTRACT",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/translation-contract.md",
+      "kind": "implementation_contract_not_test_result"
+    },
+    {
+      "id": "E-TRANSLATION-READY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/translation-ready.json",
+      "kind": "static_readiness_not_test_result"
+    },
+    {
+      "id": "E-NATIVE-RECEIPT",
+      "paths": [
+        "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.json",
+        "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.md"
+      ],
+      "kind": "native_isolated_automated_qualification"
+    },
+    {
+      "id": "E-NATIVE-INTEGRITY",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/source-content-integrity.json",
+      "kind": "six_source_byte_checks"
+    },
+    {
+      "id": "E-NATIVE-CHAIN",
+      "path": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/artifact/packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-t2-preparation.json",
+      "kind": "native_record_read_as_data"
+    }
+  ],
+  "limitations": [
+    "Segunda leitura informada pelo mesmo agente P05; não constitui nova primeira impressão nem repetição independente de descoberta.",
+    "Foram efetivamente abertos 33 PNGs finais originais. O relatório identifica exatamente esses IDs; outros estados não foram tratados como observados visualmente.",
+    "Produto avaliado: C3 55e204e7d6107d675be3dc1f7ddd941f99bcd167. C4 fcf1121cb17af562aafd00aa9a331d5663cd1dc8 altera apenas o harness de um teste unitário, conforme composição e recibo; não atribuí novas telas a C4.",
+    "Não executei produto, builds, testes, typecheck, Browser, DesktopCommander, GitHub ou código de artefatos. Fiz apenas leitura/parsing de dados, inspeção de PNGs e escrita dos relatórios.",
+    "R01–R56/R58–R83 pertencem ao corpus sintético da UI; os R57/R84–R87 aqui usados são nativos de host isolado. Não representam dados de produção ou uso humano.",
+    "Resultados de testes foram lidos como evidência automatizada. Não são minhas interações nem votos de aceite visual.",
+    "T1 e T2 individuais permanecem NOT_VERIFIABLE; individualSuccess e individualTimeSeconds são null. Não foi inferido atendimento de 4/5 agentes ou de 240 segundos.",
+    "A cadeia nativa demonstra vínculos literais nos arquivos atuais selecionados, sem atestar revisão histórica, bundle em execução ou cadeia de chamadas de backend.",
+    "Tradução: três E2E e oito unitários reais com respostas sintéticas; nenhuma qualidade linguística de modelo real foi medida. Original/referência permanecem distintos do resultado temporário e do hash do texto enviado.",
+    "Não foi feita auditoria de acessibilidade. CSS zoom2 citado no recibo não equivale a zoom nativo ou leitor de tela; 390 a 200% não está coberto.",
+    "Os relatórios originais da P05 foram preservados. Este parecer C3 não concede aceite do responsável nem agrega votos de outros perfis."
+  ],
+  "verdict": "Sete aspectos originais estão resolvidos nos estados C3 examinados. P05-F08 melhorou e permanece parcialmente resolvido por vocabulário da própria interface. A ligação da seção ao código agora tem evidência nativa suficiente para fechar a lacuna da amostra; o desempenho individual T1/T2 segue não verificável. Esta é uma classificação informada e restrita à amostra, sem aceite visual do responsável.",
+  "liveInteraction": false,
+  "humanParticipant": false,
+  "taskTimingMeasured": false,
+  "originalReportsPreserved": true
+}
