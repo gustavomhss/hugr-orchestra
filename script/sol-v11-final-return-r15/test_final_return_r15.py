@@ -1,5 +1,6 @@
 """Relevant new Final R15 seams. All generated evidence is explicitly synthetic."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sqlite3
@@ -80,6 +81,36 @@ class CurrentAuthorityTests(unittest.TestCase):
             self.package.r15_authority_evidence.checked_bundle(self.package, self.x.links, self.x.evidence,
                 self.package.nativeEnv["common"].SOURCE_HOST, self.x.pins)
 
+    def test_verified_control_plan_origin_is_the_current_execution_host(self):
+        original = self.package.handoff.reconstruct
+        def reconstruct(*args, **kwargs):
+            bundle, bound = original(*args, **kwargs)
+            current = bound["authority"]
+            current["state"]["controlAddendum"] = {"qualified": True}
+            current["planCurrentOrigin"] = current["executionHost"]
+            return bundle, bound
+        with mock.patch.object(self.package.handoff, "reconstruct", side_effect=reconstruct):
+            _, bound = self.package.r15_authority_evidence.checked_bundle(
+                self.package, self.x.links, self.x.evidence, self.x.host, self.x.pins)
+        self.assertEqual(bound["authority"]["planCurrentOrigin"], self.x.host)
+
+    def test_control_baseline_and_install_readbacks_bind_before_reconstruction(self):
+        baseline, public_install = b'{"baseline":true}', b'{"publicInstall":true}'
+        refs = {"nativeProof": "native-proof", "qualification": "qualification",
+                "publication": "publication", "baseline": "baseline", "publicInstall": "public-install"}
+        for name, raw in (("native-proof", b"native"), ("qualification", b"qualification"),
+                          ("publication", b"publication"), ("baseline", baseline),
+                          ("public-install", public_install)):
+            self.x.evidence.add(name, raw)
+        with mock.patch.dict(self.package.nativeEnv):
+            M.bind_control_readbacks(self.package, {"r15": {"controlAddendum": refs}}, self.x.evidence)
+            self.assertEqual(self.package.nativeEnv["readControlBaseline"](
+                {"path": "/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/owner-baseline.json",
+                 "sha256": self.x.evidence.hash("baseline"), "bytes": len(baseline)}), baseline)
+            self.assertEqual(self.package.nativeEnv["readControlPublicInstall"](
+                {"path": "/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/public-install-receipt.json",
+                 "sha256": self.x.evidence.hash("public-install"), "bytes": len(public_install)}), public_install)
+
     def test_compact_handoff_readbacks_bind_only_exact_ledger_owner_bytes(self):
         evidence, refs = self.x.evidence, self.x.refs
         owner_raw = evidence.raw[refs["ownerPreparation"]]
@@ -150,6 +181,42 @@ class CurrentAuthorityTests(unittest.TestCase):
             self.assertEqual(replay.call_args.args[4], renewal["receiptRaw"])
             self.assertEqual(replay.call_args.kwargs["now"], expiry - recorded["remainingValiditySeconds"])
             self.assertFalse(replay.call_args.kwargs["require_valid"])
+
+    def test_continuation_window_replays_only_through_current_continuation_checker(self):
+        package, phase = self.package, self.package.r15_authority_evidence.phase_readback
+        value = copy.deepcopy(self.x.held)
+        recorded = value["r15CurrentGuard"]["credential"]
+        expiry = 1796439600
+        recorded["candidateExpiresAtEpoch"] = expiry
+        authorization, receipt, watcher = b"actual authorization", b"actual credential receipt", b"actual watcher receipt"
+        window = {"schema": "sol-continuation-window-state-r15",
+                  "authorization": self.x.b.asset(authorization),
+                  "credentialReceipt": self.x.b.asset(receipt), "watcherReceipt": self.x.b.asset(watcher)}
+        bound = dict(self.x.bound, state=dict(self.x.bound["state"], continuationWindow=window))
+        remaining = recorded["remainingValiditySeconds"]
+        continuation_renewal = {"schema": "sol-continuation-credential-renewal-r15",
+            "receiptSHA256": hashlib.sha256(receipt).hexdigest(),
+            "sourceManifestSHA256": package.external["nativeBridge"]["manifestSHA256"],
+            "authorizationSHA256": hashlib.sha256(authorization).hexdigest(),
+            "originalColdGateSHA256": self.x.pins["coldGateSHA256"]}
+        recorded["continuationRenewal"] = continuation_renewal
+        replay = dict(recorded, candidateExpiresAtEpoch=expiry, remainingValiditySeconds=remaining,
+                      continuationRenewal=continuation_renewal)
+        verifier = types.SimpleNamespace(verify_current=mock.Mock(return_value=replay))
+        watcher_checker = mock.Mock()
+        with mock.patch.dict(package.nativeEnv, continuationCredential=verifier,
+                             continuationWindow=types.SimpleNamespace(check_state=watcher_checker)), \
+             mock.patch.object(package.nativeEnv["credentials"], "verify_current",
+                               side_effect=AssertionError("continuation must not replay original credentials")), \
+             mock.patch.object(package.renewalEvidence, "verify_current",
+                               side_effect=AssertionError("continuation must not use legacy renewal")):
+            result = phase(package, value, bound, self.x.pins)
+        watcher_checker.assert_called_once_with(bound["state"], package.nativeEnv)
+        verifier.verify_current.assert_called_once()
+        self.assertEqual(verifier.verify_current.call_args.args[4], receipt)
+        self.assertEqual(verifier.verify_current.call_args.kwargs["authorization_raw"], authorization)
+        self.assertEqual(verifier.verify_current.call_args.kwargs["now"], expiry - remaining)
+        self.assertEqual(result["continuationCredentialSHA256"], hashlib.sha256(receipt).hexdigest())
 
     def test_getter_addendum_requires_both_linked_receipts_and_the_consumed_envelope(self):
         check = self.package.r15_tail_evidence.check_getter_publication

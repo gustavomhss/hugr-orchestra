@@ -603,6 +603,9 @@ def live_guard(proof_raw, transport, env, *, expected=None, idle=True, admission
                                    'nativeBoundary': preserved},
             'credentialCurrent': credential, 'credentialEvidence': credential_proof,
             'watcher': watch, 'active': active, 'pendingInputs': pending,
+            **({'continuationWindow': env['captureContinuationState'](),
+                'continuationWindowProgress': env['continuationWindowProgress']}
+               if 'continuationWindowProgress' in env else {}),
             'nativeInputSubmitted': False, 'executionAuthorityCreated': False}
 
 
@@ -1483,12 +1486,26 @@ def prepare_control_validation(campaign_raw, plan_raw, proof_raw, c6_raw, manife
         + '. The independent reviewer must assess the actual published graph, custody, fresh C6 and all retained '
         'findings; no approval, Task execution or product result is implied by source qualification. '
         'The following immutable files are available through the existing reviewer permissions:' + reviewer_lines + '\n')
+    continuation = b.parsed(c6_raw).get('after', {}).get('continuationWindow')
+    if continuation is not None:
+        env['continuationWindow'].check_state({'continuationWindow': continuation}, env)
+        card_text += ('\n\n## Owner-authorized continuation window\n\n'
+            'The original deadline and expired watcher remain retained evidence. The owner separately authorized '
+            'the same executor through 23:55 Brasilia on 2026-12-04 with the existing Mac credential refreshed '
+            'through the unchanged native Credential.Service.update API. A separate watcher compares the original '
+            'protected snapshot and records the pre-start coverage gap. The original plan, CURRENT and successful '
+            'C6 driver are preserved; the C6 receipt is recovered without rerunning that driver. '
+            'The exact authorization, credential transition and watcher staging receipts are bound in '
+            'state.continuationWindow; all remaining validation, review, approval, Task and C2 gates remain mandatory.\n')
+        card_text += env['continuationReviewer'].stage({'continuationWindow': continuation}, env)['text']
     space.update(_control_validate_plan=valid_plan, _control_validate_observation=bind_control_plan,
                  _control_check_c6=control_check_c6, _control_card_text=card_text,
                  _control_method=checked['methodVersion'])
     exec(compile(adapted, '<control-valid-compiler>', 'exec'), space)
     result = space['prepare_validation'](campaign_raw, plan_raw, proof_raw, c6_raw, manifest, env,
                                          additive_round_raw=additive_round_raw)
+    if continuation is not None:
+        result['state']['continuationWindow'] = continuation
     result['controlValidationAdapter'] = {'originalSHA256': b.sha(original.encode()),
         'adapterSHA256': b.sha(adapted.encode()), 'historicalSourceChanged': False}
     return result
@@ -1509,6 +1526,10 @@ def validation_guard(prepared, context, env, *, expected=None, idle=False, admis
            and context['proof'] == env['campaign']['restoration'], 'Fresh VALID/review must bind the current control plan')
     live = live_guard(proof_raw, Path(b.ROOT) / 'operator/transport-r15', env,
                       expected=expected, idle=idle, admission=admission)
+    if 'continuationWindow' in state:
+        b.need(live.get('continuationWindow') == state['continuationWindow'],
+               'Current continuation authorization, credential or watcher staging changed')
+        env['continuationReviewer'].verify(state, env)
     validation = p.validation_of(prepared)
     b.need(validation['state'] == state, 'Review must preserve exact control validation state')
     c6_raw = b.unpack(validation['sources']['c6'])

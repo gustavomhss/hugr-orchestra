@@ -136,6 +136,9 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     own = {}
     for name in ('bridge_contract_r15', 'bridge_guard_r15', 'bridge_composition_r15', 'bridge_runtime_r15'):
         own[name] = load(name, files[name + '.py'], directory / (name + '.py'))
+    for name in ('continuation_window_r15', 'continuation_credential_r15', 'continuation_review_r15'):
+        if name + '.py' in files:
+            own[name] = load(name, files[name + '.py'], directory / (name + '.py'))
     if 'bridge_control_addendum_r15.py' in files:
         own['bridge_control_addendum_r15'] = load('bridge_control_addendum_r15', files['bridge_control_addendum_r15.py'],
                                                   directory / 'bridge_control_addendum_r15.py')
@@ -171,6 +174,13 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
         env['controlPlanPhases'] = own['control_plan_phases_r15']
     if 'control_publish_r15' in own:
         env['controlPublication'] = own['control_publish_r15']
+    if 'continuation_window_r15' in own:
+        env['continuationWindow'] = own['continuation_window_r15']
+    if 'continuation_credential_r15' in own:
+        env['continuationCredential'] = own['continuation_credential_r15']
+    if 'continuation_review_r15' in own:
+        env['continuationReviewer'] = own['continuation_review_r15']
+    env['captureContinuationState'] = lambda: continuation_state(env)
     composition = own['bridge_composition_r15']
     env['contract'] = composition.contract(env)
     env['documents'] = composition.documents(env, env['contract'])
@@ -191,6 +201,19 @@ def bound(args, name):
          'Exact retained input required: ' + name)
     return raw
 
+def continuation_state(env):
+    window = env.get('continuationWindow')
+    if window is None or not os.path.lexists(window.AUTH):
+        return None
+    files = {'authorization': (window.AUTH, 0o400),
+             'credentialReceipt': (window.DIRECTORY / 'credential/receipt.json', 0o600),
+             'watcherReceipt': (window.STAGE, 0o400)}
+    state = {'schema': 'sol-continuation-window-state-r15',
+             **{key: env['common'].asset(env['guard'].regular(path, mode=mode))
+                for key, (path, mode) in files.items()}}
+    window.check_state({'continuationWindow': state}, env)
+    return state
+
 def sandbox_control_guard(env, factory, context, args):
     """Run the qualified watcher comparison with the factory's read-only sandbox."""
     control = env['controlAddendum']
@@ -207,6 +230,13 @@ def sandbox_control_guard(env, factory, context, args):
     need(len(raw) == args.baseline_bytes and sha(raw) == args.baseline_sha256,
          'Control baseline changed')
     baseline = json.loads(raw)
+    window = env.get('continuationWindow')
+    if window is not None and os.path.lexists(window.AUTH):
+        receipt = window.verify(env, args, env['guard'].regular(window.AUTH, mode=0o400))
+        need(set(receipt) == {'before', 'after', 'snapshotCompletedMonotonicNS', 'continuationWindow'},
+             'Exact separate continuation progress receipt required')
+        env['continuationWindowProgress'] = receipt.pop('continuationWindow')
+        return receipt
     expected = {'executionHost': env['campaign']['restoration']['executionHost'],
                 'taskIntentSHA256': factory.TASK_INTENT,
                 'caseCommit': '3c199f8ba92a808da542b387ef869dacf73cf9a2',
@@ -350,6 +380,13 @@ def main():
     control_verify = commands.add_parser('control-verify')
     input_args(control_verify, 'campaign', 'control_proof')
     control_verify.add_argument('--out', type=Path, required=True)
+    for operation in ('continuation-credential-inspect', 'continuation-credential-apply', 'stage-continuation-window'):
+        item = commands.add_parser(operation)
+        input_args(item, 'campaign')
+        if operation == 'continuation-credential-apply':
+            input_args(item, 'inspection')
+        item.add_argument('--transport-directory', type=Path, required=True)
+        item.add_argument('--out', type=Path, required=True)
     c6_adapter = commands.add_parser('stage-control-c6-adapter')
     input_args(c6_adapter, 'campaign', 'control_proof')
     c6_adapter.add_argument('--transport-directory', type=Path, required=True)
@@ -457,11 +494,35 @@ def main():
     if all(control_dirs):
         configure_control(env, *control_dirs, require_installed=args.command in
                           ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'control-publication', 'stage-control-c6-adapter',
-                           'capture-control-c6-launch', 'execute-control-c6', 'observe-control-c6'))
+                           'capture-control-c6-launch', 'execute-control-c6', 'observe-control-c6',
+                           'continuation-credential-inspect', 'continuation-credential-apply', 'stage-continuation-window'))
     b, p = env['common'], env['prepare']
     if args.command in ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'control-publication',
-                        'stage-control-c6-adapter', 'capture-control-c6-launch', 'execute-control-c6', 'observe-control-c6'):
+                        'stage-control-c6-adapter', 'capture-control-c6-launch', 'execute-control-c6', 'observe-control-c6',
+                        'continuation-credential-inspect', 'continuation-credential-apply', 'stage-continuation-window'):
         require_installed_sources(env, args.source_dir)
+    if args.command in ('continuation-credential-inspect', 'continuation-credential-apply', 'stage-continuation-window'):
+        need('continuationWindow' in env and 'continuationCredential' in env, 'Qualified continuation sources required')
+        env['campaign'] = p.campaign(bound(args, 'campaign'), env)
+        authorization_raw = env['guard'].regular(env['continuationWindow'].AUTH, mode=0o400)
+        if args.command == 'continuation-credential-inspect':
+            value = env['continuationCredential'].inspect(env, authorization_raw, args.transport_directory)
+        elif args.command == 'continuation-credential-apply':
+            frame_raw = sys.stdin.buffer.read(32769)
+            need(0 < len(frame_raw) <= 32768, 'Bounded private continuation candidate required')
+            frame = json.loads(frame_raw)
+            need(type(frame) is dict and set(frame) == {'key', 'expiresAtEpoch'}, 'Exact private candidate frame required')
+            value = env['continuationCredential'].apply(env, authorization_raw, args.transport_directory,
+                bound(args, 'inspection'), frame['key'], frame['expiresAtEpoch'])
+        else:
+            env['guard'].current_credential(env['campaign'], env, require_valid=True)
+            value = env['continuationWindow'].stage(env, authorization_raw, args.transport_directory)
+            state = {'continuationWindow': env['captureContinuationState']()}
+            env['continuationReviewer'].stage(state, env, create=True)
+        result = save(args.out, b.encoded(value))
+        print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                          'operationState': value.get('state'), 'nativeInputSubmitted': False}))
+        return
     if args.command in ('prepare-control-publication', 'control-publication'):
         need('checkControlAddendumProof' in env and 'controlPublication' in env,
              'Qualified control and publication sources required')

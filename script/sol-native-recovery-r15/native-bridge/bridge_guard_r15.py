@@ -135,6 +135,20 @@ def current_credential(bound, env, *, require_valid, renewal=None):
     current = env['credentialRuntime'].capture_current(cold, bound['restoration'], context)
     qualifier = env['qualifier']
     observed_at = time.time()
+    window = env.get('continuationWindow')
+    continuation = env.get('continuationCredential')
+    if window is not None and continuation is not None and os.path.lexists(window.AUTH):
+        authorization_raw = regular(window.AUTH, mode=0o400)
+        window.owner_authorization(authorization_raw, current['executionHost'], observed_at)
+        receipt_path = ROOT / 'operator/continuation-window-r15/credential/receipt.json'
+        if os.path.lexists(receipt_path):
+            b.need(renewal is None, 'Continuation and legacy renewal cannot be combined')
+            receipt_raw = regular(receipt_path, mode=0o600)
+            proof = continuation.verify_current(env['credentials'], cold, bound['restoration'], current, receipt_raw,
+                authorization_raw=authorization_raw, native_manifest_sha256=env['manifestSHA256'],
+                cold_manifest_sha256=cold_pin, qualifier=qualifier, now=observed_at, require_valid=require_valid)
+            return current, proof
+        b.need(not require_valid, 'Authorized continuation requires completed credential renewal before admission')
     if renewal is None:
         try:
             proof = env['credentials'].verify_current(

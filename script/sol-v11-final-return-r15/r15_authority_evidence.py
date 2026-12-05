@@ -35,9 +35,11 @@ def checked_bundle(package, links, evidence, host, pins):
     bundle = retained_bundle(package, refs, evidence)
     bound = H.reconstruct(bundle, env, pin); current = bound["authority"]
     common = env["common"]
+    plan_origin = (current["executionHost"] if "controlAddendum" in current["state"]
+                   else common.PLAN_SOURCE_HOST)
     V.need(current["executionHost"] == current["c6ValidationReviewHost"] == host
            and current["checkpointSourceHost"] == current["historicalNativeProofHost"] == common.SOURCE_HOST
-           and current["planCurrentOrigin"] == common.PLAN_SOURCE_HOST
+           and current["planCurrentOrigin"] == plan_origin
            and host not in (common.SOURCE_HOST, common.HISTORICAL_EXECUTION_HOST),
            "The current executor must differ from both the active source and archived executor")
     V.need(current["sourceManifestSHA256"] == pin
@@ -132,6 +134,56 @@ def phase_readback(package, value, bound, pins, *, renewal=None):
     V.need(type(remaining) in (int, float) and math.isfinite(remaining)
            and recorded.get("requiredValiditySeconds") == 0,
            "Post-operation readback must preserve its recorded time/validity policy")
+    continuation = bound["state"].get("continuationWindow")
+    if continuation is not None:
+        V.need(set(continuation) == {"schema", "authorization", "credentialReceipt", "watcherReceipt"}
+               and continuation["schema"] == "sol-continuation-window-state-r15",
+               "Exact continuation window evidence bundle required")
+        b = env["common"]
+        authorization_raw = b.unpack(continuation["authorization"])
+        receipt_raw = b.unpack(continuation["credentialReceipt"])
+        b.unpack(continuation["watcherReceipt"])
+        window = env["continuationWindow"]
+        window.check_state(bound["state"], env)
+        credential_contract = env["credentials"]
+        cold_bundle = b.parsed(b.unpack(bound["campaign"]["bundle"]["cold"]))
+        cold_pin = env["dependencyPins"]["credentials"]
+        recorded = guard["credential"]
+        at = recorded["candidateExpiresAtEpoch"] - remaining
+        replay = env["continuationCredential"].verify_current(
+            credential_contract, cold_bundle, proof, current, receipt_raw,
+            authorization_raw=authorization_raw,
+            native_manifest_sha256=package.external["nativeBridge"]["manifestSHA256"],
+            cold_manifest_sha256=cold_pin, qualifier=env["qualifier"], now=at, require_valid=False)
+        renewal = replay["continuationRenewal"]
+        recorded_renewal = recorded.get("continuationRenewal")
+        V.need(replay.get("candidateExpiresAtEpoch") == recorded["candidateExpiresAtEpoch"]
+               and replay.get("current", {}).get("executionHost") == guard["executionHost"]
+               and renewal.get("schema") == "sol-continuation-credential-renewal-r15"
+               and renewal.get("sourceManifestSHA256") == package.external["nativeBridge"]["manifestSHA256"]
+               and renewal.get("originalColdGateSHA256") == pins["coldGateSHA256"]
+               and renewal.get("receiptSHA256") == V.sha(receipt_raw)
+               and renewal.get("authorizationSHA256") == V.sha(authorization_raw)
+               and replay["candidateExpiresAtEpoch"] >= 1796439540
+               and abs(replay["remainingValiditySeconds"] - remaining) <= 0.000001
+               and recorded_renewal == renewal,
+               "Continuation credential replay, host, or bounded expiry differs")
+        left, right = dict(recorded), dict(replay)
+        V.need(abs(left.pop("remainingValiditySeconds") - right.pop("remainingValiditySeconds")) <= 0.000001
+               and left == right, "Recorded current credential/custody proof differs from continuation replay")
+        V.need(guard["runtime"] == {"process": current["process"], "nativeBinary": current["nativeBinary"],
+                                   "executionHost": current["executionHost"], "custody": current["custody"]},
+               "Recorded process/runtime/custody changed after continuation credential check")
+        stage = bound["state"]["c6EvidenceDelivery"]
+        expected_files = stage["manifest"]["files"] + [stage["manifestFile"]] + bound["state"]["c6ReadableEvidence"]["files"]
+        V.need(guard["currentC6Files"] == {"schema": "sol-native-handoff-current-c6-files-r15",
+               "members": 9, "readbackSHA256": bound["state"]["c6ReadbackSHA256"],
+               "files": expected_files, "c6Reexecuted": False},
+               "Recorded physical current C6 roster differs")
+        return {"credentialReadbackSHA256": V.sha(H.encoded(current)),
+                "continuationCredentialSHA256": V.sha(receipt_raw), "custody": current["custody"],
+                "executionHost": guard["executionHost"], "postTaskProtectedCohort": filesystem,
+                "actualNativeIndexAndH3StillRequired": True, "newObservationPerformed": False}
     descriptor = bound["state"].get("credentialRenewal")
     V.need((renewal is None) == (descriptor is None), "Exact retained renewal evidence required for this readback")
     credential_contract = env["credentials"]

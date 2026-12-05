@@ -470,6 +470,11 @@ def native_preservation(db, context, payload, bound, env, modules, *, pre_dispat
     """Only the restored prefixes plus captured new authority; Task is separately checked."""
     g = env['guard']; value = bound['authority']; state = bound['state']
     preserved = env['restore'].verify_preserved_prefixes(db, context['binding'])
+    if 'continuationWindow' in state:
+        env['continuationWindow'].check_state(state, env)
+        need(env['captureContinuationState']() == state['continuationWindow'],
+             'Handoff continuation authorization, credential or watcher staging changed')
+        env['continuationReviewer'].verify(state, env)
     need(g.prefix(db, b.BASELINE) == bound['baselinePrefix'], 'Full restored native prefix/seals changed')
     plan_dir = Path(ROUND_DIRECTORY) / 'plan'
     control = b.parsed(b.unpack(state['controlAddendum'])) if 'controlAddendum' in state else None

@@ -189,12 +189,14 @@ def validate(package, root, index_raw, links_id, host, expected, previous_sha, p
            "Seven explicit actual current proof digests required")
     original = package.oldEntry
     contract = V.parse(old.support.raw["original-contract.json"])
+    index = V.parse(index_raw)
+    evidence = package.r15_evidence.snapshot(package, root, index["evidence"], contract["evidenceRecordFields"], links_id)
+    links = evidence.json(links_id)
+    bind_control_readbacks(package, links, evidence)
     result = core_validator(package, expected)(root, index_raw, links_id, contract, host,
         expected["transportMapSHA256"], expected["restorationHelperSHA256"], previous_sha,
         original.HISTORICAL_EXECUTION_SHA, original.HISTORICAL_POST_HOLD_SHA, packer_sha, projection)
-    index = V.parse(index_raw)
-    evidence = package.r15_evidence.snapshot(package, root, index["evidence"], contract["evidenceRecordFields"], links_id)
-    links = evidence.json(links_id); refs = links["r15"]
+    refs = links["r15"]
     stages = {row["stage"]: row for row in index["native_stages"]}
     additional = {
         "readiness": [refs["restorationBundle"], refs["coldBundle"], links["transport"]["mapping"],
@@ -236,6 +238,19 @@ def validate(package, root, index_raw, links_id, host, expected, previous_sha, p
         c6ReexecutedByThisGuard=False, liveHostObservedByThisGuard=False)
     result["currentAndHistoricalTransport"] = result.pop("historicalRestoration")
     return result
+
+
+def bind_control_readbacks(package, links, evidence):
+    refs = links["r15"].get("controlAddendum")
+    if refs is None:
+        return
+    V, env = package.historical.support.base, package.nativeEnv
+    V.need(isinstance(refs, dict) and set(refs) == {"nativeProof", "qualification", "publication", "baseline", "publicInstall"},
+           "Exact control-addendum evidence references required before native reconstruction")
+    for identity in refs.values():
+        evidence.require(identity)
+    env["readControlBaseline"] = package.control_addendum_evidence.indexed_baseline(V, evidence, refs["baseline"])
+    env["readControlPublicInstall"] = package.control_addendum_evidence.indexed_public_install(V, evidence, refs["publicInstall"])
 
 
 def main():
