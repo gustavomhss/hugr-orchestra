@@ -508,7 +508,7 @@ for (const width of [1440, 390] as const) {
       await expect(tabSource).toBeFocused()
       await expect(tabSource).toBeInViewport({ ratio: 1 })
       await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeCloseTo(tabOriginScroll, 0)
-      await h.capture("source-return-retained", inspector)
+      await h.capture("source-return-retained", inspector, { preserveViewport: true })
 
       // Ownership is a navigation detour; returning restores the same list,
       // object, preparation target and object-reader position.
@@ -534,7 +534,7 @@ for (const width of [1440, 390] as const) {
       if (width === 390) {
         await expect(inspector.getByRole("button", { name: "Voltar à lista", exact: true })).toBeInViewport({ ratio: 1 })
       }
-      await h.capture("ownership-return-retained", inspector)
+      await h.capture("ownership-return-retained", inspector, { preserveViewport: true })
       h.healthy(["object-reader-initial", "compact-comparative-list", "source-code-first", "source-full-identity", "source-return-retained", "ownership-return-retained"])
       completed = true
     } finally {
