@@ -1,0 +1,204 @@
+{
+  "source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "expert_priorities_not_frequency_estimates": true,
+  "findings": [
+    {
+      "id": "UX-01",
+      "title": "Um comando pode abrir o destino errado",
+      "priority": "P1",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P1 · Observado e confirmado no código.",
+      "evidence_ids": [
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas-palette.tsx#L40-L56",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts#L10-L22"
+      ],
+      "description_markdown": "**Prioridade P1 · Observado e confirmado no código.** A busca de comandos oferece “Explorar · lista” e “Explorar · mapa”, mas gera o parâmetro legado `view`. A experiência atual decide pela combinação `surface` e `mapMode`. No percurso capturado, escolher Lista a partir do Mapa mantém Mapa; escolher Mapa a partir da Biblioteca mantém Biblioteca. A tela não corresponde à promessa do comando.\n\n**Correção:** navegação, comandos e atalhos devem compartilhar definições canônicas de destino. A adaptação de links antigos acontece na fronteira de navegação. Escopo, objeto e leituras válidas continuam preservados.\n\n**Aceitação:** invocar cada destino a partir de Mapa, Lista, Biblioteca e Responsabilidades produz a mesma seção e apresentação; Voltar restaura a origem. O atalho `g,k` merece a mesma revisão, mas seu problema está identificado por código, sem captura interativa própria nesta rodada.\n\nEvidências E16–E18; [comandos atuais](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas-palette.tsx#L40-L56), [adaptação de navegação](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts#L10-L22)."
+    },
+    {
+      "id": "UX-02",
+      "title": "Caber na tela está custando legibilidade",
+      "priority": "P1",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P1 · Geometria observada e cálculo a partir da fonte.",
+      "evidence_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts"
+      ],
+      "description_markdown": "**Prioridade P1 · Geometria observada e cálculo a partir da fonte.** O transform da câmera reduz o cartão inteiro. Título de 16 px, finalidade de 13 px, metadados de 12 px e microações de 32 px encolhem juntos.\n\n| Estado fresco | Escala | Título efetivo | Finalidade efetiva | Metadados efetivos | Microação medida |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Entrada, 390 × 900 | 0,6500 | 10,40 px | 8,45 px | 7,80 px | 20,80 × 20,80 px |\n| Entrada, 1024 × 900 | 0,8153 | 13,04 px | 10,60 px | 9,78 px | 26,09 × 26,09 px |\n| Inspeção, 1024 × 900 | 0,6547 | 10,47 px | 8,51 px | 7,86 px | 20,95 × 20,95 px |\n\nO alvo grande do cartão é separado das pequenas ações de olho e entrada. Portanto, o achado não afirma que o cartão inteiro tenha apenas 21 px. A leitura difícil persiste mesmo onde há espaço para clicar no corpo.\n\n**Correção:** dimensionar a leitura por pixels renderizados, manter ações essenciais fora do transform e oferecer uma visão geral deliberada quando o grafo inteiro não cabe de forma legível. Voltar dessa visão deve recuperar uma câmera de leitura útil. Abrir o painel não deve acionar uma redução automática que torne os objetos ilegíveis.\n\nPreservar a preferência explícita de detalhes, as coordenadas do mundo e o lugar da pessoa. Evitar uma nova camada de rótulos que se sobreponham ou uma reorganização do grafo a cada seleção. Ver tudo simultaneamente não é uma condição de sucesso para ler um objeto.\n\nEvidências E02–E05; [cartões](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx), [câmera](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts)."
+    },
+    {
+      "id": "UX-03",
+      "title": "O foco pode ficar atrás do painel móvel",
+      "priority": "P1",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P1 · Observado.",
+      "evidence_ids": [
+        "E06"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum",
+        "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      ],
+      "description_markdown": "**Prioridade P1 · Observado.** Em 390 px, depois de focalizar Fechar e usar Shift+Tab, o foco chega a “Mostrar seleção”. Esse botão está dentro do viewport, mas atrás do painel que cobre o mapa. Seu centro não recebe hit testing e seu ancestral não está inerte. A captura confirma a cobertura. Estar geometricamente na tela não significa estar visível ou operável.\n\nNo mesmo percurso em 1024 px, o foco chega a uma legenda visível fora do painel: isso é válido numa composição não modal. Não se deve impor uma armadilha de foco a todo painel lateral.\n\n**Correção:** quando a leitura ocupa a superfície móvel, somente essa leitura deve ficar disponível para interação; o retorno deve restaurar mapa, câmera e foco. Se a implementação escolher um diálogo modal, precisa implementar o comportamento completo de modalidade, não apenas `aria-modal`. Se escolher uma vista de leitura na mesma rota, deve remover o mapa coberto da ordem de interação. No desktop, mapa e painel podem continuar utilizáveis ao mesmo tempo.\n\nEvidência E06; [inspetor do mapa](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx), [sobreposição estreita](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css), [W3C: foco não encoberto](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum), [APG: diálogo modal](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)."
+    },
+    {
+      "id": "UX-04",
+      "title": "O gesto principal exige aprender regras diferentes",
+      "priority": "P1",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P1 · Observado e confirmado no código.",
+      "evidence_ids": [
+        "E07",
+        "E08"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L165",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L55-L85",
+        "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+      ],
+      "description_markdown": "**Prioridade P1 · Observado e confirmado no código.** No Mapa, o corpo do cartão seleciona e pode fechar a inspeção aberta. Para ler, é preciso descobrir o olho ou o atalho. Na Lista e na busca, o clique já abre a leitura. Em diretórios, Enter entra no escopo; Espaço seleciona.\n\n**Contrato proposto:** clique, Enter e Espaço mostram o mesmo resumo do objeto em todas as apresentações. As relações desse objeto ganham destaque. “Explorar conteúdo” é uma ação separada para diretórios; duplo clique pode ser um acelerador opcional. Nenhuma dessas ações muda silenciosamente o alvo, reescreve uma prévia ou executa uma consulta.\n\nO painel permanece recolhível. Abertura ou atualização não deve reenquadrar todo o grafo. O custo de ocupar espaço de leitura é aceito somente com câmera estável e resposta imediatamente útil. O comportamento de recolhimento deve ser explícito e estável, evitando abrir e fechar automaticamente durante navegação por setas.\n\nReativar o mesmo objeto não reinicia a aba, a rolagem ou a câmera. A última câmera deliberadamente usada prevalece: fechar o painel não desfaz um pan feito pela pessoa enquanto lia. Recolher libera espaço; uma nova ativação explícita reabre a leitura, mantendo o significado previsível do clique.\n\nEvidências E07–E08; [seleção no Mapa](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L165), [teclas do cartão](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L55-L85), [APG: botões](https://www.w3.org/WAI/ARIA/apg/patterns/button/)."
+    },
+    {
+      "id": "UX-05",
+      "title": "A prévia tem identidade própria, mas a ação não a nomeia",
+      "priority": "P1",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P1 · Observado.",
+      "evidence_ids": [
+        "E14",
+        "E15"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L132-L144",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L566-L678"
+      ],
+      "description_markdown": "**Prioridade P1 · Observado.** A prévia foi criada para `atlas-route.ts`. Depois, `atlas.tsx` foi escolhido como alvo de uma futura preparação. O cabeçalho mostra `atlas.tsx`, ao lado de “Reabrir prévia”; essa ação reabre corretamente `atlas-route.ts`, com a leitura original preservada.\n\nO dado está protegido. A apresentação deixa ambíguo qual objeto a ação usará. Corrigir essa ambiguidade não exige substituir a prévia nem criar um gerenciador de múltiplos rascunhos.\n\n**Textos propostos:** “Continuar prévia de atlas-route.ts” e “Preparar contexto de atlas.tsx”. Se só uma prévia pode estar ativa, iniciar a segunda passa pelo fluxo explícito existente de descarte ou substituição. Operações já admitidas e recibos conservam sua identidade. Fechar continua diferente de descartar.\n\nEvidências E14–E15; [estado de preparação](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L132-L144), [composição do cabeçalho](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L566-L678)."
+    },
+    {
+      "id": "UX-06",
+      "title": "A busca não oferece uma saída útil para zero resultados",
+      "priority": "P1",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P1 · Observado; consequência de compreensão é hipótese.",
+      "evidence_ids": [
+        "E09",
+        "E10"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L297",
+        "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+      ],
+      "description_markdown": "**Prioridade P1 · Observado; consequência de compreensão é hipótese.** O campo inicial diz “Buscar”. Depois de digitar, a interface informa que a correspondência considera nomes, caminhos e finalidades declaradas dentro de `atlas`. Zero resultados oferece uma dica de reformulação, mas não uma ação de ampliação de escopo. A busca usa correspondência textual; não é uma pergunta semântica sobre todo o sistema.\n\n**Correção:** “Buscar em atlas” antes de digitar; descrição breve da capacidade; “Nenhum resultado em atlas” e “Buscar no repositório”, mantendo o texto. Limpar filtro permanece disponível. Resultados anunciam a contagem sem roubar o foco. Nomes repetidos recebem caminho que os diferencie.\n\nA hipótese a testar é que alguém interprete “nenhuma correspondência neste escopo” como “o código não existe”. Não há taxa de erro humana medida.\n\nEvidências E09–E10; [busca e estado vazio](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L297), [W3C: mensagens de estado](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)."
+    },
+    {
+      "id": "UX-07",
+      "title": "A leitura da fonte perde o retorno local à afirmação",
+      "priority": "P1",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P1 · Estado visível e contrato de código.",
+      "evidence_ids": [
+        "E11",
+        "E12"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L328-L374",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx"
+      ],
+      "description_markdown": "**Prioridade P1 · Estado visível e contrato de código.** A fonte distingue corretamente uma referência registrada do arquivo atual. Porém, ao seguir Objeto → Fato → Fonte, o leitor não oferece “Voltar à afirmação”. Fechar dispensa o painel; o histórico do navegador é a recuperação indireta.\n\n**Correção:** um retorno nomeado dentro do leitor existente, preservando afirmação, revisão e leitura. Fechar/Escape continuam encerrando a camada local. Não substituir todos os fechamentos por `history.back()`. Se a leitura histórica não estiver mais disponível, mostrar sua identidade e oferecer uma nova leitura atual como ação distinta.\n\nEvidências E11–E12; [abertura de fato/fonte](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L328-L374), [leitor de fontes](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx)."
+    },
+    {
+      "id": "UX-08",
+      "title": "“Impacto” promete duas perguntas diferentes",
+      "priority": "P2",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P2 · Confirmado no código; transição de dependentes sem captura própria.",
+      "evidence_ids": [],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L171-L185",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L392-L400",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx#L239-L293"
+      ],
+      "description_markdown": "**Prioridade P2 · Confirmado no código; transição de dependentes sem captura própria.** No objeto, “Impacto” configura uma consulta de dependentes. Em Ferramentas, Impacto abre comparação de revisões. Uma responde quem usa o objeto; a outra compara mudanças entre base e destino.\n\n**Correção:** “Ver quem usa este código” para a investigação de dependentes; “Comparar revisões” para a comparação Git. O objeto de origem deve acompanhar a consulta configurada. Se ainda falta executar a leitura, isso precisa estar visível. Um resultado anterior continua identificado pela leitura em que foi produzido. A proteção contra localizar um objeto histórico num catálogo incompatível permanece.\n\n[Ação do objeto](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L171-L185), [consulta configurada](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L392-L400), [comparação](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx#L239-L293)."
+    },
+    {
+      "id": "UX-09",
+      "title": "A ordem visual ainda privilegia controles antes do entendimento",
+      "priority": "P2",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P2 · Observado; efeito de compreensão é hipótese.",
+      "evidence_ids": [
+        "E04",
+        "E08",
+        "E11",
+        "E13"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+      ],
+      "description_markdown": "**Prioridade P2 · Observado; efeito de compreensão é hipótese.** Caminho completo recolhido, ação de alvo antes da finalidade e vários metadados de peso semelhante fazem o usuário trabalhar para responder “o que é isso?”. Em Responsabilidades, a operação “Preparar arquivos locais” domina mesmo no percurso de quem chegou para descobrir quem responde pelo objeto.\n\n**Correção:** organizar o painel por identidade → finalidade → responsabilidade e relações → evidências → ação pertinente. Na investigação de responsabilidade, documento e responsável declarado lideram; na tarefa explícita de preparar arquivos, a operação continua primária. “Código desta seção”, que abre a implementação da própria tela do Atlas, deve dizer “Ver implementação desta tela do Atlas” ou ficar em ajuda técnica contextual.\n\nAutoridade, atualização da fonte e prova permanecem dimensões independentes. “Fonte em dia” não vira “fato comprovado”. Uma responsabilidade declarada não vira permissão de escrita. O refinamento de linguagem precisa conservar essas diferenças.\n\nA Lista também precisa desse tratamento. A amostra E08, em 1024 px, mostra cartões estreitos, uma grande área intermediária vazia e a seção de consumidores chegando cortada no espaço visível. Isso não demonstra perda de dados, mas mostra que a alternativa de leitura ainda desperdiça a largura. A proposta é um objeto por linha, com nome, caminho diferenciador e finalidade breve, acionando o mesmo leitor. A Lista deve ser avaliada como parte do redesenho, sem pressupor que sua simples existência resolva a leitura do mapa.\n\nEvidências E04, E11 e E13; [anatomia do painel](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx), [responsabilidades](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx)."
+    },
+    {
+      "id": "UX-10",
+      "title": "Contagens e cobertura precisam dizer a que se referem",
+      "priority": "P2",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P2 · Observado e confirmado no modelo.",
+      "evidence_ids": [
+        "E02",
+        "E04",
+        "E11"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts"
+      ],
+      "description_markdown": "**Prioridade P2 · Observado e confirmado no modelo.** O cartão mostra “4 fatos”, enquanto o painel mostra “Fatos e candidatos 5”. São populações diferentes, não uma soma errada demonstrada. A barra de Relações e a legenda do objeto também podem apresentar totais com escopos distintos.\n\n**Correção:** o convite e o destino devem usar a mesma população padrão, ou nomear a diferença: “4 afirmações · 1 candidata”, se esses forem os conjuntos retornados. Contagem de relações deve dizer se é do escopo, do objeto ou do recorte exibido. Cobertura parcial precisa acompanhar qualquer conclusão de ausência: “Nenhum dependente encontrado nesta leitura” é diferente de garantir que nada depende do objeto.\n\nEvidências E02, E04 e E11; [modelo de exploração](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts)."
+    },
+    {
+      "id": "UX-11",
+      "title": "O teclado percorre relações antes de chegar aos objetos",
+      "priority": "P2",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P2 · Observado no pequeno fixture; limite maior pelo código.",
+      "evidence_ids": [
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L621-L672"
+      ],
+      "description_markdown": "**Prioridade P2 · Observado no pequeno fixture; limite maior pelo código.** A amostra contém três relações SVG antes do primeiro cartão e 13 paradas no canvas. O código pode renderizar até 64 relações tabbáveis antes dos objetos. Isso aumenta o trabalho de entrada no mapa.\n\n**Correção:** entrada curta e previsível nos objetos; relações acessíveis pelo painel existente de Relações e pela leitura do objeto. Navegação por setas move o foco entre objetos sem entrar automaticamente em diretórios ou abrir e fechar painéis. Ativação explícita abre a leitura. Uma estratégia de foco composto exige semântica e teste assistivo completos; não adicionar `role=grid` apenas para reduzir Tab.\n\nEvidências E03–E06 e manifestos instrumentados; [ordem de renderização](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L621-L672)."
+    },
+    {
+      "id": "UX-12",
+      "title": "Recuperação, ajuda e contraste ainda precisam de acabamento localizado",
+      "priority": "P2",
+      "state": "OPEN_RECOMMENDATION",
+      "basis": "Prioridade P2 · Bases distintas.",
+      "evidence_ids": [
+        "E19",
+        "E20"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx#L25-L49",
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+      ],
+      "description_markdown": "**Prioridade P2 · Bases distintas.** A sequência observada Biblioteca indisponível → Tentar novamente → Biblioteca vazia é correta e deve ser preservada. Algumas referências históricas indisponíveis mostram identidade sem uma ação local de recuperação. Explicações apenas num tooltip de botão desabilitado podem não ser alcançáveis pelo teclado. Essas últimas situações estão sustentadas por código, sem uma captura interativa de cada variante.\n\nO cálculo com tokens e CSS atuais estima aproximadamente 2,52:1 para a linha padrão no tema claro e 3,87:1 no escuro. É um risco direcionado às relações significativas; o texto opaco dos cartões tem contraste elevado. O suplemento não registrou separadamente o `stroke` final, portanto a aceitação exige medição renderizada. Grade decorativa e bordas não essenciais não devem ser escurecidas indiscriminadamente.\n\n**Correção:** cada estado deve dizer o que falta, o que foi preservado e o próximo movimento válido. A razão de uma ação indisponível fica junto da decisão. Tooltips complementam, sem carregar informação indispensável. Medir a cor das relações no tema claro e corrigir o token semântico pertinente.\n\nEvidências E19–E20; [biblioteca](https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx#L25-L49), [W3C: contraste não textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)."
+    }
+  ]
+}

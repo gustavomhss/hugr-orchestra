@@ -1,5 +1,36 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Estudo de navegação e experiência — 2026-12-05
+
+O [novo estudo](UX-NAVIGATION-STUDY.md) examina a fonte atual
+`4f7a4c07d5d1f70f40fd925efd6bda706ee41b29`, que integra o canvas do
+[PR #1884](https://github.com/gustavomhss/hugr-orchestra/pull/1884).
+**Estudo concluído; implementação das recomendações proposta, ainda aberta.**
+Esta rodada acrescenta documentação e evidências, sem alterar o produto.
+
+Cinco agentes distintos revisaram primeiro contato, arquitetura, acabamento e
+acessibilidade, clareza de decisão e simplicidade para uso experiente. Os pareceres
+usam capturas novas e código fixado. Não são cinco participantes humanos nem
+execuções espontâneas e cronometradas de T1/T2; essas metas não recebem um novo passe.
+Recrutamento humano não é um bloqueio acrescentado à preferência autorizada por agentes.
+
+A [coleta principal](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532)
+passou 29 verificações existentes. A [coleta complementar](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469)
+concluiu dois percursos e 23 estados instrumentados, incluindo comportamentos
+problemáticos; sua conclusão não significa aprovação de UX ou acessibilidade.
+Foram confirmados destinos incorretos na palette, foco encoberto no painel móvel,
+microações de aproximadamente 21 px e a ambiguidade entre alvo B e prévia A.
+
+O [plano de seis incrementos](UX-NAVIGATION-PLAN.md) define destinos canônicos,
+uma leitura consistente de objeto, câmera legível, busca e retorno de evidência,
+tarefas de responsabilidade/impacto e acabamento. O
+[índice desta rodada](evidence/ux-navigation-2026-12-05/manifest.json)
+preserva fontes, hashes, observações, pareceres e limites.
+
+Aceite visual permanece aberto e global não concedido. Não há nova certificação
+de performance, validação do Desktop instalado, release ou deploy. As classificações
+de rodadas anteriores abaixo continuam históricas, com suas amostras e limites.
+
 ## Map — novo retrabalho em 2026-12-05
 
 O responsável pediu um retrabalho do mapa após rejeitar cortes, bugs e acabamento.
@@ -278,3 +309,4 @@ uma errata explícita de classificação do corpus. Permanece dívida visual de
 espaçamento em Atividade; acabamento **NOT_ACCEPTED**, uso humano **0/5** e
 nenhuma nova jornada no Desktop instalado. C05 e performance continuam
 encerrados, com a meta de 2 s pendente de aceite.
+

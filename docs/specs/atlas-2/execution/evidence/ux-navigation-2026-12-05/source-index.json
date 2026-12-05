@@ -1,0 +1,442 @@
+{
+  "source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "method": "Exact GitHub file references and reviewer-recorded Git blob hashes; duplicate paths must agree.",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-canvas.spec.ts",
+      "blob_sha": "15447add13bbab61839a5fe18862ad0d50a4c205",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/e2e/orchestra/atlas-v2-canvas.spec.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+      "blob_sha": "162d06912a7c24e1103914092473f63251c199b4",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-first-use.spec.ts",
+      "blob_sha": "7ccab4edcece0d3b97519cbfac15031fd0113708",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/e2e/orchestra/atlas-v2-first-use.spec.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "blob_sha": "7b96ef25b2c715dc2735674ef8c15e8e3dda22fa",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+      "blob_sha": "4719aedd4b2413776b494075a48fff43af38d29b",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-frame.ts",
+      "blob_sha": "c6f1162bb691e520df44f65e59d4fe75d224bc54",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-frame.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-home-v2.ts",
+      "blob_sha": "dd0fff9e72eed82277a28974632e1c3791b72b82",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-home-v2.ts",
+      "reviewers": [
+        "first-contact"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "blob_sha": "90d5be085ddac73575597fa8301729af5742705e",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+      "reviewers": [
+        "first-contact"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-narrative-v2.ts",
+      "blob_sha": "7c7770cfbd74ebe34a88a6f7d09bbfbbbd4ec981",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-narrative-v2.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-query-review.ts",
+      "blob_sha": "cebd703376c59e0a4350830e0870676e152ecc5c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-query-review.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "blob_sha": "d3ccf1400922c249e84a7b6def7af1005f560ea2",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+      "blob_sha": "25d2c7f5fa01d6948c9bede0e8a288949a1ef1de",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-workspace.ts",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas.ts",
+      "blob_sha": "65c7f23121d3e1e6af6004729ba1ab88f94ed096",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas.ts",
+      "reviewers": [
+        "first-contact"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "blob_sha": "38aa053d0e7e0d50f393772bc28010152108fd41",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-palette.tsx",
+      "blob_sha": "6ad0b1aa12e9b03a540868c84bb6028db77972e2",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas-palette.tsx",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-rail.tsx",
+      "blob_sha": "90fadacb8a82b00204a16008c75ed6a3d70e4460",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas-rail.tsx",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "blob_sha": "cf0cb4d188c91949dcef1d79b514828669ccc010",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "blob_sha": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/controls.tsx",
+      "blob_sha": "0ea5962835423a727b9af7ddc0d56c7a47c13151",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/kit/controls.tsx",
+      "reviewers": [
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "blob_sha": "255fcb8c43ff1645ef6505ad61187d080c1a8de5",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "reviewers": [
+        "first-contact"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "blob_sha": "891a9a4055f27f0a22dae2986087494598e6f311",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "reviewers": [
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-identity.tsx",
+      "blob_sha": "34ab30ff76d5645189533630af751365953e8e61",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-identity.tsx",
+      "reviewers": [
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+      "blob_sha": "5582f0425fbaa943099968cb97331366df33f4a6",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-layout.ts",
+      "blob_sha": "dad9a6e9377d0c6afa2def57e7a0689107329bb6",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-layout.ts",
+      "reviewers": [
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "blob_sha": "c2d560defb61811b6fb12066be605cb1c73fbf34",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "reviewers": [
+        "navigation",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+      "blob_sha": "1b8f4ab846ca0320fe343db2a85559cab3f97fd3",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+      "reviewers": [
+        "first-contact",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+      "blob_sha": "06c1696e4ccec8cd0d94608045f00eae511a64ec",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+      "reviewers": [
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "blob_sha": "d6103225dfa4fa55fa991c43871717919166edc7",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "blob_sha": "07f87e7697505ef75cfb35f9a3fef571b27826e4",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "reviewers": [
+        "first-contact",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+      "blob_sha": "0fcdcd6c05900f6515f30e0660f6d04e5881cba5",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "blob_sha": "cdd3e2ffe46283812d8eab6a0f698dd779a33315",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx",
+      "blob_sha": "25c89e416700aeeb1ab3aa3b412e21ba2685d771",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx",
+      "reviewers": [
+        "first-contact"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+      "blob_sha": "8eb27a641e79b23e247fa8ece15b2063840f64af",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+      "blob_sha": "5fe49ea60ec7e48419903cf4ae726cb6cd17a20e",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+      "reviewers": [
+        "first-contact"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+      "blob_sha": "a84c1ced9a712fdf6b3e1cf78bc26971199c1f3a",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+      "blob_sha": "896347eec842efdb95b5e260c480cda2ccafba0d",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-library.tsx",
+      "blob_sha": "ea3049e58f3ec3075a5f7a8e0af233d2cf5906bf",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-library.tsx",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "blob_sha": "ebe1e49623a96c16d213a5e0082af6ccc32835d5",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts",
+      "blob_sha": "59d5718da8aeff5dd4aacb1962454852e217d742",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+      "blob_sha": "3a14dd62a485d07d48d5eaa9fffe63cd29900875",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "blob_sha": "8c1ea0fae0819e0519b9888a97c9ff153155b38c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+      "blob_sha": "c42a99f5b59a90e7809afc0c68e8952d2dc9b4df",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+      "blob_sha": "d0e9ce00958cd21767feda7145845bea7d263e1c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+      "reviewers": [
+        "first-contact"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+      "blob_sha": "98a06112c0c1b545d7fae1fd96561379454e83b3",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+      "blob_sha": "f1d4a87027a2fbb20f4273f24ce6eb3e7a196c8c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.test.ts",
+      "blob_sha": "da4f1d7d3c240114883b52b0a45bb290ee592b95",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.test.ts",
+      "reviewers": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+      "blob_sha": "df9f6f8f4f1fa7efe558d2df7eab544af3ef1a7e",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+      "reviewers": [
+        "first-contact",
+        "navigation"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "blob_sha": "7bf55f2a331b102004d51c7e562831d3f6ab27c6",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+      "blob_sha": "830f9665c9efbaf3d6997d78cd5b37dd599c4488",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+      "reviewers": [
+        "navigation",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+      "blob_sha": "94eb60dafa672a56a6827446b6483e3a5f8c6e3d",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+      "reviewers": [
+        "first-contact",
+        "craft"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "blob_sha": "0c7e1da95cdcd1d900d1e62184563c2b81cac9f4",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "reviewers": [
+        "first-contact",
+        "navigation",
+        "craft"
+      ]
+    }
+  ]
+}

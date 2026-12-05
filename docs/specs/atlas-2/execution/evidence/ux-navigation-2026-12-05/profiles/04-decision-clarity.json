@@ -1,0 +1,234 @@
+{
+  "title": "Atlas — clareza de decisão e confiança",
+  "lens": "Revisão especializada simulada de produto/arquitetura; não representa participantes humanos",
+  "source_commit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "inputs": [
+    "first-contact/study.json",
+    "craft/craft-study.md",
+    "navigation/navigation-study.md"
+  ],
+  "method": {
+    "images_personally_reviewed": 8,
+    "product_runtime_or_local_tests": false,
+    "product_edits": false,
+    "sources": "Quatro arquivos atuais lidos diretamente (home-workspace.tsx, source-inspector.tsx, fact-confidence.tsx, reading/library.tsx); restante cotejado com os relatórios de fonte fixada.",
+    "limits": [
+      "Os PNGs usam fixtures declarados; a falha da Biblioteca é deliberada, não incidente de produção.",
+      "Não mediu tempo, taxa de sucesso, percepção estética ou conformidade de acessibilidade.",
+      "T1/T2≤240s não são resultados deste parecer.",
+      "Validação com pessoas é opcional; não é gate acrescentado ao trabalho autorizado. As perguntas de compreensão permanecem hipóteses até evidência apropriada."
+    ]
+  },
+  "decisions": [
+    {
+      "id": "DC-01",
+      "priority": "P1",
+      "title": "Organizar a leitura em torno da decisão, mantendo separados os critérios de confiança",
+      "recommendation": "Nome/caminho → finalidade → o que se sabe e seus limites → responsável/regras → próximos passos. Na afirmação, conservar prova, atualização da fonte, autoridade e autoria como informações distintas. Mostrar o limite material junto ao texto que ele qualifica.",
+      "objection": "Um único selo verde de confiável, um resumo que esconda Sem prova registrada ou T1 usado como nota de confiança reduziria a precisão. A beleza deve vir da hierarquia e do espaçamento.",
+      "evidence": [
+        "DC-E2",
+        "DC-E3",
+        "DC-E4"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/fact-confidence.tsx#L5-L58",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L47-L121"
+      ],
+      "acceptance": "Na tela da afirmação é possível identificar o enunciado, se há prova registrada, se a fonte mudou e qual seu papel normativo. Abrir o arquivo atual não muda o status da referência registrada. Candidato/retirado não aparece como fato ativo sem identificação."
+    },
+    {
+      "id": "DC-02",
+      "priority": "P1",
+      "title": "Fazer cada ação nomear o objeto e a etapa que realmente afetará",
+      "recommendation": "Nomear Continuar prévia de atlas-route.ts e Preparar contexto de atlas.tsx separadamente quando diferem. Preparar continua significando gerar/revisar prévia; entregar continua sendo ação posterior explícita. Reusar a identificação Em leitura / Alvo do contexto existente em Responsabilidades.",
+      "objection": "Não corrigir o texto sobrescrevendo o rascunho A com B. Não inventar múltiplos rascunhos, gerenciador ou fila apenas para resolver uma ação ambígua. Se somente um rascunho é suportado, o início de B usa o fluxo existente de substituir/descartar.",
+      "evidence": [
+        "DC-E4",
+        "DC-E5",
+        "DC-E6"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L132-L144",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L566-L678"
+      ],
+      "acceptance": "Antes do clique, o usuário pode prever pelo rótulo qual objeto, leitura e destinatário serão retomados. O rascunho e a operação recuperada mantêm sua identidade; navegação/inspeção não entregam contexto nem iniciam agente."
+    },
+    {
+      "id": "DC-03",
+      "priority": "P1",
+      "title": "Prometer na busca apenas a capacidade disponível e tornar seu domínio visível",
+      "recommendation": "No Mapa, Buscar código em atlas, com ajuda Nome, caminho ou finalidade declarada. Sem resultados, oferecer Buscar no repositório mantendo o texto e exigindo ampliação explícita. Na Home, deixar claro se o campo busca código ou Biblioteca.",
+      "objection": "A Home atual já explica a busca literal. Não substituí-la por uma promessa vaga de perguntar qualquer coisa, nem usar Perguntar como rótulo de um filtro de texto. Fazer uma pergunta permanece ação própria do mecanismo de consulta.",
+      "evidence": [
+        "DC-E1"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx#L53-L97",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L296"
+      ],
+      "acceptance": "O domínio aparece antes da digitação. O texto e a intenção sobrevivem à ampliação. Resultado zero num escopo não se apresenta como ausência do código em todo o repositório; mudança de corpus não acontece silenciosamente."
+    },
+    {
+      "id": "DC-04",
+      "priority": "P2",
+      "title": "Escolher uma leitura móvel coerente e preservar a tarefa de quem abre Responsabilidades",
+      "recommendation": "Um corpo de cartão e um painel lógico de leitura. Para primeira implementação estreita, escolher uma leitura em tela cheia com Voltar ao mapa e foco contido; evitar lançar simultaneamente cartão mínimo, sheet intermediário e painel completo. Na investigação de responsabilidade, sujeito/responsável/regras lideram. Na tarefa explícita de gerar arquivos locais, Preparar arquivos locais continua primário.",
+      "objection": "As propostas existentes divergem entre resumo móvel expansível e leitura integral. Não transportar ambas como um contrato único. Não rebaixar globalmente a operação de arquivos locais: a hierarquia depende da tarefa e deve respeitar a direção anterior informada pelo responsável pelo estudo.",
+      "evidence": [
+        "DC-E4"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L54-L124"
+      ],
+      "acceptance": "Mapa, Lista e busca usam a mesma ação de leitura; abrir e voltar preserva câmera/escopo. Na tela estreita há um único caminho claro de voltar. Responsabilidades identifica o sujeito lido, distingue autoridade de acesso e mostra uma ação primária pertinente à tarefa."
+    },
+    {
+      "id": "DC-05",
+      "priority": "P2",
+      "title": "Usar estados vazios e de erro como explicações verdadeiras com uma saída útil",
+      "recommendation": "Manter falha, não configurado, nenhum resultado e cobertura parcial distintos. Retry só para falha; ampliação para busca sem resultado; Explorar código/Voltar à visão geral quando a Biblioteca não possui coleção aprovada. Usar os caminhos existentes.",
+      "objection": "Não fabricar ausência de dados quando a leitura falhou. Não adicionar um botão Configurar se a operação não existe ou não está disponível. Não transformar toda falta de dados num bloco repetido de onboarding.",
+      "evidence": [
+        "DC-E7",
+        "DC-E8"
+      ],
+      "source_urls": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx#L15-L56"
+      ],
+      "acceptance": "O estado identifica o que falta ou falhou e oferece uma ação disponível sem modificar o significado dos dados. Sucesso vazio não permanece com alerta de erro, e erro não exibe nenhum item como se fosse resultado completo."
+    }
+  ],
+  "copy": [
+    {
+      "context": "Busca no Mapa",
+      "pt": "Buscar código em atlas",
+      "en": "Search code in atlas",
+      "note": "Ajuda: Nome, caminho ou finalidade declarada / Name, path, or declared purpose."
+    },
+    {
+      "context": "Busca sem resultado",
+      "pt": "Nenhum objeto encontrado em atlas. Buscar no repositório",
+      "en": "No objects found in atlas. Search the repository",
+      "note": "Preservar consulta e explicitar mudança do escopo."
+    },
+    {
+      "context": "Prévia existente diferente do alvo",
+      "pt": "Continuar prévia de atlas-route.ts",
+      "en": "Resume preview for atlas-route.ts",
+      "note": "Ação nomeia a prévia preservada, não o objeto selecionado."
+    },
+    {
+      "context": "Nova preparação",
+      "pt": "Preparar contexto de atlas.tsx",
+      "en": "Prepare context for atlas.tsx",
+      "note": "Gerar prévia; entrega permanece etapa explícita posterior."
+    },
+    {
+      "context": "Dependência",
+      "pt": "Ver quem usa este código",
+      "en": "See what uses this code",
+      "note": "Consulta de dependentes; não equivale a comparar revisões."
+    },
+    {
+      "context": "Retorno da fonte",
+      "pt": "Voltar à afirmação",
+      "en": "Back to the statement",
+      "note": "Restaurar a mesma afirmação e leitura; não a mais recente."
+    },
+    {
+      "context": "Ausência de prova",
+      "pt": "Sem prova registrada",
+      "en": "No recorded proof",
+      "note": "Preservar este limite visível; não substituir por um selo positivo de atualização."
+    },
+    {
+      "context": "Código da interface Atlas",
+      "pt": "Ver implementação desta tela do Atlas",
+      "en": "View this Atlas screen implementation",
+      "note": "Apenas se manter o atual destino técnico. Não sugerir que é o código do objeto investigado."
+    }
+  ],
+  "open_hypotheses": [
+    "Pessoas novas distinguem regra de projeto, prova registrada e atualização da fonte sem abrir ajuda?",
+    "Um painel de leitura imediato é percebido como resposta útil ou interfere com comparação visual entre nós?",
+    "No celular, leitura integral com Voltar ao mapa atende melhor que um resumo expansível? A escolha proposta reduz estados, mas ainda não foi medida.",
+    "O rótulo Continuar prévia de A é suficiente quando B está selecionado e possui o mesmo nome em outra pasta?",
+    "A distinção entre ler responsabilidades e preparar arquivos locais é percebida corretamente em entradas de tarefas diferentes?"
+  ],
+  "evidence": [
+    {
+      "id": "DC-E1",
+      "title": "Home atual",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "sha256": "9a88f254c1a9d8106c847165d33f8b5e4bafe2ff5da65df27b18a754bf39262f",
+      "personally_viewed": true,
+      "observation": "Home já oferece busca literal e tarefas distintas; preparação está sempre visível."
+    },
+    {
+      "id": "DC-E2",
+      "title": "Afirmação e critérios de confiança",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "sha256": "808e1ccbfc8f8b1148f5d6288aa3996ee34e5fcd5cb63eb268fef0c6c45e6d4d",
+      "personally_viewed": true,
+      "observation": "Regra T1, autoria descritiva, fonte em dia e ausência de prova aparecem como eixos distintos."
+    },
+    {
+      "id": "DC-E3",
+      "title": "Arquivo atual e referência registrada",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "sha256": "5c29708af2b83548693ace3070681ff4d2331123ce63f02d86daababdc7a2445",
+      "personally_viewed": true,
+      "observation": "O painel diferencia referência registrada de arquivo atual e diz que o conteúdo atual não comprova a revisão registrada. Não há retorno local nomeado à afirmação."
+    },
+    {
+      "id": "DC-E4",
+      "title": "Responsabilidades",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "sha256": "ff47f8d1be4bbbbd83015d690f5c656ccab628f6e3db7a597e00c1f6c71a82de",
+      "personally_viewed": true,
+      "observation": "Em leitura e alvo do contexto estão explicitamente distintos. Documento domina a coluna principal, responsável ocupa a margem, Preparar arquivos locais é primário."
+    },
+    {
+      "id": "DC-E5",
+      "title": "Alvo B com prévia A guardada",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "sha256": "e74d388b289e31a1164e92a8dc5e821700237aa988b69276f46f803f3d756b75",
+      "personally_viewed": true,
+      "observation": "Cabeçalho e objeto mostram atlas.tsx; botão diz Reabrir prévia sem nomear o rascunho."
+    },
+    {
+      "id": "DC-E6",
+      "title": "Prévia A reaberta",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "sha256": "30f52d180722029f84acdbae8f781a75512d40abd0293b686aee2757d6be150d",
+      "personally_viewed": true,
+      "observation": "Cabeçalho mantém atlas.tsx e prévia identifica atlas-route.ts, com destinatário backend; não indica corrupção do rascunho."
+    },
+    {
+      "id": "DC-E7",
+      "title": "Biblioteca indisponível",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-12-library-unavailable-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-12-library-unavailable-1024.png",
+      "sha256": "1289ac3d4d009a1ddaa8e14bca7204eb32bd44e431de54919bb35d77cbc28ef0",
+      "personally_viewed": true,
+      "observation": "Falha deliberada do fixture produz mensagem de indisponibilidade e Tentar novamente."
+    },
+    {
+      "id": "DC-E8",
+      "title": "Biblioteca sem corpus configurado",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-13-library-empty-after-retry-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-13-library-empty-after-retry-1024.png",
+      "sha256": "d3e450b54f3ba4454195f104e2bf08b03a072d689b9aceee9c3a9af0bc18df12",
+      "personally_viewed": true,
+      "observation": "Após retry, resposta válida sem corpus aprovado produz estado diferente da falha; a orientação inicial segue disponível."
+    }
+  ],
+  "conclusion": "A direção mais forte dá uma resposta útil ao primeiro gesto, mantém a procedência perto da afirmação e nomeia o objeto de cada ação. A sofisticação vem da precisão e da hierarquia. Não exige novo dashboard, nova camada de navegação, busca semântica presumida ou gerenciador de rascunhos."
+}
