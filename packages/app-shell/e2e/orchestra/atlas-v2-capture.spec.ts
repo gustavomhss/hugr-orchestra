@@ -288,7 +288,13 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             await expect(panel).toHaveCount(0)
             await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
             await expect(select).toHaveAttribute("aria-pressed", "true")
-            await expect(select).toBeFocused()
+            const restoredHeading = inspector.getByRole("heading", {
+              level: 2,
+              name: ATLAS_CORPUS_ANCHOR.split("/").at(-1)!,
+              exact: true,
+            })
+            await expect(restoredHeading).toBeFocused()
+            await expect(restoredHeading).toBeInViewport({ ratio: 1 })
             const query = new URL(page.url()).searchParams
             expect(query.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
             expect(query.get("object")).toBe(ATLAS_CORPUS_ANCHOR)

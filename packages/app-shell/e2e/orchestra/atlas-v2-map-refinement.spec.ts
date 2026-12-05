@@ -42,7 +42,8 @@ for (const variant of variants) {
       await page.evaluate(() => document.fonts.ready.then(() => undefined))
 
       // Keep the actual first reading before a geometry assertion can fail.
-      await captureMap(page, testInfo, "object-first-reading", variant, insideIds)
+      const firstReadingIds = variant.width === 1024 ? [...insideIds, "packages/server"] : insideIds
+      await captureMap(page, testInfo, "object-first-reading", variant, firstReadingIds, variant.width === 1024 ? 0.01 : 1)
       await expect.poll(async () => pageBounds(await observeMap(page, insideIds))).toEqual({
         documentFits: true,
         mainFits: true,
@@ -55,6 +56,16 @@ for (const variant of variants) {
           completeName: card.completeName,
         })), { message: "All three objects remain fully readable beside the desktop inspector without corrective scrolling" }).toEqual(
           insideIds.map((id) => ({ id, completeCard: true, completeName: true })),
+        )
+      }
+      if (variant.width === 1024) {
+        await expect(explorer.locator(".atv-map-positioned-node article[data-node-id]")).toHaveCount(4)
+        await expect.poll(async () => (await observeMap(page, firstReadingIds, 0.01)).cards.map((card) => ({
+          id: card.id,
+          completeCard: card.completeCard,
+          completeName: card.completeName,
+        })), { message: "Direct object entry frames all four contextual cards and their full names without fragments or corrective input" }).toEqual(
+          firstReadingIds.map((id) => ({ id, completeCard: true, completeName: true })),
         )
       }
       h.identities({
@@ -684,8 +695,8 @@ function pageBounds(reading: Awaited<ReturnType<typeof observeMap>>) {
   }
 }
 
-async function observeMap(page: Page, ids: readonly string[]) {
-  return page.evaluate((ids) => {
+async function observeMap(page: Page, ids: readonly string[], tolerance = 1) {
+  return page.evaluate(({ ids, tolerance }) => {
     const workspace = document.querySelector<HTMLElement>('.atw-workspace[data-atlas-experience="2"]')!
     const explorer = workspace.querySelector<HTMLElement>('[data-atlas-v2="explorer"]')!
     const main = workspace.closest<HTMLElement>("main.atw-main")!
@@ -728,7 +739,8 @@ async function observeMap(page: Page, ids: readonly string[]) {
       return element !== scroller && scroller.contains(element) ? excludeOverlay(area) : area
     }
     const within = (box: { left: number; right: number; top: number; bottom: number; width: number; height: number }, area: ReturnType<typeof clip>) =>
-      box.width > 0 && box.height > 0 && box.left >= area.left - 1 && box.right <= area.right + 1 && box.top >= area.top - 1 && box.bottom <= area.bottom + 1
+      box.width > 0 && box.height > 0 && box.left >= area.left - tolerance && box.right <= area.right + tolerance &&
+        box.top >= area.top - tolerance && box.bottom <= area.bottom + tolerance
     const scrollBounds = rect(scroller)
     const scrollClip = clip(scroller)
     const scaleX = scrollBounds.width / scroller.offsetWidth || 1
@@ -778,11 +790,11 @@ async function observeMap(page: Page, ids: readonly string[]) {
           completeName: textRects.length > 0 && textRects.every((box) => {
             const hit = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2)
             return within(box, clip(title)) && !!hit && card.contains(hit)
-          }) && title.scrollWidth <= title.clientWidth + 1,
+          }) && title.scrollWidth <= title.clientWidth + tolerance,
         }
       }),
     }
-  }, [...ids])
+  }, { ids: [...ids], tolerance })
 }
 
 async function captureMap(
@@ -791,8 +803,9 @@ async function captureMap(
   phase: string,
   variant: { width: number; height: number; theme: "light" | "dark" },
   ids: readonly string[],
+  tolerance = 1,
 ) {
-  const geometry = await observeMap(page, ids)
+  const geometry = await observeMap(page, ids, tolerance)
   const name = `atlas-v2-map-refinement-${phase}-${variant.width}-${variant.theme}`
   const path = info.outputPath(`${name}.png`)
   const bytes = await page.screenshot({ path, fullPage: false, animations: "disabled" })
@@ -808,6 +821,7 @@ async function captureMap(
       sha256: createHash("sha256").update(bytes).digest("hex"),
       url: page.url(),
       variant,
+      geometryToleranceCssPixels: tolerance,
       geometry,
     }, null, 2),
   })

@@ -171,6 +171,25 @@ export function createExplorerMap(input: {
     pendingReveal = undefined
   }
 
+  function inspectionCamera(ids: readonly string[], area: ReturnType<typeof freeFrame>, scale = 1): View | undefined {
+    if (ids.length !== 1 || ids[0] !== input.selection() || input.selectedRelation()
+      || !view.positions.some((node) => node.id === ids[0])) return
+    const consumers = new Set(input.relations().filter((edge) => edge.relation === "depends-on" && edge.to === ids[0]).map((edge) => edge.from))
+    const context = view.positions.filter((node) => node.id === ids[0] || consumers.has(node.id)).map((node) => node.id)
+    if (context.length < 2) return
+    // Direct entry and later inspection use the same real, present consumers.
+    // The viewport insets already supply breathing room around these bounds.
+    const content = contentBounds(context, { x: 0, y: 0 })
+    const fitted = fitExplorerView(content, area.size, area.inset)
+    if (fitted.k < 0.65) return
+    const k = Math.min(fitted.k, Math.max(0.65, scale))
+    return {
+      k,
+      x: area.inset.left + (area.size.w - area.inset.left - area.inset.right - content.w * k) / 2 - content.x * k,
+      y: area.inset.top + (area.size.h - area.inset.top - area.inset.bottom - content.h * k) / 2 - content.y * k,
+    }
+  }
+
   function reveal(ids: readonly string[]) {
     const area = freeFrame()
     const targets = view.positions.filter((node) => ids.includes(node.id))
@@ -180,24 +199,8 @@ export function createExplorerMap(input: {
       // Keep small graphs readable beside the drawer instead of clipping their
       // context to reveal one object. A manual camera keeps its chosen scale.
       if (fitted.k >= 0.65 && fitted.k < view.camera.k) return setCamera(fitted)
-      if (targets.length === 1 && ids.length === 1 && ids[0] === input.selection() && !input.selectedRelation()) {
-        const consumers = new Set(input.relations().filter((edge) => edge.relation === "depends-on" && edge.to === ids[0]).map((edge) => edge.from))
-        const context = view.positions.filter((node) => ids.includes(node.id) || consumers.has(node.id)).map((node) => node.id)
-        if (context.length > targets.length) {
-          // Frame only real, present consumers with the inspected object. The
-          // viewport insets already supply breathing room around these bounds.
-          const content = contentBounds(context, { x: 0, y: 0 })
-          const fitted = fitExplorerView(content, area.size, area.inset)
-          if (fitted.k >= 0.65) {
-            const k = Math.min(fitted.k, Math.max(0.65, view.camera.k))
-            return setCamera({
-              k,
-              x: area.inset.left + (area.size.w - area.inset.left - area.inset.right - content.w * k) / 2 - content.x * k,
-              y: area.inset.top + (area.size.h - area.inset.top - area.inset.bottom - content.h * k) / 2 - content.y * k,
-            })
-          }
-        }
-      }
+      const context = inspectionCamera(ids, area, view.camera.k)
+      if (context) return setCamera(context)
     }
     if (!targets.length) return
     const union = contentBounds(ids)
@@ -225,6 +228,10 @@ export function createExplorerMap(input: {
     const targets = selectedTargets()
     const entry = view.positions.find((node) => targets.includes(node.id))
     if (entry) {
+      if (area.usable && input.inspecting() && !manual) {
+        const context = inspectionCamera(targets, area)
+        if (context) return setCamera(context)
+      }
       const selected = fitExplorerView(contentBounds(targets), area.size, inset)
       if (selected.k >= 0.65) return setCamera(selected)
       const k = Math.min(1, Math.max(0.65, Math.min(w / (entry.width + 96), h / (entry.height + 96))))
