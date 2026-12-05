@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P04","runId":"47581571283","runAttempt":"1","commandId":7,"taskId":"T2","action":"press","target":{"by":"role","role":"button","name":"Inspecionar fonte: packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts","exact":true},"value":"Enter"}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P04","runId":"47581571283","runAttempt":"1","commandId":8,"taskId":"T2","action":"press","target":{"by":"role","role":"button","name":"Ler arquivo atual","exact":true},"value":"Enter"}
