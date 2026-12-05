@@ -1,12 +1,14 @@
 """Synthetic tests for the native bridge's read-only sandbox control guard."""
 import json
 from pathlib import Path
+import tempfile
 import sys
 import types
 import unittest
 from unittest import mock
 
 import bridge_common_r15 as b
+import bridge_guard_r15 as G
 import native_bridge_r15 as entry
 from synthetic_bridge_r15 import bootstrap_for_tests
 
@@ -147,6 +149,86 @@ class SandboxControlGuardTests(unittest.TestCase):
             types.SimpleNamespace(returncode=0, stdout=b.encoded(receipt), stderr=b"")
         with self.assertRaisesRegex(ValueError, "Actual watcher progress receipt required"):
             self.env["controlGuard"].verify(self.args)
+
+    def test_finite_host_policy_requires_exact_fresh_authorized_baseline_and_deadline_buffer(self):
+        host = dict(G.FINITE_HOST)
+        task_intent = "d" * 64
+        deadline = 2000
+        baseline_raw = (json.dumps({"binding": {"executionHost": host,
+            "sourceManifestSHA256": G.FINITE_HOST_COLD_SOURCE_SHA256,
+            "taskIntentSHA256": task_intent, "deadlineEpoch": deadline}}, sort_keys=True,
+            separators=(",", ":"), ensure_ascii=True) + "\n").encode()
+        baseline = {"path": "/private/baseline.json", "bytes": len(baseline_raw),
+                    "sha256": b.sha(baseline_raw)}
+        authorization = {"schema": "sol-finite-host-admission-authorization-r15", "executionHost": host,
+            "coldGateSHA256": "c" * 64, "baseline": baseline, "bufferSeconds": 240,
+            "ownerVerbatim": G.FINITE_HOST_OWNER_VERBATIM,
+            "approvalSource": {"kind": "direct-user-reply", "questionItemId": "question-1",
+                               "answer": G.FINITE_HOST_OWNER_VERBATIM}}
+        with mock.patch.object(G, "FINITE_HOST_BASELINE", baseline):
+            result = G._finite_host_admission_policy(b.encoded(authorization), baseline_raw,
+                {"candidateExpiresAtEpoch": deadline + 240}, host, "c" * 64, 1000, task_intent)
+            self.assertEqual(result["effectiveRequiredRemainingSeconds"], deadline + 240 - 1000)
+            self.assertEqual(result["requiredThroughEpoch"], deadline + 240)
+            for field, altered, message in (
+                ("executionHost", {**host, "jobID": host["jobID"] + 1}, "Exact finite-host owner"),
+                ("coldGateSHA256", "0" * 64, "Exact finite-host owner"),
+                ("baseline", {**baseline, "sha256": "0" * 64}, "Exact finite-host owner"),
+                ("bufferSeconds", 239, "Exact finite-host owner"),
+            ):
+                changed = dict(authorization, **{field: altered})
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, message):
+                    G._finite_host_admission_policy(b.encoded(changed), baseline_raw,
+                        {"candidateExpiresAtEpoch": deadline + 240}, host, "c" * 64, 1000, task_intent)
+            for changed_baseline, expiry, now_epoch, answer in (
+                (baseline_raw + b" ", deadline + 240, 1000, G.FINITE_HOST_OWNER_VERBATIM),
+                (baseline_raw, deadline + 239, 1000, G.FINITE_HOST_OWNER_VERBATIM),
+                (baseline_raw, deadline + 240, deadline, G.FINITE_HOST_OWNER_VERBATIM),
+                (baseline_raw, deadline + 300, 1000, "unauthorized"),
+                (baseline_raw, 4600, 1000, G.FINITE_HOST_OWNER_VERBATIM),
+            ):
+                changed = dict(authorization)
+                changed["approvalSource"] = dict(authorization["approvalSource"], answer=answer)
+                with self.subTest(expiry=expiry, now=now_epoch), self.assertRaises(ValueError):
+                    G._finite_host_admission_policy(b.encoded(changed), changed_baseline,
+                        {"candidateExpiresAtEpoch": expiry}, host, "c" * 64, now_epoch, task_intent)
+            with self.assertRaises(ValueError):
+                G._finite_host_admission_policy(b"{}", baseline_raw,
+                    {"candidateExpiresAtEpoch": deadline + 240}, host, "c" * 64, 1000, task_intent)
+
+            with self.assertRaises(ValueError):
+                G._finite_host_admission_policy(b"{}", baseline_raw,
+                    {"candidateExpiresAtEpoch": deadline + 240}, host, "c" * 64, 1000, task_intent,
+                    activate=False)
+            for binding_change in ({"executionHost": {**host, "runID": host["runID"] + 1}},
+                                   {"sourceManifestSHA256": "0" * 64}):
+                changed_raw = (json.dumps({"binding": {"executionHost": host,
+                    "sourceManifestSHA256": G.FINITE_HOST_COLD_SOURCE_SHA256,
+                    "taskIntentSHA256": task_intent, "deadlineEpoch": deadline,
+                    **binding_change}}, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode()
+                changed_descriptor = {"path": "/private/baseline.json", "bytes": len(changed_raw),
+                                      "sha256": b.sha(changed_raw)}
+                changed_authorization = dict(authorization, baseline=changed_descriptor)
+                with mock.patch.object(G, "FINITE_HOST_BASELINE", changed_descriptor):
+                    with self.assertRaisesRegex(ValueError, "Finite-host authorization"):
+                        G.finite_host_admission_policy(b.encoded(changed_authorization), changed_raw,
+                            {"candidateExpiresAtEpoch": deadline + 240}, host, "c" * 64, 1000, task_intent)
+
+    def test_finite_host_authorization_uses_owner_only_regular_physical_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "authorization.json"
+            raw = b"{}"
+            path.write_bytes(raw)
+            path.chmod(0o400)
+            self.assertEqual(G.regular(path, mode=0o400), raw)
+            path.chmod(0o600)
+            with self.assertRaises(ValueError):
+                G.regular(path, mode=0o400)
+            path.chmod(0o400)
+            link = Path(directory) / "authorization-link.json"
+            link.symlink_to(path)
+            with self.assertRaises(ValueError):
+                G.regular(link, mode=0o400)
 
 
 if __name__ == "__main__":

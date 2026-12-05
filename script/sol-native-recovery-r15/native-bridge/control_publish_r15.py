@@ -16,6 +16,7 @@ SCHEMA = "sol-native-control-publish-r15"
 ROOT = Path(b.ROOT) / "operator/native-control-addendum-r15"
 OLD_DOCUMENT = "894f3fb3-d039-4286-95b0-bc612a133ea1"
 RETAINED_PATCH_SOURCE = "bba18dede810c1424116bb429642d3701ef0b27d7d284c4dd08f3bdff53a898b"
+RETAINED_PREVIEW_SOURCE = "df2e023d1323303c5c7f5ff41ce6b3eb6e07b9d1da4396d0178da16930922949"
 
 
 def _json(raw, env):
@@ -130,8 +131,8 @@ def _observation(asset, phase, env):
 
 
 def _retained_patch_mode(phase, source_manifest, mode):
-    if phase == "patch" and source_manifest == RETAINED_PATCH_SOURCE:
-        b.need(mode == "observe", "Retained owner PATCH permits observation only; never inspect or admit")
+    if (phase, source_manifest) in (("patch", RETAINED_PATCH_SOURCE), ("preview", RETAINED_PREVIEW_SOURCE)):
+        b.need(mode == "observe", "Retained owner operation permits observation only; never inspect or admit")
 
 
 def _retained_custody_progress(before, after, env):
@@ -160,7 +161,7 @@ def _retained_custody_progress(before, after, env):
 def prepare(phase, campaign_raw, authoring_prepared_raw, authoring_observation_raw, initial_draft_raw,
             child_events_raw, prior_raw, env, manifest, expected, *, retained=False):
     b.need(phase in PHASES and (manifest == env["manifestSHA256"]
-           or retained and phase == "patch" and manifest == RETAINED_PATCH_SOURCE),
+           or retained and (phase, manifest) in (("patch", RETAINED_PATCH_SOURCE), ("preview", RETAINED_PREVIEW_SOURCE))),
            "Explicit current phase or retained read-only PATCH reconstruction required")
     ctx = _context(campaign_raw, authoring_prepared_raw, authoring_observation_raw,
                    initial_draft_raw, child_events_raw, env, env["manifestSHA256"], expected)
@@ -202,7 +203,8 @@ def _preview(view, document):
     expected = document["meta"]["relay"]["sprint"]["work_packages"]
     actual = view["sprint"].get("work_packages")
     b.need(type(actual) is list and len(actual) == len(expected)
-           and all(a.get("id") == e.get("id") and a.get("checklist") == e.get("checklist")
+           and all(a.get("id") == e.get("id") and type(a.get("checklist", [])) is list
+                   and a.get("checklist", []) == e.get("checklist", [])
                    for a, e in zip(actual, expected)), "Preview lost qualified work-package controls")
 
 
@@ -343,14 +345,16 @@ def _prior(prepared, env):
                    ("executionHost", "expectedSequence", "campaign", "authoringPreparation",
                     "authoringObservation", "initialDraft", "childEvents", "documentID"))
                and (producer_source in (RETAINED_PATCH_SOURCE, prepared["sourceManifestSHA256"])
-                    if phase == "patch" else producer_source == prepared["sourceManifestSHA256"])
+                    if phase == "patch" else producer_source in (RETAINED_PREVIEW_SOURCE, prepared["sourceManifestSHA256"]))
                and prior_prepared.get("payload") == b.asset(prior_request_raw)
                and prior_request_raw == b.encoded(expected_payload)
                and marker.get("preparationSHA256") == observation.get("preparationSHA256") == b.sha(prior_prepared_raw)
                and marker.get("payloadSHA256") == b.sha(prior_request_raw),
                "Earlier owner preparation, actual request or phase payload differs")
         b.need(observation["attemptSHA256"] == b.sha(marker_raw)
-               and observation["sourceManifestSHA256"] == prepared["sourceManifestSHA256"]
+               and (observation["sourceManifestSHA256"] == prepared["sourceManifestSHA256"]
+                    or phase == "patch" and producer_source == RETAINED_PATCH_SOURCE
+                    and observation["sourceManifestSHA256"] == RETAINED_PREVIEW_SOURCE)
                and observation["executionHost"] == prepared["executionHost"]
                and observation["documentID"] == prepared["documentID"]
                and observation["parentHead"] == prepared["expectedSequence"], "Actual earlier owner marker differs")
@@ -367,6 +371,11 @@ def _prior(prepared, env):
                    and response["response"]["wrapper"].get("data") == response["response"].get("view") == observation["view"],
                    "Retained PATCH must be observed from its exact successful API response")
             env["controlAddendum"].require_factory_document(observation["view"], proposal["document"], initial)
+        if phase == "preview" and producer_source == RETAINED_PREVIEW_SOURCE:
+            b.need(observation.get("producerSourceManifestSHA256") == producer_source
+                   and marker.get("sourceManifestSHA256") == producer_source
+                   and marker.get("phase") == "preview" and observation.get("responseSHA256") is not None,
+                   "Retained preview must bind its actual qualified producer and definite response")
         response_path = ROOT / ("owner-" + phase) / "response.json"
         if observation["responseSHA256"] is None:
             b.need(not os.path.lexists(response_path) and phase == "patch" and observation["status"] == "RECONCILED",
@@ -390,15 +399,16 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
     _retained_patch_mode(phase, prepared.get("sourceManifestSHA256"), mode)
     prior_raw = None if prepared["prior"] is None else b.unpack(prepared["prior"])
     retained_patch = phase == "patch" and prepared.get("sourceManifestSHA256") == RETAINED_PATCH_SOURCE
+    retained_owner = retained_patch or phase == "preview" and prepared.get("sourceManifestSHA256") == RETAINED_PREVIEW_SOURCE
     rebuilt = prepare(phase, campaign_raw, b.unpack(prepared["authoringPreparation"]),
         b.unpack(prepared["authoringObservation"]), b.unpack(prepared["initialDraft"]),
         b.unpack(prepared["childEvents"]), prior_raw, env, prepared["sourceManifestSHA256"],
-        prepared["expectedSequence"], retained=retained_patch)
-    if retained_patch:
+        prepared["expectedSequence"], retained=retained_owner)
+    if retained_owner:
         b.need(prepared_raw == b.encoded(rebuilt), "Retained PATCH preparation bytes must reconstruct exactly")
         support = env["controlSource"]["support"]
-        physical_prepared_raw, _ = support.read_regular(ROOT / "owner-patch" / "prepared.json")
-        physical_request_raw, _ = support.read_regular(ROOT / "owner-patch" / "request.json")
+        physical_prepared_raw, _ = support.read_regular(ROOT / ("owner-" + phase) / "prepared.json")
+        physical_request_raw, _ = support.read_regular(ROOT / ("owner-" + phase) / "request.json")
         b.need(physical_prepared_raw == prepared_raw
                and physical_request_raw == b.unpack(prepared["payload"]),
                "Retained PATCH preparation and request must match their original physical bytes")
@@ -459,9 +469,15 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
            and marker.get("payloadSHA256") == prepared["payload"]["sha256"]
            and (response_raw is None or response.get("inspectionSHA256") == marker.get("inspectionSHA256")),
            "Actual exclusive attempt differs")
-    if retained_patch:
-        b.need(marker.get("sourceManifestSHA256") == RETAINED_PATCH_SOURCE
-               and response.get("state") == "responded" and response.get("response", {}).get("status") == 200,
+    if retained_owner:
+        b.need(marker.get("sourceManifestSHA256") == prepared["sourceManifestSHA256"]
+               and response.get("sourceManifestSHA256") == prepared["sourceManifestSHA256"]
+               and response.get("executionHost") == prepared["executionHost"]
+               and response.get("preparationSHA256") == b.sha(prepared_raw)
+               and response.get("payloadSHA256") == prepared["payload"]["sha256"]
+               and response.get("state") == "responded" and response.get("response", {}).get("status") == 200
+               and _json(b.unpack(response["response"]["raw"]), env) == response["response"]["wrapper"]
+               and response["response"]["wrapper"].get("data") == response["response"]["view"],
                "Retained PATCH can only be observed from its original successful response")
     after = _guard(campaign_raw, prepared, transport, env)
     _retained_custody_progress(marker["before"]["credentialCurrent"], after["credentialCurrent"], env)
@@ -509,7 +525,7 @@ def execute(mode, campaign_raw, prepared_raw, transport, env, *, inspection_raw=
     return {"schema": SCHEMA + "-observation", "phase": phase,
             "status": "OBSERVED" if response.get("state") == "responded" else "RECONCILED",
             "executionHost": prepared["executionHost"], "sourceManifestSHA256": env["manifestSHA256"],
-            **({"producerSourceManifestSHA256": marker["sourceManifestSHA256"]} if retained_patch else {}),
+            **({"producerSourceManifestSHA256": marker["sourceManifestSHA256"]} if retained_owner else {}),
             "documentID": prepared["documentID"], "parentHead": after["parentHead"],
             "preparationSHA256": b.sha(prepared_raw), "attemptSHA256": b.sha(marker_raw),
             "responseSHA256": b.sha(response_raw) if response_raw is not None else None,

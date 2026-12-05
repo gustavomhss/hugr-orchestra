@@ -20,6 +20,16 @@ DB = ROOT / 'orchestra.sqlite'
 RENEWAL_SOURCE = ROOT / 'operator/credential-renew-source-r15'
 RENEWAL_OUTPUT = ROOT / 'operator/credential-refresh-r14'
 RENEWAL_MARKERS = ('apply-attempt.json', 'native-update-attempt.json', 'refresh-readback.json')
+FINITE_HOST_AUTHORIZATION = ROOT / 'operator/finite-host-admission-authorization-r15.json'
+FINITE_HOST = {'runID': 47351166105, 'jobID': 145364465956, 'attempt': 2,
+               'workflowSource': '399b56172775c0a398b03f839b0acf14c15ca2e8', 'branch': 'sol-v10-transport'}
+FINITE_HOST_COLD_SOURCE_SHA256 = '5fa81338ff16138da3503d4fda5fa93249a49f503700bd11cd08316a166f4c61'
+FINITE_HOST_BASELINE = {'path': '/home/runner/work/_temp/sol-native-recovery/operator/control-addendum-r15/owner-baseline.json',
+                        'bytes': 33472899,
+                        'sha256': 'd336d782f6e0832105c5b8807331de29ecead761ffe4d4f4594d923adcb112c8'}
+FINITE_HOST_OWNER_VERBATIM = ('Autorizo continuar neste host com a credencial válida até pelo menos quatro minutos '
+    'após o prazo original do executor, sem alterar os outros gates.')
+FINITE_HOST_BUFFER_SECONDS = 240
 
 def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -126,9 +136,30 @@ def current_credential(bound, env, *, require_valid, renewal=None):
     qualifier = env['qualifier']
     observed_at = time.time()
     if renewal is None:
-        proof = env['credentials'].verify_current(
-            cold, bound['restoration'], current, now=observed_at, require_valid=require_valid,
-            source_manifest_sha=cold_pin, qualifier=qualifier)
+        try:
+            proof = env['credentials'].verify_current(
+                cold, bound['restoration'], current, now=observed_at, require_valid=require_valid,
+                source_manifest_sha=cold_pin, qualifier=qualifier)
+        except ValueError as error:
+            if (not require_valid or str(error) != 'R15 credential evidence: credential validity insufficient before admission'
+                    or not os.path.lexists(FINITE_HOST_AUTHORIZATION)):
+                raise
+            authorization_raw = regular(FINITE_HOST_AUTHORIZATION, mode=0o400)
+            baseline_raw = regular(Path(FINITE_HOST_BASELINE['path']), mode=0o400)
+            proof = env['credentials'].verify_current(
+                cold, bound['restoration'], current, now=observed_at, require_valid=False,
+                source_manifest_sha=cold_pin, qualifier=qualifier)
+            validity_policy = _finite_host_admission_policy(authorization_raw, baseline_raw, proof,
+                current['executionHost'], current['gateSHA256'], observed_at,
+                env['controlFactory'].TASK_INTENT)
+            proof = {**proof, 'admissionValidityPolicy': validity_policy}
+        else:
+            if require_valid and os.path.lexists(FINITE_HOST_AUTHORIZATION):
+                authorization_raw = regular(FINITE_HOST_AUTHORIZATION, mode=0o400)
+                baseline_raw = regular(Path(FINITE_HOST_BASELINE['path']), mode=0o400)
+                _finite_host_admission_policy(authorization_raw, baseline_raw, proof,
+                    current['executionHost'], current['gateSHA256'], observed_at,
+                    env['controlFactory'].TASK_INTENT, activate=False)
     else:
         proof = evidence.verify_current(
             env['credentials'], cold, bound['restoration'], current, receipt,
@@ -138,6 +169,49 @@ def current_credential(bound, env, *, require_valid, renewal=None):
                    executionHost=bound['restoration']['executionHost'], originalColdGateSHA256=bound['cold']['gateSHA256']),
                'Current credential evidence differs from the exact prepared renewal')
     return current, proof
+
+
+def _finite_host_admission_policy(authorization_raw, baseline_raw, proof, execution_host, cold_gate_sha256, now_epoch,
+                                 task_intent_sha256, *, activate=True):
+    authorization = b.parsed(authorization_raw)
+    descriptor = FINITE_HOST_BASELINE
+    b.need(len(baseline_raw) == descriptor['bytes'] and b.sha(baseline_raw) == descriptor['sha256'],
+           'Pinned original owner baseline differs')
+    baseline = json.loads(baseline_raw)
+    b.need(type(authorization) is dict and set(authorization) == {'schema', 'executionHost', 'coldGateSHA256',
+           'baseline', 'bufferSeconds', 'ownerVerbatim', 'approvalSource'}
+           and authorization['schema'] == 'sol-finite-host-admission-authorization-r15'
+           and authorization['executionHost'] == FINITE_HOST == execution_host
+           and authorization['coldGateSHA256'] == cold_gate_sha256
+           and authorization['baseline'] == descriptor
+           and authorization['bufferSeconds'] == FINITE_HOST_BUFFER_SECONDS
+           and authorization['ownerVerbatim'] == FINITE_HOST_OWNER_VERBATIM,
+           'Exact finite-host owner authorization required')
+    source = authorization['approvalSource']
+    b.need(type(source) is dict and set(source) == {'kind', 'questionItemId', 'answer'}
+           and source['kind'] == 'direct-user-reply' and type(source['questionItemId']) is str
+           and source['questionItemId'] and source['answer'] == FINITE_HOST_OWNER_VERBATIM,
+           'Direct owner reply required for finite-host authorization')
+    binding = baseline.get('binding')
+    deadline = binding.get('deadlineEpoch') if type(binding) is dict else None
+    remaining = proof.get('candidateExpiresAtEpoch') - now_epoch \
+        if type(proof.get('candidateExpiresAtEpoch')) in (int, float) and type(now_epoch) in (int, float) else -1
+    b.need(type(deadline) in (int, float) and not isinstance(deadline, bool)
+           and binding.get('executionHost') == FINITE_HOST
+           and binding.get('sourceManifestSHA256') == FINITE_HOST_COLD_SOURCE_SHA256
+           and binding.get('taskIntentSHA256') == task_intent_sha256
+           and type(now_epoch) in (int, float) and not isinstance(now_epoch, bool) and now_epoch < deadline
+           and type(proof.get('candidateExpiresAtEpoch')) in (int, float)
+           and not isinstance(proof.get('candidateExpiresAtEpoch'), bool)
+           and (0 <= remaining < 3600 if activate else remaining >= 3600)
+           and proof['candidateExpiresAtEpoch'] >= deadline + FINITE_HOST_BUFFER_SECONDS,
+           'Finite-host authorization is expired, unrelated or below its four-minute deadline buffer')
+    return {'authorizationAsset': b.asset(authorization_raw), 'baseline': descriptor,
+            'bufferSeconds': FINITE_HOST_BUFFER_SECONDS, 'originalDeadlineEpoch': deadline,
+            'requiredThroughEpoch': deadline + FINITE_HOST_BUFFER_SECONDS,
+            'effectiveRequiredRemainingSeconds': deadline + FINITE_HOST_BUFFER_SECONDS - now_epoch,
+            'originalVerifierRequiredValiditySeconds': proof.get('requiredValiditySeconds', 0),
+            'ownerAuthorizationSource': source}
 
 
 def check_observation_records(db, observed):

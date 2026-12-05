@@ -418,7 +418,8 @@ def check_proof(proof_raw, env):
     expected_packages = document['meta']['relay']['sprint']['work_packages']
     actual_packages = preview['sprint'].get('work_packages')
     b.need(type(actual_packages) is list and len(actual_packages) == len(expected_packages)
-           and all(actual.get('id') == expected.get('id') and actual.get('checklist') == expected.get('checklist')
+           and all(actual.get('id') == expected.get('id') and type(actual.get('checklist', [])) is list
+                   and actual.get('checklist', []) == expected.get('checklist', [])
                    for actual, expected in zip(actual_packages, expected_packages)),
            'Actual compiled preview must retain every derived work-package control')
     version = published.get('activeVersion')

@@ -116,7 +116,7 @@ def _publication(values, prelude, env):
     env["controlAddendum"].require_factory_document(published, document, initial)
     actual = preview["sprint"].get("work_packages"); expected = document["meta"]["relay"]["sprint"]["work_packages"]
     b.need(type(actual) is list and len(actual) == len(expected) and all(
-        a.get("id") == e.get("id") and a.get("checklist") == e.get("checklist") for a, e in zip(actual, expected)),
+        a.get("id") == e.get("id") and type(a.get("checklist", [])) is list and a.get("checklist", []) == e.get("checklist", []) for a, e in zip(actual, expected)),
         "Compiled published graph controls differ")
     version = published.get("activeVersion")
     b.need(type(version) is dict and version.get("workflowId") == draft["id"] == version.get("id")

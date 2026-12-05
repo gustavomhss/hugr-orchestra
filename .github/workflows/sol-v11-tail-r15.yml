@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "ca7a4be930b77478088cf0fe8c585c9b53aa166e4ee4de728c2360bc1a7c8d37"
+          expected = "6dd344f1022f3fc9d10a1d794c640a90b4a729c8e9174dd91caf4a61b73b068c"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -74,7 +74,7 @@ jobs:
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "df2e023d1323303c5c7f5ff41ce6b3eb6e07b9d1da4396d0178da16930922949"
+          assert dependencies["nativeSourceManifestSHA256"] == "7c8694042a562cf5a4d61038cf8f73ef9c855ec04e65167a29dc9218a09f059c"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -108,7 +108,7 @@ jobs:
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 125
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 130
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}

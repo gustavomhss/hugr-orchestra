@@ -5,6 +5,7 @@ import importlib.util
 from pathlib import Path
 from contextlib import nullcontext
 import bridge_common_r15 as b
+import bridge_control_addendum_r15 as C
 import control_plan_phases_r15 as H
 import unittest
 from unittest import mock
@@ -133,6 +134,55 @@ class ControlPublishTests(unittest.TestCase):
         stale = dict(old, custody=dict(old["custody"], receivedAt=0))
         with self.assertRaises(ValueError):
             P._retained_custody_progress(stale, current, {"credentials": credentials})
+
+    def test_preview_accepts_only_omitted_or_empty_controls_on_an_empty_package(self):
+        document = copy.deepcopy(self.document)
+        document["meta"]["relay"]["sprint"]["work_packages"][0].pop("checklist")
+        preview = copy.deepcopy(self.preview)
+        preview["sprint"]["work_packages"][0]["checklist"] = []
+        P._preview(preview, document)
+        omitted = copy.deepcopy(preview)
+        omitted["sprint"]["work_packages"][0].pop("checklist")
+        P._preview(omitted, document)
+        for value in (None, ["extra-command"]):
+            changed = copy.deepcopy(preview)
+            changed["sprint"]["work_packages"][0]["checklist"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "lost qualified"):
+                P._preview(changed, document)
+        changed = copy.deepcopy(preview)
+        changed["sprint"]["work_packages"][1]["checklist"] = []
+        with self.assertRaisesRegex(ValueError, "lost qualified"):
+            P._preview(changed, document)
+
+    def test_retained_preview_rejects_inspect_or_admit_before_any_environment_access(self):
+        raw = b.encoded({"phase": "preview", "sourceManifestSHA256": P.RETAINED_PREVIEW_SOURCE})
+        for mode in ("inspect", "admit"):
+            with self.subTest(mode=mode), mock.patch.object(P.sys, "platform", "linux"), self.assertRaisesRegex(ValueError, "observation only"):
+                P.execute(mode, b"campaign", raw, "transport", {"controlInstalled": True})
+
+    def test_retained_preview_reconstructs_its_exact_original_packet(self):
+        producer = P.RETAINED_PREVIEW_SOURCE
+        document = {"name": "factory", "nodes": [{"id": "relay-start", "type": "relay.startTrigger", "name": "Workflow start"}],
+                    "meta": {"relay": {"names": {}, "sprint": {"work_packages": [{"id": "empty"}]}}}}
+        initial = dict(copy.deepcopy(document), id="actual", active=False, activeVersionId=None,
+                       versionId="first", versionCounter=1, createdAt="created", checksum="a" * 64)
+        draft = dict(copy.deepcopy(initial), versionId="second", versionCounter=2)
+        draft["meta"]["relay"]["names"]["relay-start"] = "Workflow start"
+        patch = {"schema": P.SCHEMA + "-observation", "phase": "patch", "status": "OBSERVED",
+                 "nativeAuthorityCreated": False, "view": draft}
+        prior = b.encoded({"patch": b.asset(b.encoded(patch))})
+        context = {"campaign": {"descriptor": {"exact": True}}, "authoring": {"executionHost": {"actual": True}},
+                   "document": document, "initialDraft": initial}
+        original_env = {"manifestSHA256": producer, "controlAddendum": C}
+        current_env = {"manifestSHA256": "9" * 64, "controlAddendum": C}
+        with mock.patch.object(P, "_context", return_value=context):
+            original = P.prepare("preview", b"campaign", b"authoring", b"observation", b"initial", b"child", prior,
+                                 original_env, producer, 7812)
+        with mock.patch.object(P, "_context", return_value=context) as build:
+            rebuilt = P.prepare("preview", b"campaign", b"authoring", b"observation", b"initial", b"child", prior,
+                                current_env, producer, 7812, retained=True)
+        self.assertEqual(b.encoded(rebuilt), b.encoded(original))
+        self.assertEqual(build.call_args.args[-2], current_env["manifestSHA256"])
 
     def test_invalid_or_original_document_never_reaches_io(self):
         for value in ("../outside", P.OLD_DOCUMENT):

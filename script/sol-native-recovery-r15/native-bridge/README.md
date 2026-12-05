@@ -26,3 +26,7 @@ The qualified `bba18dede810c1424116bb429642d3701ef0b27d7d284c4dd08f3bdff53a898b`
 A retained PATCH observation may follow newer durable custody ACKs. Its complete COLD identity stays exact, both ACKs satisfy the original 900-second freshness guard at their actual observation times, and checkpoint/receipt progression is monotonic. The original marker is preserved.
 
 The same exact-identity custody progression applies across owner inspection/admission and all owner observations, so the unchanged automatic checkpoint service may advance during a preview or publication. Every original event-prefix, live-document, nonce, and watcher progress comparison remains required.
+
+An omitted checklist and an empty checklist represent exactly zero controls on an empty work package; null and changed nonempty controls remain rejected. The existing definite preview produced under `df2e023d1323303c5c7f5ff41ce6b3eb6e07b9d1da4396d0178da16930922949` may only be observed, never reposted; original preparations, requests, markers, responses and predecessor evidence remain byte-bound.
+
+The optional finite-host admission addendum requires a new explicit owner reply in an owner-only 0400 authorization file. Its pinned baseline is immutable: the credential must remain valid until the original deadline plus 240 seconds. The original one-hour rule remains the default. Every activated exception records the actual authorization asset and absolute deadline guarantee in credential evidence; the Native approval, grants and Task lifecycle remain required.
