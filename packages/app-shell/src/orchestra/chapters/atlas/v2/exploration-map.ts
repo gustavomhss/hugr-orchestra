@@ -138,7 +138,8 @@ export function createExplorerMap(input: {
     scroller.scrollLeft += revealOffset(box.left, box.right, left, left + width, marginX) / scaleX
     const previousScroll = scroller.scrollTop
     scroller.scrollTop += revealOffset(box.top, box.bottom, top, top + height, marginY) / scaleY
-    if (scroller.scrollTop !== previousScroll) alignRevealToCardGap(fits ? targets : [targets[0]])
+    if (scroller.scrollTop !== previousScroll || (input.selectedRelation() && targets.length > 1))
+      alignRevealToCardGap(fits ? targets : [targets[0]])
     if (view.contained || pendingInspectorFocus) return
     const area = mainViewport()
     if (!area) {
@@ -180,8 +181,8 @@ export function createExplorerMap(input: {
       if (!title || box.right <= left + 1 || box.left >= right - 1) return []
       return [{ box, title: title.getBoundingClientRect() }]
     })
-    // Only refine a reveal that already moved. Prefer a nearby card gap over
-    // leaving an anonymous tail above the selected objects; keep the complete
+    // Refine automatic movement or an explicit relation reveal. Prefer a nearby
+    // card gap over an anonymous tail above the selected objects; keep the full
     // target union visible and never snap ordinary reading scrolls.
     const offsets = cards
       .filter((card) => card.box.bottom > top + 1 && card.title.top < top - 1)
