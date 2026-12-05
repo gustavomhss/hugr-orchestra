@@ -1,0 +1,559 @@
+/* The map is one spatial surface. List and search keep their existing card geometry. */
+.atv-explorer {
+  --atmap-line: 1px;
+  --atmap-focus: 2px;
+  --atmap-focus-inset: -3px;
+  --atmap-space-tight: 4px;
+  --atmap-space-small: 6px;
+  --atmap-space-inline: 8px;
+  --atmap-space-control: 10px;
+  --atmap-space-content: 12px;
+  --atmap-space-node: 16px;
+  --atmap-space-canvas: 20px;
+  --atmap-space-lane: 32px;
+  --atmap-control-size: 34px;
+  --atmap-control-mobile: 38px;
+  --atmap-icon-size: 16px;
+  --atmap-icon-small: 14px;
+  --atmap-node-icon-size: 18px;
+  --atmap-node-mark-size: 30px;
+  --atmap-node-min: 192px;
+  --atmap-boundary-min: 204px;
+  --atmap-scope-min: 440px;
+  --atmap-search-min: 148px;
+  --atmap-detail-width: 132px;
+  --atmap-viewport-min: 360px;
+  --atmap-viewport-max: 640px;
+  --atmap-viewport-preferred: 56dvh;
+  --atmap-guide-max: 480px;
+  --atmap-guide-height: 280px;
+  --atmap-grid-size: 24px;
+  --atmap-grid-dot-size: 1px;
+  --atmap-wire-width: 2px;
+  --atmap-canvas: color-mix(in srgb, var(--mx-modal) 97%, var(--mx-strong));
+  --atmap-scope-surface: color-mix(in srgb, var(--mx-modal) 99%, var(--mx-strong));
+  --atmap-node-surface: color-mix(in srgb, var(--mx-modal) 94%, var(--mx-raised));
+  --atmap-node-line: color-mix(in srgb, var(--mx-strong) 18%, var(--mx-modal));
+  --atmap-node-mark: color-mix(in srgb, var(--mx-strong) 7%, var(--mx-modal));
+  --atmap-accent-mark: color-mix(in srgb, var(--mx-blue) 10%, var(--mx-modal));
+  --atmap-grid-dot: color-mix(in srgb, var(--mx-strong) 10%, transparent);
+  --atmap-wire: color-mix(in srgb, var(--mx-dim) 68%, var(--mx-modal));
+}
+
+/* The shared map/list rail has one border and one control rhythm. */
+.atv-explorer .atv-map-toolbar {
+  flex-wrap: wrap;
+  gap: var(--atmap-space-inline);
+  padding: var(--atmap-space-inline) var(--atmap-space-content);
+  background: var(--mx-modal);
+}
+.atv-explorer .atv-map-toolbar > .atv-explorer-controls {
+  flex: none;
+  flex-wrap: nowrap;
+  min-block-size: 0;
+  gap: var(--atmap-space-small);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.atv-explorer .atv-map-toolbar .atv-toolbar-start {
+  gap: var(--atmap-space-small);
+}
+.atv-explorer .atv-map-toolbar .atv-search {
+  flex: 1;
+  inline-size: auto;
+  min-inline-size: var(--atmap-search-min);
+  max-inline-size: none;
+  gap: var(--atmap-space-small);
+  padding-inline: var(--atmap-space-inline);
+  border: var(--atmap-line) solid transparent;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+.atv-explorer .atv-map-toolbar .atv-search:focus-within {
+  border-color: var(--mx-blue);
+  background: var(--mx-modal);
+}
+.atv-explorer .atv-map-toolbar .atv-search input {
+  min-block-size: var(--atmap-control-size);
+  padding-block: var(--atmap-space-small);
+  font-size: var(--orchestra-font-size-md);
+}
+.atv-explorer .atv-map-toolbar .atv-explorer-controls button {
+  min-block-size: var(--atmap-control-size);
+  padding-inline: var(--atmap-space-inline);
+  border-radius: var(--orchestra-radius-sm);
+  font-size: var(--orchestra-font-size-sm);
+  white-space: nowrap;
+}
+.atv-explorer .atv-map-toolbar .atv-explorer-frame {
+  min-inline-size: var(--atmap-control-size);
+  margin: 0;
+}
+.atv-explorer .atv-map-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--atmap-space-small);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atv-explorer .atv-map-detail > span {
+  white-space: nowrap;
+}
+.atv-explorer .atv-map-detail select {
+  inline-size: var(--atmap-detail-width);
+  min-block-size: var(--atmap-control-size);
+  padding: var(--atmap-space-small) var(--atmap-space-inline);
+  border: var(--atmap-line) solid var(--atv-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-modal);
+  color: var(--mx-strong);
+  font: inherit;
+  cursor: pointer;
+}
+.atv-explorer .atv-map-detail select:hover {
+  border-color: var(--mx-rim);
+}
+.atv-explorer .atv-map-detail select:focus-visible,
+.atv-explorer .atv-map-guide > summary:focus-visible {
+  outline: var(--atmap-focus) solid var(--mx-blue);
+  outline-offset: var(--atmap-focus);
+}
+
+/* Higher specificity retires the old contained-lane and intermediate-width scroll rules. */
+.atv-explorer[data-presentation="map"][data-contained] .atv-map-area .atv-canvas-scroll[data-presentation="map"] {
+  display: block;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--atv-line-strong) transparent;
+  scroll-padding: var(--atmap-space-canvas);
+  background: var(--atmap-canvas);
+}
+.atv-explorer[data-presentation="map"][data-contained="false"] .atv-map-area .atv-canvas-scroll[data-presentation="map"] {
+  flex: none;
+  block-size: clamp(var(--atmap-viewport-min), var(--atmap-viewport-preferred), var(--atmap-viewport-max));
+}
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries] {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(var(--atmap-boundary-min), 0.7fr) minmax(var(--atmap-scope-min), 1.6fr) minmax(var(--atmap-boundary-min), 0.7fr);
+  grid-template-rows: auto;
+  align-items: start;
+  align-content: start;
+  inline-size: 100%;
+  min-inline-size: calc(var(--atmap-boundary-min) * 2 + var(--atmap-scope-min) + var(--atmap-space-lane) * 2 + var(--atmap-space-canvas) * 2);
+  min-block-size: 100%;
+  block-size: max-content;
+  gap: var(--atmap-space-lane);
+  padding: var(--atmap-space-canvas);
+  overflow: visible;
+  background-image: radial-gradient(circle, var(--atmap-grid-dot) var(--atmap-grid-dot-size), transparent var(--atmap-grid-dot-size));
+  background-size: var(--atmap-grid-size) var(--atmap-grid-size);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas:is([data-boundaries="consumers"], [data-boundaries="dependencies"]) {
+  min-inline-size: calc(var(--atmap-boundary-min) + var(--atmap-scope-min) + var(--atmap-space-lane) + var(--atmap-space-canvas) * 2);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries="consumers"] {
+  grid-template-columns: minmax(var(--atmap-boundary-min), 0.7fr) minmax(var(--atmap-scope-min), 1.6fr);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries="dependencies"] {
+  grid-template-columns: minmax(var(--atmap-scope-min), 1.6fr) minmax(var(--atmap-boundary-min), 0.7fr);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries="none"] {
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries] > :is(.atv-lane, .atv-scope-boundary) {
+  position: relative;
+  inset: auto;
+  grid-column: auto;
+  grid-row: 1;
+  order: 0;
+  align-self: start;
+  min-block-size: 0;
+  max-block-size: none;
+  overflow: visible;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries] .atv-lane .atv-lane-nodes {
+  flex: none;
+  min-block-size: 0;
+  max-block-size: none;
+  gap: var(--atmap-space-node);
+  padding: 0;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-inside .atv-lane-nodes {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--atmap-node-min), 100%), 1fr));
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-inside {
+  flex: none;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-scope-boundary {
+  margin: 0;
+  padding: var(--atmap-space-node);
+  border-color: var(--atv-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--atmap-scope-surface);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-scope-caption {
+  min-block-size: var(--atmap-node-mark-size);
+  gap: var(--atmap-space-small) var(--atmap-space-inline);
+  margin-block-end: var(--atmap-space-node);
+  padding-block-end: var(--atmap-space-content);
+}
+.atv-explorer[data-presentation="map"] .atv-scope-caption > button {
+  font-size: var(--orchestra-font-size-lg);
+}
+.atv-explorer[data-presentation="map"] .atv-scope-caption > .atv-kind,
+.atv-explorer[data-presentation="map"] .atv-scope-count {
+  font-size: var(--orchestra-font-size-sm);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-heading {
+  min-block-size: 0;
+  margin-block-end: var(--atmap-space-node);
+  padding: var(--atmap-space-small) 0 var(--atmap-space-tight);
+  background: var(--atmap-canvas);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-heading h2 {
+  font-size: var(--orchestra-font-size-md);
+  font-weight: 600;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-heading p {
+  display: block;
+  margin-block-start: var(--atmap-space-tight);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-heading > div > span {
+  font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Only spatial nodes receive the new material; result and comparison cards are untouched. */
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node {
+  align-self: start;
+  border-color: var(--atmap-node-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--atmap-node-surface);
+  box-shadow: var(--mx-card-shadow);
+  transition: border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    box-shadow var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node:is(:hover, :focus-within) {
+  border-color: var(--mx-rim);
+  box-shadow: var(--mx-pop-shadow);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node[data-related="true"] {
+  border-color: color-mix(in srgb, var(--mx-blue) 65%, var(--atmap-node-line));
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node.selected {
+  border-color: var(--mx-blue);
+  background: color-mix(in srgb, var(--mx-blue) 5%, var(--mx-modal));
+  box-shadow: inset 0 0 0 var(--atmap-line) var(--mx-blue), var(--mx-card-shadow);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-select {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--atmap-space-inline);
+  padding: var(--atmap-space-content);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-title {
+  display: flex;
+  grid-column: auto;
+  align-items: center;
+  gap: var(--atmap-space-inline);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-title strong {
+  flex: 1;
+  min-inline-size: 0;
+  font-size: var(--orchestra-font-size-xl);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-icon {
+  flex: none;
+  inline-size: var(--atmap-node-mark-size);
+  block-size: var(--atmap-node-mark-size);
+  min-block-size: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--atmap-node-mark);
+  color: var(--mx-dim);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-icon .wf-ic {
+  inline-size: var(--atmap-node-icon-size);
+  block-size: var(--atmap-node-icon-size);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node:is([data-kind="directory"], .selected, [data-related="true"]) .atv-node-icon {
+  background: var(--atmap-accent-mark);
+  color: var(--mx-blue);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-purpose {
+  grid-column: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.55;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-purpose-missing {
+  font-size: var(--orchestra-font-size-sm);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-path {
+  grid-column: auto;
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-meta {
+  grid-column: auto;
+  grid-row: auto;
+  justify-content: flex-start;
+  gap: var(--atmap-space-tight) var(--atmap-space-inline);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-meta > span + span {
+  padding-inline-start: var(--atmap-space-inline);
+  border-inline-start: var(--atmap-line) solid var(--atv-line);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-drill {
+  min-block-size: var(--atmap-control-size);
+  padding: var(--atmap-space-small) var(--atmap-space-content);
+  border-block-start: 0;
+  background: var(--mx-soft);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node-drill:hover {
+  background: var(--atmap-node-mark);
+  color: var(--mx-strong);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node[data-node-detail="overview"] .atv-node-select {
+  gap: var(--atmap-space-small);
+  padding: var(--atmap-space-content);
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node[data-node-detail="overview"] :is(.atv-node-purpose, .atv-node-path, .atv-node-owner, .atv-node-meta > span:not(.atv-kind)) {
+  display: none;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node[data-node-detail="detail"] :is(.atv-node-purpose, .atv-node-path) {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.atv-explorer[data-presentation="map"] .atv-canvas .atv-node :is(.atv-node-select, .atv-node-drill):focus-visible {
+  outline: var(--atmap-focus) solid var(--mx-blue);
+  outline-offset: var(--atmap-focus-inset);
+}
+.atv-explorer[data-presentation="map"] .atv-connectors .atv-relation-line {
+  stroke: var(--atmap-wire);
+  stroke-width: var(--atmap-wire-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.atv-explorer[data-presentation="map"] .atv-connectors .atv-relation-line.selected,
+.atv-explorer[data-presentation="map"] .atv-connectors g:is(:hover, :focus-visible) .atv-relation-line {
+  stroke: var(--mx-blue);
+}
+
+/* Reading limits stay in the upper context; the expanded guide floats over the map. */
+.atv-explorer .atv-map-footer {
+  position: relative;
+  justify-content: space-between;
+  gap: var(--atmap-space-small) var(--atmap-space-content);
+  padding: var(--atmap-space-small) var(--atmap-space-content);
+  background: var(--mx-modal);
+}
+.atv-explorer .atv-map-guide {
+  min-inline-size: 0;
+}
+.atv-explorer .atv-map-guide > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--atmap-space-small);
+  min-block-size: var(--atmap-control-size);
+  padding: var(--atmap-space-tight) 0;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  cursor: pointer;
+  list-style: none;
+}
+.atv-explorer .atv-map-guide > summary::-webkit-details-marker {
+  display: none;
+}
+.atv-explorer .atv-map-guide > summary:hover,
+.atv-explorer .atv-map-guide[open] > summary {
+  color: var(--mx-blue);
+}
+.atv-explorer .atv-map-guide > summary .wf-ic {
+  flex: none;
+  inline-size: var(--atmap-icon-size);
+  block-size: var(--atmap-icon-size);
+}
+.atv-explorer .atv-map-guide-content {
+  position: absolute;
+  z-index: 8;
+  inset-inline-start: var(--atmap-space-content);
+  inset-block-end: calc(100% + var(--atmap-space-inline));
+  inline-size: min(var(--atmap-guide-max), calc(100% - var(--atmap-space-content) * 2));
+  max-block-size: var(--atmap-guide-height);
+  padding: var(--atmap-space-node);
+  border: var(--atmap-line) solid var(--mx-rim);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.6;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.atv-explorer .atv-map-guide-content > p + p {
+  margin-block-start: var(--atmap-space-content);
+}
+.atv-explorer .atv-map-guide-content .atv-map-coverage {
+  color: var(--mx-strong);
+}
+.atv-explorer .atv-map-footer > .atv-map-counts {
+  flex-wrap: wrap;
+  gap: var(--atmap-space-content);
+  font-size: var(--orchestra-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+.atv-explorer .atv-map-counts b {
+  font-weight: 600;
+}
+.atv-explorer .atv-map-counts > .atv-map-coverage-state {
+  align-items: center;
+  color: var(--mx-warm);
+}
+.atv-explorer .atv-map-coverage-state .wf-ic {
+  flex: none;
+  inline-size: var(--atmap-icon-small);
+  block-size: var(--atmap-icon-small);
+}
+
+@container atlas-map (max-width: 960px) {
+  .atv-explorer .atv-map-detail > span {
+    position: absolute;
+    inline-size: var(--atmap-line);
+    block-size: var(--atmap-line);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container atlas-map (max-width: 700px) {
+  .atv-explorer .atv-map-toolbar {
+    --atmap-search-min: 96px;
+    --atmap-detail-width: 116px;
+    --atmap-control-size: var(--atmap-control-mobile);
+    gap: var(--atmap-space-inline);
+  }
+  .atv-explorer .atv-map-toolbar > .atv-explorer-controls {
+    display: contents;
+  }
+  .atv-explorer .atv-map-toolbar .atv-toolbar-start {
+    order: 0;
+    gap: var(--atmap-space-tight);
+  }
+  .atv-explorer .atv-map-toolbar .atv-explorer-relations-action {
+    order: 1;
+    margin-inline-start: auto;
+  }
+  .atv-explorer .atv-map-toolbar::after {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+    block-size: 0;
+    margin-block: calc(var(--atmap-space-inline) / -2);
+  }
+  .atv-explorer .atv-map-toolbar .atv-search {
+    order: 3;
+  }
+  .atv-explorer .atv-map-toolbar .atv-map-detail {
+    order: 4;
+  }
+  .atv-explorer .atv-map-toolbar .atv-explorer-frame {
+    order: 5;
+  }
+  .atv-explorer .atv-map-toolbar .atv-segmented > button {
+    gap: var(--atmap-space-tight);
+    min-block-size: var(--atmap-control-size);
+    padding-inline: var(--atmap-space-tight);
+    font-size: var(--orchestra-font-size-md);
+  }
+  .atv-explorer .atv-map-toolbar .atv-segmented .wf-ic {
+    inline-size: var(--atmap-icon-small);
+    block-size: var(--atmap-icon-small);
+  }
+  .atv-explorer .atv-map-toolbar .mx-btn.icon {
+    inline-size: var(--atmap-control-size);
+    min-inline-size: var(--atmap-control-size);
+    min-block-size: var(--atmap-control-size);
+  }
+  .atv-explorer[data-searching="true"] .atv-map-toolbar::after {
+    display: none;
+  }
+  .atv-explorer .atv-map-footer > .atv-map-counts {
+    margin-inline-start: 0;
+  }
+}
+
+@container atlas-map (max-width: 520px) {
+  .atv-explorer[data-presentation="map"] .atv-canvas-scroll .atv-canvas[data-boundaries] {
+    --atmap-scope-min: 260px;
+    --atmap-space-canvas: 16px;
+    --atmap-space-lane: 28px;
+  }
+  .atv-explorer[data-presentation="map"] .atv-canvas .atv-scope-boundary {
+    padding: var(--atmap-space-content);
+  }
+  .atv-explorer[data-presentation="map"] .atv-canvas .atv-lane-inside .atv-lane-nodes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atv-explorer .atv-map-footer {
+    align-items: center;
+    gap: var(--atmap-space-content);
+  }
+  .atv-explorer .atv-map-guide {
+    flex: none;
+  }
+  .atv-explorer .atv-map-guide > summary {
+    justify-content: center;
+    inline-size: var(--atmap-control-size);
+    border-radius: var(--orchestra-radius-sm);
+  }
+  .atv-explorer .atv-map-guide > summary:hover {
+    background: var(--mx-soft);
+  }
+  .atv-explorer .atv-map-guide > summary > .wf-ic:first-child {
+    display: none;
+  }
+  .atv-explorer .atv-map-guide > summary > span {
+    position: absolute;
+    inline-size: var(--atmap-line);
+    block-size: var(--atmap-line);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .atv-explorer .atv-map-footer > .atv-map-counts {
+    flex: 1;
+    gap: var(--atmap-space-tight) var(--atmap-space-control);
+  }
+  .atv-explorer .atv-map-counts > .atv-map-coverage-state {
+    flex-basis: 100%;
+  }
+}

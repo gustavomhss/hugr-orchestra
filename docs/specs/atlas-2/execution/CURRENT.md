@@ -1,5 +1,13 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Map — novo retrabalho em 2026-12-05
+
+O responsável pediu um retrabalho do mapa após rejeitar cortes, bugs e acabamento.
+A [rodada de Map](MAP-REFINEMENT.md) parte do `dev` já integrado pelo PR #1881 e
+está em implementação e qualificação Linux. Ela preserva a conclusão dos 36 achados
+anteriores e trata composição, navegação e legibilidade do mapa em uma nova frente.
+As evidências desta rodada e o aceite visual do responsável têm registros próprios.
+
 ## Correções dos cinco perfis — C3 → C6 evidências compiladas
 
 O [registro da rodada](UX-AGENT-FIXES.md) preserva os 36 achados originais, seus 15 grupos e os cinco pareceres C3. A leitura C3 resultou em **24 resolvidos na amostra / 12 parcialmente resolvidos**. C5 ficou em **50/57 na UI**, com sete falhas, e não recebeu pareceres dos cinco perfis. C6 contém quatro caminhos adicionais sobre C5, incluindo a correção do foco do conector e três helpers/specs.

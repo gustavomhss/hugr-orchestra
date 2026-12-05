@@ -447,6 +447,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
           ref={(element) => (focus.workspace = element)}
           class="atw-workspace"
           data-atlas-experience="2"
+          data-atlas-surface={exploring() ? surface() : props.route.view}
           data-manifest-id={current().manifest.manifestId}
         >
           <Show
