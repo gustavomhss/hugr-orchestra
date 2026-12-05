@@ -1,5 +1,35 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## UX-FIND R2 — cinco perfis concluídos
+
+Por instrução explícita do usuário, cinco agentes distintos com perfis diferentes
+substituem a exigência anterior de cinco participantes humanos nesta rodada.
+A [revisão AT2-UX-FIND-R2](UX-AGENT-REVIEW.md) está
+**AGENT_REVIEW_COMPLETED: 5/5, COMPLETE_WITH_FINDINGS**. Os
+[registros da avaliação](evidence/ux-agent-review/evaluation.json) e o
+[manifesto da galeria](evidence/ux-agent-review/gallery-manifest.json) vinculam
+os cinco pareceres às amostras efetivamente inspecionadas.
+
+O uso de capturas estáticas foi a adaptação operacional desta execução, e não uma
+aprovação, pelo usuário, das tarefas T1/T2 ou de uma mudança de suas metas técnicas.
+A galeria preserva 57 PNGs originais; P01/P02/P03/P04/P05 inspecionaram
+19/21/25/32/23 imagens, respectivamente. Os dez resultados individuais de T1/T2
+são **NOT_VERIFIABLE_FROM_STATIC_SAMPLE**: tempo, taxa de sucesso e sucesso
+interativo permanecem sem resultado observado. A revisão de legibilidade/teclado
+não comprova navegação por teclado nem ordem de foco.
+
+A meta técnica permanece aplicada aos cinco agentes: pelo menos quatro devem
+demonstrar individualmente objeto e evidência corretos por tarefa em até 240 s,
+sem orientação. A conclusão dos pareceres estáticos não satisfaz essa meta;
+o resultado interativo permanece sem comprovação.
+
+O [protocolo humano original](UX-FIND.md) e o corpus nativo permanecem no histórico,
+com **0/5 humanos**. Reunir cinco pessoas deixa de ser bloqueio ativo; os achados
+dos agentes ficam abertos em registro próprio. O aceite visual de Gustavo permanece
+**USER_REJECTED / OPEN**, e o global **NOT_GRANTED**. C05 e performance conservam
+seus estados e limites. As fontes de cada captura, incluindo a evidência nativa
+anterior reutilizada explicitamente, permanecem identificadas no manifesto.
+
 ## Usabilidade U1–U5 — continuidade em 2026-12-04
 
 O [PR #1879](https://github.com/gustavomhss/hugr-orchestra/pull/1879) contém a
@@ -160,7 +190,7 @@ A [coleta representativa R36](https://github.com/gustavomhss/hugr-orchestra/acti
 | --- | --- |
 | **RES-05 — desempenho** | Em 2026-12-03 o responsável encerrou novos ajustes e medições de desempenho nesta campanha. O primeiro mapa já indexado permanece com **meta de p95 de 2.000 ms pendente de aceite**. A seleção também está fora da meta primária de 100 ms. O escopo em cache está dentro dos 500 ms. Os limites, o protocolo e o resultado **NOT_CERTIFIED** seguem vigentes. |
 | **RES-06 — documentação e evidências** | O [recibo de continuação](evidence/continuation-qualification.json), o [registro da campanha](campaign-status.json) e o [registro de retomada](RESUME.md) vinculam as fontes, os testes e seus limites. O [inventário das 12 jornadas, 11 rotas e 18 ações](evidence/r22-source-reuse-audit.json) preserva o escopo das provas históricas de navegador, migração e acessibilidade. |
-| **AT2-UX-FIND — avaliação humana** | **0/5 sessões**. A [preparação técnica](UX-FIND.md) está registrada. Falta vincular o ambiente dos participantes e conduzir as duas tarefas com cinco pessoas, com pelo menos quatro sucessos por tarefa em até 240 s sem orientação e com objeto e evidência corretos. A busca histórica de C05 segue encerrada. |
+| **AT2-UX-FIND — revisão R2** | **5/5 agentes; AGENT_REVIEW_COMPLETED / COMPLETE_WITH_FINDINGS**. A [revisão vigente](UX-AGENT-REVIEW.md) substitui a obrigação de reunir cinco humanos. O histórico humano permanece **0/5**; T1/T2 são **NOT_VERIFIABLE_FROM_STATIC_SAMPLE** nesta execução estática. Achados e aceite visual continuam abertos. |
 | **RES-07 — integração** | [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) aberto em draft, com #1858 incorporado na branch do PR. Composição qualificada sobre `d0ba856b5a3d6c467f1c5dc916cbd5906b746f25`. A verificação estática contra o `dev` observado em `4a5ffc84410a08639fa39fb1b00f293790d53d3b` ficou sem conflito. A qualificação Linux se refere à composição registrada. Merge em dev, release e deploy permanecem pendentes de autorização explícita. |
 
 A [comparação local do Explorador](https://github.com/gustavomhss/hugr-orchestra/tree/a21b32dd267b1a7c37ef1ef6e4cc32a68d3abe3f/docs/specs/atlas-2/execution/evidence/r36/map-local) foi preservada na branch `atlas-map-latency`. A mediana após a resposta caiu de 2.609,8 para 2.181,3 ms, com cinco dos seis pares melhores. O candidato local `8b3c24b9b15d64366b02c217539aca5f572b124a` ficou na branch experimental. A referência de aceite continua a coleta representativa do produto já qualificado em Linux.

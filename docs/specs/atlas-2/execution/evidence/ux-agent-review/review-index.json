@@ -1,0 +1,572 @@
+[
+  {
+    "id": "G01",
+    "section": "Entrada",
+    "title": "Visão geral",
+    "file": "screens/G01.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G02",
+    "section": "Entrada",
+    "title": "Primeiro contato",
+    "file": "screens/G02.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G03",
+    "section": "Entrada",
+    "title": "Visão geral no tema escuro",
+    "file": "screens/G03.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G04",
+    "section": "Entrada",
+    "title": "Primeiro contato no celular",
+    "file": "screens/G04.png",
+    "width": 390,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G05",
+    "section": "Entrada",
+    "title": "Pergunta inicial",
+    "file": "screens/G05.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G06",
+    "section": "Entrada",
+    "title": "Contexto e alvo",
+    "file": "screens/G06.png",
+    "width": 390,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G07",
+    "section": "Mapa",
+    "title": "Mapa de código",
+    "file": "screens/G07.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G08",
+    "section": "Mapa",
+    "title": "Mapa em lista",
+    "file": "screens/G08.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G09",
+    "section": "Mapa",
+    "title": "Relações entre objetos",
+    "file": "screens/G09.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G10",
+    "section": "Mapa",
+    "title": "Mapa no celular",
+    "file": "screens/G10.png",
+    "width": 390,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G11",
+    "section": "Fatos",
+    "title": "Lista de fatos",
+    "file": "screens/G11.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G12",
+    "section": "Fatos",
+    "title": "Detalhe de um fato",
+    "file": "screens/G12.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G13",
+    "section": "Fatos",
+    "title": "Autoridade não informada",
+    "file": "screens/G13.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G14",
+    "section": "Fatos",
+    "title": "Leitura da fonte",
+    "file": "screens/G14.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G15",
+    "section": "Fatos",
+    "title": "Fatos no celular",
+    "file": "screens/G15.png",
+    "width": 390,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G16",
+    "section": "Responsabilidades",
+    "title": "Documento de responsabilidades",
+    "file": "screens/G16.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G17",
+    "section": "Responsabilidades",
+    "title": "Responsabilidades no tema escuro",
+    "file": "screens/G17.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G18",
+    "section": "Responsabilidades",
+    "title": "Responsabilidades no celular",
+    "file": "screens/G18.png",
+    "width": 390,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G19",
+    "section": "Memória",
+    "title": "Memória do agente",
+    "file": "screens/G19.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G20",
+    "section": "Memória",
+    "title": "Leitura de memória",
+    "file": "screens/G20.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G21",
+    "section": "Memória",
+    "title": "Checkpoint da tarefa",
+    "file": "screens/G21.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G22",
+    "section": "Memória",
+    "title": "Origem do checkpoint",
+    "file": "screens/G22.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G23",
+    "section": "Memória",
+    "title": "Troca de agente",
+    "file": "screens/G23.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G24",
+    "section": "Memória",
+    "title": "Leitura no celular",
+    "file": "screens/G24.png",
+    "width": 390,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G25",
+    "section": "Memória",
+    "title": "Origem do registro no celular",
+    "file": "screens/G25.png",
+    "width": 390,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G26",
+    "section": "Atividade",
+    "title": "Diário de atividade",
+    "file": "screens/G26.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G27",
+    "section": "Atividade",
+    "title": "Solicitação e comprovante",
+    "file": "screens/G27.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G28",
+    "section": "Atividade",
+    "title": "Primeira ação no celular",
+    "file": "screens/G28.png",
+    "width": 390,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G29",
+    "section": "Atividade",
+    "title": "Filtros ativos no celular",
+    "file": "screens/G29.png",
+    "width": 390,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G30",
+    "section": "Atividade",
+    "title": "Operação confirmada reaberta",
+    "file": "screens/G30.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G31",
+    "section": "Consultas",
+    "title": "Compor uma consulta",
+    "file": "screens/G31.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G32",
+    "section": "Consultas",
+    "title": "Plano da consulta",
+    "file": "screens/G32.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G33",
+    "section": "Consultas",
+    "title": "Resultado da consulta",
+    "file": "screens/G33.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G34",
+    "section": "Consultas",
+    "title": "Salvar uma consulta",
+    "file": "screens/G34.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G35",
+    "section": "Consultas",
+    "title": "Consulta restaurada",
+    "file": "screens/G35.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G36",
+    "section": "Consultas",
+    "title": "Resultado no celular",
+    "file": "screens/G36.png",
+    "width": 390,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G37",
+    "section": "Impacto",
+    "title": "Área afetada pela alteração",
+    "file": "screens/G37.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G38",
+    "section": "Impacto",
+    "title": "Diferença de código",
+    "file": "screens/G38.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G39",
+    "section": "Impacto",
+    "title": "Orientação da alteração",
+    "file": "screens/G39.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G40",
+    "section": "Impacto",
+    "title": "Entrega da alteração",
+    "file": "screens/G40.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G41",
+    "section": "Impacto",
+    "title": "Impacto no celular",
+    "file": "screens/G41.png",
+    "width": 390,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G42",
+    "section": "Preparação",
+    "title": "Arquivos revisados",
+    "file": "screens/G42.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G43",
+    "section": "Preparação",
+    "title": "Prévia de contexto",
+    "file": "screens/G43.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G44",
+    "section": "Preparação",
+    "title": "Entrada da preparação no celular",
+    "file": "screens/G44.png",
+    "width": 390,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G45",
+    "section": "Preparação",
+    "title": "Área de ação no celular",
+    "file": "screens/G45.png",
+    "width": 390,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G46",
+    "section": "Preparação",
+    "title": "Prévia de arquivos reaberta",
+    "file": "screens/G46.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G47",
+    "section": "Preparação",
+    "title": "Recusa reaberta",
+    "file": "screens/G47.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G48",
+    "section": "Operação",
+    "title": "Saúde das operações",
+    "file": "screens/G48.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G49",
+    "section": "Operação",
+    "title": "Estado vazio de descoberta",
+    "file": "screens/G49.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G50",
+    "section": "Operação",
+    "title": "Navegação por telas",
+    "file": "screens/G50.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G51",
+    "section": "Operação",
+    "title": "Etapa inicial do fluxo",
+    "file": "screens/G51.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G52",
+    "section": "Operação",
+    "title": "Segunda etapa do fluxo",
+    "file": "screens/G52.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "locale": "pt-BR"
+  },
+  {
+    "id": "G53",
+    "section": "Inglês",
+    "title": "Memory",
+    "file": "screens/G53.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "en"
+  },
+  {
+    "id": "G54",
+    "section": "Inglês",
+    "title": "Memory checkpoint",
+    "file": "screens/G54.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "en"
+  },
+  {
+    "id": "G55",
+    "section": "Inglês",
+    "title": "Preparation preview",
+    "file": "screens/G55.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "en"
+  },
+  {
+    "id": "G56",
+    "section": "Inglês",
+    "title": "Activity",
+    "file": "screens/G56.png",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "locale": "en"
+  },
+  {
+    "id": "G57",
+    "section": "Preparação",
+    "title": "Descarte após gravação — percurso nativo",
+    "file": "screens/G57.png",
+    "width": 1440,
+    "height": 1000,
+    "theme": "light",
+    "locale": "pt-BR"
+  }
+]

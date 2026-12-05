@@ -13,13 +13,7 @@
     "work-packages/integration.json",
     "work-packages/product.json"
   ],
-  "requiredExternalEvidence": [
-    {
-      "gate": "AT2-UX-FIND",
-      "status": "PENDING",
-      "requirement": "Five human formative sessions on the fixed purpose and screen tasks. Agent or browser automation is not evidence of human task success."
-    }
-  ],
+  "requiredExternalEvidence": [],
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/r28-registry-reconciliation.json#/criteriaPreservation",
@@ -35,18 +29,6 @@
       "decision": "evidence/continuation-qualification.json#/r36TechnicalCloseout/performance"
     },
     {
-      "kind": "ux-find",
-      "status": "TECHNICAL_PREPARATION_COMPLETE_PARTICIPANT_ENVIRONMENT_AND_FIVE_HUMANS_PENDING",
-      "item": "Bind a real participant environment and apply the existing two-task five-person round",
-      "completedSessions": 0,
-      "requiredSessions": 5,
-      "condition": "Candidate, actual read manifest/projection/corpus and recognizable reviewed T2 reference must be bound to the participant environment; at least4/5 independently per task within240s with correct object/evidence and no guidance.",
-      "technicalPreparation": "evidence/r32-ux-preparation-summary.json",
-      "participantEnvironmentBound": false,
-      "t1Limit": "The automated Atlas search used5908results and18page advances to a known C01 with no declared purpose. It establishes neither human discoverability nor a240s success.",
-      "historicalSourceDiscovery": "CLOSED_BY_OWNER_CONFIRMATION"
-    },
-    {
       "kind": "integration",
       "status": "PENDING_MERGE_AUTHORIZATION",
       "item": "Draft composition ready for review. Landing in dev requires explicit authorization.",
@@ -57,6 +39,20 @@
       "draft": true,
       "mergedIntoDev": false,
       "deployed": false
+    },
+    {
+      "kind": "ux-agent-review-findings",
+      "status": "OPEN",
+      "item": "Open observations from the completed five-agent review and Gustavo's visual decision.",
+      "record": "UX-AGENT-REVIEW.md",
+      "evidence": "evidence/ux-agent-review/evaluation.json",
+      "reviewCollection": "AGENT_REVIEW_COMPLETED",
+      "completedReviews": 5,
+      "plannedReviews": 5,
+      "humanRequirementActive": false,
+      "scope": "Findings remain separate from collection completion. No additional human recruitment, interactive success, 240-second result or four-of-five vote is implied.",
+      "ownerVisualAcceptance": "USER_REJECTED / OPEN",
+      "technicalTaskEvidence": "T1/T2 individual object/evidence success within the retained time target remains unverified; no human recruitment requirement is reinstated."
     }
   ],
   "candidateKind": "R36 source-scoped Linux-qualified composition from draft PR 1836.",
@@ -355,6 +351,16 @@
       "status": "PASS_FUNCTIONAL_AND_MUTATION_QUALIFICATION_NO_LATENCY_GAIN_CLAIM",
       "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
       "evidence": "evidence/r32-own-optimization-review.json"
+    },
+    {
+      "item": "AT2-UX-FIND-R2 five independent agent profiles",
+      "status": "AGENT_REVIEW_COMPLETED",
+      "reviewResult": "COMPLETE_WITH_FINDINGS",
+      "plannedReviews": 5,
+      "completedReviews": 5,
+      "record": "UX-AGENT-REVIEW.md",
+      "evidence": "evidence/ux-agent-review/evaluation.json",
+      "limit": "Static samples only. All ten T1/T2 outcomes are NOT_VERIFIABLE_FROM_STATIC_SAMPLE; no human, interactive, timing or global acceptance is inferred."
     }
   ],
   "technicalProfileScope": "R36 focal Linux gates and representative collection are source-bound. The R32 source bindings below are historical.",
@@ -1324,6 +1330,132 @@
           "limit": "This qualifies the instrument in four synthetic synchronous UI actions only. It does not establish native product latency, initial useful-map timing, physical display presentation, human success or global acceptance."
         }
       }
+    },
+    {
+      "checkpointName": "UX-FIND-before-R2-agent-substitution",
+      "sourceCommit": "6cdc9b1ed5c7d3a391fd31c2ae5e95ed528e9b34",
+      "supersededBy": "AT2-UX-FIND-R2",
+      "scope": "Preserve the original human requirement and native preparation; they no longer block the active five-agent round.",
+      "checkpoint": {
+        "requiredExternalEvidence": [
+          {
+            "gate": "AT2-UX-FIND",
+            "status": "PENDING",
+            "requirement": "Five human formative sessions on the fixed purpose and screen tasks. Agent or browser automation is not evidence of human task success."
+          }
+        ],
+        "remainingWork": [
+          {
+            "kind": "ux-find",
+            "status": "TECHNICAL_PREPARATION_COMPLETE_PARTICIPANT_ENVIRONMENT_AND_FIVE_HUMANS_PENDING",
+            "item": "Bind a real participant environment and apply the existing two-task five-person round",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "condition": "Candidate, actual read manifest/projection/corpus and recognizable reviewed T2 reference must be bound to the participant environment; at least4/5 independently per task within240s with correct object/evidence and no guidance.",
+            "technicalPreparation": "evidence/r32-ux-preparation-summary.json",
+            "participantEnvironmentBound": false,
+            "t1Limit": "The automated Atlas search used5908results and18page advances to a known C01 with no declared purpose. It establishes neither human discoverability nor a240s success.",
+            "historicalSourceDiscovery": "CLOSED_BY_OWNER_CONFIRMATION"
+          }
+        ],
+        "currentEvaluationPreparation": {
+          "directPublicConsumer": {
+            "record": "r31-c05-review.json",
+            "receipt": "r31-c05-receipt.json",
+            "runId": 47008145365,
+            "source": "d319e06241278ff0ccac79a66220a7886a6e7dc7",
+            "snapshot": "254ec0c7acfcfbe16b531eee99407c1d1ace461e",
+            "status": "PASS_NEW_EVALUATION_STORE_ONLY",
+            "historicalStoreRecovered": false,
+            "historicalC05FactCount": null,
+            "newEvaluationC05FactCount": 0,
+            "hostRuntimeBound": false,
+            "cleanup": "PASS"
+          },
+          "nativeHttpUI": {
+            "state": "TECHNICAL_T1_T2_PROOF_COLLECTED_STIMULUS_VISUALLY_ACCEPTABLE",
+            "source": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+            "snapshot": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+            "runId": 47024733630,
+            "conclusion": "success",
+            "record": "r32-native-integrated-evidence-review.json",
+            "receipt": "r32-native-integrated-ui-receipt-canonical.json",
+            "summary": "r32-ux-preparation-summary.json",
+            "hostRuntimeBound": true,
+            "bindingScope": "OBSERVED_IN_ISOLATED_ACTIONS_NATIVE_HTTP_ONLY",
+            "manifestId": "34d49c0dd9988547c0b8a818e65889412e4754251da40c717162218ae2c6e971",
+            "sixCorpusObjectsBound": true,
+            "newEvaluationC05FactCount": 0,
+            "historicalC05FactCount": null,
+            "sourcesT1": 1,
+            "sourcesT2": 5,
+            "relationsT2": 3,
+            "imagesReviewed": 8,
+            "stimulusStatus": "PASS_FOR_T2_REFERENCE_IMAGE_ONLY",
+            "purposePreparation": {
+              "query": "Atlas",
+              "initialScope": ".",
+              "initialStateClean": true,
+              "resultCount": 5908,
+              "pageAdvances": 18,
+              "selectedResultPage": "217–228 de 5908",
+              "purposeDeclaration": "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE",
+              "fallback": "Esta leitura não retornou uma declaração de finalidade para o objeto.",
+              "factsInvented": false,
+              "selectionMethod": "Facilitator oracle; no human discovery or time-to-success claim",
+              "humanPurposeFindability": "NOT_DEMONSTRATED",
+              "sourceBytes": 10123,
+              "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+              "sourceMatchesCurrentGitHub": true,
+              "humanSessions": 0,
+              "within240Seconds": null
+            },
+            "ownershipResponse": {
+              "httpStatus": 200,
+              "requestToResponseEndMs": 34731.653,
+              "bodyBytes": 7322,
+              "bodySha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16",
+              "ownProfilerEnabled": false,
+              "interpretation": "One cold native preparation request on integrated 705/06ab. Not p95, causal attribution, speedup comparison, or budget acceptance. The later proposed Own hierarchy fix is outside this source binding."
+            },
+            "cleanup": {
+              "native": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "newStore": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyNewProjectionRemoved": true
+              },
+              "exit": {
+                "schemaVersion": 1,
+                "kind": "atlas-native-process-exit",
+                "revision": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+                "repeatEachIndex": 0,
+                "at": "2026-12-03T03:14:46.664Z",
+                "elapsedMs": 510759.405114,
+                "deadlineMs": 1500000,
+                "deadlineSignal": "SIGKILL",
+                "code": 0,
+                "signal": null,
+                "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T03:14:46.032Z\",\"elapsedMs\":509972.923439,\"rssBytes\":4884828160,\"heapUsedBytes\":4139675277,\"availableMemoryBytes\":9171038208,\"state\":\"completed\"}",
+                "stdioCutoff": false,
+                "qualification": "NOT_CERTIFIED",
+                "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+              }
+            },
+            "participantEnvironmentBound": false,
+            "humanEvaluationReady": false,
+            "humanSessions": 0,
+            "humanAcceptance": "NOT_GRANTED"
+          },
+          "participantEnvironmentBound": false,
+          "humanEvaluationReady": false,
+          "historicalSourceDiscovery": "CLOSED_BY_OWNER_CONFIRMATION"
+        }
+      }
     }
   ],
   "evidencePublication": {
@@ -1692,5 +1824,115 @@
     "retries": 0,
     "integrityGaps": 0,
     "scope": "The measured source7a predates the hierarchy optimization. Browser durations include the unchanged synchronous semantic probe but exclude screenshot delivery. First map still has receipt/DOM bounds. No causal speedup, physical-display, INP, human or containing-checkout acceptance."
+  },
+  "currentAgentReview": {
+    "protocolRevision": "AT2-UX-FIND-R2",
+    "status": "AGENT_REVIEW_COMPLETED",
+    "plannedReviews": 5,
+    "completedReviews": 5,
+    "reviewResult": "COMPLETE_WITH_FINDINGS",
+    "authorization": {
+      "source": "Explicit user instruction in the working conversation, before the five reviews",
+      "instruction": "validacao com 5 pessoas voce faz com 5 agents diferentes, cada um com um profile diferente",
+      "authorizedChange": "Replace five human participants with five distinct agents, each with a different profile.",
+      "operationalAdaptation": "This execution used independent fresh-context agents to inspect static screenshot samples. This scope is an operational adaptation to the available captures; it is not attributed to the user as approval of T1/T2 or a change to their technical target.",
+      "technicalTaskCriteriaChanged": false
+    },
+    "mode": "STATIC_AGENT_REVIEW",
+    "reviewReport": "UX-AGENT-REVIEW.md",
+    "evaluationRecord": "evidence/ux-agent-review/evaluation.json",
+    "galleryManifest": "evidence/ux-agent-review/gallery-manifest.json",
+    "availableOriginalImages": 57,
+    "productSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "publishedIntegration": "6cdc9b1ed5c7d3a391fd31c2ae5e95ed528e9b34",
+    "sourceBoundary": "Use each image's provenance in the gallery manifest. Native evidence from 02b894b825caf5f962f161528f79fc1a3831744a retains its explicit reuse scope; the gallery is not a claim that every image was captured on the final merge.",
+    "profiles": [
+      {
+        "id": "P01",
+        "profile": "Negócio",
+        "imagesInspected": 19,
+        "report": "evidence/ux-agent-review/profiles/P01.md",
+        "record": "evidence/ux-agent-review/profiles/P01.json"
+      },
+      {
+        "id": "P02",
+        "profile": "Desenvolvimento",
+        "imagesInspected": 21,
+        "report": "evidence/ux-agent-review/profiles/P02.md",
+        "record": "evidence/ux-agent-review/profiles/P02.json"
+      },
+      {
+        "id": "P03",
+        "profile": "Liderança técnica",
+        "imagesInspected": 25,
+        "report": "evidence/ux-agent-review/profiles/P03.md",
+        "record": "evidence/ux-agent-review/profiles/P03.json"
+      },
+      {
+        "id": "P04",
+        "profile": "Legibilidade e teclado",
+        "imagesInspected": 32,
+        "report": "evidence/ux-agent-review/profiles/P04.md",
+        "record": "evidence/ux-agent-review/profiles/P04.json"
+      },
+      {
+        "id": "P05",
+        "profile": "Internacional",
+        "imagesInspected": 23,
+        "report": "evidence/ux-agent-review/profiles/P05.md",
+        "record": "evidence/ux-agent-review/profiles/P05.json"
+      }
+    ],
+    "independentFreshContexts": true,
+    "humanRequirementActive": false,
+    "historicalHumanSessionsCompleted": 0,
+    "humanOutcomesClaimed": false,
+    "taskResults": {
+      "T1": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "T2": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+    },
+    "individualTaskResults": {
+      "total": 10,
+      "resultForAll": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+    },
+    "taskSuccessRate": null,
+    "elapsedSeconds": null,
+    "interactiveSuccess": null,
+    "interactionObserved": false,
+    "keyboardInteractionObserved": false,
+    "findingDisposition": "Open findings are tracked separately in the linked review and evaluation; completing five reviews does not close them.",
+    "ownerVisualAcceptance": "USER_REJECTED / OPEN",
+    "globalAcceptance": "NOT_GRANTED",
+    "technicalTaskValidation": {
+      "status": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "participantType": "five distinct agent profiles",
+      "minimumIndividualSuccessesPerTask": 4,
+      "participantsPerTask": 5,
+      "maximumSecondsPerTask": 240,
+      "correctObjectRequired": true,
+      "correctEvidenceRequired": true,
+      "guidanceAllowed": false,
+      "criterionSatisfied": null,
+      "observedTaskTimes": null,
+      "scope": "The original task target is retained with agent participants. Completion means demonstrated individual task execution, not votes or completion of review documents. This static review does not establish the target."
+    }
+  },
+  "requiredReviewEvidence": [
+    {
+      "gate": "AT2-UX-FIND",
+      "protocolRevision": "AT2-UX-FIND-R2",
+      "status": "AGENT_REVIEW_COMPLETED",
+      "completedReviews": 5,
+      "plannedReviews": 5,
+      "reviewResult": "COMPLETE_WITH_FINDINGS",
+      "record": "evidence/ux-agent-review/evaluation.json",
+      "scope": "The five-agent method replaces the active five-human collection requirement. Static inspection does not approve the historical T1/T2 target.",
+      "technicalTaskValidation": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE"
+    }
+  ],
+  "evaluationPreparationScope": {
+    "record": "currentEvaluationPreparation",
+    "scope": "Historical native/human preparation in its original source scope. Human-session and participant-environment fields remain factual history, not prerequisites for the completed R2 static review.",
+    "activeEvaluation": "currentAgentReview"
   }
 }

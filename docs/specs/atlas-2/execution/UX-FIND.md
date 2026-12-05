@@ -1,4 +1,68 @@
-# AT2-UX-FIND — protocolo de avaliação humana
+# AT2-UX-FIND — revisão vigente e histórico
+
+## Revisão vigente — AT2-UX-FIND-R2
+
+**AGENT_REVIEW_COMPLETED — 5/5 revisões; COMPLETE_WITH_FINDINGS.**
+
+O usuário determinou a substituição das cinco pessoas por cinco agentes distintos,
+cada um com um perfil diferente. Essa instrução adota a revisão R2 quanto ao
+método de avaliação. Nesta execução, agentes novos, com contextos independentes,
+inspecionaram amostras de capturas estáticas: trata-se da adaptação operacional ao
+material disponível, sem atribuir ao usuário aprovação das tarefas T1/T2 ou
+alteração de suas metas técnicas.
+
+A [síntese](UX-AGENT-REVIEW.md), o
+[registro da rodada](evidence/ux-agent-review/evaluation.json) e o
+[manifesto da galeria](evidence/ux-agent-review/gallery-manifest.json)
+conservam evidência, amostras e achados. A galeria contém 57 PNGs originais; isso
+não significa que cada avaliador tenha aberto todos eles.
+
+| Perfil | Foco | Imagens inspecionadas | Relatório | Registro |
+| --- | --- | --- | --- | --- |
+| P01 | Negócio | 19 | [P01.md](evidence/ux-agent-review/profiles/P01.md) | [P01.json](evidence/ux-agent-review/profiles/P01.json) |
+| P02 | Desenvolvimento | 21 | [P02.md](evidence/ux-agent-review/profiles/P02.md) | [P02.json](evidence/ux-agent-review/profiles/P02.json) |
+| P03 | Liderança técnica | 25 | [P03.md](evidence/ux-agent-review/profiles/P03.md) | [P03.json](evidence/ux-agent-review/profiles/P03.json) |
+| P04 | Legibilidade e teclado | 32 | [P04.md](evidence/ux-agent-review/profiles/P04.md) | [P04.json](evidence/ux-agent-review/profiles/P04.json) |
+| P05 | Internacional | 23 | [P05.md](evidence/ux-agent-review/profiles/P05.md) | [P05.json](evidence/ux-agent-review/profiles/P05.json) |
+
+Todos os dez resultados individuais de T1/T2 são
+**NOT_VERIFIABLE_FROM_STATIC_SAMPLE**. Não houve execução interativa dessas
+tarefas nesta rodada; duração, taxa de sucesso e sucesso interativo não foram
+medidos. A análise estática de legibilidade/teclado também não estabelece ordem de
+foco, operação dos controles ou acessibilidade interativa. Não há aprovação por
+voto de quatro entre cinco agentes.
+
+A meta técnica permanece aplicada aos cinco agentes: pelo menos quatro devem
+demonstrar individualmente objeto e evidência corretos por tarefa em até 240 s,
+sem orientação. A conclusão dos pareceres estáticos não satisfaz essa meta;
+o resultado interativo permanece sem comprovação.
+
+A revisão rege o método de avaliação de AT2-UX-FIND, a obrigação correspondente
+de AT2-EXP-FIND e AT2-NAR-SCREEN e sua definição em AT2-BASE-UX. Concluir os cinco
+pareceres não aprova integralmente esses WPs nem fecha os achados. O aceite visual
+de Gustavo permanece **USER_REJECTED / OPEN**; o global, **NOT_GRANTED**.
+C05 e performance mantêm suas decisões e limites.
+
+O histórico humano permanece **0/5** e seus registros de sessões permanecem
+vazios. A exigência de reunir cinco humanos foi substituída e não é bloqueio ativo.
+O corpus nativo, a regra humana original de 4/5 por tarefa em até 240 s e os
+recibos originais ficam preservados como histórico e referência técnica; nenhum
+desses critérios é declarado cumprido pela inspeção estática. Os JSONs
+[acceptance](../acceptance.json), [base-status](base-status.json) e
+[campaign-status](campaign-status.json) distinguem a revisão vigente dos
+registros anteriores. A origem de cada imagem é a registrada no manifesto,
+incluindo os limites explícitos da reutilização da evidência nativa anterior.
+
+## Histórico preservado — protocolo humano AT2-R1 e preparação anterior
+
+Todo o conteúdo abaixo registra o protocolo e os estados anteriores à adoção de
+R2, preservados a partir de dev 6cdc9b1ed5c7d3a391fd31c2ae5e95ed528e9b34.
+Suas exigências de recrutamento, ambiente humano e cinco sessões não constituem
+pendências ativas da rodada por agentes. As referências aos campos do corpus e
+às metas descrevem essa fonte histórica; os objetos originais também estão
+preservados em protocolHistory nos registros de aceite e de BASE.
+
+---
 
 **Estado: preparação integrada R32 concluída no escopo técnico; coleta humana não iniciada, 0/5 pessoas e ambiente dos participantes não vinculado.** O [registro R31–R32](UX-FIND.preparation-r31.md) e o [resumo R32](evidence/r32-ux-preparation-summary.json) conservam 43 verificações aprovadas, oito PNGs de 1440 × 900 e o estímulo `PASS_FOR_T2_REFERENCE_IMAGE_ONLY`. T1 foi percorrida tecnicamente, mas C01 continua sem declaração de finalidade; a busca por Atlas retornou 5.908 objetos e exigiu 18 avanços de página com gabarito automatizado. Isso não demonstra sucesso humano. AT2-R1, B01–B08, seis objetos, enunciados e metas permanecem. C05 tem zero fatos somente na projeção nova comprovada; o histórico R30 continua `factCount:null`. Nenhuma pessoa participou, nenhum convite foi enviado e nenhum resultado humano foi registrado.
 

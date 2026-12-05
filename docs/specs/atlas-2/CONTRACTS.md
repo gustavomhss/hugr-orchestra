@@ -151,6 +151,21 @@ A referência do quadro não exige antecipar a linguagem natural. Experimentos p
 
 ### Encontrabilidade
 
+**Revisão delimitada AT2-UX-FIND-R2.** Por instrução explícita do usuário,
+cinco agentes distintos, com perfis diferentes, substituem a exigência de reunir
+cinco humanos nesta rodada. A [revisão vigente](execution/UX-FIND.md) e sua
+[síntese](execution/UX-AGENT-REVIEW.md) registram cinco pareceres concluídos
+(**AGENT_REVIEW_COMPLETED / COMPLETE_WITH_FINDINGS**).
+O uso de amostras estáticas é uma adaptação operacional desta execução às capturas
+disponíveis; não é aprovação de T1/T2 pelo usuário nem alteração de sua meta técnica.
+Os dez resultados T1/T2 são **NOT_VERIFIABLE_FROM_STATIC_SAMPLE**; não se infere
+tempo, sucesso interativo ou aprovação por voto de quatro entre cinco agentes.
+A meta técnica de objeto/evidência corretos, em até 240 s e sem orientação,
+permanece aplicada ao desempenho individual dos agentes, ainda sem comprovação.
+O corpus e o critério humano abaixo permanecem como histórico e referência
+técnica, com 0/5 humanos; a coleta humana não é bloqueio ativo. Achados e aceite
+visual de Gustavo continuam abertos, e o aceite global permanece NOT_GRANTED.
+
 AT2-UX-FIND usa seis objetos reais heterogêneos e duas tarefas: localizar uma finalidade de produto e partir de uma tela reconhecível para sua implementação. Sem fornecer caminhos ou IDs. Cinco sessões formativas; pelo menos quatro pessoas concluem cada tarefa em até quatro minutos sem orientação, identificando objeto e evidência. Corpus/protocolo são fixados antes da avaliação. A amostra é formativa.
 
 ### Reversão após escrita
