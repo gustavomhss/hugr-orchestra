@@ -4,15 +4,17 @@ The exploration workspace connects the structural catalogue, ownership, facts an
 
 ## Read a scope
 
-The map separates **Consumers**, the contents of the current scope, and **Dependencies**. A dependency arrow means that its origin depends on its destination. A containment relationship means that an object belongs inside a scope; it does not establish a code dependency.
+The map places objects from left to right according to their dependencies. A dependency arrow means that its origin depends on its destination. Connected objects have space for their wires; objects without visible dependencies occupy a separate region. Containment remains available in the breadcrumb and Relationships panel.
 
-Click an object to inspect it. The inspector shows its identity, declared purpose, ownership, relationships, facts and sources. Selecting an object preserves the scope, the origin of an impact investigation and the preparation target.
+Click an object to select it and highlight its dependencies. Use its eye button or press I to inspect it. The inspector shows its identity, declared purpose, ownership, relationships, facts and sources. Selecting an object preserves the scope, the origin of an impact investigation and the preparation target. The inspector overlays the map without changing object positions. Close it to return to the selected object.
 
-Use **Enter scope**, double-click a container, or press Enter on its focused card to go deeper. Breadcrumbs return to an ancestor. Browser back and forward restore the route; the workspace retains each scope's reading position while it remains open.
+Use **Enter scope**, double-click a container, or press Enter on its focused card to go deeper. Breadcrumbs return to an ancestor. Browser back and forward restore the route; the workspace retains each scope's camera, page, detail and selection while it remains open.
+
+Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** frames the selected object or relationship. A large scope opens at a readable scale, so some objects may initially be outside the viewport.
 
 ## Change the amount of detail
 
-The minus and plus controls select three levels:
+Open the map options menu to choose one of three detail levels:
 
 | Level            | Reading                                                               |
 | ---------------- | --------------------------------------------------------------------- |
@@ -20,9 +22,9 @@ The minus and plus controls select three levels:
 | Name and purpose | The object and its declared purpose, when available.                  |
 | Details          | Paths, ownership, counts and index status in addition to the purpose. |
 
-The **List** presentation uses comparable rows with object names, parent paths, declared purposes and counts, independently of the map's level. The map keeps object names visible at every level. Each lane is paginated when necessary, and its range shows how many objects remain. Pagination and visual detail do not change the analytical result or its coverage.
+The **List** presentation uses comparable rows with object names, parent paths, declared purposes and counts, independently of the map's level. The map keeps object names visible at every level. Consumer, scope and dependency groups are paginated when necessary, and their ranges show how many objects remain. Pagination and visual detail do not change the analytical result or its coverage.
 
-**Return to the start of this scope** resets the displayed pages and scroll positions. Ordinary fact updates do not request that reset.
+**Fit graph** changes only the camera. It keeps the current pages, detail level and selection. Ordinary fact updates do not request a camera reset.
 
 ## Find an object by its purpose
 
@@ -30,7 +32,7 @@ The search box searches names, paths and declared purposes recursively inside th
 
 Results retain their canonical identities and full paths, so identically named files remain distinguishable. A purpose match includes its source reference. Open that reference to check the evidence, or inspect the object to continue into its facts and ownership. Clearing the search returns to the retained map position.
 
-A missing purpose is shown explicitly. A statement about a fact's authority is not a substitute for a functional description. **Full path** expands the object's exact identity, with keyboard-accessible copying. Counts describe the known reading; partial dependency coverage can leave other relationships unobserved.
+The object inspector identifies a missing purpose explicitly. The spatial map leaves that placeholder out of its cards. A statement about a fact's authority is not a substitute for a functional description. **Full path** expands the object's exact identity, with keyboard-accessible copying. Counts describe the known reading; partial dependency coverage can leave other relationships unobserved.
 
 ## Read source code
 
@@ -62,9 +64,12 @@ read status and offers a retry.
 | Key                             | Action                                                                           |
 | ------------------------------- | -------------------------------------------------------------------------------- |
 | Arrow keys                      | Move between object cards according to their position.                           |
-| Home / End                      | Move to the first or last card on the current lane's page.                       |
-| Enter                           | Enter the focused container, or inspect a file.                                  |
-| Space                           | Inspect the focused object.                                                      |
+| Home / End                      | Move to the first or last object on the displayed map page.                     |
+| Enter                           | Enter the focused container, or select a file.                                  |
+| Space                           | Select the focused object on Map; inspect it in List or search.                  |
+| I                               | Inspect the focused Map object.                                                  |
+| + / −                           | Zoom in or out.                                                                  |
+| 1                               | Fit the current graph to the available canvas.                                    |
 | Enter / Space on a relationship | Open its details.                                                                |
 | Escape in an inspector          | Close it and return focus to the originating control when it is still available. |
 

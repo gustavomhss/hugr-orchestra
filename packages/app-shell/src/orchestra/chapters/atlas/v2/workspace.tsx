@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createResource, createUniqueId, onCleanup, Show } from "solid-js"
+import { createEffect, createMemo, createResource, createUniqueId, For, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useSDK } from "@/context/sdk"
@@ -23,7 +23,8 @@ import { AtlasFactDetail } from "./fact-detail"
 import { restoredPreparation } from "./host-restore"
 import { AtlasSourceInspector } from "./source-inspector"
 import { createWorkspaceModel, nativeOwnershipDocument } from "./model"
-import { investigationHref, investigationState, prepareContext } from "./state"
+import { enterScope, investigationHref, investigationState, prepareContext } from "./state"
+import { nodeIcon, ReadContext } from "./read-context"
 import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
 import { AtlasWorkspaceContent } from "./workspace-content"
 import { queryFacts } from "./query-data"
@@ -59,6 +60,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
         ) ?? (props.route.query.corpus === "genesis" ? "knowledge" : "map")
   const selectInMap = (id: string) =>
     atlas.go(investigationHref(props.route, "explore", { surface: "map", object: id }))
+  const mapCanvas = () => exploring() && surface() === "map" && props.route.query.mapMode !== "list"
   const ownId = () => props.route.query.own ?? context().scope
   const ownScope = () => (props.route.view === "ownership" ? ownId() : undefined)
   const ownRequest = createMemo(() => {
@@ -448,6 +450,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
           class="atw-workspace"
           data-atlas-experience="2"
           data-atlas-surface={exploring() ? surface() : props.route.view}
+          data-map-canvas={mapCanvas() ? "true" : undefined}
           data-manifest-id={current().manifest.manifestId}
         >
           <Show
@@ -457,6 +460,94 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
             }
           >
             <header class="atw-investigation-bar">
+              <Show when={mapCanvas() && spatial()}>
+                {(space) => (
+                  <div class="atw-map-scope">
+                    <Show when={space().breadcrumbs.length > 1}>
+                      <Btn
+                        icon="back"
+                        ariaLabel={language.t("orchestra.atlas.v2.backScope")}
+                        tip={language.t("orchestra.atlas.v2.backScope")}
+                        onClick={() => atlas.go(enterScope(props.route, space().breadcrumbs[space().breadcrumbs.length - 2].id))}
+                      />
+                    </Show>
+                    <details
+                      class="atw-map-breadcrumb"
+                      onKeyDown={(event) => {
+                        if (event.key !== "Escape") return
+                        event.preventDefault()
+                        event.stopPropagation()
+                        event.currentTarget.open = false
+                        event.currentTarget.querySelector("summary")?.focus({ preventScroll: true })
+                      }}
+                    >
+                      <summary aria-label={language.t("orchestra.atlas.v2.breadcrumb")} title={space().scope.path || space().scope.id}>
+                        <Icon name={nodeIcon(space().scope)} />
+                        <h1>{space().scope.title}</h1>
+                        <Icon name="chev" />
+                      </summary>
+                      <nav class="atw-map-ancestors" aria-label={language.t("orchestra.atlas.v2.breadcrumb")}>
+                        <For each={space().breadcrumbs}>
+                          {(node) => (
+                            <button
+                              type="button"
+                              aria-current={node.id === space().scope.id ? "page" : undefined}
+                              title={node.path || node.id}
+                              onClick={(event) => {
+                                const details = event.currentTarget.closest("details")
+                                if (details) details.open = false
+                                atlas.go(enterScope(props.route, node.id))
+                              }}
+                            >
+                              <Icon name={nodeIcon(node)} />
+                              <span>{node.title}</span>
+                            </button>
+                          )}
+                        </For>
+                      </nav>
+                    </details>
+                    <details
+                      class="atw-map-scope-info"
+                      onKeyDown={(event) => {
+                        if (event.key !== "Escape") return
+                        event.preventDefault()
+                        event.stopPropagation()
+                        event.currentTarget.open = false
+                        event.currentTarget.querySelector("summary")?.focus({ preventScroll: true })
+                      }}
+                    >
+                      <summary aria-label={language.t("orchestra.atlas.exploration.canvas.scopeDetails")} title={language.t("orchestra.atlas.exploration.canvas.scopeDetails")}>
+                        <Icon name="info" />
+                      </summary>
+                      <div class="atw-map-scope-popover">
+                        <strong>{space().scope.title}</strong>
+                        <code>{space().scope.path || space().scope.id}</code>
+                        <Show when={space().scope.purpose}>{(purpose) => <p>{purpose().text}</p>}</Show>
+                        <ReadContext read={space().read} onOpenSource={openSource} />
+                        <Show when={context().impactOrigin && current().nodes.get(context().impactOrigin!)}>
+                          {(origin) => (
+                            <div class="atv-impact-origin" data-impact-origin={origin().id}>
+                              <Icon name="relations" />
+                              <span>
+                                {language.t("orchestra.atlas.v2.impact.origin")}
+                                <button type="button" onClick={() => selectInMap(origin().id)}
+                                  aria-label={language.t("orchestra.atlas.v2.inspect", { name: origin().title })}>
+                                  {origin().title}
+                                </button>
+                              </span>
+                            </div>
+                          )}
+                        </Show>
+                        <Btn
+                          icon="eye"
+                          label={language.t("orchestra.atlas.v2.inspect", { name: space().scope.title })}
+                          onClick={() => selectInMap(space().scope.id)}
+                        />
+                      </div>
+                    </details>
+                  </div>
+                )}
+              </Show>
               <div class="atw-project">
                 <Icon name="atlas" />
                 <strong title={props.model.R.project}>{props.model.R.project}</strong>
