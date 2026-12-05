@@ -211,7 +211,7 @@ class SandboxControlGuardTests(unittest.TestCase):
                 changed_authorization = dict(authorization, baseline=changed_descriptor)
                 with mock.patch.object(G, "FINITE_HOST_BASELINE", changed_descriptor):
                     with self.assertRaisesRegex(ValueError, "Finite-host authorization"):
-                        G.finite_host_admission_policy(b.encoded(changed_authorization), changed_raw,
+                        G._finite_host_admission_policy(b.encoded(changed_authorization), changed_raw,
                             {"candidateExpiresAtEpoch": deadline + 240}, host, "c" * 64, 1000, task_intent)
 
     def test_finite_host_authorization_uses_owner_only_regular_physical_file(self):

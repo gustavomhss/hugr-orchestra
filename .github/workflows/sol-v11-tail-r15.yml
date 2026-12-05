@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "6dd344f1022f3fc9d10a1d794c640a90b4a729c8e9174dd91caf4a61b73b068c"
+          expected = "ce015f457ffdfcec8d8d336e1407939c750cac126da90817ba655885674a5564"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -74,7 +74,7 @@ jobs:
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "7c8694042a562cf5a4d61038cf8f73ef9c855ec04e65167a29dc9218a09f059c"
+          assert dependencies["nativeSourceManifestSHA256"] == "6ff29423635bc58cc1b4131526650e8a415d0babf618bacc3a01f199a231e19e"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()

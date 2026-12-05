@@ -129,9 +129,9 @@
       "sha256": "a9567e7a2539269a5ec0c1762272f747142782c05090bb262e8301835ef6ae3b"
     },
     {
-      "bytes": 13861,
+      "bytes": 13862,
       "path": "test_control_guard_r15.py",
-      "sha256": "bf349082e42a8ae38455b09e92e5466dfabcb24c5dee46f745a9008dadf14bf5"
+      "sha256": "b75e1b45211826a1e486782819448e4ae313509c2b078fac4df676ce6c440798"
     },
     {
       "bytes": 10002,
@@ -139,9 +139,9 @@
       "sha256": "67d5c093563505d04511c8ee5c7cbd215273095c3e2f6704f5e83855d35a51f4"
     },
     {
-      "bytes": 15357,
+      "bytes": 15493,
       "path": "test_control_publish_r15.py",
-      "sha256": "03f0da4b4433733c29f91b417ce57be9dba9ae4210d02d54ba137c16d4a05fed"
+      "sha256": "ca693acb526651ef6b475d9448557094583ac830e36787027abce252623049f1"
     },
     {
       "bytes": 38228,

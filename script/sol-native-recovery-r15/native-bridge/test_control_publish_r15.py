@@ -2,6 +2,7 @@
 import copy
 import json
 import importlib.util
+import types
 from pathlib import Path
 from contextlib import nullcontext
 import bridge_common_r15 as b
@@ -173,8 +174,9 @@ class ControlPublishTests(unittest.TestCase):
         prior = b.encoded({"patch": b.asset(b.encoded(patch))})
         context = {"campaign": {"descriptor": {"exact": True}}, "authoring": {"executionHost": {"actual": True}},
                    "document": document, "initialDraft": initial}
-        original_env = {"manifestSHA256": producer, "controlAddendum": C}
-        current_env = {"manifestSHA256": "9" * 64, "controlAddendum": C}
+        source = {"support": types.SimpleNamespace(exact_json=b.parsed)}
+        original_env = {"manifestSHA256": producer, "controlAddendum": C, "controlSource": source}
+        current_env = {"manifestSHA256": "9" * 64, "controlAddendum": C, "controlSource": source}
         with mock.patch.object(P, "_context", return_value=context):
             original = P.prepare("preview", b"campaign", b"authoring", b"observation", b"initial", b"child", prior,
                                  original_env, producer, 7812)
