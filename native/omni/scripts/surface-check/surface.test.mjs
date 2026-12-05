@@ -75,7 +75,8 @@ run | run, Options | Command, Command::new, Command::run
 cwd | Options.cwd | Command::cwd
 Child | Child, Child.pid, Child.stop, Child.stop.graceMs | Child, Child.pid, Child::stop
 `,
-  "bindings/node/index.js": `"use strict";\nconst { existsSync } = require("node:fs");\nmodule.exports = { run: () => existsSync(".") };\n`,
+  "bindings/node/index.js": `"use strict";\nconst { existsSync } = require("node:fs");\nconst { nativePackageName } = require("./npm-names.cjs");\nmodule.exports = { run: () => existsSync(nativePackageName("test")) };\n`,
+  "bindings/node/npm-names.cjs": 'module.exports = { nativePackageName: (id) => "hugr-omni-" + id };\n',
   "bindings/node/src/lib.rs": `//! binding\nuse hugr_omni::Command;\npub fn make() -> Command {\n    Command::new()\n}\n`,
   "bindings/node/Cargo.toml": `[package]\nname = "x"\nversion = "0.0.0"\nedition = "2024"\n\n[dependencies]\n# a comment\nhugr-omni = "0.0.0"\nnapi = "3"\nnapi-derive = "3"\n\n[dev-dependencies]\ntokio = "1"\n\n[build-dependencies]\nnapi-build = "2"\n`,
 };
@@ -249,7 +250,7 @@ test("binding: the clean tree passes", () => {
 });
 
 test("binding: child_process, process.kill and setTimeout in index.js fail and name the line", () => {
-  expects(binding({ "bindings/node/index.js": (t) => `${t}const cp = require("node:child_process");\n` }), 1, "index.js:4", "child_process");
+  expects(binding({ "bindings/node/index.js": (t) => `${t}const cp = require("node:child_process");\n` }), 1, "index.js:5", "child_process");
   expects(binding({ "bindings/node/index.js": (t) => `${t}process.kill(1);\n` }), 1, "process.kill");
   expects(binding({ "bindings/node/index.js": (t) => `${t}setTimeout(() => child.stop(), 100);\n` }), 1, "setTimeout");
 });
@@ -317,7 +318,7 @@ test("binding: JavaScript run through Node-API is refused: run_script, and the J
   expects(binding(rs('const SCRIPT: &str = "require(\'node:child_process\').spawnSync(\'x\')";')), 1, "child_process");
   expects(binding(rs('const SCRIPT: &str = "setTimeout(() => child.stop(), 5)";')), 1, "setTimeout");
   expects(binding(rs('const SCRIPT: &str = "process.getBuiltinModule(\'node:os\')";')), 1, "getBuiltinModule");
-  expects(binding({ "bindings/node/index.js": (t) => `${t}const cp = process.getBuiltinModule("node:child_process");\n` }), 1, "index.js:4");
+  expects(binding({ "bindings/node/index.js": (t) => `${t}const cp = process.getBuiltinModule("node:child_process");\n` }), 1, "index.js:5");
   expects(binding(rs('const NAME: &str = "hugr-omni";')), 0);
 });
 
@@ -328,7 +329,7 @@ test("binding: more JavaScript process and timer APIs fail, and a require or imp
     'require("node:timers/promises").scheduler.wait(100);',
     "await scheduler.wait(100);",
     'Bun.$`ls`;',
-  ]) expects(binding(js(text)), 1, "index.js:4");
+  ]) expects(binding(js(text)), 1, "index.js:5");
   expects(binding(js('const x = require(__dirname + "/x.js");')), 1, "not a string literal");
   expects(binding(js("const y = await import(name);")), 1, "not a string literal");
   expects(binding(js("const z = require(`./x.js`);")), 1, "not a string literal");
@@ -337,8 +338,18 @@ test("binding: more JavaScript process and timer APIs fail, and a require or imp
 
 test("binding: a source the check cannot read is refused: a non-Rust file in src, a local require in index.js", () => {
   expects(binding({ "bindings/node/src/helper.c": "int main() { return 0; }\n" }), 1, "helper.c", "not .rs");
-  expects(binding({ "bindings/node/index.js": (t) => `${t}const helper = require("./helper.js");\n` }), 1, "index.js:4", "another local file");
+  expects(binding({ "bindings/node/index.js": (t) => `${t}const helper = require("./helper.js");\n` }), 1, "index.js:5", "another local file");
   expects(binding({ "bindings/node/index.js": (t) => `${t}import { x } from "../lib/x.mjs";\n` }), 1, "another local file");
+});
+
+test("binding: the checked package-name helper cannot hide another load or process control", () => {
+  const helper = (text) => ({ "bindings/node/npm-names.cjs": (source) => `${source}${text}\n` });
+  expects(binding(helper('require("node:child_process");')), 1, "npm-names.cjs:2", "child_process");
+  expects(binding(helper("setTimeout(() => {}, 5);")), 1, "npm-names.cjs:2", "setTimeout");
+  expects(binding(helper('require ("./other.cjs");')), 1, "npm-names.cjs:2", "another local file");
+  expects(binding(helper("require(  name);")), 1, "npm-names.cjs:2", "not a string literal");
+  const sameLine = (source) => source.replace('require("./npm-names.cjs");', 'require("./npm-names.cjs"); require("./other.cjs");');
+  expects(binding({ "bindings/node/index.js": sameLine }), 1, "index.js:3", "another local file");
 });
 
 test("a check script refuses an argument it does not know, or --root without a directory", () => {
@@ -376,6 +387,7 @@ test("binding: dev-dependencies are not looked at, and a core or Node-API depend
 
 test("binding: a source that cannot be read exits 2", () => {
   expects(binding({ "bindings/node/index.js": null }), 2, "index.js");
+  expects(binding({ "bindings/node/npm-names.cjs": null }), 2, "npm-names.cjs");
   expects(binding({ "bindings/node/src/lib.rs": null }), 2, "bindings/node/src");
   expects(binding({ "bindings/node/src/lib.rs": null, "bindings/node/src/note.txt": "no Rust here" }), 2, "EMPTY");
   expects(binding({ "bindings/node/Cargo.toml": null }), 2, "Cargo.toml");

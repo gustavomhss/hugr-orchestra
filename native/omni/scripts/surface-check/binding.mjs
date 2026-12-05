@@ -1,15 +1,15 @@
 // C-ARC-01: all process semantics live in the Rust core; a binding only converts types and the async model.
-// This reads the Node binding's own sources (bindings/node/index.js, bindings/node/src/**/*.rs, bindings/node/build.rs,
-// the dependencies of bindings/node/Cargo.toml) and fails when they spawn a process, signal one, or implement a timeout
+// This reads the Node binding's wrapper and package-name helper, bindings/node/src/**/*.rs, bindings/node/build.rs,
+// and the dependencies of bindings/node/Cargo.toml. It fails when they spawn a process, signal one, or implement a timeout
 // themselves. bindings/python joins the list of roots in v0.2.
 //
 // Scope: these checks catch honest drift by our own contributors (a renamed option, a forgotten README update, a binding
 // that starts spawning), not an adversary deliberately evading them.
 //
 // What it does, exactly:
-//   - JavaScript: a raw-text scan of index.js for the spellings in JS_DENIED. It does not strip comments or strings, so a
-//     denied word in a comment is a (cheap, one-line) false failure, never a miss. index.js loading another local file
-//     (`require("./x")`, `from "./x"`) is refused, since that file would not be read;
+//   - JavaScript: a raw-text scan of index.js and npm-names.cjs for the spellings in JS_DENIED. It does not strip
+//     comments or strings, so a denied word in a comment is a false failure. index.js may use its package-name helper.
+//     Other local loads (`require("./x")`, `from "./x"`) are refused because those files would not be read;
 //   - JavaScript also: a `require(` or `import(` whose argument is not a string literal is refused (it loads a file this
 //     check cannot name);
 //   - Rust: a binding that depends on the core and Node-API alone can still spawn through `std::process` (or its
@@ -54,7 +54,8 @@ const JS_DENIED = [
 ];
 /** A `require(` or `import(` whose argument is not a string literal: it could load anything, and is not read. */
 const JS_COMPUTED = /\b(?:require|import)\s*\(\s*(?!["'])/;
-const JS_LOCAL = /(?:require\(\s*|\bfrom\s+|\bimport\(\s*)["'`]\.{1,2}\//;
+const JS_LOCAL = /(?:require\s*\(\s*|\bimport\s*\(\s*|\b(?:from|import)\s+)["'`]\.{1,2}\//;
+const PACKAGE_NAMES_IMPORT = /^\s*const \{ nativePackageName \} = require\("\.\/npm-names\.cjs"\);/;
 const RUST_DENIED = ["tokio::process", "libc", "nix::", "windows_sys", ".kill(", "run_script"];
 const ALLOWED_DEPS = { normal: ["hugr-omni", "napi", "napi-derive"], build: ["napi-build"] };
 
@@ -198,12 +199,16 @@ export function check(root) {
     }
   };
 
-  const js = read(root, `${NODE}/index.js`);
-  scanRaw(`${NODE}/index.js`, js, JS_DENIED);
-  js.split("\n").forEach((line, i) => {
-    if (JS_LOCAL.test(line)) out.push(`${NODE}/index.js:${i + 1}: loads another local file, which this check does not read`);
-    if (JS_COMPUTED.test(line)) out.push(`${NODE}/index.js:${i + 1}: a require() or import() whose argument is not a string literal loads a file this check cannot name`);
-  });
+  for (const name of ["index.js", "npm-names.cjs"]) {
+    const file = `${NODE}/${name}`;
+    const js = read(root, file);
+    scanRaw(file, js, JS_DENIED);
+    js.split("\n").forEach((line, i) => {
+      const remaining = name === "index.js" ? line.replace(PACKAGE_NAMES_IMPORT, "") : line;
+      if (JS_LOCAL.test(remaining)) out.push(`${file}:${i + 1}: loads another local file, which this check does not read`);
+      if (JS_COMPUTED.test(line)) out.push(`${file}:${i + 1}: a require() or import() whose argument is not a string literal loads a file this check cannot name`);
+    });
+  }
   const { rust, other } = listing(root, `${NODE}/src`);
   if (rust.length === 0) throw new Unreadable(`${NODE}/src: no .rs file found (the scan came back EMPTY)`);
   for (const f of rust) scanRust(f, read(root, f));
