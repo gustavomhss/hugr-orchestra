@@ -2,11 +2,9 @@
   "schemaVersion": 1,
   "studyId": "atlas-usage-20261205-r1",
   "participantId": "P05",
-  "runId": "47578175283",
+  "runId": "47581571283",
   "runAttempt": "1",
-  "commandId": 2,
+  "commandId": 1,
   "taskId": null,
-  "action": "stop",
-  "coordinator": true,
-  "reason": "Coordinator ends preparation before any START to correct fractional AbortSignal.timeout in the control transport. The original participant tasks remain unstarted and will use the corrected continuation instrument."
+  "action": "ready"
 }
