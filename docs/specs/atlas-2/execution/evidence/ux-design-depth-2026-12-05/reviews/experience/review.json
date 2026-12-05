@@ -1,0 +1,1634 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "experience_challenge_r2",
+  "date": "2026-12-05",
+  "language": "pt-BR",
+  "report": "atlas-design-r2/experience/review.md",
+  "reportSha256": "4f892c01d64fc5af46c4f75b2603c108fae98aa61cc0b68c041b03321b235c46",
+  "productCommit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "productTree": "adfb16f4bd88f493bb5deb36465499c52214b8dc",
+  "method": {
+    "kind": "expert-agent-critical-review",
+    "newProductRun": false,
+    "localProductTest": false,
+    "browserUse": false,
+    "productEdits": false,
+    "humanParticipants": 0,
+    "timedTasks": 0,
+    "baselineReuseAuthorizedByContinuation": true,
+    "priorDocumentsRead": [
+      "atlas-ux-study/UX-NAVIGATION-STUDY.md",
+      "atlas-ux-study/UX-NAVIGATION-PLAN.md",
+      "atlas-ux-study/navigation/navigation-study.md",
+      "atlas-ux-study/expert-simplicity/review.md"
+    ]
+  },
+  "thesis": "A unidade de qualidade é a investigação completa: pergunta, identidade da evidência e ponto de trabalho continuam reconhecíveis. Leitura consistente e câmera estável são condições necessárias sem provar, por si, entendimento do sistema.",
+  "evidence": {
+    "images": [
+      {
+        "id": "E02",
+        "title": "Mapa — leitura nativa inicial",
+        "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+        "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+        "filename": "atlas-v2-map-native-initial-1440-light.png",
+        "sha256": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+        "bytes": 279065,
+        "dimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "run": 47545637532,
+        "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+        "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+        "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+        "fixture": "native-integration-on-derived-source-corpus",
+        "fixture_provenance": {
+          "kind": "native-integration-on-derived-source-corpus",
+          "profile": "base-eleven-sources",
+          "uiWrites": [],
+          "productionStore": false,
+          "sourceRepository": "gustavomhss/hugr-orchestra",
+          "contractRevision": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+          "sourceRevision": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+          "sourceTree": "699352efa8fc8f3c4116a6277c94f5fe8ff7cc38",
+          "sourceFiles": [
+            {
+              "path": "packages/server/src/handlers/atlas.ts",
+              "sha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+              "bytes": 10123,
+              "gitBlob": "c6b8ad0ac890460cd348736264dcc1f4b384940d"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+              "sha256": "6c8ba0994e84a8e8ba21cbf0e6fbba8f5a3a21027057d9ae46252e4e215611ac",
+              "bytes": 22476,
+              "gitBlob": "dafb6b2b96419625a861f96a3f3233b0da5ba5ce"
+            },
+            {
+              "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+              "sha256": "2b23f72154c2ac899c332aaeda862a801372f9fdbc3726a2db9f3021d7bf18c6",
+              "bytes": 15894,
+              "gitBlob": "d26683785f39cd4953f0ab7d2bc1d151bed2ca71"
+            },
+            {
+              "path": "modules/atlas/packages/index/src/index.ts",
+              "sha256": "86fcd852463d5d3d009d4c3219056609e6c337ac943083c29d9a4d30ac6eae03",
+              "bytes": 2748,
+              "gitBlob": "7f0675dda08ea7ae1f69a6f8e22fc02979dbd747"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+              "sha256": "1127a643bed9ff128a424a0b71a916bda9b035fc5758bc1d3458b54bc7957932",
+              "bytes": 6543,
+              "gitBlob": "71b6cf367c15ce2c8ce9745d9a401ed5d7ed861d"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "sha256": "efb72b87c764f8d6e3cea4603f963d1730a8d9a6d9b819b0025a07c3ad1b01d2",
+              "bytes": 2343,
+              "gitBlob": "cf0cb4d188c91949dcef1d79b514828669ccc010"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+              "sha256": "a2278342540e4c437280f977ab749ef13c85da23bb1510e7e046d6e92f328003",
+              "bytes": 10717,
+              "gitBlob": "890a1df308f74226e7c62f0e4e327931b791c42d"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+              "sha256": "9421341f8a0f8e7dae22a2b96b3f6710e3aebab3c0acef5f820556264ff6b934",
+              "bytes": 4021,
+              "gitBlob": "fed6ca262d1f832dd43ca12f0b5e4705763baa86"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+              "sha256": "f1404e66f83d2ee3ed93b2cf91047161efdf6a78940fef5ed0eb209c8f930c15",
+              "bytes": 11842,
+              "gitBlob": "1cba29fad81f2cba9d0ff1efe5bbfbd0d34bf290"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+              "sha256": "d4909707cedf06d5a996a5c80db2dc42e4998e9a97856eaec0ada7461def6d84",
+              "bytes": 1921,
+              "gitBlob": "38aa053d0e7e0d50f393772bc28010152108fd41"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-types.ts",
+              "sha256": "e28a770c9cfaa6c6fd1e0bfe9d5a613466f1548171cb0172b9cbe4a05aeccd6f",
+              "bytes": 2174,
+              "gitBlob": "b05ed0025d3b4f086147a7f724e5a837ef84d9ce"
+            }
+          ],
+          "sourceWorkingTreeChanges": [],
+          "corpusRevision": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+          "corpusTree": "b2b7abb103e94f9f6ad6af2b42bf94506d71aabe",
+          "projectId": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+          "declaredTestAuthority": {
+            "actor": "atlas-ci@example.invalid",
+            "owner": "atlas-integration-reviewer",
+            "tier": "T2",
+            "productionAuthority": false
+          },
+          "ports": [
+            "openSurface.install",
+            "Atlas.open.index",
+            "openSurface.territory",
+            "openSurface.draft",
+            "openSurface.emit",
+            "openSurface.snapshot",
+            "openSurface.own",
+            "AtlasQuery.run over openSurface.snapshot/verifyRead"
+          ],
+          "indexProfile": {
+            "kind": "declared-integration-compiler-profile",
+            "productionConfiguration": false,
+            "configuration": {
+              "compilerOptions": {
+                "target": "ES2022",
+                "module": "ESNext",
+                "moduleResolution": "Bundler",
+                "jsx": "preserve",
+                "skipLibCheck": true,
+                "noEmit": true,
+                "strict": false,
+                "types": [],
+                "baseUrl": ".",
+                "paths": {
+                  "@/*": [
+                    "packages/app-shell/src/*"
+                  ]
+                }
+              },
+              "files": [
+                "modules/atlas/packages/adapter-io/src/surface/index.ts",
+                "modules/atlas/packages/index/src/index.ts",
+                "packages/app-shell/src/orchestra/chapters/agents.tsx",
+                "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+                "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+                "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                "packages/app-shell/src/orchestra/chapters/atlas/atlas-types.ts",
+                "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+                "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+                "packages/server/src/handlers/atlas.ts"
+              ]
+            },
+            "artifacts": [
+              {
+                "path": "package.json",
+                "bytes": 102,
+                "sha256": "8b2237b791d4da1717574f7797097b6b7f4c93ca755935e861dbfb8066187ffb"
+              },
+              {
+                "path": "tsconfig.json",
+                "bytes": 1053,
+                "sha256": "ac909909bca6027eef26be9cb0c6ce30b2914855d39bd56f67e705968801b014"
+              }
+            ]
+          },
+          "indexing": {
+            "kind": "native-scip-indexing-on-derived-corpus",
+            "port": "Atlas.open.index",
+            "runtime": {
+              "engine": "bun",
+              "version": "1.3.14",
+              "node": "24.3.0",
+              "executable": "/home/runner/.bun/bin/bun",
+              "entry": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-index.runtime.ts"
+            },
+            "binding": {
+              "directory": "/tmp/atlas-v2-Ku0Oyz/atlas-integration-corpus",
+              "projectId": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+              "consumer": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+              "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+            },
+            "planned": {
+              "lang": "ts",
+              "tool": "scip-typescript",
+              "args": [
+                "index",
+                "--output",
+                ".atlas/index.scip"
+              ],
+              "version": "0.4.0"
+            },
+            "result": {
+              "state": "ok",
+              "ran": true,
+              "tool": "scip-typescript",
+              "exitCode": 0,
+              "documents": 11,
+              "message": null
+            },
+            "inputs": [
+              {
+                "path": "package.json",
+                "bytes": 102,
+                "sha256": "8b2237b791d4da1717574f7797097b6b7f4c93ca755935e861dbfb8066187ffb"
+              },
+              {
+                "path": "tsconfig.json",
+                "bytes": 1053,
+                "sha256": "ac909909bca6027eef26be9cb0c6ce30b2914855d39bd56f67e705968801b014"
+              },
+              {
+                "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+                "bytes": 15894,
+                "sha256": "2b23f72154c2ac899c332aaeda862a801372f9fdbc3726a2db9f3021d7bf18c6"
+              },
+              {
+                "path": "modules/atlas/packages/index/src/index.ts",
+                "bytes": 2748,
+                "sha256": "86fcd852463d5d3d009d4c3219056609e6c337ac943083c29d9a4d30ac6eae03"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+                "bytes": 22476,
+                "sha256": "6c8ba0994e84a8e8ba21cbf0e6fbba8f5a3a21027057d9ae46252e4e215611ac"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "bytes": 4021,
+                "sha256": "9421341f8a0f8e7dae22a2b96b3f6710e3aebab3c0acef5f820556264ff6b934"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+                "bytes": 1921,
+                "sha256": "d4909707cedf06d5a996a5c80db2dc42e4998e9a97856eaec0ada7461def6d84"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+                "bytes": 11842,
+                "sha256": "f1404e66f83d2ee3ed93b2cf91047161efdf6a78940fef5ed0eb209c8f930c15"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                "bytes": 2343,
+                "sha256": "efb72b87c764f8d6e3cea4603f963d1730a8d9a6d9b819b0025a07c3ad1b01d2"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-types.ts",
+                "bytes": 2174,
+                "sha256": "e28a770c9cfaa6c6fd1e0bfe9d5a613466f1548171cb0172b9cbe4a05aeccd6f"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+                "bytes": 6543,
+                "sha256": "1127a643bed9ff128a424a0b71a916bda9b035fc5758bc1d3458b54bc7957932"
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+                "bytes": 10717,
+                "sha256": "a2278342540e4c437280f977ab749ef13c85da23bb1510e7e046d6e92f328003"
+              },
+              {
+                "path": "packages/server/src/handlers/atlas.ts",
+                "bytes": 10123,
+                "sha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b"
+              }
+            ],
+            "artifact": {
+              "path": ".atlas/index.scip",
+              "bytes": 362733,
+              "sha256": "908189a081a8599beca9187a24521cd447dd64d12adef7d72df5a117cfee9921"
+            },
+            "manifestId": "0b903dd0ceb65b3ddc50862969505705cb83722c7821896ff1f6c1d0f3417587",
+            "operationDigest": "fa38609f99ff1124989ff0ceef37604132d6ea644d2a41963c2e73c8fe70107f",
+            "readManifest": {
+              "schemaVersion": 1,
+              "canonicalization": "atlas-read-tuples-v1",
+              "projectId": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+              "code": {
+                "revision": "041fcb69cac4c377aef82f99f547f2afb0c0d7cc",
+                "tree": "f989879970447fa46332e3f7c14d545c646a2e08",
+                "trackedDigest": "7dd0ac2c95800850f57830303c61c59f92268c61e1ca3fb3b3b2175a1eb44827",
+                "mode": "git-index",
+                "enumeration": "complete",
+                "workingTreeConsumed": false
+              },
+              "index": {
+                "state": "available",
+                "digest": "c89acaeb5665c8b06d08aaeb2f2258bc6800fcf42b43e0204e40a16a7a2c6da9",
+                "sourceRevision": null,
+                "artifacts": [
+                  {
+                    "path": ".atlas/index.scip",
+                    "state": "available",
+                    "digest": "cfb54889602305776d8d67a8b1db82883c39947a5641b02180584b84c5586f25",
+                    "bytes": 362733
+                  }
+                ],
+                "extractors": [
+                  {
+                    "artifact": ".atlas/index.scip",
+                    "name": "scip-typescript",
+                    "version": "0.4.0",
+                    "arguments": [],
+                    "root": ""
+                  }
+                ]
+              },
+              "knowledge": {
+                "projection": {
+                  "path": ".atlas/projection.json",
+                  "state": "missing",
+                  "digest": null,
+                  "bytes": null,
+                  "generation": null,
+                  "sourceRevision": null
+                },
+                "staging": {
+                  "path": ".atlas/staging.json",
+                  "state": "missing",
+                  "digest": null,
+                  "bytes": null,
+                  "generation": null,
+                  "sourceRevision": null
+                },
+                "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+                "casArtifacts": [],
+                "readMode": "inspection"
+              },
+              "ownership": {
+                "catalogVersion": null,
+                "catalogProjectId": null,
+                "snapshot": null,
+                "sourceRevision": null,
+                "artifacts": [
+                  {
+                    "path": "OWN-SNAPSHOT.json",
+                    "state": "missing",
+                    "digest": null,
+                    "bytes": null
+                  },
+                  {
+                    "path": "TERRITORY-CATALOG.json",
+                    "state": "missing",
+                    "digest": null,
+                    "bytes": null
+                  }
+                ],
+                "verification": "not-performed"
+              },
+              "memory": {
+                "digest": "94b32726cc45c44396982bc10e2cc986dadb90bdf8443c73a9ce59185a3f87bf",
+                "eventIds": [],
+                "orientationEventIds": [],
+                "rejected": 0,
+                "unreadable": false
+              },
+              "policy": {
+                "digest": "342d5ccd1ed3bd8b19c5f5f16072b03b4e3bdc114f2c642409597194c4166a2a",
+                "artifact": {
+                  "path": ".atlas/policy.json",
+                  "state": "available",
+                  "digest": "41fe22c13bd084cd95201adcd615a2931471e79aad70d1b6f10e29e6890315d3",
+                  "bytes": 416
+                },
+                "accessContextId": "project:041fcb69cac4c377aef82f99f547f2afb0c0d7cc:local-project-read"
+              },
+              "observationDigest": "8d20be8b23ef1b0cb01a16481d090e8ab3920cf958550892bb944251dac16016",
+              "consistency": {
+                "state": "mixed",
+                "sources": [
+                  "code",
+                  "index",
+                  "knowledge",
+                  "ownership",
+                  "memory",
+                  "policy"
+                ],
+                "limitations": [
+                  "independent-domain-reads-not-a-single-revision-proof",
+                  "code-index-source-revision-unavailable",
+                  "own-snapshot-missing",
+                  "missing:.atlas/projection.json",
+                  "missing:.atlas/staging.json",
+                  "missing:OWN-SNAPSHOT.json",
+                  "missing:TERRITORY-CATALOG.json"
+                ]
+              },
+              "manifestId": "0b903dd0ceb65b3ddc50862969505705cb83722c7821896ff1f6c1d0f3417587"
+            },
+            "readOperation": {
+              "operation": {
+                "kind": "snapshot",
+                "scope": ".",
+                "granularity": "file",
+                "relations": [
+                  "contains",
+                  "depends-on"
+                ],
+                "direction": "none",
+                "maxDepth": null,
+                "quantifier": null,
+                "predicates": null,
+                "policy": {
+                  "readMode": "inspection",
+                  "accessContextId": "project:041fcb69cac4c377aef82f99f547f2afb0c0d7cc:local-project-read",
+                  "sources": [
+                    "code",
+                    "index",
+                    "knowledge",
+                    "ownership",
+                    "memory",
+                    "policy"
+                  ]
+                }
+              },
+              "operationDigest": "fa38609f99ff1124989ff0ceef37604132d6ea644d2a41963c2e73c8fe70107f",
+              "manifestId": "0b903dd0ceb65b3ddc50862969505705cb83722c7821896ff1f6c1d0f3417587",
+              "cacheKey": "bf87340d9f8accb16321fc16897d189a7e569a421d2448affb7e7c2eade265dd"
+            },
+            "extractorMetadata": [
+              {
+                "artifact": ".atlas/index.scip",
+                "name": "scip-typescript",
+                "version": "0.4.0",
+                "arguments": [],
+                "root": ""
+              }
+            ],
+            "observedExternalEdge": {
+              "from": "packages/app-shell/src/orchestra/chapters/agents.tsx",
+              "to": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "relation": "depends-on",
+              "source": "code-index"
+            },
+            "sourceRevisionAttestation": null,
+            "limits": [
+              "Only the copied corpus is indexed",
+              "Uncopied imports and third-party declarations are unresolved",
+              "A successful index run is not a whole-project coverage or source-revision attestation"
+            ]
+          },
+          "install": {
+            "state": "ok",
+            "installed": true,
+            "refusal": null,
+            "actor": "atlas-ci@example.invalid",
+            "scopes": [
+              "atlas:mined",
+              "modules",
+              "package.json",
+              "packages",
+              "tsconfig.json"
+            ],
+            "gitignore": "installed",
+            "index": {
+              "scipRel": ".atlas/index.scip",
+              "scip": {
+                "kind": "absent"
+              },
+              "dumps": [],
+              "siteRules": {
+                "defaults": [
+                  "**/test/**",
+                  "**/tests/**",
+                  "**/e2e*/**",
+                  "**/fixture*/**",
+                  "**/__*__/**",
+                  "*.test.*",
+                  "*.spec.*",
+                  "test_*.py",
+                  "*_test.py",
+                  "**/benches/**",
+                  "**/generated*/**",
+                  "bun.lock",
+                  "package-lock.json",
+                  "yarn.lock",
+                  "pnpm-lock.yaml",
+                  "Cargo.lock",
+                  "uv.lock",
+                  "poetry.lock",
+                  "*.md",
+                  "*.json",
+                  "docs/**",
+                  ".atlas/**",
+                  "*.stories.*",
+                  "modules/atlas/**",
+                  "native/omni/qa/**"
+                ],
+                "operator": []
+              },
+              "configured": [
+                {
+                  "plan": {
+                    "lang": "ts",
+                    "tool": "scip-typescript",
+                    "args": [
+                      "index",
+                      "--output",
+                      ".atlas/index.scip"
+                    ],
+                    "version": "0.4.0"
+                  },
+                  "files": 11
+                }
+              ],
+              "holes": []
+            }
+          },
+          "territory": {
+            "state": "ok",
+            "ok": true,
+            "data": {
+              "id": "/tmp/atlas-v2-Ku0Oyz/atlas-integration-corpus/TERRITORY-CATALOG.json"
+            },
+            "guidance": {
+              "next": "'Atlas integration corpus' is declared in TERRITORY-CATALOG.json; commit the file — Orchestra reads the committed catalog",
+              "invariant": "TERRITORY (D22): a territory's tier is human-ratified — the catalog is written only through publishTerritoryCatalog with ATLAS_RATIFY_TOKEN naming a ratifier (billy for T0), and its version is the hash of its content"
+            }
+          },
+          "admissions": [
+            {
+              "input": {
+                "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                "slot": "definition",
+                "claim": "parseAtlasRoute devolve a visão, o parâmetro e a consulta da URL.",
+                "check": "parseAtlasRoute decodes a unit and preserves scope/read query"
+              },
+              "draft": {
+                "draft": {
+                  "fact": {
+                    "kind": "advisory",
+                    "id": "0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6",
+                    "tier": "T2",
+                    "claimNorm": "parseAtlasRoute devolve a visão, o parâmetro e a consulta da URL.",
+                    "grounding": {
+                      "entries": [
+                        {
+                          "anchor": {
+                            "kind": "file",
+                            "qualifiedPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                            "subtreeHash": "f9e802a947e41974916b8f555e562384bf5fdee9535276ed2a7b7c985391412c"
+                          },
+                          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+                        }
+                      ]
+                    },
+                    "freshness": "FRESH",
+                    "claims": [],
+                    "authoring": "ADVISORY",
+                    "scope": "packages",
+                    "predicateSlot": "definition"
+                  },
+                  "rev": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+                  "operation": "CREATE",
+                  "route": "full-ratify",
+                  "requires": "ATLAS_RATIFY_TOKEN"
+                },
+                "check": {
+                  "wouldEmit": true,
+                  "gates": [
+                    {
+                      "gate": "shape",
+                      "pass": true
+                    },
+                    {
+                      "gate": "truth",
+                      "pass": true
+                    },
+                    {
+                      "gate": "authz",
+                      "pass": true
+                    },
+                    {
+                      "gate": "ratify",
+                      "pass": true
+                    }
+                  ]
+                }
+              },
+              "emitted": {
+                "emitted": true,
+                "id": "9d9191fa61983415854b8cfef55662dafe29d28f2b9f0d46a07b71aecd2c0e4f",
+                "nodeKey": "0715d7f2c1f4e5e6fe86a194a81f4ad62b06267767fb29bb709317df02815be6"
+              }
+            },
+            {
+              "input": {
+                "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                "slot": "invariant",
+                "claim": "atlasHref omite parâmetros de consulta com valor vazio.",
+                "check": "atlasHref omits empty and undefined values"
+              },
+              "draft": {
+                "draft": {
+                  "fact": {
+                    "kind": "advisory",
+                    "id": "98f388b328480e15b8023b192b0c314b7e8577e40785bc251bdedc84b15d80dc",
+                    "tier": "T2",
+                    "claimNorm": "atlasHref omite parâmetros de consulta com valor vazio.",
+                    "grounding": {
+                      "entries": [
+                        {
+                          "anchor": {
+                            "kind": "file",
+                            "qualifiedPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                            "subtreeHash": "f9e802a947e41974916b8f555e562384bf5fdee9535276ed2a7b7c985391412c"
+                          },
+                          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+                        }
+                      ]
+                    },
+                    "freshness": "FRESH",
+                    "claims": [],
+                    "authoring": "ADVISORY",
+                    "scope": "packages",
+                    "predicateSlot": "invariant"
+                  },
+                  "rev": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+                  "operation": "CREATE",
+                  "route": "full-ratify",
+                  "requires": "ATLAS_RATIFY_TOKEN"
+                },
+                "check": {
+                  "wouldEmit": true,
+                  "gates": [
+                    {
+                      "gate": "shape",
+                      "pass": true
+                    },
+                    {
+                      "gate": "truth",
+                      "pass": true
+                    },
+                    {
+                      "gate": "authz",
+                      "pass": true
+                    },
+                    {
+                      "gate": "ratify",
+                      "pass": true
+                    }
+                  ]
+                }
+              },
+              "emitted": {
+                "emitted": true,
+                "id": "ae77cbdf1e8bed5b26e2c6ad94c94e8aa7d087005c000e9beaa2cec8458b6b37",
+                "nodeKey": "98f388b328480e15b8023b192b0c314b7e8577e40785bc251bdedc84b15d80dc"
+              }
+            },
+            {
+              "input": {
+                "anchor": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                "slot": "gotcha",
+                "claim": "Um segmento com escape URI inválido é preservado sem lançar erro.",
+                "check": "parseAtlasRoute retains an invalid URI segment"
+              },
+              "draft": {
+                "draft": {
+                  "fact": {
+                    "kind": "advisory",
+                    "id": "7ec2bbbef9af6e6364f44e86636818b696b2a45e6bec01edf65592c3e2f29949",
+                    "tier": "T2",
+                    "claimNorm": "Um segmento com escape URI inválido é preservado sem lançar erro.",
+                    "grounding": {
+                      "entries": [
+                        {
+                          "anchor": {
+                            "kind": "file",
+                            "qualifiedPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+                            "subtreeHash": "f9e802a947e41974916b8f555e562384bf5fdee9535276ed2a7b7c985391412c"
+                          },
+                          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+                        }
+                      ]
+                    },
+                    "freshness": "FRESH",
+                    "claims": [],
+                    "authoring": "ADVISORY",
+                    "scope": "packages",
+                    "predicateSlot": "gotcha"
+                  },
+                  "rev": "fa68643907b6d6032597f46db77d682db4aa5eb1",
+                  "operation": "CREATE",
+                  "route": "full-ratify",
+                  "requires": "ATLAS_RATIFY_TOKEN"
+                },
+                "check": {
+                  "wouldEmit": true,
+                  "gates": [
+                    {
+                      "gate": "shape",
+                      "pass": true
+                    },
+                    {
+                      "gate": "truth",
+                      "pass": true
+                    },
+                    {
+                      "gate": "authz",
+                      "pass": true
+                    },
+                    {
+                      "gate": "ratify",
+                      "pass": true
+                    }
+                  ]
+                }
+              },
+              "emitted": {
+                "emitted": true,
+                "id": "82fb86b00001f9c55fae6f4e60c814e4d1aa64d19deb97c74d485f4eb7b6c5db",
+                "nodeKey": "7ec2bbbef9af6e6364f44e86636818b696b2a45e6bec01edf65592c3e2f29949"
+              }
+            }
+          ],
+          "atlasTransport": "real HTTP bridge over the generated native adapter; snapshots and Own pass through unchanged, workspace queries use the shipped Core projection over those native reads",
+          "shellScaffold": "existing mockOrchestraServer for unrelated shell services only",
+          "limits": [
+            "No live owner store",
+            "Only the copied source corpus is indexed; dependency coverage remains partial and source revision unattested",
+            "No publication verification",
+            "No agent delivery",
+            "Host HttpApi/auth/session integration and optional Genesis service are outside this bridge"
+          ]
+        },
+        "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+        "capture_record_present": false,
+        "capture_hash_match": null,
+        "camera_adjusted_by_capture": null,
+        "captured_url": null,
+        "note": "Registro inicial do Mapa sobre corpus isolado derivado de fontes e indexado pelo produto. Não utiliza o armazenamento de produção do usuário.",
+        "aceite": {
+          "study": "Evidência integrante do estudo concluído",
+          "implementation": "Proposta; não implementada nesta rodada",
+          "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+        },
+        "personallyInspectedInR2": true,
+        "reusedExistingCapture": true,
+        "newCaptureThisReview": false,
+        "hashRecheckedInR2": true
+      },
+      {
+        "id": "E08",
+        "title": "Mesmo objeto na Lista",
+        "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+        "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+        "filename": "atlas-ux-study-07-same-object-list-click-1024.png",
+        "sha256": "4d9bd83cc59604f848ae0ceaf5f7fca1d18ba8b016a0fba06e03dca9a64985e1",
+        "bytes": 196619,
+        "dimensions": {
+          "width": 1024,
+          "height": 900
+        },
+        "theme": "light",
+        "run": 47546185469,
+        "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+        "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+        "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+        "fixture": "synthetic-ui-fixture",
+        "fixture_provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "localePreference": "br",
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+        },
+        "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+        "capture_record_present": true,
+        "capture_hash_match": true,
+        "camera_adjusted_by_capture": false,
+        "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&surface=map&mapMode=list&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts",
+        "note": "Estado após ativar o mesmo objeto na apresentação Lista, dentro do percurso complementar.",
+        "aceite": {
+          "study": "Evidência integrante do estudo concluído",
+          "implementation": "Proposta; não implementada nesta rodada",
+          "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+        },
+        "personallyInspectedInR2": true,
+        "reusedExistingCapture": true,
+        "newCaptureThisReview": false,
+        "hashRecheckedInR2": true
+      },
+      {
+        "id": "E11",
+        "title": "Afirmação e dimensões de evidência",
+        "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+        "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+        "filename": "atlas-v2-synthetic-first-use-confidence-1440-light.png",
+        "sha256": "808e1ccbfc8f8b1148f5d6288aa3996ee34e5fcd5cb63eb268fef0c6c45e6d4d",
+        "bytes": 330960,
+        "dimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "run": 47545637532,
+        "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+        "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+        "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+        "fixture": "synthetic-ui-fixture",
+        "fixture_provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "localePreference": "br",
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+        },
+        "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "capture_record_present": true,
+        "capture_hash_match": true,
+        "camera_adjusted_by_capture": null,
+        "captured_url": "/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&fact=synthetic-fact-route-identity&factRead=synthetic-ui-manifest-head",
+        "note": "Leitor de afirmação no cenário sintético, com autoridade, autoria, atualização da fonte e prova apresentadas separadamente.",
+        "aceite": {
+          "study": "Evidência integrante do estudo concluído",
+          "implementation": "Proposta; não implementada nesta rodada",
+          "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+        },
+        "personallyInspectedInR2": true,
+        "reusedExistingCapture": true,
+        "newCaptureThisReview": false,
+        "hashRecheckedInR2": true
+      },
+      {
+        "id": "E12",
+        "title": "Referência e arquivo atual",
+        "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+        "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+        "filename": "atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+        "sha256": "5c29708af2b83548693ace3070681ff4d2331123ce63f02d86daababdc7a2445",
+        "bytes": 306226,
+        "dimensions": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "run": 47545637532,
+        "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+        "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+        "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+        "fixture": "synthetic-ui-fixture",
+        "fixture_provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "localePreference": "br",
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+        },
+        "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "capture_record_present": true,
+        "capture_hash_match": true,
+        "camera_adjusted_by_capture": null,
+        "captured_url": null,
+        "note": "Leitor após abrir conteúdo atual sintético. A mensagem distingue esse conteúdo da revisão registrada; o nome do arquivo de captura não implica primeira chegada ao Atlas.",
+        "aceite": {
+          "study": "Evidência integrante do estudo concluído",
+          "implementation": "Proposta; não implementada nesta rodada",
+          "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+        },
+        "personallyInspectedInR2": true,
+        "reusedExistingCapture": true,
+        "newCaptureThisReview": false,
+        "hashRecheckedInR2": true
+      },
+      {
+        "id": "E14",
+        "title": "Novo alvo B com prévia A preservada",
+        "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+        "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+        "filename": "atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+        "sha256": "e74d388b289e31a1164e92a8dc5e821700237aa988b69276f46f803f3d756b75",
+        "bytes": 233797,
+        "dimensions": {
+          "width": 1024,
+          "height": 900
+        },
+        "theme": "light",
+        "run": 47546185469,
+        "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+        "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+        "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+        "fixture": "synthetic-ui-fixture",
+        "fixture_provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "localePreference": "br",
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+        },
+        "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+        "capture_record_present": true,
+        "capture_hash_match": true,
+        "camera_adjusted_by_capture": false,
+        "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head",
+        "note": "O alvo atlas.tsx aparece junto de Reabrir prévia depois da preparação de atlas-route.ts. A identidade da prévia permanece preservada.",
+        "aceite": {
+          "study": "Evidência integrante do estudo concluído",
+          "implementation": "Proposta; não implementada nesta rodada",
+          "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+        },
+        "personallyInspectedInR2": true,
+        "reusedExistingCapture": true,
+        "newCaptureThisReview": false,
+        "hashRecheckedInR2": true
+      },
+      {
+        "id": "E15",
+        "title": "Prévia A reaberta",
+        "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+        "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+        "filename": "atlas-ux-study-11-reopened-original-draft-A-1024.png",
+        "sha256": "30f52d180722029f84acdbae8f781a75512d40abd0293b686aee2757d6be150d",
+        "bytes": 218945,
+        "dimensions": {
+          "width": 1024,
+          "height": 900
+        },
+        "theme": "light",
+        "run": 47546185469,
+        "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47546185469",
+        "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+        "capture_snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+        "fixture": "synthetic-ui-fixture",
+        "fixture_provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "localePreference": "br",
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+        },
+        "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-1024.json",
+        "capture_record_present": true,
+        "capture_hash_match": true,
+        "camera_adjusted_by_capture": false,
+        "captured_url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&surface=map&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=synthetic-ui-manifest-head&preparationOpen=1",
+        "note": "A prévia de atlas-route.ts é reaberta enquanto o cabeçalho continua mostrando atlas.tsx como alvo. O achado é de clareza da ação, não de corrupção da prévia.",
+        "aceite": {
+          "study": "Evidência integrante do estudo concluído",
+          "implementation": "Proposta; não implementada nesta rodada",
+          "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+        },
+        "personallyInspectedInR2": true,
+        "reusedExistingCapture": true,
+        "newCaptureThisReview": false,
+        "hashRecheckedInR2": true
+      },
+      {
+        "id": "E22",
+        "title": "Leitura do objeto · tema escuro · 390 px",
+        "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+        "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+        "filename": "atlas-v2-map-refinement-object-first-reading-390-dark.png",
+        "sha256": "9ff07d9a3a4c41a60f598df283e8754ce74d515f3ed7a1d7375ecc19614a72f1",
+        "bytes": 60588,
+        "dimensions": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "dark",
+        "run": 47545637532,
+        "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47545637532",
+        "product_source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+        "capture_snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+        "fixture": "synthetic-ui-fixture",
+        "fixture_provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "localePreference": "br",
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "60c333f9257e60a07e452dcbb2cd969895f5b88a2bec7a3739f00aeacb2713fa"
+        },
+        "capture_manifest_path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+        "capture_record_present": false,
+        "capture_hash_match": null,
+        "camera_adjusted_by_capture": null,
+        "captured_url": null,
+        "note": "Leitura de atlas-route.ts cobrindo grande parte da área do mapa no tema escuro. A câmera não está visível; não se transfere a escala do suplemento claro para esta imagem.",
+        "aceite": {
+          "study": "Evidência integrante do estudo concluído",
+          "implementation": "Proposta; não implementada nesta rodada",
+          "visual_owner_approval": "Não concedido por esta captura ou pelo relatório"
+        },
+        "personallyInspectedInR2": true,
+        "reusedExistingCapture": true,
+        "newCaptureThisReview": false,
+        "hashRecheckedInR2": true
+      }
+    ],
+    "sources": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+        "blobSha": "df9f6f8f4f1fa7efe558d2df7eab544af3ef1a7e",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+        "lines": 146,
+        "localRawSha256": "22bc0723fd6382aa2a2f3d9ae99dd4c75efc0eb38233148e6b9539cce116a39b",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "df9f6f8f4f1fa7efe558d2df7eab544af3ef1a7e"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "blobSha": "0c7e1da95cdcd1d900d1e62184563c2b81cac9f4",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "lines": 887,
+        "localRawSha256": "68f15c5e8417ee362658f9329e1a83a3b89855a1f7dcfe30952eb2d9b682b482",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "0c7e1da95cdcd1d900d1e62184563c2b81cac9f4"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "blobSha": "7bf55f2a331b102004d51c7e562831d3f6ab27c6",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+        "lines": 450,
+        "localRawSha256": "d998528d5e55994696ae6aff01d60a2b175d6a2296d313c7431d8fa96185f338",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "7bf55f2a331b102004d51c7e562831d3f6ab27c6"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "blobSha": "cdd3e2ffe46283812d8eab6a0f698dd779a33315",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "lines": 848,
+        "localRawSha256": "57ec12260533a937d42823ba463899a538244f3b8cffc610d6bd922f47a84586",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "cdd3e2ffe46283812d8eab6a0f698dd779a33315"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "blobSha": "5582f0425fbaa943099968cb97331366df33f4a6",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "lines": 191,
+        "localRawSha256": "f07e20551d93f9e19b1fbf4679fd666d18af7b724af014553c78babfc585cbaa",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "5582f0425fbaa943099968cb97331366df33f4a6"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "blobSha": "c2d560defb61811b6fb12066be605cb1c73fbf34",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "lines": 656,
+        "localRawSha256": "6ecfd9a8b715e1a7529b97336559eda2c055b08931b3d457d84da75a1b284547",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "c2d560defb61811b6fb12066be605cb1c73fbf34"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+        "blobSha": "830f9665c9efbaf3d6997d78cd5b37dd599c4488",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+        "lines": 154,
+        "localRawSha256": "90afdd96b95236636238c708c99c64ef522cc59fa10291d562c2a175c0b40a51",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "830f9665c9efbaf3d6997d78cd5b37dd599c4488"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+        "blobSha": "c42a99f5b59a90e7809afc0c68e8952d2dc9b4df",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.tsx",
+        "lines": 633,
+        "localRawSha256": "ff4ade951d723eaab8da72321c449279c51475d2606c7ee9914d95500b9ea1ee",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "c42a99f5b59a90e7809afc0c68e8952d2dc9b4df"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "blobSha": "896347eec842efdb95b5e260c480cda2ccafba0d",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "lines": 742,
+        "localRawSha256": "1f9be12fbaa54c9779224f49a61af9ae89f0cd48e0e24eea2554e02b7a213f80",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "896347eec842efdb95b5e260c480cda2ccafba0d"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+        "blobSha": "8eb27a641e79b23e247fa8ece15b2063840f64af",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+        "lines": 186,
+        "localRawSha256": "1a14303f92ef7869f2c6352de8b4c1a162c30feb5365bf0d560797e9671a5581",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "8eb27a641e79b23e247fa8ece15b2063840f64af"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+        "blobSha": "f1d4a87027a2fbb20f4273f24ce6eb3e7a196c8c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+        "lines": 119,
+        "localRawSha256": "cd98bf02ac7c60f065f59bc1c424cd058e237719057b052f45e55e520a9c8e52",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "f1d4a87027a2fbb20f4273f24ce6eb3e7a196c8c"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "blobSha": "a84c1ced9a712fdf6b3e1cf78bc26971199c1f3a",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "lines": 965,
+        "localRawSha256": "2d98de61e7ef6664a7ca634f0b5f0571ee7c3aa946ec2ea208a6ca17625c656c",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "a84c1ced9a712fdf6b3e1cf78bc26971199c1f3a"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+        "blobSha": "0fcdcd6c05900f6515f30e0660f6d04e5881cba5",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+        "lines": 172,
+        "localRawSha256": "3741de77d1d29ab89c5b9f56baa1e9fe29de1f77590ace2aee2fe5a34b965079",
+        "verification": "Git blob matches exact source after excluding one trailing LF added by local connector export; source file unmodified",
+        "verifiedGitBlob": "0fcdcd6c05900f6515f30e0660f6d04e5881cba5"
+      }
+    ],
+    "notClaims": [
+      "capturas novas",
+      "validação de usabilidade humana",
+      "melhoria de velocidade",
+      "cobertura completa do corpus",
+      "conformidade WCAG geral",
+      "produto implementado ou aprovado"
+    ]
+  },
+  "taskContracts": [
+    {
+      "id": "T1",
+      "title": "Entender uma área desconhecida",
+      "contractMarkdown": "**Pergunta de entrada:** “O que existe aqui, por onde começo e como esta área se relaciona com o restante?” A pessoa pode chegar pela Biblioteca, um link de objeto, a busca ou o mapa. Não exigir uma visita prévia à Visão geral.\n\n**Sequência útil:** reconhecer escopo e leitura → localizar um objeto promissor → ler o que se sabe → seguir uma relação ou explorar o conteúdo → retornar ao mesmo ponto. O mapa oferece estrutura; a Lista oferece varredura textual; o leitor oferece significado e proveniência. Trocar de representação preserva a mesma investigação.\n\nO primeiro bloco precisa dizer qual área está aberta, se os objetos pertencem a ela ou atravessam sua fronteira e qual informação está disponível. Uma finalidade existente pode contextualizar a área. Quando ela não existe, usar uma ausência concisa e uma ação concreta para examinar a fonte. Não gerar uma explicação arquitetural a partir de nomes de arquivos nem preencher o espaço com uma frase que pareça documentada.\n\nNo leitor de objeto, a ordem recomendada é: nome e trecho de caminho suficiente para distinguir → finalidade ou ausência → fonte que permite aprofundar → relações relevantes → responsabilidades e demais registros. A ordem não é um dogma: uma entrada explícita por Responsabilidades leva diretamente à informação correspondente. Uma visita ao objeto pela busca não deve começar por “usar como alvo”.\n\n**Condição de conclusão:** a pessoa consegue apontar um objeto de interesse, explicar de onde veio seu entendimento e continuar ou voltar sem repetir a busca. A interface não promete que ela compreendeu toda a arquitetura.\n\n**Caso difícil:** cinco `index.ts`, quase nenhuma finalidade e objetos externos. O caminho distintivo deve estar visível; “externo ao escopo” deve acompanhar o objeto pertinente; ausência de descrição não pode criar cinco cartões altos quase vazios. A Lista pode usar duas linhas sem inventar colunas que só aparecem em conteúdo ideal.",
+      "status": "proposed",
+      "executedThisReview": false
+    },
+    {
+      "id": "T2",
+      "title": "Investigar uma mudança e suas dependências",
+      "contractMarkdown": "Há duas perguntas diferentes: **“Quem depende de X nesta leitura?”** e **“O que mudou entre base e head?”** Elas podem fazer parte da mesma investigação, mas uma consulta de dependentes não é uma comparação de revisões. O código atual já possui operações diferentes; a composição deve preservar essa diferença. [S7, S8]\n\nAo partir de X, a ação “Ver dependentes” conduz a uma pergunta identificada por X, direção, escopo e leitura. Quando houver limite de profundidade, paginação ou cobertura parcial, a resposta mostra esse alcance junto de sua conclusão. “Nenhum dependente encontrado nesta leitura” não pode virar “sem impacto”. As relações desenhadas no canvas também representam o conjunto carregado, não uma prova de inexistência fora dele.\n\nNa comparação, base, head e escopo ficam associados ao **resultado executado**. Alterar os campos prepara uma próxima execução; não rebatiza a resposta anterior. Se um resultado permanecer visível durante a edição, uma indicação curta separa “resultado de…” de “parâmetros da próxima comparação”. Nenhum gráfico ou total pode parecer recalculado antes da execução.\n\n**Sequência útil:** identificar X ou revisões → executar pergunta explícita → examinar resultado e limites → abrir um objeto ou evidência do resultado → voltar ao mesmo resultado. O retorno precisa guardar a identidade da execução, não somente os campos atualmente preenchidos.\n\n**Condição de conclusão:** a pessoa identifica os elementos encontrados e os limites da investigação, sem inferir garantia de impacto completo. Preparar uma entrega é uma decisão posterior, com conteúdo efetivo revisado.\n\n**Caso difícil:** a leitura do workspace muda enquanto o resultado antigo está aberto. Manter o resultado vinculado à leitura original, anunciar sua diferença e oferecer uma nova execução explícita. O produto já mantém identidade de execução e distingue resultado histórico; o R2 precisa proteger esse comportamento, não substituí-lo por uma aparência de atualização automática. [S7]",
+      "status": "proposed",
+      "executedThisReview": false
+    },
+    {
+      "id": "T3",
+      "title": "Verificar uma afirmação e preparar contexto",
+      "contractMarkdown": "**Pergunta de entrada:** “Em que esta afirmação se apoia, e o que outra sessão receberá?” São duas decisões conectadas, mas não equivalentes.\n\nA leitura de afirmação deve começar pela afirmação, seguida de seu estado de prova e da ação de examinar a evidência. Autoridade, atualização da fonte, estado de autoria e prova continuam independentes. Uma aparência discreta pode reduzir o peso gráfico da ficha; não pode colapsar as quatro dimensões num selo “verificado”. A responsabilidade declarada também não concede permissão de escrita. [S5, S6]\n\nAo abrir a fonte, manter a referência registrada e sua leitura. Se o recurso disponível for o arquivo atual, identificá-lo como atual junto do conteúdo. O retorno “Voltar à afirmação” leva à afirmação e leitura originais, inclusive à posição anterior. A fonte atual não substitui silenciosamente a referência histórica. [S6]\n\nHá uma lacuna relevante do R1: o input atual de preparação de contexto contém `kind`, `scope`, `member` e `expectedManifestId`; não há nesse input seleção explícita da afirmação aberta nem do resultado atualmente examinado. Isso não prova que o conteúdo nunca aparecerá no prompt gerado, mas impede prometer que foi incluído por ter sido lido. O destinatário começa como `backend`, pode ser escolhido antes da prévia e é conservado na restauração. [S9, S10]\n\n**Sequência útil:** ler afirmação → examinar evidência → voltar → escolher alvo para preparar → revisar a prévia efetiva, destinatário, leitura e limitações → usar a operação existente. A interface não deve marcar a investigação anterior como “adicionada ao contexto” sem um vínculo real no produto.\n\nA revisão deve facilitar o acesso ao prompt efetivo, já disponível no painel atual. Título da prévia e destinatário pertencem ao primeiro bloco. Um trecho literal do conteúdo ou uma ação proeminente “Revisar conteúdo” pode dar continuidade; um resumo inventado não. Digests e identificadores completos ficam acessíveis para auditoria sem ocupar a primeira leitura. O status de preparação e as etapas não devem empurrar o objeto da revisão para baixo da dobra em todas as composições. [S10]\n\n**Condição de conclusão:** a pessoa sabe o que foi e o que não foi verificado, reconhece o alvo/destinatário/leitura da prévia e consegue inspecionar o conteúdo que será entregue. Uma prévia pronta para revisão não equivale a conteúdo revisado ou operação concluída.",
+      "status": "proposed",
+      "executedThisReview": false
+    }
+  ],
+  "r1Challenges": [
+    {
+      "Decisão do R1": "Clique, Enter e Espaço abrem a mesma leitura",
+      "Lacuna ou custo não resolvido": "Se toda ativação enviar foco ao título, cada leitura interrompe a varredura por setas. O código já diferencia foco estreito de inspeção explícita.",
+      "Decisão proposta no R2": "Mesmo resultado semântico, foco adequado à composição e à origem. Desktop mantém foco no objeto; leitura estreita recebe foco."
+    },
+    {
+      "Decisão do R1": "“Voltar” preserva o contexto",
+      "Lacuna ou custo não resolvido": "Não especifica histórico após ativar dez objetos nem distingue retorno local de Browser Back. `onSelect` usa navegação normal, enquanto busca usa replace.",
+      "Decisão proposta no R2": "Coalescer trocas de objeto na mesma exploração; manter passos semânticos de evidência. Retorno local usa origem explícita. É mudança proposta, ainda não implementada."
+    },
+    {
+      "Decisão do R1": "Finalidade primeiro",
+      "Lacuna ou custo não resolvido": "O corpus nativo não oferece finalidade para grande parte dos objetos. A hierarquia pode transformar ausência em protagonista.",
+      "Decisão proposta no R2": "Ausência curta e neutra; caminho, relações e fonte sustentam a leitura. Não inventar significado para preencher cartões."
+    },
+    {
+      "Decisão do R1": "Mapa e Lista compartilham leitura",
+      "Lacuna ou custo não resolvido": "Mesma leitura não justifica a mesma geometria. A Lista atual não oferece varredura textual.",
+      "Decisão proposta no R2": "Lista usa linhas e largura útil; Mapa mantém topologia. Estado e identidade são compartilhados, composição não."
+    },
+    {
+      "Decisão do R1": "Uma superfície estreita",
+      "Lacuna ou custo não resolvido": "Ainda permite implementar overlay, página ou diálogo com contratos incompatíveis.",
+      "Decisão proposta no R2": "Escolher substituição da área principal neste incremento; shell permanece disponível e o explorador anterior fica fora da navegação."
+    },
+    {
+      "Decisão do R1": "Câmera não encolhe ao abrir",
+      "Lacuna ou custo não resolvido": "Falta separar “revelar seleção”, “enquadrar conjunto” e “restaurar ponto de trabalho”.",
+      "Decisão proposta no R2": "Pan mínimo para revelar; fit apenas explícito; retorno respeita última câmera deliberada."
+    },
+    {
+      "Decisão do R1": "Preparar após investigar",
+      "Lacuna ou custo não resolvido": "Proximidade narrativa pode sugerir que a investigação foi incluída no prompt.",
+      "Decisão proposta no R2": "Prévia ancorada no conteúdo efetivo. Inclusão explícita de afirmações/resultados seria evolução de produto própria."
+    },
+    {
+      "Decisão do R1": "Reabrir A ao lado do alvo B recebe rótulo correto",
+      "Lacuna ou custo não resolvido": "Corrige ambiguidade, mas ainda pode deixar duas ações equivalentes disputando toda tela.",
+      "Decisão proposta no R2": "Ação primária conforme a tarefa. Continuação de A tem nome e status; preparar B permanece explícito sem parecer retarget de A."
+    },
+    {
+      "Decisão do R1": "Escopo, leitura e alvo são independentes",
+      "Lacuna ou custo não resolvido": "`enterScope` conserva o alvo apenas se `prepare` existir; antes disso, escreve o novo escopo como alvo, mesmo após uma escolha explícita.",
+      "Decisão proposta no R2": "Distinguir alvo padrão da área e alvo escolhido pela pessoa; entrar numa pasta não sobrescreve a escolha explícita. Achado de código, sem nova captura."
+    }
+  ],
+  "stateModel": {
+    "status": "semantic contract; does not require new parallel store or exposing every field",
+    "identities": [
+      {
+        "Identidade": "Lugar de exploração",
+        "Fonte de verdade": "Projeto, escopo e leitura do workspace",
+        "O que pode mudar sem alterá-la": "Foco, câmera, leitor, representação"
+      },
+      {
+        "Identidade": "Objeto lido",
+        "Fonte de verdade": "ID completo do objeto + leitura que o sustenta",
+        "O que pode mudar sem alterá-la": "Foco em outro nó, alvo da preparação"
+      },
+      {
+        "Identidade": "Foco de teclado",
+        "Fonte de verdade": "Elemento ativo e âncora de restauração",
+        "O que pode mudar sem alterá-la": "Objeto lido permanece o mesmo até ativação"
+      },
+      {
+        "Identidade": "Relação lida",
+        "Fonte de verdade": "ID, origem, destino, tipo e leitura",
+        "O que pode mudar sem alterá-la": "Realce visual não muda direção nem identidade"
+      },
+      {
+        "Identidade": "Afirmação/fonte",
+        "Fonte de verdade": "Chave/referência + manifest/revisão originais",
+        "O que pode mudar sem alterá-la": "Leitura opcional do arquivo atual é um conteúdo adicional identificado"
+      },
+      {
+        "Identidade": "Pergunta em edição",
+        "Fonte de verdade": "Modo, escopo, texto, revisões/profundidade conforme operação",
+        "O que pode mudar sem alterá-la": "Resultado anterior continua com sua identidade executada"
+      },
+      {
+        "Identidade": "Resposta executada",
+        "Fonte de verdade": "Execution/comparison/saved ID + parâmetros executados + leitura",
+        "O que pode mudar sem alterá-la": "Editar formulário não altera a resposta"
+      },
+      {
+        "Identidade": "Próximo alvo",
+        "Fonte de verdade": "ID explicitamente escolhido",
+        "O que pode mudar sem alterá-la": "Objeto inspecionado e prévia existente"
+      },
+      {
+        "Identidade": "Prévia/operação",
+        "Fonte de verdade": "Input efetivo, destinatário, manifest, digest, operação/recibo",
+        "O que pode mudar sem alterá-la": "Fechar painel ou explorar B não retargeta A"
+      },
+      {
+        "Identidade": "Ponto de trabalho",
+        "Fonte de verdade": "Representação, filtro, página, scroll/câmera e âncora de foco por contexto",
+        "O que pode mudar sem alterá-la": "Leitor pode abrir sem destruir esse ponto"
+      }
+    ]
+  },
+  "transitionContracts": [
+    {
+      "Ação e origem": "Clique/Enter/Espaço no objeto em Mapa, Lista ou busca; composição ampla",
+      "Leitura/dados": "Abre/atualiza leitor do objeto; não entra no escopo nem muda alvo",
+      "Foco": "Permanece no objeto acionado. Uma entrada explícita ao leitor e a ordem de Tab permitem alcançá-lo sem percorrer todos os nós",
+      "Câmera/rolagem": "Preserva escala e posições. Revela o objeto com pan mínimo somente se encoberto",
+      "id": "TR01",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Mesma ação; composição estreita",
+      "Leitura/dados": "Mesma identidade/conteúdo em área principal exclusiva de leitura",
+      "Foco": "Título do leitor; explorador anterior oculto/inert e fora da árvore acessível",
+      "Câmera/rolagem": "Ponto anterior armazenado; não refaz fit atrás do leitor",
+      "id": "TR02",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Setas no conjunto de objetos",
+      "Leitura/dados": "Move foco; não troca leitor, alvo ou escopo",
+      "Foco": "Novo objeto focalizado; anúncio conciso de sua identidade",
+      "Câmera/rolagem": "Revelação mínima do foco, sem autoativação",
+      "id": "TR03",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Reativar objeto já lido",
+      "Leitura/dados": "Mantém identidade, aba e conteúdo",
+      "Foco": "Mantém foco da ação; não o rouba após resposta assíncrona",
+      "Câmera/rolagem": "Preserva scroll do leitor e câmera",
+      "id": "TR04",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Ativar B quando A está aberto",
+      "Leitura/dados": "Cabeçalho e conteúdo mudam juntos para B; se necessário, loading identificado como B",
+      "Foco": "Política ampla/estreita acima",
+      "Câmera/rolagem": "Scroll do novo objeto começa no bloco principal; ao voltar a A por retorno preservado, restaura seu ponto",
+      "id": "TR05",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "“Explorar conteúdo” de diretório",
+      "Leitura/dados": "Entra no escopo indicado, fecha leitura de objeto incompatível",
+      "Foco": "Cabeçalho do novo escopo; primeiro nó não é ativado automaticamente",
+      "Câmera/rolagem": "Recupera ponto desse contexto se existente; caso contrário, enquadramento inicial legível",
+      "id": "TR06",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Ativar relação",
+      "Leitura/dados": "Lê relação e seus endpoints, sem rebatizar escopo ou alvo",
+      "Foco": "Teclado chega ao leitor explicitamente; ponteiro amplo conserva a possibilidade de continuar explorando",
+      "Câmera/rolagem": "Revela endpoints se couberem sem encolher; se não, oferece enquadramento explícito",
+      "id": "TR07",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Abrir afirmação/fonte a partir de leitura",
+      "Leitura/dados": "Nova camada semântica conserva identidade da origem",
+      "Foco": "Título da nova leitura, porque houve intenção explícita de entrar no detalhe",
+      "Câmera/rolagem": "Preserva ponto do pai e usa largura apropriada ao conteúdo",
+      "id": "TR08",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Voltar de fonte",
+      "Leitura/dados": "Reconstitui afirmação/objeto de origem e sua leitura exata",
+      "Foco": "Acionador original se disponível; fallback no título do pai",
+      "Câmera/rolagem": "Restaura posição do pai; não retorna genericamente ao canvas",
+      "id": "TR09",
+      "status": "proposed-not-implemented"
+    },
+    {
+      "Ação e origem": "Voltar/fechar leitor principal",
+      "Leitura/dados": "Retorna ao explorador pertinente",
+      "Foco": "Último objeto acionado nesse explorador; fallback no título se saiu do conjunto",
+      "Câmera/rolagem": "Restaura ponto compatível; última câmera deliberada prevalece",
+      "id": "TR10",
+      "status": "proposed-not-implemented"
+    }
+  ],
+  "additionalInputAndResponsiveContracts": " o tap tem a mesma intenção da ativação principal. Um arraste concluído do canvas não pode produzir uma leitura por um clique residual. A ação de entrar em conteúdo continua visível; duplo clique/tap não é o único caminho. **Escape:** encerra primeiro a camada transitória mais próxima, como menu; depois o leitor ativo. Não apaga busca, não descarta prévia e não atravessa vários níveis de uma vez.\n\n**Mudança de largura durante uma leitura:** a identidade, aba e scroll permanecem. Se o foco estava no leitor, permanece nele. Se estava no explorador que será ocultado, passa ao título do leitor. Ao ampliar novamente, não salta espontaneamente para o canvas. O breakpoint responde ao espaço útil de composição, não a uma suposição de dispositivo.",
+  "historyPolicy": {
+    "status": "proposed-not-implemented",
+    "firstDirectObjectRead": "push",
+    "subsequentObjectsInSameExplorationEpisode": "replace current reader step; update last activated focus anchor",
+    "semanticEvidenceScopeQueryComparison": "push distinct semantic step",
+    "filterCameraFocusDetailMapListPresentation": "replace or in-memory update; no semantic step",
+    "localReturn": "explicit named origin; never unconditional history.back",
+    "deepLinkWithoutOrigin": "name actual fallback; no invented parent",
+    "tradeoff": "Browser Back no longer revisits every scanned object",
+    "requiredVerification": "Back/Forward plus contextual local returns before implementation acceptance",
+    "contractMarkdown": ": uma proposta deliberada\n\nO código atual usa `replace` para a edição de filtro e navegação normal para seleção de objeto/apresentação. Expandir click→leitor sem resolver essa política pode acrescentar muitas entradas de histórico. [S2, S3]\n\nProposta para o próximo incremento:\n\n1. A primeira ativação de leitura a partir da exploração cria um passo de histórico. Trocas A→B→C no mesmo leitor e explorador substituem esse passo; a âncora de retorno passa a ser o último objeto acionado. A pessoa pode varrer objetos sem dez Back para sair da leitura.\n2. Seguir uma evidência, entrar em escopo ou abrir uma consulta/comparação cria um passo semântico. Fonte e afirmação conservam o pai; não se coalescem com a varredura de objetos.\n3. Digitar filtro, mover câmera/foco, trocar detalhe e alternar Mapa/Lista atualizam apresentação/ponto de trabalho sem acrescentar um passo semântico. A representação escolhida mais recentemente é a que permanece ao fechar a leitura naquele explorador.\n4. Retorno local usa o destino anunciado, não `history.back()` incondicional. Browser Back/Forward percorrem os passos reais definidos acima; não são usados para reconstruir identidade ausente.\n5. Deep link sem origem oferece destino verdadeiro: “Abrir área de X”, por exemplo. Não exibe “Voltar à afirmação” sem conhecer a afirmação. Uma execução expirada informa indisponibilidade e permite executar de novo; não apresenta a nova execução como restauração da antiga.\n\nO custo da coalescência é perder Back individual para cada objeto varrido. A vantagem é tornar Back coerente com etapas de investigação. Este é um contrato proposto, não um defeito já medido no uso humano nem uma implementação pronta. Deve receber verificação dedicada de Back/Forward e retorno local antes de aceite. Não requer uma nova interface de histórico nem um gerenciador de rascunhos."
+  },
+  "taskComposition": [
+    {
+      "Situação": "Explorar área",
+      "Primeiro bloco": "Escopo, propósito disponível, fronteira/cobertura",
+      "Aprofundamento": "Objetos e relações; leitura do selecionado",
+      "Ação pertinente": "Ler, explorar conteúdo, buscar"
+    },
+    {
+      "Situação": "Ler objeto",
+      "Primeiro bloco": "Nome, caminho distintivo, significado disponível",
+      "Aprofundamento": "Fonte, relações, responsabilidades e registros",
+      "Ação pertinente": "Examinar fonte ou seguir relação"
+    },
+    {
+      "Situação": "Investigar dependentes",
+      "Primeiro bloco": "Pergunta + X + resultado executado",
+      "Aprofundamento": "Objetos encontrados, direção e limites",
+      "Ação pertinente": "Abrir objeto, refazer com alcance explícito"
+    },
+    {
+      "Situação": "Comparar revisões",
+      "Primeiro bloco": "Resultado de base→head no escopo",
+      "Aprofundamento": "Diferenças e evidências",
+      "Ação pertinente": "Examinar mudança; executar novos parâmetros"
+    },
+    {
+      "Situação": "Verificar afirmação",
+      "Primeiro bloco": "Afirmação, prova e acesso à evidência",
+      "Aprofundamento": "Autoridade/autoria/atualização, âncora e proveniência",
+      "Ação pertinente": "Examinar evidência, voltar à afirmação"
+    },
+    {
+      "Situação": "Revisar prévia",
+      "Primeiro bloco": "Alvo, destinatário, leitura e conteúdo efetivo",
+      "Aprofundamento": "Limitações e identidades da operação",
+      "Ação pertinente": "Revisar/validar/entregar conforme estado real"
+    }
+  ],
+  "qualityCriteria": [
+    {
+      "id": "Q1",
+      "criterion": "Orientação",
+      "observable": "Escopo, objeto lido, informação útil e retorno contextual reconhecíveis."
+    },
+    {
+      "id": "Q2",
+      "criterion": "Identidade",
+      "observable": "Leitura, objeto, pergunta executada, alvo, prévia e destinatário distinguíveis onde afetam uma decisão."
+    },
+    {
+      "id": "Q3",
+      "criterion": "Continuidade",
+      "observable": "Foco, scroll, execução da pergunta e última câmera deliberada preservados ou restaurados conforme contrato."
+    },
+    {
+      "id": "Q4",
+      "criterion": "Alcance verdadeiro",
+      "observable": "Cobertura e limites acompanham conclusões; arquivo atual não se apresenta como referência histórica."
+    },
+    {
+      "id": "Q5",
+      "criterion": "Hierarquia da tarefa",
+      "observable": "Significado, evidência ou conteúdo efetivo lideram a composição conforme a tarefa; preparação não domina automaticamente toda tela."
+    },
+    {
+      "id": "Q6",
+      "criterion": "Acabamento adversarial",
+      "observable": "Ausência de finalidade, nomes repetidos, caminhos longos, erro e loading conservam uma composição intencional."
+    },
+    {
+      "id": "Q7",
+      "criterion": "Verificação no produto renderizado",
+      "observable": "Foco/seleção/estados distintos além da cor; tipografia, alvos e contraste seguem especificação transversal R2 e são medidos na renderização real."
+    }
+  ],
+  "adversarialScenarios": [
+    {
+      "ID": "X01",
+      "Cenário": "Em 1024, abrir A, mover foco por cinco objetos e ativar B",
+      "Evidência necessária para aceitar": "Setas mantêm A lido; foco permanece visível; ativar B muda título e conteúdo juntos, sem roubar a varredura ampla nem reduzir escala",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X02",
+      "Cenário": "Reativar B após rolar sua aba Fontes",
+      "Evidência necessária para aceitar": "Aba e scroll permanecem; não há nova animação de entrada, requisição perceptível ou fit desnecessário",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X03",
+      "Cenário": "Abrir A→B→C, depois Back/Forward",
+      "Evidência necessária para aceitar": "Um passo de varredura, retorno ao explorador e restauração coerentes com o contrato; passos de evidência não desaparecem",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X04",
+      "Cenário": "Em 390, objeto→afirmação→fonte→retornos",
+      "Evidência necessária para aceitar": "Nenhum foco no canvas oculto; cada retorno nomeia seu pai e restaura a leitura/posição original",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X05",
+      "Cenário": "A leitura muda enquanto uma consulta antiga permanece aberta",
+      "Evidência necessária para aceitar": "Resultado mantém seu manifest e parâmetros; campo editado não muda legenda/números; nova execução recebe identidade própria",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X06",
+      "Cenário": "Nomes repetidos e ausência de finalidade",
+      "Evidência necessária para aceitar": "Objetos distinguíveis sem hover; ausência não domina a tela; fonte e próxima ação continuam identificáveis",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X07",
+      "Cenário": "Dependentes vazios em leitura parcial",
+      "Evidência necessária para aceitar": "Texto limita a conclusão ao alcance; nenhuma formulação “sem impacto” ou selo de segurança indevido",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X08",
+      "Cenário": "Escopo filtrado sem resultado",
+      "Evidência necessária para aceitar": "Busca anuncia o escopo antes e depois; ampliar alcance é ação explícita; limpar/restaurar busca recupera o ponto de trabalho",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X09",
+      "Cenário": "Prévia de A, alvo B, objeto C aberto",
+      "Evidência necessária para aceitar": "As três identidades são reconhecíveis onde influem; continuar A e preparar B não se confundem; C não entra na prévia por associação",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X10",
+      "Cenário": "Fonte histórica indisponível e arquivo atual disponível",
+      "Evidência necessária para aceitar": "Identidade antiga permanece; arquivo atual é nomeado junto do conteúdo; voltar conserva a afirmação original",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X11",
+      "Cenário": "Ajustar grafo denso; abrir leitura; pan deliberado; fechar",
+      "Evidência necessária para aceitar": "Fit explícito pode produzir visão de conjunto; abrir não encolhe; fechar preserva o pan deliberado e oferece recuperação da escala de leitura",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X12",
+      "Cenário": "Resultado/preview chega depois que a pessoa mudou de objeto ou workspace",
+      "Evidência necessária para aceitar": "Resposta tardia não substitui B por A, não altera alvo e não rouba foco; recuperação/erro continuam ligados à operação correta",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X13",
+      "Cenário": "Objeto sai do conjunto por filtro, página ou nova leitura",
+      "Evidência necessária para aceitar": "Não há foco em nó removido; fallback é significativo e visível; a UI explica a indisponibilidade sem substituir identidade silenciosamente",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X14",
+      "Cenário": "Redimensionar amplo→estreito→amplo com leitor rolado",
+      "Evidência necessária para aceitar": "Conteúdo e posição preservados; foco não fica atrás da leitura nem salta ao mapa ao ampliar",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X15",
+      "Cenário": "Preparar após ler uma afirmação específica",
+      "Evidência necessária para aceitar": "Prévia permite examinar o prompt efetivo; a UI não afirma inclusão automática da afirmação sem vínculo real no input/payload",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X16",
+      "Cenário": "Deep link de objeto/fonte/execução sem memória local",
+      "Evidência necessária para aceitar": "Destino de recuperação verdadeiro; nenhuma origem inventada; nova execução/releitura explicitamente diferente da indisponível",
+      "executedThisReview": false
+    },
+    {
+      "ID": "X17",
+      "Cenário": "Escolher alvo A, entrar no escopo B antes de criar prévia; repetir sem alvo escolhido",
+      "Evidência necessária para aceitar": "A escolha explícita A permanece; o alvo padrão pode acompanhar B quando não houve escolha. O texto da ação anuncia o alvo efetivo antes de preparar",
+      "executedThisReview": false
+    }
+  ],
+  "preparationInputFinding": {
+    "currentContextInputFields": [
+      "kind",
+      "scope",
+      "member",
+      "expectedManifestId"
+    ],
+    "initialMember": "backend",
+    "memberSelectableBeforePreview": true,
+    "restoredPreviewKeepsRecipient": true,
+    "explicitSelectedFactInput": false,
+    "explicitCurrentQueryResultInput": false,
+    "qualification": "This absence does not prove the scope-generated prompt lacks the material; reading a fact/result does not prove automatic inclusion. Inspect effective preview prompt.",
+    "sources": [
+      "workspace.tsx 156–181",
+      "host-preparation.tsx 47–84, 513–525, 634–670"
+    ]
+  },
+  "visualConceptEvaluation": {
+    "commonScene": "Illustrative atlas.tsx reader, existing purpose and no active preview",
+    "canCompare": [
+      "orientation",
+      "composition",
+      "reading sequence",
+      "action hierarchy",
+      "map-reader relationship"
+    ],
+    "notExercised": [
+      "target B with preview A",
+      "absent purpose",
+      "duplicate filenames",
+      "source-return history",
+      "async result races",
+      "query execution identity",
+      "narrow focus behavior"
+    ],
+    "questions": [
+      "Em um olhar, a pessoa reconhece escopo, objeto em leitura e a primeira informação útil? Ou encontra primeiro decoração, controles e contadores?",
+      "O mapa mantém uma relação perceptível com o leitor sem que ambos disputem o mesmo peso visual? A área livre ajuda a entender a estrutura ou apenas separa elementos pequenos?",
+      "A finalidade é fácil de ler e tem uma fonte alcançável? A composição sobreviveria à sua ausência sem criar um buraco ou uma falsa descrição?",
+      "A ação mais enfatizada corresponde à leitura atual? “Preparar contexto” monopoliza novamente a hierarquia mesmo antes de a pessoa entender o objeto?",
+      "O caminho apresentado resolve ambiguidade real? O mesmo desenho distingue dois `index.ts` sem hover e sem uma coluna de caminhos quebrados letra a letra?",
+      "A direção das relações é compreensível sem depender de uma legenda distante? O desenho evita usar espessura, glow ou cor como uma falsa medida de importância?",
+      "A cobertura parcial aparece no lugar onde limita uma conclusão, sem virar um alerta genérico que compete sempre com o título?",
+      "O leitor tem espaço para finalidade, fonte e continuação de leitura, ou o primeiro bloco está ocupado por alvo e mecanismos internos?",
+      "A aparência de foco, seleção e ação é suficientemente distinta? Uma imagem bonita de seleção não demonstra foco de teclado; esse estado ainda precisa ser especificado e capturado.",
+      "Em largura estreita, o desenho assume uma superfície de leitura e fornece retorno contextual? Um fragmento decorativo do mapa atrás dela não comprova continuidade de navegação.",
+      "O refinamento continua quando aparece erro, loading ou ausência de evidência? A linguagem visual deixa claro o estado sem transformar limitação em falha moral do usuário?",
+      "Há alguma informação bonita sem fonte de verdade — resumo arquitetural, percentual de confiança, impacto total ou afirmação “incluída no contexto”? Se houver, o conceito precisa corrigir essa promessa antes de ganhar crédito visual."
+    ],
+    "rule": "No average score can compensate wrong identity or unsupported claim with attractive appearance."
+  },
+  "implementationBoundary": {
+    "scope": [
+      "consistent object reading",
+      "focus policy by composition",
+      "legible List",
+      "stable legible camera",
+      "evidence return",
+      "correct preview/result names",
+      "task-related hierarchy"
+    ],
+    "exclude": [
+      "new home",
+      "three permanent zoom modes",
+      "multiple-draft manager",
+      "parallel navigation structure"
+    ],
+    "publicationHandledByParent": true
+  },
+  "limits": "No product implementation, local product runtime/tests, browser session, new capture, timed user study or visual acceptance occurred in this subtask.",
+  "preparationTargetPolicy": {
+    "status": "proposed-not-implemented",
+    "default": "May follow current exploration scope, named before preparing",
+    "explicit": "Persists across scope entry even before preview exists; only explicit change or reset removes it",
+    "preview": "Keeps its original target independently",
+    "currentCodeGap": "enterScope preserves target only when route.query.prepare exists; otherwise sets target to new scope id",
+    "evidence": "state.ts enterScope, exact product commit; no new behavioral capture"
+  },
+  "wideFocusTradeoff": "Keyboard activation currently enters the List inspector; proposed focus retention changes that behavior. Reading entry must be reachable when leaving the object group without traversing all objects. I shortcut is an optional accelerator, never the only route."
+}
