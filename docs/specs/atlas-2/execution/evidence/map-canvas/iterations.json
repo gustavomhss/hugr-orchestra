@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 2,
+  "title": "Atlas Map — iteration receipts V1–V8",
+  "generatedAtUtc": "2026-12-05T16:49:40.719726+00:00",
+  "status": "QUALIFIED_COMPOSED_OWNER_ACCEPTANCE_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "provenance": {
+    "evidenceRoot": "/workspace/scratch/79696ea3bf92/map-canvas-rethink",
+    "detailedV2V3Review": "v2-v3-review.json",
+    "detailedReviewSha256": "ab35c29ac34bf91bceb7140d5e3bd4ec57c0ae188c806f1b93612108fdf8a79d",
+    "method": "Historical negative receipts retained; V6/V7 counts and case identities independently read from raw local Playwright JSON. Source deltas checked with GitHub compare. V8 completion uses the coordinator GitHub receipt and independently read local job log; its artifact ZIP is not downloaded. No local product execution."
+  },
+  "rounds": [
+    {
+      "round": "V1",
+      "source": "d40407649bf9ae54bd8333a5baaf1e2233730b82",
+      "snapshot": "0df74f176be471255fa40a50d45342469d4952ed",
+      "runId": 47535734893,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47535734893",
+      "result": "FAILED",
+      "counts": {
+        "selected": 7,
+        "passed": 6,
+        "failed": 1,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "evidenceRecord": "initial.json",
+      "failure": "Dense scope journey attempted selectOption before opening the newly collapsed Map options menu. The real menu interaction and host heading/back locators were subsequently updated.",
+      "visualReview": {
+        "status": "CONTINUE",
+        "findings": [
+          "Empty pagination shell visible below toolbar in a small scope.",
+          "Standard-purpose text still ellipsized.",
+          "Dense initial camera centered a single disconnected card and left avoidable blank space.",
+          "Footer partially covered by the overlay inspector."
+        ],
+        "limits": "Six completed interaction scenarios and agent image review are not owner visual acceptance."
+      },
+      "types": {
+        "run": 47535738316,
+        "snapshot": "dc1dd5c49f6935806bf92b8d50cb78421dd44c36",
+        "status": "FAIL",
+        "finding": "Four TS2339 errors: impactOrigin && node lookup retained the empty string in Solid Show's inferred child type. Replaced with an explicit undefined fallback."
+      }
+    },
+    {
+      "round": "V2",
+      "source": "a11c664d4cc770a92296ee90573def3c1c43600c",
+      "snapshot": "4fc60ff810bb6a7b06d71571c370472abd430a70",
+      "runId": 47536959142,
+      "result": "FAILED",
+      "counts": {
+        "selected": 74,
+        "passed": 64,
+        "failed": 10,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "evidence": {
+        "basis": "LOCAL_RAW_PLAYWRIGHT_REPORT_AND_ARCHIVED_EVIDENCE",
+        "report": "v2/test-ci-evidence/playwright-runtime.json",
+        "reportSha256": "adc6607c9ab5841ea3b94e24cc85285fa0118bce5d4751c974deb916f14ad894",
+        "detailedReview": "v2-v3-review.json"
+      },
+      "failures": [
+        {
+          "cause": "test_scope_summary",
+          "cases": 1
+        },
+        {
+          "cause": "test_native_explicit_inspection",
+          "cases": 1
+        },
+        {
+          "cause": "product_small_graph_drawer_fit",
+          "cases": 2
+        },
+        {
+          "cause": "test_transformed_title_precision",
+          "cases": 2
+        },
+        {
+          "cause": "product_mobile_fact_panel_height",
+          "cases": 3
+        },
+        {
+          "cause": "product_relation_highlight_priority",
+          "cases": 1
+        }
+      ],
+      "affectedSubset": {
+        "selected": 29,
+        "passed": 19,
+        "failed": 10
+      },
+      "outsideAffectedSubset": {
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "correctionProgress": "Enquadramento do grafo pequeno foi corrigido em V3; as demais correções foram incluídas em V4."
+    },
+    {
+      "round": "V3",
+      "source": "42a8758fb186cb6947e4a9004eacc9bd02f8cceb",
+      "snapshot": "5cf31e9b4656166111d70859c1b5c6b345becb28",
+      "runId": 47537526032,
+      "result": "FAILED",
+      "counts": {
+        "selected": 29,
+        "passed": 21,
+        "failed": 8,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "evidence": {
+        "basis": "LOCAL_RAW_PLAYWRIGHT_REPORT_AND_ARCHIVED_EVIDENCE",
+        "report": "v3/test-ci-evidence/playwright-runtime.json",
+        "reportSha256": "85fe4512355cb18472fd658db460add679e2c10c4e55209146b899c8524455cf",
+        "detailedReview": "v2-v3-review.json",
+        "artifact": {
+          "id": 15940361578,
+          "sha256": "8a97fa170aa8e28090fa854af36ee2e8e3163ac6d49b6565f935534d8d160ace",
+          "digestProvenance": "ROOT_VERIFIED_LOCAL_ZIP",
+          "downloaded": true,
+          "localZipVerified": true
+        }
+      },
+      "failures": [
+        {
+          "cause": "test_scope_summary",
+          "cases": 1
+        },
+        {
+          "cause": "test_native_explicit_inspection",
+          "cases": 1
+        },
+        {
+          "cause": "test_transformed_title_precision",
+          "cases": 2
+        },
+        {
+          "cause": "product_mobile_fact_panel_height",
+          "cases": 3
+        },
+        {
+          "cause": "product_relation_highlight_priority",
+          "cases": 1
+        }
+      ],
+      "correctionProgress": "Os dois journeys 1440/light e 1440/dark passaram integralmente, com guard de fragmentos preservado; quatro cards identificáveis a k=0.7350746268656716. Os oito demais casos mantiveram as falhas indicadas."
+    },
+    {
+      "round": "V4",
+      "source": "36711382e38a7ffa64654fb5073b555fc1944ab9",
+      "snapshot": "2d34af06ce0e733c14fd3ff359eb07b0eb4d0096",
+      "runId": 47538420810,
+      "jobId": 145730980385,
+      "result": "FAILED",
+      "counts": {
+        "selected": 29,
+        "passed": 26,
+        "failed": 3,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "evidence": {
+        "basis": "LOCAL_RAW_PLAYWRIGHT_REPORT_TRACE_PNG_AND_ROOT_RECEIPT",
+        "report": "v4/test-ci-evidence/playwright-runtime.json",
+        "artifact": {
+          "id": 15940731370,
+          "bytes": 219527503,
+          "sha256": "0db776a1da7a15a46398d7c15564e5851b143edd3a83c82b12493946f2778e79",
+          "digestProvenance": "ROOT_VERIFIED_LOCAL_ZIP",
+          "downloaded": true,
+          "localZipVerified": true
+        }
+      },
+      "correctionProgress": "Incluiu os fixes de seletor summary, inspeção explícita, precisão do título, altura do canvas ao abrir fato e prioridade de realce da relação. Os cenários avançaram e expuseram os bloqueios abaixo.",
+      "failures": [
+        {
+          "cause": "native_transformed_primary_precision_and_external_consumer_clipping",
+          "cases": 1,
+          "scenario": "atlas-v2-capture.spec.ts — corpus nativo, iteração 1024/light",
+          "classification": [
+            "TEST_ORACLE_PRECISION",
+            "PRODUCT_DEFECT_MASKED_BY_EARLIER_ASSERTION"
+          ],
+          "observed": "O primary local atlas-route.ts está inteiro, mas ratio:1 recebeu 0.9999997019767761. Essa falha interrompeu o teste antes da verificação do consumidor externo.",
+          "geometry": {
+            "camera": {
+              "k": 0.65,
+              "x": -100.80000000000007,
+              "y": 74.4
+            },
+            "localPrimaryX": [
+              481.04998779296875,
+              635.75
+            ],
+            "externalCardX": [
+              22.79999542236328,
+              178.79999542236328
+            ],
+            "canvasLeft": 82,
+            "externalClippingCssPx": 59.20000457763672
+          },
+          "evidence": [
+            "v4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/test-failed-3.png",
+            "V4 runtime attachment: atlas-explorer-viewport-1024-light"
+          ],
+          "correction": "Substituir somente ratio:1 de cards transformados por card/primary/nome completos, clipping e oclusão a 0.01 CSS px. Corrigir largura/enquadramento contextual do produto para manter o consumidor inteiro. Headings, fatos e controles não transformados preservam seus oráculos.",
+          "validation": "PENDING_V6; a correção numérica isolada não resolve os 59 px de corte real."
+        },
+        {
+          "cause": "mobile_fact_close_returns_focus_behind_restored_drawer",
+          "cases": 2,
+          "scenarios": [
+            "atlas-v2-capture.spec.ts — synthetic 390/light",
+            "atlas-v2-capture.spec.ts — synthetic 390/dark"
+          ],
+          "classification": "PRODUCT_DEFECT",
+          "observed": "Fechar o fato devolve foco a um elemento atrás do drawer restaurado; o guard de foco utilizável reprova.",
+          "correction": "Corrigir workspace-panel-focus.ts para retornar foco ao heading/controle visível do inspetor restaurado. Preservar returnedFocus e a exigência de foco desobstruído.",
+          "validation": "PENDING_V6"
+        }
+      ]
+    },
+    {
+      "round": "V5",
+      "source": "0cb580db655347b6496688f5daf0ff68534ded71",
+      "snapshot": "0075b3cfea3c7345b09e506386c210e3bc449397",
+      "runId": 47538964992,
+      "jobId": 145732665910,
+      "result": "FAILED",
+      "counts": {
+        "selected": 29,
+        "passed": 25,
+        "failed": 4,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "evidence": {
+        "basis": "GITHUB_RECEIPT_PROVIDED_BY_ROOT; ARTIFACT_NOT_DOWNLOADED_AT_CONSOLIDATION",
+        "artifact": {
+          "id": 15940503477,
+          "bytes": 223908115,
+          "sha256": "52eddb55640607573e9e7f85681d3078a6cd83ecec47c8dce357b372649c9442",
+          "digestProvenance": "GITHUB_REPORTED_DIGEST",
+          "downloaded": false,
+          "localZipVerified": false
+        }
+      },
+      "correctionProgress": "Preserva zoom manual ao reabrir o mesmo objeto e acrescenta altura/retorno aos dois first-use existentes. First-use1440 passou com preservação de zoom e altura. O placeholder curto preserva o aria-label completo.",
+      "comparabilityNote": "A passagem de 26 para 25 aprovados inclui uma expectativa nova dentro do first-use390 existente; ela expõe o mesmo defeito de foco já presente nos dois journeys móveis. A seleção continua com29 casos; nenhum foi eliminado.",
+      "confirmedPasses": [
+        {
+          "scenario": "first-use1440",
+          "expectations": [
+            "zoom alterado por Aproximar (+)",
+            "altura estável ao abrir/fechar fato",
+            "k manual preservado ao retornar ao mesmo inspetor"
+          ],
+          "basis": "ROOT_GITHUB_RESULT_RECEIPT"
+        }
+      ],
+      "failures": [
+        {
+          "sameFailureAs": "V4/native_transformed_primary_precision_and_external_consumer_clipping",
+          "cases": 1
+        },
+        {
+          "sameFailureAs": "V4/mobile_fact_close_returns_focus_behind_restored_drawer",
+          "cases": 2
+        },
+        {
+          "cause": "mobile_fact_close_returns_focus_behind_restored_drawer",
+          "cases": 1,
+          "scenario": "atlas-v2-first-use.spec.ts — 390/dark",
+          "classification": "PRODUCT_DEFECT_EXPOSED_BY_EXPANDED_EXISTING_SCENARIO",
+          "observed": "O mesmo first-use agora fecha o fato e verifica retorno ao inspetor; essa cobertura adicional expõe o foco atrás do drawer.",
+          "correction": "Mesmo ajuste do helper de foco móvel previsto para V6, preservando as novas asserções de altura/retorno.",
+          "validation": "PENDING_V6"
+        }
+      ],
+      "otherLanes": {
+        "types": {
+          "runId": 47538968549,
+          "result": "PASS"
+        },
+        "i18n": {
+          "runId": 47538972762,
+          "result": "PASS",
+          "passed": 7,
+          "failed": 0,
+          "expects": 1227
+        }
+      }
+    },
+    {
+      "round": "V6",
+      "source": "f79c8f6de2cabd63fb003569408007a57f6c383a",
+      "snapshot": "b16cc74dd16499553b19f8873b036e37d29c688f",
+      "runId": 47540509744,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47540509744",
+      "result": "FAILED",
+      "counts": {
+        "selected": 74,
+        "passed": 71,
+        "failed": 3,
+        "skipped": 0,
+        "flaky": 0,
+        "retryAttempts": 0
+      },
+      "evidence": {
+        "report": {
+          "localPath": "v6/test-ci-evidence/playwright-runtime.json",
+          "artifactPath": "test-ci-evidence/playwright-runtime.json",
+          "sha256": "0332a731c65c10e1502c485196095d847941e86f794906ed0bb3525765791f95",
+          "basis": "RAW_PLAYWRIGHT_JSON"
+        },
+        "artifact": {
+          "id": 15941790952,
+          "bytes": 231147265,
+          "sha256": "1b327cde2ae674a2c33045c768144455cb9fd745ba71a40ac65b21a79a7158a4",
+          "zipVerified": true
+        }
+      },
+      "outsideAffectedSubset": {
+        "selected": 45,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retryAttempts": 0
+      },
+      "affectedSubset": {
+        "selected": 29,
+        "passed": 26,
+        "failed": 3,
+        "skipped": 0,
+        "flaky": 0,
+        "retryAttempts": 0
+      },
+      "failures": [
+        {
+          "cause": "test_native_focus_expected_old_card_instead_of_restored_inspector",
+          "classification": "TEST_CONTRACT_ADAPTATION",
+          "cases": 1,
+          "testId": "29293f73aac3a65f2e93-06cc109745782f1ed2d8"
+        },
+        {
+          "cause": "test_transformed_primary_exact_intersection_ratio",
+          "classification": "TEST_ORACLE_PRECISION",
+          "cases": 2,
+          "observedRatio": 0.9999998807907104
+        }
+      ],
+      "visualFinding": {
+        "classification": "PRODUCT_DEFECT_NOT_CAUGHT_BY_V6_ASSERTIONS",
+        "scenario": "object-first-reading-1024-light",
+        "observed": "URL entry centered the selected object at 100%, clipping a neighboring name and leaving avoidable blank space. Explicit inspection already had the correct contextual framing.",
+        "correction": "Use the same real object-and-consumer framing during initialization; preserve cache, manual zoom and Focus selection.",
+        "correctionSource": "cda1f22f9cac2e16f551a5a12a841e668805d8ac"
+      },
+      "resolvedSinceV5": [
+        "Mobile fact-panel height and visible focus return.",
+        "Contextual framing and 264 px intermediate inspector keep the native external consumer complete.",
+        "Manual zoom and viewport height survive opening and closing the same fact."
+      ]
+    },
+    {
+      "round": "V7",
+      "source": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+      "snapshot": "a79ee69d232610a71ddc3c9a05cc508ab609903a",
+      "runId": 47542214607,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47542214607",
+      "result": "FAILED",
+      "counts": {
+        "selected": 29,
+        "passed": 28,
+        "failed": 1,
+        "skipped": 0,
+        "flaky": 0,
+        "retryAttempts": 0
+      },
+      "evidence": {
+        "report": {
+          "localPath": "v7/test-ci-evidence/playwright-runtime.json",
+          "artifactPath": "test-ci-evidence/playwright-runtime.json",
+          "sha256": "d47eb29836d92dd3ec6ca878bdf3729c9f2fc204531a5e777c86e65f66008f81",
+          "basis": "RAW_PLAYWRIGHT_JSON"
+        },
+        "artifact": {
+          "id": 15942700092,
+          "sha256": "505de578fa19c63ec157d04cc46b36af3df49ff5ce0d77d9a2f2ed279892aded",
+          "zipVerified": true,
+          "digestProvenance": "ROOT_VERIFIED_LOCAL_ZIP",
+          "bytes": 237343718
+        },
+        "reviewSummary": {
+          "path": "v7/review-summary.json",
+          "sha256": "2fdfc1c999ed9abedb1fa2ad62ddf514d7ee68303d687072c2969df6b57a4851",
+          "rawArtifact": {
+            "path": "v7/artifact.zip",
+            "bytes": 237343718,
+            "sha256": "505de578fa19c63ec157d04cc46b36af3df49ff5ce0d77d9a2f2ed279892aded",
+            "matchesProvidedDigest": true,
+            "verification": "Bytes e SHA256 conferidos localmente nesta extração; conteúdo original preservado."
+          },
+          "report": {
+            "path": "v7/report.json",
+            "sha256": "9ffe4d9689f28335b0e1c89ad6521fa1644ab646e72e53686a138e6c23edd905"
+          },
+          "caseInventory": {
+            "path": "v7/case-inventory.json",
+            "sha256": "7965b7f7d9deae590bd0330bf46808ffefc540c40b8f4ae06d05f7f13f03fe41"
+          },
+          "inlineAttachments": {
+            "count": 65,
+            "contentType": "application/json",
+            "index": {
+              "path": "v7/inline-evidence/index.json",
+              "sha256": "abefd7a10b91bac5e02dce65dc6d7fe59f141eb794ff731027703e67bd1abb56"
+            }
+          },
+          "coverageComparison": {
+            "path": "v7/inline-evidence/coverage-comparison.json",
+            "sha256": "d287740fa3cc4273c4ca14226221e63f82d096251256474cae5d7b21424ab956"
+          }
+        }
+      },
+      "caseSetMatchesV6Affected": true,
+      "failures": [
+        {
+          "cause": "test_native_final_interaction_inventory_count",
+          "classification": "TEST_BOOKKEEPING",
+          "cases": 1,
+          "testId": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+          "expected": 40,
+          "observed": 44,
+          "observedBeforeFailure": "All four native viewport/theme journeys completed their reading, clipping, focus and identity assertions. The final interaction inventory retained the old count before explicit inspection added one action per variant.",
+          "correction": "Expect 44 interactions, documenting eleven actions per variant. No product change or removed observation.",
+          "correctionSource": "3aeb32b463e58a236a5016bc35cb2966367bc976"
+        }
+      ],
+      "visualReview": {
+        "result": "PASS_REVIEWED_SCOPES",
+        "ownerAcceptance": false,
+        "basis": "ROOT_AND_VISUAL_AGENT_REVIEW_OF_V7_PRODUCT_PNGS",
+        "scopes": [
+          "Direct object entry at 1024/light: all four contextual cards and names complete at approximately 65%.",
+          "Native 1024/light and dark: agents, views, atlas-context and atlas-route complete; the prior 59 px external-card cut is gone.",
+          "Intermediate 264 px inspector: title, tabs, counts and actions complete.",
+          "Mobile: search, cards, inspector and external fact panel complete.",
+          "Initial 1440 reviewed by root."
+        ],
+        "limits": [
+          "Metadata is smaller at 65%.",
+          "More distant native branches can remain behind the inspector; contextual readability does not mean the entire graph is visible."
+        ]
+      },
+      "postCountGuards": {
+        "automatedAssertionsReached": false,
+        "evidenceAudit": {
+          "kind": "Auditoria de arrays preservados no finally, sem execução do produto ou dos testes",
+          "automatedAssertionsReachedInV7": false,
+          "reason": "A contagem interactions esperava40 e recebeu44 antes destes quatro guards finais.",
+          "observedChecks": {
+            "hasSnapshot200": true,
+            "hasSelectedOwn200": true,
+            "unexpectedHttpResponses": [],
+            "browserPageErrors": []
+          },
+          "httpCount": 20,
+          "httpGroups": [
+            {
+              "method": "GET",
+              "path": "/api/atlas/snapshot",
+              "status": 200,
+              "count": 4
+            },
+            {
+              "method": "GET",
+              "path": "/api/atlas/review",
+              "status": 200,
+              "count": 4
+            },
+            {
+              "method": "GET",
+              "path": "/api/atlas/genesis/knowledge",
+              "status": 501,
+              "count": 4
+            },
+            {
+              "method": "GET",
+              "path": "/api/atlas/own",
+              "status": 200,
+              "count": 4
+            },
+            {
+              "method": "POST",
+              "path": "/api/atlas/workspace/query",
+              "status": 200,
+              "count": 4
+            }
+          ],
+          "errorScope": "browserErrors recebe eventos pageerror. Não comprova ausência de toda mensagem console.error.",
+          "manifest": {
+            "path": "v7/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+            "sha256": "f4f10dd48288172dfc9e8becaecd63949c920e8a81b610bbbf2f296f8aadb88d"
+          }
+        },
+        "guardResultNotInferred": true
+      }
+    },
+    {
+      "round": "V8_REQUEST_REJECTED",
+      "source": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+      "snapshot": "d3d6b72c7667cc04104df9b82402b66b7a05606c",
+      "runId": 47543117204,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543117204",
+      "result": "REQUEST_REJECTED_BEFORE_EXECUTION",
+      "executedTests": 0,
+      "reason": "The test-ci request validator does not accept --grep for this Playwright request. No product test executed.",
+      "correctedRequest": {
+        "runId": 47543453022,
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ]
+      }
+    },
+    {
+      "round": "V8",
+      "source": "3aeb32b463e58a236a5016bc35cb2966367bc976",
+      "productEquivalentTo": "cda1f22f9cac2e16f551a5a12a841e668805d8ac",
+      "snapshot": "ec2115713ac0ba9a14593fb7ba14e0d306b6cba7",
+      "runId": 47543453022,
+      "jobId": 145746681208,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543453022",
+      "result": "PASS",
+      "requestedSpec": "orchestra/atlas-v2-capture.spec.ts",
+      "expectedCases": 7,
+      "newUniqueCoverage": 1,
+      "overlapWithV7Passes": 6,
+      "deltaFromV7": [
+        {
+          "path": "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+          "additions": 2,
+          "deletions": 1,
+          "purpose": "Final native interaction count 40→44 plus explanatory comment."
+        }
+      ],
+      "deltaBasis": "ROOT_RECEIPT_AND_INDEPENDENT_GITHUB_COMPARE",
+      "artifact": {
+        "id": 15943130687,
+        "bytes": 163008168,
+        "sha256": "dca98ad482962793eee7404aef4feeb724c188367537bba49911a5adb86b8f9a",
+        "digestProvenance": "GITHUB_REPORTED_DIGEST_AND_UPLOAD_LOG",
+        "downloaded": false,
+        "zipVerified": false,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543453022/artifacts/15943130687"
+      },
+      "sourceTree": "b8c85f7584a15065862d5c7c1bd3a0a86d0d2a0e",
+      "snapshotTree": "1d1ed4b0cf48d1b25944dea3fd151ae1085ef445",
+      "snapshotDelta": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "additions": 13
+        }
+      ],
+      "snapshotDeltaBasis": "ROOT_VERIFIED_GITHUB_COMPARE",
+      "counts": {
+        "selected": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retryAttempts": 0
+      },
+      "evidence": {
+        "basis": "ROOT_GITHUB_COMPLETION_RECEIPT_AND_INDEPENDENT_LOCAL_JOB_LOG_READ",
+        "receipt": {
+          "path": "v8/receipt.json",
+          "sha256": "b872609197d0d1671166532ad319ac30e9696db40e30a61baf772bea4eea3843"
+        },
+        "jobLog": {
+          "path": "v8/job.log",
+          "sha256": "91eab3a52c82ab676091b9edf1da9f3a08bea965e6d1875d61c076cd056795e6"
+        },
+        "observedCommand": {
+          "workers": 1,
+          "retries": 0,
+          "repeatEach": 1
+        },
+        "observedSummary": "7 passed (4.4m)",
+        "artifact": {
+          "id": 15943130687,
+          "bytes": 163008168,
+          "sha256": "dca98ad482962793eee7404aef4feeb724c188367537bba49911a5adb86b8f9a",
+          "digestProvenance": "GITHUB_REPORTED_DIGEST_AND_UPLOAD_LOG",
+          "downloaded": false,
+          "zipVerified": false,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47543453022/artifacts/15943130687"
+        },
+        "rawPlaywrightReportInspected": false,
+        "limit": "The V8 artifact digest is reported by GitHub/upload logs; its ZIP was not downloaded or independently hashed locally."
+      },
+      "allRequestedCasesCompleted": true,
+      "nativePostCountGuardsReached": true
+    }
+  ],
+  "expectations": {
+    "removed": 0,
+    "skipped": 0,
+    "clippingRelaxed": false,
+    "notes": [
+      "Scenario identities are preserved; actions and focus expectations follow explicit selection/inspection and visible inspector return.",
+      "Only transformed card/name equality uses a 0.01 CSS px tolerance, with full geometry, clipping and occlusion guards retained.",
+      "The initial URL entry now verifies all four contextual cards/names before any corrective input.",
+      "First-use height and manual zoom assertions remain; no scenario skip or retry was used.",
+      "The final native observation count changes 40→44 because explicit inspection adds one recorded action for each of four variants."
+    ]
+  },
+  "historical45": {
+    "baselineSource": "f79c8f6de2cabd63fb003569408007a57f6c383a",
+    "snapshot": "b16cc74dd16499553b19f8873b036e37d29c688f",
+    "runId": 47540509744,
+    "selected": 45,
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retryAttempts": 0,
+    "basis": "V6_RAW_REPORT_EACH_CASE_PASSED_ON_FIRST_ATTEMPT",
+    "caseIds": [
+      "334b202d7884efa02e29-50bc20301b6b00908ea2",
+      "334b202d7884efa02e29-775e0665388de8951d2e",
+      "3f0464bd77256a2e9614-03c3d600a7d782f0f2db",
+      "ae8ef72cd6c7a7b12816-9a5f92d4ae96f8a8c349",
+      "ae8ef72cd6c7a7b12816-a4ca04619de55d00332b",
+      "ae8ef72cd6c7a7b12816-8e5b7f5d5dd22e2d6af4",
+      "ae8ef72cd6c7a7b12816-772cd7b1c75bea89882c",
+      "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+      "c0a261b364f359508d95-9b7a19c0fd1a736334e9",
+      "c0a261b364f359508d95-866ef777b65cbf18bb0c",
+      "c0a261b364f359508d95-1787400aefea7f432d9e",
+      "c0a261b364f359508d95-becd71394074a6ff4936",
+      "54a33da79ce44cffc125-9778c3a8696d5480938d",
+      "ad713359dee72ffed1fe-338848a7c91402e83960",
+      "0128f088e3062dd36ab4-faf631a49b7cf4caca28",
+      "6206a3651fc4308be1fe-c732b69892dc02b31977",
+      "6206a3651fc4308be1fe-aaf215fd99e749b85f26",
+      "ec0125db72492b5683bb-38410acbbbcbc3234130",
+      "ec0125db72492b5683bb-07760dc89f1cdbabc6d0",
+      "ec0125db72492b5683bb-e5e194e59e7286313365",
+      "ec0125db72492b5683bb-0f9a03d9315eebd09cbf",
+      "26dd29af45486992ef33-ba878f3dee4f63e18ca0",
+      "26dd29af45486992ef33-02261d3b553ee039de0c",
+      "3a400157b3fd9e8d9a02-1edcfdb962493809523f",
+      "3a400157b3fd9e8d9a02-0cb983563f9202997144",
+      "4466ec74b6fd6b231d23-539cb7b0bb1ea890eaea",
+      "4466ec74b6fd6b231d23-94d3a68bbcc199d2337c",
+      "4466ec74b6fd6b231d23-18fd50aabfd49d2054a5",
+      "4466ec74b6fd6b231d23-491f69a66d447391cebc",
+      "6afb000081446adac45c-8415402e2a4a6cafb339",
+      "6afb000081446adac45c-6b47959b357d507ecc51",
+      "790eb02234e910a1f0d4-a0823928d3f5fae288f0",
+      "4014e33b4550ce9bd40d-ba2736bee753d761c1a1",
+      "4014e33b4550ce9bd40d-68167e407bfe6fc6c0de",
+      "4014e33b4550ce9bd40d-b642b80d09b79d09e872",
+      "4014e33b4550ce9bd40d-6d1d65344fe356e892a7",
+      "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+      "0c5f7439a1acf3b76f9b-178ca070597f869d6cc1",
+      "0c5f7439a1acf3b76f9b-6b7fa4097b01e1b05a6b",
+      "0b5d9df47da4349cf5b2-9a9ebac654ab214cb4e8",
+      "0b5d9df47da4349cf5b2-6a47cdda6f0adb554579",
+      "bd5e910ff75b7b8f82cb-b46c542e3d2df6b829ee",
+      "0b2d2786529a4513120a-4fa2542f36d393d6aed9",
+      "0b2d2786529a4513120a-a0b795fa0a6e828136a0",
+      "0b2d2786529a4513120a-198364fec3b543f29aef"
+    ],
+    "reuse": "Uses the later V6 broader run instead of the initial V2 reuse plan: 45 outside affected specs from V6 +28 passes from V7 +one native pass from V8. These are74 distinct passing IDs across revisions, not74/74 executed together on one final snapshot."
+  },
+  "v6": {
+    "result": "FAILED",
+    "approved": false,
+    "source": "f79c8f6de2cabd63fb003569408007a57f6c383a",
+    "counts": {
+      "selected": 74,
+      "passed": 71,
+      "failed": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "retryAttempts": 0
+    },
+    "note": "All 45 outside affected specs passed; the full V6 run remains71/74 and its additional initial-framing visual defect was corrected in V7."
+  },
+  "v2V3FailureCatalog": {
+    "test_scope_summary": {
+      "classification": "TEST_CONTRACT_ADAPTATION",
+      "diagnosis": "O seletor descendente de summary no popover do escopo passou a encontrar tanto seu acionador quanto o summary de ReadContext. A falha é de strict mode; não demonstra que a abertura do escopo ou a estabilidade do mundo estejam quebradas.",
+      "correction": "Restringir a scopeDetails.locator(':scope > summary').",
+      "correctionSource": "36711382e38a7ffa64654fb5073b555fc1944ab9"
+    },
+    "test_native_explicit_inspection": {
+      "classification": "TEST_CONTRACT_ADAPTATION",
+      "diagnosis": "Depois de fechar o inspetor, o teste nativo confirma corretamente o foco no primary, mas ainda pressiona Enter e espera reabrir detalhes. No novo contrato, o primary de arquivo apenas seleciona.",
+      "correction": "Usar o atalho explícito i nesse ponto e confirmar também o foco no heading do inspetor.",
+      "correctionSource": "36711382e38a7ffa64654fb5073b555fc1944ab9"
+    },
+    "product_small_graph_drawer_fit": {
+      "classification": "PRODUCT_DEFECT",
+      "diagnosis": "A abertura de uma relação revelava seus extremos, mas mantinha escala/posição que deixavam objetos de contexto parcialmente visíveis sem seus nomes, mesmo havendo espaço para enquadrar o grafo pequeno em escala legível.",
+      "correction": "No reveal automático com drawer, enquadrar o grafo pequeno quando o ajuste cabe com k>=0.65; preservar a escala de uma câmera manual.",
+      "correctionSource": "42a8758fb186cb6947e4a9004eacc9bd02f8cceb"
+    },
+    "test_transformed_title_precision": {
+      "classification": "TEST_ORACLE_PRECISION",
+      "diagnosis": "O título atlas.tsx está inteiro e desobstruído nos PNGs 1024, mas IntersectionObserver produz ratio estável 0.9999996423721313 sob a transformação da câmera. A igualdade exigida por ratio:1 falha por precisão numérica.",
+      "correction": "Substituir apenas essa comparação exata por presença/visibilidade do nome, todos os DOM Range text rects dentro dos clipping ancestors internos/externos e da área descoberta, checagem de oclusão e ausência de overflow no nome. Epsilon geométrico: 0.01 CSS px.",
+      "correctionSource": "36711382e38a7ffa64654fb5073b555fc1944ab9"
+    },
+    "product_mobile_fact_panel_height": {
+      "classification": "PRODUCT_DEFECT",
+      "diagnosis": "Ao abrir um fato no layout móvel, o painel de leitura fica fora da área utilizável. O controller calculava a altura do Map a partir do top já deslocado pelo scroll externo; o Map crescia junto com o scroll e empurrava o painel novamente para fora da leitura.",
+      "correction": "Descontar do cálculo de altura o deslocamento de scroll do contêiner externo, mantendo a altura do Map estável quando o painel empilhado recebe o foco.",
+      "correctionSource": "36711382e38a7ffa64654fb5073b555fc1944ab9"
+    },
+    "product_relation_highlight_priority": {
+      "classification": "PRODUCT_DEFECT",
+      "diagnosis": "Depois de selecionar uma relação específica, outras arestas incidentes ao objeto anteriormente selecionado continuam com a classe selected. A seleção explícita da relação não tinha prioridade sobre o realce por objeto.",
+      "correction": "Quando há selectedRelation, apenas a aresta correspondente recebe selected; o realce de arestas incidentes ao objeto vale quando não há relação selecionada.",
+      "correctionSource": "36711382e38a7ffa64654fb5073b555fc1944ab9"
+    }
+  },
+  "qualificationRecord": "qualification.json",
+  "ownerAcceptance": false,
+  "priorHistorical45Plan": {
+    "baselineSource": "a11c664d4cc770a92296ee90573def3c1c43600c",
+    "runId": 47536959142,
+    "passed": 45,
+    "failed": 0,
+    "basis": "V2_LOCAL_REPORT_FIRST_ATTEMPT",
+    "reuse": "Condicionado à revisão do delta final e à aprovação dos29 afetados e gates pertinentes. Relatar45 históricos +29 no head final; não alegar74/74 executados juntos no head. A decisão detalhada está no v2-v3-review.json."
+  },
+  "finalCoverage": {
+    "qualificationRecord": "qualification.json",
+    "selectedUniqueCases": 74,
+    "passedUniqueCases": 74,
+    "pendingUniqueCases": 0,
+    "singleSnapshot74Of74": false,
+    "components": [
+      {
+        "round": "V6",
+        "uniqueCases": 45,
+        "runId": 47540509744
+      },
+      {
+        "round": "V7",
+        "uniqueCases": 28,
+        "runId": 47542214607
+      },
+      {
+        "round": "V8",
+        "uniqueCases": 1,
+        "runId": 47543453022
+      }
+    ],
+    "v8CaptureCases": 7,
+    "v8OverlapWithV7": 6,
+    "ownerAcceptance": false
+  }
+}
