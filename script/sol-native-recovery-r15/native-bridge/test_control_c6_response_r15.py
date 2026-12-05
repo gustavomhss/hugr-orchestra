@@ -1,10 +1,14 @@
 """Focused regressions for C6 response bindings and its source-derived adapter."""
 import copy
 from pathlib import Path
+import subprocess
+import tempfile
+import types
 import unittest
 from unittest import mock
 
 import bridge_common_r15 as b
+import bridge_guard_r15 as G
 import bridge_control_addendum_r15 as control
 import c6_control_addendum_r15 as adapter
 
@@ -15,6 +19,10 @@ PROOF_SHA = "d" * 64
 SOURCE_SHA = "e" * 64
 PLAN_ID = "evt_maestro_plan_revision_" + "a" * 64
 CATALOG_EVENT = "evt_synthetic_catalog_call"
+
+
+def documentary_validate(readback_raw, bindings, head, tree):
+    return {"result": "PASS", "bindings": bindings, "head": head, "tree": tree}
 
 
 def checked_proof():
@@ -104,6 +112,78 @@ def partial_response(checked, env, *, before_sequence=b.BASELINE, after_parent=N
 
 
 class ControlC6ResponseTests(unittest.TestCase):
+    def test_c6_readback_binding_supplies_the_qualified_reviewer_output_directory(self):
+        checked = checked_proof()
+        fixture = Path(__file__).parents[2] / "sol-v11-transport-materializer-r13" / "qualified"
+        originals = {name: (fixture / name).read_bytes() for name in adapter.SOURCE_PINS}
+        proof_raw = b.encoded({"catalog": b.asset(b.encoded({
+            "call": {"id": "evt_catalog_call"}, "success": {"id": "evt_catalog_success"}}))})
+        env = {"checkControlAddendumProof": mock.Mock(return_value=checked),
+               "controlC6Adapter": adapter,
+               "nativeModules": {"c6_evidence_v5": types.SimpleNamespace(
+                   SOURCE_PINS={name: ("pin", sha) for name, sha in adapter.SOURCE_PINS.items()},
+                   validate_readback=documentary_validate)}}
+
+        result = control.bind_c6_readback(b"synthetic readback", proof_raw, originals,
+                                          adapter.build_c6_adapter(adapter.RUNTIME_HEAD, originals, checked)["metadata"], env)
+
+        self.assertEqual(result["bindings"]["reviewerReadableOutputDirectory"],
+                         b.ROOT + "/data/orchestra/tool-output")
+        self.assertEqual(result["result"], "PASS")
+
+    def test_observe_c6_refuses_changed_attempt_finished_launch_failure_and_nonterminal_without_rerun(self):
+        checked = checked_proof()
+        proof_raw = b.encoded({"currentPrefix": b.asset(b.encoded({"throughSequence": b.BASELINE}))})
+        stage_raw = b.encoded({"schema": "sol-control-addendum-c6-adapter-stage-r15",
+            "sourceManifestSHA256": control.RECOVERED_C6_PRODUCER, "proofSHA256": PROOF_SHA,
+            "nativeInputSubmitted": False, "executionAuthorityCreated": False,
+            "adapterSHA256": "9" * 64, "metadata": {}})
+        launch_raw = b.encoded({"schema": "sol-c6-launch-environment-r14", "executionHost": HOST,
+                                "processBefore": {}, "processAfter": {}, "environment": {}})
+        original_launch_raw = launch_raw
+        cases = ("changed-attempt", "changed-finished", "changed-launch", "failed", "nonterminal")
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                launch_raw = original_launch_raw
+                root = Path(directory)
+                c6 = root / "operator/native-control-addendum-r15/c6"
+                c6.mkdir(parents=True)
+                attempt = {"schema": "sol-control-addendum-c6-attempt-r15", "state": "attempted",
+                    "automaticRetryAllowed": False, "sourceManifestSHA256": control.RECOVERED_C6_PRODUCER,
+                    "controlProofSHA256": PROOF_SHA, "adapterStageSHA256": b.sha(stage_raw),
+                    "launchSHA256": b.sha(launch_raw), "beforeSequence": b.BASELINE,
+                    "executionHost": HOST, "adapterSHA256": "9" * 64}
+                if case == "changed-attempt":
+                    attempt["controlProofSHA256"] = "0" * 64
+                if case == "changed-launch":
+                    launch_raw = b.encoded({"schema": "synthetic-launch", "environment": {"changed": True}})
+                finished = dict(attempt, state="driver-exit-success", returnCode=0)
+                if case == "changed-finished":
+                    finished["sourceManifestSHA256"] = "0" * 64
+                if case == "failed":
+                    finished["state"] = "failed"
+                attempt_raw = b.encoded(attempt)
+                finished_raw = b.encoded(finished)
+                stdout_raw = b.encoded({"readback": str(c6 / "missing-output/readback.json")})
+                for name, raw in (("attempt.json", attempt_raw), ("finished.json", finished_raw),
+                                  ("stdout.private.json", stdout_raw),
+                                  ("stderr.private.log", b"")):
+                    path = c6 / name
+                    path.write_bytes(raw)
+                    path.chmod(0o600)
+                guard = types.SimpleNamespace(regular=G.regular)
+                env = {"checkControlAddendumProof": mock.Mock(return_value=checked), "guard": guard,
+                       "manifestSHA256": SOURCE_SHA, "controlInstalled": True}
+                expected = b.BASELINE + 1 if case == "nonterminal" else b.BASELINE
+                with mock.patch.object(b, "ROOT", str(root)), \
+                     mock.patch.object(control, "RECOVERED_C6_ATTEMPT", b.sha(attempt_raw)), \
+                     mock.patch.object(control, "RECOVERED_C6_FINISHED", b.sha(finished_raw)), \
+                     mock.patch.object(control, "RECOVERED_C6_STDOUT", b.sha(stdout_raw)), \
+                     mock.patch.object(subprocess, "run", side_effect=AssertionError("C6 driver must not rerun")):
+                    with self.assertRaisesRegex(ValueError,
+                            "Actual retained successful attempt and finished evidence required"):
+                        control.observe_c6(proof_raw, stage_raw, launch_raw, root / "transport", env,
+                                           expected=expected)
     def test_rejects_response_from_another_control_source_or_proof(self):
         checked = checked_proof()
         proof_raw, env = response_env(checked)

@@ -5,6 +5,12 @@ source qualification, publication, custody, or permission to execute a phase.
 """
 import bridge_common_r15 as b
 
+RECOVERED_C6_PRODUCER = '6ff29423635bc58cc1b4131526650e8a415d0babf618bacc3a01f199a231e19e'
+RECOVERED_C6_ATTEMPT = '564c4ae61b972b093dcc910dc4b30994e9664a7f7988902748d568c7534cca22'
+RECOVERED_C6_FINISHED = '3f770cc5ab5a158de36db5fc6096757268f7beb48445fc1951c42d50add88790'
+RECOVERED_C6_STDOUT = '22a61ba00d433421ad8ddcf3e0264e941d9c10ec561206bb66e47150d28014fd'
+RECOVERED_C6_READBACK = '81aa69a64f7d8f32518561e334d387808e4f7fc91eb1c87dce7f940084eaeb97'
+
 
 def require_factory_document(actual, expected, initial):
     """Validate a full workflow against factory source and the retained initial draft."""
@@ -879,6 +885,7 @@ def bind_c6_readback(readback_raw, proof_raw, originals, adapter_metadata, env):
                 'revisionHash': checked['revisionHash'], 'contextHash': checked['contextHash'],
                 'catalogAfterSeq': checked['catalogAfterSeq'], 'catalogCallEventID': catalog['call']['id'],
                 'catalogSuccessEventID': catalog['success']['id'], 'c6ReadbackSHA256': b.sha(readback_raw),
+                'reviewerReadableOutputDirectory': b.ROOT + '/data/orchestra/tool-output',
                 'hostRun': host['runID'], 'hostJob': host['jobID'], 'hostAttempt': host['attempt']}
     original = env['nativeModules']['c6_evidence_v5']
     source_pins = copy.deepcopy(original.SOURCE_PINS)
@@ -1048,6 +1055,107 @@ def execute_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
     return response
 
 
+def observe_c6(proof_raw, stage_raw, launch_raw, transport, env, *, expected):
+    """Observe an already successful C6 attempt; never run the driver again."""
+    import json
+    from pathlib import Path
+    root = Path(b.ROOT) / 'operator/native-control-addendum-r15'
+    folder = root / 'c6'
+    guard = env['guard']
+    checked = env['checkControlAddendumProof'](proof_raw)
+    stage = b.parsed(stage_raw)
+    launch = b.parsed(launch_raw)
+    b.need(env.get('controlInstalled') is True
+           and stage.get('schema') == 'sol-control-addendum-c6-adapter-stage-r15'
+           and stage.get('sourceManifestSHA256') == RECOVERED_C6_PRODUCER
+           and stage.get('proofSHA256') == checked['proofSHA256']
+           and stage.get('nativeInputSubmitted') is False and stage.get('executionAuthorityCreated') is False,
+           'Original qualified C6 adapter stage required')
+    attempt_raw = guard.regular(folder / 'attempt.json', mode=0o600)
+    finished_raw = guard.regular(folder / 'finished.json', mode=0o600)
+    stdout_raw = guard.regular(folder / 'stdout.private.json', mode=0o600)
+    guard.regular(folder / 'stderr.private.log', mode=0o600)
+    attempt = b.parsed(attempt_raw)
+    finished = b.parsed(finished_raw)
+    b.need(b.sha(attempt_raw) == RECOVERED_C6_ATTEMPT and b.sha(finished_raw) == RECOVERED_C6_FINISHED
+           and b.sha(stdout_raw) == RECOVERED_C6_STDOUT, 'Only the exact retained successful C6 attempt can be recovered')
+    b.need(not (folder / 'response.json').exists(), 'Existing C6 response requires reconciliation')
+    b.need(attempt_raw == b.encoded(attempt) and finished_raw == b.encoded(finished)
+           and attempt.get('schema') == 'sol-control-addendum-c6-attempt-r15'
+           and attempt.get('state') == 'attempted' and attempt.get('automaticRetryAllowed') is False
+           and attempt.get('sourceManifestSHA256') == RECOVERED_C6_PRODUCER
+           and attempt.get('controlProofSHA256') == checked['proofSHA256']
+           and attempt.get('adapterStageSHA256') == b.sha(stage_raw)
+           and attempt.get('launchSHA256') == b.sha(launch_raw)
+           and attempt.get('beforeSequence') == expected
+           and expected == b.parsed(b.unpack(b.parsed(proof_raw)['currentPrefix']))['throughSequence']
+           and finished.get('state') == 'driver-exit-success' and finished.get('returnCode') == 0
+           and all(finished.get(key) == value for key, value in attempt.items() if key != 'state'),
+           'Actual retained successful attempt and finished evidence required')
+    output = json.loads(stdout_raw)
+    readback_path = Path(output['readback'])
+    b.need(readback_path.name == 'readback.json' and readback_path.parent.parent == root
+           and readback_path.parent.name.startswith('c6-output.') and readback_path.resolve(strict=True) == readback_path,
+           'Actual original C6 output path required')
+    readback = guard.regular(readback_path)
+    b.need(output.get('schema') == 'sol-control-addendum-c6-run-r15' and output.get('result') == 'PASS'
+           and output.get('readbackSHA256') == b.sha(readback) == RECOVERED_C6_READBACK, 'Retained original C6 output differs')
+    adapter = env['controlC6Adapter']
+    fixture = root / 'c6-adapter/modules/maestro/coordination/test/fixture'
+    original_dir = Path(b.ROOT) / 'runtime/modules/maestro/coordination/test/fixture'
+    originals = {name: guard.regular(original_dir / name) for name in adapter.SOURCE_PINS}
+    bundle = adapter.build_c6_adapter(adapter.RUNTIME_HEAD, originals, checked)
+    b.need(adapter.reverse_c6_adapter(bundle) == originals and bundle['metadata'] == stage['metadata']
+           and bundle['adapterSHA256'] == stage['adapterSHA256'] == attempt['adapterSHA256'],
+           'Original derived adapter differs')
+    for name, raw in bundle['files'].items():
+        b.need(guard.regular(fixture / name, mode=0o400) == raw, 'Installed derived fixture changed')
+    rebound = bind_c6_readback(readback, proof_raw, originals, stage['metadata'], env)
+    before = live_guard(proof_raw, transport, env, expected=expected, idle=True, admission=True)
+    b.need(before['credentialCurrent']['process'] == attempt['before']['credentialCurrent']['process'],
+           'Actual process changed since original C6 attempt')
+    process = before['credentialCurrent']['process']
+    identity = {key: process[key] for key in env['launch'].IDENTITY}
+    b.need(type(identity['startTimeTicks']) is int and identity['startTimeTicks'] > 0,
+           'Actual current process start ticks required')
+    identity['startTimeTicks'] = str(identity['startTimeTicks'])
+    env['launch'].validate(launch, identity, checked['executionHost'])
+    archived_plan = env['prepare'].prepare_plan(env['campaign']['raw'], env['manifestSHA256'], env)
+    c2_delivery = env['engine'].c2_delivery(archived_plan, env['nativeModules'], create=False)
+    delivery = stage_c6_delivery(readback_path, folder / 'finished.json', rebound['bindings'],
+                                 bundle['sha256'], expected, env)
+    control_delivery = stage_control_reviewer(proof_raw, env)
+    after = live_guard(proof_raw, transport, env, expected=expected, idle=True, admission=True)
+    response = {'schema': 'sol-control-addendum-c6-response-r15', 'state': 'passed',
+        'executionHost': checked['executionHost'], 'sourceManifestSHA256': env['manifestSHA256'],
+        'controlProofSHA256': checked['proofSHA256'], 'attemptSHA256': b.sha(attempt_raw),
+        'adapterStageSHA256': b.sha(stage_raw), 'adapterSHA256': bundle['adapterSHA256'],
+        'launchSHA256': b.sha(launch_raw), 'parentHead': expected, 'readback': b.asset(readback), 'binding': rebound,
+        'c2Delivery': c2_delivery, 'delivery': b.asset(b.encoded(delivery)), 'finished': b.asset(finished_raw),
+        'controlReviewerDelivery': control_delivery, 'attempt': b.asset(attempt_raw), 'adapterStage': b.asset(stage_raw),
+        'launchEnvironment': b.asset(launch_raw), 'stdout': b.asset(stdout_raw),
+        'originalFixtures': {name: b.asset(raw) for name, raw in originals.items()},
+        'before': before, 'beforeAttempt': attempt['before'], 'after': after,
+        'recoveryObservation': {'schema': 'sol-control-c6-recovery-observation-r15',
+            'producerSourceManifestSHA256': attempt['sourceManifestSHA256'],
+            'observerSourceSHA256': b.sha(env['files']['bridge_control_addendum_r15.py']),
+            'originalBeforeGuardRetained': False, 'beforeIsNewObserverGuard': True,
+            'driverRerun': False, 'attemptOverwritten': False},
+        'executionAuthorityCreated': False, 'nativeInputSubmitted': False}
+    encoded = b.encoded(response)
+    check_c6_response(encoded, proof_raw, env)
+    import os
+    fd = os.open(folder / 'response.json', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(encoded); stream.flush(); os.fsync(stream.fileno())
+    fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    return response
+
+
 def current_qualifier(env):
     """Isolate the exact old qualification checker with one new-generation branch pin."""
     import types
@@ -1081,6 +1189,15 @@ def check_c6_response(response_raw, proof_raw, env):
            'Exact passed new-generation C6 receipt required')
     archived_plan = env['prepare'].prepare_plan(env['campaign']['raw'], env['manifestSHA256'], env)
     env['contract'].check_c2_delivery(value['c2Delivery'], env['prepare'].documentary_plan(archived_plan, env))
+    recovery = value.get('recoveryObservation')
+    if recovery is not None:
+        b.need(recovery.get('schema') == 'sol-control-c6-recovery-observation-r15'
+               and recovery.get('producerSourceManifestSHA256') == RECOVERED_C6_PRODUCER
+               and recovery.get('originalBeforeGuardRetained') is False
+               and recovery.get('beforeIsNewObserverGuard') is True
+               and recovery.get('driverRerun') is False and recovery.get('attemptOverwritten') is False
+               and recovery.get('observerSourceSHA256') == b.sha(env['files']['bridge_control_addendum_r15.py']),
+               'Exact qualified C6 recovery observation required')
     attempt_raw = b.unpack(value['attempt']); attempt = b.parsed(attempt_raw)
     stage_raw = b.unpack(value['adapterStage']); stage = b.parsed(stage_raw)
     launch_raw = b.unpack(value['launchEnvironment']); launch = b.parsed(launch_raw)
@@ -1089,7 +1206,8 @@ def check_c6_response(response_raw, proof_raw, env):
            and value['launchSHA256'] == b.sha(launch_raw)
            and attempt.get('schema') == 'sol-control-addendum-c6-attempt-r15' and attempt.get('state') == 'attempted'
            and attempt.get('automaticRetryAllowed') is False and attempt.get('executionHost') == checked['executionHost']
-           and attempt.get('sourceManifestSHA256') == env['manifestSHA256']
+           and attempt.get('sourceManifestSHA256') == (RECOVERED_C6_PRODUCER if recovery is not None else env['manifestSHA256'])
+           and (recovery is None or b.sha(attempt_raw) == RECOVERED_C6_ATTEMPT)
            and attempt.get('controlProofSHA256') == checked['proofSHA256']
            and attempt.get('adapterStageSHA256') == value['adapterStageSHA256']
            and attempt.get('adapterSHA256') == stage.get('adapterSHA256') == value['adapterSHA256']
@@ -1107,10 +1225,10 @@ def check_c6_response(response_raw, proof_raw, env):
            and launch.get('environmentSHA256') == b.sha(env['launch'].canonical(launch['environment'])),
            'Qualified C6 launch evidence differs')
     guards = (value['before'], value['beforeAttempt'], value['after'])
-    for guard in guards:
+    for index, guard in enumerate(guards):
         b.need(guard.get('schema') == 'sol-native-control-addendum-live-guard-r15'
                and guard.get('executionHost') == checked['executionHost']
-               and guard.get('sourceManifestSHA256') == env['manifestSHA256']
+               and guard.get('sourceManifestSHA256') == (RECOVERED_C6_PRODUCER if recovery is not None and index == 1 else env['manifestSHA256'])
                and guard.get('controlSourceManifestSHA256') == checked['sourceManifestSHA256']
                and guard.get('proofSHA256') == checked['proofSHA256']
                and guard.get('parentHead') == attempt['beforeSequence']
@@ -1128,7 +1246,10 @@ def check_c6_response(response_raw, proof_raw, env):
     rebound = bind_c6_readback(readback, proof_raw, originals, stage['metadata'], env)
     b.need(rebound == value['binding'] and rebound['adapterSHA256'] == value['adapterSHA256'],
            'C6 readback and reversed source adapter differ')
-    finished = b.parsed(b.unpack(value['finished'])); delivery = b.parsed(b.unpack(value['delivery']))
+    finished_raw = b.unpack(value['finished']); finished = b.parsed(finished_raw); delivery = b.parsed(b.unpack(value['delivery']))
+    if recovery is not None:
+        b.need(b.sha(finished_raw) == RECOVERED_C6_FINISHED and b.sha(b.unpack(value['stdout'])) == RECOVERED_C6_STDOUT
+               and b.sha(readback) == RECOVERED_C6_READBACK, 'Exact retained C6 success assets required')
     b.need(finished.get('state') == 'driver-exit-success' and finished.get('returnCode') == 0
            and all(finished.get(key) == item for key, item in attempt.items() if key != 'state')
            and type(finished.get('endedAt')) is str, 'Actual completed C6 attempt differs')

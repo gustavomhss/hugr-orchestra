@@ -365,6 +365,11 @@ def main():
     c6_execute.add_argument('--transport-directory', type=Path, required=True)
     c6_execute.add_argument('--expected-sequence', type=int, required=True)
     c6_execute.add_argument('--out', type=Path, required=True)
+    c6_observe = commands.add_parser('observe-control-c6')
+    input_args(c6_observe, 'campaign', 'control_proof', 'adapter_stage', 'launch_environment')
+    c6_observe.add_argument('--transport-directory', type=Path, required=True)
+    c6_observe.add_argument('--expected-sequence', type=int, required=True)
+    c6_observe.add_argument('--out', type=Path, required=True)
     control_validation = commands.add_parser('prepare-control-validation')
     input_args(control_validation, 'campaign', 'control_proof', 'c6', 'additive_round')
     control_validation.add_argument('--out', type=Path, required=True)
@@ -452,10 +457,10 @@ def main():
     if all(control_dirs):
         configure_control(env, *control_dirs, require_installed=args.command in
                           ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'control-publication', 'stage-control-c6-adapter',
-                           'capture-control-c6-launch', 'execute-control-c6'))
+                           'capture-control-c6-launch', 'execute-control-c6', 'observe-control-c6'))
     b, p = env['common'], env['prepare']
     if args.command in ('run', 'control-inspect', 'control-observe', 'control-authoring', 'control-phase', 'control-publication',
-                        'stage-control-c6-adapter', 'capture-control-c6-launch', 'execute-control-c6'):
+                        'stage-control-c6-adapter', 'capture-control-c6-launch', 'execute-control-c6', 'observe-control-c6'):
         require_installed_sources(env, args.source_dir)
     if args.command in ('prepare-control-publication', 'control-publication'):
         need('checkControlAddendumProof' in env and 'controlPublication' in env,
@@ -517,15 +522,18 @@ def main():
         if value.get('state') == 'response-uncertain':
             raise SystemExit('Observe original attempt; never repeat an uncertain POST')
         return
-    if args.command in ('capture-control-c6-launch', 'execute-control-c6'):
+    if args.command in ('capture-control-c6-launch', 'execute-control-c6', 'observe-control-c6'):
         need('checkControlAddendumProof' in env and 'controlC6Adapter' in env,
              'Qualified control and C6 adapter sources required')
         env['campaign'] = p.campaign(bound(args, 'campaign'), env)
         if args.command == 'capture-control-c6-launch':
             value = env['controlAddendum'].c6_launch(bound(args, 'control_proof'), args.transport_directory,
                                                      env, expected=args.expected_sequence)
-        else:
+        elif args.command == 'execute-control-c6':
             value = env['controlAddendum'].execute_c6(bound(args, 'control_proof'), bound(args, 'adapter_stage'),
+                    bound(args, 'launch_environment'), args.transport_directory, env, expected=args.expected_sequence)
+        else:
+            value = env['controlAddendum'].observe_c6(bound(args, 'control_proof'), bound(args, 'adapter_stage'),
                     bound(args, 'launch_environment'), args.transport_directory, env, expected=args.expected_sequence)
         result = save(args.out, b.encoded(value))
         print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
