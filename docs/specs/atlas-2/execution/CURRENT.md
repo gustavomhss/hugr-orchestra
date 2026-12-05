@@ -4,9 +4,26 @@
 
 O responsável pediu um retrabalho do mapa após rejeitar cortes, bugs e acabamento.
 A [rodada de Map](MAP-REFINEMENT.md) parte do `dev` já integrado pelo PR #1881 e
-está em implementação e qualificação Linux. Ela preserva a conclusão dos 36 achados
-anteriores e trata composição, navegação e legibilidade do mapa em uma nova frente.
-As evidências desta rodada e o aceite visual do responsável têm registros próprios.
+está com implementação e **qualificação Linux concluídas** na fonte
+`48d6e325d01eee0708061049aa24c161a3fdc1b0`. A integração é acompanhada no
+[PR #1883](https://github.com/gustavomhss/hugr-orchestra/pull/1883).
+Ela preserva a conclusão dos 36 achados anteriores e trata composição, navegação
+e legibilidade do mapa em uma nova frente.
+
+O [agregado da qualificação](evidence/map-refinement/qualification.json) cobre
+**67 casos de UI** com atribuição explícita: **10 executados e aprovados em V6**,
+**12 aprovados em V5 e reutilizados** e **45 aprovados em V3 e reutilizados**.
+Não houve nova execução dos 67 casos na fonte final. V4 e V5 tiveram 21 aprovações
+e uma falha em 22 casos; a falha de retorno ao escopo denso foi corrigida em V6,
+cuja rodada de Map passou 10/10. O histórico negativo e os limites de reutilização
+permanecem nos recibos.
+
+Os tipos combinados de sete pacotes e os guards passaram na fonte V6. A rodada V4
+de unidades, paletas e coletor passou **60 testes e 1.509 asserções**, com sete
+arquivos gerados idênticos; seus resultados são reutilizados após as duas mudanças
+de DOM, pois o CSS e os módulos de unidade permaneceram iguais. O aceite visual
+do responsável continua **USER_REJECTED / OPEN**; as capturas e a revisão desta
+rodada têm registros próprios e não concedem esse aceite.
 
 ## Correções dos cinco perfis — C3 → C6 evidências compiladas
 

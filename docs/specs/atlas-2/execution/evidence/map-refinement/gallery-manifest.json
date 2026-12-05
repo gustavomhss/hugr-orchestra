@@ -1,0 +1,182 @@
+{
+  "file": "Atlas-Map-Retrabalho-2026-12-05.html",
+  "bytes": 5302172,
+  "sha256": "d29166119bc26de6190bc773f02d7751db8d8be0f3e5214a431a0abf75aeff97",
+  "images": [
+    {
+      "id": "1440-light",
+      "before": {
+        "source": "b1f2cac94eaba1b99db531561a30b359f8289fe9",
+        "run": 47487017239,
+        "origin": "UI de produção · mesma fixture sintética",
+        "sha256": "a4e694ec2a8bb02b98017a376f4fda98b5322e95696d9ad4595278cf5cb3dbcd",
+        "bytes": 325559
+      },
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "a01dc43cf045efc867384a29e20211ac5aa38a470cf035d31ba7945f3faa9482",
+        "bytes": 334028
+      }
+    },
+    {
+      "id": "1440-dark",
+      "before": {
+        "source": "b1f2cac94eaba1b99db531561a30b359f8289fe9",
+        "run": 47487017239,
+        "origin": "UI de produção · mesma fixture sintética",
+        "sha256": "b79b65b0de75e6b1896338e73133776620a1c87a851cc945f3275ec3a8d09c72",
+        "bytes": 311196
+      },
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "efacd09d8a1dcb924f4ee10baf65e6509f08fa2cb978bb579b10b68fd4e41c5f",
+        "bytes": 316758
+      }
+    },
+    {
+      "id": "1024-light",
+      "before": {
+        "source": "b1f2cac94eaba1b99db531561a30b359f8289fe9",
+        "run": 47487017239,
+        "origin": "UI de produção · mesma fixture sintética",
+        "sha256": "dcce899a3ecd5ba8832cd71fb1985685bf3a44abd2a53c5690fe7c30a8257162",
+        "bytes": 241499
+      },
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "bf0f11d641486efc3fe0b8e2c3429b4449752954a817e336d683260bdd89aa67",
+        "bytes": 232329
+      }
+    },
+    {
+      "id": "390-light",
+      "before": {
+        "source": "b1f2cac94eaba1b99db531561a30b359f8289fe9",
+        "run": 47487017239,
+        "origin": "UI de produção · mesma fixture sintética",
+        "sha256": "dffafd330f5a29fb5b2e635205875452a361d5ecd631f9d5574e14ae3dd3722f",
+        "bytes": 65279
+      },
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "a4e51388b34306daa3b560308d7560d6edd51842514bf2904f67506ea4cddda9",
+        "bytes": 67120
+      }
+    },
+    {
+      "id": "390-dark",
+      "before": {
+        "source": "b1f2cac94eaba1b99db531561a30b359f8289fe9",
+        "run": 47487017239,
+        "origin": "UI de produção · mesma fixture sintética",
+        "sha256": "eec2d67926ce42221fd1620604bd6a71930a983488e834daaa5b6b23e2a86e10",
+        "bytes": 65119
+      },
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "5298044ab774227fde77179e22a18259c64d6a69188a8365e9e7972e6bdfbbc3",
+        "bytes": 66350
+      }
+    },
+    {
+      "id": "relation-desktop",
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "4abb9dee5b6ab2142972e4912d24bea94068fc3de85dcfcad81a19e212ee18d4",
+        "bytes": 339405
+      }
+    },
+    {
+      "id": "relation-1024",
+      "after": {
+        "source": "95691fc0c89f370867216d4e6385aa28cb69f7e5",
+        "run": 47492823103,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "90585761b694f2dcfc4f613f9fadcc771d5e17cb63c1f601fe9357219676d381",
+        "bytes": 235855
+      }
+    },
+    {
+      "id": "mobile-inspection",
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "ae680fddd7a36414c78c92e7ffa2517ba3e804f988d91186fdec673ca2b99518",
+        "bytes": 61271
+      }
+    },
+    {
+      "id": "mobile-return",
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "8eca4321ad286e46f227e37e70e752a9da466ea6c2a105602f216b7618d3a9a4",
+        "bytes": 67429
+      }
+    },
+    {
+      "id": "dense-return",
+      "after": {
+        "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+        "run": 47493447733,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "452de0aac2ef5dc526d1c045d41931c49ad68364175e3c4adb338c273f2214bc",
+        "bytes": 328046
+      }
+    },
+    {
+      "id": "native-map",
+      "after": {
+        "source": "95691fc0c89f370867216d4e6385aa28cb69f7e5",
+        "run": 47492823103,
+        "origin": "UI de produção · corpus de código indexado e isolado",
+        "sha256": "5037815718e780d9ab0174c242c68db72af63546d65352ed62b3cf464628bad3",
+        "bytes": 347712
+      }
+    },
+    {
+      "id": "short-inspector",
+      "after": {
+        "source": "95691fc0c89f370867216d4e6385aa28cb69f7e5",
+        "run": 47492823103,
+        "origin": "UI de produção · corpus de código indexado e isolado",
+        "sha256": "a67bff0cf68d432e20018690756a1dabd3685a6dc5ea5ee2d559042bf4c892d6",
+        "bytes": 252547
+      }
+    },
+    {
+      "id": "short-before-pin",
+      "after": {
+        "source": "95691fc0c89f370867216d4e6385aa28cb69f7e5",
+        "run": 47492823103,
+        "origin": "UI de produção · corpus de código indexado e isolado",
+        "sha256": "15dbd3cc1a42e37498cde540835f068f80ace846d854dc788ccd0e926a97245b",
+        "bytes": 242311
+      }
+    },
+    {
+      "id": "mobile-target",
+      "after": {
+        "source": "95691fc0c89f370867216d4e6385aa28cb69f7e5",
+        "run": 47492823103,
+        "origin": "UI de produção · fixture sintética declarada",
+        "sha256": "8497f7a4c454ebc62dad560c83ade6856e385e11c612171c1595c437670d9432",
+        "bytes": 62911
+      }
+    }
+  ]
+}

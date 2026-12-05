@@ -1,0 +1,2160 @@
+{
+  "schemaVersion": 1,
+  "round": "v1",
+  "source": "8c5b189f912bd3caa448c46e5fc48a73c5e5900e",
+  "snapshot": "b53fa07833fb787ff4cbe1bdeceb7d121694d030",
+  "run": 47487460474,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47487460474",
+  "artifact": {
+    "id": 15918104813,
+    "sha256": "d861208aaeead4f9a3a89120eba19181a943636ef2be5db8c459c3302f2dba3b",
+    "zipVerified": true
+  },
+  "stats": {
+    "startTime": "2026-12-05T06:10:58.488Z",
+    "duration": 56319.678,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 1440 light @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 1440 dark @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 1024 light @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 390 light @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map exposes its actual first reading with an inspector at 390 dark @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map preserves a visible selection and shows both ends of a selected relation @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map retains keyboard, search, list and semantic-detail identities @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "title": "Atlas Map returns to its reading location and page after entering a dense child scope @production-channel",
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: URL identity: target\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"packages/app-shell/src/orchestra/chapters/atlas/\u001b[7matlas.tsx\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"packages/app-shell/src/orchestra/chapters/atlas/\u001b[7mzz-map-reading-67\u001b[27m\"\u001b[39m\n\n   at orchestra/atlas-v2-capture.helpers.ts:339\n\n  337 |   function identities(expected: Record<string, string | null>) {\n  338 |     const query = new URL(page.url()).searchParams\n> 339 |     for (const [key, value] of Object.entries(expected)) expect(query.get(key), `URL identity: ${key}`).toBe(value)\n      |                                                                                                         ^\n  340 |   }\n  341 |   async function finish(completed: boolean) {\n  342 |     const file = testInfo.outputPath(\"atlas-v2-synthetic-capture-manifest.json\")\n    at Object.identities (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-capture.helpers.ts:339:105)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-map-refinement.spec.ts:271:7"
+      ]
+    },
+    {
+      "title": "Atlas Map connectors stay attached to their objects under CSS scale @production-channel",
+      "status": "passed",
+      "retry": 0,
+      "errors": []
+    }
+  ],
+  "captures": [
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-1440-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "cc36c066a6fa8b8945247ffc2d902e398cdbe0107516637a39d88ce05ae3a1fb",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-1440-dark.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "d5592538f61a49f2cff2eeecac51ffde6b7420211148e86196563a2324130461",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-1024-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "4778bfc41c87ebd8d153d715373362e4dd9b0977885e22be00d05ca4ce7550db",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts",
+        "variant": {
+          "width": 1024,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1024,
+            "height": 900
+          },
+          "documentWidth": 1024,
+          "workspace": {
+            "left": 82,
+            "right": 1004,
+            "top": 119,
+            "bottom": 880,
+            "width": 922,
+            "height": 761
+          },
+          "main": {
+            "left": 82,
+            "right": 1004,
+            "top": 119,
+            "bottom": 880,
+            "width": 922,
+            "height": 761,
+            "clientWidth": 922,
+            "scrollWidth": 922,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 138,
+            "height": 352,
+            "width": 553,
+            "contentHeight": 414
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 456.65625,
+                "right": 651.65625,
+                "top": 527.96875,
+                "bottom": 636.5625,
+                "width": 195,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 110.65625,
+                "right": 663.34375,
+                "top": 439.578125,
+                "bottom": 792
+              },
+              "title": {
+                "left": 507.65625,
+                "right": 638.65625,
+                "top": 545.171875,
+                "bottom": 566.765625,
+                "width": 131,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 245.65625,
+                "right": 440.65625,
+                "top": 686.5625,
+                "bottom": 816.84375,
+                "width": 195,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 110.65625,
+                "right": 663.34375,
+                "top": 439.578125,
+                "bottom": 792
+              },
+              "title": {
+                "left": 296.65625,
+                "right": 427.65625,
+                "top": 703.765625,
+                "bottom": 725.359375,
+                "width": 131,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 245.65625,
+                "right": 440.65625,
+                "top": 527.96875,
+                "bottom": 670.5625,
+                "width": 195,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 110.65625,
+                "right": 663.34375,
+                "top": 439.578125,
+                "bottom": 792
+              },
+              "title": {
+                "left": 296.65625,
+                "right": 427.65625,
+                "top": 545.171875,
+                "bottom": 566.765625,
+                "width": 131,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-390-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "b26ed5dcb70b70d9ef84be921290a21cb662d93cdeb1d8a39aba10f163ae0eec",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts",
+        "variant": {
+          "width": 390,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 390,
+            "height": 900
+          },
+          "documentWidth": 390,
+          "workspace": {
+            "left": 9,
+            "right": 381,
+            "top": 106,
+            "bottom": 1772.359375,
+            "width": 372,
+            "height": 1666.359375
+          },
+          "main": {
+            "left": 9,
+            "right": 381,
+            "top": 106,
+            "bottom": 891,
+            "width": 372,
+            "height": 785,
+            "clientWidth": 372,
+            "scrollWidth": 372,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 169,
+            "height": 504,
+            "width": 338,
+            "contentHeight": 523
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 413,
+              "scrollHeight": 413
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 118,
+                "right": 352,
+                "top": 745.34375,
+                "bottom": 853.9375,
+                "width": 234,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 169,
+                "right": 339,
+                "top": 762.546875,
+                "bottom": 784.140625,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 118,
+                "right": 352,
+                "top": 869.9375,
+                "bottom": 1000.21875,
+                "width": 234,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 169,
+                "right": 339,
+                "top": 887.140625,
+                "bottom": 908.734375,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": false
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 118,
+                "right": 352,
+                "top": 586.75,
+                "bottom": 729.34375,
+                "width": 234,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 169,
+                "right": 339,
+                "top": 603.953125,
+                "bottom": 625.546875,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-object-first-reading-390-dark.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "eab5fce6a7507577511a185cffc33a9e2f98baaccf627b594ec5e391df57a504",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts",
+        "variant": {
+          "width": 390,
+          "height": 900,
+          "theme": "dark"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 390,
+            "height": 900
+          },
+          "documentWidth": 390,
+          "workspace": {
+            "left": 9,
+            "right": 381,
+            "top": 106,
+            "bottom": 1772.359375,
+            "width": 372,
+            "height": 1666.359375
+          },
+          "main": {
+            "left": 9,
+            "right": 381,
+            "top": 106,
+            "bottom": 891,
+            "width": 372,
+            "height": 785,
+            "clientWidth": 372,
+            "scrollWidth": 372,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 169,
+            "height": 504,
+            "width": 338,
+            "contentHeight": 523
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 413,
+              "scrollHeight": 413
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 118,
+                "right": 352,
+                "top": 745.34375,
+                "bottom": 853.9375,
+                "width": 234,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 169,
+                "right": 339,
+                "top": 762.546875,
+                "bottom": 784.140625,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 118,
+                "right": 352,
+                "top": 869.9375,
+                "bottom": 1000.21875,
+                "width": 234,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 169,
+                "right": 339,
+                "top": 887.140625,
+                "bottom": 908.734375,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": false
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 118,
+                "right": 352,
+                "top": 586.75,
+                "bottom": 729.34375,
+                "width": 234,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 169,
+                "right": 339,
+                "top": 603.953125,
+                "bottom": 625.546875,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-before-selection-1440-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "cc36c066a6fa8b8945247ffc2d902e398cdbe0107516637a39d88ce05ae3a1fb",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-after-selection-1440-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "be9acd598a30e11391394523847072d6eccaf42b8fa396438676944757d26394",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-relation-selected-1440-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "3c458c9ad18097c4b0d40f420f56aa910fbbc4927f2e4e87d292f94b9ea948b1",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts&relation=%5B%22depends-on%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts%22%5D",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-relation-resize-1024-1024-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "0859627ccc4b0cc18945cd7f574586cb94a600c2182b0f0dfa5350d57ff6d972",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts&relation=%5B%22depends-on%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts%22%5D",
+        "variant": {
+          "width": 1024,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1024,
+            "height": 900
+          },
+          "documentWidth": 1024,
+          "workspace": {
+            "left": 256,
+            "right": 1004,
+            "top": 159,
+            "bottom": 966,
+            "width": 748,
+            "height": 807
+          },
+          "main": {
+            "left": 256,
+            "right": 1004,
+            "top": 159,
+            "bottom": 880,
+            "width": 748,
+            "height": 721,
+            "clientWidth": 748,
+            "scrollWidth": 748,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 370,
+            "width": 405,
+            "contentHeight": 523
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 413,
+              "scrollHeight": 413
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 540.4375,
+                "right": 774.4375,
+                "top": 764.5625,
+                "bottom": 873.15625,
+                "width": 234,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 279.4375,
+                "right": 684.5625,
+                "top": 525.578125,
+                "bottom": 880
+              },
+              "title": {
+                "left": 591.4375,
+                "right": 761.4375,
+                "top": 781.765625,
+                "bottom": 803.359375,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": false
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 540.4375,
+                "right": 774.4375,
+                "top": 889.15625,
+                "bottom": 1019.4375,
+                "width": 234,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 279.4375,
+                "right": 684.5625,
+                "top": 525.578125,
+                "bottom": 880
+              },
+              "title": {
+                "left": 591.4375,
+                "right": 761.4375,
+                "top": 906.359375,
+                "bottom": 927.953125,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": false
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 540.4375,
+                "right": 774.4375,
+                "top": 605.96875,
+                "bottom": 748.5625,
+                "width": 234,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 279.4375,
+                "right": 684.5625,
+                "top": 525.578125,
+                "bottom": 880
+              },
+              "title": {
+                "left": 591.4375,
+                "right": 761.4375,
+                "top": 623.171875,
+                "bottom": 644.765625,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-relation-resize-390-390-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "f10cd9ed030b9466d177f48fc4445cbf3ea3b1d912412d54839aed54afae1daf",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts&relation=%5B%22depends-on%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts%22%5D",
+        "variant": {
+          "width": 390,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 390,
+            "height": 900
+          },
+          "documentWidth": 390,
+          "workspace": {
+            "left": 9,
+            "right": 381,
+            "top": 106,
+            "bottom": 1772.359375,
+            "width": 372,
+            "height": 1666.359375
+          },
+          "main": {
+            "left": 9,
+            "right": 381,
+            "top": 106,
+            "bottom": 891,
+            "width": 372,
+            "height": 785,
+            "clientWidth": 372,
+            "scrollWidth": 372,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 504,
+            "width": 338,
+            "contentHeight": 523
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 413,
+              "scrollHeight": 413
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 287,
+                "right": 521,
+                "top": 745.34375,
+                "bottom": 853.9375,
+                "width": 234,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 338,
+                "right": 508,
+                "top": 762.546875,
+                "bottom": 784.140625,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": false
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 287,
+                "right": 521,
+                "top": 869.9375,
+                "bottom": 1000.21875,
+                "width": 234,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 338,
+                "right": 508,
+                "top": 887.140625,
+                "bottom": 908.734375,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": false
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 287,
+                "right": 521,
+                "top": 586.75,
+                "bottom": 729.34375,
+                "width": 234,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 26,
+                "right": 364,
+                "top": 506.359375,
+                "bottom": 891
+              },
+              "title": {
+                "left": 338,
+                "right": 508,
+                "top": 603.953125,
+                "bottom": 625.546875,
+                "width": 170,
+                "height": 21.59375
+              },
+              "completeCard": false,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-relation-resize-1440-1440-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "190abfa4fde0c68f40432794ba6999eb5d80d8a2be84623831c13f4909b353c0",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts&relation=%5B%22depends-on%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts%22%5D",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-keyboard-search-detail-return-1440-dark.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "8c91ea03fb8017fdd9e07c238ae99c8e041170462b5d7e1709abc3e8c81afcdb",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&mapMode=map&mapDetail=standard",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-dense-before-drill-1440-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "395363c1185755955ae0d9edc68bf666de9ca9d529848e57d28c80d3fe3eee09",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&impact=packages%2Fserver%2Fsrc%2Fhandlers%2Fatlas.ts&mapDetail=detail&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fzz-map-reading-67",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 2597,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 3483
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 3315,
+              "scrollHeight": 3315
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/zz-map-reading-67",
+              "name": "zz-map-reading-67",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 635.875,
+                "bottom": 804.46875,
+                "width": 215.359375,
+                "height": 168.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 653.078125,
+                "bottom": 674.671875,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "atlas-v2-map-refinement-after-scale-return-1440-light.json",
+      "reading": {
+        "schemaVersion": 1,
+        "purpose": "Focal Map regression and visual evidence; no whole-Atlas or performance acceptance claim.",
+        "provenance": "synthetic-ui-fixture",
+        "manifestId": "synthetic-ui-manifest-head",
+        "adjustedByCapture": false,
+        "sha256": "6f01d1c072a91a1b49d40db51d92d85cabfa47f5c529736719878020474b4463",
+        "url": "http://127.0.0.1:3000/orchestra/atlas/explore?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx&relation=%5B%22depends-on%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas.tsx%22%2C%22packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts%22%5D",
+        "variant": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "geometry": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "documentWidth": 1440,
+          "workspace": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761
+          },
+          "main": {
+            "left": 256,
+            "right": 1420,
+            "top": 119,
+            "bottom": 880,
+            "width": 1164,
+            "height": 761,
+            "clientWidth": 1164,
+            "scrollWidth": 1164,
+            "scrollTop": 0
+          },
+          "scroll": {
+            "top": 0,
+            "left": 0,
+            "height": 440,
+            "width": 763,
+            "contentHeight": 440
+          },
+          "lanes": [
+            {
+              "name": "atv-lane atv-lane-consumers",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 169,
+              "scrollHeight": 169
+            },
+            {
+              "name": "atv-lane atv-lane-inside",
+              "scrollTop": 0,
+              "scrollLeft": 0,
+              "clientHeight": 289,
+              "scrollHeight": 289
+            }
+          ],
+          "cards": [
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+              "name": "atlas-route.ts",
+              "rect": {
+                "left": 799.640625,
+                "right": 1015,
+                "top": 463.96875,
+                "bottom": 572.5625,
+                "width": 215.359375,
+                "height": 108.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 850.640625,
+                "right": 1002,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.359375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "name": "atlas.tsx",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 622.5625,
+                "bottom": 752.84375,
+                "width": 215.34375,
+                "height": 130.28125
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 639.765625,
+                "bottom": 661.359375,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            },
+            {
+              "id": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+              "name": "v2",
+              "rect": {
+                "left": 568.296875,
+                "right": 783.640625,
+                "top": 463.96875,
+                "bottom": 606.5625,
+                "width": 215.34375,
+                "height": 142.59375
+              },
+              "clip": {
+                "left": 289,
+                "right": 1052,
+                "top": 375.578125,
+                "bottom": 816
+              },
+              "title": {
+                "left": 619.296875,
+                "right": 770.640625,
+                "top": 481.171875,
+                "bottom": 502.765625,
+                "width": 151.34375,
+                "height": 21.59375
+              },
+              "completeCard": true,
+              "completeName": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "fixture": "synthetic production UI",
+  "capturePolicy": "Original page screenshot before geometry assertions; no corrective scroll for capture",
+  "limitations": [
+    "The dense-scope failure was an incorrect expectation about the existing preparation target after drill; corrected to child scope then parent scope.",
+    "Resize initially asserted containment and identity only. Image review found offscreen endpoints; V2 strengthens this assertion and corrects the product.",
+    "V1 images revealed a connector crossing behind a third card; V2 adds collision avoidance and an independent SVG sampling assertion."
+  ]
+}

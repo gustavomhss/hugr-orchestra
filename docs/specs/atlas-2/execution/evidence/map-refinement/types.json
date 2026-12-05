@@ -1,0 +1,22 @@
+{
+  "source": "48d6e325d01eee0708061049aa24c161a3fdc1b0",
+  "snapshot": "cf99f6fd00b588763756719028e070ed7339d03f",
+  "run": 47493450847,
+  "job": 145591157671,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47493450847",
+  "status": "PASS",
+  "selectedTests": 1,
+  "packages": [
+    "schema",
+    "core",
+    "client",
+    "server",
+    "app-shell",
+    "session-ui",
+    "ui"
+  ],
+  "appE2ETypesIncluded": true,
+  "omniControl": "not applicable (focused: no declaring test ran)",
+  "nonceVerdicts": 1,
+  "testDurationMs": 92548.63
+}
