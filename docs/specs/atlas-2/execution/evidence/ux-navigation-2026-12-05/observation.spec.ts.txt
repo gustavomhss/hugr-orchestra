@@ -1,0 +1,172 @@
+import { createHash } from "node:crypto"
+import { writeFile } from "node:fs/promises"
+import { expect, test, type Page, type TestInfo } from "@playwright/test"
+import { createCaptureHarness } from "./atlas-v2-capture.helpers"
+import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
+import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+
+// Observation-only study, explicitly selected by test-ci. No product behavior is changed.
+// A completed capture is not a usability pass or WCAG conformance result.
+for (const width of [1024, 390] as const) {
+  test(`Atlas navigation study observes search, focus and draft identities at ${width} @production-channel`, async ({ page }, testInfo) => {
+    if (!process.env.CI) throw new Error("Use GitHub Actions Linux for this study")
+    expect(testInfo.config.metadata.bundle).toBe("production")
+    test.setTimeout(240_000)
+    await page.setViewportSize({ width, height: 900 })
+    const fixture = await setupSyntheticAtlas(page, "light")
+    const h = createCaptureHarness(page, testInfo, fixture, { width, height: 900, theme: "light" })
+    const observations: unknown[] = []
+    const errors: string[] = []
+    let completed = false
+    page.on("pageerror", error => errors.push(error.message))
+    const capture = async (name: string) => observations.push(await observe(page, testInfo, name, width))
+    try {
+      await h.go("explore", { surface: "map" })
+      const explorer = h.surface("explorer")
+      const inspector = h.surface("inspector")
+      const canvas = explorer.locator(".atv-canvas-scroll")
+      await expect(canvas).toHaveAttribute("data-ready", "true")
+      await capture("01-map-entry")
+      const search = explorer.getByRole("searchbox")
+      await search.fill("atlas-route")
+      await expect(explorer).toHaveAttribute("data-searching", "true")
+      await expect(explorer.locator('[data-atlas-v2="explorer-search"] article[data-node-id]')).toHaveCount(1)
+      await capture("02-search-match")
+      await search.fill("zz-no-such-atlas-object-zz")
+      await expect(explorer.locator('[data-atlas-v2="explorer-search"] article[data-node-id]')).toHaveCount(0)
+      await expect(explorer.locator(".atv-explorer-search header")).toContainText("0")
+      await capture("03-search-no-match")
+      await search.fill("")
+      await expect(explorer).toHaveAttribute("data-searching", "false")
+      await expect(canvas).toHaveAttribute("data-ready", "true")
+      const anchor = explorer.locator(`article[data-node-id="${SYNTHETIC.anchor}"]`)
+      const primary = anchor.locator("button.atv-node-select")
+      await primary.focus()
+      await page.keyboard.press("Space")
+      await expect(primary).toHaveAttribute("aria-pressed", "true")
+      await expect(inspector).toHaveCount(0)
+      await capture("04-keyboard-selected")
+      await anchor.locator("button.atv-node-inspect").focus()
+      await page.keyboard.press("Enter")
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await capture("05-object-inspection")
+      await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).focus()
+      await page.keyboard.press("Shift+Tab")
+      await capture("06-reverse-tab-from-inspector")
+      await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+      await expect(inspector).toHaveCount(0)
+      await explorer.getByRole("group", { name: "Apresentação", exact: true })
+        .getByRole("button", { name: "Lista", exact: true }).click()
+      await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "list")
+      await primary.click()
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await capture("07-same-object-list-click")
+      if (width === 1024) {
+        await h.go("explore", { surface: "map", object: SYNTHETIC.anchor, target: SYNTHETIC.anchor })
+        await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+        await h.workspace.locator(".atw-investigation-bar").getByRole("button", { name: "Preparar contexto", exact: true }).click()
+        const preview = h.surface("host-preparation")
+        await expect(preview.getByLabel("Agente que receberá o contexto", { exact: true })).toHaveValue("backend")
+        const held = fixture.holdNext("POST", "/api/atlas/workspace/prepare")
+        try {
+          await preview.getByRole("button", { name: "Preparar prévia", exact: true }).click()
+          await held.requested
+          await capture("08-preview-pending")
+        } finally { held.release() }
+        await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
+        await expect(preview.locator(".ath-prompt pre")).toContainText("Contexto sintético para revisão da interface")
+        await capture("09-preview-object-A")
+        await h.closePanel()
+        const second = explorer.locator(`article[data-node-id="${SYNTHETIC.component}"] button.atv-node-inspect`)
+        await second.focus()
+        await page.keyboard.press("Enter")
+        await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.component)
+        await inspector.getByRole("button", { name: "Usar como alvo do contexto", exact: true }).click()
+        h.identities({ target: SYNTHETIC.component, prepare: SYNTHETIC.anchor })
+        await capture("10-new-target-B-existing-draft-A")
+        await h.workspace.locator(".atw-investigation-bar").getByRole("button", { name: "Reabrir prévia", exact: true }).click()
+        await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
+        await capture("11-reopened-original-draft-A")
+        await h.closePanel()
+        fixture.setGenesis("unavailable")
+        await h.go("explore", { surface: "knowledge", corpus: "genesis" })
+        const library = h.workspace.locator('[data-atlas-reading="library"]')
+        await expect(library.getByRole("button", { name: /Tentar novamente/ })).toBeVisible()
+        await capture("12-library-unavailable")
+        fixture.setGenesis({ kind: "not-configured" })
+        await library.getByRole("button", { name: /Tentar novamente/ }).click()
+        await expect(library.getByRole("status")).toContainText("Nenhum corpus aprovado")
+        await capture("13-library-empty-after-retry")
+        await h.go("explore", { surface: "map" })
+        await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
+        await page.locator(".atw-main").focus()
+        await page.keyboard.press("/")
+        const palette = page.getByRole("dialog", { name: "Buscar", exact: true })
+        await expect(palette).toBeVisible()
+        await capture("14-palette-map-and-list-options")
+        await palette.getByRole("option", { name: "Explorar · lista", exact: true }).click()
+        await expect(palette).toHaveCount(0)
+        await capture("15-palette-list-destination")
+        await h.go("explore", { surface: "knowledge", corpus: "genesis" })
+        await expect(library.getByRole("status")).toContainText("Nenhum corpus aprovado")
+        await page.locator(".atw-main").focus()
+        await page.keyboard.press("/")
+        await expect(palette).toBeVisible()
+        await palette.getByRole("option", { name: "Explorar · mapa", exact: true }).click()
+        await expect(palette).toHaveCount(0)
+        await capture("16-palette-map-from-library-destination")
+      }
+      expect(fixture.requests.filter(request => request.path === "/api/atlas/workspace/execute")).toHaveLength(0)
+      expect(errors).toEqual([])
+      completed = true
+    } finally {
+      try {
+        if (!completed && !page.isClosed()) await capture("incomplete-observation")
+        const file = testInfo.outputPath(`atlas-ux-study-${width}.json`)
+        await writeFile(file, JSON.stringify({ purpose: "Navigation observation; no usability score, no human test and no compliance claim", productSource: "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29", completed, width, height: 900, theme: "light", provenance: fixture.provenance, observations, errors, requests: fixture.requests }, null, 2) + "\n")
+        await testInfo.attach("Atlas UX study observations", { path: file, contentType: "application/json" })
+      } finally {
+        await page.close()
+        await fixture.dispose()
+      }
+    }
+  })
+}
+
+async function observe(page: Page, testInfo: TestInfo, name: string, width: number) {
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  const geometry = await page.evaluate(() => {
+    const explorer = document.querySelector<HTMLElement>(".atv-explorer")
+    const canvas = document.querySelector<HTMLElement>(".atv-canvas-scroll")
+    const inspector = document.querySelector<HTMLElement>('[data-atlas-v2="inspector"]')
+    const rect = (element: Element) => {
+      const b = element.getBoundingClientRect()
+      return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width, height: b.height }
+    }
+    const describe = (element: Element | null) => {
+      if (!element) return null
+      const box = rect(element)
+      const css = getComputedStyle(element)
+      const hit = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2)
+      return { tag: element.tagName, role: element.getAttribute("role"), label: element.getAttribute("aria-label"), text: element.textContent?.trim().slice(0, 240), nodeId: element.closest("[data-node-id]")?.getAttribute("data-node-id"), className: element.getAttribute("class"), rect: box, fontSize: css.fontSize, lineHeight: css.lineHeight, color: css.color, background: css.backgroundColor, insideViewport: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight, centerReceivesHit: !!hit && element.contains(hit), insideInspector: !!inspector?.contains(element), inertAncestor: !!element.closest("[inert]") }
+    }
+    const k = Number(canvas?.dataset.cameraK ?? 1)
+    const tokens = explorer ? getComputedStyle(explorer) : null
+    return {
+      viewport: { width: innerWidth, height: innerHeight, documentWidth: document.documentElement.scrollWidth },
+      camera: canvas ? { k, x: Number(canvas.dataset.cameraX), y: Number(canvas.dataset.cameraY) } : null,
+      focus: describe(document.activeElement),
+      inspector: inspector ? { rect: rect(inspector), role: inspector.getAttribute("role"), ariaModal: inspector.getAttribute("aria-modal") } : null,
+      tokens: Object.fromEntries(["--orchestra-font-size-sm", "--orchestra-font-size-md", "--orchestra-font-size-xl", "--mx-modal", "--mx-strong", "--mx-dim", "--mx-blue", "--mx-rim"].map(key => [key, tokens?.getPropertyValue(key).trim() ?? null])),
+      nodeActions: [...document.querySelectorAll(".atv-node-inspect,.atv-node-drill")].map(describe),
+      nodeText: [...document.querySelectorAll(".atv-canvas .atv-node-title strong,.atv-canvas .atv-node-purpose,.atv-canvas .atv-node-meta")].map(element => ({ ...describe(element), effectiveFontSize: parseFloat(getComputedStyle(element).fontSize) * k })),
+      canvasTabOrder: canvas ? [...canvas.querySelectorAll<HTMLElement>("button,a[href],[tabindex]")].filter(element => element.tabIndex >= 0).map(element => ({ tag: element.tagName, label: element.getAttribute("aria-label"), role: element.getAttribute("role"), className: element.getAttribute("class"), nodeId: element.closest("[data-node-id]")?.getAttribute("data-node-id") })) : [],
+      headerText: document.querySelector(".atw-investigation-bar")?.textContent?.trim(),
+    }
+  })
+  const file = `atlas-ux-study-${name}-${width}.png`
+  const path = testInfo.outputPath(file)
+  const bytes = await page.screenshot({ path, fullPage: false, animations: "disabled" })
+  await testInfo.attach(file, { path, contentType: "image/png" })
+  return { name, file, sha256: createHash("sha256").update(bytes).digest("hex"), url: page.url(), cameraAdjustedByCapture: false, geometry }
+}

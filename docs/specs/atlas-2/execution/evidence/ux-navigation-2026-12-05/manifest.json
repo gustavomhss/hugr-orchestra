@@ -1,0 +1,103 @@
+{
+  "title": "Atlas navigation and UX study",
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "status": "STUDY_COMPLETE_WITH_FINDINGS",
+  "implementation": "PROPOSED_NOT_IMPLEMENTED_BY_THIS_ROUND",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source_commit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "source_tree": "adfb16f4bd88f493bb5deb36465499c52214b8dc",
+  "product_files_changed": [],
+  "source_files_indexed": 51,
+  "capture": {
+    "run": 47545637532,
+    "job": 145753513937,
+    "source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+    "snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+    "artifact": 15944015280,
+    "bytes": 201589324,
+    "sha256": "7f601f7e9c86760c3e3c8daae94a8adf61c2435a0d9a4b99e41ccd241ffd2cd7",
+    "zipVerified": true,
+    "result": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "extracted": 1168
+  },
+  "observations": {
+    "run": 47546185469,
+    "job": 145755219397,
+    "source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+    "snapshot": "bf2d6f23b0db238d3b6f44b10a4a4964dab02cf9",
+    "artifact": 15944310009,
+    "bytes": 10159056,
+    "sha256": "055e4322fd1ad8e369da8656de54f73cef0a2aeb23ca8581917c0c7dc5a97895",
+    "zipVerified": true,
+    "completedJourneys": 2,
+    "claim": "Observation collection completed; not a usability or accessibility pass"
+  },
+  "reviewers": [
+    {
+      "id": "01",
+      "lens": "First contact",
+      "report": "profiles/01-first-contact.md",
+      "images_personally_reviewed": 20
+    },
+    {
+      "id": "02",
+      "lens": "Navigation architecture",
+      "report": "profiles/02-navigation.md",
+      "images_personally_reviewed": 15
+    },
+    {
+      "id": "03",
+      "lens": "Craft and accessibility",
+      "report": "profiles/03-craft.md",
+      "essential_image_states_recorded": 8
+    },
+    {
+      "id": "04",
+      "lens": "Decision clarity",
+      "report": "profiles/04-decision-clarity.md",
+      "images_personally_reviewed": 8
+    },
+    {
+      "id": "05",
+      "lens": "Expert simplicity",
+      "report": "profiles/05-expert-simplicity.md",
+      "images_personally_reviewed": 8
+    }
+  ],
+  "review_method": "Five distinct AI-agent expert perspectives; screenshots and exact source, not human sessions or spontaneous timed task trials.",
+  "timed_T1_T2": "NO_NEW_RESULT_OBSERVED",
+  "human_recruitment_blocking": false,
+  "visual_acceptance": "OPEN_NOT_GRANTED_BY_THIS_STUDY",
+  "finding_count": 12,
+  "journey_steps": 8,
+  "decisions": [
+    "One existing object reader shared by Map/List/search; explicit activation opens reading; arrows only move focus.",
+    "Narrow reading returns to its origin presentation, query, scope, object, camera/scroll and focus.",
+    "Retained preview names its original subject and read; one-preview lifecycle retained.",
+    "Readable scale and unscaled actions; no new three-mode zoom system required.",
+    "List composition must also be refined; its existence alone is not a readability remedy."
+  ],
+  "limits": [
+    "Synthetic fixture and isolated native indexed corpus are distinguished; no user production store claim.",
+    "29 existing checks passing and two observation journeys completed are not UX or accessibility approval.",
+    "No local product runtime, tests or typechecking; no Desktop validation, release or deployment.",
+    "No new performance certification; no screen-reader, browser zoom 200/400%, native touch/pinch or text-spacing acceptance.",
+    "Relationship contrast is token/CSS-derived; effective stroke still requires rendered measurement.",
+    "Focus measurement and PNG in desktop step05 can differ across queued animation frame; mobile step06 sustains the hidden-focus finding.",
+    "Prior reports and screenshots are historical context, not newly captured evidence."
+  ],
+  "gallery": "gallery.json",
+  "report": {
+    "filename": "Atlas-UX-Estudo-2026-12-05.html",
+    "sha256": "4503019b08cef493a474d36c9618dd61e77035ee7e6953cec837047b19b74505",
+    "bytes": 6694791,
+    "contains_original_png_bytes": true,
+    "storage": "Delivered separately as an offline HTML report; not a product UI implementation."
+  }
+}

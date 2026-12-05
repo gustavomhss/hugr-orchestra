@@ -1,0 +1,3013 @@
+{
+  "title": "Atlas 2 — First-contact developer walkthrough",
+  "status": "Completed expert inspection; human-comprehension claims remain hypotheses",
+  "author_lens": "Simulated newcomer, not real user testing",
+  "repository": "gustavomhss/hugr-orchestra",
+  "product_commit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "product_tree": "adfb16f4bd88f493bb5deb36465499c52214b8dc",
+  "capture_runs": [
+    {
+      "id": "47545637532",
+      "snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+      "root_reported_result": "29/29",
+      "artifact_sha256": "7f601f7e9c86760c3e3c8daae94a8adf61c2435a0d9a4b99e41ccd241ffd2cd7",
+      "product_source_same_as_commit": true
+    },
+    {
+      "id": "47546185469",
+      "root_reported_result": "2/2 observation runs;23 observations",
+      "artifact_sha256": "055e4322fd1ad8e369da8656de54f73cef0a2aeb23ca8581917c0c7dc5a97895",
+      "product_source_same_as_commit": true
+    }
+  ],
+  "method": {
+    "code": "27 files fetched from exact SHA and byte-verified by Git blob hash; includes library fallback used for root retry capture.",
+    "runtime": "Fresh GitHub Actions Linux captures only.20 images personally viewed. No local app, browser, tests, typecheck, deployment or product edits.",
+    "limits": [
+      "Synthetic and native fixture data illustrate states; they do not establish real-user performance or full production data coverage.",
+      "Passing CI proves specified behavior, not discoverability, trust or comprehension.",
+      "A still image proves displayed state; current code supports transitions where a continuous trace was not reviewed.",
+      "Capture UI renderer is current product code; displayed read revision/manifest may intentionally refer to fixture or older recorded data.",
+      "Priority ranks represent expert-assessed task risk, not observed frequency."
+    ]
+  },
+  "persona": {
+    "label": "Simulated first-time developer",
+    "background": "Comfortable with files, Git, code dependencies and ordinary editors; unfamiliar with repository structure and Atlas concepts.",
+    "language": "PT-BR interface; EN copy equivalents proposed",
+    "needs": [
+      "Find the relevant code without knowing paths.",
+      "Understand a part's purpose and scope.",
+      "Check claims against evidence.",
+      "Identify declared responsibility and governing rules.",
+      "Understand known impact.",
+      "Prepare context deliberately after investigation."
+    ],
+    "not_assumed": [
+      "Knowledge of Atlas scope/selection/target/read distinctions.",
+      "Knowledge of shortcut keys, icon meanings or candidate/authority schemas.",
+      "Any measured behavior, quotations or testimony from a real developer."
+    ]
+  },
+  "main_conclusion": "Keep the existing task-oriented Home. Make Map selection deliver an immediate object summary, make location/search scope visible, preserve a local evidence trail, and reveal context-draft machinery when the developer has chosen to prepare work. The merged structural canvas improves space and preserves technical distinctions, but still asks first-time developers to discover controls and reconcile identities before receiving a useful answer.",
+  "priorities": {
+    "P1": "High: affects entry, object understanding, evidence trust or target correctness across a primary journey.",
+    "P2": "Medium: adds repeated interpretive or recovery work; capability exists but goal transition is unclear."
+  },
+  "interaction_contract": {
+    "recommendation": "One click, Enter or Space on a main object card selects it and opens/updates the same summary pane in Map/List/search. Folder entry is a distinct Explore contents action; double-click can remain an optional shortcut. Selection changes neither scope nor context target nor draft and executes no query/agent.",
+    "summary_order": [
+      "Object name and disambiguating path",
+      "Declared purpose, or precise unavailable state plus valid next action",
+      "Declared responsibility and key relationship questions",
+      "Relevant statements/evidence",
+      "Explicit Prepare context for this object action"
+    ],
+    "camera": "Do not refit or recenter on each selection. Explicit Fit/Focus remain available; Collapse details preserves selection and camera.",
+    "narrow": "Use the same logical summary pane as a compact expandable sheet. Initial selection must not automatically cover the whole map with all facts/policy copy.",
+    "rejected_alternative": "Do not add another floating selection toolbar/strip. It adds a state and still requires an extra action to read the answer; current inspector can provide the useful response.",
+    "tradeoff": "Persistent summary consumes some canvas after selection. This is justified for first-contact understanding if camera remains stable and summary is collapsible."
+  },
+  "smallest_redesign": [
+    {
+      "order": 1,
+      "change": "Keep Home and task intents; fix actual navigation/command discrepancies in the architecture agent's report.",
+      "reason": "The fresh Home already explains user goals. A new dashboard is unnecessary."
+    },
+    {
+      "order": 2,
+      "change": "Unify object selection→summary across Map/List/search; separate Explore contents.",
+      "reason": "One predictable first useful result removes the eye/I discovery requirement without merging selection with scope/target."
+    },
+    {
+      "order": 3,
+      "change": "Show repository-relative location, disambiguating object path and search boundary before interaction.",
+      "reason": "These are essential developer identity cues, not advanced metadata."
+    },
+    {
+      "order": 4,
+      "change": "Use one detail reading trail Object→Fact→Source with a visible parent return and precise current-versus-recorded source labels.",
+      "reason": "Verification should preserve the claim being evaluated."
+    },
+    {
+      "order": 5,
+      "change": "Make context preparation an explicit object action and named draft tray; name retained draft scope on Reopen.",
+      "reason": "Protect existing drafts while preventing header target from implying the wrong preview."
+    },
+    {
+      "order": 6,
+      "change": "Improve task wording/recovery locally: broaden search, responsibility-first reading, named impact origin/direction, matching fact populations.",
+      "reason": "Most remaining first-contact friction can be reduced without new surfaces or a backend rewrite."
+    }
+  ],
+  "walkthroughs": [
+    {
+      "id": "T1",
+      "title": "Enter an unfamiliar repository and form a first mental model",
+      "prompt": "You have joined this repository. Find its main areas and explain where you would start learning the code.",
+      "profile": "Simulated first-time developer; no Atlas vocabulary assumed.",
+      "start": "Atlas Home, no prior investigation or context draft",
+      "success": "Can name current repository, current location, two major areas and a reason to enter one, without preparing work.",
+      "steps": [
+        {
+          "id": "T1.1",
+          "expected_question": "What can Atlas help me do here?",
+          "expected_action": "Read Home and choose the system-structure intent.",
+          "observed_ui": "Home has four task-oriented destinations; the Understand destination routes to Map. Search can target code or the knowledge library based on loaded data, with a corpus-specific hint.",
+          "result": "A legitimate entry to Map exists and is framed as understanding units/dependencies/roles.",
+          "uncertainty": "The Home capture is an explicit fixture entry, not evidence that all launch paths default to Home; no human comprehension was measured.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+              "lines": "14-19",
+              "claim": "Home provides four task-oriented destinations.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx#L14-L19"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+              "lines": "53-61",
+              "claim": "Home search destination is data-availability-dependent: knowledge or map.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx#L53-L61"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+              "lines": "74-96",
+              "claim": "Home does disclose active corpus via placeholder/accessible label/hint.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx#L74-L96"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+              "lines": "116-135",
+              "claim": "System-structure intent routes to Map.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx#L116-L135"
+            }
+          ],
+          "fresh_images": [
+            "F01"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F01",
+              "observation": "Home is already task-oriented: code-purpose search and four intents, with a separate prominent global preparation bar."
+            }
+          ]
+        },
+        {
+          "id": "T1.2",
+          "expected_question": "What repository and level am I looking at?",
+          "expected_action": "Scan the Map header and its main content.",
+          "observed_ui": "Hosted Map shows current scope basename in a dropdown. The larger heading/read strip is suppressed; project row is hidden. Full path and scope description require opening scope information.",
+          "result": "A compact canvas is available; identity is discoverable through disclosures.",
+          "uncertainty": "Capture confirms abbreviated location and hidden path. Same-basename disambiguation still needs a dedicated fixture/task.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+              "lines": "63-94",
+              "claim": "Hosted Map hides project row and preparation explanation while keeping compact target.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L63-L94"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+              "lines": "200-245",
+              "claim": "Hosted Map hides standalone heading/read strip and Map purpose description.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L200-L245"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "484-526",
+              "claim": "Current scope title and full breadcrumb/purpose/read info are separate disclosures.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L484-L526"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "110-114",
+              "claim": "Card path appears at detail level or outside spatial-card presentation.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L110-L114"
+            }
+          ],
+          "fresh_images": [
+            "F02"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F02",
+              "observation": "Native Map uses 68% zoom. Header shows atlas basename; Search has no visible scope; relationship total17 differs from footer consumer1/dependency0 object totals."
+            }
+          ]
+        },
+        {
+          "id": "T1.3",
+          "expected_question": "What does this area do?",
+          "expected_action": "Read a promising card's purpose, then select it.",
+          "observed_ui": "Standard cards render purpose when declared, omit the missing-purpose message for spatial cards, and keep paths hidden except in Details.",
+          "result": "A known purpose can guide entry; an unknown purpose gives no explicit explanation on the card.",
+          "uncertainty": "Native and synthetic captures show both declared and unavailable purposes. Actual repository metadata coverage can vary.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "104-115",
+              "claim": "Missing purpose offers source investigation only if matching code source exists.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L104-L115"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "194-247",
+              "claim": "Missing owner/policy states do not expose another responsibility-discovery action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L194-L247"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "276-284",
+              "claim": "No matches has a hint, no recovery action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L276-L284"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "94-108",
+              "claim": "Spatial cards omit missing-purpose marker.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L94-L108"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "143-158",
+              "claim": "Canvas selection is separate from inspection and clears an open object inspector.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L158"
+            }
+          ],
+          "fresh_images": [
+            "F02",
+            "F03"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F02",
+              "observation": "Native Map uses 68% zoom. Header shows atlas basename; Search has no visible scope; relationship total17 differs from footer consumer1/dependency0 object totals."
+            },
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            }
+          ]
+        },
+        {
+          "id": "T1.4",
+          "expected_question": "Do I open this area or inspect its description?",
+          "expected_action": "Use the main card, then inspect or enter.",
+          "observed_ui": "The main click selects; eye/I reads; arrow/double-click/Enter enters a non-file. Selection clears an existing inspector.",
+          "result": "The interface supports both exploration and reading but requires distinguishing three actions.",
+          "uncertainty": "Selection-only and inspected states are captured. The learning cost of three actions is a design hypothesis, not a measured error rate.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "143-158",
+              "claim": "Canvas selection is separate from inspection and clears an open object inspector.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L158"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "55-85",
+              "claim": "Main-card mouse, double-click and Enter behavior.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L55-L85"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "143-167",
+              "claim": "Inspect and enter are secondary eye/arrow buttons.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L143-L167"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "288-296",
+              "claim": "Search-result click uses selectNode, which opens inspection.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L288-L296"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "220-232",
+              "claim": "List click uses selectNode.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L220-L232"
+            }
+          ],
+          "fresh_images": [
+            "F13",
+            "F03"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F13",
+              "observation": "After main Map selection, card/line emphasize without a readable summary pane; substantial canvas remains blank."
+            },
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            }
+          ]
+        },
+        {
+          "id": "T1.5",
+          "expected_question": "Where did I come from?",
+          "expected_action": "Enter a nested area, then identify and return to its parent.",
+          "observed_ui": "The hosted breadcrumb is a dropdown and the up action is separate. Entering scope updates route state; normal full breadcrumbs are hidden in hosted Map.",
+          "result": "Parent navigation is implemented; visible location is abbreviated.",
+          "uncertainty": "List's full breadcrumb is visible; a Map deep-breadcrumb-menu interaction was not personally replayed. Exact navigation contract is code evidence.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+              "lines": "63-94",
+              "claim": "Hosted Map hides project row and preparation explanation while keeping compact target.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L63-L94"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+              "lines": "200-245",
+              "claim": "Hosted Map hides standalone heading/read strip and Map purpose description.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L200-L245"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "484-526",
+              "claim": "Current scope title and full breadcrumb/purpose/read info are separate disclosures.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L484-L526"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "110-114",
+              "claim": "Card path appears at detail level or outside spatial-card presentation.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L110-L114"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "54-84",
+              "claim": "Path is collapsed; context-target status/actions precede purpose.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L54-L84"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "101-124",
+              "claim": "Purpose starts in summary body below header/target/tabs.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L101-L124"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "50-59",
+              "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "122-144",
+              "claim": "Drilling and reopening drafts follow different target rules.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L122-L144"
+            }
+          ],
+          "fresh_images": [
+            "F05"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F05",
+              "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-02",
+        "FC-04",
+        "FC-09",
+        "FC-10"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Find code from a feature description, then recover from no results",
+      "prompt": "A teammate mentions token refresh. You do not know the path. Find the relevant object and broaden the search if the current area has no match.",
+      "profile": "The phrase is a hypothetical task prompt, not a claim that this repository contains that feature.",
+      "start": "A nested Map scope",
+      "success": "Understands the search corpus/boundary, finds a known fixture object or correctly identifies why it is not found, and broadens without retyping.",
+      "steps": [
+        {
+          "id": "T2.1",
+          "expected_question": "Does Search look through code text, documentation or file names?",
+          "expected_action": "Inspect the empty search field before typing.",
+          "observed_ui": "The visible placeholder is only Search/Buscar; accessible label specifies inside this scope. Name/path/declared-purpose semantics are stated in the result heading after typing.",
+          "result": "The query is interpreted as literal AND-matching words across name/path/purpose.",
+          "uncertainty": "Capture confirms generic pre-query Search and post-query lexical/scope explanation. Semantic-search expectations are a simulated-persona hypothesis.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "467-485",
+              "claim": "Visible placeholder is the short Search/Buscar key; scope description appears in results.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L467-L485"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+              "lines": "109-136",
+              "claim": "Only descendants, excluding the current scope, are matched by name/path/declared-purpose words.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts#L109-L136"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "250-284",
+              "claim": "Results disclose scope; empty state offers textual hint but no broaden-scope action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L284"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+              "lines": "65-68",
+              "claim": "English result scope and empty hint.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L65-L68"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+              "lines": "139-143",
+              "claim": "Portuguese result scope and empty hint.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L139-L143"
+            }
+          ],
+          "fresh_images": [
+            "F02",
+            "S01"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F02",
+              "observation": "Native Map uses 68% zoom. Header shows atlas basename; Search has no visible scope; relationship total17 differs from footer consumer1/dependency0 object totals."
+            },
+            {
+              "id": "S01",
+              "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+            }
+          ]
+        },
+        {
+          "id": "T2.2",
+          "expected_question": "Am I searching the whole repository?",
+          "expected_action": "Search from the nested scope.",
+          "observed_ui": "The implementation excludes the current scope itself and any node outside it. It searches descendant catalog nodes, not merely visible cards.",
+          "result": "A correct scoped subset is returned, sorted by text match score.",
+          "uncertainty": "No-match screenshots confirm displayed scope; outside-scope exclusion is code evidence, not a measured search result in the image.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "467-485",
+              "claim": "Visible placeholder is the short Search/Buscar key; scope description appears in results.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L467-L485"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+              "lines": "109-136",
+              "claim": "Only descendants, excluding the current scope, are matched by name/path/declared-purpose words.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts#L109-L136"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "250-284",
+              "claim": "Results disclose scope; empty state offers textual hint but no broaden-scope action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L284"
+            }
+          ],
+          "fresh_images": [
+            "S01",
+            "S02"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "S01",
+              "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+            },
+            {
+              "id": "S02",
+              "observation": "No-match390 remains readable but has the same lack of recovery action; top scope/target names duplicate."
+            }
+          ]
+        },
+        {
+          "id": "T2.3",
+          "expected_question": "Why are there no results?",
+          "expected_action": "Read the no-match state and look for a broader search.",
+          "observed_ui": "The empty state says no visible objects match the filter and suggests purpose/name/path wording. It does not expose a repository-wide retry.",
+          "result": "The user must infer a new wording or manually navigate to root.",
+          "uncertainty": "Fresh1024/390 no-match images confirm no broaden-search CTA; user recovery performance is unmeasured.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "467-485",
+              "claim": "Visible placeholder is the short Search/Buscar key; scope description appears in results.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L467-L485"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+              "lines": "109-136",
+              "claim": "Only descendants, excluding the current scope, are matched by name/path/declared-purpose words.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts#L109-L136"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "250-284",
+              "claim": "Results disclose scope; empty state offers textual hint but no broaden-scope action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L284"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+              "lines": "65-68",
+              "claim": "English result scope and empty hint.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L65-L68"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+              "lines": "139-143",
+              "claim": "Portuguese result scope and empty hint.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L139-L143"
+            }
+          ],
+          "fresh_images": [
+            "S01",
+            "S02"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "S01",
+              "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+            },
+            {
+              "id": "S02",
+              "observation": "No-match390 remains readable but has the same lack of recovery action; top scope/target names duplicate."
+            }
+          ]
+        },
+        {
+          "id": "T2.4",
+          "expected_question": "How can I search everywhere without starting over?",
+          "expected_action": "Navigate to repository root and repeat/broaden the search.",
+          "observed_ui": "Search state is route-owned and scope transitions preserve context keys; broadening is not a labeled local action in the no-match state.",
+          "result": "Repository scope allows all descendant nodes, but the recovery path is indirect.",
+          "uncertainty": "Manual broaden/repeat is a simulated next move. The no-match image proves the local CTA is absent; no root-search success is claimed.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "467-485",
+              "claim": "Visible placeholder is the short Search/Buscar key; scope description appears in results.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L467-L485"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+              "lines": "109-136",
+              "claim": "Only descendants, excluding the current scope, are matched by name/path/declared-purpose words.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts#L109-L136"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "250-284",
+              "claim": "Results disclose scope; empty state offers textual hint but no broaden-scope action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L284"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+              "lines": "65-68",
+              "claim": "English result scope and empty hint.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L65-L68"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+              "lines": "139-143",
+              "claim": "Portuguese result scope and empty hint.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L139-L143"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "50-59",
+              "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "122-144",
+              "claim": "Drilling and reopening drafts follow different target rules.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L122-L144"
+            }
+          ],
+          "fresh_images": [
+            "S01"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "S01",
+              "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+            }
+          ]
+        },
+        {
+          "id": "T2.5",
+          "expected_question": "Is this the file I meant?",
+          "expected_action": "Open a result and inspect its path and purpose.",
+          "observed_ui": "Search results use detail cards and clicking opens the object inspector. The result path is available on detail cards; inspector path is collapsed.",
+          "result": "The result can be inspected, but the action differs from the same main card in Map.",
+          "uncertainty": "Fresh Map/List inspector identities are shown. No successful feature-level query or duplicate-name search task was observed.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "288-296",
+              "claim": "Search-result click uses selectNode, which opens inspection.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L288-L296"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "110-114",
+              "claim": "Card path appears at detail level or outside spatial-card presentation.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L110-L114"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "54-84",
+              "claim": "Path is collapsed; context-target status/actions precede purpose.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L54-L84"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "101-124",
+              "claim": "Purpose starts in summary body below header/target/tabs.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L101-L124"
+            }
+          ],
+          "fresh_images": [
+            "F03",
+            "F05"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            },
+            {
+              "id": "F05",
+              "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-01",
+        "FC-02",
+        "FC-04",
+        "FC-09"
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Understand a selected file and move from the map to its contents",
+      "prompt": "Explain the role of a file or area you found, identify its path, and read enough source to confirm what it does.",
+      "start": "Map containing the target object",
+      "success": "Can distinguish select/read/enter, identify the exact path and explain whether purpose is declared or inferred from current source.",
+      "steps": [
+        {
+          "id": "T3.1",
+          "expected_question": "Will clicking this card tell me what it is?",
+          "expected_action": "Click its main surface once.",
+          "observed_ui": "Spatial card press selects and highlights dependencies but does not open the object inspector; an already open inspector is cleared.",
+          "result": "Selection is a valid graph-exploration operation.",
+          "uncertainty": "Fresh after-selection image confirms emphasized card/edges without object summary. It does not prove confusion.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "143-158",
+              "claim": "Canvas selection is separate from inspection and clears an open object inspector.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L158"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "55-85",
+              "claim": "Main-card mouse, double-click and Enter behavior.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L55-L85"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "143-167",
+              "claim": "Inspect and enter are secondary eye/arrow buttons.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L143-L167"
+            }
+          ],
+          "fresh_images": [
+            "F13"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F13",
+              "observation": "After main Map selection, card/line emphasize without a readable summary pane; substantial canvas remains blank."
+            }
+          ]
+        },
+        {
+          "id": "T3.2",
+          "expected_question": "Where are the details?",
+          "expected_action": "Find the eye action or keyboard hint and open the inspector.",
+          "observed_ui": "The eye button has title/aria-label; canvas keyboard description includes I. Main-card Enter drills non-files. Details show title/path disclosure and context-target status before content.",
+          "result": "The inspector supplies purpose, ownership, relationships, facts and sources.",
+          "uncertainty": "Fresh desktop/narrow inspected views confirm secondary-action destination. Human discoverability of the eye/I control remains untested.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "143-158",
+              "claim": "Canvas selection is separate from inspection and clears an open object inspector.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L158"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "55-85",
+              "claim": "Main-card mouse, double-click and Enter behavior.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L55-L85"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "143-167",
+              "claim": "Inspect and enter are secondary eye/arrow buttons.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L143-L167"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "288-296",
+              "claim": "Search-result click uses selectNode, which opens inspection.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L288-L296"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "220-232",
+              "claim": "List click uses selectNode.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L220-L232"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "54-84",
+              "claim": "Path is collapsed; context-target status/actions precede purpose.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L54-L84"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "101-124",
+              "claim": "Purpose starts in summary body below header/target/tabs.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L101-L124"
+            }
+          ],
+          "fresh_images": [
+            "F03",
+            "F15"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            },
+            {
+              "id": "F15",
+              "observation": "At390, inspector covers most Map space with target action, tabs, missing-purpose text, owner/policy and footer actions."
+            }
+          ]
+        },
+        {
+          "id": "T3.3",
+          "expected_question": "What is this exact object?",
+          "expected_action": "Read title, path and purpose.",
+          "observed_ui": "Path is an optional disclosure; purpose is the first summary section below inspector heading/tabs. A known purpose includes a source link; missing purpose offers source investigation when codeSource exists.",
+          "result": "The reader can distinguish recorded purpose from absence, but identity requires another action.",
+          "uncertainty": "Fresh inspector contains purpose/owner; selected unavailable-purpose text is visible. Full path remains collapsed.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "54-84",
+              "claim": "Path is collapsed; context-target status/actions precede purpose.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L54-L84"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "101-124",
+              "claim": "Purpose starts in summary body below header/target/tabs.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L101-L124"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "104-115",
+              "claim": "Missing purpose offers source investigation only if matching code source exists.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L104-L115"
+            }
+          ],
+          "fresh_images": [
+            "F03",
+            "F05"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            },
+            {
+              "id": "F05",
+              "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+            }
+          ]
+        },
+        {
+          "id": "T3.4",
+          "expected_question": "Can I get to the code supporting this?",
+          "expected_action": "Choose purpose/source or Sources tab, then read current file.",
+          "observed_ui": "The source reader opens a recorded-reference view, with separate Read current file action and a note about revision mismatch.",
+          "result": "Current code can be read while keeping recorded reference identities available.",
+          "uncertainty": "Fresh reference and current-file images confirm the two reading states. Current-file screenshot is synthetic worktree content, not historical proof.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+              "lines": "38-79",
+              "claim": "Reference view is followed by explicit current-file read and unanchored text pre.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L38-L79"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+              "lines": "89-115",
+              "claim": "Full path/revision/manifest/source identities are in disclosure.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L89-L115"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+              "lines": "13-14",
+              "claim": "Source copy explicitly distinguishes current contents from recorded revision.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts#L13-L14"
+            }
+          ],
+          "fresh_images": [
+            "F16",
+            "F08"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F16",
+              "observation": "Recorded source view presents revision and an explicit Read current file action; no Back to fact and no supporting excerpt are visible."
+            },
+            {
+              "id": "F08",
+              "observation": "Current synthetic worktree text is plainly distinguished from recorded revision; full path is in disclosure and no parent-fact back control is visible."
+            }
+          ]
+        },
+        {
+          "id": "T3.5",
+          "expected_question": "Can I return to where I was?",
+          "expected_action": "Close source, return to object, switch Map/List if useful.",
+          "observed_ui": "The panel closes to object selection; source reading is reset when the source changes. List and Map retain different main-click inspection behavior.",
+          "result": "The object can be revisited; presentation change may alter the learned action.",
+          "uncertainty": "Exact close/return mechanics are source evidence. A continuous source-close-to-object recording was not personally reviewed.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "348-374",
+              "claim": "Opening source clears fact; closing source clears source/fact rather than restoring parent fact.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L348-L374"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "143-158",
+              "claim": "Canvas selection is separate from inspection and clears an open object inspector.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L158"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "55-85",
+              "claim": "Main-card mouse, double-click and Enter behavior.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L55-L85"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "143-167",
+              "claim": "Inspect and enter are secondary eye/arrow buttons.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L143-L167"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "288-296",
+              "claim": "Search-result click uses selectNode, which opens inspection.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L288-L296"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "220-232",
+              "claim": "List click uses selectNode.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L220-L232"
+            }
+          ],
+          "fresh_images": [
+            "F05",
+            "F08"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F05",
+              "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+            },
+            {
+              "id": "F08",
+              "observation": "Current synthetic worktree text is plainly distinguished from recorded revision; full path is in disclosure and no parent-fact back control is visible."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-02",
+        "FC-04",
+        "FC-05",
+        "FC-09"
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Verify a factual statement through its evidence",
+      "prompt": "Choose a statement attached to the code. Decide what supports it, whether it is current, and return to the statement after checking its source.",
+      "start": "Object inspector with facts",
+      "success": "Keeps claim, object, source and recorded revision identifiable; can return locally; does not mistake current source for historical proof.",
+      "steps": [
+        {
+          "id": "T4.1",
+          "expected_question": "How many relevant statements are there and which are current?",
+          "expected_action": "Compare card count with inspector Facts and candidates tab.",
+          "observed_ui": "Card count and full attached-record count have different populations; explanatory copy includes candidates, retired records and descendants.",
+          "result": "All data is available, but count semantics require reading the note.",
+          "uncertainty": "Fresh captured node shows4 facts and tab5 facts/candidates. This proves different displayed populations, not a calculation defect.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "121-127",
+              "claim": "Card factCount is exposed beside kind.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L121-L127"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "86-99",
+              "claim": "Inspector tab label Facts and candidates displays detail.facts count.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L86-L99"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "143-161",
+              "claim": "Summary shows first two; full list includes explanatory text.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L143-L161"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+              "lines": "17-19",
+              "claim": "Fact population and relationship population differences are explained in copy.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L17-L19"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "252-289",
+              "claim": "Fact items include tier/authority, confidence, source and retired/drift state.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L252-L289"
+            }
+          ],
+          "fresh_images": [
+            "F03",
+            "F05"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            },
+            {
+              "id": "F05",
+              "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+            }
+          ]
+        },
+        {
+          "id": "T4.2",
+          "expected_question": "Is this a rule, guidance, candidate or outdated statement?",
+          "expected_action": "Open a fact and inspect authority/freshness/evidence.",
+          "observed_ui": "Fact detail presents claim, recorded-content note, confidence, help, anchor and evidence; retired/drift notices are conditional.",
+          "result": "The implementation supports a nuanced confidence read.",
+          "uncertainty": "Fresh fact view confirms authority/freshness/proof distinctions. No participant interpretation was tested.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "252-289",
+              "claim": "Fact items include tier/authority, confidence, source and retired/drift state.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L252-L289"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+              "lines": "54-71",
+              "claim": "Fact anchor and evidence source link.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx#L54-L71"
+            }
+          ],
+          "fresh_images": [
+            "F06",
+            "F07"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F06",
+              "observation": "Fact panel shows the claim and four confidence axes; supporting evidence is below the first viewport; no local parent trail is shown."
+            },
+            {
+              "id": "F07",
+              "observation": "Same fact reader replaces object inspector; source anchor path remains collapsed."
+            }
+          ]
+        },
+        {
+          "id": "T4.3",
+          "expected_question": "What exactly backs this claim?",
+          "expected_action": "Open the evidence source.",
+          "observed_ui": "The source payload uses fact key/file/derivedAt/manifest; opening source clears the selected fact field.",
+          "result": "The reference identity is preserved, but the parent fact is no longer the active panel.",
+          "uncertainty": "Source reference image confirms no local trail; current code establishes fact field removal. A continuous click trace was not reviewed here.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+              "lines": "54-71",
+              "claim": "Fact anchor and evidence source link.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx#L54-L71"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "348-374",
+              "claim": "Opening source clears fact; closing source clears source/fact rather than restoring parent fact.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L348-L374"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+              "lines": "38-79",
+              "claim": "Reference view is followed by explicit current-file read and unanchored text pre.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L38-L79"
+            }
+          ],
+          "fresh_images": [
+            "F16"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F16",
+              "observation": "Recorded source view presents revision and an explicit Read current file action; no Back to fact and no supporting excerpt are visible."
+            }
+          ]
+        },
+        {
+          "id": "T4.4",
+          "expected_question": "Am I seeing evidence from then or code from now?",
+          "expected_action": "Read the reference and open current file.",
+          "observed_ui": "Reference revision is shown; current content is a separate explicit action and is labeled as not attesting the recorded revision. The content is whole-file preformatted text.",
+          "result": "The provenance distinction is honest; exact historical verification may remain unavailable.",
+          "uncertainty": "Both source states were viewed. The absent exact-revision/excerpt action is scoped to this component, not a claim about all repository tools.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+              "lines": "38-79",
+              "claim": "Reference view is followed by explicit current-file read and unanchored text pre.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L38-L79"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+              "lines": "89-115",
+              "claim": "Full path/revision/manifest/source identities are in disclosure.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L89-L115"
+            },
+            {
+              "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+              "lines": "13-14",
+              "claim": "Source copy explicitly distinguishes current contents from recorded revision.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts#L13-L14"
+            }
+          ],
+          "fresh_images": [
+            "F16",
+            "F08"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F16",
+              "observation": "Recorded source view presents revision and an explicit Read current file action; no Back to fact and no supporting excerpt are visible."
+            },
+            {
+              "id": "F08",
+              "observation": "Current synthetic worktree text is plainly distinguished from recorded revision; full path is in disclosure and no parent-fact back control is visible."
+            }
+          ]
+        },
+        {
+          "id": "T4.5",
+          "expected_question": "How do I return to the claim I was evaluating?",
+          "expected_action": "Use Close/Escape and compare with browser Back.",
+          "observed_ui": "Close clears source/fact state and re-exposes object selection; the previous fact can be restored through route history rather than a local Back to fact action.",
+          "result": "The local reading trail is not represented as a parent/child stack.",
+          "uncertainty": "No in-panel Back to fact is visible; close behavior is code evidence. Browser Back recovery is not equivalent to a local reading trail.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "348-374",
+              "claim": "Opening source clears fact; closing source clears source/fact rather than restoring parent fact.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L348-L374"
+            }
+          ],
+          "fresh_images": [
+            "F07",
+            "F16"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F07",
+              "observation": "Same fact reader replaces object inspector; source anchor path remains collapsed."
+            },
+            {
+              "id": "F16",
+              "observation": "Recorded source view presents revision and an explicit Read current file action; no Back to fact and no supporting excerpt are visible."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-05",
+        "FC-07",
+        "FC-04"
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Find responsibility and applicable rules without entering a publishing task",
+      "prompt": "Before modifying this area, find the declared responsible role and the rules that apply to the exact path.",
+      "start": "Object inspector",
+      "success": "Can name declared responsibility/source/scope or truthfully state unavailable, locate applicable rules and return to the same code.",
+      "steps": [
+        {
+          "id": "T5.1",
+          "expected_question": "Who is responsible here?",
+          "expected_action": "Read the ownership summary.",
+          "observed_ui": "OwnerRead renders declared names, optional source links, policy and explicit missing states. It also warns that declared ownership is not write permission.",
+          "result": "Responsibility can be answered when declared.",
+          "uncertainty": "Fresh role is atlas-ui-reviewer, a synthetic declaration. Do not infer a human maintainer.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "125-140",
+              "claim": "Ownership summary then Read responsibilities action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L125-L140"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "189-247",
+              "claim": "Declared owner/policy source link and permission note.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L189-L247"
+            }
+          ],
+          "fresh_images": [
+            "F03"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            }
+          ]
+        },
+        {
+          "id": "T5.2",
+          "expected_question": "Where can I understand the responsibilities and rules?",
+          "expected_action": "Choose Read responsibilities.",
+          "observed_ui": "The destination is a responsibility document with scope title, context-target comparison, a scope picker, file preparation and implementation controls.",
+          "result": "The deeper responsibility material is available.",
+          "uncertainty": "Fresh desktop ownership screenshot confirms file-preparation CTA prominence and role in right margin.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+              "lines": "124-199",
+              "claim": "Responsibility page header introduces context-target and file/implementation actions.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx#L124-L199"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+              "lines": "239-243",
+              "claim": "Implementation action targets Atlas ownership screen, not the responsibility object's code.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx#L239-L243"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+              "lines": "203-299",
+              "claim": "Document body leads with rules/advisory content; overview is in margin.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx#L203-L299"
+            }
+          ],
+          "fresh_images": [
+            "F09"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F09",
+              "observation": "Responsibilities page foregrounds Prepare local files and Code for this section; declared role is in the right margin; scope/path are partially collapsed."
+            }
+          ]
+        },
+        {
+          "id": "T5.3",
+          "expected_question": "Does View implementation open the code I am reading about?",
+          "expected_action": "Inspect the implementation link's wording before following it.",
+          "observed_ui": "The handler targets the Atlas ownership UI screen, not the selected scope implementation.",
+          "result": "The action can explain Atlas's own page implementation.",
+          "uncertainty": "Fresh label is Código desta seção. Fixed Atlas UI destination is established by code; misunderstanding is a hypothesis.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+              "lines": "124-199",
+              "claim": "Responsibility page header introduces context-target and file/implementation actions.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx#L124-L199"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+              "lines": "239-243",
+              "claim": "Implementation action targets Atlas ownership screen, not the responsibility object's code.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx#L239-L243"
+            }
+          ],
+          "fresh_images": [
+            "F09"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F09",
+              "observation": "Responsibilities page foregrounds Prepare local files and Code for this section; declared role is in the right margin; scope/path are partially collapsed."
+            }
+          ]
+        },
+        {
+          "id": "T5.4",
+          "expected_question": "Which statements are governing and what do they apply to?",
+          "expected_action": "Read rules/advisory sections and their source links.",
+          "observed_ui": "The body groups invariants, gotchas and advisory material with tiers and source links; an overview occupies a separate margin.",
+          "result": "Rules and supporting sources can be inspected.",
+          "uncertainty": "First document sections and source links are visible. Full lower-page material and inheritance interpretation were not visually audited.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+              "lines": "203-299",
+              "claim": "Document body leads with rules/advisory content; overview is in margin.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx#L203-L299"
+            }
+          ],
+          "fresh_images": [
+            "F09"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F09",
+              "observation": "Responsibilities page foregrounds Prepare local files and Code for this section; declared role is in the right margin; scope/path are partially collapsed."
+            }
+          ]
+        },
+        {
+          "id": "T5.5",
+          "expected_question": "What do I do if no owner was declared?",
+          "expected_action": "Look for a next valid discovery step, then return.",
+          "observed_ui": "Missing ownership is explicit, but the summary itself gives no nearest-known-declaration recovery. Back returns to an investigation Map route.",
+          "result": "No owner is fabricated; the task may end with an honest unknown.",
+          "uncertainty": "No-owner scenario was not captured in viewed scenes. Missing-owner branch is code evidence and remains a recovery hypothesis.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "125-140",
+              "claim": "Ownership summary then Read responsibilities action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L125-L140"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "189-247",
+              "claim": "Declared owner/policy source link and permission note.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L189-L247"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "194-247",
+              "claim": "Missing owner/policy states do not expose another responsibility-discovery action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L194-L247"
+            }
+          ],
+          "fresh_images": [
+            "F09"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F09",
+              "observation": "Responsibilities page foregrounds Prepare local files and Code for this section; declared role is in the right margin; scope/path are partially collapsed."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-06",
+        "FC-09",
+        "FC-05"
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Understand the known impact before editing a file",
+      "prompt": "If this file changes, find which known code uses it and inspect one dependency path.",
+      "start": "Object inspector for a specific file",
+      "success": "Identifies origin, direction, executed result and its coverage; can trace at least one real known path without equating partial coverage with safety.",
+      "steps": [
+        {
+          "id": "T6.1",
+          "expected_question": "Does Impact show what this object uses or what uses it?",
+          "expected_action": "Read the object-level Impact action and choose it.",
+          "observed_ui": "The visible action says Impact; it routes to Queries/dependents with the selected object as queryScope.",
+          "result": "The desired mode is prefilled.",
+          "uncertainty": "Inspector Impact button is visible; current code establishes dependents mode. Direct post-Impact screenshot was not reviewed.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "171-185",
+              "claim": "Inspector action is visibly short Impact / Query.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L171-L185"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+              "lines": "433-435",
+              "claim": "Impact requests dependents-mode query.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx#L433-L435"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "392-401",
+              "claim": "Action navigates to query scope and mode.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L392-L401"
+            }
+          ],
+          "fresh_images": [
+            "F03"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            }
+          ]
+        },
+        {
+          "id": "T6.2",
+          "expected_question": "Has anything been analyzed yet?",
+          "expected_action": "Inspect the destination and identify the next action.",
+          "observed_ui": "No run is triggered by navigation. The composer displays mode, scope, a Run action and depth for dependents; idle copy is generic.",
+          "result": "The user must explicitly run the read.",
+          "uncertainty": "Viewed generic composer is facts mode. Dependents form behavior is exact code evidence; do not report it as a direct screenshot observation.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+              "lines": "108-164",
+              "claim": "Query requires separate form submission.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L108-L164"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+              "lines": "259-287",
+              "claim": "Dependents depth selector and generic idle state.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L259-L287"
+            }
+          ],
+          "fresh_images": [
+            "F11"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F11",
+              "observation": "Queries composer shows generic mode/scope/run form and generic idle copy; this screenshot is facts mode, not direct-Impact entry."
+            }
+          ]
+        },
+        {
+          "id": "T6.3",
+          "expected_question": "Which scope and how far will the analysis go?",
+          "expected_action": "Confirm origin and depth, then run.",
+          "observed_ui": "Scope is a select; depth can be all or 1/2/3/5. Run is gated by available mode/scope and valid depth.",
+          "result": "A controlled deterministic read is available.",
+          "uncertainty": "Depth/run mechanics are exact code evidence. No dependents execution was performed by this subagent.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+              "lines": "108-164",
+              "claim": "Query requires separate form submission.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L108-L164"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+              "lines": "259-287",
+              "claim": "Dependents depth selector and generic idle state.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L259-L287"
+            }
+          ],
+          "fresh_images": [
+            "F11"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F11",
+              "observation": "Queries composer shows generic mode/scope/run form and generic idle copy; this screenshot is facts mode, not direct-Impact entry."
+            }
+          ]
+        },
+        {
+          "id": "T6.4",
+          "expected_question": "Can I trust this as complete impact?",
+          "expected_action": "Read the result header, coverage and object list.",
+          "observed_ui": "Result scope and ReadContext are retained. Partial/unknown coverage gets a visible known-results note. Dependents results show related objects.",
+          "result": "The result is scoped and coverage-aware.",
+          "uncertainty": "Viewed facts result confirms scope/coverage treatment generally. Dependents result itself remains unviewed.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+              "lines": "315-425",
+              "claim": "Result includes scope, coverage, related objects and witness paths.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L315-L425"
+            }
+          ],
+          "fresh_images": [
+            "F12"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F12",
+              "observation": "Executed facts query shows separate recorded result, six facts and partial-coverage note; supports preserving those strengths."
+            }
+          ]
+        },
+        {
+          "id": "T6.5",
+          "expected_question": "Why is this object affected, and can I return to the origin?",
+          "expected_action": "Expand a dependency path and inspect one result object.",
+          "observed_ui": "Witness paths are available as a disclosure. Result cards select objects in Map, while impact origin stays route state.",
+          "result": "Known causality can be inspected and exploration continues.",
+          "uncertainty": "Witness path code is present. No specific impact path or causal conclusion is claimed from the facts result image.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+              "lines": "315-425",
+              "claim": "Result includes scope, coverage, related objects and witness paths.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L315-L425"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "50-59",
+              "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+            }
+          ],
+          "fresh_images": [
+            "F12"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F12",
+              "observation": "Executed facts query shows separate recorded result, six facts and partial-coverage note; supports preserving those strengths."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-08",
+        "FC-10",
+        "FC-04"
+      ]
+    },
+    {
+      "id": "T7",
+      "title": "Prepare useful context for the object just investigated",
+      "prompt": "Create a reviewable context draft for the object you selected, choose the receiving agent, and verify what will happen before any delivery.",
+      "start": "Object inspector; global scope may differ from inspected object; no actual execution is authorized by this study",
+      "success": "Draft target, source reading and recipient match the intended object; preview is distinct from delivery; no work is sent during this audit.",
+      "steps": [
+        {
+          "id": "T7.1",
+          "expected_question": "Will Prepare context use the file I am inspecting?",
+          "expected_action": "Compare inspected object and header target before acting.",
+          "observed_ui": "Selection does not retarget context. Inspector says whether the object is target and offers a separate Use as context target action.",
+          "result": "The safe state distinction exists, but must be consciously understood.",
+          "uncertainty": "Fresh390 shows selected atlas-route.ts while top target is atlas.tsx with its label hidden. This is real UI state, not proof of a mistaken handoff.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "660-680",
+              "claim": "Global Prepare context action and explanation.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L660-L680"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "63-74",
+              "claim": "Inspected object displays whether it is target and a separate pin action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L63-L74"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "50-59",
+              "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+            }
+          ],
+          "fresh_images": [
+            "F03",
+            "F14"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            },
+            {
+              "id": "F14",
+              "observation": "At390, selected atlas-route.ts and top atlas.tsx context target coexist; the target label is hidden and only a stack icon represents preparation."
+            }
+          ]
+        },
+        {
+          "id": "T7.2",
+          "expected_question": "How do I choose this file without losing my place?",
+          "expected_action": "Use the target action in the inspector.",
+          "observed_ui": "It sets target=id and refocuses heading. Target name appears separately in the header.",
+          "result": "The chosen target becomes explicit.",
+          "uncertainty": "Fresh target state confirms explicit object target status; subsequent state rules belong to navigation study.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "63-74",
+              "claim": "Inspected object displays whether it is target and a separate pin action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L63-L74"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "50-59",
+              "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "122-144",
+              "claim": "Drilling and reopening drafts follow different target rules.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L122-L144"
+            }
+          ],
+          "fresh_images": [
+            "F04"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F04",
+              "observation": "Target is explicitly set to atlas-route.ts; the existing summary still places target status before purpose."
+            }
+          ]
+        },
+        {
+          "id": "T7.3",
+          "expected_question": "Am I just making a draft, or starting an agent?",
+          "expected_action": "Open Prepare context and inspect initial preparation state.",
+          "observed_ui": "Preparation shows Review target, scope path, context description, stages and receiving-agent select before preview.",
+          "result": "A reversible review stage precedes execution.",
+          "uncertainty": "Viewed preview comes from a synthetic proposal journey, so initial Map preparation is code evidence. No real execution took place.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "660-680",
+              "claim": "Global Prepare context action and explanation.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L660-L680"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+              "lines": "417-527",
+              "claim": "Preparation first reviews target and recipient before preview.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx#L417-L527"
+            }
+          ],
+          "fresh_images": [
+            "F10"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F10",
+              "observation": "Prepared context shows scope/path/recipient and stages, but actual context is collapsed below; this screenshot is a proposal journey, not a Map-entry preview."
+            }
+          ]
+        },
+        {
+          "id": "T7.4",
+          "expected_question": "What will the agent receive, from which reading?",
+          "expected_action": "Choose recipient and prepare preview; inspect prompt and limitations.",
+          "observed_ui": "Host preparation has retained preview, recipient, limitations, distinct execution intent and delivery controls.",
+          "result": "A concrete preview can be reviewed before handoff.",
+          "uncertainty": "Preview target/recipient/stages and collapsed context are visible. Actual source content/limitations depend on fixture; no delivery was executed.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+              "lines": "417-527",
+              "claim": "Preparation first reviews target and recipient before preview.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx#L417-L527"
+            }
+          ],
+          "fresh_images": [
+            "F10"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F10",
+              "observation": "Prepared context shows scope/path/recipient and stages, but actual context is collapsed below; this screenshot is a proposal journey, not a Map-entry preview."
+            }
+          ]
+        },
+        {
+          "id": "T7.5",
+          "expected_question": "What happens if I inspect B while draft A exists?",
+          "expected_action": "Close preparation, browse another object and reopen the retained draft.",
+          "observed_ui": "Prepare context preserves prepared target; global target may be updated independently. Reopen label is based on existence of prepare.",
+          "result": "Draft persistence protects prior work but creates a visible identity obligation.",
+          "uncertainty": "Fresh supplemental1024 confirms header targetB=atlas.tsx while reopening retained draftA=atlas-route.ts; retained draft is correct, action identity is unclear.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "50-59",
+              "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "122-144",
+              "claim": "Drilling and reopening drafts follow different target rules.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L122-L144"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+              "lines": "417-527",
+              "claim": "Preparation first reviews target and recipient before preview.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx#L417-L527"
+            }
+          ],
+          "fresh_images": [
+            "S03",
+            "S04"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "S03",
+              "observation": "Target B=atlas.tsx, inspector says this is context target, but header action is Reopen preview without identifying retained draft A."
+            },
+            {
+              "id": "S04",
+              "observation": "Reopened preview shows draft A=atlas-route.ts while header target remains B=atlas.tsx; concrete identity mismatch in adjacency, not corruption of the retained draft."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-03",
+        "FC-04"
+      ]
+    },
+    {
+      "id": "T8",
+      "title": "Recover and reorient after a deep or incomplete investigation",
+      "prompt": "After reading a source and exploring nested areas, return to the starting area. Then continue despite an unavailable source or absent metadata.",
+      "start": "Nested scope after object/source inspection; include narrow viewport variant",
+      "success": "Can identify location, selected object and any retained draft; close/back are predictable; empty/unavailable states expose valid next steps.",
+      "steps": [
+        {
+          "id": "T8.1",
+          "expected_question": "Where am I now, and what am I still investigating?",
+          "expected_action": "Scan the current heading, object path and any draft indicator.",
+          "observed_ui": "Location is a compact basename dropdown, full path in disclosure; target is separate and may have same basename. At narrow widths the target label and preparation text are visually hidden.",
+          "result": "Available identity remains in controls/disclosures but the compact layout removes explanatory words.",
+          "uncertainty": "Fresh390 confirms target label hidden and several filenames coexist. Craft agent owns exact layout/focus metrics.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+              "lines": "63-94",
+              "claim": "Hosted Map hides project row and preparation explanation while keeping compact target.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L63-L94"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+              "lines": "200-245",
+              "claim": "Hosted Map hides standalone heading/read strip and Map purpose description.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L200-L245"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "484-526",
+              "claim": "Current scope title and full breadcrumb/purpose/read info are separate disclosures.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L484-L526"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "110-114",
+              "claim": "Card path appears at detail level or outside spatial-card presentation.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L110-L114"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "54-84",
+              "claim": "Path is collapsed; context-target status/actions precede purpose.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L54-L84"
+            }
+          ],
+          "fresh_images": [
+            "F14",
+            "F15"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F14",
+              "observation": "At390, selected atlas-route.ts and top atlas.tsx context target coexist; the target label is hidden and only a stack icon represents preparation."
+            },
+            {
+              "id": "F15",
+              "observation": "At390, inspector covers most Map space with target action, tabs, missing-purpose text, owner/policy and footer actions."
+            }
+          ]
+        },
+        {
+          "id": "T8.2",
+          "expected_question": "Will Close return one reading step or exit this panel?",
+          "expected_action": "Close source after opening it from a fact.",
+          "observed_ui": "Source close clears the panel to object; no local Back to fact is implemented here.",
+          "result": "A close action is available but does not match the reader's evidence trail.",
+          "uncertainty": "Local-trail absence is visually confirmed; exact close transition remains source evidence.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "348-374",
+              "claim": "Opening source clears fact; closing source clears source/fact rather than restoring parent fact.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L348-L374"
+            }
+          ],
+          "fresh_images": [
+            "F07",
+            "F16"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F07",
+              "observation": "Same fact reader replaces object inspector; source anchor path remains collapsed."
+            },
+            {
+              "id": "F16",
+              "observation": "Recorded source view presents revision and an explicit Read current file action; no Back to fact and no supporting excerpt are visible."
+            }
+          ]
+        },
+        {
+          "id": "T8.3",
+          "expected_question": "How do I get back up one level or return to repository?",
+          "expected_action": "Use up and breadcrumb menu.",
+          "observed_ui": "Parent navigation is implemented; the current scope dropdown lists ancestors. Map viewport restoration is a separate implementation concern.",
+          "result": "Structural recovery is possible.",
+          "uncertainty": "Full List breadcrumb is visible; Map dropdown recovery was not executed here.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "lines": "484-526",
+              "claim": "Current scope title and full breadcrumb/purpose/read info are separate disclosures.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L484-L526"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "50-59",
+              "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+              "lines": "122-144",
+              "claim": "Drilling and reopening drafts follow different target rules.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L122-L144"
+            }
+          ],
+          "fresh_images": [
+            "F05"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "F05",
+              "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+            }
+          ]
+        },
+        {
+          "id": "T8.4",
+          "expected_question": "Is there no data, or did loading fail?",
+          "expected_action": "Inspect missing-purpose/owner/search and unavailable-reading states.",
+          "observed_ui": "Code distinguishes missing metadata, no matches, loading and error branches; their remedies vary. A source error offers retry; a search no-match offers wording advice only.",
+          "result": "Errors can recover; gaps in metadata do not gain invented data.",
+          "uncertainty": "No-match and missing-purpose states were viewed. Source-unavailable/reading-retry UI was code-audited; root owns supplemental error evidence.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "104-115",
+              "claim": "Missing purpose offers source investigation only if matching code source exists.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L104-L115"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "194-247",
+              "claim": "Missing owner/policy states do not expose another responsibility-discovery action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L194-L247"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "276-284",
+              "claim": "No matches has a hint, no recovery action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L276-L284"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "94-108",
+              "claim": "Spatial cards omit missing-purpose marker.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L94-L108"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+              "lines": "38-79",
+              "claim": "Reference view is followed by explicit current-file read and unanchored text pre.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L38-L79"
+            }
+          ],
+          "fresh_images": [
+            "S01",
+            "S02",
+            "F03"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "S01",
+              "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+            },
+            {
+              "id": "S02",
+              "observation": "No-match390 remains readable but has the same lack of recovery action; top scope/target names duplicate."
+            },
+            {
+              "id": "F03",
+              "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+            }
+          ]
+        },
+        {
+          "id": "T8.5",
+          "expected_question": "What is the next useful thing I can do?",
+          "expected_action": "Choose the nearest real task action: broaden search, inspect source, explore contents or retry.",
+          "observed_ui": "Available actions are scattered across source buttons, scope navigation, Map controls and separate pages.",
+          "result": "The architecture contains the capabilities but lacks one consistent recovery grammar.",
+          "uncertainty": "The proposed recovery grammar is a design recommendation, not current functionality or measured task success.",
+          "evidence": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+              "lines": "104-115",
+              "claim": "Missing purpose offers source investigation only if matching code source exists.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L104-L115"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+              "lines": "194-247",
+              "claim": "Missing owner/policy states do not expose another responsibility-discovery action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L194-L247"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "276-284",
+              "claim": "No matches has a hint, no recovery action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L276-L284"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+              "lines": "94-108",
+              "claim": "Spatial cards omit missing-purpose marker.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L94-L108"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "467-485",
+              "claim": "Visible placeholder is the short Search/Buscar key; scope description appears in results.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L467-L485"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+              "lines": "109-136",
+              "claim": "Only descendants, excluding the current scope, are matched by name/path/declared-purpose words.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts#L109-L136"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+              "lines": "250-284",
+              "claim": "Results disclose scope; empty state offers textual hint but no broaden-scope action.",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L284"
+            }
+          ],
+          "fresh_images": [
+            "S01",
+            "F15"
+          ],
+          "observation_basis": "Exact current code plus specifically named fresh screenshots; no local application execution.",
+          "fresh_validation": [
+            {
+              "id": "S01",
+              "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+            },
+            {
+              "id": "F15",
+              "observation": "At390, inspector covers most Map space with target action, tabs, missing-purpose text, owner/policy and footer actions."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "FC-01",
+        "FC-04",
+        "FC-05",
+        "FC-09"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "FC-01",
+      "priority": "P1",
+      "severity": "High",
+      "title": "Search does not expose its boundary before the user forms a query",
+      "observed": "The Map input visibly says only Search/Buscar. Search matches descendant object names, paths and declared purposes, excludes the current scope itself and excludes objects outside it. A scope explanation appears after results are shown. The empty result suggests another wording but offers no direct repository-wide retry.",
+      "hypothesis": "A newcomer with a feature-level question can interpret a scoped, literal no-match as absence of relevant code. Seeing an external dependency in the Map but not finding it through the same input can look inconsistent.",
+      "why_it_matters": "Finding the first relevant object is the entrance to every later task. This is a frequent, recoverable failure that can make the whole repository feel unmapped.",
+      "smallest_change": "Keep literal search. Before entry, show a visible scope control (This folder / Whole repository) and name/path/purpose hint. In no-match, keep the term and offer Search the whole repository. Distinguish code search from knowledge search explicitly on Home.",
+      "tradeoff": "A scope chip consumes toolbar space; it removes a hidden constraint. Do not promise semantic or full-text search the implementation does not provide.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "467-485",
+          "claim": "Visible placeholder is the short Search/Buscar key; scope description appears in results.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L467-L485"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+          "lines": "109-136",
+          "claim": "Only descendants, excluding the current scope, are matched by name/path/declared-purpose words.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts#L109-L136"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "250-284",
+          "claim": "Results disclose scope; empty state offers textual hint but no broaden-scope action.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L250-L284"
+        },
+        {
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+          "lines": "65-68",
+          "claim": "English result scope and empty hint.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L65-L68"
+        },
+        {
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+          "lines": "139-143",
+          "claim": "Portuguese result scope and empty hint.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L139-L143"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+          "lines": "53-61",
+          "claim": "Home search destination is data-availability-dependent: knowledge or map.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx#L53-L61"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx",
+          "lines": "74-96",
+          "claim": "Home does disclose active corpus via placeholder/accessible label/hint.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/home-workspace.tsx#L74-L96"
+        }
+      ],
+      "fresh_images": [
+        "F01",
+        "F02",
+        "S01",
+        "S02"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "The search boundary is visible before typing at desktop and narrow widths.",
+        "Searching for a known object outside the current scope explains the boundary and provides one action to broaden it without retyping.",
+        "A no-result state distinguishes no match from read failure or absent index.",
+        "Home states which corpus it will search even if knowledge availability changes."
+      ],
+      "copy": {
+        "en": [
+          "Find files or folders…",
+          "In this folder",
+          "Whole repository",
+          "No matches in {{path}}. Search the whole repository for “{{query}}”."
+        ],
+        "pt_BR": [
+          "Buscar arquivos ou pastas…",
+          "Nesta pasta",
+          "No repositório",
+          "Nenhum resultado em {{path}}. Buscar “{{query}}” em todo o repositório."
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F01",
+          "observation": "Home is already task-oriented: code-purpose search and four intents, with a separate prominent global preparation bar."
+        },
+        {
+          "id": "F02",
+          "observation": "Native Map uses 68% zoom. Header shows atlas basename; Search has no visible scope; relationship total17 differs from footer consumer1/dependency0 object totals."
+        },
+        {
+          "id": "S01",
+          "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+        },
+        {
+          "id": "S02",
+          "observation": "No-match390 remains readable but has the same lack of recovery action; top scope/target names duplicate."
+        }
+      ]
+    },
+    {
+      "id": "FC-02",
+      "priority": "P1",
+      "severity": "High",
+      "title": "Selection is a destination without an obvious next action",
+      "observed": "Clicking a Map card updates activeNode and clears an existing object inspector. Reading details needs the eye control, I shortcut or a file double-click; entering a non-file needs arrow, double-click or Enter. Clicking the same object in List or search opens its inspector. The visible body of the card is the largest target.",
+      "hypothesis": "A newcomer may click the natural large target, see only emphasis, and conclude that information is missing or that the map is decorative. Changing presentation also changes the expected result of clicking the same object.",
+      "why_it_matters": "The Map's central promise is understanding code. A first click should establish an understandable next step even if it deliberately preserves the canvas.",
+      "smallest_change": "Make one main-card click, Enter or Space select the object AND open/update the same object-summary pane in Map, List and search. Keep entering a folder/area as a separate labeled Explore contents action; double-click may remain a shortcut. Selection must not change scope, context target or draft, and must not run queries or agents. Use the existing inspector, simplified to path/purpose/next actions, rather than adding a second floating strip.",
+      "tradeoff": "The summary consumes canvas after the first selection. Preserve camera/pan/zoom, do not refit on each selection, and allow an explicit Collapse details control. At narrow widths, the same logical pane should open as a compact summary with an expand action, not immediately cover the entire map. Arrow keys move focus only; Enter/Space commit selection and update summary. This contract trades some immediate canvas area for a predictable first useful answer and removes a second click.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "143-158",
+          "claim": "Canvas selection is separate from inspection and clears an open object inspector.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L143-L158"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+          "lines": "55-85",
+          "claim": "Main-card mouse, double-click and Enter behavior.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L55-L85"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+          "lines": "143-167",
+          "claim": "Inspect and enter are secondary eye/arrow buttons.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L143-L167"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "288-296",
+          "claim": "Search-result click uses selectNode, which opens inspection.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L288-L296"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "220-232",
+          "claim": "List click uses selectNode.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L220-L232"
+        }
+      ],
+      "fresh_images": [
+        "F13",
+        "F03",
+        "F05",
+        "F14",
+        "F15"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "Main-card click, Enter and Space select and update the same summary in Map/List/search.",
+        "Selecting B after A keeps a summary open and replaces its content with B; scope, target and draft remain unchanged.",
+        "Folder entry has a separate labeled Explore contents action; Enter on the main card does not secretly drill.",
+        "Selection updates do not refit or recenter the camera; explicit Fit and Focus remain user actions.",
+        "At390px, selection yields a compact summary with object identity/purpose and an expand action; closing/collapsing restores unobstructed Map.",
+        "No new floating toolbar or preview state is introduced."
+      ],
+      "copy": {
+        "en": [
+          "Selected: {{name}}",
+          "Open details",
+          "Explore contents"
+        ],
+        "pt_BR": [
+          "Selecionado: {{name}}",
+          "Ver detalhes",
+          "Explorar conteúdo"
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F13",
+          "observation": "After main Map selection, card/line emphasize without a readable summary pane; substantial canvas remains blank."
+        },
+        {
+          "id": "F03",
+          "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+        },
+        {
+          "id": "F05",
+          "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+        },
+        {
+          "id": "F14",
+          "observation": "At390, selected atlas-route.ts and top atlas.tsx context target coexist; the target label is hidden and only a stack icon represents preparation."
+        },
+        {
+          "id": "F15",
+          "observation": "At390, inspector covers most Map space with target action, tabs, missing-purpose text, owner/policy and footer actions."
+        }
+      ]
+    },
+    {
+      "id": "FC-03",
+      "priority": "P1",
+      "severity": "High",
+      "title": "Context preparation asks the newcomer to learn target state before having a work intent",
+      "observed": "The Map header keeps Context target and Prepare context visible; its short explanation is visually hidden by the hosted-Map CSS. The object inspector places target-match/mismatch status and a separate Use as context target action above purpose. Scope, selected object, context target and prepared draft can be distinct.",
+      "hypothesis": "A developer who only wants to learn what a file does may wonder whether selecting it will send or change something. A developer ready to prepare context can reasonably assume the prominent button applies to the object just inspected.",
+      "why_it_matters": "The distinction is technically necessary, but presenting it too early increases concepts and the chance of a wrong-scope handoff. Draft preservation must remain explicit.",
+      "smallest_change": "Keep the existing state contract and explicit final execution. Move target machinery into an initially collapsed context tray that becomes active after Create context draft. Provide Prepare context for {{object}} in object details; when a draft already exists, name its scope and offer Reopen {{draft}} or Create a new draft for {{object}}. Keep a clear selected-scope summary at the preparation boundary.",
+      "tradeoff": "Do not make every selection retarget an existing draft. A direct object action must be explicit about creating or switching a draft rather than silently replacing retained preparation.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+          "lines": "660-680",
+          "claim": "Global Prepare context action and explanation.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L660-L680"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "63-74",
+          "claim": "Inspected object displays whether it is target and a separate pin action.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L63-L74"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+          "lines": "50-59",
+          "claim": "Scope, selected object and preparation target are distinct; target defaults to scope.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L50-L59"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+          "lines": "122-144",
+          "claim": "Drilling and reopening drafts follow different target rules.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts#L122-L144"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+          "lines": "417-527",
+          "claim": "Preparation first reviews target and recipient before preview.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx#L417-L527"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+          "lines": "63-94",
+          "claim": "Hosted Map hides project row and preparation explanation while keeping compact target.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L63-L94"
+        }
+      ],
+      "fresh_images": [
+        "F01",
+        "F04",
+        "F14",
+        "S03",
+        "S04"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "Before creating any draft, basic object understanding does not require interpreting context-target mismatch prose.",
+        "The preparation entry action names the actual object/scope it will prepare.",
+        "When browsing B with draft A retained, both the action and panel title identify A, with a separate explicit action for B.",
+        "Preview and final delivery remain distinct, with recipient, source reading and destination visible before execution."
+      ],
+      "copy": {
+        "en": [
+          "Prepare context for {{name}}",
+          "Context draft for {{name}}",
+          "Reopen draft for {{name}}",
+          "Create a new draft for {{name}}"
+        ],
+        "pt_BR": [
+          "Preparar contexto de {{name}}",
+          "Rascunho de contexto de {{name}}",
+          "Reabrir rascunho de {{name}}",
+          "Criar um rascunho de {{name}}"
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F01",
+          "observation": "Home is already task-oriented: code-purpose search and four intents, with a separate prominent global preparation bar."
+        },
+        {
+          "id": "F04",
+          "observation": "Target is explicitly set to atlas-route.ts; the existing summary still places target status before purpose."
+        },
+        {
+          "id": "F14",
+          "observation": "At390, selected atlas-route.ts and top atlas.tsx context target coexist; the target label is hidden and only a stack icon represents preparation."
+        },
+        {
+          "id": "S03",
+          "observation": "Target B=atlas.tsx, inspector says this is context target, but header action is Reopen preview without identifying retained draft A."
+        },
+        {
+          "id": "S04",
+          "observation": "Reopened preview shows draft A=atlas-route.ts while header target remains B=atlas.tsx; concrete identity mismatch in adjacency, not corruption of the retained draft."
+        }
+      ]
+    },
+    {
+      "id": "FC-04",
+      "priority": "P1",
+      "severity": "High",
+      "title": "The primary reading hierarchy hides the identity and purpose needed to orient",
+      "observed": "Hosted Map hides its normal title/purpose/read strip. The current basename is in a breadcrumb disclosure; scope path, purpose and reading detail sit in an info popover. Standard spatial cards omit paths. The object inspector shows a basename and collapses the path under Path before showing target status and tabs.",
+      "hypothesis": "In an unfamiliar monorepo with repeated names such as src, index.ts or client, the developer can inspect the wrong same-named object or lose confidence about location. The interface gives context-work state higher priority than the answer to Where am I and what is this?",
+      "why_it_matters": "Identity is not technical metadata for a developer; it is part of the content. Hiding it is especially costly after jumping from search or external dependencies.",
+      "smallest_change": "Keep a compact visible repository-relative breadcrumb and the inspected object's disambiguating path. Put declared purpose immediately below the object title; place technical IDs and full manifest data in disclosure. On cards, show a path suffix when duplicate names or external objects make the name ambiguous, with full path available by click/focus.",
+      "tradeoff": "Not every long path needs to be printed at full length. Use enough path segments to uniquely distinguish visible objects, with a consistent expansion affordance.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+          "lines": "63-94",
+          "claim": "Hosted Map hides project row and preparation explanation while keeping compact target.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L63-L94"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+          "lines": "200-245",
+          "claim": "Hosted Map hides standalone heading/read strip and Map purpose description.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css#L200-L245"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+          "lines": "484-526",
+          "claim": "Current scope title and full breadcrumb/purpose/read info are separate disclosures.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L484-L526"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+          "lines": "110-114",
+          "claim": "Card path appears at detail level or outside spatial-card presentation.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L110-L114"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "54-84",
+          "claim": "Path is collapsed; context-target status/actions precede purpose.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L54-L84"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "101-124",
+          "claim": "Purpose starts in summary body below header/target/tabs.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L101-L124"
+        }
+      ],
+      "fresh_images": [
+        "F02",
+        "F03",
+        "F05",
+        "F14"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "Two same-named files in different directories are distinguishable without pointer hover.",
+        "Current location and inspected object path are available simultaneously before opening a menu.",
+        "Opening an external dependency visibly names its location relative to the current scope.",
+        "Purpose, when present, is in the first meaningful reading block; absence is stated without invented explanation."
+      ],
+      "copy": {
+        "en": [
+          "Location",
+          "About {{name}}",
+          "Purpose unavailable in this reading."
+        ],
+        "pt_BR": [
+          "Localização",
+          "Sobre {{name}}",
+          "Finalidade indisponível nesta leitura."
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F02",
+          "observation": "Native Map uses 68% zoom. Header shows atlas basename; Search has no visible scope; relationship total17 differs from footer consumer1/dependency0 object totals."
+        },
+        {
+          "id": "F03",
+          "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+        },
+        {
+          "id": "F05",
+          "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+        },
+        {
+          "id": "F14",
+          "observation": "At390, selected atlas-route.ts and top atlas.tsx context target coexist; the target label is hidden and only a stack icon represents preparation."
+        }
+      ]
+    },
+    {
+      "id": "FC-05",
+      "priority": "P1",
+      "severity": "High",
+      "title": "Following evidence breaks the local reading trail",
+      "observed": "A fact opens its evidence reference; opening Source clears the fact route field. Close/Escape removes the source and fact state, exposing the object rather than returning to the fact. The source reader initially presents a recorded reference, then offers Read current file. The current text is an entire unanchored preformatted file; full path/revision identities are collapsed. The copy correctly says current contents do not attest the recorded revision.",
+      "hypothesis": "The developer may lose the claim being checked while opening evidence, need browser Back to recover it, or expect the source action to land on supporting lines at the recorded revision. The truthful provenance note may feel like a dead end if no way to complete that verification is offered.",
+      "why_it_matters": "A source-linked statement is only useful if its verification journey preserves the question and makes the strength of the evidence clear.",
+      "smallest_change": "Add an in-panel trail Object → Fact → Source with Back to fact and stable claim summary. Lead the reference with its full path and recorded revision. Name the current-file action explicitly and, when an exact revision or excerpt is unavailable, state that limitation with the next available action. Only add source-line navigation when the actual anchor exists; never fabricate a recorded excerpt.",
+      "tradeoff": "Reading current files remains useful and should stay available. Do not blur recorded-reference identity and current worktree content to make the flow feel smoother.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx",
+          "lines": "54-71",
+          "claim": "Fact anchor and evidence source link.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/fact-detail.tsx#L54-L71"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+          "lines": "348-374",
+          "claim": "Opening source clears fact; closing source clears source/fact rather than restoring parent fact.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L348-L374"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+          "lines": "38-79",
+          "claim": "Reference view is followed by explicit current-file read and unanchored text pre.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L38-L79"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+          "lines": "89-115",
+          "claim": "Full path/revision/manifest/source identities are in disclosure.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx#L89-L115"
+        },
+        {
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+          "lines": "13-14",
+          "claim": "Source copy explicitly distinguishes current contents from recorded revision.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts#L13-L14"
+        }
+      ],
+      "fresh_images": [
+        "F06",
+        "F07",
+        "F08",
+        "F16"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "From fact evidence, one visible in-panel action returns to the same fact and recorded reading.",
+        "The checked claim remains identifiable while reading its source.",
+        "The UI distinguishes reference at revision X from current file contents without requiring technical identity disclosure.",
+        "Known anchors open at the relevant excerpt; unknown anchors are labeled as unavailable rather than silently showing the full file as proof."
+      ],
+      "copy": {
+        "en": [
+          "Back to the statement",
+          "Recorded reference · {{revision}}",
+          "Open current file",
+          "Current file contents; they may differ from the recorded reference."
+        ],
+        "pt_BR": [
+          "Voltar à afirmação",
+          "Referência registrada · {{revision}}",
+          "Abrir arquivo atual",
+          "Conteúdo atual do arquivo; ele pode ser diferente da referência registrada."
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F06",
+          "observation": "Fact panel shows the claim and four confidence axes; supporting evidence is below the first viewport; no local parent trail is shown."
+        },
+        {
+          "id": "F07",
+          "observation": "Same fact reader replaces object inspector; source anchor path remains collapsed."
+        },
+        {
+          "id": "F08",
+          "observation": "Current synthetic worktree text is plainly distinguished from recorded revision; full path is in disclosure and no parent-fact back control is visible."
+        },
+        {
+          "id": "F16",
+          "observation": "Recorded source view presents revision and an explicit Read current file action; no Back to fact and no supporting excerpt are visible."
+        }
+      ]
+    },
+    {
+      "id": "FC-06",
+      "priority": "P2",
+      "severity": "Medium",
+      "title": "The responsibilities journey changes from an answer into document operations",
+      "observed": "The object summary presents declared owner and policy, then Read responsibilities. The destination header includes context-target status, preparation of ownership files, and an implementation action. That implementation action always opens the Atlas ownership-screen implementation, not the inspected responsibility object's code. The main document body leads with governing/advisory material, with an ownership overview in a margin.",
+      "hypothesis": "A newcomer asking Who is responsible and which rules matter can be diverted into file publishing or Atlas's own UI implementation. A generic implementation action can be interpreted as code for the selected scope.",
+      "why_it_matters": "Responsibility is a read-first task. The primary information should make the responsible role, scope and applicable rules legible before presenting maintenance operations.",
+      "smallest_change": "Lead with Declared responsibility for {{path}}, source and whether the declaration is direct/inherited when that data exists. Place publishing under a secondary maintenance action. Rename the implementation action to View how Atlas renders this page, or move it to a clearly named UI-implementation area. Keep unknown responsibility explicit and offer the nearest known declaration/source only if actually available.",
+      "tradeoff": "Advanced ownership operations remain one step away. Do not infer a human maintainer from agent seats or assume a declaration grants write permission.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "125-140",
+          "claim": "Ownership summary then Read responsibilities action.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L125-L140"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+          "lines": "189-247",
+          "claim": "Declared owner/policy source link and permission note.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L189-L247"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+          "lines": "124-199",
+          "claim": "Responsibility page header introduces context-target and file/implementation actions.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx#L124-L199"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+          "lines": "239-243",
+          "claim": "Implementation action targets Atlas ownership screen, not the responsibility object's code.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx#L239-L243"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+          "lines": "203-299",
+          "claim": "Document body leads with rules/advisory content; overview is in margin.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx#L203-L299"
+        }
+      ],
+      "fresh_images": [
+        "F09"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "A first-time reader can locate declared responsible role and applicable scope before document-generation controls.",
+        "An implementation link unambiguously names whether it opens selected-code implementation or Atlas UI implementation.",
+        "No-owner and inherited-owner states remain distinguishable if the data supports that distinction.",
+        "Returning to Map restores the inspected object and location."
+      ],
+      "copy": {
+        "en": [
+          "Responsibility for {{path}}",
+          "Declared responsible role",
+          "View Atlas page implementation",
+          "Create ownership files…"
+        ],
+        "pt_BR": [
+          "Responsabilidade por {{path}}",
+          "Responsável declarado",
+          "Ver implementação desta página do Atlas",
+          "Criar arquivos de responsabilidade…"
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F09",
+          "observation": "Responsibilities page foregrounds Prepare local files and Code for this section; declared role is in the right margin; scope/path are partially collapsed."
+        }
+      ]
+    },
+    {
+      "id": "FC-07",
+      "priority": "P2",
+      "severity": "Medium",
+      "title": "Fact counts require the user to reconcile different populations",
+      "observed": "The card displays factCount. The inspector tab says Facts and candidates and displays detail.facts length. Copy explains that cards count non-retired facts while the list also includes candidates and retired records attached to the object or descendants. Items further expose tier, governing/advisory authority, confidence, source and drift/retirement.",
+      "hypothesis": "A newcomer can read mismatched counts as stale data or interpret candidates and retired statements as equally actionable facts. Explanatory prose is doing work that count labels and default grouping should perform.",
+      "why_it_matters": "A fact count is an invitation to a collection. The collection should match that invitation, and its authority should be understandable without learning the data model first.",
+      "smallest_change": "Use the same count population in card and default list. Group accepted/current statements, candidates and retired items visibly with explicit totals; keep Show all as an action. Use plain authority labels first and retain T0/T1/T2 as secondary details.",
+      "tradeoff": "Do not hide uncertainty or discard historical material. Progressive grouping should make those states easier to inspect, not erase them.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+          "lines": "121-127",
+          "claim": "Card factCount is exposed beside kind.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L121-L127"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "86-99",
+          "claim": "Inspector tab label Facts and candidates displays detail.facts count.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L86-L99"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "143-161",
+          "claim": "Summary shows first two; full list includes explanatory text.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L143-L161"
+        },
+        {
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+          "lines": "17-19",
+          "claim": "Fact population and relationship population differences are explained in copy.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L17-L19"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+          "lines": "252-289",
+          "claim": "Fact items include tier/authority, confidence, source and retired/drift state.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L252-L289"
+        }
+      ],
+      "fresh_images": [
+        "F03",
+        "F05",
+        "F06"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "A card's fact count equals the default collection shown when opened, or the button explicitly states the broader population.",
+        "Candidates and retired items have separate visible grouping/totals.",
+        "A reader can distinguish a governing rule, advisory statement and candidate without decoding T-levels.",
+        "The displayed collection's scope (this object / descendants included) is visible at its heading."
+      ],
+      "copy": {
+        "en": [
+          "Statements about this object",
+          "Current statements ({{n}})",
+          "Candidates ({{n}})",
+          "Retired statements ({{n}})",
+          "Includes nested files"
+        ],
+        "pt_BR": [
+          "Afirmações sobre este objeto",
+          "Afirmações atuais ({{n}})",
+          "Candidatos ({{n}})",
+          "Afirmações retiradas ({{n}})",
+          "Inclui arquivos internos"
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F03",
+          "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+        },
+        {
+          "id": "F05",
+          "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+        },
+        {
+          "id": "F06",
+          "observation": "Fact panel shows the claim and four confidence axes; supporting evidence is below the first viewport; no local parent trail is shown."
+        }
+      ]
+    },
+    {
+      "id": "FC-08",
+      "priority": "P2",
+      "severity": "Medium",
+      "title": "Impact leads to a generic query setup instead of preserving the user's question",
+      "observed": "The short Impact action routes to Queries with the object as queryScope and mode=dependents. No query is executed by that action; a separate generic Run submission is required. The composer exposes mode/scope/depth; the idle state is general. Results correctly preserve scope/coverage and can expose dependency witness paths.",
+      "hypothesis": "The developer may not understand whether Impact has already calculated anything, which direction is being followed, or how the Map's dependencies relate to dependent results. The meaningful object-level task turns into a mode-selection exercise.",
+      "why_it_matters": "Impact is the decision point before changing code. The journey should keep the actual question in view: which known code uses this object and through which path?",
+      "smallest_change": "Keep explicit execution if desired, but open with Impact of {{path}} and a one-sentence direction explanation. Name the next action Find code that uses {{name}} or Calculate known impact. Present current analysis separately from any retained previous result. Keep depth/technical mode under options.",
+      "tradeoff": "An automatic read may be safe, but this study does not require changing execution semantics. Clear heading, named action and result boundary can solve the first-contact ambiguity with less change.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "171-185",
+          "claim": "Inspector action is visibly short Impact / Query.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L171-L185"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+          "lines": "433-435",
+          "claim": "Impact requests dependents-mode query.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx#L433-L435"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+          "lines": "392-401",
+          "claim": "Action navigates to query scope and mode.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx#L392-L401"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+          "lines": "108-164",
+          "claim": "Query requires separate form submission.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L108-L164"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+          "lines": "259-287",
+          "claim": "Dependents depth selector and generic idle state.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L259-L287"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx",
+          "lines": "315-425",
+          "claim": "Result includes scope, coverage, related objects and witness paths.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-answer.tsx#L315-L425"
+        }
+      ],
+      "fresh_images": [
+        "F03",
+        "F11",
+        "F12"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "Before execution, the page identifies the origin and says no new result has been calculated yet.",
+        "Direction is understandable in plain language and matches dependency witness paths.",
+        "Any previous result has a clear separate identity and cannot be mistaken for the pending object's analysis.",
+        "Partial/unknown coverage stays adjacent to the resulting impact conclusion."
+      ],
+      "copy": {
+        "en": [
+          "Impact of {{name}}",
+          "Find code that uses this object",
+          "Calculate known impact",
+          "Results for {{name}}"
+        ],
+        "pt_BR": [
+          "Impacto de {{name}}",
+          "Encontrar código que usa este objeto",
+          "Calcular impacto conhecido",
+          "Resultados de {{name}}"
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F03",
+          "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+        },
+        {
+          "id": "F11",
+          "observation": "Queries composer shows generic mode/scope/run form and generic idle copy; this screenshot is facts mode, not direct-Impact entry."
+        },
+        {
+          "id": "F12",
+          "observation": "Executed facts query shows separate recorded result, six facts and partial-coverage note; supports preserving those strengths."
+        }
+      ],
+      "remaining_evidence_gap": "The viewed query composer/result screenshots are facts mode. The exact Impact→dependents transition and run gating are established by current code, not by a direct-Impact screenshot. Keep the first-contact comprehension conclusion provisional."
+    },
+    {
+      "id": "FC-09",
+      "priority": "P2",
+      "severity": "Medium",
+      "title": "Honest missing-data states do not consistently offer the next useful move",
+      "observed": "Missing purpose is expressed as no declaration returned; its source-investigation button appears only when there is a matching code source. Spatial cards omit the missing-purpose marker. Missing owner and policy produce status text plus a permission note. No-match search offers a wording hint only.",
+      "hypothesis": "The newcomer cannot tell whether to explore further, broaden scope, read another source, retry a read or abandon the task. Unknown data may feel like an unfinished product even where the underlying system is correctly refusing to invent knowledge.",
+      "why_it_matters": "An unfamiliar repository often has incomplete metadata. Recovery from incomplete knowledge is a normal primary path, not an exceptional edge case.",
+      "smallest_change": "Give each missing state one contextually valid next action: explore contents, open known source, search the repository, or retry the read. Name exactly what is missing and what the next action can reveal. Do not offer a source/owner action without backing data.",
+      "tradeoff": "Avoid adding a list of generic help links to every card. The action should be generated from actual available capabilities and data.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+          "lines": "104-115",
+          "claim": "Missing purpose offers source investigation only if matching code source exists.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx#L104-L115"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx",
+          "lines": "194-247",
+          "claim": "Missing owner/policy states do not expose another responsibility-discovery action.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/read-context.tsx#L194-L247"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "276-284",
+          "claim": "No matches has a hint, no recovery action.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L276-L284"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx",
+          "lines": "94-108",
+          "claim": "Spatial cards omit missing-purpose marker.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-node-card.tsx#L94-L108"
+        }
+      ],
+      "fresh_images": [
+        "F03",
+        "F15",
+        "S01",
+        "S02"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "Missing purpose, missing owner, absent source, zero matches and read failure are visibly distinct states.",
+        "Every recoverable state offers a task-specific next action in the same region.",
+        "A retry does not appear for a genuine empty result; a no-match does not mask a failed read.",
+        "No recovery copy suggests that absent ownership or facts mean the code has no responsibility or no constraints."
+      ],
+      "copy": {
+        "en": [
+          "Purpose unavailable in this reading. Explore its contents.",
+          "No declared owner was returned.",
+          "No matches in this folder.",
+          "This reading could not be loaded. Try again."
+        ],
+        "pt_BR": [
+          "Finalidade indisponível nesta leitura. Explore o conteúdo.",
+          "Esta leitura não retornou um responsável declarado.",
+          "Nenhum resultado nesta pasta.",
+          "Não foi possível carregar esta leitura. Tente novamente."
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F03",
+          "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+        },
+        {
+          "id": "F15",
+          "observation": "At390, inspector covers most Map space with target action, tabs, missing-purpose text, owner/policy and footer actions."
+        },
+        {
+          "id": "S01",
+          "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+        },
+        {
+          "id": "S02",
+          "observation": "No-match390 remains readable but has the same lack of recovery action; top scope/target names duplicate."
+        }
+      ]
+    },
+    {
+      "id": "FC-10",
+      "priority": "P2",
+      "severity": "Medium",
+      "title": "Map counts and relationship language ask the newcomer to learn projection internals",
+      "observed": "Map lines show dependencies, while Relationships includes containment plus dependencies. Footer numbers count consumer/dependency objects; the relationship control counts relationships. Grouped internal links, omitted links and coverage limitations sit in the legend disclosure. The relation inspector preserves original direction and links.",
+      "hypothesis": "A graph with few or no visible lines and a nonzero Relationships count can look broken; a number of dependencies may be read as an edge count. The developer needs to translate Consumers, Dependencies, containment and projection into concrete use relationships.",
+      "why_it_matters": "The first map should make direction and known coverage legible before showing the internals of aggregation.",
+      "smallest_change": "Name the two directional questions Uses and Used by at the object level. Label relationship counts with their population, and separate contains links from dependency links in the relation collection. Show a compact visible legend A uses B plus known-coverage state; disclose projection mechanics only when relevant.",
+      "tradeoff": "Do not redraw containment as code dependencies or promise that a partial index is a complete architecture graph. Preserve native-link inspection as evidence.",
+      "evidence": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "523-533",
+          "claim": "Relationships count is a separate control.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L523-L533"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+          "lines": "738-802",
+          "claim": "Legend, known coverage, grouped/omitted relations and object counts use separate visible/disclosed layers.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx#L738-L802"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+          "lines": "47-102",
+          "claim": "Projection groups dependencies and containment; omissions and collapsed links are tracked.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts#L47-L102"
+        },
+        {
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts",
+          "lines": "10-19",
+          "claim": "Lines and relation counts have different populations; instructions explain it.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/i18n/orchestra-chapters/atlas-exploration-v2.ts#L10-L19"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+          "lines": "1-340",
+          "claim": "Native relationship inspector provides source/direction/original links.",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4f7a4c07d5d1f70f40fd925efd6bda706ee41b29/packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx#L1-L340"
+        }
+      ],
+      "fresh_images": [
+        "F02",
+        "F13"
+      ],
+      "visual_status": "fresh capture reviewed; inference about human comprehension remains a hypothesis",
+      "acceptance": [
+        "Visible count labels make clear whether they count objects, dependency links or all relationships.",
+        "A no-line graph with known containment relationships has a truthful explanation.",
+        "A selected dependency states origin uses destination in language aligned with the arrow.",
+        "Known partial/unknown coverage remains visible without opening advanced metadata."
+      ],
+      "copy": {
+        "en": [
+          "Uses {{n}} objects",
+          "Used by {{n}} objects",
+          "Dependency links",
+          "Contains",
+          "Arrows point from code to what it uses."
+        ],
+        "pt_BR": [
+          "Usa {{n}} objetos",
+          "Usado por {{n}} objetos",
+          "Vínculos de dependência",
+          "Contém",
+          "As setas apontam do código para o que ele usa."
+        ]
+      },
+      "capture_observation": [
+        {
+          "id": "F02",
+          "observation": "Native Map uses 68% zoom. Header shows atlas basename; Search has no visible scope; relationship total17 differs from footer consumer1/dependency0 object totals."
+        },
+        {
+          "id": "F13",
+          "observation": "After main Map selection, card/line emphasize without a readable summary pane; substantial canvas remains blank."
+        }
+      ]
+    }
+  ],
+  "fresh_images": [
+    {
+      "id": "F01",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-entry-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Home is already task-oriented: code-purpose search and four intents, with a separate prominent global preparation bar."
+    },
+    {
+      "id": "F02",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Native Map uses 68% zoom. Header shows atlas basename; Search has no visible scope; relationship total17 differs from footer consumer1/dependency0 object totals."
+    },
+    {
+      "id": "F03",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-map-selection-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Inspected atlas-route.ts shows collapsed full path, target action before purpose, long missing-purpose wording, ownership summary, node4 facts versus tab5 facts/candidates."
+    },
+    {
+      "id": "F04",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-target-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Target is explicitly set to atlas-route.ts; the existing summary still places target status before purpose."
+    },
+    {
+      "id": "F05",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-map-list-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "List exposes complete breadcrumb/scope purpose but places a long target explanation before summary; external path appears as a ladder of ../."
+    },
+    {
+      "id": "F06",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/atlas-v2-synthetic-first-use-confidence-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Fact panel shows the claim and four confidence axes; supporting evidence is below the first viewport; no local parent trail is shown."
+    },
+    {
+      "id": "F07",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-fact-detail-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Same fact reader replaces object inspector; source anchor path remains collapsed."
+    },
+    {
+      "id": "F08",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/atlas-v2-synthetic-source-code-first-initial-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Current synthetic worktree text is plainly distinguished from recorded revision; full path is in disclosure and no parent-fact back control is visible."
+    },
+    {
+      "id": "F09",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Responsibilities page foregrounds Prepare local files and Code for this section; declared role is in the right margin; scope/path are partially collapsed."
+    },
+    {
+      "id": "F10",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Prepared context shows scope/path/recipient and stages, but actual context is collapsed below; this screenshot is a proposal journey, not a Map-entry preview."
+    },
+    {
+      "id": "F11",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-query-composer-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Queries composer shows generic mode/scope/run form and generic idle copy; this screenshot is facts mode, not direct-Impact entry."
+    },
+    {
+      "id": "F12",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-query-result-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Executed facts query shows separate recorded result, six facts and partial-coverage note; supports preserving those strengths."
+    },
+    {
+      "id": "F13",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-after-selection-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "After main Map selection, card/line emphasize without a readable summary pane; substantial canvas remains blank."
+    },
+    {
+      "id": "F14",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--2731e--a-phone-production-channel-chromium/atlas-v2-canvas-mobile-selected-390-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "At390, selected atlas-route.ts and top atlas.tsx context target coexist; the target label is hidden and only a stack icon represents preparation."
+    },
+    {
+      "id": "F15",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-canvas--2731e--a-phone-production-channel-chromium/atlas-v2-canvas-mobile-inspected-390-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "At390, inspector covers most Map space with target action, tabs, missing-purpose text, owner/policy and footer actions."
+    },
+    {
+      "id": "F16",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-source-reference-1440-light.png",
+      "run_id": "47545637532",
+      "viewed": true,
+      "observation": "Recorded source view presents revision and an explicit Read current file action; no Back to fact and no supporting excerpt are visible."
+    },
+    {
+      "id": "S01",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-03-search-no-match-1024.png",
+      "run_id": "47546185469",
+      "viewed": true,
+      "observation": "No-match1024 has0 object found, scoped literal-search description, repeated no-match sentence and wording advice; no broaden-search action."
+    },
+    {
+      "id": "S02",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-03-search-no-match-390.png",
+      "run_id": "47546185469",
+      "viewed": true,
+      "observation": "No-match390 remains readable but has the same lack of recovery action; top scope/target names duplicate."
+    },
+    {
+      "id": "S03",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "run_id": "47546185469",
+      "viewed": true,
+      "observation": "Target B=atlas.tsx, inspector says this is context target, but header action is Reopen preview without identifying retained draft A."
+    },
+    {
+      "id": "S04",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "run_id": "47546185469",
+      "viewed": true,
+      "observation": "Reopened preview shows draft A=atlas-route.ts while header target remains B=atlas.tsx; concrete identity mismatch in adjacency, not corruption of the retained draft."
+    }
+  ],
+  "copy_status": "Proposed UX copy, not committed localization. Uses current Atlas vocabulary where suitable; requires native PT-BR review in the actual UI before release.",
+  "future_validation": {
+    "type": "Proposed real-user task protocol, not performed",
+    "tasks": [
+      "Find a named file starting from a wrong nested scope.",
+      "Find code from a feature phrase and recover from no match.",
+      "Explain a selected node and distinguish opening contents from reading details.",
+      "Read a fact, inspect its source and return to the same fact.",
+      "Name declared responsibility and a governing rule for the exact path.",
+      "Prepare a draft for B while a draft for A exists, without accidental target substitution."
+    ],
+    "observe": [
+      "First attempted control and first useful answer.",
+      "Unprompted explanation of current location/selected object/context draft.",
+      "Wrong-object or wrong-draft assumptions before final action.",
+      "Ability to state evidence limitations in own words.",
+      "Whether recovery needs help or requires restarting the journey."
+    ],
+    "pass_gate": "Use task completion and correct identity/evidence explanation, not visual preference alone. No success rate, timing threshold or participant result is claimed in this report."
+  }
+}

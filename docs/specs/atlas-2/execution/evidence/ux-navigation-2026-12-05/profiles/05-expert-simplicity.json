@@ -1,0 +1,229 @@
+{
+  "title": "Atlas — simplicidade e reversibilidade",
+  "status": "COMPLETED_EXPERT_REVIEW_WITH_FINDINGS",
+  "reviewer_lens": "Mantenedor experiente sob pressão; auditor de simplicidade e reversibilidade",
+  "method": "Simulação especializada de agente; oito PNGs atuais vistos individualmente; leitura das três propostas anteriores e dos recibos. Não é teste com humanos nem T1/T2 cronometrados.",
+  "source_commit": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "source_tree": "adfb16f4bd88f493bb5deb36465499c52214b8dc",
+  "product_edits": [],
+  "local_product_execution": false,
+  "review_inputs": [
+    "first-contact/study.json",
+    "navigation/navigation-study.md",
+    "craft/craft-study.md",
+    "observed/receipt.json",
+    "fresh/receipt.json"
+  ],
+  "images": [
+    {
+      "id": "E01",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-after-selection-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-7ca40-relation-production-channel-chromium/atlas-v2-map-refinement-after-selection-1440-light.png",
+      "sha256": "07c5c751c5b74248a89fbe4b512d17df75a3d6a2f857b0a093aa8999c6f9f3ea",
+      "personally_viewed": true,
+      "observation": "Seleção destaca objeto e relações sem abrir leitura.",
+      "provenance": "synthetic-ui-fixture",
+      "run": 47545637532
+    },
+    {
+      "id": "E02",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-05-object-inspection-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-05-object-inspection-1024.png",
+      "sha256": "10605d935e3ccd71ec1748f3b7118a6873b74c2e96e418c9dc11d33bc7f0b2fd",
+      "personally_viewed": true,
+      "observation": "Painel aberto e cartões pequenos na área restante; não uso o par foco/PNG deste passo como medição sincronizada.",
+      "provenance": "synthetic-ui-fixture",
+      "run": 47546185469
+    },
+    {
+      "id": "E03",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-01-map-entry-390.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-01-map-entry-390.png",
+      "sha256": "1274823ebf8f74af2e540fc0f01eb786144fca83e83ae246d497939411b6bddb",
+      "personally_viewed": true,
+      "observation": "Mapa estreito com objetos parcialmente fora do viewport e controles de câmera visíveis.",
+      "provenance": "synthetic-ui-fixture",
+      "run": 47546185469
+    },
+    {
+      "id": "E04",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-06-reverse-tab-from-inspector-390.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-855d7-s-at-390-production-channel-chromium/atlas-ux-study-06-reverse-tab-from-inspector-390.png",
+      "sha256": "5d64b0e4d45e01e07eedb1647c83f51594af46151b38b2ef72bf94f7e13773f0",
+      "personally_viewed": true,
+      "observation": "Painel cobre a área do mapa; manifesto06 registra foco em Mostrar seleção atrás dele.",
+      "provenance": "synthetic-ui-fixture",
+      "run": 47546185469
+    },
+    {
+      "id": "E05",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-10-new-target-B-existing-draft-A-1024.png",
+      "sha256": "e74d388b289e31a1164e92a8dc5e821700237aa988b69276f46f803f3d756b75",
+      "personally_viewed": true,
+      "observation": "Alvo atlas.tsx e ação Reabrir prévia sem nome do rascunho retido.",
+      "provenance": "synthetic-ui-fixture",
+      "run": 47546185469
+    },
+    {
+      "id": "E06",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-11-reopened-original-draft-A-1024.png",
+      "sha256": "30f52d180722029f84acdbae8f781a75512d40abd0293b686aee2757d6be150d",
+      "personally_viewed": true,
+      "observation": "Prévia reaberta identifica atlas-route.ts enquanto cabeçalho mantém alvo atlas.tsx.",
+      "provenance": "synthetic-ui-fixture",
+      "run": 47546185469
+    },
+    {
+      "id": "E07",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "relative_path": "observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "sha256": "4d9bd83cc59604f848ae0ceaf5f7fca1d18ba8b016a0fba06e03dca9a64985e1",
+      "personally_viewed": true,
+      "observation": "Lista ocupa coluna estreita com cartões, área intermediária vazia e leitor à direita; capacidade de varredura é hipótese de melhoria.",
+      "provenance": "synthetic-ui-fixture",
+      "run": 47546185469
+    },
+    {
+      "id": "E08",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "relative_path": "fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "sha256": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+      "personally_viewed": true,
+      "observation": "Mapa de corpus indexado nativo em68%, com pequena tipografia e relações; não é o repositório de produção do usuário.",
+      "provenance": "native-isolated-indexed-corpus",
+      "run": 47545637532
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ES1",
+      "recommendation": "Clique/Enter/Espaço leem o objeto no painel existente; setas movem foco sem ativação.",
+      "conditions": [
+        "Reativação do mesmo objeto é idempotente para aba/rolagem/câmera.",
+        "Nova seleção não altera scope/target/prepare nem executa.",
+        "Abertura conserva escala e mundo; somente pan mínimo para revelar seleção encoberta.",
+        "Última câmera deliberada do usuário prevalece."
+      ],
+      "tradeoff": "Inspeção ganha prioridade sobre seleção puramente topológica; avaliar percurso experiente sem movimento involuntário."
+    },
+    {
+      "id": "ES2",
+      "recommendation": "Em largura estreita, uma superfície principal de leitura com Voltar ao mapa; não adicionar folha compacta expansível.",
+      "conditions": [
+        "Mesmo objeto/rota e mesmo conteúdo responsivo.",
+        "Mapa coberto fora do foco.",
+        "Retorno recupera câmera, seleção e foco.",
+        "Escolher semântica correta entre superfície principal e modal real."
+      ],
+      "tradeoff": "Ler no celular sai temporariamente da topologia; retorno exato resolve continuidade com menos estados."
+    },
+    {
+      "id": "ES3",
+      "recommendation": "Corrigir escala inicial e ações não transformadas antes de criar modos de zoom.",
+      "conditions": [
+        "Fit continua explícito.",
+        "Voltar à leitura no grupo de zoom existente.",
+        "Detalhe armazenado independente.",
+        "Nenhum novo clustering ou motor como pré-requisito."
+      ],
+      "tradeoff": "Nem todo o grafo cabe inicialmente, mas a leitura continua útil."
+    },
+    {
+      "id": "ES4",
+      "recommendation": "Fazer Lista facilitar varredura, um objeto por linha, com nome/caminho/finalidade curta e mesma leitura.",
+      "evidence": [
+        "E07"
+      ],
+      "classification": "Composição observada; impacto na eficiência é hipótese.",
+      "tradeoff": "Lista prioriza comparação textual; topologia permanece em Mapa."
+    },
+    {
+      "id": "ES5",
+      "recommendation": "Nomear a única prévia retida e oferecer início de outro alvo por substituição explícita existente.",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "conditions": [
+        "Não criar gerenciador de múltiplos rascunhos.",
+        "Preservar prepare/preparedRead/destinatário/operação/recibo.",
+        "Retorno entre evidências nomeado, sem history.back genérico."
+      ],
+      "tradeoff": "A pessoa confirma uma substituição real em vez de gerir vários rascunhos sem necessidade."
+    }
+  ],
+  "adversarial_acceptance": [
+    {
+      "id": "A1",
+      "scenario": "Investigação rápida1024: A, foco por cinco objetos, B, reativarB, recolher/reabrir",
+      "must_observe": [
+        "Setas não ativam",
+        "Clique/Enter/Espaço coincidem",
+        "Zoom não diminui",
+        "Reativação preserva aba/rolagem",
+        "Alvo/prévia intactos"
+      ]
+    },
+    {
+      "id": "A2",
+      "scenario": "390px: pan até B, objeto→fato→fonte→retornos→mapa",
+      "must_observe": [
+        "Uma superfície de leitura",
+        "Nenhum foco atrás dela",
+        "Mesma leitura histórica",
+        "Mesma câmera e foco ao retornar"
+      ]
+    },
+    {
+      "id": "A3",
+      "scenario": "Grafo denso: Fit, busca/teclado, Voltar à leitura",
+      "must_observe": [
+        "Ações essenciais em tamanho útil",
+        "Retorno recupera escala",
+        "Detalhe e mundo não reescritos",
+        "Busca/Lista legíveis"
+      ]
+    },
+    {
+      "id": "A4",
+      "scenario": "PrepararA, selecionarB/alvoB, retomarA, iniciarB",
+      "must_observe": [
+        "Ação nomeiaA antes de abrir",
+        "A preserva leitura/destinatário",
+        "B requer intenção explícita",
+        "Operações/recibos preservados"
+      ]
+    },
+    {
+      "id": "A5",
+      "scenario": "Doisindex.ts e deep link histórico sem origem",
+      "must_observe": [
+        "Caminhos desambiguam semhover",
+        "Retorno com destino explícito",
+        "Indisponível/vazio/erro separados",
+        "Leitura atual não substitui histórica"
+      ]
+    }
+  ],
+  "priority_order": [
+    "Destinos canônicos, foco encoberto e nome da prévia",
+    "Ativação coerente + escala legível + superfície estreita única + Lista útil",
+    "Retorno entre evidências e busca com recuperação",
+    "Acabamento de contraste, foco, texto e espaçamento"
+  ],
+  "deferred": [
+    "Nova folha compacta mobile",
+    "Três modos persistentes de zoom",
+    "Gerenciador de múltiplos rascunhos",
+    "Clustering/motor novo",
+    "Barra flutuante extra de seleção"
+  ],
+  "limits": [
+    "Nenhuma sessão humana ou meta240s observada.",
+    "Nenhum teste ou runtime local.",
+    "PNG não estabelece tempo, satisfação, produtividade ou conformidade.",
+    "Decisões responsive/click são propostas com tradeoffs a validar; pesquisa humana opcional, sem bloquear método autorizado."
+  ]
+}
