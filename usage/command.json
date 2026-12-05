@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P05","runId":"47581571283","runAttempt":"1","commandId":21,"taskId":"T2","action":"click","target":{"by":"role","role":"button","name":"Close","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P05","runId":"47581571283","runAttempt":"1","commandId":22,"taskId":"T2","action":"click","target":{"by":"text","name":"Read captured text: packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts","exact":true}}
