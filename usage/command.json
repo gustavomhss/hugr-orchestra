@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P03","runId":"47578175283","runAttempt":"1","commandId":22,"taskId":"T2","action":"click","target":{"by":"text","name":"Importações e usos observados","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P03","runId":"47578175283","runAttempt":"1","commandId":23,"taskId":"T2","action":"click","target":{"by":"text","name":"Ler texto capturado: packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts","exact":true}}
