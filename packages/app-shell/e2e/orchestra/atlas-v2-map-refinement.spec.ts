@@ -623,6 +623,83 @@ test("Atlas Map connectors stay attached to their objects under CSS scale @produ
   }
 })
 
+test("Atlas Map distinguishes simultaneous homonyms at standard and overview detail @production-channel", async ({ page }, testInfo) => {
+  requireProductionCI(testInfo)
+  const variant = { width: 1440, height: 900, theme: "light" as const }
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const catalog = syntheticSnapshot.catalog
+  if (!catalog) throw new Error("The declared homonym scenario requires its catalog")
+  const internal = `${SYNTHETIC.scope}/v2`
+  const external = "modules/v2"
+  const file = `${external}/index.ts`
+  const directory = catalog.nodes.find((node) => node.id === internal)
+  if (!directory) throw new Error("The internal v2 directory must exist before adding its homonym")
+  const snapshot = {
+    ...syntheticSnapshot,
+    catalog: {
+      ...catalog,
+      nodes: [...catalog.nodes,
+        { ...directory, id: "modules", path: "modules", label: "modules", parentId: ".", territoryIndex: null },
+        { ...directory, id: external, path: external, label: "v2", parentId: "modules", territoryIndex: null },
+        { ...directory, id: file, path: file, label: "index.ts", kind: "file" as const, parentId: external,
+          indexed: true, dependencyId: file, territoryIndex: null },
+      ],
+      edges: [...catalog.edges,
+        { from: ".", to: "modules", relation: "contains" as const, source: "git-index" as const },
+        { from: "modules", to: external, relation: "contains" as const, source: "git-index" as const },
+        { from: external, to: file, relation: "contains" as const, source: "git-index" as const },
+        { from: file, to: SYNTHETIC.anchor, relation: "depends-on" as const, source: "code-index" as const },
+      ],
+      coverage: { ...catalog.coverage, extraction: { ...catalog.coverage.extraction,
+        trackedFiles: (catalog.coverage.extraction.trackedFiles ?? 0) + 1,
+        indexedFiles: (catalog.coverage.extraction.indexedFiles ?? 0) + 1,
+      } },
+    },
+    children: { ...syntheticSnapshot.children,
+      ".": [...(syntheticSnapshot.children["."] ?? []), "modules"],
+      modules: ["v2"], [external]: ["index.ts"],
+    },
+  }
+  fixture.setSnapshot(snapshot)
+  fixture.provenance.snapshotDigest = createHash("sha256").update(JSON.stringify(snapshot)).digest("hex")
+  fixture.provenance.declaration += " This synthetic scenario adds modules/v2/index.ts as a consumer of atlas-route.ts, exposing two directories named v2 with distinct full paths in the same Map."
+  const h = createCaptureHarness(page, testInfo, fixture, variant)
+  let completed = false
+  try {
+    await h.go("explore", { target: SYNTHETIC.component })
+    const explorer = h.surface("explorer")
+    await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
+    for (const detail of ["standard", "overview"] as const) {
+      if (detail === "overview") await setDetail(explorer, detail)
+      await expect(explorer).toHaveAttribute("data-detail-level", detail)
+      await expect(explorer.locator('.atv-map-positioned-node article[data-path-required="true"]')).toHaveCount(2)
+      for (const id of [internal, external]) {
+        const card = explorer.locator(`.atv-map-positioned-node article[data-node-id="${id}"]`)
+        const path = card.locator(".atv-node-path")
+        await expect(card.locator(".atv-node-title strong")).toHaveText("v2")
+        await expect(path).toHaveText(id)
+        await expect(path).toBeVisible()
+        await expect(path).toBeInViewport({ ratio: 1 })
+        await expect.poll(() => path.evaluate((element) => {
+          const bounds = element.getBoundingClientRect()
+          const button = element.closest("button")!
+          const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
+          return element.scrollWidth <= element.clientWidth + 1 && element.scrollHeight <= element.clientHeight + 1 &&
+            getComputedStyle(element).webkitLineClamp === "none" && !!hit && button.contains(hit)
+        }), { message: `The complete discriminator ${id} stays visible and unobstructed at ${detail} detail` }).toBe(true)
+      }
+      h.identities({ scope: SYNTHETIC.scope, object: null, target: SYNTHETIC.component })
+      await h.capture(`map-simultaneous-homonyms-${detail}`, explorer)
+    }
+    h.healthy([])
+    completed = true
+  } finally {
+    try { await h.finish(completed) } finally {
+      try { await page.close() } finally { await fixture.dispose() }
+    }
+  }
+})
+
 function requireProductionCI(info: TestInfo) {
   if (!process.env.CI) throw new Error("Run Atlas Map regressions through GitHub Actions test-ci, not locally")
   expect(info.config.metadata.bundle).toBe("production")
