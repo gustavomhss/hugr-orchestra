@@ -1,10 +1,16 @@
 import assert from "node:assert/strict"
 import { appendFileSync, statSync, writeFileSync } from "node:fs"
 import { chromium, test, type Browser, type TestInfo } from "@playwright/test"
-import { captureBridgeConfiguration, createUsabilityContext, runUsabilityBridge, usabilityError } from "./atlas-agent-usability.bridge"
+import { captureBridgeConfiguration, createUsabilityContext, runUsabilityBridge, transportAbortSignal, usabilityError } from "./atlas-agent-usability.bridge"
 
 async function preflight(browser: Browser, testInfo: TestInfo, log: (value: unknown) => void) {
   const began = performance.now()
+  // Reproduce the near-deadline control-read input through the live helper,
+  // without network requests, product navigation or waiting for a timer.
+  const transportTimeoutInputsMs = [4765.054431000026, 0.25]
+  for (const timeout of transportTimeoutInputsMs) {
+    assert.doesNotThrow(() => assert.equal(transportAbortSignal(timeout).aborted, false))
+  }
   const traces: { file: string; bytes: number }[] = []
   assert.equal(browser.contexts().length, 0)
   // Exercise the exact live-context lifecycle twice, without native preparation,
@@ -36,6 +42,7 @@ async function preflight(browser: Browser, testInfo: TestInfo, log: (value: unkn
   }
   const receipt = { schemaVersion: 1, kind: "browser-context-trace-preflight", state: "passed", revision: process.env.GITHUB_SHA,
     browser: browser.version(), traceOwner: "manual-harness", runnerTrace: testInfo.project.use.trace,
+    transportTimeoutInputsMs, transportTimeoutSignals: "created-without-error",
     elapsedMs: performance.now() - began, cycles: traces, productOpened: false, nativePrepared: false, tasksStarted: 0 }
   writeFileSync(testInfo.outputPath("atlas-usability-preflight.json"), JSON.stringify(receipt, null, 2) + "\n")
   log(receipt)
@@ -77,7 +84,7 @@ test("Atlas autonomous agent usability session @production-channel", async ({}, 
     )) as Record<string, string>
     stage = "browser-preflight"
     browser = await chromium.launch({ headless: true, env, timeout: 30_000 })
-    await test.step("Validate manual browser tracing before native preparation", () => preflight(browser!, testInfo, log), { timeout: 60_000 })
+    await test.step("Validate transport timeout and manual tracing before native preparation", () => preflight(browser!, testInfo, log), { timeout: 60_000 })
     stage = "new-evaluation-store"
     store = await prepareNewEvaluationStore(process.env.GITHUB_WORKSPACE!)
     stage = "native-runtime"

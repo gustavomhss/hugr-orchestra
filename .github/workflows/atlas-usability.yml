@@ -3,7 +3,7 @@ name: atlas-usability
 # A finite, coordinator-started live study. Ordinary PRs and control-branch commits do not start it.
 on:
   push:
-    branches: [atlas-usability-run]
+    branches: [atlas-usability-run, atlas-usage-resume]
 
 permissions:
   contents: read
@@ -21,6 +21,8 @@ jobs:
   prepare:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.participants.outputs.matrix }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -45,6 +47,20 @@ jobs:
             esac
           done < <(git diff --name-only "$accepted_source" "$GITHUB_SHA")
           jq -e '.id == "atlas-usage-20261205-r1" and .participantCount == 5 and .taskLimitMs == 240000 and .taskIds == ["T1", "T2"]' .atlas-usage-run.json
+      - name: Select the finite participant set
+        id: participants
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF_NAME" in
+            atlas-usability-run)
+              participant_matrix='{"include":[{"participant":"P01","branch":"atlas-usage-p01","locale":"br"},{"participant":"P02","branch":"atlas-usage-p02","locale":"br"},{"participant":"P03","branch":"atlas-usage-p03","locale":"br"},{"participant":"P04","branch":"atlas-usage-p04","locale":"br"},{"participant":"P05","branch":"atlas-usage-p05","locale":"en"}]}'
+              ;;
+            atlas-usage-resume)
+              participant_matrix='{"include":[{"participant":"P04","branch":"atlas-usage-p04","locale":"br"},{"participant":"P05","branch":"atlas-usage-p05","locale":"en"}]}'
+              ;;
+            *) echo "Unqualified evaluation branch: $GITHUB_REF_NAME"; exit 1 ;;
+          esac
+          echo "matrix=$participant_matrix" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup-bun
         with:
           node-version: "24.15"
@@ -62,23 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 3
-      matrix:
-        include:
-          - participant: P01
-            branch: atlas-usage-p01
-            locale: br
-          - participant: P02
-            branch: atlas-usage-p02
-            locale: br
-          - participant: P03
-            branch: atlas-usage-p03
-            locale: br
-          - participant: P04
-            branch: atlas-usage-p04
-            locale: br
-          - participant: P05
-            branch: atlas-usage-p05
-            locale: en
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:

@@ -100,6 +100,11 @@ export function captureBridgeConfiguration(): Configuration {
   return { studyId, participantId, runId, runAttempt, repository, branch, token, viewport: { width, height }, locale, scheme }
 }
 
+/** The monotonic remaining time can be fractional; Node requires integer milliseconds. */
+export function transportAbortSignal(timeout: number): AbortSignal {
+  return AbortSignal.timeout(Math.max(1, Math.floor(Math.min(8_000, timeout))))
+}
+
 class Mailbox {
   #token: string
   #base: string
@@ -117,7 +122,7 @@ class Mailbox {
     return fetch(url, {
       ...init,
       redirect: "error",
-      signal: AbortSignal.timeout(Math.max(1, Math.min(8_000, timeout))),
+      signal: transportAbortSignal(timeout),
       headers: {
         Accept: "application/vnd.github+json",
         Authorization: `Bearer ${this.#token}`,
