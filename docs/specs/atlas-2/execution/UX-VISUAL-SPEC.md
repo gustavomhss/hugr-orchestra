@@ -1,5 +1,7 @@
 # Atlas — especificação de composição, interação e acabamento
 
+> **Atualização de execução — 2026-12-05:** a implementação aprovada está qualificada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887). O [registro de implementação](UX-IMPLEMENTATION.md) contém as seis frentes, 56/56 cenários de UI e cinco pareceres com fontes próprias. As descrições de proposta abaixo são o estudo histórico que orientou a entrega; aceite visual e limites de evidência permanecem explícitos.
+
 **Rodada 2 · 5 de dezembro de 2026 · Proposta para a próxima implementação.**
 
 Esta especificação desenvolve a hipótese **A — Cartografia com leitor**. A recomendação ainda não representa escolha ou aceite visual do responsável. Os números abaixo são pontos iniciais de projeto, sujeitos ao conteúdo e ao container real. As imagens ilustram composição; não substituem estes contratos.
@@ -191,4 +193,5 @@ Reutilizar os componentes e identidades existentes; corrigir a semântica compar
 Atualizar o DESIGN junto da implementação porque seu contrato atual de Mapa não acompanha o código. Documentar explicitamente qualquer exceção local de material. Não ampliar esta entrega para uma nova home, um editor de workflow ou um novo backend de preparação.
 
 O objeto da próxima etapa é uma interface navegável que demonstre estes contratos. A especificação oferece uma direção concreta, sem converter valores iniciais, renders ou preferência de composição em aprovação antecipada.
+
 

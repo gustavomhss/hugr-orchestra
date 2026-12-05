@@ -1,5 +1,7 @@
 # Atlas — plano de implementação da experiência
 
+> **Atualização de execução — 2026-12-05:** a implementação aprovada está qualificada na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887). O [registro de implementação](UX-IMPLEMENTATION.md) contém as seis frentes, 56/56 cenários de UI e cinco pareceres com fontes próprias. As descrições de proposta abaixo são o estudo histórico que orientou a entrega; aceite visual e limites de evidência permanecem explícitos.
+
 **5 de dezembro de 2026 · Proposta derivada do estudo da fonte `4f7a4c07d5d1f70f40fd925efd6bda706ee41b29`.**
 
 Este plano transforma os achados do estudo em seis incrementos verificáveis. O estudo está concluído; os incrementos abaixo estão **propostos, ainda não implementados nesta rodada**. A sequência prioriza destino correto, leitura e controle antes dos refinamentos de apresentação. Não atribui datas sem capacidade e esforço de engenharia estimados.
@@ -126,3 +128,4 @@ As revisões adicionais resolveram a divergência entre folha compacta e leitura
 ## Estado final deste plano
 
 **Estudo e especificação: concluídos. Implementação A–F: proposta. Aceite visual da próxima interface: ainda não solicitado nem antecipado.** Os cinco pareceres e as evidências estão preservados; não há exigência nova de recrutar pessoas. Este plano não declara as metas históricas T1/T2 cronometradas como cumpridas e não altera o encerramento de performance.
+
