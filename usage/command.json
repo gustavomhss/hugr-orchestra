@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P05","runId":"47581571283","runAttempt":"1","commandId":26,"taskId":"T2","action":"click","target":{"by":"role","role":"button","name":"Open source: modules/atlas/packages/retrieval/src/own.ts","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P05","runId":"47581571283","runAttempt":"1","commandId":27,"taskId":"T2","action":"click","target":{"by":"role","role":"button","name":"Read current file","exact":true}}
