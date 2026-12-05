@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P02","runId":"47578175283","runAttempt":"1","commandId":26,"taskId":"T1","action":"click","target":{"by":"role","role":"button","name":"Ler atlas.ts · packages/protocol/src/groups/atlas.ts","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-usage-20261205-r1","participantId":"P02","runId":"47578175283","runAttempt":"1","commandId":27,"taskId":"T1","action":"click","target":{"by":"role","role":"button","name":"Abrir fonte: packages/protocol/src/groups/atlas.ts","exact":true}}
