@@ -104,6 +104,14 @@ test("Atlas 2 shows a rejected admission beside its retry without losing the rev
 
     await expect(error.locator(".ath-error-reason code")).toHaveText(reason)
     await expect(error.locator(".ath-error-reason code")).toBeInViewport({ ratio: 1 })
+    await expect(error.locator(".ath-reason-translation")).toHaveText(
+      "A interface não tem uma tradução para este código de motivo.",
+    )
+    await expect(error.locator(".ath-reason-translation")).toBeInViewport({ ratio: 1 })
+    await expect(error.locator(".ath-recovery-note")).toHaveText(
+      "Confira projeto, alvo, agente e regras. A nova tentativa revalida as fontes desta prévia.",
+    )
+    await expect(error.locator(".ath-recovery-note")).toBeInViewport({ ratio: 1 })
     await expect(error.getByText("Fixture: no receipt or session was created.", { exact: true })).toBeInViewport({ ratio: 1 })
     await expect(retryAction).not.toHaveClass(/primary/)
     await expect(preparation.locator(".ath-preparation-status")).toHaveText("Solicitação recusada")
@@ -167,6 +175,7 @@ test("Atlas 2 shows a rejected admission beside its retry without losing the rev
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute").map((request) => request.body)).toEqual([intent, intent])
     h.journeys.push("open-first-admission-refused-feedback-visible-at-action-reason-accessible-explicit-retry-same-content")
     h.journeys.push("reopened-rejection-long-preview-next-action-keeps-refusal-and-retry-visible")
+    h.journeys.push("unknown-reason-translation-gap-explicit-source-code-and-explanation-preserved-concrete-review-guide")
     h.healthy(["execution-feedback-before-admission", "execution-feedback-blocked-at-action", "execution-feedback-reopened-next-action"])
     completed = true
   } finally {

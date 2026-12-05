@@ -1,4 +1,4 @@
-import { expect } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import type { CaptureHarness } from "./atlas-v2-capture.helpers"
 
@@ -41,12 +41,69 @@ export async function exploreFactSource(h: CaptureHarness) {
     impact: SYNTHETIC.anchor,
   })
   await expect(relation).toHaveCount(1)
+  const relationId = await relation.getAttribute("data-relation-id")
+  expect(relationId).toBeTruthy()
   await relation.focus()
   await page.keyboard.press("Enter")
   await expect(h.surface("relation-inspector")).toHaveAttribute(
     "data-selected-relation",
-    (await relation.getAttribute("data-relation-id")) ?? "",
+    relationId!,
   )
+  const relationHeading = h.surface("relation-inspector").getByRole("heading", { name: "Detalhes da relação", exact: true })
+  await expect(relationHeading).toBeFocused()
+  h.identities({ scope: SYNTHETIC.scope, object: SYNTHETIC.anchor, target: SYNTHETIC.scope, impact: SYNTHETIC.anchor })
+  const mapNames = () => explorer.locator(".atv-lane article[data-node-id]").evaluateAll((cards) =>
+    cards.map((card) => {
+      const lane = card.closest(".atv-lane-nodes")!
+      const viewport = lane.getBoundingClientRect()
+      const main = card.closest(".atw-main")!.getBoundingClientRect()
+      const bar = card.closest(".atw-workspace")?.querySelector(".atw-investigation-bar")?.getBoundingClientRect()
+      const box = card.getBoundingClientRect()
+      const name = card.querySelector(".atv-node-title strong")!
+      const title = name.getBoundingClientRect()
+      const top = Math.max(0, viewport.top, main.top, bar?.bottom ?? 0)
+      const bottom = Math.min(window.innerHeight, viewport.bottom, main.bottom)
+      const left = Math.max(0, viewport.left, main.left)
+      const right = Math.min(window.innerWidth, viewport.right, main.right)
+      const visible = box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
+      return {
+        id: card.getAttribute("data-node-id"),
+        name: name.textContent,
+        visible,
+        nameVisible: title.top >= top - 1 && title.bottom <= bottom + 1 && title.left >= left - 1 && title.right <= right + 1,
+        clippedAbove: visible && box.top < top - 1,
+        card: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
+        title: { top: title.top, bottom: title.bottom, left: title.left, right: title.right },
+        viewport: { top, bottom, left, right },
+        scrollTop: lane.scrollTop,
+        scrollHeight: lane.scrollHeight,
+        clientHeight: lane.clientHeight,
+      }
+    }),
+  )
+  if (h.variant.width >= 1024) {
+    // capture() frames headings only when needed. R09 must already be readable
+    // in the product's landing position before that helper can adjust anything.
+    await expect(relationHeading).toBeInViewport({ ratio: 1 })
+    await expect(explorer.locator(`article[data-node-id="${SYNTHETIC.component}"] .atv-node-title strong`))
+      .toBeInViewport({ ratio: 1 })
+    await expect.poll(async () => (await mapNames()).filter((card) => card.visible && !card.nameVisible).map((card) => card.id), {
+      message: "The selected relation must not leave visible card fragments without their names",
+    }).toEqual([])
+  }
+  await test.info().attach(`atlas-map-relation-names-${h.variant.width}-${h.variant.theme}`, {
+    body: JSON.stringify({
+      relationId,
+      viewport: h.variant,
+      contained: await explorer.getAttribute("data-contained"),
+      method: "After relation focus and readiness; before capture; no corrective scrolling",
+      cards: await mapNames(),
+      scope: SYNTHETIC.scope,
+      object: SYNTHETIC.anchor,
+      target: SYNTHETIC.scope,
+    }, null, 2),
+    contentType: "application/json",
+  })
   await h.capture("map-relation", h.surface("relation-inspector"))
   await select.click()
   await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)

@@ -26,6 +26,10 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     await expect(memory.getByRole("button", { name: "Project memory", exact: true })).toHaveAttribute("aria-pressed", "true")
     // Recorded content keeps its source language; only the application copy follows the selected locale.
     await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
+    await expect(memory.getByText(
+      "Rules selected for this project. This preview does not confirm that they were delivered to a session.",
+      { exact: true },
+    )).toBeVisible()
     await expect(memory.getByText("Original language preserved", { exact: true })).toBeVisible()
     const original = memory.locator("[data-atlas-original-content]")
     await original.locator(":scope > summary").click()
@@ -77,11 +81,16 @@ test("Atlas 2 keeps its English default for an unconfigured pt-BR browser @produ
     })
     await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)
     await expect(preview.getByRole("list", { name: "Preparation stages", exact: true })).toContainText("Write files")
-    await expect(preview.getByRole("button", { name: "Write reviewed files", exact: true })).toBeEnabled()
+    await expect(preview.getByText("0 files in this preview", { exact: true })).toBeVisible()
+    await expect(preview.getByText("This preview includes no file destinations.", { exact: true })).toBeVisible()
+    await expect(preview.getByRole("button", { name: "Write reviewed files", exact: true })).toHaveCount(0)
     await nextAction.focus()
     await nextAction.press("Enter")
     await expect(actions).toBeFocused()
-    await expect(preview.getByRole("button", { name: "Write reviewed files", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(actions.getByText(
+      "Discard this preview, check the project and scope, then prepare a new preview.",
+      { exact: true },
+    )).toBeInViewport({ ratio: 1 })
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(1)
     expect(fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
     await h.capture("english-default-ownership-preview", preview)

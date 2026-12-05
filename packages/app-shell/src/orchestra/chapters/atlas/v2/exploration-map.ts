@@ -1,6 +1,7 @@
 import { createEffect, onCleanup, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { nextExplorerNode } from "./exploration"
+import { elementVerticalScale } from "./workspace-panel-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
 
 type EdgePath = { id: string; path: string; selected: boolean }
@@ -39,6 +40,7 @@ export function createExplorerMap(input: {
   let frame = 0
   let focusFrame = 0
   let previousSelection: string | undefined
+  let previousSelectedRelation: string | undefined
   let previousPresentation: "map" | "list" | undefined
   let pendingReveal: string | undefined
   let revealGeometry: string | undefined
@@ -82,11 +84,32 @@ export function createExplorerMap(input: {
     if (!element || !scroller) return
     const box = element.getBoundingClientRect()
     const viewport = scroller.getBoundingClientRect()
-    // Align an obscured row at its start so its file names remain visible. Aligning
-    // only the bottom can hide the title of a taller card beside the selected one.
-    if (box.top < viewport.top || box.bottom > viewport.bottom)
-      scroller.scrollTop += box.top - viewport.top - 2
+    // Map selection frames a useful row from its names, including the final row.
+    // List reading only moves a row that is outside its reading viewport.
+    if ((view.contained && input.presentation() === "map") || box.top < viewport.top || box.bottom > viewport.bottom)
+      scroller.scrollTop += (box.top - viewport.top) / elementVerticalScale(scroller) - 2
     if (!view.contained) element.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+  }
+
+  function allowLastRowStart() {
+    const scroller = lanes.get("inside")
+    if (!scroller?.isConnected) return
+    if (!view.contained || input.presentation() !== "map") {
+      scroller.style.removeProperty("--atv-lane-end-space")
+      return
+    }
+    const cards = [...elements]
+      .filter(([id, element]) => id.startsWith("inside:") && element.isConnected && scroller.contains(element))
+      .map(([, element]) => element.getBoundingClientRect())
+    const lastTop = Math.max(...cards.map((card) => card.top))
+    const lastHeight = Math.max(0, ...cards.filter((card) => Math.abs(card.top - lastTop) < 1).map((card) => card.height)) /
+      elementVerticalScale(scroller)
+    const inset = Number.parseFloat(getComputedStyle(scroller).paddingBlockStart) || 0
+    // Without this trailing space the browser clamps scrollTop at the last row's
+    // bottom, leaving anonymous lower fragments of the preceding row at the top.
+    const space = `${cards.length ? Math.max(0, scroller.clientHeight - lastHeight - inset) : 0}px`
+    if (scroller.style.getPropertyValue("--atv-lane-end-space") !== space)
+      scroller.style.setProperty("--atv-lane-end-space", space)
   }
 
   function finishMeasure() {
@@ -190,6 +213,7 @@ export function createExplorerMap(input: {
       }
     }
     for (const [id, element] of elements) if (!element.isConnected) elements.delete(id)
+    allowLastRowStart()
     if (pendingRestore) {
       for (const [name, scroller] of lanes) {
         const anchor = pendingRestore.anchors?.[name]
@@ -314,11 +338,16 @@ export function createExplorerMap(input: {
     input.pages().inside
     input.pages().dependencies
     input.detailLevel()
-    input.selectedRelation()
+    const relation = input.selectedRelation()
     const selected = input.selection()
     if (selected !== previousSelection) {
       previousSelection = selected
       pendingReveal = selected
+    }
+    if (relation !== previousSelectedRelation) {
+      previousSelectedRelation = relation
+      const edge = relations.find((item) => item.id === relation)
+      if (edge) pendingReveal = edge.from
     }
     schedule()
   })

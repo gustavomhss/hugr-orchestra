@@ -1,6 +1,7 @@
 import { For, Show } from "solid-js"
 import type { AtlasHostPreview } from "@orchestra/schema/atlas-host"
 import { useLanguage } from "../../../../context/language"
+import { AtlasIdentityValue } from "./exploration-identity"
 
 export function AtlasHostActionSummary(props: {
   project: string
@@ -38,6 +39,12 @@ export function AtlasHostActionSummary(props: {
           </div>
         </Show>
       </dl>
+      <Show when={props.preview.kind === "ownership" && !props.preview.files.length}>
+        <p class="ath-destination-counts">
+          {language.plural("orchestra.atlas.host.previewFiles", 0, { n: 0 })}
+        </p>
+        <p class="ath-destination-empty">{language.t("orchestra.atlas.host.noFileDestinations")}</p>
+      </Show>
       <Show when={props.preview.files.length}>
         <p class="ath-destination-counts">
           <span>{language.plural("orchestra.atlas.host.newFiles", created(), { n: created() })}</span>
@@ -46,8 +53,9 @@ export function AtlasHostActionSummary(props: {
         <ul class="ath-destination-files">
           <For each={props.preview.files}>
             {(file) => (
-              <li>
+              <li data-file-path={file.path}>
                 <button
+                  class="ath-destination-review"
                   type="button"
                   aria-label={language.t("orchestra.atlas.host.reviewFile", { path: file.path })}
                   onClick={() => props.onReviewFile(file.path)}
@@ -55,6 +63,12 @@ export function AtlasHostActionSummary(props: {
                   <strong>{file.path.split(/[\\/]/).at(-1) || file.path}</strong>
                   <span>{language.t(file.beforeDigest ? "orchestra.atlas.host.replaceFile" : "orchestra.atlas.host.createFile")}</span>
                 </button>
+                <details class="ath-destination-path">
+                  <summary aria-label={language.t("orchestra.atlas.host.fullDestinationNamed", { path: file.path })}>
+                    {language.t("orchestra.atlas.host.fullDestination")}
+                  </summary>
+                  <AtlasIdentityValue label={file.path} value={file.path} sourcePath />
+                </details>
               </li>
             )}
           </For>

@@ -31,6 +31,8 @@ export function AtlasOwnershipDocument(
 ) {
   const language = useLanguage()
   let scopeHeading: HTMLHeadingElement | undefined
+  const summaryIsScope = (summary: string | undefined) =>
+    !!summary && (summary === props.scope.id || summary === props.scope.path)
   const evidenceLabel = (state: "verified" | "unknown" | "unavailable") =>
     language.t(
       state === "verified"
@@ -88,19 +90,16 @@ export function AtlasOwnershipDocument(
           <h3>{title}</h3>
           <span>{rules.length}</span>
         </div>
-        <Show when={rules.some((rule) => ["T0", "T1", "T2"].includes(rule.tier))}>
-          <p class="atv-note atv-rule-explanation">{language.t("orchestra.atlas.ownership.document.tiersNote")}</p>
-        </Show>
         <ol class="atv-document-rules">
           <For each={rules} fallback={<li class="atv-document-empty">{empty}</li>}>
             {(rule) => (
-              <li>
+              <li data-document-rule={rule.id}>
                 <span class="atv-rule-tier">{rule.tier}</span>
                 <div>
-                  <Show when={rule.factKey} fallback={<p>{rule.claim}</p>}>
+                  <Show when={rule.factKey} fallback={<p class="atv-rule-claim">{rule.claim}</p>}>
                     {(key) => (
                       <button type="button" class="atv-rule-link" onClick={() => props.onOpenFact(key())}>
-                        <span>{rule.claim}</span>
+                        <span class="atv-rule-claim">{rule.claim}</span>
                         <Icon name="arrow" />
                       </button>
                     )}
@@ -113,6 +112,9 @@ export function AtlasOwnershipDocument(
             )}
           </For>
         </ol>
+        <Show when={rules.some((rule) => ["T0", "T1", "T2"].includes(rule.tier))}>
+          <p class="atv-note atv-rule-explanation">{language.t("orchestra.atlas.ownership.document.tiersNote")}</p>
+        </Show>
       </section>
     )
   }
@@ -227,15 +229,26 @@ export function AtlasOwnershipDocument(
             >
               {(document) => (
                 <>
-                  <p class="atv-document-lead" classList={{ "atv-muted": !document().summary }}>
-                    {document().summary ?? language.t("orchestra.atlas.v2.document.noSummary")}
-                  </p>
-                  <Show when={document().source}>
-                    {(source) => (
-                      <div class="atv-document-source">
-                        <SourceLink source={source()} onOpen={props.onOpenSource} />
-                      </div>
-                    )}
+                  <Show when={document().summary && !summaryIsScope(document().summary)}>
+                    <p class="atv-document-lead">{document().summary}</p>
+                  </Show>
+                  <Show when={document().source || summaryIsScope(document().summary) || !document().summary}>
+                    <details class="atv-document-origin">
+                      <summary>{language.t("orchestra.atlas.ownership.document.origin")}</summary>
+                      <Show when={summaryIsScope(document().summary)}>
+                        <code class="atv-document-unit" data-document-unit>{document().summary}</code>
+                      </Show>
+                      <Show when={!document().summary}>
+                        <p class="atv-muted">{language.t("orchestra.atlas.v2.document.noSummary")}</p>
+                      </Show>
+                      <Show when={document().source}>
+                        {(source) => (
+                          <div class="atv-document-source">
+                            <SourceLink source={source()} onOpen={props.onOpenSource} />
+                          </div>
+                        )}
+                      </Show>
+                    </details>
                   </Show>
 
                   {statements(

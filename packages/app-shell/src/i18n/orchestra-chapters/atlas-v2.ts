@@ -1,4 +1,6 @@
 export const ATLAS_V2_COPY = {
+  "orchestra.atlas.v2.identity.parent": "Parent folder: {{parent}}",
+  "orchestra.atlas.v2.identity.reference": "Full reference",
   "orchestra.atlas.v2.identity.path": "Full path",
   "orchestra.atlas.v2.identity.source": "Source identifier",
   "orchestra.atlas.v2.identity.copy": "Copy",
@@ -217,6 +219,8 @@ export const ATLAS_V2_COPY = {
 }
 
 export const ATLAS_V2_COPY_BR: Record<keyof typeof ATLAS_V2_COPY, string> = {
+  "orchestra.atlas.v2.identity.parent": "Pasta pai: {{parent}}",
+  "orchestra.atlas.v2.identity.reference": "Referência completa",
   "orchestra.atlas.v2.identity.path": "Caminho completo",
   "orchestra.atlas.v2.identity.source": "Identificador da fonte",
   "orchestra.atlas.v2.identity.copy": "Copiar",

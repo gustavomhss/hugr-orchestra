@@ -469,6 +469,26 @@
   margin-block-end: var(--atm-space-lg);
   color: var(--mx-strong);
 }
+.atk-record-origin .atw-source-data {
+  grid-template-columns: minmax(0, 1fr);
+}
+.atk-record-origin .atw-source-data > dt {
+  font-size: var(--orchestra-font-size-sm);
+}
+.atk-record-origin .atw-source-data > dd {
+  margin-block-end: var(--atm-space-md);
+}
+.atk-origin-identity {
+  margin-block-start: var(--atm-space-sm);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atk-origin-identity > summary {
+  cursor: pointer;
+}
+.atk-origin-identity[open] > summary {
+  margin-block-end: var(--atm-space-sm);
+}
 .atk-project-memory {
   display: grid;
   gap: var(--atm-space-2xl);

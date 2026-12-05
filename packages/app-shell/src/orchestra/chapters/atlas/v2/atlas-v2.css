@@ -2381,7 +2381,9 @@
 
 /* Human reading labels stay short; exact native identities open and copy in place. */
 .atv-identity,
-.atv-source-reader {
+.atv-source-reader,
+.atv-identity-value,
+.atv-path-summary {
   --atv-reader-gap: 12px;
   --atv-reader-field-gap: 6px;
   --atv-reader-action-size: 32px;
@@ -2407,14 +2409,37 @@
   gap: var(--atv-reader-field-gap) var(--atv-reader-gap);
   min-inline-size: 0;
 }
-.atv-identity-value > code {
+.atv-identity-value > code,
+.atlas-v2 .atv-identity-value > code {
   flex: 1 1 auto;
   min-inline-size: 0;
   max-inline-size: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
   user-select: text;
   color: var(--mx-strong);
-  font: 400 var(--orchestra-font-size-sm) / 1.65 var(--mx-mono);
+  font: 400 var(--orchestra-font-size-lg) / 1.65 var(--mx-mono);
+}
+.atv-identity-segment {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.atv-path-summary {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--atv-reader-field-gap);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.atv-path-summary > strong {
+  font-weight: 500;
+}
+.atv-path-summary > [data-path-parent] {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-lg);
 }
 .atv-identity-copy {
   flex: none;
@@ -2433,6 +2458,7 @@
   color: var(--mx-strong);
 }
 .atv-identity :is(summary, button):focus-visible,
+.atv-identity-copy:focus-visible,
 .atv-source-reader .atw-code:focus-visible {
   outline: var(--atv-reader-focus) solid var(--mx-blue);
   outline-offset: var(--atv-reader-focus-offset);

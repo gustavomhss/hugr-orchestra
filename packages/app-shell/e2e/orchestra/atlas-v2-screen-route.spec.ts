@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { SYNTHETIC, syntheticSnapshot } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 
@@ -17,8 +17,32 @@ test("Atlas 2 section code preserves the analysed object and refuses a filename-
     const ownership = h.surface("ownership-document")
     await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.anchor)
     await expect(ownership.getByRole("combobox", { name: "Escopo", exact: true })).toHaveValue(SYNTHETIC.anchor)
-    await h.firstReading("ownership-compact-document", ownership.locator(".atv-document-lead"))
-    await expect(ownership.locator(".atv-document-lead")).toBeInViewport({ ratio: 1 })
+    const firstClaim = ownership.locator(`[data-document-rule="${SYNTHETIC.fact}"] .atv-rule-claim`)
+    await expect(firstClaim).toHaveText(syntheticSnapshot.facts[0].claim)
+    await expect(ownership.locator(".atv-document-lead")).toHaveCount(0)
+    await h.firstReading("ownership-compact-document", firstClaim)
+    await testInfo.attach("ownership-first-rule-reading", {
+      body: JSON.stringify({
+        ruleId: SYNTHETIC.fact,
+        claim: await firstClaim.innerText(),
+        bounds: await firstClaim.boundingBox(),
+        scrollTop: await page.locator(".atlas-main.atw-main").evaluate((element) => element.scrollTop),
+        image: "atlas-v2-synthetic-ownership-compact-document-initial-390-dark.png",
+        adjustedByCapture: false,
+      }, null, 2),
+      contentType: "application/json",
+    })
+    await expect(firstClaim).toBeInViewport({ ratio: 1 })
+    const origin = ownership.locator(".atv-document-origin")
+    await expect(origin).not.toHaveAttribute("open", "")
+    await origin.locator(":scope > summary").focus()
+    await origin.locator(":scope > summary").press("Enter")
+    await expect(origin).toHaveAttribute("open", "")
+    await expect(origin.locator("[data-document-unit]")).toHaveText(SYNTHETIC.anchor)
+    await expect(origin.locator("[data-document-unit]")).toBeVisible()
+    await expect(origin.getByRole("button", { name: "Abrir fonte: synthetic-ui-briefing", exact: true })).toBeVisible()
+    await origin.locator(":scope > summary").press("Enter")
+    await expect(origin).not.toHaveAttribute("open", "")
     const scope = ownership.locator(".atv-ownership-scope-details")
     await expect(scope).not.toHaveAttribute("open", "")
     await scope.locator("summary").focus()

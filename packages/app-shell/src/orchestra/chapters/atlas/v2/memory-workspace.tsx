@@ -14,6 +14,7 @@ import { openAtlasSheet } from "../sheets/state"
 import type { AtlasViewProps } from "../views"
 import { taskLog } from "../views/memory-data"
 import { AtlasMemoryOtherRules, AtlasMemoryPullRequests } from "./memory-records"
+import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
 import { investigationHref, memoryResumePatch } from "./state"
 import { memoryCheckpointKey, selectedCheckpoint } from "./knowledge-data"
 import { KnowledgeEmpty, KnowledgeHeader, RecordedContentNote, type AtlasKnowledgeViewProps } from "./knowledge-primitives"
@@ -552,34 +553,54 @@ export function AtlasMemoryWorkspace(
                                   <dl class="atw-source-data">
                                     <dt>{language.t("orchestra.atlas.knowledge.memoryOriginAgent")}</dt>
                                     <dd data-memory-origin-field="member">
-                                      {memberName(member())} (<code>{member()}</code>)
+                                      <span>{memberName(member())}</span>
+                                      <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.memoryOriginAgent")} value={member()} />
                                     </dd>
                                     <dt>{language.t("orchestra.atlas.knowledge.memoryOriginTask")}</dt>
                                     <dd data-memory-origin-field="task">
-                                      <code>{entry().taskId}</code>
+                                      <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.memoryOriginTask")} value={entry().taskId} />
                                     </dd>
                                     <dt>{language.t("orchestra.atlas.knowledge.checkpointIdentity")}</dt>
                                     <dd data-memory-origin-field="event">
-                                      <code>{record().eventId || language.t("orchestra.atlas.workspace.unknown")}</code>
+                                      <Show when={record().eventId} fallback={language.t("orchestra.atlas.workspace.unknown")}>
+                                        {(id) => <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.checkpointIdentity")} value={id()} />}
+                                      </Show>
                                     </dd>
                                     <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
                                     <dd data-memory-origin-field="manifest">
-                                      <code>
-                                        {props.model.R.readManifest?.manifestId ||
-                                          language.t("orchestra.atlas.workspace.unknown")}
-                                      </code>
+                                      <Show when={props.model.R.readManifest?.manifestId} fallback={language.t("orchestra.atlas.workspace.unknown")}>
+                                        {(id) => <AtlasIdentityValue label={language.t("orchestra.atlas.v2.read.manifest")} value={id()} />}
+                                      </Show>
                                     </dd>
                                     <dt>{language.t("orchestra.atlas.knowledge.memoryReadDigest")}</dt>
                                     <dd data-memory-origin-field="digest">
-                                      <code>{memoryRead()?.digest || language.t("orchestra.atlas.workspace.unknown")}</code>
+                                      <Show when={memoryRead()?.digest} fallback={language.t("orchestra.atlas.workspace.unknown")}>
+                                        {(digest) => <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.memoryReadDigest")} value={digest()} />}
+                                      </Show>
                                     </dd>
                                     <dt>{language.t("orchestra.atlas.memory.task.tech.ref")}</dt>
                                     <dd data-memory-origin-field="reference">
-                                      <code>{record().ref || "—"}</code>
+                                      <Show when={record().ref} fallback="—">
+                                        {(reference) => <>
+                                          <AtlasPathSummary value={reference()} />
+                                          <details class="atk-origin-identity">
+                                            <summary>{language.t("orchestra.atlas.v2.identity.reference")}</summary>
+                                            <AtlasIdentityValue label={language.t("orchestra.atlas.memory.task.tech.ref")} value={reference()} sourcePath />
+                                          </details>
+                                        </>}
+                                      </Show>
                                     </dd>
                                     <dt>{language.t("orchestra.atlas.knowledge.memoryCollection")}</dt>
                                     <dd data-memory-origin-field="locator">
-                                      <code>{record().source || "—"}</code>
+                                      <Show when={record().source} fallback="—">
+                                        {(locator) => <>
+                                          <AtlasPathSummary value={locator()} />
+                                          <details class="atk-origin-identity">
+                                            <summary>{language.t("orchestra.atlas.v2.identity.path")}</summary>
+                                            <AtlasIdentityValue label={language.t("orchestra.atlas.knowledge.memoryCollection")} value={locator()} sourcePath />
+                                          </details>
+                                        </>}
+                                      </Show>
                                     </dd>
                                   </dl>
                                   <p class="atk-footnote">{language.t("orchestra.atlas.knowledge.memoryCollectionNote")}</p>

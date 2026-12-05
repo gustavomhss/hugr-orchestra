@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path"
-import { expect, test, type BrowserContext, type Page, type Response } from "@playwright/test"
+import { expect, test, type BrowserContext, type Locator, type Page, type Response } from "@playwright/test"
 import { Schema } from "effect"
 import { AtlasHostExecuteInput, AtlasHostExecuteResult, AtlasHostOperationResult, AtlasHostPrepareResult } from "@orchestra/schema/atlas-host"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
@@ -137,7 +137,7 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     const confirmed = preparation.locator('.ath-receipt[data-state="materialized"]')
     await expect(confirmed.getByRole("heading", { name: "Arquivos locais confirmados", exact: true })).toBeVisible()
     await expect(confirmed).toContainText(intent.operationId)
-    await expect(confirmed.locator(".ath-reference")).toHaveText(preview.files.map((file) => file.path))
+    await reviewReceiptDetails(confirmed, intent.operationId, preview.files.map((file) => file.path))
     await expect(preparation.locator('.ath-stages li[data-complete="true"]')).toHaveCount(3)
     await expect(preparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toHaveCount(0)
     const afterWrite = preview.files.map((file) => {
@@ -204,7 +204,7 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     const historical = freshPreparation.locator('.ath-receipt[data-state="materialized"]')
     await expect(freshWorkspace.locator(".atw-panel-head")).toContainText("Arquivos locais de responsabilidades")
     await expect(historical).toContainText(intent.operationId)
-    await expect(historical.locator(".ath-reference")).toHaveText(preview.files.map((file) => file.path))
+    await reviewReceiptDetails(historical, intent.operationId, preview.files.map((file) => file.path))
     await expect(freshPreparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toHaveCount(0)
     await expect(freshPreparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
     await expect(freshPreparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
@@ -255,7 +255,7 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     const restartHistorical = restartPreparation.locator('.ath-receipt[data-state="materialized"]')
     await expect(restartWorkspace.locator(".atw-panel-head")).toContainText("Arquivos locais de responsabilidades")
     await expect(restartHistorical).toContainText(intent.operationId)
-    await expect(restartHistorical.locator(".ath-reference")).toHaveText(preview.files.map((file) => file.path))
+    await reviewReceiptDetails(restartHistorical, intent.operationId, preview.files.map((file) => file.path))
     await expect(restartPreparation.getByRole("button", { name: "Gravar arquivos revisados", exact: true })).toHaveCount(0)
     await expect(restartPreparation.getByRole("button", { name: "Verificar e continuar operação", exact: true })).toHaveCount(0)
     await expect(restartPreparation.getByRole("button", { name: "Abrir sessão", exact: true })).toHaveCount(0)
@@ -325,6 +325,44 @@ test("Atlas 2 writes reviewed Ownership files and recovers the historical receip
     }
   }
 })
+
+async function reviewReceiptDetails(receipt: Locator, operationId: string, paths: readonly string[]) {
+  const files = receipt.locator(".ath-receipt-file")
+  await expect(receipt.locator(".ath-receipt-count")).toHaveText(`Destinos de arquivos no comprovante: ${paths.length}`)
+  await expect(files).toHaveCount(paths.length)
+  await expect(receipt.locator("[data-source-path]")).toHaveText([...paths])
+  for (const [index, path] of paths.entries()) {
+    const detail = files.nth(index)
+    const summary = detail.locator(":scope > summary")
+    await expect(summary.locator("strong")).toHaveText(path.split("/").at(-1)!)
+    await expect(summary).toContainText("Destino completo")
+    await expect(summary).toHaveAccessibleName(`Destino completo de ${path}`)
+    await expect(detail).toHaveJSProperty("open", false)
+    await summary.focus()
+    await summary.press("Enter")
+    await expect(summary).toBeFocused()
+    const copy = detail.getByRole("button", { name: `Copiar ${path}`, exact: true })
+    await copy.focus()
+    await expect(copy).toBeFocused()
+    await expect(detail.locator("[data-source-path]")).toHaveText(path)
+    await expect(detail.locator("[data-source-path]")).toBeInViewport({ ratio: 1 })
+    await summary.focus()
+    await summary.press("Enter")
+    await expect(detail).toHaveJSProperty("open", false)
+  }
+  const identity = receipt.locator(".ath-receipt-identities")
+  const summary = identity.locator(":scope > summary")
+  await expect(summary).toHaveText("Identidade completa da operação")
+  await summary.focus()
+  await summary.press("Enter")
+  await expect(summary).toBeFocused()
+  await expect(identity.locator("code")).toHaveText(operationId)
+  await identity.getByRole("button", { name: "Copiar Operação", exact: true }).focus()
+  await expect(identity.locator("code")).toBeInViewport({ ratio: 1 })
+  await summary.focus()
+  await summary.press("Enter")
+  await expect(identity).toHaveJSProperty("open", false)
+}
 
 function fingerprint(directory: string, path: string) {
   const file = join(directory, path)

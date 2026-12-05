@@ -158,6 +158,9 @@
 .atv-explorer .atv-canvas-scroll[data-presentation="list"] .atv-lane-nodes {
   grid-template-columns: minmax(0, 1fr);
 }
+.atv-explorer[data-contained="true"][data-presentation="map"] .atv-lane-inside .atv-lane-nodes {
+  padding-block-end: max(3px, var(--atv-lane-end-space, 0px));
+}
 .atv-explorer-search {
   display: flex;
   flex: 1;

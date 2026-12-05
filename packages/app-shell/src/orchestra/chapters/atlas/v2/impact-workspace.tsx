@@ -1,7 +1,7 @@
 import { createEffect, createMemo, For, on, onCleanup, Show, Switch, Match } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { AtlasImpactInclusion, AtlasImpactReport } from "@orchestra/schema/atlas-impact"
-import { useLanguage } from "@/context/language"
+import { useLanguage } from "../../../../context/language"
 import { useAtlas } from "../atlas-context"
 import type { AtlasRoute } from "../atlas-route"
 import { Btn } from "../kit/controls"
@@ -14,6 +14,7 @@ import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasSourceReference } from "./types"
 import { ImpactHistoryReads, ImpactHistoryWitness } from "./impact-history"
 import { ImpactRevisionWitness } from "./impact-witness"
+import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
 import "./impact.css"
 
 const CAUSES = [
@@ -263,11 +264,15 @@ export function AtlasImpactWorkspace(props: {
         <label class="atv-field ati-scope">
           <span>{language.t("orchestra.atlas.impact.scope")}</span>
           <input
+            aria-label={language.t("orchestra.atlas.impact.scope")}
             value={state.scope}
             disabled={state.loading}
             list="atlas-impact-scopes"
             onInput={(event) => setState("scope", event.currentTarget.value)}
           />
+          <Show when={state.scope.trim()}>
+            <span class="ati-scope-summary" data-impact-scope-summary><AtlasPathSummary value={state.scope} /></span>
+          </Show>
           <datalist id="atlas-impact-scopes">
             <For
               each={[...props.workspace.nodes.keys()]
@@ -288,10 +293,11 @@ export function AtlasImpactWorkspace(props: {
       </form>
       <details class="ati-input-identities">
         <summary>{language.t("orchestra.atlas.impact.inputDetails")}</summary>
+        <p>{language.t("orchestra.atlas.impact.inputNote")}</p>
         <dl>
-          <div><dt>{language.t("orchestra.atlas.impact.base")}</dt><dd><code>{state.base}</code></dd></div>
-          <div><dt>{language.t("orchestra.atlas.impact.head")}</dt><dd><code>{state.head}</code></dd></div>
-          <div><dt>{language.t("orchestra.atlas.impact.scope")}</dt><dd><code>{state.scope}</code></dd></div>
+          <div><dt>{language.t("orchestra.atlas.impact.base")}</dt><dd><AtlasIdentityValue label={language.t("orchestra.atlas.impact.base")} value={state.base} /></dd></div>
+          <div><dt>{language.t("orchestra.atlas.impact.head")}</dt><dd><AtlasIdentityValue label={language.t("orchestra.atlas.impact.head")} value={state.head} /></dd></div>
+          <div><dt>{language.t("orchestra.atlas.impact.scope")}</dt><dd><AtlasIdentityValue label={language.t("orchestra.atlas.impact.scope")} value={state.scope} sourcePath /></dd></div>
         </dl>
       </details>
       <p class="atn-muted ati-scope-note">{language.t("orchestra.atlas.impact.scopeNote")}</p>
@@ -391,6 +397,16 @@ export function AtlasImpactWorkspace(props: {
                 }}
               />
             </header>
+            <details class="ati-captured-identities">
+              <summary>{language.t("orchestra.atlas.impact.capturedDetails")}</summary>
+              <dl>
+                <For each={["base", "head"] as const}>
+                  {(side) => <div><dt>{language.t(`orchestra.atlas.impact.${side}`)}</dt><dd>
+                    <AtlasIdentityValue label={language.t(`orchestra.atlas.impact.${side}`)} value={result().revisions[side]} />
+                  </dd></div>}
+                </For>
+              </dl>
+            </details>
             <details class="ati-coverage">
               <summary>
                 <span class="atv-status-dot" data-coverage={result().coverage.comparison.classification} />
@@ -589,7 +605,10 @@ export function AtlasImpactWorkspace(props: {
                       >
                         {subjectLabel(group().kind, group().ref)}
                       </h2>
-                      <code>{group().ref}</code>
+                      <details class="ati-record-identities" data-impact-object-identity>
+                        <summary>{language.t("orchestra.atlas.v2.identity.reference")}</summary>
+                        <AtlasIdentityValue label={language.t("orchestra.atlas.impact.sourceReference")} value={group().ref} sourcePath={group().kind === "code"} />
+                      </details>
                       <Show when={group().kind !== "code" && group().kind !== "fact"}>
                         <span class="ati-object-kind">{language.t(`orchestra.atlas.impact.kind.${group().kind}`)}</span>
                       </Show>

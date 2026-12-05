@@ -1,4 +1,4 @@
-import { createEffect, Show } from "solid-js"
+import { createEffect, createMemo, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "../../../../context/language"
 
@@ -23,7 +23,11 @@ export function AtlasIdentityValue(props: { label: string; value: string; source
   }
   return (
     <div class="atv-identity-value">
-      <code data-source-path={props.sourcePath ? "" : undefined}>{props.value}</code>
+      <code class="atv-identity-code" data-source-path={props.sourcePath ? "" : undefined}>
+        <For each={props.value.match(/[^/\\:]*[/\\:]|[^/\\:]+$/g) ?? [props.value]}>
+          {(segment) => <><span class="atv-identity-segment">{segment}</span><wbr /></>}
+        </For>
+      </code>
       <button
         type="button"
         class="atv-identity-copy"
@@ -40,5 +44,22 @@ export function AtlasIdentityValue(props: { label: string; value: string; source
         <span role="alert">{language.t("orchestra.atlas.v2.identity.copyError")}</span>
       </Show>
     </div>
+  )
+}
+
+// This is only a reading aid. The full path remains the identity used by actions and copying.
+export function AtlasPathSummary(props: { value: string }) {
+  const language = useLanguage()
+  const path = createMemo(() => {
+    const segments = props.value.split(/[/\\]/).filter(Boolean)
+    return { name: segments.at(-1) ?? props.value, parent: segments.at(-2) }
+  })
+  return (
+    <span class="atv-path-summary" data-path-summary>
+      <strong data-path-name>{path().name}</strong>
+      <Show when={path().parent}>
+        {(parent) => <span data-path-parent>{language.t("orchestra.atlas.v2.identity.parent", { parent: parent() })}</span>}
+      </Show>
+    </span>
   )
 }

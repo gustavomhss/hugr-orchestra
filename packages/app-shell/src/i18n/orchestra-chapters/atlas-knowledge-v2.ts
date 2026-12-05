@@ -1,4 +1,6 @@
 export const ATLAS_KNOWLEDGE_V2_COPY = {
+  "orchestra.atlas.knowledge.receiptRecorded": "Operation recorded",
+  "orchestra.atlas.knowledge.receiptNoFiles": "This receipt lists no files.",
   "orchestra.atlas.knowledge.translationOpen": "Translate this content…",
   "orchestra.atlas.knowledge.translationTitle": "Optional translation",
   "orchestra.atlas.knowledge.translationConsent": "Send this content to the selected model. Model usage may incur charges. The original stays unchanged; another session’s history is not included.",
@@ -183,9 +185,9 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
   "orchestra.atlas.knowledge.reviewUnreadable":
     "The review log could not be verified completely. Native writes remain blocked until it is repaired.",
   "orchestra.atlas.knowledge.rulesDescription":
-    "Rules selected for the current project context. This preview is separate from a receipt of delivery to a session.",
+    "Rules selected for this project. This preview does not confirm that they were delivered to a session.",
   "orchestra.atlas.knowledge.saving": "Recording…",
-  "orchestra.atlas.knowledge.search": "Search statements, files or anchors",
+  "orchestra.atlas.knowledge.search": "Search statements, files or code references",
   "orchestra.atlas.knowledge.searchMemory": "Search tasks and checkpoints",
   "orchestra.atlas.knowledge.setupDescription":
     "Create the local knowledge store, establish its write policy and index the project’s code.",
@@ -290,6 +292,8 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
 }
 
 export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
+  "orchestra.atlas.knowledge.receiptRecorded": "Operação registrada",
+  "orchestra.atlas.knowledge.receiptNoFiles": "Este comprovante não lista arquivos.",
   "orchestra.atlas.knowledge.translationOpen": "Traduzir este conteúdo…",
   "orchestra.atlas.knowledge.translationTitle": "Tradução opcional",
   "orchestra.atlas.knowledge.translationConsent": "Enviar este conteúdo ao modelo selecionado. O uso do modelo pode gerar cobrança. O original permanece inalterado; o histórico de outra sessão não é incluído.",
@@ -353,7 +357,7 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.checkpointCount": "Checkpoints: {{count}}",
   "orchestra.atlas.knowledge.checkpointMissing": "Checkpoint indisponível",
   "orchestra.atlas.knowledge.checkpointNote":
-    "Um checkpoint registra onde o agente parou. Ele não confirma o resultado de um trabalho posterior.",
+    "Um ponto de retomada (checkpoint) registra onde o agente parou. Ele não confirma o resultado de um trabalho posterior.",
   "orchestra.atlas.knowledge.checkpointUnresolved":
     "Não foi possível identificar a origem selecionada de forma única. Escolha uma fonte com identidade nativa do evento.",
   "orchestra.atlas.knowledge.codeChanges": "Alterações vinculadas a fatos",
@@ -474,9 +478,9 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.reviewUnreadable":
     "O histórico de revisão não pôde ser verificado por completo. As escritas nativas permanecem bloqueadas até o reparo.",
   "orchestra.atlas.knowledge.rulesDescription":
-    "Regras selecionadas para o contexto atual do projeto. Esta prévia é separada de um recibo de entrega a uma sessão.",
+    "Regras selecionadas para este projeto. Esta prévia não confirma que elas foram entregues a uma sessão.",
   "orchestra.atlas.knowledge.saving": "Registrando…",
-  "orchestra.atlas.knowledge.search": "Pesquisar afirmações, arquivos ou âncoras",
+  "orchestra.atlas.knowledge.search": "Pesquisar afirmações, arquivos ou referências no código",
   "orchestra.atlas.knowledge.searchMemory": "Pesquisar tarefas e checkpoints",
   "orchestra.atlas.knowledge.setupDescription":
     "Crie o armazenamento local de conhecimento, estabeleça sua política de escrita e indexe o código do projeto.",

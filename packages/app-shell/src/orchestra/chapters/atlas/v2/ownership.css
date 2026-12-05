@@ -67,7 +67,8 @@
   font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-sans);
 }
 
-.atv-ownership-path {
+.atv-ownership-path,
+.atv-document-unit {
   display: block;
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -224,6 +225,22 @@
   background: var(--mx-soft);
 }
 
+.atv-document-origin {
+  margin-block: var(--ato-gap);
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+
+.atv-document-origin > summary {
+  inline-size: fit-content;
+  padding-block: 4px;
+  cursor: pointer;
+}
+
+.atv-document-origin[open] > :not(summary) {
+  margin-block-start: var(--ato-small);
+}
+
 .atv-ownership-page .atv-document-section {
   margin-block-start: var(--ato-section);
 }
@@ -311,6 +328,10 @@
 
   .atv-ownership-page .atv-document-body {
     padding: var(--ato-padding);
+  }
+
+  .atlas-v2.atv-ownership-page .atv-document-title h2 {
+    font-size: var(--orchestra-font-size-lg);
   }
 
   .atv-ownership-overview > .atv-margin-section + .atv-margin-section {

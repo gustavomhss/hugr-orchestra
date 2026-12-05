@@ -148,6 +148,7 @@ test("Atlas 2 reports a failed operation lookup without losing its uncertain loc
     expect(host.intent).toEqual(intent)
     await expect.poll(() => failures).toEqual({ execution: 1, lookup: 1, http: 2 })
     const receipt = preparation.locator('.ath-receipt[data-state="delivered"]')
+    await receipt.locator(".ath-receipt-identities > summary").click()
     await receipt.scrollIntoViewIfNeeded()
     // The outer border can meet the scrollport on a fractional pixel. Require all meaningful
     // receipt content and its action to be fully in view, without lowering the viewport ratio.
