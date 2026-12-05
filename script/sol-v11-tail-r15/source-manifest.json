@@ -20,9 +20,9 @@
       "sha256": "55d3356cfa7de24d9b2cc5a9e87ef7c5b9fd4987298aa2856c3cc29686ed2a53"
     },
     {
-      "bytes": 23030,
+      "bytes": 23690,
       "path": "tail_adapter_r15.py",
-      "sha256": "eb0f64f14906b66de5427c7f3609c5880f67a4901efdf355411cf54bf06b43bf"
+      "sha256": "a2a638339f669bcd9fdd6af2382d774ad0b9261880fd71675ef1e0900e6fb212"
     },
     {
       "bytes": 18379,
@@ -45,9 +45,9 @@
       "sha256": "a276ee4a57ac48f30b7c60f88ba58c166af44358d06221358e77f56779b2b317"
     },
     {
-      "bytes": 5709,
+      "bytes": 6505,
       "path": "test_mac_tail_r15.py",
-      "sha256": "ba3d97e6006cd9ad3b0d4918021505fa9ca7823be03874d75f0e6b76bc79db8d"
+      "sha256": "cb593ed435717ef84de099b716a1ae6b970fd2865f80c6aaf8b610076e22dd71"
     },
     {
       "bytes": 21881,

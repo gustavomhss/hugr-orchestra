@@ -59,10 +59,11 @@ def post_task_guard(handoff, authority_module, qualified_member, *, host_mode="a
              and type(mac_binding) is dict), "Mac mode requires the actual qualified host binding")
     original = authority_module.definition(qualified_member.decode(), "guard")
     changes = (
-        ("    need(sys.platform.startswith('linux'), 'Actual Actions Linux required')\n",
+        ("    need((sys.platform == 'darwin' and mac) or (sys.platform.startswith('linux') and not mac),\n"
+         "         'Actual qualified Mac host or Actions Linux required')\n",
          "    need(post_task is True, 'Tail may use only the protected post-Task boundary')\n"
-         "    need((_r15_host_mode == 'actions-linux' and sys.platform.startswith('linux')) or\n"
-         "         (_r15_host_mode == 'mac-local' and sys.platform == 'darwin'),\n"
+         "    need((_r15_host_mode == 'actions-linux' and sys.platform.startswith('linux') and not mac) or\n"
+         "         (_r15_host_mode == 'mac-local' and sys.platform == 'darwin' and mac),\n"
          "         'Actual qualified post-Task host required')\n"),
         ("    need(phase in PHASES, 'Explicit Handoff operation phase required')\n",
          "    need(phase in _r15_tail_phases, 'Explicit Tail operation phase required')\n"),
@@ -81,14 +82,21 @@ def post_task_guard(handoff, authority_module, qualified_member, *, host_mode="a
     exec(compile(composed, "<current-tail-r15-guard>", "exec"), namespace)
     function = namespace["guard"]
     facade = types.SimpleNamespace(**vars(handoff["guard"]))
-    def guard(context, cold, modules, files, payload, **policy):
+    def guard(context, cold, modules, files, payload=None, **policy):
         need(policy.get("post_task") is True, "no pre-Task clean-case claim in Tail")
-        before = mac_host.observe(mac_binding, idle=policy.get("require_idle", False)) if host_mode == "mac-local" else None
+        need((host_mode == "actions-linux" and sys.platform.startswith("linux"))
+             or (host_mode == "mac-local" and sys.platform == "darwin"),
+             "actual qualified Tail host required")
+        accepted_case = payload.get("r15AcceptedCase") if isinstance(payload, dict) else None
+        before = mac_host.observe(mac_binding, idle=policy.get("require_idle", False),
+                                  accepted_case=accepted_case) if host_mode == "mac-local" else None
         result = function(context, modules, files, payload, handoff["env"], handoff["manifestSHA256"], **policy)
         if host_mode == "mac-local":
-            after = mac_host.observe(mac_binding, idle=policy.get("require_idle", False))
+            after = mac_host.observe(mac_binding, idle=policy.get("require_idle", False),
+                                     accepted_case=accepted_case)
             need(before["executionHost"] == after["executionHost"] == mac_binding["executionHost"]
-                 and before["parentHead"] <= after["parentHead"], "Mac host or native history changed during guard")
+                 and before.get("acceptedCase") == after.get("acceptedCase") == accepted_case
+                 and before["parentHead"] <= after["parentHead"], "Mac host, same-Task case or native history changed during guard")
         return result
     facade.guard = guard
     proof = {"schema": "sol-native-tail-guard-composition-r15",

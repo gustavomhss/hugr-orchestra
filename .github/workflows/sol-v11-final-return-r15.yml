@@ -1,7 +1,7 @@
 name: SOL V11 Final Return R15 Qualification
 on:
   push:
-    branches: [sol-control-adendo, sol-mac-native]
+    branches: [sol-control-adendo, sol-mac-native, mac-tail-fix]
     paths:
       - script/sol-v11-final-return-r15/**
       - .github/workflows/sol-v11-final-return-r15.yml
@@ -29,7 +29,7 @@ jobs:
           source = Path("script/sol-v11-final-return-r15").resolve()
           evidence = Path("r15-final-return-evidence")
           evidence.mkdir()
-          expected = "b021b75488f40cf5d781923193e0b0647372bd4d50c025db49300537b50deeac"
+          expected = "af9c0c9f2c834651304222ed6167d4ea21e63cd240908f225cc7180091efd32c"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
