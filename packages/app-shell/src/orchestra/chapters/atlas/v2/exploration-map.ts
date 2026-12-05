@@ -244,7 +244,10 @@ export function createExplorerMap(input: {
     const bounds = root.getBoundingClientRect()
     const parent = root.closest<HTMLElement>(".atw-main, .atlas-main")
     const bottom = Math.min(window.innerHeight, parent?.getBoundingClientRect().bottom ?? window.innerHeight)
-    const available = Math.max(120, Math.floor((bottom - bounds.top) / elementVerticalScale(root)))
+    // A stacked fact panel scrolls the outer reading area. Its scroll must not
+    // grow the map by the same distance and push that panel out of reach again.
+    const outerScroll = input.presentation() === "map" && parent ? parent.scrollTop * elementVerticalScale(parent) : 0
+    const available = Math.max(120, Math.floor((bottom - bounds.top - outerScroll) / elementVerticalScale(root)))
     setView("viewportHeight", available)
     setView("contained", input.presentation() === "map")
     setView("inspectorInset", 0)
@@ -288,7 +291,8 @@ export function createExplorerMap(input: {
       setView("worldWidth", layout.width)
       setView("worldHeight", layout.height)
     }
-    const selected = (edge: { id: string; from: string; to: string }) => edge.id === input.selectedRelation() || edge.from === input.selection() || edge.to === input.selection()
+    const selected = (edge: { id: string; from: string; to: string }) => input.selectedRelation()
+      ? edge.id === input.selectedRelation() : edge.from === input.selection() || edge.to === input.selection()
     const paths = layout.paths.toSorted((a, b) => Number(selected(b)) - Number(selected(a)) || a.id.localeCompare(b.id)).slice(0, 64)
       .map((edge) => ({ id: edge.id, path: edge.path, selected: selected(edge) }))
     setView("paths", reconcile(paths, { key: "id" }))

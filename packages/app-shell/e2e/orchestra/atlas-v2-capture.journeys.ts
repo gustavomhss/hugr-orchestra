@@ -72,7 +72,7 @@ export async function exploreFactSource(h: CaptureHarness) {
       const main = card.closest(".atw-main")!.getBoundingClientRect()
       const bar = card.closest(".atw-workspace")?.querySelector(".atw-investigation-bar")?.getBoundingClientRect()
       const box = card.getBoundingClientRect()
-      const name = card.querySelector(".atv-node-title strong")!
+      const name = card.querySelector<HTMLElement>(".atv-node-title strong")!
       const title = name.getBoundingClientRect()
       const reading = {
         top: Math.max(0, viewport.top, main.top, bar?.bottom ?? 0),
@@ -110,11 +110,42 @@ export async function exploreFactSource(h: CaptureHarness) {
       const { top, bottom, left, right } = reading
       const visible = bottom > top && right > left &&
         box.bottom > top + 1 && box.top < bottom - 1 && box.right > left + 1 && box.left < right - 1
+      const textArea = { ...reading }
+      for (let parent: HTMLElement | null = name; parent && parent !== card.parentElement; parent = parent.parentElement) {
+        const style = getComputedStyle(parent)
+        const bounds = parent.getBoundingClientRect()
+        const scaleX = bounds.width / parent.offsetWidth || 1
+        const scaleY = bounds.height / parent.offsetHeight || 1
+        if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+          const start = bounds.left + parent.clientLeft * scaleX
+          textArea.left = Math.max(textArea.left, start)
+          textArea.right = Math.min(textArea.right, start + parent.clientWidth * scaleX)
+        }
+        if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+          const start = bounds.top + parent.clientTop * scaleY
+          textArea.top = Math.max(textArea.top, start)
+          textArea.bottom = Math.min(textArea.bottom, start + parent.clientHeight * scaleY)
+        }
+      }
+      const range = document.createRange()
+      range.selectNodeContents(name)
+      const textRects = [...range.getClientRects()]
+      // CSS transforms can round IntersectionObserver's ratio below 1 even
+      // when the title is wholly visible. Require every painted text box to fit
+      // its actual clipping area to 0.01 CSS px, including drawer occlusion.
+      const completeText = textRects.length > 0 && textRects.every((rect) => {
+        const hit = document.elementFromPoint((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2)
+        return rect.width > 0 && rect.height > 0 && rect.left >= textArea.left - 0.01 && rect.right <= textArea.right + 0.01 &&
+          rect.top >= textArea.top - 0.01 && rect.bottom <= textArea.bottom + 0.01 && !!hit && card.contains(hit)
+      }) && name.scrollWidth <= name.clientWidth
       return {
         id: card.getAttribute("data-node-id"),
         name: name.textContent,
         visible,
         nameVisible: title.top >= top - 1 && title.bottom <= bottom + 1 && title.left >= left - 1 && title.right <= right + 1,
+        completeText,
+        textArea,
+        textRects: textRects.map((rect) => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom })),
         clippedAbove: visible && box.top < top - 1,
         card: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
         title: { top: title.top, bottom: title.bottom, left: title.left, right: title.right },
@@ -133,8 +164,11 @@ export async function exploreFactSource(h: CaptureHarness) {
   if (h.variant.width >= 1024) {
     // The product must supply a readable relation and complete visible names.
     await expect(relationHeading).toBeInViewport({ ratio: 1 })
-    await expect(explorer.locator(`article[data-node-id="${SYNTHETIC.component}"] .atv-node-title strong`))
-      .toBeInViewport({ ratio: 1 })
+    await expect.poll(async () => {
+      const source = (await mapNames()).find((card) => card.id === SYNTHETIC.component)
+      return source && { visible: source.visible, nameVisible: source.nameVisible, completeText: source.completeText }
+    }, { message: "Every text box of the relation source is complete and unobstructed" })
+      .toEqual({ visible: true, nameVisible: true, completeText: true })
     await expect.poll(async () => (await mapNames()).filter((card) => card.visible && !card.nameVisible).map((card) => card.id), {
       message: "The selected relation must not leave visible card fragments without their names",
     }).toEqual([])

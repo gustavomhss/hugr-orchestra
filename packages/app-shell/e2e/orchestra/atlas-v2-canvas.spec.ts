@@ -138,7 +138,7 @@ test("Atlas canvas keeps world coordinates stable through selection, inspection 
     expect((await observeCanvas(page)).layout).toEqual(original.layout)
     await captureCanvas(h, info, "stable-returned")
     const scopeDetails = h.workspace.locator(".atw-map-scope-info")
-    await scopeDetails.locator("summary").click()
+    await scopeDetails.locator(":scope > summary").click()
     await scopeDetails.getByRole("button", { name: "Inspecionar atlas", exact: true }).click()
     await expect(scopeDetails).not.toHaveAttribute("open", "")
     await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.scope)
