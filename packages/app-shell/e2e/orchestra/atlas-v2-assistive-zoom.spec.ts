@@ -46,11 +46,13 @@ for (const variant of [
         await context.waitForEvent("serviceworker", (entry) => entry.url().startsWith("chrome-extension://"))
       const page = await context.newPage()
       const fixture = await setupSyntheticAtlas(page, variant.theme)
-      const baseline = await metrics(page)
-      const h = createCaptureHarness(page, testInfo, fixture, { width: baseline.innerWidth, height: baseline.innerHeight, theme: variant.theme })
+      const captureVariant = { width: 0, height: 0, theme: variant.theme }
+      const h = createCaptureHarness(page, testInfo, fixture, captureVariant)
+      let baseline: Awaited<ReturnType<typeof metrics>> | undefined
       const observations: Record<string, unknown>[] = []
       let completed = false
       const capture = async (phase: string) => {
+        if (!baseline) throw new Error("The loaded native-window baseline must be recorded before zoom capture")
         const frame = await nativeFrame(page, testInfo, `browser-zoom-${variant.factor}-${phase}`)
         const browser = await metrics(page)
         const zoom = await nativeZoom(worker, page.url())
@@ -68,6 +70,12 @@ for (const variant of [
         const original = await metrics(page)
         expect(original.innerWidth).toBe(1280)
         expect(original.innerHeight).toBeGreaterThanOrEqual(1024)
+        expect(original.dpr).toBe(1)
+        // about:blank can report zero before its native window is ready. The
+        // loaded Atlas page and its real content viewport own this baseline.
+        baseline = original
+        captureVariant.width = original.innerWidth
+        captureVariant.height = original.innerHeight
         const zoom = await nativeZoom(worker, page.url(), variant.factor)
         expect(zoom.factor).toBeCloseTo(variant.factor, 10)
         expect(zoom.settings).toMatchObject({ mode: "automatic", scope: "per-tab" })

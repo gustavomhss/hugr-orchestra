@@ -91,6 +91,13 @@ export function createWorkspacePanelFocus(
   let restoreFrame = 0
   let restoreObserver: MutationObserver | undefined
   let restoration: { location: string; sequence: number } | undefined
+  let closeFrame = 0
+  let closing: { location: string; identity: string | undefined; sequence: number } | undefined
+  function cancelPanelClose() {
+    cancelAnimationFrame(closeFrame)
+    closeFrame = 0
+    closing = undefined
+  }
   function cancelRestoration() {
     cancelAnimationFrame(restoreFrame)
     restoreFrame = 0
@@ -98,10 +105,14 @@ export function createWorkspacePanelFocus(
     restoreObserver = undefined
     restoration = undefined
   }
-  onCleanup(cancelRestoration)
+  onCleanup(() => {
+    cancelRestoration()
+    cancelPanelClose()
+  })
   createEffect(() => {
     const location = options.location()
     if (restoration && restoration.location !== location) cancelRestoration()
+    if (closing && closing.location !== location) cancelPanelClose()
   })
   function rememberPanelOrigin() {
     if (options.panel()) return
@@ -198,10 +209,11 @@ export function createWorkspacePanelFocus(
       observer.disconnect()
     })
   }
-  function focusBeforePanelClose() {
-    if (!focus.restore || !options.active() || !options.panel()) return
+  function focusBeforePanelClose(commit: () => void) {
+    cancelPanelClose()
+    if (!focus.restore || !options.active() || !options.panel()) return commit()
     const origin = focus.origin
-    if (origin && origin.place !== options.place()) return
+    if (origin && origin.place !== options.place()) return commit()
     // Restore the retained opener before removing the focused close control.
     // Assistive technology can otherwise recover focus silently during removal.
     origin?.positions.forEach((position) => {
@@ -210,8 +222,30 @@ export function createWorkspacePanelFocus(
     })
     const opener = focus.opener?.isConnected ? focus.opener : focus.openerSelector
       ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
-    if (!opener || opener.closest(".atw-inspector") || !visibleInReader(opener)) return
+    if (!opener || opener.closest(".atw-inspector") || !visibleInReader(opener)) return commit()
     opener.focus({ preventScroll: true })
+    if (document.activeElement !== opener) return commit()
+    const request = { location: untrack(options.location), identity: options.identity(), sequence: focus.sequence }
+    closing = request
+    // Arm the final restoration only when this close still owns the context.
+    focus.restore = false
+    const valid = () => closing === request && request.location === options.location()
+      && request.identity === options.identity() && request.sequence === focus.sequence
+      && options.active() && options.panel() && !focus.restore && focus.origin === origin
+      && opener.isConnected && !opener.closest("[inert]") && document.activeElement === opener
+    // Keep the panel mounted through one rendering opportunity with its opener
+    // focused. A single callback can still batch focus and removal before paint.
+    closeFrame = requestAnimationFrame(() => {
+      if (closing !== request) return
+      if (!valid()) return cancelPanelClose()
+      closeFrame = requestAnimationFrame(() => {
+        if (closing !== request) return
+        if (!valid()) return cancelPanelClose()
+        cancelPanelClose()
+        focus.restore = true
+        commit()
+      })
+    })
   }
   function restoreReadingFocus() {
     if (!focus.restore || !options.active() || options.panel()) return
@@ -282,6 +316,7 @@ export function createWorkspacePanelFocus(
   }
   createEffect(() => {
     cancelRestoration()
+    cancelPanelClose()
     const identity = options.identity()
     const continued =
       !!identity && focus.continuation?.from === focus.identity && focus.continuation?.to === identity

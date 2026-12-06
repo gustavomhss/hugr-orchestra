@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
-import { blankGestureArea, cameraState, captureAssistive, observeMotion, readableText } from "./atlas-v2-assistive-input.helpers"
+import { blankGestureArea, cameraState, captureAssistive, observeMotion, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
 
 test.use({ locale: "pt-BR" })
 test.beforeEach(async ({}, info) => {
@@ -196,7 +196,7 @@ test("Atlas reduced motion preserves real selection, zoom and focus return @prod
 })
 
 test.describe("Atlas touch input", () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 900 }, deviceScaleFactor: 1 })
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 900 }, deviceScaleFactor: 1, actionTimeout: 30_000 })
   test("Atlas touch tap, pan and native pinch keep reading identities @production-channel", async ({ page, context }, info) => {
     test.setTimeout(120_000)
     const variant = { width: 390, height: 900, theme: "dark" as const }
@@ -204,6 +204,8 @@ test.describe("Atlas touch input", () => {
     const h = createCaptureHarness(page, info, fixture, variant)
     const captures: Awaited<ReturnType<typeof captureAssistive>>[] = []
     const states: Record<string, unknown>[] = []
+    const nativeTaps: Record<string, unknown>[] = []
+    const cleanupFailures: { phase: string; error: string }[] = []
     let completed = false
     try {
       await h.go("explore", { mapFilter: "atlas-route" })
@@ -223,23 +225,33 @@ test.describe("Atlas touch input", () => {
         names.forEach((name) => document.addEventListener(name, observe, { capture: true, passive: true }))
         return { events, stop() { names.forEach((name) => document.removeEventListener(name, observe, true)) } }
       })
+      // Copy evidence to the test process throughout the journey. A closed page
+      // must not erase the last completed gesture or prevent the JSON receipt.
+      let events = await observation.evaluate((value) => value.events)
+      let eventCheckpoint = "observer installed"
+      const checkpointEvents = async (phase: string) => {
+        events = await observation.evaluate((value) => value.events)
+        eventCheckpoint = phase
+      }
       try {
         const explorer = h.surface("explorer")
         const results = h.surface("explorer-search")
         const selected = results.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
         await expect(selected).toBeEnabled()
-        await selected.tap()
+        await selected.tap({ timeout: 30_000 })
         const inspector = h.surface("inspector")
         await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
         await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
         h.identities({ object: SYNTHETIC.anchor, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: "atlas-route" })
+        await checkpointEvents("initial reader opened")
         captures.push(await captureAssistive(page, info, "touch-reader"))
-        await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap()
+        await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap({ timeout: 30_000 })
         await expect(inspector).toHaveCount(0)
         await expect(selected).toBeFocused()
         await expect(explorer.getByRole("searchbox", { name: "Buscar em atlas", exact: true })).toHaveValue("atlas-route")
-        await explorer.getByRole("button", { name: "Limpar filtro", exact: true }).tap()
+        await explorer.getByRole("button", { name: "Limpar filtro", exact: true }).tap({ timeout: 30_000 })
         await expect(results).toHaveCount(0)
+        await checkpointEvents("initial reader returned and filter cleared")
         const canvas = explorer.locator(".atv-canvas-scroll")
         await expect(canvas).toHaveAttribute("data-ready", "true")
         const session = await context.newCDPSession(page)
@@ -260,6 +272,7 @@ test.describe("Atlas touch input", () => {
           expect(afterPan.pageScale).toBeCloseTo(beforePan.pageScale, 6)
           await expect(page).toHaveURL(identity)
           await expect(inspector).toHaveCount(0)
+          await checkpointEvents("one-finger pan completed")
           captures.push(await captureAssistive(page, info, "touch-pan"))
           const pinch = await blankGestureArea(canvas)
           const beforePinch = await cameraState(canvas)
@@ -276,6 +289,7 @@ test.describe("Atlas touch input", () => {
             .toBeGreaterThan(beforePinch.pageScale * 1.1)
           const afterPinch = await cameraState(canvas)
           states.push({ phase: "after pinch", ...afterPinch })
+          await checkpointEvents("native pinch completed")
           expect(afterPinch.camera.x).toBeCloseTo(beforePinch.camera.x, 6)
           expect(afterPinch.camera.y).toBeCloseTo(beforePinch.camera.y, 6)
           expect(afterPinch.camera.k).toBeCloseTo(beforePinch.camera.k, 6)
@@ -286,25 +300,28 @@ test.describe("Atlas touch input", () => {
           states.push({ phase: "before magnified map tap", ...await cameraState(canvas) })
           // Normal locator actionability may scroll, but never resets page scale or
           // rewrites the camera. A magnified card that cannot receive the tap fails.
-          await mapNode.tap()
+          await mapNode.tap({ timeout: 30_000 })
           await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
           await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
           await expect(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
           h.identities({ object: SYNTHETIC.anchor, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null })
           const magnifiedReading = await cameraState(canvas)
           states.push({ phase: "magnified reader opened", ...magnifiedReading })
+          await checkpointEvents("magnified reader opened before close tap")
           expect(magnifiedReading.pageScale).toBeGreaterThan(beforePinch.pageScale * 1.1)
           captures.push(await captureAssistive(page, info, "touch-pinched-reader"))
-          await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap()
+          await tapMagnifiedControl(page, inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }),
+            "close magnified reader", nativeTaps)
+          await checkpointEvents("magnified close tap dispatched")
           await expect(inspector).toHaveCount(0)
           await expect(mapNode).toBeFocused()
           await expect(page).toHaveURL(identity)
           h.identities({ object: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null })
           const magnifiedReturn = await cameraState(canvas)
           states.push({ phase: "magnified map return", ...magnifiedReturn })
+          await checkpointEvents("magnified map return completed")
           expect(magnifiedReturn.pageScale).toBeGreaterThan(beforePinch.pageScale * 1.1)
           captures.push(await captureAssistive(page, info, "touch-pinched-return"))
-          const events = await observation.evaluate((value) => value.events)
           expect(events.some((event) => event.type === "pointerdown" && event.pointerType === "touch" && event.trusted)).toBe(true)
           expect(events.some((event) => event.type === "touchmove" && event.touches?.length === 2 && event.trusted)).toBe(true)
           expect(events.filter((event) => event.pointerType === "touch").every((event) => event.trusted)).toBe(true)
@@ -312,18 +329,28 @@ test.describe("Atlas touch input", () => {
           h.healthy([])
           completed = true
         } finally {
-          states.push({ phase: "final observed camera and native scale", ...await cameraState(canvas) })
-          await session.detach()
+          if (!page.isClosed()) {
+            try { states.push({ phase: "final observed camera and native scale", ...await cameraState(canvas) }) }
+            catch (error) { cleanupFailures.push({ phase: "final camera", error: String(error) }) }
+          }
+          try { await session.detach() } catch (error) { cleanupFailures.push({ phase: "CDP detach", error: String(error) }) }
         }
       } finally {
-        if (!page.isClosed()) captures.push(await captureAssistive(page, info, "touch-final-state"))
-        const events = await observation.evaluate((value) => { value.stop(); return value.events })
+        if (!page.isClosed()) {
+          try {
+            events = await observation.evaluate((value) => { value.stop(); return value.events })
+            eventCheckpoint = "final observed events"
+          } catch (error) { cleanupFailures.push({ phase: "final events", error: String(error) }) }
+          try { captures.push(await captureAssistive(page, info, "touch-final-state")) }
+          catch (error) { cleanupFailures.push({ phase: "final screenshot", error: String(error) }) }
+          try { await observation.dispose() } catch (error) { cleanupFailures.push({ phase: "observer dispose", error: String(error) }) }
+        } else cleanupFailures.push({ phase: "final evidence", error: "Page closed; retaining the last Node event checkpoint, camera states and original captures" })
         await info.attach("atlas-touch-input.json", { contentType: "application/json", body: JSON.stringify({
           completed, variant, environment, method: "Playwright touchscreen taps and CDP Input.dispatchTouchEvent with one and two actual browser touch contacts",
           limitation: "Linux Chromium touch emulation, not a physical mobile device or human participant. pageScale records native pinch; camera.k records Atlas camera only.",
-          states, events, captures,
+          states, events, eventCheckpoint, nativeTaps, cleanupFailures, captures,
         }, null, 2) })
-        await observation.dispose()
+        if (completed) expect(cleanupFailures).toEqual([])
       }
     } finally {
       try { await h.finish(completed) } finally { await page.close(); await fixture.dispose() }

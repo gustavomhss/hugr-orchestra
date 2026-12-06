@@ -4,9 +4,67 @@ import { expect, type Locator, type Page, type TestInfo } from "@playwright/test
 export async function captureAssistive(page: Page, info: TestInfo, name: string) {
   const path = info.outputPath(name + ".png")
   // Do not suppress motion to manufacture the evidence for the reduced-motion case.
-  const bytes = await page.screenshot({ path, fullPage: false, animations: "allow" })
+  const bytes = await page.screenshot({ path, fullPage: false, animations: "allow", timeout: 30_000 })
   await info.attach(name, { path, contentType: "image/png" })
   return { name, sha256: createHash("sha256").update(bytes).digest("hex"), url: page.url(), animations: "allow" }
+}
+
+export async function tapMagnifiedControl(page: Page, control: Locator, name: string, receipts: Record<string, unknown>[]) {
+  await expect(control).toBeEnabled({ timeout: 30_000 })
+  await control.scrollIntoViewIfNeeded({ timeout: 30_000 })
+  const observation = await control.evaluateHandle((element) => {
+    const box = element.getBoundingClientRect()
+    const viewport = { scale: visualViewport?.scale ?? 1, width: visualViewport?.width ?? innerWidth,
+      height: visualViewport?.height ?? innerHeight, offsetLeft: visualViewport?.offsetLeft ?? 0,
+      offsetTop: visualViewport?.offsetTop ?? 0, devicePixelRatio }
+    const client = { x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 }
+    const dispatch = { x: client.x - viewport.offsetLeft, y: client.y - viewport.offsetTop }
+    const hit = document.elementFromPoint(client.x, client.y)
+    const measurement = { control: { tag: element.tagName, name: element.getAttribute("aria-label"),
+      selectedId: element.closest("[data-atlas-v2=inspector]")?.getAttribute("data-selected-id") },
+      box: box.toJSON(), viewport, client, dispatch,
+      screen: { x: dispatch.x * viewport.scale, y: dispatch.y * viewport.scale, origin: "visual viewport", unit: "CSS px" },
+      centerInsideVisualViewport: dispatch.x > 0 && dispatch.x < viewport.width && dispatch.y > 0 && dispatch.y < viewport.height,
+      hitMatchesControl: !!hit && element.contains(hit), hit: hit ? { tag: hit.tagName, class: hit.getAttribute("class") } : null }
+    const events: { type: string; trusted: boolean; matchesControl: boolean; pointerType?: string;
+      client: { x: number; y: number } | null; screen: { x: number; y: number } | null }[] = []
+    const observe = (event: Event) => {
+      const point = event instanceof TouchEvent ? event.touches[0] ?? event.changedTouches[0]
+        : event instanceof MouseEvent ? event : undefined
+      events.push({ type: event.type, trusted: event.isTrusted, matchesControl: event.target instanceof Node && element.contains(event.target),
+        ...(event instanceof PointerEvent ? { pointerType: event.pointerType } : {}),
+        client: point ? { x: point.clientX, y: point.clientY } : null,
+        screen: point ? { x: point.screenX, y: point.screenY } : null })
+    }
+    const names = ["pointerdown", "pointerup", "pointercancel", "touchstart", "touchend", "touchcancel", "click"]
+    names.forEach((event) => document.addEventListener(event, observe, { capture: true, passive: true }))
+    return { measurement, events, stop() { names.forEach((event) => document.removeEventListener(event, observe, true)) } }
+  })
+  const receipt = { name, ...await observation.evaluate((value) => ({ ...value.measurement, events: value.events })),
+    observationError: null as string | null }
+  receipts.push(receipt)
+  try {
+    expect(receipt.viewport.scale, name + " retains native magnification").toBeGreaterThan(1)
+    expect(receipt.centerInsideVisualViewport, name + " center is actually visible").toBe(true)
+    expect(receipt.hitMatchesControl, name + " center hits this exact control").toBe(true)
+    // Chromium dispatch coordinates are relative to the visual viewport. The
+    // DOM hit-test above uses client CSS coordinates, including its offsets.
+    await page.touchscreen.tap(receipt.dispatch.x, receipt.dispatch.y)
+  } finally {
+    if (!page.isClosed()) {
+      try { receipt.events = await observation.evaluate((value) => { value.stop(); return value.events }) }
+      catch (error) { receipt.observationError = String(error) }
+      try { await observation.dispose() } catch (error) { receipt.observationError ??= String(error) }
+    } else receipt.observationError = "Page closed before the final native-event snapshot; pre-action geometry is retained"
+  }
+  expect(receipt.observationError, name + " native-event receipt is available").toBeNull()
+  for (const type of ["pointerdown", "touchstart", "click"]) {
+    expect(receipt.events.some((event) => event.type === type && event.trusted && event.matchesControl),
+      name + " receives a trusted " + type + " on the same control").toBe(true)
+  }
+  const contact = receipt.events.find((event) => event.type === "touchstart" && event.trusted && event.matchesControl)
+  expect(contact?.client?.x, name + " native client x matches the measured target").toBeCloseTo(receipt.client.x, 1)
+  expect(contact?.client?.y, name + " native client y matches the measured target").toBeCloseTo(receipt.client.y, 1)
 }
 
 export async function readableText(locator: Locator, name: string, receipts: Record<string, unknown>[]) {
