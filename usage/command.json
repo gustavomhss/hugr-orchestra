@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P04","runId":"47616199126","runAttempt":"1","commandId":8,"taskId":"K1","action":"press","target":{"by":"text","name":"Caminho completo e identidade da leitura","exact":true},"value":"Enter"}
+{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P04","runId":"47616199126","runAttempt":"1","commandId":9,"taskId":"K1","action":"press","target":{"by":"role","role":"button","name":"Voltar para a afirmação","exact":true},"value":"Enter"}
