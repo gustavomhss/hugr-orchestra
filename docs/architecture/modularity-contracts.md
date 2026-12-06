@@ -10,7 +10,7 @@ Baseline: `96433910c3c3ba1f72f336e830d6576e1971f79a`, tree `26ed29abb89d4e08a550
 | --- | --- | --- |
 | Core K1–K4 | Frozen; source draft SHA-256 `e90359bdb78f5a98ccf67273684412d1c353ce331111083282625e384429fbf7` | K1 may begin after this contract is committed; subsequent cuts remain separate reviewable commits. |
 | Frontend/Desktop F1–F5 | Frozen; source draft SHA-256 `f3754034b8389736b9928e471a45530114a59feb883bb773bbc5c78585597120` | F1–F3 may begin after this contract is committed. F4/F5 require the completed production baselines described below. |
-| Scaffolding/admission | Pending frozen amendment | No production implementation before its contract is recorded. |
+| Scaffolding/admission S1–S5 | Frozen; source draft SHA-256 `9cb6457f46a24c198c2b0213b699aa67ed45c37719adc8e8f7ef06e678642152` | Implementation released after this amendment is committed; descriptors and ledger removals compose with their corresponding product cuts. |
 
 The lead orchestrates independent authors in isolated worktrees, reviews their contracts and changes, and publishes through GitHub MCP. Tests, builds, typechecks and repository gates execute on Linux CI. Existing installed app/server instances are untouched. Author review, static graph analysis and source equality are not execution passes. Protected-path approval remains a distinct review of the concrete change.
 
@@ -75,7 +75,7 @@ I5. Old source entrypoint APIs stay compatible, including namespace properties. 
 | `src/system-context/index.ts`, `src/system-context/registry.ts` | Move the algebra body literally into new `src/system-context/algebra.ts`; index remains the compatibility facade, reexporting algebra plus registry. Registry uses the algebra leaf. | Same `SystemContext` public namespace, Key/Source/snapshots, `Symbol.for`, errors, empty singleton, functions; registry Service/Turn/layer remain in registry. No change to source producers, Session epoch or persistence. |
 | `src/atlas.ts`, `src/atlas-impact.ts` | New `src/atlas-error.ts` owns only the original `Unavailable`; facade reexports it and impact imports it directly. | Same class identity, `AtlasSurface.Unavailable`, message, execution/error mapping and caller-facing namespace. |
 | `src/project/copy.ts`, `src/project/copy-strategies.ts` | New `src/project/copy-error.ts` owns only the original `DirectoryUnavailableError`; strategies use canonical Schema `ProjectCopy.StrategyID` and explicit type-only facade contracts. | Same branded IDs, error constructor, strategies/order, Git behavior, events and scopes; no duplicated schema. |
-| `src/review-toolkit/analyze.ts`, `src/review-toolkit/oxlint-analyze.ts` | New `src/review-toolkit/analyze-error.ts` owns only original `Failed`; Oxlint consumes it plus explicit type-only `ReviewAnalyze` contracts. | Same `ReviewAnalyze.Failed`, pipeline/status/output, authority, scratch, caches, cleanup and all other analyzers. |
+| `src/review-toolkit/analyze.ts`, `src/review-toolkit/oxlint-analyze.ts` | New `src/review-toolkit/analyze-contract.ts` owns the original `Failed`, `Lane`, `Status` and `Check` declarations; Oxlint consumes it plus explicit type-only `ReviewAnalyze` contracts. | Same `ReviewAnalyze.Failed`, pipeline/status/output, authority, scratch, caches, cleanup and all other analyzers. |
 
 The table paths are relative to `packages/core` except explicit `@orchestra` specifiers. Existing namespace values must keep their old properties; extraction must not accidentally replace public `SystemContext` with an internal namespace lacking `SystemContextRegistry`.
 
@@ -114,7 +114,7 @@ Use the existing module descriptor/checker and its AST/resolver, not a parallel 
 
 1. The new definition, algebra, error and safety-contract leaves cannot import or reexport their own public facade/assembler/adapter, including type-only paths. Their allowed canonical dependencies are exactly the imports named above (algebra: Effect; errors: Effect Schema and existing Core schema only where AbsolutePath is required; safety inspection: contract + output-inspector + Effect).
 2. The 39 plugin declarators may not **load** `plugin/internal.ts`; `filesystem/search.ts` may not load `filesystem.ts`; `plugin/host.ts` may not load `plugin.ts`; `system-context/registry.ts` may not load `system-context/index.ts`; `atlas-impact.ts` may not load `atlas.ts`; `copy-strategies.ts` may not load `copy.ts`; `oxlint-analyze.ts` may not load `analyze.ts`; the 12 safety adapters may not load `tool-safety.ts`. Explicit type-only annotation imports may remain only in non-leaf consumers where listed above.
-3. Detect equivalent resolved paths (`.js`, relative, package self-reference/exports, alias), value reexports, mixed type/value imports, literal `import()` and `require`. Unsupported/dynamic construction must not become an escape route. Preserve original R0–R15 behavior and report new structural findings without adding ledger exceptions.
+3. Detect equivalent resolved paths (`.js`, relative, package self-reference/exports, alias), value reexports, mixed type/value imports, literal `import()` and `require`. Closed-allowlist leaves reject indeterminate loads. Existing prohibition-only consumers retain calculated loads with explicit analysis diagnostics; direct resolvable returns fail, and transitive closure follows static import/reexport declarations only. Preserve the three calculated plugin loaders and the lazy hooks → Relay lookup. Do not claim dynamic acyclicity. Preserve original R0–R15 behavior and report new structural findings without adding ledger exceptions.
 4. Negative controls must mutate a real fixture to reintroduce a return edge and fail, while a valid canonical/type-only reader succeeds according to its declared rule. Existing exported APIs, package layering and current boundary ownership continue to pass. Recompute the same static graph: the eight named SCCs disappear; no new static SCC is introduced. Dynamic hook cycles are reported separately.
 
 ### Documentation and qualification
@@ -313,3 +313,195 @@ F1–F3 may receive independent phased freeze/release after review while F4/F5 r
 Independent review must verify meaningful ownership boundaries, exact source/test write-set, no new side effects or mutable global owners, no current/cancel/authority weakening, unchanged literal entrypoints and existing test bodies, and correct result attribution. Git/source/hash checks are read-only metadata work; none is a substitute for execution evidence.
 
 Each cut can be reverted atomically with its new leaf and call-site changes; F1 ledger removals must roll back with the imports. No public API, route, persistence or schema migration makes rollback irreversible. Do not claim completion from a smaller file or a green unrelated suite. Completion requires the reviewed implementation, specific behavioral receipts, comparable production benchmark results where required, and clean composed gates on the actual integration tree.
+
+## Scaffolding and admission contract
+
+### FR ↔ DP
+
+| FR | Required result | DP |
+| --- | --- | --- |
+| S1 | Every registered package with discovered automatic tests has an actual test task or its real independent runner identified. | Add Rag Studio's test script and package-specific Turbo task; add non-ledgerable admission checks to the existing boundary gate; qualify the actual Turbo graph and command. |
+| S2 | A producer change invalidates the test that executes it. | Add the exact `script/move-relink.ts` input to Script's existing test task and exercise cold/pass, unchanged/cache hit and producer-only mutation/cache miss/failure using real Turbo and the real relinker regression. |
+| S3 | The two declared `full` export policies remain complete without changing prior resolution. | Share the existing pure full derivation, add exactly five missing explicit exports, and enforce completeness in the existing gate. |
+| S4 | New Core/frontend leaves cannot regain the forbidden dependencies that their extraction removes. | Add narrow dependency rules inside the existing Package architecture descriptor and enforce them through the existing AST/resolver, with type/value distinctions from the product contracts. |
+| S5 | A contributor can select the owner and complete registration without reading historical campaign cards. | Correct live README facts and add one placement/checklist section to CONTRIBUTING, pointing to the existing source map, registry and commands. |
+
+Design matrix (X means the DP affects the FR):
+
+| | DP1 admission | DP2 cache | DP3 exports | DP4 direction | DP5 instructions |
+| --- | --- | --- | --- | --- | --- |
+| FR1 | X | O | O | O | O |
+| FR2 | O | X | O | O | O |
+| FR3 | O | O | X | O | O |
+| FR4 | O | O | O | X | O |
+| FR5 | X | X | X | X | X |
+
+The executable changes are independent; the short contributor instructions follow their verified behavior. No module-creation generator is justified in this wave: product leaves, npm packages, native domains and shipped assets have different contracts. Existing generators already solve README blocks, explicit exports and move relinking. The deliverable is a complete admission checklist plus executable invariants, not another template hierarchy.
+
+### Global invariants
+
+1. Existing package names, paths, public export keys and targets, schema/function/class identities, error/wire/HTTP contracts, Core/Server facade exports, and installed behavior remain unchanged. The only new public entry keys in this workstream are the five listed under S3; they point to existing source files. No source schema/Protocol definitions or generated Client files change.
+2. No dependency, dependency version, lockfile, Bun version, minimum-release-age policy, cache publication authority, native binary source, workflow trigger/permission/runner/timeout, approval environment or process allowlist change. No native tests are converted to Turbo. No global test command or generic task is added merely to make the graph nonempty.
+3. Preserve R0–R15, their AST/resolution interpretation, file discovery, minimum scan thresholds and scope behavior. New S1/S3/S4 findings are non-ledgerable; do not add waiver keys or loosen any existing rule. Existing unsupported constructs remain unchanged for ungoverned files. New leaves with closed dependency allowlists fail closed for indeterminate loads; consumer prohibitions check resolvable direct edges and static transitive edges, reporting unresolved loads as an explicit analysis limit without changing the frozen loaders.
+4. Preserve all existing tests and assertions. Add no Linux skip, no relaxed timeout, no fake positive control, no mocked generator or copied policy implementation. Windows/macOS execution is not claimed from Linux.
+5. Preserve all historical receipts/plans and the 4,495 retained Atlas/Omni evidence members, shipped skill payloads, prompts and seat grants. `restructure-plan.md`, `source-paths.md` and the single campaign contract are lead-owned and outside this author's edits.
+6. `script/check-module-boundaries.ts` is protected by `script/check-*.ts`. The lead reviews the concrete change and handles real approval. This author applies no approval label or environment, including in CI. Workflows and the guard engine remain unchanged.
+7. Tests, builds, installs, typechecks and formatters run only in lead-dispatched Linux CI. Local activity is source/Git reading, editing after release, diff/byte review and small commits with no local checks triggered by hooks. CI receipts must identify snapshot, sole product parent, exact request/wrapper delta, commands, results and limitations.
+
+### S1 — test admission
+
+#### Rag Studio
+
+Add only `scripts.test = "bun test --timeout 30000"` to `modules/rag-studio/package.json`. Keep its existing test guard, dependencies, exports and all six existing test files unchanged. Add `@orchestra/rag-studio#test` to `turbo.json`, matching the existing module-test shape (`dependsOn: ["transit"]`, `outputs: []`). Keep lane filters/partitions and all current package-specific tasks unchanged.
+
+The six automatic files are `test/{acceptance,admit,embed,parse,proof,search}.test.ts`. A `test:ci` success is distinct from the Turbo admission proof; both are required. This does not certify the manual UI QA sitting described by the Rag Studio QA skill.
+
+#### Existing boundary gate
+
+Use the registered workspace members and actual tracked/untracked-not-ignored file inventory already read by the checker. For each member owning automatic `*.test/spec.[cm]?[jt]s(x)` files, require a nonempty `scripts.test` and a configured effective Turbo test task (package-qualified or legitimate generic configuration). Report missing command/task against that member, even when another package has a valid test task. Do not consider `.hosted.ts`, Python, manual QA, corpus or external toolchain suites automatically executed by this rule.
+
+Keep `check-module-boundaries.ts` as the composition point: put the cohesive admission rule in `script/check-module-admission.ts`, sharing the existing Workspace model. It introduces no standalone workflow, registry or command. Add `testRunner` only to the existing Package descriptor for the actual independent Omni binding runner. Minimal identity: workflow path, job id and canonical source entry. The initial record is `omni/bindings/node` → `.github/workflows/omni.yml`, job `gate`, entry `native/omni/scripts/ci.mjs`. Validate safe repository-owned paths and parse the real workflow with Bun's existing YAML parser: the selected job must contain an executable `node scripts/ci.mjs` step whose effective working directory resolves exactly to that source entry. A comment, missing/renamed command, nonexistent job, wrong cwd, dummy declaration or existing file alone does not satisfy admission. Invalid/missing separate-runner metadata fails; there is no broad exemption for `native/` or a package layer.
+
+The descriptor proves an existing package runner connection, not that every native file runs on every OS. `ci.mjs`'s current Linux/Windows selection and its independent installed-service/manual/hosted proofs remain intact. In particular, this workstream does not claim discovery of `bindings/node/test/stop-batch.test.ts`, whose nominal reference was not found during the limited static closure review. No native source/workflow extension is authorized here.
+
+#### Acceptance
+
+- The real root Turbo dry-run graph contains a non-`NONEXISTENT` `@orchestra/rag-studio#test` command, selected by the existing Linux libs filter, and all other admitted package commands remain present.
+- An isolated real Git/Turbo fixture with a good neighbor and a second package containing tests fails the actual admission gate when only the second package's command or Turbo task is removed. A lane containing the good neighbor cannot mask the defect.
+- A normal fixture is accepted; missing/invalid test command, missing task, missing runner, wrong workflow job/cwd, commented-out runner and command removal each fail specifically.
+- The independent-runner case reads the actual canonical YAML/entry, records the real command/cwd connection, and has mutation controls. It does not execute or replace the native gate.
+
+### S2 — producer cache closure
+
+Add only `$TURBO_ROOT$/script/move-relink.ts` to `@orchestra/script#test.inputs`; retain every current input. Do not add a broad cache wildcard or disable caching. Include the admission test's real external descriptor/manifest/workflow inputs where necessary so the new proof itself cannot replay stale classification.
+
+The CI regression creates an owned temporary Git workspace, uses the installed pinned Turbo binary without installation/network, copies the actual relinker, shared architecture reader and existing `move-relink.test.ts`, and uses the production task input configuration. It runs the real tests to prime the fixture's local cache, repeats the unchanged task and observes a hit, then changes only the copied producer to reintroduce a known failure (for example disabling `MOVE_NOT_APPLIED`). The task hash must change; the third run must be a cache miss and execute the real failing assertion. Record task hash/cache status/exit code, and verify the copied shared reader, test and configuration stayed byte-identical across the mutation. Remote cache publication is disabled for the owned fixture; no production cache or user source is modified.
+
+A textual assertion that the filename appears in JSON is not sufficient. No `--force` or cache-off flag may manufacture the observed invalidation. Use bounded per-test deadlines within the existing Linux lane budget and clean only the fixture-owned temporary directory.
+
+### S3 — complete full exports
+
+Add exactly these keys, all targeting existing source:
+
+| Manifest | Key | Target |
+| --- | --- | --- |
+| packages/protocol/package.json | ./groups/formatter | ./src/groups/formatter.ts |
+| packages/protocol/package.json | ./groups/rag-studio | ./src/groups/rag-studio.ts |
+| packages/schema/package.json | ./board-execution | ./src/board-execution.ts |
+| packages/schema/package.json | ./formatter | ./src/formatter.ts |
+| packages/schema/package.json | ./maestro-review | ./src/maestro-review.ts |
+
+All prior manifest fields and export mappings remain semantically and textually unchanged except insertion of these keys; no public source is copied and no barrel changes. Preserve Schema's specialized-entrypoint rule: these additions do not add root barrel exports or publish new events.
+
+Move/reuse only the pure full-source derivation shared by `explicit-exports.ts` and the checker in `module-architecture.ts`. Preserve exact-key precedence, wildcard precedence, former sourceWildcards, asset wildcards, declaration/test/story exclusions, existing explicit mappings and demanded-literal scan behavior. The CLI's write/check/count/verify-resolution semantics and diagnostics remain otherwise unchanged. Do not call its process-exiting CLI failure function from the in-process checker.
+
+Add a non-ledgerable completeness finding for a full-policy package missing a derived key. A full policy must have a nonempty source mapping that makes completeness meaningful; malformed/missing policy inputs fail explicitly. Keep demanded/none policies unchanged. The comparison is additive: no automatic pruning of existing public exports.
+
+Acceptance: the five keys resolve to their original modules; all previous export pairs are retained; a new governed source without its key fails; unconsumed missing exports fail; assets/tests/declarations do not gain code exports; same-input derivation is deterministic; the real existing CLI derives no further change for Schema/Protocol after reconciliation. The Client generated tree and public schema definition bytes stay identical. CI may run `check:generated` as a consistency check; this workstream does not regenerate product files.
+
+### S4 — enforce the frozen private directions
+
+Keep the cohesive direction rule in `script/check-module-dependencies.ts`, called by the existing checker and using its resolved edges. Do not grow the checker into another godfile or duplicate the parser. Use `dependencyRules` in the current Package descriptor, not a second registry. Minimal rule shape: `from` selects exact package-relative files or trailing-slash directory prefixes; `allow`/`forbid` contain canonical targets and an explicit `mode` (`all`, `value`, or `type` as appropriate). Local targets are canonical package-relative files/prefixes; workspace public targets are resolved through current exports; external targets are exact module specifiers. Reject malformed, empty, unsafe or unmatched configured paths. Existing self namespace exports are allowed and do not grant another dependency.
+
+The same parser/resolver must recognize equivalent relative, `.js`, package self-reference/exports and alias spellings; mixed type/value imports count as loads. Check every resolvable direct edge, including literal dynamic import, require and reexports. An `allow` list is closed: a new leaf governed by that list rejects nonliteral/dynamically assembled module requests and unsupported loader aliases because it cannot prove the allowed target. A `forbid` rule on an existing consumer checks resolvable edges and reports indeterminate loads as a bounded analysis diagnostic; it does not reject or rewrite the existing dynamic loaders. This is the rule's explicit scope, not a per-file waiver or an exception to another rule.
+
+For transitive forbidden returns, traverse only static import/reexport declarations (including type edges for mode `all`, and only value edges for mode `value`) with the existing finite traversal. Dynamic import and require remain checked when they directly name a forbidden target, but are not traversal bridges. This preserves K3's deliberate lazy `tool-safety-hooks.ts` → `relay.ts` → ToolSafety lookup and its other lazy event/location/database lookups. Preserve the three existing calculated loads in `src/config/plugin/external.ts`, `src/plugin/provider/dynamic.ts` and `src/plugin/provider/sap-ai-core.ts`. Their indeterminate targets are reported as a limit of consumer analysis, not described as proven safe or dynamically acyclic. No source-loader body changes, new runtime dependency or parser are authorized.
+
+Populate only the directions frozen by the other two packets:
+
+#### Core
+
+- `src/plugin/definition.ts`: only external type contracts `effect` and `@orchestra/plugin/v2/effect`; no Core assembler/provider/service. The `src/plugin/` and `src/config/plugin/` declarator families cannot value-load `src/plugin/internal.ts`; the legitimate `location-services.ts` assembler consumer remains outside that family. Provider `Requirements` may remain explicitly type-only.
+- `src/system-context/algebra.ts`: Effect only; no return to `system-context/index.ts` or registry.
+- Error/contract leaves `src/atlas-error.ts`, `src/project/copy-error.ts`, `src/review-toolkit/analyze-contract.ts`: only Effect Schema and the existing Core schema where AbsolutePath is needed, no own facade/adapter return. The ReviewAnalyze contract leaf carries the original `Failed`, `Lane`, `Status` and `Check` declarations together, as frozen by the K2 refinement; their public identities and facade exports remain unchanged.
+- Six frozen consumers cannot value-load their old facade: `filesystem/search.ts` → `filesystem.ts`; `plugin/host.ts` → `plugin.ts`; `system-context/registry.ts` → `system-context/index.ts`; `atlas-impact.ts` → `atlas.ts`; `project/copy-strategies.ts` → `project/copy.ts`; `review-toolkit/oxlint-analyze.ts` → `review-toolkit/analyze.ts`. Type-only facade annotations allowed by K2 remain valid in these non-leaves.
+- `src/tool-safety-contract.ts`: Effect plus the canonical RelayHook type contract only; `src/tool-safety-inspection.ts`: that contract, existing `output-inspector.ts` and Effect only. Neither may return to orchestration/adapters.
+- K3's exact twelve adapters may not value-load `src/tool-safety.ts`: sandbox-parents, sandbox-project-config, tcp-proxy-startup, tcp-proxy, tool-safety-appcontainer, tool-safety-git-host, tool-safety-git, tool-safety-hooks, tool-safety-sandbox-homes, tool-safety-sandbox-runtime, tool-safety-sandbox, tool-safety-srt-read-alias (all `src/*.ts`).
+
+The Core contract is authoritative for exact moved symbols and valid canonical imports; no blanket reclassification of its 31 current domains or weakening of package layers is authorized.
+
+#### Frontend / Desktop
+
+- App `src/orchestra/chapters/board/controller.ts` cannot return to `board.tsx`, `chapter-route.tsx` or `app.tsx`.
+- App `src/pages/session/composer/session-actions.ts` cannot return to `src/pages/session.tsx` or `src/app.tsx`.
+- App `src/context/server-session-projection.ts` cannot return to `server-session.ts` or `server-sync.tsx`.
+- App `src/context/server-sync-events.ts` cannot return to `server-sync.tsx`; the canonical sibling ServerSession contract remains permitted as frozen by F5.
+- Desktop `src/main/owned-activity.ts` cannot return to `owned-serve.ts`, `main/index.ts`, renderer or preload.
+- These own-return prohibitions include type-only edges. No frontend leaf gains a package export.
+
+Tests must demonstrate valid canonical/type-only cases, direct and statically bridged forbidden edges, `.js`/alias/public equivalents, value reexports, mixed imports, literal dynamic loads and cycles terminating without hangs. Indeterminate loads fail in a closed-allowlist leaf and remain explicitly diagnosed in a prohibition-only consumer. A lazy bridge is not treated as a static dependency proof; a direct literal dynamic load of the forbidden facade still fails. Retain positive controls for the three existing computed loaders and the deliberate lazy hooks lookup, without changing their bodies. A fixture that simply duplicates a regex is insufficient: call the actual checker on real temporary source files. Keep every old rule's negative cases intact.
+
+#### Honest ledger removal
+
+Only after integrating source retargets, remove exactly seven existing rows: the five K2 R7 entries (routes.ts has PermissionSaved and SessionSubagentModels; handlers/permission.ts, handlers/session.ts and sdk-next/src/orchestra.ts have one each) and the two F1 R5 entries below. Result expected: 89 → 82 entries (R5 76 → 74; R7 13 → 8). The composed gate must report 0 new and 0 stale; no seed, new row, waiver or broad prune.
+
+- R5: `apps/desktop/src/renderer/i18n/index.ts` → `../../../../../packages/app-shell/src/i18n/desktop-native`.
+- R5: `apps/desktop/src/renderer/initialization.ts` → `../../../../packages/app-shell/src/context/server`.
+
+### S5 — contributor ergonomics
+
+CONTRIBUTING gets one short placement table: executable/distribution → apps; shared runtime/contracts/UI library → owning packages; product capability → modules; build/test utility package → tooling or existing Script owner; native toolchain → its registered native domain; authored shipped skill assets → existing specialist/seat owner. A feature inside an existing owner starts as a cohesive folder/leaf, not a new npm package. A repository CLI adapter delegates to the owning package when it needs package dependencies.
+
+The checklist names existing registry/architecture/workspace/lock responsibilities; public exports and generated README command; real test script/task and cache inputs for external producers; package-local typecheck, relevant focused `test:ci`, and the existing boundary/godfile/spawn/guard gates. No blanket install/update or generic scaffold command is invented. Preserve package names and history during moves; `move-relink --check` observes a movement rather than creating it.
+
+Correct Rag Studio's root entry to `src/index.ts` and remove the obsolete 'once in runner' wording. Correct Script's Nix instruction to the registry-derived configuration actually passed by `nix/check-distribution.sh`; document the current helper commands and their limitations. Link to the current source map for status. Do not rewrite `module-scaffold-exit.md`, phase plans, archived evidence or Nix historical receipts.
+
+### Bounded write-set
+
+Existing source/config/docs files:
+
+- `script/check-module-boundaries.ts` — base 35707 bytes, SHA-256 `2bac9089ce7a13ee323339811c94e7952aed0afee1b40580ee35fa40ecd6ae8b`.
+- `script/module-architecture.ts` — base 17877 bytes, SHA-256 `36c07f182dc31952a00cd692b47e06f7d3c837172a98302f56a3c88143c1d120`.
+- `script/module-architecture.json` — base 24190 bytes, SHA-256 `2ce6c1e094bbeae5dfdccd0e7d99e8438b5bdd0e68c43a3862a77fae0e842ce9`.
+- `script/explicit-exports.ts` — base 7214 bytes, SHA-256 `d712033d0882beb9018ff583a5a1ac051c17741b2802114b37ee3f14038a4e83`.
+- `script/boundary-ledger.json` — base 21304 bytes, SHA-256 `8b7d5944786c1a2e35e24561ba2d1a37bd3b214e9576430d966939c0797146f2`.
+- `modules/rag-studio/package.json` — base 525 bytes, SHA-256 `07b99e3ef5b6d04707491e14185797902d0c1f6e34c773b2ca2d5fc52458d0f7`.
+- `modules/rag-studio/README.md` — base 2270 bytes, SHA-256 `56e09a610f9120a574df7ceb498ea33b83380c6a2582aeb8238b132bd4c330ff`.
+- `packages/schema/package.json` — base 6715 bytes, SHA-256 `e13e1614927db02ee9cf923dbcf8b24e089d827e689e7044d951aadb431b90b4`.
+- `packages/protocol/package.json` — base 3839 bytes, SHA-256 `9505a0731353f104ce139e560d54a6e701dfec9e209e452a3648f88f6f74b0f1`.
+- `turbo.json` — base 8117 bytes, SHA-256 `e4b1c011ae4492dbec97e49fbcc43c1cdc4338ba08bed9a8000b93632bce16e3`.
+- `packages/script/test/module-boundaries.test.ts` — base 30714 bytes, SHA-256 `b6f7150fdc7e6aa1f66e4023787514124920bdd5bd459ec7670f0adcc83be427`.
+- `packages/script/README.md` — base 3379 bytes, SHA-256 `d214fc3016e832174229d00bc5667c2f3e87e99eebea8d5f5ff94165b34cff9b`.
+- `CONTRIBUTING.md` — base 9736 bytes, SHA-256 `a740bd62f0f01e4d5b99814f3f9dbc6d0300f3ffff9c6315f5d35d69f8d0e9e9`.
+
+New cohesive rule sources (both match the protected `script/check-*.ts` pattern and require the same independent review):
+
+- `script/check-module-admission.ts` — package command/task or canonical independent-runner admission, invoked by the existing gate.
+- `script/check-module-dependencies.ts` — the frozen directional constraints over existing parsed/resolved edges, invoked by the existing gate.
+
+Their exact external-source inputs are added to the existing Script test task; Script typechecking already follows them through the checker import. No new package dependency or parallel command is introduced.
+
+New focused tests only:
+
+- `packages/script/test/module-admission.test.ts` — real Turbo graph/admission fixture and canonical independent-runner connection; no imports across a package root added just for test convenience.
+- `packages/script/test/module-tooling-cache.test.ts` — real producer-only invalidation proof using the unchanged relinker regression.
+
+The existing `module-boundaries.test.ts` retains all current cases and receives only the fixture/config updates and actual new-rule controls needed. If adding them would exceed its existing hard source limit, split new cases through a CLI fixture under the package rather than add a waiver or new cross-root import exception. No local formatter or test is used to decide this; count/read statically and let CI verify.
+
+No other file is authorized without an explicit reviewed amendment. In particular, `package.json` root, all lockfiles, package source definitions, native source/workflows, package layer declarations and existing public mappings remain pinned. Root owns campaign documentation and product authors own their exact source/test/README changes; their paths are not implicit permission for this author.
+
+### CI qualification and receipts
+
+The lead uses the existing Linux `test:ci` route on the composed candidate. Required slices:
+
+1. Script: `test/module-boundaries.test.ts`, `test/module-admission.test.ts`, `test/module-tooling-cache.test.ts`, `test/move-relink.test.ts`, `test/test-plan.test.ts`, `test/module-catalog.test.ts`, `test/module-resolver.test.ts` and the retained `test/site-proof-sandbox.test.ts` when the Core safety extraction is integrated.
+2. Rag Studio: the six exact current `test/*.test.ts` files named in S1, plus actual Turbo graph/command evidence from the Script proof. Do not infer UI/hosted QA from this suite.
+3. Existing Schema/Protocol public contract suites selected by their owner/lead, including Schema's contract hygiene, compatibility and board-execution identity. Record precise filenames before dispatch and refuse missing selections. Confirm no Client generated source delta.
+4. Package typechecks for Script, Schema, Protocol and Rag Studio; the full composed Core/frontend package set is specified by the other packets. No root-wide typecheck shortcut disguises a skipped owner.
+5. Existing full `check:boundaries --base origin/dev`, guards, godfile, spawn-import and skill inventory gates; producer derivation check for Schema/Protocol using the actual CLI. Report the protected-path finding until the lead's independent approval is actually present; never fabricate approval to get green.
+
+Acceptance depends on actual installation and executed assertions, not cache text alone. Receipts bind product parent/tree, request, changed-only wrapper if used, tools, command/cwd/exit, expected nonempty selections, cache hashes/statuses for S2 and source/generated-artifact invariance. Prior receipts remain historical; do not relabel them as executions on this candidate. CI snapshots may contain only the declared request/wrapper delta, with the product candidate as sole parent.
+
+### Commit and rollback order
+
+After the lead freezes and releases this contract: (1) Rag admission/cache wiring and their proof, (2) full exports derivation/completeness and exact additions, (3) dependency-rule enforcement/descriptors integrated with the corresponding product cuts and seven honest ledger removals, (4) current README/checklist corrections. Commits remain small and independently reviewable; root composes/publishes through GitHub MCP and dispatches CI.
+
+Revert a product extraction together with its matching new direction descriptor and restored ledger row where the old edge returns. Revert admission implementation and its manifest/task together; do not leave a false declaration. Existing public exports are never silently pruned during rollback. No data migration or installed-runtime switch is involved.
+
+## Reviewed amendments and baseline receipts
+
+- A1 (before the K2 result-contract extraction): use `review-toolkit/analyze-contract.ts` for the original `Failed` and `Lane`/`Status`/`Check` declarations, with the same public reexports. Adding an import/reexport around only `Failed` would grow the existing 816-nonblank-line facade; the cohesive result contract removes that concentration without compressing code, deleting comments, weakening a limit or changing behavior. All other K2 paths and invariants remain frozen.
+- A2 (before S4 implementation): closed allowlists reject indeterminate loads; existing consumer prohibitions cover direct resolvable loads and static transitive closure while reporting computed targets as limits. Preserve external/dynamic/SAP provider loaders and lazy hooks → Relay. This reconciles the structural proof with the frozen runtime behavior, without adding per-file waivers.
+- The independent frontend reviewer accepted K1 source commit `ba3b17c948748a2a13b4a1b58c33c264088d2aab`; Linux run `47716714211`, job `146294584278`, executed 284 tests across 39 files with 0 failures. The product parent was `bfed25ffdf2af244b5d78d15def343b23330dafa`; this is a scoped receipt, not composed qualification.
+- Navigation production baseline: snapshot `9ff2ad5ca86de9d92c7d89a41d6624edce84fbe3`, run `47715661023`, job `146291189583`: 18 passing executions, six scenarios, repetitions 0/1/2, zero retries. Raw benchmark records and job evidence are retained for the same-workload comparison. Timeline/research baseline remains pending; F4/F5 are not released by this receipt alone.
+- Dev advanced to `e1490d9c0f2a6244ee10677322253d672d43861c` through the independent packaged Atlas delivery. Its delta is 29 new workflow/harness/documentation paths; runtime sources, dependency lock, performance fixtures and workloads used by these baselines are unchanged. Merge commit `1b96188d41a8679a0ac3d85db47dc1622a053e90` preserves both dev and the reviewed K1 history. Final qualification must use the composed current-dev tree.
