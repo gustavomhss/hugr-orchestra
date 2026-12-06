@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P05","runId":"47612013647","runAttempt":"1","commandId":7,"taskId":"K1","action":"click","target":{"by":"text","name":"Full path and read identity","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P05","runId":"47612013647","runAttempt":"1","commandId":8,"taskId":"K1","action":"click","target":{"by":"role","role":"button","name":"Back to the fact","exact":true}}
