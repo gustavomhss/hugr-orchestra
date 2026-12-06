@@ -25,6 +25,11 @@ import type { Transport } from "./transport"
 
 type Resolve = (context: Tool.Context) => Effect.Effect<{ readonly directory: string; readonly ask: ToolContext["ask"] }, Tool.Failure>
 
+const Output = Schema.Struct({
+  output: Schema.String,
+  files: Schema.Array(Schema.Struct({ data: Schema.String, mime: Schema.String, name: Schema.optional(Schema.String) })),
+})
+
 /** The hook tools of both Dock plugins as core Tools; `resolve` places each call in its Session's Location. */
 export function applicationTools(port: Transport, resolve: Resolve): Record<string, Tool.AnyTool> {
   const hooks: Hooks["tool"] = { ...createAppDockHooks(port).tool, ...createLinuxWorkspaceHooks(port).tool }
@@ -46,7 +51,13 @@ export function applicationTools(port: Transport, resolve: Resolve): Record<stri
               ),
             )
           },
-          output: Schema.String,
+          output: Output,
+          structured: Schema.String,
+          toStructuredOutput: ({ output }) => output.output,
+          toModelOutput: ({ output }) => [
+            { type: "text", text: output.output },
+            ...output.files.map((file) => ({ type: "file" as const, ...file })),
+          ],
           execute: (value, context) =>
             resolve(context).pipe(
               Effect.flatMap((placement) =>
@@ -67,7 +78,19 @@ export function applicationTools(port: Transport, resolve: Resolve): Record<stri
                   catch: (error) => new Tool.Failure({ message: error instanceof Error ? error.message : String(error) }),
                 }),
               ),
-              Effect.map((result) => (typeof result === "string" ? result : result.output)),
+              Effect.flatMap((result) => {
+                const files = (typeof result === "string" ? [] : result.attachments ?? []).map((attachment) => {
+                  const encoded = /^data:([^;,]+);base64,([A-Za-z0-9+/]+={0,2})(?![\s\S])/.exec(attachment.url)
+                  if (!encoded || encoded[1] !== attachment.mime || encoded[2].length % 4 !== 0) return undefined
+                  return { data: encoded[2], mime: attachment.mime, ...(attachment.filename === undefined ? {} : { name: attachment.filename }) }
+                })
+                if (files.some((file) => file === undefined))
+                  return Effect.fail(new Tool.Failure({ message: "MCP Dock attachment is not a supported inline base64 file." }))
+                return Effect.succeed({
+                  output: typeof result === "string" ? result : result.output,
+                  files: files.filter((file) => file !== undefined),
+                })
+              }),
             ),
         }),
       ]

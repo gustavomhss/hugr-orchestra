@@ -129,8 +129,79 @@ export function cameraState(canvas: Locator) {
     const canvas = element as HTMLElement
     return { camera: { x: Number(canvas.dataset.cameraX), y: Number(canvas.dataset.cameraY), k: Number(canvas.dataset.cameraK) },
       pageScale: visualViewport?.scale ?? 1, touchAction: getComputedStyle(canvas).touchAction,
+      maxTouchPoints: navigator.maxTouchPoints, coarse: matchMedia("(pointer: coarse)").matches,
       viewport: { width: innerWidth, height: innerHeight, visualWidth: visualViewport?.width,
         visualHeight: visualViewport?.height, offsetLeft: visualViewport?.offsetLeft, offsetTop: visualViewport?.offsetTop } }
+  })
+}
+
+export function observeTouchInput(page: Page) {
+  return page.evaluateHandle(() => {
+    const describe = (target: EventTarget | null) => {
+      if (target === window) return { tag: "WINDOW" }
+      if (target === document) return { tag: "DOCUMENT" }
+      if (!(target instanceof Element)) return { tag: target instanceof Node ? target.nodeName : null }
+      return { tag: target.tagName, id: target.id, class: target.getAttribute("class"),
+        name: target.getAttribute("aria-label"), nodeId: target.getAttribute("data-node-id") }
+    }
+    const records = new Map<Event, { id: number; target: ReturnType<typeof describe>;
+      closestButton: ReturnType<typeof describe> & { text?: string }; composedPath: ReturnType<typeof describe>[];
+      targetElement: Element | null; pathElements: Element[] }>()
+    const pointers = new Set<number>()
+    const snapshot = (event: Event, stage: string) => {
+      let record = records.get(event)
+      if (!record) {
+        const target = event.target instanceof Element ? event.target : null
+        const button = target?.closest("button,[role=button]") ?? null
+        const path = event.composedPath()
+        record = { id: records.size + 1, target: describe(event.target),
+          closestButton: { ...describe(button), ...(button ? { text: button.textContent?.trim().slice(0, 180) } : {}) },
+          composedPath: path.map(describe), targetElement: target, pathElements: path.filter((item): item is Element => item instanceof Element) }
+        records.set(event, record)
+      }
+      const details = record
+      if (event instanceof PointerEvent) pointers.add(event.pointerId)
+      const viewport = document.querySelector(".atv-canvas-scroll")
+      const contact = event instanceof TouchEvent ? event.touches[0] ?? event.changedTouches[0]
+        : event instanceof MouseEvent ? event : undefined
+      return { eventId: details.id, stage, type: event.type, trusted: event.isTrusted, timeStamp: event.timeStamp,
+        observedAt: performance.now(), timeOrigin: performance.timeOrigin, eventPhase: event.eventPhase,
+        defaultPrevented: event.defaultPrevented, cancelBubble: event.cancelBubble, cancelable: event.cancelable,
+        target: details.target, closestButton: details.closestButton, composedPath: details.composedPath,
+        client: contact ? { x: contact.clientX, y: contact.clientY } : null,
+        screen: contact ? { x: contact.screenX, y: contact.screenY } : null,
+        ...(event instanceof PointerEvent ? { pointerType: event.pointerType, pointerId: event.pointerId, isPrimary: event.isPrimary } : {}),
+        ...(event instanceof TouchEvent ? { touches: Array.from(event.touches, (touch) => ({ id: touch.identifier, x: touch.clientX, y: touch.clientY })),
+          changedTouches: Array.from(event.changedTouches, (touch) => ({ id: touch.identifier, x: touch.clientX, y: touch.clientY })) } : {}),
+        pointerCapture: [...pointers].map((pointerId) => ({ pointerId,
+          viewport: viewport?.hasPointerCapture(pointerId) ?? false,
+          target: details.targetElement?.hasPointerCapture(pointerId) ?? false,
+          pathHolders: details.pathElements.filter((element) => element.hasPointerCapture(pointerId)).map(describe) })) }
+    }
+    const events: ReturnType<typeof snapshot>[] = []
+    const microtaskScheduled = new WeakSet<Event>()
+    const names = ["pointerdown", "pointermove", "pointerup", "pointercancel", "gotpointercapture", "lostpointercapture",
+      "touchstart", "touchmove", "touchend", "touchcancel", "mousedown", "mouseup", "click"]
+    const listeners = [
+      { target: window, capture: true, stage: "window-capture" },
+      { target: document, capture: true, stage: "document-capture" },
+      { target: document, capture: false, stage: "document-bubble" },
+      { target: window, capture: false, stage: "window-bubble" },
+    ].map((entry) => ({ ...entry, observe(event: Event) {
+      events.push(snapshot(event, entry.stage))
+      if (microtaskScheduled.has(event)) return
+      microtaskScheduled.add(event)
+      queueMicrotask(() => events.push(snapshot(event, "microtask")))
+    } }))
+    for (const listener of listeners) for (const name of names)
+      listener.target.addEventListener(name, listener.observe, { capture: listener.capture, passive: true })
+    return { events,
+      // Reading after an action also preserves the final flags if Chromium ran
+      // the microtask between listeners. No layout measurement or state mutation.
+      read() { return [...events, ...[...records.keys()].map((event) => snapshot(event, "checkpoint-final"))] },
+      stop() { for (const listener of listeners) for (const name of names)
+        listener.target.removeEventListener(name, listener.observe, listener.capture) },
+    }
   })
 }
 

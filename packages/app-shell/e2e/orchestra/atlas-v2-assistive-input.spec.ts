@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
-import { blankGestureArea, cameraState, captureAssistive, observeMotion, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
+import { blankGestureArea, cameraState, captureAssistive, observeMotion, observeTouchInput, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
 
 test.use({ locale: "pt-BR" })
 test.beforeEach(async ({}, info) => {
@@ -206,6 +206,8 @@ test.describe("Atlas touch input", () => {
     const states: Record<string, unknown>[] = []
     const nativeTaps: Record<string, unknown>[] = []
     const cleanupFailures: { phase: string; error: string }[] = []
+    const nativeInputTrace = { categories: "input", scope: "before one-finger pan through the first List activation",
+      started: false, completed: false, eventCount: 0, dataLossOccurred: null as boolean | null, error: null as string | null }
     let completed = false
     try {
       await h.go("explore", { mapFilter: "atlas-route" })
@@ -213,24 +215,13 @@ test.describe("Atlas touch input", () => {
         coarse: matchMedia("(pointer: coarse)").matches, pageScale: visualViewport?.scale, viewport: { width: innerWidth, height: innerHeight } }))
       expect(environment.maxTouchPoints).toBeGreaterThan(0)
       expect(environment.coarse).toBe(true)
-      const observation = await page.evaluateHandle(() => {
-        const events: { type: string; trusted: boolean; pointerType?: string; pointerId?: number; isPrimary?: boolean;
-          touches?: { id: number; x: number; y: number }[] }[] = []
-        const observe = (event: Event) => {
-          events.push({ type: event.type, trusted: event.isTrusted,
-            ...(event instanceof PointerEvent ? { pointerType: event.pointerType, pointerId: event.pointerId, isPrimary: event.isPrimary } : {}),
-            ...(event instanceof TouchEvent ? { touches: Array.from(event.touches, (touch) => ({ id: touch.identifier, x: touch.clientX, y: touch.clientY })) } : {}) })
-        }
-        const names = ["pointerdown", "pointermove", "pointerup", "pointercancel", "touchstart", "touchmove", "touchend", "touchcancel", "click"]
-        names.forEach((name) => document.addEventListener(name, observe, { capture: true, passive: true }))
-        return { events, stop() { names.forEach((name) => document.removeEventListener(name, observe, true)) } }
-      })
+      const observation = await observeTouchInput(page)
       // Copy evidence to the test process throughout the journey. A closed page
       // must not erase the last completed gesture or prevent the JSON receipt.
-      let events = await observation.evaluate((value) => value.events)
+      let events = await observation.evaluate((value) => value.read())
       let eventCheckpoint = "observer installed"
       const checkpointEvents = async (phase: string) => {
-        events = await observation.evaluate((value) => value.events)
+        events = await observation.evaluate((value) => value.read())
         eventCheckpoint = phase
       }
       try {
@@ -255,7 +246,38 @@ test.describe("Atlas touch input", () => {
         const canvas = explorer.locator(".atv-canvas-scroll")
         await expect(canvas).toHaveAttribute("data-ready", "true")
         const session = await context.newCDPSession(page)
+        const traceEvents: Record<string, unknown>[] = []
+        const collectTrace = (event: { value: Record<string, unknown>[] }) => traceEvents.push(...event.value)
+        let traceStopped = false
+        session.on("Tracing.dataCollected", collectTrace)
+        const stopInputTrace = async () => {
+          if (traceStopped || !nativeInputTrace.started) return
+          traceStopped = true
+          try {
+            await test.step("Finish the native pan-to-List input trace", async () => {
+              const complete = new Promise<void>((resolve) => session.once("Tracing.tracingComplete", (event) => {
+                nativeInputTrace.dataLossOccurred = event.dataLossOccurred ?? false
+                resolve()
+              }))
+              await session.send("Tracing.end")
+              await complete
+              nativeInputTrace.completed = true
+            }, { timeout: 30_000 })
+          } catch (error) {
+            nativeInputTrace.error = String(error)
+            cleanupFailures.push({ phase: "native input trace", error: String(error) })
+          } finally {
+            session.off("Tracing.dataCollected", collectTrace)
+            nativeInputTrace.eventCount = traceEvents.length
+            await info.attach("atlas-touch-native-input-trace.json", { contentType: "application/json",
+              body: JSON.stringify({ traceEvents }) })
+          }
+        }
         try {
+          await test.step("Start the native pan-to-List input trace", async () => {
+            await session.send("Tracing.start", { categories: "input", transferMode: "ReportEvents" })
+            nativeInputTrace.started = true
+          }, { timeout: 30_000 })
           const beforePan = await cameraState(canvas)
           states.push({ phase: "before pan", ...beforePan })
           const pan = await blankGestureArea(canvas)
@@ -276,8 +298,10 @@ test.describe("Atlas touch input", () => {
           captures.push(await captureAssistive(page, info, "touch-pan"))
           // A drag's absent compatibility click must not consume the next
           // activation after switching the same explorer to List.
-          await explorer.getByRole("button", { name: "Lista", exact: true }).tap({ timeout: 30_000 })
-          await expect(explorer).toHaveAttribute("data-presentation", "list")
+          try {
+            await explorer.getByRole("button", { name: "Lista", exact: true }).tap({ timeout: 30_000 })
+            await expect(explorer).toHaveAttribute("data-presentation", "list")
+          } finally { await stopInputTrace() }
           h.identities({ object: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null, mapMode: "list" })
           const listObject = canvas.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
           await checkpointEvents("list after pan before object tap")
@@ -362,6 +386,7 @@ test.describe("Atlas touch input", () => {
           h.healthy([])
           completed = true
         } finally {
+          await stopInputTrace()
           if (!page.isClosed()) {
             try { states.push({ phase: "final observed camera and native scale", ...await cameraState(canvas) }) }
             catch (error) { cleanupFailures.push({ phase: "final camera", error: String(error) }) }
@@ -371,7 +396,7 @@ test.describe("Atlas touch input", () => {
       } finally {
         if (!page.isClosed()) {
           try {
-            events = await observation.evaluate((value) => { value.stop(); return value.events })
+            events = await observation.evaluate((value) => { value.stop(); return value.read() })
             eventCheckpoint = "final observed events"
           } catch (error) { cleanupFailures.push({ phase: "final events", error: String(error) }) }
           try { captures.push(await captureAssistive(page, info, "touch-final-state")) }
@@ -381,7 +406,7 @@ test.describe("Atlas touch input", () => {
         await info.attach("atlas-touch-input.json", { contentType: "application/json", body: JSON.stringify({
           completed, variant, environment, method: "Playwright touchscreen taps and CDP Input.dispatchTouchEvent with one and two actual browser touch contacts",
           limitation: "Linux Chromium touch emulation, not a physical mobile device or human participant. pageScale records native pinch; camera.k records Atlas camera only.",
-          states, events, eventCheckpoint, nativeTaps, cleanupFailures, captures,
+          states, events, eventCheckpoint, nativeTaps, nativeInputTrace, cleanupFailures, captures,
         }, null, 2) })
         if (completed) expect(cleanupFailures).toEqual([])
       }
