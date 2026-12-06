@@ -1,7 +1,76 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator, type TestInfo } from "@playwright/test"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
+
+async function expectReadableConfidenceNote(note: Locator, testInfo: TestInfo, phase: string) {
+  await expect(note).toBeVisible()
+  const measure = () => note.evaluate(async (element) => {
+    // The intersection includes the viewport and ancestor clips. Bound lost CSS pixels instead of an exact area ratio.
+    const entry = await new Promise<IntersectionObserverEntry>((resolve) => {
+      const observer = new IntersectionObserver((entries) => {
+        const value = entries.find((item) => item.target === element)
+        if (!value) return
+        observer.disconnect()
+        resolve(value)
+      })
+      observer.observe(element)
+    })
+    const rect = (value: DOMRectReadOnly) => ({
+      left: value.left, top: value.top, right: value.right, bottom: value.bottom,
+      width: value.width, height: value.height,
+    })
+    const box = rect(entry.boundingClientRect)
+    const intersection = rect(entry.intersectionRect)
+    const clippedCssPx = {
+      left: Math.max(0, intersection.left - box.left),
+      top: Math.max(0, intersection.top - box.top),
+      right: Math.max(0, box.right - intersection.right),
+      bottom: Math.max(0, box.bottom - intersection.bottom),
+    }
+    const ancestors: Element[] = []
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) ancestors.push(parent)
+    const ancestorClips = ancestors.flatMap((parent) => {
+      const style = getComputedStyle(parent)
+      if (!/(auto|scroll|hidden|clip)/.test(style.overflowX + " " + style.overflowY)) return []
+      return [{
+        tag: parent.tagName, class: parent.getAttribute("class"),
+        overflowX: style.overflowX, overflowY: style.overflowY, box: rect(parent.getBoundingClientRect()),
+        clientLeft: parent.clientLeft, clientTop: parent.clientTop,
+        clientWidth: parent.clientWidth, clientHeight: parent.clientHeight,
+        scrollLeft: parent.scrollLeft, scrollTop: parent.scrollTop,
+      }]
+    })
+    const internalOverflowCssPx = {
+      x: Math.max(0, element.scrollWidth - element.clientWidth),
+      y: Math.max(0, element.scrollHeight - element.clientHeight),
+    }
+    return {
+      schemaVersion: 1, toleranceCssPx: 1, text: element.textContent,
+      viewport: { width: innerWidth, height: innerHeight }, box, intersection,
+      rootBounds: entry.rootBounds ? rect(entry.rootBounds) : null,
+      intersectionRatio: entry.intersectionRatio, isIntersecting: entry.isIntersecting,
+      clippedCssPx, internalOverflowCssPx, ancestorClips,
+      maxClippedCssPx: Math.max(...Object.values(clippedCssPx), ...Object.values(internalOverflowCssPx)),
+    }
+  })
+  let measurement: Awaited<ReturnType<typeof measure>> | undefined
+  try {
+    await expect.poll(async () => {
+      measurement = await measure()
+      return measurement.isIntersecting && measurement.rootBounds &&
+        measurement.box.width > 0 && measurement.box.height > 0 &&
+        measurement.intersection.width > 0 && measurement.intersection.height > 0
+        ? measurement.maxClippedCssPx : Number.POSITIVE_INFINITY
+    }, { message: "The complete confidence note fits the viewport and ancestor clips within 1 CSS pixel" })
+      .toBeLessThanOrEqual(1)
+  } finally {
+    if (measurement) await testInfo.attach("atlas-confidence-note-" + phase + ".json", {
+      contentType: "application/json",
+      body: JSON.stringify({ phase, ...measurement }, null, 2),
+    })
+  }
+}
 
 for (const variant of [
   { width: 1440, height: 900, theme: "light" as const },
@@ -185,7 +254,7 @@ for (const variant of [
         "O nível de autoridade e o estado de autoria são independentes. Fontes em dia não significam prova registrada. O arquivo atual pode ser diferente da fonte registrada.",
       )
       await confidenceNote.scrollIntoViewIfNeeded()
-      await expect(confidenceNote).toBeInViewport({ ratio: 1 })
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "pt-opened")
       await expect(detail.locator("details.atk-fact-help")).toHaveJSProperty("open", false)
       factNavigation.openedImmediately = await readCanvas()
       await expect.poll(async () => Math.abs((await readCanvas()).height - beforeFact.height), {
@@ -244,7 +313,7 @@ for (const variant of [
       await expect(confidenceNote).toHaveText(
         "O nível de autoridade e o estado de autoria são independentes. Fontes em dia não significam prova registrada. O arquivo atual pode ser diferente da fonte registrada.",
       )
-      await expect(confidenceNote).toBeInViewport({ ratio: 1 })
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "pt-returned")
       await h.closePanel()
       await expect(detail).toHaveCount(0)
       await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
@@ -336,7 +405,7 @@ for (const variant of [
         "Authority tier and authoring state are separate. Up-to-date sources do not imply recorded proof. The current file may differ from the recorded source.",
       )
       await confidenceNote.scrollIntoViewIfNeeded()
-      await expect(confidenceNote).toBeInViewport({ ratio: 1 })
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "en-opened")
       await expect(detail.locator("details.atk-fact-help")).toHaveJSProperty("open", false)
       await h.capture("english-first-use-confidence", detail)
       const factUrl = page.url()
@@ -370,7 +439,7 @@ for (const variant of [
       await expect(confidenceNote).toHaveText(
         "Authority tier and authoring state are separate. Up-to-date sources do not imply recorded proof. The current file may differ from the recorded source.",
       )
-      await expect(confidenceNote).toBeInViewport({ ratio: 1 })
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "en-returned")
       await h.capture("english-first-use-returned-fact", detail)
       expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
       h.healthy([
