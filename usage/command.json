@@ -1,12 +1,1 @@
-{
-  "schemaVersion": 1,
-  "studyId": "atlas-knowledge-20261205-r1",
-  "participantId": "P03",
-  "runId": "47597182724",
-  "runAttempt": "1",
-  "commandId": 2,
-  "taskId": null,
-  "action": "stop",
-  "reason": "Coordinator is closing the unused first-wave preparation because the separate UI preflight remains unqualified. Do not start any participant task. This command is administrative and precedes admission.",
-  "coordinator": true
-}
+{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P03","runId":"47610571800","runAttempt":"1","commandId":1,"taskId":null,"action":"screenshot"}
