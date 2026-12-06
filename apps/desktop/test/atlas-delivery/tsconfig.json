@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["bun", "node", "electron"],
+    "paths": {
+      "@playwright/test": ["../../../../packages/app-shell/node_modules/@playwright/test"]
+    }
+  },
+  "references": [],
+  "include": ["*.ts"],
+  "exclude": []
+}

@@ -1,0 +1,294 @@
+import assert from "node:assert/strict"
+import { existsSync, readFileSync } from "node:fs"
+import { basename, join } from "node:path"
+import { Schema } from "effect"
+import { AtlasDraftResult, AtlasEmitResult, AtlasIndexResult, AtlasInstall, AtlasSnapshotResult } from "../../../../packages/schema/src/atlas-screen"
+import { actor, anchor, claim, commitDeclaration, consumer, digest, fingerprints, scope, type Corpus } from "./corpus"
+import { expect, type Page, type Response } from "./playwright"
+import type { Evidence } from "./evidence"
+
+export type Connection = { url: string; username: string | null; password: string | null; healthChecked: boolean }
+const acknowledgement = "atlas-delivery-controlled-import-acknowledgement"
+
+export async function connection(page: Page, evidence: Evidence) {
+  const value = await page.evaluate(async () => {
+    const api = (window as unknown as { api: { awaitInitialization(): Promise<Connection> } }).api
+    return api.awaitInitialization()
+  })
+  assert.equal(value.healthChecked, true, "The actual main process must have observed its backend healthy")
+  const url = new URL(value.url)
+  assert.equal(url.protocol, "http:")
+  assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(url.hostname), "Use only this isolated application's loopback backend")
+  assert.equal(url.username + url.password, "")
+  for (const secret of [value.password, value.username && value.password ? Buffer.from(`${value.username}:${value.password}`).toString("base64") : null])
+    if (secret) evidence.secrets.add(secret)
+  return value
+}
+
+export async function prepare(page: Page, backend: Connection, corpus: Corpus, evidence: Evidence) {
+  const generation = 1
+  await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
+  await evidence.capture(page, "opened-real-project", generation)
+  const [emptyReading] = await Promise.all([
+    page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/snapshot")),
+    page.locator('.orchestra-nav-button').filter({ has: page.getByText("Atlas", { exact: true }) }).click(),
+  ])
+  const empty = envelope(await evidence.response(emptyReading, "empty-snapshot", generation), corpus)
+  assert.deepEqual(empty, { state: "empty" })
+  const setup = page.locator('[data-atlas-v2="setup-workspace"]')
+  await expect(setup).toBeVisible()
+  assert.equal(existsSync(join(corpus.directory, ".atlas")), false)
+  await evidence.capture(page, "before-setup", generation)
+  // Install, index and the final snapshot are registered before the one UI action.
+  const installed = page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/install", "POST"), { timeout: 600_000 })
+  const indexed = page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/index", "POST"), { timeout: 600_000 })
+  const refreshed = page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/snapshot"), { timeout: 600_000 })
+  const [installResponse, indexResponse, snapshotResponse] = await Promise.all([
+    installed, indexed, refreshed, setup.getByRole("button", { name: "Set up Atlas", exact: true }).click(),
+  ])
+  const install = Schema.decodeUnknownSync(AtlasInstall)(envelope(await evidence.response(installResponse, "ui-install", generation), corpus))
+  const index = Schema.decodeUnknownSync(AtlasIndexResult)(envelope(await evidence.response(indexResponse, "ui-index", generation), corpus))
+  assert.equal(install.installed, true)
+  assert.equal(install.actor, actor)
+  assert.equal(install.refusal, null)
+  assert.equal(index.state, "ok")
+  if (index.state !== "ok") throw new Error("The UI did not obtain an index result")
+  assert.equal(index.ran, true)
+  assert.equal(index.exitCode, 0)
+  assert.equal(index.tool, "scip-typescript")
+  assert.ok(index.documents !== null && index.documents > 0)
+  const snapshot = nativeSnapshot(await evidence.response(snapshotResponse, "indexed-snapshot", generation), corpus)
+  await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", snapshot.readManifest.manifestId)
+  const artifact = fingerprints(corpus.directory, [".atlas/index.scip"])[0]!
+  assert.ok(artifact.bytes > 0)
+  evidence.json("1-preparation-and-index.json", { driver: "single production Set up Atlas UI action", install, index,
+    indexArtifact: artifact, manifest: snapshot.readManifest, coverage: snapshot.catalog.coverage,
+    nativeRuntimeAcquisition: "Production Atlas.index obtains managed Node and the pinned SCIP package; the harness supplies neither runtime nor index" })
+  await evidence.capture(page, "native-index-ready", generation)
+
+  // Supplied knowledge enters the same packaged API as the product. It is explicitly
+  // not an LLM inference, a fabricated fact response, or independent human ratification.
+  const territory = await api(backend, corpus, evidence, "/api/atlas/territory", {
+    name: "Atlas delivery evidence import", owner: "atlas-delivery-reviewer", tier: "T2",
+    globs: [scope, `${scope}/**`], token: acknowledgement,
+  }, "declared-territory")
+  assert.equal(object(territory).state, "ok")
+  assert.equal(object(territory).ok, true)
+  const declaration = commitDeclaration(corpus)
+  const draft = Schema.decodeUnknownSync(AtlasDraftResult)(await api(backend, corpus, evidence, "/api/atlas/draft", {
+    anchor, slot: "invariant", claim, token: acknowledgement,
+  }, "advisory-draft"))
+  assert.equal(draft.state, "ok")
+  if (draft.state !== "ok") throw new Error("The native draft did not see the installed store")
+  assert.equal(draft.ok, true)
+  assert.ok(draft.data?.check)
+  assert.equal(draft.data.draft.rev, corpus.revision)
+  assert.equal(draft.data.check.wouldEmit, true)
+  assert.ok(draft.data.check.gates.length > 0 && draft.data.check.gates.every((gate) => gate.pass))
+  const emitted = Schema.decodeUnknownSync(AtlasEmitResult)(await api(backend, corpus, evidence, "/api/atlas/emit", {
+    fact: draft.data.draft.fact, at: draft.data.draft.rev, token: acknowledgement,
+  }, "advisory-emit"))
+  assert.equal(emitted.state, "ok")
+  if (emitted.state !== "ok") throw new Error("The native emit did not see the installed store")
+  assert.equal(emitted.ok, true)
+  assert.equal(emitted.data?.emitted, true)
+  assert.ok(emitted.data?.id && emitted.data.nodeKey)
+  const admitted = emitted.data
+  const afterAdmissionIndex = fingerprints(corpus.directory, [".atlas/index.scip"])[0]!
+  assert.deepEqual(afterAdmissionIndex, artifact)
+  assert.equal(digest(readFileSync(corpus.package.externalConfiguration.destination)), corpus.package.externalConfiguration.sha256)
+  evidence.json("1-knowledge-admission.json", { source: corpus.knowledgeImport, declaration, territory, draft, emitted,
+    indexContinuity: { observedHeadWhenUIIndexed: snapshot.readManifest.code?.revision, admissionHead: corpus.revision,
+      nativeIndexSourceRevision: snapshot.readManifest.index?.sourceRevision,
+      nativeReadLimitations: snapshot.readManifest.consistency.limitations,
+      artifactBeforeDeclaration: artifact, artifactAfterAdmission: afterAdmissionIndex,
+      packageSourceAndConfigBytesUnchanged: true, externalBaseConfigBytesUnchanged: true,
+      freshness: "Available means a decoded index; this receipt does not replace the native source-revision limitation" },
+    limitations: ["The supplied advisory claim is grounded in the copied source bytes; no model was run",
+      "The T2 token acknowledges this disposable import; it is not an independent human review of the original project"] })
+
+  const [reading] = await Promise.all([
+    page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/snapshot")),
+    page.reload({ waitUntil: "domcontentloaded" }),
+  ])
+  const withFact = nativeSnapshot(await evidence.response(reading, "admitted-snapshot", generation), corpus)
+  const fact = withFact.facts.find((entry) => entry.key === admitted.nodeKey)
+  assert.ok(fact, "The admitted fact must come back from the packaged native store")
+  assert.equal(fact.hash, admitted.id)
+  assert.equal(fact.file, anchor)
+  assert.equal(fact.claim, claim)
+  assert.equal(fact.derivedAt, corpus.revision)
+  assert.equal(fact.tier, "T2")
+  await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", withFact.readManifest.manifestId)
+  return { snapshot: withFact, fact, indexArtifact: artifact }
+}
+
+export async function explore(page: Page, corpus: Corpus, evidence: Evidence, binding: Awaited<ReturnType<typeof prepare>>) {
+  const navigation = page.locator('[data-atlas-v2="navigation"]')
+  const mapLink = navigation.locator('a[data-atlas-destination="code-map"]')
+  if (!(await mapLink.isVisible())) await navigation.locator('[data-atlas-nav-toggle]').click()
+  await mapLink.click()
+  const explorer = page.locator('[data-atlas-v2="explorer"]')
+  const inspector = page.locator('[data-atlas-v2="inspector"]')
+  await expect(explorer).toHaveAttribute("data-presentation", "map")
+  const parts = scope.split("/")
+  for (let depth = 1; depth <= parts.length; depth++) {
+    const id = parts.slice(0, depth).join("/")
+    await expect(explorer.locator('.atv-canvas-scroll')).toHaveAttribute("data-ready", "true")
+    await explorer.locator(`.atv-map-positioned-node article[data-node-id="${id}"] button.atv-node-select`).click()
+    await expect(inspector).toHaveAttribute("data-selected-id", id)
+    await inspector.getByRole("button", { name: "Enter scope", exact: true }).click()
+    await expect(explorer.getByRole("searchbox")).toHaveAttribute("aria-label", `Search in ${parts[depth - 1]}`)
+  }
+  const mapNode = explorer.locator(`.atv-map-positioned-node article[data-node-id="${anchor}"] button.atv-node-select`)
+  await expect(mapNode).toBeVisible()
+  await mapNode.click()
+  await expect(inspector).toHaveAttribute("data-selected-id", anchor)
+  await expect(inspector.getByRole("heading", { level: 2, name: basename(anchor), exact: true })).toBeVisible()
+  await evidence.capture(page, "map-exact-object", 1)
+  await inspector.getByRole("button", { name: "Close object details", exact: true }).click()
+  await expect(mapNode).toBeFocused()
+  await explorer.getByRole("button", { name: "List", exact: true }).click()
+  await expect(explorer).toHaveAttribute("data-presentation", "list")
+  const listNode = explorer.locator(`.atv-canvas-scroll article[data-node-id="${anchor}"] button.atv-node-select`)
+  await listNode.click()
+  await expect(inspector).toHaveAttribute("data-selected-id", anchor)
+  await evidence.capture(page, "list-exact-object", 1)
+  await inspector.getByRole("button", { name: /^Facts and candidates/ }).click()
+  await inspector.locator(`button[data-fact-key="${binding.fact.key}"]`).click()
+  const detail = page.locator(`[data-fact-detail="${binding.fact.key}"]`)
+  await expect(detail.getByRole("heading", { level: 2 })).toHaveText(claim)
+  await expect(detail.locator('.atv-fact-confidence-note')).toContainText("The current file may differ from the recorded source.")
+  await evidence.capture(page, "native-fact", 1)
+  await detail.getByRole("button", { name: `Open source: ${anchor}`, exact: true }).click()
+}
+
+export async function readAndReturn(page: Page, backend: Connection, corpus: Corpus, evidence: Evidence,
+  binding: Awaited<ReturnType<typeof prepare>>, generation: number) {
+  const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
+  await expect(workspace).toHaveAttribute("data-manifest-id", binding.snapshot.readManifest.manifestId)
+  await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
+  const source = workspace.locator('[data-atlas-v2="source-reader"]')
+  await expect(source.getByRole("heading", { level: 2, name: basename(anchor), exact: true })).toBeVisible()
+  const identity = source.locator('[data-source-identity]')
+  await identity.locator('summary').click()
+  await expect(identity.locator('code[data-source-path]')).toHaveText(anchor)
+  for (const value of [binding.fact.key, corpus.revision, binding.snapshot.readManifest.manifestId])
+    await expect(identity).toContainText(value)
+  await evidence.capture(page, "recorded-source-identity", generation)
+  const [currentResponse] = await Promise.all([
+    page.waitForResponse((response) => matches(response, backend, corpus, "/api/fs/read") &&
+      new URL(response.url()).searchParams.get("path") === anchor),
+    (async () => {
+      await source.getByRole("button", { name: "Read current file", exact: true }).click()
+      await expect(source.getByRole("heading", { level: 3, name: "Current project file", exact: true })).toBeFocused()
+    })(),
+  ])
+  const bytes = await evidence.response(currentResponse, "current-file", generation)
+  const original = readFileSync(join(corpus.directory, anchor))
+  assert.deepEqual(bytes, original)
+  await expect(source.locator('pre.atw-code')).toHaveText(original.toString("utf8"))
+  await expect(source.locator('[data-current-file-note]')).toBeVisible()
+  await evidence.capture(page, "current-source-bytes", generation)
+  await workspace.locator('.atw-panel-head').getByRole("button", { name: "Back to the fact", exact: true }).click()
+  await expect(source).toHaveCount(0)
+  const fact = workspace.locator(`[data-fact-detail="${binding.fact.key}"]`)
+  const opener = fact.getByRole("button", { name: `Open source: ${anchor}`, exact: true })
+  await expect(fact.getByRole("heading", { level: 2 })).toHaveText(claim)
+  await expect(opener).toBeFocused()
+  await evidence.capture(page, "returned-exact-fact-and-focus", generation)
+  evidence.json(`${generation}-reading-identities.json`, { projectId: corpus.projectId, directory: corpus.directory,
+    manifestId: binding.snapshot.readManifest.manifestId, codeRevision: corpus.revision, objectId: anchor,
+    fact: { key: binding.fact.key, hash: binding.fact.hash, claim: binding.fact.claim, derivedAt: binding.fact.derivedAt,
+      tier: binding.fact.tier, authoring: binding.fact.authoring, provenance: binding.fact.provenance },
+    currentFile: { path: anchor, bytes: bytes.length, sha256: digest(bytes), equalsCopiedSourceBytes: true },
+    returnedToSameFact: true, sourceOpenerFocused: true })
+  // The fact route persists. Its in-memory focus origin is deliberately not treated
+  // as durable history; each source return is exercised within its own process.
+  if (generation === 1) await evidence.capture(page, "before-close-fact-route", generation)
+}
+
+export async function reread(page: Page, backend: Connection, corpus: Corpus, evidence: Evidence,
+  binding: Awaited<ReturnType<typeof prepare>>) {
+  // Startup may finish its read before CDP attaches. A separate read observes the real
+  // backend; it does not change the restored UI or replace its response.
+  const bytes = await get(backend, corpus, evidence, "/api/atlas/snapshot", "reopened-native-snapshot", 2)
+  const snapshot = nativeSnapshot(bytes, corpus)
+  assert.deepEqual(snapshot.readManifest, binding.snapshot.readManifest)
+  assert.deepEqual(snapshot.catalog, binding.snapshot.catalog)
+  assert.deepEqual(snapshot.facts.find((fact) => fact.key === binding.fact.key), binding.fact)
+  const fact = page.locator(`[data-fact-detail="${binding.fact.key}"]`)
+  await expect(fact.getByRole("heading", { level: 2 })).toHaveText(claim)
+  await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
+  await evidence.capture(page, "restored-exact-project-and-fact", 2)
+  await fact.getByRole("button", { name: `Open source: ${anchor}`, exact: true }).click()
+  await readAndReturn(page, backend, corpus, evidence, binding, 2)
+}
+
+function nativeSnapshot(bytes: Uint8Array, corpus: Corpus) {
+  const snapshot = Schema.decodeUnknownSync(AtlasSnapshotResult)(envelope(bytes, corpus))
+  assert.equal(snapshot.state, "ok")
+  if (snapshot.state !== "ok") throw new Error("The actual Atlas store is empty")
+  assert.ok(snapshot.readManifest && snapshot.catalog)
+  assert.equal(snapshot.readManifest.projectId, corpus.projectId)
+  assert.equal(snapshot.readManifest.code?.revision, corpus.revision)
+  assert.equal(snapshot.readManifest.index?.state, "available")
+  assert.equal(snapshot.catalog.manifestId, snapshot.readManifest.manifestId)
+  assert.ok(snapshot.catalog.nodes.some((node) => node.id === anchor && node.indexed))
+  for (const input of corpus.inputs)
+    assert.ok(snapshot.catalog.nodes.some((node) => node.id === input.path && node.tracked), `The catalogue omitted real package file ${input.path}`)
+  assert.ok(snapshot.catalog.edges.some((edge) => edge.from === consumer && edge.to === anchor && edge.relation === "depends-on" && edge.source === "code-index"),
+    "The actual SCIP index must resolve the copied external consumer edge")
+  return { ...snapshot, readManifest: snapshot.readManifest, catalog: snapshot.catalog }
+}
+
+function matches(response: Response, backend: Connection, corpus: Corpus, path: string, method = "GET") {
+  const url = new URL(response.url())
+  return url.origin === new URL(backend.url).origin && url.pathname === path && response.request().method() === method &&
+    url.searchParams.get("location[directory]") === corpus.directory
+}
+
+function envelope(bytes: Uint8Array, corpus: Corpus) {
+  const value = object(JSON.parse(Buffer.from(bytes).toString("utf8")))
+  assert.equal(object(value.location).directory, corpus.directory)
+  assert.ok("data" in value)
+  return value.data
+}
+
+function object(value: unknown): Record<string, unknown> {
+  assert.ok(value && typeof value === "object" && !Array.isArray(value))
+  return value as Record<string, unknown>
+}
+
+function urlFor(backend: Connection, corpus: Corpus, path: string) {
+  const url = new URL(path, backend.url)
+  url.searchParams.set("location[directory]", corpus.directory)
+  return url
+}
+
+function authorization(backend: Connection) {
+  assert.ok(backend.username && backend.password, "The embedded backend must retain its normal authentication")
+  return `Basic ${Buffer.from(`${backend.username}:${backend.password}`).toString("base64")}`
+}
+
+async function api(backend: Connection, corpus: Corpus, evidence: Evidence, path: string, body: object, name: string) {
+  evidence.json(`1-${name}.request.json`, { method: "POST", path, location: { directory: corpus.directory }, body,
+    initiatedBy: "declared-evidence-import", authentication: "normal packaged credentials, omitted" })
+  const response = await fetch(urlFor(backend, corpus, path), { method: "POST",
+    headers: { authorization: authorization(backend), "content-type": "application/json" }, body: JSON.stringify(body),
+    signal: AbortSignal.timeout(120_000) })
+  const bytes = new Uint8Array(await response.arrayBuffer())
+  const artifact = evidence.write(`1-${name}.response`, bytes, "original-http-response-body")
+  evidence.actions.push({ name, generation: 1, observation: { method: "POST", path, status: response.status, ...artifact } })
+  assert.equal(response.status, 200)
+  return envelope(bytes, corpus)
+}
+
+async function get(backend: Connection, corpus: Corpus, evidence: Evidence, path: string, name: string, generation: number) {
+  const response = await fetch(urlFor(backend, corpus, path), { headers: { authorization: authorization(backend) }, signal: AbortSignal.timeout(120_000) })
+  const bytes = new Uint8Array(await response.arrayBuffer())
+  const artifact = evidence.write(`${generation}-${name}.response`, bytes, "original-http-response-body")
+  evidence.actions.push({ name, generation, observation: { method: "GET", path, status: response.status, ...artifact } })
+  assert.equal(response.status, 200)
+  return bytes
+}

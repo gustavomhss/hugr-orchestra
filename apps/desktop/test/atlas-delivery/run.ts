@@ -1,0 +1,157 @@
+import assert from "node:assert/strict"
+import { existsSync, readFileSync } from "node:fs"
+import { basename, dirname, isAbsolute, join, resolve } from "node:path"
+import { createCorpus, digest, fingerprints, storeFiles } from "./corpus"
+import { createEvidence } from "./evidence"
+import { connection, explore, prepare, readAndReturn, reread } from "./journey"
+import { launch } from "./launch"
+import { chromium, expect, type Browser, type Page } from "./playwright"
+
+assert.equal(process.env.CI, "true", "Atlas delivery runs only in GitHub Actions")
+assert.equal(process.platform, "linux", "This candidate qualifies Linux x64 only")
+assert.equal(process.arch, "x64")
+const executable = required("ATLAS_DELIVERY_EXECUTABLE")
+const profile = required("ATLAS_DELIVERY_PROFILE")
+const evidence = createEvidence(required("ATLAS_DELIVERY_EVIDENCE"))
+const source = process.env.ATLAS_DELIVERY_SOURCE
+assert.equal(source, process.env.GITHUB_SHA)
+assert.ok(source && /^[0-9a-f]{40}$/.test(source))
+const checkout = resolve(import.meta.dir, "../../../..")
+const directory = join(dirname(profile), `real-project-${basename(profile)}`, "packages", "contracts")
+const state: {
+  generation: number; completed: boolean; step: string; failure?: string;
+  browser?: Browser; page?: Page; app?: Awaited<ReturnType<typeof launch>>;
+  observations: Record<string, unknown>; cleanupFailures: string[];
+} = { generation: 0, completed: false, step: "create-complete-real-package", observations: {}, cleanupFailures: [] }
+
+async function close() {
+  if (!state.app) return
+  const app = state.app
+  const page = state.page
+  state.app = undefined
+  return app.close(async () => {
+    assert.ok(page && !page.isClosed(), "A live packaged renderer must request normal window close")
+    return page.evaluate(() => {
+      const api = (window as unknown as { api: { runDesktopMenuAction(action: "window.close"): Promise<void> } }).api
+      return api.runDesktopMenuAction("window.close")
+    })
+  })
+}
+
+async function attach() {
+  assert.ok(state.app)
+  state.browser = await chromium.connectOverCDP(state.app.cdpURL, { timeout: 60_000 })
+  const contexts = state.browser.contexts()
+  assert.equal(contexts.length, 1, "Use the real persistent Electron context, without creating a browser context")
+  const context = contexts[0]!
+  const owned = () => context.pages().filter((page) => {
+    const url = new URL(page.url())
+    return url.protocol === "oc:" && url.hostname === "renderer" && url.pathname === "/index.html" && url.search === ""
+  })
+  await expect.poll(() => owned().length, { timeout: 120_000, message: "exact packaged main renderer" }).toBe(1)
+  const page = owned()[0]!
+  state.page = page
+  page.setDefaultTimeout(30_000)
+  page.setDefaultNavigationTimeout(120_000)
+  const backend = await connection(page, evidence)
+  evidence.observe(page, state.generation, new URL(backend.url).origin)
+  evidence.json(`${state.generation}-runtime-binding.json`, { source, executable, mainPID: state.app.mainPID,
+    profile, userData: state.app.userData, rendererURL: page.url(), backendOrigin: new URL(backend.url).origin,
+    healthChecked: backend.healthChecked, authenticated: Boolean(backend.username && backend.password),
+    context: "existing persistent packaged Electron context", automation: "loopback renderer CDP; security fuses unchanged",
+    requestObservationStart: "after CDP attachment and awaitInitialization; earlier startup requests are not observed",
+    suppliedProject: state.generation === 1 ? directory : null, storageInjection: false,
+    protocolRegistration: "Not inferred from a renderer attachment; native integration observations belong to the launch receipt" })
+  return { page, backend }
+}
+
+try {
+  const corpus = createCorpus(checkout, directory)
+  evidence.json("corpus.json", corpus)
+  const consumedBefore = [...fingerprints(directory, corpus.inputs.map((entry) => entry.path)),
+    { path: corpus.package.externalConfiguration.relativePath, bytes: corpus.package.externalConfiguration.bytes,
+      sha256: corpus.package.externalConfiguration.sha256 }]
+  state.observations.corpus = { directory, projectId: corpus.projectId, package: corpus.package, consumedBefore }
+
+  state.generation = 1
+  state.step = "launch-extracted-candidate"
+  state.app = await launch({ executable, profile, evidence: evidence.directory, directory, generation: 1 })
+  const firstPID = state.app.mainPID
+  const first = await attach()
+  state.step = "ui-prepare-index-and-native-knowledge-admission"
+  const binding = await prepare(first.page, first.backend, corpus, evidence)
+  state.observations.identities = { projectId: corpus.projectId, codeRevision: corpus.revision,
+    manifestId: binding.snapshot.readManifest.manifestId, factKey: binding.fact.key, factHash: binding.fact.hash,
+    indexArtifact: binding.indexArtifact }
+  state.step = "ui-map-list-fact-source-and-focus-return"
+  await explore(first.page, corpus, evidence, binding)
+  await readAndReturn(first.page, first.backend, corpus, evidence, binding, 1)
+  assert.deepEqual(evidence.pageErrors, [], "No renderer exception is accepted in the operational journey")
+  state.step = "normal-close-and-observed-process-termination"
+  state.observations.firstTermination = await close()
+  const durable = storeFiles(directory)
+  evidence.json("1-store-after-normal-close.json", durable)
+  await state.browser?.close()
+  state.browser = undefined
+  state.page = undefined
+
+  state.generation = 2
+  state.step = "reopen-same-candidate-and-profile-without-project-argument"
+  state.app = await launch({ executable, profile, evidence: evidence.directory, generation: 2 })
+  assert.notEqual(state.app.mainPID, firstPID)
+  const secondPID = state.app.mainPID
+  const second = await attach()
+  state.step = "restored-project-catalog-fact-source-and-return"
+  await reread(second.page, second.backend, corpus, evidence, binding)
+  assert.deepEqual(evidence.pageErrors, [])
+  assert.deepEqual(evidence.requests.filter((request) => request.generation === 2 && ["POST", "PUT", "PATCH", "DELETE"].includes(request.method)), [],
+    "No Atlas mutation is accepted after the reopened renderer observer attaches")
+  state.step = "second-normal-close-and-store-integrity"
+  state.observations.secondTermination = await close()
+  const durableAfter = storeFiles(directory)
+  assert.deepEqual(durableAfter, durable, "Opening, reading and returning must preserve the existing Atlas store bytes")
+  assert.deepEqual(fingerprints(directory, corpus.inputs.map((entry) => entry.path)), consumedBefore.slice(0, -1))
+  assert.equal(digest(readFileSync(corpus.package.externalConfiguration.destination)), corpus.package.externalConfiguration.sha256)
+  assert.ok(existsSync(join(profile, "data/orchestra/atlas-delivery.sqlite")))
+  evidence.json("2-store-after-reopen-and-close.json", durableAfter)
+  state.observations.persistence = { sameCandidate: true, sameProfile: true, originalMainPID: firstPID, newMainPID: secondPID,
+    sameProject: true, sameManifestAndCatalog: true, sameFactAndSource: true, sameAtlasStoreBytes: true,
+    sourceInputsUnchanged: true, observedAtlasMutationsAfterAttach: 0, harnessMutatingCallsOnReopen: [],
+    requestObservationScope: "after CDP attachment and awaitInitialization; this is not a complete startup request trace" }
+  state.completed = true
+  state.step = "completed"
+} catch (error) {
+  state.failure = evidence.redact(error instanceof Error ? error.stack ?? error.message : String(error))
+  if (state.page && !state.page.isClosed()) {
+    await evidence.capture(state.page, "failure-original-state", state.generation).catch((cause: unknown) => {
+      state.cleanupFailures.push(`failure capture: ${evidence.redact(String(cause))}`)
+    })
+  }
+} finally {
+  await close().catch((error: unknown) => state.cleanupFailures.push(evidence.redact(String(error))))
+  await state.browser?.close().catch((error: unknown) => state.cleanupFailures.push(evidence.redact(String(error))))
+  const completed = state.completed && state.cleanupFailures.length === 0
+  evidence.json("journey.json", {
+    schemaVersion: 1, kind: "atlas-packaged-real-project-delivery", completed, step: state.step,
+    source, githubRun: process.env.GITHUB_RUN_ID ?? null, workflowAttempt: Number(process.env.GITHUB_RUN_ATTEMPT ?? 1),
+    automaticRetries: 0, browserBackend: "packaged Electron with its own embedded backend", syntheticResponses: false,
+    independentReview: "PENDING", observations: state.observations, actions: evidence.actions,
+    requests: evidence.requests, pageErrors: evidence.pageErrors, failure: state.failure ?? null,
+    cleanupFailures: state.cleanupFailures, artifacts: [...evidence.artifacts],
+    limits: ["Linux x64 beta unpacked evaluation archive; not a signed installer, macOS/Windows or stable release",
+      "The complete @atlas/contracts package is the real project; the full Orchestra monorepo is not indexed",
+      "Opening is through the shipped deep-link path; the OS file picker is not exercised",
+      "The supplied advisory knowledge is admitted by real APIs; no model inference or independent human ratification is claimed",
+      "One graceful close/reopen is covered; crash, power-loss and unattended updates are not covered",
+      "Screenshots and HTTP bodies are original observations; no general trace/HAR is retained because those include backend credentials"],
+  })
+  console.log(JSON.stringify({ kind: "atlas-delivery-journey", completed, step: state.step,
+    evidence: evidence.directory, automaticRetries: 0, failure: state.failure ? "see journey.json" : null }))
+  if (!completed) process.exitCode = 1
+}
+
+function required(name: string) {
+  const value = process.env[name]
+  assert.ok(value && isAbsolute(value), `${name} must be an absolute path`)
+  return value
+}
