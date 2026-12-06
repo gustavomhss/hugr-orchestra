@@ -1311,7 +1311,12 @@
     overflow: visible;
   }
 }
+@media (max-height: 400px) {
+  /* At high browser zoom, keep the context bar in the reading scroll. */
+  .atw-investigation-bar { position: static; }
+}
 @media (pointer: coarse) {
   .atlas-scope.atlas-workbench.atw-frame { --atw-control-height: 44px; }
   .atw-panel-body .mx-btn { min-block-size: var(--atw-control-height); }
 }
+

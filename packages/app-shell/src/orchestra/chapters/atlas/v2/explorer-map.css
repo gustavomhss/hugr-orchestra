@@ -948,6 +948,13 @@
 .atv-explorer[data-reading-layout="exclusive"] .atv-inspector-body {
   max-block-size: none;
 }
+@media (max-height: 400px) {
+  /* Wrapped sticky tabs can occupy the entire magnified reading viewport. */
+  .atv-explorer[data-reading-layout="exclusive"] .atv-inspector-tabs { position: static; }
+  .atv-explorer[data-reading-layout="exclusive"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-body {
+    scroll-padding-block-start: var(--atv-section-gap);
+  }
+}
 .atv-explorer .atv-map-toolbar {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

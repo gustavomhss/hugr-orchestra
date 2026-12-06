@@ -10,6 +10,8 @@ Click an object, or press Enter or Space on it, to open its reader. This works t
 
 When the workspace has room for both, the reader sits beside the map. Keyboard focus remains on the object while you compare nearby objects; **Read selected object** moves into the reader. In a narrower workspace, the reader becomes the main content and receives focus. Its return action restores Map, List or the search results you came from. The hidden exploration area is removed from keyboard navigation.
 
+When browser magnification leaves very little vertical room, the investigation bar and the exclusive reader's tabs scroll with their content. This keeps the reading area available while preserving the text and control sizes. Scroll back to reach the same navigation and preparation actions.
+
 Use **Enter scope** inside a directory's reader to go deeper. Breadcrumbs return to an ancestor. Browser Back and Forward preserve meaningful navigation steps; scanning objects within the same visible exploration surface updates its current reading. Each scope retains its camera, page, detail and selection while the workspace remains open. Reopening the same object and revision retains its reader tab and scroll position.
 
 Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.

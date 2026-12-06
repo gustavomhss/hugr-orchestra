@@ -41,6 +41,7 @@ for (const variant of [
       await rm(profile, { recursive: true, force: true })
       throw error
     })
+    context.setDefaultTimeout(30_000)
     try {
       const worker = context.serviceWorkers().find((entry) => entry.url().startsWith("chrome-extension://")) ??
         await context.waitForEvent("serviceworker", (entry) => entry.url().startsWith("chrome-extension://"))
@@ -50,6 +51,7 @@ for (const variant of [
       const h = createCaptureHarness(page, testInfo, fixture, captureVariant)
       let baseline: Awaited<ReturnType<typeof metrics>> | undefined
       const observations: Record<string, unknown>[] = []
+      const evidenceErrors: { phase: string; error: string }[] = []
       let completed = false
       const capture = async (phase: string) => {
         if (!baseline) throw new Error("The loaded native-window baseline must be recorded before zoom capture")
@@ -146,14 +148,18 @@ for (const variant of [
         completed = true
       } finally {
         try {
-          if (!page.isClosed()) observations.push({ phase: "final-native-frame", browser: await metrics(page),
-            frame: await nativeFrame(page, testInfo, `browser-zoom-${variant.factor}-final-state`) })
+          if (!page.isClosed()) {
+            try { observations.push({ phase: "final-native-frame", browser: await metrics(page),
+              frame: await nativeFrame(page, testInfo, `browser-zoom-${variant.factor}-final-state`) }) }
+            catch (error) { evidenceErrors.push({ phase: "final native frame", error: String(error) }) }
+          } else evidenceErrors.push({ phase: "final native frame", error: "Page closed; retaining completed native zoom observations and original captures" })
           await testInfo.attach("native-browser-zoom.json", { contentType: "application/json", body: JSON.stringify({
             schemaVersion: 1, source: process.env.ATLAS_ASSISTIVE_SOURCE ?? process.env.GITHUB_SHA,
             method: "Bundled Chromium native chrome.tabs.setZoom, automatic per-tab; viewport:null, no CSS zoom or viewport/device scale emulation",
-            factor: variant.factor, completed, observations,
+            factor: variant.factor, completed, observations, evidenceErrors,
             limits: "Portuguese production UI over declared synthetic backend; not the installed Desktop or a general WCAG certification",
           }, null, 2) })
+          if (completed) expect(evidenceErrors).toEqual([])
           await h.finish(completed)
         } finally {
           try { await page.close() } finally { await fixture.dispose() }
