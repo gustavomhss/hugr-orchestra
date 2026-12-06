@@ -282,11 +282,12 @@ test.describe("Atlas touch input", () => {
           states.push({ phase: "before pan", ...beforePan })
           const pan = await blankGestureArea(canvas)
           const identity = page.url()
-          await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 1, x: pan.x, y: pan.y }] })
-          for (const distance of [10, 25, 40, 60]) await session.send("Input.dispatchTouchEvent", {
-            type: "touchMove", touchPoints: [{ id: 1, x: pan.x + distance, y: pan.y }],
-          })
-          await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+          const panCommand = { x: pan.x, y: pan.y, xDistance: 60, yDistance: 0,
+            gestureSourceType: "touch" as const, preventFling: true, repeatCount: 0 }
+          states.push({ phase: "deliberate pan command", method: "Input.synthesizeScrollGesture", parameters: panCommand })
+          // The native gesture stops its contact before release. Chromium adds
+          // touch slop, so the observed camera delta is recorded independently.
+          await session.send("Input.synthesizeScrollGesture", panCommand)
           await expect.poll(async () => Math.abs((await cameraState(canvas)).camera.x - beforePan.camera.x)).toBeGreaterThan(10)
           const afterPan = await cameraState(canvas)
           states.push({ phase: "after pan", ...afterPan })
@@ -404,8 +405,8 @@ test.describe("Atlas touch input", () => {
           try { await observation.dispose() } catch (error) { cleanupFailures.push({ phase: "observer dispose", error: String(error) }) }
         } else cleanupFailures.push({ phase: "final evidence", error: "Page closed; retaining the last Node event checkpoint, camera states and original captures" })
         await info.attach("atlas-touch-input.json", { contentType: "application/json", body: JSON.stringify({
-          completed, variant, environment, method: "Playwright touchscreen taps and CDP Input.dispatchTouchEvent with one and two actual browser touch contacts",
-          limitation: "Linux Chromium touch emulation, not a physical mobile device or human participant. pageScale records native pinch; camera.k records Atlas camera only.",
+          completed, variant, environment, method: "Playwright touchscreen taps, CDP Input.synthesizeScrollGesture for a stopped one-finger pan, and Input.dispatchTouchEvent for a two-contact pinch",
+          limitation: "Linux Chromium touch emulation, not a physical mobile device or human participant. pageScale records native pinch; camera.k records Atlas camera only. This case qualifies a deliberate stopped pan; the rapid-flick then immediate-tap failure remains separately documented.",
           states, events, eventCheckpoint, nativeTaps, nativeInputTrace, cleanupFailures, captures,
         }, null, 2) })
         if (completed) expect(cleanupFailures).toEqual([])
