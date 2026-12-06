@@ -70,7 +70,8 @@ test("SystemContext keeps its public namespace and canonical algebra", async () 
     baseline: (value) => value,
     update: (_, value) => value,
   }
-  expect(await Effect.runPromise(SystemContext.initialize(combine([make(source), empty])))).toEqual({
+  const context: SystemContext.SystemContext = combine([make(source), empty])
+  expect(await Effect.runPromise(SystemContext.initialize(context))).toEqual({
     baseline: "kept",
     snapshot: { "core/boundary-identity": { value: "kept" } },
   })
