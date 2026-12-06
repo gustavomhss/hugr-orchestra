@@ -599,7 +599,8 @@ describe("module-boundary gate", () => {
   })
 
   test("a full policy cannot silently omit or invalidate its source mapping", () => {
-    for (const sourceWildcards of [undefined, {}, { "./*": "../outside/*.ts" }, { "./*": "./absent/*.ts" }]) {
+    const mappings: (Record<string, string> | undefined)[] = [undefined, {}, { "./*": "../outside/*.ts" }, { "./*": "./absent/*.ts" }]
+    for (const sourceWildcards of mappings) {
       const root = fixture((tree) => { tree.architecture.packages.schema!.sourceWildcards = sourceWildcards })
       expect(found(root).filter((item) => item.rule === "R17").map((item) => item.specifier)).toEqual(["full-source"])
       expect(gate(root).code).toBe(1)
