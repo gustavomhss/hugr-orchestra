@@ -135,6 +135,49 @@ export function cameraState(canvas: Locator) {
   })
 }
 
+export function observeListFocusReturn(canvas: Locator, objectId: string) {
+  return canvas.evaluateHandle((element, id) => {
+    const explorer = element.closest<HTMLElement>('[data-atlas-v2="explorer"]')
+    const describe = (target: Element | null) => {
+      if (!target) return null
+      const style = getComputedStyle(target)
+      return { tag: target.tagName, class: target.getAttribute("class"), name: target.getAttribute("aria-label"),
+        nodeId: target.closest("[data-node-id]")?.getAttribute("data-node-id"), connected: target.isConnected,
+        inert: !!target.closest("[inert]"), box: target.getBoundingClientRect().toJSON(),
+        clientWidth: target.clientWidth, clientHeight: target.clientHeight,
+        scrollTop: target.scrollTop, scrollLeft: target.scrollLeft,
+        overflowX: style.overflowX, overflowY: style.overflowY,
+        display: style.display, visibility: style.visibility }
+    }
+    const snapshot = (phase: string, event?: Event) => {
+      const viewport = explorer?.querySelector<HTMLElement>(".atv-canvas-scroll") ?? null
+      const button = viewport?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"] button.atv-node-select`) ?? null
+      const clippingAncestors: ReturnType<typeof describe>[] = []
+      for (let parent = button?.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent)
+        if (parent === viewport || parent.hasAttribute("inert") || /auto|scroll|hidden|clip/.test(style.overflowX + " " + style.overflowY))
+          clippingAncestors.push(describe(parent))
+      }
+      return { phase, observedAt: performance.now(), eventTimeStamp: event?.timeStamp, trusted: event?.isTrusted,
+        target: describe(event?.target instanceof Element ? event.target : null), active: describe(document.activeElement),
+        desired: describe(button), viewport: describe(viewport), clippingAncestors,
+        presentation: explorer?.dataset.presentation, readingLayout: explorer?.dataset.readingLayout,
+        ready: viewport?.dataset.ready, inspectorPresent: !!explorer?.querySelector('[data-atlas-v2="inspector"]'),
+        window: { width: innerWidth, height: innerHeight, scale: visualViewport?.scale } }
+    }
+    const samples = [snapshot("before List reader close")]
+    const observe = (event: Event) => samples.push(snapshot("focusin", event))
+    // Record the destination after the product selects it. This listener only
+    // reads geometry; it does not focus, scroll, cancel events or wait for layout.
+    document.addEventListener("focusin", observe, { capture: true, passive: true })
+    return { stop() {
+      document.removeEventListener("focusin", observe, true)
+      samples.push(snapshot("after List return assertion"))
+      return samples
+    } }
+  }, objectId)
+}
+
 export function observeTouchInput(page: Page) {
   return page.evaluateHandle(() => {
     const describe = (target: EventTarget | null | undefined) => {

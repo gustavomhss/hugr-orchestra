@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
-import { blankGestureArea, cameraState, captureAssistive, observeMotion, observeTouchInput, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
+import { blankGestureArea, cameraState, captureAssistive, observeListFocusReturn, observeMotion, observeTouchInput, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
 
 test.use({ locale: "pt-BR" })
 test.beforeEach(async ({}, info) => {
@@ -315,9 +315,15 @@ test.describe("Atlas touch input", () => {
           expect(listReading.pageScale).toBeCloseTo(afterPan.pageScale, 6)
           await checkpointEvents("list reader after pan opened")
           captures.push(await captureAssistive(page, info, "touch-pan-list-reader"))
-          await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap({ timeout: 30_000 })
-          await expect(inspector).toHaveCount(0)
-          await expect(listObject).toBeFocused()
+          const listFocusReturn = await observeListFocusReturn(canvas, SYNTHETIC.anchor)
+          try {
+            await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap({ timeout: 30_000 })
+            await expect(inspector).toHaveCount(0)
+            await expect(listObject).toBeFocused()
+          } finally {
+            try { states.push({ phase: "list reader focus return", samples: await listFocusReturn.evaluate((value) => value.stop()) }) }
+            finally { await listFocusReturn.dispose() }
+          }
           h.identities({ object: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null, mapMode: "list" })
           await checkpointEvents("list reader after pan returned to the same object")
           await explorer.getByRole("button", { name: "Mapa", exact: true }).tap({ timeout: 30_000 })
