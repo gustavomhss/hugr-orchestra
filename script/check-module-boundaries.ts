@@ -11,6 +11,7 @@
 // R14 keeps a package to the import prefixes its `importAllow` lists (Relay: schema, effect, Bun, Node builtins), and
 // its runtime dependencies to the same list. R15 follows the value imports reachable from each `bundleBoundaries`
 // entry and fails at the import that reaches a forbidden package, so a re-export chain cannot hide it. No bundler runs.
+// R16 requires each package with automatic tests to have its own command/task or a verified independent runner.
 //
 // Not checked: specifiers that are not string literals, a createRequire result kept under a name other than
 // `require`, files under node_modules/, a package's own top-level dist/, modules/atlas/ (except modules/atlas/boundary/),
@@ -20,6 +21,7 @@
 // Usage: bun run script/check-module-boundaries.ts [--no-stale] [--scope <prefix>...] [--json] [--prune] [--seed] [--base <ref>]
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
+import { testAdmission } from "./check-module-admission"
 import {
   README_END,
   README_START,
@@ -172,6 +174,7 @@ export function check(workspace: Workspace, inScope: (file: string) => boolean) 
     ...readmeRule(workspace, exists),
     ...importAllowRule(workspace, inScope),
     ...bundleRule(workspace, files, edges),
+    ...testAdmission(workspace, inScope),
     ...edges.flatMap((edge) => edgeRules(workspace, files, edge)),
     ...parseErrors,
   ]

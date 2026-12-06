@@ -128,7 +128,12 @@ function base(): Tree {
     assetModules: [],
     scaffoldReadmes: ["packages/core/src/session/README.md"],
   } as Architecture
-  return { files, architecture, ledger: [] }
+  const admitted: Record<string, string> = { ...files, "turbo.json": json({ tasks: { test: {} } }) }
+  for (const member of modules) {
+    const file = `${member.path}/package.json`
+    admitted[file] = json({ ...JSON.parse(admitted[file]!), scripts: { test: "bun test" } })
+  }
+  return { files: admitted, architecture, ledger: [] }
 }
 
 function fixture(edit: (tree: Tree) => void = () => {}) {

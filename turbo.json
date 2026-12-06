@@ -120,6 +120,11 @@
         "$TURBO_ROOT$/packages/core/test/fixture/monolith-inventory.ts",
         "$TURBO_ROOT$/packages/core/test/fixture/tmpdir.ts",
         "$TURBO_ROOT$/script/check-module-boundaries.ts",
+        "$TURBO_ROOT$/script/check-module-admission.ts",
+        "$TURBO_ROOT$/script/move-relink.ts",
+        "$TURBO_ROOT$/.github/workflows/omni.yml",
+        "$TURBO_ROOT$/native/omni/scripts/ci.mjs",
+        "$TURBO_ROOT$/modules/rag-studio/package.json",
         "$TURBO_ROOT$/script/module-architecture.ts",
         "$TURBO_ROOT$/script/module-architecture.json",
         "$TURBO_ROOT$/script/boundary-ledger.json"
@@ -188,6 +193,10 @@
       "outputs": []
     },
     "@orchestra/protocol#test": {
+      "dependsOn": ["transit"],
+      "outputs": []
+    },
+    "@orchestra/rag-studio#test": {
       "dependsOn": ["transit"],
       "outputs": []
     },

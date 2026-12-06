@@ -13,6 +13,7 @@ export type Package = {
   assetWildcards?: string[]; sourceWildcards?: Record<string, string>; browserSafe?: string[]; platformLibrary?: boolean; aliases?: Record<string, string>
   // Specifier prefixes ("effect", "bun:") the package may import, and every runtime dependency must match. Absent means unrestricted.
   importAllow?: string[]
+  testRunner?: { workflow: string; job: string; entry: string }
   modules?: Module[]; domains?: Record<string, Domain>
 }
 export type Legacy = {
@@ -29,7 +30,7 @@ export type Architecture = {
 type Dependencies = Record<string, string>
 export type Manifest = {
   name?: string; main?: string; exports?: unknown; dependencies?: Dependencies; devDependencies?: Dependencies
-  peerDependencies?: Dependencies; optionalDependencies?: Dependencies; imports?: unknown
+  peerDependencies?: Dependencies; optionalDependencies?: Dependencies; imports?: unknown; scripts?: Record<string, unknown>
 }
 export type Member = { alias: string; name: string; path: string; spec: Package; manifest: Manifest; manifestText: string }
 export type Workspace = ReturnType<typeof loadWorkspace>
@@ -264,6 +265,10 @@ export function decodeArchitecture(value: unknown): Architecture {
     ;["entries", "assetWildcards", "browserSafe", "importAllow"].forEach((field) => spec[field] === undefined || strings(spec[field], `packages.${alias}.${field}`))
     if (spec.sourceWildcards !== undefined)
       strings(Object.entries(object(spec.sourceWildcards, `packages.${alias}.sourceWildcards`)).flat(), `packages.${alias}.sourceWildcards`)
+    if (spec.testRunner !== undefined) {
+      const runner = object(spec.testRunner, `packages.${alias}.testRunner`)
+      strings([runner.workflow, runner.job, runner.entry], `packages.${alias}.testRunner`)
+    }
     Object.entries(spec.domains === undefined ? {} : object(spec.domains, `packages.${alias}.domains`)).forEach(([id, domain]) =>
       strings(object(domain, `packages.${alias}.domains.${id}`).patterns, `packages.${alias}.domains.${id}.patterns`),
     )

@@ -59,7 +59,12 @@
       "status": "canonical",
       "owner": "Omni maintainer",
       "summary": "Node bindings that run processes and terminals with the same tested behavior on every platform.",
-      "exportsPolicy": "none"
+      "exportsPolicy": "none",
+      "testRunner": {
+        "workflow": ".github/workflows/omni.yml",
+        "job": "gate",
+        "entry": "native/omni/scripts/ci.mjs"
+      }
     },
     "llm": {
       "layer": "library",
