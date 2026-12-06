@@ -517,7 +517,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
           state: "checking", source: CHAIN[3], url: sectionURL, manifestId: binding.manifestId,
           requests, counts: {} as Record<string, Record<string, number>>, position,
           openerRetained: false, focusReturned: false, disclosuresPreserved: false,
-          currentFileKeyboardFocus: false,
+          currentFileKeyboardFocus: false, closedByEscape: false, closedByButton: false,
           refresh: { changed: false, restored: false, before: digest(original), after: "", registryDigest },
         }
         receipt.sectionContinuity = regression
@@ -556,6 +556,32 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
           regression.currentFileKeyboardFocus = true
           regression.counts.readCurrent = counts()
 
+          await page.keyboard.press("Escape")
+          await expect(sourcePanel).toHaveCount(0)
+          await expect(page).toHaveURL(sectionURL)
+          await expect(opener).toBeFocused()
+          expect(await originalOpener.evaluate((element) => element.isConnected && document.activeElement === element)).toBe(true)
+          await expect(section).toHaveAttribute("data-section-state", "observed")
+          await expect(chain).toHaveAttribute("open", "")
+          await expect(captured).toHaveAttribute("open", "")
+          await expect(captured.locator("pre")).toHaveText(original.toString("utf8"))
+          await expect(captured.locator("dd code")).toHaveText(digest(original))
+          await expect.poll(() => main.evaluate((element, before) => Math.max(
+            Math.abs(element.scrollTop - before.top), Math.abs(element.scrollLeft - before.left),
+          ), position)).toBeLessThanOrEqual(1)
+          expect(counts()).toEqual(explicitRead)
+          regression.closedByEscape = true
+          regression.counts.escapeClosed = counts()
+
+          await opener.click()
+          await expect(readCurrent).toBeEnabled()
+          await expect(panelHeading).toBeFocused()
+          await expect(section).toHaveAttribute("data-section-state", "observed")
+          await expect(chain).toHaveAttribute("open", "")
+          await expect(captured).toHaveAttribute("open", "")
+          expect(await originalOpener.evaluate((element) => element.isConnected)).toBe(true)
+          expect(counts()).toEqual(explicitRead)
+          regression.counts.reopened = counts()
           await sourcePanel.getByRole("button", { name: "Fechar", exact: true }).click()
           await expect(sourcePanel).toHaveCount(0)
           await expect(page).toHaveURL(sectionURL)
@@ -570,6 +596,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
             Math.abs(element.scrollTop - before.top), Math.abs(element.scrollLeft - before.left),
           ), position)).toBeLessThanOrEqual(1)
           expect(counts()).toEqual(explicitRead)
+          regression.closedByButton = true
           Object.assign(regression, { openerRetained: true, focusReturned: true, disclosuresPreserved: true })
           regression.counts.closed = counts()
 
