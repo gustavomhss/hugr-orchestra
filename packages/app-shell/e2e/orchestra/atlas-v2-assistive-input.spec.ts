@@ -33,7 +33,7 @@ for (const variant of [
       ` })
       const explorer = h.surface("explorer")
       await expect(explorer).toHaveAttribute("data-presentation", "list")
-      const search = explorer.getByRole("textbox", { name: /^Buscar em / })
+      const search = explorer.getByRole("searchbox", { name: "Buscar em atlas", exact: true })
       await expect(search).toBeEditable()
       await search.fill("atlas-route")
       const results = h.surface("explorer-search")
@@ -160,7 +160,8 @@ test("Atlas reduced motion preserves real selection, zoom and focus return @prod
       captures.push(await captureAssistive(page, info, "reduced-motion-return"))
       const report = await motion.evaluate((value) => ({ events: value.events, samples: value.samples, violations: value.violations }))
       expect(report.violations, "No nonessential geometric CSS motion accompanies these interactions under reduce").toEqual([])
-      h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, object: SYNTHETIC.anchor })
+      // Closing clears the route's open object while the reader's origin keeps focus.
+      h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, object: null })
       expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
       h.healthy([])
       completed = true
@@ -199,11 +200,11 @@ test.describe("Atlas touch input", () => {
       expect(environment.maxTouchPoints).toBeGreaterThan(0)
       expect(environment.coarse).toBe(true)
       const observation = await page.evaluateHandle(() => {
-        const events: { type: string; trusted: boolean; pointerType?: string; pointerId?: number;
+        const events: { type: string; trusted: boolean; pointerType?: string; pointerId?: number; isPrimary?: boolean;
           touches?: { id: number; x: number; y: number }[] }[] = []
         const observe = (event: Event) => {
           events.push({ type: event.type, trusted: event.isTrusted,
-            ...(event instanceof PointerEvent ? { pointerType: event.pointerType, pointerId: event.pointerId } : {}),
+            ...(event instanceof PointerEvent ? { pointerType: event.pointerType, pointerId: event.pointerId, isPrimary: event.isPrimary } : {}),
             ...(event instanceof TouchEvent ? { touches: Array.from(event.touches, (touch) => ({ id: touch.identifier, x: touch.clientX, y: touch.clientY })) } : {}) })
         }
         const names = ["pointerdown", "pointermove", "pointerup", "pointercancel", "touchstart", "touchmove", "touchend", "touchcancel", "click"]
@@ -224,7 +225,7 @@ test.describe("Atlas touch input", () => {
         await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap()
         await expect(inspector).toHaveCount(0)
         await expect(selected).toBeFocused()
-        await expect(explorer.getByRole("textbox", { name: /^Buscar em / })).toHaveValue("atlas-route")
+        await expect(explorer.getByRole("searchbox", { name: "Buscar em atlas", exact: true })).toHaveValue("atlas-route")
         await explorer.getByRole("button", { name: "Limpar filtro", exact: true }).tap()
         await expect(results).toHaveCount(0)
         const canvas = explorer.locator(".atv-canvas-scroll")
@@ -263,9 +264,34 @@ test.describe("Atlas touch input", () => {
             .toBeGreaterThan(beforePinch.pageScale * 1.1)
           const afterPinch = await cameraState(canvas)
           states.push({ phase: "after pinch", ...afterPinch })
+          expect(afterPinch.camera.x).toBeCloseTo(beforePinch.camera.x, 6)
+          expect(afterPinch.camera.y).toBeCloseTo(beforePinch.camera.y, 6)
           expect(afterPinch.camera.k).toBeCloseTo(beforePinch.camera.k, 6)
           await expect(page).toHaveURL(identity)
           await expect(inspector).toHaveCount(0)
+          const mapNode = explorer.locator(`.atv-map-positioned-node article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
+          await expect(mapNode).toBeEnabled()
+          states.push({ phase: "before magnified map tap", ...await cameraState(canvas) })
+          // Normal locator actionability may scroll, but never resets page scale or
+          // rewrites the camera. A magnified card that cannot receive the tap fails.
+          await mapNode.tap()
+          await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+          await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+          await expect(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
+          h.identities({ object: SYNTHETIC.anchor, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null })
+          const magnifiedReading = await cameraState(canvas)
+          states.push({ phase: "magnified reader opened", ...magnifiedReading })
+          expect(magnifiedReading.pageScale).toBeGreaterThan(beforePinch.pageScale * 1.1)
+          captures.push(await captureAssistive(page, info, "touch-pinched-reader"))
+          await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap()
+          await expect(inspector).toHaveCount(0)
+          await expect(mapNode).toBeFocused()
+          await expect(page).toHaveURL(identity)
+          h.identities({ object: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null })
+          const magnifiedReturn = await cameraState(canvas)
+          states.push({ phase: "magnified map return", ...magnifiedReturn })
+          expect(magnifiedReturn.pageScale).toBeGreaterThan(beforePinch.pageScale * 1.1)
+          captures.push(await captureAssistive(page, info, "touch-pinched-return"))
           const events = await observation.evaluate((value) => value.events)
           expect(events.some((event) => event.type === "pointerdown" && event.pointerType === "touch" && event.trusted)).toBe(true)
           expect(events.some((event) => event.type === "touchmove" && event.touches?.length === 2 && event.trusted)).toBe(true)

@@ -20,6 +20,9 @@ for (const variant of [
       channel: "chromium",
       headless: false,
       viewport: null,
+      // Keep Playwright Test's Desktop Chrome defaults from injecting emulation
+      // into this real-window context (an explicit key overrides that fixture).
+      deviceScaleFactor: undefined,
       baseURL,
       locale: "pt-BR",
       args: [
