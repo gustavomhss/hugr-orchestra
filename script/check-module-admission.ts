@@ -12,6 +12,8 @@ const object = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : undefined
 const safe = (file: string) => file.length > 0 && !/[\\\x00-\x1f]/.test(file) && !path.posix.isAbsolute(file) &&
   file !== ".." && !file.startsWith("../") && path.posix.normalize(file) === file
+const disabled = (condition: unknown) => condition === false ||
+  (typeof condition === "string" && /^(?:false|\$\{\{\s*false\s*\}\})$/i.test(condition.trim()))
 
 export function testAdmission(workspace: Workspace, inScope: (file: string) => boolean): Finding[] {
   const tests = workspace.files.filter((file) => automatic.test(file) && !/(^|\/)node_modules\//.test(file))
@@ -51,11 +53,11 @@ function runnerError(workspace: Workspace, member: Member): string | undefined {
   try {
     const workflow = object(YAML.parse(readFileSync(path.join(workspace.root, runner.workflow), "utf8")))
     const job = object(object(workflow?.jobs)?.[runner.job])
-    if (!job || !Array.isArray(job.steps) || job.if === false || job.if === "false") return `testRunner job ${runner.job} has no executable steps`
+    if (!job || !Array.isArray(job.steps) || disabled(job.if)) return `testRunner job ${runner.job} has no executable steps`
     const defaults = (value: Record<string, unknown> | undefined) => object(object(value?.defaults)?.run)?.["working-directory"]
     const connected = job.steps.some((value: unknown) => {
       const step = object(value)
-      if (!step || typeof step.run !== "string" || step.if === false || step.if === "false") return false
+      if (!step || typeof step.run !== "string" || disabled(step.if)) return false
       const cwd = step["working-directory"] ?? defaults(job) ?? defaults(workflow) ?? "."
       if (typeof cwd !== "string" || !safe(cwd)) return false
       const command = step.run.trim()

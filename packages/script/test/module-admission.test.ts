@@ -122,6 +122,8 @@ test("Omni admission follows the real workflow command and rejects broken connec
     original.replace("run: node scripts/ci.mjs", "run: echo admitted"),
     original.replace("run: node scripts/ci.mjs", "run: node scripts/missing.mjs"),
     original.replace("working-directory: native/omni", "working-directory: native"),
+    original.replace(/(  gate:\r?\n    if:) [^\r\n]+/, "$1 ${{ false }}"),
+    original.replace("      - name: Gate\n        run:", "      - name: Gate\n        if: ${{ false }}\n        run:"),
   ]) {
     expect(workflow).not.toBe(original)
     put(root, ".github/workflows/omni.yml", workflow)
@@ -143,5 +145,5 @@ test("Omni admission follows the real workflow command and rejects broken connec
   delete architecture.packages.native.testRunner
   put(root, "script/module-architecture.json", json(architecture))
   expect(admission(root).report.new.map((item) => item.specifier).sort()).toEqual(["scripts.test", "turbo:test"])
-  console.log("MODULE_NATIVE_ADMISSION_RECEIPT workflow=.github/workflows/omni.yml job=gate entry=native/omni/scripts/ci.mjs controls=8")
+  console.log("MODULE_NATIVE_ADMISSION_RECEIPT workflow=.github/workflows/omni.yml job=gate entry=native/omni/scripts/ci.mjs controls=10")
 }, 30_000)
