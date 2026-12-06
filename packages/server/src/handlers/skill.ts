@@ -1,6 +1,5 @@
 import { SkillV2 } from "@orchestra/core/skill"
 import { Location } from "@orchestra/core/location"
-import { SkillFile } from "@orchestra/core/skill/file"
 import { ConflictError, InvalidRequestError } from "@orchestra/protocol/errors"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
@@ -43,7 +42,7 @@ export const SkillHandler = HttpApiBuilder.group(Api, "server.skill", (handlers)
     ),
 )
 
-function writeError(error: SkillFile.WriteError) {
+function writeError(error: SkillV2.WriteError) {
   if (error.reason === "conflict") return new ConflictError({ message: error.message, resource: "skill" })
   return new InvalidRequestError({ message: error.message, kind: error.reason })
 }
