@@ -654,6 +654,10 @@
   padding-inline: var(--atmap-inline);
 }
 .atv-explorer[data-presentation="list"] .atv-map-footer { position: relative; }
+.atv-explorer .atv-canvas-scroll[data-presentation="list"] .atv-node-select {
+  /* Native nearest scrolling must clear both the focus ring and fractional edges. */
+  scroll-margin: calc(var(--atv-focus) + var(--atv-tight) + var(--atv-list-divider));
+}
 .atv-explorer[data-presentation="list"] .atv-map-guide > summary {
   justify-content: flex-start;
   text-align: start;
