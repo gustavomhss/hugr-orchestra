@@ -30,6 +30,7 @@ function fixture(native = false) {
   if (native) members.push({ alias: "native", name: "fixture-native", path: "native/omni/bindings/node", kind: "bun", scope: "." })
   const packages = Object.fromEntries(members.map((member) => [member.alias, {
     layer: "foundation", status: "canonical", owner: "fixture", summary: "Admission fixture", exportsPolicy: "none",
+    ...(member.alias === "good" ? { domains: { fixture: { kind: "platform", patterns: ["src/entry.ts"] } } } : {}),
     ...(member.alias === "native" ? { testRunner: JSON.parse(read("script/module-architecture.json")).packages["omni/bindings/node"].testRunner } : {}),
   }]))
   put(root, "package.json", json({ name: "admission-fixture", private: true, packageManager: JSON.parse(read("package.json")).packageManager, workspaces: members.map((member) => member.path) }))
@@ -37,7 +38,8 @@ function fixture(native = false) {
   put(root, "bun.lock", json({ lockfileVersion: 1, configVersion: 1, workspaces: { "": { name: "admission-fixture" }, ...Object.fromEntries(members.map((member) => [member.path, { name: member.name }])) }, packages: {} }))
   put(root, "turbo.json", json({ tasks: { "@fixture/good#test": { outputs: [] }, "@fixture/subject#test": { outputs: [] } } }))
   put(root, "script/module-registry.json", json({ format: 1, modules: members }))
-  put(root, "script/module-architecture.json", json({ format: 1, layers: { foundation: [] }, packages, legacy: [], productEdges: [], relayContainment: { package: "", specifier: "", domains: [] }, logicalModules: [], assetModules: [], scaffoldReadmes: [] }))
+  put(root, "script/module-architecture.json", json({ format: 1, layers: { foundation: [] }, packages, legacy: [], productEdges: [], relayContainment: { package: "good", specifier: "@fixture/subject", domains: ["fixture"] }, logicalModules: [], assetModules: [], scaffoldReadmes: [] }))
+  put(root, "packages/good/src/entry.ts", "export const entry = 1\n")
   put(root, "script/boundary-ledger.json", json({ entries: [] }))
   for (const member of members) {
     put(root, `${member.path}/package.json`, json({ name: member.name, ...(member.alias === "native" ? {} : { scripts: { test: "bun test --timeout 5000" } }) }))
@@ -71,6 +73,12 @@ function admission(root: string) {
   return report
 }
 
+function accepted(root: string) {
+  const report = admission(root)
+  expect(report.code, JSON.stringify(report, null, 2)).toBe(0)
+  expect(report.report.new).toEqual([])
+}
+
 test("the actual Linux libs Turbo graph admits Rag Studio's own command", () => {
   const lane = packageLanes("linux", "ubuntu-24.04").find((lane) => lane.part === "packages-libs")!
   expect("filters" in lane).toBe(true)
@@ -85,7 +93,7 @@ test("the actual Linux libs Turbo graph admits Rag Studio's own command", () => 
 
 test("a green neighbor cannot admit a package whose own command or task is missing", () => {
   const root = fixture()
-  expect(admission(root).code).toBe(0)
+  accepted(root)
   expect(graph(root).tasks.filter((task) => task.command !== "<NONEXISTENT>").map((task) => task.taskId).sort()).toEqual(["@fixture/good#test", "@fixture/subject#test"])
   const good = execute(root, [process.execPath, turbo, "run", "test", "--filter=@fixture/good", "--cache=local:rw", "--no-daemon"])
   expect(good.exitCode).toBe(0)
@@ -105,7 +113,7 @@ test("blank commands and malformed effective tasks fail; a real generic task is 
   }
   put(root, "packages/subject/package.json", json({ name: "@fixture/subject", scripts: { test: "bun test" } }))
   put(root, "turbo.json", json({ tasks: { test: {} } }))
-  expect(admission(root).code).toBe(0)
+  accepted(root)
   put(root, "turbo.json", json({ tasks: { test: [] } }))
   expect(admission(root).report.new.filter((item) => item.specifier === "turbo:test")).toHaveLength(2)
   put(root, "turbo.json", json({ tasks: { test: {}, "@fixture/subject#test": null } }))
@@ -116,7 +124,7 @@ test("Omni admission follows the real workflow command and rejects broken connec
   const root = fixture(true)
   const original = read(".github/workflows/omni.yml")
   expect(original).toContain("run: node scripts/ci.mjs")
-  expect(admission(root).code).toBe(0)
+  accepted(root)
   for (const workflow of [
     original.replace("run: node scripts/ci.mjs", 'run: "# node scripts/ci.mjs"'),
     original.replace("run: node scripts/ci.mjs", "run: echo admitted"),
