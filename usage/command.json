@@ -1,12 +1,1 @@
-{
-  "schemaVersion": 1,
-  "studyId": "atlas-knowledge-20261205-r1",
-  "participantId": "P01",
-  "runId": "47597182724",
-  "runAttempt": "1",
-  "commandId": 2,
-  "taskId": null,
-  "action": "stop",
-  "reason": "Preflight qualification is still pending. Close this unused preparation without starting a participant, preserving the complete K1 task window for a later qualified environment.",
-  "coordinator": true
-}
+{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P01","runId":"47610571800","runAttempt":"1","commandId":1,"taskId":null,"action":"stop","coordinator":true,"reason":"No READY was published after prolonged preparation. Close this unused environment; P01 has not been instantiated or started. Preserve completed P02/P03 originals and prepare a fresh environment on the same qualified source with a full admission window."}
