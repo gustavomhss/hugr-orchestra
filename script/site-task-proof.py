@@ -14,8 +14,9 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site-task-evidence"
 OUT.mkdir(exist_ok=True)
-MODEL = "openrouter/anthropic/claude-haiku-4.5"
-TASK_ID = "hugr-site-debit-01"
+MODEL_ID = "nvidia/nemotron-3-ultra-550b-a55b:free"
+MODEL = f"openrouter/{MODEL_ID}"
+TASK_ID = "hugr-site-debit-02"
 KEY = os.environ.get("OPENROUTER_API_KEY", "")
 FIXTURE_ENV = {"PATH": os.environ["PATH"], "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1"}
 START = time.time()
@@ -29,6 +30,9 @@ RECEIPT = {
     "runID": os.environ.get("GITHUB_RUN_ID"),
     "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
     "requestedModel": MODEL,
+    "priorAttemptRunID": "47683944611",
+    "modelSelection": {"catalogURL": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b%3Afree",
+                       "paidFallback": False},
     "limits": {"liveWallSeconds": 480, "generationMaxTokens": 2048,
                "providerSteps": {"maestro": 12, "backend": 12, "lucy": 8, "archie": 6}},
     "stages": {},
@@ -205,8 +209,8 @@ if __name__ == "__main__":
         "model": MODEL, "default_agent": "maestro", "trusted_projects": [str(project)],
         "agents": {seat: {"model": MODEL, "engine": "orchestra", "steps": steps}
                    for seat, steps in RECEIPT["limits"]["providerSteps"].items()},
-        "providers": {"openrouter": {"models": {"anthropic/claude-haiku-4.5": {
-            "api": {"id": "anthropic/claude-haiku-4.5", "type": "aisdk", "package": "@openrouter/ai-sdk-provider",
+        "providers": {"openrouter": {"models": {MODEL_ID: {
+            "api": {"id": MODEL_ID, "type": "aisdk", "package": "@openrouter/ai-sdk-provider",
                     "settings": {"generation": {"maxTokens": 2048}}}}}}},
         "permissions": [{"action": "bash", "resource": "*", "effect": "deny"},
                         {"action": "bash", "resource": "python -m unittest discover -s tests -v", "effect": "allow"},
@@ -228,8 +232,8 @@ if __name__ == "__main__":
         RECEIPT["status"] = "blocked-runtime-preflight"
         checkpoint()
         return
-    # Listing is non-generative. It checks that the exact model is available in this native runtime.
-    if "anthropic/claude-haiku-4.5" not in catalog:
+    # Listing is non-generative. It checks the exact configured model in this native runtime, not provider availability.
+    if MODEL_ID not in catalog:
         RECEIPT["status"] = "blocked-model-not-listed"
         checkpoint()
         return
