@@ -50,3 +50,29 @@ Matrix, rows FR1–FR3 and columns DP1–DP3: `[X O O; X X O; X X X]`. Order: re
 5. Before merge, require the product tree to equal the qualified integration and recheck target ancestry. Merge the prerequisite first, then the cleanup only after its final union is qualified. No manual-proof execution or acceptance is claimed from this credential-free probe.
 
 Rollback is atomic: revert the consumer and its explicit proof together. The original gate failure then returns honestly; never compensate with an allowlist entry, approval environment or weaker gate. The contract remains as the decision record.
+
+
+## Amendment 1 — CLI dependency ownership
+
+Status: FROZEN by this amendment commit; implementation requires the lead's published release.
+
+The real Linux probe run [47710795128](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47710795128), job `146275732963`, failed with `Cannot find package 'effect'` before readiness: 0 pass, 1 fail. Snapshot `6fd83389675b32d8d81e5c8571925777ddb876b4` has sole parent `53e2c975f9a0a64e811167f6f8667efea5d23508`, tree `e99f19f0bb81ecf3617dd9742f67284a0b68bfbd`, and only the CI request delta. Its Bun 1.3.14 frozen installation, manifest/lock preservation, sandbox prerequisites and Omni binary preparation succeeded. The root package does not declare Effect or Core; the canonical Linux installation did not make Effect available to this root CLI. This is failed qualification, not an accepted readiness result.
+
+Place the repository-only implementation under its existing dependency owner, following the current `script/test-browser.ts` → `packages/core/script/test-browser` pattern. This amendment supersedes only the original prohibition on a compatibility entrypoint and its three-path write-set. The total delivery write-set gains exactly `packages/core/script/site-proof-sandbox.ts`; this amendment's implementation changes only that new file and the root entrypoint. The existing test is unchanged.
+
+| FR | Requirement | DP |
+| --- | --- | --- |
+| FR1 | Resolve imports from their declared dependency owner without changing installation policy or dependency declarations. | Move the full 41-line implementation into `packages/core/script/site-proof-sandbox.ts`, where Effect is declared and Core's existing public self-exports resolve. |
+| FR2 | Preserve the root CLI and its observable behavior. | Keep `script/site-proof-sandbox.ts` as exactly `import "../packages/core/script/site-proof-sandbox"` plus LF; preserve all implementation bytes, process argv, cwd, env, scope and result rules. |
+| FR3 | Prove the correction with the unchanged real probe and global qualification. | Select the same test in fresh Linux CI on the new union; preserve all existing qualification commands, scope and failure assertions. |
+
+Matrix, rows FR1–FR3 and columns DP1–DP3: `[X O O; X X O; X X X]`. Order: establish the CLI's owner, retain its compatible entrypoint, qualify the composed tree. This is one direct repository entrypoint, not a new reusable process adapter, package export, service or loader.
+
+### Exact invariants and completion
+
+- Baseline implementation is the root probe at published `c8546c791e188cbf70ba5678f38b29f568d15979` (tree `1193a7626e3c8c749a9b2450334b8c7bfd809cc4`): 1,830 bytes, SHA-256 `a107705721e5180cc84fc82160a91acf4cfeb38043574bacaacb26098482fc5c`. The new Core script must be byte-identical, mode `100644`; no functional, import or diagnostic-normalization change is authorized.
+- The existing test remains byte-identical: 2,754 bytes, SHA-256 `ce78944459818815015b12812bf34b5e12f3389017d3c1c71d2ae7e6d3c47649`. It still invokes the original root CLI with the same flags and arguments. There are no new fixture shortcuts, mocks, success values, skips or retries.
+- All manifests, locks, catalogs, patches, package exports, setup actions, Bun version/linker/age policy, allowlists, checker/guard source, Core `src/`, native Omni, workflow and immutable manual capture stay byte-identical to the pre-amendment candidate. No `NODE_PATH`, `node_modules` path import, dynamic resolver or new dependency. The installed-tree cache identity changes naturally because a source file moved; do not synthesize or force a cache hit.
+- Core's existing typecheck includes its `script/` tree. Two independent reviewers must verify the exact byte move and one-line entrypoint, then the unchanged real CLI test must execute and pass in Linux with zero skips. Preserve the failed first run as evidence and record the new immutable snapshot separately.
+- Repeat the existing 15-command integration qualification with updated candidate/tree/correction pins only, including the genuine global spawn-import and boundary gates. Require the final product tree to equal the qualified union and recheck target ancestry before merging. Native evidence remains attributed to `c33` with its already required input equality; this change modifies neither native files nor dependency manifests, locks or setup actions.
+- Rollback replaces the root entrypoint with the exact prior implementation and removes the new Core file atomically. The import-resolution failure returns honestly; do not conceal it with a gate exception or installation change.
