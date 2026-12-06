@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T22:20:01.846740+00:00",
+  "scope": "Independent review of attempt04 diagnosis and the exact five-file change hosting the existing journey driver under pinned Node. Product and acceptance scope are not reopened.",
+  "sourceBeforeCorrection": "3047eb8af7c6cecf98dd4bb3d4b39ada7309b29a",
+  "priorReviews": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-implementation.json",
+      "sha256": "dc217d740594549328f5b1a13de1c0a50b9de96a74141a6f392ccbd66f2803ad"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-workflow-fix.json",
+      "sha256": "1100a2f37164ffd9dfa782905a13ceb7ce89f7242a059aa7d4e8def24ea9639d"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-typecheck-fix.json",
+      "sha256": "db95c63eaddc2ee27a585730f72a61123ef004ec6d73b2a4e8e23820f19e6c1f"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-evidence-path-fix.json",
+      "sha256": "e911f57d7c50f139986b2aa79d3ff3efb6704db558b4d31d4be760472b8a4d36"
+    }
+  ],
+  "observedAttempt04": {
+    "runId": 47707861503,
+    "source": "3047eb8af7c6cecf98dd4bb3d4b39ada7309b29a",
+    "tree": "7dbfd43487073969d18addf4998214cbd0078d0e",
+    "conclusion": "failure",
+    "phase": "Playwright CDP attachment before UI actions",
+    "hostRuntime": {
+      "bun": "1.3.14",
+      "nodeInstalled": "24.15.0",
+      "platform": "Linux x64"
+    },
+    "originalFailure": "connectOverCDP timed out at 60000 ms after retrieving the browser WebSocket URL; the call log stops at ws connecting.",
+    "uiActions": 0,
+    "observedAtlasRequests": 0,
+    "rendererInitializedThroughDriver": false,
+    "livenessBeforeFailureCleanup": {
+      "mainPID": 4471,
+      "backendPID": 4591,
+      "bothObservedAlive": true
+    },
+    "secondaryCleanupFailure": "No attached Page was available to invoke normal window.close. The subsequent normal-termination wait timed out; emergency signals are recorded as failure cleanup only.",
+    "gpuQualification": "Late GPU fatal messages occur in the cleanup interval; they are not established as the initiating CDP failure. This fix changes no GPU, sandbox or Electron fuse setting.",
+    "packageEvidence": {
+      "candidateId": "atlas-linux-x64-1.18.27-beta-3047eb8af7c6-47707861503.1",
+      "archiveBytes": 329729167,
+      "archiveSha256": "a4c61551c4165a99efdd7af7132a7e148470d6408dfdec3147bee559c9c9fd03",
+      "manifestSha256": "b90f6aad2ba2f455436fabac8a647dc40d3fc70e52d52966437cce97f36db195",
+      "verificationReported": "exact inventory, byte hashes, modes and symlink targets matched after separate extraction",
+      "qualificationRemains": "pending-independent-review"
+    },
+    "originalEvidence": [
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-04/extracted/_temp/atlas-delivery-evidence/journey.json",
+        "bytes": 4851,
+        "sha256": "a3c389a3d4d63969ec7089c5964712ef4584581f46d09680d747ff36d743147b"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-04/extracted/_temp/atlas-delivery-evidence/launch-1.json",
+        "bytes": 787,
+        "sha256": "59cdcac8ad46f79b0862b677c2d79cffaffd6d7617a89b84006a9bcea1af379c"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-04/extracted/_temp/atlas-delivery-evidence/launch-1-termination.json",
+        "bytes": 4482,
+        "sha256": "6d6108732b762e81b28e1a7005ff7606f05563f13d36227e4ca64e6d9434fb2b"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-04/extracted/_temp/atlas-delivery-evidence/launch-1-emergency.json",
+        "bytes": 5455,
+        "sha256": "b76c1d1a631fc14f8555f64f22c19516094af4b751214fca069abbb0e1efd1be"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-04/extracted/_temp/atlas-delivery-evidence/launch-1-stderr.log",
+        "bytes": 5828,
+        "sha256": "a5f48740fa18584a985e9c889d477afe9db56fcadae9bb2a3e586433d0b22a91"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-04/extracted/_temp/atlas-delivery-evidence/archive-receipt.json",
+        "bytes": 1315,
+        "sha256": "a1094ec93dda5518b3191371f49a64575020ceac7a1fe4786279475b7f6b4fbe"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-04/extracted/_temp/atlas-delivery-evidence/runtime.txt",
+        "bytes": 144,
+        "sha256": "583df804afa18756b7f2815d2ab9a31dd0e2d51b265440ac35c3276a23a6cb60"
+      }
+    ]
+  },
+  "diagnosis": {
+    "status": "INFERENCE_TO_BE_TESTED_IN_CI",
+    "assessment": "The observations are consistent with a Playwright WebSocket transport incompatibility when the driver runs under Bun, and justify changing only the driver host. They do not prove the internal transport cause.",
+    "upstreamEvidence": [
+      {
+        "url": "https://github.com/oven-sh/bun/issues/28450",
+        "observedReport": "Reports connectOverCDP stalling at ws connecting under Bun while the same script works under Node. Report environment is Bun 1.3.10/macOS, not this candidate environment."
+      },
+      {
+        "url": "https://github.com/oven-sh/bun/issues/32526",
+        "observedReport": "Reports Bun 1.3.14/Linux x64 failure and Node 24.15 success, with a post-101 close signature. Our logs do not expose a 101 response, so this is supporting similarity, not an exact protocol trace."
+      }
+    ],
+    "confirmationRequired": "An exact-source CI attempt must report the Node runtime and proceed through CDP attachment. Even successful attachment alone would not qualify the full project journey."
+  },
+  "validatedDelta": [
+    "The existing Bun build/package/product steps remain unchanged. Only the automation driver is bundled as Node-targeted ESM and launched by the already pinned Node 24.15.",
+    "Bun bundles the actual production schema modules with extensionless relative imports; those schemas are not duplicated, removed or weakened. Package dependencies remain external and locked; effect is already declared by apps/desktop and Playwright remains resolved through its existing app-shell anchor.",
+    "The uniquely named driver bundle is generated after guards in the original test/atlas-delivery directory, preserving import.meta.dirname and the createRequire URL anchor. Existing-file and symlink refusal checks protect its outputs; EXIT cleanup targets only the generated driver.",
+    "The generated bytes are copied to the evidence directory and hashed before Node starts. Driver-runtime.json records Node release/version, executable, PID, real entry and bundle hash; assertions reject Bun, require Node 24.15, and compare the executed bundle with its retained copy.",
+    "corpus.ts uses Node spawnSync with the same git command arguments, cwd and isolated Git configuration; stdin is ignored, stdout/stderr remain captured, and process errors, signals and status are checked before returning source bytes.",
+    "Bun.sleep is replaced by node:timers/promises with the same 100 ms polling and 1000 ms failure-cleanup waits.",
+    "CDP timeout, workflow timeout, UI assertions, real source/fact admission, profile/DB isolation, process termination checks, backend hash binding and normal-close requirements remain unchanged.",
+    "No manifest, lockfile, shared action, production source, Electron fuse, launch shell, GPU flag, update feed or guard exception changes are introduced. All previous failed evidence remains retained."
+  ],
+  "reviewedFiles": [
+    {
+      "path": ".github/workflows/atlas-delivery.yml",
+      "bytes": 6644,
+      "sha256": "51d26c09e1bf70c343bc1399afb8b41c55cff094f36bb11957fb9e0a6ba75fca"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/corpus.ts",
+      "bytes": 6784,
+      "sha256": "4e3d3027a3fc1e11d8d799ef226ce14dc63e2f2376b1d5ef0b0757ef30af44c9"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/launch.ts",
+      "bytes": 11469,
+      "sha256": "7b3e065a9358b3cc2e9cdd7da2b355e12bb486c5d552b982f315509639ef8b83"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/launch.process.ts",
+      "bytes": 3152,
+      "sha256": "81a58bbaa391b24a4e0fdd8e995a19b6070292c9717f6839cfa2741852c53f93"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/run.ts",
+      "bytes": 10893,
+      "sha256": "e20d6c47336f2682fcb1f372f32715845e05a44e2a552c68520797a996187dac"
+    }
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "workflowDispatch": false
+  },
+  "qualification": "Approved for the next authorized CI attempt only. Attempt04 remains failed and its archive remains unqualified for use. No Node transport success, real-project journey success, Mac Intel execution or official release result is claimed."
+}

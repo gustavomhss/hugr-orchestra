@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T21:47:55.035862+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "worktree": "/workspace/scratch/64f3ba21c234/atlas-delivery",
+  "checkoutHead": "afae314fb450af65f27ee9aaba27d742f2c22d8b",
+  "productionBaseline": "8e4b0cd98dd894dac5f1130387b5b2dfaf216bd2",
+  "scope": "Independent static review of the complete D1-D7 instrument, packaging, launcher, production startup/API paths, real project, journey and evidence. File hashes bind this proposed patch before publication.",
+  "execution": {
+    "tests": false,
+    "typecheck": false,
+    "build": false,
+    "productLaunch": false,
+    "ciDispatch": false,
+    "runtimeQualification": false
+  },
+  "blockers": [],
+  "resolvedFindings": [
+    "Complete original @atlas/contracts package replaces selected files with missing imports; original external TypeScript base configuration is preserved.",
+    "Controlled T2 acknowledgment now accompanies territory, draft and emit. Native wouldEmit/all-gates assertions remain; exact fact/rev are passed unchanged.",
+    "Graceful shutdown uses existing window.api.runDesktopMenuAction(window.close), then requires normal main exit and termination of observed process identities. CDP disconnect alone is not accepted.",
+    "Early PID/spawn failures now retain startup receipts and log custody. Failure-only cleanup remains distinguishable from a passing close.",
+    "The first process closes on the restored fact. The second must restore that fact before opening source and returning through real UI; ephemeral panel-origin history is not treated as durable.",
+    "Protocol-registration and mutation-observation claims are scoped to measured XDG paths and attached renderer requests; second PID is retained explicitly.",
+    "Profile permissions change only after empty-directory or same-candidate admission, so a refused existing profile is preserved."
+  ],
+  "acceptanceDesign": {
+    "D1": "Actual canonical beta --dir build; source/input/resource hashes; complete archive inventory; separate extraction verified before execution.",
+    "D2": "Allowlisted environment, separate XDG/profile and disk database, no inherited credentials or onboarding/smoke hook; beta/no feed; unchanged builder fuses. Public launcher does not install a desktop entry; native registration attempt remains production behavior in isolated XDG.",
+    "D3": "Complete coherent @atlas/contracts package from the identified merged revision, original bytes/configuration and disposable Git identity. No fabricated backend/index/fact or injected router/storage state.",
+    "D4": "Single production Set up Atlas UI action must report actual install/index success and documents; real SCIP hash, native manifest/catalog, source/consumer edge, selected object, Map/List and source bytes are asserted.",
+    "D5": "Supplied Freshness advisory claim matches status.ts and uses real authenticated admission APIs. Fact/source/current-file distinction, exact identities and return focus are exercised without claiming automatic inference or independent human ratification.",
+    "D6": "Same extracted candidate/profile reopens with no project argument or reseed. PID/birth-tick observation, live bundled CLI hashes, normal termination, identical catalog/fact/store/source bytes and restored project/fact are required.",
+    "D7": "Linux-only workflow with pinned actions, contents:read, exact source, frozen install policy, existing model/Omni inputs, scoped typecheck/guards, zero automatic journey retries, and retained failed-attempt evidence."
+  },
+  "indexRevisionBoundary": {
+    "nativeMeaning": "Available means decoded SCIP; index.sourceRevision remains null and native code-index-source-revision-unavailable limitation is preserved.",
+    "H1H2": "UI indexes at H1; declaration commit creates H2. All original package/config bytes and SCIP bytes remain identical, with separate before/after receipts. The auxiliary commit does not alter the TypeScript inputs, but this is not a native currentness or single-revision attestation."
+  },
+  "limits": [
+    "Approval permits the authorized CI attempt only. No runtime pass, qualified candidate, publication, stable release or merge is established by this receipt.",
+    "Linux x64 beta unpacked evaluation only; no Mac Intel, Windows, signing/notarization or updater-feed qualification. Official release gates remain untouched.",
+    "The real project is the complete @atlas/contracts package, not the whole monorepo or the owner live checkout; initial opening uses the shipped deep link, not the OS picker.",
+    "Production Electron fuse configuration is unchanged. Ubuntu CI host preparation allows unprivileged user namespaces using the existing repository pattern; no --no-sandbox flag is added.",
+    "Request observation begins after CDP/initialization and is not a complete startup trace. Process evidence covers observed descendants; zombie states mean terminated, not reaped.",
+    "Only graceful close/reopen is in scope. Original screenshots/HTTP bodies are retained; credential-bearing raw logs remain private with original/export hashes and redacted public exports."
+  ],
+  "nextGate": "Review exact-source CI typecheck/guards/build/package/journey results and original artifacts before qualifying the candidate for use.",
+  "changedPathsSinceProductionBaseline": [
+    ".github/workflows/atlas-delivery.yml",
+    "apps/desktop/test/atlas-delivery/corpus.ts",
+    "apps/desktop/test/atlas-delivery/evidence.ts",
+    "apps/desktop/test/atlas-delivery/journey.ts",
+    "apps/desktop/test/atlas-delivery/launch.process.ts",
+    "apps/desktop/test/atlas-delivery/launch.profile.ts",
+    "apps/desktop/test/atlas-delivery/launch.sh",
+    "apps/desktop/test/atlas-delivery/launch.shell",
+    "apps/desktop/test/atlas-delivery/launch.ts",
+    "apps/desktop/test/atlas-delivery/package.json",
+    "apps/desktop/test/atlas-delivery/package.manifest.ts",
+    "apps/desktop/test/atlas-delivery/package.ts",
+    "apps/desktop/test/atlas-delivery/playwright.ts",
+    "apps/desktop/test/atlas-delivery/run.ts",
+    "apps/desktop/test/atlas-delivery/tsconfig.json",
+    "docs/guides/atlas-evaluation.md",
+    "docs/specs/atlas-2/execution/DELIVERY-CANDIDATE.md",
+    "docs/specs/atlas-2/execution/evidence/delivery-candidate/contract-review.json"
+  ],
+  "reviewedFiles": [
+    {
+      "path": ".github/workflows/atlas-delivery.yml",
+      "bytes": 5574,
+      "sha256": "9bbae0ae8a5ee0844e7bd25eafd95fe5f2be8154046fd27c31e59911f2d67ddb"
+    },
+    {
+      "path": "docs/guides/atlas-evaluation.md",
+      "bytes": 3573,
+      "sha256": "51d65293c4878590d8cc1ca13de872a9b7887e1a4e1ff716049556b1adcbce12"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/DELIVERY-CANDIDATE.md",
+      "bytes": 4143,
+      "sha256": "4bb15d8dbd27873710537e6b8d5d628b07e7245168abfa5cde39d8ecda88177c"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/corpus.ts",
+      "bytes": 6571,
+      "sha256": "04d547275c896aaf0ff2d39ca2bb64bafb759bbf232766558cabd20acacb19c3"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+      "bytes": 2944,
+      "sha256": "7d8b98dd1e42631039d891a0b7edafda92493b14860f8b324dd5d5540f50f280"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "bytes": 19625,
+      "sha256": "60f1267faad648957f6b381a298d2a15da3411b62cca02e47d05ce43e06e2c48"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/launch.process.ts",
+      "bytes": 3102,
+      "sha256": "245d3baf358d6de67ee61e572844cd3304e0ac1c31b93ab7df86391f4c62354f"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/launch.profile.ts",
+      "bytes": 1394,
+      "sha256": "b5080a566506111a377423eb09a93d28fffe2ea6375ab9a4568e657a2d2c7c89"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/launch.sh",
+      "bytes": 2456,
+      "sha256": "c8d73a4deb7052759ac2e7d02f2b0211e6a01e124b3a4c509679cb5770311b7a"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/launch.shell",
+      "bytes": 149,
+      "sha256": "7afb09bbb42eb726099a51786df7843ff1f2c6abf8847fd8d157eef08a93a756"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/launch.ts",
+      "bytes": 11373,
+      "sha256": "ba96b5a2438559b19c1123224f9c1845c2d38f1c086b829f7fb5d5ed116ae6e5"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/package.json",
+      "bytes": 119,
+      "sha256": "f7225889d04c14efe9208955a2d3050cac549097347648de3f3d9e9bca286321"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/package.manifest.ts",
+      "bytes": 3387,
+      "sha256": "cd4aa7992ca24df5839d00f6987afe741583b6710d205e913acc288c1fd5e8c7"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/package.ts",
+      "bytes": 6836,
+      "sha256": "90959724a376f3ec8b594cd6df3de994d87ebf4ecee530ee52c08d20d858ca9e"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/playwright.ts",
+      "bytes": 573,
+      "sha256": "7da0a870e04e8e18df8c70648e771ad8e0a8e3e82fcd5d29bb6b45cd65f2f04f"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/run.ts",
+      "bytes": 9773,
+      "sha256": "eac10bc2a7997516620a75c890f52f0a7338cd0f9df0783db609b56e033285c7"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/tsconfig.json",
+      "bytes": 281,
+      "sha256": "55459a351236ad7a8ea89d9b64cb566015a5fe4624dbde27b2a6d67a5f0eeaee"
+    }
+  ],
+  "unchangedControls": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "bunfig.toml",
+      "sha256": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "bun.lock",
+      "sha256": "9bb98a9aa70c526803d88e93033eb37a646de0d5dea7590c0b2a76bd7c0dd37f",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "43ceaa0d0832f3a6f39f1ec92f7dd921456e965d7d8fb06b0385d28418a67b36",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "sha256": "c2b2341a8b4db010836d4c9ace50c6aab3a6484898db05c59e7dfc66c40e38cc",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "apps/desktop/electron-builder.config.ts",
+      "sha256": "ddcd9ad81ebe672d0518484e202a38aabf9257cb8d25167d27997cfec393cd7f",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/build.ts",
+      "sha256": "14d2ccacf2e961dd87ef91c02849294b9f052f917c25fae9f184e3a4a5864946",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/unsigned.config.ts",
+      "sha256": "749663bdc75df75d391e8004ffcbf8458fe082a3cbd7e71b2053f10e270eb0d0",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": ".github/actions/omni-binaries/action.yml",
+      "sha256": "e6d6497a7120640230592ede93920cb5f1b194ea416e443ece7f843e42b61369",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": ".github/actions/models-snapshot/action.yml",
+      "sha256": "5e1e49e76b2760a40afb2fa5d03378d3e84d07642d248fd97c9a009c99ef1c80",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "script/godfile.ts",
+      "sha256": "a4e065df5a6c76ba3c00437229dcb696fa572dcf64ded4ab8566eb99116a24f3",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "script/spawn-allowlist.json",
+      "sha256": "2131adbaf9b4d012543c3e5cbd6c112397cb86a876d30ba6b83f1215cf898278",
+      "identicalToProductionBaseline": true
+    },
+    {
+      "path": "script/guards/rules/protected-paths.toml",
+      "sha256": "bcbcfc0e480f91a55bca51ca13c69816b35c105227f253a3a5375d44977817d1",
+      "identicalToProductionBaseline": true
+    }
+  ]
+}
