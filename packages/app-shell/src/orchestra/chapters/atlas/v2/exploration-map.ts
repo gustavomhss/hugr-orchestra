@@ -294,6 +294,24 @@ export function createExplorerMap(input: {
       .every(([x, y]) => element.contains(document.elementFromPoint(x, y)))
   }
 
+  function readableObjectOpener(button: HTMLButtonElement) {
+    if (!button.isConnected || button.disabled || button.closest('[inert], article[data-path-required="true"]')) return false
+    const title = button.querySelector(".atv-node-title strong")
+    if (!title?.textContent?.trim()) return false
+    const range = document.createRange()
+    range.selectNodeContents(title)
+    const fragments = Array.from(range.getClientRects()).filter((rect) => rect.width > 0 && rect.height > 0)
+    const visual = window.visualViewport
+    const left = visual?.offsetLeft ?? 0
+    const top = visual?.offsetTop ?? 0
+    // A manually framed opener can have a clipped edge while its complete
+    // identity remains readable. Keep that camera and require the actual text.
+    return fragments.length > 0 && fragments.every((rect) =>
+      rect.left >= left && rect.right <= left + (visual?.width ?? window.innerWidth)
+      && rect.top >= top && rect.bottom <= top + (visual?.height ?? window.innerHeight)
+      && exposedObjectButton(button, rect))
+  }
+
   function focusInspector() {
     cancelAnimationFrame(focusFrame)
     focusFrame = 0
@@ -673,7 +691,8 @@ export function createExplorerMap(input: {
       const visible = button && visibleElement(button)
       const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
       const opener = restoreOpener && (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected
-        && !origin.closest(".atv-inspector") && visibleElement(origin) ? origin : undefined
+        && !origin.closest(".atv-inspector") && (visibleElement(origin)
+          || (manual && input.presentation() === "map" && button && origin === button && readableObjectOpener(button))) ? origin : undefined
       const fallback = viewport?.isConnected && input.presentation() === "map" ? viewport : root?.querySelector<HTMLInputElement>(".atv-search input")
       const target = (visible ? button : undefined) ?? (id ? undefined : caption) ?? opener ?? fallback
       // The return itself is not a request to reveal the object again. In
