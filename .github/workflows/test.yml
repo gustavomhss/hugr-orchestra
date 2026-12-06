@@ -361,6 +361,10 @@ jobs:
         working-directory: modules/atlas/boundary
         run: bun run check:generated
 
+      - name: Check skill inventory
+        if: matrix.repo_gates && runner.os == 'Linux'
+        run: bun script/skill-inventory.ts --check
+
       - name: Fetch target branch for godfile
         if: matrix.repo_gates
         run: git fetch origin +dev:refs/remotes/origin/dev

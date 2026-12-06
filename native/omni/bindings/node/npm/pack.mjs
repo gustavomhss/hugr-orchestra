@@ -15,7 +15,7 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, w
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { nativePackageName, npmTarballName } from "../npm-names.cjs";
-import { conptyFiles, conptyMode, readConptyArtifact } from "../../../scripts/vendor-conpty.mjs";
+import { conptyFiles, conptyMode, readConptyArtifact } from "./vendor-conpty.mjs";
 
 const nodeDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(nodeDir, "../..");

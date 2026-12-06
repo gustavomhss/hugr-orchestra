@@ -19,7 +19,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { conptyMode, readConptyArtifact, verifyConptyFiles } from "../../../scripts/vendor-conpty.mjs";
+import { conptyMode, readConptyArtifact, verifyConptyFiles } from "./vendor-conpty.mjs";
 import { inspect, validateBinaries, validateRuntimeIdentity } from "./pack.mjs";
 import { nativePackageName, npmTarballName } from "../npm-names.cjs";
 

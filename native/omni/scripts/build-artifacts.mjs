@@ -24,7 +24,7 @@ import { machine } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inspect, PLATFORMS, validateBinaries } from "../bindings/node/npm/pack.mjs";
-import { checkoutSource, conptyFiles, conptyMode, verifyConptyArtifact } from "./vendor-conpty.mjs";
+import { checkoutSource, conptyFiles, conptyMode, verifyConptyArtifact } from "../bindings/node/npm/vendor-conpty.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const target = process.env.CARGO_TARGET_DIR ?? join(root, "target");

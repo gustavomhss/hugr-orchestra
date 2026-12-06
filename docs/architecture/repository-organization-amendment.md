@@ -134,3 +134,41 @@ snapshot delta returns to the lead for review before the scope expands. Record b
 neither a baseline failure nor an interrupted local typecheck permits weakening a required gate.
 
 Rollback restores the helper's original location and URLs together with all three consumer imports atomically.
+
+## A2 — Lucy's guide locators follow the canonical module unit
+
+Status: **FROZEN by the commit that introduces this section.** The guide edit starts only after the lead
+publishes and releases that commit. A1 above and all other organization invariants remain unchanged.
+
+The existing `modules/maestro/coordination/test/v2-guide.test.ts` enumerates units below `apps`, `packages` and
+`modules`. A directory containing only directories is a group whose direct children are units. The Git tree at
+`ac076778f53f2e7cf28a1c57b7d93dda90d2f5e7` contains only `archie`, `backend`, `jimmy`, `lucy` and `team` directories
+under `modules/specialists`. Consequently the relocated Lucy unit is `modules/specialists/lucy`. The intermediate
+guide names `modules/specialists/lucy/skills`, so its `covers` value cannot match the existing unit enumeration and
+the Lucy unit is uncovered. This is a source-inspection finding; no local test result is claimed.
+
+The sole edited source is `modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md`.
+Preserve its mode `100644` and all bytes except these two exact substitutions:
+
+| Locator | Intermediate value | Approved value |
+| --- | --- | --- |
+| Lucy member in `covers` | `modules/specialists/lucy/skills` | `modules/specialists/lucy` |
+| Lucy section heading | ``## `modules/specialists/lucy/skills` `` | ``## `modules/specialists/lucy` `` |
+
+| Guide state | Immutable source / Git blob | Bytes | SHA-256 of exact blob bytes |
+| --- | --- | ---: | --- |
+| Original baseline | Commit `f304b55e13bb44b79217986ac679260420769e91`; blob `ded1689c6a5e6dc435716e8c87a836e33e7ecfc7` | 8163 | `be586cbb626680b77708c7938460995cee44110dda3165f4a36205f3602ca905` |
+| Intermediate W1 guide | Commit `ac076778f53f2e7cf28a1c57b7d93dda90d2f5e7`; blob `a2e6fda6271a7e8944393a9b8d581f507fb530c9` | 8163 | `7ec7b95686ec111d2165d46293d741a96378bfe27d279dce89313b02010ae0ba` |
+| Approved result | Expected blob `20566e9e841f04ea72c8eb616dd7778ba1f7b4f7` | 8149 | `2f40cce892d7d2cb9fabb9f169b32181cb0dae158792242bf98dd0d52e555f31` |
+
+Against the original baseline, the final guide still has exactly four locator substitutions: two occurrences of
+`packages/jimmy-specialist` become `modules/specialists/jimmy`; two occurrences of
+`packages/lucy-specialist/skills` become `modules/specialists/lucy`. All other guide bytes remain identical.
+This refines only the Lucy destinations in W1's approved guide exception. The authored Lucy skills stay at
+`modules/specialists/lucy/skills`; their bodies, source resolver, discovery, grants and packaged payload remain
+unchanged. No unit enumerator, assertion, coverage rule or other test is modified.
+
+Acceptance requires independent exact-byte comparison against both pinned guide blobs and the unchanged
+`v2-guide.test.ts` in Linux CI on the composed candidate. The final Maestro payload digest changes only for this
+approved locator correction; the frozen non-Maestro payload and all other skill bodies stay identical. Rollback
+of A2 restores the intermediate guide blob together with its declared qualification status.

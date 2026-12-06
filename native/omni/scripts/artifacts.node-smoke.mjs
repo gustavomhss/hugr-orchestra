@@ -1,15 +1,85 @@
 // Artifact-gate teeth: fixtures cover malformed/empty inputs; post-build probes mutate actual shipped bytes.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { inspect, PLATFORMS, validateBinaries, validateRuntimeIdentity } from "../bindings/node/npm/pack.mjs";
 import { nativePackageName } from "../bindings/node/npm-names.cjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+for (const [layout, prefix, tree] of [
+  ["repository", "native/omni", "HEAD:native/omni"],
+  ["standalone", "", "HEAD^{tree}"],
+]) test(`ConPTY packaging resolves the same source and stage in the ${layout} layout`, () => {
+  const tmp = mkdtempSync(join(tmpdir(), "omni-conpty-layout-"));
+  const omni = join(tmp, prefix);
+  try {
+    const files = [
+      "bindings/node/npm/vendor-conpty.mjs", "bindings/node/npm/pack.mjs", "bindings/node/npm/verify.mjs",
+      "bindings/node/npm-names.cjs", "scripts/build-artifacts.mjs", "scripts/vendor-conpty.json",
+    ];
+    for (const file of files) {
+      mkdirSync(dirname(join(omni, file)), { recursive: true });
+      copyFileSync(join(root, file), join(omni, file));
+    }
+    const git = (...args) => execFileSync("git", ["-C", tmp, ...args], { encoding: "utf8" }).trim();
+    git("init", "--quiet");
+    git("add", "--", ...files.map((file) => join(prefix, file)));
+    git("-c", "user.name=Omni fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+      "commit", "--quiet", "-m", "packaging source fixture");
+    const source = {
+      headSHA: git("rev-parse", "HEAD"),
+      treeHash: git("rev-parse", "HEAD^{tree}"),
+      omniTreeHash: git("rev-parse", tree),
+    };
+    const pin = JSON.parse(readFileSync(join(omni, "scripts/vendor-conpty.json"), "utf8"));
+    const probe = `
+      import assert from "node:assert/strict";
+      import { join } from "node:path";
+      const helper = await import(process.argv[1]);
+      const pack = await import(process.argv[2]);
+      assert.deepEqual(Object.keys(helper).sort(), [
+        "conptyFiles", "conptyMode", "checkoutSource", "verifyConptyFiles", "verifyConptyArtifact", "readConptyArtifact",
+      ].sort());
+      assert.equal(typeof pack.inspect, "function");
+      assert.deepEqual(helper.checkoutSource(), ${JSON.stringify(source)});
+      assert.deepEqual(helper.conptyFiles, ["conpty.dll", "OpenConsole.exe", ${JSON.stringify(pin.license.name)}]);
+      for (const id of ["win32-x64-msvc", "win32-arm64-msvc"]) {
+        assert.equal(helper.conptyMode(id), true);
+        assert.throws(() => helper.readConptyArtifact(id), {
+          code: "ENOENT", path: join(process.argv[3], "dist", "omni", id, "proof.json"),
+        });
+      }
+      assert.equal(helper.conptyMode("linux-x64-gnu"), false);
+    `;
+    const args = ["--input-type=module", "-e", probe,
+      pathToFileURL(join(omni, "bindings/node/npm/vendor-conpty.mjs")).href,
+      pathToFileURL(join(omni, "bindings/node/npm/pack.mjs")).href, omni];
+    const pass = spawnSync(process.execPath, args, {
+      cwd: tmp, encoding: "utf8", timeout: 10_000, env: { ...process.env, HUGR_PROOF_HEAD: source.headSHA },
+    });
+    assert.equal(pass.status, 0, pass.stderr || String(pass.error));
+    const mismatch = spawnSync(process.execPath, args, {
+      cwd: tmp, encoding: "utf8", timeout: 10_000, env: { ...process.env, HUGR_PROOF_HEAD: "0".repeat(40) },
+    });
+    assert.equal(mismatch.status, 1, mismatch.stderr);
+    assert.match(mismatch.stderr, /checkout is not the current PR head/);
+    for (const [file, usage] of [
+      ["bindings/node/npm/verify.mjs", /usage: node verify\.mjs/],
+      ["scripts/build-artifacts.mjs", /usage: node scripts\/build-artifacts\.mjs/],
+    ]) {
+      const refused = spawnSync(process.execPath, [join(omni, file)], { cwd: tmp, encoding: "utf8", timeout: 10_000 });
+      assert.equal(refused.status, 1, refused.stderr);
+      assert.match(refused.stderr, usage);
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
 
 test("platform schema matches shipped optional dependencies exactly", () => {
   const main = JSON.parse(readFileSync(join(root, "bindings/node/package.json")));
