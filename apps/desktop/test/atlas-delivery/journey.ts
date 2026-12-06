@@ -32,6 +32,8 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
     extensionsClickCompleted: false, extensionsExpandedAfter: null as string | null,
     atlasVisible: false, snapshotWaitRegisteredAt: null as string | null,
     atlasClickCompletedAt: null as string | null, atlasCurrent: null as string | null,
+    preparationDestination: "code-map", codeMapMenuToggleCompleted: false, codeMapVisible: false,
+    codeMapClickCompletedAt: null as string | null, codeMapCurrent: null as string | null, setupVisible: false,
   }
   evidence.actions.push({ generation, name: "open-atlas-navigation", observation: navigation })
   await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
@@ -64,8 +66,22 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
   ])
   const empty = envelope(await evidence.response(emptyReading, "empty-snapshot", generation), corpus)
   assert.deepEqual(empty, { state: "empty" })
+  const destinations = page.locator('[data-atlas-v2="navigation"]')
+  await expect(destinations).toBeVisible()
+  const mapLink = destinations.locator('a[data-atlas-destination="code-map"]')
+  if (!(await mapLink.isVisible())) {
+    await destinations.locator('[data-atlas-nav-toggle]').click()
+    navigation.codeMapMenuToggleCompleted = true
+  }
+  await expect(mapLink).toBeVisible()
+  navigation.codeMapVisible = true
+  await mapLink.click()
+  navigation.codeMapClickCompletedAt = new Date().toISOString()
+  await expect(mapLink).toHaveAttribute("aria-current", "page")
+  navigation.codeMapCurrent = await mapLink.getAttribute("aria-current")
   const setup = page.locator('[data-atlas-v2="setup-workspace"]')
   await expect(setup).toBeVisible()
+  navigation.setupVisible = true
   assert.equal(existsSync(join(corpus.directory, ".atlas")), false)
   await evidence.capture(page, "before-setup", generation)
   // Install, index and the final snapshot are registered before the one UI action.
@@ -249,6 +265,7 @@ export async function reread(page: Page, backend: Connection, corpus: Corpus, ev
   const fact = page.locator(`[data-fact-detail="${binding.fact.key}"]`)
   await expect(fact.getByRole("heading", { level: 2 })).toHaveText(claim)
   await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
+  await expect(page.locator('.comet-splash')).toHaveCount(0)
   await evidence.capture(page, "restored-exact-project-and-fact", 2)
   await fact.getByRole("button", { name: `Open source: ${anchor}`, exact: true }).click()
   await readAndReturn(page, backend, corpus, evidence, binding, 2)

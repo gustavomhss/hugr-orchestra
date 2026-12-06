@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T23:03:23.963536+00:00",
+  "scope": "Independent review of initial Atlas route preconditions, the 17-line instrument-only correction, and reload/restart restoration conditions. No acceptance criterion or production behavior is changed.",
+  "sourceBeforeCorrection": "c7dc9a3303bfea033e2aa90e2d7102c7e3fd6220",
+  "priorReview": {
+    "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-sidebar-navigation-fix.json",
+    "bytes": 9847,
+    "sha256": "ad8dfc6488db7c72609699e8eb70c726722bed5cf25c57f76d839022ca8d9598"
+  },
+  "correctionOfPriorReview": {
+    "reference": "review-sidebar-navigation-fix.json directedNextStepReview",
+    "correction": "The previous directed review confirmed selector existence but did not trace the base-route migration. Its inference that the setup path was ready was incomplete. A configured Genesis corpus is not required for the Library branch to precede setup: knowledgeView alone makes libraryView true.",
+    "reason": "The earlier analysis covered the overview-and-configured-corpus arm of libraryView but omitted the explicit knowledge route produced by migrateAtlasHref. Attempt08 exposes that missed precondition.",
+    "preservation": "The previous receipt and all original attempt evidence are retained unchanged. This additive analysis supersedes the incomplete route-precondition inference."
+  },
+  "observedAttempt08": {
+    "runId": 47712998418,
+    "source": "c7dc9a3303bfea033e2aa90e2d7102c7e3fd6220",
+    "tree": "66af2959c5cd480a4789cdaf9fa4737d6e9dd449",
+    "conclusion": "failure",
+    "navigation": {
+      "splashRemoved": true,
+      "extensionsExpandedBefore": "false",
+      "extensionsClickCompleted": true,
+      "extensionsExpandedAfter": "true",
+      "atlasVisible": true,
+      "snapshotWaitRegisteredAt": "2026-12-06T22:58:19.466Z",
+      "atlasClickCompletedAt": "2026-12-06T22:58:19.571Z",
+      "atlasCurrent": "page"
+    },
+    "emptySnapshot": {
+      "status": 200,
+      "location": {
+        "directory": "/home/runner/work/_temp/real-project-atlas-delivery-profile/packages/contracts",
+        "project": {
+          "id": "d1818c229c952ec093afb99d60585cafc62649d8",
+          "directory": "/home/runner/work/_temp/real-project-atlas-delivery-profile/packages/contracts"
+        }
+      },
+      "data": {
+        "state": "empty"
+      }
+    },
+    "failure": "The setup-workspace visibility assertion found no element for 30000 ms after the original empty snapshot had been retained and decoded.",
+    "originalImage": "1-failure-original-state.png shows Atlas active, Library selected and the Genesis library message that no approved corpus is configured.",
+    "observedAtlasRequests": [
+      {
+        "generation": 1,
+        "method": "GET",
+        "path": "/api/atlas/snapshot",
+        "directory": "/home/runner/work/_temp/real-project-atlas-delivery-profile/packages/contracts",
+        "bodySha256": null
+      },
+      {
+        "generation": 1,
+        "method": "GET",
+        "path": "/api/atlas/review",
+        "directory": "/home/runner/work/_temp/real-project-atlas-delivery-profile/packages/contracts",
+        "bodySha256": null
+      },
+      {
+        "generation": 1,
+        "method": "GET",
+        "path": "/api/atlas/genesis/knowledge",
+        "directory": "/home/runner/work/_temp/real-project-atlas-delivery-profile/packages/contracts",
+        "bodySha256": null
+      }
+    ],
+    "normalClose": {
+      "status": "passed",
+      "action": "window.close via production preload API",
+      "mainExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    "originalEvidence": [
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-08/extracted/_temp/atlas-delivery-evidence/journey.json",
+        "bytes": 8836,
+        "sha256": "68f4f6c3706c06004ac9cedb5b266ec8b0bd988b39e42fd3bc01115990b1f0ed"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-08/extracted/_temp/atlas-delivery-evidence/1-empty-snapshot.response",
+        "bytes": 285,
+        "sha256": "dc9c25c5ddcb582c1e58afd6fb12425d32a43300ff117df9a30e6a48ea8de6f3"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-08/extracted/_temp/atlas-delivery-evidence/1-failure-original-state.png",
+        "bytes": 195554,
+        "sha256": "699e234545d349fd9bb276c5af867f81018b7de702ab9666a893976a624a5bd8"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-08/extracted/_temp/atlas-delivery-evidence/1-runtime-binding.json",
+        "bytes": 1045,
+        "sha256": "06b508be7ce6a3da815293330421c49656e19e474aee9ad630d018862ec36d59"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-08/extracted/_temp/atlas-delivery-evidence/launch-1-termination.json",
+        "bytes": 5270,
+        "sha256": "83457a31b7e32d47dbd01def78654fd28bbccf30b1f270ce24532546bc278f08"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-08/job-146282795532.original.log",
+        "bytes": 490649,
+        "sha256": "01c63dd18a93d166abd021551a608931aebf6e0e9d15b8ecd5e850f3e6c3876b"
+      }
+    ]
+  },
+  "completeRouteAnalysis": {
+    "entry": "Sidebar Atlas navigates to /orchestra/atlas. AtlasPage canonicalization calls migrateAtlasHref, which maps that base path without a query to /orchestra/atlas/explore?experience=2&surface=knowledge&corpus=genesis.",
+    "knowledgeView": "True for explore with surface=knowledge, or explore with no surface and corpus=genesis; it is independent of whether a Genesis corpus is configured.",
+    "libraryView": "knowledgeView OR the separate empty-overview branch with loaded Genesis knowledge.",
+    "renderPrecedence": [
+      "An explicit hostOperation/preparation recovery condition is checked first.",
+      "libraryView with no model or an unusable catalog renders AtlasReadingLibrary before empty-store setup.",
+      "Unavailable-server and memory-without-catalog branches follow.",
+      "controller.state.empty renders AtlasSetupWorkspace only after the preceding branches do not match.",
+      "A valid model renders AtlasWorkspace; a remaining error can expose retry."
+    ],
+    "realNavigationCorrection": "The existing Code map link calls investigationHref with atlasExploreQuery(map): surface becomes map, mapMode becomes map and corpus is cleared. The explicit experience=2 route is retained by canonicalization.",
+    "setupPreconditions": "In this fresh journey the empty native snapshot is already verified, and no recovery, unavailable or memory route is selected. After the real Code map click, both libraryView arms are false; the existing empty-state branch can therefore render the real Set up Atlas control."
+  },
+  "validatedDelta": [
+    "Only journey.ts changes, with 17 added lines and no removals. Original snapshot, setup, native-data and persistence assertions remain.",
+    "After decoding the original HTTP200 empty snapshot, the driver requires Atlas navigation visible, uses the existing Code map link and opens its responsive menu only when needed. It requires a visible link, completed real click and aria-current=page before asserting setup visibility.",
+    "The progressive navigation observation records the intended destination, optional menu action, visible link, completed click, active destination and setup visibility. It does not substitute a route setter or fabricate a response.",
+    "POST install/index waiters, response predicates, original bodies, schema decodes, actor/index/SCIP checks and the single real Set up Atlas action are untouched.",
+    "Generation two adds only the same natural splash-count-zero wait after its existing fact-heading and project-title assertions and before the restored-fact screenshot. Attempt07 showed why those DOM assertions alone do not prove the splash has left.",
+    "There is no Code map navigation on reopen, no forced splash dismissal, no storage or backend mutation, no timeout adjustment and no product change."
+  ],
+  "reloadAndRestoreReview": {
+    "admissionReload": "DesktopMemoryRouter persists each internal route under the windowID and restores it when the renderer reloads. The explicit Code map route survives migrateAtlasHref; only the bare Atlas base is redirected to Library. The original snapshot waiter is still registered before reload.",
+    "normalRestart": "The window registry keeps the last window ID when the last window closes. The same isolated profile supplies the same origin storage and window-bound route; generation two still receives no project argument.",
+    "factRestoration": "The first generation closes after returning from source to the fact. fact and factRead are URL-owned; selectedFact can recover from the current model only when its manifest matches. Existing assertions require identical native manifest, catalog and fact plus the restored fact/project UI before any source click.",
+    "focusBoundary": "Reading-origin maps and DOM focus are ephemeral. Generation two opens source from the restored fact through the real UI, creating its own origin, and then exercises the existing return/focus assertion. No cross-process focus history is invented.",
+    "limit": "These are reviewed source preconditions, not observed successful restart evidence. The next CI must still prove native setup/index, source interaction and both normal terminations."
+  },
+  "reviewedFiles": [
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "bytes": 22154,
+      "sha256": "672583585282d3d8f9eadccca072423d0545738936199a038d71bc0320d602b7"
+    }
+  ],
+  "sourceReferences": [
+    "packages/app-shell/src/orchestra/sidebar.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/state.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+    "apps/desktop/src/renderer/index.tsx",
+    "apps/desktop/src/renderer/boot.tsx",
+    "apps/desktop/src/renderer/splash/comet-splash.tsx",
+    "apps/desktop/src/main/windows.ts",
+    "apps/desktop/src/main/window-registry.ts"
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "workflowDispatch": false
+  },
+  "qualification": "Approved for the next authorized CI attempt only. Attempt08 remains failed and its candidate is not qualified as usable. A passing attempt will require a separate external qualification receipt tied to its exact archive/source/run and D1-D7 evidence; it must not rewrite tested source or CANDIDATE metadata. No Mac Intel or official-release claim is made."
+}
