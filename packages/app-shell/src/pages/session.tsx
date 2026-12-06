@@ -34,7 +34,7 @@ import { createMediaQuery } from "@solid-primitives/media"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { useLocal } from "@/context/local"
 import { selectionFromLines, useFile, type FileSelection, type SelectedLineRange } from "@/context/file"
-import { createStore, unwrap } from "solid-js/store"
+import { createStore } from "solid-js/store"
 import type { SessionReviewLineComment } from "@orchestra/session-ui/session-review"
 import { ResizeHandle } from "@orchestra/ui/resize-handle"
 import { Select } from "@orchestra/ui/select"
@@ -55,7 +55,7 @@ import { DirectoryDataProvider } from "@/pages/directory-layout"
 import { useServerSync } from "@/context/server-sync"
 import { useLanguage } from "@/context/language"
 import { useLayout } from "@/context/layout"
-import { isPromptEqual, usePrompt } from "@/context/prompt"
+import { usePrompt } from "@/context/prompt"
 import { usePlatform } from "@/context/platform"
 import { SDKProvider, useSDK } from "@/context/sdk"
 import { useServerSDK } from "@/context/server-sdk"
@@ -67,14 +67,9 @@ import { PromptInputV2Composer, usePromptInputV2Controller } from "@/components/
 import { useSettingsCommand } from "@/components/settings-dialog"
 import { setCursorPosition } from "@/components/prompt-input/editor-dom"
 import { promptLength } from "@/components/prompt-input/history"
-import { type FollowupDraft, sendFollowupDraft } from "@/components/prompt-input/submit"
-import { createSubmissionOwner } from "@/components/prompt-input/submission-policy"
-import {
-  type QueuedPrompt,
-  createQueuedPromptStore,
-  queuedPromptPayload,
-  queuedPromptSources,
-} from "@/components/prompt-input/queued-prompt"
+import { sendFollowupDraft } from "@/components/prompt-input/submit"
+import { createQueuedPromptStore } from "@/components/prompt-input/queued-prompt"
+import { createSessionActionOwners, createSessionActions } from "@/pages/session/composer/session-actions"
 import {
   createEvidenceComposerActions,
   createPromptInputController,
@@ -102,11 +97,8 @@ import { TerminalPanelV2 } from "@/pages/session/terminal-panel-v2"
 import { useComposerCommands } from "@/pages/session/use-composer-commands"
 import { useSessionCommands } from "@/pages/session/use-session-commands"
 import { useSessionHashScroll } from "@/pages/session/use-session-hash-scroll"
-import { Identifier } from "@/utils/id"
 import { diffs as list } from "@/utils/diffs"
-import { extractPromptFromParts } from "@/utils/prompt"
 import { formatServerError } from "@/utils/server-errors"
-import { modelExecutionReasonKey } from "@/i18n/frontend-recovery"
 import { legacySessionHref, requireServerKey, sessionHref } from "@/utils/session-route"
 import { createSessionOwnership } from "./session/session-ownership"
 import { createSessionLineage } from "./session/session-lineage"
@@ -119,39 +111,12 @@ const OrchestraGovernanceWorkspace = lazy(async () => {
   return { default: module.OrchestraGovernanceWorkspace }
 })
 
-type FollowupItem = QueuedPrompt
-type FollowupEdit = Pick<FollowupItem, "id" | "prompt" | "context">
-const emptyFollowups: FollowupItem[] = []
-
 type ChangeMode = "git" | "branch" | "turn"
 
 const sessionViewState = () => ({
   messageId: undefined as string | undefined,
   mobileTab: "session" as "session" | "changes",
 })
-
-async function runPromptRollbackMutation<T, R>(input: {
-  capturePrompt: () => { current: () => T[]; set: (value: T[]) => void; reset: () => void }
-  optimistic: (prompt: { set: (value: T[]) => void; reset: () => void }) => void
-  request: () => Promise<R>
-  complete: (result: R) => void
-  rollback: () => void
-  fail: (error: unknown) => void
-}) {
-  const prompt = input.capturePrompt()
-  const previous = prompt.current().slice()
-  batch(() => input.optimistic(prompt))
-  await input
-    .request()
-    .then(input.complete)
-    .catch((error) => {
-      batch(() => {
-        input.rollback()
-        prompt.set(previous)
-      })
-      input.fail(error)
-    })
-}
 
 export function SessionPage() {
   return (
@@ -462,66 +427,9 @@ export default function Page() {
 
   const followupOwner = { serverScopeKey: serverSDK().scope, directory: sdk().directory }
   const [followup, setFollowup] = createQueuedPromptStore(followupOwner)
-  const followupBaseOwnership = createSubmissionOwner(() => ({
-    server: serverSDK(),
-    sdk: sdk(),
-    credentials: JSON.stringify(serverSDK().server.http),
-    scope: sdk().scope,
-    directory: sdk().directory,
-    sessionID: params.id,
-    client: sdk().orchestra,
-    api: sdk().api,
-    sessionDirectory: info()?.directory,
-    workspaceID: info()?.workspaceID,
-    active: serverSDK().transportCurrent?.() !== false && sdk().transportCurrent?.() !== false,
-  }))
-  const followupOwnership = createSubmissionOwner(() => ({
-    server: serverSDK(),
-    sdk: sdk(),
-    credentials: JSON.stringify(serverSDK().server.http),
-    scope: sdk().scope,
-    directory: sdk().directory,
-    sessionID: params.id,
-    client: sdk().orchestra,
-    api: sdk().api,
-    sessionDirectory: info()?.directory,
-    workspaceID: info()?.workspaceID,
-    epoch: serverSDK().connectionEpoch?.() ?? 0,
-    policyEpoch: serverSDK().modelExecutionPolicyEpoch?.(),
-    context: local.model.execution.context(),
-    policyVersion: params.id ? (serverSDK().sessionManagement.subagentModelsWriteVersion?.(params.id) ?? 0) : 0,
-  }))
-  const queuedItemOwner = (() => {
-    const entries = new Map<string, { item: QueuedPrompt; fingerprint: string; token: AbortController }>()
-    onCleanup(() => {
-      const tokens = [...entries.values()].map((entry) => entry.token)
-      entries.clear()
-      tokens.forEach((token) => token.abort())
-    })
-    return createMemo(() => {
-      const present = new Set<string>()
-      Object.entries(followup.items).forEach(([sessionID, items]) =>
-        items?.forEach((item) => {
-          const key = JSON.stringify([sessionID, item.id])
-          present.add(key)
-          const fingerprint = JSON.stringify(item)
-          const previous = entries.get(key)
-          if (previous?.item === item && previous.fingerprint === fingerprint) return
-          entries.set(key, { item, fingerprint, token: new AbortController() })
-          previous?.token.abort()
-        }),
-      )
-      entries.forEach((value, key) => {
-        if (!present.has(key)) {
-          entries.delete(key)
-          value.token.abort()
-        }
-      })
-      return entries
-    })
-  })()
+  const sessionActionOwners = createSessionActionOwners({ params, sdk, serverSDK, info, local, followup })
   // Observe intermediate edit/removal generations even when the eventual payload returns to the same text.
-  createComputed(queuedItemOwner)
+  createComputed(sessionActionOwners.queuedItemOwner)
 
   createEffect(() => {
     const key = sessionKey()
@@ -1555,22 +1463,6 @@ export default function Page() {
     ),
   )
 
-  const draft = (id: string) =>
-    extractPromptFromParts(sync().data.part[id] ?? [], {
-      directory: sdk().directory,
-      attachmentName: language.t("common.attachment"),
-    })
-
-  const line = (id: string) => {
-    const text = draft(id)
-      .map((part) => (part.type === "image" ? `[image:${part.filename}]` : part.content))
-      .join("")
-      .replace(/\s+/g, " ")
-      .trim()
-    if (text) return text
-    return `[${language.t("common.attachment")}]`
-  }
-
   const fail = (err: unknown) => {
     showToast({
       variant: "error",
@@ -1579,270 +1471,31 @@ export default function Page() {
     })
   }
 
-  // Text the user typed must survive a revert. A prompt still equal to the reverted message
-  // was put there by the last revert and may be replaced.
-  const typedPrompt = () => {
-    const id = revertMessageID()
-    if (!prompt.dirty()) return false
-    if (!id) return true
-    return !isPromptEqual(prompt.current(), draft(id))
-  }
-
-  const draftKept = () =>
-    showToast({
-      title: language.t("orchestra.chat.revert.draftKept.title"),
-      description: language.t("orchestra.chat.revert.draftKept.description"),
-    })
-
-  const merge = (next: NonNullable<ReturnType<typeof info>>, target = sync()) => target.session.remember(next)
-
-  const roll = (sessionID: string, next: NonNullable<ReturnType<typeof info>>["revert"], target = sync()) => {
-    const session = target.session.get(sessionID)
-    if (!session) return
-    target.session.remember({ ...session, revert: next })
-  }
-
   const busy = (sessionID: string) => sync().data.session_working(sessionID)
 
-  const queuedFollowups = createMemo(() => {
-    const id = params.id
-    if (!id) return emptyFollowups
-    return followup.items[id] ?? emptyFollowups
+  const sessionActions = createSessionActions({
+    params,
+    sdk,
+    serverSDK,
+    info,
+    ownership: sessionActionOwners,
+    followup,
+    setFollowup,
+    sync,
+    serverSync,
+    language,
+    prompt,
+    settings,
+    sessionOwnership,
+    composer,
+    isChildSession,
+    revertMessageID,
+    userMessages,
+    resumeScroll,
+    busy,
+    fail,
+    sendFollowupDraft,
   })
-
-  const editingFollowup = createMemo(() => {
-    const id = params.id
-    if (!id) return
-    return followup.edit[id]
-  })
-
-  const followupMutation = useMutation(() => ({
-    mutationFn: async (input: { sessionID: string; id: string; manual?: boolean }) => {
-      const owner = sessionOwnership.capture()
-      const base = followupBaseOwnership.capture()
-      const binding = followupOwnership.capture()
-      const directorySDK = sdk()
-      const server = serverSDK()
-      const directorySync = sync()
-      const state = serverSync()
-      const sessionID = params.id
-      const directory = info()?.directory ?? directorySDK.directory
-      const workspaceID = info()?.workspaceID
-      const credentials = JSON.stringify(server.server.http)
-      const item = (followup.items[input.sessionID] ?? []).find((entry) => entry.id === input.id)
-      if (!item) return
-      const capturedItem = unwrap(item)
-      const draft = structuredClone(capturedItem)
-      const identity = JSON.stringify([input.sessionID, input.id])
-      const itemOwner = queuedItemOwner().get(identity)?.token
-      if (!itemOwner) return
-      const policyVersion = server.sessionManagement.subagentModelsWriteVersion?.(input.sessionID) ?? 0
-      const baseCurrent = () =>
-        owner.current() &&
-        base.current() &&
-        serverSDK() === server &&
-        sdk().scope === directorySDK.scope &&
-        server.transportCurrent?.() !== false &&
-        directorySDK.transportCurrent?.() !== false &&
-        sdk().directory === directorySDK.directory &&
-        params.id === sessionID &&
-        (info()?.directory ?? directorySDK.directory) === directory &&
-        info()?.workspaceID === workspaceID &&
-        sdk().orchestra === directorySDK.orchestra &&
-        sdk().api === directorySDK.api &&
-        JSON.stringify(server.server.http) === credentials
-      const itemCurrent = () => queuedItemOwner().get(identity)?.token === itemOwner
-      const current = () =>
-        baseCurrent() &&
-        binding.current() &&
-        itemCurrent() &&
-        (server.sessionManagement.subagentModelsWriteVersion?.(input.sessionID) ?? 0) === policyVersion
-
-      if (input.manual) setFollowup("paused", input.sessionID, undefined)
-      setFollowup("failed", input.sessionID, undefined)
-
-      const ok = await sendFollowupDraft({
-        api: directorySDK.api.session,
-        sync: directorySync,
-        serverSync: state,
-        draft,
-        signal: AbortSignal.any([base.signal, binding.signal, itemOwner.signal]),
-        admissionSignal: AbortSignal.any([base.signal, itemOwner.signal]),
-        onUnavailable: (reason) => showToast({ title: language.t(modelExecutionReasonKey(reason)) }),
-        optimisticBusy: item.sessionDirectory === directorySDK.directory,
-        deliberate: input.manual === true,
-        currentSource: {
-          serverScopeKey: directorySDK.scope,
-          directory,
-          workspaceID,
-          sessionID,
-          management: server.sessionManagement,
-          current,
-        },
-      }).catch((err) => {
-        if (current()) setFollowup("failed", input.sessionID, input.id)
-        fail(err)
-        return false
-      })
-      if (ok === false && current()) setFollowup("failed", input.sessionID, input.id)
-      if (!ok) return
-
-      if (!baseCurrent() || !itemCurrent()) return
-      if (draft.source) queuedPromptSources.release(draft.source)
-      if (!baseCurrent() || !itemCurrent()) return
-      setFollowup("items", input.sessionID, (items) => (items ?? []).filter((entry) => entry !== capturedItem))
-      if (input.manual) owner.run(resumeScroll)
-    },
-  }))
-
-  const followupBusy = (sessionID: string) =>
-    followupMutation.isPending && followupMutation.variables?.sessionID === sessionID
-
-  const sendingFollowup = createMemo(() => {
-    const id = params.id
-    if (!id) return
-    if (!followupBusy(id)) return
-    return followupMutation.variables?.id
-  })
-
-  const queueEnabled = createMemo(() => {
-    const id = params.id
-    if (!id) return false
-    return settings.general.followup() === "queue" && busy(id) && !composer.blocked() && !isChildSession()
-  })
-
-  const followupText = (item: FollowupDraft) => {
-    const text = item.prompt
-      .map((part) => {
-        if (part.type === "image") return `[image:${part.filename}]`
-        if (part.type === "file") return `[file:${part.path}]`
-        if (part.type === "agent") return `@${part.name}`
-        return part.content
-      })
-      .join("")
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .find((line) => !!line)
-
-    if (text) return text
-    return `[${language.t("common.attachment")}]`
-  }
-
-  const queueFollowup = (draft: FollowupDraft) => {
-    setFollowup("items", draft.sessionID, (items) => [
-      ...(items ?? []),
-      queuedPromptPayload(draft, Identifier.ascending("message")),
-    ])
-    setFollowup("failed", draft.sessionID, undefined)
-    setFollowup("paused", draft.sessionID, undefined)
-  }
-
-  const followupDock = createMemo(() => queuedFollowups().map((item) => ({ id: item.id, text: followupText(item) })))
-
-  const sendFollowup = (sessionID: string, id: string, opts?: { manual?: boolean }) => {
-    if (sync().session.get(sessionID)?.parentID) return Promise.resolve()
-    const item = (followup.items[sessionID] ?? []).find((entry) => entry.id === id)
-    if (!item) return Promise.resolve()
-    if (followupBusy(sessionID)) return Promise.resolve()
-
-    return followupMutation.mutateAsync({ sessionID, id, manual: opts?.manual })
-  }
-
-  const editFollowup = (id: string) => {
-    const sessionID = params.id
-    if (!sessionID) return
-    if (followupBusy(sessionID)) return
-
-    const item = queuedFollowups().find((entry) => entry.id === id)
-    if (!item) return
-
-    if (item.source) queuedPromptSources.release(item.source)
-    setFollowup("items", sessionID, (items) => (items ?? []).filter((entry) => entry.id !== id))
-    setFollowup("failed", sessionID, (value) => (value === id ? undefined : value))
-    setFollowup("edit", sessionID, {
-      id: item.id,
-      prompt: item.prompt,
-      context: item.context,
-    })
-  }
-
-  const clearFollowupEdit = () => {
-    const id = params.id
-    if (!id) return
-    setFollowup("edit", id, undefined)
-  }
-
-  // A failed interrupt rejects so the revert rolls back and toasts instead of staging over a running turn.
-  const halt = (sessionID: string) => (busy(sessionID) ? sdk().api.session.interrupt({ sessionID }) : Promise.resolve())
-
-  const revertMutation = useMutation(() => ({
-    mutationFn: async (input: { sessionID: string; messageID: string }) => {
-      const session = sdk().api.session
-      const target = sync()
-      const last = target.session.get(input.sessionID)?.revert
-      const value = draft(input.messageID)
-      const keep = typedPrompt()
-      await runPromptRollbackMutation({
-        capturePrompt: prompt.capture,
-        optimistic: (prompt) => {
-          roll(input.sessionID, { messageID: input.messageID }, target)
-          if (!keep) prompt.set(value)
-        },
-        request: () => halt(input.sessionID).then(() => session.revert.stage(input)),
-        complete: () => keep && draftKept(),
-        rollback: () => roll(input.sessionID, last, target),
-        fail,
-      })
-    },
-  }))
-
-  const restoreMutation = useMutation(() => ({
-    mutationFn: async (id: string) => {
-      const sessionID = params.id
-      if (!sessionID) return
-
-      const session = sdk().api.session
-      const target = sync()
-      const index = userMessages().findIndex((item) => item.id === id)
-      if (index < 0) return
-      const next = userMessages()[index + 1]
-      const last = target.session.get(sessionID)?.revert
-      const keep = typedPrompt()
-
-      await runPromptRollbackMutation({
-        capturePrompt: prompt.capture,
-        optimistic: (promptSession) => {
-          roll(sessionID, next ? { messageID: next.id } : undefined, target)
-          if (keep) return
-          if (next) {
-            promptSession.set(draft(next.id))
-            return
-          }
-          promptSession.reset()
-        },
-        request: () =>
-          !next
-            ? halt(sessionID).then(() => session.revert.clear({ sessionID }))
-            : halt(sessionID).then(() => session.revert.stage({ sessionID, messageID: next.id }).then(() => undefined)),
-        complete: () => keep && next && draftKept(),
-        rollback: () => roll(sessionID, last, target),
-        fail,
-      })
-    },
-  }))
-
-  const reverting = createMemo(() => revertMutation.isPending || restoreMutation.isPending)
-  const restoring = createMemo(() => (restoreMutation.isPending ? restoreMutation.variables : undefined))
-
-  const revert = (input: { sessionID: string; messageID: string }) => {
-    if (reverting()) return
-    return revertMutation.mutateAsync(input)
-  }
-
-  const restore = (id: string) => {
-    if (!params.id || reverting()) return
-    return restoreMutation.mutateAsync(id)
-  }
 
   const rolled = createMemo(() => {
     const id = revertMessageID()
@@ -1851,7 +1504,7 @@ export default function Page() {
     if (index < 0) return []
     return userMessages()
       .slice(index)
-      .map((item) => ({ id: item.id, text: line(item.id) }))
+      .map((item) => ({ id: item.id, text: sessionActions.line(item.id) }))
   })
 
   // attachment bytes are embedded as a data URL, so downloading always works;
@@ -1877,22 +1530,22 @@ export default function Page() {
     download()
   }
 
-  const actions = { revert, openAttachment }
+  const actions = { revert: sessionActions.revert, openAttachment }
 
   createEffect(() => {
     const sessionID = params.id
     if (!sessionID) return
 
-    const item = queuedFollowups()[0]
+    const item = sessionActions.queuedFollowups()[0]
     if (!item) return
-    if (followupBusy(sessionID)) return
+    if (sessionActions.followupBusy(sessionID)) return
     if (followup.failed[sessionID] === item.id) return
     if (followup.paused[sessionID]) return
     if (isChildSession()) return
     if (composer.blocked()) return
     if (busy(sessionID)) return
 
-    void sendFollowup(sessionID, item.id)
+    void sessionActions.sendFollowup(sessionID, item.id)
   })
 
   createResizeObserver(
@@ -2123,19 +1776,19 @@ export default function Page() {
             followup: () =>
               params.id && !isChildSession()
                 ? {
-                    items: followupDock(),
-                    sending: sendingFollowup(),
-                    onSend: (id) => void sendFollowup(params.id!, id, { manual: true }),
-                    onEdit: editFollowup,
+                    items: sessionActions.followupDock(),
+                    sending: sessionActions.sendingFollowup(),
+                    onSend: (id) => void sessionActions.sendFollowup(params.id!, id, { manual: true }),
+                    onEdit: sessionActions.editFollowup,
                   }
                 : undefined,
             revert: () =>
               rolled().length > 0
                 ? {
                     items: rolled(),
-                    restoring: restoring(),
-                    disabled: reverting(),
-                    onRestore: restore,
+                    restoring: sessionActions.restoring(),
+                    disabled: sessionActions.reverting(),
+                    onRestore: sessionActions.restore,
                   }
                 : undefined,
             onResponseSubmit: resumeScroll,
@@ -2180,11 +1833,11 @@ export default function Page() {
                 resumeScroll()
               },
               get edit() {
-                return editingFollowup()
+                return sessionActions.editingFollowup()
               },
-              onEditLoaded: clearFollowupEdit,
-              shouldQueue: queueEnabled,
-              onQueue: queueFollowup,
+              onEditLoaded: sessionActions.clearFollowupEdit,
+              shouldQueue: sessionActions.queueEnabled,
+              onQueue: sessionActions.queueFollowup,
               onAbort: () => {
                 const id = params.id
                 if (!id) return
