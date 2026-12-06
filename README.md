@@ -5,6 +5,8 @@
 ![macOS, Windows, Linux](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+Working on the code? Start with the [repository map](docs/architecture/source-paths.md), the [skill catalog](docs/architecture/skills.md), or [build and contribution instructions](CONTRIBUTING.md).
+
 **A team of AI agents for software work, led by one agent you talk to.**
 
 You describe the task to Maestro. Maestro plans it, hands each piece to a specialist agent, checks what comes back and asks you before anything lands. It runs on your machine, in your repository, on your Claude subscription or any of about 30 model providers.

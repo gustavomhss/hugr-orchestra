@@ -15,7 +15,6 @@ packages/app-shell/src/pages/session/orchestra-evidence-fixtures/** -text
 .atlas/**/*.jsonl linguist-generated=true
 # Shipped specialist skills and seat prompts are LF on every platform (F6.6); Windows checkouts must not convert them.
 # All packaged skill-tree text uses LF, including companions; Git leaves detected binary files byte-exact.
-packages/*-specialist/skills/** text=auto eol=lf
 modules/specialists/*/skills/** text=auto eol=lf
 modules/maestro/coordination/src/seats/prompt/*.txt text eol=lf
 # Bundled playbooks ship too; a CRLF checkout breaks their SKILL.md frontmatter.

@@ -63,7 +63,7 @@ describe("native seat framework", () => {
       mcp: [],
     })
     expect(lucy.research).toBeUndefined()
-    expect(Seats.skillSource("lucy")).toBe(path.resolve(import.meta.dirname, "../../../../packages/lucy-specialist/skills"))
+    expect(Seats.skillSource("lucy")).toBe(path.resolve(import.meta.dirname, "../../../../modules/specialists/lucy/skills"))
     // The charter's Forbidden line, item by item.
     const forbidden = /^Forbidden: (.*)\.$/m.exec(lucy.prompt)?.[1]?.split(", ")
     expect(forbidden).toEqual([...lucy.forbiddenActions])
@@ -143,8 +143,8 @@ describe("native seat framework", () => {
     const packageRoot = path.join(tmp.path, "modules/maestro/coordination")
     await fs.mkdir(path.join(packageRoot, "src/seats/prompt"), { recursive: true })
     await fs.mkdir(path.join(packageRoot, "src/seats"), { recursive: true })
-    // Seat skill trees live in packages/, beside modules/ in the real layout.
-    await fs.mkdir(path.join(tmp.path, "packages"), { recursive: true })
+    // Seat skill trees share the modules/specialists/<id>/skills convention.
+    await fs.mkdir(path.join(tmp.path, "modules/specialists"), { recursive: true })
     const index = path.join(packageRoot, "src/seats/index.ts")
     const before = await Bun.file(path.resolve(import.meta.dirname, "../../../../modules/maestro/coordination/src/seats/index.ts")).text()
     await Bun.write(index, before)

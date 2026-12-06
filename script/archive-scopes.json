@@ -6,9 +6,23 @@
     "readers": ["docs/specs/backend-specialist/session-handoff.md", "docs/specs/backend-specialist/contracts/f4-work-result.md"]
   },
   {
-    "path": "packages/jimmy-specialist",
+    "path": "modules/specialists/jimmy",
     "disposition": "retain-runtime",
     "owner": "backend",
     "readers": ["modules/maestro/coordination/src/seats/seat.ts"]
+  },
+  {
+    "path": "docs/specs/atlas-2/execution/evidence",
+    "disposition": "retain-recovery",
+    "owner": "atlas",
+    "readers": ["docs/specs/atlas-2/execution/CURRENT.md", "docs/specs/atlas-2/execution/RESUME.md"],
+    "uncertainty": "Known reader entry points, not an exhaustive consumer inventory. Keep evidence in the source tree until independent recovery, durable retention and reference migration are verified."
+  },
+  {
+    "path": "native/omni/docs/evidence",
+    "disposition": "retain-recovery",
+    "owner": "omni",
+    "readers": ["native/omni/HANDOFF.md", "native/omni/docs/release-publisher.md"],
+    "uncertainty": "Known reader entry points, not an exhaustive consumer inventory. Keep evidence in the source tree until independent recovery, durable retention and reference migration are verified."
   }
 ]

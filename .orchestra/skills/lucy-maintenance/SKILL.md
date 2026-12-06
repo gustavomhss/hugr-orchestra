@@ -1,6 +1,6 @@
 ---
 name: lucy-maintenance
-description: How to change the review seat `lucy`: its seat file and prompt, the review catalog and its id build check, the pure route function, per-Session scope, budgets and how to tune them, the review tools, its skill tree, the tests to run, and the landing protocol for a change that moves the hashes governed validations bind. Use before editing anything under `packages/core/src/review`, `packages/core/src/review-toolkit`, `packages/core/src/session/scope.ts`, `packages/lucy-specialist/skills`, lucy's seat or prompt, or the review fan-out.
+description: How to change the review seat `lucy`: its seat file and prompt, the review catalog and its id build check, the pure route function, per-Session scope, budgets and how to tune them, the review tools, its skill tree, the tests to run, and the landing protocol for a change that moves the hashes governed validations bind. Use before editing anything under `packages/core/src/review`, `packages/core/src/review-toolkit`, `packages/core/src/session/scope.ts`, `modules/specialists/lucy/skills`, lucy's seat or prompt, or the review fan-out.
 ---
 
 # Lucy maintenance
@@ -25,7 +25,7 @@ its §9. What lucy owns and its boundaries: `lucy-ownership`. User guide: `docs/
 | Fan-out | `src/v2/tools/review.ts`, `src/v2/workflow/review-fanout.ts` | The §8.7 sequence; lucy never delegates |
 | Receipt | `src/v2/tools/review-records.ts`, event `maestro.review.received` in `packages/schema/src/maestro-event.ts` | New fields optional on the event, required for `review-v2`; old receipts replay unchanged |
 | Queue | `packages/core/src/board/review-receipts.ts`, `queue.ts` | A stage's newest `FIX_FIRST` or `REJECT` refuses `board_queue` with `ReviewOpen`. A request note with no receipt does not. The PR record lists that verdict |
-| Tree | `packages/lucy-specialist/skills` | See below |
+| Tree | `modules/specialists/lucy/skills` | See below |
 
 ## Catalog and id check
 

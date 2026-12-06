@@ -106,7 +106,7 @@ describe("seat skill packaging", () => {
     expect(() => SeatSkillContent.validate("cold", { [entry]: "\ud800" })).toThrow("Nonlossless UTF-8 seat skill content")
   })
 
-  test.each((["bun", "node"] as const).flatMap((target) => (["backend", "archie", "jimmy"] as const).map((seat) => ({ target, seat }))))(
+  test.each((["bun", "node"] as const).flatMap((target) => (["backend", "archie", "jimmy", "lucy"] as const).map((seat) => ({ target, seat }))))(
     "$target compiled bundle extracts the $seat production files map without authored source", async ({ target, seat }) => {
     await using tmp = await tmpdir()
     const result = await bundle(tmp.path, target, await seatSkillsFiles(), seat)
@@ -159,10 +159,7 @@ describe("seat skill packaging", () => {
     await using tmp = await tmpdir()
     const root = path.resolve(import.meta.dir, "../../../..")
     await Bun.write(path.join(tmp.path, ".gitattributes"), Bun.file(path.join(root, ".gitattributes")))
-    const trees = [
-      ...["cold", "backend"].map((id) => `packages/${id}-specialist/skills/${id}-review`),
-      ...["backend", "archie"].map((id) => `modules/specialists/${id}/skills/${id}-review`),
-    ]
+    const trees = ["cold", "backend", "archie", "jimmy", "lucy"].map((id) => `modules/specialists/${id}/skills/${id}-review`)
     const files = Object.fromEntries(trees.flatMap((tree) => [
       [`${tree}/SKILL.md`, valid],
       [`${tree}/references/notes.md`, "日本語\n"],
