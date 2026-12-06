@@ -1,6 +1,6 @@
 export * as ConfigProviderPlugin from "./provider"
 
-import { define } from "../../plugin/internal"
+import { define } from "../../plugin/definition"
 import { Effect, Option } from "effect"
 import { mergeGenerationOptions, mergeProviderOptions } from "@orchestra/llm"
 import { Config } from "../../config"

@@ -3,7 +3,7 @@ export * as PluginInternal from "./internal"
 import { makeLocationNode } from "../effect/app-node"
 import { httpClient } from "../effect/app-node-platform"
 import type { PluginContext } from "@orchestra/plugin/v2/effect"
-import { Cause, Effect, Layer, Scope } from "effect"
+import { Cause, Effect, Layer } from "effect"
 import { AgentV2 } from "../agent"
 import { Catalog } from "../catalog"
 import { CommandV2 } from "../command"
@@ -31,6 +31,9 @@ import { CommandPlugin } from "./command"
 import { ModelsDevPlugin } from "./models-dev"
 import { ProviderPlugins } from "./provider"
 import { VariantPlugin } from "./variant"
+import type { Plugin } from "./definition"
+
+export { define, type Plugin } from "./definition"
 
 export type Requirements =
   | AgentV2.Service
@@ -48,15 +51,6 @@ export type Requirements =
   | Npm.Service
   | Reference.Service
   | SkillV2.Service
-
-export interface Plugin<R = never> {
-  readonly id: string
-  readonly effect: (context: PluginContext) => Effect.Effect<void, never, R | Scope.Scope>
-}
-
-export function define<R>(plugin: Plugin<R>) {
-  return plugin
-}
 
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
