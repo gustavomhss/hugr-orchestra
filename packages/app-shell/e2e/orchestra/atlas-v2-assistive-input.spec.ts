@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
-import { blankGestureArea, cameraState, captureAssistive, observeListFocusReturn, observeMotion, observeTouchInput, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
+import { blankGestureArea, cameraState, captureAssistive, observeObjectFocusReturn, observeMotion, observeTouchInput, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
 
 test.use({ locale: "pt-BR" })
 test.beforeEach(async ({}, info) => {
@@ -315,7 +315,7 @@ test.describe("Atlas touch input", () => {
           expect(listReading.pageScale).toBeCloseTo(afterPan.pageScale, 6)
           await checkpointEvents("list reader after pan opened")
           captures.push(await captureAssistive(page, info, "touch-pan-list-reader"))
-          const listFocusReturn = await observeListFocusReturn(canvas, SYNTHETIC.anchor)
+          const listFocusReturn = await observeObjectFocusReturn(canvas, SYNTHETIC.anchor, "List")
           try {
             await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap({ timeout: 30_000 })
             await expect(inspector).toHaveCount(0)
@@ -374,11 +374,17 @@ test.describe("Atlas touch input", () => {
           await checkpointEvents("magnified reader opened before close tap")
           expect(magnifiedReading.pageScale).toBeGreaterThan(beforePinch.pageScale * 1.1)
           captures.push(await captureAssistive(page, info, "touch-pinched-reader"))
-          await tapMagnifiedControl(page, inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }),
-            "close magnified reader", nativeTaps)
-          await checkpointEvents("magnified close tap dispatched")
-          await expect(inspector).toHaveCount(0)
-          await expect(mapNode).toBeFocused()
+          const mapFocusReturn = await observeObjectFocusReturn(canvas, SYNTHETIC.anchor, "magnified Map")
+          try {
+            await tapMagnifiedControl(page, inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }),
+              "close magnified reader", nativeTaps)
+            await checkpointEvents("magnified close tap dispatched")
+            await expect(inspector).toHaveCount(0)
+            await expect(mapNode).toBeFocused()
+          } finally {
+            try { states.push({ phase: "magnified map reader focus return", samples: await mapFocusReturn.evaluate((value) => value.stop()) }) }
+            finally { await mapFocusReturn.dispose() }
+          }
           await expect(page).toHaveURL(mapIdentity)
           h.identities({ object: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null, mapMode: "map" })
           const magnifiedReturn = await cameraState(canvas)

@@ -135,8 +135,8 @@ export function cameraState(canvas: Locator) {
   })
 }
 
-export function observeListFocusReturn(canvas: Locator, objectId: string) {
-  return canvas.evaluateHandle((element, id) => {
+export function observeObjectFocusReturn(canvas: Locator, objectId: string, label: string) {
+  return canvas.evaluateHandle((element, { id, label }) => {
     const explorer = element.closest<HTMLElement>('[data-atlas-v2="explorer"]')
     const describe = (target: Element | null) => {
       if (!target) return null
@@ -145,6 +145,7 @@ export function observeListFocusReturn(canvas: Locator, objectId: string) {
         nodeId: target.closest("[data-node-id]")?.getAttribute("data-node-id"), connected: target.isConnected,
         inert: !!target.closest("[inert]"), box: target.getBoundingClientRect().toJSON(),
         clientWidth: target.clientWidth, clientHeight: target.clientHeight,
+        clientLeft: target.clientLeft, clientTop: target.clientTop,
         scrollTop: target.scrollTop, scrollLeft: target.scrollLeft,
         overflowX: style.overflowX, overflowY: style.overflowY,
         display: style.display, visibility: style.visibility }
@@ -152,30 +153,57 @@ export function observeListFocusReturn(canvas: Locator, objectId: string) {
     const snapshot = (phase: string, event?: Event) => {
       const viewport = explorer?.querySelector<HTMLElement>(".atv-canvas-scroll") ?? null
       const button = viewport?.querySelector<HTMLElement>(`article[data-node-id="${CSS.escape(id)}"] button.atv-node-select`) ?? null
+      const box = button?.getBoundingClientRect()
+      const title = button?.querySelector(".atv-node-title strong")
+      const titleRange = document.createRange()
+      if (title) titleRange.selectNodeContents(title)
+      const titleRects = title ? Array.from(titleRange.getClientRects(), (rect) => rect.toJSON()) : []
       const clippingAncestors: ReturnType<typeof describe>[] = []
       for (let parent = button?.parentElement; parent; parent = parent.parentElement) {
         const style = getComputedStyle(parent)
         if (parent === viewport || parent.hasAttribute("inert") || /auto|scroll|hidden|clip/.test(style.overflowX + " " + style.overflowY))
           clippingAncestors.push(describe(parent))
       }
+      const visual = { left: visualViewport?.offsetLeft ?? 0, top: visualViewport?.offsetTop ?? 0,
+        width: visualViewport?.width ?? innerWidth, height: visualViewport?.height ?? innerHeight }
+      const hits = box?.width && box.height ? [
+        { name: "center", x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 },
+        { name: "left", x: box.left + Math.min(2, box.width / 2), y: (box.top + box.bottom) / 2 },
+        { name: "right", x: box.right - Math.min(2, box.width / 2), y: (box.top + box.bottom) / 2 },
+        { name: "top", x: (box.left + box.right) / 2, y: box.top + Math.min(2, box.height / 2) },
+        { name: "bottom", x: (box.left + box.right) / 2, y: box.bottom - Math.min(2, box.height / 2) },
+      ].map((point) => {
+        const hit = document.elementFromPoint(point.x, point.y)
+        return { ...point, hit: describe(hit), matchesDesired: !!hit && !!button?.contains(hit),
+          insideVisualViewport: point.x >= visual.left && point.x <= visual.left + visual.width
+            && point.y >= visual.top && point.y <= visual.top + visual.height }
+      }) : []
+      const overlays = Array.from(explorer?.querySelectorAll<HTMLElement>(
+        ".atv-explorer-bar, .atv-map-toolbar, .atv-map-pagination, .atv-map-controls, .atv-map-camera, .atv-map-footer, .atv-inspector, .atv-reader-entry:focus-visible, .atv-map-guide[open] .atv-map-guide-content",
+      ) ?? [], (overlay) => {
+        const rect = overlay.getBoundingClientRect()
+        return { ...describe(overlay), containsDesired: !!button && overlay.contains(button),
+          overlapsDesired: !!box && rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top }
+      })
       return { phase, observedAt: performance.now(), eventTimeStamp: event?.timeStamp, trusted: event?.isTrusted,
         target: describe(event?.target instanceof Element ? event.target : null), active: describe(document.activeElement),
-        desired: describe(button), viewport: describe(viewport), clippingAncestors,
+        desired: describe(button), title: title?.textContent, titleRects,
+        viewport: describe(viewport), clippingAncestors, hits, overlays,
         presentation: explorer?.dataset.presentation, readingLayout: explorer?.dataset.readingLayout,
         ready: viewport?.dataset.ready, inspectorPresent: !!explorer?.querySelector('[data-atlas-v2="inspector"]'),
-        window: { width: innerWidth, height: innerHeight, scale: visualViewport?.scale } }
+        window: { width: innerWidth, height: innerHeight, scale: visualViewport?.scale, visual } }
     }
-    const samples = [snapshot("before List reader close")]
+    const samples = [snapshot("before " + label + " reader close")]
     const observe = (event: Event) => samples.push(snapshot("focusin", event))
     // Record the destination after the product selects it. This listener only
     // reads geometry; it does not focus, scroll, cancel events or wait for layout.
     document.addEventListener("focusin", observe, { capture: true, passive: true })
     return { stop() {
       document.removeEventListener("focusin", observe, true)
-      samples.push(snapshot("after List return assertion"))
+      samples.push(snapshot("after " + label + " return assertion"))
       return samples
     } }
-  }, objectId)
+  }, { id: objectId, label })
 }
 
 export function observeTouchInput(page: Page) {
@@ -224,7 +252,7 @@ export function observeTouchInput(page: Page) {
     const events: ReturnType<typeof snapshot>[] = []
     const microtaskScheduled = new WeakSet<Event>()
     const names = ["pointerdown", "pointermove", "pointerup", "pointercancel", "gotpointercapture", "lostpointercapture",
-      "touchstart", "touchmove", "touchend", "touchcancel", "mousedown", "mouseup", "click"]
+      "touchstart", "touchmove", "touchend", "touchcancel", "mousedown", "mouseup", "click", "focusin"]
     const listeners = [
       { target: window, capture: true, stage: "window-capture" },
       { target: document, capture: true, stage: "document-capture" },
