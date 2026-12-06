@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       execute_native_attempt:
-        description: Explicitly authorize one new paid native attempt after reviewing the prior stopped attempt
+        description: Explicitly authorize one new finite native attempt after reviewing the prior stopped attempt
         type: boolean
         required: true
         default: false
