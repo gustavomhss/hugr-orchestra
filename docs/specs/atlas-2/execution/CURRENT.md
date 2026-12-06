@@ -1,5 +1,48 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Continuidade de cebola — conhecimento e jornadas assistivas — 2026-12-06
+
+O aceite visual da entrega Cartografia com leitor, as dez tentativas originais
+T1/T2 (**4/5 em cada tarefa**) e seus limites permanecem nos registros abaixo.
+A [jornada K1](UX-KNOWLEDGE-LIVE.md) concluiu **5/5 primeiras tentativas**, com
+nove critérios por agente, e as correções de clareza entre fonte registrada e
+arquivo atual, além de Biblioteca → Fatos, foram integradas pela
+[PR #1889](https://github.com/gustavomhss/hugr-orchestra/pull/1889), em
+`a046b53a1b6ddb56085bf7e16262dbfed2abaa99`.
+
+O [marco de qualificação assistiva](UX-ASSISTIVE-LIVE.md) é a
+[tentativa 14](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47697143435),
+fonte `606a14716e4f3776fb63cb33c28b8ccfeedec679`, árvore
+`bc54c4d4c589e471673c36bcb5eefec1b038ae0d`: **7/7 casos**, zero skip, zero flaky
+e zero retry, com typecheck aprovado. Os dois zooms nativos, os dois espaçamentos,
+movimento reduzido, Orca com 13 checkpoints e o percurso completo de toque passaram
+nessa fonte. A Lista devolveu o foco ao mesmo arquivo; após retornar ao Mapa,
+a pinça, a leitura ampliada e o fechamento também devolveram o foco ao mesmo
+objeto, preservando câmera (−627, 127, 1) e escala nativa aproximada 1,28.
+
+O [registro assistivo](UX-ASSISTIVE-LIVE.md) preserva as quatorze tentativas,
+incluindo as falhas anteriores de retorno à Lista e ao Mapa. A tentativa 13
+mediu o título completo visível e a borda do botão parcialmente fora do mapa;
+a correção de 14 limita o retorno à origem real retida e legível, sem deslocar
+a câmera manual. O gesto rápido com inércia mantém seu resultado negativo:
+a modalidade qualificada é o pan deliberado com parada, seguido do primeiro toque.
+
+A [PR #1891](https://github.com/gustavomhss/hugr-orchestra/pull/1891), branch
+`atlas-assistive`, acompanha a integração e seu commit efetivo. O marco acima
+identifica a fonte executada e conserva sua validade como registro após o fechamento;
+ele não antecipa um merge. A preparação incorpora a evolução de `dev` para
+`6044861b622c1e498309ef592e4ae5566dac98fe`, com somente três arquivos externos ao
+Atlas (`site-task-proof.yml` e os dois arquivos de godfile da PR #1894).
+Produto e instrumento Atlas permanecem idênticos ao marco 14. A execução do
+fechamento e seus guards são acompanhados na PR, sem passe antecipado.
+
+Esta retomada recupera o relatório local que ainda não estava publicado junto
+à fonte executada; o histórico de cada tentativa permanece atribuído ao SHA
+original. Os três estudos mantêm seus critérios e fontes. Não há nova exigência
+de participantes humanos, reabertura de C05/performance, release, deploy ou
+qualificação da instância Desktop instalada. O trabalho concorrente de
+reorganização do repositório na PR #1893 tem escopo independente.
+
 ## Aceite visual e continuidade de usabilidade — 2026-12-05
 
 Gustavo concedeu o **aceite visual da entrega Cartografia com leitor**:

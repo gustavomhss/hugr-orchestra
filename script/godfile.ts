@@ -26,7 +26,7 @@ export type Report = {
 }
 
 function git(cwd: string, args: string[]) {
-  return execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  return execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 })
 }
 
 function sourceFile(file: string) {
