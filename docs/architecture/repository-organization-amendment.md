@@ -377,3 +377,182 @@ The existing Omni service workflow's Change guards step does not inject approval
 A5 as a new protected-path diff to the organization PR. After authorized review and acceptance of the prerequisite
 PR, integrate it through ancestry before final organization qualification. Do not change a workflow or rule to
 route around this dependency. A3 and A4 may proceed independently while that review is pending.
+
+## A6 — separate the checkout dependency graph from the npm distribution manifest
+
+Status: **FROZEN by the introducing commit; implementation awaits the lead's published release.** This is a bounded ownership correction under W6, not a
+package release. The source is the clean integration preview
+`bd71ae80393e94f2f1df3d6f7c8d93013a6000d3`, tree `2618f401f8fa9b780178084c37016422fac26548`, with parents
+`f50920c2e2b3b90905d9852c2c0c838e47ebc551` and `8e4b0cd98dd894dac5f1130387b5b2dfaf216bd2`.
+
+### Observed problem and scope
+
+The root explicitly owns `native/omni/bindings/node` as a workspace. Core and Desktop depend on its
+`workspace:*` identity. Its current manifest also declares the eight public native optional packages at `0.1.0`;
+`bun.lock` mirrors those declarations without resolved package entries for them. Thus installing the source
+workspace asks the registry for distribution binaries, even though the canonical CI action builds/restores the
+owned Cargo binaries and Core configures that exact addon/supervisor pair before importing the binding.
+
+Six preview qualifications stopped in Setup Bun before their tests. Example: run `47701610791`, job
+`146246697703`, Bun `1.3.14` (`0d9b296a`), `--frozen-lockfile`, eight minimum-release-age errors. Primary npm
+metadata places all eight publications before both the earlier passing install and these failures. The exact
+cause of the observed 23-versus-35 resolutions is unproved. At that Bun revision, the cached exact-version
+minimum-age branch logs the observed error without the optional-dependency handling used by another resolution
+branch; this explains a feasible failure path, not the missing original cache history.
+
+Keep Bun, minimum-release-age policy and the canonical install action unchanged. The correction makes source
+ownership explicit; it does not admit newer third-party packages. A version upgrade, allowlist, optional-omit
+flag, altered registry/clock or artificially prepared cache would not establish this ownership boundary.
+
+### Frozen inputs
+
+The first nine rows are existing write-set inputs. The new public manifest must be a byte-for-byte copy of the
+first row, mode `100644`, Git blob `c7429eec3a06fe0b5c7fc39cdc78fe03864c9d36`, before any packaging occurs.
+
+| Path | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `native/omni/bindings/node/package.json` | 1322 | `5d9c26a8559231016a37e2fe46ac98544909bf7ea505c0e25e95822b8725ad17` |
+| `bun.lock` | 498465 | `9bb98a9aa70c526803d88e93033eb37a646de0d5dea7590c0b2a76bd7c0dd37f` |
+| `native/omni/bindings/node/npm/pack.mjs` | 13148 | `6e9962e3138c3bc745cb962380132e53d96ead81f3a65570392e542d4802c2fa` |
+| `native/omni/scripts/artifacts.node-smoke.mjs` | 10172 | `3803da67fb5e6ae4ef47553632c32af0207d6a90bdc233bbf8b44df333f8f055` |
+| `native/omni/scripts/registry-preflight.mjs` | 4265 | `8ae9becf4b5a0534b45cb2a6910520175b3ed17637985d74323f3bbcae33694e` |
+| `native/omni/bindings/node/npm/README.md` | 17563 | `bb06428256035f3756a5223f2925b68ebfeec293ddfc0f360baa67dafff52b2c` |
+| `native/omni/RELEASING.md` | 15884 | `05d767add9feed65ad97294e6b97eaaf2fd69ae7f0820647a768e5dddc09a883` |
+| `native/omni/skills/omni-release/SKILL.md` | 7962 | `3d7e44176598f5407ec43385710a7c49ea283b2bacd0f8b800167c2abade99e3` |
+| `native/omni/skills/omni-release/references/new-target.md` | 2961 | `a95c53273447adcf846a554e6ac34e95df0fd354a9b740dc5b1aa48f306890d5` |
+
+The independent public golden is the real POSIX artifact `16008173161` from release run `47697949075`, attempt 2,
+head `f50920c2e2b3b90905d9852c2c0c838e47ebc551`. Its ZIP SHA-256 is
+`8c20fb2375bceb5fd627f3a0c6e1c8cd4a2dc7cfc62211b57b8618c0bd5207a3`; main tarball
+`dist/npm/tarballs/hugr-omni-0.1.0.tgz` SHA-256 is
+`be88dc829af07065457ad514c1491ac31bfd7f180cd803eb8eedfa7acf01aee4`.
+It has exactly 16 regular members. Its `package/package.json` is 1,437 bytes, mode `0644`, SHA-256
+`a85fbd2f778007c1d4e9e05458e4652b656800a9b3131d12739a9656a67ec18f`.
+The complete member commitment is `930bb875d9c018a7daf45ab5c09c91c467d60f3b0b76176a407023bf1c8960f9`:
+for each member sorted by path, concatenate `path NUL octal-mode NUL sha256(content) NUL decimal-size LF`,
+with modes spelled `0o644` or `0o755`, then SHA-256 the UTF-8 bytes. Reconstruct and compare the full sets from
+the retained ZIP; do not accept a manifest that omits extra members. This is an external acceptance reference for
+this candidate, not a permanent test that prevents a future authorized version change.
+
+### Functional independence and order
+
+| Functional requirement | Design parameter |
+| --- | --- |
+| FR1: installing the owned workspace does not resolve its own published native binaries | DP1: private checkout manifest and matching lock workspace entry, retaining the local package identity. |
+| FR2: the public package keeps every existing field and all eight native optional dependencies | DP2: byte-preserved public manifest in `npm/package.json`, with one lazy packer validation of checkout/public coherence and the independent platform-matrix assertion. |
+| FR3: release preparation and receipts observe the correct manifest without changing source provenance | DP3: retarget public-registry observation and contributor instructions; keep source and installed hashes tied to their actual bytes. |
+| FR4: acceptance observes both real installation paths and the exact public payload | DP4: producer mutation controls, real canonical packaging/install evidence and independent golden comparison on the composed candidate. |
+
+| | DP1 | DP2 | DP3 | DP4 |
+| --- | --- | --- | --- | --- |
+| FR1 | X | O | O | O |
+| FR2 | X | X | O | O |
+| FR3 | X | X | X | O |
+| FR4 | X | X | X | X |
+
+This lower-triangular design requires DP1 → DP2 → DP3 → DP4. Checkout and distribution metadata must land as
+one atomic change. The literal public dependency map stays independent of `PLATFORMS`/`nativePackageName`;
+do not generate the map from the same table that validates it. The public `package.json` retains future coverage
+by the existing `**/package.json` dependency rules. No gate or rule is rewritten to accommodate the split.
+
+### Complete write-set and preservation contract
+
+Exactly ten implementation paths are authorized: the nine existing rows above plus
+`native/omni/bindings/node/npm/package.json`. Existing A1–A5 documents and the original baseline stay immutable;
+this section is appended to the amendment before implementation.
+
+1. **Checkout manifest and lock.** In `bindings/node/package.json`, remove only `optionalDependencies` and add
+   `private: true`; preserve all other fields and values, including name/version/type/main/types/bin/files/engines.
+   The root workspace list and both `workspace:*` dependencies remain unchanged. In root `bun.lock`, remove only
+   that workspace's eight optional declarations and their now-empty field. No other workspace, resolved package,
+   integrity, version, override, catalog, patch, trusted-dependency or package-manager input changes. Do not run
+   an updating install to make an unrelated resolution appear in this diff. The existing manifest/lock validator
+   and a real frozen install must accept the committed pair without altering either file.
+2. **Public manifest and packer.** Copy the old public manifest to `bindings/node/npm/package.json` exactly.
+   Reuse `pack.mjs` for a small lazy exported reader/validator: require checkout `private === true`, no checkout
+   optional dependencies and no lifecycle scripts; remove only `private`, reinsert the public literal optionals,
+   and assert complete equality with the public manifest. The public manifest itself must have no `private` or
+   scripts field. Keep the existing independent assertion of all eight names and exact versions against
+   `PLATFORMS` and `nativePackageName`. Missing/extra entries, wrong versions, metadata drift or unexpected fields
+   fail closed. No new manifest reads or pack execution occur merely from importing the pack module. Use the validated public
+   object in the existing CLI; preserve argument handling, binary checks, target selection, license augmentation,
+   file selection, executable modes, `npm pack` staging and failure propagation. The public template's type is the
+   same CommonJS type previously inherited in this folder; tooling remains `.mjs`, and npm executes in its staged
+   package directory. It is not a new workspace and receives no lock workspace entry.
+3. **Readers and provenance.** `registry-preflight.mjs` reads `bindings/node/npm/package.json` for the same nine
+   names, candidate version and `manifestSha256`; add an explicit relative `manifestPath` to describe those bytes.
+   Network behavior, age/publisher observations, completeness rules and status semantics stay unchanged. The old
+   public bytes are identical, so the manifest hash remains the same at this version. `serviceContext` continues
+   hashing the real checkout `bindings/node/package.json`: that field already records source provenance, while
+   K9/SDK independently record the installed package and tarballs. Do not reinterpret or edit historical receipts.
+   `sdk-ci.mjs`, `readme-check/service.mjs`, workflows reading name/version and all receipt validators stay unchanged.
+4. **Documentation.** In npm README, explain checkout ownership, the private source manifest and the canonical
+   `node bindings/node/npm/pack.mjs` staging path. In RELEASING, release SKILL and new-target reference, retarget only
+   the current version/optional-dependency maintenance instructions and coherence requirement. Preserve historical
+   claims, receipts, publication authority, platform matrix and source snippets. The public binding README is
+   byte-identical. These narrow release-skill instructions are the only additional skill-body exception in A6;
+   no skill location, metadata, discovery, runtime payload or catalog membership changes.
+5. **Regression controls.** Extend only `scripts/artifacts.node-smoke.mjs`, preserving all existing cases and their
+   assertions. Exercise the actual lazy reader and pack command from both repository and standalone temporary
+   layouts. Assert the public template is the dependency owner, the checkout is private and has no optional map,
+   and the existing independent eight-platform schema still matches. Mutate copied real inputs to prove missing
+   public manifest, missing/extra/wrong-version optional entries, workspace/public metadata mismatch, a nonprivate
+   checkout and lifecycle-script introduction all fail. A real `--main-only` pack must expose the expected staged
+   manifest with no private/scripts field, exact files and execute bits. Keep outputs in external temporary
+   directories and preserve their cleanup. No mocked package manager, alternate packer or copied production
+   validation is an acceptance oracle; code files remain at most 400 physical lines.
+
+### Deliberate checkout change and preserved public behavior
+
+A source-directory install no longer downloads public native packages. A clean source checkout needs its owned
+Cargo artifacts or the existing explicit configuration/environment paths; the documented build and source CLI
+recipes remain unchanged. Core still resolves/configures its pair before loading the binding. The loader's full
+precedence, errors, lazy behavior and installed-package fallback stay byte-identical, including use of an already
+installed matching platform package by a direct binding consumer.
+
+Raw `npm pack` in `bindings/node` can still produce a private checkout archive; it no longer represents the public
+distribution manifest. `private: true` prevents accidental publication, not packing. Current documented public
+packaging already uses `npm/pack.mjs`, and published consumers install its tarballs or registry package. Do not
+claim equivalence for automatic registry downloads from a raw source-directory install. The standalone mirror
+retains the same source paths, Cargo fallback and canonical pack command. No npm package is published by A6.
+
+Rust sources, Cargo manifests/lock/toolchain, runtime `index.js`, `index.d.ts`, `npm-names.cjs`, all CLI bytes,
+public README, native platform schema, `verify.mjs`, source/installed acceptance runners, dependency age policy,
+Bun version, CI actions/workflows/cache settings, install flags, validators, guards, waivers and allowlists remain
+unchanged. All original evidence, moved-skill and non-Maestro payload commitments remain requirements.
+
+### Independent acceptance gates and rollback
+
+The following are prospective requirements; no earlier passing job qualifies these new inputs.
+
+- **Source install:** use the unchanged canonical Setup Bun action and real Bun 1.3.14 frozen install on the final
+  composed candidate. Record actual input/cache identities, stdout/status and before/after source hashes. Require
+  the original manifest/lock validator to pass, no installer mutations and no eight public native dependency edges
+  in the workspace graph. Natural cache invalidation from changed owned inputs is expected; do not steer cache,
+  clock, registry, flags or environment to manufacture acceptance.
+- **Public producer:** run the existing artifact smoke entry with all old and new controls in Linux CI. Run the
+  canonical `--main-only` producer and compare all 16 tar members, modes, sizes and content hashes with the
+  independent f509 artifact above, including exact final package.json bytes. Explain any archive-container-only
+  difference; member equality does not permit payload differences. Preserve all eight platform dependencies even
+  when only one native target is built.
+- **Installed consumer:** obtain fresh canonical Linux build/pack/K9 and installed SDK/documentation receipts for
+  the composed candidate, including clean Node, Bun and Deno installation where applicable. Keep the real
+  localhost tarball registry used by this existing distribution test separate from the root public-registry
+  install; it is not a replacement for Setup Bun. Runtime API/source parity and all native negative controls stay
+  required. Earlier source/identity-bound native receipts remain historical evidence, not passes for the new tree.
+- **Repository integration:** repeat the six selected suites and the strict A1c qualification wrapper on the
+  final integration parent, with updated source pins, AppShell typecheck, real binding checker and the complete
+  surface controls. Require the existing inventory, full boundaries, guards, godfile and spawn-import gates;
+  no new/stale ledger entries or approval simulation. CI-only wrappers keep their exact parent/delta/hash and
+  before/after artifact rules; pack outputs never become a new blanket exclusion. Reconcile target-dev drift
+  again before merge and distinguish code equality from actual execution identity.
+- **Cold review:** independent reviewers verify the ten-path delta, exact new public-manifest bytes, lock-only
+  deletion, no public-member drift, both layouts, reader/receipt semantics and all retained original invariants.
+  The lead accepts completed receipts, not dispatch or test counts predicted by this document. Any failure stays
+  visible and blocks completion until understood.
+
+Rollback restores checkout manifest, lock, public template, producer, registry reader and tests together, with
+its four contributor documents. There is no runtime data migration or permission change. Do not roll back only
+the lock or only the producer, and do not publish the private source manifest. If the frozen diff cannot satisfy
+both the real source install and byte-identical public package, stop for a reviewed amendment; do not relax the
+age gate or remove a public platform to complete this work.
