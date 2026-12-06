@@ -38,7 +38,7 @@ import type {
   AtlasVerifyReadResult,
   AtlasVerifyResult,
 } from "@orchestra/atlas-boundary/surface"
-import { Effect, Option } from "effect"
+import { Effect, Option, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import type { Npm } from "./npm"
 import type { AppProcess } from "./process"
