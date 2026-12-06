@@ -137,7 +137,7 @@ export function cameraState(canvas: Locator) {
 
 export function observeTouchInput(page: Page) {
   return page.evaluateHandle(() => {
-    const describe = (target: EventTarget | null) => {
+    const describe = (target: EventTarget | null | undefined) => {
       if (target === window) return { tag: "WINDOW" }
       if (target === document) return { tag: "DOCUMENT" }
       if (!(target instanceof Element)) return { tag: target instanceof Node ? target.nodeName : null }
