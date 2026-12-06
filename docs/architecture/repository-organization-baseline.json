@@ -1,0 +1,349 @@
+{
+  "format": 1,
+  "purpose": "Source commitments for repository-organization-contract.md; not an execution or runtime acceptance receipt.",
+  "source": {
+    "revision": "f304b55e13bb44b79217986ac679260420769e91",
+    "tree": "5fc94c2b9c487e1e9c879a0c7026fac93692d2af"
+  },
+  "canonicalization": {
+    "memberSet": "SHA-256 over tracked Git blob members sorted by UTF-8 repository-relative path bytes. Each row is path + NUL + six-digit Git mode + NUL + lowercase blob object ID + NUL + decimal byte size + LF. Include all file members, without content normalization; directories are implicit. Enumerate with git --no-replace-objects ls-tree -r -l -z <revision> -- <path>. Every complete set is reconstructible from the pinned revision and subtree tree ID.",
+    "payload": "SHA-256 over sorted tree-relative path + NUL + lowercase SHA-256(exact UTF-8 file bytes) + LF, as seat-skill-root.ts. packagedSeatsDigest prefixes each relative path with seat ID and /, as PackagedSkills.digest. No source-root prefix is part of the payload digest.",
+    "verification": "Static Git enumeration and hash capture only; packagedSeatsDigest also matches the lead-observed real packagedSkills() collector. CI and source-less runtime gates remain NOT_RUN."
+  },
+  "trackedSkills": {
+    "files": 396,
+    "maintenanceFiles": 73
+  },
+  "relocations": [
+    {
+      "source": {
+        "path": "packages/jimmy-specialist",
+        "tree": "29c32faa240067a6cb66dad331f25f3cbcb61e85",
+        "files": 21,
+        "bytes": 279652,
+        "memberSetSha256": "eac5206da41b1b3583236ef5b7e191907cea211edb971a9e6b0613f01597e013"
+      },
+      "destination": "modules/specialists/jimmy"
+    },
+    {
+      "source": {
+        "path": "packages/lucy-specialist",
+        "tree": "9690ccdad541f263f9c07d7342abe153fad834ed",
+        "files": 68,
+        "bytes": 96271,
+        "memberSetSha256": "3cee9183231cbab31b5f6d1d7d36e89c3749fabb9c2e83ec014d1938ff730912"
+      },
+      "destination": "modules/specialists/lucy"
+    }
+  ],
+  "seatTrees": [
+    {
+      "id": "backend",
+      "path": "modules/specialists/backend/skills",
+      "tree": "c6392b7fb232f256c89edab50e39f8521cfa01f4",
+      "files": 61,
+      "bytes": 197464,
+      "memberSetSha256": "bc71ed189fdbf162e0f54cfdb9575e93445e84ad29ea780fe45934a690d7015e",
+      "payloadSha256": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40"
+    },
+    {
+      "id": "archie",
+      "path": "modules/specialists/archie/skills",
+      "tree": "b36332789e109f69fa8c683e52d4e5b4fb3c9f0c",
+      "files": 12,
+      "bytes": 74482,
+      "memberSetSha256": "b1b88f936863b5f706a88fb4a1cb563d2123e1a378bfad15eb11859f76cf81ac",
+      "payloadSha256": "d912e43820ba07c40eb0a5873ddb8a845bbbd76d6a421489d87e203a14587b64"
+    },
+    {
+      "id": "jimmy",
+      "path": "packages/jimmy-specialist/skills",
+      "tree": "6d9025bcc4ba9624c8428e6711d07c90910aa9ce",
+      "files": 2,
+      "bytes": 5871,
+      "memberSetSha256": "67bb7ed6e6f4b4fd910e3329afcff284fb96657c6251e51a81ca82f08405def4",
+      "payloadSha256": "675373181cac36b45dba68172717b79defb3484c23d3458a9426990cf1f5d593"
+    },
+    {
+      "id": "lucy",
+      "path": "packages/lucy-specialist/skills",
+      "tree": "e8c0151582d33e66c48961455caf00e7588f98ec",
+      "files": 68,
+      "bytes": 96271,
+      "memberSetSha256": "3cee9183231cbab31b5f6d1d7d36e89c3749fabb9c2e83ec014d1938ff730912",
+      "payloadSha256": "a1b2fa6ba7bf5a34e47036e659164494b031cf776bcd63fa6cb267ae90c5efb1"
+    },
+    {
+      "id": "team",
+      "path": "modules/specialists/team/skills",
+      "tree": "9cf0439fe1d432470f91e0029685c35870f77dc4",
+      "files": 25,
+      "bytes": 83301,
+      "memberSetSha256": "df51ac7b1960a05dd75979d043cd1f8b45241f1a67fbb8da168347eb75a600df",
+      "payloadSha256": "1b1ecc87543ebe9da4bbaec44f1c6d2ff0e601277e60b9e60c018e7e6e173aad"
+    }
+  ],
+  "packagedSeatsDigest": "941092a371bb936d820addacc27a0062c2acbd2b81d549c2517df18c4f4096d2",
+  "packagedSeatsFiles": 168,
+  "maestroTree": {
+    "path": "modules/maestro/coordination/playbooks",
+    "tree": "a8c8468bf30e096d8ad3171df6a47aeef2304bfb",
+    "files": 52,
+    "bytes": 211880,
+    "memberSetSha256": "0f081c38eeb6f7023dc8e2c9c84a2c445bb5f7252723d8b513e6418591b81bdb",
+    "payloadSha256": "e670c7f4797981373767ea04ee4bee0dccdc976cfd3a5322ba73c2dc8ff2e459",
+    "permittedDeltaFile": "maestro-orchestra/agents/team/SKILL.md"
+  },
+  "seats": [
+    {
+      "id": "backend",
+      "roots": [
+        "backend-implement",
+        "backend-api",
+        "backend-data",
+        "backend-concurrency",
+        "backend-refactor",
+        "backend-check",
+        "backend-codegen",
+        "team-stack"
+      ],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/backend.ts",
+        "mode": "100644",
+        "blob": "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+        "bytes": 1599,
+        "sha256": "443cece7cb51ff4f5424b7d475f8e072a81707615bb589d24c9f43de0ae496fb"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/backend.txt",
+        "mode": "100644",
+        "blob": "0fb9a674e69571632a55b0daf9372d0ba5616768",
+        "bytes": 7472,
+        "sha256": "002739ffbba44c8b7e8d90ba33e194e85569a941df242281ba85b6f16dd15462"
+      }
+    },
+    {
+      "id": "archie",
+      "roots": [
+        "archie-plan",
+        "archie-work-package",
+        "archie-workflow",
+        "archie-hook"
+      ],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/archie.ts",
+        "mode": "100644",
+        "blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+        "bytes": 1584,
+        "sha256": "f97d80a5651821e8153a836984f0026fb3d6ea7b05920ac4be3fc3f2a6cf21c0"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/archie.txt",
+        "mode": "100644",
+        "blob": "8c33e7eae8c376036793caed86ec756399c48461",
+        "bytes": 5640,
+        "sha256": "3998d4ac11e1e60cd348c2c8b41932d779e01730c954172f426f509cac84f15d"
+      }
+    },
+    {
+      "id": "patty",
+      "roots": [],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/patty.ts",
+        "mode": "100644",
+        "blob": "a1b226b095aa99f8254e6151fb05975079cebfd8",
+        "bytes": 677,
+        "sha256": "c08fa7c1c864df8ef05d06fa91ddbd0c66117220b56a9a5523f817f3f7aeea39"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/patty.txt",
+        "mode": "100644",
+        "blob": "41dd9fb94c739adec9c03816ef1d2f9728ac86ca",
+        "bytes": 287,
+        "sha256": "ff92830a4e43cf16d75d0f36f3e8b7fa91026398e49be5cd82e6eb608c6fb1e0"
+      }
+    },
+    {
+      "id": "lucy",
+      "roots": [
+        "lucy-review",
+        "lucy-lens",
+        "lucy-audit",
+        "team-stack"
+      ],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/lucy.ts",
+        "mode": "100644",
+        "blob": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+        "bytes": 1138,
+        "sha256": "c158b857b46abe225495d80919b2ba93a04004099ea03c478ba225c95ede8790"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/lucy.txt",
+        "mode": "100644",
+        "blob": "a0c6ae71b22a57fc1af13fdcdb470d6937f1984d",
+        "bytes": 6938,
+        "sha256": "e5278f9c322ac1b473022daf2ac826144d5aa9e21e23fb0b5956dfb07b50542f"
+      }
+    },
+    {
+      "id": "billy",
+      "roots": [],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/billy.ts",
+        "mode": "100644",
+        "blob": "56d675389853833cd1a699442d4c736a89f9d5b7",
+        "bytes": 655,
+        "sha256": "8484081c21302089334b56613b6146757e81ef1a85042cbf90120da0bebd4081"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/billy.txt",
+        "mode": "100644",
+        "blob": "c96ae0f05bc36feef32f8f6d51498338f353ed64",
+        "bytes": 268,
+        "sha256": "972a0927182354c19cd84b838d0f37a818f8068c61264053c934ee17afae7eb4"
+      }
+    },
+    {
+      "id": "jimmy",
+      "roots": [
+        "jimmy-calibration",
+        "jimmy-web-research"
+      ],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/jimmy.ts",
+        "mode": "100644",
+        "blob": "c4c2cc732cead0ff3e0d19e5edcc5a2c76beefeb",
+        "bytes": 1023,
+        "sha256": "9d71eac80fb360de851df69e4d80b1906239660ed37200da8af5f30501b44025"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/jimmy.txt",
+        "mode": "100644",
+        "blob": "ff485c909600c02d0eded9e79c6585360efa57ca",
+        "bytes": 2470,
+        "sha256": "ea138456d15755bd9ffb304a6ca6d5056022a38ca57c7c45323bf90a99ac9f54"
+      }
+    },
+    {
+      "id": "rosie",
+      "roots": [],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/rosie.ts",
+        "mode": "100644",
+        "blob": "aa03c53d091469775465bdd13e1b384e8bc4a8dc",
+        "bytes": 571,
+        "sha256": "0eca2d6faecfcd5d52c1d5bb61c0152f79f3452928e9b975f6688c54a03732e2"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/rosie.txt",
+        "mode": "100644",
+        "blob": "5608c0d2b9a46859548ed47d3c35485efa1b3a8c",
+        "bytes": 258,
+        "sha256": "e23ebe201bb98a3d24b1d4505d1ddba1218777f7d06f1752f3f6892ba66ce285"
+      }
+    },
+    {
+      "id": "frankie",
+      "roots": [],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/frankie.ts",
+        "mode": "100644",
+        "blob": "04ea6769609b80ce8c3c3a8ea4ed332214fdcb1e",
+        "bytes": 594,
+        "sha256": "f2e03ec9234e3015e70726e432b566d70b7889c2b319c09610e25d9cea6851a8"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/frankie.txt",
+        "mode": "100644",
+        "blob": "181188903cfe7bdad39249dec67488598294fd38",
+        "bytes": 223,
+        "sha256": "19664faedf69c99f972a4a41762e9fe95c6396041d27a411cc46f834f3763004"
+      }
+    },
+    {
+      "id": "live",
+      "roots": [],
+      "definition": {
+        "path": "modules/maestro/coordination/src/seats/live.ts",
+        "mode": "100644",
+        "blob": "91cc7fb0aedab0a206dd3d61ef4633cd95dde518",
+        "bytes": 790,
+        "sha256": "54bbd0dccf540dc4474e3ce213b6c5ebc0af53d6e833e059f315dc5c646d8235"
+      },
+      "prompt": {
+        "path": "modules/maestro/coordination/src/seats/prompt/live.txt",
+        "mode": "100644",
+        "blob": "33cdf406af0c12a00a8428e12ee0bcb1e02eec21",
+        "bytes": 2781,
+        "sha256": "c33ea4aceffaee0e87628ac338848436bc53ba369c2c1d2b9ca67173064473e3"
+      }
+    }
+  ],
+  "frozenFiles": [
+    {
+      "path": "modules/maestro/coordination/src/seats/index.ts",
+      "mode": "100644",
+      "blob": "a4f0ecf5b5144f91837571286f91fc552be0c826",
+      "bytes": 2398,
+      "sha256": "3c46606588711e9af4f71c8c3d04c69c76435bd7ca5049b8a7fafac014673f6b"
+    },
+    {
+      "path": "modules/maestro/coordination/src/roster.ts",
+      "mode": "100644",
+      "blob": "2ababb5d4e24f233c604cac12a6eefd631d5f6ce",
+      "bytes": 12226,
+      "sha256": "8f95db1b05e3451995a2e973642aad150ce5633f7ef5551cafe6135879090791"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/seats.ts",
+      "mode": "100644",
+      "blob": "ec01a29342daa36ccfd34d43b2cf4f813db8d051",
+      "bytes": 12290,
+      "sha256": "04cbcc4020a000f0578e2a2412859acd18df5be946648bec375a555991eaca02"
+    },
+    {
+      "path": "packages/core/src/agent/prompt/maestro.txt",
+      "mode": "100644",
+      "blob": "4525a57368a045b9bad29ded5f7a3ac1775cb499",
+      "bytes": 22266,
+      "sha256": "7bbb331f1e3d7f920b201d31c8bce95b48b37ee6fbc5fcf0b1999febf385cc0b"
+    }
+  ],
+  "evidenceScopes": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence",
+      "tree": "729e9db772cf099524003e5ba2299ff10954b444",
+      "files": 1385,
+      "bytes": 203005133,
+      "memberSetSha256": "4f212c0daac538f33b6c3029a99a8fce023dbcbb511ac249122a23ea4148a875"
+    },
+    {
+      "path": "native/omni/docs/evidence",
+      "tree": "dede5c4ff2ae560eb4e3d7dac3f3ef17d0bd49f0",
+      "files": 3110,
+      "bytes": 35274100,
+      "memberSetSha256": "39005ac40b3191d6ab8118b81f285eb0ecd050f472b753dca63fc57c203cafcf"
+    }
+  ],
+  "boundary": {
+    "ledger": {
+      "path": "script/boundary-ledger.json",
+      "mode": "100644",
+      "blob": "4bf57b41bc37310cb52b1b56c8c5f5eea621e7d0",
+      "bytes": 21533,
+      "sha256": "59f9bddd1fffef7a1bcbce9d6159bd2cb228c57fcfbc4d39c27f66f88cf32d62"
+    },
+    "entries": 90,
+    "byRule": {
+      "R5": 76,
+      "R7": 14
+    },
+    "remove": {
+      "rule": "R7",
+      "file": "packages/server/src/handlers/skill.ts",
+      "specifier": "@orchestra/core/skill/file",
+      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
+    }
+  }
+}
