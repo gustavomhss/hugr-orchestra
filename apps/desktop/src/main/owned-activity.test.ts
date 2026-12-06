@@ -83,6 +83,15 @@ async function fixture(transport: "loopback" | "custody" = "loopback") {
   }
 }
 
+async function entered(phase: string, gate: { entered: { promise: Promise<void> } }, pending: Promise<unknown>) {
+  console.log(`OWNED_ACTIVITY_PHASE ${phase}: waiting for authenticated fixture request`)
+  await Promise.race([
+    gate.entered.promise,
+    pending.then(() => { throw new Error(`${phase}: client settled before the fixture received its authenticated request`) }),
+  ])
+  console.log(`OWNED_ACTIVITY_PHASE ${phase}: authenticated request held`)
+}
+
 test("owned Activity clients authenticate real loopback exchanges and reject response substitution", async () => {
   const owned = await fixture()
   try {
@@ -110,30 +119,34 @@ test("owned Activity handles refuse late authority and aborts while new factorie
     expect(await arm.inspect()).toEqual(plan)
     const stale = owned.hold()
     const oldRead = arm.inspect()
-    await stale.entered.promise
+    await entered("late-session", stale, oldRead)
     owned.state.activitySession = { id: "session-next" }
     stale.release.resolve()
     expect(await oldRead).toBeUndefined()
+    console.log("OWNED_ACTIVITY_PHASE late-session: reply refused")
     expect(arm.isCurrent()).toBe(false)
     owned.replies.gate = undefined
     expect(await owned.clients.openActivityArm()?.inspect()).toEqual(plan)
 
     const changedChild = owned.hold()
     const oldProbe = owned.clients.probeActivityApproval()
-    await changedChild.entered.promise
+    await entered("late-child", changedChild, oldProbe)
     owned.state.child = {}
     changedChild.release.resolve()
     expect(await oldProbe).toBe(false)
+    console.log("OWNED_ACTIVITY_PHASE late-child: reply refused")
     owned.replies.gate = undefined
     expect(await owned.clients.probeActivityApproval()).toBe(true)
 
     const held = owned.hold()
     const abort = new AbortController()
     const pending = owned.clients.openActivityArm()!.inspect(abort.signal)
-    await held.entered.promise
+    await entered("abort", held, pending)
     abort.abort()
-    expect(await pending).toBeUndefined()
+    // Observe refusal of an aborted reply without requiring node:http to settle before response headers.
     held.release.resolve()
+    expect(await pending).toBeUndefined()
+    console.log("OWNED_ACTIVITY_PHASE abort: reply refused")
     owned.state.stopping = true
     expect(owned.clients.openActivityArm()).toBeUndefined()
     expect(await owned.clients.probeActivityApproval()).toBe(false)
