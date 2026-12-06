@@ -25,7 +25,14 @@ export function createWorkspacePanelFocusState() {
     origin: undefined as ReturnType<typeof captureWorkspaceScroll> | undefined,
     identity: undefined as string | undefined,
     continuation: undefined as { from: string; to: string } | undefined,
-    resume: undefined as { identity: string; top: number; details: number[]; opener?: HTMLElement; selector?: string } | undefined,
+    resume: undefined as {
+      identity: string
+      top: number
+      details: number[]
+      opener?: HTMLElement
+      selector?: string
+      scroll?: ReturnType<typeof captureWorkspaceScroll>
+    } | undefined,
     sequence: 0,
     restore: false,
   }
@@ -84,6 +91,13 @@ export function createWorkspacePanelFocus(
   let restoreFrame = 0
   let restoreObserver: MutationObserver | undefined
   let restoration: { location: string; sequence: number } | undefined
+  let closeFrame = 0
+  let closing: { location: string; identity: string | undefined; sequence: number } | undefined
+  function cancelPanelClose() {
+    cancelAnimationFrame(closeFrame)
+    closeFrame = 0
+    closing = undefined
+  }
   function cancelRestoration() {
     cancelAnimationFrame(restoreFrame)
     restoreFrame = 0
@@ -91,10 +105,14 @@ export function createWorkspacePanelFocus(
     restoreObserver = undefined
     restoration = undefined
   }
-  onCleanup(cancelRestoration)
+  onCleanup(() => {
+    cancelRestoration()
+    cancelPanelClose()
+  })
   createEffect(() => {
     const location = options.location()
     if (restoration && restoration.location !== location) cancelRestoration()
+    if (closing && closing.location !== location) cancelPanelClose()
   })
   function rememberPanelOrigin() {
     if (options.panel()) return
@@ -168,7 +186,11 @@ export function createWorkspacePanelFocus(
     const update = () => {
       const header = panel.querySelector<HTMLElement>(".atw-panel-head")
       if (!connected || !panel.isConnected || !header) return
-      revealInMain(header, getComputedStyle(panel).position === "static")
+      const active = document.activeElement
+      const body = panel.querySelector<HTMLElement>(".atw-panel-body")
+      if (active instanceof HTMLElement && body?.contains(active)) {
+        if (!visibleInReader(active)) revealInMain(active)
+      } else revealInMain(header, getComputedStyle(panel).position === "static")
       fitPanel(header)
     }
     const observer = new ResizeObserver(update)
@@ -185,6 +207,44 @@ export function createWorkspacePanelFocus(
     onCleanup(() => {
       connected = false
       observer.disconnect()
+    })
+  }
+  function focusBeforePanelClose(commit: () => void) {
+    cancelPanelClose()
+    if (!focus.restore || !options.active() || !options.panel()) return commit()
+    const origin = focus.origin
+    if (origin && origin.place !== options.place()) return commit()
+    // Restore the retained opener before removing the focused close control.
+    // Assistive technology can otherwise recover focus silently during removal.
+    origin?.positions.forEach((position) => {
+      if (position.element.isConnected)
+        position.element.scrollTo({ top: position.top, left: position.left, behavior: "instant" })
+    })
+    const opener = focus.opener?.isConnected ? focus.opener : focus.openerSelector
+      ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
+    if (!opener || opener.closest(".atw-inspector") || !visibleInReader(opener)) return commit()
+    opener.focus({ preventScroll: true })
+    if (document.activeElement !== opener) return commit()
+    const request = { location: untrack(options.location), identity: options.identity(), sequence: focus.sequence }
+    closing = request
+    // Arm the final restoration only when this close still owns the context.
+    focus.restore = false
+    const valid = () => closing === request && request.location === options.location()
+      && request.identity === options.identity() && request.sequence === focus.sequence
+      && options.active() && options.panel() && !focus.restore && focus.origin === origin
+      && opener.isConnected && !opener.closest("[inert]") && document.activeElement === opener
+    // Keep the panel mounted through one rendering opportunity with its opener
+    // focused. A single callback can still batch focus and removal before paint.
+    closeFrame = requestAnimationFrame(() => {
+      if (closing !== request) return
+      if (!valid()) return cancelPanelClose()
+      closeFrame = requestAnimationFrame(() => {
+        if (closing !== request) return
+        if (!valid()) return cancelPanelClose()
+        cancelPanelClose()
+        focus.restore = true
+        commit()
+      })
     })
   }
   function restoreReadingFocus() {
@@ -256,6 +316,7 @@ export function createWorkspacePanelFocus(
   }
   createEffect(() => {
     cancelRestoration()
+    cancelPanelClose()
     const identity = options.identity()
     const continued =
       !!identity && focus.continuation?.from === focus.identity && focus.continuation?.to === identity
@@ -277,11 +338,19 @@ export function createWorkspacePanelFocus(
             details.open = resume.details.includes(index)
           })
           if (body && (changed || resume)) body.scrollTop = resume?.top ?? 0
-          revealInMain(header, getComputedStyle(header.parentElement!).position === "static")
+          const scroll = resume?.scroll
+          // Short reading layouts scroll the main surface instead of the panel body.
+          if (scroll && scroll.place === options.place()) {
+            for (const position of scroll.positions) {
+              if (position.element.isConnected)
+                position.element.scrollTo({ top: position.top, left: position.left, behavior: "instant" })
+            }
+          } else revealInMain(header, getComputedStyle(header.parentElement!).position === "static")
           fitPanel(header)
           const opener = resume?.opener?.isConnected ? resume.opener : resume?.selector
             ? body?.querySelector<HTMLElement>(resume.selector) : undefined
           const destination = opener?.getClientRects().length ? opener : focus.heading
+          if (resume && !visibleInReader(destination)) revealInMain(destination)
           destination.focus({ preventScroll: true })
         }
       })
@@ -293,6 +362,6 @@ export function createWorkspacePanelFocus(
     }
     restoreReadingFocus()
   })
-  return { rememberPanelOrigin, restoreReadingFocus, bindPanel }
+  return { rememberPanelOrigin, focusBeforePanelClose, restoreReadingFocus, bindPanel }
 }
 

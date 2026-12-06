@@ -343,7 +343,8 @@
   min-block-size: 0;
   overflow: hidden;
   overscroll-behavior: contain;
-  touch-action: none;
+  /* Atlas handles one-finger pan; the browser retains pinch magnification. */
+  touch-action: pinch-zoom;
   cursor: grab;
   background-color: var(--atmap-stage);
   background-image: radial-gradient(circle, var(--atmap-grid-dot) var(--atmap-line), transparent var(--atmap-line));
@@ -653,6 +654,10 @@
   padding-inline: var(--atmap-inline);
 }
 .atv-explorer[data-presentation="list"] .atv-map-footer { position: relative; }
+.atv-explorer .atv-canvas-scroll[data-presentation="list"] .atv-node-select {
+  /* Native nearest scrolling must clear both the focus ring and fractional edges. */
+  scroll-margin: calc(var(--atv-focus) + var(--atv-tight) + var(--atv-list-divider));
+}
 .atv-explorer[data-presentation="list"] .atv-map-guide > summary {
   justify-content: flex-start;
   text-align: start;
@@ -947,6 +952,13 @@
 .atv-explorer[data-reading-layout="exclusive"] .atv-inspector-body {
   max-block-size: none;
 }
+@media (max-height: 400px) {
+  /* Wrapped sticky tabs can occupy the entire magnified reading viewport. */
+  .atv-explorer[data-reading-layout="exclusive"] .atv-inspector-tabs { position: static; }
+  .atv-explorer[data-reading-layout="exclusive"] .atv-inspector[data-atlas-v2="inspector"] .atv-inspector-body {
+    scroll-padding-block-start: var(--atv-section-gap);
+  }
+}
 .atv-explorer .atv-map-toolbar {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1158,3 +1170,4 @@
   min-inline-size: var(--atmap-control);
   block-size: var(--atmap-control);
 }
+
