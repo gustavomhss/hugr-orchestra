@@ -34,6 +34,8 @@ jobs:
       - uses: ./.github/actions/setup-bun
         with:
           node-version: "24.15"
+          # Resolve fresh metadata while keeping the frozen lock and release-age policy.
+          install-flags: "--no-cache"
       - uses: ./.github/actions/omni-binaries
       - name: Install browser and assistive runtime
         working-directory: packages/app-shell
