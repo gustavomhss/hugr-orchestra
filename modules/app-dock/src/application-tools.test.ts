@@ -11,7 +11,7 @@ import { Tool } from "@orchestra/core/tool/tool"
 import { Session } from "@orchestra/schema/session"
 import { SessionEvent } from "@orchestra/schema/session-event"
 import { AppDockTools } from "./application-tools"
-import { fakePort, type Envelope } from "./app-dock.fixture"
+import { fakePort, turn, type Envelope } from "./app-dock.fixture"
 
 const context = {
   sessionID: "ses_dock",
@@ -64,6 +64,112 @@ describe("AppDockTools", () => {
     expect(asked).toEqual([expect.objectContaining({ permission: "dock", patterns: ["wait"] })])
     expect(f.sent).toEqual([expect.objectContaining({ type: "dock.rpc", op: "wait", args: expect.objectContaining({ milliseconds: 5 }) })])
     expect(JSON.stringify(output.content)).toContain("waited")
+    expect(Tool.definition("dock_wait", wait).outputSchema).toEqual({ type: "string" })
+    expect(output).toEqual({
+      structured: '{\n  "waited": 5\n}',
+      content: [{ type: "text", text: '{\n  "waited": 5\n}' }],
+    })
+  })
+
+  test.each([
+    ["a PNG", "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="],
+    // The opaque payload exercises large-image parsing and delivery beyond the legacy text-output cap.
+    ["a 5 MiB attachment", Buffer.alloc(5 * 1024 * 1024, 7).toString("base64")],
+  ])("delivers %s through canonical settlement while keeping its public output textual", async (_name, data) => {
+    const f = fakePort()
+    const asked: unknown[] = []
+    const tools = AppDockTools.applicationTools(f.port, () =>
+      Effect.succeed({ directory: "/repo", ask: async (input) => void asked.push(input) }),
+    )
+    const screenshot = tools.dock_screenshot!
+    const pending = Effect.runPromise(
+      Tool.settle(screenshot, { type: "tool-call", id: context.toolCallID, name: "dock_screenshot", input: {} }, context),
+    )
+    await turn()
+    expect(asked).toEqual([{ permission: "dock", patterns: ["screenshot"], always: ["screenshot"], metadata: { operation: "screenshot" } }])
+    expect(f.sent).toEqual([expect.objectContaining({ type: "dock.rpc", op: "screenshot", args: {} })])
+    f.deliver({ type: "dock.rpc.result", id: (f.sent[0] as Envelope).id, ok: true, value: { mime: "image/png", data } })
+
+    const output = await pending
+    expect(Tool.definition("dock_screenshot", screenshot).outputSchema).toEqual({ type: "string" })
+    expect(output.structured).toBe("Screenshot of the active tab attached as a PNG image.")
+    expect(output.content).toEqual([
+      { type: "text", text: output.structured },
+      { type: "file", mime: "image/png", uri: `data:image/png;base64,${data}`, name: undefined },
+    ])
+    expect(JSON.stringify(output.structured)).not.toContain(data.slice(0, 64))
+    expect(output.content.filter((part) => part.type === "text").map((part) => part.text).join("\n")).not.toContain(data.slice(0, 64))
+  })
+
+  test("keeps concurrent screenshot deliveries bound to their own call and Session", async () => {
+    const f = fakePort()
+    const observed: Tool.Context[] = []
+    const tools = AppDockTools.applicationTools(f.port, (placement) => {
+      observed.push(placement)
+      return Effect.succeed({ directory: "/repo", ask: async () => {} })
+    })
+    const first = { ...context, sessionID: Session.ID.create(), toolCallID: "call_first" }
+    const second = { ...context, sessionID: Session.ID.create(), toolCallID: "call_second" }
+    const calls = [first, second].map((placement) => Effect.runPromise(
+      Tool.settle(tools.dock_screenshot!, { type: "tool-call", id: placement.toolCallID, name: "dock_screenshot", input: {} }, placement),
+    ))
+    await turn()
+    expect(observed).toEqual([first, second])
+    expect(f.sent).toHaveLength(2)
+    expect((f.sent[0] as Envelope).id).not.toBe((f.sent[1] as Envelope).id)
+    const data = [Buffer.from("first PNG bytes").toString("base64"), Buffer.from("second PNG bytes").toString("base64")]
+    // Replies arrive in the opposite order; the adapter must not retain a last-image slot.
+    f.deliver({ type: "dock.rpc.result", id: (f.sent[1] as Envelope).id, ok: true, value: { mime: "image/png", data: data[1] } })
+    f.deliver({ type: "dock.rpc.result", id: (f.sent[0] as Envelope).id, ok: true, value: { mime: "image/png", data: data[0] } })
+    const outputs = await Promise.all(calls)
+    expect(outputs.map((output) => output.content.find((part) => part.type === "file")?.uri)).toEqual(
+      data.map((value) => `data:image/png;base64,${value}`),
+    )
+  })
+
+  test("keeps screenshot failures textual without an attachment", async () => {
+    const f = fakePort()
+    const tools = AppDockTools.applicationTools(f.port, () =>
+      Effect.succeed({ directory: "/repo", ask: async () => {} }),
+    )
+    const pending = Effect.runPromise(
+      Tool.settle(tools.dock_screenshot!, { type: "tool-call", id: context.toolCallID, name: "dock_screenshot", input: {} }, context),
+    )
+    await turn()
+    f.deliver({ type: "dock.rpc.result", id: (f.sent[0] as Envelope).id, ok: false,
+      error: { message: "MCP Dock screenshot unavailable: capture returned empty PNG" } })
+    expect(await pending).toEqual({
+      structured: "MCP Dock screenshot unavailable: capture returned empty PNG",
+      content: [{ type: "text", text: "MCP Dock screenshot unavailable: capture returned empty PNG" }],
+    })
+  })
+
+  test("does not send a screenshot request after permission refusal", async () => {
+    const f = fakePort()
+    const tools = AppDockTools.applicationTools(f.port, () =>
+      Effect.succeed({ directory: "/repo", ask: async () => { throw new Error("Permission denied") } }),
+    )
+    const output = await Effect.runPromise(
+      Tool.settle(tools.dock_screenshot!, { type: "tool-call", id: context.toolCallID, name: "dock_screenshot", input: {} }, context),
+    )
+    expect(f.sent).toEqual([])
+    expect(output).toEqual({ structured: "Permission denied", content: [{ type: "text", text: "Permission denied" }] })
+  })
+
+  test.each(["", "not_base64", "abcde", "Y=J=", "Y===", "YWJ\n"])("refuses an unprojectable screenshot attachment (%j)", async (data) => {
+    const f = fakePort()
+    const tools = AppDockTools.applicationTools(f.port, () =>
+      Effect.succeed({ directory: "/repo", ask: async () => {} }),
+    )
+    const pending = Effect.runPromise(
+      Tool.settle(tools.dock_screenshot!, { type: "tool-call", id: context.toolCallID, name: "dock_screenshot", input: {} }, context).pipe(Effect.result),
+    )
+    await turn()
+    f.deliver({ type: "dock.rpc.result", id: (f.sent[0] as Envelope).id, ok: true, value: { mime: "image/png", data } })
+    const result = await pending
+    expect(result._tag).toBe("Failure")
+    if (result._tag !== "Failure") throw new Error("Expected an attachment delivery failure")
+    expect(result.failure.message).toBe("MCP Dock attachment is not a supported inline base64 file.")
   })
 
   test("scopes the Linux workspace tools to the linux subagent", () => {
