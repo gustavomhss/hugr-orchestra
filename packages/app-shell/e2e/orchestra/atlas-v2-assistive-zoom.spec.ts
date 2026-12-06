@@ -6,6 +6,10 @@ import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 
+// Playwright Test also instruments manually created persistent contexts.
+// Let its recorder own tracing so native-window cases retain a trace on success.
+test.use({ trace: "on" })
+
 for (const variant of [
   { factor: 2, theme: "light" as const },
   { factor: 4, theme: "dark" as const },
@@ -26,7 +30,9 @@ for (const variant of [
       baseURL,
       locale: "pt-BR",
       args: [
-        "--window-size=1280,1200",
+        // Both zoom cases in this Xvfb/Openbox runner lost 8 px to the native frame.
+        // The innerWidth assertion below still requires exactly 1280 content pixels.
+        "--window-size=1288,1200",
         `--disable-extensions-except=${extension}`,
         `--load-extension=${extension}`,
       ],
@@ -38,7 +44,6 @@ for (const variant of [
       const worker = context.serviceWorkers().find((entry) => entry.url().startsWith("chrome-extension://")) ??
         await context.waitForEvent("serviceworker", (entry) => entry.url().startsWith("chrome-extension://"))
       const page = await context.newPage()
-      await context.tracing.start({ screenshots: true, snapshots: true, sources: true })
       const fixture = await setupSyntheticAtlas(page, variant.theme)
       const baseline = await metrics(page)
       const h = createCaptureHarness(page, testInfo, fixture, { width: baseline.innerWidth, height: baseline.innerHeight, theme: variant.theme })
@@ -140,11 +145,7 @@ for (const variant of [
           }, null, 2) })
           await h.finish(completed)
         } finally {
-          try {
-            await context.tracing.stop({ path: testInfo.outputPath("native-browser-zoom-trace.zip") })
-          } finally {
-            try { await page.close() } finally { await fixture.dispose() }
-          }
+          try { await page.close() } finally { await fixture.dispose() }
         }
       }
     } finally {

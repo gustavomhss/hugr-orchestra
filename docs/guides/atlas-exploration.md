@@ -14,6 +14,8 @@ Use **Enter scope** inside a directory's reader to go deeper. Breadcrumbs return
 
 Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.
 
+On a touch screen, drag the map's empty space with one finger to pan. A two-finger pinch magnifies the browser page, including its controls and reading text, while preserving the map camera. Tap an object to read it; closing its reader returns to the map at the retained page magnification.
+
 If a link names an object absent from the loaded read, Atlas keeps the exact identity visible in an unavailable-object reader. Return to the explorer to continue with the same scope, target, filter and presentation. An equally named object is not substituted. The same explanation appears if a later read no longer contains an object you were inspecting.
 
 ## Change the amount of detail

@@ -39,8 +39,19 @@ for (const variant of [
       const results = h.surface("explorer-search")
       const selected = results.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
       await expect(selected).toBeEnabled()
-      await readableText(selected, "search result", measurements)
-      captures.push(await captureAssistive(page, info, "spacing-results"))
+      // A result may be taller than its scrollport after user spacing. Each real
+      // text group must be reachable and complete; the whole card need not fit at once.
+      for (const part of [
+        { name: "identity", selector: ".atv-node-title", text: "atlas-route.ts" },
+        { name: "purpose", selector: ".atv-node-purpose", text: "Finalidade não registrada" },
+        { name: "owner", selector: ".atv-node-owner", text: "atlas-ui-reviewer" },
+        { name: "metadata", selector: ".atv-node-meta", text: "Arquivo4 fatosIndexado" },
+      ]) {
+        const text = selected.locator(part.selector)
+        await expect(text).toHaveText(part.text)
+        await readableText(text, "search result " + part.name, measurements)
+        captures.push(await captureAssistive(page, info, "spacing-result-" + part.name))
+      }
       await selected.click()
       const inspector = h.surface("inspector")
       await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
@@ -102,6 +113,7 @@ for (const variant of [
       if (!page.isClosed()) captures.push(await captureAssistive(page, info, "spacing-final-state"))
       await info.attach("atlas-text-spacing.json", { contentType: "application/json", body: JSON.stringify({
         completed, variant, method: "Four simultaneous WCAG 1.4.12 text-spacing overrides; real production UI with synthetic API data",
+        resultReading: "Identity, purpose, owner and metadata are each reached through normal scroll and measured completely; simultaneous whole-card visibility is not required",
         measurements, captures, nativeBrowserZoom: false, humanParticipant: false,
       }, null, 2) })
       try { await h.finish(completed) } finally { await page.close(); await fixture.dispose() }

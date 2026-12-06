@@ -411,6 +411,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   }
   const restoreOrigin = (origin: ReadingOrigin) => {
     restoreOriginFocus(origin)
+    if (!origin.identity) focusBeforePanelClose()
     atlas.go(origin.href, true)
   }
   const openReading = (patch: Record<string, string | undefined>) => {
@@ -481,7 +482,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const origin = origins.explorers.get(explorerKey(route))
     if (origin?.href === href) restoreOriginFocus(origin)
   })
-  const { rememberPanelOrigin, restoreReadingFocus, bindPanel } = createWorkspacePanelFocus(focus, {
+  const { rememberPanelOrigin, focusBeforePanelClose, restoreReadingFocus, bindPanel } = createWorkspacePanelFocus(focus, {
     active: () => props.active !== false,
     identity: panelIdentity,
     panel,
@@ -538,6 +539,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const origin = panelOrigin()
     if (origin) return restoreOrigin(origin)
     focus.restore = true
+    focusBeforePanelClose()
     atlas.setQuery({
       source: undefined,
       sourceLabel: undefined,
@@ -1122,3 +1124,4 @@ function preparationPanelIdentity(query: Record<string, string | undefined>) {
     query.resumeSession,
   ])
 }
+

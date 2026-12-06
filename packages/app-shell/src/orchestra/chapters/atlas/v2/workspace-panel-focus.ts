@@ -187,6 +187,21 @@ export function createWorkspacePanelFocus(
       observer.disconnect()
     })
   }
+  function focusBeforePanelClose() {
+    if (!focus.restore || !options.active() || !options.panel()) return
+    const origin = focus.origin
+    if (origin && origin.place !== options.place()) return
+    // Restore the retained opener before removing the focused close control.
+    // Assistive technology can otherwise recover focus silently during removal.
+    origin?.positions.forEach((position) => {
+      if (position.element.isConnected)
+        position.element.scrollTo({ top: position.top, left: position.left, behavior: "instant" })
+    })
+    const opener = focus.opener?.isConnected ? focus.opener : focus.openerSelector
+      ? focus.workspace?.querySelector<HTMLElement>(focus.openerSelector) : undefined
+    if (!opener || opener.closest(".atw-inspector") || !visibleInReader(opener)) return
+    opener.focus({ preventScroll: true })
+  }
   function restoreReadingFocus() {
     if (!focus.restore || !options.active() || options.panel()) return
     focus.restore = false
@@ -293,6 +308,7 @@ export function createWorkspacePanelFocus(
     }
     restoreReadingFocus()
   })
-  return { rememberPanelOrigin, restoreReadingFocus, bindPanel }
+  return { rememberPanelOrigin, focusBeforePanelClose, restoreReadingFocus, bindPanel }
 }
+
 
