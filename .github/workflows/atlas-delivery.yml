@@ -122,8 +122,7 @@ jobs:
           test ! -e "$retained"
           test ! -L "$retained"
           trap 'rm -f -- "$driver"' EXIT
-          bun build test/atlas-delivery/run.ts --target=node --format=esm --packages=external --env=disable \
-            --outfile="$driver" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/driver-build.log"
+          bun ./test/atlas-delivery/build-driver.ts "$driver" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/driver-build.log"
           cp -- "$driver" "$retained"
           sha256sum "$retained" > "$ATLAS_DELIVERY_EVIDENCE/driver-bundle.sha256"
           xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- \
