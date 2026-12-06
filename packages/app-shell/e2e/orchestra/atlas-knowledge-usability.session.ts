@@ -6,7 +6,7 @@ import { chromium, expect, test, type Browser, type TestInfo } from "@playwright
 import { Schema } from "effect"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import type { AtlasNativeReady } from "../performance/atlas/atlas-native.runtime"
-import { captureBridgeConfiguration, createUsabilityContext, runUsabilityBridge, transportAbortSignal, usabilityError, type KnowledgeTask } from "./atlas-agent-usability.bridge"
+import { captureBridgeConfiguration, createUsabilityContext, runUsabilityBridge, transportAbortSignal, usabilityError, type KnowledgePreparation, type KnowledgeTask } from "./atlas-agent-usability.bridge"
 
 type Corpus = Awaited<ReturnType<typeof import("./atlas-knowledge-corpus.fixture").prepareKnowledgeCorpus>>
 type VerifiedCorpus = Awaited<ReturnType<Corpus["verifyNative"]>>
@@ -106,7 +106,9 @@ async function corpusUiPreflight(input: {
     }
     await page.goto(new URL(atlasHref("explore", "", { experience: "2", scope: ".", target: ".", surface: "map" }), native.origin).href,
       { waitUntil: "domcontentloaded" })
-    await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", verified.manifestId)
+    // The model publishes only after the native snapshot/review pair completes.
+    // This bounds cold preparation; it is outside the participant's task clock.
+    await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", verified.manifestId, { timeout: 120_000 })
     await expect(page.locator('[data-atlas-v2="explorer"]').getByRole("searchbox")).toBeEnabled()
     await expect(page.locator("aside.atw-inspector")).toHaveCount(0)
     await capture("neutral-map")
@@ -249,7 +251,7 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
     native = await startAtlasNative(testInfo)
     stage = "native-corpus-verification"
     const verified = await corpus.verifyNative(native, testInfo)
-    writeFileSync(testInfo.outputPath("atlas-knowledge-binding.json"), JSON.stringify({
+    const binding = {
       schemaVersion: 1, kind: "knowledge-agent-native-ui-preparation", studyId: configuration.studyId, taskId: knowledge.taskId,
       taskLimitMs: knowledge.taskLimitMs, mode, wave: ref, participantId: configuration.participantId,
       runId: configuration.runId, runAttempt: configuration.runAttempt, revision: process.env.GITHUB_SHA,
@@ -258,14 +260,39 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
       corpus: corpus.receipt, seededProjectionDigest: corpus.projectionDigest, native: native.ready,
       traceOwner: "manual-harness", preflight: "atlas-knowledge-browser-preflight.json",
       qualification: "PREPARATION_ONLY_NOT_A_TASK_SUCCESS", productApiInterception: false,
-    }, null, 2) + "\n")
+    }
+    const bindingPath = testInfo.outputPath("atlas-knowledge-binding.json")
+    writeFileSync(bindingPath, JSON.stringify(binding, null, 2) + "\n")
+    // Read the exact stored bytes: this public receipt can be reconciled with
+    // the private artifact later without sending corpus content to the bridge.
+    const bindingBytes = readFileSync(bindingPath)
+    const prepared = JSON.parse(bindingBytes.toString("utf8")) as typeof binding
+    assert.equal(prepared.studyId, configuration.studyId)
+    assert.equal(prepared.participantId, configuration.participantId)
+    assert.equal(prepared.runId, configuration.runId)
+    assert.equal(prepared.runAttempt, configuration.runAttempt)
+    assert.equal(prepared.taskId, knowledge.taskId)
+    assert.equal(prepared.taskLimitMs, knowledge.taskLimitMs)
+    assert.equal(prepared.mode, mode); assert.equal(prepared.wave, ref)
+    assert.ok(typeof prepared.revision === "string")
+    assert.equal(prepared.revision, process.env.GITHUB_SHA)
+    assert.equal(prepared.declarationSha256, declarationSha256)
+    assert.equal(prepared.native.manifestId, verified.manifestId)
+    assert.equal(prepared.native.manifestId, native.ready.manifestId)
+    assert.equal(prepared.seededProjectionDigest, corpus.projectionDigest)
+    const knowledgePreparation: KnowledgePreparation = {
+      schemaVersion: 1, kind: "KNOWLEDGE_NATIVE_PREPARATION", revision: prepared.revision,
+      declarationSha256: prepared.declarationSha256, manifestId: prepared.native.manifestId,
+      projectionDigest: prepared.seededProjectionDigest,
+      bindingSha256: createHash("sha256").update(bindingBytes).digest("hex"), nativeVerifiedBeforeReady: true,
+    }
     if (mode === "preflight") {
       stage = "corpus-ui-preflight"
       await test.step("Qualify both native records, references, current sources and return before admission", () =>
         corpusUiPreflight({ browser: browser!, native: native!.ready, verified, configuration, testInfo, log }), { timeout: 240_000 })
     } else {
       stage = "live-bridge"
-      await runUsabilityBridge({ configuration, browser, native: native.ready, testInfo, log, knowledge,
+      await runUsabilityBridge({ configuration, browser, native: native.ready, testInfo, log, knowledge, knowledgePreparation,
         hardDeadline: nativeStarted + 1_500_000 - 45_000 })
     }
   } catch (error) {

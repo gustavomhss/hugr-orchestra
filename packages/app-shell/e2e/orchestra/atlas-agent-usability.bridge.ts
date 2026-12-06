@@ -13,6 +13,16 @@ export type KnowledgeTask = {
   taskLimitMs: 480_000
   prompt: { br: string; en: string }
 }
+export type KnowledgePreparation = Readonly<{
+  schemaVersion: 1
+  kind: "KNOWLEDGE_NATIVE_PREPARATION"
+  revision: string
+  declarationSha256: string
+  manifestId: string
+  projectionDigest: string
+  bindingSha256: string
+  nativeVerifiedBeforeReady: true
+}>
 type Target = {
   by: "role" | "label" | "text"
   role?: Parameters<Page["getByRole"]>[0]
@@ -276,10 +286,12 @@ export async function runUsabilityBridge(input: {
   testInfo: TestInfo
   hardDeadline: number
   knowledge?: KnowledgeTask
+  knowledgePreparation?: KnowledgePreparation
   log: (value: unknown) => void
 }) {
   const { configuration: config, browser, native, testInfo, hardDeadline, log } = input
   const knowledge = input.knowledge
+  const preparation = input.knowledgePreparation ? Object.freeze({ ...input.knowledgePreparation }) : undefined
   assert.equal(config.profile, knowledge ? "knowledge" : "original")
   if (knowledge) {
     assert.equal(knowledge.studyId, config.studyId)
@@ -287,7 +299,18 @@ export async function runUsabilityBridge(input: {
     assert.equal(knowledge.taskLimitMs, 480_000)
     for (const locale of ["br", "en"] as const)
       assert.ok(typeof knowledge.prompt[locale] === "string" && knowledge.prompt[locale].trim().length > 0)
+    assert.ok(preparation, "Knowledge readiness requires the verified preparation receipt")
+    assert.deepEqual(Object.keys(preparation).sort(), ["schemaVersion", "kind", "revision", "declarationSha256", "manifestId", "projectionDigest", "bindingSha256", "nativeVerifiedBeforeReady"].sort())
+    assert.equal(preparation.schemaVersion, 1)
+    assert.equal(preparation.kind, "KNOWLEDGE_NATIVE_PREPARATION")
+    assert.equal(preparation.nativeVerifiedBeforeReady, true)
+    assert.match(preparation.revision, /^[a-f0-9]{40}$/)
+    assert.equal(preparation.revision, process.env.GITHUB_SHA)
+    assert.equal(preparation.manifestId, native.manifestId)
+    for (const digest of [preparation.declarationSha256, preparation.manifestId, preparation.projectionDigest, preparation.bindingSha256])
+      assert.match(digest, /^[a-f0-9]{64}$/)
   }
+  if (!knowledge) assert.equal(preparation, undefined)
   const taskLimitMs = knowledge?.taskLimitMs ?? TASK_MS
   const prompt = (taskId: TaskId) => taskId === "K1" ? knowledge!.prompt[config.locale] : taskPrompt(taskId, config.locale)
   const mailbox = new Mailbox(config)
@@ -311,6 +334,7 @@ export async function runUsabilityBridge(input: {
   const remaining = () => Math.max(0, Math.min(hardDeadline, active()?.startedMono === undefined ? hardDeadline : active()!.startedMono! + taskLimitMs) - performance.now())
   const timeout = () => Math.max(1, Math.min(10_000, remaining()))
   const receipt = () => ({ ...identity, revision: process.env.GITHUB_SHA, viewport: config.viewport, locale: config.locale, scheme: config.scheme,
+    knowledgePreparation: preparation,
     lifetimeRemainingMs: Math.max(0, hardDeadline - performance.now()),
     taskLimitMs: taskLimitMs, timing: "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
     taskOrder: order, attempts: attempts.map(({ startedMono, ...rest }) => rest), lastCommandId,
@@ -355,7 +379,9 @@ export async function runUsabilityBridge(input: {
     await page.goto(new URL(atlasHref("explore", "", { experience: "2", scope: ".", target: ".", surface: "map" }), native.origin).href, { waitUntil: "domcontentloaded" })
     // Generic readiness only: no answer object, search term, route or target is preselected.
     const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
-    await expect(workspace).toHaveAttribute("data-manifest-id", native.manifestId)
+    // K1's cold snapshot/review pair must finish before the task clock starts.
+    // Keep the original study's default assertion timeout unchanged.
+    await expect(workspace).toHaveAttribute("data-manifest-id", native.manifestId, knowledge ? { timeout: 120_000 } : {})
     await expect(page.locator('[data-atlas-v2="explorer"]').getByRole("searchbox")).toBeEnabled()
     screenshotCommandId = null
   }
