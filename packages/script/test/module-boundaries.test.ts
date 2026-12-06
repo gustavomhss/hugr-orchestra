@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { check, run } from "../../../script/check-module-boundaries"
-import { isTestFile, loadWorkspace, renderReadmeBlock, type Architecture } from "../../../script/module-architecture"
+import { fullSourceExports, isTestFile, loadWorkspace, renderReadmeBlock, resolveExport, type Architecture } from "../../../script/module-architecture"
 
 type Tree = { files: Record<string, string>; architecture: Architecture; ledger: Record<string, string>[] }
 
@@ -45,7 +45,7 @@ function base(): Tree {
     ".gitignore": "node_modules/\n",
     "package.json": json({ name: "fixture-root", private: true, workspaces: ["packages/*", "apps/*", "modules/relay"] }),
     "script/module-registry.json": json({ format: 1, modules }),
-    "packages/schema/package.json": json({ name: "@fx/schema", exports: { ".": "./src/index.ts", "./thing": "./src/thing.ts" } }),
+    "packages/schema/package.json": json({ name: "@fx/schema", exports: { ".": "./src/index.ts", "./index": "./src/index.ts", "./thing": "./src/thing.ts" } }),
     "packages/schema/src/index.ts": "export const a = 1\n",
     "packages/schema/src/thing.ts": "export const thing = 1\n",
     "packages/core/package.json": json({
@@ -92,7 +92,7 @@ function base(): Tree {
       app: ["foundation", "client", "library", "module", "platform", "ui"],
     },
     packages: {
-      schema: spec("foundation", { exportsPolicy: "full" }),
+      schema: spec("foundation", { exportsPolicy: "full", sourceWildcards: { "./*": "./src/*.ts" } }),
       core: spec("platform", {
         browserSafe: ["src/util/path.ts"],
         modules: [{ path: "src/session", kind: "cohesive", entries: ["src/session.ts"] }],
@@ -555,5 +555,54 @@ describe("module-boundary gate", () => {
       tree.files["modules/relay/src/index.ts"] = 'import { a } from "@fx/schema"\nimport type { Client } from "@fx/sdk"\nexport const relay: Client | typeof a = a\n'
     })
     expect(found(typed).filter((item) => item.rule === "R15")).toEqual([])
+  })
+
+  test("R17 catches an unconsumed source and the real exports CLI repairs it without changing prior mappings", () => {
+    const root = fixture((tree) => { tree.files["packages/schema/src/future.ts"] = "export const future = 1\n" })
+    expect(found(root).map((item) => `${item.rule} ${item.specifier}`)).toEqual(["R17 ./future"])
+    const original = JSON.parse(readFileSync(path.join(root, "packages/schema/package.json"), "utf8"))
+    for (const file of ["script/explicit-exports.ts", "script/module-architecture.ts"])
+      put(root, file, readFileSync(path.resolve(import.meta.dir, "../../..", file), "utf8"))
+    mkdirSync(path.join(root, "node_modules"))
+    symlinkSync(path.dirname(Bun.resolveSync("typescript/package.json", import.meta.dir)), path.join(root, "node_modules/typescript"), "junction")
+    const cli = (flag: string) => Bun.spawnSync([process.execPath, "--no-install", "script/explicit-exports.ts", "schema", flag], { cwd: root, stdout: "pipe", stderr: "pipe" })
+    expect(cli("--check").exitCode).toBe(1)
+    expect(cli("--write").exitCode).toBe(0)
+    expect(cli("--check").exitCode).toBe(0)
+    const next = JSON.parse(readFileSync(path.join(root, "packages/schema/package.json"), "utf8"))
+    expect(Object.fromEntries(Object.keys(original.exports).map((key) => [key, next.exports[key]]))).toEqual(original.exports)
+    expect(resolveExport(next.exports, "./future")?.target).toBe("./src/future.ts")
+    expect(found(root)).toEqual([])
+  })
+
+  test("full derivation preserves exact and longest-wildcard precedence and excludes assets and support sources", () => {
+    const root = fixture((tree) => {
+      tree.architecture.packages.schema!.sourceWildcards = { "./*": "./src/*.ts", "./nested/*": "./src/special/*.ts" }
+      tree.architecture.packages.schema!.assetWildcards = ["./assets/*"]
+      const manifest = JSON.parse(tree.files["packages/schema/package.json"]!)
+      manifest.exports["./special/item"] = "./src/thing.ts"
+      manifest.exports["./assets/*"] = "./assets/*"
+      tree.files["packages/schema/package.json"] = json(manifest)
+      for (const file of ["src/unconsumed.ts", "src/special/item.ts", "src/unconsumed.test.ts", "src/types.d.ts", "src/card.stories.ts"])
+        tree.files[`packages/schema/${file}`] = "export const item = 1\n"
+      tree.files["packages/schema/assets/icon.svg"] = "<svg/>\n"
+    })
+    const workspace = loadWorkspace(root)
+    const member = workspace.member("schema")!
+    const before = member.manifestText
+    const expected = [{ key: "./nested/item", target: "./src/special/item.ts" }, { key: "./unconsumed", target: "./src/unconsumed.ts" }]
+    expect(fullSourceExports(workspace, member)).toEqual(expected)
+    expect(fullSourceExports(workspace, member)).toEqual(expected)
+    expect(member.manifestText).toBe(before)
+    expect(resolveExport(member.manifest.exports, "./special/item")?.target).toBe("./src/thing.ts")
+    expect(found(root).filter((item) => item.rule === "R17").map((item) => item.specifier)).toEqual(expected.map((item) => item.key))
+  })
+
+  test("a full policy cannot silently omit or invalidate its source mapping", () => {
+    for (const sourceWildcards of [undefined, {}, { "./*": "../outside/*.ts" }, { "./*": "./absent/*.ts" }]) {
+      const root = fixture((tree) => { tree.architecture.packages.schema!.sourceWildcards = sourceWildcards })
+      expect(found(root).filter((item) => item.rule === "R17").map((item) => item.specifier)).toEqual(["full-source"])
+      expect(gate(root).code).toBe(1)
+    }
   })
 })

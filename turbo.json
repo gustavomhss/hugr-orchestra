@@ -122,6 +122,7 @@
         "$TURBO_ROOT$/script/check-module-boundaries.ts",
         "$TURBO_ROOT$/script/check-module-admission.ts",
         "$TURBO_ROOT$/script/move-relink.ts",
+        "$TURBO_ROOT$/script/explicit-exports.ts",
         "$TURBO_ROOT$/.github/workflows/omni.yml",
         "$TURBO_ROOT$/native/omni/scripts/ci.mjs",
         "$TURBO_ROOT$/modules/rag-studio/package.json",

@@ -12,6 +12,7 @@
 // its runtime dependencies to the same list. R15 follows the value imports reachable from each `bundleBoundaries`
 // entry and fails at the import that reaches a forbidden package, so a re-export chain cannot hide it. No bundler runs.
 // R16 requires each package with automatic tests to have its own command/task or a verified independent runner.
+// R17 keeps a full export policy complete even before a new source file gets its first consumer.
 //
 // Not checked: specifiers that are not string literals, a createRequire result kept under a name other than
 // `require`, files under node_modules/, a package's own top-level dist/, modules/atlas/ (except modules/atlas/boundary/),
@@ -26,6 +27,7 @@ import {
   README_END,
   README_START,
   SOURCE,
+  fullSourceExports,
   isTestFile,
   loadWorkspace,
   ownerOf,
@@ -175,6 +177,7 @@ export function check(workspace: Workspace, inScope: (file: string) => boolean) 
     ...importAllowRule(workspace, inScope),
     ...bundleRule(workspace, files, edges),
     ...testAdmission(workspace, inScope),
+    ...fullExportsRule(workspace),
     ...edges.flatMap((edge) => edgeRules(workspace, files, edge)),
     ...parseErrors,
   ]
@@ -184,6 +187,17 @@ export function check(workspace: Workspace, inScope: (file: string) => boolean) 
     edges: edges.filter((edge) => edge.to !== undefined && edge.to !== edge.from).length,
     violations: unique.sort((a, b) => `${a.rule}|${a.file}|${a.specifier}`.localeCompare(`${b.rule}|${b.file}|${b.specifier}`)),
   }
+}
+
+function fullExportsRule(workspace: Workspace): Violation[] {
+  return workspace.members.filter((member) => member.spec.exportsPolicy === "full").flatMap((member) => {
+    const at = (specifier: string, message: string) => ({ rule: "R17", file: `${member.path}/package.json`, specifier, message })
+    try {
+      // R6a already rejects active code wildcards. R17 catches sources no longer reachable after that map closes.
+      return fullSourceExports(workspace, member).filter((entry) => resolveExport(member.manifest.exports, entry.key) === undefined)
+        .map((entry) => at(entry.key, `full exports policy is missing ${entry.key} -> ${entry.target}`))
+    } catch (error) { return [at("full-source", error instanceof Error ? error.message : String(error))] }
+  })
 }
 
 function importAllowRule(workspace: Workspace, inScope: (file: string) => boolean): Violation[] {

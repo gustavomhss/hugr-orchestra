@@ -119,6 +119,42 @@ function pickTarget(value: unknown): string | undefined {
     .find((target) => target !== undefined)
 }
 
+/** Pure full-policy derivation, shared by the export producer and the boundary gate. Explicit mappings win. */
+export function fullSourceExports(workspace: Workspace, member: Member) {
+  if (member.spec.exportsPolicy !== "full") return []
+  const old = exportsObject(member.manifest.exports)
+  const before = { ...(member.spec.sourceWildcards ?? {}), ...old }
+  const assets = new Set(member.spec.assetWildcards ?? [])
+  const code = new Set(Object.keys(before).filter((key) => key.includes("*") && !assets.has(key)))
+  const fail = () => { throw new Error(`EXPORTS_FULL_SOURCE_INVALID:${member.alias}`) }
+  if (code.size === 0) fail()
+  for (const key of code) {
+    const target = resolveExport({ [key]: before[key] }, key.replace("*", "\0"))?.target
+    const safe = (value: string) => value.startsWith("./") && !/[\\\x01-\x1f\x7f]/.test(value) && !value.slice(2).split("/").some((part) => !part || part === "." || part === "..")
+    if (!safe(key) || key.includes("\0") || key.split("*").length !== 2 || !target || !safe(target) || target.split("\0").length !== 2) fail()
+  }
+  const tracked = new Set(workspace.files)
+  const candidates = [...new Set([...code].flatMap((key) => inverse(workspace, member.path, key, before[key])))].sort()
+  if (candidates.length === 0) fail()
+  return candidates.flatMap((key) => {
+    const hit = resolveExport(before, key)
+    return hit && code.has(hit.key) && tracked.has(path.posix.join(member.path, hit.target)) ? [{ key, target: hit.target }] : []
+  })
+}
+
+function inverse(workspace: Workspace, packagePath: string, key: string, value: unknown) {
+  // A NUL placeholder for the wildcard shows where the matched text lands in the target.
+  const target = resolveExport({ [key]: value }, key.replace("*", "\0"))?.target
+  if (!target) return []
+  const head = target.slice(0, target.indexOf("\0"))
+  const tail = target.slice(target.indexOf("\0") + 1)
+  const prefix = path.posix.join(packagePath, head)
+  const star = key.indexOf("*")
+  return workspace.files
+    .filter((file) => file.startsWith(prefix) && file.endsWith(tail) && !file.endsWith(".d.ts") && !isTestFile(file.slice(packagePath.length + 1)))
+    .map((file) => `${key.slice(0, star)}${file.slice(prefix.length, file.length - tail.length)}${key.slice(star + 1)}`)
+}
+
 /** Domain ids that own a package-relative file: exact file beats `dir/name*` beats the longest `dir/`. */
 export function ownerOf(file: string, domains: Record<string, Domain>) {
   const hits = Object.entries(domains).flatMap(([id, domain]) =>
