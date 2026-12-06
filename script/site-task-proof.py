@@ -25,7 +25,8 @@ RECEIPT = {
     "taskID": TASK_ID,
     "kind": "native-headless-attempt",
     "status": "prepared",
-    "runtimeSource": os.environ.get("GITHUB_SHA"),
+    "runtimeSource": None,
+    "launcherSource": os.environ.get("GITHUB_SHA"),
     "runtimeBase": "f304b55e13bb44b79217986ac679260420769e91",
     "runID": os.environ.get("GITHUB_RUN_ID"),
     "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
@@ -88,6 +89,18 @@ def command(args, *, cwd=None, env=None, timeout=60, name=None):
 
 
 def main():
+    source, source_sha, _ = command(["git", "rev-parse", "HEAD"])
+    source_sha = source_sha.strip()
+    if source["exitCode"] != 0 or re.fullmatch(r"[0-9a-f]{40}", source_sha) is None:
+        RECEIPT["status"] = "blocked-capture-source-unverified"
+        checkpoint()
+        return
+    RECEIPT["runtimeSource"] = source_sha
+    expected_source = os.environ.get("PROOF_CAPTURE_SHA")
+    if expected_source and expected_source != source_sha:
+        RECEIPT["status"] = "blocked-capture-source-mismatch"
+        checkpoint()
+        return
     RECEIPT["stages"]["credentialPreflight"] = {"present": bool(KEY)}
     checkpoint()
     if os.environ.get("PROOF_EXECUTION_AUTHORIZED") != "true":
