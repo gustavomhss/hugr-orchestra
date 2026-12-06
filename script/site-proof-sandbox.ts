@@ -1,8 +1,10 @@
 /** Credential-free readiness probe; it performs no task work or model request. */
-import { spawn } from "node:child_process"
 import { Effect } from "effect"
-import { ToolSafetySandbox } from "../packages/core/src/tool-safety-sandbox"
-import { ToolSafetySandboxRuntime } from "../packages/core/src/tool-safety-sandbox-runtime"
+import { ChildProcess } from "effect/unstable/process"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { AppProcess } from "@orchestra/core/process"
+import { ToolSafetySandbox } from "@orchestra/core/tool-safety-sandbox"
+import { ToolSafetySandboxRuntime } from "@orchestra/core/tool-safety-sandbox-runtime"
 
 const directory = process.argv[2]
 if (!directory) throw new Error("Expected the isolated fixture directory")
@@ -21,17 +23,19 @@ if ("reason" in runtime) {
       env: process.env,
       acquire: false,
     })
-    return yield* Effect.promise(() => new Promise<{ exitCode: number | null; signal: string | null }>((resolve, reject) => {
-      const child = spawn(confined.command, [...confined.args], {
-        cwd: directory,
-        env: confined.env,
-        stdio: ["ignore", "inherit", "inherit"],
-      })
-      child.once("error", reject)
-      child.once("exit", (exitCode, signal) => resolve({ exitCode, signal }))
-    }))
-  })))
+    const processes = yield* AppProcess.Service
+    return yield* processes.run(ChildProcess.make(confined.command, confined.args, {
+      cwd: directory,
+      env: confined.env,
+      extendEnv: false,
+      stdin: "ignore",
+      stdout: "pipe",
+      stderr: "pipe",
+    }), { requireCompleteOutput: true })
+  }).pipe(Effect.provide(LayerNode.compile(AppProcess.node)))))
+  process.stdout.write(result.stdout)
+  process.stderr.write(result.stderr)
   console.log(JSON.stringify({ status: result.exitCode === 0 ? "ready" : "blocked", runtime: runtime.directory,
-    probe: "/usr/bin/true", providerCalls: 0, ...result }))
-  process.exitCode = result.exitCode ?? 1
+    probe: "/usr/bin/true", providerCalls: 0, exitCode: result.exitCode, signal: null }))
+  process.exitCode = result.exitCode
 }
