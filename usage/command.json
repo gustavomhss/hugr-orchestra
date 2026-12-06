@@ -4,8 +4,9 @@
   "participantId": "P01",
   "runId": "47597182724",
   "runAttempt": "1",
-  "commandId": 1,
+  "commandId": 2,
   "taskId": null,
   "action": "stop",
-  "reason": "Preflight qualification is still pending. Close this unused preparation without starting a participant, preserving the complete K1 task window for a later qualified environment."
+  "reason": "Preflight qualification is still pending. Close this unused preparation without starting a participant, preserving the complete K1 task window for a later qualified environment.",
+  "coordinator": true
 }
