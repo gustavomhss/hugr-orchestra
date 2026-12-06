@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import path from "node:path"
 import { lstat, mkdir, mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
-import { checkSkillCatalog, renderSkillCatalog, skillInventory } from "../../../script/skill-inventory"
+import { checkSkillCatalog, renderSkillCatalog, skillInventory } from "../src/skill-inventory"
 
 const catalog = "docs/architecture/skills.md"
 const sources = [
@@ -90,6 +90,18 @@ test("repository catalog is complete, current and links to existing sources", as
     const entry = await lstat(destination)
     expect(entry.isFile() || entry.isDirectory()).toBe(true)
   }
+})
+
+test("root CLI checks its own repository from an unrelated working directory", async () => {
+  await using fixture = await repository()
+  expect(await Bun.file(path.join(fixture.path, catalog)).exists()).toBe(false)
+  const root = path.resolve(import.meta.dirname, "../../..")
+  const child = Bun.spawn([process.execPath, path.join(root, "script/skill-inventory.ts"), "--check"], {
+    cwd: fixture.path, stdout: "pipe", stderr: "pipe",
+  })
+  const [output, error, exit] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
+  expect({ exit, error }).toEqual({ exit: 0, error: "" })
+  expect(output).toMatch(/^Skill catalog current: \d+ tracked files, \d+ source groups\n$/)
 })
 
 async function repository() {
