@@ -43,13 +43,29 @@ async function attach() {
   assert.ok(state.app)
   state.browser = await chromium.connectOverCDP(state.app.cdpURL, { timeout: 60_000 })
   const contexts = state.browser.contexts()
+  const discovery = () => {
+    const pages = contexts.flatMap((context, contextIndex) => context.pages().map((page, pageIndex) => ({
+      contextIndex, pageIndex, closed: page.isClosed(), ...rendererIdentity(page.url()),
+    })))
+    return { contextCount: contexts.length, mainRendererCount: pages.filter((page) => page.mainRenderer).length, pages }
+  }
+  const targets = await fetch(`${state.app.cdpURL}/json/list`, { redirect: "error", signal: AbortSignal.timeout(2_000) })
+    .then(async (response) => {
+      const entries = response.ok ? await response.json() as { id: string; type: string; url: string }[] : []
+      return { status: response.status, targets: entries.map((target) => ({
+        id: target.id, type: target.type, ...rendererIdentity(target.url),
+      })) }
+    }).catch((error: unknown) => ({ error: error instanceof Error ? error.name : "unknown" }))
+  evidence.json(`${state.generation}-renderer-selection-start.json`, { generation: state.generation, ...discovery(), targets,
+    scope: "Pre-selection identities; noncanonical URL query values, fragments, userinfo, titles and WebSocket endpoints are omitted" })
   assert.equal(contexts.length, 1, "Use the real persistent Electron context, without creating a browser context")
   const context = contexts[0]!
-  const owned = () => context.pages().filter((page) => {
-    const url = new URL(page.url())
-    return url.protocol === "oc:" && url.hostname === "renderer" && url.pathname === "/index.html" && url.search === ""
-  })
-  await expect.poll(() => owned().length, { timeout: 120_000, message: "exact packaged main renderer" }).toBe(1)
+  const owned = () => context.pages().filter((page) => rendererIdentity(page.url()).mainRenderer)
+  try {
+    await expect.poll(() => owned().length, { timeout: 120_000, message: "exact packaged main renderer" }).toBe(1)
+  } finally {
+    evidence.json(`${state.generation}-renderer-selection-end.json`, { generation: state.generation, ...discovery() })
+  }
   const page = owned()[0]!
   state.page = page
   page.setDefaultTimeout(30_000)
@@ -170,4 +186,14 @@ function required(name: string) {
   const value = process.env[name]
   assert.ok(value && isAbsolute(value), `${name} must be an absolute path`)
   return value
+}
+
+function rendererIdentity(value: string) {
+  const url = URL.parse(value)
+  // windows.ts loads ?splash in the same main document on Linux startup; the memory router preserves it.
+  const mainRenderer = value === "oc://renderer/index.html" || value === "oc://renderer/index.html?splash"
+  return { mainRenderer, url: mainRenderer ? value : null, urlSha256: digest(value), protocol: url?.protocol ?? null,
+    host: url?.host ?? null, pathname: url?.protocol === "oc:" && url.host === "renderer" ? url.pathname : null,
+    query: url?.search === "" ? "none" : url?.search === "?splash" ? "splash" : "redacted",
+    hasFragment: Boolean(url?.hash), hasUserInfo: Boolean(url?.username || url?.password) }
 }
