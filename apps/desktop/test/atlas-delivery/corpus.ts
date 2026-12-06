@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
@@ -98,10 +99,12 @@ export function digest(bytes: Uint8Array | string) {
 }
 
 function git(directory: string, args: string[]) {
-  const result = Bun.spawnSync(["git", "-c", "core.hooksPath=/dev/null", ...args], {
+  const result = spawnSync("git", ["-c", "core.hooksPath=/dev/null", ...args], {
     cwd: directory, env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" },
-    stdout: "pipe", stderr: "pipe",
+    stdio: ["ignore", "pipe", "pipe"],
   })
-  assert.equal(result.exitCode, 0, `git ${args[0]}: ${result.stderr.toString()}`)
+  assert.equal(result.error, undefined, `git ${args[0]}: ${result.error?.message}`)
+  assert.equal(result.signal, null, `git ${args[0]} terminated by ${result.signal}`)
+  assert.equal(result.status, 0, `git ${args[0]}: ${result.stderr.toString()}`)
   return Buffer.from(result.stdout)
 }

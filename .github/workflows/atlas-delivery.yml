@@ -113,8 +113,21 @@ jobs:
         working-directory: apps/desktop
         run: |
           set -euo pipefail
+          # The production schemas have extensionless TS imports. Bundle only this instrument for Node;
+          # keep its original directory anchors and the locked Playwright/effect packages external.
+          driver="test/atlas-delivery/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.node.mjs"
+          retained="$ATLAS_DELIVERY_EVIDENCE/$(basename "$driver")"
+          test ! -e "$driver"
+          test ! -L "$driver"
+          test ! -e "$retained"
+          test ! -L "$retained"
+          trap 'rm -f -- "$driver"' EXIT
+          bun build test/atlas-delivery/run.ts --target=node --format=esm --packages=external --env=disable \
+            --outfile="$driver" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/driver-build.log"
+          cp -- "$driver" "$retained"
+          sha256sum "$retained" > "$ATLAS_DELIVERY_EVIDENCE/driver-bundle.sha256"
           xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- \
-            bun test/atlas-delivery/run.ts 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/journey.log"
+            node "$driver" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/journey.log"
       - name: Preserve the candidate bytes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

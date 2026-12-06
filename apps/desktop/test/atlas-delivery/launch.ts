@@ -2,6 +2,7 @@ import { spawn } from "node:child_process"
 import { createWriteStream } from "node:fs"
 import { mkdir, mkdtemp, readFile, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
+import timers from "node:timers/promises"
 import { redactLog } from "../../src/main/log-redact"
 import { digest, verifyDirectory } from "./package.manifest"
 import { emergency, identity, observe, remaining } from "./launch.process"
@@ -13,7 +14,7 @@ async function waitFor<T>(label: string, get: () => Promise<T | undefined>, time
   while (Date.now() < until) {
     const result = await get()
     if (result !== undefined) return result
-    await Bun.sleep(100)
+    await timers.setTimeout(100)
   }
   throw new Error(`ATLAS_DELIVERY_TIMEOUT: ${label}`)
 }

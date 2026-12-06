@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import { basename, dirname, isAbsolute, join, resolve } from "node:path"
+import { fileURLToPath } from "node:url"
 import { createCorpus, digest, fingerprints, storeFiles } from "./corpus"
 import { createEvidence } from "./evidence"
 import { connection, explore, prepare, readAndReturn, reread } from "./journey"
@@ -16,13 +17,13 @@ const evidence = createEvidence(required("ATLAS_DELIVERY_EVIDENCE"))
 const source = process.env.ATLAS_DELIVERY_SOURCE
 assert.equal(source, process.env.GITHUB_SHA)
 assert.ok(source && /^[0-9a-f]{40}$/.test(source))
-const checkout = resolve(import.meta.dir, "../../../..")
+const checkout = resolve(import.meta.dirname, "../../../..")
 const directory = join(dirname(profile), `real-project-${basename(profile)}`, "packages", "contracts")
 const state: {
   generation: number; completed: boolean; step: string; failure?: string;
   browser?: Browser; page?: Page; app?: Awaited<ReturnType<typeof launch>>;
   observations: Record<string, unknown>; cleanupFailures: string[];
-} = { generation: 0, completed: false, step: "create-complete-real-package", observations: {}, cleanupFailures: [] }
+} = { generation: 0, completed: false, step: "node-driver-runtime", observations: {}, cleanupFailures: [] }
 
 async function close() {
   if (!state.app) return
@@ -66,6 +67,21 @@ async function attach() {
 }
 
 try {
+  const entry = fileURLToPath(import.meta.url)
+  const bytes = readFileSync(entry)
+  const driver = { file: basename(entry), bytes: bytes.length, sha256: digest(bytes), kind: "original-node-journey-driver" }
+  const runtime = { release: process.release.name, node: process.versions.node, bun: process.versions.bun ?? null,
+    executable: process.execPath, pid: process.pid, entry, driver }
+  evidence.json("driver-runtime.json", runtime)
+  assert.equal(runtime.release, "node")
+  assert.equal(runtime.bun, null, "Playwright must run in Node, independently of the Bun build process")
+  assert.match(runtime.node, /^24\.15\./)
+  assert.equal(resolve(process.argv[1]!), entry, "The recorded driver must be the actual Node entry point")
+  assert.equal(driver.file, `run-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}.node.mjs`)
+  assert.deepEqual(readFileSync(join(evidence.directory, driver.file)), bytes, "Retain exact driver bytes before execution")
+  evidence.artifacts.push(driver)
+  state.observations.driver = runtime
+  state.step = "create-complete-real-package"
   const corpus = createCorpus(checkout, directory)
   evidence.json("corpus.json", corpus)
   const consumedBefore = [...fingerprints(directory, corpus.inputs.map((entry) => entry.path)),

@@ -1,4 +1,5 @@
 import { readFile, readlink } from "node:fs/promises"
+import timers from "node:timers/promises"
 
 export type Identity = { pid: number; ppid: number; startTicks: string; state: string; executable: string }
 
@@ -58,7 +59,7 @@ export async function emergency(known: Map<string, Identity>) {
         if (!(error && typeof error === "object" && "code" in error && error.code === "ESRCH")) throw error
       }
     }
-    await Bun.sleep(1_000)
+    await timers.setTimeout(1_000)
   }
   return { qualification: "failure-cleanup-only", actions, remaining: await remaining(known) }
 }
