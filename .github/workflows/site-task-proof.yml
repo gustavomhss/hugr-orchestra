@@ -19,23 +19,29 @@ concurrency:
 jobs:
   proof:
     if: github.event_name == 'workflow_dispatch' && inputs.execute_native_attempt && github.run_attempt == '1' && github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      PROOF_CAPTURE_SHA: 5421f02a9db63e1c6ea478fb7219f110e727328c
+      PROOF_CAPTURE_SHA: 83f7f4e32e1c0c136566e48f8132c6c2bcaa1172
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
       ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 5421f02a9db63e1c6ea478fb7219f110e727328c
+          ref: 83f7f4e32e1c0c136566e48f8132c6c2bcaa1172
           fetch-depth: 0
           persist-credentials: false
       - name: Verify immutable capture checkout
         run: test "$(git rev-parse HEAD)" = "$PROOF_CAPTURE_SHA"
       - name: Qualify frozen rollback checks before credential access
         run: python script/site-debit-fixture.py
+      - name: Prepare the Linux native sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          command -v bwrap
+          command -v socat
       - name: Check dedicated repository credential presence
         id: key
         env:
@@ -62,7 +68,7 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PROOF_EXECUTION_AUTHORIZED: "true"
-        run: python script/site-task-proof-03.py
+        run: python script/site-task-proof-04.py
       - name: Retain evidence including blockers and failed attempts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -71,3 +77,4 @@ jobs:
           path: site-task-evidence/
           if-no-files-found: error
           retention-days: 30
+
