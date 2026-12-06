@@ -17,6 +17,7 @@ OUT.mkdir(exist_ok=True)
 MODEL = "openrouter/anthropic/claude-haiku-4.5"
 TASK_ID = "hugr-site-debit-01"
 KEY = os.environ.get("OPENROUTER_API_KEY", "")
+FIXTURE_ENV = {"PATH": os.environ["PATH"], "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1"}
 START = time.time()
 RECEIPT = {
     "schemaVersion": 1,
@@ -60,7 +61,7 @@ def checkpoint():
 
 def command(args, *, cwd=None, env=None, timeout=60, name=None):
     started = time.monotonic()
-    proc = subprocess.Popen(args, cwd=cwd or ROOT, env=env, stdout=subprocess.PIPE,
+    proc = subprocess.Popen(args, cwd=cwd or ROOT, env=env if env is not None else FIXTURE_ENV, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE, text=True, start_new_session=True)
     timed_out = False
     try:
@@ -85,6 +86,10 @@ def command(args, *, cwd=None, env=None, timeout=60, name=None):
 def main():
     RECEIPT["stages"]["credentialPreflight"] = {"present": bool(KEY)}
     checkpoint()
+    if os.environ.get("PROOF_EXECUTION_AUTHORIZED") != "true":
+        RECEIPT["status"] = "prepared-unarmed"
+        checkpoint()
+        return
     if not KEY:
         RECEIPT["status"] = "blocked-no-provider-key"
         checkpoint()

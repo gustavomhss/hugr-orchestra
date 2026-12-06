@@ -1,11 +1,13 @@
 name: Site native task proof
 
 on:
-  push:
-    branches: [site-task-proof]
-    paths:
-      - .github/workflows/site-task-proof.yml
-      - script/site-task-proof.py
+  workflow_dispatch:
+    inputs:
+      execute_native_attempt:
+        description: Explicitly authorize one new paid native attempt after reviewing the prior stopped attempt
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -43,15 +45,16 @@ jobs:
           print('Repository credential present' if present else 'Blocked: repository credential unavailable; no provider call made')
           PY
       - uses: ./.github/actions/setup-bun
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
       - uses: ./.github/actions/ripgrep
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
       - uses: ./.github/actions/omni-binaries
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
       - name: Run one finite native task and retain its actual outcome
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PROOF_EXECUTION_AUTHORIZED: "true"
         run: python script/site-task-proof.py
       - name: Retain evidence including blockers and failed attempts
         if: always()
