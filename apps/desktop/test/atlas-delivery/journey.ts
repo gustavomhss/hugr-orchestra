@@ -162,10 +162,10 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
   assert.equal(fact.hash, admitted.id)
   assert.equal(fact.file, anchor)
   assert.equal(fact.claim, claim)
-  assert.equal(fact.derivedAt, corpus.revision)
+  const factRevision = nativeFactRevision(corpus, evidence, withFact, fact, generation)
   assert.equal(fact.tier, "T2")
   await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", withFact.readManifest.manifestId)
-  return { snapshot: withFact, fact, indexArtifact: artifact }
+  return { snapshot: withFact, fact, factRevision, indexArtifact: artifact }
 }
 
 export async function explore(page: Page, corpus: Corpus, evidence: Evidence, binding: Awaited<ReturnType<typeof prepare>>) {
@@ -218,8 +218,9 @@ export async function readAndReturn(page: Page, backend: Connection, corpus: Cor
   const identity = source.locator('[data-source-identity]')
   await identity.locator('summary').click()
   await expect(identity.locator('code[data-source-path]')).toHaveText(anchor)
-  for (const value of [binding.fact.key, corpus.revision, binding.snapshot.readManifest.manifestId])
-    await expect(identity).toContainText(value)
+  await expect(identity.locator('code.atv-identity-code')).toHaveText([
+    anchor, binding.factRevision.displayedRevision, binding.snapshot.readManifest.manifestId, binding.fact.key,
+  ])
   await evidence.capture(page, "recorded-source-identity", generation)
   const [currentResponse] = await Promise.all([
     page.waitForResponse((response) => matches(response, backend, corpus, "/api/fs/read") &&
@@ -245,6 +246,7 @@ export async function readAndReturn(page: Page, backend: Connection, corpus: Cor
   evidence.json(`${generation}-reading-identities.json`, { projectId: corpus.projectId, directory: corpus.directory,
     manifestId: binding.snapshot.readManifest.manifestId, codeRevision: corpus.revision, objectId: anchor,
     fact: { key: binding.fact.key, hash: binding.fact.hash, claim: binding.fact.claim, derivedAt: binding.fact.derivedAt,
+      nativeRevision: binding.factRevision.nativeRevision, displayedSourceRevision: binding.factRevision.displayedRevision,
       tier: binding.fact.tier, authoring: binding.fact.authoring, provenance: binding.fact.provenance },
     currentFile: { path: anchor, bytes: bytes.length, sha256: digest(bytes), equalsCopiedSourceBytes: true },
     returnedToSameFact: true, sourceOpenerFocused: true })
@@ -262,6 +264,8 @@ export async function reread(page: Page, backend: Connection, corpus: Corpus, ev
   assert.deepEqual(snapshot.readManifest, binding.snapshot.readManifest)
   assert.deepEqual(snapshot.catalog, binding.snapshot.catalog)
   assert.deepEqual(snapshot.facts.find((fact) => fact.key === binding.fact.key), binding.fact)
+  const factRevision = nativeFactRevision(corpus, evidence, snapshot, binding.fact, 2)
+  assert.deepEqual(factRevision.bytes, binding.factRevision.bytes, "Reopening must retain the original full-revision projection bytes")
   const fact = page.locator(`[data-fact-detail="${binding.fact.key}"]`)
   await expect(fact.getByRole("heading", { level: 2 })).toHaveText(claim)
   await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
@@ -286,6 +290,38 @@ function nativeSnapshot(bytes: Uint8Array, corpus: Corpus) {
   assert.ok(snapshot.catalog.edges.some((edge) => edge.from === consumer && edge.to === anchor && edge.relation === "depends-on" && edge.source === "code-index"),
     "The actual SCIP index must resolve the copied external consumer edge")
   return { ...snapshot, readManifest: snapshot.readManifest, catalog: snapshot.catalog }
+}
+
+function nativeFactRevision(corpus: Corpus, evidence: Evidence, snapshot: ReturnType<typeof nativeSnapshot>,
+  fact: { key: string; hash: string; derivedAt: string }, generation: number) {
+  const bytes = readFileSync(join(corpus.directory, ".atlas/projection.json"))
+  const original = evidence.write(`${generation}-native-projection.json`, bytes, "original-native-store-file")
+  const projection = object(JSON.parse(bytes.toString("utf8")))
+  assert.ok(Array.isArray(projection.current))
+  const rows = projection.current.filter((entry: unknown) => Array.isArray(entry) && entry[0] === fact.key)
+  assert.equal(rows.length, 1, "The persisted projection must identify exactly one admitted fact row")
+  const row = object(rows[0][1])
+  assert.equal(row.contentHash, fact.hash)
+  assert.ok(typeof row.derivedAt === "string")
+  assert.equal(row.derivedAt, corpus.revision)
+  // The native screen deliberately abbreviates this per-row watermark to eight characters.
+  assert.equal(fact.derivedAt, row.derivedAt.slice(0, 8))
+  assert.ok(Array.isArray(projection.cas) && projection.cas.includes(fact.hash))
+  const knowledge = snapshot.readManifest.knowledge
+  assert.ok(knowledge)
+  assert.equal(knowledge.projection.state, "available")
+  assert.equal(projection.builtAt, corpus.revision)
+  assert.equal(knowledge.projection.sourceRevision, projection.builtAt)
+  assert.ok(typeof projection.gen === "number" && Number.isSafeInteger(projection.gen) && projection.gen > 0)
+  assert.equal(knowledge.projection.generation, projection.gen)
+  assert.equal(knowledge.projection.bytes, bytes.length)
+  const identity = { key: fact.key, contentHash: row.contentHash,
+    nativeRevision: row.derivedAt, displayedRevision: fact.derivedAt,
+    manifestId: snapshot.readManifest.manifestId, codeRevision: snapshot.readManifest.code?.revision,
+    projection: knowledge.projection, original,
+    fingerprint: "original.sha256 hashes the retained bytes; projection.digest is the separate native canonical identity" }
+  evidence.json(`${generation}-fact-revision-binding.json`, identity)
+  return { ...identity, bytes }
 }
 
 function matches(response: Response, backend: Connection, corpus: Corpus, path: string, method = "GET") {
