@@ -1,0 +1,190 @@
+import { createHash } from "node:crypto"
+import { readFile, stat } from "node:fs/promises"
+import { expect, test, type Locator } from "@playwright/test"
+import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
+import { createCaptureHarness } from "./atlas-v2-capture.helpers"
+
+test.use({ locale: "en-US", viewport: { width: 1440, height: 900 } })
+
+test("Atlas source journey is announced by Orca through native keyboard input @production-channel", async ({ page }, testInfo) => {
+  if (!process.env.CI) throw new Error("Run assistive qualification only in the isolated Linux GitHub Actions session")
+  expect(process.platform).toBe("linux")
+  expect(testInfo.config.metadata.bundle).toBe("production")
+  expect(testInfo.project.use.headless).toBe(false)
+  const logPath = process.env.ATLAS_ORCA_DEBUG_FILE
+  const inputUrl = process.env.ATLAS_ASSISTIVE_INPUT_URL
+  if (!logPath || !inputUrl) throw new Error("Real Orca and the native AT-SPI keyboard adapter are required")
+  expect(new URL(inputUrl).hostname).toBe("127.0.0.1")
+  const fixture = await setupSyntheticAtlas(page, "light", { locale: "en" })
+  const h = createCaptureHarness(page, testInfo, fixture, { width: 1440, height: 900, theme: "light", locale: "en" })
+  const input: Record<string, unknown>[] = []
+  const checkpoints: Record<string, unknown>[] = []
+  const traversals: Record<string, unknown>[] = []
+  const readLog = () => readFile(logPath, "utf8")
+  const speech = async (offset: number) => {
+    const bytes = await readFile(logPath)
+    const text = bytes.subarray(offset).toString("utf8")
+    const output = text.split("\n").filter((line) => line.includes("SPEECH OUTPUT:")).join("\n")
+    const dispatched = text.split("\n").filter((line) => line.includes("SPEECH DISPATCHER: Speaking")).join("\n")
+    const utterances = (value: string, prefix: string) => value.split("\n").map((line) => {
+      const spoken = line.slice(line.indexOf(prefix) + prefix.length)
+      const voice = spoken.indexOf("' {")
+      return spoken.slice(0, voice < 0 ? spoken.lastIndexOf("'") : voice).replace(/<[^>]*>/g, "")
+        .replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">")
+    }).join(" ").replace(/\s+/g, " ").trim()
+    return {
+      byteStart: offset,
+      byteEnd: bytes.byteLength,
+      output, dispatched,
+      spokenText: utterances(output, "SPEECH OUTPUT: '"),
+      dispatchedText: utterances(dispatched, "SPEECH DISPATCHER: Speaking '"),
+      keyboard: text.split("\n").filter((line) => /KEYBOARDEVENT|KEYBOARD EVENT|KeyboardEvent/.test(line)).join("\n"),
+    }
+  }
+  const key = async (value: string) => {
+    const offset = (await stat(logPath)).size
+    const response = await fetch(new URL("/key", inputUrl), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: value }),
+    })
+    expect(response.status).toBe(200)
+    const receipt = await response.json() as { ok: boolean; key: string; sequence: number; backend: string }
+    expect(receipt.ok).toBe(true)
+    expect(receipt.key).toBe(value)
+    expect(receipt.backend).toBe("AT-SPI2 native keyboard synthesis")
+    input.push({ ...receipt, logByteStart: offset })
+    return offset
+  }
+  const spoken = async (phase: string, offset: number, expected: readonly string[], role?: RegExp) => {
+    await expect.poll(async () => {
+      const observed = await speech(offset)
+      return expected.every((value) => observed.spokenText.includes(value) && observed.dispatchedText.includes(value)) &&
+        (!role || role.test(observed.output))
+    }, { message: `Real Orca speech after ${phase}: ${expected.join(" / ")}` }).toBe(true)
+    checkpoints.push({ phase, expected, role: role?.source, url: page.url(), ...(await speech(offset)) })
+  }
+  const tabTo = async (target: Locator, name: string, direction = "Tab") => {
+    await expect(target).toBeVisible()
+    for (let tabs = 0; tabs < 100; tabs++) {
+      if (await target.evaluate((element) => document.activeElement === element)) {
+        await expect(target).toBeFocused()
+        await expect(target).toBeInViewport()
+        const offset = Number(input.at(-1)?.logByteStart ?? 0)
+        traversals.push({ target: name, direction, tabs, logByteStart: offset })
+        return offset
+      }
+      const offset = await key(direction)
+      // Key echo is disabled in the recorded Orca profile. A dispatched utterance
+      // acknowledges a processed focus change rather than merely the word "Tab".
+      await expect.poll(async () => (await speech(offset)).dispatched.length, {
+        message: `Orca presents the next native ${direction} stop while seeking ${name}`,
+      }).toBeGreaterThan(0)
+    }
+    throw new Error(`Native keyboard traversal did not reach ${name} in 100 ${direction} presses`)
+  }
+  let completed = false
+  let start = 0
+  try {
+    const health = await fetch(new URL("/health", inputUrl))
+    expect(health.status).toBe(200)
+    expect(await health.json()).toMatchObject({ ok: true, backend: "AT-SPI2 native keyboard synthesis" })
+    await expect.poll(readLog, { message: "The actual Orca process has initialized" }).toContain("ORCA: Initialized.")
+    await expect.poll(readLog, { message: "Orca has a real Speech Dispatcher connection" })
+      .toMatch(/SPEECH: Using speech server factory:.*speechdispatcherfactory/)
+    await expect.poll(readLog, { message: "Orca has sent speech to its backend" }).toContain("SPEECH DISPATCHER: Speaking")
+    start = (await stat(logPath)).size
+    await h.go("facts")
+    await page.bringToFront()
+    const facts = h.surface("knowledge-library")
+    await expect(facts.getByRole("heading", { level: 1, name: "Facts", exact: true })).toBeVisible()
+    const claim = "A navegação preserva escopo, seleção e leitura como identidades independentes."
+    const readFact = facts.getByRole("button", { name: `Read fact: ${claim}`, exact: true })
+    const factStop = await tabTo(readFact, "read the named fact")
+    await spoken("fact control name and role", factStop, ["Read fact:", claim], /\bbutton\b/)
+    const openFact = await key("Return")
+    const detail = h.workspace.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+    await expect(detail.getByRole("heading", { level: 2 })).toHaveText(claim)
+    await expect(h.workspace.locator(".atw-panel-head strong")).toBeFocused()
+    await spoken("fact panel context", openFact, ["Fact"])
+    h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null })
+    const factUrl = page.url()
+
+    // This is Orca's structural-navigation command, delivered to the native
+    // desktop. No locator.focus(), DOM text-to-speech, or AX snapshot supplies it.
+    const heading = await key("h")
+    await spoken("fact heading and reading order", heading, [claim], /heading.*2|level 2/i)
+    await h.capture("assistive-reader-fact", detail, { preserveViewport: true })
+    const sourceOpener = detail.getByRole("button", { name: `Open source: ${SYNTHETIC.anchor}`, exact: true })
+    const sourceStop = await tabTo(sourceOpener, "open the fact's recorded source")
+    await spoken("source control name and role", sourceStop, ["Open source:", SYNTHETIC.anchor], /\bbutton\b/)
+    const openSource = await key("Return")
+    const sourceReader = h.surface("source-reader")
+    await expect(sourceReader.getByRole("heading", { level: 2, name: "atlas-route.ts", exact: true })).toBeVisible()
+    await expect(h.workspace.locator(".atw-panel-head strong")).toBeFocused()
+    await spoken("source panel context", openSource, ["Source"])
+    h.identities({ fact: null, factRead: SYNTHETIC.manifest, source: SYNTHETIC.fact,
+      sourcePath: SYNTHETIC.anchor, sourceRead: SYNTHETIC.manifest, sourceRevision: SYNTHETIC.head })
+    const sourceHeading = await key("h")
+    await spoken("source file heading", sourceHeading, ["atlas-route.ts"], /heading.*2|level 2/i)
+    const current = sourceReader.getByRole("button", { name: "Read current file", exact: true })
+    const currentStop = await tabTo(current, "read the current file")
+    await spoken("current file control name and role", currentStop, ["Read current file"], /\bbutton\b/)
+    const openCurrent = await key("Return")
+    await expect(sourceReader.getByRole("heading", { level: 3, name: "Current project file", exact: true })).toBeFocused()
+    await expect(sourceReader.locator("pre.atw-code")).toContainText("CURRENT SYNTHETIC WORKING-TREE CONTENT")
+    await expect(sourceReader.locator("pre.atw-code")).toContainText(SYNTHETIC.anchor)
+    await spoken("current file heading receives focus", openCurrent, ["Current project file"], /heading.*3|level 3/i)
+    const noteStart = (await stat(logPath)).size
+    for (let lines = 0; lines < 8; lines++) {
+      if ((await speech(noteStart)).spokenText.includes("Current contents do not attest the recorded revision.")) break
+      const offset = await key("Down")
+      await expect.poll(async () => (await speech(offset)).dispatched.length).toBeGreaterThan(0)
+    }
+    await spoken("current versus recorded content warning", noteStart, ["Current contents do not attest the recorded revision."])
+    await h.capture("assistive-reader-current", sourceReader, { preserveViewport: true })
+
+    const back = h.workspace.locator(".atw-panel-head").getByRole("button", { name: "Back to the fact", exact: true })
+    const backStop = await tabTo(back, "return to the original fact", "Shift+Tab")
+    await spoken("return control name and role", backStop, ["Back to the fact"], /\bbutton\b/)
+    const returnFact = await key("Return")
+    await expect(sourceReader).toHaveCount(0)
+    await expect(page).toHaveURL(factUrl)
+    await expect(sourceOpener).toBeFocused()
+    await expect(detail.getByRole("heading", { level: 2 })).toHaveText(claim)
+    h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, sourcePath: null, sourceRead: null })
+    await spoken("same fact and opener restored", returnFact, ["Open source:", SYNTHETIC.anchor], /\bbutton\b/)
+    await h.capture("assistive-reader-returned", detail, { preserveViewport: true })
+    const close = h.workspace.locator(".atw-panel-head").getByRole("button", { name: "Close", exact: true })
+    const closeStop = await tabTo(close, "close the fact reader", "Shift+Tab")
+    await spoken("close control name and role", closeStop, ["Close"], /\bbutton\b/)
+    const returnList = await key("Return")
+    await expect(h.workspace.locator(".atw-inspector")).toHaveCount(0)
+    await expect(readFact).toBeFocused()
+    await spoken("original fact control restored", returnList, ["Read fact:", claim], /\bbutton\b/)
+    expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
+    h.journeys.push("native-atspi-keyboard-orca-fact-source-current-warning-return-original-control")
+    h.healthy(["assistive-reader-fact", "assistive-reader-current", "assistive-reader-returned"])
+    completed = true
+  } finally {
+    try {
+      const raw = await readFile(logPath)
+      await testInfo.attach("orca-native-session.log", { body: raw.subarray(start), contentType: "text/plain" })
+      await testInfo.attach("atlas-assistive-reader.json", {
+        contentType: "application/json",
+        body: JSON.stringify({ schemaVersion: 1, completed, revision: process.env.GITHUB_SHA,
+          method: "Headed Chromium accessibility API to Orca through AT-SPI; native keyboard synthesis; unmodified reader speech logs",
+          readerConfiguration: "Default desktop layout and speech verbosity; key echo disabled; debug stream line buffering only, with no speech/event/navigation hooks replaced",
+          runtime: { platform: process.platform, browser: page.context().browser()?.version(), locale: "en", viewport: page.viewportSize() },
+          provenance: fixture.provenance, input, traversals, checkpoints,
+          orcaDebug: { startByte: start, endByte: raw.byteLength, sessionSha256: createHash("sha256").update(raw.subarray(start)).digest("hex") },
+          limits: ["One declared synthetic-data source journey in Chromium on Linux", "Orca-generated speech and backend dispatch, not a human listening or pronunciation assessment",
+            "No NVDA, JAWS, VoiceOver, braille, installed Desktop or whole-product accessibility certification"],
+        }, null, 2),
+      })
+      await h.finish(completed)
+    } finally {
+      await page.close()
+      await fixture.dispose()
+    }
+  }
+})
