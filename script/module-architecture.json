@@ -531,7 +531,8 @@
     { "id": "specialist-backend", "path": "modules/specialists/backend", "target": "modules/specialists/backend" },
     { "id": "specialist-archie", "path": "modules/specialists/archie", "target": "modules/specialists/archie" },
     { "id": "specialist-team", "path": "modules/specialists/team", "target": "modules/specialists/team" },
-    { "id": "specialist-jimmy", "path": "packages/jimmy-specialist", "target": "modules/specialists/jimmy" }
+    { "id": "specialist-jimmy", "path": "modules/specialists/jimmy", "target": "modules/specialists/jimmy" },
+    { "id": "specialist-lucy", "path": "modules/specialists/lucy", "target": "modules/specialists/lucy" }
   ],
   "scaffoldReadmes": [
     "modules/atlas/boundary/README.md",

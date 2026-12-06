@@ -1,6 +1,21 @@
-# Retained source recovery copies
+# Evidence and recovery copies
 
-This directory indexes owner-retained recovery bundles outside Git. Bundle manifests retain exact member paths, modes, sizes, Git blob provenance, content SHA-256, source revision/tree, and scope readers/disposition. The small checked-in index pins the manifest digest and records the observed recovery scope.
+Use the [repository map](../architecture/source-paths.md) for current implementation. This page locates retained evidence and indexes owner-retained recovery bundles outside Git. Historical receipts keep the source revisions and outcomes they measured.
+
+## Evidence retained in the source tree
+
+The [scope registry](../../script/archive-scopes.json) records these directories as `retain-recovery`. Their files remain at their original paths in this checkout.
+
+| Scope and owner | Known reader entry points |
+| --- | --- |
+| [Atlas execution evidence](../specs/atlas-2/execution/evidence/) — `atlas` | [Current campaign state](../specs/atlas-2/execution/CURRENT.md), [continuation record](../specs/atlas-2/execution/RESUME.md) |
+| [Omni qualification and release evidence](../../native/omni/docs/evidence/) — `omni` | [Handoff](../../native/omni/HANDOFF.md), [release publisher](../../native/omni/docs/release-publisher.md) |
+
+These reader lists identify known entry points; a later relocation must establish the complete set of affected references. The [frozen source commitments](../architecture/repository-organization-baseline.json) record the source revision, subtree IDs, member counts, byte totals and member-set digests. [Archive inventory](../../script/README.md#portable-recovery-bundles) captures the complete member metadata from pinned Git objects. This registration preserves the evidence in-tree; it does not claim a new external recovery copy.
+
+Before any future removal, independently compare the original and restored path/mode/blob/size sets, pin the recovery manifest digest outside the bundle, verify its durable retention location and migrate its readers. When claiming recovery of a split archive, also reconstruct the original archive and verify its original digest. The [preservation contract](../architecture/repository-organization-contract.md) keeps that work separate from this delivery.
+
+The recovery copies indexed below have their own recorded source and recovery scope. Their manifests retain exact member paths, modes, sizes, Git blob provenance, content SHA-256, source revision/tree, and scope readers/disposition. Each small checked-in index pins its manifest digest and the observed recovery scope.
 
 ## Visual handoff
 

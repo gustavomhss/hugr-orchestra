@@ -14,8 +14,10 @@ needed for npm authority. That procedure is prepared; publisher authority and co
 ## 1. Establish the candidate and registry state
 
 Record the canonical commit SHA, the `native/omni` tree SHA and the intended version. Check consistency across
-`Cargo.toml`, workspace crate entries in `Cargo.lock`, `bindings/node/package.json` and its eight
-`optionalDependencies`, and `.claude-plugin/plugin.json`. Keep `0.1.0` until a version change is needed; if it
+`Cargo.toml`, workspace crate entries in `Cargo.lock`, the private `bindings/node/package.json`, the public
+`bindings/node/npm/package.json` and its eight `optionalDependencies`, and `.claude-plugin/plugin.json`.
+The packer requires the two manifests' metadata to agree apart from private/source and public dependencies.
+Keep `0.1.0` until a version change is needed; if it
 changes, rebuild the candidate and collect matching receipts.
 
 The inventory is fixed:

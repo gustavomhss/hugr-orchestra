@@ -12,7 +12,7 @@ function star(severity: ReviewCatalog.Catalog["rules"][number]["severity"]) {
   return "*" in severity ? severity["*"] : undefined
 }
 const fixture = path.join(import.meta.dir, "fixture/tree")
-const lucy = path.resolve(import.meta.dir, "../../../lucy-specialist/skills")
+const lucy = path.resolve(import.meta.dir, "../../../../modules/specialists/lucy/skills")
 const team = path.resolve(import.meta.dir, "../../../../modules/specialists/team/skills")
 
 const PHASE1_CLASSES = [

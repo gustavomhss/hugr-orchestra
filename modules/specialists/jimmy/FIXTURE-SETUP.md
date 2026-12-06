@@ -1,6 +1,6 @@
 # Independent final fixture setup
 
-> Path note: references to the removed `packages/orchestra` monolith retain their historical source context. For current implementation, use the [source path map](../../docs/architecture/source-paths.md); old line numbers do not identify current code.
+> Path note: references to the removed `packages/orchestra` monolith retain their historical source context. For current implementation, use the [source path map](../../../docs/architecture/source-paths.md); old line numbers do not identify current code.
 
 Preparation checkout: `86aa4d8acf1ce28da0d159dffe088c118e7bc850`, following the setup baseline `1e9260f629b9cde336e4509b86e6e5221985d80c`. This document is the only repository change owned by fixture preparation. Trusted developer installation provisioned only TypeScript Language Server 4.3.4 and TypeScript 5.9.3 outside checkout, with lifecycle scripts ignored. No tests, typecheck, baseline execution, LSP initialization, model/provider requests, live app changes or trials ran. Package/source/version/hash inspection is not operational qualification or independent calibration.
 

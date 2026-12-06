@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 assert.equal(process.env.GITHUB_ACTIONS, "true", "registry qualification runs only in GitHub Actions");
 assert.equal(process.platform, "linux", "this preparation lane is Linux only");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const manifestBytes = readFileSync(join(root, "bindings/node/package.json"));
+const manifestPath = "bindings/node/npm/package.json";
+const manifestBytes = readFileSync(join(root, manifestPath));
 const manifest = JSON.parse(manifestBytes);
 const candidate = manifest.version;
 const dependencies = Object.entries(manifest.optionalDependencies);
@@ -21,7 +22,7 @@ const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "
 assert.equal(head, process.env.HUGR_PROOF_HEAD, "source must match the requested candidate");
 const receipt = {
   schema: "hugr-omni-public-registry-v1", candidate, head, started: new Date().toISOString(),
-  manifestSha256: createHash("sha256").update(manifestBytes).digest("hex"),
+  manifestPath, manifestSha256: createHash("sha256").update(manifestBytes).digest("hex"),
   registry: "https://registry.npmjs.org", authenticated: false,
   publisherAuthority: "NOT_VERIFIED", nameOwnership: "NOT_VERIFIED",
   meaning: "404 means no public metadata at the observed time; it does not reserve a name or prove publication permission.",

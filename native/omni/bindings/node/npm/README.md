@@ -6,6 +6,14 @@ lifecycle scripts. Its eight `optionalDependencies` carry `hugr-omni.node`, `hug
 declare `os`/`cpu`/`libc`. Installation resolves packaged files without compiling or starting a background service;
 `omni install` explicitly activates the service. The CLI tests remain in the repository. Nothing here publishes.
 
+The checkout package at `bindings/node/package.json` is private and uses native binaries built from this source;
+installing its workspace does not download published platform packages. Its public distribution manifest is
+`bindings/node/npm/package.json`. `pack.mjs` checks that all metadata agrees except the checkout's `private` field
+and the public manifest's eight optional dependencies, which it independently checks against the build matrix.
+Keep both manifests coherent when changing metadata or the version. Payload paths still start at `bindings/node`.
+Create public tarballs with `pack.mjs` as below. A raw `npm pack` from `bindings/node` produces a private source
+archive, not the public distribution; it still requires the owned Cargo artifacts or explicit native paths.
+
 `0.1.0` is the current **candidate version**. Each row below requires its own native GitHub Actions evidence. Follow
 [RELEASING.md](../../../RELEASING.md) for the evidence and owner publication gate, and the
 [release qualification report](../../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
@@ -138,7 +146,8 @@ On POSIX, `pack.mjs` reads `target/<triple>/release` (`CARGO_TARGET_DIR` moves i
 [Windows distribution](#windows-signed-distribution) uses the verified stage in `dist/omni/<id>`. Packaging checks
 the native format and CPU, static Linux executables, exact tarball file lists, POSIX executable modes, and the
 absence of lifecycle scripts. Pack Linux and macOS packages on POSIX to preserve the execute bit. The main manifest
-lists all eight platform packages at its own version. Bump all nine together when the version changes. Building a
+at `bindings/node/npm/package.json` lists all eight platform packages at its own version. Bump the checkout version and all nine
+public package versions together when the version changes; the packer rejects metadata drift. Building a
 subset qualifies those targets. Publication requires all eight platform packages.
 
 `verify.mjs` serves the tarballs from a localhost registry, installs `hugr-omni` into an empty project with npm,

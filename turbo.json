@@ -7,7 +7,6 @@
     ".github/actions/omni-binaries/action.yml",
     "script/module-registry.json",
     "script/toolchain-registry.json",
-    "packages/*-specialist/skills/**",
     "modules/specialists/*/skills/**"
   ],
   "globalEnv": ["CI", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER", "ORCHESTRA_OMNI_CONTROL"],
@@ -79,7 +78,6 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/desktop/src/main/cli-artifacts.ts",
         "$TURBO_ROOT$/modules/maestro/coordination/src/**",
-        "$TURBO_ROOT$/packages/*-specialist/skills/**",
         "$TURBO_ROOT$/modules/specialists/*/skills/**"
       ],
       "outputs": [],
@@ -103,6 +101,9 @@
         "$TURBO_ROOT$/script/test-ci-paths.ts",
         "$TURBO_ROOT$/script/archive-inventory.ts",
         "$TURBO_ROOT$/script/archive-scopes.json",
+        "$TURBO_ROOT$/script/skill-inventory.ts",
+        "$TURBO_ROOT$/script/skill-source-registry.json",
+        "$TURBO_ROOT$/docs/architecture/skills.md",
         "$TURBO_ROOT$/script/recovery-bundle.ts",
         "$TURBO_ROOT$/script/recovery-publication.ts",
         "$TURBO_ROOT$/apps/cli/script/artifact-elf.ts",

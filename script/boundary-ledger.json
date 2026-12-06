@@ -512,12 +512,6 @@
     },
     {
       "rule": "R7",
-      "file": "packages/server/src/handlers/skill.ts",
-      "specifier": "@orchestra/core/skill/file",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
       "file": "packages/server/src/routes.ts",
       "specifier": "@orchestra/core/permission/saved",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"

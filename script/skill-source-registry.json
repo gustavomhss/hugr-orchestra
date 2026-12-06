@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "id": "repository-maintenance",
+      "path": ".orchestra/skills",
+      "title": "Repository maintenance",
+      "owner": "Orchestra maintainers",
+      "lifecycle": "maintenance",
+      "purpose": "Change rules, ownership, implementation procedures and qualification gates."
+    },
+    {
+      "id": "repository-design",
+      "path": ".claude/skills",
+      "title": "Design and visual QA",
+      "owner": "Product and UI maintainers",
+      "lifecycle": "maintenance",
+      "purpose": "Repository design system and visual review instructions."
+    },
+    {
+      "id": "atlas-maintenance",
+      "path": "modules/atlas/.claude/skills",
+      "title": "Atlas development methods",
+      "owner": "Atlas",
+      "lifecycle": "maintenance",
+      "purpose": "Atlas-local development methods in its independent source tree."
+    },
+    {
+      "id": "atlas-ownership",
+      "path": "modules/atlas/.orchestra/skills/own",
+      "title": "Atlas governed ownership",
+      "owner": "Atlas",
+      "lifecycle": "governed",
+      "purpose": "Ownership output with its own receipts and source commitments."
+    },
+    {
+      "id": "atlas-protocol-evidence",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source",
+      "title": "Atlas protocol evidence",
+      "owner": "Atlas",
+      "lifecycle": "evidence",
+      "purpose": "Historical protocol source retained with its original qualification evidence."
+    },
+    {
+      "id": "capability-assets",
+      "path": "modules/capability-assets/assets/skills",
+      "title": "Capability adaptations",
+      "owner": "Capability maintainers",
+      "lifecycle": "source-only",
+      "purpose": "Adapted upstream capability text with attribution; no seat loads this source tree."
+    },
+    {
+      "id": "maestro-playbooks",
+      "path": "modules/maestro/coordination/playbooks",
+      "title": "Maestro playbooks",
+      "owner": "Maestro",
+      "lifecycle": "shipped-playbook",
+      "purpose": "Orchestration and project management playbooks embedded with the application."
+    },
+    {
+      "id": "relay-maintenance",
+      "path": "modules/relay/docs/skills",
+      "title": "Relay maintenance",
+      "owner": "Relay",
+      "lifecycle": "maintenance",
+      "purpose": "Relay authoring, policy, integration and qualification procedures."
+    },
+    {
+      "id": "specialist-archie",
+      "path": "modules/specialists/archie/skills",
+      "title": "archie planning",
+      "owner": "archie",
+      "lifecycle": "shipped-seat",
+      "purpose": "Planning, work packages and hooks for the archie seat."
+    },
+    {
+      "id": "specialist-backend",
+      "path": "modules/specialists/backend/skills",
+      "title": "backend implementation",
+      "owner": "backend",
+      "lifecycle": "shipped-seat",
+      "purpose": "Implementation and engineering procedures for the backend seat."
+    },
+    {
+      "id": "specialist-jimmy",
+      "path": "modules/specialists/jimmy/skills",
+      "title": "jimmy research",
+      "owner": "jimmy",
+      "lifecycle": "shipped-seat",
+      "purpose": "Web research and calibration for the jimmy seat."
+    },
+    {
+      "id": "specialist-lucy",
+      "path": "modules/specialists/lucy/skills",
+      "title": "lucy review",
+      "owner": "lucy",
+      "lifecycle": "shipped-seat",
+      "purpose": "Review procedures, lenses and audits for the lucy seat."
+    },
+    {
+      "id": "specialist-team",
+      "path": "modules/specialists/team/skills",
+      "title": "Shared team stack",
+      "owner": "Maestro and specialist seats",
+      "lifecycle": "shipped-seat",
+      "purpose": "One authored team-stack tree shared by seats that declare its roots."
+    },
+    {
+      "id": "core-review-fixtures",
+      "path": "packages/core/test/review/fixture/tree",
+      "title": "Core review fixtures",
+      "owner": "Core review",
+      "lifecycle": "fixture",
+      "purpose": "Synthetic skill trees used to exercise review behavior in tests."
+    },
+    {
+      "id": "maestro-lead-proposal",
+      "path": "docs/specs/maestro-lead/playbooks",
+      "title": "Maestro lead proposal",
+      "owner": "Maestro",
+      "lifecycle": "proposal",
+      "purpose": "Design-stage playbooks retained with the Maestro lead specification."
+    },
+    {
+      "id": "omni-maintenance",
+      "path": "native/omni/skills",
+      "title": "Omni maintenance",
+      "owner": "Omni",
+      "lifecycle": "maintenance",
+      "purpose": "Native process, lifecycle, terminal and release procedures in the independent Omni tree."
+    }
+  ]
+}

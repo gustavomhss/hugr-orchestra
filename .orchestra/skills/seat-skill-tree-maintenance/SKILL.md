@@ -12,7 +12,7 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 ## Where they live
 
 - A seat's tree is the folder `Seats.skillSource(id)` returns (`modules/maestro/coordination/src/seats/seat.ts`):
-  `modules/specialists/<id>/skills` for backend and archie, `packages/<id>-specialist/skills` for the others.
+  `modules/specialists/<id>/skills` for every seat.
 - Shared roots (`team-*`, today `team-stack`) live once in `modules/specialists/team/skills` (`Seats.sharedSource()`).
   A seat that needs one lists it in its own `skills`.
 - Maestro's playbooks are a tree too, under `modules/maestro/coordination/playbooks`. They hold orchestration and project management only: planning content goes to archie, implementation guidance to backend.
@@ -46,7 +46,7 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 
 ## Lucy's tree
 
-- Roots in `packages/lucy-specialist/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the
+- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the
   shared `team-stack`; `lucy-audit` is added in phase 3 (design §9.1). The host scopes each review Session to its
   route and delivers its entry node, so lucy's prompt names only `lucy-review`.
 - Lucy's leaves cite review catalog ids (`class:`, `lens:`, `pack:`, `rule:`, `overlay:`, `probe:`, `tool:`), never

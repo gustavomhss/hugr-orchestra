@@ -6,8 +6,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const pin = JSON.parse(readFileSync(new URL("./vendor-conpty.json", import.meta.url), "utf8"));
-const root = fileURLToPath(new URL("../", import.meta.url));
+const pin = JSON.parse(readFileSync(new URL("../../../scripts/vendor-conpty.json", import.meta.url), "utf8"));
+const root = fileURLToPath(new URL("../../../", import.meta.url));
 const architectureFor = (id) => /^win32-(x64|arm64)-msvc$/.exec(id)?.[1];
 export const conptyFiles = ["conpty.dll", "OpenConsole.exe", pin.license.name];
 const stagedBinaries = ["hugr_omni.node", "hugr-omni-supervisor.exe", "hugr-omni-service.exe"];

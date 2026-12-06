@@ -1,5 +1,7 @@
 # Contributing to Orchestra
 
+Start with the [repository map](docs/architecture/source-paths.md) to find the code or skill you want to change. It identifies current owners and separates product source, contributor guidance, fixtures and historical evidence.
+
 We want to make it easy for you to contribute to Orchestra. Here are the most common type of changes that get merged:
 
 - Bug fixes
@@ -70,15 +72,6 @@ Then run it with:
 ```
 
 Replace `<platform>` with your platform (e.g., `darwin-arm64`, `linux-x64`).
-
-- Core pieces:
-  - `apps/cli`: The Orchestra executable, daemon and command handlers.
-  - `packages/core`: Orchestra core business logic.
-  - `packages/tui`: The TUI code, written in SolidJS with [opentui](https://github.com/sst/opentui)
-  - `packages/app-shell`: The shared web UI components, written in SolidJS
-  - `apps/web`: The browser bootstrap and development server
-  - `apps/desktop`: The native desktop app, built with Electron (wraps `packages/app-shell`)
-  - `packages/plugin`: Source for `@orchestra/plugin`
 
 ### Understanding bun dev vs orchestra
 
@@ -184,25 +177,7 @@ With that said, you may want to try these methods, as they might work for you.
 
 ### Where things live
 
-| Path | What it holds |
-| --- | --- |
-| [`apps/desktop`](apps/desktop/README.md) | Electron app, IPC, platform adapters and packaging |
-| [`apps/cli`](apps/cli/README.md) | The `orchestra` executable, commands and daemon |
-| [`apps/web`](apps/web/README.md) | Browser bootstrap and web distribution |
-| [`packages/app-shell`](packages/app-shell/README.md) | Shared Solid UI used by desktop and web |
-| [`packages/tui`](packages/tui/README.md) | Terminal UI |
-| [`packages/core`](packages/core/README.md) | Session core, System Context, configuration, providers, tools, sandbox and plugin hosting |
-| [`packages/schema`](packages/schema/README.md), [`protocol`](packages/protocol/README.md), [`server`](packages/server/README.md), [`client`](packages/client/README.md) | Data contracts, the public HTTP API, its server, and generated clients |
-| [`packages/sdk-next`](packages/sdk-next/README.md), [`plugin`](packages/plugin/README.md) | Embedded host and plugin authoring contracts |
-| `modules/maestro` | Maestro: seat roster, coordination, board, merge queue, arsenal and playbooks |
-| `modules/continuity` | Context continuity: aliases, masking, archive and recall |
-| [`modules/specialists`](modules/specialists/backend/README.md) | Specialist seats' skills |
-| [`modules/relay`](modules/relay/README.md) | Gate runtime, ledger and workflows |
-| [`modules/atlas`](modules/atlas/README.md) | Atlas knowledge layer |
-| `modules/app-dock` | MCP Dock and the Linux workspace |
-| [`native/omni`](native/omni/README.md) | Native process and terminal layer (Rust) |
-| `script/guards` | Guardrails rules and engine |
-| `docs/guides`, `docs/specs` | User guides and design specs |
+The [repository map](docs/architecture/source-paths.md) is the current navigation entry. Follow its task-to-owner links for implementation, the [skill catalog](docs/architecture/skills.md) for authored instructions, and [retained evidence](docs/archives/README.md) for historical receipts and recovery copies. Module READMEs describe their public entries and dependency boundaries.
 
 ## Pull Request Expectations
 
