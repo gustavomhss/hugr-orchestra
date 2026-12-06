@@ -269,11 +269,28 @@
     "record": "../../OWNER-VISUAL-ACCEPTANCE-2026-12-05.md",
     "presented_artifact": "Atlas-Experiencia-Implementada-2026-12-05.html",
     "integration_sha": "016c813d989599aed0c8b3788b795072be6db878",
-    "task_timing": "T1/T2 remain without individually timed results; visual acceptance does not supply those measurements"
+    "task_timing": "The visual acceptance supplied no task measurements. A later independent live-agent round records T1=4/5 and T2=4/5; its timing and instrument limits are separate."
   },
   "verification_at_recovery": {
     "local_paths_checked": 55,
     "sha256_mismatches": 0,
     "head_matched_github": true
+  },
+  "subsequent_live_usability": {
+    "studyId": "atlas-usage-20261205-r1",
+    "record": "../../UX-USABILITY-LIVE.md",
+    "qualification": "../ux-usability-live-2026-12-05/qualification.json",
+    "newIndependentAgents": 5,
+    "originalAttempts": 10,
+    "T1": {
+      "success": 4,
+      "total": 5
+    },
+    "T2": {
+      "success": 4,
+      "total": 5
+    },
+    "timeoutsPreserved": 2,
+    "limits": "Agent sample with technical transport faults and an empty evaluation knowledge store; not a repeat of the 56 UI scenarios, a human study or performance certification."
   }
 }

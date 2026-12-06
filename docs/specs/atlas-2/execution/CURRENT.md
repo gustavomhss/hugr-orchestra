@@ -9,9 +9,18 @@ vincula a decisão à galeria apresentada e ao merge do PR #1887 em
 
 O responsável distinguiu esse aceite da avaliação de usabilidade e autorizou
 a próxima rodada de jornadas e correções com “Vamos em frente. Good work”.
-**T1/T2 continuam sem resultado individual cronometrado**; os 56 casos técnicos
-e os cinco pareceres conservam as fontes e os limites abaixo. As rejeições
-visuais nas seções históricas descrevem o estado de suas respectivas rodadas.
+Na [rodada viva por cinco agentes novos](UX-USABILITY-LIVE.md), as dez tentativas
+originais foram concluídas e adjudicadas: **T1 = 4/5 e T2 = 4/5**, atingindo a
+meta predefinida de objeto e evidência corretos em até 240 s, sem orientação.
+Dois timeouts permanecem no resultado, com suas falhas de instrumento registradas.
+A coleta revelou duas perdas de continuidade de leitura/foco; sua correção passou
+na regressão nativa [47588170591](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47588170591),
+com foco, mesmo acionador, detalhes, rolagem, Escape/Fechar e atualização real
+com restauração verificados. Tipos aprovados; recibos e integração na
+[PR #1888](https://github.com/gustavomhss/hugr-orchestra/pull/1888).
+Os 56 casos técnicos e os cinco pareceres anteriores
+conservam as fontes e os limites abaixo. As rejeições visuais nas seções
+históricas descrevem o estado de suas respectivas rodadas.
 
 ## Implementação R1/R2 — Cartografia com leitor — 2026-12-05
 

@@ -1,6 +1,32 @@
-# AT2-UX-FIND — revisão vigente e histórico
+# AT2-UX-FIND — resultado vigente e histórico
 
-## Revisão vigente — AT2-UX-FIND-R2
+## Estado vigente — rodada viva por agentes, 2026-12-05
+
+A [rodada `atlas-usage-20261205-r1`](UX-USABILITY-LIVE.md) concluiu e adjudicou as
+**dez primeiras tentativas de cinco agentes novos: T1 = 4/5 e T2 = 4/5**.
+Foi atingida a meta original de objeto e evidência corretos em até 240 segundos,
+sem orientação, separadamente por tarefa. Os dois timeouts e as falhas do
+instrumento perto de seus prazos permanecem no resultado, sem desconto de tempo
+ou inferência de sucesso contrafactual. Consulte o
+[recibo estruturado](evidence/ux-usability-live-2026-12-05/qualification.json)
+para tempos, alvos, evidências efetivamente vistas, fontes e limites.
+
+Gustavo também concedeu o [aceite visual](OWNER-VISUAL-ACCEPTANCE-2026-12-05.md)
+da entrega integrada no PR #1887. Esse aceite e a medida de tarefa têm escopos
+próprios. A qualificação das correções de continuidade de leitura/foco está
+registrada na rodada viva; o resultado original das tarefas não é reescrito.
+
+A preferência por agentes permanece. Não foi criada nova exigência de sessões
+humanas. A amostra usou o produto vivo com backend nativo, bundle de produção e
+um store novo de avaliação; não recupera C05 histórico, não certifica performance
+ou acessibilidade integral e não concede aceite global a frentes não avaliadas.
+As metas e a decisão técnica de C06 abaixo continuam como referência do protocolo.
+
+## Histórico — AT2-UX-FIND-R2, revisão de capturas estáticas
+
+Os estados desta seção pertencem à revisão R2 de capturas, anterior ao aceite
+visual e à coleta viva acima. Suas taxas não observadas, pareceres e rejeições
+visuais são preservados como histórico; não descrevem o estado vigente.
 
 **AGENT_REVIEW_COMPLETED — 5/5 revisões; COMPLETE_WITH_FINDINGS.**
 

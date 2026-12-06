@@ -1,0 +1,1 @@
+{"request":{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"playwright","args":["e2e/orchestra/atlas-native-finding.spec.ts"],"env":{"ORCHESTRA_CHANNEL":"prod","ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER":"1"},"config":"e2e/playwright.production.config.ts"},"platform":"linux","arch":"x64","sha":"ed0b1ea203e24397f0d911358c6b5dcdebf656bc"}

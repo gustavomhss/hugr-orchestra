@@ -2,7 +2,7 @@
 
 **5 de dezembro de 2026 · Cartografia com leitor**
 
-**Status: implementação integrada, com aceite visual concedido.** As seis frentes aprovadas estão implementadas na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887), com **56/56 cenários de interface** e cinco pareceres de agentes concluídos nos respectivos recortes. A fonte de produto é `fbda53ccbaa9fcb027e3f896c766ff9e426f5b82`; `255fbe129b7bb2d42b3861f805210ea00866fde0` altera somente a conferência das capturas. A integração em `dev` foi confirmada no commit `016c813d989599aed0c8b3788b795072be6db878`. Em 5 de dezembro, Gustavo concedeu [aceite visual explícito](OWNER-VISUAL-ACCEPTANCE-2026-12-05.md) à entrega apresentada. T1/T2 continuam sem resultado individual cronometrado.
+**Status: implementação integrada, com aceite visual concedido.** As seis frentes aprovadas estão implementadas na [PR #1887](https://github.com/gustavomhss/hugr-orchestra/pull/1887), com **56/56 cenários de interface** e cinco pareceres de agentes concluídos nos respectivos recortes. A fonte de produto é `fbda53ccbaa9fcb027e3f896c766ff9e426f5b82`; `255fbe129b7bb2d42b3861f805210ea00866fde0` altera somente a conferência das capturas. A integração em `dev` foi confirmada no commit `016c813d989599aed0c8b3788b795072be6db878`. Em 5 de dezembro, Gustavo concedeu [aceite visual explícito](OWNER-VISUAL-ACCEPTANCE-2026-12-05.md) à entrega apresentada. A [rodada posterior de uso independente](UX-USABILITY-LIVE.md) mediu dez tentativas com cinco agentes novos: T1 = 4/5 e T2 = 4/5, com limites e correções registrados separadamente.
 
 O [refinamento anterior do PR #1877](UX-IMPLEMENTATION.md), de 4 de dezembro, permanece preservado como registro histórico de Memória, Atividade e responsabilidades.
 
@@ -115,7 +115,7 @@ A execução usa o bundle de produção em **Linux Actions**, com corpus nativo 
 
 A continuidade de abas, rolagem e acionadores pertence à sessão viva. As URLs conservam identidades e referências; recarregar a aplicação não promete recompor posições transitórias ou conteúdo histórico que já saiu do cache. Essa distinção mantém a retomada útil sem apresentar o cache como arquivo permanente.
 
-Os cinco perfis são agentes; seus pareceres não são sessões humanas nem tarefas humanas cronometradas. O aceite visual de Gustavo foi concedido explicitamente depois da entrega. **T1/T2 continuam sem resultado individual cronometrado**, e a rodada seguinte de usabilidade e correções foi autorizada com “Vamos em frente. Good work”. A campanha anterior de performance conserva seus limites; este retrabalho não certifica uma nova latência nem equivale a uma execução do Desktop instalado. Este incremento foi integrado em `dev`, sem release ou deploy.
+Os cinco perfis desta implementação são agentes; seus pareceres não são sessões humanas nem tarefas humanas cronometradas. O aceite visual de Gustavo foi concedido explicitamente depois da entrega. A continuidade autorizada com “Vamos em frente. Good work” produziu uma [rodada separada de cinco agentes novos](UX-USABILITY-LIVE.md), com dez tentativas originais e resultado T1 = 4/5 e T2 = 4/5. Os dois timeouts, as limitações do instrumento e os achados de continuidade permanecem explícitos. A campanha anterior de performance conserva seus limites; este retrabalho não certifica uma nova latência nem equivale a uma execução do Desktop instalado. Este incremento foi integrado em `dev`, sem release ou deploy.
 
 
 ## Limites de evidência assistiva

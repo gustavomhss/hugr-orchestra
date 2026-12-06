@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "result": "clean",
+  "admitted": true,
+  "executed": 1,
+  "skipped": 0,
+  "flaky": 0,
+  "retried": 0,
+  "attempts": 1,
+  "unapproved": [],
+  "cases": [
+    {
+      "id": "8640f7da3899a0e1020e-460148bc02df7c0dc09e",
+      "file": "e2e/orchestra/atlas-native-finding.spec.ts",
+      "title": "Atlas 2 binds a new evaluation store to native Ownership preparation @production-channel",
+      "critical": false,
+      "outcome": "expected",
+      "attempts": 1
+    }
+  ],
+  "sourceSha": "ed0b1ea203e24397f0d911358c6b5dcdebf656bc",
+  "runId": 47588170591,
+  "runAttempt": 1,
+  "shard": "local"
+}
