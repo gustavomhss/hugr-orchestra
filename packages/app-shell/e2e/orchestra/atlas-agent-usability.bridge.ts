@@ -6,7 +6,13 @@ import { expect, type Browser, type Locator, type Page, type TestInfo } from "@p
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import type { AtlasNativeReady } from "../performance/atlas/atlas-native.runtime"
 
-type TaskId = "T1" | "T2"
+type TaskId = "T1" | "T2" | "K1"
+export type KnowledgeTask = {
+  studyId: "atlas-knowledge-20261205-r1"
+  taskId: "K1"
+  taskLimitMs: 480_000
+  prompt: { br: string; en: string }
+}
 type Target = {
   by: "role" | "label" | "text"
   role?: Parameters<Page["getByRole"]>[0]
@@ -37,6 +43,7 @@ type Command = {
   reason?: string
 }
 type Configuration = {
+  profile: "original" | "knowledge"
   studyId: string
   participantId: string
   runId: string
@@ -72,7 +79,7 @@ const actions = new Set<Action>(["ready", "snapshot", "screenshot", "start", "cl
 const allowedCommandKeys = new Set(["schemaVersion", "studyId", "participantId", "runId", "runAttempt", "commandId", "taskId", "action", "target", "value", "answer", "deltaX", "deltaY", "point", "toPoint", "screenshotCommandId", "coordinator", "reason"])
 
 /** Capture only for the control plane, then remove before native/browser imports and spawns. */
-export function captureBridgeConfiguration(): Configuration {
+export function captureBridgeConfiguration(profile: "original" | "knowledge" = "original"): Configuration {
   const token = process.env.ATLAS_USAGE_TOKEN ?? process.env.GITHUB_TOKEN
   delete process.env.ATLAS_USAGE_TOKEN
   delete process.env.GITHUB_TOKEN
@@ -80,11 +87,12 @@ export function captureBridgeConfiguration(): Configuration {
   const participantId = process.env.ATLAS_USAGE_PARTICIPANT ?? ""
   assert.match(participantId, /^P0[1-5]$/)
   const branch = process.env.ATLAS_USAGE_BRANCH ?? ""
-  assert.equal(branch, `atlas-usage-${participantId.toLowerCase()}`)
+  assert.equal(branch, `${profile === "knowledge" ? "atlas-knowledge" : "atlas-usage"}-${participantId.toLowerCase()}`)
   const repository = process.env.GITHUB_REPOSITORY ?? ""
   assert.equal(repository, "gustavomhss/hugr-orchestra")
   const studyId = process.env.ATLAS_USAGE_ID ?? ""
   assert.match(studyId, /^[a-zA-Z0-9._-]{1,100}$/)
+  if (profile === "knowledge") assert.equal(studyId, "atlas-knowledge-20261205-r1")
   const runId = process.env.GITHUB_RUN_ID ?? ""
   const runAttempt = process.env.GITHUB_RUN_ATTEMPT ?? ""
   assert.match(runId, /^\d+$/)
@@ -97,7 +105,7 @@ export function captureBridgeConfiguration(): Configuration {
   assert.ok(locale === "br" || locale === "en")
   const scheme = process.env.ATLAS_USAGE_SCHEME ?? "light"
   assert.ok(scheme === "light" || scheme === "dark")
-  return { studyId, participantId, runId, runAttempt, repository, branch, token, viewport: { width, height }, locale, scheme }
+  return { profile, studyId, participantId, runId, runAttempt, repository, branch, token, viewport: { width, height }, locale, scheme }
 }
 
 /** The monotonic remaining time can be fractional; Node requires integer milliseconds. */
@@ -171,13 +179,13 @@ function validateTarget(value: unknown, depth = 0): asserts value is Target {
   if (target.within !== undefined) validateTarget(target.within, depth + 1)
 }
 
-function validateCommand(value: unknown): asserts value is Command {
+function validateCommand(value: unknown, taskIds: readonly TaskId[]): asserts value is Command {
   assert.ok(typeof value === "object" && value !== null && !Array.isArray(value), "Invalid command")
   const command = value as Command
   assert.ok(Object.keys(command).every((key) => allowedCommandKeys.has(key)), "Unknown command field")
   assert.equal(command.schemaVersion, 1)
   assert.ok(Number.isSafeInteger(command.commandId) && command.commandId > 0)
-  assert.ok(command.taskId === null || command.taskId === "T1" || command.taskId === "T2")
+  assert.ok(command.taskId === null || taskIds.includes(command.taskId))
   assert.ok(actions.has(command.action), "Action is not permitted")
   if (command.target !== undefined) validateTarget(command.target)
   if (command.value !== undefined) assert.ok(typeof command.value === "string" && command.value.length <= 8000)
@@ -200,7 +208,7 @@ function targetLocator(page: Page, target: Target): Locator {
   return target.nth === undefined ? result : result.nth(target.nth)
 }
 
-function taskPrompt(task: TaskId, locale: "br" | "en") {
+function taskPrompt(task: "T1" | "T2", locale: "br" | "en") {
   if (locale === "en") return task === "T1"
     ? "Find the part that handles Atlas calls in the current project. Show which implementation you found and the evidence supporting your choice."
     : "This is the Atlas responsibilities screen. Starting from it, find the implementation that assembles this document and show the evidence connecting the screen to the code."
@@ -267,12 +275,24 @@ export async function runUsabilityBridge(input: {
   native: AtlasNativeReady
   testInfo: TestInfo
   hardDeadline: number
+  knowledge?: KnowledgeTask
   log: (value: unknown) => void
 }) {
   const { configuration: config, browser, native, testInfo, hardDeadline, log } = input
+  const knowledge = input.knowledge
+  assert.equal(config.profile, knowledge ? "knowledge" : "original")
+  if (knowledge) {
+    assert.equal(knowledge.studyId, config.studyId)
+    assert.equal(knowledge.taskId, "K1")
+    assert.equal(knowledge.taskLimitMs, 480_000)
+    for (const locale of ["br", "en"] as const)
+      assert.ok(typeof knowledge.prompt[locale] === "string" && knowledge.prompt[locale].trim().length > 0)
+  }
+  const taskLimitMs = knowledge?.taskLimitMs ?? TASK_MS
+  const prompt = (taskId: TaskId) => taskId === "K1" ? knowledge!.prompt[config.locale] : taskPrompt(taskId, config.locale)
   const mailbox = new Mailbox(config)
   const identity = { schemaVersion: 1, studyId: config.studyId, participantId: config.participantId, runId: config.runId, runAttempt: config.runAttempt }
-  const order: TaskId[] = ["P02", "P04"].includes(config.participantId) ? ["T2", "T1"] : ["T1", "T2"]
+  const order: TaskId[] = knowledge ? ["K1"] : ["P02", "P04"].includes(config.participantId) ? ["T2", "T1"] : ["T1", "T2"]
   const attempts: Attempt[] = order.map((taskId) => ({ taskId, status: "pending" }))
   let context: Awaited<ReturnType<typeof createUsabilityContext>> | undefined
   // freshPage completes before READY and the command loop; TypeScript does not
@@ -285,13 +305,14 @@ export async function runUsabilityBridge(input: {
   let pageErrors: string[] = []
   let stimulus: Record<string, unknown> | undefined
   let contextIndex = 0
+  let observationIndex = 0
   let stopReason: string | undefined
   const active = () => attempts.find((attempt) => attempt.status === "active")
-  const remaining = () => Math.max(0, Math.min(hardDeadline, active()?.startedMono === undefined ? hardDeadline : active()!.startedMono! + TASK_MS) - performance.now())
+  const remaining = () => Math.max(0, Math.min(hardDeadline, active()?.startedMono === undefined ? hardDeadline : active()!.startedMono! + taskLimitMs) - performance.now())
   const timeout = () => Math.max(1, Math.min(10_000, remaining()))
   const receipt = () => ({ ...identity, revision: process.env.GITHUB_SHA, viewport: config.viewport, locale: config.locale, scheme: config.scheme,
     lifetimeRemainingMs: Math.max(0, hardDeadline - performance.now()),
-    taskLimitMs: TASK_MS, timing: "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
+    taskLimitMs: taskLimitMs, timing: "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
     taskOrder: order, attempts: attempts.map(({ startedMono, ...rest }) => rest), lastCommandId,
     nextTaskId: attempts.find((attempt) => attempt.status === "pending")?.taskId ?? null,
     status: active() ? "active" : attempts.some((attempt) => attempt.status === "pending") ? "ready" : attempts.some((attempt) => attempt.status === "interrupted") ? "interrupted" : "completed",
@@ -400,36 +421,45 @@ export async function runUsabilityBridge(input: {
       visibleText = ""
     }
     let screenshot: { path: string; sha256: string; bytes: number; commandId: number | null } | undefined
-    if (includeScreenshot) {
-      const bytes = await page.screenshot({ type: "png", fullPage: false, animations: "disabled", timeout: Math.max(1, Math.min(10_000, hardDeadline - performance.now())) })
+    let auditScreenshot: { file: string; sha256: string; bytes: number; capturedAt: string; animations: "allow" | "disabled" } | undefined
+    if (includeScreenshot || knowledge) {
+      const animations = includeScreenshot ? "disabled" : "allow"
+      const bytes = await page.screenshot({ type: "png", fullPage: false, animations, timeout: Math.max(1, Math.min(10_000, hardDeadline - performance.now())) })
       const sha256 = createHash("sha256").update(bytes).digest("hex")
-      const file = `atlas-usability-${commandId ?? "ready"}.png`
+      const file = knowledge
+        ? `atlas-knowledge-ui-${++observationIndex}-${commandId ?? "ready"}-${event}.png`
+        : `atlas-usability-${commandId ?? "ready"}.png`
       writeFileSync(testInfo.outputPath(file), bytes)
-      screenshot = { path: SCREENSHOT_PATH, sha256, bytes: bytes.length, commandId }
-      await mailbox.write(SCREENSHOT_PATH, { ...identity, commandId, observedAt, mimeType: "image/png", sha256, bytes: bytes.length, base64: bytes.toString("base64") })
-      screenshotCommandId = commandId
+      if (knowledge) auditScreenshot = { file, sha256, bytes: bytes.length, capturedAt: new Date().toISOString(), animations }
+      // K1 keeps original frames for coordination. Only an explicitly published
+      // screenshot becomes a participant coordinate reference or adds transport.
+      if (includeScreenshot) {
+        screenshot = { path: SCREENSHOT_PATH, sha256, bytes: bytes.length, commandId }
+        await mailbox.write(SCREENSHOT_PATH, { ...identity, commandId, observedAt, mimeType: "image/png", sha256, bytes: bytes.length, base64: bytes.toString("base64") })
+        screenshotCommandId = commandId
+      }
     }
     const running = active()
     const value = { ...identity, commandId, commandReceivedAt, event, observedAt, publishedAt: new Date().toISOString(), url: page.url(), title: await page.title(),
       lifetimeRemainingMs: Math.max(0, hardDeadline - performance.now()),
-      ariaSnapshot, visibleText, focus, observationError, error, screenshot, viewport: config.viewport, locale: config.locale,
-      taskId: running?.taskId ?? null, taskPrompt: running ? taskPrompt(running.taskId, config.locale) : undefined,
+      ariaSnapshot, visibleText, focus, observationError, error, screenshot, auditScreenshot, viewport: config.viewport, locale: config.locale,
+      taskId: running?.taskId ?? null, taskPrompt: running ? prompt(running.taskId) : undefined,
       stimulus: running?.taskId === "T2" ? { path: STIMULUS_PATH, sha256: stimulus?.sha256, kind: "current-native-ownership-screen" } : undefined,
       taskStartedAt: running?.startedAt ?? null, taskDeadlineAt: running?.deadlineAt ?? null,
-      elapsedMs: running?.startedMono === undefined ? null : Math.min(TASK_MS, performance.now() - running.startedMono),
+      elapsedMs: running?.startedMono === undefined ? null : Math.min(taskLimitMs, performance.now() - running.startedMono),
       remainingMs: running ? remaining() : null, nextTaskId: attempts.find((attempt) => attempt.status === "pending")?.taskId ?? null,
       taskStatus: running?.status ?? "waiting", lastCommandId, pageErrorCount: pageErrors.length }
     writeFileSync(testInfo.outputPath(`atlas-usability-observation-${commandId ?? "ready"}-${event}.json`), JSON.stringify(value, null, 2) + "\n")
     await mailbox.write(OBSERVATION_PATH, value)
-    log({ ...identity, kind: "observation", commandId, event, observedAt, completedAt: new Date().toISOString(), screenshot, error, observationError })
+    log({ ...identity, kind: "observation", commandId, event, observedAt, completedAt: new Date().toISOString(), screenshot, auditScreenshot, error, observationError })
   }
   const expire = async () => {
     const attempt = active()
-    if (!attempt || performance.now() < attempt.startedMono! + TASK_MS) return false
+    if (!attempt || performance.now() < attempt.startedMono! + taskLimitMs) return false
     attempt.status = "timeout"
     attempt.endedAt = attempt.deadlineAt
     attempt.timeoutObservedAt = new Date().toISOString()
-    attempt.elapsedMs = TASK_MS
+    attempt.elapsedMs = taskLimitMs
     log({ ...identity, kind: "task-timeout", ...attempt })
     await saveSession()
     await observe(lastCommandId || null, "timeout")
@@ -439,7 +469,7 @@ export async function runUsabilityBridge(input: {
   let primaryFailed = false
   try {
     await freshPage()
-    await prepareStimulus()
+    if (!knowledge) await prepareStimulus()
     await saveSession()
     await observe(null, "ready")
     while (performance.now() < hardDeadline && attempts.some((attempt) => attempt.status === "pending" || attempt.status === "active")) {
@@ -472,7 +502,7 @@ export async function runUsabilityBridge(input: {
       log({ ...identity, kind: "command-received", receivedAt, receivedMono, command: raw })
       let command: Command | undefined
       try {
-        validateCommand(raw)
+        validateCommand(raw, order)
         command = raw
         if (command.action !== "finish") await expire()
         if (command.action === "stop") {
@@ -480,7 +510,7 @@ export async function runUsabilityBridge(input: {
           for (const attempt of attempts) if (attempt.status === "active" || attempt.status === "pending") {
             attempt.status = "interrupted"
             attempt.endedAt = receivedAt
-            if (attempt.startedMono !== undefined) attempt.elapsedMs = Math.min(TASK_MS, receivedMono - attempt.startedMono)
+            if (attempt.startedMono !== undefined) attempt.elapsedMs = Math.min(taskLimitMs, receivedMono - attempt.startedMono)
           }
           log({ ...identity, kind: "coordinator-stop", receivedAt, reason: stopReason })
           await saveSession()
@@ -492,13 +522,13 @@ export async function runUsabilityBridge(input: {
           const attempt = attempts.find((entry) => entry.status === "pending")
           assert.ok(attempt, "Both tasks have ended")
           assert.equal(command.taskId, attempt.taskId, "Use the declared task order")
-          assert.ok(hardDeadline - performance.now() >= TASK_MS + 60_000, "Environment lifetime is too short to admit a complete task; coordinator must stop this session")
+          assert.ok(hardDeadline - performance.now() >= taskLimitMs + 60_000, "Environment lifetime is too short to admit a complete task; coordinator must stop this session")
           await freshPage()
-          assert.ok(hardDeadline - performance.now() >= TASK_MS + 30_000, "Environment lifetime is too short after preparation; no task was started")
+          assert.ok(hardDeadline - performance.now() >= taskLimitMs + 30_000, "Environment lifetime is too short after preparation; no task was started")
           attempt.status = "active"
           attempt.startedMono = performance.now()
           attempt.startedAt = new Date().toISOString()
-          attempt.deadlineAt = new Date(Date.parse(attempt.startedAt) + TASK_MS).toISOString()
+          attempt.deadlineAt = new Date(Date.parse(attempt.startedAt) + taskLimitMs).toISOString()
           log({ ...identity, kind: "task-start", taskId: attempt.taskId, at: attempt.startedAt, monotonicMs: attempt.startedMono })
           await saveSession()
           if (attempt.taskId === "T2") {
@@ -513,7 +543,7 @@ export async function runUsabilityBridge(input: {
           assert.ok(typeof command.answer === "string" && command.answer.trim().length > 0, "Finish requires the participant's answer")
           const task = attempts.find((entry) => entry.taskId === command!.taskId)
           assert.ok(task?.startedMono !== undefined, "This task has not started")
-          if (task.status !== "active" || receivedMono > task.startedMono + TASK_MS) {
+          if (task.status !== "active" || receivedMono > task.startedMono + taskLimitMs) {
             task.lateAnswer = { answer: command.answer, receivedAt, elapsedMs: receivedMono - task.startedMono }
             await saveSession()
             throw new Error("Answer received after this task ended; retained as a late answer, not a timely submission")
@@ -539,7 +569,7 @@ export async function runUsabilityBridge(input: {
         page.setDefaultNavigationTimeout(timeout())
         const locator = command.target ? targetLocator(page, command.target) : undefined
         if (locator) await expect(locator).toBeVisible({ timeout: timeout() })
-        if (attempt) assert.ok(performance.now() < attempt.startedMono! + TASK_MS, "Task deadline reached before action")
+        if (attempt) assert.ok(performance.now() < attempt.startedMono! + taskLimitMs, "Task deadline reached before action")
         const checkPoint = (point: { x: number; y: number } | undefined) => {
           assert.ok(point, "A screenshot point is required")
           assert.equal(command!.target, undefined)
@@ -571,7 +601,7 @@ export async function runUsabilityBridge(input: {
           const y = command.deltaY ?? 0
           assert.ok(Number.isFinite(x) && Number.isFinite(y) && Math.abs(x) <= 2000 && Math.abs(y) <= 2000)
           if (locator) await locator.hover({ timeout: timeout() })
-          if (attempt) assert.ok(performance.now() < attempt.startedMono! + TASK_MS, "Task deadline reached before wheel")
+          if (attempt) assert.ok(performance.now() < attempt.startedMono! + taskLimitMs, "Task deadline reached before wheel")
           await page.mouse.wheel(x, y)
         }
         if (["click", "drag", "fill", "press", "back", "scroll"].includes(command.action)) screenshotCommandId = null
