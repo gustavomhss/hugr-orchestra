@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { Effect, Schema } from "effect"
+import { Cause, Effect, Exit, Schema } from "effect"
 import { Entry, Match } from "@orchestra/schema/filesystem"
 import { Plugin } from "@orchestra/schema/plugin"
 import { ProjectCopy } from "@orchestra/core/project/copy"
@@ -9,6 +9,7 @@ import { PluginV2 } from "@orchestra/core/plugin"
 import { ReviewAnalyze } from "@orchestra/core/review-toolkit/analyze"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SystemContext } from "@orchestra/core/system-context/index"
+import { ToolSafety } from "@orchestra/core/tool-safety"
 import { Unavailable } from "../src/atlas-error"
 import { DirectoryUnavailableError } from "../src/project/copy-error"
 import { Failed } from "../src/review-toolkit/analyze-contract"
@@ -27,6 +28,8 @@ import {
   unavailable,
 } from "../src/system-context/algebra"
 import { SystemContextRegistry } from "../src/system-context/registry"
+import { ToolSafetyContract } from "../src/tool-safety-contract"
+import { ToolSafetyInspection } from "../src/tool-safety-inspection"
 
 test("public domain facades preserve canonical schemas and error constructors", () => {
   expect(FileSystem.Entry).toBe(Entry)
@@ -75,4 +78,59 @@ test("SystemContext keeps its public namespace and canonical algebra", async () 
     SystemContext.initialize(make({ ...source, load: Effect.succeed(unavailable) })).pipe(Effect.flip),
   )
   expect(blocked).toBeInstanceOf(InitializationBlocked)
+})
+
+test("ToolSafety contracts share the public References and invocation cell", async () => {
+  expect(ToolSafety.Denied).toBe(ToolSafetyContract.Denied)
+  expect(ToolSafety.ShellReport).toBe(ToolSafetyContract.ShellReport)
+  expect(ToolSafety.RuntimeProfile).toBe(ToolSafetyContract.RuntimeProfile)
+  expect(ToolSafety.NativeContext).toBe(ToolSafetyContract.NativeContext)
+  expect(ToolSafety.NativeHost).toBe(ToolSafetyContract.NativeHost)
+  expect(ToolSafety.ProfileInvocation).toBe(ToolSafetyContract.ProfileInvocation)
+  expect(ToolSafety.RuntimeProfileLoader).toBe(ToolSafetyContract.RuntimeProfileLoader)
+  expect(ToolSafety.HookedCall).toBe(ToolSafetyContract.HookedCall)
+  expect(ToolSafety.HostedHooks).toBe(ToolSafetyContract.HostedHooks)
+  expect(ToolSafety.reportShell).toBe(ToolSafetyContract.reportShell)
+  const profile: ToolSafety.Profile = { writeRoots: ["/contract"], requireSandbox: true }
+  const placement = { directory: "/contract", projectID: "project" }
+  const report: { fact?: ToolSafety.ShellFact } = {}
+  const enforced: ToolSafety.ShellFact = { shellWrites: "enforced", shellSandbox: { kind: "srt" } }
+  const unenforced: ToolSafety.ShellFact = { shellWrites: "unenforced", shellSandbox: { kind: "none" } }
+  const observed = await Effect.runPromise(
+    Effect.gen(function* () {
+      expect(yield* ToolSafetyContract.RuntimeProfile).toBe(profile)
+      expect(yield* ToolSafetyContract.NativeContext).toBe(placement)
+      yield* ToolSafetyContract.reportShell(enforced)
+      yield* ToolSafety.reportShell(unenforced)
+      yield* ToolSafetyContract.reportShell(enforced)
+      return yield* ToolSafetyContract.ShellReport
+    }).pipe(
+      Effect.provideService(ToolSafety.RuntimeProfile, profile),
+      Effect.provideService(ToolSafety.NativeContext, placement),
+      Effect.provideService(ToolSafety.ShellReport, report),
+    ),
+  )
+  expect(observed).toBe(report)
+  expect(report.fact).toBe(unenforced)
+  expect(await Effect.runPromise(ToolSafetyContract.RuntimeProfile)).toBeUndefined()
+  expect(await Effect.runPromise(ToolSafetyContract.ShellReport)).toBeUndefined()
+})
+
+test("ToolSafety inspection keeps canonical HOLD errors and interruption", async () => {
+  expect(ToolSafety.inspect).toBe(ToolSafetyInspection.inspect)
+  expect(ToolSafety.sanitizeFailure).toBe(ToolSafetyInspection.sanitizeFailure)
+  const held = await Effect.runPromise(
+    ToolSafety.inspect(`token ${"gh" + "p_" + "y".repeat(40)}`).pipe(Effect.flip),
+  )
+  expect(held).toBeInstanceOf(ToolSafetyContract.Denied)
+  expect(held.reason).toBe("recognized-secret-output")
+  expect(held.message.startsWith("Tool safety HOLD: recognized-secret-output")).toBe(true)
+  const failure = new Error("ordinary failure")
+  expect(await Effect.runPromise(
+    ToolSafety.sanitizeFailure(Effect.fail(failure)).pipe(Effect.flip),
+  )).toBe(failure)
+  const interrupted = await Effect.runPromise(
+    Effect.exit(ToolSafety.sanitizeFailure(Effect.interrupt)),
+  )
+  expect(Exit.isFailure(interrupted) && Cause.hasInterrupts(interrupted.cause)).toBe(true)
 })

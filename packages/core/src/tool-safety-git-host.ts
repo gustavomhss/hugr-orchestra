@@ -6,7 +6,7 @@ import { Effect, Scope } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { FSUtil } from "./fs-util"
 import { Shell } from "./shell"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 
 // Git via host (owner decision 2026-10-11). Git cannot start inside the Windows AppContainer: it opens the NUL device,
 // which no AppContainer may open. A confined command line that is exactly one read-only git call therefore runs on the
@@ -37,19 +37,19 @@ export const command = Effect.fn("ToolSafetyGitHost.command")(function* (input: 
   /** Physical write roots, scratch included. */
   readonly writes: readonly string[]
   readonly env: Record<string, string | undefined>
-}): Effect.fn.Return<ChildProcess.Command, ToolSafety.Denied, FSUtil.Service | Scope.Scope> {
+}): Effect.fn.Return<ChildProcess.Command, ToolSafetyContract.Denied, FSUtil.Service | Scope.Scope> {
   const fs = yield* FSUtil.Service
   const args = admit(input.words)
-  if (args instanceof ToolSafety.Denied) return yield* args
+  if (args instanceof ToolSafetyContract.Denied) return yield* args
   const placed = yield* Effect.tryPromise({
     try: () => place(input),
-    catch: () => new ToolSafety.Denied({ reason: "git-host-repository-unavailable" }),
+    catch: () => new ToolSafetyContract.Denied({ reason: "git-host-repository-unavailable" }),
   })
-  if (typeof placed === "string") return yield* new ToolSafety.Denied({ reason: placed })
+  if (typeof placed === "string") return yield* new ToolSafetyContract.Denied({ reason: placed })
   // An empty private hooks directory, and a path inside it that names no program for gpg.
   const empty = yield* fs.makeTempDirectoryScoped({ prefix: "orchestra-git-host-" }).pipe(
     Effect.flatMap(fs.realPath),
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "git-host-scratch-acquisition" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "git-host-scratch-acquisition" })),
   )
   const none = path.join(empty, "none")
   // The system config stays: it is admin-owned, and Git for Windows keeps line endings (core.autocrlf) and git-lfs
@@ -197,7 +197,7 @@ function admit(words: readonly string[]) {
   return [sub, ...(rule.add ?? []), ...rest.slice(1)]
 }
 
-const denied = (reason: string, detail?: string) => new ToolSafety.Denied({ reason, detail })
+const denied = (reason: string, detail?: string) => new ToolSafetyContract.Denied({ reason, detail })
 
 /**
  * Where host git runs, or the reason it may not. Paths are compared in one canonical form (the native realpath: long

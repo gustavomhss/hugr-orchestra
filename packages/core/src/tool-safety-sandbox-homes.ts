@@ -5,9 +5,9 @@ import path from "path"
 import { Effect } from "effect"
 import { FSUtil } from "./fs-util"
 import { Global } from "./global"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 
-// What a confined-read command (a native seat's shell, ToolSafety.Profile.sandbox.readRoots) may read outside its roots:
+// What a confined-read command (a native seat's shell, ToolSafetyContract.Profile.sandbox.readRoots) may read outside its roots:
 // the system toolchain, and the exact entries under the home directory or the homes its environment names. Applied by
 // ToolSafetySandbox.wrap.
 
@@ -53,7 +53,7 @@ const gitHomes = (env: NodeJS.ProcessEnv) =>
 export const secrets = (env: NodeJS.ProcessEnv, cwd: string) => Effect.gen(function* () {
   if ([env.CARGO_HOME, env.XDG_CONFIG_HOME].some((value) => value !== undefined &&
     (typeof value !== "string" || /[*?\[\]\0]/.test(value))))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-credential-root-invalid" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-credential-root-invalid" })
   return [
     ...(env.CARGO_HOME === undefined ? homes().map((home) => path.join(home, ".cargo")) : [path.resolve(cwd, env.CARGO_HOME)])
       .flatMap((cargo) => ["credentials", "credentials.toml", "config", "config.toml", path.join("git", "db")].map((name) => path.join(cargo, name))),
@@ -85,7 +85,7 @@ export const programRoots = (fs: FSUtil.Interface, entries: ReturnType<typeof pr
   const found = yield* Effect.forEach(entries, (grant) => Effect.gen(function* () {
     const real = yield* fs.realPath(grant.entry).pipe(
       Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(undefined)),
-      Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-program-root-acquisition" })),
+      Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-program-root-acquisition" })),
     )
     if (real === undefined) return []
     const pair = [path.resolve(grant.entry), real]
@@ -155,13 +155,13 @@ export const contained = (fs: FSUtil.Interface, grants: ReturnType<typeof homeGr
 })
 
 /** Resolve missing leaves through existing parents; errors other than absence fail closed. */
-export const canonical = Effect.fnUntraced(function* (fs: FSUtil.Interface, target: string): Effect.fn.Return<string, ToolSafety.Denied> {
+export const canonical = Effect.fnUntraced(function* (fs: FSUtil.Interface, target: string): Effect.fn.Return<string, ToolSafetyContract.Denied> {
   return yield* fs.realPath(target).pipe(
     Effect.catchReason("PlatformError", "NotFound", () => Effect.gen(function* () {
       const parent = path.dirname(target)
-      if (parent === target) return yield* new ToolSafety.Denied({ reason: "sandbox-deny-root-acquisition" })
+      if (parent === target) return yield* new ToolSafetyContract.Denied({ reason: "sandbox-deny-root-acquisition" })
       return path.join(yield* canonical(fs, parent), path.basename(target))
     })),
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-deny-path-acquisition" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-deny-path-acquisition" })),
   )
 })
