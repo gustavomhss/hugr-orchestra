@@ -66,6 +66,36 @@ describe("godfile", () => {
     expect(report.warnings.some((finding) => finding.file.startsWith("modules/atlas/"))).toBeFalse()
   })
 
+  test("reads inventory beyond one MiB and checks the tracked tail and untracked source", () => {
+    const cwd = repo()
+    const count = 8192
+    mkdirSync(join(cwd, "inventory"))
+    for (let index = 0; index < count; index++) {
+      writeFileSync(join(cwd, "inventory", `${String(index).padStart(4, "0")}-${"x".repeat(128)}.txt`), "")
+    }
+    writeFileSync(join(cwd, "zz-tail.ts"), lines(HARD_LIMIT_LOC + 1))
+    git(cwd, "add", "--", "inventory", "zz-tail.ts")
+    writeFileSync(join(cwd, "untracked.ts"), lines(HARD_LIMIT_LOC + 1))
+
+    const listing = Bun.spawnSync(["git", "-C", cwd, "ls-files", "-co", "--exclude-standard", "-z"], {
+      stdout: "pipe", stderr: "pipe",
+    })
+    expect(listing.exitCode).toBe(0)
+    const output = Buffer.from(listing.stdout)
+    expect(output.byteLength).toBeGreaterThan(1024 * 1024)
+    expect(output.lastIndexOf("zz-tail.ts\0")).toBeGreaterThan(1024 * 1024)
+    const members = output.toString("utf8").split("\0").filter(Boolean)
+    expect(members).toHaveLength(count + 5)
+    expect(members.at(-1)).toBe("zz-tail.ts")
+
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.checked).toBe(4)
+    expect(report.errors).toHaveLength(2)
+    for (const file of ["zz-tail.ts", "untracked.ts"]) {
+      expect(report.errors).toContain(`${file}: ${HARD_LIMIT_LOC + 1} LOC exceeds ${HARD_LIMIT_LOC} (new file). Split file or reduce it.`)
+    }
+  }, 30_000)
+
   test("fails when a legacy hard-limit file grows", () => {
     const cwd = repo()
     writeFileSync(join(cwd, "legacy.ts"), lines(HARD_LIMIT_LOC + 2))
