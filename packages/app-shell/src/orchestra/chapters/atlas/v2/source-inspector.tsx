@@ -45,11 +45,15 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
           <code>{revision().length > 16 ? `${revision().slice(0, 12)}…` : revision()}</code>
         </p>
       </header>
-      <Show when={source().path && !view.readSource}>
-        <p class="atw-note">{language.t("orchestra.atlas.v2.source.openCurrentNote")}</p>
+      {/* Keep the trigger in the accessibility tree while focus moves to the reading heading. */}
+      <Show when={source().path}>
+        <Show when={!view.readSource}>
+          <p class="atw-note">{language.t("orchestra.atlas.v2.source.openCurrentNote")}</p>
+        </Show>
         <Btn
           label={language.t("orchestra.atlas.workspace.readCurrent")}
           icon="code"
+          disabled={view.readSource}
           onClick={() => {
             setView("readSource", true)
             // Move focus with the explicit gesture, before the response can arrive or another control can be chosen.
@@ -121,3 +125,4 @@ export function AtlasSourceInspector(props: { source: AtlasSourceReference; mani
     </article>
   )
 }
+

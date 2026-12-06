@@ -343,7 +343,8 @@
   min-block-size: 0;
   overflow: hidden;
   overscroll-behavior: contain;
-  touch-action: none;
+  /* Atlas handles one-finger pan; the browser retains pinch magnification. */
+  touch-action: pinch-zoom;
   cursor: grab;
   background-color: var(--atmap-stage);
   background-image: radial-gradient(circle, var(--atmap-grid-dot) var(--atmap-line), transparent var(--atmap-line));
@@ -1158,3 +1159,4 @@
   min-inline-size: var(--atmap-control);
   block-size: var(--atmap-control);
 }
+

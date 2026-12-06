@@ -1,0 +1,359 @@
+import { expect, test } from "@playwright/test"
+import { createCaptureHarness } from "./atlas-v2-capture.helpers"
+import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
+import { blankGestureArea, cameraState, captureAssistive, observeMotion, readableText, tapMagnifiedControl } from "./atlas-v2-assistive-input.helpers"
+
+test.use({ locale: "pt-BR" })
+test.beforeEach(async ({}, info) => {
+  if (!process.env.CI) throw new Error("Run Atlas assistive qualification through GitHub Actions Linux, not locally")
+  expect(process.platform).toBe("linux")
+  expect(info.config.metadata.bundle).toBe("production")
+})
+
+for (const variant of [
+  { width: 1440, height: 900, theme: "light" as const },
+  { width: 390, height: 900, theme: "dark" as const },
+]) {
+  test(`Atlas text spacing preserves search, reading and source return at ${variant.width} @production-channel`, async ({ page }, info) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: variant.width, height: variant.height })
+    const fixture = await setupSyntheticAtlas(page, variant.theme)
+    const h = createCaptureHarness(page, info, fixture, variant)
+    const measurements: Record<string, unknown>[] = []
+    const captures: Awaited<ReturnType<typeof captureAssistive>>[] = []
+    let completed = false
+    try {
+      await h.go("explore", { mapMode: "list" })
+      // Simultaneous user text-spacing override, without changing font sizes,
+      // container sizes, wrapping rules or product content to make it fit.
+      await page.addStyleTag({ content: `
+        * { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+        p { margin-block-end: 2em !important; }
+      ` })
+      const explorer = h.surface("explorer")
+      await expect(explorer).toHaveAttribute("data-presentation", "list")
+      const search = explorer.getByRole("searchbox", { name: "Buscar em atlas", exact: true })
+      await expect(search).toBeEditable()
+      await search.fill("atlas-route")
+      const results = h.surface("explorer-search")
+      const selected = results.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
+      await expect(selected).toBeEnabled()
+      // A result may be taller than its scrollport after user spacing. Each real
+      // text group must be reachable and complete; the whole card need not fit at once.
+      for (const part of [
+        { name: "identity", selector: ".atv-node-title", text: "atlas-route.ts" },
+        { name: "purpose", selector: ".atv-node-purpose", text: "Finalidade não registrada" },
+        { name: "owner", selector: ".atv-node-owner", text: "atlas-ui-reviewer" },
+        { name: "metadata", selector: ".atv-node-meta", text: "Arquivo4 fatosIndexado" },
+      ]) {
+        const text = selected.locator(part.selector)
+        await expect(text).toHaveText(part.text)
+        await readableText(text, "search result " + part.name, measurements)
+        captures.push(await captureAssistive(page, info, "spacing-result-" + part.name))
+      }
+      await selected.click()
+      const inspector = h.surface("inspector")
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await readableText(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true }), "object identity", measurements)
+      h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, object: SYNTHETIC.anchor,
+        mapFilter: "atlas-route", mapMode: "list" })
+      const facts = inspector.getByRole("button", { name: /^Fatos e candidatos/ })
+      await readableText(facts, "facts tab", measurements)
+      await facts.click()
+      await inspector.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`).click()
+      const detail = h.workspace.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+      const confidence = detail.locator(".atv-fact-confidence-note")
+      await expect(confidence).toContainText("O arquivo atual pode ser diferente da fonte registrada.")
+      const typography = (await readableText(confidence, "confidence paragraph", measurements)).typography
+      expect(typography.lineHeight / typography.fontSize).toBeCloseTo(1.5, 2)
+      expect(typography.letterSpacing / typography.fontSize).toBeCloseTo(0.12, 2)
+      expect(typography.wordSpacing / typography.fontSize).toBeCloseTo(0.16, 2)
+      expect(typography.marginBlockEnd / typography.fontSize).toBeCloseTo(2, 2)
+      captures.push(await captureAssistive(page, info, "spacing-confidence"))
+      const factUrl = page.url()
+      h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null })
+      const sourceOpener = detail.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })
+      const control = (await readableText(sourceOpener, "source action", measurements)).typography
+      expect(control.lineHeight / control.fontSize).toBeCloseTo(1.5, 2)
+      expect(control.letterSpacing / control.fontSize).toBeCloseTo(0.12, 2)
+      expect(control.wordSpacing / control.fontSize).toBeCloseTo(0.16, 2)
+      await sourceOpener.click()
+      const source = h.surface("source-reader")
+      await expect(source.getByRole("heading", { level: 2, name: "atlas-route.ts", exact: true })).toBeVisible()
+      h.identities({ fact: null, factRead: SYNTHETIC.manifest, source: SYNTHETIC.fact,
+        sourcePath: SYNTHETIC.anchor, sourceRead: SYNTHETIC.manifest, sourceRevision: SYNTHETIC.head })
+      const current = source.getByRole("button", { name: "Ler arquivo atual", exact: true })
+      await readableText(current, "read current action", measurements)
+      await current.click()
+      await expect(source.getByRole("heading", { level: 3, name: "Arquivo atual do projeto", exact: true })).toBeFocused()
+      await expect(source.locator("pre.atw-code")).toContainText("CURRENT SYNTHETIC WORKING-TREE CONTENT")
+      await readableText(source.locator("[data-current-file-note]"), "current file distinction", measurements)
+      captures.push(await captureAssistive(page, info, "spacing-current-source"))
+      const back = h.workspace.locator(".atw-panel-head").getByRole("button", { name: "Voltar para a afirmação", exact: true })
+      await readableText(back, "return action", measurements)
+      await back.click()
+      await expect(source).toHaveCount(0)
+      await expect(page).toHaveURL(factUrl)
+      await expect(sourceOpener).toBeFocused()
+      h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, sourcePath: null, sourceRead: null })
+      await readableText(confidence, "same confidence paragraph after return", measurements)
+      captures.push(await captureAssistive(page, info, "spacing-returned-fact"))
+      await h.closePanel()
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+      await expect(inspector).toHaveCount(0)
+      await expect(selected).toBeFocused()
+      await expect(search).toHaveValue("atlas-route")
+      await expect(explorer).toHaveAttribute("data-presentation", "list")
+      expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
+      h.healthy([])
+      completed = true
+    } finally {
+      if (!page.isClosed()) captures.push(await captureAssistive(page, info, "spacing-final-state"))
+      await info.attach("atlas-text-spacing.json", { contentType: "application/json", body: JSON.stringify({
+        completed, variant, method: "Four simultaneous WCAG 1.4.12 text-spacing overrides; real production UI with synthetic API data",
+        resultReading: "Identity, purpose, owner and metadata are each reached through normal scroll and measured completely; simultaneous whole-card visibility is not required",
+        measurements, captures, nativeBrowserZoom: false, humanParticipant: false,
+      }, null, 2) })
+      try { await h.finish(completed) } finally { await page.close(); await fixture.dispose() }
+    }
+  })
+}
+
+test("Atlas reduced motion preserves real selection, zoom and focus return @production-channel", async ({ page }, info) => {
+  const variant = { width: 1440, height: 900, theme: "light" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  const captures: Awaited<ReturnType<typeof captureAssistive>>[] = []
+  const states: Record<string, unknown>[] = []
+  let completed = false
+  try {
+    await h.go("explore")
+    expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true)
+    const motion = await observeMotion(h.workspace)
+    try {
+      const explorer = h.surface("explorer")
+      const canvas = explorer.locator(".atv-canvas-scroll")
+      await expect(canvas).toHaveAttribute("data-ready", "true")
+      const selected = explorer.locator(`.atv-map-positioned-node article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
+      await selected.focus()
+      await expect(selected).toBeFocused()
+      states.push({ phase: "before selection", ...await cameraState(canvas) })
+      await motion.evaluate((value) => value.sample("before selection"))
+      await selected.hover()
+      await page.keyboard.press("Space")
+      const inspector = h.surface("inspector")
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await motion.evaluate((value) => value.sample("selection opened"))
+      await page.keyboard.press("i")
+      await expect(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeFocused()
+      captures.push(await captureAssistive(page, info, "reduced-motion-reading"))
+      await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+      await expect(inspector).toHaveCount(0)
+      await expect(selected).toBeFocused()
+      await motion.evaluate((value) => value.sample("reader closed"))
+      const before = await cameraState(canvas)
+      await explorer.getByRole("button", { name: "Aproximar (+)", exact: true }).click()
+      await expect.poll(async () => (await cameraState(canvas)).camera.k).toBeGreaterThan(before.camera.k)
+      states.push({ phase: "explicit camera zoom", ...await cameraState(canvas) })
+      await motion.evaluate((value) => value.sample("explicit camera zoom"))
+      await selected.focus()
+      await page.keyboard.press("Enter")
+      await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+      await page.keyboard.press("i")
+      await expect(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeFocused()
+      await page.keyboard.press("Escape")
+      await expect(inspector).toHaveCount(0)
+      await expect(selected).toBeFocused()
+      await motion.evaluate((value) => value.sample("keyboard return"))
+      captures.push(await captureAssistive(page, info, "reduced-motion-return"))
+      const report = await motion.evaluate((value) => ({ events: value.events, samples: value.samples, violations: value.violations }))
+      expect(report.violations, "No nonessential geometric CSS motion accompanies these interactions under reduce").toEqual([])
+      // Closing clears the route's open object while the reader's origin keeps focus.
+      h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, object: null })
+      expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
+      h.healthy([])
+      completed = true
+    } finally {
+      if (!page.isClosed()) captures.push(await captureAssistive(page, info, "reduced-motion-final-state"))
+      const report = await motion.evaluate((value) => {
+        value.stop()
+        return { events: value.events, samples: value.samples, violations: value.violations }
+      })
+      await info.attach("atlas-reduced-motion.json", { contentType: "application/json", body: JSON.stringify({
+        completed, variant, media: "prefers-reduced-motion: reduce", report, states, captures,
+        scope: "Observed geometric CSS transitions and animation keyframes during selection, hover, reader open/close and explicit camera zoom. Not a full application motion certification.",
+        humanParticipant: false,
+      }, null, 2) })
+      await motion.dispose()
+    }
+  } finally {
+    try { await h.finish(completed) } finally { await page.close(); await fixture.dispose() }
+  }
+})
+
+test.describe("Atlas touch input", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 900 }, deviceScaleFactor: 1, actionTimeout: 30_000 })
+  test("Atlas touch tap, pan and native pinch keep reading identities @production-channel", async ({ page, context }, info) => {
+    test.setTimeout(120_000)
+    const variant = { width: 390, height: 900, theme: "dark" as const }
+    const fixture = await setupSyntheticAtlas(page, variant.theme)
+    const h = createCaptureHarness(page, info, fixture, variant)
+    const captures: Awaited<ReturnType<typeof captureAssistive>>[] = []
+    const states: Record<string, unknown>[] = []
+    const nativeTaps: Record<string, unknown>[] = []
+    const cleanupFailures: { phase: string; error: string }[] = []
+    let completed = false
+    try {
+      await h.go("explore", { mapFilter: "atlas-route" })
+      const environment = await page.evaluate(() => ({ maxTouchPoints: navigator.maxTouchPoints,
+        coarse: matchMedia("(pointer: coarse)").matches, pageScale: visualViewport?.scale, viewport: { width: innerWidth, height: innerHeight } }))
+      expect(environment.maxTouchPoints).toBeGreaterThan(0)
+      expect(environment.coarse).toBe(true)
+      const observation = await page.evaluateHandle(() => {
+        const events: { type: string; trusted: boolean; pointerType?: string; pointerId?: number; isPrimary?: boolean;
+          touches?: { id: number; x: number; y: number }[] }[] = []
+        const observe = (event: Event) => {
+          events.push({ type: event.type, trusted: event.isTrusted,
+            ...(event instanceof PointerEvent ? { pointerType: event.pointerType, pointerId: event.pointerId, isPrimary: event.isPrimary } : {}),
+            ...(event instanceof TouchEvent ? { touches: Array.from(event.touches, (touch) => ({ id: touch.identifier, x: touch.clientX, y: touch.clientY })) } : {}) })
+        }
+        const names = ["pointerdown", "pointermove", "pointerup", "pointercancel", "touchstart", "touchmove", "touchend", "touchcancel", "click"]
+        names.forEach((name) => document.addEventListener(name, observe, { capture: true, passive: true }))
+        return { events, stop() { names.forEach((name) => document.removeEventListener(name, observe, true)) } }
+      })
+      // Copy evidence to the test process throughout the journey. A closed page
+      // must not erase the last completed gesture or prevent the JSON receipt.
+      let events = await observation.evaluate((value) => value.events)
+      let eventCheckpoint = "observer installed"
+      const checkpointEvents = async (phase: string) => {
+        events = await observation.evaluate((value) => value.events)
+        eventCheckpoint = phase
+      }
+      try {
+        const explorer = h.surface("explorer")
+        const results = h.surface("explorer-search")
+        const selected = results.locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
+        await expect(selected).toBeEnabled()
+        await selected.tap({ timeout: 30_000 })
+        const inspector = h.surface("inspector")
+        await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+        await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+        h.identities({ object: SYNTHETIC.anchor, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: "atlas-route" })
+        await checkpointEvents("initial reader opened")
+        captures.push(await captureAssistive(page, info, "touch-reader"))
+        await inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).tap({ timeout: 30_000 })
+        await expect(inspector).toHaveCount(0)
+        await expect(selected).toBeFocused()
+        await expect(explorer.getByRole("searchbox", { name: "Buscar em atlas", exact: true })).toHaveValue("atlas-route")
+        await explorer.getByRole("button", { name: "Limpar filtro", exact: true }).tap({ timeout: 30_000 })
+        await expect(results).toHaveCount(0)
+        await checkpointEvents("initial reader returned and filter cleared")
+        const canvas = explorer.locator(".atv-canvas-scroll")
+        await expect(canvas).toHaveAttribute("data-ready", "true")
+        const session = await context.newCDPSession(page)
+        try {
+          const beforePan = await cameraState(canvas)
+          states.push({ phase: "before pan", ...beforePan })
+          const pan = await blankGestureArea(canvas)
+          const identity = page.url()
+          await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 1, x: pan.x, y: pan.y }] })
+          for (const distance of [10, 25, 40, 60]) await session.send("Input.dispatchTouchEvent", {
+            type: "touchMove", touchPoints: [{ id: 1, x: pan.x + distance, y: pan.y }],
+          })
+          await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+          await expect.poll(async () => Math.abs((await cameraState(canvas)).camera.x - beforePan.camera.x)).toBeGreaterThan(10)
+          const afterPan = await cameraState(canvas)
+          states.push({ phase: "after pan", ...afterPan })
+          expect(afterPan.camera.k).toBeCloseTo(beforePan.camera.k, 6)
+          expect(afterPan.pageScale).toBeCloseTo(beforePan.pageScale, 6)
+          await expect(page).toHaveURL(identity)
+          await expect(inspector).toHaveCount(0)
+          await checkpointEvents("one-finger pan completed")
+          captures.push(await captureAssistive(page, info, "touch-pan"))
+          const pinch = await blankGestureArea(canvas)
+          const beforePinch = await cameraState(canvas)
+          states.push({ phase: "before pinch", ...beforePinch, gesture: pinch })
+          await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [
+            { id: 1, x: pinch.x - 24, y: pinch.y }, { id: 2, x: pinch.x + 24, y: pinch.y },
+          ] })
+          for (const spread of [32, 42, 54, 68, 80]) await session.send("Input.dispatchTouchEvent", {
+            type: "touchMove", touchPoints: [{ id: 1, x: pinch.x - spread, y: pinch.y }, { id: 2, x: pinch.x + spread, y: pinch.y }],
+          })
+          await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+          await expect.poll(async () => (await cameraState(canvas)).pageScale,
+            { message: "A two-finger touch pinch magnifies the browser page; camera zoom is a separate operation" })
+            .toBeGreaterThan(beforePinch.pageScale * 1.1)
+          const afterPinch = await cameraState(canvas)
+          states.push({ phase: "after pinch", ...afterPinch })
+          await checkpointEvents("native pinch completed")
+          expect(afterPinch.camera.x).toBeCloseTo(beforePinch.camera.x, 6)
+          expect(afterPinch.camera.y).toBeCloseTo(beforePinch.camera.y, 6)
+          expect(afterPinch.camera.k).toBeCloseTo(beforePinch.camera.k, 6)
+          await expect(page).toHaveURL(identity)
+          await expect(inspector).toHaveCount(0)
+          const mapNode = explorer.locator(`.atv-map-positioned-node article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`)
+          await expect(mapNode).toBeEnabled()
+          states.push({ phase: "before magnified map tap", ...await cameraState(canvas) })
+          // Normal locator actionability may scroll, but never resets page scale or
+          // rewrites the camera. A magnified card that cannot receive the tap fails.
+          await mapNode.tap({ timeout: 30_000 })
+          await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+          await expect(explorer).toHaveAttribute("data-reading-layout", "exclusive")
+          await expect(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
+          h.identities({ object: SYNTHETIC.anchor, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null })
+          const magnifiedReading = await cameraState(canvas)
+          states.push({ phase: "magnified reader opened", ...magnifiedReading })
+          await checkpointEvents("magnified reader opened before close tap")
+          expect(magnifiedReading.pageScale).toBeGreaterThan(beforePinch.pageScale * 1.1)
+          captures.push(await captureAssistive(page, info, "touch-pinched-reader"))
+          await tapMagnifiedControl(page, inspector.getByRole("button", { name: "Fechar detalhes do objeto", exact: true }),
+            "close magnified reader", nativeTaps)
+          await checkpointEvents("magnified close tap dispatched")
+          await expect(inspector).toHaveCount(0)
+          await expect(mapNode).toBeFocused()
+          await expect(page).toHaveURL(identity)
+          h.identities({ object: null, scope: SYNTHETIC.scope, target: SYNTHETIC.scope, mapFilter: null })
+          const magnifiedReturn = await cameraState(canvas)
+          states.push({ phase: "magnified map return", ...magnifiedReturn })
+          await checkpointEvents("magnified map return completed")
+          expect(magnifiedReturn.pageScale).toBeGreaterThan(beforePinch.pageScale * 1.1)
+          captures.push(await captureAssistive(page, info, "touch-pinched-return"))
+          expect(events.some((event) => event.type === "pointerdown" && event.pointerType === "touch" && event.trusted)).toBe(true)
+          expect(events.some((event) => event.type === "touchmove" && event.touches?.length === 2 && event.trusted)).toBe(true)
+          expect(events.filter((event) => event.pointerType === "touch").every((event) => event.trusted)).toBe(true)
+          expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
+          h.healthy([])
+          completed = true
+        } finally {
+          if (!page.isClosed()) {
+            try { states.push({ phase: "final observed camera and native scale", ...await cameraState(canvas) }) }
+            catch (error) { cleanupFailures.push({ phase: "final camera", error: String(error) }) }
+          }
+          try { await session.detach() } catch (error) { cleanupFailures.push({ phase: "CDP detach", error: String(error) }) }
+        }
+      } finally {
+        if (!page.isClosed()) {
+          try {
+            events = await observation.evaluate((value) => { value.stop(); return value.events })
+            eventCheckpoint = "final observed events"
+          } catch (error) { cleanupFailures.push({ phase: "final events", error: String(error) }) }
+          try { captures.push(await captureAssistive(page, info, "touch-final-state")) }
+          catch (error) { cleanupFailures.push({ phase: "final screenshot", error: String(error) }) }
+          try { await observation.dispose() } catch (error) { cleanupFailures.push({ phase: "observer dispose", error: String(error) }) }
+        } else cleanupFailures.push({ phase: "final evidence", error: "Page closed; retaining the last Node event checkpoint, camera states and original captures" })
+        await info.attach("atlas-touch-input.json", { contentType: "application/json", body: JSON.stringify({
+          completed, variant, environment, method: "Playwright touchscreen taps and CDP Input.dispatchTouchEvent with one and two actual browser touch contacts",
+          limitation: "Linux Chromium touch emulation, not a physical mobile device or human participant. pageScale records native pinch; camera.k records Atlas camera only.",
+          states, events, eventCheckpoint, nativeTaps, cleanupFailures, captures,
+        }, null, 2) })
+        if (completed) expect(cleanupFailures).toEqual([])
+      }
+    } finally {
+      try { await h.finish(completed) } finally { await page.close(); await fixture.dispose() }
+    }
+  })
+})

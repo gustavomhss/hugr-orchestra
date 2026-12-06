@@ -1,0 +1,79 @@
+name: atlas-assistive
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/atlas-assistive.yml
+      - packages/app-shell/e2e/playwright.assistive.config.ts
+      - packages/app-shell/e2e/orchestra/atlas-v2-assistive-*
+      - packages/app-shell/e2e/orchestra/fixtures/atlas-assistive/**
+      - packages/app-shell/src/orchestra/chapters/atlas/v2/**
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    name: Assistive journeys (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ORCHESTRA_CHANNEL: prod
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+      LC_ALL: C.UTF-8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+      - uses: ./.github/actions/omni-binaries
+      - name: Install browser and assistive runtime
+        working-directory: packages/app-shell
+        run: |
+          set -euo pipefail
+          bunx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq orca speech-dispatcher speech-dispatcher-espeak-ng espeak-ng \
+            python3-gi gir1.2-atspi-2.0 gir1.2-gtk-3.0 dbus-x11 xvfb openbox pulseaudio pulseaudio-utils
+      - name: Record the exact source and runtime
+        run: |
+          set -euo pipefail
+          mkdir -p test-ci-evidence/atlas-assistive
+          echo "ATLAS_ASSISTIVE_SOURCE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          {
+            git rev-parse HEAD
+            uname -a
+            bun --version
+            node --version
+            orca --version
+            speech-dispatcher --version
+            dpkg-query -W orca speech-dispatcher speech-dispatcher-espeak-ng espeak-ng python3-gi libatspi2.0-0
+          } > test-ci-evidence/atlas-assistive/runtime.txt
+      - name: Typecheck the app and E2E instrument
+        working-directory: packages/app-shell
+        run: |
+          set -euo pipefail
+          bun run typecheck 2>&1 | tee ../../test-ci-evidence/atlas-assistive/typecheck.log
+      - name: Run production UI through native zoom, input and Orca
+        timeout-minutes: 18
+        working-directory: packages/app-shell
+        run: xvfb-run -a -s '-screen 0 1600x1400x24 -nolisten tcp' dbus-run-session -- bash e2e/orchestra/fixtures/atlas-assistive/run.sh
+      - name: Preserve original assistive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-assistive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-ci-evidence/atlas-assistive
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+          if-no-files-found: error
+          retention-days: 30

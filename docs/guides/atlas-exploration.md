@@ -14,6 +14,8 @@ Use **Enter scope** inside a directory's reader to go deeper. Breadcrumbs return
 
 Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.
 
+On a touch screen, drag the map's empty space with one finger to pan. A two-finger pinch magnifies the browser page, including its controls and reading text, while preserving the map camera. Tap an object to read it; closing its reader returns to the map at the retained page magnification.
+
 If a link names an object absent from the loaded read, Atlas keeps the exact identity visible in an unavailable-object reader. Return to the explorer to continue with the same scope, target, filter and presentation. An equally named object is not substituted. The same explanation appears if a later read no longer contains an object you were inspecting.
 
 ## Change the amount of detail
@@ -42,7 +44,7 @@ The object reader identifies a missing purpose explicitly and offers the recorde
 
 Source reading uses a wider panel on desktop and the main content area in a narrow workspace. The filename and recorded revision lead into the current-file action and code; **Full path and read identity** preserves the complete path, revision, manifest and source identifier. The named return action restores the parent fact or reading with its identity, scroll and focus. Close or Escape closes the contextual panel.
 
-**Read current file** reads the project's current bytes. Its visible note distinguishes them from the revision recorded by the original evidence. A missing line or symbol anchor is not replaced by an invented source location.
+**Read current file** reads the project's current bytes and moves focus to the **Current project file** heading. The action stays visible but becomes disabled while that reading is open, preserving the screen reader's transition into the new content. Its visible note distinguishes the current bytes from the revision recorded by the original evidence. A missing line or symbol anchor is not replaced by an invented source location.
 
 A fact labels authority, authoring state, source freshness and proof separately. **Up to date** does not establish proof or guarantee that the current file has the same contents as the recorded source. The note below these labels states that distinction; opening the current file does not replace the fact or its recorded reading.
 
@@ -95,3 +97,4 @@ Following consumers and comparing revisions remain separate actions. Editing a q
 A result and its evidence retain the identity of their original read. **Locate in map** is available only when that read matches the current catalogue and the exact object is present. Otherwise, Atlas explains why location is unavailable and keeps the original content and sources readable. Returning to an earlier query cancels a pending newer execution so that its late response cannot replace the result you returned to.
 
 For previews and next targets with the same filename, the complete paths distinguish the two objects next to the preparation actions.
+
