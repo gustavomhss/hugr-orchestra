@@ -171,7 +171,8 @@ test("Atlas source journey is announced by Orca through native keyboard input @p
       await testInfo.attach("orca-native-session.log", { body: raw.subarray(start), contentType: "text/plain" })
       await testInfo.attach("atlas-assistive-reader.json", {
         contentType: "application/json",
-        body: JSON.stringify({ schemaVersion: 1, completed, revision: process.env.GITHUB_SHA,
+        body: JSON.stringify({ schemaVersion: 1, completed,
+          revision: process.env.ATLAS_ASSISTIVE_SOURCE ?? process.env.GITHUB_SHA, workflowRevision: process.env.GITHUB_SHA,
           method: "Headed Chromium accessibility API to Orca through AT-SPI; native keyboard synthesis; unmodified reader speech logs",
           readerConfiguration: "Default desktop layout and speech verbosity; key echo disabled; debug stream line buffering only, with no speech/event/navigation hooks replaced",
           runtime: { platform: process.platform, browser: page.context().browser()?.version(), locale: "en", viewport: page.viewportSize() },

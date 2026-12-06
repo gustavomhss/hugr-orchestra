@@ -184,7 +184,7 @@ async function metrics(page: Page) {
 async function reflow(page: Page, area: Locator) {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth), {
     message: "The reading page does not require horizontal document scrolling at native browser zoom",
-  })).toBeLessThanOrEqual(1)
+  }).toBeLessThanOrEqual(1)
   await expect.poll(() => area.evaluate((element) => {
     const rect = element.getBoundingClientRect()
     return Math.max(0, -rect.left, rect.right - innerWidth, element.scrollWidth - element.clientWidth)
