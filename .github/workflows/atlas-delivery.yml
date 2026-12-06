@@ -1,0 +1,149 @@
+name: atlas-delivery
+
+on:
+  push:
+    branches: [atlas-delivery]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-delivery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/atlas-delivery'
+    name: Packaged Atlas evaluation (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      ATLAS_DELIVERY_SOURCE: ${{ github.sha }}
+      ORCHESTRA_CHANNEL: beta
+      ORCHESTRA_RELEASE_BUILD: "1"
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select isolated runner paths
+        run: |
+          set -euo pipefail
+          printf 'ATLAS_DELIVERY_EVIDENCE=%s/atlas-delivery-evidence\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'ATLAS_DELIVERY_OUT=%s/atlas-delivery-candidate\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'ATLAS_DELIVERY_EXTRACTED=%s/atlas-delivery-extracted\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'ATLAS_DELIVERY_PROFILE=%s/atlas-delivery-profile\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Record exact source before setup
+        id: identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$ATLAS_DELIVERY_SOURCE"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          mkdir -p "$ATLAS_DELIVERY_EVIDENCE" "$ATLAS_DELIVERY_OUT"
+          version=$(node -p 'require("./apps/cli/package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+          printf 'ORCHESTRA_VERSION=%s\n' "$version" >> "$GITHUB_ENV"
+          git rev-parse HEAD HEAD^{tree} > "$ATLAS_DELIVERY_EVIDENCE/source.txt"
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+          install-flags: "--no-cache"
+      - name: Record runtime
+        run: |
+          set -euo pipefail
+          {
+            uname -a
+            bun --version
+            node --version
+          } > "$ATLAS_DELIVERY_EVIDENCE/runtime.txt"
+      - name: Freeze the candidate's model catalog
+        id: models
+        uses: ./.github/actions/models-snapshot
+        with:
+          version: ${{ steps.identity.outputs.version }}
+      - name: Bind and retain the exact catalog bytes
+        env:
+          MODELS_SHA256: ${{ steps.models.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$ATLAS_DELIVERY_EVIDENCE/models"
+          cp "$RUNNER_TEMP/models-dev/models-api.json" "$RUNNER_TEMP/models-dev/models-inputs.json" "$ATLAS_DELIVERY_EVIDENCE/models/"
+          printf '%s  %s\n' "$MODELS_SHA256" "$RUNNER_TEMP/models-dev/models-api.json" | sha256sum --check -
+          printf 'MODELS_DEV_API_JSON=%s/models-dev/models-api.json\nMODELS_DEV_API_SHA256=%s\n' "$RUNNER_TEMP" "$MODELS_SHA256" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/omni-binaries
+      - name: Install the Linux display dependencies
+        working-directory: packages/app-shell
+        run: |
+          set -euo pipefail
+          bunx playwright install-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb dbus-x11
+          # The existing packaged Activity Monitor proof uses this Ubuntu 24.04 host preparation. Keep Chromium's
+          # sandbox enabled; the candidate receives no --no-sandbox flag and its Electron fuses remain unchanged.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Typecheck the delivery instrument
+        working-directory: apps/desktop/test/atlas-delivery
+        run: |
+          set -euo pipefail
+          bun typecheck 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/typecheck.log"
+      - name: Check repository guards
+        run: |
+          set -euo pipefail
+          bun run check:guards --base origin/dev 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/guards.log"
+      - name: Build the actual beta application
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/omni-smoke/build.ts 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/build.log"
+      - name: Archive, extract separately and verify the candidate
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/atlas-delivery/package.ts 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/package.log"
+      - name: Exercise the extracted application and reopen its persistent profile
+        timeout-minutes: 15
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          # The production schemas have extensionless TS imports. Bundle only this instrument for Node;
+          # keep its original directory anchors and the locked Playwright/effect packages external.
+          driver="test/atlas-delivery/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.node.mjs"
+          retained="$ATLAS_DELIVERY_EVIDENCE/$(basename "$driver")"
+          test ! -e "$driver"
+          test ! -L "$driver"
+          test ! -e "$retained"
+          test ! -L "$retained"
+          trap 'rm -f -- "$driver"' EXIT
+          bun ./test/atlas-delivery/build-driver.ts "$driver" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/driver-build.log"
+          cp -- "$driver" "$retained"
+          sha256sum "$retained" > "$ATLAS_DELIVERY_EVIDENCE/driver-bundle.sha256"
+          xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- \
+            node "$driver" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/journey.log"
+      - name: Preserve the candidate bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-delivery-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-delivery-candidate/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - name: Preserve original evidence, including failed attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-delivery-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          path: |
+            ${{ runner.temp }}/atlas-delivery-evidence/
+            apps/desktop/.omni-desktop-evidence/
+          if-no-files-found: error
+          retention-days: 30

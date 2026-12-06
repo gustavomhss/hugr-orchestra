@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-delivery-contract-review",
+  "date": "2026-12-06",
+  "baselineSource": "8e4b0cd98dd894dac5f1130387b5b2dfaf216bd2",
+  "baselineTree": "bb3e4c3a6c76f8121888e17e171e164571c7a9df",
+  "reviewer": "/root/atlas_independent_review",
+  "verdict": "APPROVED_FOR_IMPLEMENTATION_ONLY",
+  "contract": "docs/specs/atlas-2/execution/DELIVERY-CANDIDATE.md",
+  "contractSha256": "4bb15d8dbd27873710537e6b8d5d628b07e7245168abfa5cde39d8ecda88177c",
+  "blockers": [],
+  "requirements": [
+    "Linux x64 beta evaluation candidate; no stable promotion or Mac runtime claim.",
+    "Actual extracted package and bundled backend, not a substitute Vite or synthetic-response fixture.",
+    "Fresh isolated XDG/Electron profile, persistent database, ORCHESTRA_TEST_ONBOARDING absent.",
+    "Renderer CDP in loopback; preserve all security fuses.",
+    "Real corpus and explicit provenance for any admitted knowledge.",
+    "First launch may use product open-project deep link; second launch must prove persisted selection and data.",
+    "Retain original failures and zero automatic test retries."
+  ],
+  "executionStatus": "NOT_RUN"
+}

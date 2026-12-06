@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T22:04:48.319956+00:00",
+  "scope": "Additive static review of CI-generated evidence placement and upload retention only. Prior reviews and original failed-attempt evidence remain intact.",
+  "sourceBeforeCorrection": "4daf1cb9dcb368ad50c4f6e077c0735afd53a13d",
+  "priorReviews": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-implementation.json",
+      "sha256": "dc217d740594549328f5b1a13de1c0a50b9de96a74141a6f392ccbd66f2803ad"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-workflow-fix.json",
+      "sha256": "1100a2f37164ffd9dfa782905a13ceb7ce89f7242a059aa7d4e8def24ea9639d"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-typecheck-fix.json",
+      "sha256": "db95c63eaddc2ee27a585730f72a61123ef004ec6d73b2a4e8e23820f19e6c1f"
+    }
+  ],
+  "correctedWorkflow": {
+    "path": ".github/workflows/atlas-delivery.yml",
+    "bytes": 5815,
+    "sha256": "877c88c290aa5cd9ddd339adc924f6c180d4a900e7e0fc125eb5163519ecad72",
+    "gitBlob": "e184e102b52bd8f10e12652ad31db77110c0191f"
+  },
+  "observedAttempt03": {
+    "runId": 47707207003,
+    "source": "4daf1cb9dcb368ad50c4f6e077c0735afd53a13d",
+    "conclusion": "failure",
+    "phase": "repository-guards-before-build",
+    "typecheck": "passed-before-guards",
+    "guardFindings": {
+      "gates": 2,
+      "warnings": 6,
+      "errors": 0
+    },
+    "blockingPaths": [
+      "test-ci-evidence/atlas-delivery/guards.log",
+      "test-ci-evidence/atlas-delivery/typecheck.log"
+    ],
+    "blockingRule": "agent-scratch",
+    "originalLogs": [
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-03/extracted/test-ci-evidence/atlas-delivery/guards.log",
+        "sha256": "ce127ca3acb6d383f7c6d98387b792dedbd4ad50289d391c4d064563292d73a8"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-03/extracted/test-ci-evidence/atlas-delivery/typecheck.log",
+        "sha256": "905fc7f01e0906e5acd05ad8ae7ae84f03c8ff7b039644ca7f7e1a64271dce4f"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-03/extracted/test-ci-evidence/atlas-delivery/source.txt",
+        "sha256": "dcaff53e96b22dce487839653a042405c78eb29957a1bb8329932a4125b806b6"
+      }
+    ],
+    "candidateBuildOrJourneyQualified": false
+  },
+  "validatedDelta": [
+    "ATLAS_DELIVERY_EVIDENCE is initialized from RUNNER_TEMP/atlas-delivery-evidence in the first run step after checkout, before Record exact source and every evidence consumer.",
+    "GITHUB_ENV propagates the same absolute directory to later typecheck, guard, build, package and journey steps. CI-generated evidence no longer enters the checked-out source tree.",
+    "The always-run evidence upload uses the matching runner.temp path and still explicitly includes apps/desktop/.omni-desktop-evidence/.",
+    "include-hidden-files:true is limited to this evidence upload, preventing omission of the existing dot-prefixed build-evidence directory. The paths are not broadened to the profile, private credential-bearing logs or the runner temporary root.",
+    "Artifact names remain unique by run ID and attempt, retention stays 30 days, and no deletion/overwrite of previous attempts is introduced.",
+    "No guard rule, exclusion, label, timeout, product assertion, package/launcher behavior, lockfile or security configuration changed."
+  ],
+  "retentionReference": {
+    "url": "https://github.com/actions/upload-artifact/blob/main/docs/MIGRATION.md#hidden-files",
+    "basis": "upload-artifact v4.4 and later exclude hidden files/directories by default; include-hidden-files is required for the explicitly named dot-prefixed evidence directory."
+  },
+  "priorEvidenceStillPresent": [
+    {
+      "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-01/attempt.json",
+      "bytes": 776,
+      "sha256": "2d53f1467d6bc99770a95e1d7d5ec9f755461c4abf21af7f9ea446d964081bfe"
+    },
+    {
+      "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-01/run.json",
+      "bytes": 14862,
+      "sha256": "c6d58d406e5435230e29e445a236b73fffa661661ced8092dde361a16a52c41a"
+    },
+    {
+      "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-01/jobs.json",
+      "bytes": 17,
+      "sha256": "2f527e61389013edcdf5461496d3d656066a912a9749aacf3dd51b3e1e906d10"
+    },
+    {
+      "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-02/evidence.zip",
+      "bytes": 716826,
+      "sha256": "3eafe0f04f39b6d69de0750afae631b45f0cfa728e915436d664bb457cb2a4a7"
+    },
+    {
+      "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-03/evidence.zip",
+      "bytes": 717303,
+      "sha256": "7f2a36a6fc6ddc53f818e46dc76cbacb1ad0de11503f59579bc18cabe1b76030"
+    }
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "workflowDispatch": false
+  },
+  "qualification": "Approved only for the next authorized exact-source CI attempt. Attempt03 and its guard findings remain preserved as failed; six warnings are neither waived nor erased. No build/runtime or release qualification is inferred."
+}

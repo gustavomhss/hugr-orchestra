@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T22:30:06.817915+00:00",
+  "scope": "Independent static review of the two-file correction to build the existing Node journey driver. No product, journey, timeout, security or qualification scope change.",
+  "sourceBeforeCorrection": "036d539794cc973193ac2851aa27721ccd11ec10",
+  "priorReview": {
+    "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-node-driver-fix.json",
+    "bytes": 9104,
+    "sha256": "e27d2796797b727104b6c9d3a22c0bd16fdf4dbaab303e645cd6109c6ba9da15"
+  },
+  "observedAttempt05": {
+    "runId": 47709510281,
+    "jobId": 146271652115,
+    "source": "036d539794cc973193ac2851aa27721ccd11ec10",
+    "tree": "1735f8d09ffa620d88d3edde66d3170c50061bd2",
+    "conclusion": "failure",
+    "phase": "Driver bundle build, before Node execution and application launch",
+    "originalFailure": "error: EISDIR reading file: \"test\"\n    at test",
+    "originalCommand": "bun build test/atlas-delivery/run.ts --target=node --format=esm --packages=external --env=disable --outfile=\"$driver\"",
+    "driverRuntimeReceiptPresent": false,
+    "journeyReceiptPresent": false,
+    "precedingStages": "CI typecheck, guards, production build, packaging and separate extraction completed before this failure.",
+    "packageEvidence": {
+      "candidateId": "atlas-linux-x64-1.18.27-beta-036d539794cc-47709510281.1",
+      "archiveBytes": 329745492,
+      "archiveSha256": "ceec5e644bc2457392dff148eacc6957a955bd156c9eee2c84e4a18b5c458c01",
+      "manifestSha256": "b2fc8dae20962db51611fb94865fd1c92de346f340c7bb75b95fc78199da24c6",
+      "payloadEntries": 258,
+      "verification": "exact inventory, byte hashes, modes and symlink targets matched after separate extraction",
+      "qualification": "pending-independent-review"
+    },
+    "originalEvidence": [
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-05/extracted/_temp/atlas-delivery-evidence/driver-build.log",
+        "bytes": 47,
+        "sha256": "316aa00cd3466b886881723f833b528bb54cdc5929272e51f34e82442742cd32"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-05/extracted/_temp/atlas-delivery-evidence/archive-receipt.json",
+        "bytes": 1315,
+        "sha256": "cc0b887bf80ef16c1a1c0fb5a2e61ffd41906b8b8a9b027523065a2414d4ffba"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-05/extracted/_temp/atlas-delivery-evidence/runtime.txt",
+        "bytes": 144,
+        "sha256": "b68579578853fd059333fa1cbe77d3060bb6c2d9bfe3c208879d19ff90274b93"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-05/extracted/_temp/atlas-delivery-evidence/typecheck.log",
+        "bytes": 40,
+        "sha256": "905fc7f01e0906e5acd05ad8ae7ae84f03c8ff7b039644ca7f7e1a64271dce4f"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-05/extracted/_temp/atlas-delivery-evidence/guards.log",
+        "bytes": 2563,
+        "sha256": "326a0c35f2b18b31fcf51d445687d03287d5f220bd482b9d7eb5da305c9952af"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-05/job-146271652115.original.log",
+        "bytes": 489748,
+        "sha256": "43485705bd878f6bf16eb28acd8ffc88bcde56d2bbc31c37d044338ad0e77aa9"
+      }
+    ]
+  },
+  "diagnosis": {
+    "status": "INFERENCE_TO_BE_TESTED_IN_CI",
+    "assessment": "The error names the directory test while the CLI entry is the bare path test/atlas-delivery/run.ts. Eliminating CLI/bare entrypoint resolution is a bounded response. The two-line log does not prove the exact internal resolver failure.",
+    "localPattern": "apps/desktop/scripts/linux-workspace.ts already uses Bun.build with an absolute entrypoint before hosting its command runner under Node.",
+    "primaryDocumentation": "https://bun.com/docs/bundler",
+    "separationFromAttempt04": "Attempt05 did not start Node or attempt CDP. It neither confirms nor refutes the separate Bun-hosted Playwright transport hypothesis recorded in review-node-driver-fix.json."
+  },
+  "validatedDelta": [
+    "The workflow replaces only the CLI build command with an explicit ./test/atlas-delivery/build-driver.ts invocation. Its filename/symlink refusals, EXIT cleanup, pipefail, retained copy, SHA256 and Node launch remain unchanged.",
+    "build-driver.ts requires CI, resolves run.ts absolutely from its own directory and restricts the absolute output to run-ID-attempt.node.mjs beside the original source.",
+    "Bun.build retains target node, ESM format, external packages and disabled environment inlining. No outdir is supplied, so output is returned in memory rather than written by the bundler.",
+    "Every returned BuildMessage is printed. Success, exactly one output and entry-point kind are required before an exclusive wx write creates the driver; a build or write failure stops the step.",
+    "The output remains in the original source directory, preserving import.meta and existing createRequire anchors. The existing runtime receipt still binds the executed Node version and bundle bytes to the retained copy.",
+    "The new helper is included by the existing instrument tsconfig include pattern *.ts. No typecheck, guard, assertion, timeout, runtime pin or dependency change is made.",
+    "Only the workflow and new instrument helper change from the failed source. Production code, packaged backend, schemas, fuses, shell/profile isolation, normal close, updater controls, manifests, locks and shared actions remain unchanged."
+  ],
+  "reviewedFiles": [
+    {
+      "path": ".github/workflows/atlas-delivery.yml",
+      "bytes": 6564,
+      "sha256": "7d24034122b7454b2c5447b9d68500c70de61d8dbf0f07c8a3987bd87138c1e8"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/build-driver.ts",
+      "bytes": 1422,
+      "sha256": "1d9079e6383d8b097e447e179fb2cdcbc2bafd085ebc1bd41b089a677112a36f"
+    }
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "workflowDispatch": false
+  },
+  "qualification": "Approved only for the next authorized CI attempt. Attempt05 and all earlier originals and reviews are preserved. Successful driver build, Node receipt, CDP attachment and the full real-project journey still require exact-source CI evidence. No usable-candidate, Mac Intel or official-release qualification is asserted."
+}
