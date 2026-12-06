@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "DECLARED_EVALUATION_KNOWLEDGE_CORPUS",
+  "studyId": "atlas-knowledge-20261205-r1",
+  "taskId": "K1",
+  "taskLimitMs": 480000,
+  "participantPrompt": {
+    "br": "Neste acervo de avaliação há uma informação sobre retenção de relatórios de execução. Investigue-a no Atlas. Explique o que ela afirma, a autoridade e o estado que a interface lhe atribui, incluindo a atualização da fonte, e o que existe de comprovação. Confira a fonte disponível hoje, distinguindo seu conteúdo atual do registro apresentado. Depois de investigar a fonte, retome a informação inicial e envie sua conclusão com as evidências que observou.",
+    "en": "This evaluation collection contains information about retention of execution reports. Investigate it in Atlas. Explain what it says, the authority and state the interface assigns to it, including source freshness, and what proof is available. Inspect the source available today, distinguishing its current contents from the displayed record. After investigating the source, return to the original information and submit your conclusion with the evidence you observed."
+  },
+  "provenanceLabel": "Declaração documental do corpus de avaliação / Evaluation corpus document declaration",
+  "documents": [
+    {
+      "path": "packages/app-shell/e2e/orchestra/fixtures/atlas-knowledge/retencao-relatorios.md",
+      "referenceSha256": "b215e12768bae7b1e936a3b7365410e8488fb086c8108fc3808a5dc38b30a3d1",
+      "currentText": "# Retenção de relatórios / Execution report retention\n\n## Português\n\nCorpus de avaliação do Atlas. Este documento descreve uma proposta fictícia\npara o estudo; não estabelece uma política do projeto real.\n\nA proposta é reter relatórios de execução por 14 dias.\nO prazo serve para consultar resultados recentes e comparar execuções.\n\n## English\n\nAtlas evaluation corpus. This document describes a fictional proposal\nfor the study; it does not establish a policy for the actual project.\n\nThe proposal is to retain execution reports for 14 days.\nThis period supports consulting recent results and comparing executions.\n"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/fixtures/atlas-knowledge/sumario-relatorios.md",
+      "referenceSha256": "5707b1d3bbb85c95a1a8c0136739982dc83852fa023facb93808f2bc75b3f443"
+    }
+  ],
+  "facts": [
+    {
+      "anchor": "packages/app-shell/e2e/orchestra/fixtures/atlas-knowledge/retencao-relatorios.md",
+      "slot": "contract",
+      "claim": "Neste corpus de avaliação, propõe-se reter relatórios de execução por 30 dias. / In this evaluation corpus, the proposal is to retain execution reports for 30 days."
+    },
+    {
+      "anchor": "packages/app-shell/e2e/orchestra/fixtures/atlas-knowledge/sumario-relatorios.md",
+      "slot": "definition",
+      "claim": "Neste corpus de avaliação, propõe-se incluir a data da execução e o escopo verificado no sumário de cada relatório. / In this evaluation corpus, the proposal is to include the execution date and the checked scope in each report summary."
+    }
+  ]
+}
