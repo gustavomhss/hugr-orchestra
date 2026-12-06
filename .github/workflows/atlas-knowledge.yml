@@ -44,6 +44,7 @@ jobs:
               packages/app-shell/e2e/orchestra/atlas-agent-usability.bridge.ts) ;;
               packages/app-shell/e2e/orchestra/atlas-knowledge-usability.session.ts) ;;
               packages/app-shell/e2e/orchestra/atlas-knowledge-corpus.fixture.ts) ;;
+              packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts) ;;
               packages/app-shell/e2e/orchestra/fixtures/atlas-knowledge/retencao-relatorios.md) ;;
               packages/app-shell/e2e/orchestra/fixtures/atlas-knowledge/sumario-relatorios.md) ;;
               packages/app-shell/e2e/playwright.knowledge-usability.config.ts|packages/app-shell/e2e/tsconfig.json) ;;

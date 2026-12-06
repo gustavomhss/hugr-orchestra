@@ -7,8 +7,40 @@ import { fileURLToPath } from "node:url"
 import type { Page, TestInfo } from "@playwright/test"
 import type { AtlasNativeReady } from "./atlas-native.runtime"
 
+const technicalPhases = ["preparation-start", "preparation-complete", "indexing-start", "indexing-complete",
+  "index-package-resolution-start", "index-package-resolution-complete", "index-process-start", "index-process-complete",
+  "store-audit-start", "store-audit-complete", "http-start", "http-ready", "snapshot-start", "snapshot-complete",
+  "corpus-audit-start", "corpus-audit-complete", "ready", "blocked", "cleanup-start", "cleanup-complete",
+  "diagnostic-unavailable", "diagnostic-index-host", "diagnostic-index-cgroup", "diagnostic-index-cgroup-events",
+  "diagnostic-index-end", "fixture-process-error", "fixture-process-exit", "fixture-stdio-close", "fixture-deadline"] as const
+const technicalMetrics = ["rssBytes", "heapUsedBytes", "availableMemoryBytes", "operationElapsedMs",
+  "hostAvailableBytes", "hostOomKill", "unavailableCount", "observedProcesses", "observedCgroups",
+  "cgroupIndex", "currentBytes", "maxBytes", "observations", "code"] as const
+const technicalCounters = ["low", "high", "max", "oom", "oom_kill", "oom_group_kill"] as const
+const technicalScopes = ["local-cgroup-only", "unknown-mount-event-scope", "local-by-memory_localevents-mount",
+  "hierarchical-including-descendants"] as const
+
+/** Strict public projection: no native paths, keys, command arguments, ledger records or error text. */
+export type AtlasNativeTechnicalObservation = {
+  phase: typeof technicalPhases[number]
+  at: string
+  elapsedMs: number | null
+  kind: "milestone" | "resource"
+  point?: "start" | "interval" | "complete"
+  scope?: typeof technicalScopes[number]
+  outcome?: "success" | "failure"
+  signal?: "SIGKILL" | "SIGTERM" | "SIGINT" | "SIGABRT" | "SIGSEGV" | "SIGBUS" | "other" | null
+  unlimited?: boolean
+  metrics: Partial<Record<typeof technicalMetrics[number], number | null>>
+  counters?: Partial<Record<typeof technicalCounters[number], number | null>>
+}
+
 /** Boots the real HttpApi in Bun; the browser does not intercept or fulfill any API request. */
-export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean; ownProfile?: boolean } = {}) {
+export async function startAtlasNative(testInfo: TestInfo, options: {
+  diagnostics?: boolean
+  ownProfile?: boolean
+  onTechnicalObservation?: (observation: AtlasNativeTechnicalObservation) => void
+} = {}) {
   assert.ok(process.env.CI === "true" && process.env.GITHUB_WORKSPACE, "Actions checkout required")
   const temporary = mkdtempSync(join(tmpdir(), "atlas-performance-"))
   const receiptPath = testInfo.outputPath("atlas-native-receipt.json")
@@ -51,8 +83,37 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
   let lastProgressLine: string | null = null
   let deadlineExpired = false
   let lifecycleFailure: unknown
+  const observe = (input: string | Record<string, unknown>) => {
+    if (!options.onTechnicalObservation) return
+    try {
+      const value: unknown = typeof input === "string" ? JSON.parse(input) : input
+      assert.ok(value && typeof value === "object" && !Array.isArray(value))
+      const raw = value as Record<string, unknown>
+      const phase = technicalPhases.find((candidate) => candidate === raw.phase)
+      if (!phase) return // Full diagnostic observations remain in the existing private native log.
+      const numeric = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null
+      const metrics = Object.fromEntries(technicalMetrics.filter((key) => key in raw).map((key) => [key, numeric(raw[key])]))
+      const counters = raw.counters && typeof raw.counters === "object" && !Array.isArray(raw.counters)
+        ? raw.counters as Record<string, unknown> : undefined
+      const signals = ["SIGKILL", "SIGTERM", "SIGINT", "SIGABRT", "SIGSEGV", "SIGBUS"] as const
+      options.onTechnicalObservation({ phase, at: new Date().toISOString(), elapsedMs: numeric(raw.elapsedMs),
+        kind: ["diagnostic-index-host", "diagnostic-index-cgroup", "diagnostic-index-cgroup-events"].includes(phase) ? "resource" : "milestone",
+        point: raw.point === "start" || raw.point === "interval" || raw.point === "complete" ? raw.point : undefined,
+        scope: technicalScopes.find((candidate) => candidate === raw.scope),
+        outcome: raw.outcome === "success" || raw.outcome === "Success" ? "success"
+          : raw.outcome === "failure" || raw.outcome === "Failure" ? "failure" : undefined,
+        signal: raw.signal === null ? null : raw.signal === undefined ? undefined : signals.find((signal) => signal === raw.signal) ?? "other",
+        unlimited: phase === "diagnostic-index-cgroup" ? raw.maxBytes === "max" : undefined, metrics,
+        counters: counters ? Object.fromEntries(technicalCounters.map((key) => [key, numeric(counters[key])])) : undefined })
+    } catch (error) {
+      // Observer failures never interrupt native work or escape its stream callbacks; cleanup retains them.
+      lifecycleFailure = lifecycleFailure === undefined ? error
+        : new AggregateError([lifecycleFailure, error], "Native technical observation failed")
+    }
+  }
   const expire = () => {
     deadlineExpired = true
+    observe({ phase: "fixture-deadline", elapsedMs: performance.now() - started })
     const receipt = {
       schemaVersion: 1,
       kind: "atlas-native-deadline",
@@ -102,6 +163,7 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
       if (line.startsWith("ATLAS_PERFORMANCE_NATIVE_PROGRESS ")) {
         lastProgressLine = line
         process.stdout.write(`${line}\n`)
+        observe(line.slice("ATLAS_PERFORMANCE_NATIVE_PROGRESS ".length))
       }
       if (line.startsWith("ATLAS_PERFORMANCE_NATIVE_READY ")) {
         try {
@@ -114,10 +176,12 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
   })
   child.stderr.on("data", (chunk: Buffer) => appendFileSync(logPath, chunk))
   child.once("error", (error) => {
+    observe({ phase: "fixture-process-error", elapsedMs: performance.now() - started })
     appendFileSync(logPath, `${error.stack ?? error.message}\n`)
     ready.reject(error)
   })
   child.once("exit", (code, signal) => {
+    observe({ phase: "fixture-process-exit", elapsedMs: performance.now() - started, code, signal })
     const receipt = {
       schemaVersion: 1,
       kind: "atlas-native-process-exit",
@@ -152,6 +216,7 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
     }
   })
   child.once("close", (code, signal) => {
+    observe({ phase: "fixture-stdio-close", elapsedMs: performance.now() - started, code, signal })
     deadline.removeEventListener("abort", expire)
     exited.resolve({ code, signal })
     ready.reject(new Error(`Native fixture exited before readiness (${code ?? signal}); see ${logPath}`))

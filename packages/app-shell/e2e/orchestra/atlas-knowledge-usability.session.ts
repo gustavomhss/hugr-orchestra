@@ -7,6 +7,7 @@ import { chromium, expect, test, type Browser, type TestInfo } from "@playwright
 import { Schema } from "effect"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import type { AtlasNativeReady } from "../performance/atlas/atlas-native.runtime"
+import type { AtlasNativeTechnicalObservation } from "../performance/atlas/atlas-native.fixture"
 import { captureBridgeConfiguration, createUsabilityContext, runUsabilityBridge, transportAbortSignal, usabilityError, type KnowledgePreparation, type KnowledgeTask } from "./atlas-agent-usability.bridge"
 
 type Corpus = Awaited<ReturnType<typeof import("./atlas-knowledge-corpus.fixture").prepareKnowledgeCorpus>>
@@ -16,13 +17,15 @@ const PublicTask = Schema.Struct({
   participantPrompt: Schema.Struct({ br: Schema.String, en: Schema.String }),
 })
 
-const diagnosticStages = ["session", "trace-configuration", "browser-preflight", "declared-evaluation-corpus", "native-runtime",
+const diagnosticStages = ["session", "trace-configuration", "browser-preflight", "browser-preflight-close", "browser-ui-launch",
+  "declared-evaluation-corpus", "native-runtime", "native-progress",
   "native-corpus-verification", "binding", "corpus-ui-preflight", "ui-context", "ui-neutral-map", "ui-collection",
   "ui-record", "ui-identity", "ui-reference", "ui-current", "ui-return", "ui-list-return", "ui-context-close",
   "browser-close", "corpus-sources-restore", "native-close", "corpus-store-close", "lifecycle-receipt"] as const
 type DiagnosticStage = typeof diagnosticStages[number]
 type DiagnosticState = "started" | "completed" | "failed"
-type Checkpoint = (stage: DiagnosticStage, state: DiagnosticState, recordOrdinal?: number) => Promise<boolean>
+type Checkpoint = (stage: DiagnosticStage, state: DiagnosticState, recordOrdinal?: number,
+  nativeObservations?: readonly AtlasNativeTechnicalObservation[]) => Promise<boolean>
 
 async function browserPreflight(browser: Browser, testInfo: TestInfo, log: (value: unknown) => void) {
   const began = performance.now()
@@ -72,8 +75,10 @@ async function corpusUiPreflight(input: {
   testInfo: TestInfo
   log: (value: unknown) => void
   checkpoint: Checkpoint
+  requiredCheckpoint: Checkpoint
 }) {
-  const { browser, native, verified, configuration, testInfo, log, checkpoint } = input
+  const { browser, native, verified, configuration, testInfo, log } = input
+  const checkpoint = input.requiredCheckpoint
   const copy = configuration.locale === "br"
     ? { close: "Fechar", read: "Ler arquivo atual", current: "Arquivo atual do projeto", authority: "Sugestão · T2",
       authoring: "Afirmação descritiva", freshness: "Em dia", proof: "Sem prova registrada", unverified: "Fonte não verificada",
@@ -85,12 +90,12 @@ async function corpusUiPreflight(input: {
   const owned = await createUsabilityContext({ browser,
     options: { viewport: configuration.viewport, locale: configuration.locale === "br" ? "pt-BR" : "en-US", colorScheme: configuration.scheme },
     tracePath: testInfo.outputPath("atlas-knowledge-ui-preflight.zip"), log })
-  await checkpoint("ui-context", "completed")
   const frames: { file: string; sha256: string; bytes: number; capturedAt: string; url: string; factKey: string | null; state: string }[] = []
   const pageErrors: string[] = []
   const outcomes: { key: string; hash: string; manifestId: string; currentSha256: string; returnedToSameFact: true }[] = []
   let primaryFailed = false
   try {
+    await checkpoint("ui-context", "completed")
     const page = await owned.context.newPage()
     page.setDefaultTimeout(30_000)
     page.setDefaultNavigationTimeout(30_000)
@@ -212,10 +217,11 @@ async function corpusUiPreflight(input: {
     log({ kind: "knowledge-ui-preflight-primary-error", error: usabilityError(primary), frames, outcomes })
     throw primary
   } finally {
-    await checkpoint("ui-context-close", "started")
-    try { await owned.close(); await checkpoint("ui-context-close", "completed") }
+    // Diagnostic failure must never prevent the owned context's cleanup.
+    await input.checkpoint("ui-context-close", "started")
+    try { await owned.close(); await input.checkpoint("ui-context-close", "completed") }
     catch (cleanup) {
-      await checkpoint("ui-context-close", "failed")
+      await input.checkpoint("ui-context-close", "failed")
       log({ kind: "knowledge-ui-preflight-cleanup-error", primaryPreserved: primaryFailed, error: usabilityError(cleanup) })
       if (!primaryFailed) throw cleanup
     }
@@ -270,17 +276,18 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
     catch (error) { if (eventLogFailures.length === 0) eventLogFailures.push(error) }
   }
   const diagnosticStarted = performance.now()
-  const checkpoints: { sequence: number; stage: DiagnosticStage; state: DiagnosticState; recordOrdinal?: number; at: string; elapsedMs: number }[] = []
+  const checkpoints: { sequence: number; stage: DiagnosticStage; state: DiagnosticState; recordOrdinal?: number; at: string; elapsedMs: number;
+    nativeObservations?: readonly AtlasNativeTechnicalObservation[] }[] = []
   let diagnosticSha: string | undefined
   let diagnosticPublication = Promise.resolve()
-  const checkpoint: Checkpoint = async (phase, state, recordOrdinal) => {
+  const checkpoint: Checkpoint = async (phase, state, recordOrdinal, nativeObservations) => {
     // Preflight coordination only. Never publish UI, corpus values, errors or environment variables.
     if (mode !== "preflight") return true
     assert.equal(configuration.runAttempt, "1")
     assert.ok(diagnosticStages.includes(phase))
     assert.ok(["started", "completed", "failed"].includes(state))
     assert.ok(recordOrdinal === undefined || recordOrdinal === 1 || recordOrdinal === 2)
-    const entry = { sequence: checkpoints.length + 1, stage: phase, state, recordOrdinal,
+    const entry = { sequence: checkpoints.length + 1, stage: phase, state, recordOrdinal, nativeObservations,
       at: new Date().toISOString(), elapsedMs: performance.now() - diagnosticStarted }
     checkpoints.push(entry)
     const value = { schemaVersion: 1, kind: "KNOWLEDGE_PREFLIGHT_DIAGNOSTIC", studyId: configuration.studyId,
@@ -326,32 +333,86 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
     diagnosticPublication = published.then(() => undefined)
     return published
   }
+  const requiredCheckpoint: Checkpoint = async (...args) => {
+    await drainNative()
+    assert.ok(await checkpoint(...args), "Required preflight checkpoint was not published")
+    assert.equal(diagnosticFailures.length, 0, "Earlier preflight diagnostic recording failed")
+    return true
+  }
+  const pendingNative: AtlasNativeTechnicalObservation[] = []
+  let nativePublication: Promise<void> | undefined
+  let lastResourceSample = -Infinity
+  let includeResourceSample = false
+  const observeNative = (observation: AtlasNativeTechnicalObservation) => {
+    // This synchronous callback only queues a strict projection. Native work never awaits GitHub.
+    if (mode !== "preflight") return
+    if (observation.kind === "resource") {
+      if (observation.phase === "diagnostic-index-host") {
+        includeResourceSample = performance.now() - lastResourceSample >= 30_000 || observation.point === "complete"
+        if (includeResourceSample) lastResourceSample = performance.now()
+      }
+      if (!includeResourceSample) return
+    }
+    if (pendingNative.length >= 256) {
+      diagnosticFailures.push(new Error("Native technical observation queue exceeded its fixed bound"))
+      return
+    }
+    pendingNative.push(observation)
+    if (nativePublication) return
+    nativePublication = Promise.resolve().then(async () => {
+      while (pendingNative.length) {
+        // Coalesce a stdout burst, then start the existing bounded publication after the preceding write.
+        await diagnosticPublication
+        const batch = pendingNative.splice(0)
+        await checkpoint("native-progress", "completed", undefined, batch)
+      }
+    }).catch((error) => { diagnosticFailures.push(error) }).finally(() => { nativePublication = undefined })
+  }
+  const drainNative = async () => {
+    while (nativePublication) await nativePublication
+    await diagnosticPublication
+  }
   try {
-    assert.ok(await checkpoint("session", "started"), "External preflight diagnostics must be available before native preparation")
+    assert.ok(await requiredCheckpoint("session", "started"), "External preflight diagnostics must be available before native preparation")
     assert.equal(testInfo.project.use.trace, "off", "Automatic tracing must be off; the harness owns context traces")
     const env = Object.fromEntries(Object.entries(process.env).filter(([key, value]) => value !== undefined &&
       !["ATLAS_USAGE_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "ATLAS_RATIFY_TOKEN", "ATLAS_KNOWLEDGE_CORPUS_PATH", "ATLAS_KNOWLEDGE_CORPUS_SHA256"].includes(key))) as Record<string, string>
     stage = "browser-preflight"
-    await checkpoint(stage, "started")
+    await requiredCheckpoint(stage, "started")
     browser = await chromium.launch({ headless: true, env, timeout: 30_000 })
     await test.step("Validate transport timeout and manual tracing before native preparation", () => browserPreflight(browser!, testInfo, log), { timeout: 60_000 })
-    await checkpoint(stage, "completed")
+    await requiredCheckpoint(stage, "completed")
+    const browserVersion = browser.version()
+    stage = "browser-preflight-close"
+    await requiredCheckpoint(stage, "started")
+    await browser.close()
+    browser = undefined
+    await requiredCheckpoint(stage, "completed")
     stage = "declared-evaluation-corpus"
-    await checkpoint(stage, "started")
+    await requiredCheckpoint(stage, "started")
     corpus = await prepareKnowledgeCorpus(process.env.GITHUB_WORKSPACE!, external)
     assert.equal(corpus.receipt.declarationSha256, declarationSha256)
-    await checkpoint(stage, "completed")
+    await requiredCheckpoint(stage, "completed")
     stage = "native-runtime"
-    await checkpoint(stage, "started")
+    await requiredCheckpoint(stage, "started")
     const nativeStarted = performance.now()
-    native = await startAtlasNative(testInfo)
-    await checkpoint(stage, "completed")
+    native = await startAtlasNative(testInfo, mode === "preflight" ? {
+      diagnostics: true, onTechnicalObservation: observeNative,
+    } : {})
+    await drainNative()
+    await requiredCheckpoint(stage, "completed")
     stage = "native-corpus-verification"
-    await checkpoint(stage, "started")
+    await requiredCheckpoint(stage, "started")
     const verified = await corpus.verifyNative(native, testInfo)
-    await checkpoint(stage, "completed")
+    await requiredCheckpoint(stage, "completed")
+    stage = "browser-ui-launch"
+    await requiredCheckpoint(stage, "started")
+    browser = await chromium.launch({ headless: true, env, timeout: 30_000 })
+    assert.equal(browser.version(), browserVersion, "UI browser must match the validated preflight version")
+    assert.equal(browser.contexts().length, 0)
+    await requiredCheckpoint(stage, "completed")
     stage = "binding"
-    await checkpoint(stage, "started")
+    await requiredCheckpoint(stage, "started")
     const binding = {
       schemaVersion: 1, kind: "knowledge-agent-native-ui-preparation", studyId: configuration.studyId, taskId: knowledge.taskId,
       taskLimitMs: knowledge.taskLimitMs, mode, wave: ref, participantId: configuration.participantId,
@@ -387,13 +448,13 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
       projectionDigest: prepared.seededProjectionDigest,
       bindingSha256: createHash("sha256").update(bindingBytes).digest("hex"), nativeVerifiedBeforeReady: true,
     }
-    await checkpoint(stage, "completed")
+    await requiredCheckpoint(stage, "completed")
     if (mode === "preflight") {
       stage = "corpus-ui-preflight"
-      await checkpoint(stage, "started")
+      await requiredCheckpoint(stage, "started")
       await test.step("Qualify both native records, references, current sources and return before admission", () =>
-        corpusUiPreflight({ browser: browser!, native: native!.ready, verified, configuration, testInfo, log, checkpoint }), { timeout: 240_000 })
-      await checkpoint(stage, "completed")
+        corpusUiPreflight({ browser: browser!, native: native!.ready, verified, configuration, testInfo, log, checkpoint, requiredCheckpoint }), { timeout: 240_000 })
+      await requiredCheckpoint(stage, "completed")
     } else {
       stage = "live-bridge"
       await runUsabilityBridge({ configuration, browser, native: native.ready, testInfo, log, knowledge, knowledgePreparation,
@@ -421,6 +482,7 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
         await checkpoint(operation.stage, "failed")
       }
     }
+    await drainNative()
     await checkpoint("lifecycle-receipt", "started")
     try {
       if (corpus) writeFileSync(testInfo.outputPath("atlas-knowledge-corpus-final.json"), JSON.stringify(corpus.receipt, null, 2) + "\n")
