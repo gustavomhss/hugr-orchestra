@@ -87,7 +87,7 @@ describe("AppDockTools", () => {
     )
     await turn()
     expect(asked).toEqual([{ permission: "dock", patterns: ["screenshot"], always: ["screenshot"], metadata: { operation: "screenshot" } }])
-    expect(f.sent).toEqual([expect.objectContaining({ type: "dock.rpc", op: "screenshot", args: {} })])
+    expect(f.sent).toEqual([expect.objectContaining({ type: "dock.rpc", op: "screenshot", args: { world: "browser" } })])
     f.deliver({ type: "dock.rpc.result", id: (f.sent[0] as Envelope).id, ok: true, value: { mime: "image/png", data } })
 
     const output = await pending
