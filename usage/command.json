@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P03","runId":"47610571800","runAttempt":"1","taskId":"K1","commandId":8,"action":"click","target":{"by":"role","role":"button","name":"Voltar para a afirmação","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P03","runId":"47610571800","runAttempt":"1","taskId":"K1","commandId":9,"action":"click","target":{"by":"text","name":"O que significam autoridade e prova","exact":true}}
