@@ -25,7 +25,14 @@ export function createWorkspacePanelFocusState() {
     origin: undefined as ReturnType<typeof captureWorkspaceScroll> | undefined,
     identity: undefined as string | undefined,
     continuation: undefined as { from: string; to: string } | undefined,
-    resume: undefined as { identity: string; top: number; details: number[]; opener?: HTMLElement; selector?: string } | undefined,
+    resume: undefined as {
+      identity: string
+      top: number
+      details: number[]
+      opener?: HTMLElement
+      selector?: string
+      scroll?: ReturnType<typeof captureWorkspaceScroll>
+    } | undefined,
     sequence: 0,
     restore: false,
   }
@@ -168,7 +175,11 @@ export function createWorkspacePanelFocus(
     const update = () => {
       const header = panel.querySelector<HTMLElement>(".atw-panel-head")
       if (!connected || !panel.isConnected || !header) return
-      revealInMain(header, getComputedStyle(panel).position === "static")
+      const active = document.activeElement
+      const body = panel.querySelector<HTMLElement>(".atw-panel-body")
+      if (active instanceof HTMLElement && body?.contains(active)) {
+        if (!visibleInReader(active)) revealInMain(active)
+      } else revealInMain(header, getComputedStyle(panel).position === "static")
       fitPanel(header)
     }
     const observer = new ResizeObserver(update)
@@ -292,11 +303,19 @@ export function createWorkspacePanelFocus(
             details.open = resume.details.includes(index)
           })
           if (body && (changed || resume)) body.scrollTop = resume?.top ?? 0
-          revealInMain(header, getComputedStyle(header.parentElement!).position === "static")
+          const scroll = resume?.scroll
+          // Short reading layouts scroll the main surface instead of the panel body.
+          if (scroll && scroll.place === options.place()) {
+            for (const position of scroll.positions) {
+              if (position.element.isConnected)
+                position.element.scrollTo({ top: position.top, left: position.left, behavior: "instant" })
+            }
+          } else revealInMain(header, getComputedStyle(header.parentElement!).position === "static")
           fitPanel(header)
           const opener = resume?.opener?.isConnected ? resume.opener : resume?.selector
             ? body?.querySelector<HTMLElement>(resume.selector) : undefined
           const destination = opener?.getClientRects().length ? opener : focus.heading
+          if (resume && !visibleInReader(destination)) revealInMain(destination)
           destination.focus({ preventScroll: true })
         }
       })
@@ -310,5 +329,4 @@ export function createWorkspacePanelFocus(
   })
   return { rememberPanelOrigin, focusBeforePanelClose, restoreReadingFocus, bindPanel }
 }
-
 

@@ -394,6 +394,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       details: origin.details,
       opener: origin.opener,
       selector: origin.selector,
+      scroll: origin.scroll,
     }
     else {
       focus.restore = true
@@ -1124,4 +1125,3 @@ function preparationPanelIdentity(query: Record<string, string | undefined>) {
     query.resumeSession,
   ])
 }
-

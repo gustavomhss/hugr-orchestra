@@ -21,6 +21,8 @@ test("Atlas source journey is announced by Orca through native keyboard input @p
   const input: Record<string, unknown>[] = []
   const checkpoints: Record<string, unknown>[] = []
   const traversals: Record<string, unknown>[] = []
+  let closeObservation: Record<string, unknown> | undefined
+  const closeObservationErrors: string[] = []
   const readLog = () => readFile(logPath, "utf8")
   const speech = async (offset: number) => {
     const bytes = await readFile(logPath)
@@ -157,6 +159,97 @@ test("Atlas source journey is announced by Orca through native keyboard input @p
     const close = h.workspace.locator(".atw-panel-head").getByRole("button", { name: "Close", exact: true })
     const closeStop = await tabTo(close, "close the fact reader", "Shift+Tab")
     await spoken("close control name and role", closeStop, ["Close"], /\bbutton\b/)
+    // Observe the existing native close action without changing its input,
+    // focus behavior or speech requirements. DOM order distinguishes a skipped
+    // early focus from an accessibility event batch after panel removal.
+    await readFact.evaluate((opener) => {
+      const workspace = opener.closest<HTMLElement>(".atw-workspace")
+      const panel = workspace?.querySelector<HTMLElement>(".atw-inspector")
+      if (!workspace || !panel) throw new Error("The native close observation requires the retained workspace and open panel")
+      const events: Record<string, unknown>[] = []
+      const geometry: Record<string, unknown>[] = []
+      const errors: string[] = []
+      const describe = (element: EventTarget | null) => {
+        if (!(element instanceof Element)) return null
+        const labels = element.getAttribute("aria-labelledby")?.split(/\s+/)
+          .map((id) => document.getElementById(id)?.textContent ?? "").join(" ")
+        return { tag: element.tagName, role: element.getAttribute("role"),
+          name: element.getAttribute("aria-label") ?? labels ?? element.textContent?.trim().slice(0, 300),
+          connected: element.isConnected, class: element.getAttribute("class") }
+      }
+      const rect = (element: Element) => {
+        const value = element.getBoundingClientRect()
+        return { x: value.x, y: value.y, width: value.width, height: value.height,
+          top: value.top, right: value.right, bottom: value.bottom, left: value.left }
+      }
+      const record = (phase: string, event?: Event) => {
+        try {
+          events.push({ phase, monotonicTime: performance.now(), wallTime: Date.now(),
+            active: describe(document.activeElement), target: describe(event?.target ?? null),
+            relatedTarget: event instanceof FocusEvent ? describe(event.relatedTarget) : undefined,
+            trusted: event?.isTrusted, eventTime: event?.timeStamp,
+            panelPresent: panel.isConnected, opener: { ...describe(opener), inert: !!opener.closest("[inert]") },
+          })
+        } catch (error) {
+          errors.push(`${phase}: ${String(error)}`)
+        }
+      }
+      // Event listeners never read layout. Only the separate pre-input evaluate
+      // and final collection sample geometry, outside the native close action.
+      const sample = (phase: string) => {
+        record(phase)
+        try {
+          const bounds = opener.getBoundingClientRect()
+          geometry.push({ phase, monotonicTime: performance.now(), wallTime: Date.now(),
+            active: describe(document.activeElement),
+            panelPresent: panel.isConnected, opener: { ...describe(opener), rect: rect(opener),
+              clientRects: opener.getClientRects().length, inert: !!opener.closest("[inert]"),
+              display: getComputedStyle(opener).display, visibility: getComputedStyle(opener).visibility,
+              centerHit: describe(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)) },
+            scrolls: [workspace.closest<HTMLElement>(".atw-main"), document.scrollingElement]
+              .filter((element): element is Element => !!element)
+              .map((element) => ({ element: describe(element), top: element.scrollTop, left: element.scrollLeft, rect: rect(element) })),
+          })
+        } catch (error) {
+          errors.push(`${phase} geometry: ${String(error)}`)
+        }
+      }
+      const focus = (event: Event) => {
+        if (event.target instanceof Node && workspace.contains(event.target)) record(event.type, event)
+      }
+      const captureClick = (event: Event) => {
+        if (event.target instanceof Node && panel.contains(event.target)) record("click-capture", event)
+      }
+      const bubbleClick = (event: Event) => {
+        if (event.target instanceof Node && panel.contains(event.target)) record("click-bubble", event)
+      }
+      const observer = new MutationObserver((records) => {
+        if (records.some((entry) => [...entry.removedNodes].some((node) => node === panel || node.contains(panel))))
+          record("panel-removal-observed")
+      })
+      document.addEventListener("focusin", focus, true)
+      document.addEventListener("focusout", focus, true)
+      document.addEventListener("click", captureClick, true)
+      document.addEventListener("click", bubbleClick)
+      observer.observe(workspace, { childList: true, subtree: true })
+      const state = window as typeof window & { __atlasAssistiveCloseObservation?: {
+        sample: (phase: string) => void
+        stop: () => Record<string, unknown>
+      } }
+      state.__atlasAssistiveCloseObservation = { sample, stop: () => {
+        sample("finally")
+        document.removeEventListener("focusin", focus, true)
+        document.removeEventListener("focusout", focus, true)
+        document.removeEventListener("click", captureClick, true)
+        document.removeEventListener("click", bubbleClick)
+        observer.disconnect()
+        return { method: "Passive DOM identity events; geometry sampled only before native input and after speech observation", events, geometry, errors }
+      } }
+    }).catch((error) => closeObservationErrors.push(String(error)))
+    await page.evaluate(() => {
+      const state = window as typeof window & { __atlasAssistiveCloseObservation?: { sample: (phase: string) => void } }
+      state.__atlasAssistiveCloseObservation?.sample("before-native-close")
+    }).catch((error) => closeObservationErrors.push(String(error)))
     const returnList = await key("Return")
     await expect(h.workspace.locator(".atw-inspector")).toHaveCount(0)
     await expect(readFact).toBeFocused()
@@ -167,6 +260,16 @@ test("Atlas source journey is announced by Orca through native keyboard input @p
     completed = true
   } finally {
     try {
+      try {
+        closeObservation = await page.evaluate(() => {
+          const state = window as typeof window & { __atlasAssistiveCloseObservation?: { stop: () => Record<string, unknown> } }
+          const observation = state.__atlasAssistiveCloseObservation?.stop()
+          delete state.__atlasAssistiveCloseObservation
+          return observation
+        })
+      } catch (error) {
+        closeObservationErrors.push(String(error))
+      }
       const raw = await readFile(logPath)
       await testInfo.attach("orca-native-session.log", { body: raw.subarray(start), contentType: "text/plain" })
       await testInfo.attach("atlas-assistive-reader.json", {
@@ -176,7 +279,7 @@ test("Atlas source journey is announced by Orca through native keyboard input @p
           method: "Headed Chromium accessibility API to Orca through AT-SPI; native keyboard synthesis; unmodified reader speech logs",
           readerConfiguration: "Default desktop layout and speech verbosity; key echo disabled; debug stream line buffering only, with no speech/event/navigation hooks replaced",
           runtime: { platform: process.platform, browser: page.context().browser()?.version(), locale: "en", viewport: page.viewportSize() },
-          provenance: fixture.provenance, input, traversals, checkpoints,
+          provenance: fixture.provenance, input, traversals, checkpoints, closeObservation, closeObservationErrors,
           orcaDebug: { startByte: start, endByte: raw.byteLength, sessionSha256: createHash("sha256").update(raw.subarray(start)).digest("hex") },
           limits: ["One declared synthetic-data source journey in Chromium on Linux", "Orca-generated speech and backend dispatch, not a human listening or pronunciation assessment",
             "No NVDA, JAWS, VoiceOver, braille, installed Desktop or whole-product accessibility certification"],

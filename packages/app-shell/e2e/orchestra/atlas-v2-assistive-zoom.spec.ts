@@ -1,7 +1,8 @@
 import path from "node:path"
-import { mkdtemp, rm } from "node:fs/promises"
+import { createHash } from "node:crypto"
+import { mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
-import { chromium, expect, test, type Locator, type Page, type Worker } from "@playwright/test"
+import { chromium, expect, test, type Locator, type Page, type TestInfo, type Worker } from "@playwright/test"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
@@ -50,13 +51,13 @@ for (const variant of [
       const observations: Record<string, unknown>[] = []
       let completed = false
       const capture = async (phase: string) => {
-        const file = testInfo.outputPath(`browser-zoom-${variant.factor}-${phase}.png`)
-        await page.screenshot({ path: file, fullPage: false, animations: "allow" })
-        await testInfo.attach(phase, { path: file, contentType: "image/png" })
+        const frame = await nativeFrame(page, testInfo, `browser-zoom-${variant.factor}-${phase}`)
         const browser = await metrics(page)
         const zoom = await nativeZoom(worker, page.url())
-        observations.push({ phase, url: page.url(), browser, chromeTabs: zoom })
-        expect(zoom.factor, `Native zoom retained at ${phase}`).toBe(variant.factor)
+        observations.push({ phase, url: page.url(), browser, chromeTabs: zoom, frame })
+        expect(frame.pixelWidth, "The native capture covers the complete physical viewport").toBe(baseline.innerWidth * baseline.dpr)
+        expect(frame.pixelHeight).toBe(baseline.innerHeight * baseline.dpr)
+        expect(zoom.factor, `Native zoom retained at ${phase}`).toBeCloseTo(variant.factor, 10)
         expect(browser.innerWidth).toBe(baseline.innerWidth / variant.factor)
         expect(browser.dpr / baseline.dpr).toBeCloseTo(variant.factor, 5)
         expect(browser.visualScale).toBe(1)
@@ -68,7 +69,7 @@ for (const variant of [
         expect(original.innerWidth).toBe(1280)
         expect(original.innerHeight).toBeGreaterThanOrEqual(1024)
         const zoom = await nativeZoom(worker, page.url(), variant.factor)
-        expect(zoom.factor).toBe(variant.factor)
+        expect(zoom.factor).toBeCloseTo(variant.factor, 10)
         expect(zoom.settings).toMatchObject({ mode: "automatic", scope: "per-tab" })
         await expect.poll(async () => (await metrics(page)).innerWidth).toBe(original.innerWidth / variant.factor)
         const magnified = await metrics(page)
@@ -125,7 +126,7 @@ for (const variant of [
         await expect(source).toHaveCount(0)
         await expect(page).toHaveURL(factUrl)
         await expect(opener).toBeFocused()
-        await reachable(opener)
+        await reachable(opener, observations)
         await capture("returned")
         h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, sourcePath: null })
         expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
@@ -137,6 +138,8 @@ for (const variant of [
         completed = true
       } finally {
         try {
+          if (!page.isClosed()) observations.push({ phase: "final-native-frame", browser: await metrics(page),
+            frame: await nativeFrame(page, testInfo, `browser-zoom-${variant.factor}-final-state`) })
           await testInfo.attach("native-browser-zoom.json", { contentType: "application/json", body: JSON.stringify({
             schemaVersion: 1, source: process.env.ATLAS_ASSISTIVE_SOURCE ?? process.env.GITHUB_SHA,
             method: "Bundled Chromium native chrome.tabs.setZoom, automatic per-tab; viewport:null, no CSS zoom or viewport/device scale emulation",
@@ -195,13 +198,52 @@ async function reflow(page: Page, area: Locator) {
   }), { message: "The selected prose or reading surface reflows without horizontal clipping" }).toBeLessThanOrEqual(1)
 }
 
-async function reachable(element: Locator) {
-  await expect.poll(() => element.evaluate((node) => {
-    const box = node.getBoundingClientRect()
-    const hit = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2)
-    return box.width > 0 && box.height > 0 && box.left >= -1 && box.right <= innerWidth + 1 &&
-      box.top >= -1 && box.bottom <= innerHeight + 1 && !!hit && node.contains(hit)
-  }), { message: "The restored focus is visible and unobscured at browser zoom" }).toBe(true)
+async function reachable(element: Locator, observations: Record<string, unknown>[]) {
+  let last: Record<string, unknown> | undefined
+  try {
+    await expect.poll(async () => {
+      const state = await element.evaluate((node) => {
+        const box = node.getBoundingClientRect()
+        const hit = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2)
+        const visible = box.width > 0 && box.height > 0 && box.left >= -1 && box.right <= innerWidth + 1 &&
+          box.top >= -1 && box.bottom <= innerHeight + 1 && !!hit && node.contains(hit)
+        const ancestors: Record<string, unknown>[] = []
+        for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+          const css = getComputedStyle(parent)
+          ancestors.push({ tag: parent.tagName, class: parent.className, rect: parent.getBoundingClientRect().toJSON(),
+            scrollTop: parent.scrollTop, scrollLeft: parent.scrollLeft, overflowX: css.overflowX, overflowY: css.overflowY })
+        }
+        return { visible, box: box.toJSON(), active: document.activeElement === node,
+          hit: hit ? { tag: hit.tagName, class: hit.getAttribute("class"), text: hit.textContent?.slice(0, 250) } : null,
+          viewport: { width: innerWidth, height: innerHeight }, ancestors }
+      })
+      last = state
+      return state.visible
+    }, { message: "The restored focus is visible and unobscured at browser zoom" }).toBe(true)
+  } finally {
+    observations.push({ phase: "returned-focus-geometry", ...last })
+  }
+}
+
+async function nativeFrame(page: Page, info: TestInfo, name: string) {
+  const session = await page.context().newCDPSession(page)
+  try {
+    const layout = await session.send("Page.getLayoutMetrics")
+    // No clip rectangle or emulated metrics: native browser zoom changes the
+    // CSS-to-DIP ratio, which the generic screenshot path otherwise crops.
+    const response = await session.send("Page.captureScreenshot", {
+      format: "png", fromSurface: true, captureBeyondViewport: false,
+    })
+    const bytes = Buffer.from(response.data, "base64")
+    const file = info.outputPath(name + ".png")
+    await writeFile(file, bytes)
+    await info.attach(name, { path: file, contentType: "image/png" })
+    return { file: name + ".png", pixelWidth: bytes.readUInt32BE(16), pixelHeight: bytes.readUInt32BE(20),
+      sha256: createHash("sha256").update(bytes).digest("hex"), layout,
+      method: "Original CDP Page.captureScreenshot visible surface; no clipping, resizing, animation suppression or image editing" }
+  } finally {
+    await session.detach()
+  }
 }
 
 async function proseLayout(locator: Locator) {

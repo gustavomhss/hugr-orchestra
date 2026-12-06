@@ -448,6 +448,7 @@ export function createExplorerMap(input: {
   function onPointerDown(event: PointerEvent) {
     if (!viewport || input.presentation() !== "map" || ![0, 1].includes(event.button) || modalActive()) return
     if (event.pointerType === "touch" && !event.isPrimary) return cancel()
+    suppressClick = false
     const target = event.target instanceof Element ? event.target : undefined
     if (!target || target.closest("button,a,input,textarea,select,summary,[role=button],.atv-node,.atv-inspector,.atv-explorer-bar,.atv-map-pagination,.atv-map-controls,.atv-map-footer")) return
     const point = local(event)
