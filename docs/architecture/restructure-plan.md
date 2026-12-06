@@ -869,3 +869,7 @@ A campanha voltou para o Claude Code em 17 de outubro. A cópia não commitada d
   - `docs/archives` indexa os dois bundles.
 
 Próximos marcos: evidência e pesquisa restantes (`specs/backend-specialist`, `removed-v1/specs/benchmark-evidence`) com retenção antes da remoção; documentação viva de `specs/` para `docs/`; depois 70–80 (modularidade interna).
+
+## Internal modularity follow-through — 6 December 2026
+
+The merged repository organization is the baseline for the next internal cuts. [Modularity preservation contracts](modularity-contracts.md) records the frozen requirements, public and lifetime invariants, exact consumer closures, staged release and Linux qualification for scaffolding admission, Core boundaries and frontend/Desktop ownership. It is the current execution contract; earlier dated receipts in this plan remain historical.
