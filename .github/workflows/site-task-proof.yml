@@ -1,0 +1,63 @@
+name: Site native task proof
+
+on:
+  push:
+    branches: [site-task-proof]
+    paths:
+      - .github/workflows/site-task-proof.yml
+      - script/site-task-proof.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-native-task-proof
+  cancel-in-progress: false
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check dedicated repository credential presence
+        id: key
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          mkdir -p site-task-evidence
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          present = bool(os.environ.get('OPENROUTER_API_KEY'))
+          Path('site-task-evidence/credential-preflight.json').write_text(json.dumps({'present': present, 'providerCalls': 0}) + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
+              stream.write('present=' + str(present).lower() + '\n')
+          print('Repository credential present' if present else 'Blocked: repository credential unavailable; no provider call made')
+          PY
+      - uses: ./.github/actions/setup-bun
+        if: steps.key.outputs.present == 'true'
+      - uses: ./.github/actions/ripgrep
+        if: steps.key.outputs.present == 'true'
+      - uses: ./.github/actions/omni-binaries
+        if: steps.key.outputs.present == 'true'
+      - name: Run one finite native task and retain its actual outcome
+        if: steps.key.outputs.present == 'true'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python script/site-task-proof.py
+      - name: Retain evidence including blockers and failed attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-native-task-proof-${{ github.run_id }}
+          path: site-task-evidence/
+          if-no-files-found: error
+          retention-days: 30
