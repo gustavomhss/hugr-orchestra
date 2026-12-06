@@ -24,7 +24,6 @@ jobs:
     env:
       CI: "true"
       ATLAS_DELIVERY_SOURCE: ${{ github.sha }}
-      ATLAS_DELIVERY_EVIDENCE: ${{ github.workspace }}/test-ci-evidence/atlas-delivery
       ORCHESTRA_CHANNEL: beta
       ORCHESTRA_RELEASE_BUILD: "1"
       LC_ALL: C.UTF-8
@@ -37,6 +36,7 @@ jobs:
       - name: Select isolated runner paths
         run: |
           set -euo pipefail
+          printf 'ATLAS_DELIVERY_EVIDENCE=%s/atlas-delivery-evidence\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           printf 'ATLAS_DELIVERY_OUT=%s/atlas-delivery-candidate\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           printf 'ATLAS_DELIVERY_EXTRACTED=%s/atlas-delivery-extracted\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           printf 'ATLAS_DELIVERY_PROFILE=%s/atlas-delivery-profile\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
@@ -129,8 +129,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: atlas-delivery-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
           path: |
-            test-ci-evidence/atlas-delivery/
+            ${{ runner.temp }}/atlas-delivery-evidence/
             apps/desktop/.omni-desktop-evidence/
           if-no-files-found: error
           retention-days: 30
