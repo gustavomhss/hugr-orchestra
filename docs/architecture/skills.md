@@ -18,10 +18,10 @@ Seat definitions declare the entry roots and access scope. Nested nodes and shar
 | Source | Owner | Lifecycle | SKILL.md files | Purpose |
 | --- | --- | --- | ---: | --- |
 | [Maestro playbooks](../../modules/maestro/coordination/playbooks) | Maestro | shipped-playbook | 51 | Orchestration and project management playbooks embedded with the application. |
-| [Archie planning](../../modules/specialists/archie/skills) | Archie seat | shipped-seat | 11 | Planning, work packages and hooks for the Archie seat. |
-| [Backend implementation](../../modules/specialists/backend/skills) | Backend seat | shipped-seat | 60 | Implementation and engineering procedures for the Backend seat. |
-| [Jimmy research](../../modules/specialists/jimmy/skills) | Jimmy seat | shipped-seat | 2 | Web research and calibration for the Jimmy seat. |
-| [Lucy review](../../modules/specialists/lucy/skills) | Lucy seat | shipped-seat | 68 | Review procedures, lenses and audits for the Lucy seat. |
+| [archie planning](../../modules/specialists/archie/skills) | archie | shipped-seat | 11 | Planning, work packages and hooks for the archie seat. |
+| [backend implementation](../../modules/specialists/backend/skills) | backend | shipped-seat | 60 | Implementation and engineering procedures for the backend seat. |
+| [jimmy research](../../modules/specialists/jimmy/skills) | jimmy | shipped-seat | 2 | Web research and calibration for the jimmy seat. |
+| [lucy review](../../modules/specialists/lucy/skills) | lucy | shipped-seat | 68 | Review procedures, lenses and audits for the lucy seat. |
 | [Shared team stack](../../modules/specialists/team/skills) | Maestro and specialist seats | shipped-seat | 25 | One authored team-stack tree shared by seats that declare its roots. |
 
 ## Maintenance instructions

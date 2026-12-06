@@ -68,34 +68,34 @@
     {
       "id": "specialist-archie",
       "path": "modules/specialists/archie/skills",
-      "title": "Archie planning",
-      "owner": "Archie seat",
+      "title": "archie planning",
+      "owner": "archie",
       "lifecycle": "shipped-seat",
-      "purpose": "Planning, work packages and hooks for the Archie seat."
+      "purpose": "Planning, work packages and hooks for the archie seat."
     },
     {
       "id": "specialist-backend",
       "path": "modules/specialists/backend/skills",
-      "title": "Backend implementation",
-      "owner": "Backend seat",
+      "title": "backend implementation",
+      "owner": "backend",
       "lifecycle": "shipped-seat",
-      "purpose": "Implementation and engineering procedures for the Backend seat."
+      "purpose": "Implementation and engineering procedures for the backend seat."
     },
     {
       "id": "specialist-jimmy",
       "path": "modules/specialists/jimmy/skills",
-      "title": "Jimmy research",
-      "owner": "Jimmy seat",
+      "title": "jimmy research",
+      "owner": "jimmy",
       "lifecycle": "shipped-seat",
-      "purpose": "Web research and calibration for the Jimmy seat."
+      "purpose": "Web research and calibration for the jimmy seat."
     },
     {
       "id": "specialist-lucy",
       "path": "modules/specialists/lucy/skills",
-      "title": "Lucy review",
-      "owner": "Lucy seat",
+      "title": "lucy review",
+      "owner": "lucy",
       "lifecycle": "shipped-seat",
-      "purpose": "Review procedures, lenses and audits for the Lucy seat."
+      "purpose": "Review procedures, lenses and audits for the lucy seat."
     },
     {
       "id": "specialist-team",
