@@ -172,3 +172,208 @@ Acceptance requires independent exact-byte comparison against both pinned guide 
 `v2-guide.test.ts` in Linux CI on the composed candidate. The final Maestro payload digest changes only for this
 approved locator correction; the frozen non-Maestro payload and all other skill bodies stay identical. Rollback
 of A2 restores the intermediate guide blob together with its declared qualification status.
+
+## A3 — check the binding's existing package-name helper
+
+Status: **FROZEN by the introducing commit; implementation awaits the lead's published release.** The lead publishes this section in a separate
+freeze commit after independent review. A1, A2, I1–I7 and all runtime/payload preservation commitments remain
+unchanged. This amendment extends the checker observation scope; it creates no ignored source or waiver.
+
+### Evidence and frozen inputs
+
+The automatic Linux jobs [Omni service](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47692652164/job/146218484260)
+and [Omni release](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47692652166/job/146218526354) both checked out
+`4638608350ad350d38fe07de08d9cf52bd3ba0e9`. Both passed the existing surface-check fixture suite, then the real
+`binding surface` command exited 1 with exactly one violation:
+`bindings/node/index.js:4: loads another local file, which this check does not read`.
+The loader already requires `./npm-names.cjs`; the checker reads only `index.js` and therefore refuses it.
+The shared names helper is separate from A1's packaging provenance helper.
+
+The following exact Git bytes are identical at source baseline `f304b55e13bb44b79217986ac679260420769e91`, the
+observed failed CI revision and composed candidate `ed5361426b4dc9c7f80a0b352f2580ea405e2c71`:
+
+| Path under `native/omni/` | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `bindings/node/index.js` | 19854 | `b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d` |
+| `bindings/node/npm-names.cjs` | 376 | `9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164` |
+| `scripts/surface-check/binding.mjs` | 13134 | `a35a1ed20be3057603c1b49a84d4f95dcd9c0f7c101cb825a044b819772a71b2` |
+| `scripts/surface-check/surface.test.mjs` | 24283 | `028c0d670e87065c36c9d35be94ab079655f5f1d3d8dfd1df77da32056a33c8d` |
+| `scripts/ci.mjs` | 12957 | `c592a972eac64a929a27bc77a2c0eb23fbc494c820555f50bda462ff7df18f26` |
+
+The authorized local diagnostic replay used the exact command from `ci.mjs`,
+`node scripts/surface-check/binding.mjs`, with working directory `native/omni` in both the detached baseline
+worktree and the composed candidate. **Both exited 2**, reporting
+`CANNOT READ bindings/node/Cargo.toml: cargo cannot be started to read it (ENOENT)`.
+Cargo is absent in this executor. These runs establish tool unavailability, not a local reproduction of exit 1.
+No test suite, substituted Cargo output or simulated dependency manifest was used.
+
+### Required outcome and bounded mechanism
+
+| Functional requirement | Design parameter |
+| --- | --- |
+| FR1: the existing binding JavaScript is observed without changing runtime or allowing process control in the binding | DP1: the explicit two-file JavaScript read scope and one checked literal edge described below. |
+| FR2: qualification distinguishes safe helper sharing from unread code and process/timer drift | DP2: additions to the existing surface-check fixture suite, followed by the real checker on Linux. |
+
+| | DP1 | DP2 |
+| --- | --- | --- |
+| FR1 | X | O |
+| FR2 | X | X |
+
+Verdict: **decoupled by order**. Implement the fixed scope and edge atomically, then qualify it with independent
+negative controls. The complete implementation write-set is `scripts/surface-check/binding.mjs` and
+`scripts/surface-check/surface.test.mjs`, both under `native/omni/`.
+
+The JavaScript scan reads exactly `bindings/node/index.js` and `bindings/node/npm-names.cjs`. Apply the existing
+`JS_DENIED` and `JS_COMPUTED` checks to both complete files, with file and line diagnostics. Both are required
+inputs: an unreadable or missing helper exits 2. The sole permitted local edge is the literal
+`require("./npm-names.cjs")` from `index.js`, or its exact single-quoted spelling, with no whitespace inside the
+call. Preserve and apply the existing `JS_COMPUTED` expression unchanged; its preexisting whitespace behavior is
+outside this amendment. Recognize the complete literal call, including its closing parenthesis; a prefix match must not
+admit concatenation or another argument. No template, computed argument, alternate path, other local import or transitive helper import is
+admitted. Inspect every occurrence: a permitted require beside a forbidden local import on the same line must
+still fail. Do not suppress a line, skip helper contents or broaden the existing loader's runtime behavior.
+
+Preserve the existing JavaScript prohibited spellings, Rust/FFI checks, Cargo dependency policy and parser,
+unreadable-input handling, exit-code convention and every existing negative assertion. Update scope comments
+truthfully. The fixture may add the real package-name helper's bytes without changing the existing three-line
+index fixture or its diagnostic line expectations. Add positive coverage for the one checked edge, and refusal
+coverage for missing helper, prohibited process and timer operations in the helper, computed helper imports,
+helper-local/transitive imports, concatenation of the permitted path, and permitted plus forbidden local imports on the same line. Cases must invoke
+the real checker; do not reproduce its matching logic in tests.
+Respect Omni's existing 400-physical-line limit: the test file starts at 384 lines. Use a compact, readable
+data-driven case block; do not delete existing coverage, waive the size gate or add a second suite/runner.
+
+### Baseline diagnostic and acceptance
+
+The lead may create one diagnostic `ci-run-linux-*` child with **baseline commit
+`f304b55e13bb44b79217986ac679260420769e91` as its sole parent**. Its entire delta is `.ci-run.json` and
+`packages/script/test/repository-qualification.test.ts`. This temporary wrapper runs the real binding command
+with real Cargo on Linux, using Omni's existing rustup preparation for its declared toolchain when needed.
+Record that preparation and its result without changing manifests or lockfiles. The wrapper records source SHA/tree, complete delta, wrapper bytes/hash, command/cwd, stdout/stderr
+and exit status, and verifies no checked source changes. Its expected result is the single observed exit-1 local
+import refusal; it is a reproduction of a baseline failure, never a green product qualification. Missing Cargo,
+another failure or no violation fails that diagnosis and requires investigation. It may run while implementation
+proceeds after this section is frozen. This baseline exception does not relax A1c's attribution rules for the
+final product candidate.
+
+Acceptance requires unchanged loader/helper bytes and npm payload declarations; all existing and added
+surface-check cases green on Linux; and the real `node scripts/surface-check/binding.mjs` green on the final
+composed candidate with real Cargo. The automatic Linux Omni jobs must progress past the binding surface step;
+their later failures, if any, remain separately visible. Required organization gates and source preservation
+checks still apply. No runtime source, workflow, dependency, ledger, exclusion or unrelated checker is changed.
+
+Rollback reverts the checker scope change and its added fixtures together. An additional reachable source,
+changed runtime byte, lost negative control, unexpected baseline result or any required unavailable gate returns
+to the lead before expanding this scope. Freeze and implementation remain separate commits.
+
+## A4 — keep the skill inventory library inside its owning package
+
+Status: **FROZEN by the introducing commit; implementation awaits the lead's published release.** The [Linux qualification job](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47692954802/job/146219388850)
+executed snapshot `05ad0e4aa9cc19b856b416c69d05282245ecf40f`, sole parent
+`f65764dd005bddfd846b9d8040b9cd08979d8294`, with A1c wrapper SHA-256
+`476db22a3fb75692793b5a484e571054f72744d906976ab4a37f1f5cd0543430`.
+The complete boundary gate exited 1 for W2's new test import:
+`R5 packages/script/test/skill-inventory.test.ts ../../../script/skill-inventory: relative import leaves packages/script`.
+This is introduced boundary debt in W2, not a baseline defect. Passing fixture tests and five typechecks did not
+qualify that snapshot globally. The existing ledgered archive-inventory test edge is not permission to add another.
+
+Frozen inputs at composed source `ed5361426b4dc9c7f80a0b352f2580ea405e2c71`:
+
+| Path | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `script/skill-inventory.ts` | 9467 | `5525c58ff05f4992efa73658e4d10ce5d2b210baaa42fa9cd436a2ca5b4a8edf` |
+| `packages/script/test/skill-inventory.test.ts` | 6510 | `32bbfd6cbfd246015401e7bf06068d6d417265602c57a3c5c9f6be9753539ca9` |
+| `script/skill-source-registry.json` | 4627 | `f143ca54ce810820db3599ee429fadf4cb3894d60a5910e0a885bffd5465d1c3` |
+| `docs/architecture/skills.md` | 5217 | `3c8b32ff43658b43af58c117bd1e650f4f253a217c1f3d0dab53ed424b82c9b2` |
+| `packages/script/package.json` | 1056 | `4d8a777e2ec706cb81a8623c28d7821e560b34e10364396328ebf75e7ea226f5` |
+
+| Functional requirement | Design parameter |
+| --- | --- |
+| FR1: inventory behavior remains identical while its test stays inside its package boundary | DP1: move the existing library to `packages/script/src/skill-inventory.ts`; retain the root CLI adapter. |
+| FR2: the CLI still selects its own repository from any caller directory | DP2: preserve its root expression and qualify the adapter through a real subprocess from an unrelated fixture. |
+
+| | DP1 | DP2 |
+| --- | --- | --- |
+| FR1 | X | O |
+| FR2 | X | X |
+
+The ordered move and adapter proof are one bounded transaction. The complete write-set is the new library,
+`script/skill-inventory.ts`, and `packages/script/test/skill-inventory.test.ts`.
+Move existing imports, types, constants, three public functions and private helpers without changing their bodies,
+diagnostics or rendering. Only `catalogPath` gains an export on this internal module so the adapter does not copy
+its locator. The root adapter imports that library and re-exports its existing three public functions for
+compatibility. Preserve its complete `if (import.meta.main)` block: arguments, errors, stdout, writes and
+`path.resolve(import.meta.dirname, "..")` retain their current semantics. The library continues to receive its
+directory explicitly; its new location and caller cwd never become root discovery inputs.
+
+Change the test's import to `../src/skill-inventory`; retain all existing assertions. Add one real Bun subprocess
+calling the absolute root script with `--check` from a foreign temporary Git fixture that has no catalog. It must
+exit 0 with the real repository's current-catalog output, proving the public CLI's root resolution. No fake CLI,
+copied implementation or runtime skill registration is introduced.
+
+The registry and generated catalog remain byte-identical. Package manifests, exports, `src/index.ts`, dependencies,
+Turbo inputs, workflows, ledger and checkers remain unchanged. The existing `$TURBO_DEFAULT$` covers the new package
+source; the exact root CLI input and A1b's direct check remain. Acceptance requires the focused inventory tests,
+Script typecheck, direct catalog check, and complete boundary gate with no new/stale entry and the unchanged
+89-entry ledger. Rollback restores library, adapter and test import together; no runtime or skill-tree migration
+is involved.
+
+## A5 — read the complete Git inventory in the godfile gate
+
+Status: **FROZEN by the introducing commit; implementation awaits the lead's published release.** The same Linux qualification job's godfile command exited 1
+with `spawnSync git ENOBUFS (stdout or stderr buffer reached maxBuffer size limit)`; its recorded stderr was
+2,259,516 bytes with SHA-256 `19448d8354621ff67c1d16faa5bdca7b1b36683b6f124fa5538f5e71bdbbac7c`.
+The failure occurs while collecting the file list, before the gate can apply its size policy.
+
+The real static command `bun run script/godfile.ts --base origin/dev`, executed with Bun 1.3.14 in the detached
+`f304b55e13bb44b79217986ac679260420769e91` worktree with `origin/dev` at that same revision, also exited 1 with
+ENOBUFS at `runGodfileGate`'s Git listing. The worktree remained clean. An independent Git invocation of
+`ls-files -co --exclude-standard -z` exited 0 and returned all 22,153 members: 1,519,670 bytes, exact NUL-output
+SHA-256 `c84ddd1608d967473028fc348f5cddafe3b7f06ea3c176eea571a7f141fce6e6`. The real output exceeds the helper's
+default one-MiB buffer. No test suite was run locally and no output was truncated to obtain a pass.
+
+These inputs are byte-identical at that baseline and composed source `ed5361426b4dc9c7f80a0b352f2580ea405e2c71`:
+
+| Path | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `script/godfile.ts` | 7801 | `ff0bc0481377f98b235ff7f72dbee63579ce73f787884392a52c6878ad6266eb` |
+| `packages/core/test/godfile.test.ts` | 14186 | `ffa7b23ffad8cfd58dc34b18d4e2f10c0315a6a6964761727dd19e1b3cb6ab2d` |
+| `godfile-waivers.json` | 22000 | `9b5bc4f943cf6710d3d2814846034a817da10aed636cdb196cdf335e0084e28d` |
+
+| Functional requirement | Design parameter |
+| --- | --- |
+| FR1: the existing size policy sees the complete repository inventory | DP1: set `maxBuffer: 64 * 1024 * 1024` on the existing Git helper's `execFileSync` call. |
+| FR2: qualification observes violations beyond one MiB and among untracked source files | DP2: a real Git fixture with independent list-size/position observations and the existing gate. |
+
+| | DP1 | DP2 |
+| --- | --- | --- |
+| FR1 | X | O |
+| FR2 | X | X |
+
+The complete write-set is `script/godfile.ts` and `packages/core/test/godfile.test.ts`. The sole production change
+is that finite buffer option. Keep UTF-8 decoding, stdio, every Git argument, rename detection, merge-base logic,
+filters, error handling and waiver policy. `TARGET_LOC=500`, `HARD_LIMIT_LOC=750` and all waiver bytes remain
+unchanged. Exceeding the new buffer still fails; never consume or accept partial output.
+
+Extend the existing test/cleanup fixtures with a real tracked NUL file listing exceeding one MiB, using moderate
+path lengths. Observe its complete size and final tracked `zz-tail.ts` position through independent Git output,
+then invoke the actual godfile function. A new tracked tail file and an untracked source file each contain 751
+physical nonblank lines; both must be reported, and the complete source count must match the fixture. Preserve
+all existing cases, use no mocked Git output, and leave temporary data outside the repository.
+
+Acceptance requires the existing Core godfile suite plus the new regression on Linux and the full godfile gate
+passing on the composed candidate. A4's boundary correction, A3's checker proofs and all original preservation
+gates remain independent requirements. Rollback reverts the buffer option and its regression together. No file
+limit, exclusion, waiver, workflow or unrelated Git consumer changes under this amendment.
+
+**Protected-path delivery prerequisite.** `script/guards/rules/protected-paths.toml` protects `script/godfile.ts`;
+the `guardrail-usage` skill requires review by an authorized reviewer and forbids approval of one's own PR.
+Prepare A5 separately on `godfile-inventory`, based on `f304b55e13bb44b79217986ac679260420769e91`, with only its two
+implementation files and a link to this published freeze. Finish its concrete diff and qualification evidence
+before requesting the user's authorized review. Report any pending `protected-paths` refusal explicitly; no agent
+self-approves, applies an approval label or simulates approval through the environment.
+
+The existing Omni service workflow's Change guards step does not inject approval labels. Therefore do not add
+A5 as a new protected-path diff to the organization PR. After authorized review and acceptance of the prerequisite
+PR, integrate it through ancestry before final organization qualification. Do not change a workflow or rule to
+route around this dependency. A3 and A4 may proceed independently while that review is pending.
