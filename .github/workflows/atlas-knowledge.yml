@@ -9,7 +9,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: atlas-knowledge-${{ github.ref }}
+  # A new preflight source must not wait behind an old runner's incomplete teardown.
+  # Live waves keep their original group and cannot overlap on participant controls.
+  group: ${{ github.ref_name == 'atlas-knowledge-check' && format('atlas-knowledge-{0}-{1}', github.ref, github.sha) || format('atlas-knowledge-{0}', github.ref) }}
   cancel-in-progress: false
 
 env:
@@ -151,6 +153,8 @@ jobs:
           process.stdout.write("Frozen evaluation data verified outside checkout: " + manifest.data.sha256 + "\n");
           NODE
       - name: Run the declared stage with native Atlas and the production UI
+        # Reserve time for evidence upload; the live admission/task clock is unchanged.
+        timeout-minutes: ${{ needs.prepare.outputs.mode == 'preflight' && 32 || 40 }}
         working-directory: packages/app-shell
         env:
           ATLAS_USAGE_TOKEN: ${{ github.token }}
@@ -165,9 +169,42 @@ jobs:
           ATLAS_KNOWLEDGE_CORPUS_PATH: ${{ runner.temp }}/atlas-knowledge-corpus.json
           ATLAS_KNOWLEDGE_CORPUS_SHA256: 0ac8d621e852f2e4d96807ee68ecb9d8f02a0275fc7ee0dbe4a53fd215de56f6
           PLAYWRIGHT_JSON_OUTPUT_NAME: e2e/test-results/atlas-knowledge-runtime.json
-        run: bun run test:e2e:local --config e2e/playwright.knowledge-usability.config.ts e2e/orchestra/atlas-knowledge-usability.session.ts --project chromium --workers 1 --retries 0 --repeat-each 1 --trace off --reporter line,json
+        run: |
+          if [ "$ATLAS_KNOWLEDGE_MODE" = preflight ]; then
+            node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { freemem, totalmem } from "node:os";
+          assert.equal(process.env.GITHUB_REPOSITORY, "gustavomhss/hugr-orchestra");
+          assert.equal(process.env.GITHUB_REF_NAME, "atlas-knowledge-check");
+          assert.equal(process.env.ATLAS_USAGE_PARTICIPANT, "P01");
+          assert.equal(process.env.GITHUB_RUN_ATTEMPT, "1");
+          assert.match(process.env.GITHUB_RUN_ID ?? "", /^\d+$/);
+          assert.match(process.env.GITHUB_SHA ?? "", /^[a-f0-9]{40}$/);
+          assert.ok(process.env.ATLAS_USAGE_TOKEN);
+          const value = {
+            schemaVersion: 1, kind: "KNOWLEDGE_PREFLIGHT_DIAGNOSTIC", studyId: "atlas-knowledge-20261205-r1",
+            runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            participantId: "P01", revision: process.env.GITHUB_SHA, mode: "preflight", tasksStarted: 0,
+            qualification: "TECHNICAL_PROGRESS_ONLY", sequence: 0, stage: "playwright-command", state: "started",
+            at: new Date().toISOString(), resources: { coordinatorRssBytes: process.memoryUsage().rss,
+              systemFreeBytes: freemem(), systemTotalBytes: totalmem() }
+          };
+          process.stdout.write("ATLAS_KNOWLEDGE_CHECKPOINT " + JSON.stringify(value) + "\n");
+          const response = await fetch("https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/diagnostics/" + value.runId + "-P01.json", {
+            method: "PUT", redirect: "error", signal: AbortSignal.timeout(8000),
+            headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + process.env.ATLAS_USAGE_TOKEN,
+              "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+            body: JSON.stringify({ branch: "atlas-knowledge-diagnostics", message: "test(atlas): record preflight command start",
+              content: Buffer.from(JSON.stringify(value) + "\n").toString("base64") })
+          });
+          assert.ok(response.ok, "Preflight command checkpoint HTTP " + response.status);
+          await response.json();
+          NODE
+          fi
+          bun run test:e2e:local --config e2e/playwright.knowledge-usability.config.ts e2e/orchestra/atlas-knowledge-usability.session.ts --project chromium --workers 1 --retries 0 --repeat-each 1 --trace off --reporter line,json
       - name: Preserve original stage receipts, actions and observations
         if: always()
+        timeout-minutes: 3
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: atlas-knowledge-${{ needs.prepare.outputs.mode }}-${{ matrix.participant }}-${{ github.run_id }}

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { appendFileSync, lstatSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs"
+import { freemem, totalmem } from "node:os"
 import { sep } from "node:path"
 import { chromium, expect, test, type Browser, type TestInfo } from "@playwright/test"
 import { Schema } from "effect"
@@ -14,6 +15,14 @@ const PublicTask = Schema.Struct({
   studyId: Schema.Literal("atlas-knowledge-20261205-r1"), taskId: Schema.Literal("K1"), taskLimitMs: Schema.Literal(480000),
   participantPrompt: Schema.Struct({ br: Schema.String, en: Schema.String }),
 })
+
+const diagnosticStages = ["session", "trace-configuration", "browser-preflight", "declared-evaluation-corpus", "native-runtime",
+  "native-corpus-verification", "binding", "corpus-ui-preflight", "ui-context", "ui-neutral-map", "ui-collection",
+  "ui-record", "ui-identity", "ui-reference", "ui-current", "ui-return", "ui-list-return", "ui-context-close",
+  "browser-close", "corpus-sources-restore", "native-close", "corpus-store-close", "lifecycle-receipt"] as const
+type DiagnosticStage = typeof diagnosticStages[number]
+type DiagnosticState = "started" | "completed" | "failed"
+type Checkpoint = (stage: DiagnosticStage, state: DiagnosticState, recordOrdinal?: number) => Promise<boolean>
 
 async function browserPreflight(browser: Browser, testInfo: TestInfo, log: (value: unknown) => void) {
   const began = performance.now()
@@ -62,8 +71,9 @@ async function corpusUiPreflight(input: {
   configuration: ReturnType<typeof captureBridgeConfiguration>
   testInfo: TestInfo
   log: (value: unknown) => void
+  checkpoint: Checkpoint
 }) {
-  const { browser, native, verified, configuration, testInfo, log } = input
+  const { browser, native, verified, configuration, testInfo, log, checkpoint } = input
   const copy = configuration.locale === "br"
     ? { close: "Fechar", read: "Ler arquivo atual", current: "Arquivo atual do projeto", authority: "Sugestão · T2",
       authoring: "Afirmação descritiva", freshness: "Em dia", proof: "Sem prova registrada", unverified: "Fonte não verificada",
@@ -71,9 +81,11 @@ async function corpusUiPreflight(input: {
     : { close: "Close", read: "Read current file", current: "Current project file", authority: "Suggestion · T2",
       authoring: "Descriptive statement", freshness: "Up to date", proof: "No proof recorded", unverified: "Source not verified",
       currentNote: "Current contents do not attest the recorded revision. The full reference is in the details below." }
+  await checkpoint("ui-context", "started")
   const owned = await createUsabilityContext({ browser,
     options: { viewport: configuration.viewport, locale: configuration.locale === "br" ? "pt-BR" : "en-US", colorScheme: configuration.scheme },
     tracePath: testInfo.outputPath("atlas-knowledge-ui-preflight.zip"), log })
+  await checkpoint("ui-context", "completed")
   const frames: { file: string; sha256: string; bytes: number; capturedAt: string; url: string; factKey: string | null; state: string }[] = []
   const pageErrors: string[] = []
   const outcomes: { key: string; hash: string; manifestId: string; currentSha256: string; returnedToSameFact: true }[] = []
@@ -104,6 +116,7 @@ async function corpusUiPreflight(input: {
         ariaSnapshot: await page.locator("body").ariaSnapshot(), coordinatorOnly: true, deliveredToParticipant: false }, null, 2) + "\n")
       frames.push(frame)
     }
+    await checkpoint("ui-neutral-map", "started")
     await page.goto(new URL(atlasHref("explore", "", { experience: "2", scope: ".", target: ".", surface: "map" }), native.origin).href,
       { waitUntil: "domcontentloaded" })
     // The model publishes only after the native snapshot/review pair completes.
@@ -112,13 +125,18 @@ async function corpusUiPreflight(input: {
     await expect(page.locator('[data-atlas-v2="explorer"]').getByRole("searchbox")).toBeEnabled()
     await expect(page.locator("aside.atw-inspector")).toHaveCount(0)
     await capture("neutral-map")
+    await checkpoint("ui-neutral-map", "completed")
+    await checkpoint("ui-collection", "started")
     await page.locator('[data-atlas-v2="navigation"] a[data-atlas-destination="facts"]').click()
     const library = page.locator('[data-atlas-v2="knowledge-library"]')
     await expect(library.getByRole("searchbox")).toHaveValue("")
     await expect(library.locator("[data-fact-key]")).toHaveCount(verified.facts.length)
     const libraryUrl = page.url()
     await capture("collection")
-    for (const fact of verified.facts) {
+    await checkpoint("ui-collection", "completed")
+    for (const [index, fact] of verified.facts.entries()) {
+      const ordinal = index + 1
+      await checkpoint("ui-record", "started", ordinal)
       assert.match(fact.key, /^[a-f0-9]+$/)
       assert.equal(fact.tier, "T2"); assert.equal(fact.authoring, "ADVISORY"); assert.equal(fact.storedFreshness, "FRESH"); assert.equal(fact.seal, null)
       const row = library.locator(`[data-fact-key="${fact.key}"]`)
@@ -136,11 +154,15 @@ async function corpusUiPreflight(input: {
       assert.equal(new URL(factUrl).searchParams.get("fact"), fact.key)
       assert.equal(new URL(factUrl).searchParams.get("factRead"), verified.manifestId)
       await capture("fact", fact.key)
+      await checkpoint("ui-record", "completed", ordinal)
+      await checkpoint("ui-identity", "started", ordinal)
       const identity = detail.locator("details[data-fact-identity]")
       await identity.locator("summary").click()
       await expect(identity).toHaveAttribute("open", "")
       await expect(identity.locator("code")).toContainText([fact.key, fact.hash, fact.derivedAt, verified.manifestId, fact.tier, fact.authoring, fact.storedFreshness])
       await capture("fact-identity", fact.key)
+      await checkpoint("ui-identity", "completed", ordinal)
+      await checkpoint("ui-reference", "started", ordinal)
       const sourceLink = detail.locator('button[data-source-kind="knowledge"]')
       await expect(sourceLink).toHaveAttribute("data-atlas-source-id", fact.key)
       await expect(sourceLink).toHaveAttribute("title", fact.file)
@@ -154,22 +176,29 @@ async function corpusUiPreflight(input: {
       await expect(sourceIdentity).toHaveAttribute("open", "")
       await expect(sourceIdentity.locator("code")).toHaveText([fact.file, fact.derivedAt, verified.manifestId, fact.key])
       await capture("recorded-reference", fact.key)
+      await checkpoint("ui-reference", "completed", ordinal)
+      await checkpoint("ui-current", "started", ordinal)
       await reader.getByRole("button", { name: copy.read, exact: true }).click()
       await expect(reader.getByRole("heading", { level: 3, name: copy.current, exact: true })).toBeFocused()
       await expect(reader.locator("[data-current-file-note]")).toHaveText(copy.currentNote)
       await expect(reader.locator("pre.atw-code")).toHaveText(fact.currentText)
       assert.equal(createHash("sha256").update((await reader.locator("pre.atw-code").textContent())!).digest("hex"), fact.currentSha256)
       await capture("current-file", fact.key)
+      await checkpoint("ui-current", "completed", ordinal)
+      await checkpoint("ui-return", "started", ordinal)
       await page.locator("aside.atw-inspector").getByRole("button", { name: copy.close, exact: true }).click()
       await expect(page).toHaveURL(factUrl)
       await expect(reader).toHaveCount(0)
       await expect(detail.getByRole("heading", { level: 2 })).toHaveText(fact.claim)
       await capture("returned-fact", fact.key)
       outcomes.push({ key: fact.key, hash: fact.hash, manifestId: verified.manifestId, currentSha256: fact.currentSha256, returnedToSameFact: true })
+      await checkpoint("ui-return", "completed", ordinal)
+      await checkpoint("ui-list-return", "started", ordinal)
       await page.locator("aside.atw-inspector").getByRole("button", { name: copy.close, exact: true }).click()
       await expect(page).toHaveURL(libraryUrl)
       await expect(page.locator("aside.atw-inspector")).toHaveCount(0)
       await expect(library.locator("[data-fact-key]")).toHaveCount(verified.facts.length)
+      await checkpoint("ui-list-return", "completed", ordinal)
     }
     assert.deepEqual(pageErrors, [])
     const receipt = { schemaVersion: 1, kind: "knowledge-native-ui-preflight", state: "passed", revision: process.env.GITHUB_SHA,
@@ -183,8 +212,10 @@ async function corpusUiPreflight(input: {
     log({ kind: "knowledge-ui-preflight-primary-error", error: usabilityError(primary), frames, outcomes })
     throw primary
   } finally {
-    try { await owned.close() }
+    await checkpoint("ui-context-close", "started")
+    try { await owned.close(); await checkpoint("ui-context-close", "completed") }
     catch (cleanup) {
+      await checkpoint("ui-context-close", "failed")
       log({ kind: "knowledge-ui-preflight-cleanup-error", primaryPreserved: primaryFailed, error: usabilityError(cleanup) })
       if (!primaryFailed) throw cleanup
     }
@@ -201,6 +232,7 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
   const declarationSha256 = process.env.ATLAS_KNOWLEDGE_CORPUS_SHA256 ?? ""
   for (const key of ["GH_TOKEN", "ATLAS_RATIFY_TOKEN", "ATLAS_KNOWLEDGE_CORPUS_PATH", "ATLAS_KNOWLEDGE_CORPUS_SHA256"]) delete process.env[key]
   assert.equal(process.env.CI, "true"); assert.equal(process.env.GITHUB_ACTIONS, "true"); assert.equal(process.platform, "linux")
+  assert.match(process.env.GITHUB_SHA ?? "", /^[a-f0-9]{40}$/)
   assert.equal(testInfo.config.metadata.bundle, "production"); assert.equal(process.env.ORCHESTRA_CHANNEL, "prod")
   assert.equal(testInfo.retry, 0); assert.equal(testInfo.repeatEachIndex, 0)
   assert.deepEqual(configuration.viewport, { width: 1440, height: 900 }); assert.equal(configuration.scheme, "light")
@@ -228,29 +260,98 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
   let corpus: Corpus | undefined
   let native: Awaited<ReturnType<typeof startAtlasNative>> | undefined
   let browser: Browser | undefined
-  let stage = "trace-configuration"
+  let stage: DiagnosticStage | "live-bridge" = "trace-configuration"
   let primary: { stage: string; error: unknown } | undefined
   const cleanupFailures: { stage: string; error: unknown }[] = []
   const eventLogFailures: unknown[] = []
+  const diagnosticFailures: unknown[] = []
   const log = (value: unknown) => {
     try { appendFileSync(testInfo.outputPath("atlas-knowledge-events.ndjson"), JSON.stringify(value) + "\n") }
     catch (error) { if (eventLogFailures.length === 0) eventLogFailures.push(error) }
   }
+  const diagnosticStarted = performance.now()
+  const checkpoints: { sequence: number; stage: DiagnosticStage; state: DiagnosticState; recordOrdinal?: number; at: string; elapsedMs: number }[] = []
+  let diagnosticSha: string | undefined
+  let diagnosticPublication = Promise.resolve()
+  const checkpoint: Checkpoint = async (phase, state, recordOrdinal) => {
+    // Preflight coordination only. Never publish UI, corpus values, errors or environment variables.
+    if (mode !== "preflight") return true
+    assert.equal(configuration.runAttempt, "1")
+    assert.ok(diagnosticStages.includes(phase))
+    assert.ok(["started", "completed", "failed"].includes(state))
+    assert.ok(recordOrdinal === undefined || recordOrdinal === 1 || recordOrdinal === 2)
+    const entry = { sequence: checkpoints.length + 1, stage: phase, state, recordOrdinal,
+      at: new Date().toISOString(), elapsedMs: performance.now() - diagnosticStarted }
+    checkpoints.push(entry)
+    const value = { schemaVersion: 1, kind: "KNOWLEDGE_PREFLIGHT_DIAGNOSTIC", studyId: configuration.studyId,
+      runId: configuration.runId, runAttempt: configuration.runAttempt, participantId: configuration.participantId,
+      revision: process.env.GITHUB_SHA, mode: "preflight", tasksStarted: 0, qualification: "TECHNICAL_PROGRESS_ONLY",
+      ...entry, resources: { coordinatorRssBytes: process.memoryUsage().rss, systemFreeBytes: freemem(), systemTotalBytes: totalmem() }, checkpoints: [...checkpoints] }
+    try {
+      appendFileSync(testInfo.outputPath("atlas-knowledge-checkpoints.ndjson"), JSON.stringify(value) + "\n")
+      process.stdout.write("ATLAS_KNOWLEDGE_CHECKPOINT " + JSON.stringify(value) + "\n")
+    } catch (error) { diagnosticFailures.push(error) }
+    const deadline = performance.now() + 8_000
+    const publish = async () => {
+      const branch = "atlas-knowledge-diagnostics"
+      const path = `diagnostics/${configuration.runId}-${configuration.participantId}.json`
+      const url = `https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/${path}`
+      const request = (method: "GET" | "PUT", body?: string) => {
+        const remaining = deadline - performance.now()
+        assert.ok(remaining > 0, "Technical checkpoint publication exceeded its eight-second budget")
+        return fetch(method === "GET" ? `${url}?ref=${branch}` : url, { method, body, redirect: "error",
+          signal: transportAbortSignal(remaining), headers: { Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${configuration.token}`, "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" } })
+      }
+      try {
+        if (!diagnosticSha) {
+          const existing = await request("GET")
+          if (existing.ok) diagnosticSha = (await existing.json() as { sha: string }).sha
+          else assert.equal(existing.status, 404, `Technical checkpoint lookup HTTP ${existing.status}`)
+        }
+        const response = await request("PUT", JSON.stringify({ branch, sha: diagnosticSha,
+          message: "test(atlas): record preflight checkpoint", content: Buffer.from(JSON.stringify(value) + "\n").toString("base64") }))
+        assert.ok(response.ok, `Technical checkpoint write HTTP ${response.status}`)
+        diagnosticSha = (await response.json() as { content: { sha: string } }).content.sha
+        return true
+      } catch (error) {
+        diagnosticFailures.push(error)
+        log({ kind: "preflight-checkpoint-publication-error", stage: phase, state, error: usabilityError(error) })
+        return false
+      }
+    }
+    // A step timeout can overlap its inner finally with the outer cleanup.
+    // Serialize output commits; this never retries a UI action or a failed write.
+    const published = diagnosticPublication.then(publish)
+    diagnosticPublication = published.then(() => undefined)
+    return published
+  }
   try {
+    assert.ok(await checkpoint("session", "started"), "External preflight diagnostics must be available before native preparation")
     assert.equal(testInfo.project.use.trace, "off", "Automatic tracing must be off; the harness owns context traces")
     const env = Object.fromEntries(Object.entries(process.env).filter(([key, value]) => value !== undefined &&
       !["ATLAS_USAGE_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "ATLAS_RATIFY_TOKEN", "ATLAS_KNOWLEDGE_CORPUS_PATH", "ATLAS_KNOWLEDGE_CORPUS_SHA256"].includes(key))) as Record<string, string>
     stage = "browser-preflight"
+    await checkpoint(stage, "started")
     browser = await chromium.launch({ headless: true, env, timeout: 30_000 })
     await test.step("Validate transport timeout and manual tracing before native preparation", () => browserPreflight(browser!, testInfo, log), { timeout: 60_000 })
+    await checkpoint(stage, "completed")
     stage = "declared-evaluation-corpus"
+    await checkpoint(stage, "started")
     corpus = await prepareKnowledgeCorpus(process.env.GITHUB_WORKSPACE!, external)
     assert.equal(corpus.receipt.declarationSha256, declarationSha256)
+    await checkpoint(stage, "completed")
     stage = "native-runtime"
+    await checkpoint(stage, "started")
     const nativeStarted = performance.now()
     native = await startAtlasNative(testInfo)
+    await checkpoint(stage, "completed")
     stage = "native-corpus-verification"
+    await checkpoint(stage, "started")
     const verified = await corpus.verifyNative(native, testInfo)
+    await checkpoint(stage, "completed")
+    stage = "binding"
+    await checkpoint(stage, "started")
     const binding = {
       schemaVersion: 1, kind: "knowledge-agent-native-ui-preparation", studyId: configuration.studyId, taskId: knowledge.taskId,
       taskLimitMs: knowledge.taskLimitMs, mode, wave: ref, participantId: configuration.participantId,
@@ -286,10 +387,13 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
       projectionDigest: prepared.seededProjectionDigest,
       bindingSha256: createHash("sha256").update(bindingBytes).digest("hex"), nativeVerifiedBeforeReady: true,
     }
+    await checkpoint(stage, "completed")
     if (mode === "preflight") {
       stage = "corpus-ui-preflight"
+      await checkpoint(stage, "started")
       await test.step("Qualify both native records, references, current sources and return before admission", () =>
-        corpusUiPreflight({ browser: browser!, native: native!.ready, verified, configuration, testInfo, log }), { timeout: 240_000 })
+        corpusUiPreflight({ browser: browser!, native: native!.ready, verified, configuration, testInfo, log, checkpoint }), { timeout: 240_000 })
+      await checkpoint(stage, "completed")
     } else {
       stage = "live-bridge"
       await runUsabilityBridge({ configuration, browser, native: native.ready, testInfo, log, knowledge, knowledgePreparation,
@@ -298,31 +402,41 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
   } catch (error) {
     primary = { stage, error }
     log({ kind: "session-primary-error", at: new Date().toISOString(), stage, error: usabilityError(error) })
+    if (stage !== "live-bridge") await checkpoint(stage, "failed")
   } finally {
     // Restore only declared source bytes before the native tracked-diff guard;
     // restore the seeded store only after the native process has closed.
-    const cleanup: { stage: string; run: () => unknown }[] = [
+    const cleanup: { stage: DiagnosticStage; run: () => unknown }[] = [
       { stage: "browser-close", run: () => browser?.close() },
       { stage: "corpus-sources-restore", run: () => corpus?.restoreSources() },
       { stage: "native-close", run: () => native?.close() },
       { stage: "corpus-store-close", run: () => corpus?.close() },
     ]
     for (const operation of cleanup) {
-      try { await operation.run() }
+      await checkpoint(operation.stage, "started")
+      try { await operation.run(); await checkpoint(operation.stage, "completed") }
       catch (error) {
         cleanupFailures.push({ stage: operation.stage, error })
         log({ kind: "session-cleanup-error", at: new Date().toISOString(), stage: operation.stage, error: usabilityError(error) })
+        await checkpoint(operation.stage, "failed")
       }
     }
+    await checkpoint("lifecycle-receipt", "started")
     try {
       if (corpus) writeFileSync(testInfo.outputPath("atlas-knowledge-corpus-final.json"), JSON.stringify(corpus.receipt, null, 2) + "\n")
       writeFileSync(testInfo.outputPath("atlas-knowledge-lifecycle.json"), JSON.stringify({ schemaVersion: 1, revision: process.env.GITHUB_SHA,
         primary: primary ? { stage: primary.stage, error: usabilityError(primary.error) } : null,
         cleanupFailures: cleanupFailures.map((failure) => ({ stage: failure.stage, error: usabilityError(failure.error) })),
-        eventLogFailures: eventLogFailures.map(usabilityError) }, null, 2) + "\n")
-    } catch (error) { cleanupFailures.push({ stage: "lifecycle-receipt", error }) }
+        eventLogFailures: eventLogFailures.map(usabilityError),
+        ...(mode === "preflight" ? { diagnosticFailures: diagnosticFailures.map(usabilityError) } : {}) }, null, 2) + "\n")
+      await checkpoint("lifecycle-receipt", "completed")
+    } catch (error) {
+      cleanupFailures.push({ stage: "lifecycle-receipt", error })
+      await checkpoint("lifecycle-receipt", "failed")
+    }
+    await checkpoint("session", primary || cleanupFailures.length || eventLogFailures.length || diagnosticFailures.length ? "failed" : "completed")
   }
   if (primary) throw primary.error
-  if (cleanupFailures.length || eventLogFailures.length)
-    throw new AggregateError([...cleanupFailures.map((failure) => failure.error), ...eventLogFailures], "Knowledge session cleanup or evidence recording failed")
+  if (cleanupFailures.length || eventLogFailures.length || diagnosticFailures.length)
+    throw new AggregateError([...cleanupFailures.map((failure) => failure.error), ...eventLogFailures, ...diagnosticFailures], "Knowledge session cleanup or evidence recording failed")
 })
