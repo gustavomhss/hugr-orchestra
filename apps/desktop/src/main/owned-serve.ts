@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto"
 import { createServer } from "node:net"
+import { request } from "node:http"
 import { ActivityStopBootstrap } from "@orchestra/core/activity-stop-bootstrap"
 import { ActivityStopLocalTrust } from "@orchestra/core/activity-stop-local-trust"
 import type { Readable } from "node:stream"
