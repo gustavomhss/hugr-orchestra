@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P02","runId":"47610571800","runAttempt":"1","commandId":2,"taskId":"K1","action":"start"}
+{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P02","runId":"47610571800","runAttempt":"1","commandId":3,"taskId":"K1","action":"click","target":{"by":"role","role":"link","name":"Fatos","exact":true}}
