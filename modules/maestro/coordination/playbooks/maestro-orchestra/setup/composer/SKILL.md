@@ -1,6 +1,6 @@
 ---
 name: maestro-orchestra-setup-composer
-description: What HuGR Composer is, how to install and enable it for the backend seat, and its known install limit.
+description: What HuGR Composer is and how to install its standalone server and enable it for the backend seat.
 internal: true
 when: The owner asks about Composer, FastAPI building blocks, or why the `backend` seat is not using them.
 not-when: The question is a general MCP server failure (use the MCP errors leaf).
@@ -9,25 +9,30 @@ covers: []
 
 # HuGR Composer
 
-Composer is an MCP server (a Python package) with a catalog of production FastAPI building blocks: auth, data, API, realtime, resiliency, observability, compliance, deployment and testing. It can scaffold, compose, audit and verify a service. In Orchestra it serves the `backend` seat.
+Composer is an MCP server (a Python package) with a catalog of FastAPI building blocks: auth, data, API, realtime, resiliency, observability, compliance, deployment and testing. It scaffolds and composes services; its audit and verify tools check the kit itself. Generated applications need their own dependencies and acceptance checks. In Orchestra it serves the `backend` seat.
 
 ## Install
 
+Require Python 3.11 or later available as `python3`, Git and Bash. This source installation was verified on Linux with Python 3.11 and 3.12. Complete setup before assigning Composer work to `backend`.
+
 ```bash
-uv tool install git+https://github.com/gustavomhss/hugr-composer
+git clone https://github.com/gustavomhss/hugr-composer.git
+cd hugr-composer
+git checkout 27a7c85ab5040cab7d501f04ead316813faac388
+bash install.sh
 ```
 
-This places a `hugr-composer` command in `~/.local/bin`.
+The installer creates `.venv` inside the checkout, installs the complete package and its runtime dependencies, and prints the executable's absolute path in a generic MCP configuration. Reuse the path in the Orchestra configuration below; do not paste the installer's `mcpServers` JSON into Orchestra's config.
 
-Known limit: Composer pins its `hugr-core` dependency to a repository that is no longer reachable, so that command fails until the pin moves. Install from a checkout with a uv override pointing `hugr-core` at a local copy: `uv tool install <checkout> --overrides <file>`.
+To choose another virtual environment location, run `INSTALL_DIR=/absolute/path/to/venv bash install.sh` from the checkout. See the [source installation guide](https://github.com/gustavomhss/hugr-composer/blob/27a7c85ab5040cab7d501f04ead316813faac388/README.md#install-and-connect).
 
 ## Turn it on
 
-Add to the global config (`~/.config/orchestra/orchestra.json`):
+Merge these server and permission entries into the global config (`~/.config/orchestra/orchestra.json`), preserving existing entries. Replace the illustrative executable path with the absolute path printed by `install.sh`:
 
 ```json
 {
-  "mcp": { "servers": { "hugr-composer": { "type": "local", "command": ["/Users/<you>/.local/bin/hugr-composer"], "timeout": { "request": 300000 } } } },
+  "mcp": { "servers": { "hugr-composer": { "type": "local", "command": ["/home/example/projects/hugr-composer/.venv/bin/hugr-composer"], "timeout": { "request": 300000 } } } },
   "permissions": [{ "action": "hugr-composer_*", "resource": "*", "effect": "deny" }]
 }
 ```
