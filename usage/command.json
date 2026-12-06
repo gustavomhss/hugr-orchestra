@@ -1,1 +1,1 @@
-{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P03","runId":"47610571800","runAttempt":"1","taskId":"K1","commandId":5,"action":"click","target":{"by":"role","role":"button","name":"Abrir fonte: packages/app-shell/e2e/orchestra/fixtures/atlas-knowledge/retencao-relatorios.md","exact":true}}
+{"schemaVersion":1,"studyId":"atlas-knowledge-20261205-r1","participantId":"P03","runId":"47610571800","runAttempt":"1","taskId":"K1","commandId":6,"action":"click","target":{"by":"role","role":"button","name":"Ler arquivo atual","exact":true}}
