@@ -32,6 +32,7 @@ export async function launch(input: {
     throw new Error("ATLAS_LAUNCH_SOURCE_MISMATCH")
   const expectedCli = manifest.files.find((entry) => entry.path === "app/resources/cli/orchestra-linux-x64-baseline")
   if (expectedCli?.kind !== "file") throw new Error("ATLAS_BUNDLED_CLI_NOT_IN_MANIFEST")
+  const expectedCliSha256 = expectedCli.sha256
   const userData = path.join(input.profile, "config/ai.hugr.orchestra.beta")
   const protocolBefore = await protocolFiles(input.profile)
   const privateLogs = await mkdtemp(path.join(process.env.RUNNER_TEMP, `atlas-private-${input.generation}-`))
@@ -117,7 +118,7 @@ export async function launch(input: {
         const backends = (await remaining(known)).filter((item) => !item.terminated && item.pid !== root.pid &&
           path.basename(item.executable).startsWith("orchestra"))
         const backendHashes = await Promise.all(backends.map(async (item) => ({ ...item, sha256: await digest(item.executable) })))
-        if (!backendHashes.some((item) => item.sha256 === expectedCli.sha256)) throw new Error("ATLAS_OWNED_BUNDLED_CLI_NOT_OBSERVED")
+        if (!backendHashes.some((item) => item.sha256 === expectedCliSha256)) throw new Error("ATLAS_OWNED_BUNDLED_CLI_NOT_OBSERVED")
         // The driver invokes window.api.runDesktopMenuAction("window.close") on the actual packaged main page.
         // Its IPC reply can lose its page while that normal close succeeds; termination remains the independent oracle.
         const requestTimer = { value: undefined as ReturnType<typeof setTimeout> | undefined }
