@@ -316,11 +316,52 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
           if (existing.ok) diagnosticSha = (await existing.json() as { sha: string }).sha
           else assert.equal(existing.status, 404, `Technical checkpoint lookup HTTP ${existing.status}`)
         }
-        const response = await request("PUT", JSON.stringify({ branch, sha: diagnosticSha,
-          message: "test(atlas): record preflight checkpoint", content: Buffer.from(JSON.stringify(value) + "\n").toString("base64") }))
-        assert.ok(response.ok, `Technical checkpoint write HTTP ${response.status}`)
-        diagnosticSha = (await response.json() as { content: { sha: string } }).content.sha
-        return true
+        const content = Buffer.from(JSON.stringify(value) + "\n")
+        const expectedSha = diagnosticSha
+        const put = async () => {
+          const response = await request("PUT", JSON.stringify({ branch, sha: expectedSha,
+            message: "test(atlas): record preflight checkpoint", content: content.toString("base64") }))
+          assert.ok(response.ok, `Technical checkpoint write HTTP ${response.status}`)
+          const result = await response.json() as { content: { sha: string } }
+          assert.match(result.content.sha, /^[a-f0-9]{40}$/)
+          diagnosticSha = result.content.sha
+        }
+        try { await put(); return true }
+        catch (original) {
+          // A transport error does not say whether GitHub committed the PUT.
+          // Reconcile exact bytes before at most one leased retry, within the same deadline.
+          if (!(original instanceof TypeError && original.message === "fetch failed")) throw original
+          log({ kind: "preflight-checkpoint-transport-interruption", stage: phase, state, sequence: entry.sequence,
+            error: usabilityError(original), recoveryBudgetMs: Math.max(0, deadline - performance.now()) })
+          const reconcile = async () => {
+            const response = await request("GET")
+            assert.ok(response.ok, `Technical checkpoint reconciliation HTTP ${response.status}`)
+            const file = await response.json() as { sha: string; size: number; encoding: string; content: string }
+            assert.match(file.sha, /^[a-f0-9]{40}$/)
+            assert.ok(Number.isInteger(file.size) && file.size >= 0 && file.size <= 1_000_000 && file.encoding === "base64")
+            const recorded = Buffer.from(file.content, "base64")
+            assert.equal(recorded.length, file.size)
+            if (recorded.equals(content)) {
+              diagnosticSha = file.sha
+              log({ kind: "preflight-checkpoint-transport-reconciled", stage: phase, state, sequence: entry.sequence,
+                result: "EXACT_BYTES_ALREADY_COMMITTED", sha: file.sha })
+              return true
+            }
+            assert.equal(file.sha, expectedSha, "Refusing to overwrite independently changed checkpoint bytes")
+            return false
+          }
+          if (await reconcile()) return true
+          try {
+            await put()
+            log({ kind: "preflight-checkpoint-transport-reconciled", stage: phase, state, sequence: entry.sequence,
+              result: "UNCHANGED_LEASE_RETRIED_ONCE", sha: diagnosticSha })
+            return true
+          } catch (retry) {
+            log({ kind: "preflight-checkpoint-retry-error", stage: phase, state, sequence: entry.sequence, error: usabilityError(retry) })
+            if (await reconcile()) return true
+            throw new AggregateError([original, retry], "Technical checkpoint transport could not be reconciled")
+          }
+        }
       } catch (error) {
         diagnosticFailures.push(error)
         log({ kind: "preflight-checkpoint-publication-error", stage: phase, state, error: usabilityError(error) })
@@ -328,7 +369,7 @@ test("Atlas knowledge autonomous agent session @production-channel", async ({}, 
       }
     }
     // A step timeout can overlap its inner finally with the outer cleanup.
-    // Serialize output commits; this never retries a UI action or a failed write.
+    // Serialize output commits; transport reconciliation never repeats a UI action.
     const published = diagnosticPublication.then(publish)
     diagnosticPublication = published.then(() => undefined)
     return published
