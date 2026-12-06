@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "diagnosticId": "P04-T1-SOURCE-READER-FOCUS",
+  "status": "CONFIRMED_PRODUCT_FOCUS_LOSS",
+  "evidenceDate": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "reviewMethod": "Read-only analysis of original observations, trace/network records and pinned product source; no local app, build, typecheck or test execution.",
+  "participant": "P04",
+  "taskId": "T1",
+  "run": {
+    "id": 47581571283,
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47581571283"
+  },
+  "source": {
+    "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+    "gitBlob": "f1d4a87027a2fbb20f4273f24ce6eb3e7a196c8c",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8b033eb20f8588e7146e067b9a9070eeef4fec73/packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx"
+  },
+  "referenceBase": "../evidence/usability-r1-47581571283/P04",
+  "artifact": {
+    "id": 15959028746,
+    "path": "artifact.zip",
+    "bytes": 14030500,
+    "sha256": "1b03d37c383f6f61df997b1142ae68a00e758d283646191c2474cdef0d85dc3c"
+  },
+  "references": {
+    "binding": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+      "sha256": "81b855a36fcf793c9473df4a1c1ab15df194b22220e89a9504ec5e8f4c5b7c47"
+    },
+    "events": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-events.ndjson",
+      "sha256": "70464a899daf80dcbc342b1af6279886760b46cd46f45e8ef337f0bf55250059"
+    },
+    "trace": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-context-4.zip",
+      "sha256": "6e22a8dbf16ff1c6174f9598d47408e1d0c319cf3f377c58f97aaa60b46b8f1a"
+    },
+    "observation20": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-20-observed.json",
+      "sha256": "a7c02ad50a6fcad64a40103e011d4f110c703a64ca45e37999ad5f72d8a653f0"
+    },
+    "observation21": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-21-observed.json",
+      "sha256": "95eda73923c8955aca6e73faebeb4345290f2bb677def0efac7d2e909e0bc10d"
+    },
+    "observation22": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-22-observed.json",
+      "sha256": "8871a0f80e7c1a11edb406b830557b45b827a313ab354ad7bfb5422b77c3c700"
+    },
+    "observation23": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-23-observed.json",
+      "sha256": "a9eff7f0a223e90ffbb991fc27f359fc14b24345a04b1715ef6997c33a1bd6e2"
+    },
+    "observation24": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-24-observed.json",
+      "sha256": "635d626fdb614c83c5ea824608940d3335b306e4035d6cad918370f4fd215e42"
+    },
+    "traceT2": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-context-3.zip",
+      "sha256": "d59799f477a1c785c7bb8150349b32742bbfe1208ab2f9b2b4718a6b8b43567f"
+    },
+    "observation7": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-7-observed.json",
+      "sha256": "4ed1b4f07bb2dd5c59c00ed3b004b6cff21ab8413a859890ebf7830d438f9b5b"
+    },
+    "observation8": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-8-observed.json",
+      "sha256": "c992a3576df3eb08c8bb7f01ec66b1ed610b67718c556885d4710ad6bc8617a3"
+    },
+    "observation9": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-9-observed.json",
+      "sha256": "a7b9af796ffc7ba02a9b25de03c2bf0466dcbb34faa72fb3c5814ba595f419b6"
+    },
+    "observation10": {
+      "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-observation-10-observed.json",
+      "sha256": "c86fe022bdc2d3585fca008011e0241a5769afbafc8dafad9e7c349114fb0d0e"
+    }
+  },
+  "observations": [
+    {
+      "commandId": 20,
+      "receivedAt": "2026-12-05T23:40:13.938Z",
+      "observedAt": "2026-12-05T23:40:13.989Z",
+      "focus": "- strong: Referência da fonte",
+      "observationError": null
+    },
+    {
+      "commandId": 21,
+      "receivedAt": "2026-12-05T23:40:25.855Z",
+      "observedAt": "2026-12-05T23:40:25.867Z",
+      "focus": "- button \"Fechar\"",
+      "observationError": null
+    },
+    {
+      "commandId": 22,
+      "receivedAt": "2026-12-05T23:40:37.575Z",
+      "observedAt": "2026-12-05T23:40:37.585Z",
+      "focus": "- button \"Ler arquivo atual\"",
+      "observationError": null
+    },
+    {
+      "commandId": 23,
+      "receivedAt": "2026-12-05T23:40:49.526Z",
+      "observedAt": "2026-12-05T23:40:49.539Z",
+      "focus": null,
+      "observationError": null
+    },
+    {
+      "commandId": 24,
+      "receivedAt": "2026-12-05T23:41:11.701Z",
+      "observedAt": "2026-12-05T23:41:11.701Z",
+      "focus": null,
+      "observationError": null
+    }
+  ],
+  "traceEvidence": {
+    "member": "trace.trace",
+    "focusedButton": {
+      "callId": "call@402",
+      "result": "- button \"Ler arquivo atual\""
+    },
+    "activation": {
+      "callId": "call@406",
+      "method": "keyboardPress",
+      "key": "Enter",
+      "afterSnapshot": "after@call@406",
+      "afterState": "Button removed; current-file section shows loading status."
+    },
+    "focusChecks": {
+      "selector": ":focus:not(body):not(html)",
+      "results": [
+        {
+          "callId": "call@412",
+          "count": 0
+        },
+        {
+          "callId": "call@420",
+          "count": 0
+        }
+      ]
+    }
+  },
+  "networkEvidence": {
+    "member": "trace.network",
+    "method": "GET",
+    "path": "/api/fs/read",
+    "file": "packages/server/src/handlers/atlas.ts",
+    "startedDateTime": "2026-12-05T23:40:49.533Z",
+    "status": 200,
+    "durationMs": 7.992999999999999,
+    "responseBytes": 10123
+  },
+  "cause": "The explicit readCurrent action changes readSource=true, unmounting its focused button. The replacement content heading is not programmatically focusable and receives no focus handoff. The surrounding source-panel identity remains unchanged.",
+  "minimalFix": "Transfer focus on the explicit read-current action to the stable current-file h3, with tabindex=-1 and preventScroll, once mounted. Do not wait for the asynchronous response or focus a later pre element.",
+  "limits": [
+    "No exact body-versus-html activeElement was recorded; zero focused non-root elements is directly observed.",
+    "No further Tab was recorded after Enter; do not claim a measured subsequent tab destination.",
+    "No task result or aggregate usability rate is changed by this diagnostic.",
+    "P04/T2 command 9 is observed in the open source panel with null non-root focus; the earlier details attribution is corrected, while precise event delivery remains unrecorded.",
+    "Generic native details Escape behavior and horizontal line clipping remain outside the conclusions.",
+    "The proposed correction is not validated by these original traces."
+  ],
+  "relatedTaskIds": [
+    "T2"
+  ],
+  "amendment": "Added independently verified P04/T2 source-panel Escape evidence; corrected the preliminary details attribution. Primary diagnostic ID and original task outcomes preserved.",
+  "escapeFollowupEvidence": {
+    "taskId": "T2",
+    "status": "OBSERVED_ESCAPE_NO_EFFECT_COMPATIBLE_WITH_SAME_FOCUS_LOSS",
+    "observations": [
+      {
+        "commandId": 7,
+        "taskId": "T2",
+        "receivedAt": "2026-12-05T23:36:22.627Z",
+        "observedAt": "2026-12-05T23:36:22.690Z",
+        "action": "press",
+        "key": "Enter",
+        "target": {
+          "by": "role",
+          "role": "button",
+          "name": "Inspecionar fonte: packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+          "exact": true
+        },
+        "focus": "- strong: Referência da fonte",
+        "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+        "sourcePanelInSnapshot": true,
+        "error": null,
+        "observationError": null
+      },
+      {
+        "commandId": 8,
+        "taskId": "T2",
+        "receivedAt": "2026-12-05T23:36:34.396Z",
+        "observedAt": "2026-12-05T23:36:34.456Z",
+        "action": "press",
+        "key": "Enter",
+        "target": {
+          "by": "role",
+          "role": "button",
+          "name": "Ler arquivo atual",
+          "exact": true
+        },
+        "focus": null,
+        "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+        "sourcePanelInSnapshot": true,
+        "error": null,
+        "observationError": null
+      },
+      {
+        "commandId": 9,
+        "taskId": "T2",
+        "receivedAt": "2026-12-05T23:36:56.621Z",
+        "observedAt": "2026-12-05T23:36:56.635Z",
+        "action": "press",
+        "key": "Escape",
+        "target": null,
+        "focus": null,
+        "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+        "sourcePanelInSnapshot": true,
+        "error": null,
+        "observationError": null
+      },
+      {
+        "commandId": 10,
+        "taskId": "T2",
+        "receivedAt": "2026-12-05T23:37:13.415Z",
+        "observedAt": "2026-12-05T23:37:13.476Z",
+        "action": "press",
+        "key": "Enter",
+        "target": {
+          "by": "role",
+          "role": "button",
+          "name": "Fechar",
+          "exact": true
+        },
+        "focus": "Focused UI region is large; request a screenshot to inspect its visible focus indicator.",
+        "sourcePath": null,
+        "sourcePanelInSnapshot": false,
+        "error": null,
+        "observationError": null
+      }
+    ],
+    "traceReference": "traceT2",
+    "traceMember": "trace.trace",
+    "traceCalls": {
+      "readCurrent": "call@193",
+      "focusCountBeforeEscape": {
+        "callId": "call@199",
+        "count": 0
+      },
+      "escape": {
+        "callId": "call@203",
+        "method": "keyboardPress",
+        "key": "Escape"
+      },
+      "focusCountAfterEscape": {
+        "callId": "call@209",
+        "count": 0
+      },
+      "closeButton": "call@215"
+    },
+    "existingHandler": {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "gitBlob": "a967d848b9ebd36b2caa28a0956db40273fbdc2b",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8b033eb20f8588e7146e067b9a9070eeef4fec73/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "element": "aside.atw-inspector",
+      "behavior": "onKeyDown handles Escape with preventDefault, stopPropagation and closePanel"
+    },
+    "inference": "With focus outside non-root elements after the read button unmounts, a subsequent Escape cannot bubble through the source-panel aside. This explains the symptom without assuming the handler is absent.",
+    "limits": [
+      "No event.target or handler-invocation log was captured.",
+      "The exact focused root (body versus html) is not recorded.",
+      "The recorded context is the open source panel; attributing this command to native details behavior was unsupported."
+    ],
+    "regressionScope": "Press Escape from the stable focused current-file heading, verify close and focus restoration; also preserve a separate close-button cycle. No new Escape behavior or broader product change."
+  }
+}

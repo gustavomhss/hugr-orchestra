@@ -1,0 +1,121 @@
+name: atlas-usability
+
+# A finite, coordinator-started live study. Ordinary PRs and control-branch commits do not start it.
+on:
+  push:
+    branches: [atlas-usability-run, atlas-usage-resume]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-usability-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ORCHESTRA_CHANNEL: prod
+  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+  ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.participants.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require a finite evaluation on the accepted product
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_RUN_ATTEMPT" = 1 ]
+          accepted_source=$(jq -r '.productSource' .atlas-usage-run.json)
+          [ "$accepted_source" = 016c813d989599aed0c8b3788b795072be6db878 ]
+          git merge-base --is-ancestor "$accepted_source" "$GITHUB_SHA"
+          while IFS= read -r changed; do
+            case "$changed" in
+              .atlas-usage-run.json|.github/workflows/atlas-usability.yml) ;;
+              packages/app-shell/e2e/orchestra/atlas-agent-usability.session.ts|packages/app-shell/e2e/orchestra/atlas-agent-usability.bridge.ts) ;;
+              packages/app-shell/e2e/playwright.usability.config.ts|packages/app-shell/e2e/tsconfig.json) ;;
+              docs/specs/atlas-2/execution/CURRENT.md|docs/specs/atlas-2/execution/UX-EXPERIENCE-IMPLEMENTATION.md) ;;
+              docs/specs/atlas-2/execution/OWNER-VISUAL-ACCEPTANCE-2026-12-05.md|docs/specs/atlas-2/execution/UX-USABILITY-LIVE.md) ;;
+              docs/specs/atlas-2/execution/evidence/ux-implementation-2026-12-05/qualification.json) ;;
+              *) echo "Unqualified change outside the evaluation instrument: $changed"; exit 1 ;;
+            esac
+          done < <(git diff --name-only "$accepted_source" "$GITHUB_SHA")
+          jq -e '.id == "atlas-usage-20261205-r1" and .participantCount == 5 and .taskLimitMs == 240000 and .taskIds == ["T1", "T2"]' .atlas-usage-run.json
+      - name: Select the finite participant set
+        id: participants
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF_NAME" in
+            atlas-usability-run)
+              participant_matrix='{"include":[{"participant":"P01","branch":"atlas-usage-p01","locale":"br"},{"participant":"P02","branch":"atlas-usage-p02","locale":"br"},{"participant":"P03","branch":"atlas-usage-p03","locale":"br"},{"participant":"P04","branch":"atlas-usage-p04","locale":"br"},{"participant":"P05","branch":"atlas-usage-p05","locale":"en"}]}'
+              ;;
+            atlas-usage-resume)
+              participant_matrix='{"include":[{"participant":"P04","branch":"atlas-usage-p04","locale":"br"},{"participant":"P05","branch":"atlas-usage-p05","locale":"en"}]}'
+              ;;
+            *) echo "Unqualified evaluation branch: $GITHUB_REF_NAME"; exit 1 ;;
+          esac
+          echo "matrix=$participant_matrix" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+      - name: Typecheck the live evaluation harness
+        working-directory: packages/app-shell
+        run: bun run typecheck:e2e
+
+  live:
+    needs: prepare
+    name: Live usability (${{ matrix.participant }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Install Chromium
+        working-directory: packages/app-shell
+        run: bunx playwright install --with-deps chromium
+      - name: Configure disposable checkout identity
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+      - name: Keep native Atlas available for independent agent decisions
+        working-directory: packages/app-shell
+        env:
+          ATLAS_USAGE_TOKEN: ${{ github.token }}
+          ATLAS_USAGE_PARTICIPANT: ${{ matrix.participant }}
+          ATLAS_USAGE_BRANCH: ${{ matrix.branch }}
+          ATLAS_USAGE_ID: atlas-usage-20261205-r1
+          ATLAS_USAGE_LOCALE: ${{ matrix.locale }}
+          ATLAS_USAGE_WIDTH: "1440"
+          ATLAS_USAGE_HEIGHT: "900"
+          ATLAS_USAGE_SCHEME: light
+          PLAYWRIGHT_JSON_OUTPUT_NAME: e2e/test-results/atlas-usage-runtime.json
+        run: bun run test:e2e:local --config e2e/playwright.usability.config.ts e2e/orchestra/atlas-agent-usability.session.ts --project chromium --workers 1 --retries 0 --repeat-each 1 --trace off --reporter line,json
+      - name: Preserve original actions, observations and native receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-usage-${{ matrix.participant }}-${{ github.run_id }}
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+          if-no-files-found: error
+          retention-days: 30

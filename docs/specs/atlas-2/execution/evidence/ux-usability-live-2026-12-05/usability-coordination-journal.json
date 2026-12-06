@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "studyId": "atlas-usage-20261205-r1",
+  "administration": [
+    {
+      "participantId": "P02",
+      "kind": "administrative_before_start",
+      "runId": "47578175283",
+      "recordedAt": "2026-12-05 23:00:14 UTC"
+    },
+    {
+      "participantId": "P03",
+      "kind": "administrative_before_start",
+      "runId": "47578175283",
+      "recordedAt": "2026-12-05 23:00:14 UTC"
+    },
+    {
+      "participantId": "P01",
+      "kind": "administrative_before_start",
+      "runId": "47578175283",
+      "recordedAt": "2026-12-05 23:01:05 UTC"
+    },
+    {
+      "participantId": "P04",
+      "runId": "47581571283",
+      "admissionWindowUTC": "2026-12-05T23:34Z",
+      "basis": "ready identity plus observation1, original tasks pending",
+      "navigationInterventions": []
+    },
+    {
+      "participantId": "P05",
+      "runId": "47581571283",
+      "admissionWindowUTC": "2026-12-05T23:34Z",
+      "basis": "ready identity plus observation1, original tasks pending",
+      "navigationInterventions": []
+    }
+  ],
+  "timestampScope": "Coordinator admission times are administrative approximations; CI task start/finish clocks in the original sessions determine outcomes.",
+  "navigationOrSolutionInterventions": [],
+  "participantContexts": "Five newly created contexts without inherited conversation, study source or answer key; no reviewer occupied a participant slot.",
+  "pilot": "Three neutral cycles on P03 before START, discarded with fresh task context; no task navigation performed."
+}

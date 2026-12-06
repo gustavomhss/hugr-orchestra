@@ -1,4 +1,4 @@
-import { createEffect, createResource, For, Show } from "solid-js"
+import { createEffect, createMemo, createResource, For, Show } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import { useSDK } from "../../../../context/sdk"
 import { readFileContent } from "../../../../context/file/read"
@@ -17,9 +17,11 @@ export function AtlasScreenSection(props: {
 }) {
   const language = useLanguage()
   const sdk = useSDK()
+  // Source-panel query changes keep this section active; only a real activation changes its read/focus lifecycle.
+  const active = createMemo(() => props.active)
   let heading: HTMLHeadingElement | undefined
   const [reading, { refetch }] = createResource(
-    () => props.active ? { map: props.map, files: props.files, sdk: sdk() } : undefined,
+    () => active() ? { map: props.map, files: props.files, sdk: sdk() } : undefined,
     async (input) => readScreenSection({
       map: input.map,
       files: input.files,
@@ -39,7 +41,7 @@ export function AtlasScreenSection(props: {
     ? current()?.failures.length ? "partial" : "observed"
     : "unavailable"
   createEffect(() => {
-    if (!props.active) return
+    if (!active()) return
     heading?.focus({ preventScroll: true })
   })
   const open = (source: ScreenSourceCapture) => props.onOpenSource({

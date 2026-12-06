@@ -1,0 +1,38 @@
+{
+  "base": "8b033",
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-section-panel.tsx",
+      "baseGitBlob": "sha1:d1c45d801b9f4db75a5a7d244c17aede70629724",
+      "sha256": "389da9f08f0b1c3d1ffe35c9b0156885d89f169f0d6e46364904d285853becbe",
+      "added": 5,
+      "removed": 3
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.tsx",
+      "baseGitBlob": "sha1:cee4462642901c94b73b7bb7a0f9722c3f7209e0",
+      "sha256": "8f20dea4acc395e38b0e72173bbc0c45a8d764d8c5e481d545ce30f616269028",
+      "added": 6,
+      "removed": 3
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/source-inspector.tsx",
+      "baseGitBlob": "sha1:f1d4a87027a2fbb20f4273f24ce6eb3e7a196c8c",
+      "sha256": "1aa04251a90c86c47062a976339b3af89f7999fb7503e73e83bfb8b0265f6f92",
+      "added": 7,
+      "removed": 2
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+      "baseGitBlob": "sha1:aebd2b706b09a485dab83fcad2f3474a0b43c2b0",
+      "sha256": "3e36c13cfab38ea0a83b6c8e28b3132a9447c73a72a310d9105076385bd5b82c",
+      "added": 179,
+      "removed": 6
+    }
+  ],
+  "validation": "Native production regression and E2E types passed in GitHub Actions Linux; no local product execution",
+  "qualifiedSource": "25f4bde95a7a076b54f7815506a169dad84e5d4f",
+  "nativeRunId": 47588170591,
+  "e2eTypesRunId": 47588174008,
+  "combinedTypesRunId": 47585551563
+}

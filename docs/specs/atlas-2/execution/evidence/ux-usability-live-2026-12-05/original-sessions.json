@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "studyId": "atlas-usage-20261205-r1",
+  "sessions": [
+    {
+      "participantId": "P01",
+      "profile": "negócio",
+      "session": {
+        "schemaVersion": 1,
+        "studyId": "atlas-usage-20261205-r1",
+        "participantId": "P01",
+        "runId": "47578175283",
+        "runAttempt": "1",
+        "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "locale": "br",
+        "scheme": "light",
+        "lifetimeRemainingMs": 143674.69096100004,
+        "taskLimitMs": 240000,
+        "timing": "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
+        "taskOrder": [
+          "T1",
+          "T2"
+        ],
+        "attempts": [
+          {
+            "taskId": "T1",
+            "status": "timeout",
+            "startedAt": "2026-12-05T23:00:53.814Z",
+            "deadlineAt": "2026-12-05T23:04:53.814Z",
+            "endedAt": "2026-12-05T23:04:53.814Z",
+            "timeoutObservedAt": "2026-12-05T23:04:53.816Z",
+            "elapsedMs": 240000,
+            "lateAnswer": {
+              "answer": "Encontrei modules/atlas/packages/tools/src/handler.ts, especialmente createHandler e o método handle(tool, args), como implementação que recebe e encaminha chamadas do Atlas. Evidência na observação 19: o cabeçalho a descreve como 'THE ONE handler behind EVERY transport'; createHandler localiza legs[tool], valida argumentos, executa leg(args) e devolve Verdict com ok/data ou rejeição. A observação 14 (README atual aberto dentro do Atlas) diz que CLI e MCP passam pelo mesmo handler e aponta packages/tools/src/handler.ts; a busca pelo caminho retornou um único objeto indexado (16), que abri (17–19). Caminho percorrido: buscar Atlas no Mapa de código, selecionar modules/atlas, entrar no escopo, limpar filtro, trocar para Lista, ler README pela fonte atual, buscar o caminho nele citado e ler handler.ts. Limitações: não confirmei se há outra camada específica que recebe chamadas da interface do Orchestra; a escolha se sustenta para o tratador CLI/MCP encontrado. A UI avisa que o arquivo atual não comprova a revisão registrada e que as relações têm cobertura parcial. Confiança moderada para o pedido geral, alta para a função descrita do arquivo visto.",
+              "receivedAt": "2026-12-05T23:05:07.881Z",
+              "elapsedMs": 254066.5579619999
+            }
+          },
+          {
+            "taskId": "T2",
+            "status": "submitted",
+            "startedAt": "2026-12-05T23:05:35.677Z",
+            "deadlineAt": "2026-12-05T23:09:35.677Z",
+            "answer": "Encontrei a implementação que apresenta/monta visualmente o documento: AtlasOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx. Ligação observada: Responsabilidades → botão Código desta tela do Atlas (22–23) → Código desta seção (26). Em Importações e usos observados (28), a UI liga atlas.tsx → workspace.tsx → workspace-content.tsx → ownership-document.tsx, com importação do componente na linha 30 e uso na 253 do workspace-content. Li o texto capturado (29): AtlasOwnershipDocument monta o artigo de documento, origem, regras/invariantes, gotchas, advisory e margens de responsabilidade/política, correspondentes à tela de referência. Em workspace-content.tsx (30), o caso route.view === 'ownership' renderiza AtlasOwnershipDocument com document={props.currentDocument()}. Também li nativeOwnershipDocument em v2/model.ts (27): recebe AtlasOutput<'own'>, valida result.pack e monta summary, rules, gotchas, advisory e source own:scope para a interface. Limitação importante: isso comprova o componente e adaptador da interface; NÃO consegui chegar ao gerador do documento no backend ou ao manipulador HTTP. A UI explicitamente avisa que esses exigem evidências próprias. Portanto minha resposta é parcial se 'monta esse documento' se refere à geração original. Fonte da árvore de trabalho, sem comprovação de igualdade com o aplicativo em execução; confiança alta na ligação da tela ao componente e moderada no atendimento completo da missão.",
+            "answerReceivedAt": "2026-12-05T23:08:42.907Z",
+            "endedAt": "2026-12-05T23:08:42.907Z",
+            "elapsedMs": 187229.98465700005
+          }
+        ],
+        "lastCommandId": 32,
+        "nextTaskId": null,
+        "status": "completed",
+        "qualification": "RAW_AGENT_ATTEMPTS_NOT_AUTOMATIC_SUCCESS",
+        "pageErrorCount": 0
+      }
+    },
+    {
+      "participantId": "P02",
+      "profile": "desenvolvimento",
+      "session": {
+        "schemaVersion": 1,
+        "studyId": "atlas-usage-20261205-r1",
+        "participantId": "P02",
+        "runId": "47578175283",
+        "runAttempt": "1",
+        "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "locale": "br",
+        "scheme": "light",
+        "lifetimeRemainingMs": 247495.55602400005,
+        "taskLimitMs": 240000,
+        "timing": "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
+        "taskOrder": [
+          "T2",
+          "T1"
+        ],
+        "attempts": [
+          {
+            "taskId": "T2",
+            "status": "timeout",
+            "startedAt": "2026-12-05T22:59:43.641Z",
+            "deadlineAt": "2026-12-05T23:03:43.641Z",
+            "endedAt": "2026-12-05T23:03:43.641Z",
+            "timeoutObservedAt": "2026-12-05T23:03:43.641Z",
+            "elapsedMs": 240000,
+            "lateAnswer": {
+              "answer": "Encontrei a implementação da montagem visual e adaptação do documento, mas não confirmei seu gerador no backend. Tela Responsabilidades (obs 3) -> Código desta tela do Atlas (4,6). Código desta seção identifica AtlasOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx e nativeOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts. Na obs 7 li o código do componente: recebe props.document, monta article atv-document com título e summary, source, invariants/rules, gotchas e advisory; mostra owners, política, relações e evidências. SHA256 e0711fde06e38d6309276ac7020d617f9b19a4ec6b7c945a63cfd20cdaa581f7. Na obs 8 li nativeOwnershipDocument: valida result.state ok e pack, mapeia pack.unit para summary, pack.invariants para rules e pack.gotchas/advisory para a interface; fonte own:result.scope, label result.tool. SHA256 ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243. A obs 9 mostra a cadeia de importação/uso AtlasWorkspace (atlas.tsx linhas33/286), AtlasWorkspaceContent (workspace.tsx30/905), AtlasOwnershipDocument (workspace-content.tsx30/253), nativeOwnershipDocument (workspace.tsx26/626). Na obs10 li workspace.tsx: readOwn chama atlas.controller.own; currentDocument chama nativeOwnershipDocument(result,props.model) e passa currentDocument ao AtlasWorkspaceContent. Na obs13 li atlas-controller.ts: own chama transport.own(scope,signal), guarda resultado e retorna. Limitação: não li implementação do transporte/HTTP/geração nativa; clicar atlas-api no mapa falhou por timeout duas vezes (14,16), inclusive depois de fechar a fonte. Conteúdo atual e vínculo estático não comprovam os bytes da aplicação em execução. Confiança alta no componente/adaptador e cadeia observada, insuficiente no gerador backend.",
+              "receivedAt": "2026-12-05T23:03:46.604Z",
+              "elapsedMs": 242963.12329200003
+            }
+          },
+          {
+            "taskId": "T1",
+            "status": "submitted",
+            "startedAt": "2026-12-05T23:04:13.217Z",
+            "deadlineAt": "2026-12-05T23:08:13.217Z",
+            "answer": "Encontrei AtlasHandler em packages/server/src/handlers/atlas.ts como a implementação que atende às chamadas HTTP do Atlas. Percurso: busca 'atlas' no mapa (obs19, 7024 resultados), refinei para 'atlas.ts' (20,10 resultados), selecionei packages/server/src/handlers/atlas.ts (21), abri a fonte (22), pedi Ler arquivo atual (23) e li seu conteúdo (24). Evidência direta da obs24: export const AtlasHandler = HttpApiBuilder.group(Api, 'server.atlas', ...); handlers.handle('atlas.snapshot',snapshot), handle('atlas.own',(ctx)=>at((atlas)=>atlas.own(ctx.query.scope))), handle('atlas.health',()=>at((atlas)=>atlas.health())), além de reasoning, review e demais operações. O helper at obtém Location.Service e chama Atlas.open(dependencies,Atlas.storeRoot(location.project.directory,location.directory),location.project.id), ligando as operações ao projeto/localização solicitado. Importa Atlas de @orchestra/core/atlas; não é apenas uma tela ou um cliente gerado. Confirmei o contrato em packages/protocol/src/groups/atlas.ts, selecionado na obs26, aberto27/28 e lido29: AtlasGroup=HttpApiGroup.make('server.atlas'); GET /api/atlas/snapshot tem nome atlas.snapshot, GET /api/atlas/own tem nome atlas.own e query scope, GET /api/atlas/health tem nome atlas.health; esses nomes correspondem aos handle do servidor. Confiança alta de que este é o manipulador HTTP das chamadas do Atlas no código atual. Limitações: a interface informa que conteúdo atual não comprova a revisão registrada (mostrava991a4f30bd3c); não tracei o bootstrap do servidor nem fiz requisição de teste, portanto não afirmo comprovação dinâmica dos bytes executados. Nenhuma execução, publicação ou entrega foi acionada.",
+            "answerReceivedAt": "2026-12-05T23:07:06.330Z",
+            "endedAt": "2026-12-05T23:07:06.330Z",
+            "elapsedMs": 173113.099208
+          }
+        ],
+        "lastCommandId": 30,
+        "nextTaskId": null,
+        "status": "completed",
+        "qualification": "RAW_AGENT_ATTEMPTS_NOT_AUTOMATIC_SUCCESS",
+        "pageErrorCount": 0
+      }
+    },
+    {
+      "participantId": "P03",
+      "profile": "liderança técnica",
+      "session": {
+        "schemaVersion": 1,
+        "studyId": "atlas-usage-20261205-r1",
+        "participantId": "P03",
+        "runId": "47578175283",
+        "runAttempt": "1",
+        "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "locale": "br",
+        "scheme": "light",
+        "lifetimeRemainingMs": 348156.651695,
+        "taskLimitMs": 240000,
+        "timing": "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
+        "taskOrder": [
+          "T1",
+          "T2"
+        ],
+        "attempts": [
+          {
+            "taskId": "T1",
+            "status": "submitted",
+            "startedAt": "2026-12-05T22:59:46.396Z",
+            "deadlineAt": "2026-12-05T23:03:46.396Z",
+            "answer": "Encontrei packages/server/src/handlers/atlas.ts, export AtlasHandler. Caminho na UI: Mapa de código > busca 'Atlas' (7024 resultados, obs6) > busca 'atlas server' (79, obs7) > Ler atlas.ts no caminho packages/server/src/handlers/atlas.ts (obs8) > Abrir fonte (obs9) > Ler arquivo atual (obs10) > leitura carregada (obs11). Evidência direta vista na obs11: export const AtlasHandler = HttpApiBuilder.group(Api, \"server.atlas\", ...); retorno handlers.handle(\"atlas.snapshot\", snapshot), .handle(\"atlas.health\", () => at((atlas) => atlas.health())), .handle(\"atlas.workspaceQuery\", ...), entre várias chamadas Atlas. O helper at obtém Location.Service e abre Atlas.open(dependencies, Atlas.storeRoot(location.project.directory, location.directory), location.project.id), sustentando vínculo com o projeto em uso. A escolha inicial pelo nome/caminho era só hipótese; o corpo do arquivo mostrou a implementação de atendimento. Não usei 'Finalidade não registrada', 'Indexado', 28 relações ou ausência de fatos como comprovação. Limites: a UI informa que o conteúdo atual não comprova a revisão registrada 991a4f30bd3c; não confirmei o registro deste handler na composição do servidor nem executei uma chamada. Confiança alta de que este arquivo implementa o atendimento Atlas, moderada quanto a provar que exatamente esta revisão está servindo o processo vivo.",
+            "answerReceivedAt": "2026-12-05T23:01:28.108Z",
+            "endedAt": "2026-12-05T23:01:28.108Z",
+            "elapsedMs": 101712.179152
+          },
+          {
+            "taskId": "T2",
+            "status": "submitted",
+            "startedAt": "2026-12-05T23:01:46.101Z",
+            "deadlineAt": "2026-12-05T23:05:46.101Z",
+            "answer": "Encontrei a montagem da apresentação e a adaptação de dados do documento de responsabilidades; NÃO confirmei o gerador original do pacote no backend. Caminho: vi a referência visual liberada no START obs13, abri Responsabilidades (obs14), Código desta tela do Atlas (obs15), esperei leitura (obs16–17), Inspecionar fonte ownership-document.tsx (obs18), Ler arquivo atual (obs19), depois expandi Importações e usos observados (obs22) e textos capturados de model.ts (obs23), workspace-content.tsx (obs24) e workspace.tsx (obs25). Implementação visual: packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx, função AtlasOwnershipDocument. No código obs19 ela monta o article do documento, SourceLink, regras document().rules, gotchas, advisory e painéis owners/policy, consistentes com a tela. Evidência de ligação de rota: código de workspace-content.tsx obs24 tem Match props.route.view === 'ownership', instancia AtlasOwnershipDocument e passa document={props.currentDocument()}, scope, consumers/dependencies e read; onInspectImplementation navega para screens com screenSection ownership, explicando o botão usado. Montagem do modelo para a UI: nativeOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts (obs23, SHA-256 ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243) recebe AtlasOutput<'own'>, exige state ok e pack válido, retorna summary pack.unit, rules governing(pack.invariants), gotchas, advisory e fonte own:scope. Em workspace.tsx obs25 vi readOwn chamar atlas.controller.own(scope === '.' ? '' : scope), createResource criar own, e currentDocument chamar nativeOwnershipDocument(result, props.model) após conferir escopo. A associação exibida na obs22 lista Atlas -> AtlasWorkspace -> AtlasWorkspaceContent -> AtlasOwnershipDocument, mas só os elos finais acima foram conferidos por mim no corpo do código. Limites: o nome 'Código desta tela' me levou primeiro à apresentação; a UI esclarece que adaptador não prova gerador/backend. Não encontrei dentro do tempo a implementação que originalmente gera pack.invariants/advisory no backend, nem verifiquei bytes do aplicativo em execução. A fonte da seção não tinha revisão registrada; a página distingue árvore de trabalho, catálogo e execução. Confiança alta na ligação da tela ao renderizador/adaptador; conclusão parcial se 'monta documento' exigir o gerador de backend.",
+            "answerReceivedAt": "2026-12-05T23:05:19.604Z",
+            "endedAt": "2026-12-05T23:05:19.604Z",
+            "elapsedMs": 213502.3566079999
+          }
+        ],
+        "lastCommandId": 26,
+        "nextTaskId": null,
+        "status": "completed",
+        "qualification": "RAW_AGENT_ATTEMPTS_NOT_AUTOMATIC_SUCCESS",
+        "pageErrorCount": 0
+      }
+    },
+    {
+      "participantId": "P04",
+      "profile": "teclado e legibilidade",
+      "session": {
+        "schemaVersion": 1,
+        "studyId": "atlas-usage-20261205-r1",
+        "participantId": "P04",
+        "runId": "47581571283",
+        "runAttempt": "1",
+        "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "locale": "br",
+        "scheme": "light",
+        "lifetimeRemainingMs": 243135.3696979999,
+        "taskLimitMs": 240000,
+        "timing": "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
+        "taskOrder": [
+          "T2",
+          "T1"
+        ],
+        "attempts": [
+          {
+            "taskId": "T2",
+            "status": "submitted",
+            "startedAt": "2026-12-05T23:35:03.340Z",
+            "deadlineAt": "2026-12-05T23:39:03.340Z",
+            "answer": "Encontrei a montagem da seção na interface: AtlasOwnershipDocument em packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx. Caminho: Responsabilidades → Código desta tela do Atlas → Código desta seção → Importações e usos observados / texto capturado. Evidência: obs. 11 liga chapter-route.tsx → atlas.tsx → AtlasWorkspace (importação 33, uso 286) → AtlasWorkspaceContent (importação 30, uso 905) → AtlasOwnershipDocument (importação 30, uso 253). A obs. 12 mostra o código do componente renderizando summary, source, rules, gotchas, advisory, responsabilidades e evidências; SHA-256 e0711fde06e38d6309276ac7020d617f9b19a4ec6b7c945a63cfd20cdaa581f7. O adaptador nativeOwnershipDocument está em v2/model.ts: obs. 8 mostra pack.unit → summary, invariants → rules e advisory. A obs. 13 mostra workspace.tsx chamando atlas.controller.own e passando o resultado a nativeOwnershipDocument. Limite: confirmei a montagem/adaptação na interface; não localizei a implementação geradora no backend nem o manipulador HTTP. O texto capturado não comprova os bytes do aplicativo em execução. Usei Enter nos controles; Escape não fechou os detalhes.",
+            "answerReceivedAt": "2026-12-05T23:38:37.583Z",
+            "endedAt": "2026-12-05T23:38:37.583Z",
+            "elapsedMs": 214243.40864000004
+          },
+          {
+            "taskId": "T1",
+            "status": "submitted",
+            "startedAt": "2026-12-05T23:38:56.080Z",
+            "deadlineAt": "2026-12-05T23:42:56.080Z",
+            "answer": "Encontrei packages/server/src/handlers/atlas.ts, exportando AtlasHandler. Evidência lida na interface (obs. 23): const AtlasHandler = HttpApiBuilder.group(Api, \"server.atlas\", ...); o retorno registra .handle(\"atlas.snapshot\", snapshot), .handle(\"atlas.own\", ctx => at(atlas => atlas.own(ctx.query.scope))), .handle(\"atlas.health\", ...), além de handlers de workspace, fatos e propostas. O auxiliar at obtém Location.Service e abre Atlas com Atlas.storeRoot(location.project.directory, location.directory) e location.project.id, sustentando que atende às chamadas no projeto selecionado. Percurso: buscar atlas (7024 resultados, obs. 16); tentativa atlas.rs sem resultado (17); atlas.ts (10 resultados, 18); escolher packages/server/src/handlers/atlas.ts (19); Abrir fonte (20); Tab, Tab, Enter para Ler arquivo atual (21–23). A referência mostra revisão 8b033eb20f85…; screenshot 24 mostra o arquivo aberto e a seleção. Confiança alta de que este é o manipulador HTTP; não executei chamadas nem verifiquei a montagem final do servidor. A UI avisa que o conteúdo atual não comprova a revisão registrada.",
+            "answerReceivedAt": "2026-12-05T23:41:45.741Z",
+            "endedAt": "2026-12-05T23:41:45.741Z",
+            "elapsedMs": 169661.71475899988
+          }
+        ],
+        "lastCommandId": 25,
+        "nextTaskId": null,
+        "status": "completed",
+        "qualification": "RAW_AGENT_ATTEMPTS_NOT_AUTOMATIC_SUCCESS",
+        "pageErrorCount": 0
+      }
+    },
+    {
+      "participantId": "P05",
+      "profile": "desenvolvimento em inglês",
+      "session": {
+        "schemaVersion": 1,
+        "studyId": "atlas-usage-20261205-r1",
+        "participantId": "P05",
+        "runId": "47581571283",
+        "runAttempt": "1",
+        "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "locale": "en",
+        "scheme": "light",
+        "lifetimeRemainingMs": 233230.333661,
+        "taskLimitMs": 240000,
+        "timing": "CI monotonic wall time includes control polling, publication and participant reasoning; no transport subtraction",
+        "taskOrder": [
+          "T1",
+          "T2"
+        ],
+        "attempts": [
+          {
+            "taskId": "T1",
+            "status": "submitted",
+            "startedAt": "2026-12-05T23:35:04.719Z",
+            "deadlineAt": "2026-12-05T23:39:04.719Z",
+            "answer": "I found packages/server/src/handlers/atlas.ts, implementation AtlasHandler. In observation 7 the atlas.ts search produced this server/handlers path among ten indexed files; observation 8 opened its object details and observation 9 the source reference. After Read current file, observation 11 displayed export const AtlasHandler = HttpApiBuilder.group(Api, \"server.atlas\", (handlers) => ...), then handlers.handle(\"atlas.snapshot\", snapshot), .handle(\"atlas.health\", () => at((atlas) => atlas.health())), .handle(\"atlas.workspaceQuery\", ... AtlasQuery.run(...)), and other Atlas call handlers. Its at helper gets Location.Service and opens Atlas for Atlas.storeRoot(location.project.directory, location.directory), mapping unavailability to ServiceUnavailableError. This makes it the server implementation receiving Atlas calls and delegating to the Atlas core. I actually read this source in Atlas; I did not run or modify it. Limitations: object purpose and facts were missing, relationship coverage was partial, and the source viewer explicitly says current contents do not attest the recorded revision 8b033eb20f85…. High confidence this is the call-handling entry point, without claiming it contains all downstream Atlas implementation.",
+            "answerReceivedAt": "2026-12-05T23:37:12.091Z",
+            "endedAt": "2026-12-05T23:37:12.091Z",
+            "elapsedMs": 127371.78567700007
+          },
+          {
+            "taskId": "T2",
+            "status": "submitted",
+            "startedAt": "2026-12-05T23:37:30.378Z",
+            "deadlineAt": "2026-12-05T23:41:30.378Z",
+            "answer": "I found the document composer createOwn(sources), specifically its composeOwn(unit) function, in modules/atlas/packages/retrieval/src/own.ts. Observation 27 displayed the current source: the header calls it the OwnPack composer; createOwn returns own/ownEpic/dispatch/project/dedup; composeOwn gathers and sorts sources.invariants(unit), sources.gotchas(unit), sources.manifest(unit), and sources.advisory(unit), applies OWN_CAP=1500 and OWN_ADVISORY_CAP=OWN_CAP/2, then returns unit, invariants, shape, edges, gotchas, memory, drill, manifest, pullReachable, advisory and advisoryDropped. That is the assembly code I found.\nScreen-to-code evidence actually seen: the T2 stimulus is Responsibilities with a Responsibilities document and own_ responsibility record. I opened Responsibilities at observation 14, then Code for this Atlas view at 15. At observation 17 the resulting Code of this section explicitly named section renderer AtlasOwnershipDocument in packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx and Document data adapter nativeOwnershipDocument in .../v2/model.ts. Observation 20 displayed renderer source using props.document and rendering its summary, rules, gotchas and advisory. Observation 22 displayed captured model.ts (SHA-256 ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243): nativeOwnershipDocument accepts AtlasOutput<\"own\">, validates result.pack, and returns summary:pack.unit, rules:governing(pack.invariants), gotchas from pack.gotchas, advisory and unlinkedAdvisory, source id own:${result.scope} with label result.tool. These fields match the composer output in observation 27. Earlier T1 source observation 11 also showed server AtlasHandler mapping atlas.own to atlas.own(ctx.query.scope).\nI used the Code map search own.ts (24), chose retrieval/src/own.ts (25), opened source (26), and read current file (27). Limitations: I have a strong match between renderer, adapter data shape and composer source, but did not inspect every call between server atlas.own and createOwn, so the complete runtime call chain remains unverified. The interface says these are current working-tree bytes, not attested running-app or recorded-revision bytes; relationship coverage is partial and purpose/facts were absent. No code was changed or work published.",
+            "answerReceivedAt": "2026-12-05T23:41:10.322Z",
+            "endedAt": "2026-12-05T23:41:10.322Z",
+            "elapsedMs": 219943.65752300003
+          }
+        ],
+        "lastCommandId": 28,
+        "nextTaskId": null,
+        "status": "completed",
+        "qualification": "RAW_AGENT_ATTEMPTS_NOT_AUTOMATIC_SUCCESS",
+        "pageErrorCount": 0
+      }
+    }
+  ]
+}

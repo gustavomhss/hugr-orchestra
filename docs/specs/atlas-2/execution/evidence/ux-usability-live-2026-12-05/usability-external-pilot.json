@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "studyId": "atlas-usage-20261205-r1",
+  "kind": "coordinator-external-transport-pilot",
+  "measurementSource": "Live operator-side Python time.monotonic_ns and UTC samples captured around command/observation roundtrips and retained in session metadata",
+  "serializationNote": "This file serializes the original live metadata after collection; it is not a new pilot execution.",
+  "state": "COMPLETED_WITH_VISIBLE_SCREENSHOT",
+  "cycles": [
+    {
+      "participantId": "P03",
+      "runId": "47578175283",
+      "commandId": 2,
+      "action": "snapshot",
+      "started": {
+        "monotonicNs": 29238726588506,
+        "utc": "2026-12-05T22:57:08.277270+00:00"
+      },
+      "ended": {
+        "monotonicNs": 29247805395326,
+        "utc": "2026-12-05T22:57:17.356076+00:00"
+      },
+      "elapsedMs": 9078.80682,
+      "ciReceivedAt": "2026-12-05T22:57:14.294Z",
+      "ciObservedAt": "2026-12-05T22:57:14.294Z",
+      "ciPublishedAt": "2026-12-05T22:57:14.330Z",
+      "focus": null,
+      "pageErrorCount": 0,
+      "observationUsable": true,
+      "imageFetched": false
+    },
+    {
+      "participantId": "P03",
+      "runId": "47578175283",
+      "commandId": 3,
+      "action": "press",
+      "value": "Tab",
+      "started": {
+        "monotonicNs": 29247981253094,
+        "utc": "2026-12-05T22:57:17.531934+00:00"
+      },
+      "ended": {
+        "monotonicNs": 29259582098534,
+        "utc": "2026-12-05T22:57:29.132779+00:00"
+      },
+      "elapsedMs": 11600.84544,
+      "ciReceivedAt": "2026-12-05T22:57:26.277Z",
+      "ciObservedAt": "2026-12-05T22:57:26.296Z",
+      "ciPublishedAt": "2026-12-05T22:57:26.366Z",
+      "focus": "- button \"Escuro\"",
+      "pageErrorCount": 0,
+      "observationUsable": true,
+      "imageFetched": false
+    },
+    {
+      "participantId": "P03",
+      "runId": "47578175283",
+      "commandId": 4,
+      "action": "screenshot",
+      "value": "Tab",
+      "started": {
+        "monotonicNs": 29259755801672,
+        "utc": "2026-12-05T22:57:29.306483+00:00"
+      },
+      "ended": {
+        "monotonicNs": 29274402064209,
+        "utc": "2026-12-05T22:57:43.952745+00:00"
+      },
+      "elapsedMs": 14646.262537,
+      "ciReceivedAt": "2026-12-05T22:57:37.990Z",
+      "ciObservedAt": "2026-12-05T22:57:37.990Z",
+      "ciPublishedAt": "2026-12-05T22:57:40.075Z",
+      "focus": "- button \"Escuro\"",
+      "pageErrorCount": 0,
+      "screenshotSha256": "ac694ba8193c09019e8688e268f2089d3815d862a162e458f75b0a7ed8865f2b",
+      "screenshotBytes": 256774,
+      "observationUsable": true,
+      "imageFetched": true,
+      "rootVisualConfirmed": true,
+      "rootVisualConfirmedAt": "2026-12-05T22:58:33.874065+00:00",
+      "operatorVisualConfirmationElapsedMs": 64567.582116
+    }
+  ],
+  "screenshot": {
+    "schemaVersion": 1,
+    "studyId": "atlas-usage-20261205-r1",
+    "participantId": "P03",
+    "runId": "47578175283",
+    "runAttempt": "1",
+    "commandId": 4,
+    "observedAt": "2026-12-05T22:57:37.990Z",
+    "mimeType": "image/png",
+    "sha256": "ac694ba8193c09019e8688e268f2089d3815d862a162e458f75b0a7ed8865f2b",
+    "bytes": 256774,
+    "originalArtifact": 15957912398,
+    "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-4.png"
+  },
+  "limits": [
+    "Cycle3 decode/read completion and later root visual confirmation are distinct endpoints; the second includes coordinator inspection/deliberation.",
+    "No percentile, availability guarantee, performance certification or transport subtraction from task time.",
+    "The screenshot command's retained value field does not execute another Tab; the executed action is screenshot, corroborated by original CI events."
+  ]
+}
