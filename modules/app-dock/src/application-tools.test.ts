@@ -91,10 +91,11 @@ describe("AppDockTools", () => {
     f.deliver({ type: "dock.rpc.result", id: (f.sent[0] as Envelope).id, ok: true, value: { mime: "image/png", data } })
 
     const output = await pending
+    const text = "Screenshot of the active tab attached as a PNG image."
     expect(Tool.definition("dock_screenshot", screenshot).outputSchema).toEqual({ type: "string" })
-    expect(output.structured).toBe("Screenshot of the active tab attached as a PNG image.")
+    expect(output.structured).toBe(text)
     expect(output.content).toEqual([
-      { type: "text", text: output.structured },
+      { type: "text", text },
       { type: "file", mime: "image/png", uri: `data:image/png;base64,${data}`, name: undefined },
     ])
     expect(JSON.stringify(output.structured)).not.toContain(data.slice(0, 64))
