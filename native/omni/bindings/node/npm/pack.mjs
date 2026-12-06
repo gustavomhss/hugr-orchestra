@@ -39,6 +39,28 @@ export const PLATFORMS = {
 const FORMAT = { win32: "pe", darwin: "macho", linux: "elf" };
 const licenses = Object.fromEntries(["LICENSE-MIT", "LICENSE-APACHE"].map((name) => [name, join(root, name)]));
 
+/** The public dependency graph belongs to distribution; source installs use the owned Cargo artifacts. */
+export function publicManifest() {
+  const workspace = JSON.parse(readFileSync(join(nodeDir, "package.json"), "utf8"));
+  const main = JSON.parse(readFileSync(join(nodeDir, "npm/package.json"), "utf8"));
+  assert.equal(workspace.private, true, "the source workspace must be private");
+  assert.equal(workspace.optionalDependencies, undefined, "the source workspace has no native optional dependencies");
+  assert.equal(workspace.scripts, undefined, "the source workspace has no scripts (no lifecycle script, ever)");
+  assert.equal(main.private, undefined, "the public manifest must not carry private");
+  assert.equal(main.scripts, undefined, "the main package has no scripts (no lifecycle script, ever)");
+  assert.deepEqual(
+    { ...Object.fromEntries(Object.entries(workspace).filter(([key]) => key !== "private")), optionalDependencies: main.optionalDependencies },
+    main,
+    "source and public package metadata must match, apart from private and native optional dependencies",
+  );
+  assert.deepEqual(
+    main.optionalDependencies,
+    Object.fromEntries(Object.keys(PLATFORMS).map((id) => [nativePackageName(id), main.version])),
+    `npm/package.json: optionalDependencies must be the ${Object.keys(PLATFORMS).length} platform packages, each at version ${main.version}`,
+  );
+  return main;
+}
+
 /** What a binary is, from its headers: format, CPU and, for ELF, the libraries it needs (its DT_NEEDED names) and
  * whether it is statically linked: no PT_INTERP and no DT_NEEDED in its dynamic table (a static-pie keeps a PT_DYNAMIC
  * for its own relocations, with no DT_NEEDED). */
@@ -135,13 +157,7 @@ const ids = mainOnly ? [] : wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
 for (const id of ids) assert(PLATFORMS[id], `unknown platform ${id} (one of ${Object.keys(PLATFORMS).join(", ")})`);
 
 // The main package: static optionalDependencies, exactly the eight platform packages at its own version, no scripts.
-const main = JSON.parse(readFileSync(join(nodeDir, "package.json"), "utf8"));
-assert.equal(main.scripts, undefined, "the main package has no scripts (no lifecycle script, ever)");
-assert.deepEqual(
-  main.optionalDependencies,
-  Object.fromEntries(Object.keys(PLATFORMS).map((id) => [nativePackageName(id), main.version])),
-  `package.json: optionalDependencies must be the ${Object.keys(PLATFORMS).length} platform packages, each at version ${main.version}`,
-);
+const main = publicManifest();
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "tarballs"), { recursive: true });
@@ -203,7 +219,7 @@ for (const id of ids) {
   );
 }
 
-// The main package is bindings/node/package.json plus the licenses (npm itself adds a README, once W18 writes one).
+// The public manifest lives in npm; payload paths still resolve from bindings/node, with the licenses added here.
 const readme = join(nodeDir, "README.md");
 pack({ ...main, files: [...main.files, ...Object.keys(licenses)] }, {
   ...Object.fromEntries(main.files.map((f) => [f, join(nodeDir, f)])),

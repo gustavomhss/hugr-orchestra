@@ -6,8 +6,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { inspect, PLATFORMS, validateBinaries, validateRuntimeIdentity } from "../bindings/node/npm/pack.mjs";
-import { nativePackageName } from "../bindings/node/npm-names.cjs";
+import { inspect, PLATFORMS, publicManifest, validateBinaries, validateRuntimeIdentity } from "../bindings/node/npm/pack.mjs";
+import { nativePackageName, npmTarballName } from "../bindings/node/npm-names.cjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -82,7 +82,8 @@ for (const [layout, prefix, tree] of [
 });
 
 test("platform schema matches shipped optional dependencies exactly", () => {
-  const main = JSON.parse(readFileSync(join(root, "bindings/node/package.json")));
+  const main = publicManifest();
+  assert.deepEqual(main, JSON.parse(readFileSync(join(root, "bindings/node/npm/package.json"))));
   assert.deepEqual(main.optionalDependencies, Object.fromEntries(Object.keys(PLATFORMS).map((id) => [nativePackageName(id), main.version])));
   for (const p of Object.values(PLATFORMS)) {
     assert(["linux", "darwin", "win32"].includes(p.os));
@@ -90,6 +91,99 @@ test("platform schema matches shipped optional dependencies exactly", () => {
     assert(p.addon && p.supervisor && p.lib);
   }
 });
+
+for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""]]) {
+  test(`source and public manifests retain the real main package in the ${layout} layout`, () => {
+    const tmp = mkdtempSync(join(tmpdir(), "omni-main-package-"));
+    const omni = join(tmp, prefix);
+    try {
+      const main = JSON.parse(readFileSync(join(root, "bindings/node/npm/package.json"), "utf8"));
+      const files = [
+        "bindings/node/package.json", "bindings/node/npm/package.json", "bindings/node/npm/pack.mjs",
+        "bindings/node/npm/vendor-conpty.mjs", "scripts/vendor-conpty.json", "bindings/node/README.md",
+        "LICENSE-MIT", "LICENSE-APACHE", ...main.files.map((file) => `bindings/node/${file}`),
+      ];
+      for (const file of files) {
+        mkdirSync(dirname(join(omni, file)), { recursive: true });
+        copyFileSync(join(root, file), join(omni, file));
+      }
+      const workspacePath = join(omni, "bindings/node/package.json");
+      const publicPath = join(omni, "bindings/node/npm/package.json");
+      const workspaceBytes = readFileSync(workspacePath);
+      const publicBytes = readFileSync(publicPath);
+      const workspace = JSON.parse(workspaceBytes);
+      assert.equal(workspace.private, true);
+      assert.equal(workspace.optionalDependencies, undefined);
+      assert.equal(main.private, undefined);
+      const pack = join(omni, "bindings/node/npm/pack.mjs");
+      const probe = 'const { publicManifest } = await import(process.argv[1]); process.stdout.write(JSON.stringify(publicManifest()));';
+      const read = () => spawnSync(process.execPath, ["--input-type=module", "-e", probe, pathToFileURL(pack).href], {
+        cwd: tmp, encoding: "utf8", timeout: 10_000,
+      });
+      const accepted = read();
+      assert.equal(accepted.status, 0, accepted.stderr || String(accepted.error));
+      assert.deepEqual(JSON.parse(accepted.stdout), main);
+      rmSync(publicPath);
+      const missing = read();
+      assert.equal(missing.status, 1, missing.stderr || String(missing.error));
+      assert.match(missing.stderr, /ENOENT/);
+      assert.match(missing.stderr, /npm[\\/]+package\.json/);
+      const first = Object.keys(main.optionalDependencies)[0];
+      for (const [name, file, mutate, diagnostic] of [
+        ["missing optional", publicPath, (value) => { delete value.optionalDependencies[first]; }, /optionalDependencies must be/],
+        ["extra optional", publicPath, (value) => { value.optionalDependencies["hugr-omni-unknown"] = main.version; }, /optionalDependencies must be/],
+        ["wrong optional version", publicPath, (value) => { value.optionalDependencies[first] = `${main.version}-wrong`; }, /optionalDependencies must be/],
+        ["workspace metadata", workspacePath, (value) => { value.description += " drift"; }, /metadata must match/],
+        ["public metadata", publicPath, (value) => { value.description += " drift"; }, /metadata must match/],
+        ["nonprivate source", workspacePath, (value) => { value.private = false; }, /source workspace must be private/],
+        ["source optional", workspacePath, (value) => { value.optionalDependencies = main.optionalDependencies; }, /source workspace has no native optional/],
+        ["private public package", publicPath, (value) => { value.private = true; }, /public manifest must not carry private/],
+        ["source lifecycle", workspacePath, (value) => { value.scripts = { postinstall: "exit 0" }; }, /source workspace has no scripts/],
+        ["public lifecycle", publicPath, (value) => { value.scripts = { postinstall: "exit 0" }; }, /main package has no scripts/],
+      ]) {
+        writeFileSync(workspacePath, workspaceBytes);
+        writeFileSync(publicPath, publicBytes);
+        const value = JSON.parse(readFileSync(file));
+        mutate(value);
+        writeFileSync(file, JSON.stringify(value));
+        const refused = read();
+        assert.equal(refused.status, 1, `${name}: ${refused.stderr || refused.error}`);
+        assert.match(refused.stderr, diagnostic, name);
+      }
+      writeFileSync(workspacePath, workspaceBytes);
+      writeFileSync(publicPath, publicBytes);
+      const out = join(tmp, "packed");
+      const packed = spawnSync(process.execPath, [pack, out, "--main-only"], { cwd: tmp, encoding: "utf8", timeout: 30_000 });
+      if (process.platform === "win32") {
+        assert.equal(packed.status, 1, packed.stderr || String(packed.error));
+        assert.match(packed.stderr, /canonical main package must be packed on POSIX/);
+        return;
+      }
+      assert.equal(packed.status, 0, packed.stderr || String(packed.error));
+      const archive = npmTarballName(main.name, main.version);
+      const tar = (...args) => execFileSync("tar", args, { cwd: join(out, "tarballs"), timeout: 10_000 });
+      const listing = tar("-tvzf", archive).toString("utf8").trim().split("\n").map((line) => line.split(/\s+/));
+      const payload = [
+        ...main.files.map((file) => [file, join(omni, "bindings/node", file)]),
+        ...["LICENSE-MIT", "LICENSE-APACHE"].map((file) => [file, join(omni, file)]),
+        ["README.md", join(omni, "bindings/node/README.md")],
+        ["package.json", join(out, "stage", main.name, "package.json")],
+      ];
+      assert.deepEqual(listing.map((entry) => entry.at(-1)).sort(), payload.map(([name]) => `package/${name}`).sort());
+      for (const [name, source] of payload) {
+        assert.deepEqual(tar("-xzOf", archive, `package/${name}`), readFileSync(source), name);
+        assert.equal(listing.find((entry) => entry.at(-1) === `package/${name}`)[0],
+          Object.values(main.bin).includes(name) ? "-rwxr-xr-x" : "-rw-r--r--", name);
+      }
+      const staged = JSON.parse(tar("-xzOf", archive, "package/package.json"));
+      assert.equal(staged.private, undefined);
+      assert.equal(staged.scripts, undefined);
+      assert.deepEqual(staged, { ...main, files: [...main.files, "LICENSE-MIT", "LICENSE-APACHE"] });
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+}
 
 test("empty, truncated, unknown and wrong-CPU artifact inputs fail closed", () => {
   const tmp = mkdtempSync(join(tmpdir(), "omni-artifact-control-"));

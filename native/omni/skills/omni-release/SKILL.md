@@ -53,8 +53,9 @@ version change is needed, change it in:
 
 - `Cargo.toml` (`[workspace.package] version`) and the workspace crate versions in `Cargo.lock`. The crates inherit
   the manifest version; retain and verify the lockfile update produced by the authorized CI build.
-- `bindings/node/package.json`: `version` **and** the eight `optionalDependencies`. `pack.mjs` asserts that the
-  package lists the eight platform packages at its own version.
+- `bindings/node/package.json`: the private checkout's `version`; `bindings/node/npm/package.json`: the public
+  `version` **and** the eight `optionalDependencies`. `pack.mjs` checks that metadata agrees between the manifests
+  apart from the checkout's `private` field and the public dependency map, then checks all eight platform versions.
 - `.claude-plugin/plugin.json`: `version` pins the skills plugin to it.
 
 Then search for the old version string, preserving historical receipts, and rebuild the candidate. Never reuse
@@ -99,7 +100,7 @@ After the yes:
 ## Checklist
 
 - `pending.txt` is empty, required receipts are present, and GUARANTEES holds only proven rows.
-- The version is the same in the Cargo workspace/lockfile, `package.json` (with all eight optional dependencies)
+- The version is the same in the Cargo workspace/lockfile, both package manifests (with all eight optional dependencies in `npm/package.json`)
   and `plugin.json`.
 - Release checks have applicable evidence for all three OSes, and every native platform/runtime is qualified.
   Missing macOS/Windows receipts stay open after a Linux-only campaign.
