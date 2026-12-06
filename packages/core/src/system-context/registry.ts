@@ -1,18 +1,18 @@
 export * as SystemContextRegistry from "./registry"
 
 import { Context, Effect, Layer, Ref, Scope } from "effect"
-import { SystemContext } from "./index"
+import { combine, type Key, type SystemContext } from "./algebra"
 import { makeLocationNode } from "../effect/app-node"
 
 export interface Entry {
-  readonly key: SystemContext.Key
-  readonly load: Effect.Effect<SystemContext.SystemContext>
+  readonly key: Key
+  readonly load: Effect.Effect<SystemContext>
 }
 
 export interface Interface {
   readonly register: (entry: Entry) => Effect.Effect<void, never, Scope.Scope>
   /** Loads every entry; a provider turn passes its Session and agent, which entries read through `Turn`. */
-  readonly load: (turn?: TurnInfo) => Effect.Effect<SystemContext.SystemContext>
+  readonly load: (turn?: TurnInfo) => Effect.Effect<SystemContext>
 }
 
 export interface TurnInfo {
@@ -54,7 +54,7 @@ const layer = Layer.effect(
       }),
       load: Effect.fn("SystemContextRegistry.load")(function* (turn) {
         const current = (yield* Ref.get(entries)).toSorted((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
-        return SystemContext.combine(
+        return combine(
           yield* Effect.forEach(current, (entry) => entry.load, { concurrency: "unbounded" }).pipe(
             Effect.provideService(Turn, turn),
           ),

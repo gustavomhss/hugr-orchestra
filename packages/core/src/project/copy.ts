@@ -1,5 +1,6 @@
 export * as ProjectCopy from "./copy"
 
+import { DirectoryUnavailableError } from "./copy-error"
 import { eq } from "drizzle-orm"
 import { Context, Effect, Layer, Schema } from "effect"
 import path from "path"
@@ -57,10 +58,7 @@ export class DestinationExistsError extends Schema.TaggedErrorClass<DestinationE
   { directory: AbsolutePath },
 ) {}
 
-export class DirectoryUnavailableError extends Schema.TaggedErrorClass<DirectoryUnavailableError>()(
-  "ProjectCopy.DirectoryUnavailableError",
-  { directory: AbsolutePath },
-) {}
+export { DirectoryUnavailableError } from "./copy-error"
 
 export class InvalidDirectoryError extends Schema.TaggedErrorClass<InvalidDirectoryError>()(
   "ProjectCopy.InvalidDirectoryError",

@@ -1,6 +1,6 @@
 import { Location } from "@orchestra/core/location"
 import { PermissionV2 } from "@orchestra/core/permission"
-import { PermissionSaved } from "@orchestra/core/permission/saved"
+import { PermissionSaved } from "@orchestra/core/permission"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
 import { Api } from "../api"

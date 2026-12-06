@@ -1,5 +1,6 @@
 export * as ReviewAnalyze from "./analyze"
 
+import { Failed, type Check, type Lane, type Status } from "./analyze-contract"
 import path from "path"
 import { lstat, mkdir, mkdtemp, opendir, readdir, realpath, rm, writeFile } from "fs/promises"
 import { Context, Effect, Option, Schema } from "effect"
@@ -53,22 +54,6 @@ export const OSV_DATABASE_AGE = ReviewAdvisory.DATABASE_AGE
 // pages the retained rest of its own lens. A report that cannot be read is `acquisition-error`, never a pass; a tool
 // that is not installed is `not-run`; nothing is installed and nothing reaches the network.
 
-export type Lane = "no-build" | "repo" | "build"
-export type Status = "pass" | "fail" | "not-run" | "acquisition-error"
-
-export type Check = {
-  readonly id: string
-  readonly pack: string
-  readonly version: string
-  readonly lane: string
-  readonly status: Status
-  readonly reason?: string
-  /** The check executed repository code (plan R4). */
-  readonly workspaceExecuted: boolean
-  /** The retained raw output. */
-  readonly uri?: string
-}
-
 type Pipeline = typeof ReviewNoise.pipeline
 type PipelineInput = Parameters<Pipeline>[0]
 
@@ -100,7 +85,7 @@ export type RunInput = {
   readonly files?: ReadonlyArray<string>
 }
 
-export class Failed extends Schema.TaggedErrorClass<Failed>()("ReviewAnalyze.Failed", { reason: Schema.String }) {}
+export { Failed, type Check, type Lane, type Status } from "./analyze-contract"
 
 export type Evidence = ReviewEngagementEvidence.Evidence
 export type EvidenceEvent = ReviewEngagementEvidence.EvidenceEvent

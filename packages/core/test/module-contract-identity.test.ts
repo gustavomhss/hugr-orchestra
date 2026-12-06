@@ -1,0 +1,78 @@
+import { expect, test } from "bun:test"
+import { Effect, Schema } from "effect"
+import { Entry, Match } from "@orchestra/schema/filesystem"
+import { Plugin } from "@orchestra/schema/plugin"
+import { ProjectCopy } from "@orchestra/core/project/copy"
+import { Atlas } from "@orchestra/core/atlas"
+import { FileSystem } from "@orchestra/core/filesystem"
+import { PluginV2 } from "@orchestra/core/plugin"
+import { ReviewAnalyze } from "@orchestra/core/review-toolkit/analyze"
+import { AbsolutePath } from "@orchestra/core/schema"
+import { SystemContext } from "@orchestra/core/system-context/index"
+import { Unavailable } from "../src/atlas-error"
+import { DirectoryUnavailableError } from "../src/project/copy-error"
+import { Failed } from "../src/review-toolkit/analyze-contract"
+import {
+  combine,
+  DuplicateKeyError,
+  empty,
+  initialize,
+  InitializationBlocked,
+  Key,
+  make,
+  reconcile,
+  replace,
+  Snapshot,
+  SourceSnapshot,
+  unavailable,
+} from "../src/system-context/algebra"
+import { SystemContextRegistry } from "../src/system-context/registry"
+
+test("public domain facades preserve canonical schemas and error constructors", () => {
+  expect(FileSystem.Entry).toBe(Entry)
+  expect(FileSystem.Match).toBe(Match)
+  expect(PluginV2.ID).toBe(Plugin.ID)
+  expect(Atlas.Unavailable).toBe(Unavailable)
+  expect(ProjectCopy.DirectoryUnavailableError).toBe(DirectoryUnavailableError)
+  expect(ReviewAnalyze.Failed).toBe(Failed)
+  expect(new Unavailable({ message: "unavailable" })).toBeInstanceOf(Atlas.Unavailable)
+  expect(new DirectoryUnavailableError({ directory: AbsolutePath.make("/contract") })).toBeInstanceOf(
+    ProjectCopy.DirectoryUnavailableError,
+  )
+  expect(new Failed({ reason: "unavailable" })).toBeInstanceOf(ReviewAnalyze.Failed)
+})
+
+test("SystemContext keeps its public namespace and canonical algebra", async () => {
+  expect(Object.keys(SystemContext).sort()).toEqual([
+    "DuplicateKeyError", "InitializationBlocked", "Key", "Snapshot", "SourceSnapshot", "SystemContext",
+    "SystemContextRegistry", "combine", "empty", "initialize", "make", "reconcile", "replace", "unavailable",
+  ].sort())
+  expect(SystemContext.SystemContextRegistry).toBe(SystemContextRegistry)
+  expect(SystemContext.SystemContext.combine).toBe(combine)
+  expect(SystemContext.DuplicateKeyError).toBe(DuplicateKeyError)
+  expect(SystemContext.InitializationBlocked).toBe(InitializationBlocked)
+  expect(SystemContext.Key).toBe(Key)
+  expect(SystemContext.Snapshot).toBe(Snapshot)
+  expect(SystemContext.SourceSnapshot).toBe(SourceSnapshot)
+  expect(SystemContext.empty).toBe(empty)
+  expect(SystemContext.initialize).toBe(initialize)
+  expect(SystemContext.make).toBe(make)
+  expect(SystemContext.reconcile).toBe(reconcile)
+  expect(SystemContext.replace).toBe(replace)
+  expect(SystemContext.unavailable).toBe(unavailable)
+  const source: SystemContext.Source<string> = {
+    key: Key.make("core/boundary-identity"),
+    codec: Schema.String,
+    load: Effect.succeed("kept"),
+    baseline: (value) => value,
+    update: (_, value) => value,
+  }
+  expect(await Effect.runPromise(SystemContext.initialize(combine([make(source), empty])))).toEqual({
+    baseline: "kept",
+    snapshot: { "core/boundary-identity": { value: "kept" } },
+  })
+  const blocked = await Effect.runPromise(
+    SystemContext.initialize(make({ ...source, load: Effect.succeed(unavailable) })).pipe(Effect.flip),
+  )
+  expect(blocked).toBeInstanceOf(InitializationBlocked)
+})

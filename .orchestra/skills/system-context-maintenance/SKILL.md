@@ -13,7 +13,7 @@ The producer rows below are examples, not a complete registrant census.
 
 | Piece | Owner file | Rule |
 |---|---|---|
-| Algebra: `Key`, `Source`, `make`, `combine`, `empty`, `initialize`, `reconcile`, `replace`, `unavailable`, `Snapshot`, `Generation` | `packages/core/src/system-context/index.ts` | Pure over an `Effect` per source. No service access beyond what a source's own `load` closes over |
+| Algebra: `Key`, `Source`, `make`, `combine`, `empty`, `initialize`, `reconcile`, `replace`, `unavailable`, `Snapshot`, `Generation` | `packages/core/src/system-context/algebra.ts` (public facade: `index.ts`) | Pure over an `Effect` per source. No service access beyond what a source's own `load` closes over |
 | Registry and the per-turn `Turn` reference | `packages/core/src/system-context/registry.ts` | Location-scoped service. `register` is scoped (closing the scope removes the entry); `load` combines entries sorted by entry key |
 | Built-ins `core/environment`, `core/date` | `packages/core/src/system-context/builtins.ts` | Registered as one entry `core/builtins`; the node is in `location-services.ts` |
 | Instruction files | `packages/core/src/instruction-context.ts` | Key `core/instructions`. Reads the instruction files and config `instructions`. See `docs/specs/v2/instructions.md` |

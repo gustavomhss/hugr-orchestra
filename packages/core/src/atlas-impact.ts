@@ -5,7 +5,7 @@ import type { AtlasImpactIndexRequest, AtlasImpactIndexRun } from "@orchestra/at
 import type { AtlasImpactInput, AtlasImpactResult } from "@orchestra/schema/atlas-impact"
 import { Effect } from "effect"
 import { ChildProcess } from "effect/unstable/process"
-import { Atlas } from "./atlas"
+import { Unavailable } from "./atlas-error"
 import { attachImpactDependencies } from "./atlas-impact-dependencies"
 import { attachImpactHistory } from "./atlas-impact-history"
 import { hostStore } from "./atlas-host-store"
@@ -34,7 +34,7 @@ export const run = Effect.fn("AtlasImpact.run")(function* (
         indexRevision: (request) => Effect.runPromise(indexRevision(dependencies, root, request), { signal }),
       }),
     catch: (error) =>
-      new Atlas.Unavailable({ message: error instanceof Error ? error.message : "Atlas comparison unavailable" }),
+      new Unavailable({ message: error instanceof Error ? error.message : "Atlas comparison unavailable" }),
   })
   if (result.state !== "ok") return result
   const history = yield* hostStore(binding).history()

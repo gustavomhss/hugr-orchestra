@@ -4,6 +4,7 @@ export * as AtlasQuery from "./atlas-query"
 export * as AtlasHost from "./atlas-host"
 export * as AtlasImpact from "./atlas-impact"
 
+import { Unavailable } from "./atlas-error"
 import { existsSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { mineSites, mineWith } from "@orchestra/atlas-boundary/mine"
@@ -37,7 +38,7 @@ import type {
   AtlasVerifyReadResult,
   AtlasVerifyResult,
 } from "@orchestra/atlas-boundary/surface"
-import { Effect, Option, Schema } from "effect"
+import { Effect, Option } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import type { Npm } from "./npm"
 import type { AppProcess } from "./process"
@@ -52,9 +53,7 @@ import { Project } from "./project"
 // boundary's `./mine` entry; `delegate` (D33) drafts interview answers. Both take the model call from the host, which
 // owns provider resolution.
 
-export class Unavailable extends Schema.TaggedErrorClass<Unavailable>()("AtlasSurface.Unavailable", {
-  message: Schema.String,
-}) {}
+export { Unavailable } from "./atlas-error"
 
 type Empty = { readonly state: "empty" }
 export type MineSitesResult = Empty | ({ readonly state: "ok" } & MineSites)
