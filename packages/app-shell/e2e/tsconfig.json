@@ -37,6 +37,7 @@
     "../../core/src/flag/flag.ts",
     "../playwright.config.ts",
     "./playwright.production.config.ts",
+    "./playwright.assistive.config.ts",
     "./playwright.usability.config.ts",
     "./playwright.knowledge-usability.config.ts",
     "./orchestra/**/*.ts",
@@ -76,3 +77,4 @@
     "./utils/**/*.ts"
   ]
 }
+

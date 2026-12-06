@@ -394,6 +394,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       details: origin.details,
       opener: origin.opener,
       selector: origin.selector,
+      scroll: origin.scroll,
     }
     else {
       focus.restore = true
@@ -411,6 +412,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   }
   const restoreOrigin = (origin: ReadingOrigin) => {
     restoreOriginFocus(origin)
+    if (!origin.identity) return focusBeforePanelClose(() => atlas.go(origin.href, true))
     atlas.go(origin.href, true)
   }
   const openReading = (patch: Record<string, string | undefined>) => {
@@ -481,7 +483,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const origin = origins.explorers.get(explorerKey(route))
     if (origin?.href === href) restoreOriginFocus(origin)
   })
-  const { rememberPanelOrigin, restoreReadingFocus, bindPanel } = createWorkspacePanelFocus(focus, {
+  const { rememberPanelOrigin, focusBeforePanelClose, restoreReadingFocus, bindPanel } = createWorkspacePanelFocus(focus, {
     active: () => props.active !== false,
     identity: panelIdentity,
     panel,
@@ -538,7 +540,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     const origin = panelOrigin()
     if (origin) return restoreOrigin(origin)
     focus.restore = true
-    atlas.setQuery({
+    focusBeforePanelClose(() => atlas.setQuery({
       source: undefined,
       sourceLabel: undefined,
       sourcePath: undefined,
@@ -549,7 +551,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       // A direct fact page owns this reading even when its source inspector closes.
       factRead: props.route.view === "fact" ? props.route.query.factRead : undefined,
       preparationOpen: undefined,
-    })
+    }))
   }
   const back = () => {
     const origin = origins.readings.get(routeHref())
