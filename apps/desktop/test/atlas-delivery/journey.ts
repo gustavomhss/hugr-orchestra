@@ -27,11 +27,40 @@ export async function connection(page: Page, evidence: Evidence) {
 
 export async function prepare(page: Page, backend: Connection, corpus: Corpus, evidence: Evidence) {
   const generation = 1
+  const navigation = {
+    splashRemoved: false, extensionsExpandedBefore: null as string | null,
+    extensionsClickCompleted: false, extensionsExpandedAfter: null as string | null,
+    atlasVisible: false, snapshotWaitRegisteredAt: null as string | null,
+    atlasClickCompletedAt: null as string | null, atlasCurrent: null as string | null,
+  }
+  evidence.actions.push({ generation, name: "open-atlas-navigation", observation: navigation })
   await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
+  await expect(page.locator('.comet-splash')).toHaveCount(0)
+  navigation.splashRemoved = true
   await evidence.capture(page, "opened-real-project", generation)
+  const extensions = page.getByRole("button", { name: "Extensions", exact: true })
+  await expect(extensions).toBeVisible()
+  navigation.extensionsExpandedBefore = await extensions.getAttribute("aria-expanded")
+  assert.ok(["false", "true"].includes(navigation.extensionsExpandedBefore ?? ""))
+  if (navigation.extensionsExpandedBefore === "false") {
+    await extensions.click()
+    navigation.extensionsClickCompleted = true
+  }
+  await expect(extensions).toHaveAttribute("aria-expanded", "true")
+  navigation.extensionsExpandedAfter = await extensions.getAttribute("aria-expanded")
+  const atlas = page.locator('#orchestra-advanced-navigation').getByRole("button", { name: "Atlas", exact: true })
+  await expect(atlas).toBeVisible()
+  navigation.atlasVisible = true
+  const initialSnapshotReading = page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/snapshot"))
+  navigation.snapshotWaitRegisteredAt = new Date().toISOString()
   const [emptyReading] = await Promise.all([
-    page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/snapshot")),
-    page.locator('.orchestra-nav-button').filter({ has: page.getByText("Atlas", { exact: true }) }).click(),
+    initialSnapshotReading,
+    (async () => {
+      await atlas.click()
+      navigation.atlasClickCompletedAt = new Date().toISOString()
+      await expect(atlas).toHaveAttribute("aria-current", "page")
+      navigation.atlasCurrent = await atlas.getAttribute("aria-current")
+    })(),
   ])
   const empty = envelope(await evidence.response(emptyReading, "empty-snapshot", generation), corpus)
   assert.deepEqual(empty, { state: "empty" })
