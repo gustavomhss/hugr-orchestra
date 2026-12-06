@@ -255,8 +255,10 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       expect(broadHTTP.status()).toBe(200)
       expect(new URL(broadHTTP.url()).searchParams.get("location[directory]")).toBe(binding.directory)
       const explorer = page.locator('[data-atlas-v2="explorer"]')
-      const search = explorer.getByRole("searchbox", { name: "Encontrar dentro deste escopo", exact: true })
-      await expect(explorer.getByRole("heading", { level: 1 })).toHaveAttribute("title", ".")
+      const search = explorer.getByRole("searchbox", { name: `Buscar em ${snapshot.project}`, exact: true })
+      const scope = page.locator(".atw-map-scope > .atw-map-breadcrumb > summary")
+      await expect(scope).toHaveAttribute("title", ".")
+      await expect(scope.getByRole("heading", { level: 1, name: snapshot.project, exact: true })).toBeVisible()
       await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", binding.manifestId)
       await expect(search).toHaveValue("")
       await expect(explorer.locator('[data-atlas-v2="inspector"]')).toHaveCount(0)
@@ -309,9 +311,11 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       await expect(fallback).toHaveText("Esta leitura não retornou uma declaração de finalidade para o objeto.")
       await fallback.scrollIntoViewIfNeeded()
       await expect(fallback).toBeVisible()
-      const investigateSource = purpose.getByRole("button", { name: "Investigar na fonte", exact: true })
+      const investigateSource = purpose.getByRole("button", { name: `Abrir fonte: ${path}`, exact: true })
       await expect(investigateSource).toBeVisible()
       await expect(investigateSource).toBeEnabled()
+      await expect(investigateSource).toHaveAttribute("data-source-kind", "code")
+      await expect(investigateSource).toHaveAttribute("title", path)
       purposePreparation.purposeDeclaration = "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE"
       purposePreparation.purposeFallback = await fallback.innerText()
       purposePreparation.sourceFallbackAction = await investigateSource.innerText()
@@ -427,7 +431,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         limitation: "New empty projection; current read only, no published ownership or human acceptance asserted." }
       checkpoint()
 
-      const inspected = own.getByRole("button", { name: "Código desta seção", exact: true })
+      const inspected = own.getByRole("button", { name: "Código desta tela do Atlas", exact: true })
       await inspected.focus()
       const [rendererHTTP] = await Promise.all([
         page.waitForResponse((response) => matches(response, "/api/fs/read", CHAIN[3]), { timeout: UI_TIMEOUT_MS }),
@@ -638,7 +642,12 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
         }
       })
       await page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="code-map"]').click()
-      await page.locator('[data-atlas-perspective="screens"]').click()
+      await expect(page).toHaveURL((url) => url.searchParams.get("surface") === "map")
+      const tools = page.locator('[data-atlas-v2="navigation"] details.atw-nav-help')
+      await tools.locator("summary").click()
+      await expect(tools).toHaveAttribute("open", "")
+      await tools.getByRole("link", { name: "Código da interface", exact: true }).click()
+      await expect(page).toHaveURL((url) => url.searchParams.get("surface") === "screens")
       await expect(page.locator('[data-atlas-v2="screen-workspace"]')).toBeVisible()
     })
 
