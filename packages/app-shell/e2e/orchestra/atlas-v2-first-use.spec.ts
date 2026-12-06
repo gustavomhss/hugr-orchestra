@@ -1,7 +1,76 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator, type TestInfo } from "@playwright/test"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
+
+async function expectReadableConfidenceNote(note: Locator, testInfo: TestInfo, phase: string) {
+  await expect(note).toBeVisible()
+  const measure = () => note.evaluate(async (element) => {
+    // The intersection includes the viewport and ancestor clips. Bound lost CSS pixels instead of an exact area ratio.
+    const entry = await new Promise<IntersectionObserverEntry>((resolve) => {
+      const observer = new IntersectionObserver((entries) => {
+        const value = entries.find((item) => item.target === element)
+        if (!value) return
+        observer.disconnect()
+        resolve(value)
+      })
+      observer.observe(element)
+    })
+    const rect = (value: DOMRectReadOnly) => ({
+      left: value.left, top: value.top, right: value.right, bottom: value.bottom,
+      width: value.width, height: value.height,
+    })
+    const box = rect(entry.boundingClientRect)
+    const intersection = rect(entry.intersectionRect)
+    const clippedCssPx = {
+      left: Math.max(0, intersection.left - box.left),
+      top: Math.max(0, intersection.top - box.top),
+      right: Math.max(0, box.right - intersection.right),
+      bottom: Math.max(0, box.bottom - intersection.bottom),
+    }
+    const ancestors: Element[] = []
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) ancestors.push(parent)
+    const ancestorClips = ancestors.flatMap((parent) => {
+      const style = getComputedStyle(parent)
+      if (!/(auto|scroll|hidden|clip)/.test(style.overflowX + " " + style.overflowY)) return []
+      return [{
+        tag: parent.tagName, class: parent.getAttribute("class"),
+        overflowX: style.overflowX, overflowY: style.overflowY, box: rect(parent.getBoundingClientRect()),
+        clientLeft: parent.clientLeft, clientTop: parent.clientTop,
+        clientWidth: parent.clientWidth, clientHeight: parent.clientHeight,
+        scrollLeft: parent.scrollLeft, scrollTop: parent.scrollTop,
+      }]
+    })
+    const internalOverflowCssPx = {
+      x: Math.max(0, element.scrollWidth - element.clientWidth),
+      y: Math.max(0, element.scrollHeight - element.clientHeight),
+    }
+    return {
+      schemaVersion: 1, toleranceCssPx: 1, text: element.textContent,
+      viewport: { width: innerWidth, height: innerHeight }, box, intersection,
+      rootBounds: entry.rootBounds ? rect(entry.rootBounds) : null,
+      intersectionRatio: entry.intersectionRatio, isIntersecting: entry.isIntersecting,
+      clippedCssPx, internalOverflowCssPx, ancestorClips,
+      maxClippedCssPx: Math.max(...Object.values(clippedCssPx), ...Object.values(internalOverflowCssPx)),
+    }
+  })
+  let measurement: Awaited<ReturnType<typeof measure>> | undefined
+  try {
+    await expect.poll(async () => {
+      measurement = await measure()
+      return measurement.isIntersecting && measurement.rootBounds &&
+        measurement.box.width > 0 && measurement.box.height > 0 &&
+        measurement.intersection.width > 0 && measurement.intersection.height > 0
+        ? measurement.maxClippedCssPx : Number.POSITIVE_INFINITY
+    }, { message: "The complete confidence note fits the viewport and ancestor clips within 1 CSS pixel" })
+      .toBeLessThanOrEqual(1)
+  } finally {
+    if (measurement) await testInfo.attach("atlas-confidence-note-" + phase + ".json", {
+      contentType: "application/json",
+      body: JSON.stringify({ phase, ...measurement }, null, 2),
+    })
+  }
+}
 
 for (const variant of [
   { width: 1440, height: 900, theme: "light" as const },
@@ -18,6 +87,22 @@ for (const variant of [
     try {
       await h.go("explore", { surface: "knowledge", corpus: "genesis" })
       const library = page.locator('[data-atlas-reading="library"]')
+      await expect(library.getByRole("status")).toContainText("Nenhum corpus aprovado")
+      await expect(library.getByText(
+        "Esta Biblioteca exibe documentos de corpus Genesis aprovados. Abra Fatos para consultar afirmações e suas fontes.",
+        { exact: true },
+      )).toBeVisible()
+      const libraryUrl = page.url()
+      await library.getByRole("link", { name: "Ver fatos", exact: true }).click()
+      const facts = h.surface("knowledge-library")
+      await expect(facts.getByRole("heading", { level: 1, name: "Fatos", exact: true })).toBeVisible()
+      await expect(facts.getByRole("button", {
+        name: "Ler fato: A navegação preserva escopo, seleção e leitura como identidades independentes.",
+        exact: true,
+      })).toBeVisible()
+      h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, fact: null, source: null })
+      await page.goBack()
+      await expect(page).toHaveURL(libraryUrl)
       await expect(library.getByRole("status")).toContainText("Nenhum corpus aprovado")
       await library.getByRole("link", { name: "Descobrir por onde começar", exact: true }).click()
       const home = h.surface("home-workspace")
@@ -164,6 +249,13 @@ for (const variant of [
       await expect(confidence).toContainText("Em dia")
       await expect(confidence).toContainText("Sem prova registrada")
       await expect(detail.locator(".atv-fact-confidence-note")).toContainText("Fontes em dia não significam prova registrada.")
+      const confidenceNote = detail.locator(".atv-fact-confidence-note")
+      await expect(confidenceNote).toHaveText(
+        "O nível de autoridade e o estado de autoria são independentes. Fontes em dia não significam prova registrada. O arquivo atual pode ser diferente da fonte registrada.",
+      )
+      await confidenceNote.scrollIntoViewIfNeeded()
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "pt-opened")
+      await expect(detail.locator("details.atk-fact-help")).toHaveJSProperty("open", false)
       factNavigation.openedImmediately = await readCanvas()
       await expect.poll(async () => Math.abs((await readCanvas()).height - beforeFact.height), {
         message: "Opening a fact preserves the canvas height while the fact panel receives the reading viewport",
@@ -190,6 +282,38 @@ for (const variant of [
         })).toBe(true)
       }
       await h.capture("first-use-confidence", detail)
+      const factUrl = page.url()
+      h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null })
+      const sourceOpener = detail.getByRole("button", { name: `Abrir fonte: ${SYNTHETIC.anchor}`, exact: true })
+      await sourceOpener.click()
+      const sourceReader = h.surface("source-reader")
+      await expect(sourceReader.getByRole("heading", { level: 2, name: "atlas-route.ts", exact: true })).toBeVisible()
+      h.identities({
+        fact: null, factRead: SYNTHETIC.manifest, source: SYNTHETIC.fact,
+        sourcePath: SYNTHETIC.anchor, sourceRead: SYNTHETIC.manifest, sourceRevision: SYNTHETIC.head,
+      })
+      await sourceReader.getByRole("button", { name: "Ler arquivo atual", exact: true }).click()
+      await expect(sourceReader.getByRole("heading", { level: 3, name: "Arquivo atual do projeto", exact: true })).toBeFocused()
+      await expect(sourceReader.locator("pre.atw-code")).toContainText("CURRENT SYNTHETIC WORKING-TREE CONTENT")
+      await expect(sourceReader.locator("pre.atw-code")).toContainText(SYNTHETIC.anchor)
+      await expect(sourceReader.locator("[data-current-file-note]")).toHaveText(
+        "O conteúdo atual não comprova a revisão registrada. A referência completa está nos detalhes abaixo.",
+      )
+      await h.workspace.locator(".atw-panel-head").getByRole("button", { name: "Voltar para a afirmação", exact: true }).click()
+      await expect(sourceReader).toHaveCount(0)
+      await expect(detail).toBeVisible()
+      await expect(page).toHaveURL(factUrl)
+      h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, sourcePath: null, sourceRead: null })
+      await expect(sourceOpener).toBeFocused()
+      await expect(confidence).toContainText("T1")
+      await expect(confidence).toContainText("Afirmação descritiva")
+      await expect(confidence).toContainText("Em dia")
+      await expect(confidence).toContainText("Sem prova registrada")
+      await confidenceNote.scrollIntoViewIfNeeded()
+      await expect(confidenceNote).toHaveText(
+        "O nível de autoridade e o estado de autoria são independentes. Fontes em dia não significam prova registrada. O arquivo atual pode ser diferente da fonte registrada.",
+      )
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "pt-returned")
       await h.closePanel()
       await expect(detail).toHaveCount(0)
       await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
@@ -229,3 +353,107 @@ for (const variant of [
   })
 }
 
+for (const variant of [
+  { width: 1440, height: 900, theme: "light" as const },
+  { width: 390, height: 900, theme: "dark" as const },
+]) {
+  test(`Atlas first use explains library scope and source freshness in English at ${variant.width} @production-channel`, async ({ page }, testInfo) => {
+    if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+    expect(testInfo.config.metadata.bundle).toBe("production")
+    await page.setViewportSize({ width: variant.width, height: variant.height })
+    const fixture = await setupSyntheticAtlas(page, variant.theme, { locale: "en" })
+    const h = createCaptureHarness(page, testInfo, fixture, { ...variant, locale: "en" })
+    let completed = false
+    try {
+      await h.go("explore", { surface: "knowledge", corpus: "genesis" })
+      const library = page.locator('[data-atlas-reading="library"]')
+      await expect(library.getByRole("status")).toHaveText("No approved Genesis corpus is configured for this workspace.")
+      await expect(library.getByText(
+        "This library shows documents from approved Genesis corpora. Open Facts to inspect statements and their sources.",
+        { exact: true },
+      )).toBeVisible()
+      await expect(library.getByRole("link", { name: "Find where to start", exact: true })).toBeVisible()
+      await h.capture("english-first-use-library", library, { preserveViewport: true })
+      const libraryUrl = page.url()
+      await library.getByRole("link", { name: "View facts", exact: true }).click()
+      const facts = h.surface("knowledge-library")
+      await expect(facts.getByRole("heading", { level: 1, name: "Facts", exact: true })).toBeVisible()
+      const readFact = facts.getByRole("button", {
+        name: "Read fact: A navegação preserva escopo, seleção e leitura como identidades independentes.",
+        exact: true,
+      })
+      await expect(readFact).toBeVisible()
+      h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope, fact: null, source: null })
+      await page.goBack()
+      await expect(page).toHaveURL(libraryUrl)
+      await expect(library.getByRole("status")).toHaveText("No approved Genesis corpus is configured for this workspace.")
+      await library.getByRole("link", { name: "View facts", exact: true }).click()
+      await expect(facts.getByRole("heading", { level: 1, name: "Facts", exact: true })).toBeVisible()
+      await readFact.click()
+      const detail = h.workspace.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+      await expect(detail.getByRole("heading", { level: 2 })).toHaveText(
+        "A navegação preserva escopo, seleção e leitura como identidades independentes.",
+      )
+      h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null })
+      const confidence = detail.locator(".atv-fact-confidence")
+      await expect(confidence).toContainText("Rule · T1")
+      await expect(confidence).toContainText("Descriptive statement")
+      await expect(confidence).toContainText("Up to date")
+      await expect(confidence).toContainText("No proof recorded")
+      const confidenceNote = detail.locator(".atv-fact-confidence-note")
+      await expect(confidenceNote).toHaveText(
+        "Authority tier and authoring state are separate. Up-to-date sources do not imply recorded proof. The current file may differ from the recorded source.",
+      )
+      await confidenceNote.scrollIntoViewIfNeeded()
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "en-opened")
+      await expect(detail.locator("details.atk-fact-help")).toHaveJSProperty("open", false)
+      await h.capture("english-first-use-confidence", detail)
+      const factUrl = page.url()
+      const sourceOpener = detail.getByRole("button", { name: `Open source: ${SYNTHETIC.anchor}`, exact: true })
+      await sourceOpener.click()
+      const sourceReader = h.surface("source-reader")
+      await expect(sourceReader.getByRole("heading", { level: 2, name: "atlas-route.ts", exact: true })).toBeVisible()
+      h.identities({
+        fact: null, factRead: SYNTHETIC.manifest, source: SYNTHETIC.fact,
+        sourcePath: SYNTHETIC.anchor, sourceRead: SYNTHETIC.manifest, sourceRevision: SYNTHETIC.head,
+      })
+      await sourceReader.getByRole("button", { name: "Read current file", exact: true }).click()
+      await expect(sourceReader.getByRole("heading", { level: 3, name: "Current project file", exact: true })).toBeFocused()
+      await expect(sourceReader.locator("pre.atw-code")).toContainText("CURRENT SYNTHETIC WORKING-TREE CONTENT")
+      await expect(sourceReader.locator("pre.atw-code")).toContainText(SYNTHETIC.anchor)
+      await expect(sourceReader.locator("[data-current-file-note]")).toHaveText(
+        "Current contents do not attest the recorded revision. The full reference is in the details below.",
+      )
+      await h.capture("english-first-use-current-file", sourceReader)
+      await h.workspace.locator(".atw-panel-head").getByRole("button", { name: "Back to the fact", exact: true }).click()
+      await expect(sourceReader).toHaveCount(0)
+      await expect(detail).toBeVisible()
+      await expect(page).toHaveURL(factUrl)
+      h.identities({ fact: SYNTHETIC.fact, factRead: SYNTHETIC.manifest, source: null, sourcePath: null, sourceRead: null })
+      await expect(sourceOpener).toBeFocused()
+      await expect(confidence).toContainText("Rule · T1")
+      await expect(confidence).toContainText("Descriptive statement")
+      await expect(confidence).toContainText("Up to date")
+      await expect(confidence).toContainText("No proof recorded")
+      await confidenceNote.scrollIntoViewIfNeeded()
+      await expect(confidenceNote).toHaveText(
+        "Authority tier and authoring state are separate. Up-to-date sources do not imply recorded proof. The current file may differ from the recorded source.",
+      )
+      await expectReadableConfidenceNote(confidenceNote, testInfo, "en-returned")
+      await h.capture("english-first-use-returned-fact", detail)
+      expect(fixture.requests.filter((request) => request.method === "POST")).toEqual([])
+      h.healthy([
+        "english-first-use-library", "english-first-use-confidence",
+        "english-first-use-current-file", "english-first-use-returned-fact",
+      ])
+      completed = true
+    } finally {
+      try {
+        await h.finish(completed)
+      } finally {
+        await page.close()
+        await fixture.dispose()
+      }
+    }
+  })
+}

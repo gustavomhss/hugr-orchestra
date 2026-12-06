@@ -38,6 +38,7 @@
     "../playwright.config.ts",
     "./playwright.production.config.ts",
     "./playwright.usability.config.ts",
+    "./playwright.knowledge-usability.config.ts",
     "./orchestra/**/*.ts",
     "./orchestra-screenshots/**/*.ts",
     "./orchestra/theme-first-paint.fixture.tsx",

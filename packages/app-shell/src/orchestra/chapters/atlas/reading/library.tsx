@@ -42,6 +42,11 @@ export function AtlasReadingLibrary() {
               </Match>
               <Match when={result()?.kind === "not-configured"}>
                 <p role="status">{language.t("orchestra.atlas.genesis.knowledge.notConfigured")}</p>
+                <p>{language.t("orchestra.atlas.v2.library.scopeNote")}</p>
+                <AtlasLink href={investigationHref(atlas.route(), "facts")}>
+                  {language.t("orchestra.atlas.v2.library.openFacts")}
+                  <Icon name="arrow" />
+                </AtlasLink>
               </Match>
             </Switch>
             <LibraryOrientation />

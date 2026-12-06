@@ -44,6 +44,8 @@ Source reading uses a wider panel on desktop and the main content area in a narr
 
 **Read current file** reads the project's current bytes. Its visible note distinguishes them from the revision recorded by the original evidence. A missing line or symbol anchor is not replaced by an invented source location.
 
+A fact labels authority, authoring state, source freshness and proof separately. **Up to date** does not establish proof or guarantee that the current file has the same contents as the recorded source. The note below these labels states that distinction; opening the current file does not replace the fact or its recorded reading.
+
 ## Inspect a relationship
 
 Select an arrow or choose **Relationships** to inspect direction, revision and the original links behind a displayed relationship. Aggregated relationships preserve their original endpoint paths and identify whether they came from the code index or the Git index.
@@ -57,6 +59,8 @@ The object inspector also has an expandable relationship section. It opens indiv
 Atlas opens the **Library**. Browse by topic or search for a document or observation. Open an observation to see
 its source and select an excerpt. **Back to results** returns to the search. The original approval and source
 record remain available from the document.
+
+If no approved Genesis corpus is configured, Library explains which documents it contains and offers **View facts** to inspect statements and their sources. This action opens the available Facts collection while keeping the investigation scope and context target. Browser Back returns to the Library.
 
 Use **Code map** to investigate the repository structure. **Memory** opens the selected agent’s project rules or task checkpoints. **Activity** shows the project delivery log. **Facts** reads the project’s fact projection. In **Ownership**, choose a repository area
 to read its declared responsibility, policy and briefing. **Tools** contains

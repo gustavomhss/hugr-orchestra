@@ -77,7 +77,7 @@ export const ATLAS_WORKSPACE_COPY = {
   "orchestra.atlas.workspace.factAuthoringSuperseded": "Retired",
   "orchestra.atlas.workspace.factAuthoringUnknown": "Unrecognized state",
   "orchestra.atlas.workspace.factConfidenceNote":
-    "Authority tier and authoring state are separate. Up-to-date sources do not imply recorded proof.",
+    "Authority tier and authoring state are separate. Up-to-date sources do not imply recorded proof. The current file may differ from the recorded source.",
   "orchestra.atlas.workspace.selectedObject": "Inspecting",
   "orchestra.atlas.workspace.targetSelection": "Target selection",
   "orchestra.atlas.workspace.targetUnchanged": "An explicitly chosen target stays selected as you explore. Without a choice, the target follows the current area. An existing preview keeps its original target.",
@@ -170,7 +170,7 @@ export const ATLAS_WORKSPACE_COPY_BR: Record<keyof typeof ATLAS_WORKSPACE_COPY, 
   "orchestra.atlas.workspace.factAuthoringSuperseded": "Retirado",
   "orchestra.atlas.workspace.factAuthoringUnknown": "Estado não reconhecido",
   "orchestra.atlas.workspace.factConfidenceNote":
-    "O nível de autoridade e o estado de autoria são independentes. Fontes em dia não significam prova registrada.",
+    "O nível de autoridade e o estado de autoria são independentes. Fontes em dia não significam prova registrada. O arquivo atual pode ser diferente da fonte registrada.",
   "orchestra.atlas.workspace.selectedObject": "Em inspeção",
   "orchestra.atlas.workspace.targetSelection": "Escolha do alvo",
   "orchestra.atlas.workspace.targetUnchanged": "Um alvo escolhido permanece selecionado durante a exploração. Sem uma escolha, o alvo acompanha a área atual. Uma prévia existente mantém o alvo de origem.",
