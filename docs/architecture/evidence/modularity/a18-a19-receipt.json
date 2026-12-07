@@ -1,0 +1,1537 @@
+{
+  "version": 1,
+  "kind": "A18-A19 source-bound qualification receipt",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceReviewBaseline": "14f6dab46e84738b6bc2a8d2f5dd89d2c2337f81",
+  "target": "d7faf0c8f69a13691c105ff01006896fee21e588",
+  "targetTree": "d773df084c17d34d6a430df9d70a2487c7b73b40",
+  "frozenContract": {
+    "commit": "a48c76de59baac9c854e93c29c4c875378be3bd6",
+    "tree": "1162ec545a91205327176b00d71b269a6e5bbe0b",
+    "blob": "a1a06286e537b920035b011f40140d9d267ed052"
+  },
+  "changes": [
+    {
+      "slice": "A18",
+      "pr": 1913,
+      "commit": "7ca74be70d58ae358775a8d47161b0d9d600948b",
+      "tree": "d5e21ee8626c0aac8ff28266cb74a95aa1b662f4",
+      "paths": 7,
+      "literalReplacements": 9,
+      "ledgerEntriesRemoved": 7
+    },
+    {
+      "slice": "A19",
+      "pr": 1914,
+      "commit": "67c1269fbb183e4efaaf771f92364df92545432c",
+      "tree": "09f5c9d6410188426aaf11a4ef6024e2da96a60d",
+      "paths": 3,
+      "nonblankLines": {
+        "moneyBefore": 637,
+        "moneyAfter": 434,
+        "decision": 178,
+        "sheet": 31,
+        "totalBefore": 637,
+        "totalAfter": 643
+      }
+    }
+  ],
+  "productCandidate": "67c1269fbb183e4efaaf771f92364df92545432c",
+  "productTree": "09f5c9d6410188426aaf11a4ef6024e2da96a60d",
+  "publishedSourceReadbacks": [
+    {
+      "path": "packages/app-shell/test-browser/lean-tool-preservation.test.ts",
+      "sha": "11d3a552bab784393033bb0d922717030d2711cd",
+      "byteExact": true
+    },
+    {
+      "path": "packages/app-shell/test-browser/prompt-attachments.test.ts",
+      "sha": "303763d62d031c1a8681fb05dc7842236f97bf15",
+      "byteExact": true
+    },
+    {
+      "path": "packages/client/test/actions-transfer-download.test.ts",
+      "sha": "2bacc7c21344a4eaf4360dc9e341d80db251c301",
+      "byteExact": true
+    },
+    {
+      "path": "packages/client/test/actions-transfer-fixture.ts",
+      "sha": "a054c5864843a8c864eb78d6c6380b2cfaee2559",
+      "byteExact": true
+    },
+    {
+      "path": "packages/client/test/actions-transfer-upload.test.ts",
+      "sha": "9e27bbe5b279be6dad3a010924b3c8bac8bb9c87",
+      "byteExact": true
+    },
+    {
+      "path": "packages/server/test/actions-http-fixture.ts",
+      "sha": "73546cc757591279f9d573cee6d11eaa93235a6d",
+      "byteExact": true
+    },
+    {
+      "path": "script/boundary-ledger.json",
+      "sha": "016021dd2ff10a2dd2cb90c47aa8df6f7d8210df",
+      "byteExact": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/board/decision-panel.tsx",
+      "sha": "9402a3634d54febda6e7b7cdfc1ee1b91ed22583",
+      "byteExact": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/board/money.tsx",
+      "sha": "0d0c655e9ceb50966eb56a76ee3b8dfb112fdf57",
+      "byteExact": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/board/sheet.tsx",
+      "sha": "872c404bb30ea19b67ecf28c90af3a026cf8cce3",
+      "byteExact": true
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/frangonildo_github",
+    "sourceVerdict": "approved-source-only",
+    "files": [
+      {
+        "path": "source-review-a18.json",
+        "sha256": "18d56d18155659fe9e047fa44652eb617ca69c630a1ac840bd104c3b94d60fe6"
+      },
+      {
+        "path": "source-review-a19.json",
+        "sha256": "9fb273f3a90f9da385dec4e858b3fcbe24d37ff7b1901001d8437b0c79696841"
+      }
+    ],
+    "runtimeReadbacks": [
+      {
+        "reviewer": "/root/review_a15",
+        "runs": [
+          47849872662,
+          47849870384
+        ],
+        "scope": "Full Client and Server logs, exact source/request, per-file counts and actual native-control verdict."
+      },
+      {
+        "reviewer": "/root/review_board",
+        "runs": [
+          47849876941
+        ],
+        "scope": "Full App log, exact source/request, nested results and actual native-control verdicts."
+      },
+      {
+        "reviewer": "/root/frangonildo_github",
+        "runs": [
+          47849238600
+        ],
+        "scope": "Full recovery log, exact composition, reader classification, eight command receipts and source/artifact invariance."
+      }
+    ]
+  },
+  "qualificationPending": false,
+  "qualification": {
+    "initialGateFailure": {
+      "runId": 47847694939,
+      "jobId": 146727757332,
+      "conclusion": "failure",
+      "reason": "The initial literal basename inventory treated the retained Core assembly ledger row as an additional runtime consumer; only verified target fetch ran before the assertion.",
+      "events": [
+        {
+          "event": "modular-gates-start",
+          "head": "d13bed199becaf55e7966bdad7ec6944cb3710fa",
+          "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+          "parentTree": "09f5c9d6410188426aaf11a4ef6024e2da96a60d",
+          "snapshotTree": "b67d2fb0a54bf4b98f7345be5564ba8bd834ccaf",
+          "expectedTarget": "d7faf0c8f69a13691c105ff01006896fee21e588",
+          "wrapper": "packages/script/test/modular-gate-qualification.test.ts",
+          "wrapperSha256": "bd57ba117e75b62b76cdfa4c97cc9e3594ac8702e8b4c8dced03936a5014e6da",
+          "request": {
+            "package": "script",
+            "directory": "packages/script",
+            "runner": "bun",
+            "args": [
+              "test/modular-gate-qualification.test.ts",
+              "--timeout",
+              "840000"
+            ],
+            "env": {}
+          },
+          "requestSha256": "f443b66b0f2639c006a1eca1c2fc18161063ed73de4a7a092c13c797857d8d68",
+          "deltaSha256": "3e51a6072fdc2f7a846b39339f2c03ad956609b53aa6daae01f1e92321142251",
+          "bunVersion": "1.3.14",
+          "platform": "linux",
+          "arch": "x64",
+          "ignoredExclusions": [
+            "**/node_modules/**"
+          ],
+          "before": {
+            "trackedDiffBytes": 0,
+            "trackedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "visibleUntracked": [
+              {
+                "path": "test-ci-evidence/request.json",
+                "mode": 33188,
+                "size": 239,
+                "kind": "file",
+                "sha256": "ba52891a82b481a74ce4f26a0a173afbcdb867a9bd8bccf989cc73baae431ccd"
+              }
+            ],
+            "artifactCount": 22,
+            "artifactCommitment": {
+              "encoding": "SHA-256 of JSON.stringify(path-sorted entries: path,mode,size,kind,sha256)",
+              "sha256": "777bee6f96cddf7e36637026b5d37f519fea407d6ef3cd8994564f2411225f27"
+            }
+          },
+          "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47847694939"
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "fetch-target",
+          "argv": [
+            "git",
+            "fetch",
+            "--no-tags",
+            "origin",
+            "+dev:refs/remotes/origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T14:57:51.910Z",
+          "timeoutMs": 90000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "fetch-target",
+          "argv": [
+            "git",
+            "fetch",
+            "--no-tags",
+            "origin",
+            "+dev:refs/remotes/origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T14:57:51.910Z",
+          "endedAt": "2026-12-07T14:57:52.196Z",
+          "timeoutMs": 90000,
+          "elapsedMs": 286,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {}
+        },
+        {
+          "event": "modular-gates-base",
+          "ref": "origin/dev",
+          "sha": "d7faf0c8f69a13691c105ff01006896fee21e588",
+          "mergeBase": "d7faf0c8f69a13691c105ff01006896fee21e588",
+          "policy": {
+            "script/godfile.ts": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+            "godfile-waivers.json": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+            "script/spawn-allowlist.json": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+            "script/guards": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+            "package.json": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0"
+          }
+        },
+        {
+          "event": "modular-gates-finish",
+          "head": "d13bed199becaf55e7966bdad7ec6944cb3710fa",
+          "tree": "b67d2fb0a54bf4b98f7345be5564ba8bd834ccaf",
+          "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+          "deltaSha256": "3e51a6072fdc2f7a846b39339f2c03ad956609b53aa6daae01f1e92321142251",
+          "after": {
+            "trackedDiffBytes": 0,
+            "trackedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "visibleUntracked": [
+              {
+                "path": "test-ci-evidence/request.json",
+                "mode": 33188,
+                "size": 239,
+                "kind": "file",
+                "sha256": "ba52891a82b481a74ce4f26a0a173afbcdb867a9bd8bccf989cc73baae431ccd"
+              }
+            ],
+            "artifactCount": 22,
+            "artifactCommitment": {
+              "encoding": "SHA-256 of JSON.stringify(path-sorted entries: path,mode,size,kind,sha256)",
+              "sha256": "777bee6f96cddf7e36637026b5d37f519fea407d6ef3cd8994564f2411225f27"
+            }
+          },
+          "artifactsChanged": [],
+          "receipts": [
+            {
+              "id": "fetch-target",
+              "argv": [
+                "git",
+                "fetch",
+                "--no-tags",
+                "origin",
+                "+dev:refs/remotes/origin/dev"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T14:57:51.910Z",
+              "endedAt": "2026-12-07T14:57:52.196Z",
+              "timeoutMs": 90000,
+              "elapsedMs": 286,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 0,
+              "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderrBytes": 0,
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "evidence": {}
+            }
+          ]
+        }
+      ],
+      "correction": {
+        "scope": "snapshot-only strict classification; product unchanged",
+        "sha256": "7dab30825be126612a3b01dfaf2fc526ef6e110226e801e80fe1d503c1d508aa",
+        "reviewer": "/root/frangonildo_github",
+        "approval": "Source delta approved independently; subsequent recovery completed successfully."
+      }
+    },
+    "recoveryGates": {
+      "runId": 47849238600,
+      "jobId": 146733191656,
+      "snapshot": "e93a29f6b30088134e05d7c2dee464831459fe58",
+      "conclusion": "success",
+      "events": [
+        {
+          "event": "modular-gates-start",
+          "head": "e93a29f6b30088134e05d7c2dee464831459fe58",
+          "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+          "parentTree": "09f5c9d6410188426aaf11a4ef6024e2da96a60d",
+          "snapshotTree": "acf6e72695ef39958045d5a536219922f8e5f8ac",
+          "expectedTarget": "d7faf0c8f69a13691c105ff01006896fee21e588",
+          "wrapper": "packages/script/test/modular-gate-qualification.test.ts",
+          "wrapperSha256": "7dab30825be126612a3b01dfaf2fc526ef6e110226e801e80fe1d503c1d508aa",
+          "request": {
+            "package": "script",
+            "directory": "packages/script",
+            "runner": "bun",
+            "args": [
+              "test/modular-gate-qualification.test.ts",
+              "--timeout",
+              "840000"
+            ],
+            "env": {}
+          },
+          "requestSha256": "f443b66b0f2639c006a1eca1c2fc18161063ed73de4a7a092c13c797857d8d68",
+          "deltaSha256": "e15e010712a46eac92ef4fb10a2801288a5e07fe044ac64fbddd8ffcc4eaf2df",
+          "bunVersion": "1.3.14",
+          "platform": "linux",
+          "arch": "x64",
+          "ignoredExclusions": [
+            "**/node_modules/**"
+          ],
+          "before": {
+            "trackedDiffBytes": 0,
+            "trackedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "visibleUntracked": [
+              {
+                "path": "test-ci-evidence/request.json",
+                "mode": 33188,
+                "size": 239,
+                "kind": "file",
+                "sha256": "1b651ca4128d7b0c1eaeeebd4b3100db91bf5f18804606814761ec9ec8554061"
+              }
+            ],
+            "artifactCount": 22,
+            "artifactCommitment": {
+              "encoding": "SHA-256 of JSON.stringify(path-sorted entries: path,mode,size,kind,sha256)",
+              "sha256": "8414422a612ed0f79f31e069ff59bfb9830f72bc4101e15787973096ae573e33"
+            }
+          },
+          "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849238600"
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "fetch-target",
+          "argv": [
+            "git",
+            "fetch",
+            "--no-tags",
+            "origin",
+            "+dev:refs/remotes/origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:12.054Z",
+          "timeoutMs": 90000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "fetch-target",
+          "argv": [
+            "git",
+            "fetch",
+            "--no-tags",
+            "origin",
+            "+dev:refs/remotes/origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:12.054Z",
+          "endedAt": "2026-12-07T15:05:12.383Z",
+          "timeoutMs": 90000,
+          "elapsedMs": 329,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {}
+        },
+        {
+          "event": "modular-gates-base",
+          "ref": "origin/dev",
+          "sha": "d7faf0c8f69a13691c105ff01006896fee21e588",
+          "mergeBase": "d7faf0c8f69a13691c105ff01006896fee21e588",
+          "policy": {
+            "script/godfile.ts": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+            "godfile-waivers.json": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+            "script/spawn-allowlist.json": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+            "script/guards": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+            "package.json": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0"
+          }
+        },
+        {
+          "event": "a18-reader-closure",
+          "candidate": "67c1269fbb183e4efaaf771f92364df92545432c",
+          "target": "d7faf0c8f69a13691c105ff01006896fee21e588",
+          "scope": "literal basename references in nine operational roots",
+          "references": [
+            "packages/server/test/actions-gitlab-dispatch-http.test.ts",
+            "packages/server/test/actions-http.test.ts",
+            "packages/server/test/actions-resource-query.test.ts",
+            "packages/server/test/actions-run-rename-http.test.ts",
+            "packages/server/test/actions-workflow-dispatch-http.test.ts",
+            "script/boundary-ledger.json"
+          ],
+          "paths": [
+            "packages/server/test/actions-gitlab-dispatch-http.test.ts",
+            "packages/server/test/actions-http.test.ts",
+            "packages/server/test/actions-resource-query.test.ts",
+            "packages/server/test/actions-run-rename-http.test.ts",
+            "packages/server/test/actions-workflow-dispatch-http.test.ts"
+          ],
+          "metadata": [
+            {
+              "path": "script/boundary-ledger.json",
+              "blob": "016021dd2ff10a2dd2cb90c47aa8df6f7d8210df",
+              "kind": "preserved boundary debt metadata",
+              "entries": [
+                {
+                  "rule": "R5",
+                  "file": "packages/server/test/actions-http-fixture.ts",
+                  "specifier": "../../core/test/actions/assembly-fixture",
+                  "reason": "D8: relative import across a package root; retargets are deferred"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "module-boundaries",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:boundaries",
+            "--base",
+            "origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:12.650Z",
+          "timeoutMs": 120000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "module-boundaries",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:boundaries",
+            "--base",
+            "origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:12.650Z",
+          "endedAt": "2026-12-07T15:05:21.966Z",
+          "timeoutMs": 120000,
+          "elapsedMs": 9316,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 723,
+          "stdoutSha256": "064086fbac513879feda2d9e6af0a42e77029cb8a883d62a4f7715d4c6ae49ff",
+          "stderrBytes": 62,
+          "stderrSha256": "30516ad050e4a99a025a85d27dce8bef4d613beba4b6acb7a7d792991a2ee94c",
+          "evidence": {
+            "metrics": {
+              "parsed": 6894,
+              "edges": 6947,
+              "violations": 61,
+              "ledgered": 61,
+              "added": 0,
+              "stale": 0,
+              "limits": [
+                {
+                  "path": "packages/core/src/config/plugin/external.ts",
+                  "offset": 1508
+                },
+                {
+                  "path": "packages/core/src/plugin/provider/dynamic.ts",
+                  "offset": 730
+                },
+                {
+                  "path": "packages/core/src/plugin/provider/sap-ai-core.ts",
+                  "offset": 1080
+                }
+              ],
+              "dynamicCyclesQualified": false
+            }
+          }
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "godfile",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:godfile",
+            "--base",
+            "origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:21.966Z",
+          "timeoutMs": 120000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "godfile",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:godfile",
+            "--base",
+            "origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:21.966Z",
+          "endedAt": "2026-12-07T15:05:23.039Z",
+          "timeoutMs": 120000,
+          "elapsedMs": 1073,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 35767,
+          "stdoutSha256": "a88a4427c9142a3e1230df91c1fe66dd20665e5754c129f0ade44cb4e16b5d85",
+          "stderrBytes": 46,
+          "stderrSha256": "424f03d06fca59b2d8420b24857fe83b16dfa136faab7e642522974921c050be",
+          "evidence": {
+            "metrics": {
+              "sources": 7030,
+              "warnings": 380,
+              "errors": 0,
+              "targetLoc": 500,
+              "hardLimitLoc": 750
+            }
+          }
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "spawn-imports",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:spawn-imports"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:23.040Z",
+          "timeoutMs": 60000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "spawn-imports",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:spawn-imports"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:23.040Z",
+          "endedAt": "2026-12-07T15:05:23.537Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 497,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 57,
+          "stdoutSha256": "f149c930b7b4f1e3b875342dc6af51ac76d75210b10424b7aafdefe726938f51",
+          "stderrBytes": 40,
+          "stderrSha256": "93c3a6a51327618e53365784a68fa69d7a36625a7ddee4c6c3c685f33e9ef66f",
+          "evidence": {
+            "metrics": {
+              "files": 4653,
+              "allowlistedSites": 66
+            }
+          }
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "skill-inventory",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/skill-inventory.ts",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:23.537Z",
+          "timeoutMs": 60000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "skill-inventory",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/skill-inventory.ts",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:23.537Z",
+          "endedAt": "2026-12-07T15:05:23.589Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 52,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 59,
+          "stdoutSha256": "b22e45fcf83695173c85d553c4923c72c4c1e74fbcfcc7c90a673d7aa7890e8d",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {
+            "metrics": {
+              "files": 396,
+              "sourceGroups": 16
+            }
+          }
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "exports-schema",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/explicit-exports.ts",
+            "schema",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:23.589Z",
+          "timeoutMs": 60000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "exports-schema",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/explicit-exports.ts",
+            "schema",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:23.589Z",
+          "endedAt": "2026-12-07T15:05:24.425Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 836,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 37,
+          "stdoutSha256": "c863b70d2906585acd17f56ea7e66d2f1804426e74fec4871d8b2400818f53c2",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {
+            "metrics": {
+              "alias": "schema",
+              "explicit": true,
+              "writes": false
+            }
+          }
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "exports-protocol",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/explicit-exports.ts",
+            "protocol",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:24.425Z",
+          "timeoutMs": 60000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "exports-protocol",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/explicit-exports.ts",
+            "protocol",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:24.425Z",
+          "endedAt": "2026-12-07T15:05:25.239Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 814,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 39,
+          "stdoutSha256": "0fa65bfb662f283123466422326ca1c21d7bd194c9455cb87bf2d3c1b81e5d4f",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {
+            "metrics": {
+              "alias": "protocol",
+              "explicit": true,
+              "writes": false
+            }
+          }
+        },
+        {
+          "event": "modular-gates-command-start",
+          "id": "guards",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:guards",
+            "--base",
+            "origin/dev",
+            "--json"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:25.240Z",
+          "timeoutMs": 60000
+        },
+        {
+          "event": "modular-gates-command",
+          "id": "guards",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:guards",
+            "--base",
+            "origin/dev",
+            "--json"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T15:05:25.240Z",
+          "endedAt": "2026-12-07T15:05:25.428Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 188,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 154,
+          "stdoutSha256": "a20dac1778e50a3855c8fab7d3a2df13153183af7c61e49a3978a4a9f336f8a4",
+          "stderrBytes": 56,
+          "stderrSha256": "32aa5cf5061a7908ccfbeb5ede8e9092d9c98fd6b745c5c0983525000968002b",
+          "evidence": {
+            "metrics": {
+              "base": "d7faf0c8f69a13691c105ff01006896fee21e588",
+              "bootstrap": false,
+              "rules": 78,
+              "files": 14,
+              "findings": [],
+              "errors": [],
+              "approved": [],
+              "touchesGuards": false
+            }
+          }
+        },
+        {
+          "event": "modular-gates-finish",
+          "head": "e93a29f6b30088134e05d7c2dee464831459fe58",
+          "tree": "acf6e72695ef39958045d5a536219922f8e5f8ac",
+          "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+          "deltaSha256": "e15e010712a46eac92ef4fb10a2801288a5e07fe044ac64fbddd8ffcc4eaf2df",
+          "after": {
+            "trackedDiffBytes": 0,
+            "trackedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "visibleUntracked": [
+              {
+                "path": "test-ci-evidence/request.json",
+                "mode": 33188,
+                "size": 239,
+                "kind": "file",
+                "sha256": "1b651ca4128d7b0c1eaeeebd4b3100db91bf5f18804606814761ec9ec8554061"
+              }
+            ],
+            "artifactCount": 22,
+            "artifactCommitment": {
+              "encoding": "SHA-256 of JSON.stringify(path-sorted entries: path,mode,size,kind,sha256)",
+              "sha256": "8414422a612ed0f79f31e069ff59bfb9830f72bc4101e15787973096ae573e33"
+            }
+          },
+          "artifactsChanged": [],
+          "receipts": [
+            {
+              "id": "fetch-target",
+              "argv": [
+                "git",
+                "fetch",
+                "--no-tags",
+                "origin",
+                "+dev:refs/remotes/origin/dev"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:12.054Z",
+              "endedAt": "2026-12-07T15:05:12.383Z",
+              "timeoutMs": 90000,
+              "elapsedMs": 329,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 0,
+              "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderrBytes": 0,
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "evidence": {}
+            },
+            {
+              "id": "module-boundaries",
+              "argv": [
+                "/home/runner/.bun/bin/bun",
+                "run",
+                "check:boundaries",
+                "--base",
+                "origin/dev"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:12.650Z",
+              "endedAt": "2026-12-07T15:05:21.966Z",
+              "timeoutMs": 120000,
+              "elapsedMs": 9316,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 723,
+              "stdoutSha256": "064086fbac513879feda2d9e6af0a42e77029cb8a883d62a4f7715d4c6ae49ff",
+              "stderrBytes": 62,
+              "stderrSha256": "30516ad050e4a99a025a85d27dce8bef4d613beba4b6acb7a7d792991a2ee94c",
+              "evidence": {
+                "metrics": {
+                  "parsed": 6894,
+                  "edges": 6947,
+                  "violations": 61,
+                  "ledgered": 61,
+                  "added": 0,
+                  "stale": 0,
+                  "limits": [
+                    {
+                      "path": "packages/core/src/config/plugin/external.ts",
+                      "offset": 1508
+                    },
+                    {
+                      "path": "packages/core/src/plugin/provider/dynamic.ts",
+                      "offset": 730
+                    },
+                    {
+                      "path": "packages/core/src/plugin/provider/sap-ai-core.ts",
+                      "offset": 1080
+                    }
+                  ],
+                  "dynamicCyclesQualified": false
+                }
+              }
+            },
+            {
+              "id": "godfile",
+              "argv": [
+                "/home/runner/.bun/bin/bun",
+                "run",
+                "check:godfile",
+                "--base",
+                "origin/dev"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:21.966Z",
+              "endedAt": "2026-12-07T15:05:23.039Z",
+              "timeoutMs": 120000,
+              "elapsedMs": 1073,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 35767,
+              "stdoutSha256": "a88a4427c9142a3e1230df91c1fe66dd20665e5754c129f0ade44cb4e16b5d85",
+              "stderrBytes": 46,
+              "stderrSha256": "424f03d06fca59b2d8420b24857fe83b16dfa136faab7e642522974921c050be",
+              "evidence": {
+                "metrics": {
+                  "sources": 7030,
+                  "warnings": 380,
+                  "errors": 0,
+                  "targetLoc": 500,
+                  "hardLimitLoc": 750
+                }
+              }
+            },
+            {
+              "id": "spawn-imports",
+              "argv": [
+                "/home/runner/.bun/bin/bun",
+                "run",
+                "check:spawn-imports"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:23.040Z",
+              "endedAt": "2026-12-07T15:05:23.537Z",
+              "timeoutMs": 60000,
+              "elapsedMs": 497,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 57,
+              "stdoutSha256": "f149c930b7b4f1e3b875342dc6af51ac76d75210b10424b7aafdefe726938f51",
+              "stderrBytes": 40,
+              "stderrSha256": "93c3a6a51327618e53365784a68fa69d7a36625a7ddee4c6c3c685f33e9ef66f",
+              "evidence": {
+                "metrics": {
+                  "files": 4653,
+                  "allowlistedSites": 66
+                }
+              }
+            },
+            {
+              "id": "skill-inventory",
+              "argv": [
+                "/home/runner/.bun/bin/bun",
+                "script/skill-inventory.ts",
+                "--check"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:23.537Z",
+              "endedAt": "2026-12-07T15:05:23.589Z",
+              "timeoutMs": 60000,
+              "elapsedMs": 52,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 59,
+              "stdoutSha256": "b22e45fcf83695173c85d553c4923c72c4c1e74fbcfcc7c90a673d7aa7890e8d",
+              "stderrBytes": 0,
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "evidence": {
+                "metrics": {
+                  "files": 396,
+                  "sourceGroups": 16
+                }
+              }
+            },
+            {
+              "id": "exports-schema",
+              "argv": [
+                "/home/runner/.bun/bin/bun",
+                "script/explicit-exports.ts",
+                "schema",
+                "--check"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:23.589Z",
+              "endedAt": "2026-12-07T15:05:24.425Z",
+              "timeoutMs": 60000,
+              "elapsedMs": 836,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 37,
+              "stdoutSha256": "c863b70d2906585acd17f56ea7e66d2f1804426e74fec4871d8b2400818f53c2",
+              "stderrBytes": 0,
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "evidence": {
+                "metrics": {
+                  "alias": "schema",
+                  "explicit": true,
+                  "writes": false
+                }
+              }
+            },
+            {
+              "id": "exports-protocol",
+              "argv": [
+                "/home/runner/.bun/bin/bun",
+                "script/explicit-exports.ts",
+                "protocol",
+                "--check"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:24.425Z",
+              "endedAt": "2026-12-07T15:05:25.239Z",
+              "timeoutMs": 60000,
+              "elapsedMs": 814,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 39,
+              "stdoutSha256": "0fa65bfb662f283123466422326ca1c21d7bd194c9455cb87bf2d3c1b81e5d4f",
+              "stderrBytes": 0,
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "evidence": {
+                "metrics": {
+                  "alias": "protocol",
+                  "explicit": true,
+                  "writes": false
+                }
+              }
+            },
+            {
+              "id": "guards",
+              "argv": [
+                "/home/runner/.bun/bin/bun",
+                "run",
+                "check:guards",
+                "--base",
+                "origin/dev",
+                "--json"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+              "startedAt": "2026-12-07T15:05:25.240Z",
+              "endedAt": "2026-12-07T15:05:25.428Z",
+              "timeoutMs": 60000,
+              "elapsedMs": 188,
+              "exitCode": 0,
+              "status": "pass",
+              "stdoutBytes": 154,
+              "stdoutSha256": "a20dac1778e50a3855c8fab7d3a2df13153183af7c61e49a3978a4a9f336f8a4",
+              "stderrBytes": 56,
+              "stderrSha256": "32aa5cf5061a7908ccfbeb5ede8e9092d9c98fd6b745c5c0983525000968002b",
+              "evidence": {
+                "metrics": {
+                  "base": "d7faf0c8f69a13691c105ff01006896fee21e588",
+                  "bootstrap": false,
+                  "rules": 78,
+                  "files": 14,
+                  "findings": [],
+                  "errors": [],
+                  "approved": [],
+                  "touchesGuards": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "types": {
+      "runId": 47847731121,
+      "jobId": 146727886809,
+      "snapshot": "913334cf346c2ce4604c170b3399614c80ef22c0",
+      "conclusion": "success",
+      "events": [
+        {
+          "event": "modular-types-start",
+          "head": "913334cf346c2ce4604c170b3399614c80ef22c0",
+          "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+          "productTree": "09f5c9d6410188426aaf11a4ef6024e2da96a60d",
+          "snapshotTree": "3838b013f2f5520e1ce0602a92b220ea39430b77",
+          "request": {
+            "package": "script",
+            "directory": "packages/script",
+            "runner": "bun",
+            "args": [
+              "./test/modular-type-qualification.test.ts",
+              "--timeout",
+              "1740000"
+            ],
+            "env": {}
+          },
+          "requestSha256": "457b7306d0a89ee8c50758aeccc278b914f082b44dd778c4016e0bbffac5dccf",
+          "wrapper": "packages/script/test/modular-type-qualification.test.ts",
+          "wrapperSha256": "9ca6c35237e392c3b58b0a329aa8324bc9a256d14950924902279ccaa3b36b4b",
+          "deltaSha256": "d1835f00fe5a000bfdc1ccb2fe1684b493d33e837c478319a6e7870f32fafa43",
+          "deltaEncoding": "SHA-256 of trimmed git diff output",
+          "directories": [
+            "packages/client",
+            "packages/server",
+            "packages/app-shell"
+          ],
+          "bunVersion": "1.3.14",
+          "platform": "linux",
+          "arch": "x64",
+          "trackedSourceClean": true,
+          "untrackedArtifactsInspected": false
+        },
+        {
+          "event": "modular-types-finish",
+          "candidate": "67c1269fbb183e4efaaf771f92364df92545432c",
+          "productTree": "09f5c9d6410188426aaf11a4ef6024e2da96a60d",
+          "snapshotTree": "3838b013f2f5520e1ce0602a92b220ea39430b77",
+          "after": {
+            "head": "913334cf346c2ce4604c170b3399614c80ef22c0",
+            "tree": "3838b013f2f5520e1ce0602a92b220ea39430b77",
+            "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+            "trackedDiff": "",
+            "deltaSha256": "d1835f00fe5a000bfdc1ccb2fe1684b493d33e837c478319a6e7870f32fafa43"
+          },
+          "receipts": [
+            {
+              "directory": "packages/client",
+              "argv": [
+                "timeout",
+                "--signal=TERM",
+                "--kill-after=10s",
+                "240s",
+                "/home/runner/.bun/bin/bun",
+                "typecheck"
+              ],
+              "exitCode": 0,
+              "elapsedMs": 6235,
+              "startedAt": "2026-12-07T14:57:37.293Z",
+              "endedAt": "2026-12-07T14:57:43.528Z",
+              "timeoutMs": 240000,
+              "status": "pass",
+              "stdoutBytes": 0,
+              "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderrBytes": 16,
+              "stderrSha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+            },
+            {
+              "directory": "packages/server",
+              "argv": [
+                "timeout",
+                "--signal=TERM",
+                "--kill-after=10s",
+                "240s",
+                "/home/runner/.bun/bin/bun",
+                "typecheck"
+              ],
+              "exitCode": 0,
+              "elapsedMs": 29487,
+              "startedAt": "2026-12-07T14:57:43.529Z",
+              "endedAt": "2026-12-07T14:58:13.016Z",
+              "timeoutMs": 240000,
+              "status": "pass",
+              "stdoutBytes": 0,
+              "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderrBytes": 16,
+              "stderrSha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+            },
+            {
+              "directory": "packages/app-shell",
+              "argv": [
+                "timeout",
+                "--signal=TERM",
+                "--kill-after=10s",
+                "240s",
+                "/home/runner/.bun/bin/bun",
+                "typecheck"
+              ],
+              "exitCode": 0,
+              "elapsedMs": 38362,
+              "startedAt": "2026-12-07T14:58:13.016Z",
+              "endedAt": "2026-12-07T14:58:51.378Z",
+              "timeoutMs": 240000,
+              "status": "pass",
+              "stdoutBytes": 0,
+              "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderrBytes": 63,
+              "stderrSha256": "fe1eb7a8a82996f06851ad529892fb4341539dcd0e8c51adc9ff1960360cb76c"
+            }
+          ],
+          "untrackedArtifactsInspected": false
+        }
+      ],
+      "receipts": [
+        {
+          "directory": "packages/client",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 6235,
+          "startedAt": "2026-12-07T14:57:37.293Z",
+          "endedAt": "2026-12-07T14:57:43.528Z",
+          "timeoutMs": 240000,
+          "status": "pass",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderrBytes": 16,
+          "stderrSha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+        },
+        {
+          "directory": "packages/server",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 29487,
+          "startedAt": "2026-12-07T14:57:43.529Z",
+          "endedAt": "2026-12-07T14:58:13.016Z",
+          "timeoutMs": 240000,
+          "status": "pass",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderrBytes": 16,
+          "stderrSha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+        },
+        {
+          "directory": "packages/app-shell",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 38362,
+          "startedAt": "2026-12-07T14:58:13.016Z",
+          "endedAt": "2026-12-07T14:58:51.378Z",
+          "timeoutMs": 240000,
+          "status": "pass",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderrBytes": 63,
+          "stderrSha256": "fe1eb7a8a82996f06851ad529892fb4341539dcd0e8c51adc9ff1960360cb76c"
+        }
+      ]
+    },
+    "runtimePending": false,
+    "runtime": {
+      "client": {
+        "tree": "489df69f49842e375df8aa5860b6f6e4f588d0fe",
+        "sha": "51c513dfb1ed4f63de7154073e76c0dae5b61528",
+        "request": {
+          "package": "client",
+          "directory": "packages/client",
+          "runner": "bun",
+          "args": [
+            "./test/actions-transfer-download.test.ts",
+            "./test/actions-transfer-upload.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "dispatched": true,
+        "readback": {
+          "commit": {
+            "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+            "tree": "489df69f49842e375df8aa5860b6f6e4f588d0fe"
+          },
+          "delta": {
+            "paths": [
+              ".ci-run.json"
+            ],
+            "status": "added"
+          },
+          "request": {
+            "requestBlob": "656bd2ea78d91dc47abad090d85292048006bab4",
+            "exactCanonicalBytes": true
+          }
+        },
+        "branch": "ci-run-linux-mod18client",
+        "runId": 47849872662,
+        "run": {
+          "id": 47849872662,
+          "name": "test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 10065,
+          "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47849872662/jobs",
+          "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47849872662/logs",
+          "workflow_id": 375813162
+        },
+        "jobId": 146735402927,
+        "outer": {
+          "passed": 23,
+          "failed": 0,
+          "files": 2,
+          "expectCalls": 148
+        },
+        "children": [],
+        "omni": {
+          "preloadEnabled": false,
+          "verdict": null,
+          "claim": "Client's unchanged preload list contains only test-guard; no Omni control coverage claimed."
+        },
+        "conclusion": "success",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849872662/job/146735402927",
+        "bunVersion": "1.3.14",
+        "platform": "linux",
+        "arch": "x64",
+        "perFile": [
+          {
+            "file": "test/actions-transfer-download.test.ts",
+            "passed": 5
+          },
+          {
+            "file": "test/actions-transfer-upload.test.ts",
+            "passed": 18
+          }
+        ]
+      },
+      "server": {
+        "tree": "cd2dad130a65d51a37b1332071a64d6f71c6f721",
+        "sha": "25c448f2bd94c991216af70a42e1359261cda94e",
+        "request": {
+          "package": "server",
+          "directory": "packages/server",
+          "runner": "bun",
+          "args": [
+            "./test/actions-gitlab-dispatch-http.test.ts",
+            "./test/actions-http.test.ts",
+            "./test/actions-resource-query.test.ts",
+            "./test/actions-run-rename-http.test.ts",
+            "./test/actions-workflow-dispatch-http.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "dispatched": true,
+        "readback": {
+          "commit": {
+            "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+            "tree": "cd2dad130a65d51a37b1332071a64d6f71c6f721"
+          },
+          "delta": {
+            "paths": [
+              ".ci-run.json"
+            ],
+            "status": "added"
+          },
+          "request": {
+            "requestBlob": "da12a21e11b01e76ff6d5d1a7ebc0fee04d813cb",
+            "exactCanonicalBytes": true
+          }
+        },
+        "branch": "ci-run-linux-mod18server",
+        "runId": 47849870384,
+        "run": {
+          "id": 47849870384,
+          "name": "test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 10064,
+          "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47849870384/jobs",
+          "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47849870384/logs",
+          "workflow_id": 375813162
+        },
+        "jobId": 146735390877,
+        "outer": {
+          "passed": 23,
+          "failed": 0,
+          "files": 5,
+          "expectCalls": 950
+        },
+        "children": [],
+        "omni": {
+          "preloadEnabled": true,
+          "verdict": "pass",
+          "declaringTests": 23,
+          "spawns": 528,
+          "delegated": 0
+        },
+        "conclusion": "success",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849870384/job/146735390877",
+        "bunVersion": "1.3.14",
+        "platform": "linux",
+        "arch": "x64",
+        "perFile": [
+          {
+            "file": "test/actions-gitlab-dispatch-http.test.ts",
+            "passed": 2
+          },
+          {
+            "file": "test/actions-http.test.ts",
+            "passed": 8
+          },
+          {
+            "file": "test/actions-resource-query.test.ts",
+            "passed": 10
+          },
+          {
+            "file": "test/actions-run-rename-http.test.ts",
+            "passed": 2
+          },
+          {
+            "file": "test/actions-workflow-dispatch-http.test.ts",
+            "passed": 1
+          }
+        ],
+        "expectedDiagnostics": "Two schema warnings arise from the existing invalid limit=not-a-number case, which passes with typed HTTP 400; no test failure."
+      },
+      "app": {
+        "tree": "ff8cd0ef36ed1166e51d3c2db0e040947367312b",
+        "sha": "4f870436106fa503bd0b7b2ccf26b1bc02d3a3fb",
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "runner": "bun",
+          "args": [
+            "./test-browser/board-money.test.ts",
+            "./test-browser/board.test.ts",
+            "./test-browser/lean-tool-preservation.test.ts",
+            "./test-browser/prompt-attachments.test.ts",
+            "--timeout",
+            "240000"
+          ],
+          "env": {}
+        },
+        "dispatched": true,
+        "readback": {
+          "commit": {
+            "parent": "67c1269fbb183e4efaaf771f92364df92545432c",
+            "tree": "ff8cd0ef36ed1166e51d3c2db0e040947367312b"
+          },
+          "delta": {
+            "paths": [
+              ".ci-run.json"
+            ],
+            "status": "added"
+          },
+          "request": {
+            "requestBlob": "7eaf7b205768c715b09f5ac17e865afae07e6eec",
+            "exactCanonicalBytes": true
+          }
+        },
+        "branch": "ci-run-linux-mod18app",
+        "runId": 47849876941,
+        "run": {
+          "id": 47849876941,
+          "name": "test-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 10066,
+          "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47849876941/jobs",
+          "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47849876941/logs",
+          "workflow_id": 375813162
+        },
+        "jobId": 146735414365,
+        "outer": {
+          "passed": 6,
+          "failed": 0,
+          "files": 4,
+          "expectCalls": 6
+        },
+        "children": [
+          {
+            "file": "test-browser/board-money.test.ts",
+            "passed": 6,
+            "failed": 0,
+            "expectCalls": 39
+          },
+          {
+            "file": "test-browser/board.test.ts",
+            "passed": 26,
+            "failed": 0,
+            "expectCalls": 190
+          },
+          {
+            "file": "test-browser/lean-tool-preservation.test.ts",
+            "case": "production wrapper benchmark",
+            "passed": 1,
+            "failed": 0,
+            "expectCalls": 32,
+            "filteredOut": 1
+          },
+          {
+            "file": "test-browser/lean-tool-preservation.test.ts",
+            "case": "rejected Lean wrapper removed preserves output and errors",
+            "passed": 1,
+            "failed": 0,
+            "expectCalls": 7,
+            "filteredOut": 1
+          }
+        ],
+        "directCases": [
+          {
+            "file": "test-browser/prompt-attachments.test.ts",
+            "passed": 2,
+            "failed": 0
+          }
+        ],
+        "omni": {
+          "preloadEnabled": true,
+          "verdict": "not applicable",
+          "declaringTests": 0,
+          "spawns": 0,
+          "delegated": 0,
+          "observedOuterIsolateVerdicts": 4
+        },
+        "counting": "The two Board and two Lean outer tests wrap subprocess cases; do not add those outer wrappers again to child results. Prompt's two direct cases are included in the six outer tests.",
+        "conclusion": "success",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849876941/job/146735414365",
+        "bunVersion": "1.3.14",
+        "platform": "linux",
+        "arch": "x64",
+        "expectedDiagnostics": "BoardRefusedError output belongs to passing negative cases. Existing Lean child name-filter exclusions are not newly added skips.",
+        "invocation": {
+          "flags": [
+            "--isolate",
+            "--conditions=browser"
+          ],
+          "explicitPreloads": [
+            "../../script/test-omni-control.ts",
+            "./happydom.ts"
+          ],
+          "timeoutMs": 240000
+        }
+      }
+    }
+  },
+  "typeCoverage": {
+    "canonicalCommandsOnly": true,
+    "client": {
+      "config": "packages/client/tsconfig.json",
+      "blob": "47fc90bc55b1aebbda678e68e5ba3970893dde1e",
+      "includes": [
+        "src"
+      ],
+      "changedTestsIncluded": false
+    },
+    "app": {
+      "config": "packages/app-shell/tsconfig.json",
+      "blob": "8604188dee0f1ce9978cae39366d1850f5e97e7f",
+      "e2eConfig": "packages/app-shell/e2e/tsconfig.json",
+      "e2eBlob": "8a79accf370a0ffd3531e16575ebefee0af53511",
+      "changedBrowserTestsIncluded": false
+    },
+    "promptAlias": {
+      "kind": "type-only",
+      "resolutionEvidence": "Existing package export maps to the same canonical types file; exact literal source reversal.",
+      "runtimeResolutionClaimed": false,
+      "canonicalTypecheckCoverageClaimed": false
+    },
+    "typeWrapper": {
+      "untrackedArtifactsInspected": false,
+      "trackedIdentityVerified": true
+    }
+  },
+  "limits": [
+    "No new full-suite pass; previous full-suite failures and nine legacy Atlas UI cases remain historical.",
+    "Linux source-component qualification only; no new Windows, macOS or installed Desktop journey.",
+    "No production performance improvement or total code-volume reduction claimed.",
+    "Runtime Dynamic R18 limits remain reported; no global dynamic acyclicity claim.",
+    "Board-money data-focus does not assert real scrolling or Sheet activeElement; literal source preservation covers the unchanged operations.",
+    "Client's root reexports the same Orchestra binding but also evaluates existing definition-only modules; identical module-evaluation graphs are not claimed.",
+    "Runtime test counts retain nested subprocess footers separately; wrappers are not added again to child cases.",
+    "Qualification wrappers and requests remain only in temporary snapshots; no policy, dependency, export, guard or generated-source change."
+  ],
+  "publication": {
+    "stage": "Product qualification complete; documentation-head gates and integration pending at this packet's creation.",
+    "evidenceWriteSet": [
+      "docs/architecture/evidence/modularity/qualification.md",
+      "docs/architecture/evidence/modularity/a18-a19-receipt.json",
+      "docs/architecture/evidence/modularity/source-review-a18.json",
+      "docs/architecture/evidence/modularity/source-review-a19.json"
+    ],
+    "finalReadbackLocation": [
+      "https://github.com/gustavomhss/hugr-orchestra/pull/1913",
+      "https://github.com/gustavomhss/hugr-orchestra/pull/1914"
+    ],
+    "avoidSelfReferentialEvidenceCommit": true
+  }
+}

@@ -179,3 +179,50 @@ The wrapper SHA-256 recorded in CI is `e95872c0f7edd50678403b6155f4cdafef955f781
 This packet adds evidence and documentation to the reviewed composition. At packet publication, final documentation-head checks and serial merges are pending. The four PRs will record their subsequent results with each actual head, base and source tree. Reversibility remains the normal revert of each independent change.
 
 The earlier full-suite result, nine legacy Atlas UI cases, installed-platform campaign and bounded performance observations above remain historical and separate. These focused tests, static source proofs and gates do not establish a new full-suite pass, global dynamic acyclicity, a performance improvement or installed-platform qualification.
+
+## A18–A19 — Public test contracts and Board decision ownership — 7 December 2026
+
+The [frozen contract](../../modularity-contracts.md#a18a19--public-test-consumers-and-board-decisions) was committed as `a48c76de59baac9c854e93c29c4c875378be3bd6` before implementation. The target is `d7faf0c8f69a13691c105ff01006896fee21e588`; all 22 paths inherited from the separately owned Atlas polishing PR #1912 remain intact. [A18 #1913](https://github.com/gustavomhss/hugr-orchestra/pull/1913) and [A19 #1914](https://github.com/gustavomhss/hugr-orchestra/pull/1914) are separate, independently reversible changes.
+
+### Source changes and independent review
+
+A18 uses already declared public package entries in six test/fixture files. Nine literal substitutions replace seven boundary identities; reversing them recovers the complete original files. Removing exactly seven obsolete R5 ledger rows leaves every other entry, order and byte intact. No test body, assertion, fixture behavior, package export, dependency or production source changes in A18.
+
+A19 moves the existing DecisionsPanel and shared Sheet into private siblings. The money entry directly reexports the same component function. Literal source comparison preserves all component bodies, four decision signals, reactive reads, requestAnimationFrame, Sheet onMount, callback order, markup, copy, callers and CSS. Money moves from 637 to 434 nonblank lines; the two leaves contain 178 and 31. Total source is 637 → 643 nonblank lines because of explicit imports and reexport. This changes presentation ownership; it does not establish less total code or better performance.
+
+The [A18 source review](source-review-a18.json) and [A19 source review](source-review-a19.json) retain their original static-review scope. The lead and another agent subsequently read all ten candidate blobs back from GitHub and matched them to those reviews. The [derived qualification receipt](a18-a19-receipt.json) binds those readbacks, exact requests, actual command exits, source identities and coverage limits. These are independent agent reviews, not fabricated formal GitHub approvals.
+
+### Actual Linux qualification
+
+The product supplying all focused tests and package types is `67c1269fbb183e4efaaf771f92364df92545432c`, tree `09f5c9d6410188426aaf11a4ef6024e2da96a60d`. Every qualification snapshot has that sole parent. Runtime snapshots add only the exact normalized `.ci-run.json`; types/gates additionally contain their declared temporary wrapper. No snapshot wrapper or request is included in the product.
+
+| Source-bound execution | Observed result |
+| --- | --- |
+| [Initial inventory, run 47847694939](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47847694939/job/146727757332), snapshot `d13bed199becaf55e7966bdad7ec6944cb3710fa` | FAIL retained: five runtime readers plus the ledger were initially treated as six readers; stopped before the seven repository checks. |
+| [Recovered inventory and gates, run 47849238600](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849238600/job/146733191656), snapshot `e93a29f6b30088134e05d7c2dee464831459fe58` | PASS: exact five-reader closure after explicit metadata classification; eight required receipts, all exit zero. |
+| [Package types, run 47847731121](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47847731121/job/146727886809), snapshot `913334cf346c2ce4604c170b3399614c80ef22c0` | Client, Server and App canonical package commands each exited zero. |
+| [Client transfer, run 47849872662](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849872662/job/146735402927), snapshot `51c513dfb1ed4f63de7154073e76c0dae5b61528` | 23 pass, zero fail, 148 assertions across the two requested files: five download and eighteen upload cases. Client's existing preload is test-guard only; no Omni verdict is emitted or claimed. |
+| [Server consumers, run 47849870384](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849870384/job/146735390877), snapshot `25c448f2bd94c991216af70a42e1359261cda94e` | 23 pass, zero fail, 950 assertions across all five consumers. Native control passed: 23 declaring tests, 528 Omni spawns, zero delegation. |
+| [App browser tests, run 47849876941](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47849876941/job/146735414365), snapshot `4f870436106fa503bd0b7b2ccf26b1bc02d3a3fb` | Outer footer: six pass, zero fail, four files. Child suites separately report six Board-money cases, 26 Board cases and two Lean runs of one case each, all zero fail. Prompt has two direct passing cases included in the outer six. Four Omni controls were not applicable: no declaring test, spawn or delegation. |
+
+### Inventory correction and unchanged repository rules
+
+The first inventory failed before the seven repository checks: its unclassified literal scan found the five expected Server tests plus the retained ledger reference. The verified target fetch was the only completed command. The failure remains recorded as a wrapper inventory error, not a successful gate or a demonstrated product-test failure.
+
+The independently reviewed recovery keeps the same nine operational roots. It requires exactly the five consumers plus `script/boundary-ledger.json`, fixes that ledger to blob `016021dd2ff10a2dd2cb90c47aa8df6f7d8210df`, and verifies its one literal occurrence and complete R5 row for `../../core/test/actions/assembly-fixture`. This is metadata for a current preserved debt. Only after this exact classification does the wrapper derive the five runtime consumers. Any other reference still fails; no directory exclusion, waiver or policy change was added. The recovered inventory completed before the three focused suites were dispatched.
+
+Recovery observed 6,894 parsed files, 6,947 cross-package edges and **61 ledgered debts (53 R5, eight R7), zero new and zero stale**. Godfile reported 7,030 source files, 380 existing warnings and zero errors with limits 500/750. Spawn imports reported 4,653 files and 66 allowlisted sites. Skills retained 396 tracked files in 16 groups. Complete Schema/Protocol export checks passed. Guards reported 78 rules and 14 snapshot paths, with findings, errors and approvals all empty. Three existing R18 dynamic-import limits remain explicit; this is not a global dynamic-acyclicity proof.
+
+All eight recovery command receipts, including target fetch, exited zero. Tracked source remained unchanged and all 22 observed untracked/ignored artifacts retained their identities during that gate run; node_modules is the declared exclusion. The type wrapper separately verifies tracked source, parent, tree and delta and explicitly does not inspect untracked artifacts.
+
+### Coverage and limits
+
+Client's canonical typecheck includes src only. App's canonical source/E2E typecheck configurations also exclude the changed Lean and Prompt browser tests. Therefore the three passing package commands are not represented as TypeScript coverage of those changed test files. Prompt's changed import is type-only and erased by Bun: its public-path equivalence is supported by the existing export-to-file mapping and exact source reversal, while its test execution covers the attachment helper's behavior.
+
+The Server suites exercise the public Client entry and the same exported Orchestra binding. That entry also evaluates existing function/class definitions; an identical evaluation graph to the old direct generated import is not claimed. Lean's value imports execute through the unchanged Solid DOM loader and preserved import order. Board mounts real components and a real Client over a loopback fixture, not a production backend. Board-money's decision case verifies the POST and selected option; it does not test an overturn refusal. Its data-focus assertion does not prove actual scrolling or Sheet activeElement. The unchanged focus/scroll operations are backed by literal source preservation.
+
+Nested subprocess results are reported separately from their outer wrappers. Existing negative cases and native controls retain the observed verdicts in the receipt. These runs do not establish a new whole-suite pass, installed Desktop journey, Windows/macOS qualification or production benchmark. Earlier full-suite failures, nine legacy Atlas UI cases and installed-platform work remain historical and separate.
+
+### Publication and integration
+
+This packet adds exactly four evidence/documentation paths to the tested product. Final documentation-head gates and serial integration are pending at packet creation. The PRs record their subsequent actual heads, checks, target readbacks, ordered merge parents and resulting trees, without introducing a self-referential evidence commit. Runtime/type receipts retain their actual product pin; a later documentation-only head is not renamed as an earlier test execution.
