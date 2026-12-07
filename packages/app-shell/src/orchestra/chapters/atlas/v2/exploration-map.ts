@@ -5,7 +5,7 @@ import { nudge, wheelFactor } from "../../../relay/geometry"
 import type { View } from "../../../relay/geometry"
 import { compareExplorerIdentity, nextExplorerNode } from "./exploration"
 import { EXPLORER_NODE_WIDTH, fitExplorerView, layoutExplorerNodes, readingExplorerView, zoomExplorerAt } from "./exploration-layout"
-import type { ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
+import type { ExplorerLayoutBand, ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
 import { selectExplorerWirePaths } from "./exploration-wire-budget"
 import { elementVerticalScale } from "./workspace-panel-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
@@ -42,6 +42,7 @@ export function createExplorerMap(input: {
   const [view, setView] = createStore({
     camera: { k: 1, x: 0, y: 0 },
     positions: [] as ExplorerPosition[],
+    bands: [] as ExplorerLayoutBand[],
     paths: [] as EdgePath[],
     eligiblePaths: 0,
     omittedPaths: 0,
@@ -202,7 +203,9 @@ export function createExplorerMap(input: {
 
   function reveal(ids: readonly string[]) {
     const area = freeFrame()
-    const targets = view.positions.filter((node) => ids.includes(node.id))
+    // Preserve the requested endpoint order, not the placement order. When
+    // both ends cannot fit at reading scale, reveal the relation's source.
+    const targets = ids.flatMap((id) => view.positions.find((node) => node.id === id) ?? [])
     if (!area.usable) return
     if (!targets.length) return
     const union = contentBounds(ids)
@@ -425,6 +428,7 @@ export function createExplorerMap(input: {
       layoutKey = nextLayout
       layout = layoutExplorerNodes(input.nodes(), input.relations(), heights)
       setView("positions", reconcile(layout.positions, { key: "id" }))
+      setView("bands", reconcile(layout.regions.flatMap((region) => region.bands ?? []), { key: "id" }))
       setView("worldWidth", layout.width)
       setView("worldHeight", layout.height)
     }

@@ -723,6 +723,20 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                   <Show when={props.consumers.length}>{lane("consumers", props.consumers)}</Show>
                   <Show when={props.dependencies.length}>{lane("dependencies", props.dependencies)}</Show>
                   </>}>
+                    <For each={map.view.bands}>
+                      {(band) => (
+                        <div
+                          class="atv-map-world-label atv-map-band-label"
+                          data-band-side={band.side}
+                          data-band-direction={band.direction}
+                          style={{ left: `${band.x}px`, top: `${band.y}px`, width: `${band.width}px` }}
+                        >
+                          {language.t(band.direction === "incoming"
+                            ? band.side === "left" ? "orchestra.atlas.exploration.canvas.bandConsumers" : "orchestra.atlas.exploration.canvas.bandConsumersMore"
+                            : band.side === "right" ? "orchestra.atlas.exploration.canvas.bandDependencies" : "orchestra.atlas.exploration.canvas.bandDependenciesMore")}
+                        </div>
+                      )}
+                    </For>
                     <For each={mapNodes()}>
                       {(item) => (
                         <div

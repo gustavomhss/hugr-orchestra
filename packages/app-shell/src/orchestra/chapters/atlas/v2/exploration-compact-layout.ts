@@ -1,8 +1,9 @@
 import type {
-  ExplorerLayout, ExplorerLayoutEdge, ExplorerLayoutNode, ExplorerLayoutPath, ExplorerLayoutRegion, ExplorerPoint, ExplorerPosition,
+  ExplorerLayout, ExplorerLayoutBand, ExplorerLayoutEdge, ExplorerLayoutNode, ExplorerLayoutPath, ExplorerLayoutRegion, ExplorerPoint, ExplorerPosition,
 } from "./exploration-layout"
 
-type Side = "left" | "right" | "top" | "bottom"
+type Side = ExplorerLayoutBand["side"]
+type Fans = Record<Side, Leaf[]>
 type Leaf = { node: ExplorerPosition; edge: ExplorerLayoutPath }
 type RegionLayout = { region: ExplorerLayoutRegion; positions: ExplorerPosition[]; paths: ExplorerLayoutPath[] }
 type RankedLayout = (nodes: readonly ExplorerLayoutNode[], edges: readonly ExplorerLayoutEdge[], heights: ReadonlyMap<string, number>) => ExplorerLayout
@@ -13,6 +14,7 @@ const GROUP_GAP = 96
 const FAN_GAP = 112
 const CARD_GAP = 48
 const MIN_LEAVES = 6
+const LABEL_SPACE = 32
 
 // Optimize the authored world, not the current viewport. Inspector/zoom changes
 // must never rearrange objects. Require a material improvement over the ranked
@@ -70,7 +72,10 @@ function packRegions(connected: RegionLayout[], loose: RegionLayout[], targetWid
   function place(item: RegionLayout) {
     const dx = x - item.region.x
     const dy = y - item.region.y
-    result.regions.push({ ...item.region, x, y })
+    result.regions.push({
+      ...item.region, x, y,
+      ...(item.region.bands ? { bands: item.region.bands.map((band) => ({ ...band, x: band.x + dx, y: band.y + dy })) } : {}),
+    })
     result.positions.push(...item.positions.map((node) => ({ ...node, x: node.x + dx, y: node.y + dy })))
     result.paths.push(...item.paths.map((edge) => withPoints(edge, edge.points.map((point) => ({ x: point.x + dx, y: point.y + dy })))))
     result.width = Math.max(result.width, x + item.region.width + MARGIN)
@@ -133,36 +138,27 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
     return core.positions.every((node) => node.y + node.height <= hub.y + hub.height) && !endpoints.some((point) => point.y === hub.y + hub.height)
   })
   if (sides.length < 2) return original
-  const empty = (): Record<Side, Leaf[]> => ({ left: [], right: [], top: [], bottom: [] })
   const ordered = [...leaves].sort((a, b) => compareIdentity(a.node.id, b.node.id))
-  const candidates = [ordered, ordered.toReversed(), [...ordered].sort((a, b) => b.node.height - a.node.height || compareIdentity(a.node.id, b.node.id))]
-  let best: { groups: Record<Side, Leaf[]>; score: number } | undefined
-  function consider(groups: Record<Side, Leaf[]>) {
-    const bounds = fanBounds(coreBox, hub, groups)
-    const score = cost(bounds.right - bounds.left, bounds.bottom - bounds.top)
-    if (!best || score < best.score) best = { groups, score }
-  }
-  for (const order of candidates) {
-    const groups = empty()
-    for (const leaf of order) {
-      const choices = sides.map((side) => {
-        groups[side].push(leaf)
-        const bounds = fanBounds(coreBox, hub, groups)
-        groups[side].pop()
-        return { side, score: cost(bounds.right - bounds.left, bounds.bottom - bounds.top) }
-      }).sort((a, b) => a.score - b.score)
-      groups[choices[0].side].push(leaf)
-    }
-    consider(groups)
-    // Incremental fit alone can get trapped in two tall stacks: opening a
-    // third side initially costs space, even when the final arrangement wins.
-    // Compare balanced partitions of every available side subset as well.
-    for (let mask = 1; mask < (1 << sides.length); mask++) {
-      const active = sides.filter((_, index) => (mask & (1 << index)) !== 0)
-      if (active.length < 2) continue
-      const balanced = empty()
-      order.forEach((leaf, index) => balanced[active[index % active.length]].push(leaf))
-      consider(balanced)
+  const incoming = ordered.filter((leaf) => leaf.edge.to === hubId)
+  const outgoing = ordered.filter((leaf) => leaf.edge.from === hubId)
+  // The horizontal axis always has semantic meaning. Vertical bands extend
+  // the corresponding direction; a one-way fan may use both vertical bands.
+  // Never mix directions in one band or place incoming leaves on the right.
+  const incomingSides = sides.filter((side) => side === "left" || side === "top" || (!outgoing.length && side === "bottom"))
+  const outgoingSides = sides.filter((side) => side === "right" || side === "bottom" || (!incoming.length && side === "top"))
+  if ((incoming.length && !incomingSides.length) || (outgoing.length && !outgoingSides.length)) return original
+  let best: { groups: Fans; score: number } | undefined
+  for (const left of semanticPartitions(incoming, incomingSides, "left")) {
+    for (const right of semanticPartitions(outgoing, outgoingSides, "right")) {
+      const groups: Fans = {
+        left: left.left,
+        right: right.right,
+        top: [...left.top, ...right.top],
+        bottom: [...left.bottom, ...right.bottom],
+      }
+      const bounds = fanBounds(coreBox, hub, groups)
+      const score = cost(bounds.right - bounds.left, bounds.bottom - bounds.top)
+      if (!best || score < best.score) best = { groups, score }
     }
   }
   if (!best || best.score > cost(original.region.width, original.region.height) * 0.9) return original
@@ -170,10 +166,13 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
   const bounds = fanBounds(coreBox, hub, groups)
   const positions = core.positions.map((node) => ({ ...node, component: original.region.id }))
   const paths = [...core.paths]
+  const bands: ExplorerLayoutBand[] = []
   SIDES.forEach((side) => {
     const vertical = side === "left" || side === "right"
     const items = groups[side].sort((a, b) => compareIdentity(a.node.id, b.node.id))
+    if (!items.length) return
     const length = fanLength(items, vertical)
+    const bandNodes: ExplorerPosition[] = []
     let cursor = vertical ? hub.y + (hub.height - length) / 2 : hub.x + (hub.width - length) / 2
     items.forEach((leaf, index) => {
       const node = {
@@ -195,21 +194,66 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
         ? [hubPort, { x: mid, y: hubPort.y }, { x: mid, y: leafPort.y }, leafPort]
         : [hubPort, { x: hubPort.x, y: mid }, { x: leafPort.x, y: mid }, leafPort]
       positions.push(node)
+      bandNodes.push(node)
       paths.push(withPoints(leaf.edge, leaf.edge.from === hubId ? points : points.toReversed()))
       cursor += (vertical ? node.height : node.width) + CARD_GAP
     })
+    const left = Math.min(...bandNodes.map((node) => node.x))
+    const right = Math.max(...bandNodes.map((node) => node.x + node.width))
+    const top = Math.min(...bandNodes.map((node) => node.y))
+    const bottom = Math.max(...bandNodes.map((node) => node.y + node.height))
+    bands.push({
+      id: JSON.stringify([original.region.id, side]), side,
+      direction: items[0].edge.to === hubId ? "incoming" : "outgoing",
+      x: (left + right - hub.width) / 2,
+      y: side === "bottom" ? bottom + 8 : top - LABEL_SPACE,
+      width: hub.width,
+    })
   })
   return {
-    region: { ...original.region, x: bounds.left, y: bounds.top, width: bounds.right - bounds.left, height: bounds.bottom - bounds.top, entryId: hubId },
+    region: { ...original.region, x: bounds.left, y: bounds.top, width: bounds.right - bounds.left, height: bounds.bottom - bounds.top, entryId: hubId, bands },
     positions, paths,
   }
+}
+
+// Enumerate direction-preserving count allocations, with stable identity and
+// measured-height orderings. At most three sides are available to a direction;
+// this stays bounded by the current page size instead of exploring N! layouts.
+function semanticPartitions(leaves: Leaf[], sides: readonly Side[], primary: Side): Fans[] {
+  const empty = (): Fans => ({ left: [], right: [], top: [], bottom: [] })
+  if (!leaves.length) return [empty()]
+  const partitions: number[][] = []
+  function counts(remaining: number, index: number, prefix: number[]) {
+    if (index === sides.length) {
+      if (!remaining) partitions.push(prefix)
+      return
+    }
+    const min = sides[index] === primary ? 1 : 0
+    const max = remaining
+    if (index === sides.length - 1) {
+      if (remaining >= min) counts(0, index + 1, [...prefix, remaining])
+      return
+    }
+    for (let n = min; n <= max; n++) counts(remaining - n, index + 1, [...prefix, n])
+  }
+  counts(leaves.length, 0, [])
+  const byHeight = [...leaves].sort((a, b) => b.node.height - a.node.height || compareIdentity(a.node.id, b.node.id))
+  return partitions.flatMap((sizes) => [leaves, byHeight].map((order) => {
+    const result = empty()
+    let offset = 0
+    sides.forEach((side, index) => {
+      result[side] = order.slice(offset, offset + sizes[index])
+      offset += sizes[index]
+    })
+    return result
+  }))
 }
 
 function fanLength(items: Leaf[], vertical: boolean) {
   return items.reduce((sum, leaf) => sum + (vertical ? leaf.node.height : leaf.node.width), 0) + Math.max(0, items.length - 1) * CARD_GAP
 }
 
-function fanBounds(core: ExplorerLayoutRegion, hub: ExplorerPosition, groups: Record<Side, Leaf[]>) {
+function fanBounds(core: ExplorerLayoutRegion, hub: ExplorerPosition, groups: Fans) {
   const horizontal = Math.max(fanLength(groups.top, false), fanLength(groups.bottom, false))
   const vertical = Math.max(fanLength(groups.left, true), fanLength(groups.right, true))
   const innerLeft = Math.min(core.x, hub.x + (hub.width - horizontal) / 2)
@@ -224,6 +268,7 @@ function fanBounds(core: ExplorerLayoutRegion, hub: ExplorerPosition, groups: Re
   return {
     innerLeft, innerRight, innerTop, innerBottom,
     left: innerLeft - extension("left"), right: innerRight + extension("right"),
-    top: innerTop - extension("top"), bottom: innerBottom + extension("bottom"),
+    top: innerTop - extension("top") - (groups.top.length || groups.left.length || groups.right.length ? LABEL_SPACE : 0),
+    bottom: innerBottom + extension("bottom") + (groups.bottom.length ? LABEL_SPACE : 0),
   }
 }

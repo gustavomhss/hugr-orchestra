@@ -60,6 +60,11 @@ for (const theme of ["light", "dark"] as const) {
         contentType: "application/json",
         body: JSON.stringify({ provenance: fixture.provenance, distribution, bounds: { width: right - left, height: bottom - top } }, null, 2),
       })
+      const bands = await explorer.locator(".atv-map-band-label").evaluateAll((elements) =>
+        elements.map((element) => ({ side: element.getAttribute("data-band-side"), direction: element.getAttribute("data-band-direction"), label: element.textContent })),
+      )
+      expect(bands.length).toBeGreaterThanOrEqual(2)
+      expect(bands.every((band) => band.direction === "incoming" && band.side !== "right" && band.label?.toLowerCase().includes("consumidores"))).toBe(true)
       const initial = await observeSignatures(page)
       expect(initial.map((edge) => edge.id).sort()).toEqual(edges.map((edge) => JSON.stringify([edge.relation, edge.from, edge.to])).sort())
       expect([...new Set(initial.map((edge) => edge.tone))].sort(), "All three tone families are rendered by this fixture").toEqual(["blue", "green", "warm"])

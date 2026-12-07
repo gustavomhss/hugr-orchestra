@@ -403,6 +403,17 @@ html[data-color-scheme="dark"] .atv-explorer {
   font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-sans);
   pointer-events: none;
 }
+.atv-explorer[data-presentation="map"] .atv-map-band-label {
+  z-index: 2;
+  justify-content: center;
+  block-size: 24px;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+  font-weight: 600;
+  text-align: center;
+  background: var(--atmap-stage);
+  border-radius: var(--orchestra-radius-md);
+}
 .atv-explorer[data-presentation="map"] .atv-map-world-label .wf-ic {
   inline-size: var(--atmap-icon);
   block-size: var(--atmap-icon);

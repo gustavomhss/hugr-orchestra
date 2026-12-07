@@ -54,7 +54,20 @@ export type ExplorerPosition = ExplorerLayoutNode & {
 export type ExplorerPoint = { x: number; y: number }
 type Point = ExplorerPoint
 export type ExplorerLayoutPath = { id: string; from: string; to: string; path: string; returning: boolean; start: Point; end: Point; points: Point[] }
-export type ExplorerLayoutRegion = { id: string; x: number; y: number; width: number; height: number; disconnected: boolean; entryId?: string }
+export type ExplorerLayoutBand = {
+  id: string
+  side: "left" | "right" | "top" | "bottom"
+  direction: "incoming" | "outgoing"
+  x: number
+  y: number
+  width: number
+}
+export type ExplorerLayoutRegion = {
+  id: string; x: number; y: number; width: number; height: number
+  disconnected: boolean
+  entryId?: string
+  bands?: ExplorerLayoutBand[]
+}
 export type ExplorerLayout = {
   positions: ExplorerPosition[]
   paths: ExplorerLayoutPath[]

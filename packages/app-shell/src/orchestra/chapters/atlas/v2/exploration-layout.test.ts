@@ -173,10 +173,40 @@ describe("Atlas dependency canvas layout", () => {
     const hub = layout.positions.find((node) => node.id === "hub")!
     const peripheral = layout.positions.filter((node) => node.id !== hub.id)
     expect(peripheral.filter((node) => node.x + node.width < hub.x)).not.toHaveLength(0)
-    expect(peripheral.filter((node) => node.x > hub.x + hub.width)).not.toHaveLength(0)
+    expect(peripheral.filter((node) => node.x > hub.x + hub.width && node.y < hub.y + hub.height && node.y + node.height > hub.y)).toHaveLength(0)
     expect(peripheral.filter((node) => node.y + node.height < hub.y)).not.toHaveLength(0)
     expect(peripheral.filter((node) => node.y > hub.y + hub.height)).not.toHaveLength(0)
+    expect(layout.regions[0].bands?.map((band) => [band.side, band.direction])).toEqual([
+      ["left", "incoming"], ["top", "incoming"], ["bottom", "incoming"],
+    ])
     expect(new Set(peripheral.map((node) => node.x)).size).toBeGreaterThan(2)
+    expectCompactGeometry(layout, ids, links)
+    expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed())).toEqual(layout)
+  })
+
+  test("mixed hub directions use semantic bands without exchanging consumers and dependencies", () => {
+    const consumers = Array.from({ length: 8 }, (_, index) => `consumer-${index}`)
+    const dependencies = Array.from({ length: 8 }, (_, index) => `dependency-${index}`)
+    const ids = ["hub", ...consumers, ...dependencies]
+    const links = [...consumers.map((id) => dependency(id, "hub")), ...dependencies.map((id) => dependency("hub", id))]
+    const layout = layoutExplorerNodes(nodes(ids), links)
+    const hub = layout.positions.find((node) => node.id === "hub")!
+    for (const node of layout.positions.filter((node) => node.id !== hub.id)) {
+      // Diagonal cards belong to the band that owns their actual hub port.
+      const edge = layout.paths.find((path) => path.from === node.id || path.to === node.id)!
+      const port = edge.from === hub.id ? edge.start : edge.end
+      const portSide = Math.abs(port.x - hub.x) < 1e-7 ? "left"
+        : Math.abs(port.x - hub.x - hub.width) < 1e-7 ? "right"
+        : Math.abs(port.y - hub.y) < 1e-7 ? "top" : "bottom"
+      expect(consumers.includes(node.id) ? ["left", "top"] : ["right", "bottom"]).toContain(portSide)
+      if (portSide === "left") expect(node.x + node.width).toBeLessThan(hub.x)
+      if (portSide === "right") expect(node.x).toBeGreaterThan(hub.x + hub.width)
+      if (portSide === "top") expect(node.y + node.height).toBeLessThan(hub.y)
+      if (portSide === "bottom") expect(node.y).toBeGreaterThan(hub.y + hub.height)
+      expect(layout.regions[0].bands?.find((band) => band.side === portSide)?.direction)
+        .toBe(consumers.includes(node.id) ? "incoming" : "outgoing")
+    }
+    expect(layout.regions[0].entryId).toBe("hub")
     expectCompactGeometry(layout, ids, links)
     expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed())).toEqual(layout)
   })
