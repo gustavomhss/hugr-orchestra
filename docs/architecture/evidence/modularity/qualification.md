@@ -138,3 +138,44 @@ The final driver has 522503 bytes and SHA-256 `bffca547eec4b658ad2106a3151ef074b
 The commits after the initial product preserve the three protected script blobs, policy/allowlist/ledger files, limits 500/750, public exports, schema/manifest data and earlier source bodies outside their explicitly reviewed write-sets. No approval was injected into a qualification snapshot. The final complete technical gate and the official PR guard with the user's authorized label are bound to the documentation head in [PR #1900](https://github.com/gustavomhss/hugr-orchestra/pull/1900), avoiding a claim that an earlier run executed later documentation. The final boundary gate must retain 82 ledgered violations with zero new or stale entries.
 
 The original full Linux result, its partial recoveries, nine legacy Atlas UI cases and bounded benchmark observations above remain unchanged. These integration receipts neither overwrite those failures nor claim a fully green repository suite.
+
+## A14–A17 follow-through — 7 December 2026
+
+The [frozen A14–A17 contract](../../modularity-contracts.md#a14a17--next-scaffolding-cuts-after-pr-1900) continues the internal cuts after PR #1900. The reviewed base is `7ed64a97bcb93fb3b8120e280f39a5f231745514`. The four independent changes are [A14 #1908](https://github.com/gustavomhss/hugr-orchestra/pull/1908), [A15 #1909](https://github.com/gustavomhss/hugr-orchestra/pull/1909), [A16 #1910](https://github.com/gustavomhss/hugr-orchestra/pull/1910) and [A17 #1911](https://github.com/gustavomhss/hugr-orchestra/pull/1911).
+
+### Changes and independent source review
+
+- **A14:** the existing native-control source test now pins the complete reviewed Atlas runtime command inherited from the base. It retains all fifteen cases and adds two negative mutations for the new signing-test selection. The workflow itself is unchanged.
+- **A15:** the two existing HTTP witnesses move from Core to Server. Reversing the ten declared import substitutions per file recovers both original bodies exactly. Only their fourteen obsolete R5 ledger entries are removed; the other sixty-eight entries keep their content and order.
+- **A16:** the existing source map points to the current ledger and pinned historical qualification; the existing tooling README gains task-oriented command navigation. Independent review found one sentence that incorrectly generalized this campaign's CI-only typechecks. Correction `70f975a95deb473893cd00a3718e4c39c3718260` now defers package typechecks to the linked cadence and the active contract.
+- **A17:** Board navigation delegates the existing individual-issue presentation to one private sibling component. Exact source mapping preserves markup, state ownership, reactive reads, callback ordering, local picker lifetime and the lazy document. The controller is byte-identical. Board's entry is 1,013 → 683 nonblank lines; the new detail has 390. Total source grows by sixty nonblank lines for explicit imports, types and props; this is not a code-volume or performance claim.
+
+The [A14/A16 review](source-review-a14-a16.json), [A15 review](source-review-a15.json) and [A17 review](source-review-a17.json) identify the independent reviewers, exact blobs, source transformations and limits. The [derived qualification receipt](a14-a17-receipt.json) links the actual executions. These are independent agent reviews, not invented formal GitHub approvals.
+
+### Actual executions and source identity
+
+Product `4b969f2c0d4bd97d775bced734bd1a5f17222bc5`, tree `613b96e0236f7d51ae335844f0b7dacd45e72627`, supplied the product-test and package-type executions. Composition `1159cea7507192e6f68a5d9d7fb3e2236eb3bac0`, tree `9dbeacfaaf0c9b86e01e150d033cb3e67acaef49`, adds only the reviewed A16 sentence. All other root entries and all other Script entries retain their Git identities. Previous tests keep their original product pins; source equality does not rename an old run as a new execution.
+
+| Source-bound Linux execution | Result |
+| --- | --- |
+| [HTTP witnesses and existing controls, run 47829206873](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47829206873/job/146663339574), snapshot `0a6d947d0d6a788b06131268b6fe5c9c5cdec794` | 25 pass, zero fail across four files; all four moved HTTP cases executed. Native control: 94 spawns, zero delegation. |
+| [Board, run 47829209786](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47829209786/job/146663348358), snapshot `3f59478d306cb9428b60dbba54aa74c98c468e5f` | Six requested browser files; outer footer 23 pass/zero fail. Three child suites report 26, five and six pass, each with zero fail. These nested results are kept separate, not added into an inflated total. Omni was not applicable. |
+| [Package types, run 47830303798](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47830303798/job/146667133897), snapshot `c0469154e0b4afb2fe232b7a3b106fd1b3493633` | Core, Server and App package commands each exited zero. |
+| [Initial gates, run 47831192671](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47831192671/job/146670253071), snapshot `4d2b24501487225866910ff4ae395ef1170eb3c6` | FAIL retained: three historical references in two documents lacked classification, so A15 discovery stopped before completion. Other gate commands passed. |
+| [Reviewed discovery and composed gates, run 47838369749](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47838369749/job/146695200035), snapshot `f57e2ef9e9a767182973a918f90823382d8ca469`, parent `1159cea7507192e6f68a5d9d7fb3e2236eb3bac0` | PASS: all nine required commands executed with exit zero and valid evidence. |
+
+### Discovery correction and complete result
+
+The snapshot-only wrapper classifies only three exact path/line/text occurrences from two independently reviewed immutable historical blobs, equal in the base and candidate. Their documents are unchanged. A literal-reader scan across nine operational roots found no references to those two document basenames. Unknown occurrences and operational readers still fail; no directory-wide exception, new waiver or policy relaxation was introduced.
+
+The real planner found 814 Core files in seventeen groups, with both old paths absent and unselected. Server discovery found 71 files, including each new path exactly once. Exactly one canonical Linux package lane selects Server; the complement excludes it. Both packages resolve the same three physical preloads. Four old Core timing measurements remain unchanged and are not represented as Server measurements.
+
+The full boundary gate observed 6,892 parsed files, 6,947 cross-package edges and **68 ledgered debts, zero new and zero stale**. Godfile retained limits 500/750, with 380 existing warnings and zero errors. Spawn imports, the 396-file/16-group skill inventory and complete Schema/Protocol exports passed. Guards observed 78 rules and twelve snapshot paths, with zero findings/errors and no approval injection. Tracked source and all 22 observed artifacts remained intact.
+
+The wrapper SHA-256 recorded in CI is `e95872c0f7edd50678403b6155f4cdafef955f781decaa6252c5fba86fcd1156`. The initial local review copy had one extra trailing LF; the independent review records both hashes and verifies that single-byte difference. The request and wrapper remain only in qualification snapshots.
+
+### Publication, integration and limits
+
+This packet adds evidence and documentation to the reviewed composition. At packet publication, final documentation-head checks and serial merges are pending. The four PRs will record their subsequent results with each actual head, base and source tree. Reversibility remains the normal revert of each independent change.
+
+The earlier full-suite result, nine legacy Atlas UI cases, installed-platform campaign and bounded performance observations above remain historical and separate. These focused tests, static source proofs and gates do not establish a new full-suite pass, global dynamic acyclicity, a performance improvement or installed-platform qualification.
