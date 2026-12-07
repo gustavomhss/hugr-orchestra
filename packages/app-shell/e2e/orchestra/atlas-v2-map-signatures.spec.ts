@@ -43,6 +43,45 @@ for (const theme of ["light", "dark"] as const) {
       await expect(explorer.locator(".atv-map-positioned-node article[data-node-id]")).toHaveCount(ids.length)
       await expect(explorer.locator("svg.atv-connectors g[data-relation-id]")).toHaveCount(edges.length)
       await expect(explorer.locator("article[data-node-id] svg.atv-origin-swatch")).toHaveCount(origins.length)
+      const distribution = await explorer.locator(".atv-map-positioned-node[data-layout-node]").evaluateAll((elements) =>
+        elements.map((element) => {
+          const node = element as HTMLElement
+          return { id: node.dataset.layoutNode, x: node.offsetLeft, y: node.offsetTop, width: node.offsetWidth, height: node.offsetHeight }
+        }),
+      )
+      const peripheral = distribution.filter((node) => origins.slice(3).includes(node.id ?? ""))
+      expect(peripheral).toHaveLength(9)
+      expect(new Set(peripheral.map((node) => node.x)).size, "Peripheral sources must not remain stacked in one column").toBeGreaterThan(1)
+      const left = Math.min(...distribution.map((node) => node.x))
+      const right = Math.max(...distribution.map((node) => node.x + node.width))
+      const top = Math.min(...distribution.map((node) => node.y))
+      const bottom = Math.max(...distribution.map((node) => node.y + node.height))
+      await info.attach("atlas-compact-node-distribution.json", {
+        contentType: "application/json",
+        body: JSON.stringify({ provenance: fixture.provenance, distribution, bounds: { width: right - left, height: bottom - top } }, null, 2),
+      })
+      const bands = await explorer.locator(".atv-map-band-label").evaluateAll((elements) =>
+        elements.map((element) => ({
+          side: element.getAttribute("data-band-side"), direction: element.getAttribute("data-band-direction"),
+          hub: element.getAttribute("data-band-hub"), label: element.textContent,
+        })),
+      )
+      // The ranked reciprocal core can occupy a lateral or vertical side. A
+      // single genuinely free band is valid; never fill a semantically wrong
+      // side to meet an arbitrary band count. Check every actual placement.
+      expect(bands.length).toBeGreaterThanOrEqual(1)
+      expect(bands.every((band) => band.direction === "incoming" && band.side !== "right" &&
+        band.hub === targets[0] && band.label?.toLowerCase().includes("consumidores") &&
+        band.label?.includes("sink-a"))).toBe(true)
+      await expect(explorer.locator(".atv-map-positioned-node[data-compact-hub='true']")).toHaveAttribute("data-layout-node", targets[0])
+      const hub = distribution.find((node) => node.id === targets[0])!
+      for (const node of peripheral) {
+        expect(bands.some((band) =>
+          band.side === "left" ? node.x + node.width < hub.x
+          : band.side === "top" ? node.y + node.height < hub.y
+          : band.side === "bottom" && node.y > hub.y + hub.height),
+          `Peripheral ${node.id} must occupy a named consumer band`).toBe(true)
+      }
       const initial = await observeSignatures(page)
       expect(initial.map((edge) => edge.id).sort()).toEqual(edges.map((edge) => JSON.stringify([edge.relation, edge.from, edge.to])).sort())
       expect([...new Set(initial.map((edge) => edge.tone))].sort(), "All three tone families are rendered by this fixture").toEqual(["blue", "green", "warm"])

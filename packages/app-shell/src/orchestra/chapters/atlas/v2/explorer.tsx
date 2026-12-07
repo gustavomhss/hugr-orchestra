@@ -209,6 +209,10 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     selectRelation(undefined)
     queueMicrotask(() => {
       if (props.selection) return map.focusInspector()
+      // SVG wires are supplementary pointer targets, outside the Tab order.
+      // Return to the map's keyboard entry instead of a transient wire group.
+      if (relationOpener instanceof SVGElement && relationOpener.closest(".atv-connectors"))
+        return map.restoreExplorerFocus()
       if (relationOpener?.isConnected) {
         return map.restoreExplorerFocus(relationOpener)
       }
@@ -723,11 +727,28 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                   <Show when={props.consumers.length}>{lane("consumers", props.consumers)}</Show>
                   <Show when={props.dependencies.length}>{lane("dependencies", props.dependencies)}</Show>
                   </>}>
+                    <For each={map.view.bands}>
+                      {(band) => (
+                        <div
+                          class="atv-map-world-label atv-map-band-label"
+                          data-band-side={band.side}
+                          data-band-direction={band.direction}
+                          data-band-hub={band.hubId}
+                          style={{ left: `${band.x}px`, top: `${band.y}px`, width: `${band.width}px` }}
+                        >
+                          {language.t(band.direction === "incoming"
+                            ? band.side === "left" ? "orchestra.atlas.exploration.canvas.bandConsumers" : "orchestra.atlas.exploration.canvas.bandConsumersMore"
+                            : band.side === "right" ? "orchestra.atlas.exploration.canvas.bandDependencies" : "orchestra.atlas.exploration.canvas.bandDependenciesMore",
+                            { name: mapNodes().find((item) => item.id === band.hubId)?.node.title ?? band.hubId })}
+                        </div>
+                      )}
+                    </For>
                     <For each={mapNodes()}>
                       {(item) => (
                         <div
                           class="atv-map-positioned-node"
                           data-layout-node={item.id}
+                          data-compact-hub={map.view.bands.some((band) => band.hubId === item.id) ? "true" : undefined}
                           data-lane={item.lane}
                           style={map.nodeStyle(item.id)}
                         >

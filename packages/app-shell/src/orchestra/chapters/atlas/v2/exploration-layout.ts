@@ -1,6 +1,7 @@
 import { fitView, toWorld, zoomAt } from "../../../relay/geometry"
 import type { Rect, View } from "../../../relay/geometry"
 import type { ExplorerLane } from "./exploration"
+import { compactExplorerLayout } from "./exploration-compact-layout"
 
 export const EXPLORER_NODE_WIDTH = 240
 const COLUMN_GAP = 112
@@ -50,7 +51,31 @@ export type ExplorerPosition = ExplorerLayoutNode & {
   rank: number
   component: string
 }
-type Point = { x: number; y: number }
+export type ExplorerPoint = { x: number; y: number }
+type Point = ExplorerPoint
+export type ExplorerLayoutPath = { id: string; from: string; to: string; path: string; returning: boolean; start: Point; end: Point; points: Point[] }
+export type ExplorerLayoutBand = {
+  id: string
+  hubId: string
+  side: "left" | "right" | "top" | "bottom"
+  direction: "incoming" | "outgoing"
+  x: number
+  y: number
+  width: number
+}
+export type ExplorerLayoutRegion = {
+  id: string; x: number; y: number; width: number; height: number
+  disconnected: boolean
+  entryId?: string
+  bands?: ExplorerLayoutBand[]
+}
+export type ExplorerLayout = {
+  positions: ExplorerPosition[]
+  paths: ExplorerLayoutPath[]
+  regions: ExplorerLayoutRegion[]
+  width: number
+  height: number
+}
 
 function compareExplorerIdentity(a: string, b: string) {
   const locale = a.localeCompare(b)
@@ -63,7 +88,16 @@ export function layoutExplorerNodes(
   input: readonly ExplorerLayoutNode[],
   relations: readonly ExplorerLayoutEdge[],
   heights: ReadonlyMap<string, number> = new Map(),
-) {
+): ExplorerLayout {
+  const ranked = layoutRankedExplorerNodes(input, relations, heights)
+  return compactExplorerLayout(ranked, layoutRankedExplorerNodes)
+}
+
+function layoutRankedExplorerNodes(
+  input: readonly ExplorerLayoutNode[],
+  relations: readonly ExplorerLayoutEdge[],
+  heights: ReadonlyMap<string, number>,
+): ExplorerLayout {
   const nodes = [...new Map(input.map((node) => [node.id, node])).values()].sort((a, b) => compareExplorerIdentity(a.id, b.id))
   const ids = new Set(nodes.map((node) => node.id))
   const edges = [...new Map(relations
@@ -91,8 +125,8 @@ export function layoutExplorerNodes(
   })
   const nodeById = new Map(nodes.map((node) => [node.id, node]))
   const positions: ExplorerPosition[] = []
-  const paths: { id: string; from: string; to: string; path: string; returning: boolean; start: Point; end: Point }[] = []
-  const regions: { id: string; x: number; y: number; width: number; height: number; disconnected: boolean }[] = []
+  const paths: ExplorerLayoutPath[] = []
+  const regions: ExplorerLayoutRegion[] = []
   const height = (id: string) => Math.max(72, heights.get(id) ?? 112)
   let nextY = MARGIN
 
@@ -168,7 +202,7 @@ export function layoutExplorerNodes(
     curves.forEach((curve) => {
       const moved = curve.points.map((point) => ({ x: point.x, y: point.y + lift }))
       paths.push({
-        id: curve.edge.id, from: curve.edge.from, to: curve.edge.to, start: moved[0], end: moved.at(-1)!,
+        id: curve.edge.id, from: curve.edge.from, to: curve.edge.to, start: moved[0], end: moved.at(-1)!, points: moved,
         path: `M${moved[0].x} ${moved[0].y} ${moved.length === 3 ? "Q" : "C"}${moved.slice(1).map((point) => `${point.x} ${point.y}`).join(" ")}`,
         returning: placed.get(curve.edge.to)!.rank <= placed.get(curve.edge.from)!.rank,
       })
