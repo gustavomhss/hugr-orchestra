@@ -221,19 +221,23 @@ async function observeGaps(page: Page) {
       const hit = group.querySelector<SVGPathElement>(".atv-relation-hit")!
       const style = getComputedStyle(line)
       const transform = line.getScreenCTM()!
+      const inverse = transform.inverse()
       const scale = Math.hypot(transform.a, transform.b)
       const length = line.getTotalLength()
-      const counts = { sampled: 0, painted: 0, hitMissing: 0, nativeGap: 0, marginRejected: 0, offscreen: 0, wrongReceiver: 0, multipleCandidates: 0, exclusive: 0 }
+      const counts = { sampled: 0, painted: 0, hitMissing: 0, nativeGap: 0, marginRejected: 0, offscreen: 0, wrongReceiver: 0, multipleCandidates: 0, neighborhoodRejected: 0, exclusive: 0 }
       const examples: { stage: string; distance: number; x: number; y: number; painted: boolean; hit: boolean; receiver: string | null; candidates: string[] }[] = []
       // Leave ports and arrowheads clear, then sample about one screen pixel at
-      // a time. SVG's native stroke query accounts for dash and vector effect.
+      // a time. Probe the same integer CSS pixel used by click coordinates;
+      // SVG's native stroke query takes that point in the path's local space.
       for (let distance = 16 / scale; distance < length - 16 / scale; distance += 1 / scale) {
         counts.sampled++
         const point = line.getPointAtLength(distance)
-        const painted = line.isPointInStroke(point)
-        const insideHit = hit.isPointInStroke(point)
-        const screen = new DOMPoint(point.x, point.y).matrixTransform(transform)
-        const onscreen = screen.x >= Math.max(0, viewport.left) && screen.x <= Math.min(innerWidth, viewport.right) && screen.y >= Math.max(0, viewport.top) && screen.y <= Math.min(innerHeight, viewport.bottom)
+        const projected = new DOMPoint(point.x, point.y).matrixTransform(transform)
+        const screen = new DOMPoint(Math.round(projected.x), Math.round(projected.y))
+        const clicked = screen.matrixTransform(inverse)
+        const painted = line.isPointInStroke(clicked)
+        const insideHit = hit.isPointInStroke(clicked)
+        const onscreen = screen.x - 1 >= Math.max(0, viewport.left) && screen.x + 1 <= Math.min(innerWidth, viewport.right) && screen.y - 1 >= Math.max(0, viewport.top) && screen.y + 1 <= Math.min(innerHeight, viewport.bottom)
         const record = (stage: string) => {
           if (examples.filter((example) => example.stage === stage).length >= 2) return
           const top = onscreen ? document.elementFromPoint(screen.x, screen.y) : null
@@ -248,7 +252,10 @@ async function observeGaps(page: Page) {
         if (!insideHit) { counts.hitMissing++; record("missing-hit"); continue }
         if (style.strokeDasharray === "none") continue
         counts.nativeGap++
-        if (line.isPointInStroke(line.getPointAtLength(distance - 0.5 / scale)) || line.isPointInStroke(line.getPointAtLength(distance + 0.5 / scale))) {
+        // Keep the original centerline gap and its half-pixel ink margin, then
+        // require the same margin around the integer point that will be clicked.
+        if (line.isPointInStroke(point) || line.isPointInStroke(line.getPointAtLength(distance - 0.5 / scale)) || line.isPointInStroke(line.getPointAtLength(distance + 0.5 / scale)) ||
+          [-0.5, 0, 0.5].some((x) => [-0.5, 0, 0.5].some((y) => line.isPointInStroke(new DOMPoint(screen.x + x, screen.y + y).matrixTransform(inverse))))) {
           counts.marginRejected++; record("gap-margin"); continue
         }
         if (!onscreen) { counts.offscreen++; record("offscreen"); continue }
@@ -259,6 +266,16 @@ async function observeGaps(page: Page) {
           return id ? [id] : []
         }))
         if (candidates.size !== 1) { counts.multipleCandidates++; record("multiple-candidates"); continue }
+        const isolated = [-1, 0, 1].every((x) => [-1, 0, 1].every((y) => {
+          if (x === 0 && y === 0) return true
+          if (document.elementFromPoint(screen.x + x, screen.y + y)?.closest("g[data-relation-id]") !== group) return false
+          const nearby = new Set(document.elementsFromPoint(screen.x + x, screen.y + y).flatMap((element) => {
+            const id = element.closest<SVGElement>("g[data-relation-id]")?.dataset.relationId
+            return id ? [id] : []
+          }))
+          return nearby.size === 1 && nearby.has(group.dataset.relationId!)
+        }))
+        if (!isolated) { counts.neighborhoodRejected++; record("neighboring-corridor"); continue }
         counts.exclusive++
         record("exclusive")
         gap ??= { id: group.dataset.relationId!, origin: group.dataset.wireOrigin, x: screen.x, y: screen.y, painted: false, hit: true }
@@ -271,6 +288,6 @@ async function observeGaps(page: Page) {
         counts, examples,
       }
     })
-    return { gap, cameraScale: Number(camera.dataset.cameraK), viewport: { left: viewport.left, top: viewport.top, right: viewport.right, bottom: viewport.bottom }, paths }
+    return { gap, sampling: { coordinates: "integer CSS pixels", inkMargin: 0.5, receiverMargin: 1 }, cameraScale: Number(camera.dataset.cameraK), viewport: { left: viewport.left, top: viewport.top, right: viewport.right, bottom: viewport.bottom }, paths }
   })
 }
