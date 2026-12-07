@@ -697,3 +697,181 @@ After composition, run the unchanged full boundary, Godfile, spawn-import, skill
 Use one existing qualification packet for the outcome: append `docs/architecture/evidence/modularity/qualification.md`, and add the source-bound `a18-a19-receipt.json` plus the two independent `source-review-a18.json`/`source-review-a19.json` receipts in that directory. Freeze the tested source and distinguish any final documentation-only delta. PR descriptions record final checks and actual integration readbacks, avoiding self-referential evidence commits. Failures remain recorded with their correction; a whole-suite, installer or cross-platform pass is not inferred from this change-scoped qualification.
 
 Each implementation remains independently reversible by a normal revert; preserve the public facade and historical evidence. Expected line/debt reductions are reported as observed metrics only after the actual source and gates confirm them.
+
+## A20–A22 frozen amendment — remaining internal boundaries and current navigation
+
+Frozen on 7 December 2026 before implementation. The lead reviewed the exact source slices, caller closure, transaction policy and preservation requirements against the baseline below. A20, A21 and A22 are released only after this amendment is committed. Independent source review and Linux qualification remain required before integration.
+
+### Source baseline and closed scope
+
+Repository: `gustavomhss/hugr-orchestra`.
+
+Baseline: `dev@e269fcfce8e58a49b215470b30b8a56d2817d79a`, tree `6a80d44dffd27ec90890c75172b406b42e9d04f0`.
+
+| Original path | Git blob |
+| --- | --- |
+| `packages/core/src/review-toolkit/analyze.ts` | `5e0e2b086f9172ee3af1338f309d113862e7188e` |
+| `packages/core/src/board/board.ts` | `8a9e42b74c418e14d4cf9188fc992ffd621c11ee` |
+| `packages/core/src/board/service-contract.ts` (read-only) | `063c0b5fa1f8545984f1b08e5646e96dc60a265c` |
+| `docs/architecture/restructure-plan.md` | `6e5620781eef67a3cc68480b75cda178fb17d32e` |
+| `docs/architecture/module-scaffold-exit.md` | `a7cd9f546cc796f3180b79a7820c0cfae8971447` |
+| `docs/architecture/monolith-map.md` | `d06cafc23fac3c113661e8cc80b1d9fead7c01aa` |
+| `docs/architecture/phase-plans/70-90.md` | `f340d61b1edf002cb49d9123ee0421252267b4aa` |
+
+The Board source is `packages/core/src/board/board.ts`; neither `packages/core/src/board.ts` nor `packages/core/src/orchestra/board.ts` is its source path.
+
+The three write sets are disjoint. A20 and A21 each contain exactly two production files; A22 contains exactly four documentation files. The lead owns the canonical contract append and subsequent qualification packet. No author changes those integration files without a separate assignment.
+
+Preserve all other source, tests, public exports, package manifests, lockfiles, generated code, Schema/Protocol/Client files, database schemas/migrations, policies, References, service tags, native files, skill payloads, paths used by installed runtimes, guard rules, protected scripts, spawn allowlist and Godfile waivers/500–750 limits. No new package, dependency, registry, public package entry, service, cache, test skip, mock, suppression or approval environment.
+
+Root `AGENTS.md` applies. Direct reads found no additional `packages/AGENTS.md`, `packages/core/AGENTS.md`, `packages/core/src/AGENTS.md` or `packages/core/src/review-toolkit/AGENTS.md`; the current `packages/core/src/board` directory has no `AGENTS.md`. This finding is pinned to the baseline and must be rechecked if an intervening commit adds applicable instructions.
+
+All tests, builds, installs, typechecks and repository gates execute only in Linux Actions. Local work is limited to fetched source, static transformations, source mapping and hashes. Session/timeline and installed applications are outside this wave.
+
+### A20 — Give confined analysis inputs one private owner
+
+**FR / DP.** Review analysis orchestration currently also selects and stages copied workflow, JavaScript/TypeScript, Python and SQL inputs. Move that cohesive input boundary into a private `analyze-input.ts`, retaining the existing orchestration, public facade and all policy differences.
+
+**Closed write set:**
+
+1. `packages/core/src/review-toolkit/analyze.ts`
+2. New `packages/core/src/review-toolkit/analyze-input.ts`
+
+**Literal source slice.** Move original physical lines 525–719 inclusive: 195 physical lines, 180 nonblank lines. This includes `workflowStaging`, `workflowUnavailable`, `sourceStaging`, `sourceUnavailable`, `sourceSelection`, `sourceName`, `regularSource`, `workflowSelection`, `pythonUnavailable`, `pythonSelection`, `copiedFile`, `pythonName`, `regularPython`, `sqlUnavailable`, `sqlSelection` and `regularSql`, with their comments. Preserve each function signature and body byte-for-byte, except adding the necessary `export` modifiers to functions consumed by the facade. Keep the private traversal/name helpers private to the new file.
+
+The new file imports the existing canonical `FSUtil`, `ReviewNativeFiles` and Effect definitions plus the same filesystem/path APIs. An explicitly type-only `RunInput` import from `./analyze` is allowed; it must not become a runtime import or cause another value back-edge. No runtime import of the orchestration facade, analyzer adapters or result composition is allowed. Do not move `RunInput`, `Failed`, `Lane`, `Status`, `Check`, Context References or the existing `analyze-contract.ts` leaf.
+
+The facade imports the ten moved functions it already uses: both staging functions, all four selection functions and all four unavailable classifiers. Reexport `workflowStaging` and `sourceStaging` from their original public facade as the same bindings, without wrappers. Existing readers keep their current import paths. Remove only imports made unused by the literal move; retain `mkdir`, `writeFile`, path and the orchestration's other dependencies. Hook type aliases and call sites may continue to refer to the imported unaliased names, keeping their bodies intact.
+
+**Preservation boundaries.**
+
+- Keep `Effect.acquireRelease` creation, scope, release operation, cleanup ordering, prefixes and error strings exact. No staging work moves to module initialization.
+- Preserve the workflow `.github/workflows` restriction, YAML matching, 10,000-input bound, candidate sorting, parent `lstat` order, symlink refusals and head/base absence distinctions.
+- Preserve source and Python extension sets, lexical containment, physical copied-tree traversal, sorting, absolute/relative handling and exact refusal classifications.
+- Preserve SQL's current `FSUtil`/`realpath` algorithm as written. Do not unify it with `copiedFile`, change containment policy, normalize errors or repair unrelated behavior in this extraction.
+- Preserve `RunInput` semantics, native qualification, raw reports/path maps/stderr, `workspaceExecuted`, head/base interpretation, no-input behavior, rule selection, cache keys, pipeline, retained artifacts and pagination.
+- `BeforeSqlSelection`, `ObserveCatalog`, `ReadDiagnostics`, `ReadImpact`, `baseCache`, the scratch-copy owner and all process/confinement calls stay in `analyze.ts`.
+- `ReviewAnalyze.workflowStaging` and `ReviewAnalyze.sourceStaging` retain callable identity through direct reexports. The public package export manifest stays unchanged.
+
+**Exact existing correctness selection, in this order:**
+
+```text
+test/review-toolkit/analyze.test.ts
+test/review-toolkit/actionlint-analyze.test.ts
+test/review-toolkit/actionlint-conformance.test.ts
+test/review-toolkit/oxlint-analyze.test.ts
+test/review-toolkit/ruff-analyze.test.ts
+test/review-toolkit/squawk-analyze.test.ts
+test/review-toolkit/zizmor-analyze.test.ts
+```
+
+Run via the existing Core `test:ci` path in Linux Actions with its existing preloads and sandbox/native preparation. Do not claim the native branch from an unqualified-host refusal. The logs must identify the effective native qualification/jail and Omni verdicts; an existing conditionally registered Windows case is not a Linux execution. If a required Linux native branch does not execute, record that coverage as open rather than widening a skip or counting a refusal as native conformance.
+
+The witnesses exercise the real `ReviewAnalyze` entry, copied Git trees and current pinned scanners. In particular, `actionlint-conformance.test.ts` directly verifies failed staging acquisition and successful cleanup; Oxlint/Ruff/Zizmor cases exercise selected paths and symlink/escape refusal; Squawk covers unreadable SQL input and first/selected inputs. The general analyzer file preserves orchestration/retained-output checks. Test source remains unchanged.
+
+**Acceptance.** Independent function-by-function source mapping; original blobs verified; exact public reexport/import closure and absence of a new runtime SCC; the seven-file selection above; Core package `bun typecheck` through Actions; existing boundary/Godfile/guards checks. The original 803 nonblank-line facade should lose the 180-line body slice plus its unused import(s), offset only by necessary imports/reexports. Report measured final counts; do not compress code or claim a total-source reduction.
+
+**Rollback.** Revert only the A20 source delta to the pinned original and remove the private leaf; no data, API or manifest rollback is involved.
+
+### A21 — Give Board issue content one private owner
+
+**FR / DP.** Owner-authored notes and issue attachments have one cohesive write responsibility distinct from project/issue planning and queue orchestration. Move those existing methods into `board/issue-content.ts`, while the Board layer remains the sole owner of transaction policy, service acquisition and event publication.
+
+**Closed write set:**
+
+1. `packages/core/src/board/board.ts`
+2. New `packages/core/src/board/issue-content.ts`
+
+**Literal source slices.** Move the five property implementations `note`, `attach`, `editNote`, `deleteNote`, `removeAttachment` from original physical lines 1244–1385 inclusive, including both secret-handling comments. Move `ownerNote` from original lines 1582–1596 inclusive. Combined: 157 physical lines, 153 nonblank lines. Method signatures, `Effect.fn` names, generator bodies, helper body, comments and relative ordering remain literal, apart from uniform indentation needed for the private factory.
+
+Use one synchronous private factory named `make`, exposed through the new file's `BoardIssueContent` self-export namespace. It receives the existing captured `write`, `credentials` and `global` values as parameters with those same names. It creates no service, Effect scope, state, cache or task. Its returned shape is checked against `Pick<Interface, "note" | "attach" | "editNote" | "deleteNote" | "removeAttachment">` from the existing type-only `service-contract.ts`.
+
+The generic type for the passed `write` must preserve the existing storage-defect exclusion (`SqlError` and `EffectDrizzleQueryError`) rather than widening, swallowing or recategorizing errors. Type-only annotations required to represent the existing closure are permitted; changes to its implementation are not. `Credential.Interface` and `Global.Interface` are existing canonical type contracts, not new service definitions. No import, including type-only, may return from the new leaf to `board.ts`.
+
+Keep all `yield* Database.Service`, `EventV2.Service`, `Credential.Service`, `AppProcess.Service` and `Global.Service` acquisitions at their original locations. Keep `quiet`, `write`, `reading`, all other helpers, poll setup, service tag, `layerWith`, default `layer` and `node` in `board.ts`. Immediately before the existing `Service.of` construction, after the original poll setup, construct the one `BoardIssueContent.make(write, credentials, global)` object. Replace the five methods at their original property positions with direct references to that object's same five functions. No forwarding wrappers, object spread or reordered public properties.
+
+Move `fs`, `Integration` and `CredentialTable` imports with their sole moved uses; retain the canonical `Credential` and `Global` value imports in the Board layer for its unchanged service acquisition. Retain `path`, `BoardNoteTable`, `BoardAttachmentTable`, row projectors and any other imports that still have original readers. The leaf imports the existing Schema Board/Integration values, canonical SQL tables, shared error classes and helpers directly. Do not redefine IDs, error constructors or table objects.
+
+**Preservation boundaries.**
+
+- Preserve the one immediate transaction per write, the same transaction-scoped `BoardMoney.evaluate`, and the existing `board.changed` publication only after commit. Pass the original `write` closure; never copy its implementation into the leaf.
+- Preserve note ownership/no-op/not-found refusals, exact error messages, activity actor/actions, before/after values and response shapes.
+- Preserve attachment ID generation and content validation order; secret values reach only the credential store, while Board rows and events retain only the label.
+- Preserve file base64 decoding, `global.data/board/<id>/<basename>` path construction, file write order relative to transaction operations, credential creation/deletion and the existing failure behavior.
+- File removal remains after the committed removal result, with the same `fs.rm(path.dirname(file), { recursive: true, force: true })`; do not introduce cleanup/failure-policy changes.
+- Keep the existing public `Board` namespace, `Service`, `Interface`, errors, layers, node and all reader paths. No new public package export.
+
+**Exact existing correctness selection, in this order:**
+
+```text
+test/board.test.ts
+test/board-budget.test.ts
+```
+
+Run via Core `test:ci` in Linux Actions with the current fixture/SQLite/Effect layers and Omni control. The first file calls the public Board service and verifies append/refusal behavior, note author restrictions, no-op/missing-note errors, secret exclusion from reads/rows/events, credential deletion and forecast effects; the second guards the unchanged shared budget/forecast behavior. No replacement mocks, copied algorithms, assertion edits or test-name filters.
+
+**Acceptance.** Independent literal-method/helper mapping; same original closure and captured services; stable public function/type/error/table identity; the two-file selection above; Core package `bun typecheck` through Actions; existing boundary/Godfile/guards checks. Record actual source counts. This bounded ownership extraction need not drive the remaining Board facade below 750 lines, and does not authorize other Board refactors.
+
+**Rollback.** Revert only A21 to the original Board blob and remove the private leaf. Existing persisted notes, attachments, credentials and paths require no migration or data rollback.
+
+### A22 — Distinguish historical scaffolding baselines from current obligations
+
+This new amendment narrowly supersedes S5's earlier instruction not to edit `module-scaffold-exit.md` or phase plans, solely for the notices/checkpoint below. Historical measurements, receipts, plans and qualification verdicts remain intact. No archive deletion or retrospective relabeling of a run is authorized.
+
+**Closed write set:**
+
+1. `docs/architecture/module-scaffold-exit.md`
+2. `docs/architecture/monolith-map.md`
+3. `docs/architecture/phase-plans/70-90.md`
+4. `docs/architecture/restructure-plan.md`
+
+Insert the following notice directly after each existing document title, preserving the old body and its historical numbers verbatim.
+
+#### Notice for module-scaffold-exit.md
+
+> Historical scaffold checkpoint. The counts and exit conditions below describe the original P5 rehearsal and are retained as its evidence; they are not the current repository inventory. The phase plan is now tracked at [phase-plans/70-90.md](phase-plans/70-90.md). For the current ownership and exports, use [the registry](../../script/module-architecture.json); for subsequent changes and actual execution limits, use the [modularity contracts](modularity-contracts.md), [qualification packet](evidence/modularity/qualification.md) and [current scope checkpoint](restructure-plan.md#current-scope-checkpoint--7-december-2026).
+
+#### Notice for monolith-map.md
+
+> Historical source map. The measurements and implementation-status statements below retain their original baseline identities. Current paths and ownership are recorded in [the registry](../../script/module-architecture.json), while the [modularity contracts](modularity-contracts.md) and [qualification packet](evidence/modularity/qualification.md) record later changes and their limits. Use the [current scope checkpoint](restructure-plan.md#current-scope-checkpoint--7-december-2026) to distinguish remaining obligations from completed migrations; do not restart an old migration from this map alone.
+
+#### Notice for phase-plans/70-90.md
+
+> Baseline-scoped plan. The measurements, cards and rehearsal exit conditions below describe the cited 70–90 scaffolding baseline. Later product migrations and internal cuts are tracked in the [modularity contracts](../modularity-contracts.md), [qualification packet](../evidence/modularity/qualification.md) and [current scope checkpoint](../restructure-plan.md#current-scope-checkpoint--7-december-2026). Preserve the historical decisions and receipts when reconciling current work. This plan does not by itself establish completion of the 0–100 acceptance matrix.
+
+Append this checkpoint to restructure-plan.md without modifying earlier chronological receipts:
+
+#### Current scope checkpoint — 7 December 2026
+
+This checkpoint is pinned to `dev@e269fcfce8e58a49b215470b30b8a56d2817d79a`, tree `6a80d44dffd27ec90890c75172b406b42e9d04f0`. The [registry](../../script/module-architecture.json) contains 34 packages and 31 Core domains. The [A18–A19 qualification](evidence/modularity/qualification.md) records 61 boundary debts and 380 legacy Godfile warnings at its actual tested source; these measurements are evidence for that qualification, not new executions at this checkpoint. A large-file warning is not an instruction to split a file without an independent responsibility.
+
+The runtime/declaration package graph and the completed contract, Maestro/Continuity/engine, legacy V1 and SDK work must not be reconstructed from historical plan names. The [frozen contracts](modularity-contracts.md) preserve those boundaries. The Core file-level static value graph, domain aggregation graph and dynamic execution graph have different scopes; the qualification packet does not claim that every one is acyclic.
+
+Remaining work is tracked by evidence and ownership: retire the explicitly inventoried boundary debts through real consumer changes; isolate the confined Review input boundary and Board issue-content writes under A20/A21; reconcile the outstanding toolkit recipe/asset ownership target before any movement; and close the functional qualification, recoverability, archive-disposition and onboarding obligations in sections 8–9 with their own source-bound receipts. An obligation absent from the current packet is not automatically a demonstrated product failure. Old Atlas UI coverage requires its separate functional mapping, and installed/cross-version/platform scenarios require their declared environments. Session/timeline changes are outside A20–A22 and retain their production-baseline prerequisite.
+
+The notices in [module-scaffold-exit.md](module-scaffold-exit.md), [monolith-map.md](monolith-map.md) and [the 70–90 plan](phase-plans/70-90.md) distinguish their historical baselines from this checkpoint. They do not replace the original evidence or declare the entire 0–100 plan complete. Optional campaigns listed in section 10 remain separate.
+
+**Acceptance.** Static review verifies the four exact documentation paths, all relative links/anchor destinations and preservation of every old body byte outside the title-adjacent insertion and final append. Do not update historic counts, job colors or claims to match current numbers. A22 does not require product-suite reruns; run only the existing final composed documentation/architecture gates the lead selects under the campaign cadence.
+
+**Rollback.** Remove the four added notices/checkpoint blocks, restoring the exact pinned documentation blobs. No runtime rollback.
+
+### Composition and evidence
+
+Author A20 and A21 separately from the same frozen source or an independently proved source-identical descendant. Each artifact records original Git blobs, source ranges, exact mapping, final newlines and resulting Git/SHA-256 hashes. Verify both sets independently before composing. A22 is disjoint and follows the approved literal notices above.
+
+Run each focused product selection once on the qualified composed source after source review; do not duplicate nested child counts or relabel earlier successes as new execution. A shared Core typecheck and repository gates may qualify both source cuts when their exact common source is recorded. No full suite is triggered solely by a docs append. The final merge must preserve incoming source changes, have the reviewed head/base ancestry and reproduce the qualified tree.
+
+### Remaining commitments outside the 61-entry ledger
+
+| Commitment | Current observed evidence | Concrete disposition |
+| --- | --- | --- |
+| Current navigation and scaffold status | Exit file still carries 29-package/735→487 baseline and says the plan is outside the branch; current registry has 34 packages and the plan is tracked. | A22 notices and one current checkpoint; preserve all old receipts. |
+| Cohesive private implementation owners | ReviewAnalyze mixes confined input acquisition with orchestration; Board mixes issue-content writes with planning/queue service composition. | A20/A21 closed two-file cuts and existing real witnesses above. |
+| Toolkit recipe/asset owner, 70-D | Registry still targets `modules/backend-toolkit`; that module is absent, while packs and generated entry skills remain under Core. `OutputInspector` already has its canonical Core owner. | Separate reader/generator/default/provenance inventory and owner decision before any pack movement; keep acquisition/host/process engine in Core. |
+| Retired/unused disposition, 80-D | Registry explicitly marks `packages/effect-sqlite-node` unused and says removal needs a lockfile change. Vendored github-copilot is separately intentional. | Confirm current consumer/build/lock closure before a separately scoped removal or documented retention. No blind deletion or provider changes. |
+| Functional qualification, 80-C / 90-A | The packet retains the old nine-case Atlas UI gap, a failed historical full run and bounded later receipts. | Independent Atlas functional mapping and exact execution contract; then the required final matrix. Existing V2 tests do not prove all legacy cases equivalent. |
+| Recovery/distribution, 90-B and section 8 | The plan and packet distinguish current-source/Linux witnesses from installed, cross-version, other-platform and full data scenarios. | Reconcile durable receipts by source/artifact/OS/CPU/ABI; leave required unexecuted scenarios open. No installed app actions in this wave. |
+| Complete archive/ownership/onboarding closure, 90-C/E | The plan requires all campaign/spec/research/history items classified, durable restore before removal, and a cold onboarding exercise. The current modularity packet is not that exhaustive closure. | Inventory and receipt reconciliation; do not erase old corpora, claim absent evidence is a failure, or claim 100 from the local cuts. |
+| Godfile backlog | Existing final gate reports 380 warnings, including tests, locales and generated files; limits and waivers are unchanged. | Prioritize only proven responsibility boundaries. A20/A21 are two such cuts; no 380-file extraction program. |
+
+The audit has not executed a new check, mutated a repository ref, edited product source, operated an installed app or claimed that every remaining obligation is a currently failing feature.
