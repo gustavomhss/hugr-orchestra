@@ -56,7 +56,8 @@ jobs:
         id: guards
         run: |
           set -euo pipefail
-          bun run check:guards --base origin/dev 2>&1 | tee site-task-evidence/guardrails.log
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-05-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-05-guardrails.log"
       - name: Launch the native sandbox once without a model credential
         id: probe
         run: python3 script/site-proof-05-preflight.py probe

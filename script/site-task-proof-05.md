@@ -3,6 +3,24 @@
 Status: prepared for independent source review and credential-free Linux CI.
 No model execution or completed task is established by this source change.
 
+### Preparation capture 02
+
+The first preparation capture, `c6efcf0868e964426538ec781c9291635ee088f3`,
+ran as `47723018487`. Source verification, frozen controls, Linux prerequisites,
+normal frozen installation, ripgrep and Omni preparation passed. The inline
+repository guard stopped on its own newly created `site-task-evidence/guardrails.log`
+as an untracked scratch file. The separate PR guard passed. No sandbox probe,
+model request, native task or review ran in that preparation capture.
+
+Its original artifact `16017844211` is retained with ZIP SHA-256
+`da3bc3a16cabb109f6858ddfc7a8cb70afa9e1a80a17caa6c95389dba6b90824`.
+Capture 02 changes only the inline log's temporary destination: the guard runs
+against the same source and rules while its output is written to runner temp.
+An EXIT trap then copies the exact output into the evidence directory, including
+on guard failure. The source gate is unchanged and no ignore or exclusion is
+added. This is a new source capture with one preparation run, not a workflow
+rerun or a native model attempt. Any further preparation failure is retained.
+
 The founder authorized implementing the complete V32 website review and has
 asked to resume the recovered `sitesite` work. C02 remains a bounded native
 delivery proof. This protocol preserves attempts 01–04 and prepares a new
