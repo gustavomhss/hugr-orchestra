@@ -143,6 +143,10 @@ export const HostedHooks = Context.Reference<HostedCallHooks | undefined>("@orch
 // profile-snapshot codes belong to their owners and keep the bare first line.
 const remediations: ReadonlyArray<readonly [RegExp, string]> = [
   [
+    /^backend-toolkit-not-ready$/,
+    "The backend toolkit could not prepare this command, so it did not run. Respect the reported blocker: wait for an in-progress acquisition or inspect toolkit status before retrying. Do not install an engine through the shell or bypass the sandbox.",
+  ],
+  [
     /^known-(?:destructive-operation|catastrophic-delete|catastrophic-find-delete|unrecoverable-git-clean)$/,
     "This destructive command is blocked for every agent and no approval unlocks it, so it did not run. Do not retry it another way; if it is really needed, give the owner the exact command to run themselves (if the match is only words in a message, reword them).",
   ],

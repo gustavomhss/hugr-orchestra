@@ -133,6 +133,10 @@ Turns each interface open in the app into an MCP server agents can use.
 
 Specialists use real engines, not reimplementations. Pinned, checksummed versions are fetched once per machine (`orchestra toolkit status`, `orchestra toolkit prefetch`); the Agents screen shows each version.
 
+The backend seat can also acquire an engine on first use. After a shell command is authorized, Orchestra prepares any known engine it names through `$BACKEND_TOOLKIT_BIN/<engine>` and its owned dependencies. This works in normal mode and Claude mode. The command receives the toolkit environment and keeps its existing sandbox restrictions. Preparation does not grant the shell network or write access.
+
+Commands that do not name a toolkit launcher do not download engines or add the toolkit to `PATH`. If an engine is still installing, fails to install or is unsupported on the host, the command returns the toolkit's blocker without running. Check **Agents → Backend → Capabilities → Toolkit** or `orchestra toolkit status`, then retry when the engine is ready. A cold acquisition can continue after the command returns a fetching blocker.
+
 | For | Engines |
 | --- | --- |
 | Backend | ast-grep, buf, gitleaks, sqlc, sqlx, squawk, openapi-generator, orval, kiota, kubeconform and others; Go, Java, Node, Python and Rust runtimes |
