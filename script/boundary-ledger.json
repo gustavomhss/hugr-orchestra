@@ -122,12 +122,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/script/test/control-ledger.test.ts",
-      "specifier": "../../../nix/scripts/control-ledger.ts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/script/test/module-boundaries.test.ts",
       "specifier": "../../../script/check-module-boundaries",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -160,12 +154,6 @@
       "rule": "R5",
       "file": "packages/script/test/resource-paths.test.ts",
       "specifier": "../../../apps/desktop/scripts/resource-paths.ts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/workspace-config.test.ts",
-      "specifier": "../../../nix/scripts/workspace-config.ts",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {
