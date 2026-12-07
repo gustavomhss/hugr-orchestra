@@ -1,19 +1,18 @@
 .atd-introduction {
   display: flex;
-  gap: 32px;
+  gap: var(--atv-section-gap);
   justify-content: space-between;
-  padding: 24px 0 32px;
+  padding: var(--atv-section-gap) 0;
   align-items: flex-start;
 }
 .atd-introduction > div:first-child {
+  min-inline-size: 0;
   max-inline-size: 640px;
 }
 .atlas-v2 .atd-introduction h2 {
-  font-size: var(--orchestra-text-3xl);
-  line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  margin-block: 10px 12px;
+  font: 500 var(--orchestra-font-size-3xl) / 1.35 var(--mx-emphasis);
+  letter-spacing: -0.02em;
+  margin-block: var(--atv-small) var(--atv-gap);
 }
 .atlas-v2 .atd-introduction p,
 .atlas-v2 .atd-review-entry p,
@@ -30,7 +29,7 @@
 }
 .atd-genesis {
   min-inline-size: 0;
-  margin-block-end: 36px;
+  margin-block-end: var(--atv-section-gap);
 }
 .atd-genesis details > summary {
   padding: 14px 16px;
@@ -59,11 +58,11 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 24px;
-  margin-block-end: 36px;
+  padding: var(--atv-gutter);
+  margin-block-end: var(--atv-section-gap);
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-modal);
+  background: var(--atv-reader-well);
 }
 .atd-review-entry > svg {
   color: var(--mx-blue);
@@ -86,12 +85,15 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  align-items: center;
+  align-items: flex-start;
+}
+.atd-questions > header > div {
+  min-inline-size: 0;
+  max-inline-size: 74ch;
 }
 .atlas-v2 .atd-questions h2 {
-  font-size: var(--orchestra-text-xl);
-  font-weight: 500;
-  margin-block: 7px;
+  font: 500 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
+  margin-block: var(--atv-small);
 }
 .atd-questions > header p {
   font-size: var(--atv-control);
@@ -163,6 +165,16 @@
   border-radius: var(--orchestra-radius-md);
   font-size: var(--atv-control);
   text-align: start;
+  min-block-size: var(--atv-touch-height);
+  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atd-options > button:hover:not(:disabled) {
+  background: var(--mx-soft);
+  border-color: var(--atv-line-strong);
+}
+.atd-options > button:active:not(:disabled) {
+  background: var(--orchestra-overlay-pressed);
 }
 .atd-options > button[aria-pressed="true"] {
   border-color: var(--mx-blue);
@@ -232,20 +244,26 @@
   color: var(--mx-dim);
   overflow-wrap: anywhere;
 }
-.atd-empty {
-  padding: 36px 0;
+.atlas-v2 .atd-empty {
+  margin-block-start: var(--atv-section-gap);
+  padding: var(--atv-inset) var(--atv-gutter);
+  border: var(--atv-hairline) solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
   color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.65;
 }
-@media (max-width: 1100px) {
+@container atlas-v2 (max-width: 850px) {
   .atd-introduction {
     flex-direction: column;
     gap: 20px;
   }
 }
-@media (max-width: 620px) {
+@container atlas-v2 (max-width: 620px) {
   .atd-review-entry {
     flex-wrap: wrap;
-    padding: 18px;
+    padding: var(--atv-inset);
   }
   .atd-review-entry > div {
     flex-basis: calc(100% - 42px);

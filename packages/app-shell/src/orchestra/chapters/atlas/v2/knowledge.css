@@ -6,7 +6,7 @@
 /* Knowledge and operation surfaces share the Atlas reading scale and Orchestra theme. */
 .atlas-v2.atk-page {
   --atv-body: var(--orchestra-font-size-lg);
-  --atv-control: var(--orchestra-font-size-md);
+  --atv-control: var(--orchestra-font-size-lg);
   max-inline-size: var(--atw-page-width, 1240px);
   margin-inline: auto;
   padding: 28px var(--atw-gutter, 30px) 48px;
@@ -79,6 +79,9 @@
   display: flex;
   align-items: center;
   gap: var(--atw-control-gap, 12px);
+  min-block-size: var(--atv-control-height, 36px);
+  max-inline-size: 100%;
+  inline-size: fit-content;
   cursor: pointer;
   list-style: none;
 }
@@ -239,6 +242,10 @@
   color: var(--mx-dim);
   font-size: var(--atv-control);
   line-height: 1.4;
+  transition:
+    background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .atk-filter-row > button > span,
 .atk-tabs > button > span {
@@ -267,7 +274,7 @@
 .atk-collection {
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-raised);
+  background: var(--atv-paper);
   box-shadow: var(--mx-card-shadow);
   overflow: clip;
 }
@@ -291,6 +298,12 @@
   background: transparent;
   text-align: start;
   font: inherit;
+  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atlas-v2 .atk-fact-open:focus-visible {
+  /* Full-width rows keep the keyboard ring inside the collection's rounded clip. */
+  outline-offset: calc(-1 * (var(--atv-focus) + var(--atv-hairline)));
+  border-radius: var(--orchestra-radius-md);
 }
 .atk-fact-open:hover,
 .atk-task-row:hover {
@@ -507,6 +520,8 @@
   }
   .atk-heading-actions {
     padding-block-start: 0;
+  }
+  .atk-heading[data-has-icon] .atk-heading-actions {
     margin-inline-start: 62px;
   }
 }
@@ -518,7 +533,7 @@
     inline-size: 38px;
     block-size: 38px;
   }
-  .atk-heading-actions {
+  .atk-heading[data-has-icon] .atk-heading-actions {
     margin-inline-start: 50px;
   }
   .atk-toolbar {
@@ -550,4 +565,9 @@
   .atk-notice {
     flex-wrap: wrap;
   }
+}
+@media (pointer: coarse) {
+  .atlas-v2.atk-page { --atv-control-height: 44px; }
+  .atk-filter-row > button,
+  .atk-tabs > button { min-block-size: var(--atv-touch-height, 44px); }
 }

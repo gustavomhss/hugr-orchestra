@@ -28,6 +28,8 @@ In a narrow window, the navigation shows the current section. Open that control 
 
 Choose a document, observation or source excerpt. An observation shows the document it belongs to beside its text; its kind and source path supply additional context. Excerpts belong to the source record as a whole; the original record does not assign them to individual observations. Use subjects, tabs and search to narrow the available collection, then return from the reader to continue browsing.
 
+If a search or subject returns no results, **Clear filter** restores the available collection and returns keyboard focus to search. It clears the search text, subject and result page while keeping the selected Documents or Observations tab and the investigation's scope and context target.
+
 **Find where to start** opens the overview's goals and guided paths. This invitation also remains available when Library knowledge is unavailable. It does not create or approve documents.
 
 ## Find code and read the graph
@@ -89,6 +91,8 @@ Changing its title changes the collection label, not the recorded result. If ano
 ## Understand where facts fit
 
 **Facts** lists recorded statements anchored to code. The object inspector and query results provide contextual entries into the same recorded knowledge; **Library** presents the approved Genesis documents and their observations.
+
+A scope with no returned facts is shown as an empty collection. A search or filter with no matches offers **Clear filter**, which restores the available facts and returns focus to search. Clearing filters keeps the investigation's scope and context target.
 
 A fact has its own identity and statement. Its confidence summary labels **Authority**, **Authoring state**, **Source freshness** and **Proof** separately. Known authoring codes have descriptive labels, such as **Descriptive statement** for `ADVISORY`; the original code remains visible. Unknown codes remain explicitly unrecognized. A fact can have up-to-date sources and no recorded proof. Read the labels together; a tier, a candidate state or a fresh source alone does not establish a proven claim. The detail view keeps sources, supporting evidence, history and related facts available below the statement.
 

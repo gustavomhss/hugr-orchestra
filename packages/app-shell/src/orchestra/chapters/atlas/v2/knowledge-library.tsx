@@ -30,6 +30,7 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
   const atlas = useAtlas()
   const language = useLanguage()
   const [page, setPage] = createStore({ count: 40 })
+  const controls: { search?: HTMLInputElement } = {}
   const scope = () => investigationState(props.route).scope
   const state = (): KnowledgeState => FILTERS.find(([id]) => id === props.route.query.factState)?.[0] ?? "all"
   const scoped = createMemo(() => knowledgeFacts(props.model, { scope: scope() }))
@@ -56,6 +57,10 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
   const change = (patch: { factSearch?: string; factState?: string; factTier?: string }) => {
     setPage("count", 40)
     atlas.setQuery(patch, true)
+  }
+  const clearFilters = () => {
+    change({ factSearch: "", factState: "all", factTier: "" })
+    queueMicrotask(() => controls.search?.focus())
   }
   return (
     <section class="atlas-v2 atk-page atk-library" data-atlas-v2="knowledge-library">
@@ -128,6 +133,7 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
             <Icon name="search" />
             <input
               type="search"
+              ref={(element) => (controls.search = element)}
               value={props.route.query.factSearch ?? ""}
               placeholder={language.t("orchestra.atlas.knowledge.search")}
               aria-label={language.t("orchestra.atlas.knowledge.search")}
@@ -161,7 +167,7 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
             <Show when={filtered()}>
               <Btn
                 label={language.t("orchestra.atlas.v2.filter.clear")}
-                onClick={() => change({ factSearch: "", factState: "all", factTier: "" })}
+                onClick={clearFilters}
               />
             </Show>
           </div>
@@ -178,13 +184,12 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
             when={rows().length}
             fallback={
               <KnowledgeEmpty
-                title={language.t(filtered() ? "orchestra.atlas.v2.facts.filteredEmpty" : "orchestra.atlas.knowledge.empty")}
-                description={language.t(filtered() ? "orchestra.atlas.v2.facts.filteredEmptyHint" : "orchestra.atlas.knowledge.emptyHint")}
+                title={language.t(filtered() ? "orchestra.atlas.v2.facts.filteredEmpty" : "orchestra.atlas.v2.facts.empty")}
+                description={filtered() ? language.t("orchestra.atlas.v2.facts.filteredEmptyHint") : undefined}
                 action={
-                  <Btn
-                    label={language.t("orchestra.atlas.v2.filter.clear")}
-                    onClick={() => change({ factSearch: "", factState: "all", factTier: "" })}
-                  />
+                  <Show when={filtered()}>
+                    <Btn label={language.t("orchestra.atlas.v2.filter.clear")} onClick={clearFilters} />
+                  </Show>
                 }
               />
             }

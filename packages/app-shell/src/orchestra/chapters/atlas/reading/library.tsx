@@ -109,6 +109,7 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
     return observations().length ? "observations" : "documents"
   }
   const topics = () => [...props.index.documentsByScope]
+  const controls: { search?: HTMLInputElement } = {}
   const clearPages = { "n-reading-observations": "", "n-reading-documents": "" }
   const topicHref = (gscope: string) => nav.href({ ...nav.clear, ...clearPages, gscope })
   const tabs = [
@@ -139,6 +140,7 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
           <input
             type="search"
             id="list-search"
+            ref={(element) => (controls.search = element)}
             value={nav.query().q ?? ""}
             aria-label={language.t("orchestra.atlas.genesis.knowledge.search")}
             placeholder={language.t("orchestra.atlas.genesis.knowledge.search")}
@@ -229,9 +231,18 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
             </Seven>
           </Show>
           <Show when={collection() === "observations" ? !observations().length : !documents().length}>
-            <p class="atr-empty" role="status">
-              {language.t("orchestra.atlas.explore.nothing")}
-            </p>
+            <div class="atr-empty">
+              <p role="status">{language.t("orchestra.atlas.explore.nothing")}</p>
+              <Show when={term() || topic()}>
+                <Btn
+                  label={language.t("orchestra.atlas.v2.filter.clear")}
+                  onClick={() => {
+                    atlas.setQuery({ ...clearPages, q: "", gscope: "" }, true)
+                    queueMicrotask(() => controls.search?.focus())
+                  }}
+                />
+              </Show>
+            </div>
           </Show>
         </div>
       </div>

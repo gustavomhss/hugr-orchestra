@@ -5,10 +5,10 @@
   font-size: var(--atv-control);
   line-height: 1.6;
 }
-.atq-question-details > summary { cursor: pointer; }
+.atq-question-details > summary { cursor: pointer; padding-block: var(--atv-tight); }
 .atq-question-details > p { color: var(--mx-strong); white-space: pre-wrap; overflow-wrap: anywhere; }
 .atq-scope-details { margin-block-start: var(--atw-context-padding); color: var(--mx-dim); font-size: var(--atv-control); line-height: 1.5; }
-.atq-scope-details > summary { cursor: pointer; }
+.atq-scope-details > summary { cursor: pointer; padding-block: var(--atv-tight); }
 .atq-scope-details code { overflow-wrap: anywhere; }
 .atq-known-results {
   margin-block-start: var(--atw-context-padding);
@@ -17,12 +17,12 @@
   line-height: 1.5;
 }
 .atq-workspace[hidden] { display: none; }
-.atq-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 30px; border-block-end: 1px solid var(--mx-line); }
+.atq-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--atv-inset); padding: var(--atv-gap) var(--atw-gutter); border-block-end: 1px solid var(--mx-line); }
 .atq-tabs { display: flex; gap: 4px; align-items: center; }
-.atq-tabs button { border: 0; border-radius: var(--orchestra-radius-sm); padding: 8px 12px; background: transparent; color: var(--mx-dim); font: 500 var(--atv-control)/1.4 var(--mx-sans); }
+.atq-tabs button { border: 0; border-radius: var(--orchestra-radius-sm); min-block-size: var(--atv-control-height); padding: var(--atv-small) var(--atv-gap); background: transparent; color: var(--mx-dim); font: 500 var(--atv-control)/1.4 var(--mx-sans); transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out), color var(--orchestra-duration-fast) var(--orchestra-ease-out); }
 .atq-tabs button:hover { background: var(--mx-soft); color: var(--mx-strong); }
 .atq-tabs button[aria-current] { background: var(--atv-selected); color: var(--mx-strong); box-shadow: inset 0 0 0 1px var(--mx-line); }
-.atq-assistant { margin: 24px 30px 0; padding: 24px; border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-md); background: var(--atv-paper); }
+.atq-assistant { margin: var(--atv-section-gap) var(--atw-gutter) 0; padding: var(--atv-section-gap); border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-lg); background: var(--atv-paper); box-shadow: var(--mx-card-shadow); }
 .atq-assistant-heading { display: flex; align-items: start; gap: 14px; margin-block-end: 20px; }
 .atq-assistant h2 { font: 600 var(--orchestra-font-size-2xl)/1.4 var(--mx-emphasis); letter-spacing: -.02em; }
 .atq-assistant-heading p { margin-block-start: 6px; color: var(--mx-dim); max-inline-size: 64ch; }
@@ -31,19 +31,20 @@
 .atq-assistant-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-block-start: 16px; }
 .atq-assistant-actions .atv-field { flex: 1; max-inline-size: 380px; min-inline-size: 190px; }
 .atq-plan { margin-block-start: 22px; padding-block-start: 20px; border-block-start: 1px solid var(--mx-line); }
-.atq-plan dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-block: 16px; }
+.atq-plan dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--atv-small) var(--atv-inset); margin-block: var(--atv-inset); }
+.atq-plan dd { min-inline-size: 0; overflow-wrap: anywhere; }
 .atq-plan dt { color: var(--mx-dim); }
 .atq-plan .mx-btn { margin-block-start: 14px; }
-.atq-notice { display: flex; align-items: center; gap: 10px; margin: 18px 30px 0 !important; padding: 12px 14px; border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-sm); color: var(--mx-dim); font-size: var(--atv-meta); }
+.atq-notice { display: flex; align-items: center; gap: 10px; margin: var(--atv-inset) var(--atw-gutter) 0 !important; padding: 12px 14px; border: 1px solid var(--mx-line); border-radius: var(--orchestra-radius-sm); color: var(--mx-dim); font-size: var(--atv-meta); }
 .atq-verification-fields { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; padding-block-start: 18px; border-block-start: 1px solid var(--mx-line); margin-block-start: 18px; }
 .atq-verification-fields .atv-field { flex: 1; min-inline-size: 180px; }
 .atq-verification-fields .atv-field:has(input[type=number]) { flex: 0 0 120px; min-inline-size: 100px; }
 .atq-check { display: flex; align-items: center; gap: 8px; min-block-size: 40px; color: var(--mx-dim); font-size: var(--atv-control); }
 .atq-check input { accent-color: var(--mx-blue); inline-size: 16px; block-size: 16px; }
 .atq-depth { max-inline-size: 280px; margin-block-start: 18px; }
-.atq-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 30px 32px; padding-block-start: 20px; border-block-start: 1px solid var(--mx-line); }
+.atq-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 var(--atw-gutter) 32px; padding-block-start: 20px; border-block-start: 1px solid var(--mx-line); }
 .atq-result-actions > div { display: flex; align-items: center; gap: 8px; flex: 1; color: var(--mx-dim); font-size: var(--atv-meta); min-inline-size: 180px; }
-.atq-library { padding: 32px 30px 44px; max-inline-size: 1080px; margin-inline: auto; }
+.atq-library { padding: var(--atv-section-gap) var(--atw-gutter) 44px; max-inline-size: 1080px; margin-inline: auto; }
 .atq-library .atw-page-heading { margin-block-end: 28px; }
 .atq-library h1 { font: 600 var(--orchestra-font-size-3xl)/1.25 var(--mx-emphasis); letter-spacing: -.03em; margin-block: 4px 12px; }
 .atq-library .atw-page-heading > p { color: var(--mx-dim); max-inline-size: 66ch; }
@@ -57,11 +58,8 @@
 .atq-empty > .wf-ic { inline-size: 28px; block-size: 28px; margin-block-end: 6px; }
 .atq-empty h2 { font: 500 var(--orchestra-font-size-2xl)/1.4 var(--mx-emphasis); color: var(--mx-strong); }
 @container atlas-frame (max-width: 800px) {
-  .atq-topbar { padding-inline: 18px; flex-wrap: wrap; }
-  .atq-assistant { margin-inline: 18px; padding: 18px; }
-  .atq-library { padding-inline: 18px; }
-  .atq-result-actions { margin-inline: 18px; }
-  .atq-notice { margin-inline: 18px !important; }
+  .atq-topbar { flex-wrap: wrap; }
+  .atq-assistant { padding: var(--atv-inset); }
 }
 @container atlas-frame (max-width: 600px) {
   .atq-workspace .atv-query-page.has-result .atv-answer { margin-block-start: 12px; padding: 16px; }

@@ -6,6 +6,7 @@
   --atw-line: var(--mx-line);
   --atw-line-strong: color-mix(in srgb, var(--mx-strong) 24%, transparent);
   --atw-paper: var(--mx-modal);
+  --atw-panel-header: color-mix(in srgb, var(--mx-modal) 97%, var(--mx-strong));
   --atw-gutter: clamp(16px, 3cqi, 32px);
   --atw-page-width: 1240px;
   --atw-section-gap: 24px;
@@ -146,6 +147,7 @@
   white-space: nowrap;
   transition:
     color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .atw-nav-link:hover {
@@ -157,6 +159,7 @@
   background: var(--mx-enabled);
   color: var(--mx-strong);
   font-weight: 500;
+  box-shadow: var(--mx-card-shadow);
 }
 .atw-nav-link[aria-current="page"] > .wf-ic {
   color: var(--mx-blue);
@@ -198,6 +201,9 @@
   background: var(--mx-soft);
   color: var(--mx-strong);
 }
+.atw-nav-help[open] > summary { border-color: var(--mx-rim); }
+.atw-nav-link:active,
+.atw-nav-help > summary:active { background: var(--mx-enabled); }
 .atw-nav-help-content {
   position: absolute;
   z-index: 30;
@@ -282,7 +288,12 @@
   min-block-size: calc(var(--atw-context-height) - 2 * var(--atw-context-padding));
   list-style: none;
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  padding-inline: var(--atw-context-padding);
+  transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
+.atw-target > summary:hover,
+.atw-target[open] > summary { background: var(--mx-soft); }
 .atw-target > summary::-webkit-details-marker { display: none; }
 .atw-target > summary > span,
 .atw-revision > span {
@@ -517,7 +528,7 @@
   min-block-size: var(--atw-context-height);
   padding: var(--atw-context-padding) var(--atw-compact-padding);
   border-block-end: var(--atw-hairline) solid var(--mx-line);
-  background: var(--mx-modal);
+  background: var(--atw-panel-header);
 }
 .atw-panel-head > .mx-btn:not(.icon) {
   grid-column: 1 / -1;
@@ -1317,6 +1328,13 @@
 }
 @media (pointer: coarse) {
   .atlas-scope.atlas-workbench.atw-frame { --atw-control-height: 44px; }
-  .atw-panel-body .mx-btn { min-block-size: var(--atw-control-height); }
+  .atw-panel-body .mx-btn,
+  .atw-navigation .atw-nav-link,
+  .atw-nav-help > summary,
+  .atw-target > summary,
+  .atw-investigation-bar > .mx-btn,
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary {
+    min-block-size: var(--atw-control-height);
+  }
 }
 

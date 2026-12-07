@@ -27,7 +27,7 @@ export function KnowledgeHeader(props: {
   actions?: JSX.Element
 }) {
   return (
-    <header class="atk-heading">
+    <header class="atk-heading" data-has-icon={!!props.icon || undefined}>
       <div class="atk-heading-main">
         <Show when={props.icon}>
           {(name) => <span class="atk-heading-icon"><Icon name={name()} /></span>}
