@@ -1,0 +1,337 @@
+{
+  "format": "frangonildo-source-review-v1",
+  "date": "2026-12-07",
+  "reviewer": "finish_qualification",
+  "status": "APPROVED_SOURCE_ONLY_RUNTIME_PENDING",
+  "reviewedCommit": "6edf0161fd95858f6435e4f7fd87bd55e4e5a52b",
+  "reviewedTree": "ad228245c52060bd6bd5cb29a59050d4705bc124",
+  "parent": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "parentTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+  "workflow": ".github/workflows/modular-artifact-reader.yml",
+  "current": {
+    "ref": "6edf0161fd95858f6435e4f7fd87bd55e4e5a52b",
+    "blob": "d9e8718f8e9ee8197dfd4e7e0c2f1b2b3f92937b",
+    "computedBlob": "d9e8718f8e9ee8197dfd4e7e0c2f1b2b3f92937b",
+    "sha256": "567da9094f367fe67286db41b32a0e3caca4dc772ddd59cf689b87420ec5eaf4",
+    "bytes": 47658,
+    "helperSha256": "49d1a3c5f5724e536dfe53e13610c422592d3be148c689ace6ede37ec5b776ea",
+    "helperBytes": 35336,
+    "configSha256": "a77d6fd865dc8dde852c4293bc29ccb53c1641e0667ab8f742cc393c6012447c",
+    "configBytes": 6932
+  },
+  "previous": {
+    "ref": "b1ae75b26b664feceea5f9908fda78df2862f852",
+    "blob": "6059730ec0db42e19d1720291a611878c5e50e13",
+    "computedBlob": "6059730ec0db42e19d1720291a611878c5e50e13",
+    "sha256": "7ad09ab503e461f522dd7a903a101d3a46fcf1839d0834ded617fb677258053b",
+    "bytes": 45941,
+    "helperSha256": "064162602f739ba6d4c69680fe5f36b7113f5ad9bcd9dc3a43ecee7eb6a50d8c",
+    "helperBytes": 33721,
+    "configSha256": "a77d6fd865dc8dde852c4293bc29ccb53c1641e0667ab8f742cc393c6012447c",
+    "configBytes": 6932
+  },
+  "checkCount": 45,
+  "checks": [
+    {
+      "id": "new workflow Git blob",
+      "pass": true
+    },
+    {
+      "id": "new workflow SHA256",
+      "pass": true
+    },
+    {
+      "id": "new helper self-hash",
+      "pass": true
+    },
+    {
+      "id": "config self-hash",
+      "pass": true
+    },
+    {
+      "id": "original workflow hash",
+      "pass": true
+    },
+    {
+      "id": "config byte-identical",
+      "pass": true
+    },
+    {
+      "id": "exact 23 added helper lines",
+      "pass": true
+    },
+    {
+      "id": "exact original helper restoration",
+      "pass": true
+    },
+    {
+      "id": "materializer wrapper exact",
+      "pass": true
+    },
+    {
+      "id": "rest of workflow exact",
+      "pass": true
+    },
+    {
+      "id": "one exact parent",
+      "pass": true
+    },
+    {
+      "id": "review tree",
+      "pass": true
+    },
+    {
+      "id": "single added workflow",
+      "pass": true
+    },
+    {
+      "id": "no product checkout",
+      "pass": true
+    },
+    {
+      "id": "no subprocess product executor",
+      "pass": true
+    },
+    {
+      "id": "2 ZIP artifacts",
+      "pass": true
+    },
+    {
+      "id": "14 allowlisted members",
+      "pass": true
+    },
+    {
+      "id": "toolchain already allowlisted",
+      "pass": true
+    },
+    {
+      "id": "nonce bound before redaction",
+      "pass": true
+    },
+    {
+      "id": "nonce ambiguity rejected",
+      "pass": true
+    },
+    {
+      "id": "redaction before cases emission",
+      "pass": true
+    },
+    {
+      "id": "redaction receipt binds original",
+      "pass": true
+    },
+    {
+      "id": "toolchain exact Node",
+      "pass": true
+    },
+    {
+      "id": "toolchain Bun agrees with producer",
+      "pass": true
+    },
+    {
+      "id": "toolchain helpers exact",
+      "pass": true
+    },
+    {
+      "id": "toolchain persisted and framed",
+      "pass": true
+    },
+    {
+      "id": "a: current run identity",
+      "pass": true
+    },
+    {
+      "id": "a: actual successful attempt",
+      "pass": true
+    },
+    {
+      "id": "a: ZIP identity and digest",
+      "pass": true
+    },
+    {
+      "id": "a: artifact owner",
+      "pass": true
+    },
+    {
+      "id": "previous: current run identity",
+      "pass": true
+    },
+    {
+      "id": "previous: actual successful attempt",
+      "pass": true
+    },
+    {
+      "id": "previous: ZIP identity and digest",
+      "pass": true
+    },
+    {
+      "id": "previous: artifact owner",
+      "pass": true
+    },
+    {
+      "id": "actual A producer blob",
+      "pass": true
+    },
+    {
+      "id": "actual nonce producer",
+      "pass": true
+    },
+    {
+      "id": "actual verdict producer",
+      "pass": true
+    },
+    {
+      "id": "actual toolchain producer",
+      "pass": true
+    },
+    {
+      "id": "15 minute job unchanged",
+      "pass": true
+    },
+    {
+      "id": "600 second reader deadline unchanged",
+      "pass": true
+    },
+    {
+      "id": "48000 byte frames",
+      "pass": true
+    },
+    {
+      "id": "1800000 byte log bound",
+      "pass": true
+    },
+    {
+      "id": "64 rows per page",
+      "pass": true
+    },
+    {
+      "id": "failure exits nonzero",
+      "pass": true
+    },
+    {
+      "id": "upload runs on failure",
+      "pass": true
+    }
+  ],
+  "exactDelta": {
+    "helperAddedLines": 23,
+    "helperRemovedLines": 0,
+    "blocks": [
+      {
+        "beforeOldLine": 363,
+        "newStart": 363,
+        "added": [
+          "    existing_case = next(case for case in cases if case[\"name\"] == \"existing-backend-and-review-tests\")",
+          "    verdict = existing_case[\"result\"][\"verdict\"]",
+          "    nonce_matches = list(re.finditer(r\"omni positive control \\[([a-f0-9]{32})\\]: (?:pass|not applicable) \\(\", verdict))",
+          "    require(len(nonce_matches) == 1, \"A declared-control nonce is missing or ambiguous\")",
+          "    nonce = nonce_matches[0].group(1)",
+          "    nonce_digest = existing_case[\"result\"][\"nonceSha256\"]",
+          "    require(sha(nonce.encode(\"ascii\")) == nonce_digest and verdict.count(nonce) == 1,",
+          "            \"A declared-control nonce does not match its retained digest\")",
+          "    existing_case[\"result\"][\"verdict\"] = verdict.replace(nonce, \"<nonce:sha256=\" + nonce_digest + \">\")",
+          "    existing_case[\"result\"][\"nonceRedacted\"] = True",
+          "    cases_redaction = {",
+          "        \"sourceMember\": MEMBER_PINS[\"a/cases.json\"],",
+          "        \"case\": existing_case[\"name\"], \"field\": \"result.verdict\",",
+          "        \"nonceSha256\": nonce_digest, \"nonceDigestVerified\": True,",
+          "        \"rule\": \"Only the fresh display nonce is replaced by its digest marker; original bytes remain in the pinned A artifact.\",",
+          "    }",
+          "    toolchain = a_data[\"toolchain.json\"]",
+          "    require(isinstance(toolchain[\"bun\"], str) and toolchain[\"bun\"] == toolchain[\"expectedBun\"]",
+          "            and toolchain[\"installerNode\"] == \"v24.15.0\" and toolchain[\"helpersUnchanged\"] is True,",
+          "            \"A toolchain receipt differs from its canonical verified values\")"
+        ]
+      },
+      {
+        "beforeOldLine": 497,
+        "newStart": 517,
+        "added": [
+          "    output(\"a-cases-redaction.json\", cases_redaction)",
+          "    output(\"a-toolchain.json\", toolchain)"
+        ]
+      },
+      {
+        "beforeOldLine": 519,
+        "newStart": 541,
+        "added": [
+          "                           \"casesRedaction\": cases_redaction, \"toolchain\": toolchain,"
+        ]
+      }
+    ],
+    "workflowHashReplacementOnlyOutsideMaterializer": true,
+    "configByteIdentical": true
+  },
+  "artifacts": {
+    "a": {
+      "id": 16103862754,
+      "run": 47916966262,
+      "attempt": 1,
+      "head": "9856908b5a576b799caac79e526e59cb0a4318a6",
+      "name": "toolkit-shared-proof-1",
+      "bytes": 3332304,
+      "sha256": "57ea21b5c6e73790484c2b3e3a147d00d88f6b1ada80db0930ef11991def462f",
+      "members": [
+        "workflow-admission.json",
+        "source-admission.json",
+        "materialized-inputs.json",
+        "toolchain.json",
+        "cases.json",
+        "summary.json",
+        "inventory-summary.json",
+        "final-outcomes.json",
+        "tracked-files.ndjson",
+        "sqlite-readers.ndjson"
+      ]
+    },
+    "previous": {
+      "id": 16091134011,
+      "run": 47892547942,
+      "attempt": 1,
+      "head": "a658cb6e6c0151c118bc2fb53b1fc50dfb5dc752",
+      "name": "modular-source-inventory-1",
+      "bytes": 7310824,
+      "sha256": "89e26f01ec0790462d0469021f00947295926f0d60ff462d211aac3833c036a1",
+      "members": [
+        "admission.json",
+        "summary.json",
+        "history-candidates.ndjson",
+        "registry-inputs.json"
+      ]
+    }
+  },
+  "producer": {
+    "commit": "9856908b5a576b799caac79e526e59cb0a4318a6",
+    "path": ".github/workflows/modular-toolkit-shared-proof.yml",
+    "blob": "feb9b1f47a3bf18435d89efd1736d3bad817b885",
+    "sha256": "dd925d19777b02e07711f7958d9a57a4e7aad4add74f59d9bcc391c0e81e13e6",
+    "bytes": 277249
+  },
+  "previousReviewPreserved": [
+    "GitHub Authorization restricted to first fixed API download hop; redirects never receive token",
+    "Bounded ZIP reads without extraction; path/type/duplicate/size/hash guards",
+    "P/Q parent and one-workflow provenance; no GITHUB_SHA override",
+    "Whole tracked inventories, raw SQLite source body and line hashes, exact registries",
+    "Candidate selection is heuristic only; semantic disposition remains pending",
+    "Fixed frame/page/log bounds and failure exit; no product execution or archive deletion"
+  ],
+  "resolvedFindings": [
+    {
+      "id": "nonce-derivative-disclosure",
+      "resolution": "Validate one hex32 nonce against existing SHA256, redact only the derivative verdict, preserve original member hash and archive."
+    },
+    {
+      "id": "toolchain-not-exposed",
+      "resolution": "Validate already-allowlisted toolchain Bun, Node and unchanged helpers, emit derivative receipt and overview."
+    }
+  ],
+  "limits": {
+    "readerNotExecutedByReviewer": true,
+    "noRuntimePassClaim": true,
+    "noNegativeRuntimeControlsClaim": true,
+    "noProductExecution": true,
+    "noArchiveRemoval": true,
+    "noDurableRetentionClaim": true
+  },
+  "approvalScope": "Exact corrected reader source. The root may dispatch the read-only workflow; actual artifact receipt completion remains to be observed."
+}

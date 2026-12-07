@@ -97,5 +97,354 @@
     "Detailed artifact members are retained and await bounded independent receipt recovery.",
     "SQLite reader classification and 90-C retention classification remain open.",
     "This is the scoped A qualification, not the reserved final cold or installed Linux execution."
-  ]
+  ],
+  "recoveredDetails": {
+    "readOnlyRun": 47924879748,
+    "sourceArtifact": {
+      "id": 16103862754,
+      "name": "toolkit-shared-proof-1",
+      "run": 47916966262,
+      "attempt": 1,
+      "head": "9856908b5a576b799caac79e526e59cb0a4318a6",
+      "zipBytes": 3332304,
+      "zipSha256": "57ea21b5c6e73790484c2b3e3a147d00d88f6b1ada80db0930ef11991def462f",
+      "members": 172,
+      "totalUncompressedBytes": 25069733,
+      "memberIndexSha256": "8dfa06d42270ca612f17a045a164a104cb2aa006fce0527056dbd87e9ce90f23",
+      "createdAt": "2026-12-07T20:59:46Z",
+      "expiresAt": "2026-12-14T20:59:45Z"
+    },
+    "toolchain": {
+      "bun": "1.3.14",
+      "expectedBun": "1.3.14",
+      "installerNode": "v24.15.0",
+      "helpersUnchanged": true
+    },
+    "actualCases": [
+      {
+        "name": "reversal-and-isolated-frozen-install",
+        "pass": true,
+        "started": "2026-12-07T20:57:43.297Z",
+        "finished": "2026-12-07T20:58:03.204Z",
+        "result": {
+          "source": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+          "reversalPaths": 108,
+          "dependencyInstall": "bun install --frozen-lockfile",
+          "commonLock": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+          "sourceCopy": "/home/runner/work/_temp/toolkit-shared-PZbMnS/source"
+        }
+      },
+      {
+        "name": "canonical-boundary-owners",
+        "pass": true,
+        "started": "2026-12-07T20:58:03.204Z",
+        "finished": "2026-12-07T20:58:22.583Z",
+        "result": {
+          "parsed": 6954,
+          "edges": 6971,
+          "violations": 0,
+          "limits": [
+            "LIMIT R18 packages/core/src/config/plugin/external.ts:1508 dynamic entrypoint: consumer rule cannot prove this target; dynamic cycles are not qualified",
+            "LIMIT R18 packages/core/src/plugin/provider/dynamic.ts:730 dynamic installedPath.startsWith(\"file://\") ? installedPath : pathToFileURL(installedPath).href: consumer rule cannot prove this target; dynamic cycles are not qualified",
+            "LIMIT R18 packages/core/src/plugin/provider/sap-ai-core.ts:1080 dynamic installedPath.startsWith(\"file://\") ? installedPath : pathToFileURL(installedPath).href: consumer rule cannot prove this target; dynamic cycles are not qualified"
+          ]
+        }
+      },
+      {
+        "name": "value-graph-and-physical-scc",
+        "pass": true,
+        "started": "2026-12-07T20:58:22.584Z",
+        "finished": "2026-12-07T20:58:37.980Z",
+        "result": {
+          "beforeFiles": 6953,
+          "afterFiles": 6954,
+          "eagerEdges": 28422,
+          "nontrivialComponents": 4,
+          "newComponents": 0
+        }
+      },
+      {
+        "name": "baseline-runtime-and-history",
+        "pass": true,
+        "started": "2026-12-07T20:58:37.983Z",
+        "finished": "2026-12-07T20:58:38.390Z",
+        "result": {
+          "snapshotSha256": "b4527f0ca13721984059fe90b0898f65761dd83b7e96f8fc67420dada7a3ea3c"
+        }
+      },
+      {
+        "name": "candidate-identities-catalog-and-prior-history",
+        "pass": true,
+        "started": "2026-12-07T20:58:38.390Z",
+        "finished": "2026-12-07T20:58:38.791Z",
+        "result": {
+          "catalogDigest": "sha256:a116a61df99aa77221a545bb62d960cc9e954df9c22fffa70384bbf147702569",
+          "generationCount": 106,
+          "orderedDefaults": [
+            "actionlint",
+            "ast-grep",
+            "sqlc",
+            "buf",
+            "gitleaks",
+            "kiota",
+            "orval",
+            "protoc-gen-es",
+            "openapi-generator",
+            "datamodel-codegen",
+            "ogen",
+            "sqlx",
+            "controller-gen",
+            "kubeconform",
+            "kopium",
+            "squawk",
+            "postgres-language-server",
+            "sqlglot",
+            "kysely-codegen",
+            "datafusion-cli",
+            "gocqlx-schemagen",
+            "modelina"
+          ],
+          "sharedIdentities": 5,
+          "directReviewWrappers": 4,
+          "adaptedReviewWrappers": 4,
+          "retainedPhases": {
+            "probation": "probation",
+            "active": "active",
+            "demoted": "demoted",
+            "dropped": "dropped"
+          },
+          "sensitivityControl": {
+            "digestChanges": true,
+            "generationChanges": true,
+            "oldHistoryRevertsToProbation": true
+          }
+        }
+      },
+      {
+        "name": "restore-current-source-in-control-copy",
+        "pass": true,
+        "started": "2026-12-07T20:58:38.791Z",
+        "finished": "2026-12-07T20:58:39.275Z",
+        "result": {
+          "restoredPaths": 108,
+          "trackedDelta": [],
+          "productUnchanged": true
+        }
+      },
+      {
+        "name": "skills-generator-twice-byte-reproducibility",
+        "pass": true,
+        "started": "2026-12-07T20:58:39.282Z",
+        "finished": "2026-12-07T20:58:39.975Z",
+        "result": {
+          "blob": "9bc0ef240df1d2f6cd08d0480604852e550015b0",
+          "sha256": "5b46f884721943ba81cdaffebbb81ad5c031392bc812209794eaec01e1ef568b",
+          "repetitions": 2
+        }
+      },
+      {
+        "name": "producer-shared-bump-routing",
+        "pass": true,
+        "started": "2026-12-07T20:58:39.976Z",
+        "finished": "2026-12-07T20:58:40.705Z",
+        "result": {
+          "id": "ast-grep",
+          "owner": "toolkit",
+          "source": "packages/core/src/toolkit/packs/ast-grep.ts",
+          "metadataFixtureCalls": 5,
+          "contract": "route selection and missing-pin safety only; no new version or floor qualification"
+        }
+      },
+      {
+        "name": "producer-backend-bump-routing",
+        "pass": true,
+        "started": "2026-12-07T20:58:40.707Z",
+        "finished": "2026-12-07T20:58:41.400Z",
+        "result": {
+          "id": "sqlc",
+          "owner": "backend-toolkit",
+          "source": "packages/core/src/backend-toolkit/packs/sqlc.ts",
+          "metadataFixtureCalls": 5,
+          "contract": "route selection and missing-pin safety only; no new version or floor qualification"
+        }
+      },
+      {
+        "name": "producer-backend-add-real-barrel-entry",
+        "pass": true,
+        "started": "2026-12-07T20:58:41.401Z",
+        "finished": "2026-12-07T20:58:41.981Z",
+        "result": {
+          "mode": "added",
+          "keys": [
+            "actionlint",
+            "ast-grep",
+            "sqlc",
+            "buf",
+            "gitleaks",
+            "kiota",
+            "orval",
+            "protoc-gen-es",
+            "openapi-generator",
+            "datamodel-codegen",
+            "ogen",
+            "sqlx",
+            "controller-gen",
+            "kubeconform",
+            "kopium",
+            "squawk",
+            "postgres-language-server",
+            "sqlglot",
+            "kysely-codegen",
+            "datafusion-cli",
+            "gocqlx-schemagen",
+            "modelina",
+            "qualification-toolkit"
+          ],
+          "addedIdentity": true,
+          "fit": {
+            "role": "generator",
+            "input": "bounded qualification fixture",
+            "skills": [
+              "backend-codegen"
+            ]
+          }
+        }
+      },
+      {
+        "name": "producer-invalid-backend-skill-refusal",
+        "pass": true,
+        "started": "2026-12-07T20:58:41.986Z",
+        "finished": "2026-12-07T20:58:42.212Z",
+        "result": {
+          "refused": true,
+          "sourceMutations": 0
+        }
+      },
+      {
+        "name": "closed-backend-and-generic-pack-type-controls",
+        "pass": true,
+        "started": "2026-12-07T20:58:42.213Z",
+        "finished": "2026-12-07T20:59:37.436Z",
+        "result": {
+          "positiveExit": 0,
+          "negativeExit": 2,
+          "diagnostics": [
+            "test/qual-toolkit-types.ts(5,81): error TS2322: Type '\"qualification-unknown-backend-skill\"' is not assignable to type '\"backend-api\" | \"backend-check\" | \"backend-codegen\" | \"backend-concurrency\" | \"backend-data\" | \"backend-implement\" | \"backend-refactor\"'."
+          ],
+          "preserved": "closed Backend EntrySkill; generic shared Pack accepts its own skill string"
+        }
+      },
+      {
+        "name": "existing-backend-and-review-tests",
+        "pass": true,
+        "started": "2026-12-07T20:59:37.437Z",
+        "finished": "2026-12-07T20:59:38.412Z",
+        "result": {
+          "selected": [
+            "test/backend-toolkit-packs.test.ts",
+            "test/skill/backend-families.test.ts",
+            "test/review/catalog.test.ts",
+            "test/review/ledger.test.ts",
+            "test/review/local-check-routing.test.ts",
+            "test/review/phase3-acceptance.test.ts",
+            "test/review/ruff-catalog.test.ts",
+            "test/review/oxlint-catalog.test.ts",
+            "test/review/squawk-catalog.test.ts",
+            "test/review-toolkit/cargo-audit-catalog.test.ts"
+          ],
+          "exitCode": 0,
+          "verdict": "omni positive control [<nonce:sha256=a67eed7c83ba6cacd118ca47b905ec9bd655ac0578ad9f1df109fdcdefb29932>]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+          "nonceSha256": "a67eed7c83ba6cacd118ca47b905ec9bd655ac0578ad9f1df109fdcdefb29932",
+          "nonceRedacted": true
+        }
+      },
+      {
+        "name": "whole-tracked-readers-and-sqlite-scan",
+        "pass": true,
+        "started": "2026-12-07T20:59:38.413Z",
+        "finished": "2026-12-07T20:59:44.703Z",
+        "result": {
+          "files": 22383,
+          "bytes": 433017278,
+          "readers": 447,
+          "compatibilityHits": 26,
+          "canonicalModuleHits": 78,
+          "sqliteFiles": 13
+        }
+      },
+      {
+        "name": "unchanged-product-and-control-copy",
+        "pass": true,
+        "started": "2026-12-07T20:59:44.704Z",
+        "finished": "2026-12-07T20:59:44.863Z",
+        "result": {
+          "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+          "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+          "refsUnchanged": true,
+          "controlSourceRestored": true
+        }
+      }
+    ],
+    "inventory": {
+      "P": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+      "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+      "indexEntries": 22383,
+      "verifiedFiles": 22383,
+      "bytes": 433017278,
+      "gitlinks": [],
+      "errors": [],
+      "readerMatches": 447,
+      "canonicalModuleHits": 78,
+      "compatibilityHits": 26,
+      "compatibilityFiles": 23,
+      "unknown": [],
+      "missingClassifications": [],
+      "sqlite": {
+        "matches": 53,
+        "files": 13,
+        "classification": "pending-root-review",
+        "sourceBodiesRetained": true
+      },
+      "complete": true
+    },
+    "finalOutcomes": {
+      "outcomes": {
+        "checkout": "success",
+        "pins": "success",
+        "materialize": "success",
+        "setup": "success",
+        "runtime": "success",
+        "omni": "success",
+        "boundaries": "success",
+        "core_types": "success",
+        "witness": "success"
+      },
+      "source": {
+        "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+        "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+        "trackedStatus": "",
+        "refsSha256": "6ef927bd36acbb5d819e3cd9718a3ea5aed29e252e88fb97fc16570a444f0633"
+      },
+      "sourceError": null,
+      "allRequiredSucceeded": true,
+      "witnessComplete": true,
+      "inventoryComplete": true
+    },
+    "originalCaseMember": {
+      "bytes": 8286,
+      "sha256": "d29f4d23e856cf013f29c46c0406636461950ae0987a8b8231457e39aed16b4d"
+    },
+    "displayRedaction": {
+      "sourceMember": {
+        "bytes": 8286,
+        "sha256": "d29f4d23e856cf013f29c46c0406636461950ae0987a8b8231457e39aed16b4d"
+      },
+      "case": "existing-backend-and-review-tests",
+      "field": "result.verdict",
+      "nonceSha256": "a67eed7c83ba6cacd118ca47b905ec9bd655ac0578ad9f1df109fdcdefb29932",
+      "nonceDigestVerified": true,
+      "rule": "Only the fresh display nonce is replaced by its digest marker; original bytes remain in the pinned A artifact."
+    }
+  },
+  "artifactMembersIndependentlyRecovered": true
 }

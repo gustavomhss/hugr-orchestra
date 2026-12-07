@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "PASS_READ_ONLY_ARTIFACT_RECOVERY",
+  "repository": "gustavomhss/hugr-orchestra",
+  "admission": {
+    "snapshot": "6edf0161fd95858f6435e4f7fd87bd55e4e5a52b",
+    "snapshotTree": "ad228245c52060bd6bd5cb29a59050d4705bc124",
+    "parent": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "parentTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "workflow": ".github/workflows/modular-artifact-reader.yml",
+    "workflowBlob": "d9e8718f8e9ee8197dfd4e7e0c2f1b2b3f92937b",
+    "run": "47924879748",
+    "attempt": "1",
+    "helperSha256": "49d1a3c5f5724e536dfe53e13610c422592d3be148c689ace6ede37ec5b776ea",
+    "configSha256": "a77d6fd865dc8dde852c4293bc29ccb53c1641e0667ab8f742cc393c6012447c",
+    "python": "3.12.3",
+    "noCheckout": true,
+    "noProductExecution": true,
+    "repositoryMutation": false,
+    "externalArchiveRestore": false,
+    "durableRetentionClaim": false
+  },
+  "sourceReview": {
+    "commit": "723721342dbecd30f651c3e931ad2fe831b21007",
+    "blob": "8fd6b82f09c766574903809752391d2127ebfcb9",
+    "sha256": "1d2dba58d2c127b02dbe09a4145edf78d1a3d6281504a283cd327405c11e8d30",
+    "checks": 45
+  },
+  "run": {
+    "id": 47924879748,
+    "job": 146997406862,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924879748"
+  },
+  "inputArtifacts": {
+    "a": {
+      "id": 16103862754,
+      "name": "toolkit-shared-proof-1",
+      "run": 47916966262,
+      "attempt": 1,
+      "head": "9856908b5a576b799caac79e526e59cb0a4318a6",
+      "zipBytes": 3332304,
+      "zipSha256": "57ea21b5c6e73790484c2b3e3a147d00d88f6b1ada80db0930ef11991def462f",
+      "members": 172,
+      "totalUncompressedBytes": 25069733,
+      "memberIndexSha256": "8dfa06d42270ca612f17a045a164a104cb2aa006fce0527056dbd87e9ce90f23",
+      "createdAt": "2026-12-07T20:59:46Z",
+      "expiresAt": "2026-12-14T20:59:45Z"
+    },
+    "previous": {
+      "id": 16091134011,
+      "name": "modular-source-inventory-1",
+      "run": 47892547942,
+      "attempt": 1,
+      "head": "a658cb6e6c0151c118bc2fb53b1fc50dfb5dc752",
+      "zipBytes": 7310824,
+      "zipSha256": "89e26f01ec0790462d0469021f00947295926f0d60ff462d211aac3833c036a1",
+      "members": 12,
+      "totalUncompressedBytes": 58448843,
+      "memberIndexSha256": "3ad3fd1661960fb54d5c912f8b9a9bd4813978d37e89644df0abca93f3bb780c",
+      "createdAt": "2026-12-07T18:38:22Z",
+      "expiresAt": "2026-12-14T18:38:20Z"
+    }
+  },
+  "frameVerification": {
+    "frames": 72,
+    "payloadBytes": 1048760,
+    "payloadLengthAndSha256Verified": true,
+    "pageCountsVerified": true,
+    "footerAndSectionHashesVerified": true,
+    "precedingFrameHashesSha256": "4fa3d8bb3ad4dc685cc4b9bf68ad28e7f87ce40297a03fc0daa5064164337af9"
+  },
+  "completion": {
+    "complete": true,
+    "artifactHashesVerified": true,
+    "memberHashesVerified": true,
+    "aQualificationComplete": true,
+    "currentCandidateSelectionComplete": true,
+    "semanticClassificationComplete": false,
+    "sections": {
+      "sqlite-readers": {
+        "rows": 53,
+        "pages": 1,
+        "payloadSha256": "7b3dcc4ec15d4b992ffa6de894dec5f7a662600d7e359e7c4d9c5f18b551e763"
+      },
+      "current-unscoped-candidates": {
+        "rows": 3440,
+        "pages": 54,
+        "payloadSha256": "2a4798cf3fb77afba584920b57500525a917d9805df198d3423a9c085b9d2475"
+      },
+      "changed-or-new-candidates": {
+        "rows": 16,
+        "pages": 1,
+        "payloadSha256": "5595b4531c44ab6d5ca7181d9a12a429b71876111a0389ee3f44c0a4d400f525"
+      },
+      "previous-candidates-no-longer-selected": {
+        "rows": 2,
+        "pages": 1,
+        "payloadSha256": "d091cc5b2c02d0ba2ed3b5c27157e0408678dd1f665ebcaec3a25a9a334638fd"
+      }
+    },
+    "outputs": {
+      "reader-admission.json": {
+        "bytes": 687,
+        "sha256": "0e5c7b088cd03995c088771b0e2977295bca2092df60f2caa9db1d8698ed937b"
+      },
+      "artifact-provenance.json": {
+        "bytes": 888,
+        "sha256": "d42ebac6d953a442cc319138cdf2ed7d2a06149a1d1df4bd364761d27ce06c72"
+      },
+      "a-summary.json": {
+        "bytes": 679,
+        "sha256": "4d3cdf244f5fb9c06e01cf56271af005501dd96f93cfba2ae7a5a79eae1ee522"
+      },
+      "a-cases.json": {
+        "bytes": 6527,
+        "sha256": "ff62c79eab535732ef54c396eadc379c0b560a9736f3303e48e31f546fc1595f"
+      },
+      "a-cases-redaction.json": {
+        "bytes": 404,
+        "sha256": "083bdd9c9d67a05f3e3a99b2264ebf4365538aea19bf784af7fa343d199c6c2b"
+      },
+      "a-toolchain.json": {
+        "bytes": 91,
+        "sha256": "5fa8c1552409f731b28aaad48dac26ed36d5b277fab122dfb080afb4a73b1b2d"
+      },
+      "a-inventory-summary.json": {
+        "bytes": 437,
+        "sha256": "8f5deca04cb3eee9945810977e7aa8d280a9e483615405e1f511fd68a7706205"
+      },
+      "a-final-outcomes.json": {
+        "bytes": 506,
+        "sha256": "57b06844c8e4208567a854b0c9c4c07010404231f49dd12ed69d4da93c15946c"
+      },
+      "a-source-admission.json": {
+        "bytes": 26969,
+        "sha256": "82e7152c861ceabaf7747cb6e53ae7853f2337313ae9391f47103d8d044252e0"
+      },
+      "a-workflow-admission.json": {
+        "bytes": 814,
+        "sha256": "20368cc44ce74a61856a4fd72530d4186521ce270a3ee03725f5bd0d8ef548b2"
+      },
+      "a-materialized-inputs.json": {
+        "bytes": 639,
+        "sha256": "ac750c54dedd9c484f0483a48d27fa50c9200e4295d3035178f167a6f23f9e63"
+      },
+      "sqlite-readers-with-context.ndjson": {
+        "bytes": 39292,
+        "sha256": "a4cc4b6e616a91810e6e2ea3feffd89451dccd046d2b89ef07d0aff933870cbd",
+        "rows": 53
+      },
+      "current-history-candidates.ndjson": {
+        "bytes": 6023588,
+        "sha256": "4c7ca2e5626dc19047ed943ddfd72a9518b39303e1159e2799371faba2fe6d38",
+        "rows": 8045
+      },
+      "current-unscoped-candidates.ndjson": {
+        "bytes": 1739955,
+        "sha256": "e88a48f07379996cf69755373ba5f8900973830181a21941d775db9e3f6a192d",
+        "rows": 3440
+      },
+      "previous-candidates-no-longer-selected.ndjson": {
+        "bytes": 593,
+        "sha256": "aa6bc16a9f86c4a68e17f4e5785a4f9f8f9405d8ae3309ec460aeb87ef475822",
+        "rows": 2
+      },
+      "history-candidate-counts.json": {
+        "bytes": 2135,
+        "sha256": "ea7daf765a47515a2f6e3950ea2b66a746880d68c07cb49a6db82f449ba09541"
+      },
+      "member-pins.json": {
+        "bytes": 3561,
+        "sha256": "87e983d477b296e585284260f877d951c19a3c8ba9f01b533210a61183f292ee"
+      }
+    },
+    "precedingFrames": 71,
+    "precedingFrameHashesSha256": "4fa3d8bb3ad4dc685cc4b9bf68ad28e7f87ce40297a03fc0daa5064164337af9",
+    "precedingFrameBytes": 1048760,
+    "noProductExecution": true,
+    "noRepositoryMutation": true,
+    "noArchiveRemoval": true,
+    "noDurableRetentionClaim": true
+  },
+  "outputArtifact": {
+    "id": 16106913100,
+    "bytes": 833284,
+    "sha256": "b70c3498815c1ae79f191bd679ae6b17d0211ebe96e343a051655c497bb72f48",
+    "retentionDays": 7,
+    "durableArchive": false
+  },
+  "noProductExecution": true,
+  "noRepeatedTests": true,
+  "noRepositoryMutation": true,
+  "scope": "Recover and verify fixed artifact members and bounded source metadata; semantic classification is a subsequent explicitly scoped review.",
+  "limits": [
+    "No installed-product, cross-version or external recovery proof.",
+    "Current history candidate enumeration is complete at P; semantic classification of every candidate is not complete.",
+    "Ephemeral CI artifact retention is not durable external retention."
+  ]
+}

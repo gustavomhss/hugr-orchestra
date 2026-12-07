@@ -1,0 +1,601 @@
+{
+  "format": "frangonildo-source-review-v1",
+  "date": "2026-12-07",
+  "reviewer": "finish_qualification",
+  "status": "APPROVED_TWO_AUTHORED_PRODUCERS_COMPOSITION_AND_RUNTIME_PENDING",
+  "source": {
+    "commit": "c2265991af0b931a73b01b9b1be14f2861b1a0a0",
+    "tree": "d4a642b7bd8d19a6e594302f40b262f5d46002e8",
+    "refCreated": false,
+    "deltaPaths": 2
+  },
+  "freeze": {
+    "commit": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "tree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "contract": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+    "contractBlob": "f78d6e3ce656789357088a890fba7de1264db660",
+    "centralBlob": "210b6d5f7cc5863488e40e317e5d3a358385c41e"
+  },
+  "authorManifest": {
+    "blob": "76303276bef32a8546ddee2a364723c238a361b2",
+    "sha256": "84121eb6f0c1f74d3bbc995b2466317d96d22fad90cb109b8b56fd75ec01bb8e",
+    "bytes": 8893
+  },
+  "checkCount": 58,
+  "checks": [
+    {
+      "id": "exact two additions",
+      "pass": true
+    },
+    {
+      "id": "exact parent",
+      "pass": true
+    },
+    {
+      "id": "exact tree",
+      "pass": true
+    },
+    {
+      "id": "before blob modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "before sha256 modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "before byte length modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "after blob modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "after sha256 modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "after byte length modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "frozen move authorized modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "whole exact forward and inverse modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true,
+      "detail": {
+        "from": "packages/core/script/toolkit-pack.ts",
+        "to": "modules/backend-toolkit/script/toolkit-pack.ts",
+        "beforeBlob": "1d72dabee44a268ce73cfe1f62388ea9d1031cea",
+        "afterBlob": "787cb57db7125d22dab0297d79f479240a16fca2",
+        "literalRules": 10,
+        "forwardExact": true,
+        "inverseExact": true
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts 6dfc2a3958",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "From packages/core:",
+        "after": "From modules/backend-toolkit:"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts 5b70dd5853",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "import type { Pack } from \"../src/backend-toolkit/manifest\"",
+        "after": "import type { Pack } from \"../src/manifest\""
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts 11e2de1c55",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "import { TARGETS } from \"../src/backend-toolkit/target\"",
+        "after": "import { TARGETS } from \"@orchestra/core/backend-toolkit/target\""
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts d70b0888f3",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "const PACKS = path.join(import.meta.dir, \"../src/backend-toolkit/packs\")",
+        "after": "const PACKS = path.join(import.meta.dir, \"../src/packs\")"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts 6a1b647fdc",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "const SHARED_PACKS = path.join(import.meta.dir, \"../src/toolkit/packs\")",
+        "after": "const SHARED_PACKS = path.join(import.meta.dir, \"../../../packages/core/src/toolkit/packs\")"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts 180d2d237c",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "\"../../../modules/specialists/backend/skills/backend-codegen\"",
+        "after": "\"../skills/backend-codegen\""
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts b4d5638c1c",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "before": "\"../../../modules/specialists/backend/skills\"",
+        "after": "\"../skills\""
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts 8736c21e39",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "await writeFile(path.resolve(import.meta.dir, \"../src/backend-toolkit/entry-skills.gen.ts\"), [\n  \"// Generated from modules/specialists/backend/skills by script/toolkit-pack.ts skills.\",\n  \"export const ENTRY_SKILLS = [\",\n  ...SKILLS.map((skill) => `  ${JSON.stringify(skill)},`),\n  \"] as const\",\n  \"\",\n].join(\"\\n\"))\nif (command === \"skills\") process.exit(0)\nif (command === \"add\") await add(id)\nif (command === \"bump\") await bump(id, bumped!)",
+        "after": "if (command === \"add\") await add(id)\nif (command === \"bump\") await bump(id, bumped!)\n// Reload the catalog after mutations; the generator owns the single projection.\nawait $`${process.execPath} ${path.join(import.meta.dir, \"generate.ts\")} --write`\nif (command === \"skills\") process.exit(0)"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts 5fc0642b17",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "before": "path.join(PACKS, \"index.ts\")",
+        "after": "path.join(import.meta.dir, \"../src/catalog.ts\")"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-pack.ts e144e52b18",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "`import ${name} from \"./${id}\"`",
+        "after": "`import ${name} from \"./packs/${id}\"`"
+      }
+    },
+    {
+      "id": "before blob modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "before sha256 modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "before byte length modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "after blob modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "after sha256 modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "after byte length modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "frozen move authorized modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "whole exact forward and inverse modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true,
+      "detail": {
+        "from": "packages/core/script/toolkit-floors.ts",
+        "to": "modules/backend-toolkit/script/toolkit-floors.ts",
+        "beforeBlob": "bcb3e1f747870448172525b1b402ca3310ecf2f0",
+        "afterBlob": "fcc949e8d7f87fd602112085380db47aedda8d89",
+        "literalRules": 5,
+        "forwardExact": true,
+        "inverseExact": true
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-floors.ts 6dfc2a3958",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "From packages/core:",
+        "after": "From modules/backend-toolkit:"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-floors.ts e885fafbe1",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "import { ENGINES, RUNTIMES, type Engine, type Runtime } from \"../src/backend-toolkit/manifest\"\nimport { TARGETS, compareVersions, type Floor, type TargetId } from \"../src/backend-toolkit/target\"\nimport { WHEELS } from \"../src/backend-toolkit/packs/datamodel-codegen.wheels\"\nimport orvalLock from \"../src/backend-toolkit/packs/orval.package-lock.json\"\nimport type { PinnedArtifact } from \"../src/pinned-artifact\"",
+        "after": "import { ENGINES } from \"../src/catalog\"\nimport { RUNTIMES } from \"../src/runtimes\"\nimport type { Artifact, Engine, Runtime } from \"../src/manifest\"\nimport { TARGETS, compareVersions, type Floor, type TargetId } from \"@orchestra/core/backend-toolkit/target\"\nimport { WHEELS } from \"../src/packs/datamodel-codegen.wheels\"\nimport orvalLock from \"../src/packs/orval.package-lock.json\""
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-floors.ts 13e4254c13",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "format: PinnedArtifact.Artifact[\"format\"]",
+        "after": "format: Artifact[\"format\"]"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-floors.ts f9b809067c",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "item: PinnedArtifact.Artifact,",
+        "after": "item: Artifact,"
+      }
+    },
+    {
+      "id": "bounded literal rule modules/backend-toolkit/script/toolkit-floors.ts 15d948ea21",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "before": "as PinnedArtifact.Artifact[\"integrity\"]",
+        "after": "as Artifact[\"integrity\"]"
+      }
+    },
+    {
+      "id": "15 exact source transformation rules",
+      "pass": true
+    },
+    {
+      "id": "single generation invocation",
+      "pass": true
+    },
+    {
+      "id": "generation after source-changing commands",
+      "pass": true
+    },
+    {
+      "id": "secondary tuple writer absent",
+      "pass": true
+    },
+    {
+      "id": "source skills and recipe roots",
+      "pass": true
+    },
+    {
+      "id": "shared and exclusive owner routing",
+      "pass": true
+    },
+    {
+      "id": "catalog import block exact eligible shape",
+      "pass": true
+    },
+    {
+      "id": "catalog typed insertion anchor unique",
+      "pass": true
+    },
+    {
+      "id": "catalog current22 computed keys",
+      "pass": true
+    },
+    {
+      "id": "catalog alone exports only engines",
+      "pass": true
+    },
+    {
+      "id": "runtime owner index and order",
+      "pass": true
+    },
+    {
+      "id": "runtime source uses shared identities",
+      "pass": true
+    },
+    {
+      "id": "Artifact alias derives declared public NativeEngine",
+      "pass": true
+    },
+    {
+      "id": "Artifact target member is required total record",
+      "pass": true
+    },
+    {
+      "id": "Core public target exists",
+      "pass": true
+    },
+    {
+      "id": "generic manifest public export exists",
+      "pass": true
+    },
+    {
+      "id": "no new public artifact export",
+      "pass": true
+    },
+    {
+      "id": "private product with exact gray-matter",
+      "pass": true
+    },
+    {
+      "id": "canonical producer commands",
+      "pass": true
+    },
+    {
+      "id": "before and after exact mode modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "new producer path absent before modules/backend-toolkit/script/toolkit-pack.ts",
+      "pass": true
+    },
+    {
+      "id": "before and after exact mode modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "new producer path absent before modules/backend-toolkit/script/toolkit-floors.ts",
+      "pass": true
+    },
+    {
+      "id": "B132 replacement README source",
+      "pass": true
+    }
+  ],
+  "sourceMap": [
+    {
+      "from": "packages/core/script/toolkit-pack.ts",
+      "to": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "before": {
+        "path": "packages/core/script/toolkit-pack.ts",
+        "blob": "1d72dabee44a268ce73cfe1f62388ea9d1031cea",
+        "bytes": 16371,
+        "mode": "100644",
+        "sha256": "ea4f7ca41a36f0096ed9251d7adef09cf5361b107d559534a3051a49721f81aa"
+      },
+      "after": {
+        "sha256": "e5eeaca399dcde60bcd57e61fd605c664b9929061372df9590464dd16f1497e6",
+        "bytes": 16166,
+        "mode": "100644",
+        "blob": "787cb57db7125d22dab0297d79f479240a16fca2"
+      },
+      "literalReplacements": [
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "From packages/core:",
+          "after": "From modules/backend-toolkit:",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "import type { Pack } from \"../src/backend-toolkit/manifest\"",
+          "after": "import type { Pack } from \"../src/manifest\"",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "import { TARGETS } from \"../src/backend-toolkit/target\"",
+          "after": "import { TARGETS } from \"@orchestra/core/backend-toolkit/target\"",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "const PACKS = path.join(import.meta.dir, \"../src/backend-toolkit/packs\")",
+          "after": "const PACKS = path.join(import.meta.dir, \"../src/packs\")",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "const SHARED_PACKS = path.join(import.meta.dir, \"../src/toolkit/packs\")",
+          "after": "const SHARED_PACKS = path.join(import.meta.dir, \"../../../packages/core/src/toolkit/packs\")",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "\"../../../modules/specialists/backend/skills/backend-codegen\"",
+          "after": "\"../skills/backend-codegen\"",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "\"../../../modules/specialists/backend/skills\"",
+          "after": "\"../skills\"",
+          "count": 2
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "await writeFile(path.resolve(import.meta.dir, \"../src/backend-toolkit/entry-skills.gen.ts\"), [\n  \"// Generated from modules/specialists/backend/skills by script/toolkit-pack.ts skills.\",\n  \"export const ENTRY_SKILLS = [\",\n  ...SKILLS.map((skill) => `  ${JSON.stringify(skill)},`),\n  \"] as const\",\n  \"\",\n].join(\"\\n\"))\nif (command === \"skills\") process.exit(0)\nif (command === \"add\") await add(id)\nif (command === \"bump\") await bump(id, bumped!)",
+          "after": "if (command === \"add\") await add(id)\nif (command === \"bump\") await bump(id, bumped!)\n// Reload the catalog after mutations; the generator owns the single projection.\nawait $`${process.execPath} ${path.join(import.meta.dir, \"generate.ts\")} --write`\nif (command === \"skills\") process.exit(0)",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "path.join(PACKS, \"index.ts\")",
+          "after": "path.join(import.meta.dir, \"../src/catalog.ts\")",
+          "count": 2
+        },
+        {
+          "path": "packages/core/script/toolkit-pack.ts",
+          "before": "`import ${name} from \"./${id}\"`",
+          "after": "`import ${name} from \"./packs/${id}\"`",
+          "count": 1
+        }
+      ],
+      "exactReverseToBefore": true,
+      "postimageRereadExact": true
+    },
+    {
+      "from": "packages/core/script/toolkit-floors.ts",
+      "to": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "before": {
+        "path": "packages/core/script/toolkit-floors.ts",
+        "blob": "bcb3e1f747870448172525b1b402ca3310ecf2f0",
+        "bytes": 18151,
+        "mode": "100644",
+        "sha256": "fe962720c76ab7cc5a84c98cd373f73ec5baaf6f951b111df87d7883e2b8b424"
+      },
+      "after": {
+        "sha256": "9d8904bacc306133e643e237c99d3de6d9de0356b27334945bc79395796a5f69",
+        "bytes": 18086,
+        "mode": "100644",
+        "blob": "fcc949e8d7f87fd602112085380db47aedda8d89"
+      },
+      "literalReplacements": [
+        {
+          "path": "packages/core/script/toolkit-floors.ts",
+          "before": "From packages/core:",
+          "after": "From modules/backend-toolkit:",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-floors.ts",
+          "before": "import { ENGINES, RUNTIMES, type Engine, type Runtime } from \"../src/backend-toolkit/manifest\"\nimport { TARGETS, compareVersions, type Floor, type TargetId } from \"../src/backend-toolkit/target\"\nimport { WHEELS } from \"../src/backend-toolkit/packs/datamodel-codegen.wheels\"\nimport orvalLock from \"../src/backend-toolkit/packs/orval.package-lock.json\"\nimport type { PinnedArtifact } from \"../src/pinned-artifact\"",
+          "after": "import { ENGINES } from \"../src/catalog\"\nimport { RUNTIMES } from \"../src/runtimes\"\nimport type { Artifact, Engine, Runtime } from \"../src/manifest\"\nimport { TARGETS, compareVersions, type Floor, type TargetId } from \"@orchestra/core/backend-toolkit/target\"\nimport { WHEELS } from \"../src/packs/datamodel-codegen.wheels\"\nimport orvalLock from \"../src/packs/orval.package-lock.json\"",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-floors.ts",
+          "before": "format: PinnedArtifact.Artifact[\"format\"]",
+          "after": "format: Artifact[\"format\"]",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-floors.ts",
+          "before": "item: PinnedArtifact.Artifact,",
+          "after": "item: Artifact,",
+          "count": 1
+        },
+        {
+          "path": "packages/core/script/toolkit-floors.ts",
+          "before": "as PinnedArtifact.Artifact[\"integrity\"]",
+          "after": "as Artifact[\"integrity\"]",
+          "count": 1
+        }
+      ],
+      "exactReverseToBefore": true,
+      "postimageRereadExact": true
+    }
+  ],
+  "freshProducerBodies": [
+    {
+      "stage": "before",
+      "path": "packages/core/script/toolkit-pack.ts",
+      "ref": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "blob": "1d72dabee44a268ce73cfe1f62388ea9d1031cea",
+      "sha256": "ea4f7ca41a36f0096ed9251d7adef09cf5361b107d559534a3051a49721f81aa",
+      "bytes": 16371
+    },
+    {
+      "stage": "before",
+      "path": "packages/core/script/toolkit-floors.ts",
+      "ref": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "blob": "bcb3e1f747870448172525b1b402ca3310ecf2f0",
+      "sha256": "fe962720c76ab7cc5a84c98cd373f73ec5baaf6f951b111df87d7883e2b8b424",
+      "bytes": 18151
+    },
+    {
+      "stage": "after",
+      "path": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "ref": "c2265991af0b931a73b01b9b1be14f2861b1a0a0",
+      "blob": "787cb57db7125d22dab0297d79f479240a16fca2",
+      "sha256": "e5eeaca399dcde60bcd57e61fd605c664b9929061372df9590464dd16f1497e6",
+      "bytes": 16166
+    },
+    {
+      "stage": "after",
+      "path": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "ref": "c2265991af0b931a73b01b9b1be14f2861b1a0a0",
+      "blob": "fcc949e8d7f87fd602112085380db47aedda8d89",
+      "sha256": "9d8904bacc306133e643e237c99d3de6d9de0356b27334945bc79395796a5f69",
+      "bytes": 18086
+    }
+  ],
+  "controlCommit": "c5be6812b868a589542888764059a88606f84b65",
+  "controlSources": [
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+      "bytes": 1990,
+      "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6"
+    },
+    {
+      "path": "modules/backend-toolkit/src/manifest.ts",
+      "blob": "b466d405904512c788f0cde9040922220718902f",
+      "bytes": 355,
+      "sha256": "7b43b261bab99913b42fa17267cbee2f1c13dbe38f63e7dacf610cbd8a748995"
+    },
+    {
+      "path": "modules/backend-toolkit/README.md",
+      "blob": "52dd06e97e1aa86bae6abfa4d3a0d1f1305af92e",
+      "bytes": 7588,
+      "sha256": "b4193fb51649f106bfb6ae4abba3de4fc8b5c9dc229aa6be6c6e979e72a4b3d2"
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+      "bytes": 630,
+      "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9"
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "bytes": 39810,
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d"
+    },
+    {
+      "path": "packages/core/src/toolkit/manifest.ts",
+      "blob": "b859a1424da36c25cf513595c7930bad433a7ffd",
+      "bytes": 5725,
+      "sha256": "7140d98c2b36cc54eb57296fe93210231e4e319edbc733e4888d6e97773ad0b0"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/index.ts",
+      "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+      "sha256": "38dacd888cd4e4622e7ea958cfcdfb145e02a74e6ab01c72bb400d29bf6886aa",
+      "bytes": 342
+    }
+  ],
+  "findings": [],
+  "semanticReview": [
+    "Command grammar and all acquisition, digest, download, archive, ELF/Mach-O/PE and incomplete-pin algorithms are exactly recoverable by reversing the fifteen authorized transformations.",
+    "Pack owns exclusive data and recipes in the new product; shared bumps resolve the actual canonical Core descriptor. No copying of shared descriptors is introduced.",
+    "One fresh current-Bun process runs generate.ts --write after add or bump and for skills. The separate direct tuple writer is removed.",
+    "The actual catalog has one contiguous import block and a unique exact typed satisfies tail, with twenty-two ordered computed keys. Static shape review is not a runtime add proof.",
+    "Floors reads the product catalog and runtime index, owner-local lock/wheels, existing public Core target helpers and a private type alias equal to the public NativeEngine artifact member.",
+    "README 52dd06e9 restores the removed asset README's seven-root, shared tree, exact-byte, source/embed/extract, companion, testing and documentation rules, with updated producer ownership and the new generated projection."
+  ],
+  "compositionRequirements": [
+    "Compose both additions with the main author's exact original producer deletions and other86-path slice, plus approvedB132.",
+    "The generator, serializer and two new tests remain subject to independent source review; this receipt does not approve unseen generation bodies.",
+    "Verify all source import resolutions and final documentation links on the composed tree; publish only Linux-produced derived bytes."
+  ],
+  "requiredRuntimeGates": [
+    "Two fresh generation processes; bootstrap with outputs absent; read-only check-mode refusals.",
+    "Actual temporary add creates a23rd catalog key while preserving the original22-key prefix; actual skills command regenerates the single projection.",
+    "Actual shared and exclusive bump controls reach their correct owners and refresh generation from mutated source.",
+    "Invalid Backend entry skill refused; unchanged relevant suite controls and canonical typecheck.",
+    "Floors options and representative artifact/measurement/--check behavior retain existing runtime semantics."
+  ],
+  "supplementalB132": {
+    "reviewReceiptCommit": "ff210381ceb10dd3e866e1f9e91822133932388e",
+    "replacementREADME": {
+      "path": "modules/backend-toolkit/README.md",
+      "blob": "52dd06e97e1aa86bae6abfa4d3a0d1f1305af92e",
+      "sha256": "b4193fb51649f106bfb6ae4abba3de4fc8b5c9dc229aa6be6c6e979e72a4b3d2",
+      "bytes": 7588
+    },
+    "readmeSourceReview": "approved; final composed link-resolution and generated-file validation remain required"
+  },
+  "noProductExecution": true,
+  "noGeneratorExecution": true,
+  "noTestExecution": true,
+  "noRuntimeClaim": true,
+  "noBranchOrRefMutation": true
+}

@@ -5,16 +5,16 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
-    "tree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "sha": "c1712fc9212ee333c1c6d767b79755419fb2e001",
+    "tree": "08b0adb458dcf949fe8f328df8d6b60fc4a933a8",
     "parents": [
-      "3294e0bc3a7336668e3e18292ac75a70bc48c5c5"
+      "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
     ],
     "branch": "modular-toolkit-shared",
     "base": "28158ae2e53ce8533dc802842df97411038d571b",
     "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
-    "contractBlob": "210b6d5f7cc5863488e40e317e5d3a358385c41e",
-    "status": "B_225_CONTRACT_FROZEN_218_SOURCE_WRITERS_AUTHORIZED"
+    "contractBlob": "c3ab897189be206cea064316fe71f071516c93bf",
+    "status": "B_SOURCE_AUTHORSHIP_AND_FINAL_WORKFLOW_AUTHORSHIP_AUTHORIZED"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -28,16 +28,22 @@
     "Ten incoming Atlas dev paths preserved exactly",
     "Distribution, hosted/source and Omni fixture qualifications passed",
     "Backend product contract frozen before source authorship after independent review",
-    "Settings development and production: 8 cases each, zero retries or skipped cases; six R18 controls and exact restoration passed"
+    "Settings development and production: 8 cases each, zero retries or skipped cases; six R18 controls and exact restoration passed",
+    "Read-only artifact recovery verified both input ZIPs, required members and all 72 transport frames; no tests repeated",
+    "All 53 nominal retired-SQLite references in 13 files classified from 11 fully fetched, pinned bodies",
+    "Independent Backend skill/source review approved 132 paths (647 checks); two producer additions approved (58 checks)",
+    "Final Linux workflow identity contract frozen and independently reviewed before authorship"
   ],
   "pending": [
-    "Backend product implementation within the frozen 218 source writers",
+    "Complete and independently review the remaining Backend generator/test sources and composed 218-path source delta",
     "Linux-only generation of six B derived outputs and scoped compatibility qualification",
     "Preload-cache runtime hash witness after final source inputs settle",
     "90-C complete current file and recovery classification",
     "90-E real unfamiliar human exercise",
-    "Real authorized review of seven protected paths",
-    "Final complete cold Linux and fresh installed Linux gates; integration only after green"
+    "Real authorized review of the concrete final protected-path set; recompute after all additions",
+    "Final complete cold Linux and fresh installed Linux gates; integration only after green",
+    "Integrate the two reviewed final qualification workflows before fixing the final candidate identity",
+    "Complete the explicit cross-version and recovery 90-B obligations separately from fresh installed coverage"
   ],
   "environment": {
     "localExecutor": "offline",
@@ -68,8 +74,64 @@
     "status": "PASS_SETTINGS_AND_R18"
   },
   "artifactRecovery": {
-    "status": "REVIEW_IN_PROGRESS",
+    "status": "PASS_READ_ONLY_RECOVERY",
     "qualificationCommit": "6edf0161fd95858f6435e4f7fd87bd55e4e5a52b",
-    "productExecution": false
+    "run": 47924879748,
+    "job": 146997406862,
+    "productExecution": false,
+    "allFramesVerified": true
+  },
+  "sqliteReaders": {
+    "status": "CLASSIFIED_AT_MEASURED_P",
+    "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "occurrences": 53,
+    "files": 13,
+    "unclassified": 0
+  },
+  "backendSourceCheckpoints": {
+    "frozenProductContract": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "skills132": {
+      "commit": "031b552d4cda89b8daa2fc3f9199ea4de5caeec4",
+      "tree": "e5ab6e872bce3cd799a4b928be97650a9a5217ac",
+      "review": "ff210381ceb10dd3e866e1f9e91822133932388e",
+      "checks": 647
+    },
+    "producers2": {
+      "commit": "c2265991af0b931a73b01b9b1be14f2861b1a0a0",
+      "tree": "d4a642b7bd8d19a6e594302f40b262f5d46002e8",
+      "review": "34e2f0ce64c1590ba173788db47ee367d50efe2f",
+      "checks": 58
+    },
+    "source82": {
+      "commit": "7ed79593758f3356946dfdbaaab754c8b4c14e3d",
+      "tree": "20320b5c14fd2b2d945e7a0b4f41450ddbcc9604",
+      "status": "PARTIAL_REVIEW_SOURCE_NOT_PUBLISHED"
+    },
+    "sourceReviewOnly": true,
+    "noDerivedOutputAuthored": true
+  },
+  "historyInventory": {
+    "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "currentCandidates": 8045,
+    "currentNominalUnscoped": 3440,
+    "semanticClassificationComplete": false,
+    "archivalRemoval": false,
+    "externalRestoreVerified": false
+  },
+  "finalWorkflowFreeze": {
+    "commit": "c1712fc9212ee333c1c6d767b79755419fb2e001",
+    "tree": "08b0adb458dcf949fe8f328df8d6b60fc4a933a8",
+    "centralBlob": "c3ab897189be206cea064316fe71f071516c93bf",
+    "centralSha256": "b9754776b23158a1568d50f892d73158592398a30c27f38e138ec28eab82d5e1",
+    "writes": [
+      ".github/workflows/modular-final-cold-linux.yml",
+      ".github/workflows/modular-final-installed-linux.yml"
+    ],
+    "branches": [
+      "qualification-cold-linux",
+      "qualification-installed-linux"
+    ],
+    "independentReview": "Approved before publication; both new workflows must be part of final P before execution",
+    "finalRunsLaunched": false
   }
 }

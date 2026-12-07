@@ -1,12 +1,33 @@
 {
   "format": 1,
-  "workingProduct": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
-  "qualificationBinding": "Each receipt declares its exact measured source. No aggregate exact-head qualification is asserted.",
+  "workingProduct": {
+    "sha": "c1712fc9212ee333c1c6d767b79755419fb2e001",
+    "tree": "08b0adb458dcf949fe8f328df8d6b60fc4a933a8",
+    "parents": [
+      "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "28158ae2e53ce8533dc802842df97411038d571b",
+    "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+    "contractBlob": "c3ab897189be206cea064316fe71f071516c93bf",
+    "status": "B_SOURCE_AUTHORSHIP_AND_FINAL_WORKFLOW_AUTHORSHIP_AUTHORIZED"
+  },
+  "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-recovery.json",
+      "sha256": "b7b1acbfdb8eb7ddf06a0cd0f8352571b6bee068c5de239cb312ac5687d2e936",
+      "bytes": 7505
+    },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/copy-host-identity.json",
       "sha256": "f201730d7a4baecaa26fa60c8f418717faeddf913400022486d4808aa788f5cc",
       "bytes": 15208
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-history-inventory.json",
+      "bytes": 918262,
+      "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/distribution-fixtures.json",
@@ -24,6 +45,11 @@
       "bytes": 7551
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-reader-corrected.json",
+      "bytes": 10042,
+      "sha256": "1d2dba58d2c127b02dbe09a4145edf78d1a3d6281504a283cd327405c11e8d30"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-fixture-workflow.json",
       "sha256": "6424f65f3f49f81942660c3e143719c05717da3650ba1755ab1077edcf1ea144",
       "bytes": 1033
@@ -32,6 +58,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-settings-r18-workflow.json",
       "sha256": "0ae0af23e7c28c3066ddc9f73a2c6ab1c84553e167f6180d01f48cab3d318a7d",
       "bytes": 2795
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-producers-source.json",
+      "bytes": 24008,
+      "sha256": "84a6e8da487a933f1e82bb3df3323df4c43a9319dbaf2526adcfe0efa67ed06f"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-proposal-summary.json",
@@ -44,14 +75,19 @@
       "bytes": 159521
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-skills-source.json",
+      "bytes": 250743,
+      "sha256": "8b054bc31b440e5cb82754e27519f70ec174419da572c7c2a245f372dbfb9da2"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-shared-workflow.json",
       "sha256": "b50c564736345fe8199600ba6b2ac3f289f283fc03ee482a2540ae252bfbf4a7",
       "bytes": 1537
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "07aaa4d81700f1182e164c58f89c619fe37b14c7db895e5873daa8368bad3800",
-      "bytes": 3225
+      "sha256": "7f7b1879ae63582720afb4aafd66e8a414dfeb90811cac8821ac66bd41bc9f95",
+      "bytes": 6047
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -69,9 +105,14 @@
       "bytes": 10542
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-nominal-readers.json",
+      "sha256": "4c6d56e4936ed024fcefede6c063e56c07dfcaa2597b8ddfc471f7ad9eb104bc",
+      "bytes": 25423
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-shared-linux.json",
-      "sha256": "816dfb5963973512b2e202879ede4b9178958fea4e5d6c91fc24bad31c93e03f",
-      "bytes": 2894
+      "sha256": "139a12eece3c0c026c1cb28c9a28fae878bd45daebd701196719983d55eebe56",
+      "bytes": 15145
     }
   ]
 }

@@ -1,0 +1,635 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "NOMINAL_READERS_CLASSIFIED_AT_MEASURED_PRODUCT",
+  "repository": "gustavomhss/hugr-orchestra",
+  "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+  "inventoryRun": 47916966262,
+  "artifactRecoveryRun": 47924879748,
+  "trackedFiles": 22383,
+  "trackedBytes": 433017278,
+  "nominalOccurrences": 53,
+  "files": 13,
+  "uniqueBodies": 11,
+  "activeRuntimeImports": 0,
+  "activeWorkspaceManifests": 0,
+  "unclassifiedOccurrences": 0,
+  "sourceFiles": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "23a57290ed524804e6e3e65adc28978d734b41e9",
+      "bytes": 411859,
+      "sha256": "a9122a348ffaa95c7d37c35e9b22a2e79cf680a52f78020c101c6b628d3e9617",
+      "matches": 7,
+      "lines": [
+        871,
+        2691,
+        2692,
+        2693,
+        2694,
+        2697,
+        2698
+      ],
+      "classification": "frozen-removal-contract",
+      "rationale": "The seven occurrences identify the original unused-workspace finding and exact deletion/dependency/registry preimages; they are preservation and removal instructions, not runtime imports.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/architecture/monolith-map.md",
+      "blob": "ba67f202bbd6dd2bcd6091326729c936ed31afab",
+      "bytes": 34554,
+      "sha256": "a38782e716c532e8155ecfac618dbabc7402294aa07add028b8af0526b904f1c",
+      "matches": 2,
+      "lines": [
+        54
+      ],
+      "classification": "historical-source-map",
+      "rationale": "The opening notice explicitly labels the map historical and directs current ownership to the registry, contracts and scope checkpoint; its measured baseline is retained.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "blob": "97e5ee07b55a84a15cd5f9f5ece80920e2e55b45",
+      "bytes": 94781,
+      "sha256": "b0f071c219e24019bf933b1a2592438ab796901a6f6ef8e058c3477a8080b96b",
+      "matches": 6,
+      "lines": [
+        124,
+        201,
+        500,
+        626
+      ],
+      "classification": "baseline-plan",
+      "rationale": "The opening reading rules pin measurements to 0f628936f8 and require remeasurement before dispatch; package/layer/README entries describe that baseline.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "blob": "3ac1fed6930a53f1cfbe29466f62d02fef0d9df8",
+      "bytes": 4857,
+      "sha256": "5b25297c274ffe95287951f209af51b7c97fc1866b743415de4a04ecfae844ba",
+      "matches": 12,
+      "lines": [
+        35,
+        42,
+        43,
+        49,
+        79,
+        84,
+        85,
+        93,
+        94,
+        95,
+        96
+      ],
+      "classification": "historical-baseline-card",
+      "rationale": "The mechanical card pins BASE 7181942eaa733b9cc3f4ff6aef79231d0d1c2f93 and a dedicated old worktree/branch. Its fenced README, commands and acceptance are the historical creation recipe, not a current workspace registration.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "blob": "8ab1f9b81c13b4644ef98a934caa6eda90fb17c3",
+      "bytes": 79099,
+      "sha256": "e5c30f1afa18c359301b406059ce2ee352cbb3c52ce348e6120d14b9f7f3d8dc",
+      "matches": 6,
+      "lines": [
+        84,
+        143,
+        536,
+        663,
+        735
+      ],
+      "classification": "baseline-plan",
+      "rationale": "The explicit opening baseline notice preserves original scaffolding measurements/cards and directs later migrations to current contracts and qualification.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "blob": "97681fcc8053bba2307e85cf244050baeb2ed889",
+      "bytes": 67328,
+      "sha256": "7af365d5e8c5e76950c0b49120e2cb6ac758101413f34355e470cbc5074194f9",
+      "matches": 10,
+      "lines": [
+        37,
+        114,
+        171,
+        189,
+        198,
+        247,
+        636,
+        759
+      ],
+      "classification": "baseline-plan",
+      "rationale": "The opening baseline is 0f628936f8. The references record the measured unused dependency and future lockfile campaign; no current manifest is embedded as authority.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/architecture/restructure-plan.md",
+      "blob": "6637942abf449621edae098bb731b68a0ff6ebcb",
+      "bytes": 119309,
+      "sha256": "c583939e74126b2ab9b49f564884fe5a63352ca58cd68d6cd3dead7c4f9343dc",
+      "matches": 2,
+      "lines": [
+        72,
+        130
+      ],
+      "classification": "baseline-target-and-preservation-condition",
+      "rationale": "The original target diagram and preservation condition retain the cited audit baseline. The current scope checkpoint directs completed migrations and remaining work to source-bound contracts and receipts; the later explicit SQLite freeze and qualification provide the disposition.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/audits/2026-11-11-storage-release.md",
+      "blob": "e6e8b022978411a18da601881fa0d18108f8cd1c",
+      "bytes": 8613,
+      "sha256": "6ddaab74413f504a309bfc4be11b86a27c92d4ab3dc7fb59ba089a8b8298aa1b",
+      "matches": 1,
+      "lines": [
+        76
+      ],
+      "classification": "historical-audit",
+      "rationale": "The audit explicitly identifies snapshot e70717ac937f26d38dbf9235860597f86447fa09. Its single reference is an exclusion from findings at that snapshot.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "docs/qa/engineering-audit-20261128/evidence/ui-performance-r22.json",
+      "blob": "501228e6414959c814c1079adef265629cc3c025",
+      "bytes": 345185,
+      "sha256": "654276229155d9349f86fef9eab59674744b730b882b4c16d72f3041396f9d74",
+      "matches": 3,
+      "lines": [
+        686,
+        806,
+        974
+      ],
+      "classification": "historical-measurement-input",
+      "rationale": "The dated R22 receipt embeds historical package manifests and workspace inputs for measured UI runs. Those strings are recorded evidence, not a live package manifest.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/parallel-partition.json",
+      "blob": "cdd2fba881059af6152371b417d8a791d8090a9f",
+      "bytes": 13725,
+      "sha256": "c8ade6470889a801b000583cfbb8f121482ec9ba1f2c4c72c539513723801d07",
+      "matches": 1,
+      "lines": [
+        190
+      ],
+      "classification": "historical-source-partition",
+      "rationale": "The partition pins baseline commit 1cde2ff7a71bcf7aecb5d030917b577165135d38, tree and complete baseline path digests. It explicitly requires re-enumeration for new commits.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fatia-1.md",
+      "blob": "78482ad7c72ec275fadb26ebece1c30bc1e5ccb9",
+      "bytes": 3987,
+      "sha256": "152429602222695674fe42b029e8d8d83c974c0369d6c441eccfa0cacfeba7ae",
+      "matches": 1,
+      "lines": [
+        15
+      ],
+      "classification": "historical-source-instruction",
+      "rationale": "The instruction pins source 1cde2ff7a71bcf7aecb5d030917b577165135d38 and a baseline population/digest; the mentioned component is part of that frozen source population.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/parallel-partition.json",
+      "blob": "cdd2fba881059af6152371b417d8a791d8090a9f",
+      "bytes": 13725,
+      "sha256": "c8ade6470889a801b000583cfbb8f121482ec9ba1f2c4c72c539513723801d07",
+      "matches": 1,
+      "lines": [
+        190
+      ],
+      "classification": "historical-source-partition",
+      "rationale": "Byte-identical copy of the explicitly baseline-bound partition cdd2fba881059af6152371b417d8a791d8090a9f.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/parallel-partition.json",
+      "blob": "cdd2fba881059af6152371b417d8a791d8090a9f",
+      "bytes": 13725,
+      "sha256": "c8ade6470889a801b000583cfbb8f121482ec9ba1f2c4c72c539513723801d07",
+      "matches": 1,
+      "lines": [
+        190
+      ],
+      "classification": "historical-source-partition",
+      "rationale": "Byte-identical copy of the explicitly baseline-bound partition cdd2fba881059af6152371b417d8a791d8090a9f.",
+      "disposition": "retain-byte-exact-as-source-bound-record",
+      "sourceRead": "complete UTF-8 body via GitHub MCP; blob, SHA-256 and byte length matched pinned whole-tracked inventory"
+    }
+  ],
+  "occurrences": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "line": 871,
+      "byte": 147969,
+      "lineSha256": "2a83dd461bc518c534f271e76e289ad9c92c25f7ce2b50b9928366ed1da1a054",
+      "classification": "frozen-removal-contract"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "line": 2691,
+      "byte": 377952,
+      "lineSha256": "89a2ee7767b98ab040f3ad1e21bdd0580a8d9605ef4f39c581ff7c7d2aa7acc2",
+      "classification": "frozen-removal-contract"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "line": 2692,
+      "byte": 378044,
+      "lineSha256": "2ffe1f12f9cf1b8215dccc8c38c6d53c4b09236995506d614af9ca0b43a202fa",
+      "classification": "frozen-removal-contract"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "line": 2693,
+      "byte": 378139,
+      "lineSha256": "95b625048b794fea813eac17fac5ef2cbb530f913e425b90b06d7b3e86dc2907",
+      "classification": "frozen-removal-contract"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "line": 2694,
+      "byte": 378234,
+      "lineSha256": "b1cbf7e5d35291f81d8a5314eed77b78364fffc1154e9f287d3f7affdbc5bcc3",
+      "classification": "frozen-removal-contract"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "line": 2697,
+      "byte": 378446,
+      "lineSha256": "a21f621251979929b13392c620d11b76270d8f2f08ff2a7d27ae8a0852233e9b",
+      "classification": "frozen-removal-contract"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "line": 2698,
+      "byte": 378655,
+      "lineSha256": "731138a5fcd9ff1c595a4582020eb2b4869b2f426788810411ac040b43e034de",
+      "classification": "frozen-removal-contract"
+    },
+    {
+      "path": "docs/architecture/monolith-map.md",
+      "line": 54,
+      "byte": 6588,
+      "lineSha256": "c20b226c7337789b765a6e17039ece45ea2980b3fe04524097672d8f7773371b",
+      "classification": "historical-source-map"
+    },
+    {
+      "path": "docs/architecture/monolith-map.md",
+      "line": 54,
+      "byte": 6622,
+      "lineSha256": "c20b226c7337789b765a6e17039ece45ea2980b3fe04524097672d8f7773371b",
+      "classification": "historical-source-map"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "line": 124,
+      "byte": 22458,
+      "lineSha256": "fe4b10890e7bd6a60ad165860da216eefed0a611d04211160fa174a2eeca6f44",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "line": 201,
+      "byte": 29590,
+      "lineSha256": "7b8c4236c97e019be29adb57c7d12cef8fee28a3a86b01b2737b558d1ab28273",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "line": 201,
+      "byte": 29620,
+      "lineSha256": "7b8c4236c97e019be29adb57c7d12cef8fee28a3a86b01b2737b558d1ab28273",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "line": 201,
+      "byte": 29663,
+      "lineSha256": "7b8c4236c97e019be29adb57c7d12cef8fee28a3a86b01b2737b558d1ab28273",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "line": 500,
+      "byte": 63695,
+      "lineSha256": "3c120be3e576aa06595d75c6dc93e83b1bfdb8dd859f4e8bae304141549c5655",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-80-source.md",
+      "line": 626,
+      "byte": 94109,
+      "lineSha256": "700a265c4a6216ca160ce1a9c5cbc13036bb1897c274363b69a041b130fdf5b0",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 35,
+      "byte": 2407,
+      "lineSha256": "5a04956640102cd6ef68c7ee600b8a60b61b0c299a3037b964a3dec8375e36a7",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 42,
+      "byte": 2562,
+      "lineSha256": "6aa911f8db753909b7f6e60092b9b5a4f77a6938aea178409a48b2c05c338696",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 43,
+      "byte": 2620,
+      "lineSha256": "ba2e1205912290400b9285ad405a3f0a85f537d8f701b7e4657d98a088c19f13",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 49,
+      "byte": 2810,
+      "lineSha256": "b5d2051be47498170f638c1fde13812e218a77851f40cd883a6b389d321bdeb3",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 79,
+      "byte": 3536,
+      "lineSha256": "8a2e6c23b01c8d2a21a3625aea860e5e39236069b4ab11adf905dad3681eee86",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 84,
+      "byte": 3714,
+      "lineSha256": "15691440ab3faf1db251891f6975636811c57e1050651426db48df4edc65df94",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 85,
+      "byte": 3764,
+      "lineSha256": "d3e630fbc30e47f3c19c509e1ed1a361c19c2cbe4673b245332da6393c8c519c",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 85,
+      "byte": 3800,
+      "lineSha256": "d3e630fbc30e47f3c19c509e1ed1a361c19c2cbe4673b245332da6393c8c519c",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 93,
+      "byte": 4054,
+      "lineSha256": "62e6f36fc6e83268237d4e59ea33697fd9d6cddb3c7aedbd150ff05d98f66d1b",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 94,
+      "byte": 4179,
+      "lineSha256": "8a63ec63352bee540096e1c33ccfc78514ad0516d64eb55f9dce7c2e8f0becbb",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 95,
+      "byte": 4262,
+      "lineSha256": "502984d8ca7e3b2074160d114ac7f700211f6f1255d59fdcb0d0cc4fe926499e",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "line": 96,
+      "byte": 4329,
+      "lineSha256": "7d358750fdcff7c2ad163ee049b6cc84fa7c14cb465027e25c6b125f53a0050b",
+      "classification": "historical-baseline-card"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "line": 84,
+      "byte": 11849,
+      "lineSha256": "71180e1a13b1e59a5b48380103f4acf4e58233626aeebab36afc8fe49f7cbbee",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "line": 143,
+      "byte": 18427,
+      "lineSha256": "5494cf462466b57bc62a7297b5c4f7e83c45a49372d34d81e61b62aa47dd13d5",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "line": 536,
+      "byte": 46930,
+      "lineSha256": "ec61921888e988ba34b9e004c6fdbb417e5307e2146ae87a6f6527fb31411a23",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "line": 536,
+      "byte": 46961,
+      "lineSha256": "ec61921888e988ba34b9e004c6fdbb417e5307e2146ae87a6f6527fb31411a23",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "line": 663,
+      "byte": 67219,
+      "lineSha256": "51aafb0578a1cfdf12b86efcc61e98690321a4db264eb271b17213df453616ba",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/70-90.md",
+      "line": 735,
+      "byte": 77094,
+      "lineSha256": "3f2bff134c980dfa93b5e82f4449e81e34c1745e0d1c3e4a62045f2b6dc3a73e",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 37,
+      "byte": 3172,
+      "lineSha256": "e35eb00f15d47ee36bfc70dc9d2947ee05db2742cca30fd7ae1ea8cfc3b36001",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 114,
+      "byte": 9229,
+      "lineSha256": "5ca6d8ad58d8f1cd4f0774f0e0b6b15293451bc09b3e655a1f2ce79663a789f1",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 171,
+      "byte": 14074,
+      "lineSha256": "e61dc35091b028b5cd8e7bb2c45ec8fdff49c80cedebe8908f345f19cb5733a1",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 189,
+      "byte": 19266,
+      "lineSha256": "056349dd51452d615e0654e017e62dd9c1df25877f8832ad14b0376244cb904e",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 198,
+      "byte": 21909,
+      "lineSha256": "a2b33ec2f735b0d83436e3cbcdf1aa09318a7a8ae481c47637e0ed9335ac81ad",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 198,
+      "byte": 21990,
+      "lineSha256": "a2b33ec2f735b0d83436e3cbcdf1aa09318a7a8ae481c47637e0ed9335ac81ad",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 247,
+      "byte": 25894,
+      "lineSha256": "5494cf462466b57bc62a7297b5c4f7e83c45a49372d34d81e61b62aa47dd13d5",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 636,
+      "byte": 52580,
+      "lineSha256": "d51f09172e1808c58d35945631f548c6783291cf155a40690f54f653ad25e898",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 636,
+      "byte": 52610,
+      "lineSha256": "d51f09172e1808c58d35945631f548c6783291cf155a40690f54f653ad25e898",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/phase-plans/80-90-source.md",
+      "line": 759,
+      "byte": 65046,
+      "lineSha256": "99cbefc90f27e1260f3f1b3549e8e8eb3282ca4e653ef03f1836d5c0b3e9e990",
+      "classification": "baseline-plan"
+    },
+    {
+      "path": "docs/architecture/restructure-plan.md",
+      "line": 72,
+      "byte": 8629,
+      "lineSha256": "cab7d9833670994be634d541201754e93a1e52f1e212ce2edd7b4e905f462823",
+      "classification": "baseline-target-and-preservation-condition"
+    },
+    {
+      "path": "docs/architecture/restructure-plan.md",
+      "line": 130,
+      "byte": 12288,
+      "lineSha256": "f88b4f08297303047757466ac2d3dcd0307e3d91d8b5ad2ebcae90321dae3044",
+      "classification": "baseline-target-and-preservation-condition"
+    },
+    {
+      "path": "docs/audits/2026-11-11-storage-release.md",
+      "line": 76,
+      "byte": 8351,
+      "lineSha256": "c7120567e0f10c596544247cffb5e9506f2c7786e7080996ba9a52f197fa9187",
+      "classification": "historical-audit"
+    },
+    {
+      "path": "docs/qa/engineering-audit-20261128/evidence/ui-performance-r22.json",
+      "line": 686,
+      "byte": 30488,
+      "lineSha256": "b4ab0e26ba7e1b7df9363212fba135aa353457af811ce6e84311dd575981e02d",
+      "classification": "historical-measurement-input"
+    },
+    {
+      "path": "docs/qa/engineering-audit-20261128/evidence/ui-performance-r22.json",
+      "line": 806,
+      "byte": 35990,
+      "lineSha256": "b4ab0e26ba7e1b7df9363212fba135aa353457af811ce6e84311dd575981e02d",
+      "classification": "historical-measurement-input"
+    },
+    {
+      "path": "docs/qa/engineering-audit-20261128/evidence/ui-performance-r22.json",
+      "line": 974,
+      "byte": 42812,
+      "lineSha256": "38e3b7231ca6132ad501ab525f6fa303884068fe306f94e1f9afa0113b973d2f",
+      "classification": "historical-measurement-input"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/parallel-partition.json",
+      "line": 190,
+      "byte": 8808,
+      "lineSha256": "e3624e25d92ded613df030613248b64e7bdbdd1fcac51b48b5384e878cf33a61",
+      "classification": "historical-source-partition"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fatia-1.md",
+      "line": 15,
+      "byte": 828,
+      "lineSha256": "5cff13ca3d2c05cfc6d7b77f5765f4dfdbc6044d354531adb4b72362094117f5",
+      "classification": "historical-source-instruction"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/parallel-partition.json",
+      "line": 190,
+      "byte": 8808,
+      "lineSha256": "e3624e25d92ded613df030613248b64e7bdbdd1fcac51b48b5384e878cf33a61",
+      "classification": "historical-source-partition"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/parallel-partition.json",
+      "line": 190,
+      "byte": 8808,
+      "lineSha256": "e3624e25d92ded613df030613248b64e7bdbdd1fcac51b48b5384e878cf33a61",
+      "classification": "historical-source-partition"
+    }
+  ],
+  "decision": "Preserve all 13 source-bound documents and historical records. No source change or broad documentation exemption was needed to resolve these nominal matches.",
+  "retainedAdapterQualification": {
+    "bun": {
+      "run": 47909273327,
+      "pass": 30,
+      "fail": 0,
+      "assertions": 355
+    },
+    "node": {
+      "run": 47909283621,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "node": "24.22.3",
+      "cases": [
+        "WAL/commit",
+        "WAL/rollback",
+        "DELETE/commit",
+        "DELETE/rollback"
+      ]
+    }
+  },
+  "limits": [
+    "This classification is bound to P and the 53 complete-inventory matches recovered from its artifact.",
+    "Later source candidates require reader inventory comparison; no final integrated-head absence proof is claimed.",
+    "Source comparison and classification do not replace actual adapter execution or final gates."
+  ]
+}
