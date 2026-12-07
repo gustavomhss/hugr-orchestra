@@ -1,0 +1,1147 @@
+name: Modularity Home paired diagnostic
+
+# Temporary control plane only. The product checkouts never contain this file.
+# Four fixed slots A1-B1-B2-A2; no automatic retries or timing pass/fail budget.
+on:
+  push:
+    branches:
+      - "modular-home-abba-f766a88f6425-env"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modular-home-abba-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  paired:
+    if: github.event_name == 'push' && github.ref_name == 'modular-home-abba-f766a88f6425-env'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      PRODUCT_A_SHA: "96433910c3c3ba1f72f336e830d6576e1971f79a"
+      PRODUCT_A_TREE: "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86"
+      PRODUCT_B_SHA: "f766a88f64253e20adce47362723ea856af7228b"
+      PRODUCT_B_TREE: "d368b11365030f902e4f2b539d930b8ce748696a"
+    steps:
+      - name: Checkout repository (driver)
+        with:
+          fetch-depth: 2
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      # Extension: branch-scoped so a misrouted ARM64 request cannot skip its CPU assertion.
+
+      - name: Setup request validator Node (driver)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.15"
+
+      - name: Verify immutable driver origin
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          for (const key of ['PRODUCT_A_SHA', 'PRODUCT_A_TREE', 'PRODUCT_B_SHA', 'PRODUCT_B_TREE'])
+            assert.match(process.env[key] ?? '', /^[a-f0-9]{40}$/, key + ' must be materialized before dispatch')
+          assert.equal(process.env.RUNNER_OS, 'Linux')
+          assert.equal(process.env.RUNNER_ARCH, 'X64')
+          const driver = git('rev-parse', 'HEAD')
+          assert.equal(driver, process.env.GITHUB_SHA)
+          assert.equal(git('show', '-s', '--format=%P', 'HEAD'), process.env.PRODUCT_B_SHA)
+          assert.equal(git('diff', '--name-status', process.env.PRODUCT_B_SHA, 'HEAD'), 'A\t.github/workflows/modularity-home-abba.yml')
+          assert.equal(git('rev-parse', 'HEAD:.github/workflows/test-ci.yml'), '40f4c467cdb84713b855f4241200bb250f7578ea')
+          const directory = path.join(process.env.RUNNER_TEMP, `modular-home-abba-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`)
+          mkdirSync(directory)
+          appendFileSync(process.env.GITHUB_ENV, `ABBA_ROOT=${directory}\n`)
+          writeFileSync(path.join(directory, 'request-input.json'), "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"runner\":\"playwright\",\"args\":[\"e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts\"],\"env\":{},\"config\":\"e2e/performance/playwright.config.ts\",\"benchmarkRenderer\":\"current\"}")
+          writeFileSync(path.join(directory, 'driver.json'), JSON.stringify({
+            driver, driverTree: git('rev-parse', 'HEAD^{tree}'), productParent: process.env.PRODUCT_B_SHA,
+            workflowPath: '.github/workflows/modularity-home-abba.yml', workflowBlob: git('rev-parse', 'HEAD:.github/workflows/modularity-home-abba.yml'),
+            workflowSha256: sha256(readFileSync('.github/workflows/modularity-home-abba.yml')),
+            canonicalWorkflow: { product: 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618', path: '.github/workflows/test-ci.yml', blob: '40f4c467cdb84713b855f4241200bb250f7578ea', sha256: '66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73' },
+            runner: { os: process.env.RUNNER_OS, arch: process.env.RUNNER_ARCH, name: process.env.RUNNER_NAME },
+            run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+            sequence: ['A1', 'B1', 'B2', 'A2'], executionsPerSlot: 9,
+            limit: 'Completion and comparable collection only; no latency threshold or automatic repetition.'
+          }, null, 2))
+          NODE
+
+      - name: Checkout repository (A1)
+        with:
+          ref: ${{ env.PRODUCT_A_SHA }}
+          clean: true
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      # Extension: branch-scoped so a misrouted ARM64 request cannot skip its CPU assertion.
+
+      - name: Pin product and request (A1)
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          const product = git('rev-parse', 'HEAD')
+          const tree = git('rev-parse', 'HEAD^{tree}')
+          assert.equal(product, process.env.PRODUCT_A_SHA)
+          assert.equal(tree, process.env.PRODUCT_A_TREE)
+          assert.equal(git('status', '--porcelain', '--untracked-files=no'), '')
+          assert.equal(git('ls-files', '.github/workflows/modularity-home-abba.yml'), '')
+          const directory = path.join(process.env.ABBA_ROOT, 'A1')
+          mkdirSync(directory)
+          const pins = {"packages/app-shell/e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts": "473f19ae518e428727eaf79c2912f956d411f882cfc41aebb8b9061aee41b3bd", "packages/app-shell/e2e/performance/timeline/navigation-milestones.ts": "fec28bcf2630da5da216992b026583465c7421b7ed5b4568d30a359e09ea99f5", "packages/app-shell/e2e/performance/timeline/session-timeline-stress.fixture.ts": "1331a38aa9dc0aa8eafda343a877cce5db65ea511d13a522b1d31ea1e4b55077", "packages/app-shell/e2e/performance/timeline/timeline-test-helpers.ts": "a815dc3fee6069e451ac39b40750ac33dca4f502ba9c3ed8f8c7b2b3992e1fde", "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts": "e3ab94856bb41810d3c1155e2d4c9790689feb08b8b4603e90d0599afc6f1c57", "packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts": "63a176244954e5e27ae8a15e7960d8a8e37e2bb722945a2b95779a7873aab66c", "packages/app-shell/e2e/performance/benchmark.ts": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500", "packages/app-shell/e2e/performance/chrome-trace.ts": "493b88a25ff41391583680bf949daf36138241d20f96919d1e5f11ab2e7a856f", "packages/app-shell/e2e/performance/page-resources.ts": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41", "packages/app-shell/e2e/performance/playwright.config.ts": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22", "packages/app-shell/playwright.config.ts": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43", "packages/app-shell/e2e/utils/mock-server.ts": "7b3edc9ba2447374439cb5141597b49592f955b51fa86a7c38f3a9ea8870e393", "packages/app-shell/e2e/utils/waits.ts": "12a5fc55a366c685426554311b6ddfd7c32055e59c1d34bf26ff18a2fad29b65", "apps/web/vite.config.ts": "e2aa6913a006cfcf52938bcedd4b75f87ec5508326dcd9d65fbc5222cf71d9d3", "packages/app-shell/vite.js": "e508d49982b1d960986b5fc77516ef119800f2cdb037fcfc336a51fe47e4ce44", "script/test-ci-request.ts": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a", ".github/workflows/test-ci.yml": "66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73"}
+          for (const [file, expected] of Object.entries(pins)) assert.equal(sha256(readFileSync(file)), expected, file)
+          const contracts = ["AGENTS.md", "packages/app-shell/AGENTS.md", "packages/app-shell/e2e/AGENTS.md", "packages/app-shell/e2e/performance/AGENTS.md", "docs/architecture/modularity-contracts.md"].map((file) => {
+            if (!existsSync(file)) {
+              assert.equal('A', 'A')
+              assert.equal(file, 'docs/architecture/modularity-contracts.md')
+              return { path: file, absent: true }
+            }
+            return { path: file, blob: git('rev-parse', 'HEAD:' + file), sha256: sha256(readFileSync(file)) }
+          })
+          const requestPath = path.join(directory, 'request-input.json')
+          writeFileSync(requestPath, readFileSync(path.join(process.env.ABBA_ROOT, 'request-input.json')))
+          writeFileSync(path.join(directory, 'source.json'), JSON.stringify({
+            slot: 'A1', side: 'A', product, tree,
+            controlPlaneSha: process.env.GITHUB_SHA, runnerName: process.env.RUNNER_NAME,
+            requestInputSha256: sha256(readFileSync(requestPath)), measurementInputs: pins, contracts
+          }, null, 2))
+          appendFileSync(process.env.GITHUB_ENV, `ABBA_SLOT=A1\nABBA_SLOT_DIR=${directory}\nABBA_PRODUCT_SHA=${product}\nABBA_REQUEST=${requestPath}\n`)
+          NODE
+
+      - name: Read request (A1)
+        id: request_a1
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { omniControlScope, validateRequest } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          import { isAtlasGeneratedRequest } from './packages/core/test/fixture/atlas-generated-request.ts'
+          import { isClientGeneratedRequest } from './packages/core/test/fixture/client-generated-request.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          writeFileSync(process.env.ABBA_REQUEST, JSON.stringify(request))
+          mkdirSync(process.env.ABBA_SLOT_DIR, { recursive: true })
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'request.json'), JSON.stringify({ request,
+            platform: process.platform, arch: process.arch, sha: process.env.ABBA_PRODUCT_SHA, controlPlaneSha: process.env.GITHUB_SHA, slot: process.env.ABBA_SLOT }))
+          const coreFixture = (name) => request.directory === 'packages/core' && request.runner === 'bun' &&
+            request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)
+          const publicCompliance = request.directory === 'modules/maestro/coordination' && request.runner === 'bun' &&
+            request.args.includes('./test/lucy-c03-public.test.ts')
+          const leanNative = request.directory === 'packages/app-shell' && request.runner === 'bun' &&
+            request.args.includes('./test-browser/lean-native-product.test.ts')
+          appendFileSync(process.env.GITHUB_OUTPUT,
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\nlean_native=${leanNative}\n`)
+          NODE
+
+      - name: Setup Bun (A1)
+        if: steps.request_a1.outputs.runner != 'pytest'
+        uses: ./.github/actions/setup-bun
+
+      - name: ripgrep (A1)
+        if: steps.request_a1.outputs.runner != 'pytest'
+        uses: ./.github/actions/ripgrep
+
+      # setup-bun selects Node 24; match the existing e2e lane's extraction workaround afterwards.
+
+      - name: Setup Playwright Node (A1)
+        if: steps.request_a1.outputs.runner == 'playwright'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.15"
+
+      - name: Install Chromium (A1)
+        if: steps.request_a1.outputs.runner == 'playwright'
+        working-directory: ${{ steps.request_a1.outputs.directory }}
+        run: bunx playwright install --with-deps chromium
+
+      - name: Linux sandbox dependencies (A1)
+        if: runner.os == 'Linux'
+        run: |
+          # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+          # name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.
+          install_sandbox() {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          }
+          if ! install_sandbox; then
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
+              [ -f "$file" ] || continue
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"
+            done
+            install_sandbox
+          fi
+          # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if command -v bwrap >/dev/null && command -v socat >/dev/null; then
+            echo "sandbox tools already installed"
+            exit 0
+          fi
+          # The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and
+          # archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt
+          fi
+          sudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0
+            echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null
+            [ "$attempt" = 3 ] && exit 1
+            sleep 5
+          done
+
+      - name: Configure git identity (A1)
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      # Only allow-listed keys with plain values reach the environment; test-ci.ts validates before upload too.
+
+      - name: Export requested environment (A1)
+        run: |
+          jq -r '(.env // {}) | to_entries[] | "\(.key)=\(.value)"' "$ABBA_REQUEST" | tr -d '\r' | while IFS= read -r line; do
+            key=${line%%=*}
+            value=${line#*=}
+            case "$key" in
+              ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) pattern='^(1|strict)$' ;;
+              ORCHESTRA_CHANNEL) pattern='^prod$' ;;
+              *) echo "::error::.ci-run.json env key $key is not allow-listed"; exit 2 ;;
+            esac
+            # Omni permits only its two on states; channel checks permit only the production value.
+            if ! printf '%s' "$value" | grep -Eq "$pattern"; then
+              echo "::error::.ci-run.json env value for $key is not allowed"
+              exit 2
+            fi
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: omni binaries (A1)
+        if: steps.request_a1.outputs.runner != 'pytest'
+        uses: ./.github/actions/omni-binaries
+
+      # The CLI's native Windows artifact controls compile with `rustup run 1.98.0` (packages/core/src/
+      # artifact-native-windows.ts). The omni artifact above skips cargo, so nothing else installs the toolchain
+      # pinned by native/omni/rust-toolchain.toml.
+
+      - name: Omni control nonce (A1)
+        run: |
+          nonce=$(node -e "process.stdout.write(require('node:crypto').randomBytes(16).toString('hex'))")
+          echo "ORCHESTRA_OMNI_CONTROL_NONCE=$nonce" >> "$GITHUB_ENV"
+          echo "omni control nonce: $nonce"
+
+      # The control's scope comes from the request (script/test-ci-request.ts omniControlScope): a whole-package request
+      # is "suite" like every test.yml lane, a narrower one is "declared". Not an --env key; an empty value fails the run.
+
+      - name: Run tests (A1)
+        env:
+          ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: ${{ runner.os == 'Windows' && 'true' || 'false' }}
+          ORCHESTRA_OMNI_CONTROL: ${{ steps.request_a1.outputs.omni_control }}
+          ORCHESTRA_TEST_C03_NATIVE: ${{ steps.request_a1.outputs.c03_native }}
+          ORCHESTRA_TEST_C03_ORT: ${{ steps.request_a1.outputs.c03_ort }}
+          ORCHESTRA_TEST_C03_ORT_RUNTIME: ${{ steps.request_a1.outputs.c03_ort_runtime }}
+          PACKAGE: ${{ steps.request_a1.outputs.package }}
+          DIRECTORY: ${{ steps.request_a1.outputs.directory }}
+          RUNNER: ${{ steps.request_a1.outputs.runner }}
+        run: |
+          if [ "$RUNNER" = playwright ]; then
+            node --input-type=module <<'NODE'
+          import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { spawnSync } from 'node:child_process'
+          import { benchmarkEnvironment, playwrightArgs, validateRequest, validateSelection } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          const cwd = path.resolve(request.directory)
+          const benchmark = benchmarkEnvironment(request.benchmarkRenderer, process.env.ABBA_PRODUCT_SHA)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'benchmark-runtime.json'), JSON.stringify(benchmark))
+          const env = { ...process.env, ...benchmark }
+          const args = ['run', 'test:e2e:local', ...playwrightArgs(request), '--trace', 'retain-on-failure']
+          const listed = spawnSync('bun', [...args, '--list', '--reporter=json'], { cwd, env, encoding: 'utf8' })
+          if (listed.error || listed.status !== 0) throw new Error(`playwright selection failed: ${listed.error ?? listed.stderr}`)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'playwright-selection.json'), listed.stdout)
+          const report = JSON.parse(listed.stdout)
+          const hasTests = (suite) => suite.specs?.some((spec) => spec.tests?.length > 0) || (suite.suites ?? []).some(hasTests)
+          validateSelection(request.args.map((file) => path.resolve(cwd, file)),
+            report.suites.filter(hasTests).map((suite) => path.resolve(report.config.rootDir, suite.file)))
+          // The flaky reporter lists tests that passed only on a retry in the log and the job summary.
+          const flaky = path.resolve(cwd, 'e2e/utils/flaky-reporter.ts')
+          const reporters = statSync(flaky, { throwIfNoEntry: false }) ? `html,line,json,${flaky}` : 'html,line,json'
+          const run = spawnSync('bun', [...args, `--reporter=${reporters}`], { cwd, stdio: 'inherit',
+            env: { ...env, PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(process.env.ABBA_SLOT_DIR, 'playwright-report'),
+              PLAYWRIGHT_JSON_OUTPUT_NAME: path.join(process.env.ABBA_SLOT_DIR, 'playwright-runtime.json') } })
+          if (run.error || run.status === null) throw new Error(`playwright execution failed: ${run.error ?? run.signal}`)
+          process.exit(run.status)
+          NODE
+            exit $?
+          fi
+
+      - name: Preserve evidence and verify product (A1)
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const directory = path.join(process.env.ABBA_ROOT, 'A1')
+          if (!existsSync(directory)) process.exit(0)
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          for (const [from, to] of [['packages/app-shell/e2e/test-results', 'test-results'], ['apps/web/dist', 'production-dist']])
+            if (existsSync(from)) cpSync(from, path.join(directory, to), { recursive: true })
+          const entries = []
+          function walk(directory, relative = '') {
+            if (!existsSync(directory)) return
+            for (const name of readdirSync(directory).sort()) {
+              const file = path.join(directory, name), member = relative ? relative + '/' + name : name
+              if (statSync(file).isDirectory()) walk(file, member)
+              else { const bytes = readFileSync(file); entries.push({ path: member, bytes: bytes.length, sha256: sha256(bytes) }) }
+            }
+          }
+          walk(path.join(directory, 'production-dist'))
+          writeFileSync(path.join(directory, 'production-assets.json'), JSON.stringify(entries, null, 2))
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const receipt = { product: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), trackedStatus: git('status', '--porcelain', '--untracked-files=no') }
+          writeFileSync(path.join(directory, 'after.json'), JSON.stringify(receipt, null, 2))
+          assert.equal(receipt.product, process.env.PRODUCT_A_SHA)
+          assert.equal(receipt.tree, process.env.PRODUCT_A_TREE)
+          assert.equal(receipt.trackedStatus, '')
+          NODE
+
+      - name: Checkout repository (B1)
+        with:
+          ref: ${{ env.PRODUCT_B_SHA }}
+          clean: true
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      # Extension: branch-scoped so a misrouted ARM64 request cannot skip its CPU assertion.
+
+      - name: Pin product and request (B1)
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          const product = git('rev-parse', 'HEAD')
+          const tree = git('rev-parse', 'HEAD^{tree}')
+          assert.equal(product, process.env.PRODUCT_B_SHA)
+          assert.equal(tree, process.env.PRODUCT_B_TREE)
+          assert.equal(git('status', '--porcelain', '--untracked-files=no'), '')
+          assert.equal(git('ls-files', '.github/workflows/modularity-home-abba.yml'), '')
+          const directory = path.join(process.env.ABBA_ROOT, 'B1')
+          mkdirSync(directory)
+          const pins = {"packages/app-shell/e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts": "473f19ae518e428727eaf79c2912f956d411f882cfc41aebb8b9061aee41b3bd", "packages/app-shell/e2e/performance/timeline/navigation-milestones.ts": "fec28bcf2630da5da216992b026583465c7421b7ed5b4568d30a359e09ea99f5", "packages/app-shell/e2e/performance/timeline/session-timeline-stress.fixture.ts": "1331a38aa9dc0aa8eafda343a877cce5db65ea511d13a522b1d31ea1e4b55077", "packages/app-shell/e2e/performance/timeline/timeline-test-helpers.ts": "a815dc3fee6069e451ac39b40750ac33dca4f502ba9c3ed8f8c7b2b3992e1fde", "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts": "e3ab94856bb41810d3c1155e2d4c9790689feb08b8b4603e90d0599afc6f1c57", "packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts": "63a176244954e5e27ae8a15e7960d8a8e37e2bb722945a2b95779a7873aab66c", "packages/app-shell/e2e/performance/benchmark.ts": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500", "packages/app-shell/e2e/performance/chrome-trace.ts": "493b88a25ff41391583680bf949daf36138241d20f96919d1e5f11ab2e7a856f", "packages/app-shell/e2e/performance/page-resources.ts": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41", "packages/app-shell/e2e/performance/playwright.config.ts": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22", "packages/app-shell/playwright.config.ts": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43", "packages/app-shell/e2e/utils/mock-server.ts": "7b3edc9ba2447374439cb5141597b49592f955b51fa86a7c38f3a9ea8870e393", "packages/app-shell/e2e/utils/waits.ts": "12a5fc55a366c685426554311b6ddfd7c32055e59c1d34bf26ff18a2fad29b65", "apps/web/vite.config.ts": "e2aa6913a006cfcf52938bcedd4b75f87ec5508326dcd9d65fbc5222cf71d9d3", "packages/app-shell/vite.js": "e508d49982b1d960986b5fc77516ef119800f2cdb037fcfc336a51fe47e4ce44", "script/test-ci-request.ts": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a", ".github/workflows/test-ci.yml": "66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73"}
+          for (const [file, expected] of Object.entries(pins)) assert.equal(sha256(readFileSync(file)), expected, file)
+          const contracts = ["AGENTS.md", "packages/app-shell/AGENTS.md", "packages/app-shell/e2e/AGENTS.md", "packages/app-shell/e2e/performance/AGENTS.md", "docs/architecture/modularity-contracts.md"].map((file) => {
+            if (!existsSync(file)) {
+              assert.equal('B', 'A')
+              assert.equal(file, 'docs/architecture/modularity-contracts.md')
+              return { path: file, absent: true }
+            }
+            return { path: file, blob: git('rev-parse', 'HEAD:' + file), sha256: sha256(readFileSync(file)) }
+          })
+          const requestPath = path.join(directory, 'request-input.json')
+          writeFileSync(requestPath, readFileSync(path.join(process.env.ABBA_ROOT, 'request-input.json')))
+          writeFileSync(path.join(directory, 'source.json'), JSON.stringify({
+            slot: 'B1', side: 'B', product, tree,
+            controlPlaneSha: process.env.GITHUB_SHA, runnerName: process.env.RUNNER_NAME,
+            requestInputSha256: sha256(readFileSync(requestPath)), measurementInputs: pins, contracts
+          }, null, 2))
+          appendFileSync(process.env.GITHUB_ENV, `ABBA_SLOT=B1\nABBA_SLOT_DIR=${directory}\nABBA_PRODUCT_SHA=${product}\nABBA_REQUEST=${requestPath}\n`)
+          NODE
+
+      - name: Read request (B1)
+        id: request_b1
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { omniControlScope, validateRequest } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          import { isAtlasGeneratedRequest } from './packages/core/test/fixture/atlas-generated-request.ts'
+          import { isClientGeneratedRequest } from './packages/core/test/fixture/client-generated-request.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          writeFileSync(process.env.ABBA_REQUEST, JSON.stringify(request))
+          mkdirSync(process.env.ABBA_SLOT_DIR, { recursive: true })
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'request.json'), JSON.stringify({ request,
+            platform: process.platform, arch: process.arch, sha: process.env.ABBA_PRODUCT_SHA, controlPlaneSha: process.env.GITHUB_SHA, slot: process.env.ABBA_SLOT }))
+          const coreFixture = (name) => request.directory === 'packages/core' && request.runner === 'bun' &&
+            request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)
+          const publicCompliance = request.directory === 'modules/maestro/coordination' && request.runner === 'bun' &&
+            request.args.includes('./test/lucy-c03-public.test.ts')
+          const leanNative = request.directory === 'packages/app-shell' && request.runner === 'bun' &&
+            request.args.includes('./test-browser/lean-native-product.test.ts')
+          appendFileSync(process.env.GITHUB_OUTPUT,
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\nlean_native=${leanNative}\n`)
+          NODE
+
+      - name: Setup Bun (B1)
+        if: steps.request_b1.outputs.runner != 'pytest'
+        uses: ./.github/actions/setup-bun
+
+      - name: ripgrep (B1)
+        if: steps.request_b1.outputs.runner != 'pytest'
+        uses: ./.github/actions/ripgrep
+
+      # setup-bun selects Node 24; match the existing e2e lane's extraction workaround afterwards.
+
+      - name: Setup Playwright Node (B1)
+        if: steps.request_b1.outputs.runner == 'playwright'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.15"
+
+      - name: Install Chromium (B1)
+        if: steps.request_b1.outputs.runner == 'playwright'
+        working-directory: ${{ steps.request_b1.outputs.directory }}
+        run: bunx playwright install --with-deps chromium
+
+      - name: Linux sandbox dependencies (B1)
+        if: runner.os == 'Linux'
+        run: |
+          # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+          # name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.
+          install_sandbox() {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          }
+          if ! install_sandbox; then
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
+              [ -f "$file" ] || continue
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"
+            done
+            install_sandbox
+          fi
+          # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if command -v bwrap >/dev/null && command -v socat >/dev/null; then
+            echo "sandbox tools already installed"
+            exit 0
+          fi
+          # The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and
+          # archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt
+          fi
+          sudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0
+            echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null
+            [ "$attempt" = 3 ] && exit 1
+            sleep 5
+          done
+
+      - name: Configure git identity (B1)
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      # Only allow-listed keys with plain values reach the environment; test-ci.ts validates before upload too.
+
+      - name: Export requested environment (B1)
+        run: |
+          jq -r '(.env // {}) | to_entries[] | "\(.key)=\(.value)"' "$ABBA_REQUEST" | tr -d '\r' | while IFS= read -r line; do
+            key=${line%%=*}
+            value=${line#*=}
+            case "$key" in
+              ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) pattern='^(1|strict)$' ;;
+              ORCHESTRA_CHANNEL) pattern='^prod$' ;;
+              *) echo "::error::.ci-run.json env key $key is not allow-listed"; exit 2 ;;
+            esac
+            # Omni permits only its two on states; channel checks permit only the production value.
+            if ! printf '%s' "$value" | grep -Eq "$pattern"; then
+              echo "::error::.ci-run.json env value for $key is not allowed"
+              exit 2
+            fi
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: omni binaries (B1)
+        if: steps.request_b1.outputs.runner != 'pytest'
+        uses: ./.github/actions/omni-binaries
+
+      # The CLI's native Windows artifact controls compile with `rustup run 1.98.0` (packages/core/src/
+      # artifact-native-windows.ts). The omni artifact above skips cargo, so nothing else installs the toolchain
+      # pinned by native/omni/rust-toolchain.toml.
+
+      - name: Omni control nonce (B1)
+        run: |
+          nonce=$(node -e "process.stdout.write(require('node:crypto').randomBytes(16).toString('hex'))")
+          echo "ORCHESTRA_OMNI_CONTROL_NONCE=$nonce" >> "$GITHUB_ENV"
+          echo "omni control nonce: $nonce"
+
+      # The control's scope comes from the request (script/test-ci-request.ts omniControlScope): a whole-package request
+      # is "suite" like every test.yml lane, a narrower one is "declared". Not an --env key; an empty value fails the run.
+
+      - name: Run tests (B1)
+        env:
+          ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: ${{ runner.os == 'Windows' && 'true' || 'false' }}
+          ORCHESTRA_OMNI_CONTROL: ${{ steps.request_b1.outputs.omni_control }}
+          ORCHESTRA_TEST_C03_NATIVE: ${{ steps.request_b1.outputs.c03_native }}
+          ORCHESTRA_TEST_C03_ORT: ${{ steps.request_b1.outputs.c03_ort }}
+          ORCHESTRA_TEST_C03_ORT_RUNTIME: ${{ steps.request_b1.outputs.c03_ort_runtime }}
+          PACKAGE: ${{ steps.request_b1.outputs.package }}
+          DIRECTORY: ${{ steps.request_b1.outputs.directory }}
+          RUNNER: ${{ steps.request_b1.outputs.runner }}
+        run: |
+          if [ "$RUNNER" = playwright ]; then
+            node --input-type=module <<'NODE'
+          import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { spawnSync } from 'node:child_process'
+          import { benchmarkEnvironment, playwrightArgs, validateRequest, validateSelection } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          const cwd = path.resolve(request.directory)
+          const benchmark = benchmarkEnvironment(request.benchmarkRenderer, process.env.ABBA_PRODUCT_SHA)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'benchmark-runtime.json'), JSON.stringify(benchmark))
+          const env = { ...process.env, ...benchmark }
+          const args = ['run', 'test:e2e:local', ...playwrightArgs(request), '--trace', 'retain-on-failure']
+          const listed = spawnSync('bun', [...args, '--list', '--reporter=json'], { cwd, env, encoding: 'utf8' })
+          if (listed.error || listed.status !== 0) throw new Error(`playwright selection failed: ${listed.error ?? listed.stderr}`)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'playwright-selection.json'), listed.stdout)
+          const report = JSON.parse(listed.stdout)
+          const hasTests = (suite) => suite.specs?.some((spec) => spec.tests?.length > 0) || (suite.suites ?? []).some(hasTests)
+          validateSelection(request.args.map((file) => path.resolve(cwd, file)),
+            report.suites.filter(hasTests).map((suite) => path.resolve(report.config.rootDir, suite.file)))
+          // The flaky reporter lists tests that passed only on a retry in the log and the job summary.
+          const flaky = path.resolve(cwd, 'e2e/utils/flaky-reporter.ts')
+          const reporters = statSync(flaky, { throwIfNoEntry: false }) ? `html,line,json,${flaky}` : 'html,line,json'
+          const run = spawnSync('bun', [...args, `--reporter=${reporters}`], { cwd, stdio: 'inherit',
+            env: { ...env, PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(process.env.ABBA_SLOT_DIR, 'playwright-report'),
+              PLAYWRIGHT_JSON_OUTPUT_NAME: path.join(process.env.ABBA_SLOT_DIR, 'playwright-runtime.json') } })
+          if (run.error || run.status === null) throw new Error(`playwright execution failed: ${run.error ?? run.signal}`)
+          process.exit(run.status)
+          NODE
+            exit $?
+          fi
+
+      - name: Preserve evidence and verify product (B1)
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const directory = path.join(process.env.ABBA_ROOT, 'B1')
+          if (!existsSync(directory)) process.exit(0)
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          for (const [from, to] of [['packages/app-shell/e2e/test-results', 'test-results'], ['apps/web/dist', 'production-dist']])
+            if (existsSync(from)) cpSync(from, path.join(directory, to), { recursive: true })
+          const entries = []
+          function walk(directory, relative = '') {
+            if (!existsSync(directory)) return
+            for (const name of readdirSync(directory).sort()) {
+              const file = path.join(directory, name), member = relative ? relative + '/' + name : name
+              if (statSync(file).isDirectory()) walk(file, member)
+              else { const bytes = readFileSync(file); entries.push({ path: member, bytes: bytes.length, sha256: sha256(bytes) }) }
+            }
+          }
+          walk(path.join(directory, 'production-dist'))
+          writeFileSync(path.join(directory, 'production-assets.json'), JSON.stringify(entries, null, 2))
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const receipt = { product: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), trackedStatus: git('status', '--porcelain', '--untracked-files=no') }
+          writeFileSync(path.join(directory, 'after.json'), JSON.stringify(receipt, null, 2))
+          assert.equal(receipt.product, process.env.PRODUCT_B_SHA)
+          assert.equal(receipt.tree, process.env.PRODUCT_B_TREE)
+          assert.equal(receipt.trackedStatus, '')
+          NODE
+
+      - name: Checkout repository (B2)
+        with:
+          ref: ${{ env.PRODUCT_B_SHA }}
+          clean: true
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      # Extension: branch-scoped so a misrouted ARM64 request cannot skip its CPU assertion.
+
+      - name: Pin product and request (B2)
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          const product = git('rev-parse', 'HEAD')
+          const tree = git('rev-parse', 'HEAD^{tree}')
+          assert.equal(product, process.env.PRODUCT_B_SHA)
+          assert.equal(tree, process.env.PRODUCT_B_TREE)
+          assert.equal(git('status', '--porcelain', '--untracked-files=no'), '')
+          assert.equal(git('ls-files', '.github/workflows/modularity-home-abba.yml'), '')
+          const directory = path.join(process.env.ABBA_ROOT, 'B2')
+          mkdirSync(directory)
+          const pins = {"packages/app-shell/e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts": "473f19ae518e428727eaf79c2912f956d411f882cfc41aebb8b9061aee41b3bd", "packages/app-shell/e2e/performance/timeline/navigation-milestones.ts": "fec28bcf2630da5da216992b026583465c7421b7ed5b4568d30a359e09ea99f5", "packages/app-shell/e2e/performance/timeline/session-timeline-stress.fixture.ts": "1331a38aa9dc0aa8eafda343a877cce5db65ea511d13a522b1d31ea1e4b55077", "packages/app-shell/e2e/performance/timeline/timeline-test-helpers.ts": "a815dc3fee6069e451ac39b40750ac33dca4f502ba9c3ed8f8c7b2b3992e1fde", "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts": "e3ab94856bb41810d3c1155e2d4c9790689feb08b8b4603e90d0599afc6f1c57", "packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts": "63a176244954e5e27ae8a15e7960d8a8e37e2bb722945a2b95779a7873aab66c", "packages/app-shell/e2e/performance/benchmark.ts": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500", "packages/app-shell/e2e/performance/chrome-trace.ts": "493b88a25ff41391583680bf949daf36138241d20f96919d1e5f11ab2e7a856f", "packages/app-shell/e2e/performance/page-resources.ts": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41", "packages/app-shell/e2e/performance/playwright.config.ts": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22", "packages/app-shell/playwright.config.ts": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43", "packages/app-shell/e2e/utils/mock-server.ts": "7b3edc9ba2447374439cb5141597b49592f955b51fa86a7c38f3a9ea8870e393", "packages/app-shell/e2e/utils/waits.ts": "12a5fc55a366c685426554311b6ddfd7c32055e59c1d34bf26ff18a2fad29b65", "apps/web/vite.config.ts": "e2aa6913a006cfcf52938bcedd4b75f87ec5508326dcd9d65fbc5222cf71d9d3", "packages/app-shell/vite.js": "e508d49982b1d960986b5fc77516ef119800f2cdb037fcfc336a51fe47e4ce44", "script/test-ci-request.ts": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a", ".github/workflows/test-ci.yml": "66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73"}
+          for (const [file, expected] of Object.entries(pins)) assert.equal(sha256(readFileSync(file)), expected, file)
+          const contracts = ["AGENTS.md", "packages/app-shell/AGENTS.md", "packages/app-shell/e2e/AGENTS.md", "packages/app-shell/e2e/performance/AGENTS.md", "docs/architecture/modularity-contracts.md"].map((file) => {
+            if (!existsSync(file)) {
+              assert.equal('B', 'A')
+              assert.equal(file, 'docs/architecture/modularity-contracts.md')
+              return { path: file, absent: true }
+            }
+            return { path: file, blob: git('rev-parse', 'HEAD:' + file), sha256: sha256(readFileSync(file)) }
+          })
+          const requestPath = path.join(directory, 'request-input.json')
+          writeFileSync(requestPath, readFileSync(path.join(process.env.ABBA_ROOT, 'request-input.json')))
+          writeFileSync(path.join(directory, 'source.json'), JSON.stringify({
+            slot: 'B2', side: 'B', product, tree,
+            controlPlaneSha: process.env.GITHUB_SHA, runnerName: process.env.RUNNER_NAME,
+            requestInputSha256: sha256(readFileSync(requestPath)), measurementInputs: pins, contracts
+          }, null, 2))
+          appendFileSync(process.env.GITHUB_ENV, `ABBA_SLOT=B2\nABBA_SLOT_DIR=${directory}\nABBA_PRODUCT_SHA=${product}\nABBA_REQUEST=${requestPath}\n`)
+          NODE
+
+      - name: Read request (B2)
+        id: request_b2
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { omniControlScope, validateRequest } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          import { isAtlasGeneratedRequest } from './packages/core/test/fixture/atlas-generated-request.ts'
+          import { isClientGeneratedRequest } from './packages/core/test/fixture/client-generated-request.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          writeFileSync(process.env.ABBA_REQUEST, JSON.stringify(request))
+          mkdirSync(process.env.ABBA_SLOT_DIR, { recursive: true })
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'request.json'), JSON.stringify({ request,
+            platform: process.platform, arch: process.arch, sha: process.env.ABBA_PRODUCT_SHA, controlPlaneSha: process.env.GITHUB_SHA, slot: process.env.ABBA_SLOT }))
+          const coreFixture = (name) => request.directory === 'packages/core' && request.runner === 'bun' &&
+            request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)
+          const publicCompliance = request.directory === 'modules/maestro/coordination' && request.runner === 'bun' &&
+            request.args.includes('./test/lucy-c03-public.test.ts')
+          const leanNative = request.directory === 'packages/app-shell' && request.runner === 'bun' &&
+            request.args.includes('./test-browser/lean-native-product.test.ts')
+          appendFileSync(process.env.GITHUB_OUTPUT,
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\nlean_native=${leanNative}\n`)
+          NODE
+
+      - name: Setup Bun (B2)
+        if: steps.request_b2.outputs.runner != 'pytest'
+        uses: ./.github/actions/setup-bun
+
+      - name: ripgrep (B2)
+        if: steps.request_b2.outputs.runner != 'pytest'
+        uses: ./.github/actions/ripgrep
+
+      # setup-bun selects Node 24; match the existing e2e lane's extraction workaround afterwards.
+
+      - name: Setup Playwright Node (B2)
+        if: steps.request_b2.outputs.runner == 'playwright'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.15"
+
+      - name: Install Chromium (B2)
+        if: steps.request_b2.outputs.runner == 'playwright'
+        working-directory: ${{ steps.request_b2.outputs.directory }}
+        run: bunx playwright install --with-deps chromium
+
+      - name: Linux sandbox dependencies (B2)
+        if: runner.os == 'Linux'
+        run: |
+          # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+          # name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.
+          install_sandbox() {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          }
+          if ! install_sandbox; then
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
+              [ -f "$file" ] || continue
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"
+            done
+            install_sandbox
+          fi
+          # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if command -v bwrap >/dev/null && command -v socat >/dev/null; then
+            echo "sandbox tools already installed"
+            exit 0
+          fi
+          # The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and
+          # archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt
+          fi
+          sudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0
+            echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null
+            [ "$attempt" = 3 ] && exit 1
+            sleep 5
+          done
+
+      - name: Configure git identity (B2)
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      # Only allow-listed keys with plain values reach the environment; test-ci.ts validates before upload too.
+
+      - name: Export requested environment (B2)
+        run: |
+          jq -r '(.env // {}) | to_entries[] | "\(.key)=\(.value)"' "$ABBA_REQUEST" | tr -d '\r' | while IFS= read -r line; do
+            key=${line%%=*}
+            value=${line#*=}
+            case "$key" in
+              ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) pattern='^(1|strict)$' ;;
+              ORCHESTRA_CHANNEL) pattern='^prod$' ;;
+              *) echo "::error::.ci-run.json env key $key is not allow-listed"; exit 2 ;;
+            esac
+            # Omni permits only its two on states; channel checks permit only the production value.
+            if ! printf '%s' "$value" | grep -Eq "$pattern"; then
+              echo "::error::.ci-run.json env value for $key is not allowed"
+              exit 2
+            fi
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: omni binaries (B2)
+        if: steps.request_b2.outputs.runner != 'pytest'
+        uses: ./.github/actions/omni-binaries
+
+      # The CLI's native Windows artifact controls compile with `rustup run 1.98.0` (packages/core/src/
+      # artifact-native-windows.ts). The omni artifact above skips cargo, so nothing else installs the toolchain
+      # pinned by native/omni/rust-toolchain.toml.
+
+      - name: Omni control nonce (B2)
+        run: |
+          nonce=$(node -e "process.stdout.write(require('node:crypto').randomBytes(16).toString('hex'))")
+          echo "ORCHESTRA_OMNI_CONTROL_NONCE=$nonce" >> "$GITHUB_ENV"
+          echo "omni control nonce: $nonce"
+
+      # The control's scope comes from the request (script/test-ci-request.ts omniControlScope): a whole-package request
+      # is "suite" like every test.yml lane, a narrower one is "declared". Not an --env key; an empty value fails the run.
+
+      - name: Run tests (B2)
+        env:
+          ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: ${{ runner.os == 'Windows' && 'true' || 'false' }}
+          ORCHESTRA_OMNI_CONTROL: ${{ steps.request_b2.outputs.omni_control }}
+          ORCHESTRA_TEST_C03_NATIVE: ${{ steps.request_b2.outputs.c03_native }}
+          ORCHESTRA_TEST_C03_ORT: ${{ steps.request_b2.outputs.c03_ort }}
+          ORCHESTRA_TEST_C03_ORT_RUNTIME: ${{ steps.request_b2.outputs.c03_ort_runtime }}
+          PACKAGE: ${{ steps.request_b2.outputs.package }}
+          DIRECTORY: ${{ steps.request_b2.outputs.directory }}
+          RUNNER: ${{ steps.request_b2.outputs.runner }}
+        run: |
+          if [ "$RUNNER" = playwright ]; then
+            node --input-type=module <<'NODE'
+          import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { spawnSync } from 'node:child_process'
+          import { benchmarkEnvironment, playwrightArgs, validateRequest, validateSelection } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          const cwd = path.resolve(request.directory)
+          const benchmark = benchmarkEnvironment(request.benchmarkRenderer, process.env.ABBA_PRODUCT_SHA)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'benchmark-runtime.json'), JSON.stringify(benchmark))
+          const env = { ...process.env, ...benchmark }
+          const args = ['run', 'test:e2e:local', ...playwrightArgs(request), '--trace', 'retain-on-failure']
+          const listed = spawnSync('bun', [...args, '--list', '--reporter=json'], { cwd, env, encoding: 'utf8' })
+          if (listed.error || listed.status !== 0) throw new Error(`playwright selection failed: ${listed.error ?? listed.stderr}`)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'playwright-selection.json'), listed.stdout)
+          const report = JSON.parse(listed.stdout)
+          const hasTests = (suite) => suite.specs?.some((spec) => spec.tests?.length > 0) || (suite.suites ?? []).some(hasTests)
+          validateSelection(request.args.map((file) => path.resolve(cwd, file)),
+            report.suites.filter(hasTests).map((suite) => path.resolve(report.config.rootDir, suite.file)))
+          // The flaky reporter lists tests that passed only on a retry in the log and the job summary.
+          const flaky = path.resolve(cwd, 'e2e/utils/flaky-reporter.ts')
+          const reporters = statSync(flaky, { throwIfNoEntry: false }) ? `html,line,json,${flaky}` : 'html,line,json'
+          const run = spawnSync('bun', [...args, `--reporter=${reporters}`], { cwd, stdio: 'inherit',
+            env: { ...env, PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(process.env.ABBA_SLOT_DIR, 'playwright-report'),
+              PLAYWRIGHT_JSON_OUTPUT_NAME: path.join(process.env.ABBA_SLOT_DIR, 'playwright-runtime.json') } })
+          if (run.error || run.status === null) throw new Error(`playwright execution failed: ${run.error ?? run.signal}`)
+          process.exit(run.status)
+          NODE
+            exit $?
+          fi
+
+      - name: Preserve evidence and verify product (B2)
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const directory = path.join(process.env.ABBA_ROOT, 'B2')
+          if (!existsSync(directory)) process.exit(0)
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          for (const [from, to] of [['packages/app-shell/e2e/test-results', 'test-results'], ['apps/web/dist', 'production-dist']])
+            if (existsSync(from)) cpSync(from, path.join(directory, to), { recursive: true })
+          const entries = []
+          function walk(directory, relative = '') {
+            if (!existsSync(directory)) return
+            for (const name of readdirSync(directory).sort()) {
+              const file = path.join(directory, name), member = relative ? relative + '/' + name : name
+              if (statSync(file).isDirectory()) walk(file, member)
+              else { const bytes = readFileSync(file); entries.push({ path: member, bytes: bytes.length, sha256: sha256(bytes) }) }
+            }
+          }
+          walk(path.join(directory, 'production-dist'))
+          writeFileSync(path.join(directory, 'production-assets.json'), JSON.stringify(entries, null, 2))
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const receipt = { product: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), trackedStatus: git('status', '--porcelain', '--untracked-files=no') }
+          writeFileSync(path.join(directory, 'after.json'), JSON.stringify(receipt, null, 2))
+          assert.equal(receipt.product, process.env.PRODUCT_B_SHA)
+          assert.equal(receipt.tree, process.env.PRODUCT_B_TREE)
+          assert.equal(receipt.trackedStatus, '')
+          NODE
+
+      - name: Checkout repository (A2)
+        with:
+          ref: ${{ env.PRODUCT_A_SHA }}
+          clean: true
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      # Extension: branch-scoped so a misrouted ARM64 request cannot skip its CPU assertion.
+
+      - name: Pin product and request (A2)
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          const product = git('rev-parse', 'HEAD')
+          const tree = git('rev-parse', 'HEAD^{tree}')
+          assert.equal(product, process.env.PRODUCT_A_SHA)
+          assert.equal(tree, process.env.PRODUCT_A_TREE)
+          assert.equal(git('status', '--porcelain', '--untracked-files=no'), '')
+          assert.equal(git('ls-files', '.github/workflows/modularity-home-abba.yml'), '')
+          const directory = path.join(process.env.ABBA_ROOT, 'A2')
+          mkdirSync(directory)
+          const pins = {"packages/app-shell/e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts": "473f19ae518e428727eaf79c2912f956d411f882cfc41aebb8b9061aee41b3bd", "packages/app-shell/e2e/performance/timeline/navigation-milestones.ts": "fec28bcf2630da5da216992b026583465c7421b7ed5b4568d30a359e09ea99f5", "packages/app-shell/e2e/performance/timeline/session-timeline-stress.fixture.ts": "1331a38aa9dc0aa8eafda343a877cce5db65ea511d13a522b1d31ea1e4b55077", "packages/app-shell/e2e/performance/timeline/timeline-test-helpers.ts": "a815dc3fee6069e451ac39b40750ac33dca4f502ba9c3ed8f8c7b2b3992e1fde", "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts": "e3ab94856bb41810d3c1155e2d4c9790689feb08b8b4603e90d0599afc6f1c57", "packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts": "63a176244954e5e27ae8a15e7960d8a8e37e2bb722945a2b95779a7873aab66c", "packages/app-shell/e2e/performance/benchmark.ts": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500", "packages/app-shell/e2e/performance/chrome-trace.ts": "493b88a25ff41391583680bf949daf36138241d20f96919d1e5f11ab2e7a856f", "packages/app-shell/e2e/performance/page-resources.ts": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41", "packages/app-shell/e2e/performance/playwright.config.ts": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22", "packages/app-shell/playwright.config.ts": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43", "packages/app-shell/e2e/utils/mock-server.ts": "7b3edc9ba2447374439cb5141597b49592f955b51fa86a7c38f3a9ea8870e393", "packages/app-shell/e2e/utils/waits.ts": "12a5fc55a366c685426554311b6ddfd7c32055e59c1d34bf26ff18a2fad29b65", "apps/web/vite.config.ts": "e2aa6913a006cfcf52938bcedd4b75f87ec5508326dcd9d65fbc5222cf71d9d3", "packages/app-shell/vite.js": "e508d49982b1d960986b5fc77516ef119800f2cdb037fcfc336a51fe47e4ce44", "script/test-ci-request.ts": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a", ".github/workflows/test-ci.yml": "66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73"}
+          for (const [file, expected] of Object.entries(pins)) assert.equal(sha256(readFileSync(file)), expected, file)
+          const contracts = ["AGENTS.md", "packages/app-shell/AGENTS.md", "packages/app-shell/e2e/AGENTS.md", "packages/app-shell/e2e/performance/AGENTS.md", "docs/architecture/modularity-contracts.md"].map((file) => {
+            if (!existsSync(file)) {
+              assert.equal('A', 'A')
+              assert.equal(file, 'docs/architecture/modularity-contracts.md')
+              return { path: file, absent: true }
+            }
+            return { path: file, blob: git('rev-parse', 'HEAD:' + file), sha256: sha256(readFileSync(file)) }
+          })
+          const requestPath = path.join(directory, 'request-input.json')
+          writeFileSync(requestPath, readFileSync(path.join(process.env.ABBA_ROOT, 'request-input.json')))
+          writeFileSync(path.join(directory, 'source.json'), JSON.stringify({
+            slot: 'A2', side: 'A', product, tree,
+            controlPlaneSha: process.env.GITHUB_SHA, runnerName: process.env.RUNNER_NAME,
+            requestInputSha256: sha256(readFileSync(requestPath)), measurementInputs: pins, contracts
+          }, null, 2))
+          appendFileSync(process.env.GITHUB_ENV, `ABBA_SLOT=A2\nABBA_SLOT_DIR=${directory}\nABBA_PRODUCT_SHA=${product}\nABBA_REQUEST=${requestPath}\n`)
+          NODE
+
+      - name: Read request (A2)
+        id: request_a2
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { omniControlScope, validateRequest } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          import { isAtlasGeneratedRequest } from './packages/core/test/fixture/atlas-generated-request.ts'
+          import { isClientGeneratedRequest } from './packages/core/test/fixture/client-generated-request.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          writeFileSync(process.env.ABBA_REQUEST, JSON.stringify(request))
+          mkdirSync(process.env.ABBA_SLOT_DIR, { recursive: true })
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'request.json'), JSON.stringify({ request,
+            platform: process.platform, arch: process.arch, sha: process.env.ABBA_PRODUCT_SHA, controlPlaneSha: process.env.GITHUB_SHA, slot: process.env.ABBA_SLOT }))
+          const coreFixture = (name) => request.directory === 'packages/core' && request.runner === 'bun' &&
+            request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)
+          const publicCompliance = request.directory === 'modules/maestro/coordination' && request.runner === 'bun' &&
+            request.args.includes('./test/lucy-c03-public.test.ts')
+          const leanNative = request.directory === 'packages/app-shell' && request.runner === 'bun' &&
+            request.args.includes('./test-browser/lean-native-product.test.ts')
+          appendFileSync(process.env.GITHUB_OUTPUT,
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\nlean_native=${leanNative}\n`)
+          NODE
+
+      - name: Setup Bun (A2)
+        if: steps.request_a2.outputs.runner != 'pytest'
+        uses: ./.github/actions/setup-bun
+
+      - name: ripgrep (A2)
+        if: steps.request_a2.outputs.runner != 'pytest'
+        uses: ./.github/actions/ripgrep
+
+      # setup-bun selects Node 24; match the existing e2e lane's extraction workaround afterwards.
+
+      - name: Setup Playwright Node (A2)
+        if: steps.request_a2.outputs.runner == 'playwright'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.15"
+
+      - name: Install Chromium (A2)
+        if: steps.request_a2.outputs.runner == 'playwright'
+        working-directory: ${{ steps.request_a2.outputs.directory }}
+        run: bunx playwright install --with-deps chromium
+
+      - name: Linux sandbox dependencies (A2)
+        if: runner.os == 'Linux'
+        run: |
+          # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+          # name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.
+          install_sandbox() {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          }
+          if ! install_sandbox; then
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
+              [ -f "$file" ] || continue
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"
+            done
+            install_sandbox
+          fi
+          # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if command -v bwrap >/dev/null && command -v socat >/dev/null; then
+            echo "sandbox tools already installed"
+            exit 0
+          fi
+          # The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and
+          # archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt
+          fi
+          sudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0
+            echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null
+            [ "$attempt" = 3 ] && exit 1
+            sleep 5
+          done
+
+      - name: Configure git identity (A2)
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      # Only allow-listed keys with plain values reach the environment; test-ci.ts validates before upload too.
+
+      - name: Export requested environment (A2)
+        run: |
+          jq -r '(.env // {}) | to_entries[] | "\(.key)=\(.value)"' "$ABBA_REQUEST" | tr -d '\r' | while IFS= read -r line; do
+            key=${line%%=*}
+            value=${line#*=}
+            case "$key" in
+              ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) pattern='^(1|strict)$' ;;
+              ORCHESTRA_CHANNEL) pattern='^prod$' ;;
+              *) echo "::error::.ci-run.json env key $key is not allow-listed"; exit 2 ;;
+            esac
+            # Omni permits only its two on states; channel checks permit only the production value.
+            if ! printf '%s' "$value" | grep -Eq "$pattern"; then
+              echo "::error::.ci-run.json env value for $key is not allowed"
+              exit 2
+            fi
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: omni binaries (A2)
+        if: steps.request_a2.outputs.runner != 'pytest'
+        uses: ./.github/actions/omni-binaries
+
+      # The CLI's native Windows artifact controls compile with `rustup run 1.98.0` (packages/core/src/
+      # artifact-native-windows.ts). The omni artifact above skips cargo, so nothing else installs the toolchain
+      # pinned by native/omni/rust-toolchain.toml.
+
+      - name: Omni control nonce (A2)
+        run: |
+          nonce=$(node -e "process.stdout.write(require('node:crypto').randomBytes(16).toString('hex'))")
+          echo "ORCHESTRA_OMNI_CONTROL_NONCE=$nonce" >> "$GITHUB_ENV"
+          echo "omni control nonce: $nonce"
+
+      # The control's scope comes from the request (script/test-ci-request.ts omniControlScope): a whole-package request
+      # is "suite" like every test.yml lane, a narrower one is "declared". Not an --env key; an empty value fails the run.
+
+      - name: Run tests (A2)
+        env:
+          ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: ${{ runner.os == 'Windows' && 'true' || 'false' }}
+          ORCHESTRA_OMNI_CONTROL: ${{ steps.request_a2.outputs.omni_control }}
+          ORCHESTRA_TEST_C03_NATIVE: ${{ steps.request_a2.outputs.c03_native }}
+          ORCHESTRA_TEST_C03_ORT: ${{ steps.request_a2.outputs.c03_ort }}
+          ORCHESTRA_TEST_C03_ORT_RUNTIME: ${{ steps.request_a2.outputs.c03_ort_runtime }}
+          PACKAGE: ${{ steps.request_a2.outputs.package }}
+          DIRECTORY: ${{ steps.request_a2.outputs.directory }}
+          RUNNER: ${{ steps.request_a2.outputs.runner }}
+        run: |
+          if [ "$RUNNER" = playwright ]; then
+            node --input-type=module <<'NODE'
+          import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { spawnSync } from 'node:child_process'
+          import { benchmarkEnvironment, playwrightArgs, validateRequest, validateSelection } from './script/test-ci-request.ts'
+          import { locateTestPackage } from './script/test-ci-location.ts'
+          const request = validateRequest(JSON.parse(readFileSync(process.env.ABBA_REQUEST, 'utf8')),
+            (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&
+              realpathSync(file).startsWith(realpathSync('.') + path.sep),
+            (selector) => locateTestPackage('.', selector))
+          const cwd = path.resolve(request.directory)
+          const benchmark = benchmarkEnvironment(request.benchmarkRenderer, process.env.ABBA_PRODUCT_SHA)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'benchmark-runtime.json'), JSON.stringify(benchmark))
+          const env = { ...process.env, ...benchmark }
+          const args = ['run', 'test:e2e:local', ...playwrightArgs(request), '--trace', 'retain-on-failure']
+          const listed = spawnSync('bun', [...args, '--list', '--reporter=json'], { cwd, env, encoding: 'utf8' })
+          if (listed.error || listed.status !== 0) throw new Error(`playwright selection failed: ${listed.error ?? listed.stderr}`)
+          writeFileSync(path.join(process.env.ABBA_SLOT_DIR, 'playwright-selection.json'), listed.stdout)
+          const report = JSON.parse(listed.stdout)
+          const hasTests = (suite) => suite.specs?.some((spec) => spec.tests?.length > 0) || (suite.suites ?? []).some(hasTests)
+          validateSelection(request.args.map((file) => path.resolve(cwd, file)),
+            report.suites.filter(hasTests).map((suite) => path.resolve(report.config.rootDir, suite.file)))
+          // The flaky reporter lists tests that passed only on a retry in the log and the job summary.
+          const flaky = path.resolve(cwd, 'e2e/utils/flaky-reporter.ts')
+          const reporters = statSync(flaky, { throwIfNoEntry: false }) ? `html,line,json,${flaky}` : 'html,line,json'
+          const run = spawnSync('bun', [...args, `--reporter=${reporters}`], { cwd, stdio: 'inherit',
+            env: { ...env, PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(process.env.ABBA_SLOT_DIR, 'playwright-report'),
+              PLAYWRIGHT_JSON_OUTPUT_NAME: path.join(process.env.ABBA_SLOT_DIR, 'playwright-runtime.json') } })
+          if (run.error || run.status === null) throw new Error(`playwright execution failed: ${run.error ?? run.signal}`)
+          process.exit(run.status)
+          NODE
+            exit $?
+          fi
+
+      - name: Preserve evidence and verify product (A2)
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const directory = path.join(process.env.ABBA_ROOT, 'A2')
+          if (!existsSync(directory)) process.exit(0)
+          const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+          for (const [from, to] of [['packages/app-shell/e2e/test-results', 'test-results'], ['apps/web/dist', 'production-dist']])
+            if (existsSync(from)) cpSync(from, path.join(directory, to), { recursive: true })
+          const entries = []
+          function walk(directory, relative = '') {
+            if (!existsSync(directory)) return
+            for (const name of readdirSync(directory).sort()) {
+              const file = path.join(directory, name), member = relative ? relative + '/' + name : name
+              if (statSync(file).isDirectory()) walk(file, member)
+              else { const bytes = readFileSync(file); entries.push({ path: member, bytes: bytes.length, sha256: sha256(bytes) }) }
+            }
+          }
+          walk(path.join(directory, 'production-dist'))
+          writeFileSync(path.join(directory, 'production-assets.json'), JSON.stringify(entries, null, 2))
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const receipt = { product: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), trackedStatus: git('status', '--porcelain', '--untracked-files=no') }
+          writeFileSync(path.join(directory, 'after.json'), JSON.stringify(receipt, null, 2))
+          assert.equal(receipt.product, process.env.PRODUCT_A_SHA)
+          assert.equal(receipt.tree, process.env.PRODUCT_A_TREE)
+          assert.equal(receipt.trackedStatus, '')
+          NODE
+
+      - name: Verify the complete four-slot observation
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          const directory = process.env.ABBA_ROOT
+          const sequence = ['A1', 'B1', 'B2', 'A2']
+          const driver = JSON.parse(readFileSync(path.join(directory, 'driver.json'), 'utf8'))
+          const results = []
+          const visit = function* (suite) {
+            for (const spec of suite.specs ?? []) for (const test of spec.tests ?? []) for (const run of test.results ?? []) yield { test, run }
+            for (const child of suite.suites ?? []) yield* visit(child)
+          }
+          const read = (slot, name) => JSON.parse(readFileSync(path.join(directory, slot, name), 'utf8'))
+          for (const slot of sequence) {
+            const source = read(slot, 'source.json'), request = read(slot, 'request.json'), runtime = read(slot, 'playwright-runtime.json')
+            const renderer = read(slot, 'benchmark-runtime.json')
+            assert.equal(source.runnerName, driver.runner.name)
+            assert.equal(request.sha, source.product)
+            assert.equal(request.controlPlaneSha, process.env.GITHUB_SHA)
+            assert.equal(renderer.RESEARCH_BENCH_REVISION, source.product)
+            assert.equal(renderer.RESEARCH_BENCH_RENDERER, 'current')
+            assert.equal(runtime.config.workers, 1)
+            assert.equal(runtime.config.projects[0].repeatEach, 3)
+            assert.equal(runtime.config.projects[0].retries, 0)
+            assert.equal(runtime.config.metadata.bundle, 'production')
+            assert.equal(runtime.config.webServer.reuseExistingServer, false)
+            assert.deepEqual(runtime.stats.expected, 9)
+            for (const key of ['skipped', 'unexpected', 'flaky']) assert.equal(runtime.stats[key], 0)
+            const rows = [...visit(runtime)]
+            assert.equal(rows.length, 9)
+            const raw = []
+            for (const { test, run } of rows) {
+              assert.equal(test.expectedStatus, 'passed')
+              assert.equal(run.status, 'passed')
+              assert.equal(run.retry, 0)
+              for (const chunk of run.stdout ?? []) for (const line of (chunk.text ?? '').split(/\r?\n/)) {
+                const match = /^(BENCHMARK(?:_PAGE)?) (.+)$/.exec(line)
+                if (match) raw.push({ event: match[1], raw: match[2] })
+              }
+            }
+            for (const event of ['BENCHMARK', 'BENCHMARK_PAGE']) assert.equal(raw.filter(row => row.event === event).length, 9)
+            const cases = raw.filter(row => row.event === 'BENCHMARK').map(row => JSON.parse(row.raw))
+            const names = [...new Set(cases.map(row => row.name))].sort()
+            assert.equal(names.length, 3)
+            for (const name of names) assert.deepEqual(cases.filter(row => row.name === name).map(row => row.repeatEachIndex).sort(), [0, 1, 2])
+            if (results.length) assert.deepEqual(names, results[0].names)
+            writeFileSync(path.join(directory, slot, 'benchmarks.ndjson'), raw.map(row => JSON.stringify(row)).join('\n') + '\n')
+            results.push({ slot, source, request, renderer, names, stats: runtime.stats, cases })
+          }
+          writeFileSync(path.join(directory, 'observation.json'), JSON.stringify({
+            kind: 'Fixed same-runner diagnostic, not a latency acceptance threshold',
+            driverSha: process.env.GITHUB_SHA, sequence, cases: 36, automaticRepetitions: 0, results,
+          }, null, 2))
+          console.log('HOME_ABBA complete: four fixed slots, 36 passing executions, no retry, no latency verdict')
+          NODE
+
+      - name: Upload all paired evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-home-abba-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.ABBA_ROOT }}
+          retention-days: 7
+          if-no-files-found: error
