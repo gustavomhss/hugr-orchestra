@@ -121,6 +121,7 @@
         "$TURBO_ROOT$/packages/core/test/fixture/tmpdir.ts",
         "$TURBO_ROOT$/script/check-module-boundaries.ts",
         "$TURBO_ROOT$/script/check-module-admission.ts",
+        "$TURBO_ROOT$/script/check-module-dependencies.ts",
         "$TURBO_ROOT$/script/move-relink.ts",
         "$TURBO_ROOT$/script/explicit-exports.ts",
         "$TURBO_ROOT$/.github/workflows/omni.yml",

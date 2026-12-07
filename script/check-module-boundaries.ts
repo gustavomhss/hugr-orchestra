@@ -13,8 +13,10 @@
 // entry and fails at the import that reaches a forbidden package, so a re-export chain cannot hide it. No bundler runs.
 // R16 requires each package with automatic tests to have its own command/task or a verified independent runner.
 // R17 keeps a full export policy complete even before a new source file gets its first consumer.
+// R18 enforces private dependency directions: direct type/value rules, then static-value transitive returns.
+// Closed leaf allowlists reject indeterminate loads; prohibition-only consumers report those analysis limits.
 //
-// Not checked: specifiers that are not string literals, a createRequire result kept under a name other than
+// Outside R18's closed/diagnosed scopes, not checked: nonliteral specifiers, a createRequire result kept under a name other than
 // `require`, files under node_modules/, a package's own top-level dist/, modules/atlas/ (except modules/atlas/boundary/),
 // undeclared npm packages, and anything only a type checker or runtime resolver sees. Whether a README's prose
 // is any good is a human call; R8 checks only structure and existence.
@@ -23,6 +25,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { testAdmission } from "./check-module-admission"
+import { dependencyDirections, type DependencyEdge } from "./check-module-dependencies"
 import {
   README_END,
   README_START,
@@ -36,12 +39,13 @@ import {
   resolveExport,
   specifiersOf,
   type Member,
+  type IndeterminateModule,
   type Workspace,
 } from "./module-architecture"
 
 export type Violation = { rule: string; file: string; specifier: string; message: string }
 type Entry = { rule: string; file: string; specifier: string; reason: string }
-type Edge = { file: string; specifier: string; kind: string; typeOnly: boolean; from: Member; to?: Member; target?: string; vendored?: string }
+type Edge = DependencyEdge & { kind: string; vendored?: string }
 
 const LEDGER = "script/boundary-ledger.json"
 const REASONS: Record<string, string> = {
@@ -76,7 +80,7 @@ if (import.meta.main) {
 export function run(options: { root: string; args: string[]; minFiles?: number; minEdges?: number }) {
   const out: string[] = []
   const err: string[] = []
-  const report = { new: [] as Violation[], stale: [] as Entry[], growth: [] as string[], counts: {} as Record<string, number> }
+  const report = { new: [] as Violation[], stale: [] as Entry[], growth: [] as string[], counts: {} as Record<string, number>, analysisLimits: [] as string[] }
   const finish = (code: number) => ({ code, out, err, report })
   const fatal = (message: string) => {
     err.push(`ERROR ${message}`)
@@ -96,6 +100,7 @@ export function run(options: { root: string; args: string[]; minFiles?: number; 
   const empty = (scope ?? []).filter((prefix) => !workspace.files.some((file) => file === prefix || file.startsWith(`${prefix}/`)))
   if (empty.length > 0) return fatal(`SCOPE_EMPTY: no listed file under ${empty.join(", ")}`)
   const result = check(workspace, inScope)
+  report.analysisLimits = result.analysisLimits
   const minFiles = options.minFiles ?? 4000
   const minEdges = options.minEdges ?? 2000
   if (scope === undefined && result.parsed < minFiles)
@@ -135,6 +140,7 @@ export function run(options: { root: string; args: string[]; minFiles?: number; 
   if (flags.has("--prune")) writeLedger(ledgerFile, ledger.filter((entry) => !gone.has(key(entry))))
   if (flags.has("--json")) out.push(JSON.stringify(report, null, 2))
   if (!flags.has("--json")) {
+    out.push(...report.analysisLimits)
     err.push(...report.new.map(line))
     err.push(...report.stale.map((entry) => `STALE ${entry.rule} ${entry.file} ${entry.specifier}: no longer occurs; remove it from ${LEDGER}`))
     err.push(...report.growth)
@@ -162,12 +168,17 @@ export function check(workspace: Workspace, inScope: (file: string) => boolean) 
     )
   })
   const parseErrors: Violation[] = []
+  const indeterminate: { file: string; request: IndeterminateModule }[] = []
   const edges = scanned.flatMap((file) => {
     const from = workspace.memberOf(file) as Member
     const parsed = specifiersOf(file, readFileSync(path.join(workspace.root, file), "utf8"))
     parseErrors.push(...parsed.errors.slice(0, 1).map((error) => ({ rule: "R13", file, specifier: "parse", message: `syntax error: ${error}` })))
+    indeterminate.push(...parsed.indeterminate.map((request) => ({ file, request })))
     return parsed.found.map((item) => resolveEdge(workspace, files, from, file, item))
   })
+  const dependencies = dependencyDirections(workspace, edges, indeterminate, inScope,
+    (member, specifier) => resolveEdge(workspace, files, member, `${member.path}/index.ts`, { specifier, kind: "import", typeOnly: false }).target,
+    reachableFrom)
   const violations = [
     ...registryRule(workspace, exists),
     ...ownershipRule(workspace),
@@ -178,12 +189,14 @@ export function check(workspace: Workspace, inScope: (file: string) => boolean) 
     ...bundleRule(workspace, files, edges),
     ...testAdmission(workspace, inScope),
     ...fullExportsRule(workspace),
+    ...dependencies.violations,
     ...edges.flatMap((edge) => edgeRules(workspace, files, edge)),
     ...parseErrors,
   ]
   const unique = [...new Map(violations.map((item) => [`${item.rule}|${item.file}|${item.specifier}`, item])).values()]
   return {
     parsed: scanned.length,
+    analysisLimits: dependencies.limits,
     edges: edges.filter((edge) => edge.to !== undefined && edge.to !== edge.from).length,
     violations: unique.sort((a, b) => `${a.rule}|${a.file}|${a.specifier}`.localeCompare(`${b.rule}|${b.file}|${b.specifier}`)),
   }
@@ -270,7 +283,7 @@ function packageName(specifier: string) {
 }
 
 function resolveEdge(workspace: Workspace, files: Set<string>, from: Member, file: string, item: { specifier: string; kind: string; typeOnly: boolean }): Edge {
-  const edge = { file, specifier: item.specifier, kind: item.kind, typeOnly: item.typeOnly, from }
+  const edge = { file, specifier: item.specifier, kind: item.kind, syntax: item.kind, typeOnly: item.typeOnly, from }
   const stem = (target: string) => {
     // A `.js` written for an ESM build names its `.ts` source.
     const source = target.replace(/\.([cm]?)js(x?)$/, ".$1ts$2")

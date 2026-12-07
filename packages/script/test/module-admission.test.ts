@@ -45,7 +45,7 @@ function fixture(native = false) {
     put(root, `${member.path}/package.json`, json({ name: member.name, ...(member.alias === "native" ? {} : { scripts: { test: "bun test --timeout 5000" } }) }))
     put(root, `${member.path}/test/admitted.test.ts`, 'import { expect, test } from "bun:test"\ntest("admitted neighbor executes", () => expect(1).toBe(1))\n')
   }
-  for (const file of ["script/check-module-boundaries.ts", "script/check-module-admission.ts", "script/module-architecture.ts"]) put(root, file, read(file))
+  for (const file of ["script/check-module-boundaries.ts", "script/check-module-admission.ts", "script/check-module-dependencies.ts", "script/module-architecture.ts"]) put(root, file, read(file))
   if (native) for (const file of [".github/workflows/omni.yml", "native/omni/scripts/ci.mjs"]) put(root, file, read(file))
   mkdirSync(path.join(root, "node_modules"))
   symlinkSync(path.dirname(Bun.resolveSync("typescript/package.json", repo)), path.join(root, "node_modules/typescript"), "junction")

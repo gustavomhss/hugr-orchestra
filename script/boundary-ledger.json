@@ -56,12 +56,6 @@
     },
     {
       "rule": "R5",
-      "file": "apps/desktop/src/renderer/i18n/index.ts",
-      "specifier": "../../../../../packages/app-shell/src/i18n/desktop-native",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "apps/desktop/src/renderer/index.tsx",
       "specifier": "../../../../packages/app-shell/src/i18n/en",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -70,12 +64,6 @@
       "rule": "R5",
       "file": "apps/desktop/src/renderer/index.tsx",
       "specifier": "../../../../packages/app-shell/src/utils/server-health",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "apps/desktop/src/renderer/initialization.ts",
-      "specifier": "../../../../packages/app-shell/src/context/server",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {
@@ -476,20 +464,8 @@
     },
     {
       "rule": "R7",
-      "file": "packages/sdk-next/src/orchestra.ts",
-      "specifier": "@orchestra/core/permission/saved",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
       "file": "packages/server/src/handlers/agent.ts",
       "specifier": "@orchestra/core/config/agent-file",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
-      "file": "packages/server/src/handlers/permission.ts",
-      "specifier": "@orchestra/core/permission/saved",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"
     },
     {
@@ -506,18 +482,6 @@
     },
     {
       "rule": "R7",
-      "file": "packages/server/src/handlers/session.ts",
-      "specifier": "@orchestra/core/session/subagent-models",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
-      "file": "packages/server/src/routes.ts",
-      "specifier": "@orchestra/core/permission/saved",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
       "file": "packages/server/src/routes.ts",
       "specifier": "@orchestra/core/pty/ticket",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"
@@ -526,12 +490,6 @@
       "rule": "R7",
       "file": "packages/server/src/routes.ts",
       "specifier": "@orchestra/core/session/execution/local",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
-      "file": "packages/server/src/routes.ts",
-      "specifier": "@orchestra/core/session/subagent-models",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"
     }
   ]
