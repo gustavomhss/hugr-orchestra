@@ -97,7 +97,7 @@ jobs:
           node --version
           git rev-parse HEAD
           git hash-object packages/script/generated/workspace-paths/workspace-paths.js packages/script/generated/workspace-paths/module-catalog.js packages/script/generated/workspace-paths/module-resolver.js
-          node --test packages/script/test/workspace-paths-bootstrap.node-smoke.mjs | tee workspace-bootstrap-node.log
+          node --test --test-reporter=tap packages/script/test/workspace-paths-bootstrap.node-smoke.mjs | tee workspace-bootstrap-node.log
           grep -Fx '# tests 6' workspace-bootstrap-node.log
           grep -Fx '# pass 6' workspace-bootstrap-node.log
           grep -Fx '# fail 0' workspace-bootstrap-node.log
