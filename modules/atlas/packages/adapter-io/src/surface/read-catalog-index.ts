@@ -3,7 +3,7 @@ import { join, posix, resolve } from "node:path"
 import { deserializeSCIP, SymbolRole } from "@c4312/scip"
 import { build, nodeHashOfPath } from "@atlas/index"
 import type { ScipDocument } from "@atlas/index"
-import { rootedPath, SCIP_INDEX_DIR_REL, SCIP_INDEX_REL, SCIP_ROOTS_FILE } from "../scip.js"
+import { rootedPath, rootedScipDocumentPath, SCIP_INDEX_DIR_REL, SCIP_INDEX_REL, SCIP_ROOTS_FILE } from "../scip.js"
 import { freezeRead, readDigest } from "./read-source.js"
 import type { AtlasReadSources } from "./read-source.js"
 import type { AtlasCatalogEdge, AtlasReadManifest } from "./types-read.js"
@@ -84,7 +84,7 @@ export function readCatalogIndex(
         root: dump.root,
       })
       for (const doc of raw.documents) {
-        const relativePath = rootedPath(dump.root, doc.relativePath)
+        const relativePath = rootedScipDocumentPath(dump.root, doc.relativePath)
         if (relativePath === undefined || !catalogPath(relativePath)) {
           discarded.push(doc.relativePath)
           continue

@@ -80,7 +80,7 @@ export function compareVersions(a: string, b: string) {
  * Why a host is below a measured floor, as `glibc-below-2.34`, `macos-below-12` or `windows-below-10.0.17763`. A host
  * on another platform than the target (a cross-target prefetch) and an unreadable glibc apply no floor.
  */
-export function below(host: Host, target: TargetId, floor: Floor | undefined) {
+export function below(host: Host, target: TargetId | "win32-arm64", floor: Floor | undefined) {
   if (!floor || !target.startsWith(host.platform)) return
   if (host.platform === "linux" && floor.glibc && host.glibc && compareVersions(host.glibc, floor.glibc) < 0)
     return `glibc-below-${floor.glibc}`

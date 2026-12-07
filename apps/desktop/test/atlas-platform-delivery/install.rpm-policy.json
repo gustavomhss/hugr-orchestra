@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "upstream": "https://github.com/microsoft/playwright/blob/v1.59.1/utils/docker/seccomp_profile.json",
+  "upstreamSha256": "cc3e61cabda6bbc1e53e54d27ba4d55a9d3be829b6dd1a596f4a7b31b1cc7849",
+  "localSha256": "2053a00dec85d23a505ca64ac6c08d6ab06a271e3d585e1560e07812d9bfbe48",
+  "delta": "Append clone3 -> SCMP_ACT_ERRNO errnoRet 38 (ENOSYS) when CAP_SYS_ADMIN is absent; do not allow clone3. All upstream rules remain unchanged.",
+  "deltaSource": "https://github.com/moby/profiles/blob/a0fa70805f742f7da15b367770d802ea2a86c68b/seccomp/default.json",
+  "glibcFallbackSource": "https://sourceware.org/pipermail/glibc-cvs/2021q3/073721.html",
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "userNamespaceAllowance": ["clone", "setns", "unshare"],
+  "capSysAdminAdded": false,
+  "privileged": false,
+  "seccompUnconfined": false,
+  "applicationUser": "atlas (ordinary user with a genuine home)",
+  "installationPrivilege": "sudo restricted to native dnf and rpm inside a disposable container",
+  "boundary": "Fedora container on a GitHub-hosted Ubuntu x64 kernel; not a bare-metal Fedora desktop"
+}

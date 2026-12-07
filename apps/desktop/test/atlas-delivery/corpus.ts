@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 
 export const baseline = "8e4b0cd98dd894dac5f1130387b5b2dfaf216bd2"
@@ -12,10 +12,19 @@ export const actor = "atlas-delivery@example.invalid"
 export const claim = 'Freshness has the three values "FRESH", "DRIFTED", and "STALE".'
 const packagePath = "modules/atlas/packages/contracts"
 
-export function createCorpus(source: string, directory: string) {
-  assert.equal(existsSync(directory), false, "Every attempt needs a fresh disposable corpus")
-  assert.equal(resolve(source) === resolve(directory), false)
-  mkdirSync(directory, { recursive: true })
+export function createCorpus(source: string, destination: string, evidence: string) {
+  assert.equal(existsSync(destination), false, "Every attempt needs a fresh disposable corpus")
+  assert.equal(resolve(source) === resolve(destination), false)
+  mkdirSync(destination, { recursive: true })
+  // Windows runner temp paths can use an 8.3 alias. Supply the native long path to both Git and Desktop.
+  const directory = realpathSync(destination)
+  // Git for Windows does not accept Node's \\.\nul device path as its config file.
+  // Keep real, empty controls outside both the project and the native application profile.
+  const controls = realpathSync(mkdtempSync(join(evidence, "git-controls-")))
+  const gitIsolation = { globalConfig: join(controls, "global.config"), hooks: join(controls, "hooks") }
+  writeFileSync(gitIsolation.globalConfig, "", { flag: "wx", mode: 0o600 })
+  mkdirSync(gitIsolation.hooks, { mode: 0o700 })
+  const git = (where: string, args: string[]) => isolatedGit(where, args, gitIsolation)
   // A whole real package, including its original package/TypeScript configuration.
   // contracts has no dependency on another workspace package or an npm runtime.
   const paths = git(source, ["ls-tree", "-r", "--name-only", baseline, "--", packagePath]).toString().trim().split("\n").sort()
@@ -54,6 +63,8 @@ export function createCorpus(source: string, directory: string) {
   return {
     directory, projectId, revision: projectId, sourceRevision: baseline,
     sourceTree: git(source, ["rev-parse", `${baseline}^{tree}`]).toString().trim(), inputs,
+    gitIsolation: { ...gitIsolation, globalConfigBytes: readFileSync(gitIsolation.globalConfig).length,
+      globalConfigSha256: digest(readFileSync(gitIsolation.globalConfig)), hooksEntries: readdirSync(gitIsolation.hooks) },
     package: { name: packageJSON.name, sourcePath: packagePath, completeTrackedPackage: true,
       expectedFiles: paths.length, copiedFiles: inputs.length, configurationModified: false,
       externalConfiguration: { sourcePath: supportPath, destination: supportDestination, bytes: supportBytes.length,
@@ -71,6 +82,7 @@ export function createCorpus(source: string, directory: string) {
 export type Corpus = ReturnType<typeof createCorpus>
 
 export function commitDeclaration(corpus: Corpus) {
+  const git = (where: string, args: string[]) => isolatedGit(where, args, corpus.gitIsolation)
   git(corpus.directory, ["add", "--", ".gitignore", "TERRITORY-CATALOG.json"])
   git(corpus.directory, ["commit", "-m", "test(atlas): record declared T2 evidence-import territory"])
   corpus.revision = git(corpus.directory, ["rev-parse", "HEAD"]).toString().trim()
@@ -87,7 +99,7 @@ export function fingerprints(directory: string, files: readonly string[]) {
 
 export function storeFiles(directory: string) {
   const walk = (relative: string): string[] => readdirSync(join(directory, relative), { withFileTypes: true }).flatMap((entry) => {
-    const path = join(relative, entry.name)
+    const path = `${relative}/${entry.name}`
     assert.equal(entry.isSymbolicLink(), false, `Unexpected symlink in isolated Atlas store: ${path}`)
     return entry.isDirectory() ? walk(path) : entry.isFile() ? [path] : []
   })
@@ -98,9 +110,13 @@ export function digest(bytes: Uint8Array | string) {
   return createHash("sha256").update(bytes).digest("hex")
 }
 
-function git(directory: string, args: string[]) {
-  const result = spawnSync("git", ["-c", "core.hooksPath=/dev/null", ...args], {
-    cwd: directory, env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" },
+function isolatedGit(directory: string, args: string[], isolation: { globalConfig: string; hooks: string }) {
+  assert.equal(lstatSync(isolation.globalConfig).isFile(), true, "The private Git config must be a regular file")
+  assert.equal(readFileSync(isolation.globalConfig).length, 0, "The private Git config must stay empty")
+  assert.equal(lstatSync(isolation.hooks).isDirectory(), true, "The private Git hooks path must be a real directory")
+  assert.deepEqual(readdirSync(isolation.hooks), [], "The private Git hooks directory must stay empty")
+  const result = spawnSync("git", ["-c", `core.hooksPath=${isolation.hooks}`, ...args], {
+    cwd: directory, env: { ...process.env, GIT_CONFIG_GLOBAL: isolation.globalConfig, GIT_CONFIG_NOSYSTEM: "1" },
     stdio: ["ignore", "pipe", "pipe"],
   })
   assert.equal(result.error, undefined, `git ${args[0]}: ${result.error?.message}`)
