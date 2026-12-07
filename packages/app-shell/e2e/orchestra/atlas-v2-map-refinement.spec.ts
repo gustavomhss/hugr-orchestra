@@ -93,6 +93,101 @@ for (const variant of variants) {
   })
 }
 
+// The installed Apple Silicon failure completed its click without opening
+// the inspector. Reproduce the independently identifiable focus/pointer race:
+// clicking a card exposed at the edge must not pan it away before release.
+test("Atlas Map keeps a pressed object stationary until native pointer activation @production-channel", async ({ page }, info) => {
+  requireProductionCI(info)
+  const variant = { width: 1440, height: 900, theme: "light" as const }
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  let completed = false
+  try {
+    await h.go("explore")
+    const explorer = h.surface("explorer")
+    const viewport = explorer.locator(".atv-canvas-scroll")
+    const target = node(explorer, SYNTHETIC.anchor)
+    await expect(viewport).toHaveAttribute("data-ready", "true")
+    await expect(target).toBeEnabled()
+    await target.focus()
+    await expect.poll(async () => (await observeMap(page, [SYNTHETIC.anchor])).cards[0].completeCard).toBe(true)
+    await viewport.focus()
+    const beforePan = await observeMap(page, [SYNTHETIC.anchor])
+    const current = await target.boundingBox()
+    const frame = await viewport.boundingBox()
+    if (!current || !frame) throw new Error("Map target and frame must be measurable")
+    // Native wheel input puts a readable strip of the card at the right edge.
+    // Its exposed strip is directly clickable; no forced locator click, CSS,
+    // DOM camera rewrite or synthetic event dispatch is used.
+    const wantedLeft = frame.x + frame.width - 64
+    const delta = wantedLeft - current.x
+    const hit = await viewport.evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      for (const fy of [0.45, 0.55, 0.35, 0.65]) for (const fx of [0.5, 0.4, 0.6]) {
+        const x = Math.round(box.left + box.width * fx)
+        const y = Math.round(box.top + box.height * fy)
+        const receiver = document.elementFromPoint(x, y)
+        if (receiver && element.contains(receiver) && !receiver.closest("input, textarea, select, .atv-inspector"))
+          return { x, y }
+      }
+      throw new Error("No exposed map wheel target")
+    })
+    await page.mouse.move(hit.x, hit.y)
+    await page.mouse.wheel(-delta, 0)
+    await expect.poll(async () => {
+      const box = await target.boundingBox()
+      return box ? Math.abs(box.x - wantedLeft) : Infinity
+    }).toBeLessThanOrEqual(2)
+    const pressed = await observeMap(page, [SYNTHETIC.anchor])
+    expect(pressed.camera.k).toBe(beforePan.camera.k)
+    expect(pressed.cards[0].completeCard).toBe(false)
+    const point = await target.evaluate((button) => {
+      const box = button.getBoundingClientRect()
+      const frame = button.closest(".atv-canvas-scroll")!.getBoundingClientRect()
+      const x = Math.floor(frame.right - 8)
+      const y = Math.round(box.top + box.height / 2)
+      if (!button.contains(document.elementFromPoint(x, y))) throw new Error("The actual pointer pixel is not an exposed part of the target")
+      return { x, y }
+    })
+    const events: Array<{ type: string; target: string | null; trusted: boolean }> = []
+    await page.exposeFunction("recordAtlasPressedObject", (event: { type: string; target: string | null; trusted: boolean }) => { events.push(event) })
+    await page.evaluate(() => {
+      for (const type of ["pointerdown", "focusin", "pointerup", "click"]) document.addEventListener(type, (event) => {
+        const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId ?? null : null
+        void (window as unknown as { recordAtlasPressedObject: (event: unknown) => Promise<void> })
+          .recordAtlasPressedObject({ type, target, trusted: event.isTrusted })
+      }, true)
+    })
+    await page.mouse.move(point.x, point.y)
+    await page.mouse.down()
+    let during: Awaited<ReturnType<typeof observeMap>>
+    try {
+      // Deliberately span the real animation-frame boundary used by the
+      // camera's focus-reveal scheduler. This is not a retry or a sleep.
+      await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+      during = await observeMap(page, [SYNTHETIC.anchor])
+    } finally {
+      await page.mouse.up()
+    }
+    await info.attach("atlas-pointer-focus-race.json", { contentType: "application/json",
+      body: JSON.stringify({ beforePan, pressed, during, point, events }, null, 2) })
+    await captureMap(page, info, "pointer-activation", variant, [SYNTHETIC.anchor])
+    expect(during.camera, "A pointer press must not cause focus-driven camera movement before release").toEqual(pressed.camera)
+    await expect(h.surface("inspector")).toHaveAttribute("data-selected-id", SYNTHETIC.anchor)
+    expect(events.some((event) => event.type === "pointerdown" && event.target === SYNTHETIC.anchor && event.trusted)).toBe(true)
+    expect(events.some((event) => event.type === "click" && event.target === SYNTHETIC.anchor && event.trusted)).toBe(true)
+    await h.surface("inspector").getByRole("button", { name: "Fechar detalhes do objeto", exact: true }).click()
+    await expect(h.surface("inspector")).toHaveCount(0)
+    // Keyboard/programmatic focus still has to reveal a distant object.
+    await node(explorer, SYNTHETIC.component).focus()
+    await expect.poll(async () => (await observeMap(page, [SYNTHETIC.component])).cards[0].completeName).toBe(true)
+    h.healthy([])
+    completed = true
+  } finally {
+    try { await h.finish(completed) } finally { try { await page.close() } finally { await fixture.dispose() } }
+  }
+})
+
 test("Atlas Map preserves a visible selection and shows both ends of a selected relation @production-channel", async ({ page }, testInfo) => {
   requireProductionCI(testInfo)
   const variant = { width: 1440, height: 900, theme: "light" as const }
