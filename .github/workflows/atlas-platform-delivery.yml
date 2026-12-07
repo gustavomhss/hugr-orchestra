@@ -2,7 +2,7 @@ name: atlas-platform-delivery
 
 on:
   push:
-    branches: [atlas-platform-delivery, dev]
+    branches: [atlas-platform-delivery, atlas-apple-signing, dev]
     # Every future change to this factory or its contract repeats the complete native matrix.
     paths:
       - .github/workflows/atlas-platform-delivery.yml
@@ -34,12 +34,16 @@ jobs:
       tree: ${{ steps.plan.outputs.tree }}
       version: ${{ steps.plan.outputs.version }}
       signing_mode: ${{ steps.plan.outputs.signing_mode }}
+      signing_modes: ${{ steps.plan.outputs.signing_modes }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
       - id: plan
         name: Freeze one beta identity and explicit signing mode
         run: |
@@ -48,14 +52,10 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=no)"
           version=$(node -p 'require("./apps/cli/package.json").version')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          # Run 47727108382: release rejected the feature branch; the existing policy already allows dev.
-          # Feature artifacts remain functional/trust-limited. A legitimate dev merge builds a new signed identity.
-          case "$GITHUB_REF" in
-            refs/heads/atlas-platform-delivery) signing_mode=functional ;;
-            refs/heads/dev) signing_mode=signed ;;
-            *) echo "Unsupported candidate branch: $GITHUB_REF" >&2; exit 1 ;;
-          esac
-          printf 'source=%s\ntree=%s\nversion=%s\nsigning_mode=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$version" "$signing_mode" >> "$GITHUB_OUTPUT"
+          # Feature branches remain functional; only dev may use the existing protected Apple environment.
+          # The owner has Apple signing only. Windows is explicitly unsigned, never a failed-signing fallback.
+          bun apps/desktop/test/atlas-platform-delivery/signing.ts
+          printf 'source=%s\ntree=%s\nversion=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$version" >> "$GITHUB_OUTPUT"
 
   models:
     needs: plan
@@ -237,7 +237,7 @@ jobs:
       tree: ${{ needs.plan.outputs.tree }}
       version: ${{ needs.plan.outputs.version }}
       models_sha256: ${{ needs.models.outputs.sha256 }}
-      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+      signing_mode: ${{ fromJSON(needs.plan.outputs.signing_modes)['linux-x64'] }}
   produce-mac-intel:
     needs: [plan, models]
     uses: ./.github/workflows/atlas-platform-producer.yml
@@ -248,7 +248,7 @@ jobs:
       tree: ${{ needs.plan.outputs.tree }}
       version: ${{ needs.plan.outputs.version }}
       models_sha256: ${{ needs.models.outputs.sha256 }}
-      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+      signing_mode: ${{ fromJSON(needs.plan.outputs.signing_modes)['darwin-x64'] }}
     secrets:
       APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
       APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -268,7 +268,7 @@ jobs:
       tree: ${{ needs.plan.outputs.tree }}
       version: ${{ needs.plan.outputs.version }}
       models_sha256: ${{ needs.models.outputs.sha256 }}
-      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+      signing_mode: ${{ fromJSON(needs.plan.outputs.signing_modes)['darwin-arm64'] }}
     secrets:
       APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
       APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -288,7 +288,7 @@ jobs:
       tree: ${{ needs.plan.outputs.tree }}
       version: ${{ needs.plan.outputs.version }}
       models_sha256: ${{ needs.models.outputs.sha256 }}
-      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+      signing_mode: ${{ fromJSON(needs.plan.outputs.signing_modes)['win32-x64'] }}
     secrets:
       AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
@@ -306,7 +306,7 @@ jobs:
       tree: ${{ needs.plan.outputs.tree }}
       version: ${{ needs.plan.outputs.version }}
       models_sha256: ${{ needs.models.outputs.sha256 }}
-      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+      signing_mode: ${{ fromJSON(needs.plan.outputs.signing_modes)['win32-arm64'] }}
     secrets:
       AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}

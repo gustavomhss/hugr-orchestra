@@ -117,6 +117,37 @@ Each distribution payload is retained separately, with its original name/bytes/h
 not exceed the artifact storage limit. Failed artifacts remain diagnostic. A report/index groups the nine payloads,
 original attempt receipts, exact source/tree/run identities, native-install outcomes and independent decision.
 
+## Owner signing decision — 2026-12-07
+
+After the integrated Native07 campaign, the owner clarified that only Apple signing is available and authorized
+continuing with signed macOS, explicitly unsigned Windows evaluation installers, and Linux. Azure provisioning,
+certificate purchase and public-release promotion are outside this campaign.
+
+The campaign policy is now distinct from each payload's existing `signed | functional` mode:
+
+| Campaign policy | macOS payloads | Windows payloads | Linux payloads |
+| --- | --- | --- | --- |
+| `functional` | `functional`, observed `unsigned` | `functional`, observed `unsigned` | `functional`, observed `not-applicable` |
+| `signed` | `signed`, observed `verified` | `signed`, observed `verified` | `functional`, observed `not-applicable` |
+| `macos-signed` | `signed`, observed `verified` | `functional`, observed `unsigned` | `functional`, observed `not-applicable` |
+
+`atlas-apple-signing` and the previous implementation branch use `functional` before review and integration. A new
+legitimate `dev` merge uses `macos-signed`; only its two Mac producers request the existing `release` environment.
+Windows never attempts Azure signing in this policy, and a failed Apple signature never falls back to unsigned.
+The protected environment's branch policy and the strict meaning of `signed` remain unchanged.
+
+All nine new installers must be consumed at one frozen source/tree/model/run identity. The aggregate additionally
+binds the reported target and each candidate's source, tree, version, channel, models, run and attempt. Missing,
+duplicate, foreign or substituted results cannot satisfy the new signing-policy gate. CI succeeds only when all
+nine functional gates and the explicitly selected signing policy pass. In a successful mixed campaign,
+`platformTrustGates` still says `incomplete-or-limited` because both Windows cells are unsigned; a passing
+`signingPolicyGates` does not assert full signed distribution or independent approval.
+
+Native07 at `11a76d7e7e7176f7c5286dfe2b64eb5e066367e8` / run `47753908822` remains an incomplete signed campaign
+with seven qualified cells and two Windows signing-preflight failures. Native06's functional Windows receipts
+remain tied to their earlier source. Neither campaign is relabeled or substituted into a new execution. Windows
+SmartScreen/admission remains unqualified; no policy, Mark-of-the-Web or quarantine bypass is authorized.
+
 ## Authoritative references
 
 - Frozen repository: `.github/workflows/release-desktop.yml`, `apps/desktop/electron-builder.config.ts`,
@@ -127,7 +158,8 @@ original attempt receipts, exact source/tree/run identities, native-install outc
 - Windows reputation: https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation
 - Existing Linux proof and limits: `DELIVERY-CANDIDATE.md` and the immutable attempt-10 external qualification.
 
-## State at freeze
+## Original state at contract freeze
 
-Contract written before implementation. The five-platform/nine-format matrix has not yet executed. No native-platform
-approval or signing availability is implied by this document.
+The original contract was written before implementation, when the five-platform/nine-format matrix had not executed.
+That historical state is not the current campaign verdict; each later execution retains its own source-bound receipts
+and independent decision, including the owner signing decision recorded above.
