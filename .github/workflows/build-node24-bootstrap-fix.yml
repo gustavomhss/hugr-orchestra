@@ -1,0 +1,104 @@
+name: build Node bootstrap reporter fix
+
+on:
+  push:
+    branches:
+      - "build-node24-bootstrap-snapshot-*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Pin workspace bootstrap smoke output to TAP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PRODUCT_SHA: "67eae19bc12875f5df199a80cd756bd59f5d946a"
+      PRODUCT_TREE: "c70b57de46f697786cc34d1a3d4ff01987d79f37"
+      SOURCE_PATH: ".github/workflows/test.yml"
+      SOURCE_BLOB: "d5c95a6fa43a86f5eb45b1d6b67afaaefb0b15f2"
+      TARGET_BRANCH: "modular-closure-candidate-r3"
+    steps:
+      - name: Checkout exact product
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Admit source and workflow-only snapshot
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]]
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse 'HEAD^{tree}')" == "$PRODUCT_TREE" ]]
+          [[ "$(git --no-replace-objects show -s --format=%P "$GITHUB_SHA")" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" "$GITHUB_SHA")" == .github/workflows/build-node24-bootstrap-fix.yml ]]
+          [[ "$(git --no-replace-objects rev-parse "$PRODUCT_SHA:$SOURCE_PATH")" == "$SOURCE_BLOB" ]]
+          test -z "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH")"
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Pin the Node test reporter
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path(".github/workflows/test.yml")
+          text = path.read_text()
+          old = "          node --test packages/script/test/workspace-paths-bootstrap.node-smoke.mjs | tee workspace-bootstrap-node.log\n"
+          new = "          node --test --test-reporter=tap packages/script/test/workspace-paths-bootstrap.node-smoke.mjs | tee workspace-bootstrap-node.log\n"
+          assert text.count(old) == 1, "workspace bootstrap command changed"
+          assert "--test-reporter=tap packages/script/test/workspace-paths-bootstrap.node-smoke.mjs" not in text
+          path.write_text(text.replace(old, new))
+          PY
+          [[ "$(git diff --numstat -- "$SOURCE_PATH")" == $'1\t1\t'"$SOURCE_PATH" ]]
+          [[ "$(git diff --name-only)" == "$SOURCE_PATH" ]]
+          git diff --check
+          grep -F 'node --test --test-reporter=tap packages/script/test/workspace-paths-bootstrap.node-smoke.mjs' "$SOURCE_PATH"
+          grep -F "grep -Fx '# tests 6' workspace-bootstrap-node.log" "$SOURCE_PATH"
+
+      - name: Commit and publish the final product candidate
+        run: |
+          set -euo pipefail
+          git config user.name "Qualification builder"
+          git config user.email "qualification@example.invalid"
+          git add -- "$SOURCE_PATH"
+          git commit -m "fix(ci): pin bootstrap smoke reporter to TAP"
+          candidate=$(git --no-replace-objects rev-parse HEAD)
+          tree=$(git --no-replace-objects rev-parse 'HEAD^{tree}')
+          [[ "$(git --no-replace-objects show -s --format=%P HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" HEAD)" == "$SOURCE_PATH" ]]
+          mkdir -p node-bootstrap-build
+          printf '%s\n' "$candidate" > node-bootstrap-build/candidate-sha.txt
+          printf '%s\n' "$tree" > node-bootstrap-build/candidate-tree.txt
+          git --no-replace-objects show --stat --oneline HEAD > node-bootstrap-build/commit.txt
+          git --no-replace-objects diff --binary "$PRODUCT_SHA" HEAD > node-bootstrap-build/product.patch
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          path = pathlib.Path(os.environ["SOURCE_PATH"])
+          receipt = {
+              "parent": os.environ["PRODUCT_SHA"],
+              "parentTree": os.environ["PRODUCT_TREE"],
+              "candidate": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "candidateTree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "source": os.environ["SOURCE_PATH"],
+              "sourceSha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+              "delta": {"insertions": 1, "deletions": 1},
+              "reporter": "tap",
+              "reason": "Node 24 default spec reporter uses information glyphs while the workflow verifies TAP summary lines.",
+          }
+          pathlib.Path("node-bootstrap-build/receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          [[ "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH" | cut -f1)" == "$candidate" ]]
+
+      - name: Upload product-construction receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: node-bootstrap-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: node-bootstrap-build/
+          if-no-files-found: warn
+          retention-days: 14
