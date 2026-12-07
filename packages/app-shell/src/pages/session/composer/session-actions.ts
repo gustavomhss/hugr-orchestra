@@ -1,14 +1,14 @@
-import { batch, createMemo, onCleanup } from "solid-js"
+import { batch, createMemo, onCleanup, type Accessor } from "solid-js"
 import { unwrap } from "solid-js/store"
 import { useMutation } from "@tanstack/solid-query"
 import type { useLocal } from "@/context/local"
 import { isPromptEqual, type usePrompt } from "@/context/prompt"
-import type { useSDK } from "@/context/sdk"
-import type { useServerSDK } from "@/context/server-sdk"
+import type { DirectorySDK, useSDK } from "@/context/sdk"
+import type { ServerSDK, useServerSDK } from "@/context/server-sdk"
 import type { useServerSync } from "@/context/server-sync"
 import type { useSettings } from "@/context/settings"
 import type { useSync } from "@/context/sync"
-import type { FollowupDraft, sendFollowupDraft } from "@/components/prompt-input/submit"
+import type { FollowupDraft } from "@/components/prompt-input/submit"
 import { createSubmissionOwner } from "@/components/prompt-input/submission-policy"
 import { type QueuedPrompt, type createQueuedPromptStore, queuedPromptPayload, queuedPromptSources } from "@/components/prompt-input/queued-prompt"
 import { modelExecutionReasonKey } from "@/i18n/frontend-recovery"
@@ -31,11 +31,35 @@ type SessionScope = {
 type FollowupItem = QueuedPrompt
 const emptyFollowups: FollowupItem[] = []
 
+type FollowupBinding = {
+  server: ServerSDK
+  sdk: DirectorySDK
+  credentials: string
+  scope: DirectorySDK["scope"]
+  directory: DirectorySDK["directory"]
+  sessionID: SessionScope["params"]["id"]
+  client: DirectorySDK["orchestra"]
+  api: DirectorySDK["api"]
+  sessionDirectory: AppSession["directory"] | undefined
+  workspaceID: AppSession["workspaceID"]
+}
+
+type SessionActionOwners = {
+  followupBaseOwnership: ReturnType<typeof createSubmissionOwner<FollowupBinding & { active: boolean }>>
+  followupOwnership: ReturnType<typeof createSubmissionOwner<FollowupBinding & {
+    epoch: number
+    policyEpoch: number | undefined
+    context: ReturnType<ReturnType<typeof useLocal>["model"]["execution"]["context"]>
+    policyVersion: number
+  }>>
+  queuedItemOwner: Accessor<Map<string, { item: QueuedPrompt; fingerprint: string; token: AbortController }>>
+}
+
 // Prepared before Page observers so edit/remove/reinsert invalidates the same queued-item generation.
 export function createSessionActionOwners(input: SessionScope & {
   local: ReturnType<typeof useLocal>
   followup: ReturnType<typeof createQueuedPromptStore>[0]
-}) {
+}): SessionActionOwners {
   const params = input.params
   const sdk = input.sdk
   const serverSDK = input.serverSDK
@@ -121,7 +145,7 @@ export function createSessionActions(input: SessionScope & {
   resumeScroll: () => void
   busy: (sessionID: string) => boolean
   fail: (error: unknown) => void
-  sendFollowupDraft: typeof sendFollowupDraft
+  sendFollowupDraft: typeof import("@/components/prompt-input/submit").sendFollowupDraft
 }) {
   const params = input.params
   const sdk = input.sdk
