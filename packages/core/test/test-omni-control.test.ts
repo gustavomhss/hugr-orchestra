@@ -4,6 +4,7 @@
 // and declared scope for the strict Linux Desktop sidecar and musl guest. Native lanes still require their positive spawn controls.
 import { expect, test } from "bun:test"
 import { YAML } from "bun"
+import { createHash } from "node:crypto"
 import { mkdtemp, rm } from "node:fs/promises"
 import { readFileSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -138,6 +139,13 @@ const scopeVariable = /ORCHESTRA_OMNI_CONTROL(?![A-Z0-9_])/g
 const spawnerVariable = /ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER(?![A-Z0-9_])/g
 const sidecarWorkflow = ".github/workflows/omni.yml"
 const activityWorkflow = ".github/workflows/omni-desktop-smoke.yml"
+// Copied log data, recognized only at this path with every original byte intact; never an environment authorization.
+const scopeReceipt = {
+  path: "docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json",
+  sha256: "3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da",
+  text: "2026-12-02T00:47:18.9446209Z   ORCHESTRA_OMNI_CONTROL: declared",
+  body: "ORCHESTRA_OMNI_CONTROL: declared",
+}
 const mentions: Record<string, string> = {
   "script/test-omni-control.ts": "the control reads its scope",
   "packages/core/script/test-browser.ts": "aggregates declared VM receipts while preserving the parent suite scope",
@@ -252,12 +260,41 @@ test("scope extraction has known-file controls and rejects empty, missing, unled
   expect(() => scopeSources([])).toThrow("OMNI_SCOPE_LIST_EMPTY")
   expect(() => inspectScopeSources({})).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
+  sources[scopeReceipt.path] = readFileSync(path.join(root, scopeReceipt.path), "latin1")
   expect(inspectScopeSources(sources)["script/test-omni-control.ts"]).toBeGreaterThan(0)
   expect(() => inspectScopeSources(Object.fromEntries(Object.keys(sources).map((file) => [file, ""])))).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
   const workflow = ".github/workflows/distribution-bundle.yml"
   expect(() => inspectScopeSources(Object.fromEntries(Object.entries(sources).filter(([file]) => file !== workflow)))).toThrow(`OMNI_SCOPE_STALE: ${workflow}`)
   expect(() => inspectScopeSources({ ...sources, "packages/probe/unledgered.ts": "ORCHESTRA_OMNI_CONTROL=declared" })).toThrow("OMNI_SCOPE_UNLEDGERED: packages/probe/unledgered.ts")
   expect(inspectScopeSources({ ...sources, [workflow]: `${sources[workflow]}\n# no-op control\n` })[workflow]).toBe(inspectScopeSources(sources)[workflow])
+})
+
+test("only the exact mandatory historical receipt is classified as log data", () => {
+  const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
+  const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
+  sources[scopeReceipt.path] = receipt
+  expect(Object.keys(inspectScopeSources(sources))).toHaveLength(17)
+  expect(inspectScopeSources(sources)[scopeReceipt.path]).toBeUndefined()
+  const missing = { ...sources }
+  delete missing[scopeReceipt.path]
+  expect(() => inspectScopeSources(missing)).toThrow(`OMNI_SCOPE_RECEIPT_MISSING: ${scopeReceipt.path}`)
+  expect(() => inspectScopeSources({ [scopeReceipt.path]: receipt })).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
+  for (const text of [
+    `${receipt}\n`,
+    receipt.replace(scopeReceipt.text, `${scopeReceipt.text}!`),
+    receipt.replace('"body": "ORCHESTRA_OMNI_CONTROL: declared"', '"removed": true'),
+    receipt.replaceAll("ORCHESTRA_OMNI_CONTROL", "REMOVED_SCOPE_TOKEN"),
+  ]) {
+    expect(text).not.toBe(receipt)
+    expect(() => inspectScopeSources({ ...sources, [scopeReceipt.path]: text })).toThrow(`OMNI_SCOPE_RECEIPT_CHANGED: ${scopeReceipt.path}`)
+  }
+  const copy = "docs/probe/receipt-copy.json"
+  expect(() => inspectScopeSources({ ...sources, [copy]: receipt })).toThrow(`OMNI_SCOPE_UNLEDGERED: ${copy}`)
+  for (const [file, text] of [
+    ["script/unledgered-scope.ts", 'process.env.ORCHESTRA_OMNI_CONTROL = "declared"\n'],
+    [".github/workflows/unledgered-scope.yml", "env:\n  ORCHESTRA_OMNI_CONTROL: declared\n"],
+  ])
+    expect(() => inspectScopeSources({ ...sources, [file]: text })).toThrow(`OMNI_SCOPE_UNLEDGERED: ${file}`)
 })
 
 function scopeSources(tracked: readonly string[]) {
@@ -275,6 +312,16 @@ function inspectScopeSources(sources: Record<string, string>) {
     const count = text.match(scopeVariable)?.length ?? 0
     return count > 0 ? [[file, count]] : []
   }))
+  requireScope(Object.keys(found).length > 0, "OMNI_SCOPE_EXTRACTION_EMPTY")
+  const historical = sources[scopeReceipt.path]
+  requireScope(Object.hasOwn(sources, scopeReceipt.path) && typeof historical === "string", `OMNI_SCOPE_RECEIPT_MISSING: ${scopeReceipt.path}`)
+  const bytes = Buffer.from(historical, "latin1")
+  requireScope(bytes.length === 19_995 && createHash("sha256").update(bytes).digest("hex") === scopeReceipt.sha256,
+    `OMNI_SCOPE_RECEIPT_CHANGED: ${scopeReceipt.path}`)
+  const receipt = JSON.parse(bytes.toString("utf8")) as { omni?: { exportedScope?: { text?: unknown; body?: unknown } } }
+  requireScope(receipt.omni?.exportedScope?.text === scopeReceipt.text && receipt.omni?.exportedScope?.body === scopeReceipt.body &&
+    found[scopeReceipt.path] === 2, `OMNI_SCOPE_RECEIPT_FIELDS: ${scopeReceipt.path}`)
+  delete found[scopeReceipt.path]
   requireScope(Object.keys(found).length > 0, "OMNI_SCOPE_EXTRACTION_EMPTY")
   Object.keys(found).forEach((file) => requireScope(Object.hasOwn(mentions, file), `OMNI_SCOPE_UNLEDGERED: ${file}`))
   Object.keys(mentions).forEach((file) => requireScope(Object.hasOwn(found, file), `OMNI_SCOPE_STALE: ${file}`))
