@@ -74,10 +74,30 @@ test("every Atlas view renders the store", async ({ page, atlas }) => {
     await expect(dialog).toHaveCount(0)
     expect(atlas.requests.filter((request) => request.path === "/api/atlas/delegate")).toEqual([])
   })
-  await test.step("Activity separates empty agent actions from a known code change", async () => {
+  await test.step("Activity distinguishes absent agent events, unconfirmed host receipts and a known code change", async () => {
     await navigate(page, "activity")
     const activity = main.locator('[data-atlas-v2="activity-workspace"]')
-    await expect(activity.locator(".atk-operation-receipts")).toContainText("Nothing recorded yet.")
+    const receipts = activity.locator(".atk-operation-receipts")
+    await expect(receipts.locator("article[data-operation-id]")).toHaveCount(2)
+    await expect(activity.locator(".atk-recorded-actions")).toHaveCount(0)
+    expect(atlas.requests.some((request) => request.method === "GET"
+      && request.path === "/api/atlas/workspace/activity")).toBe(true)
+    for (const { operationId, preparedDigest } of [
+      { operationId: "synthetic-recorded-operation", preparedDigest: "synthetic-recorded-preview" },
+      { operationId: "synthetic-recorded-operation-b", preparedDigest: "synthetic-recorded-preview-b" },
+    ]) {
+      const receipt = receipts.locator('[data-operation-id="' + operationId + '"]')
+      await expect(receipt).toHaveAttribute("data-outcome", "unknown")
+      await expect(receipt.locator(".atk-receipt-state")).toHaveText("Outcome not confirmed")
+      await expect(receipt.locator(".atk-event-reason")).toHaveText(
+        "Cenário sintético: resultado ainda não confirmado; sem prova de entrega.",
+      )
+      await expect(receipt.getByRole("button", { name: "Open session", exact: true })).toHaveCount(0)
+      await receipt.locator(".atk-event-evidence > summary").click()
+      await expect(receipt.locator(".atk-event-evidence .atv-identity-code")).toHaveText([operationId, preparedDigest])
+    }
+    expect(atlas.requests.filter((request) => request.method === "POST"
+      && request.path === "/api/atlas/workspace/execute")).toEqual([])
     const code = activity.getByRole("button", { name: "Code", exact: true })
     if (!await code.isVisible()) await activity.locator("[data-atlas-activity-filters-toggle]").click()
     await code.click()
