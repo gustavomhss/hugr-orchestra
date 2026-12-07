@@ -2616,3 +2616,20 @@ Conservar o controle Omni nonce-bound e os artifacts reais. Qualificação focad
 
 
 Frozen composed parent `340f6f47ecee68ee4b874fabef9aaf5414d703e6`, tree `1f2316d4df785c2c8fe5d4b5ce3b764c1f6dad43`. The four source blobs above were re-read via GitHub MCP at this parent and are identical. Only the three-line copy addition is authorized after this freeze.
+
+
+# A47-R16 — Plugin test task registration (frozen recovery)
+
+## Observed source-bound failure
+
+The Linux tooling qualification run 47885413254, job 146861084810, tested product d8a1889a45423331784b7f5222d29f1bff2f368c against dev c73a3e02d1e444a2cac4ff3506c5b71dc263d15f. The canonical boundary gate parsed 6944 files and 6967 cross-package edges and reported one new R16 finding: the Plugin manifest declares test but has no effective Turbo task. Its six pre-existing ledger rows remain separate. No checker or ledger relaxation is authorized.
+
+At composed parent 2c428c8ad02d8005f998dfcb76d806b571941c2d, tree 8506ac66ef08b05d479cd3a218456790ea05da66, Plugin manifest blob 3f696f1b3b6543ba659ca95b6c4880eccf04a3dc declares the exact canonical Bun test command. Root turbo.json blob a8ac01d33c5ae040505d544bc93309985518b44a lacks the package-specific task.
+
+## Bounded authoring surface
+
+After this freeze, change only turbo.json to add the package-specific @orchestra/plugin#test task. It depends on transit, emits no cached output files, and hashes its default package inputs plus both the root test-guard facade and the canonical Script test-guard implementation. Preserve every existing task, dependency, cache input, environment declaration, timeout and package script byte-for-byte. No generic test task, new dependency, new export, package manifest edit, checker edit or ledger entry is authorized by this recovery.
+
+## Qualification
+
+Require independent source review of the single task and exact preservation of all existing bytes. On Linux Actions, rerun the unchanged canonical boundary gate and run the Plugin task through the installed Turbo binary with cache bypass for this qualification. The complete Plugin test cases must execute under the same canonical script and CI guard. Keep the original failed run as evidence. Include this correction in the final composed cold Linux and fresh installed Linux source; a focused green result does not establish either full qualification.
