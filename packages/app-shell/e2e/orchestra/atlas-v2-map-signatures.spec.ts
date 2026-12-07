@@ -65,9 +65,9 @@ for (const theme of ["light", "dark"] as const) {
         expect(edge.port, `The output port keeps the origin's tone for ${edge.origin}`).toEqual({ origin: edge.origin, tone: edge.tone, stroke: edge.stroke })
       }
       const shared = initial.filter((edge) => edge.origin === origins[0])
-      expect(shared).toHaveLength(2)
+      expect(shared).toHaveLength(4)
       expect(shared.map((edge) => ({ tone: edge.tone, pattern: edge.pattern, stroke: edge.stroke, dash: edge.dash })))
-        .toEqual(Array.from({ length: 2 }, () => ({ tone: shared[0].tone, pattern: shared[0].pattern, stroke: shared[0].stroke, dash: shared[0].dash })))
+        .toEqual(Array.from({ length: shared.length }, () => ({ tone: shared[0].tone, pattern: shared[0].pattern, stroke: shared[0].stroke, dash: shared[0].dash })))
       const signature = initial.map(({ id, origin, tone, pattern, stroke, dash }) => ({ id, origin, tone, pattern, stroke, dash }))
 
       await explorer.getByRole("button", { name: "Ajustar mapa à tela", exact: true }).click()
