@@ -1,4 +1,11 @@
-type Transport = (url: string, init: RequestInit) => Promise<Response>
+type TransportResponse = {
+  ok: boolean
+  redirected: boolean
+  url: string
+  headers: { get(name: string): string | null }
+  json(): Promise<unknown>
+}
+type Transport = (url: string, init: RequestInit) => Promise<TransportResponse>
 export type GuardMergeContext = {
   eventName: string
   repository: string
@@ -173,7 +180,7 @@ function github(repo: string, repositoryId: number, token: string, transport: Tr
   const root = origin + "/repos/" + repo + "/"
   const get = async (path: string) => {
     const url = root + path
-    let response: Response
+    let response: TransportResponse
     try {
       response = await transport(url, { method: "GET", redirect: "error", signal,
         headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", Authorization: "Bearer " + token } })
