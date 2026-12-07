@@ -12,7 +12,7 @@ import { FSUtil } from "./fs-util"
 import { Global } from "./global"
 import { Omni } from "./omni"
 import { Shell } from "./shell"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 
 // The Windows shell jail: the omni supervisor's AppContainer launch mode (`--appcontainer`). The command runs as an
 // AppContainer process with no capabilities (no network), inside a kill-on-close Job, and opens only what the
@@ -64,30 +64,30 @@ export const command = Effect.fn("ToolSafetyAppContainer.command")(function* (in
   readonly ports: readonly number[]
   /** Allowed domains: an AppContainer without capabilities has no network to allow them on. */
   readonly domains: number
-}): Effect.fn.Return<ChildProcess.Command, ToolSafety.Denied, FSUtil.Service | Scope.Scope> {
+}): Effect.fn.Return<ChildProcess.Command, ToolSafetyContract.Denied, FSUtil.Service | Scope.Scope> {
   const fs = yield* FSUtil.Service
-  if (!confinable(input.command)) return yield* new ToolSafety.Denied({ reason: "sandbox-appcontainer-shell-unsupported" })
-  if (input.domains) return yield* new ToolSafety.Denied({ reason: "sandbox-appcontainer-domain-policy-unenforceable" })
+  if (!confinable(input.command)) return yield* new ToolSafetyContract.Denied({ reason: "sandbox-appcontainer-shell-unsupported" })
+  if (input.domains) return yield* new ToolSafetyContract.Denied({ reason: "sandbox-appcontainer-domain-policy-unenforceable" })
   const run = program(input.command)
   const app = which.sync(run.file, { nothrow: true })
-  if (!app) return yield* new ToolSafety.Denied({ reason: "sandbox-appcontainer-program-not-found" })
+  if (!app) return yield* new ToolSafetyContract.Denied({ reason: "sandbox-appcontainer-program-not-found" })
   const exists = (target: string) => fs.exists(target).pipe(Effect.orElseSucceed(() => false))
   // A missing root cannot carry an ACE; granting its parent instead would widen the write jail.
   for (const root of input.roots)
-    if (!(yield* exists(root))) return yield* new ToolSafety.Denied({ reason: "sandbox-appcontainer-write-root-missing" })
+    if (!(yield* exists(root))) return yield* new ToolSafetyContract.Denied({ reason: "sandbox-appcontainer-write-root-missing" })
   const toolkit = yield* BackendToolkit.Root
   const writes = [...new Set(input.roots)]
   const reads = [...new Set([input.directory, ...((yield* exists(toolkit)) ? [toolkit] : [])])]
     .filter((entry) => !writes.some((root) => FSUtil.contains(root, entry)))
   const granted = [...reads, ...writes, ...(input.scratch ? [input.scratch] : [])]
   if (!granted.some((root) => FSUtil.contains(root, input.cwd)))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-appcontainer-cwd-outside-grants" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-appcontainer-cwd-outside-grants" })
   // A fully denied path cannot sit inside a grant: a deny ACE below an inherited allow does not hold on Windows, and
   // unlike a guarded config path it must stay unreadable, so it can only be closed by being outside every grant.
   const overlaps = (entries: readonly string[], roots: readonly string[]) =>
     entries.some((entry) => roots.some((root) => FSUtil.contains(root, entry) || FSUtil.contains(entry, root)))
   if (overlaps(input.deny, granted))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-appcontainer-deny-inside-grant-unenforceable" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-appcontainer-deny-inside-grant-unenforceable" })
   // A toolchain folder holding or inside a denied path is left unreadable rather than refusing the command. One inside
   // another listed folder is already covered by its walk.
   const found = (yield* Effect.forEach(toolchainFolders(input.env), (entry) =>
@@ -97,7 +97,7 @@ export const command = Effect.fn("ToolSafetyAppContainer.command")(function* (in
   // A guard that equals or contains a write root cannot be both writable and read-only; the launcher would silently
   // keep it writable (Darwin refuses it outright), so refuse here too.
   if (input.guards.some((entry) => writes.some((root) => FSUtil.contains(entry, root))))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-appcontainer-guard-over-write-root" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-appcontainer-guard-over-write-root" })
   // Config paths only need the read-only guard where the container could otherwise write them: strictly inside a write
   // root. Elsewhere they are already read-only or closed.
   // A name under a file write root gets no guard: the launcher cannot create its placeholder directory under a file,
@@ -109,13 +109,13 @@ export const command = Effect.fn("ToolSafetyAppContainer.command")(function* (in
   const broker = input.ports.length
     ? yield* fs.makeTempDirectoryScoped({ directory: os.tmpdir(), prefix: "otcp-" }).pipe(
         Effect.flatMap(fs.realPath),
-        Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-tcp-proxy-directory-acquisition" })),
+        Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-tcp-proxy-directory-acquisition" })),
       )
     : undefined
   const routes = broker ? input.ports.map((port, index) => ({ port, socket: path.join(broker, `${index}.sock`) })) : []
   // The dialer's bound, below Windows' 108-byte sun_path.
   if (routes.some((route) => Buffer.byteLength(route.socket, "utf8") >= 104))
-    return yield* new ToolSafety.Denied({ reason: "sandbox-tcp-proxy-socket-path-overflow" })
+    return yield* new ToolSafetyContract.Denied({ reason: "sandbox-tcp-proxy-socket-path-overflow" })
   return ChildProcess.make(input.supervisor, [
     "--appcontainer", name,
     ...reads.flatMap((entry) => ["--read", entry]),

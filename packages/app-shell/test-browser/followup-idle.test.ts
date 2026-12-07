@@ -5,7 +5,7 @@ import type { AdmissionOptions } from "@/server-api"
 import type { ModelsExecutionInput } from "@orchestra/client"
 import { registerSessionModelExecution } from "@/utils/session-model-execution"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
-import { createSourceFile, forEachChild, isCallExpression, isExpressionStatement, isFunctionDeclaration, isIdentifier, isVariableStatement, ScriptKind, ScriptTarget } from "typescript"
+import { createSourceFile, forEachChild, isCallExpression, isExpressionStatement, isFunctionDeclaration, isIdentifier, isImportDeclaration, isNamedImports, isPropertyAccessExpression, isStringLiteral, isVariableStatement, ScriptKind, ScriptTarget } from "typescript"
 import type { Platform } from "@/context/platform"
 import type { FollowupDraft, FollowupSendInput } from "@/components/prompt-input/submit"
 import { createFollowupSender } from "@/components/prompt-input/submit"
@@ -20,7 +20,14 @@ beforeAll(() => {
       const source = createSourceFile(page, await Bun.file(page).text(), ScriptTarget.Latest, true, ScriptKind.TSX)
       const component = source.statements.find((node) => isFunctionDeclaration(node) && node.name?.text === "Page")
       if (!component || !isFunctionDeclaration(component) || !component.body) throw new Error("Page body missing")
-      const names = ["info", "followupBaseOwnership", "followupOwnership", "queuedItemOwner", "queuedFollowups", "followupMutation", "followupBusy", "sendFollowup"]
+      const controllerImport = source.statements.find((node) => isImportDeclaration(node) &&
+        isStringLiteral(node.moduleSpecifier) && node.moduleSpecifier.text === "@/pages/session/composer/session-actions")
+      if (!controllerImport || !isImportDeclaration(controllerImport)) throw new Error("Page action controller import missing")
+      const bindings = controllerImport.importClause?.namedBindings
+      if (!bindings || !isNamedImports(bindings) || bindings.elements.some((item) => item.propertyName) ||
+        bindings.elements.map((item) => item.name.text).sort().join(",") !== "createSessionActionOwners,createSessionActions")
+        throw new Error("Page action controller binding changed")
+      const names = ["info", "sessionActionOwners", "sessionActions"]
       const selected = component.body.statements.filter((statement) => isVariableStatement(statement) &&
         statement.declarationList.declarations.some((declaration) => isIdentifier(declaration.name) && names.includes(declaration.name.text)))
       if (selected.length !== names.length) throw new Error("Page followup declarations changed")
@@ -29,7 +36,8 @@ beforeAll(() => {
           !isIdentifier(statement.expression.expression) || statement.expression.expression.text !== "createEffect") return false
         const calls: string[] = []
         const visit = (node: import("typescript").Node) => {
-          if (isCallExpression(node) && isIdentifier(node.expression)) calls.push(node.expression.text)
+          if (isCallExpression(node) && isPropertyAccessExpression(node.expression) &&
+            isIdentifier(node.expression.expression) && node.expression.expression.text === "sessionActions") calls.push(node.expression.name.text)
           forEachChild(node, visit)
         }
         visit(statement)
@@ -39,26 +47,27 @@ beforeAll(() => {
       const itemObserver = component.body.statements.filter((statement) => isExpressionStatement(statement) &&
         isCallExpression(statement.expression) && isIdentifier(statement.expression.expression) &&
         statement.expression.expression.text === "createComputed" && statement.expression.arguments.some((arg) =>
-          isIdentifier(arg) && arg.text === "queuedItemOwner"))
+          isPropertyAccessExpression(arg) && isIdentifier(arg.expression) &&
+          arg.expression.text === "sessionActionOwners" && arg.name.text === "queuedItemOwner"))
       if (itemObserver.length !== 1) throw new Error("Page queued-item generation observer missing")
-      // Compile actual Page mutation, send handler and idle effect. The test supplies IO ports only.
+      // Execute the real controllers and Page wiring in source order; this harness supplies only UI/transport ports.
       return { loader: "ts", contents: `
-        import { createComputed, createEffect, createMemo, onCleanup } from "solid-js"
-        import { unwrap } from "solid-js/store"
-        import { createSubmissionOwner } from "@/components/prompt-input/submission-policy"
-        import { useMutation } from "@tanstack/solid-query"
-        import { showToast } from "@/utils/toast"
-        import { FRONTEND_RECOVERY_COPY, modelExecutionReasonKey } from "@/i18n/frontend-recovery"
-        import { queuedPromptSources } from "@/components/prompt-input/queued-prompt"
+        import { createComputed, createEffect, createMemo } from "solid-js"
+        import { FRONTEND_RECOVERY_COPY } from "@/i18n/frontend-recovery"
+        ${controllerImport.getText(source)}
         export function mount(input) {
           const { params, sdk, serverSDK, sync, serverSync, sessionOwnership, followup, setFollowup,
             platform, sendFollowupDraft, fail, resumeScroll, composer, busy, isChildSession } = input
           // Text-only port for Page refusal toasts; authority still comes from the actual query and owner code.
           const language = { t: (key) => FRONTEND_RECOVERY_COPY[key] }
           const local = { model: { execution: { context: input.modelContext } } }
-          const emptyFollowups = []
-          ${[...selected, ...itemObserver, ...idle].map((statement) => statement.getFullText(source)).join("\n")}
-          return { send: sendFollowup, mutation: followupMutation }
+          const settings = { general: { followup: () => "queue" } }
+          const prompt = { dirty: () => false, current: () => [],
+            capture: () => ({ current: () => [], set() {}, reset() {} }) }
+          const revertMessageID = () => undefined
+          const userMessages = () => []
+          ${[...selected, ...itemObserver, ...idle].sort((a, b) => a.pos - b.pos).map((statement) => statement.getFullText(source)).join("\n")}
+          return { send: sessionActions.sendFollowup, mutation: sessionActions.followupMutation }
         }
       ` }
     })

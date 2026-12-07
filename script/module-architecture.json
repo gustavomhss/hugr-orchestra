@@ -59,7 +59,12 @@
       "status": "canonical",
       "owner": "Omni maintainer",
       "summary": "Node bindings that run processes and terminals with the same tested behavior on every platform.",
-      "exportsPolicy": "none"
+      "exportsPolicy": "none",
+      "testRunner": {
+        "workflow": ".github/workflows/omni.yml",
+        "job": "gate",
+        "entry": "native/omni/scripts/ci.mjs"
+      }
     },
     "llm": {
       "layer": "library",
@@ -192,6 +197,77 @@
       "sourceWildcards": {"./*": "./src/*.ts"}
     },
     "core": {
+      "dependencyRules": [
+        {
+          "from": ["src/plugin/definition.ts"],
+          "allow": [{"specifier": "effect", "mode": "type"}, {"specifier": "@orchestra/plugin/v2/effect", "mode": "type"}],
+          "forbid": [{"path": "src/plugin/internal.ts", "mode": "all"}, {"path": "src/plugin.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/plugin/", "src/config/plugin/"],
+          "forbid": [{"path": "src/plugin/internal.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/system-context/algebra.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}],
+          "forbid": [{"path": "src/system-context/index.ts", "mode": "all"}, {"path": "src/system-context/registry.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/atlas-error.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}],
+          "forbid": [{"path": "src/atlas.ts", "mode": "all"}, {"path": "src/atlas-impact.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/project/copy-error.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}, {"path": "src/schema.ts", "mode": "all"}],
+          "forbid": [{"path": "src/project/copy.ts", "mode": "all"}, {"path": "src/project/copy-strategies.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/review-toolkit/analyze-contract.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}],
+          "forbid": [{"path": "src/review-toolkit/analyze.ts", "mode": "all"}, {"path": "src/review-toolkit/oxlint-analyze.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/filesystem/search.ts"],
+          "forbid": [{"path": "src/filesystem.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/plugin/host.ts"],
+          "forbid": [{"path": "src/plugin.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/system-context/registry.ts"],
+          "forbid": [{"path": "src/system-context/index.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/atlas-impact.ts"],
+          "forbid": [{"path": "src/atlas.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/project/copy-strategies.ts"],
+          "forbid": [{"path": "src/project/copy.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/review-toolkit/oxlint-analyze.ts"],
+          "forbid": [{"path": "src/review-toolkit/analyze.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/tool-safety-contract.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}, {"specifier": "@orchestra/schema/relay-hook", "mode": "type"}]
+        },
+        {
+          "from": ["src/tool-safety-inspection.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}, {"path": "src/tool-safety-contract.ts", "mode": "all"}, {"path": "src/output-inspector.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/tool-safety-contract.ts", "src/tool-safety-inspection.ts"],
+          "forbid": [{"path": "src/tool-safety.ts", "mode": "all"}, {"path": "src/sandbox-parents.ts", "mode": "all"}, {"path": "src/sandbox-project-config.ts", "mode": "all"}, {"path": "src/tcp-proxy-startup.ts", "mode": "all"}, {"path": "src/tcp-proxy.ts", "mode": "all"}, {"path": "src/tool-safety-appcontainer.ts", "mode": "all"}, {"path": "src/tool-safety-git-host.ts", "mode": "all"}, {"path": "src/tool-safety-git.ts", "mode": "all"}, {"path": "src/tool-safety-hooks.ts", "mode": "all"}, {"path": "src/tool-safety-sandbox-homes.ts", "mode": "all"}, {"path": "src/tool-safety-sandbox-runtime.ts", "mode": "all"}, {"path": "src/tool-safety-sandbox.ts", "mode": "all"}, {"path": "src/tool-safety-srt-read-alias.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/sandbox-parents.ts", "src/sandbox-project-config.ts", "src/tcp-proxy-startup.ts", "src/tcp-proxy.ts", "src/tool-safety-appcontainer.ts", "src/tool-safety-git-host.ts", "src/tool-safety-git.ts", "src/tool-safety-hooks.ts", "src/tool-safety-sandbox-homes.ts", "src/tool-safety-sandbox-runtime.ts", "src/tool-safety-sandbox.ts", "src/tool-safety-srt-read-alias.ts"],
+          "forbid": [{"path": "src/tool-safety.ts", "mode": "value"}]
+        }
+      ],
       "layer": "platform",
       "status": "canonical",
       "owner": "core platform maintainer",
@@ -448,6 +524,24 @@
       "assetWildcards": ["./v2/*.css"]
     },
     "app": {
+      "dependencyRules": [
+        {
+          "from": ["src/orchestra/chapters/board/controller.ts"],
+          "forbid": [{"path": "src/orchestra/chapters/board/board.tsx", "mode": "all"}, {"path": "src/orchestra/chapter-route.tsx", "mode": "all"}, {"path": "src/app.tsx", "mode": "all"}]
+        },
+        {
+          "from": ["src/pages/session/composer/session-actions.ts"],
+          "forbid": [{"path": "src/pages/session.tsx", "mode": "all"}, {"path": "src/app.tsx", "mode": "all"}]
+        },
+        {
+          "from": ["src/context/server-session-projection.ts"],
+          "forbid": [{"path": "src/context/server-session.ts", "mode": "all"}, {"path": "src/context/server-sync.tsx", "mode": "all"}]
+        },
+        {
+          "from": ["src/context/server-sync-events.ts"],
+          "forbid": [{"path": "src/context/server-sync.tsx", "mode": "all"}]
+        }
+      ],
       "layer": "ui",
       "status": "canonical",
       "owner": "UI maintainer",
@@ -470,6 +564,12 @@
       "exportsPolicy": "none"
     },
     "desktop": {
+      "dependencyRules": [
+        {
+          "from": ["src/main/owned-activity.ts"],
+          "forbid": [{"path": "src/main/owned-serve.ts", "mode": "all"}, {"path": "src/main/index.ts", "mode": "all"}, {"path": "src/renderer/", "mode": "all"}, {"path": "src/preload/", "mode": "all"}]
+        }
+      ],
       "layer": "app",
       "status": "canonical",
       "owner": "desktop maintainer",

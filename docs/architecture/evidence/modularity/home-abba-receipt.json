@@ -1,0 +1,992 @@
+{
+  "schemaVersion": 1,
+  "kind": "Fixed same-runner ABBA diagnostic; no numerical performance gate",
+  "run": {
+    "id": 47728388745,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47728388745",
+    "job": 146331846624,
+    "conclusion": "success",
+    "attempt": 1,
+    "createdAt": "2026-12-07T01:20:28Z",
+    "updatedAt": "2026-12-07T01:27:26Z"
+  },
+  "qa": {
+    "sha": "0c41f63dd6235cf5ac15059a0652b31186531e61",
+    "tree": "6cf3420b4e14f549ca1e5b5fdd1f996f17d84566",
+    "soleParent": "f766a88f64253e20adce47362723ea856af7228b",
+    "soleAddition": ".github/workflows/modularity-home-abba.yml",
+    "workflowBlob": "e87c6fbf98326705eaefeb25963a62f442bba6af",
+    "workflowSha256": "4205eff8a1023062b75d718f80f7e6d9fd07195f8c5ef02b463ba061759b0a84"
+  },
+  "artifact": {
+    "id": 16020349910,
+    "name": "modular-home-abba-47728388745-1",
+    "size_in_bytes": 192191688,
+    "digest": "sha256:b89c83b14b3c58d663d35b88ee33f6f4151aae165671a3eb03f11ce1b880abc5",
+    "workflow_run": {
+      "id": 47728388745,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "modular-home-abba-f766a88f6425-env",
+      "head_sha": "0c41f63dd6235cf5ac15059a0652b31186531e61"
+    }
+  },
+  "zipVerifiedSha256": "b89c83b14b3c58d663d35b88ee33f6f4151aae165671a3eb03f11ce1b880abc5",
+  "runner": {
+    "os": "Linux",
+    "arch": "X64",
+    "name": "GitHub Actions 1000094382"
+  },
+  "sequence": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts"
+    ],
+    "env": {},
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "requestInputSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+  "configuration": {
+    "platform": "linux",
+    "arch": "x64",
+    "renderer": "current",
+    "bundle": "production",
+    "workers": 1,
+    "repeatEach": 3,
+    "retries": 0,
+    "reuseExistingServer": false,
+    "jobMinutes": 45
+  },
+  "slots": {
+    "A1": {
+      "side": "A",
+      "sourceSha": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "sourceTree": "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86",
+      "controlPlaneSha": "0c41f63dd6235cf5ac15059a0652b31186531e61",
+      "trackedStatusAfter": "",
+      "stats": {
+        "startTime": "2026-12-07T01:21:57.684Z",
+        "duration": 55851.043,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "requestInputSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "raw": {
+        "file": "home-abba.ndjson",
+        "recordsInclusive": [
+          1,
+          18
+        ],
+        "segmentBytes": 15388,
+        "segmentSha256": "6d71207daef3d30fffc1633774d9b838b6dbd42fe9f1e62521c086ab9e2d05a3",
+        "benchmarkRecords": 9,
+        "pageRecords": 9
+      },
+      "build": {
+        "count": 2287,
+        "bytes": 122491034,
+        "manifestSha256": "fd23398ca7dced474cb81eb9d0dffa5834f99b96e2b3e26c44bb1036fe43d9c1",
+        "allArchivedMembersVerified": true
+      },
+      "scenarios": [
+        {
+          "name": "performance: home and tab navigation > closes the only session tab and paints home",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 199.09999999997672,
+              "all.stableObservedMs": 273.5999999999767,
+              "sampleCount": 7
+            },
+            {
+              "all.firstObservedMs": 153.20000000001164,
+              "all.stableObservedMs": 225.09999999997672,
+              "sampleCount": 7
+            },
+            {
+              "all.firstObservedMs": 225.29999999998836,
+              "all.stableObservedMs": 278.5999999999767,
+              "sampleCount": 8
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > opens a home session and paints its titlebar tab",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 403.3999999999651,
+              "all.stableObservedMs": 454.0999999999767,
+              "sampleCount": 7
+            },
+            {
+              "all.firstObservedMs": 387.9000000000233,
+              "all.stableObservedMs": 463.29999999998836,
+              "sampleCount": 7
+            },
+            {
+              "all.firstObservedMs": 362.80000000004657,
+              "all.stableObservedMs": 440.80000000004657,
+              "sampleCount": 8
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > stages the review body after cold session content",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 5
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 5
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 5
+            }
+          ]
+        }
+      ]
+    },
+    "B1": {
+      "side": "B",
+      "sourceSha": "f766a88f64253e20adce47362723ea856af7228b",
+      "sourceTree": "d368b11365030f902e4f2b539d930b8ce748696a",
+      "controlPlaneSha": "0c41f63dd6235cf5ac15059a0652b31186531e61",
+      "trackedStatusAfter": "",
+      "stats": {
+        "startTime": "2026-12-07T01:23:39.090Z",
+        "duration": 51613.037,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "requestInputSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "raw": {
+        "file": "home-abba.ndjson",
+        "recordsInclusive": [
+          19,
+          36
+        ],
+        "segmentBytes": 16602,
+        "segmentSha256": "377a4ef7636aaf64d14ca144cc84803ef0e21e62afaf67ec2660f9a865511651",
+        "benchmarkRecords": 9,
+        "pageRecords": 9
+      },
+      "build": {
+        "count": 2287,
+        "bytes": 122511405,
+        "manifestSha256": "3bd47bda6b0d44052bd7f3f13b38661c0a93f719c75b9261dce5c25dcfb00436",
+        "allArchivedMembersVerified": true
+      },
+      "scenarios": [
+        {
+          "name": "performance: home and tab navigation > closes the only session tab and paints home",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 181.19999999995343,
+              "all.stableObservedMs": 218.5,
+              "sampleCount": 8
+            },
+            {
+              "all.firstObservedMs": 219.29999999998836,
+              "all.stableObservedMs": 302.4000000000233,
+              "sampleCount": 9
+            },
+            {
+              "all.firstObservedMs": 221.40000000002328,
+              "all.stableObservedMs": 272,
+              "sampleCount": 9
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > opens a home session and paints its titlebar tab",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 349,
+              "all.stableObservedMs": 385.3999999999651,
+              "sampleCount": 12
+            },
+            {
+              "all.firstObservedMs": 333.79999999998836,
+              "all.stableObservedMs": 390.29999999998836,
+              "sampleCount": 11
+            },
+            {
+              "all.firstObservedMs": 337.5999999999767,
+              "all.stableObservedMs": 380.5999999999767,
+              "sampleCount": 11
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > stages the review body after cold session content",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 6
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 7
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 5
+            }
+          ]
+        }
+      ]
+    },
+    "B2": {
+      "side": "B",
+      "sourceSha": "f766a88f64253e20adce47362723ea856af7228b",
+      "sourceTree": "d368b11365030f902e4f2b539d930b8ce748696a",
+      "controlPlaneSha": "0c41f63dd6235cf5ac15059a0652b31186531e61",
+      "trackedStatusAfter": "",
+      "stats": {
+        "startTime": "2026-12-07T01:25:01.861Z",
+        "duration": 52131.379,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "requestInputSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "raw": {
+        "file": "home-abba.ndjson",
+        "recordsInclusive": [
+          37,
+          54
+        ],
+        "segmentBytes": 16094,
+        "segmentSha256": "a63fe2206038f0b9e72833af7ec498f2ff35da1bd0d50b018cd73d777d7ea08a",
+        "benchmarkRecords": 9,
+        "pageRecords": 9
+      },
+      "build": {
+        "count": 2287,
+        "bytes": 122511405,
+        "manifestSha256": "3bd47bda6b0d44052bd7f3f13b38661c0a93f719c75b9261dce5c25dcfb00436",
+        "allArchivedMembersVerified": true
+      },
+      "scenarios": [
+        {
+          "name": "performance: home and tab navigation > closes the only session tab and paints home",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 170.90000000002328,
+              "all.stableObservedMs": 226.10000000003492,
+              "sampleCount": 8
+            },
+            {
+              "all.firstObservedMs": 132,
+              "all.stableObservedMs": 216.59999999997672,
+              "sampleCount": 7
+            },
+            {
+              "all.firstObservedMs": 151.19999999995343,
+              "all.stableObservedMs": 203.29999999998836,
+              "sampleCount": 8
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > opens a home session and paints its titlebar tab",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 363.5999999999767,
+              "all.stableObservedMs": 407.79999999998836,
+              "sampleCount": 10
+            },
+            {
+              "all.firstObservedMs": 329.5999999999767,
+              "all.stableObservedMs": 361.5,
+              "sampleCount": 11
+            },
+            {
+              "all.firstObservedMs": 353.0999999999767,
+              "all.stableObservedMs": 415.69999999995343,
+              "sampleCount": 10
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > stages the review body after cold session content",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 7
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 5
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 7
+            }
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "side": "A",
+      "sourceSha": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "sourceTree": "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86",
+      "controlPlaneSha": "0c41f63dd6235cf5ac15059a0652b31186531e61",
+      "trackedStatusAfter": "",
+      "stats": {
+        "startTime": "2026-12-07T01:26:11.177Z",
+        "duration": 54256.095,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "requestInputSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "raw": {
+        "file": "home-abba.ndjson",
+        "recordsInclusive": [
+          55,
+          72
+        ],
+        "segmentBytes": 16269,
+        "segmentSha256": "bcedfe0d3b206dd7f77c62aa7a724e39bdd5bfcc244138e4fe0dec02a460944c",
+        "benchmarkRecords": 9,
+        "pageRecords": 9
+      },
+      "build": {
+        "count": 2287,
+        "bytes": 122491034,
+        "manifestSha256": "fd23398ca7dced474cb81eb9d0dffa5834f99b96e2b3e26c44bb1036fe43d9c1",
+        "allArchivedMembersVerified": true
+      },
+      "scenarios": [
+        {
+          "name": "performance: home and tab navigation > closes the only session tab and paints home",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 161.59999999997672,
+              "all.stableObservedMs": 213.79999999993015,
+              "sampleCount": 7
+            },
+            {
+              "all.firstObservedMs": 212.29999999993015,
+              "all.stableObservedMs": 276.29999999993015,
+              "sampleCount": 7
+            },
+            {
+              "all.firstObservedMs": 216.79999999993015,
+              "all.stableObservedMs": 289,
+              "sampleCount": 8
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > opens a home session and paints its titlebar tab",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "all.firstObservedMs": 357.5,
+              "all.stableObservedMs": 418.4000000000233,
+              "sampleCount": 11
+            },
+            {
+              "all.firstObservedMs": 350,
+              "all.stableObservedMs": 388.80000000004657,
+              "sampleCount": 11
+            },
+            {
+              "all.firstObservedMs": 339.29999999993015,
+              "all.stableObservedMs": 366.5,
+              "sampleCount": 13
+            }
+          ]
+        },
+        {
+          "name": "performance: home and tab navigation > stages the review body after cold session content",
+          "repeats": [
+            0,
+            1,
+            2
+          ],
+          "passed": 3,
+          "retries": 0,
+          "samples": [
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 5
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 6
+            },
+            {
+              "contentBeforeReview": true,
+              "sampleCount": 6
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "performance: home and tab navigation > closes the only session tab and paints home": {
+      "all.firstObservedMs": {
+        "slotMedians": {
+          "A1": 199.09999999997672,
+          "B1": 219.29999999998836,
+          "B2": 151.19999999995343,
+          "A2": 212.29999999993015
+        },
+        "pairedBlockContrasts": {
+          "A1_then_B1": {
+            "baselineSlot": "A1",
+            "candidateSlot": "B1",
+            "medianChange": {
+              "candidateMinusBaseline": 20.20000000001164,
+              "percent": 10.145655449529878
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              -17.900000000023283,
+              66.09999999997672,
+              -3.8999999999650754
+            ]
+          },
+          "B2_then_A2": {
+            "baselineSlot": "A2",
+            "candidateSlot": "B2",
+            "medianChange": {
+              "candidateMinusBaseline": -61.09999999997672,
+              "percent": -28.780028261892042
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              9.300000000046566,
+              -80.29999999993015,
+              -65.59999999997672
+            ]
+          }
+        },
+        "combinedDescriptiveDistribution": {
+          "A": {
+            "values": [
+              199.09999999997672,
+              153.20000000001164,
+              225.29999999998836,
+              161.59999999997672,
+              212.29999999993015,
+              216.79999999993015
+            ],
+            "n": 6,
+            "min": 153.20000000001164,
+            "median": 205.69999999995343,
+            "max": 225.29999999998836,
+            "mean": 194.71666666663563,
+            "q1": 170.97499999997672,
+            "q3": 215.67499999993015,
+            "iqr": 44.699999999953434,
+            "quartileMethod": "inclusive"
+          },
+          "B": {
+            "values": [
+              181.19999999995343,
+              219.29999999998836,
+              221.40000000002328,
+              170.90000000002328,
+              132,
+              151.19999999995343
+            ],
+            "n": 6,
+            "min": 132,
+            "median": 176.04999999998836,
+            "max": 221.40000000002328,
+            "mean": 179.33333333332362,
+            "q1": 156.1249999999709,
+            "q3": 209.77499999997963,
+            "iqr": 53.65000000000873,
+            "quartileMethod": "inclusive"
+          },
+          "medianChange": {
+            "candidateMinusBaseline": -29.649999999965075,
+            "percent": -14.414195430224497
+          }
+        }
+      },
+      "all.stableObservedMs": {
+        "slotMedians": {
+          "A1": 273.5999999999767,
+          "B1": 272,
+          "B2": 216.59999999997672,
+          "A2": 276.29999999993015
+        },
+        "pairedBlockContrasts": {
+          "A1_then_B1": {
+            "baselineSlot": "A1",
+            "candidateSlot": "B1",
+            "medianChange": {
+              "candidateMinusBaseline": -1.599999999976717,
+              "percent": -0.5847953216289614
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              -55.09999999997672,
+              77.30000000004657,
+              -6.599999999976717
+            ]
+          },
+          "B2_then_A2": {
+            "baselineSlot": "A2",
+            "candidateSlot": "B2",
+            "medianChange": {
+              "candidateMinusBaseline": -59.699999999953434,
+              "percent": -21.606948968501094
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              12.300000000104774,
+              -59.699999999953434,
+              -85.70000000001164
+            ]
+          }
+        },
+        "combinedDescriptiveDistribution": {
+          "A": {
+            "values": [
+              273.5999999999767,
+              225.09999999997672,
+              278.5999999999767,
+              213.79999999993015,
+              276.29999999993015,
+              289
+            ],
+            "n": 6,
+            "min": 213.79999999993015,
+            "median": 274.94999999995343,
+            "max": 289,
+            "mean": 259.3999999999651,
+            "q1": 237.22499999997672,
+            "q3": 278.0249999999651,
+            "iqr": 40.79999999998836,
+            "quartileMethod": "inclusive"
+          },
+          "B": {
+            "values": [
+              218.5,
+              302.4000000000233,
+              272,
+              226.10000000003492,
+              216.59999999997672,
+              203.29999999998836
+            ],
+            "n": 6,
+            "min": 203.29999999998836,
+            "median": 222.30000000001746,
+            "max": 302.4000000000233,
+            "mean": 239.81666666667056,
+            "q1": 217.07499999998254,
+            "q3": 260.52500000000873,
+            "iqr": 43.45000000002619,
+            "quartileMethod": "inclusive"
+          },
+          "medianChange": {
+            "candidateMinusBaseline": -52.64999999993597,
+            "percent": -19.14893617019272
+          }
+        }
+      }
+    },
+    "performance: home and tab navigation > opens a home session and paints its titlebar tab": {
+      "all.firstObservedMs": {
+        "slotMedians": {
+          "A1": 387.9000000000233,
+          "B1": 337.5999999999767,
+          "B2": 353.0999999999767,
+          "A2": 350
+        },
+        "pairedBlockContrasts": {
+          "A1_then_B1": {
+            "baselineSlot": "A1",
+            "candidateSlot": "B1",
+            "medianChange": {
+              "candidateMinusBaseline": -50.300000000046566,
+              "percent": -12.96725960300169
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              -54.399999999965075,
+              -54.100000000034925,
+              -25.20000000006985
+            ]
+          },
+          "B2_then_A2": {
+            "baselineSlot": "A2",
+            "candidateSlot": "B2",
+            "medianChange": {
+              "candidateMinusBaseline": 3.099999999976717,
+              "percent": 0.8857142857076283
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              6.099999999976717,
+              -20.400000000023283,
+              13.800000000046566
+            ]
+          }
+        },
+        "combinedDescriptiveDistribution": {
+          "A": {
+            "values": [
+              403.3999999999651,
+              387.9000000000233,
+              362.80000000004657,
+              357.5,
+              350,
+              339.29999999993015
+            ],
+            "n": 6,
+            "min": 339.29999999993015,
+            "median": 360.1500000000233,
+            "max": 403.3999999999651,
+            "mean": 366.81666666666086,
+            "q1": 351.875,
+            "q3": 381.6250000000291,
+            "iqr": 29.750000000029104,
+            "quartileMethod": "inclusive"
+          },
+          "B": {
+            "values": [
+              349,
+              333.79999999998836,
+              337.5999999999767,
+              363.5999999999767,
+              329.5999999999767,
+              353.0999999999767
+            ],
+            "n": 6,
+            "min": 329.5999999999767,
+            "median": 343.29999999998836,
+            "max": 363.5999999999767,
+            "mean": 344.44999999998254,
+            "q1": 334.74999999998545,
+            "q3": 352.07499999998254,
+            "iqr": 17.32499999999709,
+            "quartileMethod": "inclusive"
+          },
+          "medianChange": {
+            "candidateMinusBaseline": -16.850000000034925,
+            "percent": -4.678606136341479
+          }
+        }
+      },
+      "all.stableObservedMs": {
+        "slotMedians": {
+          "A1": 454.0999999999767,
+          "B1": 385.3999999999651,
+          "B2": 407.79999999998836,
+          "A2": 388.80000000004657
+        },
+        "pairedBlockContrasts": {
+          "A1_then_B1": {
+            "baselineSlot": "A1",
+            "candidateSlot": "B1",
+            "medianChange": {
+              "candidateMinusBaseline": -68.70000000001164,
+              "percent": -15.128826249728068
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              -68.70000000001164,
+              -73.0,
+              -60.20000000006985
+            ]
+          },
+          "B2_then_A2": {
+            "baselineSlot": "A2",
+            "candidateSlot": "B2",
+            "medianChange": {
+              "candidateMinusBaseline": 18.999999999941792,
+              "percent": 4.886831275704617
+            },
+            "byRepeatIndexCandidateMinusBaseline": [
+              -10.600000000034925,
+              -27.300000000046566,
+              49.199999999953434
+            ]
+          }
+        },
+        "combinedDescriptiveDistribution": {
+          "A": {
+            "values": [
+              454.0999999999767,
+              463.29999999998836,
+              440.80000000004657,
+              418.4000000000233,
+              388.80000000004657,
+              366.5
+            ],
+            "n": 6,
+            "min": 366.5,
+            "median": 429.6000000000349,
+            "max": 463.29999999998836,
+            "mean": 421.98333333334693,
+            "q1": 396.20000000004075,
+            "q3": 450.7749999999942,
+            "iqr": 54.574999999953434,
+            "quartileMethod": "inclusive"
+          },
+          "B": {
+            "values": [
+              385.3999999999651,
+              390.29999999998836,
+              380.5999999999767,
+              407.79999999998836,
+              361.5,
+              415.69999999995343
+            ],
+            "n": 6,
+            "min": 361.5,
+            "median": 387.8499999999767,
+            "max": 415.69999999995343,
+            "mean": 390.2166666666453,
+            "q1": 381.7999999999738,
+            "q3": 403.42499999998836,
+            "iqr": 21.625000000014552,
+            "quartileMethod": "inclusive"
+          },
+          "medianChange": {
+            "candidateMinusBaseline": -41.75000000005821,
+            "percent": -9.718342644333056
+          }
+        }
+      }
+    }
+  },
+  "measurementInputs": {
+    "packages/app-shell/e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts": "473f19ae518e428727eaf79c2912f956d411f882cfc41aebb8b9061aee41b3bd",
+    "packages/app-shell/e2e/performance/timeline/navigation-milestones.ts": "fec28bcf2630da5da216992b026583465c7421b7ed5b4568d30a359e09ea99f5",
+    "packages/app-shell/e2e/performance/timeline/session-timeline-stress.fixture.ts": "1331a38aa9dc0aa8eafda343a877cce5db65ea511d13a522b1d31ea1e4b55077",
+    "packages/app-shell/e2e/performance/timeline/timeline-test-helpers.ts": "a815dc3fee6069e451ac39b40750ac33dca4f502ba9c3ed8f8c7b2b3992e1fde",
+    "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts": "e3ab94856bb41810d3c1155e2d4c9790689feb08b8b4603e90d0599afc6f1c57",
+    "packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts": "63a176244954e5e27ae8a15e7960d8a8e37e2bb722945a2b95779a7873aab66c",
+    "packages/app-shell/e2e/performance/benchmark.ts": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+    "packages/app-shell/e2e/performance/chrome-trace.ts": "493b88a25ff41391583680bf949daf36138241d20f96919d1e5f11ab2e7a856f",
+    "packages/app-shell/e2e/performance/page-resources.ts": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41",
+    "packages/app-shell/e2e/performance/playwright.config.ts": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+    "packages/app-shell/playwright.config.ts": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+    "packages/app-shell/e2e/utils/mock-server.ts": "7b3edc9ba2447374439cb5141597b49592f955b51fa86a7c38f3a9ea8870e393",
+    "packages/app-shell/e2e/utils/waits.ts": "12a5fc55a366c685426554311b6ddfd7c32055e59c1d34bf26ff18a2fad29b65",
+    "apps/web/vite.config.ts": "e2aa6913a006cfcf52938bcedd4b75f87ec5508326dcd9d65fbc5222cf71d9d3",
+    "packages/app-shell/vite.js": "e508d49982b1d960986b5fc77516ef119800f2cdb037fcfc336a51fe47e4ce44",
+    "script/test-ci-request.ts": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+    ".github/workflows/test-ci.yml": "66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73"
+  },
+  "contractsByProduct": {
+    "96433910c3c3ba1f72f336e830d6576e1971f79a": [
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "absent": true
+      }
+    ],
+    "f766a88f64253e20adce47362723ea856af7228b": [
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "bc7563aea4c29ce12f750f0d4a4890bf06e254f1",
+        "sha256": "8dd40abd50e01cedab306fb493de427d306cf4add77fe6274ba64ec7bc0f9c04"
+      }
+    ]
+  },
+  "verified": {
+    "fourSlots": true,
+    "all36Passed": true,
+    "zeroRetry": true,
+    "zeroSkipped": true,
+    "oneRunner": true,
+    "same17MeasurementInputs": true,
+    "allFiveContractPinsRecorded": true,
+    "sameFixedRequest": true,
+    "freshProductionServers": true,
+    "sourceUnchangedAfterEachSlot": true,
+    "zipMatchesGitHubDigest": true,
+    "all72EventsMatchJobLogsAsMultiset": true,
+    "productionAssetsHashToArchive": true
+  },
+  "sameProductBuildManifests": {
+    "A1EqualsA2": true,
+    "B1EqualsB2": true
+  },
+  "rawCombined": {
+    "file": "home-abba.ndjson",
+    "bytes": 64353,
+    "sha256": "6b2d0bd318c2c43706d997381d91bffdf6643d00172a4ab36faa04719bfd752c",
+    "order": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "events": 72,
+    "benchmarkRecords": 36,
+    "pageRecords": 36
+  },
+  "initialWorkflowFailure": {
+    "run": 47727576080,
+    "qa": "86d50b737c881d98ee8c807b5bea044af581330d",
+    "jobs": 0,
+    "benchmarkExecutions": 0,
+    "status": "failure before any job",
+    "diagnosis": "Supported inference from official context rules and instant failure; no GitHub annotation was available.",
+    "invalidContext": "runner.temp at jobs.paired.env.ABBA_ROOT; corrected by runtime initialization and GITHUB_ENV export."
+  },
+  "assessment": [
+    "The earlier increase in close latency remains preserved in its original runs. It did not reproduce as a consistently positive candidate-minus-baseline effect in both adjacent ABBA contrasts.",
+    "The first-observation contrast is +10.1% in A1/B1 and -28.8% in B2/A2; stability is -0.6% and -21.6%.",
+    "Combined six-value distributions are descriptive. They do not prove a causal speedup, absence of any regression, or statistical equivalence.",
+    "Completion and complete comparable metric collection satisfy the existing objective benchmark contract. No synthetic threshold or outlier deletion was introduced.",
+    "Stop the authorized bounded diagnostic here. There is no identified lifecycle defect to correct on this evidence and no further automatic measurement is requested.",
+    "These results belong to B=f766a88f/tree d368b113. Later integration requires a separate input-closure receipt; no later compiled-bundle identity is asserted."
+  ],
+  "limits": [
+    "One runner and one fixed order do not establish independent randomized samples.",
+    "Six values per product are descriptive; no p-value or equivalence threshold is invented.",
+    "Slot order is A1-B1-B2-A2; both contrasts consistently express candidate minus baseline.",
+    "All observations, contracts, artifacts, and the first zero-job failure remain attributed to their real SHAs.",
+    "No automatic repetition follows this diagnostic.",
+    "Runtime App/Web source equality alone does not prove a later build is identical; broad Tailwind source scanning remains an explicit caveat."
+  ],
+  "publication": {
+    "rawLogsIncluded": false,
+    "controlTokensIncluded": false,
+    "wholeBundlesExtracted": false,
+    "buildVerification": "Every production member was hashed directly inside the ZIP against each slot manifest."
+  },
+  "report": {
+    "file": "benchmark-comparison.md",
+    "bytes": 53046,
+    "sha256": "309436beefb31ed37af453e7f679946c5a1b3c36158623f124af378cfc1420af"
+  }
+}

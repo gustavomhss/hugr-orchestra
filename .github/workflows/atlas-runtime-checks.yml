@@ -15,6 +15,8 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: atlas-runtime-checks-${{ github.ref }}
@@ -142,9 +144,30 @@ jobs:
           bun run typecheck 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/boundary-typecheck.log"
       - name: Check repository guards
         if: always() && runner.os == 'Linux' && steps.dependencies.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          bun run check:guards --base "$ATLAS_GUARD_BASE" 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/guards.log"
+          guard_head=$(git rev-parse HEAD)
+          guard_parents=$(git show -s --format=%P HEAD)
+          guard_base=$(git rev-parse "$ATLAS_GUARD_BASE^{commit}")
+          test "$guard_head" = "$GITHUB_SHA"
+          approval_status=0
+          bun packages/script/src/guard-merge-approvals.ts "$guard_head" "$guard_parents" "$guard_base" \
+            > "$ATLAS_RUNTIME_EVIDENCE/guard-approvals.json" || approval_status=$?
+          approved=""
+          if [ "$approval_status" -eq 0 ]; then
+            approved=$(bun -e 'const receipt = await Bun.file(Bun.argv.at(-1)).json(); if (receipt.status !== "resolved" || !Array.isArray(receipt.approved) || !receipt.approved.every(id => typeof id === "string" && /^[a-z][a-z0-9-]*$/.test(id) && id.trim() === id)) throw Error("Invalid approval receipt"); process.stdout.write(receipt.approved.join(","))' "$ATLAS_RUNTIME_EVIDENCE/guard-approvals.json") || approval_status=$?
+          fi
+          if [ "$approval_status" -ne 0 ]; then approved=""; fi
+          guard_runner="$RUNNER_TEMP/atlas-guards-base"
+          mkdir -p "$guard_runner"
+          git archive "$guard_base" script/guards | tar -x -C "$guard_runner"
+          guard_status=0
+          GUARDRAIL_APPROVED="$approved" bun run "$guard_runner/script/guards/run.ts" --cwd "$GITHUB_WORKSPACE" --base "$guard_base" 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/guards.log" || guard_status=$?
+          printf '{"resolverExit":%s,"guardExit":%s}\n' "$approval_status" "$guard_status" > "$ATLAS_RUNTIME_EVIDENCE/guard-exits.json"
+          if [ "$guard_status" -ne 0 ]; then exit "$guard_status"; fi
+          exit "$approval_status"
       - name: Preserve every result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

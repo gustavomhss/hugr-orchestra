@@ -1,14 +1,16 @@
 import { Effect } from "effect"
 import { AbsolutePath } from "../schema"
 import { Git } from "../git"
-import { DirectoryUnavailableError, StrategyID, type ListEntry, type Strategy } from "./copy"
+import { ProjectCopy } from "@orchestra/schema/project-copy"
+import { DirectoryUnavailableError } from "./copy-error"
+import type { ListEntry, Strategy } from "./copy"
 
 export function makeGitWorktreeStrategy(input: {
   git: Git.Interface
   canonical: (directory: AbsolutePath) => Effect.Effect<AbsolutePath, DirectoryUnavailableError>
 }) {
   return {
-    id: StrategyID.make("git_worktree"),
+    id: ProjectCopy.StrategyID.make("git_worktree"),
     create: Effect.fn("ProjectCopy.GitWorktree.create")(function* (options) {
       const repository = yield* input.git.repo.discover(options.sourceDirectory)
       if (!repository) return yield* new DirectoryUnavailableError({ directory: options.sourceDirectory })

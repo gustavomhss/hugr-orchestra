@@ -1,0 +1,2070 @@
+{
+  "schemaVersion": 1,
+  "kind": "Benchmark provenance and immutable raw manifest; full metrics remain in NDJSON",
+  "scope": {
+    "originalCasesPerProduct": 33,
+    "originalTimelineCasesPerProduct": 15,
+    "originalNavigationCasesPerProduct": 18,
+    "homeConfirmationCases": 18,
+    "homeBisectionCases": 18,
+    "pairedCases": 36,
+    "topLevelExecutionsAcrossAllCompletedRuns": 138,
+    "rawFiles": 9,
+    "nestedTrialsNotAddedToCaseTotals": true,
+    "noAdditionalMeasurement": true
+  },
+  "rawManifest": {
+    "timeline-baseline.ndjson": {
+      "bytes": 59514,
+      "sha256": "f7b07a02c140a7ac3552aaed7a80a179d906bc543557a1f7e1c5b38f7ab91243",
+      "records": 30,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 15,
+        "BENCHMARK": 15
+      },
+      "topLevelRuntimeCases": 15,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "performance: common streaming then retained research result": 3,
+        "performance: review pane > loads v2 review diffs and switches active files": 3,
+        "performance: session timeline streaming > streams assistant text in v2 with review diffs and pane closed": 3,
+        "performance: session timeline streaming > streams assistant text in v2 with review pane closed": 3,
+        "performance: session timeline streaming > streams assistant text in v2 with review pane open": 3
+      }
+    },
+    "navigation-baseline.ndjson": {
+      "bytes": 143325,
+      "sha256": "8d84da9c6cb3d1b1f9086f8aec5ac54d08fc8892a36366bf31c312e93009d92a",
+      "records": 132,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 114,
+        "BENCHMARK": 18
+      },
+      "topLevelRuntimeCases": 18,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "benchmarks cold and hot session tab switching": 3,
+        "benchmarks v2 session tab switching with and without the review pane": 3,
+        "hydrates an orphaned latest turn after a cold session click": 3,
+        "performance: home and tab navigation > closes the only session tab and paints home": 3,
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab": 3,
+        "performance: home and tab navigation > stages the review body after cold session content": 3
+      }
+    },
+    "timeline-candidate.ndjson": {
+      "bytes": 60191,
+      "sha256": "3fd7d850668c63fd1698361261261fe16f7608f4a0346b661018f18615f2e944",
+      "records": 30,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 15,
+        "BENCHMARK": 15
+      },
+      "topLevelRuntimeCases": 15,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "performance: common streaming then retained research result": 3,
+        "performance: review pane > loads v2 review diffs and switches active files": 3,
+        "performance: session timeline streaming > streams assistant text in v2 with review diffs and pane closed": 3,
+        "performance: session timeline streaming > streams assistant text in v2 with review pane closed": 3,
+        "performance: session timeline streaming > streams assistant text in v2 with review pane open": 3
+      }
+    },
+    "navigation-candidate.ndjson": {
+      "bytes": 143968,
+      "sha256": "8b49de18afd60afae9b1f7297f2f8629ebf41f1bb83272f0c412425a79d00d98",
+      "records": 132,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 114,
+        "BENCHMARK": 18
+      },
+      "topLevelRuntimeCases": 18,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "benchmarks cold and hot session tab switching": 3,
+        "benchmarks v2 session tab switching with and without the review pane": 3,
+        "hydrates an orphaned latest turn after a cold session click": 3,
+        "performance: home and tab navigation > closes the only session tab and paints home": 3,
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab": 3,
+        "performance: home and tab navigation > stages the review body after cold session content": 3
+      }
+    },
+    "home-baseline-repeat.ndjson": {
+      "bytes": 15873,
+      "sha256": "73f81d85076548cd3b1c0e87a25a4db0beb8b47c6e14cecddd6551f061bfc990",
+      "records": 18,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 9,
+        "BENCHMARK": 9
+      },
+      "topLevelRuntimeCases": 9,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "performance: home and tab navigation > closes the only session tab and paints home": 3,
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab": 3,
+        "performance: home and tab navigation > stages the review body after cold session content": 3
+      }
+    },
+    "home-candidate-repeat.ndjson": {
+      "bytes": 16127,
+      "sha256": "5461e9a04639fd0918afc22dfdb8e99f2ffb20cf6473c42d6a099fa1feb7ac06",
+      "records": 18,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 9,
+        "BENCHMARK": 9
+      },
+      "topLevelRuntimeCases": 9,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "performance: home and tab navigation > closes the only session tab and paints home": 3,
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab": 3,
+        "performance: home and tab navigation > stages the review body after cold session content": 3
+      }
+    },
+    "home-pre-f4.ndjson": {
+      "bytes": 16297,
+      "sha256": "35cdcb565ffce0057858b3656bef0631e97ae00ef72e907003b2b27012bd58d3",
+      "records": 18,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 9,
+        "BENCHMARK": 9
+      },
+      "topLevelRuntimeCases": 9,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "performance: home and tab navigation > closes the only session tab and paints home": 3,
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab": 3,
+        "performance: home and tab navigation > stages the review body after cold session content": 3
+      }
+    },
+    "home-f4-only.ndjson": {
+      "bytes": 14934,
+      "sha256": "1649637b13f6b17ed3584d5d4f22ef61ff86872149cc6d27e3885ea116e509cf",
+      "records": 18,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 9,
+        "BENCHMARK": 9
+      },
+      "topLevelRuntimeCases": 9,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "performance: home and tab navigation > closes the only session tab and paints home": 3,
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab": 3,
+        "performance: home and tab navigation > stages the review body after cold session content": 3
+      }
+    },
+    "home-abba.ndjson": {
+      "bytes": 64353,
+      "sha256": "6b2d0bd318c2c43706d997381d91bffdf6643d00172a4ab36faa04719bfd752c",
+      "records": 72,
+      "recordCounts": {
+        "BENCHMARK_PAGE": 36,
+        "BENCHMARK": 36
+      },
+      "topLevelRuntimeCases": 36,
+      "retryCount": 0,
+      "scenarioCounts": {
+        "performance: home and tab navigation > closes the only session tab and paints home": 12,
+        "performance: home and tab navigation > opens a home session and paints its titlebar tab": 12,
+        "performance: home and tab navigation > stages the review body after cold session content": 12
+      }
+    }
+  },
+  "requestsBySha256": {
+    "8b1d4da23686b244f0d1167ff13440bace16c4eb400d495bba38d55049dd3d65": {
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts",
+          "e2e/performance/timeline/session-research-benchmark.spec.ts"
+        ],
+        "env": {},
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "bytes": 293,
+      "gitBlob": "2549baa6db6ee4bfb480b7e4d5cb304e196d5add",
+      "normalizedValueSha256": "ff948383a2f2c2ba7676ccec6e6917e00bb6dfd014b11ef7faf00aafc7587f1c",
+      "trailingLf": true
+    },
+    "8b7fd0b1055457fbaf1a70c92922430f6567d5c4e4bb7f360a502b46dcfd178c": {
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts",
+          "e2e/performance/timeline/session-research-benchmark.spec.ts"
+        ],
+        "env": {},
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "bytes": 292,
+      "gitBlob": "e2b1efe557a01ff77978b433b2b578ea9edbcd25",
+      "normalizedValueSha256": "ff948383a2f2c2ba7676ccec6e6917e00bb6dfd014b11ef7faf00aafc7587f1c",
+      "trailingLf": false
+    },
+    "1c85143324c2c0cb19a2b65ec18940579adf9fff97dc12ff643ad5eadc46e17e": {
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-parent-hydration-benchmark.spec.ts",
+          "e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts"
+        ],
+        "env": {},
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "bytes": 368,
+      "gitBlob": "fd1ed5bc28fa1892f8d7b6a742e6aa1613be5ada",
+      "normalizedValueSha256": "0673a2f9482ec22e1f29e9155467c294f65ae2320074c978f3477b3ea08f9198",
+      "trailingLf": true
+    },
+    "e4d0c97284ffbc0f5f249b86bc0839063549be5fa58a18d9caf779347444f4b9": {
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-parent-hydration-benchmark.spec.ts",
+          "e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts"
+        ],
+        "env": {},
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "bytes": 367,
+      "gitBlob": "6ba16952eff4564fa336914df80edca1f1bdb399",
+      "normalizedValueSha256": "0673a2f9482ec22e1f29e9155467c294f65ae2320074c978f3477b3ea08f9198",
+      "trailingLf": false
+    },
+    "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c": {
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts"
+        ],
+        "env": {},
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "bytes": 233,
+      "gitBlob": "fd2311bba5ba6e68fa7dbad20f4c0bf6d0440cf1",
+      "normalizedValueSha256": "34defdd4eed358d0f4d101bfe31dd44aa4091fbb653f3820a88b8d86ffeec657",
+      "trailingLf": false
+    }
+  },
+  "requestComparability": [
+    {
+      "stage": "original-timeline",
+      "sameParsedValue": true,
+      "sameBytes": false,
+      "leftSha256": "8b1d4da23686b244f0d1167ff13440bace16c4eb400d495bba38d55049dd3d65",
+      "rightSha256": "8b7fd0b1055457fbaf1a70c92922430f6567d5c4e4bb7f360a502b46dcfd178c",
+      "onlyDifference": "Baseline has one terminal LF; candidate has none."
+    },
+    {
+      "stage": "original-navigation",
+      "sameParsedValue": true,
+      "sameBytes": false,
+      "leftSha256": "1c85143324c2c0cb19a2b65ec18940579adf9fff97dc12ff643ad5eadc46e17e",
+      "rightSha256": "e4d0c97284ffbc0f5f249b86bc0839063549be5fa58a18d9caf779347444f4b9",
+      "onlyDifference": "Baseline has one terminal LF; candidate has none."
+    },
+    {
+      "stage": "home-confirmation",
+      "sameParsedValue": true,
+      "sameBytes": true,
+      "leftSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "rightSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "onlyDifference": null
+    },
+    {
+      "stage": "home-bisection",
+      "sameParsedValue": true,
+      "sameBytes": true,
+      "leftSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "rightSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "onlyDifference": null
+    }
+  ],
+  "requestHashScope": "Keys hash exact .ci-run.json bytes, including any terminal LF; normalizedValueSha256 hashes sorted compact JSON values separately.",
+  "configurationProfilesBySha256": {
+    "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93": {
+      "configFile": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "rootDir": "packages/app-shell/e2e/performance",
+      "forbidOnly": true,
+      "fullyParallel": false,
+      "globalTimeout": 0,
+      "maxFailures": 1,
+      "preserveOutput": "always",
+      "version": "1.59.1",
+      "workers": 1,
+      "webServer": {
+        "command": "bun run build && bun run serve -- --host 0.0.0.0 --port 3000 --strictPort",
+        "cwd": "apps/web",
+        "url": "http://127.0.0.1:3000",
+        "reuseExistingServer": false,
+        "timeout": 120000,
+        "env": {
+          "VITE_ORCHESTRA_SERVER_HOST": "",
+          "VITE_ORCHESTRA_SERVER_PORT": ""
+        }
+      },
+      "bundle": "production",
+      "projects": [
+        {
+          "name": "chromium",
+          "testDir": "packages/app-shell/e2e/performance",
+          "testIgnore": [
+            "unit/**"
+          ],
+          "testMatch": [
+            "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+          ],
+          "timeout": 60000,
+          "repeatEach": 3,
+          "retries": 0
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "stage": "original-timeline",
+      "side": "baseline",
+      "sourceSha": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "sourceTree": "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86",
+      "snapshot": {
+        "sha": "0e29e6ce9610f8486e479ef8a0f8217d85bd66fc",
+        "tree": "1ecd38b9e65c615dcde48ba4723ef13734ada64a",
+        "soleParent": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47715500901,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47715500901",
+        "job": 146290705004,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16016250882,
+        "bytes": 250628,
+        "sha256": "e2802170fdd1654d23cf329791efba72503470428d451b2d734a2762526b4d75",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16016250882"
+      },
+      "requestSha256": "8b1d4da23686b244f0d1167ff13440bace16c4eb400d495bba38d55049dd3d65",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "0e29e6ce9610f8486e479ef8a0f8217d85bd66fc"
+      },
+      "observedCiCommit": "0e29e6ce9610f8486e479ef8a0f8217d85bd66fc",
+      "rawFile": "timeline-baseline.ndjson",
+      "runtime": {
+        "startTime": "2026-12-06T23:20:40.238Z",
+        "duration": 872809.064,
+        "expected": 15,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-06T23:20:38.562Z",
+        "duration": 884.084,
+        "expected": 0,
+        "skipped": 15,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 385,
+          "sha256": "ef2ec6d769fc69b336d5bc7ee3f1aa0d2bdebb926934e0aca2cbe9260c9a3882"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "eb06cda38b8ce8f0f1824ca4aca38be3c26f71a5098931272b796f604ca5adf9"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 13175,
+          "sha256": "a8beff08e243ebf7c169d3ef80e4f78d6a8733c4b6985b5b043db9fec0abfc26"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 84816,
+          "sha256": "5b434f642c3ed5aff17c8b2c641b42b6b764ff4848ab1a992c139bf3d4006acb"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    },
+    {
+      "stage": "original-timeline",
+      "side": "candidate",
+      "sourceSha": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+      "sourceTree": "3a265b6b816786354c9701f8254ded92e7939546",
+      "snapshot": {
+        "sha": "4b1555a9c5402c1790d96e06699499fedfa6f842",
+        "tree": "516a93920bd81e2631e801c9e53065bbdc596536",
+        "soleParent": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47720467351,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47720467351",
+        "job": 146306710990,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16017708361,
+        "bytes": 250296,
+        "sha256": "3d09e1b7d4b888d2d2d78c407db8dc8d4b2b3035357abd81cc688ab8a3aaf3ba",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16017708361"
+      },
+      "requestSha256": "8b7fd0b1055457fbaf1a70c92922430f6567d5c4e4bb7f360a502b46dcfd178c",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "4b1555a9c5402c1790d96e06699499fedfa6f842"
+      },
+      "observedCiCommit": "4b1555a9c5402c1790d96e06699499fedfa6f842",
+      "rawFile": "timeline-candidate.ndjson",
+      "runtime": {
+        "startTime": "2026-12-07T00:10:49.424Z",
+        "duration": 567221.216,
+        "expected": 15,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-07T00:10:48.004Z",
+        "duration": 728.0150000000001,
+        "expected": 0,
+        "skipped": 15,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 385,
+          "sha256": "db67c515add512755b55cb4c24a10c351f0f6b56906b05799b981b37c103af36"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "165515154bda95b5efbec629c62eba1671e57eec91f671fed8260ad8baea75c7"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 13185,
+          "sha256": "67120a5c9fd16da3252fd2de164b3c9c9c0aeab4df3fe6daca620e2b3f14627a"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 85459,
+          "sha256": "6acd376d64fe9a04a671e403c0e776c29303e8bf3b9de786360f3109e970b19b"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    },
+    {
+      "stage": "original-navigation",
+      "side": "baseline",
+      "sourceSha": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "sourceTree": "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86",
+      "snapshot": {
+        "sha": "9ff2ad5ca86de9d92c7d89a41d6624edce84fbe3",
+        "tree": "5d6a4d0cb36eb109e8a8ec2d761ece440ae35bc4",
+        "soleParent": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47715661023,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47715661023",
+        "job": 146291189583,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16015232759,
+        "bytes": 282211,
+        "sha256": "1b6d03a770103e9709ef9342d6c4b9334ee4c77563f450f68808b17d8eac6613",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16015232759"
+      },
+      "requestSha256": "1c85143324c2c0cb19a2b65ec18940579adf9fff97dc12ff643ad5eadc46e17e",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "9ff2ad5ca86de9d92c7d89a41d6624edce84fbe3"
+      },
+      "observedCiCommit": "9ff2ad5ca86de9d92c7d89a41d6624edce84fbe3",
+      "rawFile": "navigation-baseline.ndjson",
+      "runtime": {
+        "startTime": "2026-12-06T23:22:23.316Z",
+        "duration": 283863.531,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-06T23:22:21.998Z",
+        "duration": 650.4240000000001,
+        "expected": 0,
+        "skipped": 18,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 460,
+          "sha256": "c19e5414a8f7c8756328b7514764c0bec3a7654dc15d2104974c79ede905d65b"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "f9c65833ecb8ad4e846311faf5803f690e42d1e7fd0d3ee6d118cdb4da2a1482"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 14855,
+          "sha256": "2fce3d9c1269102f6db1bad4fd4fe355a91bc1286b983fd353ed65944514d810"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 177483,
+          "sha256": "3669f716977f2deb7abf7c34a8f67b76446b7b248c06712b9a845941f587057c"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    },
+    {
+      "stage": "original-navigation",
+      "side": "candidate",
+      "sourceSha": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+      "sourceTree": "3a265b6b816786354c9701f8254ded92e7939546",
+      "snapshot": {
+        "sha": "9665df2bad906f065da260e488c24a903e183ffd",
+        "tree": "5d9e5ec3050060a5a75823719bc33d145ce09379",
+        "soleParent": "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47720471194,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47720471194",
+        "job": 146306723424,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16017930448,
+        "bytes": 282624,
+        "sha256": "632a1d2aae0db02910f03e109cc6f8473356884da481da92b914274133d88f42",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16017930448"
+      },
+      "requestSha256": "e4d0c97284ffbc0f5f249b86bc0839063549be5fa58a18d9caf779347444f4b9",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "9665df2bad906f065da260e488c24a903e183ffd"
+      },
+      "observedCiCommit": "9665df2bad906f065da260e488c24a903e183ffd",
+      "rawFile": "navigation-candidate.ndjson",
+      "runtime": {
+        "startTime": "2026-12-07T00:11:07.023Z",
+        "duration": 273939.195,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-07T00:11:05.719Z",
+        "duration": 626.6690000000001,
+        "expected": 0,
+        "skipped": 18,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 460,
+          "sha256": "3f160de62901bb9814b4a843df5a85f653ee702102ed1e3218ed8135a9146661"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "f72271638dc7024519ce7739fc85c1a3e2dfd8ef5c94806f6c3de97d96d04ab7"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 14855,
+          "sha256": "813c8a71d75d05bb2ea29d5aaef862a452642b32f0dea590ae94904f95c461b0"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 178100,
+          "sha256": "cceb6d9ff0e778fd20df250dd13972255430cc3dcd42add56eee870cb8e69941"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    },
+    {
+      "stage": "home-confirmation",
+      "side": "baseline",
+      "sourceSha": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "sourceTree": "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86",
+      "snapshot": {
+        "sha": "54fed5f9e6437c054cfb4bf91f1f64ac89d61854",
+        "tree": "0caeaa1c75de4daf185c8cd076eed0a686060e75",
+        "soleParent": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47722758266,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47722758266",
+        "job": 146313980218,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16018481119,
+        "bytes": 212847,
+        "sha256": "3e9fa4a8a4111b496992f7cdd8d91b6abe1db3d077d9966d8a4bda25ee095150",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16018481119"
+      },
+      "requestSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "54fed5f9e6437c054cfb4bf91f1f64ac89d61854"
+      },
+      "observedCiCommit": "54fed5f9e6437c054cfb4bf91f1f64ac89d61854",
+      "rawFile": "home-baseline-repeat.ndjson",
+      "runtime": {
+        "startTime": "2026-12-07T00:31:08.093Z",
+        "duration": 56410.435,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-07T00:31:06.791Z",
+        "duration": 606.2439999999999,
+        "expected": 0,
+        "skipped": 9,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 326,
+          "sha256": "2612541fbcaa28191aeac0237505a3351973ba4c6a55053da6f71c7ed0d3e430"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "f0c7de63f489ceca3c01cee8b05bef1a05a29894f69d41033d2446e3763282f9"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 8760,
+          "sha256": "7629e6b34e682245e588dde8810ffe38dd6f3dcfca4c75c9b11698fa3172706e"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 32908,
+          "sha256": "426b28bf94750fff0dd6d737418383a8e256f16fe05c66caa6d3977aa613a87c"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    },
+    {
+      "stage": "home-confirmation",
+      "side": "candidate",
+      "sourceSha": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+      "sourceTree": "7a532b1c35446547138a0f969aeac5edce3182b8",
+      "snapshot": {
+        "sha": "4a4b68920a4fe8dee394736bacb499959d6a2264",
+        "tree": "cfcca9b9dcd0f6891e72e104309a58352e8760b1",
+        "soleParent": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47723219772,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723219772",
+        "job": 146315444895,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16018666056,
+        "bytes": 213127,
+        "sha256": "8b16b04a1cb4f480afd2f07338e10547d8605ed8ebb16a39f229e96d969279a9",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16018666056"
+      },
+      "requestSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "4a4b68920a4fe8dee394736bacb499959d6a2264"
+      },
+      "observedCiCommit": "4a4b68920a4fe8dee394736bacb499959d6a2264",
+      "rawFile": "home-candidate-repeat.ndjson",
+      "runtime": {
+        "startTime": "2026-12-07T00:35:38.356Z",
+        "duration": 55853.996,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-07T00:35:37.078Z",
+        "duration": 602.6200000000001,
+        "expected": 0,
+        "skipped": 9,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 326,
+          "sha256": "6d24e15b7ae568510aa50ed7a8974d407f6c5fe61a30038f2f018b9007f9e89c"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "c9596071bc91df46595236ff9d23cb951320f486952bd969cb35826117d36cfd"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 8760,
+          "sha256": "c0b21ce73654b95b3fe79f843b21b6fde572733ac751707b8833c0c2896f2159"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 33144,
+          "sha256": "77cc7f10417e1461ce1f7941a765eb3a279618cbddfb3505ef71083ee3e632e9"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    },
+    {
+      "stage": "home-bisection",
+      "side": "preF4",
+      "sourceSha": "faf6a4d427acdb821e71dee1cbc13b75dcdf07f0",
+      "sourceTree": "d964d328b1edf069d675975273e5f71339ceb6c4",
+      "snapshot": {
+        "sha": "6dcab080ed769bd3273a8f08f09187cd980088ab",
+        "tree": "1604b89381de9f239dba124a469e75dd1741d4a6",
+        "soleParent": "faf6a4d427acdb821e71dee1cbc13b75dcdf07f0",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47724609378,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47724609378",
+        "job": 146319836377,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16019162708,
+        "bytes": 213264,
+        "sha256": "a14c00e74c27d0c92d9840ff646e278ca803c689628a896bf88ed16c028bdfad",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16019162708"
+      },
+      "requestSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "6dcab080ed769bd3273a8f08f09187cd980088ab"
+      },
+      "observedCiCommit": "6dcab080ed769bd3273a8f08f09187cd980088ab",
+      "rawFile": "home-pre-f4.ndjson",
+      "runtime": {
+        "startTime": "2026-12-07T00:48:14.700Z",
+        "duration": 55591.439000000006,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-07T00:48:13.371Z",
+        "duration": 627.968,
+        "expected": 0,
+        "skipped": 9,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 326,
+          "sha256": "8ecaa6df6798be9f678cb9c1cacd036de4d7046317015f1356bb0f85d25b942e"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "f4921775de6efcbf78b250870263e05250bed1540ed3d7a17fe3e2c378933c2d"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 8750,
+          "sha256": "7fc76289230b8754a64fa00595a94d2a2c5963f07df02424ec0937b9d293206a"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 33351,
+          "sha256": "7d58f50ea7faca2f1809efdd5c2583380a6c88a27ba88c4b5acfba0d020bb8c3"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    },
+    {
+      "stage": "home-bisection",
+      "side": "F4",
+      "sourceSha": "c69a94d7b9ae99c06a91e0007ed8fdd82c976619",
+      "sourceTree": "bf93136e49ad6e0e6d55238d7aa4e463c257253b",
+      "snapshot": {
+        "sha": "c40d49aa26d0800471f70128c6a47f80b28a3032",
+        "tree": "09aeb90314777ada646e34f390300c2a645f148e",
+        "soleParent": "c69a94d7b9ae99c06a91e0007ed8fdd82c976619",
+        "soleAddition": ".ci-run.json"
+      },
+      "run": {
+        "id": 47724612730,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47724612730",
+        "job": 146319847817,
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "artifact": {
+        "id": 16019466632,
+        "bytes": 212895,
+        "sha256": "27bbcf93e3ab9714f75645b1052ad8c6caf4871d4589c09c02673f1e1172dc36",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16019466632"
+      },
+      "requestSha256": "bbd1415415b00bb30d049f16d9ff91cf38b404db37faca3739f34fd69685fe0c",
+      "configurationProfileSha256": "9a66bd008794ad178412910fc7e0c028d5dfafa8a1b274244580609e3147ef93",
+      "renderer": {
+        "RESEARCH_BENCH_RENDERER": "current",
+        "RESEARCH_BENCH_REVISION": "c40d49aa26d0800471f70128c6a47f80b28a3032"
+      },
+      "observedCiCommit": "c40d49aa26d0800471f70128c6a47f80b28a3032",
+      "rawFile": "home-f4-only.ndjson",
+      "runtime": {
+        "startTime": "2026-12-07T00:47:46.978Z",
+        "duration": 72054.119,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "discoveryOnly": {
+        "startTime": "2026-12-07T00:47:45.038Z",
+        "duration": 962.659,
+        "expected": 0,
+        "skipped": 9,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "evidenceMembers": {
+        "request.json": {
+          "member": "test-ci-evidence/request.json",
+          "bytes": 326,
+          "sha256": "f338c89fd0fcd3d1c9d5807137ed9c97570ce7d691afa153a5e1bcd794bd612a"
+        },
+        "benchmark-runtime.json": {
+          "member": "test-ci-evidence/benchmark-runtime.json",
+          "bytes": 106,
+          "sha256": "b09c295a80071779adc97d9ed4f9f9997c72df8c9f5b0d366fe96513602647ef"
+        },
+        "playwright-selection.json": {
+          "member": "test-ci-evidence/playwright-selection.json",
+          "bytes": 8750,
+          "sha256": "9ee28e1a055d55526d201b2d0cf6869b1d7b38fe7063c192fa8bdbd432729c99"
+        },
+        "playwright-runtime.json": {
+          "member": "test-ci-evidence/playwright-runtime.json",
+          "bytes": 31985,
+          "sha256": "18d44891ba8feaec905f04139f91c3d47b7c2d6423badf9930ed0da63eaf6223"
+        }
+      },
+      "verified": {
+        "artifactDigest": true,
+        "onlyRequestSnapshotDelta": true,
+        "requestEqualsGitAndArtifact": true,
+        "rendererNamesSnapshot": true,
+        "rawEqualsRuntimeStdout": true,
+        "selectionAndRuntimeProfileMatch": true,
+        "allRuntimeCasesPassedWithoutRetry": true
+      }
+    }
+  ],
+  "originalScenarioManifest": [
+    {
+      "suite": "timeline",
+      "name": "performance: common streaming then retained research result",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "timeline",
+      "name": "performance: review pane > loads v2 review diffs and switches active files",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "timeline",
+      "name": "performance: session timeline streaming > streams assistant text in v2 with review diffs and pane closed",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "timeline",
+      "name": "performance: session timeline streaming > streams assistant text in v2 with review pane closed",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "timeline",
+      "name": "performance: session timeline streaming > streams assistant text in v2 with review pane open",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "navigation",
+      "name": "benchmarks cold and hot session tab switching",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "navigation",
+      "name": "benchmarks v2 session tab switching with and without the review pane",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "navigation",
+      "name": "hydrates an orphaned latest turn after a cold session click",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "navigation",
+      "name": "performance: home and tab navigation > closes the only session tab and paints home",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "navigation",
+      "name": "performance: home and tab navigation > opens a home session and paints its titlebar tab",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "navigation",
+      "name": "performance: home and tab navigation > stages the review body after cold session content",
+      "baseline": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ],
+      "candidate": [
+        {
+          "repeat": 0,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 1,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        },
+        {
+          "repeat": 2,
+          "retry": 0,
+          "status": "passed",
+          "expectedStatus": "passed"
+        }
+      ]
+    }
+  ],
+  "navigationRaw": {
+    "baselineRaw": "navigation-baseline.ndjson",
+    "candidateRaw": "navigation-candidate.ndjson",
+    "topLevelCasesPerProduct": 18,
+    "scenarioCount": 6,
+    "repeatsPerScenario": 3,
+    "benchmarkPageRecordsPerProduct": 114,
+    "homePageRecordsPerProduct": 9,
+    "nestedTrialsPerProduct": 105,
+    "notAdditionalPlaywrightCases": true,
+    "trialGroups": [
+      {
+        "key": "v1-tabs",
+        "scenario": "benchmarks cold and hot session tab switching",
+        "trialsPerRepeat": 10,
+        "repeats": 3,
+        "trialsPerProduct": 30,
+        "paths": [
+          "metrics.results.cold",
+          "metrics.results.hot"
+        ]
+      },
+      {
+        "key": "v2-tabs",
+        "scenario": "benchmarks v2 session tab switching with and without the review pane",
+        "trialsPerRepeat": 20,
+        "repeats": 3,
+        "trialsPerProduct": 60,
+        "paths": [
+          "metrics.results.closed.cold",
+          "metrics.results.closed.hot",
+          "metrics.results.open.cold",
+          "metrics.results.open.hot"
+        ]
+      },
+      {
+        "key": "parent-hydration",
+        "scenario": "hydrates an orphaned latest turn after a cold session click",
+        "trialsPerRepeat": 5,
+        "repeats": 3,
+        "trialsPerProduct": 15,
+        "paths": [
+          "metrics.results"
+        ]
+      }
+    ],
+    "selectionRule": "Decode envelope.raw. Each BENCHMARK identifies name and repeatEachIndex; arrays remain inside metrics.results."
+  },
+  "workload": {
+    "streamHistoryTurns": 320,
+    "deltasPerStream": 160,
+    "sseBatchSize": 1,
+    "sseIntervalMs": 16,
+    "streamCpuThrottle": 30,
+    "profileCPU": false,
+    "profileVisual": false,
+    "minimal": false,
+    "reviewDiffs": 72,
+    "isolatedReviewHistoryTurns": 72,
+    "isolatedReviewFileSwitches": 3,
+    "research": {
+      "pages": 3,
+      "bytes": 24601,
+      "sha256": "f20855a4f899f645b0fd4d6469ad08cf059c73e19c180485071ef3bfaca743c1"
+    },
+    "streamIntegrity": {
+      "baseline": {
+        "allOrdinary160DeliveredZeroPending": true,
+        "allTwelveStreamsReach160": true,
+        "allTwelveStreamsRemainAnchored": true,
+        "allTwelveStreamsPreserveRowMarkdownIdentity": true,
+        "allTwelveDomTextCharacters": [
+          3517
+        ],
+        "allTwelveVisualUnmeasured": true,
+        "ordinaryCounterRecords": 9,
+        "commonResearchRecords": 3,
+        "commonResearchLimit": "The executed original spec asserts fixture.transport.pendingCount() === 0; no delivered/pending counter field is emitted for this scenario."
+      },
+      "candidate": {
+        "allOrdinary160DeliveredZeroPending": true,
+        "allTwelveStreamsReach160": true,
+        "allTwelveStreamsRemainAnchored": true,
+        "allTwelveStreamsPreserveRowMarkdownIdentity": true,
+        "allTwelveDomTextCharacters": [
+          3517
+        ],
+        "allTwelveVisualUnmeasured": true,
+        "ordinaryCounterRecords": 9,
+        "commonResearchRecords": 3,
+        "commonResearchLimit": "The executed original spec asserts fixture.transport.pendingCount() === 0; no delivered/pending counter field is emitted for this scenario."
+      }
+    },
+    "pixelIdentityClaimed": false,
+    "twoCandidateHeightDifferencesPx": 56,
+    "latencyMetric": "First complete DOM observation after click, plus stable observation; not first frame."
+  },
+  "navigationWorkload": {
+    "sourceTurns": 12,
+    "targetTurns": 72,
+    "trialsPerModePerRepeat": 5,
+    "v2ReviewDiffs": 72,
+    "parentHydration": {
+      "mode": "natural",
+      "userMessages": 1,
+      "assistantMessages": 14,
+      "messageDelayMs": 50
+    },
+    "all105TrialsPerProduct": {
+      "wrongDestinationSamples": 0,
+      "unknownSamples": 0,
+      "reviewFileHostMissingSamples": 0,
+      "reviewFileHostReplacedSamples": 0
+    },
+    "tabSwitchBlankSamples": 0,
+    "parentHydrationCounters": {
+      "baselineBlankSamples": 64,
+      "candidateBlankSamples": 60,
+      "parentFetch": 0,
+      "historyGate": 0,
+      "baselineListCalls": 31,
+      "candidateListCalls": 29
+    }
+  },
+  "sourcePins": {
+    "originalTimeline": {
+      "packages/app-shell/e2e": {
+        "baseline": "903fdbdeb97425812267bd33b0a0a86b949254c7",
+        "candidate": "903fdbdeb97425812267bd33b0a0a86b949254c7",
+        "identical": true
+      },
+      "packages/app-shell/e2e/performance/timeline/session-timeline-benchmark.spec.ts": {
+        "baseline": "131da6162cabca2e384370d112f27712bb625d2c",
+        "candidate": "131da6162cabca2e384370d112f27712bb625d2c",
+        "identical": true
+      },
+      "packages/app-shell/e2e/performance/timeline/session-research-benchmark.spec.ts": {
+        "baseline": "b49ef81b88ce098950e5e741cde4ac81d3ddb579",
+        "candidate": "b49ef81b88ce098950e5e741cde4ac81d3ddb579",
+        "identical": true
+      },
+      "packages/app-shell/e2e/performance/timeline/session-timeline-benchmark.fixture.ts": {
+        "baseline": "b3461d3e683b15ceeef3f7d32cbea37ccdf58e86",
+        "candidate": "b3461d3e683b15ceeef3f7d32cbea37ccdf58e86",
+        "identical": true
+      },
+      "packages/app-shell/e2e/performance/timeline/session-timeline-stream-probe.ts": {
+        "baseline": "f1f65ccab2838475787d61c1ff0fa4f2078c8c95",
+        "candidate": "f1f65ccab2838475787d61c1ff0fa4f2078c8c95",
+        "identical": true
+      },
+      "packages/app-shell/e2e/performance/timeline/session-timeline-profile.ts": {
+        "baseline": "e1689498c1962dab0e31a3e18a7e9429979ef03c",
+        "candidate": "e1689498c1962dab0e31a3e18a7e9429979ef03c",
+        "identical": true
+      },
+      "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts": {
+        "baseline": "bbe3c4cd942731bcbb9e9d66047e751cb0355dcb",
+        "candidate": "bbe3c4cd942731bcbb9e9d66047e751cb0355dcb",
+        "identical": true
+      },
+      "packages/app-shell/e2e/regression/session-research-result.fixture.ts": {
+        "baseline": "83f9d9ad9ae17649113e046f5b000ff11dc4fac3",
+        "candidate": "83f9d9ad9ae17649113e046f5b000ff11dc4fac3",
+        "identical": true
+      },
+      "packages/app-shell/e2e/performance/playwright.config.ts": {
+        "baseline": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+        "candidate": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+        "identical": true
+      },
+      "apps/web/vite.config.ts": {
+        "baseline": "31294d71c1bcd2cee8deb7fc78f6f8221ebfca98",
+        "candidate": "31294d71c1bcd2cee8deb7fc78f6f8221ebfca98",
+        "identical": true
+      },
+      ".github/workflows/test-ci.yml": {
+        "baseline": "40f4c467cdb84713b855f4241200bb250f7578ea",
+        "candidate": "40f4c467cdb84713b855f4241200bb250f7578ea",
+        "identical": true
+      },
+      "script/test-ci-request.ts": {
+        "baseline": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "candidate": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "identical": true
+      }
+    },
+    "originalNavigation": {
+      "packages/app-shell/e2e": {
+        "baselineObject": "903fdbdeb97425812267bd33b0a0a86b949254c7",
+        "candidateObject": "903fdbdeb97425812267bd33b0a0a86b949254c7",
+        "identical": true
+      },
+      "packages/app-shell/src/components/titlebar.tsx": {
+        "baselineObject": "fd9062174e8a9691765c10f632a8419805b9c1e6",
+        "candidateObject": "fd9062174e8a9691765c10f632a8419805b9c1e6",
+        "identical": true
+      },
+      "packages/app-shell/src/components/titlebar-tab-nav.tsx": {
+        "baselineObject": "2e2f8268db18bc359fdaa81a1beed47473381e60",
+        "candidateObject": "2e2f8268db18bc359fdaa81a1beed47473381e60",
+        "identical": true
+      },
+      "packages/app-shell/src/components/titlebar-tab-order.ts": {
+        "baselineObject": "5c4e7c34026808df31bfeff3662b08d93929a9a4",
+        "candidateObject": "5c4e7c34026808df31bfeff3662b08d93929a9a4",
+        "identical": true
+      },
+      "packages/app-shell/src/components/titlebar-draft-close.tsx": {
+        "baselineObject": "de974c6a04f3c97aea63e0e1800e222e069c31dd",
+        "candidateObject": "de974c6a04f3c97aea63e0e1800e222e069c31dd",
+        "identical": true
+      },
+      "packages/app-shell/src/context/tabs.tsx": {
+        "baselineObject": "6db4efe606323509c89d13c24e88d57c476afe54",
+        "candidateObject": "6db4efe606323509c89d13c24e88d57c476afe54",
+        "identical": true
+      },
+      "packages/app-shell/src/context/global.tsx": {
+        "baselineObject": "13386451ef1a4350a9dda37af92a76b93b92f54d",
+        "candidateObject": "13386451ef1a4350a9dda37af92a76b93b92f54d",
+        "identical": true
+      },
+      "packages/app-shell/src/pages/home.tsx": {
+        "baselineObject": "b473a8d3eca1f8313c10f05c2e5f5751880c2765",
+        "candidateObject": "b473a8d3eca1f8313c10f05c2e5f5751880c2765",
+        "identical": true
+      },
+      "packages/app-shell/src/pages/home": {
+        "baselineObject": "e2c41851b352e8883c542ae2d8d9542db0646be3",
+        "candidateObject": "e2c41851b352e8883c542ae2d8d9542db0646be3",
+        "identical": true
+      },
+      "packages/app-shell/src/orchestra/chapters/kpis-home.tsx": {
+        "baselineObject": "e581aacc2098e64749dae8ebab1c29c9b1a6dda5",
+        "candidateObject": "e581aacc2098e64749dae8ebab1c29c9b1a6dda5",
+        "identical": true
+      },
+      "packages/app-shell/src/components/prompt-input/submission-policy.ts": {
+        "baselineObject": "5d2370eec9ce097c5cfb2d9662b0ba8bdf1d18ea",
+        "candidateObject": "5d2370eec9ce097c5cfb2d9662b0ba8bdf1d18ea",
+        "identical": true
+      },
+      "packages/app-shell/src/pages/session/session-ownership.ts": {
+        "baselineObject": "d1fadd67851fdd84c2fe41ce9165c64cc8d52d23",
+        "candidateObject": "d1fadd67851fdd84c2fe41ce9165c64cc8d52d23",
+        "identical": true
+      },
+      "apps/web/vite.config.ts": {
+        "baselineObject": "31294d71c1bcd2cee8deb7fc78f6f8221ebfca98",
+        "candidateObject": "31294d71c1bcd2cee8deb7fc78f6f8221ebfca98",
+        "identical": true
+      }
+    },
+    "homeHarnessSha256": {
+      "packages/app-shell/e2e/performance/timeline/home-tab-navigation-benchmark.spec.ts": "473f19ae518e428727eaf79c2912f956d411f882cfc41aebb8b9061aee41b3bd",
+      "packages/app-shell/e2e/performance/timeline/navigation-milestones.ts": "fec28bcf2630da5da216992b026583465c7421b7ed5b4568d30a359e09ea99f5",
+      "packages/app-shell/e2e/performance/timeline/session-timeline-stress.fixture.ts": "1331a38aa9dc0aa8eafda343a877cce5db65ea511d13a522b1d31ea1e4b55077",
+      "packages/app-shell/e2e/performance/timeline/timeline-test-helpers.ts": "a815dc3fee6069e451ac39b40750ac33dca4f502ba9c3ed8f8c7b2b3992e1fde",
+      "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts": "e3ab94856bb41810d3c1155e2d4c9790689feb08b8b4603e90d0599afc6f1c57",
+      "packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts": "63a176244954e5e27ae8a15e7960d8a8e37e2bb722945a2b95779a7873aab66c",
+      "packages/app-shell/e2e/performance/benchmark.ts": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+      "packages/app-shell/e2e/performance/chrome-trace.ts": "493b88a25ff41391583680bf949daf36138241d20f96919d1e5f11ab2e7a856f",
+      "packages/app-shell/e2e/performance/page-resources.ts": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41",
+      "packages/app-shell/e2e/performance/playwright.config.ts": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "packages/app-shell/playwright.config.ts": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "packages/app-shell/e2e/utils/mock-server.ts": "7b3edc9ba2447374439cb5141597b49592f955b51fa86a7c38f3a9ea8870e393",
+      "packages/app-shell/e2e/utils/waits.ts": "12a5fc55a366c685426554311b6ddfd7c32055e59c1d34bf26ff18a2fad29b65",
+      "apps/web/vite.config.ts": "e2aa6913a006cfcf52938bcedd4b75f87ec5508326dcd9d65fbc5222cf71d9d3",
+      "packages/app-shell/vite.js": "e508d49982b1d960986b5fc77516ef119800f2cdb037fcfc336a51fe47e4ce44",
+      "script/test-ci-request.ts": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      ".github/workflows/test-ci.yml": "66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73"
+    }
+  },
+  "contractsByProduct": {
+    "3fd8cc69b53b7d7dfe9a915641bb51fe7d3b7eaf": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "sha256": "8feea6647abd40d2c40c177a259cd3f50c36de29c9940ae4a512cd1d5dda6321",
+        "blob": "02c3115ae146f310a888a787c8b5d8762a356736"
+      }
+    ],
+    "96433910c3c3ba1f72f336e830d6576e1971f79a": [
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "absent": true
+      }
+    ],
+    "c69a94d7b9ae99c06a91e0007ed8fdd82c976619": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "sha256": "8feea6647abd40d2c40c177a259cd3f50c36de29c9940ae4a512cd1d5dda6321",
+        "blob": "02c3115ae146f310a888a787c8b5d8762a356736"
+      }
+    ],
+    "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "sha256": "377272aa7603230b6c3fa79668b39f27335bdcd1564fc6ef72f587172cbc8fd1",
+        "blob": "10fc87b62883959b2eb1f85ed28e39c3a0d8e645"
+      }
+    ],
+    "faf6a4d427acdb821e71dee1cbc13b75dcdf07f0": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "sha256": "229125304dae3140a3cbbf5fbb496cd49da7023074873454936ecc17d6f7a974",
+        "blob": "ca04102687bf25e633ad4098edf663757653c96e"
+      }
+    ],
+    "f766a88f64253e20adce47362723ea856af7228b": [
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+      },
+      {
+        "path": "packages/app-shell/AGENTS.md",
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+        "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9"
+      },
+      {
+        "path": "packages/app-shell/e2e/AGENTS.md",
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+        "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/AGENTS.md",
+        "blob": "e69c91a98fc168717cfc5663f0dfdf5a01723153",
+        "sha256": "f3139eb2927c5b6758955772ea1dd42ba9d5403b785f6e09b2c5cc858e73e0f1"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "bc7563aea4c29ce12f750f0d4a4890bf06e254f1",
+        "sha256": "8dd40abd50e01cedab306fb493de427d306cf4add77fe6274ba64ec7bc0f9c04"
+      }
+    ]
+  },
+  "comparability": {
+    "originalTimeline": {
+      "sameParsedRequestValue": true,
+      "sameSelectionConfig": true,
+      "sameContextsExceptSourceRevision": true,
+      "samePageProtocolExceptRunID": true,
+      "allPassedZeroRetries": true
+    },
+    "originalNavigation": {
+      "sameParsedRequestValue": true,
+      "sameSelectionConfig": true,
+      "sameScenarioNames": true,
+      "allPassedNoRetry": true,
+      "samePageProtocolExceptRunID": true
+    },
+    "homeConfirmation": {
+      "sameParsedRequestValue": true,
+      "sameSelectionConfig": true,
+      "allRawEqualsRuntimeArtifacts": true,
+      "allNinePassedPerSideNoRetries": true,
+      "sameNamesAndRepeats": true,
+      "samePageProtocolExceptRunID": true,
+      "sameWorkloadContexts": true
+    },
+    "homeBisection": {
+      "sameParsedRequestValue": true,
+      "sameSelectionConfig": true,
+      "eachNinePassedWithoutRetry": true,
+      "sameNamesAndRepeats": true,
+      "allLogArtifactAndSourceLinksHold": true
+    },
+    "paired": {
+      "fourSlots": true,
+      "all36Passed": true,
+      "zeroRetry": true,
+      "zeroSkipped": true,
+      "oneRunner": true,
+      "same17MeasurementInputs": true,
+      "allFiveContractPinsRecorded": true,
+      "sameFixedRequest": true,
+      "freshProductionServers": true,
+      "sourceUnchangedAfterEachSlot": true,
+      "zipMatchesGitHubDigest": true,
+      "all72EventsMatchJobLogsAsMultiset": true,
+      "productionAssetsHashToArchive": true
+    }
+  },
+  "pairedObservation": {
+    "receipt": "home-abba-receipt.json",
+    "rawFile": "home-abba.ndjson",
+    "run": {
+      "id": 47728388745,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47728388745",
+      "job": 146331846624,
+      "conclusion": "success",
+      "attempt": 1,
+      "createdAt": "2026-12-07T01:20:28Z",
+      "updatedAt": "2026-12-07T01:27:26Z"
+    },
+    "qa": {
+      "sha": "0c41f63dd6235cf5ac15059a0652b31186531e61",
+      "tree": "6cf3420b4e14f549ca1e5b5fdd1f996f17d84566",
+      "soleParent": "f766a88f64253e20adce47362723ea856af7228b",
+      "soleAddition": ".github/workflows/modularity-home-abba.yml",
+      "workflowBlob": "e87c6fbf98326705eaefeb25963a62f442bba6af",
+      "workflowSha256": "4205eff8a1023062b75d718f80f7e6d9fd07195f8c5ef02b463ba061759b0a84"
+    },
+    "artifact": {
+      "id": 16020349910,
+      "name": "modular-home-abba-47728388745-1",
+      "size_in_bytes": 192191688,
+      "digest": "sha256:b89c83b14b3c58d663d35b88ee33f6f4151aae165671a3eb03f11ce1b880abc5",
+      "workflow_run": {
+        "id": 47728388745,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "modular-home-abba-f766a88f6425-env",
+        "head_sha": "0c41f63dd6235cf5ac15059a0652b31186531e61"
+      }
+    },
+    "products": {
+      "A1": {
+        "sha": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+        "tree": "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86"
+      },
+      "B1": {
+        "sha": "f766a88f64253e20adce47362723ea856af7228b",
+        "tree": "d368b11365030f902e4f2b539d930b8ce748696a"
+      }
+    },
+    "sequence": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "slots": {
+      "A1": {
+        "recordsInclusive": [
+          1,
+          18
+        ],
+        "segmentBytes": 15388,
+        "segmentSha256": "6d71207daef3d30fffc1633774d9b838b6dbd42fe9f1e62521c086ab9e2d05a3"
+      },
+      "B1": {
+        "recordsInclusive": [
+          19,
+          36
+        ],
+        "segmentBytes": 16602,
+        "segmentSha256": "377a4ef7636aaf64d14ca144cc84803ef0e21e62afaf67ec2660f9a865511651"
+      },
+      "B2": {
+        "recordsInclusive": [
+          37,
+          54
+        ],
+        "segmentBytes": 16094,
+        "segmentSha256": "a63fe2206038f0b9e72833af7ec498f2ff35da1bd0d50b018cd73d777d7ea08a"
+      },
+      "A2": {
+        "recordsInclusive": [
+          55,
+          72
+        ],
+        "segmentBytes": 16269,
+        "segmentSha256": "bcedfe0d3b206dd7f77c62aa7a724e39bdd5bfcc244138e4fe0dec02a460944c"
+      }
+    }
+  },
+  "initialWorkflowFailure": {
+    "run": 47727576080,
+    "qa": "86d50b737c881d98ee8c807b5bea044af581330d",
+    "jobs": 0,
+    "benchmarkExecutions": 0,
+    "status": "failure before any job",
+    "diagnosis": "Supported inference from official context rules and instant failure; no GitHub annotation was available.",
+    "invalidContext": "runner.temp at jobs.paired.env.ABBA_ROOT; corrected by runtime initialization and GITHUB_ENV export."
+  },
+  "interpretation": {
+    "observationsAreNotIndependentHosts": true,
+    "causalSpeedupClaimed": false,
+    "statisticalEquivalenceClaimed": false,
+    "newThresholdIntroduced": false,
+    "laterIntegrationRelabelledAsMeasuredProduct": false,
+    "decision": "Authorized fixed ABBA complete. Stop automatic repetitions; retain earlier slow observations and no speculative lifecycle correction.",
+    "buildLimit": "Same-product ABBA builds match within that run. Later trees require separate input reconciliation; broad Tailwind scanning precludes assumed bundle identity."
+  },
+  "references": {
+    "comparison": {
+      "file": "benchmark-comparison.md",
+      "bytes": 53046,
+      "sha256": "309436beefb31ed37af453e7f679946c5a1b3c36158623f124af378cfc1420af"
+    },
+    "pairedReceipt": {
+      "file": "home-abba-receipt.json",
+      "bytes": 33028,
+      "sha256": "b1d640cda1a6bd67921978001e2ffb6f9483483b1e7de2113a07be3e90457c49"
+    },
+    "frozenBaselineReceipt": {
+      "file": "baseline-receipt.json",
+      "sha256": "38c506da83d6d83b720452d269c86ee554d1d1b4e419c13b3b73d9bdfb1d17c0"
+    }
+  }
+}

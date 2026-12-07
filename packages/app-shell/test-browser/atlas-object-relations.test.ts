@@ -50,6 +50,7 @@ function mount(id: string, edges?: readonly ExplorerNativeRelation[], nodes: Atl
             get children() {
               return [
                 createComponent(ExplorerObjectRelations, {
+                  coverage: { classification: "partial", details: [] },
                   get node() {
                     return node(state.id)
                   },

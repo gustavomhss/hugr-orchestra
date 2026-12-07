@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Actual Linux canonical Core lane containing A7; partial qualification",
+  "run": {
+    "id": 47731469577,
+    "event": "push",
+    "head_sha": "f559ce31cd1dfa28b1951b305b4ad5f19f8f2ee7",
+    "head_branch": "epic-linux-qualification-a7-current-9fc6c2980211",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T01:49:10Z",
+    "updated_at": "2026-12-07T01:53:16Z",
+    "path": ".github/workflows/modularity-linux-epic.yml"
+  },
+  "product": {
+    "sha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+    "tree": "84c648cd9f413601c8e50e348dc905044bff6a78"
+  },
+  "driver": {
+    "sha": "f559ce31cd1dfa28b1951b305b4ad5f19f8f2ee7",
+    "tree": "6a5bc36b3325bdec690fd7e0a7ce02cfbace4811",
+    "soleParent": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+    "onlyAddedPath": ".github/workflows/modularity-linux-epic.yml",
+    "blob": "bd889916bb7586fc9ef67ce011735aa759eb215d",
+    "sha256": "fbfa70f9932d569dc4fc3577d7ee29167e1f1c5dcc2f0310d9a895a7c25ef034",
+    "reviewedTemplateSha256": "d96870c79164166c7dee13a7ffad629f8c2faa2b5de70c1ac20f5b1f0cf299be",
+    "materialization": "Exactly four run-key replacements; no other driver change.",
+    "productCheckoutContainsDriver": false
+  },
+  "jobs": [
+    {
+      "id": 146341599671,
+      "name": "plan",
+      "conclusion": "success"
+    },
+    {
+      "id": 146341599963,
+      "name": "omni test binaries (ubuntu-24.04)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146341724422,
+      "name": "unit (linux core 8/17)",
+      "conclusion": "success"
+    }
+  ],
+  "selection": {
+    "part": "core-8",
+    "shard": "8/17",
+    "denominator": 17,
+    "target": "test/test-omni-control.test.ts",
+    "targetOccurrencesInPlan": 1,
+    "plannedFiles": 55,
+    "effectiveFiles": 55,
+    "effectiveListEqualsPlannedList": true,
+    "effectiveFileSetSha256": "f521cc89503384844e219a475a3fda31ab1d7502703fe6a564fbeea5df7bf11b",
+    "targetFileStartObserved": true,
+    "observedFileStartRecords": 55,
+    "registeredTargetTestsFromPinnedSource": 15,
+    "testNameFilterUsed": false,
+    "targetCaseAttribution": "The full target file was selected and loaded in a successful unfiltered invocation. Its pinned source declares 15 unconditional cases; --only-failures suppresses separate PASS lines, so no per-file footer is invented."
+  },
+  "execution": {
+    "runtime": "Bun 1.3.14 (0d9b296a)",
+    "task": "@orchestra/core:test",
+    "taskCache": "MISS",
+    "taskHash": "89404f014230124c",
+    "cachedTasks": 0,
+    "totalTasks": 1,
+    "commandSha256": "01c6e84e587f93560ecc1c294375b26a7185ec0ed38e35eb9f814900ff0d8c41",
+    "commandReference": ".github/workflows/test.yml unit-rest Core branch and packages/core/package.json test script; unchanged canonical command",
+    "passes": 424,
+    "skips": 2,
+    "failures": 0,
+    "tests": 426,
+    "files": 55,
+    "expectCalls": 4913,
+    "testDurationSeconds": 115.8,
+    "taskDuration": "1m56.307s",
+    "suiteControl": {
+      "status": "pass",
+      "scope": "suite",
+      "nativeSpawns": 346,
+      "delegated": 0,
+      "attribution": "Whole containing Core invocation, not the A7 file alone."
+    }
+  },
+  "installation": {
+    "linux": true,
+    "frozenLockfile": true,
+    "lockUpdateAllowed": false,
+    "installActuallyExecuted": true,
+    "packagesInstalled": 2927,
+    "dependencyManifestAndLockDiffCheck": "passed immediately after canonical setup",
+    "newLocalInstall": false
+  },
+  "nativePreparation": {
+    "producerCache": "exact HIT",
+    "key": "omni-bin-v3-Linux-X64-ubuntu24-glibc-2.39-d4192f2b324716493e2a124084134de599abf34f3ee813af7e946275edac81b6",
+    "artifact": {
+      "id": 16022045681,
+      "name": "omni-test-Linux-X64",
+      "bytes": 1513136,
+      "membersUploaded": 2,
+      "producerAndConsumerZipSha256": "f8dffced57a5389c09410333f8f5d06d98d27ae0f2cd60631fffb46a75567cfc",
+      "sameRun": true,
+      "downloadDigestMatched": true
+    },
+    "executionWitness": "The consuming Core invocation, which reports 346 native spawns and zero delegation. The producer alone is preparation evidence."
+  },
+  "sourcePins": [
+    {
+      "path": "packages/core/test/test-omni-control.test.ts",
+      "blob": "51edfac6742888ec8f021f39a11e16b6bec01294",
+      "bytes": 32316,
+      "sha256": "eed17389bd44170dd176dd65d9128f22e7c99f66a7a650faa0d6b6ddf4eb9215"
+    },
+    {
+      "path": "packages/script/src/test-plan.ts",
+      "blob": "794265730c6fd1dd9512d974bc17a37b6cac9f19",
+      "bytes": 26105,
+      "sha256": "b49c6cf015854fceff0b7c87e805371dc9abfd886f1ad7abcc19ac65e7f7b15c"
+    },
+    {
+      "path": "packages/script/src/test-timings.json",
+      "blob": "f93912c79aacda72f1d0d9d7d75daacb52967725",
+      "bytes": 84448,
+      "sha256": "d211d71fa237652c6d7d993568bee0f8a3e21cabae94e5168484cf2b8aac56b5"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "blob": "36fa86c450ebaf42a5cf615be2a8c22f704f01e8",
+      "bytes": 47235,
+      "sha256": "b681369df8e4cb6b752a111ff39bda3187305690093ce74cd4ed30d5fe8129e0"
+    },
+    {
+      "path": ".github/actions/omni-binaries/action.yml",
+      "blob": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+      "bytes": 4849,
+      "sha256": "ad4be14a00fd32981f1efd11c0a50945499cecf3fd2340aa887035cc15cd2e81"
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "c54948851f2d2faa9637252a90dac376d42b10d3",
+      "bytes": 38993,
+      "sha256": "83e9e30ecf27c28f6c50c9da1b03c1794c3094906fbdb46bff8748e8627403da"
+    }
+  ],
+  "logDigests": {
+    "plan": {
+      "file": "modular-a7-current-plan.log",
+      "bytes": 64642,
+      "sha256": "2990da68414270b88e73e336f16f156144b6d3c431b0b1a71bf7bb610897fa08"
+    },
+    "omni": {
+      "file": "modular-a7-current-omni.log",
+      "bytes": 25974,
+      "sha256": "8c427ade62dc9f92c7c60886a89f96af02300309c0c5a0ba2fe6f0b3fa3cdc21"
+    },
+    "unit": {
+      "file": "modular-a7-current-unit.log",
+      "bytes": 111862,
+      "sha256": "96894e329e79bebcafd121125c73e8828737e8ae1663af1bf09d17e8a133c778"
+    }
+  },
+  "chronology": {
+    "preflight": "The lead recorded sole-parent, one-path and byte-equality completion before triggering this A7 run. CI independently verified driver provenance before planning.",
+    "previousNominalRecoveryRun": 47729964943,
+    "explanation": "The current row was discovered in CI because size-based balancing changed membership; no local planner was used and Core 4 was not treated as proof that A7 ran."
+  },
+  "limits": [
+    "This is one canonical Core lane. The original full Linux run remains failed and the omitted legacy Atlas cases are not qualified here.",
+    "Two skips belong to the containing invocation; a zero-skip claim is not made.",
+    "Counts overlap earlier suites and must not be added into a unique total.",
+    "Log and artifact digests identify retained evidence; raw logs and command text are intentionally not embedded in this commit-ready receipt.",
+    "No local tests, gates, planner, build, install, dispatch or retry were performed by this audit.",
+    "The canonical setup proves unchanged dependency manifests/locks after installation; this receipt does not invent an additional whole-worktree post-test assertion."
+  ]
+}

@@ -116,10 +116,23 @@
         "$TURBO_ROOT$/apps/cli/script/targets.ts",
         "$TURBO_ROOT$/apps/desktop/scripts/resource-paths.ts",
         "$TURBO_ROOT$/.github/workflows/test-ci.yml",
+        "$TURBO_ROOT$/.github/workflows/atlas-runtime-checks.yml",
         "$TURBO_ROOT$/script/test-guard.ts",
         "$TURBO_ROOT$/packages/core/test/fixture/monolith-inventory.ts",
         "$TURBO_ROOT$/packages/core/test/fixture/tmpdir.ts",
         "$TURBO_ROOT$/script/check-module-boundaries.ts",
+        "$TURBO_ROOT$/script/check-module-admission.ts",
+        "$TURBO_ROOT$/script/check-module-dependencies.ts",
+        "$TURBO_ROOT$/script/move-relink.ts",
+        "$TURBO_ROOT$/script/explicit-exports.ts",
+        "$TURBO_ROOT$/.github/workflows/omni.yml",
+        "$TURBO_ROOT$/native/omni/scripts/ci.mjs",
+        "$TURBO_ROOT$/modules/rag-studio/package.json",
+        "$TURBO_ROOT$/modules/app-dock/package.json",
+        "$TURBO_ROOT$/modules/capability-assets/package.json",
+        "$TURBO_ROOT$/modules/continuity/package.json",
+        "$TURBO_ROOT$/modules/janitor/package.json",
+        "$TURBO_ROOT$/native/omni/campaign/package.json",
         "$TURBO_ROOT$/script/module-architecture.ts",
         "$TURBO_ROOT$/script/module-architecture.json",
         "$TURBO_ROOT$/script/boundary-ledger.json"
@@ -189,6 +202,35 @@
     },
     "@orchestra/protocol#test": {
       "dependsOn": ["transit"],
+      "outputs": []
+    },
+    "@orchestra/rag-studio#test": {
+      "dependsOn": ["transit"],
+      "outputs": []
+    },
+    "@orchestra/app-dock#test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/script/test-guard.ts"],
+      "outputs": []
+    },
+    "@orchestra/capability-assets#test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/script/test-guard.ts"],
+      "outputs": []
+    },
+    "@orchestra/continuity#test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/script/test-guard.ts"],
+      "outputs": []
+    },
+    "@orchestra/janitor#test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/script/test-guard.ts"],
+      "outputs": []
+    },
+    "@orchestra/omni-campaign#test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/script/test-guard.ts"],
       "outputs": []
     },
     "@orchestra/server#test": {

@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { check, run } from "../../../script/check-module-boundaries"
-import { isTestFile, loadWorkspace, renderReadmeBlock, type Architecture } from "../../../script/module-architecture"
+import { fullSourceExports, isTestFile, loadWorkspace, renderReadmeBlock, resolveExport, type Architecture, type DependencyRule } from "../../../script/module-architecture"
 
 type Tree = { files: Record<string, string>; architecture: Architecture; ledger: Record<string, string>[] }
 
@@ -45,7 +45,7 @@ function base(): Tree {
     ".gitignore": "node_modules/\n",
     "package.json": json({ name: "fixture-root", private: true, workspaces: ["packages/*", "apps/*", "modules/relay"] }),
     "script/module-registry.json": json({ format: 1, modules }),
-    "packages/schema/package.json": json({ name: "@fx/schema", exports: { ".": "./src/index.ts", "./thing": "./src/thing.ts" } }),
+    "packages/schema/package.json": json({ name: "@fx/schema", exports: { ".": "./src/index.ts", "./index": "./src/index.ts", "./thing": "./src/thing.ts" } }),
     "packages/schema/src/index.ts": "export const a = 1\n",
     "packages/schema/src/thing.ts": "export const thing = 1\n",
     "packages/core/package.json": json({
@@ -92,7 +92,7 @@ function base(): Tree {
       app: ["foundation", "client", "library", "module", "platform", "ui"],
     },
     packages: {
-      schema: spec("foundation", { exportsPolicy: "full" }),
+      schema: spec("foundation", { exportsPolicy: "full", sourceWildcards: { "./*": "./src/*.ts" } }),
       core: spec("platform", {
         browserSafe: ["src/util/path.ts"],
         modules: [{ path: "src/session", kind: "cohesive", entries: ["src/session.ts"] }],
@@ -128,7 +128,12 @@ function base(): Tree {
     assetModules: [],
     scaffoldReadmes: ["packages/core/src/session/README.md"],
   } as Architecture
-  return { files, architecture, ledger: [] }
+  const admitted: Record<string, string> = { ...files, "turbo.json": json({ tasks: { test: {} } }) }
+  for (const member of modules) {
+    const file = `${member.path}/package.json`
+    admitted[file] = json({ ...JSON.parse(admitted[file]!), scripts: { test: "bun test" } })
+  }
+  return { files: admitted, architecture, ledger: [] }
 }
 
 function fixture(edit: (tree: Tree) => void = () => {}) {
@@ -158,6 +163,17 @@ const commit = (root: string) => {
   const git = (args: string[]) => expect(Bun.spawnSync(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", ...args], { cwd: root }).exitCode).toBe(0)
   git(["add", "-A"])
   git(["commit", "-qm", "base"])
+}
+
+const leaf = "packages/core/src/session/leaf.ts"
+function directed(source: string, mode: "all" | "value" = "all", closed = false) {
+  return fixture((tree) => {
+    const rule: DependencyRule = { from: ["src/session/leaf.ts"], forbid: [{ path: "src/session.ts", mode }] }
+    if (closed) rule.allow = [{ specifier: "@fx/schema/thing", mode: "type" }, { specifier: "node:module", mode: "all" }]
+    tree.architecture.packages.core!.dependencyRules = [rule]
+    tree.architecture.packages.core!.aliases = { "@core/": "src/" }
+    tree.files[leaf] = source
+  })
 }
 
 describe("module-boundary gate", () => {
@@ -550,5 +566,145 @@ describe("module-boundary gate", () => {
       tree.files["modules/relay/src/index.ts"] = 'import { a } from "@fx/schema"\nimport type { Client } from "@fx/sdk"\nexport const relay: Client | typeof a = a\n'
     })
     expect(found(typed).filter((item) => item.rule === "R15")).toEqual([])
+  })
+
+  test("R17 catches an unconsumed source and the real exports CLI repairs it without changing prior mappings", () => {
+    const root = fixture((tree) => { tree.files["packages/schema/src/future.ts"] = "export const future = 1\n" })
+    expect(found(root).map((item) => `${item.rule} ${item.specifier}`)).toEqual(["R17 ./future"])
+    const original = JSON.parse(readFileSync(path.join(root, "packages/schema/package.json"), "utf8"))
+    for (const file of ["script/explicit-exports.ts", "script/module-architecture.ts"])
+      put(root, file, readFileSync(path.resolve(import.meta.dir, "../../..", file), "utf8"))
+    mkdirSync(path.join(root, "node_modules"))
+    symlinkSync(path.dirname(Bun.resolveSync("typescript/package.json", import.meta.dir)), path.join(root, "node_modules/typescript"), "junction")
+    const cli = (flag: string) => Bun.spawnSync([process.execPath, "--no-install", "script/explicit-exports.ts", "schema", flag], { cwd: root, stdout: "pipe", stderr: "pipe" })
+    expect(cli("--check").exitCode).toBe(1)
+    expect(cli("--write").exitCode).toBe(0)
+    expect(cli("--check").exitCode).toBe(0)
+    const next = JSON.parse(readFileSync(path.join(root, "packages/schema/package.json"), "utf8"))
+    expect(Object.fromEntries(Object.keys(original.exports).map((key) => [key, next.exports[key]]))).toEqual(original.exports)
+    expect(resolveExport(next.exports, "./future")?.target).toBe("./src/future.ts")
+    expect(found(root)).toEqual([])
+  })
+
+  test("full derivation preserves exact and longest-wildcard precedence and excludes assets and support sources", () => {
+    const root = fixture((tree) => {
+      tree.architecture.packages.schema!.sourceWildcards = { "./*": "./src/*.ts", "./nested/*": "./src/special/*.ts" }
+      tree.architecture.packages.schema!.assetWildcards = ["./assets/*"]
+      const manifest = JSON.parse(tree.files["packages/schema/package.json"]!)
+      manifest.exports["./special/item"] = "./src/thing.ts"
+      manifest.exports["./assets/*"] = "./assets/*"
+      tree.files["packages/schema/package.json"] = json(manifest)
+      for (const file of ["src/unconsumed.ts", "src/special/item.ts", "src/unconsumed.test.ts", "src/types.d.ts", "src/card.stories.ts"])
+        tree.files[`packages/schema/${file}`] = "export const item = 1\n"
+      tree.files["packages/schema/assets/icon.svg"] = "<svg/>\n"
+    })
+    const workspace = loadWorkspace(root)
+    const member = workspace.member("schema")!
+    const before = member.manifestText
+    const expected = [{ key: "./nested/item", target: "./src/special/item.ts" }, { key: "./unconsumed", target: "./src/unconsumed.ts" }]
+    expect(fullSourceExports(workspace, member)).toEqual(expected)
+    expect(fullSourceExports(workspace, member)).toEqual(expected)
+    expect(member.manifestText).toBe(before)
+    expect(resolveExport(member.manifest.exports, "./special/item")?.target).toBe("./src/thing.ts")
+    expect(found(root).filter((item) => item.rule === "R17").map((item) => item.specifier)).toEqual(expected.map((item) => item.key))
+  })
+
+  test("a full policy cannot silently omit or invalidate its source mapping", () => {
+    const mappings: (Record<string, string> | undefined)[] = [undefined, {}, { "./*": "../outside/*.ts" }, { "./*": "./absent/*.ts" }]
+    for (const sourceWildcards of mappings) {
+      const root = fixture((tree) => { tree.architecture.packages.schema!.sourceWildcards = sourceWildcards })
+      expect(found(root).filter((item) => item.rule === "R17").map((item) => item.specifier)).toEqual(["full-source"])
+      expect(gate(root).code).toBe(1)
+    }
+  })
+
+  test("R18 rejects direct returns through relative, .js, public, alias, reexport and literal loader spellings", () => {
+    const sources = [
+      'import { session } from "../session"', 'import { session } from "../session.js"',
+      'import { session } from "@fx/core/session"', 'import { session } from "@core/session"',
+      'export { session } from "../session"', 'import { type T, session } from "../session"',
+      'export const load = () => import("../session")', 'export const value = require("../session")',
+      'import type { session } from "../session"', 'export type { session } from "../session"',
+      'export type Value = typeof import("../session")', 'import value = require("../session")',
+    ]
+    for (const source of sources) {
+      const root = directed(source)
+      expect(found(root), source).toEqual([expect.objectContaining({ rule: "R18", file: leaf })])
+      expect(gate(root).code).toBe(1)
+    }
+  })
+
+  test("R18 preserves allowed type-only consumers and closed canonical contracts, including self namespaces", () => {
+    expect(found(directed('import type { session } from "../session"', "value"))).toEqual([])
+    const source = 'export * as Leaf from "./leaf"\nimport type { thing } from "@fx/schema/thing"\nexport type Value = typeof thing'
+    expect(found(directed(source, "all", true))).toEqual([])
+    const wrongMode = directed('import { thing } from "@fx/schema/thing"', "all", true)
+    expect(found(wrongMode)).toEqual([expect.objectContaining({ rule: "R18", file: leaf, specifier: "@fx/schema/thing" })])
+  })
+
+  test("R18 stops at erased and lazy bridges, but follows static value returns and terminates cycles", () => {
+    const root = directed('export { value } from "./bridge"')
+    put(root, "packages/core/src/session/bridge.ts", 'import type { session } from "../session"\nexport const value = 1')
+    expect(found(root)).toEqual([])
+    put(root, leaf, 'export type { Value } from "./bridge"')
+    put(root, "packages/core/src/session/bridge.ts", 'import { session } from "../session"\nexport type Value = typeof session')
+    expect(found(root)).toEqual([])
+    put(root, leaf, 'export const load = () => import("./bridge")')
+    expect(found(root)).toEqual([])
+    put(root, leaf, 'export { value } from "./bridge"')
+    put(root, "packages/core/src/session/bridge.ts", 'export { value } from "./loop"')
+    put(root, "packages/core/src/session/loop.ts", 'export { value } from "./bridge"')
+    expect(found(root)).toEqual([])
+    put(root, "packages/core/src/session/loop.ts", 'export { value } from "./bridge"\nexport { session } from "../session"')
+    expect(found(root)).toEqual([expect.objectContaining({ rule: "R18", file: leaf, specifier: "static:src/session.ts" })])
+    expect(gate(root).code).toBe(1)
+  })
+
+  test("R18 refuses indeterminate loads in a closed leaf and diagnoses them honestly in a consumer", () => {
+    const sources = [
+      'const entry = "../session"; export const load = () => import(entry)',
+      'export const load = () => require("../" + process.env.MODULE)',
+      'const load = require; export const value = load("../session")',
+      'const load = require.bind(null); export const value = load("../session")',
+      'const loads = [require]; export const value = loads[0]("../session")',
+      'export const value = module["require"]("../session")',
+      'export const value = globalThis["require"]("../session")',
+      'import { createRequire as make } from "node:module"; export const value = make(import.meta.url)("../session")',
+      'import { createRequire } from "node:module"; const load = createRequire(import.meta.url); export const value = load("../session")',
+    ]
+    for (const source of sources) {
+      const closed = directed(source, "all", true)
+      const failures = found(closed)
+      expect(failures.length, source).toBeGreaterThan(0)
+      expect(failures.every((item) => item.rule === "R18" && item.file === leaf && item.specifier.startsWith("indeterminate:")), source).toBe(true)
+      expect(gate(closed).code).toBe(1)
+      const consumer = directed(source, "value")
+      expect(found(consumer), source).toEqual([])
+      expect(gate(consumer).code).toBe(0)
+      expect(check(loadWorkspace(consumer), () => true).analysisLimits.length, source).toBeGreaterThan(0)
+    }
+  })
+
+  test("R18 validates source/target identities, supports canonical public targets and never accepts a ledger waiver", () => {
+    const root = directed('import { session } from "../session.js"')
+    const workspace = loadWorkspace(root)
+    workspace.member("core")!.spec.dependencyRules![0]!.forbid = [{ specifier: "@fx/core/session", mode: "all" }]
+    expect(check(workspace, () => true).violations).toEqual([expect.objectContaining({ rule: "R18", file: leaf })])
+    workspace.member("core")!.spec.dependencyRules![0]!.from = ["src/session/"]
+    workspace.member("core")!.spec.dependencyRules![0]!.forbid = [{ path: "src/", mode: "all" }]
+    expect(check(workspace, () => true).violations).toEqual([expect.objectContaining({ rule: "R18", file: leaf })])
+    for (const rule of [
+      { from: ["src/session/missing.ts"], forbid: [{ path: "src/session.ts", mode: "all" }] },
+      { from: ["src/session/leaf.ts"], forbid: [{ path: "../outside.ts", mode: "all" }] },
+      { from: ["src/session/leaf.ts"], forbid: [{ specifier: "@fx/core/missing", mode: "all" }] },
+    ] satisfies DependencyRule[]) {
+      workspace.member("core")!.spec.dependencyRules = [rule]
+      expect(check(workspace, () => true).violations).toEqual([expect.objectContaining({ rule: "R18", file: "script/module-architecture.json" })])
+    }
+    rmSync(path.join(root, "script/boundary-ledger.json"))
+    const seeded = gate(root, "--seed")
+    expect(seeded.code).toBe(1)
+    expect(seeded.report.new.map((item) => item.rule)).toEqual(["R18"])
+    expect(JSON.parse(readFileSync(path.join(root, "script/boundary-ledger.json"), "utf8")).entries).toEqual([])
   })
 })

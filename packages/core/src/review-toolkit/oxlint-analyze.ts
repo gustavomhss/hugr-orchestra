@@ -4,7 +4,8 @@ import { Effect } from "effect"
 import { Probe } from "../research-toolkit/probe/types"
 import { ReviewSarif } from "./sarif"
 import { ReviewPackOxlint } from "./packs/oxlint"
-import { ReviewAnalyze } from "./analyze"
+import type { ReviewAnalyze } from "./analyze"
+import { Failed } from "./analyze-contract"
 import { ReviewEngagementEvidence } from "./engagement-evidence"
 
 /** Native lint runs only against a host-owned projection, never the copied repository's project/config. */
@@ -61,7 +62,7 @@ export const run = Effect.fnUntraced(function* (
     if ("denied" in ran) return { status: "not-run" as const, reason: ran.denied }
     // A changed input/runtime around an actual child cannot be bound to the earlier preparation.
     if (prepared && !(yield* ReviewEngagementEvidence.stable(prepared)))
-      return yield* new ReviewAnalyze.Failed({ reason: ReviewEngagementEvidence.MISMATCH })
+      return yield* new Failed({ reason: ReviewEngagementEvidence.MISMATCH })
     const uri = yield* context.write(`raw/oxlint-${side}.sarif`, ran.outcome.stdout.data)
     if (evidence && prepared) yield* evidence.observe({
       phase: "outcome", analysisID: evidence.analysisID, invocationID: prepared.event.invocationID,

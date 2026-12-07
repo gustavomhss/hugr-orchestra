@@ -1,6 +1,8 @@
 import { afterEach, expect, test } from "bun:test"
 import type { Page } from "@/orchestra/chapters/board/model"
-import { createComponent, createStore, render } from "./lean-dom.test-helper"
+import { createComponent } from "solid-js"
+import { createStore } from "solid-js/store"
+import { render } from "solid-js/web"
 import { solidDom } from "./solid-dom"
 
 const { IssueDiscussion }: typeof import("@/orchestra/chapters/board/discussion") = await import(

@@ -1,0 +1,249 @@
+{
+  "verdict": "STATIC_PRESERVATION_PASS; merge qualification remains separate",
+  "product": {
+    "sha": "f766a88f64253e20adce47362723ea856af7228b",
+    "tree": "d368b11365030f902e4f2b539d930b8ce748696a"
+  },
+  "carryForwardFrom": {
+    "product": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+    "receipt": "/workspace/scratch/6f6d7255f462/modular-final-static-review-f7c70ab3.json",
+    "receiptSha256": "7e4bd0fbef1ceafba56f9a476b29eb1f861eee1f97f5253256bb7cd69dbb5233",
+    "supportingArtifactsHashVerified": 4
+  },
+  "exactDelta": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "bc7563aea4c29ce12f750f0d4a4890bf06e254f1",
+      "bytes": 88844,
+      "sha256": "8dd40abd50e01cedab306fb493de427d306cf4add77fe6274ba64ec7bc0f9c04",
+      "approvedSourceCommit": "a1d0b80000a34651625236fc37cd4835482d94e7"
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-object-relations.test.ts",
+      "blob": "366175444e7fa4c3e149f404ca293fdeb475290c",
+      "bytes": 9544,
+      "sha256": "00ed52b82829cb949db84c9a818153268e9ae0a929574f70b49df8177cc54ba5",
+      "approvedSourceCommit": "a859d08c4ca5c6c041fd00b0b7a38cefda820a81"
+    },
+    {
+      "path": "packages/core/test/test-omni-control.test.ts",
+      "blob": "51edfac6742888ec8f021f39a11e16b6bec01294",
+      "bytes": 32316,
+      "sha256": "eed17389bd44170dd176dd65d9128f22e7c99f66a7a650faa0d6b6ddf4eb9215",
+      "approvedSourceCommit": "0e50698fe2da8e5092de3013097a6dd96dfbdca1"
+    },
+    {
+      "path": "packages/script/test/omni-cache-scope.test.ts",
+      "blob": "2198e1102115fe67b96ea8960ca7896b6f3b1abc",
+      "bytes": 9777,
+      "sha256": "b12559057e735a01e6ef44cf5eda0483eb49d7383c772e5623d738c556bb88f2",
+      "approvedSourceCommit": "e0e89e183342a922c1d51795e0eceae92bd1034f"
+    }
+  ],
+  "treeProof": {
+    "priorMembers": 22237,
+    "finalMembers": 22237,
+    "unchangedMembers": 22233,
+    "addedOrDeletedMembers": 0,
+    "otherPathModeBlobChanges": 0,
+    "productionChangesSincePriorReview": 0,
+    "contractDelta": "Append-only A7/A8/A9; all earlier frozen bytes retained",
+    "temporaryDriversInDelta": []
+  },
+  "scopeAndAxioms": {
+    "sameK1K4F1F5S1S4ReviewedImplementation": true,
+    "noNewPackagesOrProductionLifetimes": true,
+    "canonicalToolSafetyReferences": 8,
+    "canonicalErrors": 4,
+    "orchestrationWeakSetAndMapSingleOwner": true,
+    "approvalNotInferredFromStaticReview": true
+  },
+  "publicInterfaces": {
+    "packages/core/package.json": {
+      "exactBaselineBytes": true,
+      "blob": "c54948851f2d2faa9637252a90dac376d42b10d3"
+    },
+    "packages/server/package.json": {
+      "exactBaselineBytes": true,
+      "blob": "65c7f94052dd7c94d6f6724a6c4e2d7575ec64d0"
+    },
+    "packages/sdk-next/package.json": {
+      "exactBaselineBytes": true,
+      "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3"
+    },
+    "packages/schema/package.json": {
+      "preservedExistingMappings": 132,
+      "added": {
+        "./board-execution": "./src/board-execution.ts",
+        "./formatter": "./src/formatter.ts",
+        "./maestro-review": "./src/maestro-review.ts"
+      }
+    },
+    "packages/protocol/package.json": {
+      "preservedExistingMappings": 58,
+      "added": {
+        "./groups/formatter": "./src/groups/formatter.ts",
+        "./groups/rag-studio": "./src/groups/rag-studio.ts"
+      }
+    }
+  },
+  "preservationCarriedForward": [
+    {
+      "label": "Core/Server/SDK public manifests",
+      "baselineMembers": 3,
+      "equal": true
+    },
+    {
+      "label": "Schema and Protocol source",
+      "baselineMembers": 194,
+      "equal": true
+    },
+    {
+      "label": "Client including generated source",
+      "baselineMembers": 99,
+      "equal": true
+    },
+    {
+      "label": "native entire subtree",
+      "baselineMembers": 3719,
+      "equal": true
+    },
+    {
+      "label": "database/storage/migrations/SQL",
+      "baselineMembers": 118,
+      "equal": true
+    },
+    {
+      "label": "existing dependency manifests except three reviewed owners",
+      "baselineMembers": 56,
+      "equal": true
+    },
+    {
+      "label": "lockfiles",
+      "baselineMembers": 5,
+      "equal": true
+    },
+    {
+      "label": "all authored SKILL bodies except two approved maintenance locators",
+      "baselineMembers": 394,
+      "equal": true
+    },
+    {
+      "label": "all shipped specialist and Maestro payload files",
+      "baselineMembers": 251,
+      "equal": true
+    }
+  ],
+  "boundaryLedger": {
+    "baselineEntries": 89,
+    "baselineByRule": {
+      "R5": 76,
+      "R7": 13
+    },
+    "finalEntries": 82,
+    "byRule": {
+      "R5": 74,
+      "R7": 8
+    },
+    "added": [],
+    "removedCount": 7,
+    "removedByRule": {
+      "R5": 2,
+      "R7": 5
+    },
+    "removedReaders": [
+      {
+        "rule": "R5",
+        "file": "apps/desktop/src/renderer/i18n/index.ts",
+        "specifier": "../../../../../packages/app-shell/src/i18n/desktop-native"
+      },
+      {
+        "rule": "R5",
+        "file": "apps/desktop/src/renderer/initialization.ts",
+        "specifier": "../../../../packages/app-shell/src/context/server"
+      },
+      {
+        "rule": "R7",
+        "file": "packages/sdk-next/src/orchestra.ts",
+        "specifier": "@orchestra/core/permission/saved"
+      },
+      {
+        "rule": "R7",
+        "file": "packages/server/src/handlers/permission.ts",
+        "specifier": "@orchestra/core/permission/saved"
+      },
+      {
+        "rule": "R7",
+        "file": "packages/server/src/handlers/session.ts",
+        "specifier": "@orchestra/core/session/subagent-models"
+      },
+      {
+        "rule": "R7",
+        "file": "packages/server/src/routes.ts",
+        "specifier": "@orchestra/core/permission/saved"
+      },
+      {
+        "rule": "R7",
+        "file": "packages/server/src/routes.ts",
+        "specifier": "@orchestra/core/session/subagent-models"
+      }
+    ],
+    "blob": "1d1bf3e04570ce34232f0a591906648152cb65a6",
+    "sha256": "6f7d5f693ae74bf1487a00695036cea128e3b1f14fa1b4d92686c9f9e2e48050",
+    "unchangedSincePriorReview": true
+  },
+  "staticGraphCarryForward": {
+    "basis": "All source/manifests/resolver/registry inputs are byte-identical to the reviewed production graph; changed files are tests excluded by its existing classifier and append-only documentation",
+    "packages": 34,
+    "packageValueScc": [],
+    "coreFileValueSccBefore": [
+      41,
+      13,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "coreFileValueSccAfter": [],
+    "aggregatedCoreDomainScc": [
+      27,
+      2
+    ],
+    "R18Rules": {
+      "core": 16,
+      "app": 4,
+      "desktop": 1
+    },
+    "computedLoadersNotResolved": [
+      "packages/core/src/config/plugin/external.ts",
+      "packages/core/src/plugin/provider/dynamic.ts",
+      "packages/core/src/plugin/provider/sap-ai-core.ts"
+    ],
+    "limits": "Static value-capable imports, reexports and import-equals only; explicit erased type edges, runtime calls, dynamic imports and require calls are excluded from static SCCs. Support/tests and declaration files are excluded by the existing package classifier. Mixed imports count as value-capable syntax; this is not a compiler typecheck, execution trace, lazy-load proof or arbitrary JavaScript analysis. Domain SCCs aggregate distinct files and are not file SCCs. R18 separately checks direct literal dynamic/require/type edges and diagnoses indeterminate loads. Self file/owner edges ignored in SCC."
+  },
+  "policy": {
+    "unchangedFromBaseline": [
+      "AGENTS.md",
+      "script/guards/rules/protected-paths.toml",
+      "godfile-waivers.json",
+      "script/spawn-allowlist.json",
+      "script/test-omni-control.ts"
+    ],
+    "protectedScriptsRequiringAuthorizedReview": [
+      "script/check-module-admission.ts",
+      "script/check-module-boundaries.ts",
+      "script/check-module-dependencies.ts"
+    ],
+    "noApprovalEnvironmentOrPolicyMutationPerformed": true
+  },
+  "remainingRisksAtReview": [
+    "Legacy Atlas E2E remains red; partial remainder and original/default-dev diagnostic do not qualify those nine cases or turn the full run green",
+    "Home navigation ABBA remains pending; earlier measurements do not establish performance equivalence",
+    "Authorized protected-paths review remains required for the three gate scripts; this source review is not approval",
+    "Canonical recovery CI and merge attribution must be evaluated from actual receipts; no new runtime/CI verdict is inferred here"
+  ],
+  "workspaceStateBeforeAfterEqual": true,
+  "execution": "Read-only Git/source/hash comparison only. No tests, planner, typecheck, build, install, formatter or gate executed."
+}

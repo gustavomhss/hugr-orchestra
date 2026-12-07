@@ -3,7 +3,7 @@ import {
   DESKTOP_NATIVE_LOCALES,
   detectDesktopNativeLocale,
   type DesktopNativeLocale,
-} from "../../../../../packages/app-shell/src/i18n/desktop-native"
+} from "@orchestra/app/i18n/desktop-native"
 
 import { dict as desktopEn } from "./en"
 import { dict as desktopZh } from "./zh"

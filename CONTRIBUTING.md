@@ -179,6 +179,30 @@ With that said, you may want to try these methods, as they might work for you.
 
 The [repository map](docs/architecture/source-paths.md) is the current navigation entry. Follow its task-to-owner links for implementation, the [skill catalog](docs/architecture/skills.md) for authored instructions, and [retained evidence](docs/archives/README.md) for historical receipts and recovery copies. Module READMEs describe their public entries and dependency boundaries.
 
+### Adding a feature or module
+
+Start inside the existing owner with a cohesive folder or private leaf. Create another package when it needs an independent public contract, dependency boundary or distribution target.
+
+| What you are adding | Where to start |
+| --- | --- |
+| Executable, application shell or distribution | The owning application in `apps/` |
+| Shared runtime, wire contracts or UI library | The owning library in `packages/` |
+| Product capability | Its existing owner in `modules/`, with storage/API integration in their current owners |
+| Build or repository utility | `packages/script` or the relevant package in `tooling/`; a root CLI delegates when it needs package dependencies |
+| Native implementation | Its registered domain in `native/`, using that domain's toolchain |
+| Shipped skill instructions | The source group named in the [skill catalog](docs/architecture/skills.md) |
+
+For a new package or a boundary change, complete this checklist in the same review:
+
+1. Confirm the owner and consumers. Preserve public identities during extraction; keep private helpers behind the existing facade. Record any required dependency direction in the owning entry of `script/module-architecture.json`.
+2. Register a new package in `script/module-registry.json` and `script/module-architecture.json`, and ensure the root workspace declaration admits its actual path. Declare dependencies in its manifest; change the lock only when dependency declarations require it. Existing CI checks validate those declarations against the lock.
+3. Define explicit public exports and the `full`, `demanded` or `none` policy. `bun run script/explicit-exports.ts <alias> --check` uses the existing policy; `--write` derives mappings for review. A `full` policy also needs its source mapping so a future unconsumed file cannot disappear from the public surface silently.
+4. Write the package README with purpose, consumers, boundaries, assets, lifetime, commands and verification limits. Then use `bun run script/module-readme.ts <alias> --write` for its generated contract block. This command updates an existing README; it does not scaffold a package.
+5. Give automatic tests a real `scripts.test` and an effective Turbo test task. A green neighboring task cannot admit the package. An existing independent native runner uses the descriptor's `testRunner` connection to its actual workflow/job/entry; that connection does not certify all native test files. For tests that execute a producer outside their package, add that producer and other external inputs to the task's cache inputs and prove that changing the producer executes the affected regression.
+6. Qualify the relevant files through `bun run test:ci <alias> <files>` and run the owning package's typecheck in Linux CI. Include the existing boundary, guard, godfile, spawn-import and skill-inventory gates for the composed change. Record the exact candidate and executed selections; preserve historical receipts as history. Changes to public Protocol or Server `HttpApi` also require the Client generation check described above.
+
+For a physical move, preserve package identity and use a reviewed relink map. `bun run script/move-relink.ts --check <map.json>` previews the references; the move itself must exist before `--apply`. Use the current map and helpers above instead of treating historical scaffold exit counts as today's status.
+
 ## Pull Request Expectations
 
 ### General Requirements

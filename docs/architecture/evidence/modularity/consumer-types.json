@@ -1,0 +1,61 @@
+{
+  "snapshot": {
+    "sha": "de204e5d45e930d1aa80f39a465ea883e3565862",
+    "tree": "a2e0e24303a33ae309d2651fb2f13fdec404c1f8",
+    "parent": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+    "productTree": "84c648cd9f413601c8e50e348dc905044bff6a78",
+    "request": {
+      "package": "script",
+      "directory": "packages/script",
+      "runner": "bun",
+      "args": [
+        "./test/modular-type-qualification.test.ts",
+        "--timeout",
+        "1740000"
+      ],
+      "env": {}
+    },
+    "branch": "ci-run-linux-modtypes-consumers-de204e5d",
+    "extraPaths": [
+      "packages/script/test/modular-type-qualification.test.ts"
+    ],
+    "purpose": "Close frozen Core consumer typecheck selection; exact original wrapper except product pins and two-owner list",
+    "status": "triggered after completed exact source verification"
+  },
+  "run": 47730817031,
+  "job": 146339527634,
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47730817031/job/146339527634",
+  "status": "success",
+  "wrapperPassed": 1,
+  "wrapperFailed": 0,
+  "actualCommands": [
+    {
+      "directory": "modules/maestro/coordination",
+      "argv": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "240s",
+        "/home/runner/.bun/bin/bun",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 24907
+    },
+    {
+      "directory": "apps/cli",
+      "argv": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "240s",
+        "/home/runner/.bun/bin/bun",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 45621
+    }
+  ],
+  "wrapperSha256": "93babdba3986c8b12105950e9d0748400b11c558450100b891573547f40b694f",
+  "selectionReason": "These two consumers were explicitly named in the frozen Core contract but absent from the prior nine-owner typecheck selection. This receipt closes that gap without relabeling historical runs."
+}

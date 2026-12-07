@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "verdict": "STATIC_UNION_AND_PRESERVATION_PASS; qualification and protected review remain separate",
+  "candidate": {
+    "sha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+    "tree": "84c648cd9f413601c8e50e348dc905044bff6a78",
+    "parents": [
+      "f766a88f64253e20adce47362723ea856af7228b",
+      "7ca84d9793bbdf990944c702795f2e23c028bc94"
+    ]
+  },
+  "mergeBaseForIncoming": "e1490d9c0f2a6244ee10677322253d672d43861c",
+  "unionProof": {
+    "beforeMembers": 22237,
+    "incomingMembers": 22220,
+    "productMembers": 22242,
+    "incomingPaths": [
+      {
+        "path": ".github/actions/omni-binaries/action.yml",
+        "status": "modified",
+        "entry": {
+          "mode": "100644",
+          "type": "blob",
+          "blob": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234"
+        },
+        "bytes": 4849,
+        "sha256": "ad4be14a00fd32981f1efd11c0a50945499cecf3fd2340aa887035cc15cd2e81"
+      },
+      {
+        "path": ".github/workflows/omni-cache-abi.yml",
+        "status": "added",
+        "entry": {
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5485c6d32ecec03c7ca3c0e4cb452fe72efe41f9"
+        },
+        "bytes": 14809,
+        "sha256": "ffc74d4fc86511c06a47a16d0e472f34e7620bb9d4f271e3baf28e1d5a8592e2"
+      },
+      {
+        "path": ".github/workflows/site-proof-preflight.yml",
+        "status": "added",
+        "entry": {
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d7ebc72b7508e9403cea677087bcf657c63aad72"
+        },
+        "bytes": 3268,
+        "sha256": "8a76c794d37ae61adb728a0995a51aa0a10664b47657f7d98f44d78da9dcf991"
+      },
+      {
+        "path": ".github/workflows/site-task-proof.yml",
+        "status": "modified",
+        "entry": {
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2566c5789b160f45507fe1533e735b10d1d927c3"
+        },
+        "bytes": 3272,
+        "sha256": "9574f1f70e0271ecd81dc586a622b6dda8072837488f655ef6db0028eddb750e"
+      },
+      {
+        "path": "script/site-proof-05-preflight.py",
+        "status": "added",
+        "entry": {
+          "mode": "100644",
+          "type": "blob",
+          "blob": "52524d6bde984b59338ef687a46888351cd24559"
+        },
+        "bytes": 17927,
+        "sha256": "1a667ac82620539d443173bdf3670d8cec3ca771d1d4a680318fd58d57cc438d"
+      },
+      {
+        "path": "script/site-task-proof-05.md",
+        "status": "added",
+        "entry": {
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6d8794b419f1146883000f32639d8c337ed54749"
+        },
+        "bytes": 19392,
+        "sha256": "75719262c9be64b8f961996cbd5c3ad7059b53eb1ee56dcac833d84f5bb5f36e"
+      },
+      {
+        "path": "script/site-task-proof-05.py",
+        "status": "added",
+        "entry": {
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bd34f1a698983dea23ddc2db8a6df08710f6ea02"
+        },
+        "bytes": 24160,
+        "sha256": "9446f970344a73a739088147e540c90edc6632a74d6f371d71a08fa82a93fab8"
+      }
+    ],
+    "intersectionWithOurDelta": 0,
+    "exactUnionByPathModeTypeBlob": true,
+    "unchangedExistingMembers": 22235,
+    "deletedMembers": 0
+  },
+  "identicalOwnerTreesFromF766": {
+    "apps": "c07d15fb60f152fbb16a3d0d3954a7829098ee64",
+    "packages": "301bb2b2e0fed6fa9014fabf7bcad40610b0c34e",
+    "modules": "f993b54de12a674b3cda69553a67fad0eed9aa10",
+    "native": "4011109920cfce0ea9ca7cadea395d7bd8d8ea31",
+    "docs": "7b9222e3f143d0215f6bf8f5f52e492643ec0d11",
+    ".orchestra": "ccc3c08eade18b23cd49b73a5027a8e8f9d5a149"
+  },
+  "carriedStaticClaims": {
+    "sourceReview": "modular-final-static-review-f7c70ab3.json",
+    "closure": "modular-final-preservation-f766a88f.json",
+    "method": "All production TypeScript/JavaScript, registry, resolver, manifests and exported-contract inputs remain byte-identical; no graph or gate was reexecuted. The new incoming scripts are Python/Markdown and CI YAML.",
+    "packageCount": 34,
+    "staticValuePackageSCCs": 0,
+    "coreFileStaticValueSCCs": 0,
+    "domainSCCSizesStillPresent": [
+      27,
+      2
+    ],
+    "boundaryLedger": {
+      "total": 82,
+      "R5": 74,
+      "R7": 8,
+      "added": 0,
+      "removedSince964": {
+        "R5": 2,
+        "R7": 5
+      }
+    },
+    "dependencyRules": 21,
+    "computedLoadersRemainExplicitLimits": 3,
+    "publicInterfacesAndCanonicalOwnership": "carried forward without edits",
+    "historicalAndShippedPayloads": "unchanged via identical owner trees and prior explicit commitments"
+  },
+  "nativePreparationCaveat": {
+    "nativeTree": "4011109920cfce0ea9ca7cadea395d7bd8d8ea31",
+    "omniTree": "359e497ec081c9d270ed0e5a762937c2dbdedcd1",
+    "actionChanged": true,
+    "review": "modular-omni-cache-dev-drift-7ca84d97-review.json",
+    "cache": "v3 includes observed image/glibc and action source; exact restored key may legitimately HIT",
+    "artifact": "same-run producer/consumer path remains unchanged; verify actual producer/key/bytes and origin in new union CI",
+    "notClaimed": "Old preparation receipts or binary bytes are not relabeled to this candidate."
+  },
+  "overviewReview": {
+    "status": "PASS with two precise wording corrections and deliberately pending result placeholders",
+    "requiredWording": [
+      "A9: three tests use one shared fixture missing coverage; only one fixture call site was changed.",
+      "A5: the public client resolves undefined/refuses the result before held headers; rejection is internal and caught."
+    ],
+    "pendingPlaceholders": [
+      "RECOVERY_RESULT",
+      "INTEGRATION_RESULT"
+    ],
+    "typeCoverage": "The nine-owner historical result is retained. Maestro coordination and CLI are being qualified separately; no success inferred from tests.",
+    "protectedReview": "The three changed script/check-*.ts files remain subject to authorized review; no self approval or bypass is supplied."
+  },
+  "ABBAReview": {
+    "receipt": "modular-home-abba-receipt.json",
+    "run": 47728388745,
+    "job": 146331846624,
+    "productB": "f766a88f64253e20adce47362723ea856af7228b",
+    "cases": 36,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "metricsRecomputed": {
+      "all.firstObservedMs": {
+        "medians": {
+          "A1": 199.09999999997672,
+          "B1": 219.29999999998836,
+          "B2": 151.19999999995343,
+          "A2": 212.29999999993015
+        },
+        "B1_vs_A1_percent": 10.145655449529878,
+        "B2_vs_A2_percent": -28.780028261892042
+      },
+      "all.stableObservedMs": {
+        "medians": {
+          "A1": 273.5999999999767,
+          "B1": 272,
+          "B2": 216.59999999997672,
+          "A2": 276.29999999993015
+        },
+        "B1_vs_A1_percent": -0.5847953216289614,
+        "B2_vs_A2_percent": -21.606948968501094
+      }
+    },
+    "interpretation": "Opposite paired first-frame directions do not establish a causal gain, equivalence or latency bound. Later product source equality is not the identity of the builds executed."
+  },
+  "supportingEvidence": {
+    "modular-final-preservation-f766a88f.json": {
+      "bytes": 8661,
+      "sha256": "e15867516d1836d9d120aa4bb155f713911beb2e47b88f809fa2ee09602c44c2"
+    },
+    "modular-final-static-review-f7c70ab3.json": {
+      "bytes": 11182,
+      "sha256": "7e4bd0fbef1ceafba56f9a476b29eb1f861eee1f97f5253256bb7cd69dbb5233"
+    },
+    "modular-omni-cache-dev-drift-7ca84d97-review.json": {
+      "bytes": 3884,
+      "sha256": "e5bf0e07c6ccdde8c0dae4bc1e66e459c345a8922e74877e5388b4c666e1684a"
+    },
+    "modular-home-abba-receipt.json": {
+      "bytes": 33364,
+      "sha256": "a43256256f39ac3f75e8ba50334e15077eb3c9a37e7a260a5fa7e193b9360fd0"
+    },
+    "modular-qualification-overview-draft.md": {
+      "bytes": 14754,
+      "sha256": "6dc8b707cc9efc5ce27cc74f70c459ca13ba1ac443a73940cd9aa835e5e3c4e0"
+    },
+    "modularity-evidence-a6-a9-draft.md": {
+      "bytes": 7293,
+      "sha256": "e762781c4149e75f6c27d9f5aff735efdcceff45015787e3b96c6a8b0b75697a"
+    },
+    "modularity-evidence-a6-a9-draft.json": {
+      "bytes": 18614,
+      "sha256": "ecf4699d0b0392fe5bc9dde24717ba3852d184c9ed324aafecdcdc180165a6f7"
+    }
+  },
+  "limits": [
+    "Git/source/artifact reads and static comparisons only; no tests, planner, gate, build, install or typecheck executed locally.",
+    "The original full Linux run remains failed; partial recovery cannot replace omitted legacy Atlas coverage.",
+    "The receipt establishes the clean union and preserved contracts, not a new complete CI result or protected-path approval."
+  ],
+  "sourceChanges": false,
+  "publication": false
+}

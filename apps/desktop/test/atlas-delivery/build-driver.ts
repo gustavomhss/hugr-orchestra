@@ -16,6 +16,20 @@ const built = await Bun.build({
   format: "esm",
   packages: "external",
   env: "disable",
+  // Bundle these public data contracts for Node; leave other packages external.
+  plugins: [{
+    name: "atlas-public-data",
+    setup(build) {
+      build.onResolve({
+        filter: /^@orchestra\/(?:core\/backend-toolkit\/manifest|schema\/atlas-screen)$/,
+        namespace: "file",
+      }, (args) => ({
+        path: Bun.resolveSync(args.path, args.importer),
+        namespace: "file",
+        external: false,
+      }))
+    },
+  }],
 })
 for (const diagnostic of built.logs) console.error(diagnostic)
 assert.equal(built.success, true, "The Node driver bundle must succeed")

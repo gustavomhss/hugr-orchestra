@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "recordKind": "reconstructed minimal case receipt from the retained original Playwright HTML report",
+  "run": 47729964943,
+  "job": 146337006674,
+  "artifactId": 16021133372,
+  "zipSha256": "e5b789628bba2d17d300245b24e3cc9ecfa735a0e8be8f2586ff4b3cf2f9893c",
+  "htmlPath": "playwright-report/index.html",
+  "htmlSha256": "db49fa957248db80a5e66003eb5b7fc574c964e962851c608c71de0ea215a74d",
+  "embeddedZipSha256": "c6c9fe0e5d5beda8186a4f098875d2a0954c6230eb0dbb3b7d49cbae60af2b4d",
+  "reportSha256": "a4ed25d8921cccf700f63bc00a7429059727046cf9b516f1cb5848475b0d9d45",
+  "sourceSha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+  "driverSha": "c07eecf95c8e76f688ab03c5e410c91946ad272c",
+  "sourceTree": "84c648cd9f413601c8e50e348dc905044bff6a78",
+  "workers": 1,
+  "stats": {
+    "total": 60,
+    "expected": 60,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "ok": true
+  },
+  "durationMs": 274284.181,
+  "cases": [
+    {
+      "id": "8c8d2eae66cb3b74e9dc-7294c1ba068aff712da8",
+      "file": "e2e/orchestra/compact-navigation.spec.ts",
+      "title": "collapse preserves names, focus, routes, profile and titlebar geometry across reload",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "8c8d2eae66cb3b74e9dc-68914d67833eaa054117",
+      "file": "e2e/orchestra/compact-navigation.spec.ts",
+      "title": "V2 profile card counts agents and shows the branch only when the server reports one",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "8c8d2eae66cb3b74e9dc-f5c4e1fffb4ba4015b49",
+      "file": "e2e/orchestra/compact-navigation.spec.ts",
+      "title": "production builds show no WIP mark on any chapter page",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "8c8d2eae66cb3b74e9dc-c79bc37d90908482b840",
+      "file": "e2e/orchestra/compact-navigation.spec.ts",
+      "title": "Extensions group keeps its choice across reload and opens for the page inside it",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "8c8d2eae66cb3b74e9dc-fcbc880894342f362e9c",
+      "file": "e2e/orchestra/compact-navigation.spec.ts",
+      "title": "Chat says what to do when the local server is not responding",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "8c8d2eae66cb3b74e9dc-06e9dbdf9df5dde7471f",
+      "file": "e2e/orchestra/compact-navigation.spec.ts",
+      "title": "English RTL override preserves compact navigation geometry",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "8c8d2eae66cb3b74e9dc-beffd9d430c55b1dc26f",
+      "file": "e2e/orchestra/compact-navigation.spec.ts",
+      "title": "responsive compact mode restores the choice and leaves mobile navigation available",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-ee66652b6b905642411c",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: dark 1280 canvases, lists and keyboard inspectors remain usable",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-0d01346d23a84c120e1d",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: dark 390 canvases, lists and keyboard inspectors remain usable",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-64218ccfa58c3163844d",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: light 1280 canvases, lists and keyboard inspectors remain usable",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-ee1fb1b93c0221d0d257",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: light 390 canvases, lists and keyboard inspectors remain usable",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-01d418442125f939b54d",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: a template's missing context leads to its field, then phases and a new step can be published",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-738ce9042f2b6c735a8a",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: a new hook invalidates an edited sample and only installs after publishing",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-7259c821c881f86ea989",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: independent view choices survive reload and a dragged node alone changes stored coordinates",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-0c17628d40ce80117ba9",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: List exposes attached context, real checks and phase instructions without changing topology",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-f8653d55ea18f75ef58e",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: Hook List edits the same conditions and approval message shown on Canvas",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f16fade120ef53ab291-11eb596abde712a191d5",
+      "file": "e2e/orchestra/relay-refinement.spec.ts",
+      "title": "relay refinement: only an observed running step animates and reduced motion preserves its readable state",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-94b92c3bc4f305494ddb",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the Apps tab hosts only the Dock and the Tasks tab holds Tasks and Activity, with local panes",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-88783b1bb242e080ffa8",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "switching panes hides and shows the same native tab, and its bounds follow the Dock",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-fa4bf965f3a50fde9d26",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "address drafts survive title events and lazy pane switches; Escape restores the current URL",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-433d2a08ae3523d4b009",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "65 active tasks remain reachable in bounded Tasks and Activity details",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-b64df9c5967776100956",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "Terminal hands one existing PTY renderer between Dock and bottom panel",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-fca775c8d9ee07778b63",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "Docs render MDX as text and preserve a denied read with explicit retry",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-867e54876ba2db7f901d",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "Dock roving tabs follow LTR and RTL with reduced motion",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-cc9485ae026bdf033e33",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "shell tasks and Activity reveal the confirmed originating turn without interrupting the parent",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-657f2afec256c90125ef",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "empty Docs offers the real Files pane; empty Tasks and Activity claim no work",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-1b22ce091c20390afdfb",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "Arabic locale keeps pane order logical and code paths LTR",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-f6b302eee16913a5c177",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the tab menu opens at its trigger (LTR)",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-e9fbef90ba9085aa6327",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the tab menu flips inside the window at its edges (LTR)",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-301d393ae6405c0ef31a",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the tab menu opens at its trigger (RTL)",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-cbfc61f3134e152e14a5",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the tab menu flips inside the window at its edges (RTL)",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-d4eb11090edbe2d655c3",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the tab menu opens at its trigger under the mode switch, in the cockpit and on the Dock page (LTR)",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-a9f177d5d20c753792dc",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the tab menu opens at its trigger under the mode switch, in the cockpit and on the Dock page (RTL)",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ce78f18bb8420c67de86-677ca9c34eea7688ba16",
+      "file": "e2e/orchestra/session-cockpit.spec.ts",
+      "title": "the tab menu roves with the arrow keys, and Tab returns to its trigger",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-a793c628583b95c52694",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "light: Orchestra paints first, then a palette and the scheme toggle recolor it in place",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-29b2a7d25fe9b8ab2b89",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "dark: Orchestra paints first, then a palette and the scheme toggle recolor it in place",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-9556254f5e5bdcef8546",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "a saved graphite palette paints before the app loads",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-16370b0bf9df06a6d52c",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "a saved github palette paints before the app loads",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-fdcccfad367861811e89",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "an unknown or removed palette (monokai) falls back to Orchestra Dark",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-5445018b4a3e41a8ebf3",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "an unknown or removed palette (dracula) falls back to Orchestra Dark",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-c529f66c1acbfa6cfba4",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "an unknown or removed palette (catppuccin) falls back to Orchestra Dark",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "ed5145c0a9ec961564c0-9b9b1b54f15e7fe3ad4f",
+      "file": "e2e/orchestra/theme-first-paint.spec.ts",
+      "title": "an inherited theme from before palettes becomes its palette or Orchestra Dark",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f0d644bafbf84a533f4-f1af92397503a1fc7d7d",
+      "file": "e2e/regression/draft-admission-handoff.spec.ts",
+      "title": "fresh Send admits exactly one first turn before route/tab remount",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f0d644bafbf84a533f4-900c7a3a11c385006b63",
+      "file": "e2e/regression/draft-admission-handoff.spec.ts",
+      "title": "delayed failure keeps draft and retries same Session/message ID",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f0d644bafbf84a533f4-3ed38d3a9f7bf2651361",
+      "file": "e2e/regression/draft-admission-handoff.spec.ts",
+      "title": "new edit during admission moves to the session composer unsent until deliberate next Send",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f0d644bafbf84a533f4-8c9705e841d38712ac33",
+      "file": "e2e/regression/draft-admission-handoff.spec.ts",
+      "title": "closing admitting draft tears down its owner and stays Home on a late creation receipt",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "6f0d644bafbf84a533f4-feb3a99e321f0ab86e37",
+      "file": "e2e/regression/draft-admission-handoff.spec.ts",
+      "title": "server A to B to A remount cannot resurrect late creation; explicit retry adopts it",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "02c58a66a811601a6a62-9442f1241329af8fb6ef",
+      "file": "e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+      "title": "keeps the file-browser sidebar mounted when switching file tabs",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "02c58a66a811601a6a62-1161ea33d46efa39ce83",
+      "file": "e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+      "title": "keeps previous file search results visible while the next search loads",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "80feb17cae87af171774-5d6ddecf4ea528ab77d9",
+      "file": "e2e/regression/open-file-expand-folder.spec.ts",
+      "title": "expands a folder whose path has a trailing Windows separator",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "7891138abc1b636b9f35-7d2273a7eaa4448b2dfc",
+      "file": "e2e/regression/review-tab-switch.spec.ts",
+      "title": "keeps the v2 review pane mounted when switching session tabs in a workspace",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-54278a39a3a39c0ee788",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "projects busy reasoning profile summaries off no reasoning",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-1cadb77f1fbee9b86af1",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "projects busy reasoning profile summaries off reasoning heading",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-d983b4f6f24e1eebec6c",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "projects busy reasoning profile summaries off with visible tool",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-b22e7f7d5fe74898c032",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "projects busy reasoning profile summaries on no content",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-e34ed361cbc5b54a3967",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "projects busy reasoning profile summaries on blank reasoning",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-4301d9c3873c468a4573",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "projects busy reasoning profile summaries on visible reasoning",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-7dddced109f44a9fb53c",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "projects busy reasoning profile summaries on visible tool no reasoning",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "f3d3ba5b9c500aa6475b-761b24cbe82da927b013",
+      "file": "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+      "title": "does not infer reasoning visibility from provider identity",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    },
+    {
+      "id": "2ae2fa0d9d2c84c31dd6-989978b864b63bbd970d",
+      "file": "e2e/regression/terminal-hidden.spec.ts",
+      "title": "unmounts the terminal panel while it is hidden",
+      "status": "passed",
+      "retry": 0,
+      "attempts": 1
+    }
+  ],
+  "readDetailMembers": [
+    {
+      "path": "8c8d2eae66cb3b74e9dc.json",
+      "bytes": 234443,
+      "sha256": "0d395f1016c1fd5f207089f4194af4154d898554bb6d688c071d6b78d71420a2"
+    },
+    {
+      "path": "6f16fade120ef53ab291.json",
+      "bytes": 967679,
+      "sha256": "e4013fa33d6669cadec62e86f5195f156633737ec74505134874d13f362cc34c"
+    },
+    {
+      "path": "ce78f18bb8420c67de86.json",
+      "bytes": 777146,
+      "sha256": "af7db2388ba8c679baffe35d466ced9e81b5a45b1e1ebaa256d2554ca5f0448c"
+    },
+    {
+      "path": "ed5145c0a9ec961564c0.json",
+      "bytes": 217837,
+      "sha256": "a840972d8604821350cbf8fe7677d81257e2b64352dab9cfe89e4bff4800f6fe"
+    },
+    {
+      "path": "6f0d644bafbf84a533f4.json",
+      "bytes": 229318,
+      "sha256": "b6ad5e05d31efc9cb327bf6dc0d2ecd86b4bf1165f2f96425bac21b5d2141fad"
+    },
+    {
+      "path": "02c58a66a811601a6a62.json",
+      "bytes": 51049,
+      "sha256": "93b74599a332dc9ee93cab1c6cedbe400c5b5c05f4d3b0f480400b8bd8468592"
+    },
+    {
+      "path": "80feb17cae87af171774.json",
+      "bytes": 14364,
+      "sha256": "024d02e2332277162c471bd88267b177b39518910a2dba873c5ac4f2ae357608"
+    },
+    {
+      "path": "7891138abc1b636b9f35.json",
+      "bytes": 26180,
+      "sha256": "136faf7bb7e83293796d0ed090486de04f586fbf332dd4d486922550ef3385f6"
+    },
+    {
+      "path": "f3d3ba5b9c500aa6475b.json",
+      "bytes": 71031,
+      "sha256": "74bccabe4eb5579c4cae0276fbd9a46d8971699fe43a213b03b88011d61afa27"
+    },
+    {
+      "path": "2ae2fa0d9d2c84c31dd6.json",
+      "bytes": 12606,
+      "sha256": "b723721cbf27a7e5314c2342b4529eed6eea2fc8bf5b6a402a2cabba3a7cac2c"
+    }
+  ],
+  "fileCounts": {
+    "e2e/orchestra/compact-navigation.spec.ts": 7,
+    "e2e/orchestra/relay-refinement.spec.ts": 10,
+    "e2e/orchestra/session-cockpit.spec.ts": 17,
+    "e2e/orchestra/theme-first-paint.spec.ts": 8,
+    "e2e/regression/draft-admission-handoff.spec.ts": 5,
+    "e2e/regression/file-browser-sidebar-tab-switch.spec.ts": 2,
+    "e2e/regression/open-file-expand-folder.spec.ts": 1,
+    "e2e/regression/review-tab-switch.spec.ts": 1,
+    "e2e/regression/session-timeline-reasoning-projection.spec.ts": 8,
+    "e2e/regression/terminal-hidden.spec.ts": 1
+  },
+  "originalListJsonAvailable": false,
+  "observedOriginalListJsonSha256": "331adf43e4b523ab77ea2c249e4d09f1ad8d4b1bf348d44de94824baa499cfdb",
+  "observedInCIEqualityOfListingAndExecutionIds": true,
+  "independentRetainedReportChecks": "60 unique IDs, one passed retry-0 result each; exact ten eligible files; product and driver identities independently in report metadata.",
+  "limits": [
+    "Original list.json and stability.json files were not retained; this receipt is a reconstruction, not either original file.",
+    "The job remains failed solely on receipt upload. No full-shard/full-Linux-green claim.",
+    "No screenshots or report JavaScript executed or extracted; only HTML and embedded JSON read."
+  ]
+}

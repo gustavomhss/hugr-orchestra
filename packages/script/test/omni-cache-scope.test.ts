@@ -6,6 +6,18 @@ import { fileURLToPath } from "node:url"
 const workflows = path.join(fileURLToPath(new URL("../../../", import.meta.url)), ".github/workflows")
 const modes = new Set<unknown>([undefined, "read", "none"])
 
+type Step = {
+  name?: string
+  uses?: string
+  run?: string
+  shell?: string
+  if?: unknown
+  env?: Record<string, unknown>
+  with?: Record<string, unknown>
+  "working-directory"?: string
+  "continue-on-error"?: unknown
+}
+
 type Workflow = {
   "cache-mode"?: unknown
   on?: Record<string, { inputs?: Record<string, { type?: unknown; default?: unknown }> }>
@@ -13,7 +25,12 @@ type Workflow = {
     "cache-mode"?: unknown
     uses?: string
     with?: Record<string, unknown>
-    steps?: { uses?: string; with?: Record<string, unknown> }[]
+    if?: unknown
+    needs?: unknown
+    defaults?: { run?: { shell?: string } }
+    env?: Record<string, unknown>
+    "continue-on-error"?: unknown
+    steps?: Step[]
   }>
 }
 
@@ -47,20 +64,12 @@ test("artifact builds preserve revision inputs and limit cache mode to read", as
   for (const trigger of ["workflow_call", "workflow_dispatch"]) {
     expect(workflow.on?.[trigger]?.inputs?.ref?.type).toBe("string")
     expect(workflow.on?.[trigger]?.inputs?.ref?.default).toBe("")
+    expect(workflow.on?.[trigger]?.inputs?.pack?.type).toBe("boolean")
+    expect(workflow.on?.[trigger]?.inputs?.pack?.default).toBe(false)
   }
-
-  expect(workflow["cache-mode"]).toBe("read")
-  const jobs = Object.values(workflow.jobs ?? {})
-  expect(jobs.length).toBeGreaterThan(0)
-  for (const job of jobs) expect(modes.has(job["cache-mode"])).toBe(true)
-  const checkouts = Object.values(workflow.jobs ?? {})
-    .flatMap((job) => job.steps ?? [])
-    .filter((step) => step.uses?.startsWith("actions/checkout@"))
-  expect(checkouts.length).toBeGreaterThan(0)
-  for (const checkout of checkouts) {
-    expect(checkout.with?.ref).toBe("${{ inputs.ref || '' }}")
-    expect(checkout.with?.["persist-credentials"]).toBe(false)
-  }
+  expect(workflow.on?.workflow_dispatch?.inputs?.native_qualification?.type).toBe("boolean")
+  expect(workflow.on?.workflow_dispatch?.inputs?.native_qualification?.default).toBe(false)
+  artifactPins(workflow)
 })
 
 test("PR artifact proof passes the event head to the reusable workflow", async () => {
@@ -69,4 +78,103 @@ test("PR artifact proof passes the event head to the reusable workflow", async (
   expect(proof?.uses).toBe("./.github/workflows/omni-artifacts.yml")
   expect(proof?.with?.pack).toBe(true)
   expect(proof?.with?.ref).toBe("${{ github.event.pull_request.head.sha }}")
+})
+
+const mainGuard = "Require an immutable native qualification source"
+const mainPack = "Pack and identify the shared main tarball"
+const buildIdentity = "Identify the native checkout and prepare workload tools"
+const nativeBuild = "Build (${{ matrix.build }})"
+const headCheck = 'test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"'
+
+function artifactStep(steps: Step[], name: string) {
+  const found = steps.filter((step) => step.name === name)
+  expect(found).toHaveLength(1)
+  return found[0]!
+}
+
+function artifactPins(workflow: Workflow) {
+  const jobs = workflow.jobs ?? {}
+  expect(Object.keys(jobs).sort()).toEqual(["build", "canonical-main"])
+  expect(workflow["cache-mode"]).toBe("read")
+  for (const [name, job] of Object.entries(jobs)) {
+    expect(modes.has(job["cache-mode"])).toBe(true)
+    expect(job["continue-on-error"]).toBeUndefined()
+    const checkouts = (job.steps ?? []).filter((step) => step.uses?.startsWith("actions/checkout@"))
+    expect(checkouts).toHaveLength(1)
+    expect(checkouts[0]!.with?.ref).toBe(name === "canonical-main" ? "${{ env.HUGR_PROOF_HEAD }}" : "${{ inputs.ref || '' }}")
+    expect(checkouts[0]!.with?.["persist-credentials"]).toBe(false)
+    expect([checkouts[0]!.if, checkouts[0]!["continue-on-error"]]).toEqual([undefined, undefined])
+    for (const step of job.steps ?? []) expect(step.env?.HUGR_PROOF_HEAD).toBeUndefined()
+  }
+  const main = jobs["canonical-main"]!
+  const build = jobs.build!
+  expect(main.if).toBe("inputs.native_qualification")
+  expect(main.env?.HUGR_PROOF_HEAD).toBe("${{ inputs.ref }}")
+  expect(build.env?.HUGR_PROOF_HEAD).toBe("${{ inputs.native_qualification && inputs.ref || '' }}")
+  expect(build.needs).toBe("canonical-main")
+  expect(build.if).toBe("always() && !cancelled() && (!inputs.native_qualification || needs.canonical-main.result == 'success')")
+  const mainSteps = main.steps ?? []
+  const guard = artifactStep(mainSteps, mainGuard)
+  const pack = artifactStep(mainSteps, mainPack)
+  expect(guard.if).toBeUndefined()
+  expect(guard.shell).toBe("bash")
+  expect(guard.env?.PACK).toBe("${{ inputs.pack }}")
+  expect(guard.run?.trim()).toBe([
+    'if [[ "$PACK" != true || ! "$HUGR_PROOF_HEAD" =~ ^[0-9a-f]{40}$ ]]; then',
+    "  echo '::error::Native qualification needs pack=true and a full lowercase Git SHA in ref.'",
+    "  exit 1",
+    "fi",
+  ].join("\n"))
+  expect(pack.if).toBeUndefined()
+  expect(pack.shell).toBeUndefined()
+  expect(pack["working-directory"]).toBe("native/omni")
+  expect(pack.run?.trim().split("\n")).toEqual([
+    headCheck, "node bindings/node/npm/pack.mjs dist/npm-main --main-only", "sha256sum dist/npm-main/tarballs/*.tgz",
+  ])
+  const mainCheckout = mainSteps.findIndex((step) => step.uses?.startsWith("actions/checkout@"))
+  expect(mainSteps.indexOf(guard)).toBeLessThan(mainCheckout)
+  expect(mainCheckout).toBeLessThan(mainSteps.indexOf(pack))
+  const buildSteps = build.steps ?? []
+  const identify = artifactStep(buildSteps, buildIdentity)
+  const produce = artifactStep(buildSteps, nativeBuild)
+  expect(identify.if).toBe("inputs.native_qualification")
+  expect([identify.shell, build.defaults?.run?.shell]).toEqual([undefined, "bash"])
+  expect(identify.run?.trim().split("\n")[0]).toBe(headCheck)
+  expect(produce.run).toBe("node scripts/build-artifacts.mjs ${{ matrix.id }}")
+  expect(produce.if).toBeUndefined()
+  expect(buildSteps.findIndex((step) => step.uses?.startsWith("actions/checkout@"))).toBeLessThan(buildSteps.indexOf(identify))
+  expect(buildSteps.indexOf(identify)).toBeLessThan(buildSteps.indexOf(produce))
+  for (const step of [guard, pack, identify, produce]) expect(step["continue-on-error"]).toBeUndefined()
+}
+
+test("artifact revision and cache mutations of the real workflow are rejected", async () => {
+  const workflow = YAML.parse(await Bun.file(path.join(workflows, "omni-artifacts.yml")).text()) as Workflow
+  artifactPins(workflow)
+  const mutations: ((copy: Workflow) => void)[] = [
+    (copy) => { copy.jobs!["canonical-main"]!.env!.HUGR_PROOF_HEAD = "${{ github.sha }}" },
+    (copy) => { copy.jobs!.build!.env!.HUGR_PROOF_HEAD = "${{ inputs.ref }}" },
+    (copy) => { copy.jobs!["canonical-main"]!.steps!.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!.ref = "${{ inputs.ref || '' }}" },
+    (copy) => { copy.jobs!.build!.steps!.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!.ref = "${{ env.HUGR_PROOF_HEAD }}" },
+    (copy) => { copy.jobs!["canonical-main"]!.steps = copy.jobs!["canonical-main"]!.steps!.filter((step) => step.name !== mainGuard) },
+    (copy) => { const steps = copy.jobs!["canonical-main"]!.steps!; const guard = artifactStep(steps, mainGuard); steps.splice(steps.indexOf(guard), 1); steps.push(guard) },
+    (copy) => { const guard = artifactStep(copy.jobs!["canonical-main"]!.steps!, mainGuard); guard.run = guard.run!.replace("{40}", "{1,40}") },
+    (copy) => { const pack = artifactStep(copy.jobs!["canonical-main"]!.steps!, mainPack); pack.run = pack.run!.replace(headCheck, "# " + headCheck) },
+    (copy) => { const pack = artifactStep(copy.jobs!["canonical-main"]!.steps!, mainPack); pack.run = pack.run!.replace(headCheck + "\n", "") + headCheck + "\n" },
+    (copy) => { const steps = copy.jobs!.build!.steps!; const identify = artifactStep(steps, buildIdentity); steps.splice(steps.indexOf(identify), 1); steps.push(identify) },
+    (copy) => { artifactStep(copy.jobs!["canonical-main"]!.steps!, mainPack).env = { HUGR_PROOF_HEAD: "${{ github.sha }}" } },
+    (copy) => { artifactStep(copy.jobs!["canonical-main"]!.steps!, mainGuard)["continue-on-error"] = true },
+    (copy) => { artifactStep(copy.jobs!["canonical-main"]!.steps!, mainGuard).if = false },
+    (copy) => { artifactStep(copy.jobs!.build!.steps!, buildIdentity).if = false },
+    (copy) => { copy.jobs!["canonical-main"]!["continue-on-error"] = true },
+    (copy) => { artifactStep(copy.jobs!["canonical-main"]!.steps!, mainPack).shell = "bash {0}" },
+    (copy) => { copy["cache-mode"] = "write" },
+    (copy) => { copy.jobs!.build!["cache-mode"] = "write" },
+    (copy) => { copy.jobs!["canonical-main"]!.steps!.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!["persist-credentials"] = true },
+  ]
+  for (const mutate of mutations) {
+    const copy = structuredClone(workflow)
+    mutate(copy)
+    expect(copy).not.toEqual(workflow)
+    expect(() => artifactPins(copy)).toThrow()
+  }
 })

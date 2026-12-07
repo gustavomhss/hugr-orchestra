@@ -7,12 +7,16 @@ import ts from "typescript"
 
 export type Domain = { kind: string; patterns: string[]; entry?: string; target?: string }
 export type Module = { path: string; kind: "cohesive" | "collection"; entries?: string[]; status?: string; successor?: string }
+export type DependencyTarget = ({ path: string; specifier?: never } | { specifier: string; path?: never }) & { mode: "all" | "value" | "type" }
+export type DependencyRule = { from: string[]; allow?: DependencyTarget[]; forbid?: DependencyTarget[] }
 export type Package = {
   layer: string; status: "canonical" | "legacy" | "unused"; owner: string; summary: string
   exportsPolicy: "full" | "demanded" | "none"; successor?: string; live?: string; entries?: string[]
   assetWildcards?: string[]; sourceWildcards?: Record<string, string>; browserSafe?: string[]; platformLibrary?: boolean; aliases?: Record<string, string>
   // Specifier prefixes ("effect", "bun:") the package may import, and every runtime dependency must match. Absent means unrestricted.
   importAllow?: string[]
+  testRunner?: { workflow: string; job: string; entry: string }
+  dependencyRules?: DependencyRule[]
   modules?: Module[]; domains?: Record<string, Domain>
 }
 export type Legacy = {
@@ -29,7 +33,7 @@ export type Architecture = {
 type Dependencies = Record<string, string>
 export type Manifest = {
   name?: string; main?: string; exports?: unknown; dependencies?: Dependencies; devDependencies?: Dependencies
-  peerDependencies?: Dependencies; optionalDependencies?: Dependencies; imports?: unknown
+  peerDependencies?: Dependencies; optionalDependencies?: Dependencies; imports?: unknown; scripts?: Record<string, unknown>
 }
 export type Member = { alias: string; name: string; path: string; spec: Package; manifest: Manifest; manifestText: string }
 export type Workspace = ReturnType<typeof loadWorkspace>
@@ -118,6 +122,42 @@ function pickTarget(value: unknown): string | undefined {
     .find((target) => target !== undefined)
 }
 
+/** Pure full-policy derivation, shared by the export producer and the boundary gate. Explicit mappings win. */
+export function fullSourceExports(workspace: Workspace, member: Member) {
+  if (member.spec.exportsPolicy !== "full") return []
+  const old = exportsObject(member.manifest.exports)
+  const before = { ...(member.spec.sourceWildcards ?? {}), ...old }
+  const assets = new Set(member.spec.assetWildcards ?? [])
+  const code = new Set(Object.keys(before).filter((key) => key.includes("*") && !assets.has(key)))
+  const fail = () => { throw new Error(`EXPORTS_FULL_SOURCE_INVALID:${member.alias}`) }
+  if (code.size === 0) fail()
+  for (const key of code) {
+    const target = resolveExport({ [key]: before[key] }, key.replace("*", "\0"))?.target
+    const safe = (value: string) => value.startsWith("./") && !/[\\\x01-\x1f\x7f]/.test(value) && !value.slice(2).split("/").some((part) => !part || part === "." || part === "..")
+    if (!safe(key) || key.includes("\0") || key.split("*").length !== 2 || !target || !safe(target) || target.split("\0").length !== 2) fail()
+  }
+  const tracked = new Set(workspace.files)
+  const candidates = [...new Set([...code].flatMap((key) => inverse(workspace, member.path, key, before[key])))].sort()
+  if (candidates.length === 0) fail()
+  return candidates.flatMap((key) => {
+    const hit = resolveExport(before, key)
+    return hit && code.has(hit.key) && tracked.has(path.posix.join(member.path, hit.target)) ? [{ key, target: hit.target }] : []
+  })
+}
+
+function inverse(workspace: Workspace, packagePath: string, key: string, value: unknown) {
+  // A NUL placeholder for the wildcard shows where the matched text lands in the target.
+  const target = resolveExport({ [key]: value }, key.replace("*", "\0"))?.target
+  if (!target) return []
+  const head = target.slice(0, target.indexOf("\0"))
+  const tail = target.slice(target.indexOf("\0") + 1)
+  const prefix = path.posix.join(packagePath, head)
+  const star = key.indexOf("*")
+  return workspace.files
+    .filter((file) => file.startsWith(prefix) && file.endsWith(tail) && !file.endsWith(".d.ts") && !isTestFile(file.slice(packagePath.length + 1)))
+    .map((file) => `${key.slice(0, star)}${file.slice(prefix.length, file.length - tail.length)}${key.slice(star + 1)}`)
+}
+
 /** Domain ids that own a package-relative file: exact file beats `dir/name*` beats the longest `dir/`. */
 export function ownerOf(file: string, domains: Record<string, Domain>) {
   const hits = Object.entries(domains).flatMap(([id, domain]) =>
@@ -136,6 +176,7 @@ export function patternRank(pattern: string, file: string) {
 }
 
 export type Specifier = { specifier: string; kind: string; typeOnly: boolean; start: number; end: number; unsupported: boolean }
+export type IndeterminateModule = { kind: string; start: number; text: string }
 
 /**
  * Every module specifier in an import or resolution position, plus `/// <reference>` directives and a leading
@@ -145,6 +186,19 @@ export type Specifier = { specifier: string; kind: string; typeOnly: boolean; st
 export function specifiersOf(file: string, text: string) {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, false, scriptKind(file))
   const found: Specifier[] = []
+  const indeterminate: IndeterminateModule[] = []
+  const factories = new Set(["createRequire"])
+  const namespaces = new Set<string>()
+  for (const node of source.statements) {
+    if (!ts.isImportDeclaration(node) || !ts.isStringLiteralLike(node.moduleSpecifier) || !["node:module", "module"].includes(node.moduleSpecifier.text)) continue
+    const bindings = node.importClause?.namedBindings
+    if (bindings && ts.isNamespaceImport(bindings)) namespaces.add(bindings.name.text)
+    if (bindings && ts.isNamedImports(bindings)) for (const item of bindings.elements)
+      if ((item.propertyName ?? item.name).text === "createRequire") factories.add(item.name.text)
+  }
+  const unknown = (node: ts.Node | undefined, kind: string) => indeterminate.push({ kind, start: node?.getStart(source) ?? 0, text: node?.getText(source).slice(0, 120) ?? "<missing target>" })
+  const factory = (node: ts.Expression) => ts.isIdentifier(node) ? factories.has(node.text) :
+    ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression) && namespaces.has(node.expression.text) && node.name.text === "createRequire"
   const errors = ((source as ts.SourceFile & { parseDiagnostics?: readonly ts.Diagnostic[] }).parseDiagnostics ?? []).map(
     (diagnostic) => `${ts.flattenDiagnosticMessageText(diagnostic.messageText, " ")} at offset ${diagnostic.start ?? 0}`,
   )
@@ -161,8 +215,23 @@ export function specifiersOf(file: string, text: string) {
   const add = (node: ts.Node | undefined, kind: string, typeOnly: boolean, unsupported = false) => {
     if (node && ts.isStringLiteralLike(node))
       found.push({ specifier: node.text, kind, typeOnly, start: node.getStart(source) + 1, end: node.getEnd() - 1, unsupported })
+    else if (["dynamic", "require", "resolve", "glob"].includes(kind)) unknown(node, kind)
   }
-  const visit = (node: ts.Node): void => {
+  const visit = (node: ts.Node, parent?: ts.Node, grandparent?: ts.Node): void => {
+    if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression) && ["module", "globalThis"].includes(node.expression.text) &&
+      ts.isStringLiteralLike(node.argumentExpression) && node.argumentExpression.text === "require") unknown(node, "loader-alias")
+    if (ts.isIdentifier(node) && node.text === "require") {
+      const call = parent && ts.isCallExpression(parent) && parent.expression === node
+      const resolve = parent && ts.isPropertyAccessExpression(parent) && parent.expression === node && parent.name.text === "resolve" &&
+        grandparent && ts.isCallExpression(grandparent) && grandparent.expression === parent
+      const binding = parent && ts.isVariableDeclaration(parent) && parent.name === node
+      if (!call && !resolve && !binding) unknown(node, "loader-alias")
+    }
+    if (ts.isVariableDeclaration(node) && node.initializer) {
+      const value = node.initializer
+      if ((ts.isIdentifier(value) && factories.has(value.text)) ||
+        (ts.isCallExpression(value) && factory(value.expression) && (!ts.isIdentifier(node.name) || node.name.text !== "require"))) unknown(value, "loader-alias")
+    }
     if (ts.isImportDeclaration(node)) {
       const clause = node.importClause
       const named = clause?.namedBindings && ts.isNamedImports(clause.namedBindings) ? clause.namedBindings.elements : undefined
@@ -184,6 +253,8 @@ export function specifiersOf(file: string, text: string) {
       const createRequire = (expression: ts.Expression) =>
         ts.isCallExpression(expression) && ts.isIdentifier(expression.expression) && expression.expression.text === "createRequire"
       if (createRequire(callee)) add(node.arguments[0], "require", false)
+      if (ts.isCallExpression(callee) && factory(callee.expression) && !createRequire(callee)) unknown(node, "loader-alias")
+      if (ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression) && callee.expression.text === "module" && callee.name.text === "require") unknown(node, "loader-alias")
       if (
         ts.isPropertyAccessExpression(callee) &&
         callee.name.text === "resolve" &&
@@ -193,13 +264,13 @@ export function specifiersOf(file: string, text: string) {
       if (ts.isPropertyAccessExpression(callee) && callee.name.text === "glob" && ts.isMetaProperty(callee.expression)) {
         const first = node.arguments[0]
         if (first && ts.isArrayLiteralExpression(first)) first.elements.forEach((element) => add(element, "glob", false))
-        add(first, "glob", false)
+        else add(first, "glob", false)
       }
     }
-    ts.forEachChild(node, visit)
+    ts.forEachChild(node, (child) => visit(child, node, parent))
   }
   visit(source)
-  return { found, errors }
+  return { found, errors, indeterminate }
 }
 
 function scriptKind(file: string) {
@@ -264,6 +335,29 @@ export function decodeArchitecture(value: unknown): Architecture {
     ;["entries", "assetWildcards", "browserSafe", "importAllow"].forEach((field) => spec[field] === undefined || strings(spec[field], `packages.${alias}.${field}`))
     if (spec.sourceWildcards !== undefined)
       strings(Object.entries(object(spec.sourceWildcards, `packages.${alias}.sourceWildcards`)).flat(), `packages.${alias}.sourceWildcards`)
+    if (spec.testRunner !== undefined) {
+      const runner = object(spec.testRunner, `packages.${alias}.testRunner`)
+      strings([runner.workflow, runner.job, runner.entry], `packages.${alias}.testRunner`)
+    }
+    if (spec.dependencyRules !== undefined) {
+      const rules = list(spec.dependencyRules, `packages.${alias}.dependencyRules`)
+      if (rules.length === 0) fail(`packages.${alias}.dependencyRules`)
+      rules.forEach((input, index) => {
+        const where = `packages.${alias}.dependencyRules.${index}`
+        const rule = object(input, where)
+        if (strings(rule.from, `${where}.from`).length === 0 || (rule.allow === undefined && rule.forbid === undefined)) fail(where)
+        for (const field of ["allow", "forbid"]) if (rule[field] !== undefined) {
+          const targets = list(rule[field], `${where}.${field}`)
+          if (targets.length === 0) fail(`${where}.${field}`)
+          for (const input of targets) {
+            const target = object(input, `${where}.${field}`)
+            if ((target.path === undefined) === (target.specifier === undefined)) fail(`${where}.${field}`)
+            strings([target.path ?? target.specifier], `${where}.${field}`)
+            oneOf(target.mode, ["all", "value", "type"], `${where}.${field}.mode`)
+          }
+        }
+      })
+    }
     Object.entries(spec.domains === undefined ? {} : object(spec.domains, `packages.${alias}.domains`)).forEach(([id, domain]) =>
       strings(object(domain, `packages.${alias}.domains.${id}`).patterns, `packages.${alias}.domains.${id}.patterns`),
     )
