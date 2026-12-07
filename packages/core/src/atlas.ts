@@ -219,14 +219,17 @@ const index = Effect.fn("AtlasIndex.index")(function* (
 
 // Acquire only the interpreter: the Atlas plan still owns the indexer package, arguments and repository scope.
 const managedNode = Effect.fn("AtlasIndex.managedNode")(function* () {
-  const [{ BackendToolkit }, { BackendToolkitTarget }, { ToolkitRuntime }] = yield* Effect.tryPromise({
-    try: () => Promise.all([import("./backend-toolkit"), import("./backend-toolkit/target"), import("./toolkit/runtime")]),
+  const [{ BackendToolkit }, { BackendToolkitTarget }, { ToolkitRuntime }, { AtlasNodeRuntime }] = yield* Effect.tryPromise({
+    try: () => Promise.all([
+      import("./backend-toolkit"), import("./backend-toolkit/target"), import("./toolkit/runtime"), import("./atlas-node-runtime"),
+    ]),
     catch: (cause) => new Unavailable({ message: `indexer runtime unavailable: ${firstLine(cause)}` }),
   })
-  const host = yield* BackendToolkit.Target
+  const machine = yield* BackendToolkit.Machine
+  const backend = yield* BackendToolkit.Target
+  const host = AtlasNodeRuntime.target(machine, backend)
   if ("unsupported" in host)
     return yield* new Unavailable({ message: `indexer runtime unavailable: unsupported-target:${host.unsupported}` })
-  const machine = yield* BackendToolkit.Machine
   const runtimes = yield* BackendToolkit.Runtimes
   const runtime = runtimes.node
   const floor = BackendToolkitTarget.below(machine, host.target, runtime.floor?.[host.target])

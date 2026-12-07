@@ -5,8 +5,13 @@ import { constants } from "fs"
 import { access, lstat, open, readFile, realpath, stat } from "fs/promises"
 import { Effect, Semaphore } from "effect"
 import { PinnedArtifact } from "../pinned-artifact"
-import { TARGETS, type TargetId } from "../backend-toolkit/target"
+import { BackendToolkitTarget } from "../backend-toolkit/target"
 import { ToolkitInstall } from "./install"
+
+/** Runtime acquisition has its own vocabulary; this does not qualify the backend engines on these hosts. */
+export type TargetId = BackendToolkitTarget.TargetId | "win32-arm64"
+const TARGETS: ReadonlyArray<TargetId> = [...BackendToolkitTarget.TARGETS, "win32-arm64"]
+export type Pin = { readonly artifact: PinnedArtifact.Artifact; readonly executable: string }
 
 /** A pinned private runtime, independent of any capability pack's engine vocabulary. */
 export type Runtime<Id extends string = string> = {
@@ -14,9 +19,7 @@ export type Runtime<Id extends string = string> = {
   readonly version: string
   readonly license: string
   readonly upstream: string
-  readonly targets: Readonly<
-    Partial<Record<TargetId, { readonly artifact: PinnedArtifact.Artifact; readonly executable: string }>>
-  >
+  readonly targets: Readonly<Partial<Record<TargetId, Pin>>>
 }
 
 // Bound distinct runtime installs, including those whose callers stop waiting; hosted engines never hold these permits.
@@ -122,7 +125,7 @@ const validate = (directory: string, relative: string, target: TargetId) => Effe
     if (!resolved || path.isAbsolute(resolved) || resolved.split(path.sep).includes("..")) throw new Error("layout")
     const info = await stat(executable)
     if (!info.isFile() || info.size === 0) throw new Error("layout")
-    await access(executable, constants.R_OK | (target !== "win32-x64" && process.platform !== "win32" ? constants.X_OK : 0))
+    await access(executable, constants.R_OK | (!target.startsWith("win32-") && process.platform !== "win32" ? constants.X_OK : 0))
   },
   catch: () => new PinnedArtifact.Failed({ cause: "layout" }),
 })

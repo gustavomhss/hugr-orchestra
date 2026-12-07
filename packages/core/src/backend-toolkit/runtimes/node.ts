@@ -21,6 +21,20 @@ const unix = (asset: string, integrity: PinnedArtifact.Artifact["integrity"]) =>
   executable: "bin/node",
 })
 
+const windows = (arch: "x64" | "arm64", integrity: PinnedArtifact.Artifact["integrity"]) => ({
+  artifact: {
+    url: `https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-win-${arch}.zip`,
+    integrity,
+    format: "zip" as const,
+    entries: [
+      { from: `node-v${NODE_VERSION}-win-${arch}/node.exe`, to: "node.exe", executable: true },
+      { from: `node-v${NODE_VERSION}-win-${arch}/node_modules`, to: "node_modules" },
+      { from: `node-v${NODE_VERSION}-win-${arch}/LICENSE`, to: "LICENSE" },
+    ],
+  },
+  executable: "node.exe",
+})
+
 export default {
   id: "node",
   version: NODE_VERSION,
@@ -39,18 +53,8 @@ export default {
     "darwin-x64": unix("darwin-x64", "sha256-WOmQIsL/iTlVdsx/1NmM6iS7aAgUddX4i4Ae6HKfsCY="),
     "linux-arm64": unix("linux-arm64", "sha256-ATtZz9KBlwOm9KFKuJH8RvwqTj9bzZLeP7SSm0PjWzA="),
     "linux-x64": unix("linux-x64", "sha256-spSlVuY51kM4gjkg5YZsIcAnQXQtLhUp7hoiXB7JJSo="),
-    "win32-x64": {
-      artifact: {
-        url: `https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-win-x64.zip`,
-        integrity: "sha256-EXe0E3ulrapWNUrkDxCAx0UOiuCc7LR9pFnRxSrJn5c=",
-        format: "zip",
-        entries: [
-          { from: `node-v${NODE_VERSION}-win-x64/node.exe`, to: "node.exe", executable: true },
-          { from: `node-v${NODE_VERSION}-win-x64/node_modules`, to: "node_modules" },
-          { from: `node-v${NODE_VERSION}-win-x64/LICENSE`, to: "LICENSE" },
-        ],
-      },
-      executable: "node.exe",
-    },
+    "win32-x64": windows("x64", "sha256-EXe0E3ulrapWNUrkDxCAx0UOiuCc7LR9pFnRxSrJn5c="),
+    // https://nodejs.org/download/release/v22.23.2/SHASUMS256.txt — native ARM64, not x64 emulation.
+    "win32-arm64": windows("arm64", "sha256-/sAlptoxdX47avhMWhYo6dOEQsqZohYQkdePL8+jXvM="),
   },
 } satisfies Runtime
