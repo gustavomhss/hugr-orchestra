@@ -2544,3 +2544,75 @@ These three bounded contracts are frozen on parent `1eaf0b1b5b0f32c53242ff6512b4
 - `.orchestra/skills/session-core-maintenance/SKILL.md`: `1a21a52b410d9b1feb407bc86bf2637dd3a555f0`
 
 The repository-owned Session maintenance skill update is limited to the three live code locators in A46 and is saved through this Git repository. No personal skill installation or plugin update is requested. Existing frontmatter, operational instructions and commands remain unchanged except those specified locators. Validate the existing repository skill catalogue in Linux Actions.
+
+
+# Deno instalado — segundo recovery: closure CommonJS do adaptador
+
+**Proposta para congelamento. Nenhuma autoria de produto ou nova execução feita nesta revisão.**
+
+## Falha observada e causa
+
+O run [47877425641](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47877425641), job [146832779247](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47877425641/job/146832779247), terminou em failure: 0 pass, 2 fail e 3841 expect calls. O snapshot é 4e25c218bac524862f02d16095403461561058af, árvore 5c8e01f75b45b20ab35852af48738c089eeb60b2, com único pai produto ffd28b6c31da5e4eed3eb1dffe12086f6a98e56d. O workflow confirma sucesso de admissão da fonte, CPU nativa, instalação e extração do Deno, rejeição CLI da versão errada e controle positivo nonce-bound. O passo Run tests falhou. O log integral anterior permanece em baselines/cli-deno-recovery.log.
+
+Ambos os casos chegaram ao Deno nativo 2.9.7, Linux x64, target x86_64-unknown-linux-gnu, com identidade validada. O probe observou fisicamente os dois companions instalados e seus hashes. Falhou na etapa adapter-import com MODULE_NOT_FOUND de ./npm-names.cjs; configured ainda era false. Isso não demonstra sucesso de configure, spawn ou dos controles instalados que vêm depois.
+
+A fonte da fixture lê native/omni/bindings/node/index.js e grava esses bytes como adapter.cjs no diretório temporário próprio. O index.js exige ./npm-names.cjs no topo do módulo. Esse arquivo adjacente não é copiado. A dependência tem 376 bytes, exporta apenas nativePackageName e npmTarballName e não faz import, require, I/O ou spawn. O manifesto do pacote declara index.js e npm-names.cjs no mesmo conjunto de arquivos distribuídos. A closure local CommonJS observada é exatamente esses dois arquivos. Os requires node:fs, node:path e node:crypto são builtins.
+
+O require.resolve de pacote por plataforma só pertence à descoberta automática. configure(paths) continua recebendo addon e supervisor absolutos da instalação real; addonLocation retorna o addon explícito antes da descoberta por pacote ou checkout. Este recovery não muda esse caminho.
+
+## Pins da fonte
+
+Os quatro blobs abaixo foram relidos tanto no snapshot falho quanto no freeze atual 614081bb674a7316b71aafcbde0697fcbde1d7ad e permanecem idênticos.
+
+| Path | Git blob |
+| --- | --- |
+| apps/cli/test/fixture/distribution-native-deno.ts | 060d86d42feb16edbea67b340066928acd6accfc |
+| native/omni/bindings/node/index.js | 78ff156198e7c411b72cb60980def804a538378f |
+| native/omni/bindings/node/npm-names.cjs | 373f3383c583aa9a57076048e5f40187803a59aa |
+| native/omni/bindings/node/package.json | 2846b6b42ef9fe14c5f0218d479c86f5f057c7cc |
+
+Leitores: distribution-native-proof.ts b17f112230b764dd8a5c7ad6dcdc7acf22e44a57 exige exit 0, stderr vazio, oracle instalado e exatamente quatro controles; distribution-native.test.ts 89ba87d6b7ad59ffeb6ca92a2541dfdb1843432e conserva exatamente os dois casos reais curl e npm. Nenhum desses leitores precisa mudar.
+
+## Write set e delta proposto
+
+Único path de produto: apps/cli/test/fixture/distribution-native-deno.ts.
+
+Inserir somente a instrução abaixo imediatamente depois da gravação atual de adapter.cjs, dentro do mesmo bloco protegido pelo cleanup:
+
+~~~ts
+    await writeFile(join(directory, "npm-names.cjs"),
+      await readFile(resolve(import.meta.dirname, "../../../../native/omni/bindings/node/npm-names.cjs")),
+      { flag: "wx" })
+~~~
+
+A fixture passa de 299 para 302 linhas físicas. Nenhum import novo, dependência, reexport, package manifest, ledger, arquivo runtime ou workflow de produto muda. Os bytes dos dois arquivos CommonJS originais não são editados. O nome relativo real continua intacto; não há bundling, transformação do código ou desvio de resolução. A gravação usa wx e o mesmo diretório temporário exclusivo, removido pelo finally existente.
+
+Preservar integralmente adapterSha256 e seu significado atual: hash do index.js canônico. Não apresentá-lo como hash da closure inteira. O recibo de qualificação registra os dois blobs separadamente. O adaptador é uma cópia da fonte canônica do checkout, enquanto addon e supervisor vêm das instalações reais. Não afirmar que o adaptador foi obtido do pacote instalado.
+
+## Invariantes
+
+- Deno executável absoluto e versão 2.9.7, pin de download, identidade Linux x64 nativa e header ELF permanecem obrigatórios.
+- Os dois companions continuam sendo os arquivos reais da instalação curl ou npm, com regular-file, sem symlink, nlink e SHA256 observados.
+- configure recebe somente os caminhos explícitos instalados; nenhuma variável de override, fallback de addon do checkout ou package global.
+- Cada admissão usa processo Deno e cache próprios; flags, timeout, limites de saída, encerramento, PID separado e vazio da árvore de processos permanecem.
+- A rejeição interna de versão errada, as quatro mutações missing/corrupt de addon/supervisor, as admissões positivas antes e depois e a restauração de bytes/modo permanecem byte-idênticas.
+- Sem skip, retry, troca de host, emulação, redução de assertions, mudança de seletor, deadline ou alegação de sucesso retroativo.
+
+## Aceite Actions Linux
+
+Reutilizar o caller Linux x64 já admitido, com snapshot novo filho do produto corrigido e equivalência explícita dos blobs de produto. Separar P e Q, conservar GITHUB_SHA real e verificar o delta permitido do caller. Repinar apenas os identificadores de produto e fontes que o contrato do caller exige; o setup canônico A31 e os controles de versão permanecem.
+
+O seletor continua exatamente ./test/distribution-native.test.ts em apps/cli. Exigir os dois casos completos e os limites existentes:
+
+1. native curl HTTPS/sh install, update and rollback retain complete closures and qualify public launcher — 600000 ms.
+2. native npm pack/registry install, update and downgrade qualify public launcher and retained extracted roots — 900000 ms.
+
+O resultado só fecha a recuperação se os dois casos terminarem pass, sem stderr inesperado, com todos os recibos NATIVE_DENO_COMPANION reais. Cada probe concluído deve incluir o controle de versão e os quatro controles de companions previstos, além das restaurações e o spawn do filho real. Ler todos os recibos efetivamente emitidos: não inferir a quantidade de probes internos a partir de dois títulos de teste.
+
+A falha de provisionamento anterior run 47865467727/job 146790491613 e esta falha de closure continuam registradas. O primeiro admission deste último run retornou antes da rejeição interna de versão, das quatro mutações e das restaurações; esses resultados seguem pendentes. O controle CLI de versão do workflow é uma prova distinta, que já passou.
+
+Conservar o controle Omni nonce-bound e os artifacts reais. Qualificação focada verde não é o aggregate completo nem validação de Mac/Windows. Não executar nada na máquina do usuário.
+
+
+
+Frozen composed parent `340f6f47ecee68ee4b874fabef9aaf5414d703e6`, tree `1f2316d4df785c2c8fe5d4b5ce3b764c1f6dad43`. The four source blobs above were re-read via GitHub MCP at this parent and are identical. Only the three-line copy addition is authorized after this freeze.
