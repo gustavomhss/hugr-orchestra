@@ -1,0 +1,89 @@
+name: modular Server lock generation
+on:
+  push:
+    branches: [server-lock-generation]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      QUAL_PRODUCT_SHA: "2c428c8ad02d8005f998dfcb76d806b571941c2d"
+      QUAL_GENERATION_SHA: "e21c9a5c85cf2934cf6742750a653c17a746d52d"
+      QUAL_GENERATION_TREE: "63b8f81348eb330e523efa8c876d8c1cb44b5929"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.QUAL_GENERATION_SHA }}
+          fetch-depth: 0
+      - name: Admit the manifest-only generation source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$(git rev-parse HEAD)" = "$QUAL_GENERATION_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$QUAL_GENERATION_TREE"
+          test "$(git show -s --format=%P HEAD)" = "$QUAL_PRODUCT_SHA"
+          test "$(git show -s --format=%P "$GITHUB_SHA")" = "$QUAL_GENERATION_SHA"
+          test "$(git diff --name-only "$QUAL_PRODUCT_SHA" HEAD)" = packages/server/package.json
+          test "$(git diff --name-only HEAD "$GITHUB_SHA")" = .github/workflows/modular-server-lock.yml
+          git diff --exit-code
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+          allow-lockfile-update: "true"
+      - name: Require the sole declared workspace edge and canonical lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(bun --version)" = "1.3.14"
+          bun --no-install ./packages/script/src/ci-install-lock.ts
+          mkdir -p "$RUNNER_TEMP/modular-server-lock"
+          bun --eval "$(cat <<'BUN'
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { readFileSync, writeFileSync } from "node:fs"
+          const git = (...args) => {
+            const child = Bun.spawnSync(["git", "--no-replace-objects", ...args], { stdout: "pipe", stderr: "pipe" })
+            assert.equal(child.exitCode, 0, child.stderr.toString())
+            return child.stdout.toString()
+          }
+          const expected = Bun.JSONC.parse(git("show", "HEAD:bun.lock"))
+          const workspace = expected.workspaces["packages/server"]
+          assert.equal(Object.hasOwn(workspace.devDependencies, "@orchestra/script"), false)
+          workspace.devDependencies["@orchestra/script"] = "workspace:*"
+          const bytes = readFileSync("bun.lock")
+          assert.deepEqual(Bun.JSONC.parse(bytes.toString()), expected)
+          assert.equal(git("diff", "--name-only").trim(), "bun.lock")
+          assert.equal(git("diff", "--cached"), "")
+          const sha256 = createHash("sha256").update(bytes).digest("hex")
+          writeFileSync(process.env.RUNNER_TEMP + "/modular-server-lock/bun.lock", bytes)
+          writeFileSync(process.env.RUNNER_TEMP + "/modular-server-lock/generation.json", JSON.stringify({
+            product: process.env.QUAL_PRODUCT_SHA, generationSource: process.env.QUAL_GENERATION_SHA,
+            generationTree: process.env.QUAL_GENERATION_TREE, snapshot: process.env.GITHUB_SHA,
+            bunVersion: Bun.version, nodeVersion: Bun.spawnSync(["node", "--version"]).stdout.toString().trim(),
+            serverManifestBlob: git("rev-parse", "HEAD:packages/server/package.json").trim(),
+            originalLockBlob: git("rev-parse", "HEAD:bun.lock").trim(),
+            generatedLockBlob: git("hash-object", "bun.lock").trim(), generatedLockSha256: sha256,
+            semanticDelta: { workspace: "packages/server", field: "devDependencies", add: { "@orchestra/script": "workspace:*" } }
+          }, null, 2) + "\n")
+          BUN
+          )"
+          git diff -- bun.lock > "$RUNNER_TEMP/modular-server-lock/lock.diff"
+          bun install --frozen-lockfile
+          cmp bun.lock "$RUNNER_TEMP/modular-server-lock/bun.lock"
+          bun install --lockfile-only
+          cmp bun.lock "$RUNNER_TEMP/modular-server-lock/bun.lock"
+          bun --no-install ./packages/script/src/ci-install-lock.ts
+          test "$(git diff --name-only)" = bun.lock
+          git diff --exit-code -- ':(glob)**/package.json' package.json
+          printf 'Canonical frozen install and second lock generation: pass\n' > "$RUNNER_TEMP/modular-server-lock/qualification.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: modular-server-lock
+          path: ${{ runner.temp }}/modular-server-lock
+          if-no-files-found: error
+          retention-days: 7
