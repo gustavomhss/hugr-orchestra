@@ -1276,3 +1276,226 @@ Use the unchanged canonical Core selections `./test/config/agent-file.test.ts`, 
 Run canonical Core and Server `bun typecheck`, full unchanged boundary/spawn/Godfile/guard gates, and the final cold Linux suite on the composed source. Keep first failures and correct actual causes. Focused tests and namespace identity do not prove every platform's installed PTY behavior; final installed Linux evidence remains separately source-bound. No waiver, extra exception or policy relaxation is authorized.
 
 Rollback removes only the two exports, reverses three consumer literals and restores the three exact ledger rows; it requires no data migration.
+
+## A31–A35: Script ownership, producer identity, and native artifact tooling
+
+Status: **frozen before authorship** on 7 December 2026, parent `a4523ac476840a78ab433ea71fb4e5fe8c9e308e`, tree `941237144cfde375ae48abb00275b95ded4ea30c`. A36 remains a separate uncommitted proposal pending A33 policy composition.
+
+Inspection began at `2151f24d88cf43109a96412b7d57f72526062aa0`, tree `a65de47213b7db7b1695c99eb060bc6545b56459`. All original source pins below were independently fetched at that reference. The freeze parent now includes A27 `c4f45a82a95de06a1b8b93896a80ef520e9a3734`, A29 `d81eb6c2d0cbe77674843b4c04225c953bc498eb`, A30 `a4523ac476840a78ab433ea71fb4e5fe8c9e308e`, A26 and the exact concurrent dev `22bdf847e9552c8fcfd722fcc22716de0f396882` changes. Original pins are inspection identities; explicitly named composed pins below govern changed consumers.
+
+These five bounded cohorts retire exactly 13 existing R5 tuples: A31=1, A32=2, A33=4, A34=3, A35=3. No R7 is retired here. Root owns all shared manifests, lock and ledger edits. The published ledger starts this group at 41 entries (33 R5 and eight R7); 28 is the expected result after these five transformations only, subject to actual checker execution and separately reviewed disjoint cohorts. Authors write only the declared source/test/shim/policy mirrors after this committed freeze.
+
+### Common invariants and qualification
+
+- Root entrypoints remain at their current paths. Their invocation grammar, output, exit behavior and repository-root calculations remain exact unless an explicit adjustment is named below. Package ownership moves the implementation, rather than adding a forwarding export around a foreign implementation.
+- Source files preserve every function body, comment, constant, error message and newline except the named import/root-location/policy substitutions and exact CLI extraction. Produce a reversible source map and byte/hash receipt. Existing file modes stay `100644`; new TypeScript files use `100644`.
+- Keep all workflows, bunfig files, package scripts, discovery roots, selected test names, fixtures and test bodies unchanged except the explicitly named A36 reader ownership migration. No focused selector may silently become a broader package run or skip a file.
+- A29's legitimate Core dev dependency on Script precedes A31/A33/A34. A29/A30's exports and A27's shared fixture exports survive every later manifest composition. Public exports are literal subpaths to the real owner, never wildcards added for this work.
+- Run tests, package `bun typecheck`, builds and dependency regeneration only in Linux Actions. No local product executions. Run the actual selected tests through the existing test-ci machinery; preserve its admission, preloads, nonce handling and Omni verdict requirements.
+- Every product snapshot pins source commit/tree separately from any disposable qualification overlay. Receipt fields distinguish selection, discovery, execution, positive/negative results, failures and coverage limits. Preserve a first failed attempt even after recovery.
+- Independent source review precedes the final gate. Every cohort requires the real boundary, spawn-import and guard gates; no new debt, stale ledger record, weaker rule, generic path exclusion or raised size waiver is authorized.
+- CI reader inventory must cover the whole tracked tree for each moved implementation's old path, new path, exported symbol, and any protected metadata key it owns. Categorize executable imports, source-reading validators, selectors/configuration, and frozen historical evidence separately. Do not call a validator historical just because its input is a receipt. Unexpected operational readers or byte-pinned source validators require a specific committed amendment before modifying them.
+- These source reads establish the readers named below. GitHub's search index returned empty results and the full repository recursive-tree request failed, so neither proves global absence. The complete tracked-tree inventory in Actions is a merge gate, not a fabricated claim of already complete scanning.
+- Root reread all four manifests, spawn allowlist and protected-path policy at the actual freeze parent above. The composed manifest blobs are Script `72ee9d95cd1f1277a63b568427c63963b7f10530`, Core `a53e7ac554bf48336a75248c19c72f10be3f84f7`, Server `65c7f94052dd7c94d6f6724a6c4e2d7575ec64d0`, CLI `2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd`. They are composition inputs, not stale replacements for later manifests. Root regenerates a changed dependency lock canonically in Linux, requires frozen installation and then a no-diff regeneration; exports-only changes do not invent lock metadata.
+
+### A31 — Deno hosted setup implementation in Script (1 R5)
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `script/distribution-deno.ts` | `4a9825e3be27a0967c4ffc55f3fab9728754cd0c` |
+| `packages/core/test/distribution-bundle-deno.test.ts` | `6ce00d3283fd0da58c3dcfb455655e33536eeea4` |
+
+#### Exact product write set
+
+1. Add `packages/script/src/distribution-deno.ts`: preserve the root file's library body through the end of `installDistributionDeno`; exclude only the final `import.meta.main` dispatch. Change exactly the checkout ancestor in `admitDistributionDeno` from `path.resolve(import.meta.dirname, "..")` to `path.resolve(import.meta.dirname, "../../..")`, so it still admits the producer checkout, not the caller's cwd.
+2. Replace `script/distribution-deno.ts` with a relative import of the three CLI-used functions from the canonical `.ts` file, an export-all compatibility facade, and the original final three-line dispatch. Do not alter `--admit`, `--verify-version`, default installation or how argv is interpreted.
+3. In `packages/core/test/distribution-bundle-deno.test.ts`, change only the one source literal to `@orchestra/script/distribution-deno`.
+4. Root adds Script export `"./distribution-deno": "./src/distribution-deno.ts"` and removes the exact ledger tuple below. No new dependency or lock delta beyond the existing A29 composition.
+
+The six native asset pins, version, size/stream limits, abort-before-reader-cancel order, path/owner/link checks, host matrix, download receipt and environment publication remain byte-equivalent. This is a Bun library/CLI; no plain-Node execution claim is added.
+
+#### Readers and acceptance
+
+The existing Core Deno suite directly exercises setup admission, HTTP streaming limits/digest failures, cancellation and version validation. Preserve `packages/core/test/distribution-bundle-workflow.test.ts` (after A30) and `.github/workflows/distribution-bundle.yml` as active root-CLI consumers.
+
+Linux Actions selectors: Core `./test/distribution-bundle-deno.test.ts` and `./test/distribution-bundle-workflow.test.ts`; canonical `bun typecheck` from Script and Core. Add a qualification witness invoking the unchanged root CLI for admitted hosted Linux paths and positive/negative version files, so the root wrapper and revised producer checkout calculation execute. Existing network controls remain the Deno test's loopback controls; no new upstream download requirement is invented merely to test import ownership. A full native distribution run, if used by the parent qualification, is recorded independently.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/core/test/distribution-bundle-deno.test.ts` | `../../../script/distribution-deno` |
+
+### A32 — Nix bootstrap libraries in Script (2 R5)
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `nix/scripts/control-ledger.ts` | `57270aa933470c3fd7786cce40af1cd8b1e41e69` |
+| `nix/scripts/workspace-config.ts` | `e6f3f3755d8a0b475706b3821eee4344d5f67c2e` |
+| `packages/script/test/control-ledger.test.ts` | `7991831063b132e6cc1b33f05d4eaa571ae8ca0c` |
+| `packages/script/test/workspace-config.test.ts` | `2e0fae78e3404aba59fce93d6f6f2597713fd767` |
+
+#### Exact product write set
+
+- Add `packages/script/src/control-ledger.ts` as an exact copy of the Nix control-ledger implementation.
+- Add `packages/script/src/workspace-config.ts` with every library function unchanged. Exclude the final CLI block and its now-unused `node:util` parseArgs import only.
+- Replace `nix/scripts/control-ledger.ts` with a relative export-all facade to the canonical `.ts` file. The preinstall facade must not require a workspace alias.
+- Keep `nix/scripts/workspace-config.ts` as the CLI adapter: relative canonical imports/reexports, the original CLI-only Node imports, and its original `import.meta.main` block. Preserve its argv restrictions, source realpath, registry/manifest ownership checks, newline and output.
+- Change one import literal in each named Script test to the corresponding `../src/*.ts` canonical file.
+- Root removes the two exact ledger tuples. No new package export, dependency, lock, Nix manifest or Nix workflow is required.
+
+`workspaceConfig` is pure; `sourceModule` uses Bun.file and is a Bun bootstrap API. Do not claim the entire helper runs under plain Node.
+
+#### Active readers and bootstrap closure
+
+`nix/check-distribution.sh` blob `6256c3936ff1fe82957148185fa7fc3126b7b18c` runs the root Nix CLI before its downstream checks. `nix/scripts/probe-distribution.ts` blob `5c55ab30734758b9d6b789fcf6a61d35688ca31a` imports both original helper paths and parses its own control ledger. `nix/scripts/verify-distribution.ts` blob `dea1c13145a27881c776bc4723668d3e57733723` imports sourceModule. Keep all three untouched.
+
+`nix/node_modules.nix` blob `8e8d8020881ccfa918663c48fca4d2a0b5d1e888` includes the packages source tree and workspace dev dependencies; the new Script files are inside that existing source closure. The real orchestration file is `.github/workflows/nix-distribution.yml` blob `f46f9c6db20067a495eff609e2c544ceb5efe401`. Its owner-held final-batch measure/verify admission is preserved; this amendment does not authorize inventing a measurement identity or broadening that workflow.
+
+Linux Actions selectors: Script `./test/control-ledger.test.ts ./test/workspace-config.test.ts`; Script `bun typecheck` (its existing tsconfig includes the active Nix readers). Execute the existing `bun --bun --no-install nix/scripts/workspace-config.ts --source <actual-checkout> --out <runner-temp-file>` command with no added package installation and inspect the generated source/path identities. Verify the original shims and canonical functions are the same binding, and leave the tests' raw reads of `nix/scripts/probe-distribution.ts` at that path. This proves the helper/bootstrap path; it does not claim a full Nix consumer build.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/script/test/control-ledger.test.ts` | `../../../nix/scripts/control-ledger.ts` |
+| `packages/script/test/workspace-config.test.ts` | `../../../nix/scripts/workspace-config.ts` |
+
+### A33 — Repository policy implementations in Script (4 R5)
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `script/godfile.ts` | `5867f2f37c511155ceeee66a2fa9508d9b132677` |
+| `script/rename-ledger.ts` | `fed1e9bf4afb96b1fd4e28d3f3055d0902a761dc` |
+| `script/module-architecture.ts` | `72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0` |
+| `script/check-module-boundaries.ts` | `27b1bcc6ac49ca77ad445da0e973463025c78539` |
+| `script/check-module-admission.ts` | `35e95143ade227643cb4eaed1ba3b29e7ac953e3` |
+| `script/check-module-dependencies.ts` | `02fb1af6ca0ef46e25fda00dfe001d295ffe73b0` |
+| `packages/core/test/godfile.test.ts` | `babbbf78dd43dac327be39e98a690823efe9954a` |
+| `packages/core/test/rename-guard.test.ts` | `b9bd528cae51beabd5d913ce57dba030ae357f70` |
+| `packages/script/test/module-boundaries.test.ts` | `91adb78f1514a3ab63b9f20687dbd68cb8c8c111` |
+| `script/spawn-allowlist.json` | `532e0a09e7ca43777ec6f9792f9429bb73148348` |
+| `script/guards/rules/protected-paths.toml` | `c8f48c58c20bd1840950df459fd1b131e55597b8` |
+
+#### Exact product write set and closure
+
+Add the following six files under `packages/script/src/`, preserving their basenames:
+
+`godfile.ts`, `rename-ledger.ts`, `module-architecture.ts`, `check-module-boundaries.ts`, `check-module-admission.ts`, `check-module-dependencies.ts`.
+
+Their six original `script/` paths remain compatibility adapters. The four non-CLI libraries use relative export-all facades. Godfile keeps its private parseArgs function and final CLI block at the root, imports the two used canonical functions, and reexports the library; the canonical file contains the original implementation preceding parseArgs. The boundary checker keeps its original CLI block at the root with a canonical run import, a path import and export-all facade; remove that block only from the canonical library. Both root adapters continue to calculate the repository using their existing root-script location. Internal policy-reader imports remain sibling imports in the new common owner.
+
+Only four consumer literals change: Core godfile and rename-guard use `@orchestra/script/godfile` and `@orchestra/script/rename-ledger`; the two imports in Script module-boundaries use `../src/check-module-boundaries` and `../src/module-architecture`. Root adds only those two required public Script exports. Script already declares TypeScript; no dependency or lock change is needed.
+
+Policy metadata has an exact, reviewed ownership migration:
+
+1. In `script/spawn-allowlist.json`, replace the single `script/godfile.ts` key with `packages/script/src/godfile.ts`, preserving its one `child_process` allowance. The old shim no longer imports child_process. All other entries remain exact; no additional capability is granted.
+2. In the canonical rename-ledger's first kept-path expression, retain the original root rename-codemod and Core guard/codemod test cases; replace only the root rename-ledger case with exact `packages/script/src/rename-ledger.ts`. Preserve every protected string, reason, required-path rule and non-owning exemption. The old shim contains no protected old-product payload and receives no new exemption.
+3. In `script/guards/rules/protected-paths.toml`, retain every existing protected path and add the six exact new canonical paths. Do not add a package-wide wildcard, change severity, bypass approval or alter exclusions. Existing guardrail review/approval semantics remain effective for the move.
+
+No edits to `script/module-architecture.json`, registries, Godfile thresholds, waivers, rule algorithms, ledger-growth checks or historical evidence are authorized. Root owns shared ledger and manifest composition.
+
+#### Readers and acceptance
+
+Active root module-architecture callers remain `script/compat-facade.ts` (`823040195602f31aa68ae2622abec30cad4a4cac`), `script/explicit-exports.ts` (`2150cc8ef4f561a153abfc0f3e438fc941d1a59c`), `script/module-readme.ts` (`3751e06303e8044ae6bdaa35005173f00d135857`) and `script/move-relink.ts` (`776013fe1ed193c6a03f495be63ed280769d23fe`); their imports continue through the root facade. Preserve these identities in the qualification reader inventory. No assertion of Node bootstrap compatibility is made: the admission dependency intentionally imports Bun YAML.
+
+Linux Actions selectors: Core `./test/godfile.test.ts ./test/rename-guard.test.ts`; Script `./test/module-boundaries.test.ts`; Script and Core `bun typecheck`. Run the actual root boundary gate with the real merge base, actual root Godfile gate, spawn-import checker and guard self-checks. Capture non-vacuous discovery and the unchanged failure behavior of existing planted defects. Verify the moved capability is admitted exactly once and fails if the exact allowlist key is omitted. Protected destination paths must be positively matched by the same guard rule and cleared through its ordinary approval route.
+
+The moved checker remains above the 500-line target but below the unchanged 750-line hard threshold. This ownership cut is not reported as elimination of every large tooling file.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/core/test/godfile.test.ts` | `../../../script/godfile` |
+| `packages/core/test/rename-guard.test.ts` | `../../../script/rename-ledger` |
+| `packages/script/test/module-boundaries.test.ts` | `../../../script/check-module-boundaries` |
+| `packages/script/test/module-boundaries.test.ts` | `../../../script/module-architecture` |
+
+### A34 — Monolith inventory producer in Script (3 R5)
+
+#### Source pins and A29 composition
+
+| Existing path at inspection reference | Git blob |
+| --- | --- |
+| `script/monolith-inventory.ts` | `1a508ed56a1a9c1a038a815efd3f168a51a641b8` |
+| `packages/core/test/monolith-inventory.test.ts` | `d5b4e844b8f54c22ef7c6bfe267d86f5a5118b1e` |
+| `packages/core/test/monolith-inventory-source.test.ts` | `004f0e1916c52a847d7310f1104a79e1996021d0` |
+| `packages/script/test/module-resolver.test.ts` | `66add638b89b74b890895ae1e1b2abc0104bffa6` |
+
+A29 changes only the fixture import of Script module-resolver first, producing blob `a4195d4abafac6b3e064e15d34ce94a1e3d4a6bf`. A34 must use that composed blob, preserve its A29 change, and then change only the producer import. The earlier `66add638...` blob is historical input, not permission to revert A29.
+
+#### Exact product write set
+
+- Add `packages/script/src/monolith-inventory.ts` with the complete original library body, excluding the final CLI block only. Preserve the producer self-hash expression exactly: it must now hash the actual canonical producer file.
+- Keep `script/monolith-inventory.ts` as a root CLI adapter with the original final block, Node path import, canonical function import and export-all facade. The root CLI's default directory and revision remain exact.
+- Change the two Core test imports to `@orchestra/script/monolith-inventory`, and the Script module-resolver producer import to `../src/monolith-inventory`. Fixtures, test bodies, declaration fingerprints and source-capture modes remain unchanged.
+- Root adds Script export `"./monolith-inventory": "./src/monolith-inventory.ts"` and removes the three exact ledger tuples. No additional dependency or lock delta is required.
+
+#### Provenance acceptance
+
+Linux Actions selectors: Core `./test/monolith-inventory.test.ts ./test/monolith-inventory-source.test.ts`; Script `./test/module-resolver.test.ts`; Script and Core `bun typecheck`.
+
+Execute the root CLI against the actual candidate with an explicitly pinned Git revision and independently compute the SHA-256 of the canonical source bytes. Require the emitted producerHash to equal that digest and not a shim-only digest. Record canonical producer path/blob/hash and root adapter path/blob/hash separately. The existing tests check the producer field's shape, so they alone are insufficient for this provenance acceptance.
+
+Preserve all previously captured producer/source hashes and historical receipts. Audit executable readers for producerHash/path validation before changing or classifying any such reader; no generic docs exemption is authorized. This proposal's root-script/Nix read set found no additional operational producer import, but the whole tracked-tree inventory remains required. The fingerprint, committed-source rejection rules, Git replace suppression and source-drift controls remain byte-equivalent.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/core/test/monolith-inventory-source.test.ts` | `../../../script/monolith-inventory` |
+| `packages/core/test/monolith-inventory.test.ts` | `../../../script/monolith-inventory` |
+| `packages/script/test/module-resolver.test.ts` | `../../../script/monolith-inventory` |
+
+### A35 — Archive/recovery and actual-process ELF tooling in Script (3 R5)
+
+The lead explicitly reserved the ELF helper for this cohort, avoiding overlap with the separate artifact-contract work.
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `script/archive-inventory.ts` | `fbebe3ab34381245627a0889f49db7ebffc3c285` |
+| `script/recovery-bundle.ts` | `62be21abf9f2742f00eec7851e516a7afae1bd37` |
+| `script/recovery-publication.ts` | `39db6701b8cb134fa13e6995c9581e5c03f18a5a` |
+| `apps/cli/script/artifact-elf.ts` | `9e43743d4b70b7854898153740dcc931d13a9b51` |
+| `packages/script/test/archive-inventory.test.ts` | `e6ddba89bc298813229fb470eba9e268746f2cd9` |
+| `packages/script/test/recovery-bundle.test.ts` | `a59b80d77bec7aa5a69846ebbd24d4ede69e761d` |
+
+#### Exact product write set
+
+1. Add `packages/script/src/archive-inventory.ts`: preserve the entire library except the final CLI block; change only the default policy URL from the root sibling to `new URL("../../../script/archive-scopes.json", import.meta.url)`. The policy remains the producer repository's original file, never an untrusted target repository's file.
+2. Add `packages/script/src/recovery-bundle.ts` as an exact copy. Its sibling archive/publication imports already target the two canonical siblings and remain exact.
+3. Add `packages/script/src/recovery-publication.ts`. Preserve all OS-specific no-replace algorithms, fd lifetimes, namespaced Windows strings, Darwin flag, Linux syscall numbers, FFI signatures and error behavior. Replace only the Linux branch's WorkspacePaths-plus-file-URL lookup of the CLI helper with a lazy `await import("./artifact-elf")`; remove the unused Node pathToFileURL import. Do not make this import eager or load Bun FFI in another branch.
+4. Add `packages/script/src/artifact-elf.ts` as an exact byte copy of the 2719-byte CLI helper. It owns one observed-process ELF inspection function, depends only on Node fs/promises and path, and does not import CLI/Core/Schema.
+5. The three original root archive/recovery paths become relative canonical export-all adapters; archive-inventory additionally retains its original CLI argv/output block and canonical function import.
+6. `apps/cli/script/artifact-elf.ts` becomes the compatibility reexport of `artifactLinuxRuntime` from `@orchestra/script/artifact-elf`. Its function identity and error strings remain those of the canonical implementation.
+7. Change only the three Script test import literals: archive test's value import, recovery test's value import, and recovery test's Scope type import, all to `../src/` owners preserving their current extension style.
+8. Root adds Script export `"./artifact-elf": "./src/artifact-elf.ts"` and removes the three exact ledger tuples. CLI already declares Script in devDependencies. No other dependency or lock delta is authorized for this cohort.
+
+The policy `script/archive-scopes.json` blob `a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6` remains byte-for-byte unchanged. No recovered archive content is deleted, rewritten, regenerated, or reported newly qualified. No installed application is exercised or changed by this source migration.
+
+#### Known readers and native bootstrap closure
+
+- `apps/cli/script/artifact-linux.ts` blob `a6e47795ff3dd766d61839d554e0900849e21fe0` statically imports the old CLI helper and feeds its observed library into the real POSIX ABI adapter.
+- `apps/cli/test/artifact-native-lane.test.ts` blob `c604239a166c49b03f11f41d83dc0716dc6c5c3d` lazily imports that same CLI helper on admitted Linux native lanes. It tests running glibc with a foreign musl loader installed and actual musl syscall availability.
+- `script/artifact-native-workspace.mjs` blob `94b2bffe7960109a99c6dc9a17bf60c892c6ec23` already links Script and Core from registry-owned paths before installing external dependencies. The new helper needs only Node builtins, so the existing closure is sufficient.
+- `.github/workflows/artifact-native.yml` blob `d18645ea4a9888998d188ea7012542b1bd310818` uses that bootstrap, an empty Bun config and the guarded native entrypoint. The musl container binds the complete source checkout read-only. Keep this special harness intact.
+- Root recovery consumers continue through their old facades. CI must fail for any remaining canonical Script import or computed-file lookup into CLI.
+
+#### Linux acceptance and limits
+
+Run Script `./test/archive-inventory.test.ts ./test/recovery-bundle.test.ts`, including malformed bundles/manifests, path aliases, output collisions, concurrency and exclusive directory publication. Run Script and CLI `bun typecheck`.
+
+Because these tests supply explicit scopes, add a qualification witness using omitted scopes against the real candidate commit and prove exact identity with the unchanged producer policy. Execute the root archive CLI and root recovery exports against controlled temporary repositories. No operation targets the user's installed workspace.
+
+Run existing native artifact qualification on Linux glibc-with-musl and actual musl, using `./test/artifact-native-lane.test.ts` under its real host/Bun/empty-config admission. Preserve the source-link bootstrap and actual foreign-loader checks; do not run that special file as an ordinary CLI package selector or simulate libc through an environment override. A Linux-only qualification records its actual architecture and does not claim Darwin, Windows or unrun ARM64 coverage. The lead may compose these Linux witnesses with its existing artifact qualification; a generic Script test pass does not replace native resolution evidence.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/script/test/archive-inventory.test.ts` | `../../../script/archive-inventory` |
+| `packages/script/test/recovery-bundle.test.ts` | `../../../script/archive-inventory.ts` |
+| `packages/script/test/recovery-bundle.test.ts` | `../../../script/recovery-bundle.ts` |
+
+### Release order
+
+A31 and A32 may be authored immediately; A33 follows the exact protected-policy migration. A34 preserves the already published A29 fixture import. A35 owns the pure ELF helper and must retain the real glibc/musl qualification. A36 will receive a later freeze that records A33's actual composed policy blob and A27/A30's retained test imports. No A36 implementation is released by this freeze.
