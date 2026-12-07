@@ -3,9 +3,10 @@ import { createStore, reconcile } from "solid-js/store"
 import { modalActive } from "@/utils/modal-active"
 import { nudge, wheelFactor } from "../../../relay/geometry"
 import type { View } from "../../../relay/geometry"
-import { nextExplorerNode } from "./exploration"
+import { compareExplorerIdentity, nextExplorerNode } from "./exploration"
 import { EXPLORER_NODE_WIDTH, fitExplorerView, layoutExplorerNodes, readingExplorerView, zoomExplorerAt } from "./exploration-layout"
 import type { ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
+import { selectExplorerWirePaths } from "./exploration-wire-budget"
 import { elementVerticalScale } from "./workspace-panel-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
 
@@ -42,6 +43,8 @@ export function createExplorerMap(input: {
     camera: { k: 1, x: 0, y: 0 },
     positions: [] as ExplorerPosition[],
     paths: [] as EdgePath[],
+    eligiblePaths: 0,
+    omittedPaths: 0,
     worldWidth: 400,
     worldHeight: 260,
     ready: false,
@@ -426,10 +429,13 @@ export function createExplorerMap(input: {
     }
     const selected = (edge: { id: string; from: string; to: string }) => input.selectedRelation()
       ? edge.id === input.selectedRelation() : edge.from === input.selection() || edge.to === input.selection()
-    const paths = layout.paths.toSorted((a, b) => Number(selected(b)) - Number(selected(a)) || a.id.localeCompare(b.id)).slice(0, 64)
+    const limited = selectExplorerWirePaths(layout.paths, selected, (edge) => edge.id)
+    const paths = limited.rendered
       .map((edge) => ({ id: edge.id, from: edge.from, to: edge.to, path: edge.path, start: edge.start, end: edge.end, selected: selected(edge) }))
       // Retain selected relations within the rendering cap, then paint them over crossings.
-      .sort((a, b) => Number(a.selected) - Number(b.selected) || a.id.localeCompare(b.id))
+      .sort((a, b) => Number(a.selected) - Number(b.selected) || a.id.localeCompare(b.id) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    setView("eligiblePaths", limited.eligible)
+    setView("omittedPaths", limited.omitted)
     setView("paths", reconcile(paths, { key: "id" }))
     if (heights.size < new Set(input.nodes().map((node) => node.id)).size) return
     if (pendingRestore?.camera) {
@@ -587,7 +593,7 @@ export function createExplorerMap(input: {
     }
     const id = event.target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId
     if (!id) return
-    const positions = view.positions.toSorted((a, b) => a.rank - b.rank || a.y - b.y || a.id.localeCompare(b.id))
+    const positions = view.positions.toSorted((a, b) => a.rank - b.rank || a.y - b.y || compareExplorerIdentity(a.id, b.id))
     const next = event.key === "Home" ? positions[0]?.id : event.key === "End" ? positions.at(-1)?.id
       : nextExplorerNode(positions, id, event.key as "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown")
     const button = next ? elements.get(next)?.querySelector<HTMLButtonElement>(".atv-node-select") : undefined

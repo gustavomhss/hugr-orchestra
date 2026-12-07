@@ -52,6 +52,11 @@ export type ExplorerPosition = ExplorerLayoutNode & {
 }
 type Point = { x: number; y: number }
 
+function compareExplorerIdentity(a: string, b: string) {
+  const locale = a.localeCompare(b)
+  return locale || (a < b ? -1 : a > b ? 1 : 0)
+}
+
 // Dependency direction determines columns. Neither viewport width nor inspection
 // participates, so opening a drawer cannot rearrange the graph being read.
 export function layoutExplorerNodes(
@@ -59,11 +64,11 @@ export function layoutExplorerNodes(
   relations: readonly ExplorerLayoutEdge[],
   heights: ReadonlyMap<string, number> = new Map(),
 ) {
-  const nodes = [...new Map(input.map((node) => [node.id, node])).values()].sort((a, b) => a.id.localeCompare(b.id))
+  const nodes = [...new Map(input.map((node) => [node.id, node])).values()].sort((a, b) => compareExplorerIdentity(a.id, b.id))
   const ids = new Set(nodes.map((node) => node.id))
   const edges = [...new Map(relations
     .filter((edge) => edge.relation === "depends-on" && ids.has(edge.from) && ids.has(edge.to))
-    .map((edge) => [edge.id, edge])).values()].sort((a, b) => a.id.localeCompare(b.id))
+    .map((edge) => [edge.id, edge])).values()].sort((a, b) => compareExplorerIdentity(a.id, b.id))
   const adjacent = new Map(nodes.map((node) => [node.id, new Set<string>()]))
   edges.forEach((edge) => {
     adjacent.get(edge.from)!.add(edge.to)
@@ -80,9 +85,9 @@ export function layoutExplorerNodes(
       if (visited.has(id)) continue
       visited.add(id)
       group.push(id)
-      pending.push(...[...adjacent.get(id)!].sort())
+      pending.push(...[...adjacent.get(id)!].sort(compareExplorerIdentity))
     }
-    groups.push(group.sort())
+    groups.push(group.sort(compareExplorerIdentity))
   })
   const nodeById = new Map(nodes.map((node) => [node.id, node]))
   const positions: ExplorerPosition[] = []
@@ -110,7 +115,7 @@ export function layoutExplorerNodes(
     const remaining = incoming.map((set) => set.size)
     while (starts.length) {
       const from = starts.shift()!
-      Array.from(outgoing[from]).sort((a, b) => components[a][0].localeCompare(components[b][0])).forEach((to) => {
+      Array.from(outgoing[from]).sort((a, b) => compareExplorerIdentity(components[a][0], components[b][0])).forEach((to) => {
         rank[to] = Math.max(rank[to], rank[from] + components[from].length)
         remaining[to]--
         if (!remaining[to]) starts.push(to)
@@ -121,6 +126,8 @@ export function layoutExplorerNodes(
     const nodeRanks = new Map(components.flatMap((component, index) => component.map((id, offset) => [id, rank[index] + offset] as const)))
     const routed = links.filter((edge) => nodeRanks.get(edge.to)! !== nodeRanks.get(edge.from)! + 1)
     const arcOrder = new Map(routed.map((edge, index) => [edge.id, index]))
+    const outgoingPorts = new Map(group.map((id) => [id, links.filter((edge) => edge.from === id).map((edge) => edge.id).sort(compareExplorerIdentity)]))
+    const incomingPorts = new Map(group.map((id) => [id, links.filter((edge) => edge.to === id).map((edge) => edge.id).sort(compareExplorerIdentity)]))
     const top = nextY
     const columns = [...new Set(nodeRanks.values())].sort((a, b) => a - b).map((column) => ({
       rank: column,
@@ -133,7 +140,7 @@ export function layoutExplorerNodes(
         const parents = links.filter((edge) => edge.to === id).flatMap((edge) => placed.get(edge.from) ?? [])
         return parents.length ? parents.reduce((sum, node) => sum + node.y + node.height / 2, 0) / parents.length : top + tall / 2
       }
-      const order = [...column.ids].sort((a, b) => averageParent(a) - averageParent(b) || a.localeCompare(b))
+      const order = [...column.ids].sort((a, b) => averageParent(a) - averageParent(b) || compareExplorerIdentity(a, b))
       const columnHeight = order.reduce((sum, id) => sum + height(id), 0) + (order.length - 1) * ROW_GAP
       let y = top + (tall - columnHeight) / 2
       order.forEach((id) => {
@@ -148,7 +155,12 @@ export function layoutExplorerNodes(
     })
     const cards = [...placed.values()]
     const curves = links.map((edge) => {
-      const points = routeExplorerEdge(placed.get(edge.from)!, placed.get(edge.to)!, cards, arcOrder.get(edge.id) ?? 0)
+      const from = placed.get(edge.from)!
+      const to = placed.get(edge.to)!
+      const adjacentRanks = to.rank === from.rank + 1
+      const startOffset = edgePortOffset(from.height, outgoingPorts.get(edge.from) ?? [], edge.id, adjacentRanks)
+      const endOffset = edgePortOffset(to.height, incomingPorts.get(edge.to) ?? [], edge.id, adjacentRanks)
+      const points = routeExplorerEdge(from, to, cards, arcOrder.get(edge.id) ?? 0, startOffset, endOffset)
       return { edge, points, bounds: curveBounds(points) }
     })
     const lift = nextY - Math.min(top, ...curves.map((curve) => curve.bounds.top))
@@ -185,14 +197,31 @@ export function layoutExplorerNodes(
 
   return {
     positions,
-    paths: paths.sort((a, b) => a.id.localeCompare(b.id)),
+    paths: paths.sort((a, b) => compareExplorerIdentity(a.id, b.id)),
     regions,
     width: Math.max(400, ...regions.map((region) => region.x + region.width + MARGIN)),
     height: Math.max(260, ...regions.map((region) => region.y + region.height + MARGIN)),
   }
 }
 
-function routeExplorerEdge(from: ExplorerPosition, to: ExplorerPosition, cards: ExplorerPosition[], order: number): Point[] {
+function edgePortOffset(height: number, ids: readonly string[], id: string, adjacent: boolean) {
+  if (ids.length <= 1) return adjacent ? height / 2 : Math.min(ARC_PORT_OFFSET, height / 2)
+  const margin = Math.min(18, height / 4)
+  const available = Math.max(0, height - margin * 2)
+  const span = Math.min(adjacent ? 72 : 48, available)
+  const start = adjacent ? (height - span) / 2 : margin
+  const index = Math.max(0, ids.indexOf(id))
+  return start + span * index / (ids.length - 1)
+}
+
+function routeExplorerEdge(
+  from: ExplorerPosition,
+  to: ExplorerPosition,
+  cards: ExplorerPosition[],
+  order: number,
+  startOffset: number,
+  endOffset: number,
+): Point[] {
   if (from.id === to.id) {
     const start = { x: from.x + from.width, y: from.y + ARC_PORT_OFFSET }
     const end = { x: start.x, y: from.y + from.height - ARC_PORT_OFFSET }
@@ -200,30 +229,31 @@ function routeExplorerEdge(from: ExplorerPosition, to: ExplorerPosition, cards: 
     const bend = Math.min(24, from.height / 6)
     return [start, { x: start.x + reach, y: start.y - bend }, { x: end.x + reach, y: end.y + bend }, end]
   }
+  const forward = to.x > from.x
+  const start = { x: from.x + (forward ? from.width : 0), y: from.y + startOffset }
+  const end = { x: to.x + (forward ? 0 : to.width), y: to.y + endOffset }
   if (to.rank === from.rank + 1) {
-    const start = { x: from.x + from.width, y: from.y + from.height / 2 }
-    const end = { x: to.x, y: to.y + to.height / 2 }
     const middle = (start.x + end.x) / 2
     return [start, { x: middle, y: start.y }, { x: middle, y: end.y }, end]
   }
-  const forward = to.x > from.x
-  const start = { x: from.x + (forward ? from.width : 0), y: from.y + ARC_PORT_OFFSET }
-  const end = { x: to.x + (forward ? 0 : to.width), y: to.y + ARC_PORT_OFFSET }
   const span = end.x - start.x
   const left = Math.min(start.x, end.x)
   const right = Math.max(start.x, end.x)
   // x(t) is linear and y(t) = lerp(start.y, end.y, t) - 4*rise*t*(1-t).
-  // Its convex y profile stays above an intervening card when both ends of
-  // that card's expanded x interval clear the top. Endpoint columns are outside
-  // the open x interval, including every card stacked above either endpoint.
-  const rise = Math.max(
-    64, Math.abs(span) * 0.24 + order * DETOUR_GAP, Math.abs(end.y - start.y) / 4 + 16,
+  // Obstacle clearance establishes the base arch. Direction and a bounded lane
+  // offset are added afterwards, so reciprocal paths cannot collapse when an
+  // obstacle dominates both calculations.
+  const baseRise = Math.max(
+    64, Math.abs(span) * 0.24, Math.abs(end.y - start.y) / 4 + 16,
     ...cards.filter((node) => node.id !== from.id && node.id !== to.id && node.x < right && node.x + node.width > left)
       .flatMap((node) => [node.x - DETOUR_CLEARANCE, node.x + node.width + DETOUR_CLEARANCE].map((x) => {
         const t = (x - start.x) / span
         return (start.y + (end.y - start.y) * t - node.y + DETOUR_CLEARANCE) / (4 * t * (1 - t))
       })),
   )
+  const directionLane = compareExplorerIdentity(from.id, to.id) > 0 ? DETOUR_GAP * 2 : 0
+  const lane = directionLane + Math.min(order, 8) * 2
+  const rise = baseRise + lane
   return [start, { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 - rise * 2 }, end]
 }
 
@@ -256,7 +286,7 @@ function curveBounds(points: Point[]) {
 }
 
 function stronglyConnected(ids: readonly string[], edges: readonly ExplorerLayoutEdge[]) {
-  const adjacent = new Map(ids.map((id) => [id, edges.filter((edge) => edge.from === id).map((edge) => edge.to).sort()]))
+  const adjacent = new Map(ids.map((id) => [id, edges.filter((edge) => edge.from === id).map((edge) => edge.to).sort(compareExplorerIdentity)]))
   const indexes = new Map<string, number>()
   const low = new Map<string, number>()
   const stack: string[] = []
@@ -284,8 +314,8 @@ function stronglyConnected(ids: readonly string[], edges: readonly ExplorerLayou
       component.push(next)
       if (next === id) break
     }
-    components.push(component.sort())
+    components.push(component.sort(compareExplorerIdentity))
   }
   ids.forEach((id) => { if (!indexes.has(id)) visit(id) })
-  return components.sort((a, b) => a[0].localeCompare(b[0]))
+  return components.sort((a, b) => compareExplorerIdentity(a[0], b[0]))
 }

@@ -4,7 +4,7 @@ import { Icon } from "../kit/chips"
 import { NodeKind, nodeIcon } from "./read-context"
 import type { AtlasExplorerNode, AtlasOwnerDeclaration } from "./types"
 import type { ExplorerDetailLevel } from "./exploration"
-import { explorerWireStyle } from "./exploration-wire"
+import { explorerWireStyle, type ExplorerWireStyle } from "./exploration-wire"
 import { ExplorerWireSwatch } from "./explorer-wire-swatch"
 
 export type ExplorerNodePort = { x: number; y: number; outgoing: boolean }
@@ -29,6 +29,7 @@ export function ExplorerNodeCard(props: {
   detailLevel?: ExplorerDetailLevel
   presentation?: "map" | "list"
   origin?: boolean
+  wireStyle?: ExplorerWireStyle
   ports?: readonly ExplorerNodePort[]
   owners?: readonly AtlasOwnerDeclaration[]
   onSelect: (id: string) => void
@@ -38,7 +39,7 @@ export function ExplorerNodeCard(props: {
 }) {
   const language = useLanguage()
   const spatial = () => props.presentation === "map"
-  const signature = createMemo(() => explorerWireStyle(props.node.id))
+  const signature = createMemo(() => props.wireStyle ?? explorerWireStyle(props.node.id))
   const path = () => {
     if (props.showPath) return props.node.path || props.node.id
     const relative = relativePath(props.node.path || props.node.id, props.scopePath)
@@ -57,6 +58,7 @@ export function ExplorerNodeCard(props: {
       data-node-presentation={props.presentation ?? "map"}
       data-path-required={props.showPath ? "true" : undefined}
       data-node-interaction="inspect"
+      data-wire-collision={signature().collision ? "true" : undefined}
       style={{ "--atmap-origin-stroke": `var(--atmap-wire-${signature().tone})` }}
       ref={props.register}
     >
@@ -124,7 +126,7 @@ export function ExplorerNodeCard(props: {
         </Show>
         <span class="atv-node-meta">
           <Show when={spatial() && props.origin}>
-            <ExplorerWireSwatch origin={props.node.id} />
+            <ExplorerWireSwatch origin={props.node.id} signature={signature()} />
           </Show>
           <NodeKind node={props.node} />
           <Show when={(props.node.factCount ?? 0) > 0}>
