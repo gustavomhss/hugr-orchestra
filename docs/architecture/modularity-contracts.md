@@ -1541,3 +1541,371 @@ Only the existing A26 spec may change for the two named corrections and this CSS
 - atlas.css: bb6cafbb6869450884e83f06f69026dbfa5948d1
 
 All read through GitHub MCP at exact refs. Local work is static text/hash only.
+
+# A37–A42 — Desktop/App/UI ownership and public Node bootstrap
+
+**Status: frozen for source authorship by this commit.** Independent source review and scoped Linux Actions qualification remain required before integration. The proposal audit ran no project code; all project execution for these amendments is Linux GitHub Actions only.
+
+## Baseline, ownership and source evidence
+
+Repository: gustavomhss/hugr-orchestra. Product baseline: e269fcfce8e58a49b215470b30b8a56d2817d79a, tree 6a80d44dffd27ec90890c75172b406b42e9d04f0. Effective freeze parent: 9121d8ac1abdf451b67a394b5d0da0be481ea56f, tree e319cc15debf8ecf9507d30686c187c6829c1957. The readback preserves the approved A29/A30 Script exports and incoming dev Atlas changes. The Script manifest pin below is the composed current source; other pinned originals remain unchanged. Later approved cohorts may compose; verify pertinent blobs and preserve their deltas.
+
+This slice has **10 R5 entries**. Storybook Platform is already A25 and is excluded. The parent owns ledger, registry, final documentation, publication and qualification. No new exception, historical receipt rewrite, unrelated Atlas/startup change or Session/timeline production change is authorized.
+
+| Amendment | Responsibility | R5 |
+| --- | --- | ---: |
+| A37 | Existing theme, synchronous English dictionary and lazy health leaves | 3 |
+| A38 | App-owned Janitor host type | 1 |
+| A39 | App-owned browser deep-link ingress | 1 |
+| A40 | UI-owned lazy AAC registry | 1 |
+| A41 | Desktop/Session UI/packaging test ownership with complete CI discovery | 3 |
+| A42 | Generated public Node bootstrap preserving the canonical validators | 1 |
+
+Author separately. App/UI/Script manifests, test.yml and A36's Core scope-reader guard are deliberate composition points; the parent applies the union of approved additions without replacing another cohort. These amendments add no dependencies and authorize no bun.lock edit.
+
+Applicable AGENTS: root 643ec9f8f960895b2e3294f7f2cc25db6f8488e4; Desktop 5040a3d090c75ff05ab0aab956b7efbbe0c1f6df; App a9ed3dc797d2756089a032e75bc0ab77256b3a03; UI 73b12de4d7cea0029707d89edff72c14575498cc; Session UI 678ae1bf90d8466fc47859eb01678d9e31586133; App E2E 2e24eecc8ccea104922263bf6c7ccc8e93da24ec. Relevant ancestor/subdirectory checks found no further instructions. Preserve copy, reactive lifetime, lazy loading, cleanup and type identity. No import aliases, star imports, any or casts hiding incompatibility. E2E uses the existing setup and observable user actions, with no fixed waits or action retries. Official Playwright best-practice/actionability/assertion guidance was read.
+
+### Immutable source pins
+
+The static audit artifact desktop-app-ui/source-pins.json retains 48 MCP-fetched originals; all 48 local copies match their Git blobs. desktop-app-ui/new-paths.json confirms every proposed new file absent at baseline. These are source receipts, not execution results. The added Core scope-reader guard was read in full; packages/core/AGENTS.md and packages/core/test/AGENTS.md are absent at this baseline, so the root instructions govern that added path.
+
+| Original path | Git blob |
+| --- | --- |
+| apps/desktop/src/main/windows.ts | e7f2cd787ea82e5303330e51aa2547e3295a12d8 |
+| apps/desktop/src/renderer/index.tsx | 8c3259428de41e052754e51072814f3ca0565288 |
+| apps/desktop/src/preload/types.ts | 15ce5afaab8c7a1b9f4b601696626561d3126c92 |
+| apps/desktop/src/renderer/deep-links.ts | 60d1808cb2d05ab91cecae617fcf60187881a0f2 |
+| apps/desktop/src/renderer/webview-zoom.ts | 2104b8a7a5491c2f55d147f65fd2bdf5d8516770 |
+| apps/desktop/electron.vite.config.ts | 5c61f4ea3d203e0e289118d2b792137de9bfa584 |
+| apps/desktop/package.json | cc33508d17701e3c5d68589c5cb6f976bde4329e |
+| apps/desktop/bunfig.toml | 9db8dab519e74879c062095c86128dbcd9b27aea |
+| apps/desktop/scripts/resource-paths.ts | 0f7fdda3d1000df99a651c0c54fcecdab36ceb64 |
+| packages/app-shell/package.json | 5da1c15d60f305e0257c228cf360737a458a5531 |
+| packages/app-shell/src/i18n/en.ts | 18014a2186274a4f3b70321f2a0e9fc30d19f6a2 |
+| packages/app-shell/src/utils/server-health.ts | 60674c1e23e0515529194921520e9882cb2f5c61 |
+| packages/app-shell/src/utils/sound.ts | 78e5a0c565e0ad96540e8d37328a4cffdcedc693 |
+| packages/app-shell/test-browser/deep-link-ingress.test.ts | 33059698ea626e52c44e3ddc11e389c9c662e281 |
+| packages/app-shell/test-browser/desktop-zoom.test.ts | b8ad5fe78871744ecdaa3df73f3abca33940a8f6 |
+| packages/app-shell/test-browser/prompt-attachments.test.ts | 303763d62d031c1a8681fb05dc7842236f97bf15 |
+| packages/app-shell/e2e/regression/janitor-pocket.spec.ts | 73ff5a719225c00b2214b523d28f46eb6e50c433 |
+| packages/app-shell/e2e/orchestra/chapter-settings.spec.ts | e9579fa97203adaa3343e6c210de63ddf9dcf440 |
+| packages/session-ui/package.json | 09d7903f387d6f1e01b8136d4daaf1b7b5ddaa69 |
+| packages/session-ui/src/v2/components/prompt-input/attachments.ts | 89f38ec4a3279b7d22bde2eab65c2094b434a746 |
+| packages/ui/package.json | 8efb6ce8daec1e860b57588a0642a95b696068a1 |
+| packages/ui/src/theme/themes/oc-2.json | ce5826083a2a921493956d03332e13f6df990186 |
+| packages/script/package.json | 72ee9d95cd1f1277a63b568427c63963b7f10530 |
+| packages/script/src/workspace-paths.ts | 7e84903752776142e1ac43c0a5dd1f304de2cf9f |
+| packages/script/src/module-catalog.ts | c0439d3e356a42db80a2f1397837c33b1514a170 |
+| packages/script/src/module-resolver.ts | 7c6b5a4a2d998ebb411f2e57dcda254e7bb71293 |
+| packages/script/test/workspace-paths.test.ts | e13b6d73a36a3658503575f0886917f05dce119c |
+| packages/script/test/resource-paths.test.ts | 414e49fddad99a401f4d703957dfb364b780368f |
+| packages/script/src/test-plan.ts | 794265730c6fd1dd9512d974bc17a37b6cac9f19 |
+| packages/script/test/test-plan.test.ts | e511912d7095d4ab0730f4a09e506ceb22c95db5 |
+| packages/core/test/test-omni-control.test.ts | 8751b0fb2be81df8b6b0c8dbe7a2946bad93bb9f |
+| .github/workflows/test.yml | 36fa86c450ebaf42a5cf615be2a8c22f704f01e8 |
+| .github/workflows/test-ci.yml | 40f4c467cdb84713b855f4241200bb250f7578ea |
+
+## A37 — existing public leaves
+
+### Closed write set: four paths
+
+1. apps/desktop/src/main/windows.ts
+2. apps/desktop/src/renderer/index.tsx
+3. packages/app-shell/package.json
+4. packages/ui/package.json
+
+Add only these exports:
+
+~~~json
+// App exports
+"./i18n/en": "./src/i18n/en.ts",
+"./server-health": "./src/utils/server-health.ts"
+// UI exports
+"./theme/oc-2": "./src/theme/themes/oc-2.json"
+~~~
+
+Retarget the Desktop theme default import to @orchestra/ui/theme/oc-2, the renderer English import to @orchestra/app/i18n/en, and the existing dynamic health import to @orchestra/app/server-health. No body, binding, cast, other import or execution-order change.
+
+The theme leaf resolves to the same JSON; do not load the default-themes barrel. Preserve both background computations and the JSON/resolver bytes. The dictionary stays synchronous when requestFailed is initialized; do not substitute async loadLocaleDict. The health import stays at its current narrow dynamic scope, using the same physical module/cache/fetch identities and behavior.
+
+**Qualification:** canonical App/Desktop typechecks; App src/utils/server-health.test.ts (6fd3012c34fc2878aa9e30d38dfba511ebe3f888); actual Linux Electron-Vite build and final installed startup. The health test covers response, timeout/abort/retries, client identity and polling, using injected fetch; do not call it live-server proof. Inspect emitted closure for narrow JSON inclusion and lazy health. A source-fixture theme test is not native first-paint evidence.
+
+**Rollback:** restore the three imports and remove the three export entries atomically.
+
+## A38 — App-owned Janitor host contract
+
+### Closed write set: four paths
+
+1. packages/app-shell/src/janitor.ts — new
+2. packages/app-shell/package.json
+3. apps/desktop/src/preload/types.ts
+4. packages/app-shell/e2e/regression/janitor-pocket.spec.ts
+
+Move the existing JanitorAPI type block literally to the new App leaf; add "./janitor": "./src/janitor.ts". Preserve every parameter, optional argument, Promise union, event field and unsubscribe signature. Desktop imports this type from @orchestra/app/janitor and directly re-exports it for existing readers; ElectronAPI's janitor property and every runtime preload/IPC byte remain unchanged.
+
+The App spec replaces its empty Desktop renderer/env type import with the same-owner ../../src/janitor type import, and changes only its assertion from:
+
+~~~ts
+satisfies Pick<Window["api"], "janitor">
+~~~
+
+to:
+
+~~~ts
+satisfies { janitor: JanitorAPI }
+~~~
+
+The five-method shape is the actual ElectronAPI contract, not a weaker fixture-only copy. App context/janitor.tsx is a real consumer, while Desktop implements the privileged port; this follows the existing App-owned updater/live/native-titlebar boundaries.
+
+Do not remove the assertion or alter the E2E tsconfig's Desktop ambient includes needed by other cases. Closing this import does not establish that all App ambient coupling is gone.
+
+**Qualification:** canonical App typecheck including the spec, and Desktop typecheck covering actual preload consumers. Existing Janitor E2E bodies/registrations remain byte-identical apart from the authorized import/assertion. Desktop janitor-ipc.test.ts remains an unchanged implementation witness for sender validation, source persistence and dismissed replay. No new runtime suite is needed solely for the erased type move; full Linux retains existing cases.
+
+**Rollback:** restore the old type/import assertion and remove the new leaf/export together.
+
+## A39 — App-owned browser ingress
+
+### Closed write set: four paths
+
+1. packages/app-shell/src/utils/deep-link-ingress.ts — new
+2. packages/app-shell/package.json
+3. apps/desktop/src/renderer/deep-links.ts
+4. packages/app-shell/test-browser/deep-link-ingress.test.ts
+
+Move the entire existing Desktop helper literally to the App leaf; add "./deep-link-ingress": "./src/utils/deep-link-ingress.ts". The old Desktop file becomes exactly:
+
+~~~ts
+export { listenForDeepLinks } from "@orchestra/app/deep-link-ingress"
+~~~
+
+Retarget only the App test import to ../src/utils/deep-link-ingress. Desktop index.tsx keeps its local facade caller; A37 must not modify it.
+
+The helper is browser-neutral, with injected Window/bridge and no Electron dependency or module singleton. Preserve readiness, initial-before-pending order, live queueing, cancellable event/acknowledgement, fallback buffer, rejection handling, disposed guard and exact cleanup. The App layout receiver stays literal. No event, URL grammar, listener timing or state container changes.
+
+**Qualification:** existing one-case App deep-link-ingress browser test with its real producer/receiver and unchanged body; App/Desktop typechecks and composed Desktop build. It witnesses initial/live/late delivery, between-mount buffering and no remount replay, not OS protocol registration.
+
+**Rollback:** move the sole implementation back and restore both import/export changes.
+
+## A40 — UI-owned lazy AAC registry
+
+### Closed write set: four paths
+
+1. packages/ui/src/audio.ts — new
+2. packages/ui/package.json
+3. packages/app-shell/src/utils/sound.ts
+4. packages/app-shell/e2e/orchestra/chapter-settings.spec.ts
+
+Move only the files cache and getFiles implementation into UI, exported as getAudioFiles. The moved body's sole change is the glob literal from ../../../ui/src/assets/audio/*.aac to ./assets/audio/*.aac. Add "./audio": "./src/audio.ts".
+
+App adds the unaliased getAudioFiles import, removes that cache/function and changes the sole call. Keep loads, all 45 SOUND_OPTIONS, types, basename mapping, promise cache, catches, Audio construction/play/pause/reset and playSoundById literal.
+
+Importing the new module must not eagerly fetch audio or construct Audio. The first call lazily initializes the same registry. Prefix changes are permitted only because the retained reader uses the final basename. No asset or handwritten catalogue changes. desktop-app-ui/audio-source-pins.json records all **45 AAC blobs and byte sizes**; output/data-URL bodies must match them. The existing public audio wildcard is not assumed to be a Vite alias.
+
+The existing general-controllers.test.ts (95d25d3b06c336bcfff9f4b657e0a6997a1c407f) tests debounce and stopping owned previews through an injected playback function; it does not test Vite resolution. Append exactly one case to chapter-settings.spec.ts, reusing existing setup/fixtures and preserving all prior bodies/helpers. Drive the real Settings General sound selector on a production build; select alert-01 (6304 source bytes, beyond Vite's default inline threshold), observe the actual successful media response and verify the selected setting. Do not replace Audio/play, import a page source fixture, synthesize a registry or add a product hook. Capture response body identity in the qualification evidence. Request counts do not prove the App promise cache.
+
+**Qualification:** canonical UI/App/Desktop typechecks; existing controller test; complete chapter-settings.spec.ts on e2e/playwright.production.config.ts, with listed cases and original timeout/retry policy. Record any retry. Require actual Web and Desktop renderer builds and a source-to-output inventory of all 45 bodies, including inlined data URLs. Real browser fetching is not audible-speaker proof. Installed Linux is separately qualified on the composed product.
+
+**Rollback:** registry/cache/call/export/added regression case revert atomically.
+
+## A41 — tests stay with their actual owners
+
+### Closed write set: thirteen paths
+
+1. packages/app-shell/test-browser/desktop-zoom.test.ts — delete
+2. apps/desktop/test-browser/desktop-zoom.test.ts — new
+3. packages/app-shell/test-browser/prompt-attachments.test.ts — delete
+4. packages/session-ui/test-browser/prompt-attachments.test.ts — new
+5. packages/script/test/resource-paths.test.ts — delete
+6. apps/desktop/scripts/resource-paths.test.ts — new
+7. apps/desktop/package.json
+8. apps/desktop/bunfig.toml
+9. packages/session-ui/package.json
+10. packages/script/test/test-plan.test.ts
+11. .github/workflows/test.yml
+12. .github/workflows/test-ci.yml
+13. packages/core/test/test-omni-control.test.ts
+
+No production implementation or test-only public API.
+
+| Moved test | Only test-source edit | Cases |
+| --- | --- | ---: |
+| Desktop zoom | typeof import and dynamic prefix become ../src/renderer/webview-zoom; keep .ts?zoom-${earlyEvent} | 2 |
+| Prompt attachments | Factory import becomes ../src/v2/components/prompt-input/attachments; public type import stays | 2 |
+| ResourcePaths | Import becomes ./resource-paths.ts | 1 |
+
+Keep every other byte. Zoom must retain fresh per-case modules, descriptors, promise ordering, newer native-event precedence and finally restoration. Attachments retain real factory/Solid store/native File behavior, duplicate clipboard/Desktop paths, changed files and disposal. ResourcePaths retains real temporary relocated workspace/toolchain fixtures and cleanup. Its new path enters Desktop's existing recursive planner; the old Script case disappears.
+
+### One existing browser harness
+
+Do not alter script/test-browser.ts (83425b4897d4668630938269a146fa89d9958cb8), packages/core/script/test-browser.ts (d0d1211dbd1c653b484432f9e5efbf065ea58ee8) or App happydom.ts (eb766a70655e1ea04e38d01ec84c38c92a486024). Approved A36 facades may replace control/guard ownership at the same paths.
+
+The wrapper preserves cwd and supplies --isolate, --conditions=browser, root Omni preload and the same App HappyDOM preload, including preservation of Bun's native fetch/Request/Response/Headers/FormData/Blob/File/Abort/DOMException. No new DOM implementation/dependency.
+
+### Package scripts and discovery
+
+Desktop preserves test:bun="bun test" and its complete test:node command. Append "&& bun run test:browser" to test. Add test:browser with the already defined Omni scope-control environment key set to declared immediately before the following command; the prefix is deliberately not reproduced in this contract:
+
+~~~text
+bun run ../../script/test-browser.ts ./test-browser --path-ignore-patterns 'src/**/*.node.test.ts'
+~~~
+
+Add only the literal test-browser/desktop-zoom.test.ts to bunfig exclusions, with the browser-runner comment. Keep existing exclusions/preloads. The explicit browser command overrides discovery exclusions for its selected directory and keeps Node-only tests excluded. Bun 1.3.14 docs/test/configuration.mdx, blob 8cc1b8948ee7b5ff552811fd5a8b0abcbef78916, confirms CLI override semantics; actual execution must still prove nonzero selection.
+
+Session UI preserves its current "bun test src --only-failures" as the first test command and appends "&& bun run test:browser". Its new test:browser sets the same existing scope-control key to declared immediately before this command:
+
+~~~text
+bun run ../../script/test-browser.ts ./test-browser
+~~~
+
+Its bunfig/dependencies remain unchanged. The new tests are outside src, so each case runs once. Of the scripts changed here, only the two test:browser values receive the declared prefix. Neither package's test command nor Desktop test:bun/test:node receives a scope assignment; the additional browser subprocess does not change the preceding unit/Node environment. These browser cases declare no subprocess; full Desktop Bun shard controls retain their inherited suite scope. N/A is not an Omni-spawn claim.
+
+### Exact operational reader guard and A36 composition
+
+The Core guard's baseline is 8751b0fb2be81df8b6b0c8dbe7a2946bad93bb9f. Its whole tracked-tree scan examines raw bytes, including comments and documents. Keep its exact-token scanner, stale/unledgered reader rejection, request-derived test-ci scope assertion, native assignment checks and all existing positive/negative controls. New contracts and receipts must not reproduce the raw scope key, encode it in pieces to evade detection, or acquire a generic document exemption. This prose names the existing key by role; the two package scripts remain literal operational assignments.
+
+Add exactly these two entries to the existing mentions map, with these roles:
+
+| New operational reader | Role |
+| --- | --- |
+| apps/desktop/package.json | Its dedicated test:browser script sets declared scope only for the selected Desktop browser directory; unit, Node and default commands inherit their prior scope. |
+| packages/session-ui/package.json | Its dedicated test:browser script sets declared scope only for the selected Session UI browser directory; the preceding src unit command and default command inherit their prior scope. |
+
+Change the existing exact operational-reader count assertion from 18 to **20**. Both new manifests must contain exactly one raw occurrence, in the literal test:browser command, and extraction must positively identify each path with count one. Do not manufacture a dummy occurrence, classify a real script as historical, relax list equality, or add a wildcard/path family.
+
+Add one narrow browser-script assignment inspector in this same Core test file and call it from the real-source scan. It parses exactly the two package manifests and pins their complete test:browser values to the existing scope key, declared value and the two commands specified above. It also pins Desktop test to "bun run test:bun && bun run test:node && bun run test:browser", test:bun to "bun test", test:node to the complete existing Node command, and Session UI test to "bun test src --only-failures && bun run test:browser". Assert no other script receives the scope assignment and neither new manifest overrides the spawner mode. Inspect the already ledgered test.yml Desktop branch to retain zero inline scope assignments and exactly one added browser call inside the Node branch, after its successful Node task. The existing request-derived test-ci assertion remains unchanged.
+
+Give this inspector real-source positive controls and exact-path negative mutations for each of these changes: missing or duplicate browser assignment; declared changed to suite/off; assignment moved or copied into test, test:bun or test:node (where that script exists); an added unit/default script assignment; changed browser selector or wrapper; missing/duplicated/reordered canonical browser invocation; and an inline declared assignment injected into a Desktop Bun shard. Require every mutation target to exist uniquely and every mutation to fail with its concrete path. These are strict checks of the two real readers and unchanged scope boundaries, not authorization for additional assignments. Preserve the existing Script planner's negative assertion against a declared prefix in the Desktop workflow branch.
+
+The sole historical receipt remains docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json with exactly 19,995 bytes and SHA-256 3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da. Preserve its exact classification and all changed/copy/missing receipt rejection controls; this contract adds no second historical exception.
+
+A36's ownership change replaces script/test-omni-control.ts with packages/core/test/omni-control.ts in the same exact reader map and corresponding extraction assertion. It does not add another reader. Whether A36 lands before or after A41, preserve its renamed owner and A41's two manifest entries, inspector and mutations: the final inventory is **20**, not 18 or 21. The root shim contains no dummy scope-key occurrence. The original child preload URL, runtime control implementation, nonce handling, native controls and browser wrapper remain unchanged by A41. The parent composes this shared file and repins its source before publication.
+
+### Explicit workflow changes
+
+test.yml:
+- Keep all three Desktop Bun bins/anchors, original limits/flags and full Node command.
+- In Desktop=="node", after successful test:node and before exit, add "(cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)".
+- Keep the generic Session UI Turbo lane; its complete test script now includes the browser directory.
+- Update the branch comment. No other selector, cache, timeout, retry or OS change here.
+
+test-plan.test.ts:
+- Add the literal zoom file to the excluded partition expectation; retain full Bun+Node+excluded equality, unique bin membership and all anchors.
+- Update exact package-script expectations and assert the browser invocation/default inclusion.
+- Assert new ResourcePaths membership and old App zoom/attachment absence from dynamic discovery.
+- Preserve timings/history; do not modify test-plan.ts or hardcode new shard IDs.
+
+test-ci.yml:
+- Extend the existing App unit/browser partition to exactly App, Desktop and Session UI.
+- Keep argument order/parsing, name-pattern/timeout handling, child statuses, explicit selectors and request validation.
+- --conditions=solid remains App-unit-only; Desktop/Session non-browser partitions keep plain Bun.
+- When a Session UI test-ci request supplies no file/directory selector, explicitly select ./src for its unit partition; its bunfig has no root, so bare discovery would otherwise run the moved browser test under Node conditions. A no-selector test-ci request keeps the previous unit-only selection and does not claim browser coverage. The complete canonical package test/full workflow executes unit plus browser, and an explicit browser selector executes the browser partition. Retain the same distinction between unit defaults and explicit browser selection for App and Desktop.
+- Browser partitions keep --isolate/--conditions=browser/root Omni/App HappyDOM. Desktop/Session use ../../packages/app-shell/happydom.ts, resolving the same physical preload.
+- Inject the literal discovery override only into Desktop's browser partition.
+- Preserve request-derived Omni scope and all node/pytest/Playwright/schema/env/aggregation behavior.
+
+### Qualification and counting
+
+If exact-source baselines are absent, run old App zoom/attachments once before moving. Afterward, ordinary focused desktop/session-ui requests for the new browser paths must observe **2 and 2 cases**; Desktop ResourcePaths must observe **1**. Run Script test/test-plan.test.ts and a focused App deep-link/browser witness after generalizing routing. Core must run ./test/test-omni-control.test.ts over the composed tracked tree, including all unchanged native/nonce/receipt controls and the new browser-script positive/negative cases; its actual operational inventory must equal 20. Reuse A36's exact-source qualification for unchanged isolate/runtime controls when applicable, without claiming it ran on another source tree.
+
+Execute both new package test:browser commands through the real wrapper on Linux; raw Bun alone is insufficient. Read child/footer/wrapper/preload identities, actual selected files and Omni scope. Do not count the wrapper's spawn as another product test or as a child's Omni proof.
+
+Run canonical Desktop/Session UI/Script/App/Core typechecks. Desktop excludes .test.ts and App's old browser directory lacked canonical compiler coverage; Session UI's new test is included. Runtime evidence remains necessary.
+
+Final cold Linux must use the updated workflow and discover each moved case exactly once. Rebuild/review the full driver from that final workflow; the previous 36fa86c pin/template is obsolete for final qualification.
+
+**Rollback:** restore all three test locations and every corresponding discovery/command change together. Remove the two manifest reader entries and their new inspector only when removing both operational assignments, restoring the exact count to 18 while preserving A36's current owner key and every pre-existing guard/receipt control.
+
+## A42 — generated public Node bootstrap with unchanged validators
+
+### Concrete loader constraint
+
+The lock pins Electron-Vite 5.0.0. Its upstream v5.0.0 src/config.ts blob 87994bc65630b55d1211329e2cc8482dabdb8d51 externalizes every non-relative/non-absolute import, including "#" aliases, while bundling configuration for Node20. A bare public TS retarget would introduce a type-stripping requirement absent from the original bundled path.
+
+Preserve WorkspacePaths.make(import.meta.dirname), full registry validation and the publicDir computation. Do not replace them with an App path constant, runtime TS compiler/loader, copied resolver or weaker validation.
+
+### Closed write set: twelve paths
+
+1. apps/desktop/electron.vite.config.ts
+2. packages/script/package.json
+3. packages/script/src/workspace-bootstrap.ts — new generator/check
+4. packages/script/generated/workspace-paths/workspace-paths.js — generated
+5. packages/script/generated/workspace-paths/module-catalog.js — generated
+6. packages/script/generated/workspace-paths/module-resolver.js — generated
+7. packages/script/test/workspace-paths.test.ts
+8. packages/script/test/fixture/workspace-paths-contract.mjs — shared test contracts
+9. packages/script/test/fixture/workspace-paths-contract.d.mts — narrow declaration
+10. packages/script/test/workspace-paths-bootstrap.node-smoke.mjs — native Node registration
+11. .github/workflows/test.yml
+12. packages/script/.gitattributes — new, scoped LF byte contract
+
+The three TS runtime files in the pin table are read-only and must retain their exact hashes. Existing public entries/callers remain unchanged. No registry/schema/dependency change.
+
+Add exactly:
+
+~~~json
+"./workspace-paths/bootstrap": {
+  "types": "./src/workspace-paths.ts",
+  "default": "./generated/workspace-paths/workspace-paths.js"
+}
+~~~
+
+Config retargets only the WorkspacePaths import to @orchestra/script/workspace-paths/bootstrap and updates its adjacent obsolete comment. Preserve every other byte: make/import.meta.dirname, channel, publicDir, plugin order and all build options.
+
+### Single maintained implementation
+
+Use the already declared TypeScript **5.8.2**, with exactly the three canonical TS input files. Emit exactly the three listed JS outputs through transpileModule, ES2022 target, ESNext modules, rewriteRelativeImportExtensions and explicit LF newlines. The compiler removes type syntax and rewrites .ts references to .js. No bundling, minification, name mangling, algorithm change or runtime evaluation.
+
+The new package-scoped .gitattributes fixes only src/workspace-paths.ts, src/module-catalog.ts, src/module-resolver.ts and generated/workspace-paths/*.js to text eol=lf. Preserve the canonical Git blobs and compare exact bytes on every OS; do not normalize a stale artifact into a pass. Root .gitattributes (46be651e7ec3a78580b4d3538edef3cda956931a) has no matching rule and documents the same need for other generated contracts. No other attribute is changed.
+
+Headers identify canonical source path, compiler version and source digest, with no machine path or time. Fail on compiler errors, outputs outside the fixed directory, or runtime imports beyond the three-file closure and existing node: builtins.
+
+Expose an internal callable check and explicit --check/--write modes; reject other arguments. --check regenerates in memory, compares exact committed bytes and rejects missing, extra owned or stale outputs without writing. --write is the sole authoring mode. Add only generate:workspace-bootstrap and check:workspace-bootstrap scripts invoking these modes.
+
+TS is the only maintained algorithm; JS is generated delivery, never hand-edited. A source/compiler change requires regeneration, clean check and all contracts/Node jobs. Public typing resolves directly to canonical TS, with no duplicated hand-maintained public interface.
+
+Initial generation runs **only on Linux Actions**, pinning frozen generator, compiler and source inputs. Retain output bytes/hashes, then publish exactly those outputs. That generation run does not qualify the subsequently committed candidate: final-head check and runtime gates remain required. Local copies/hashes are allowed; no local generator/compiler run.
+
+### Six shared real filesystem contracts
+
+Extract the existing six registrations and fixture setup into workspace-paths-contract.mjs, injecting the registration function and WorkspacePaths API. Preserve inputs, filesystem mutation order, symlinks, exact error fragments and cleanup. Remove only TS parameter annotations and translate the **31 expectations** to equivalent node:assert/strict operations: 11 strict equalities, 1 deep equality, 19 message-substring failures. A small reused error-substring assertion is allowed; no validator logic is reproduced.
+
+The companion declaration types only the registration callback and typeof canonical WorkspacePaths, with no any/cast. The Bun wrapper registers the same six contracts against source TS and the public generated JS namespace, without import aliases, then adds one actual generation-freshness case: **6 + 6 + 1**. Maintain the assertion mapping; Node assertions still execute even though Bun's expect-call counter differs.
+
+The .node-smoke.mjs imports the public self-reference and shared fixture, registering the same six with node:test. Runtime closure: generated JS, the shared test fixture and node: builtins only. It must run before node_modules exists, with no Bun/TypeScript/.ts runtime import.
+
+Preserved cases:
+1. Physical root discovery, file starts and symlinked source ancestors.
+2. Relocated module identities, domain/binding distinction, snapshot semantics and replacement-registry refusal.
+3. Stale identities and missing module/domain manifests.
+4. Invalid paths/aliases/selectors and escaped module symlinks.
+5. Incomplete toolchain registries, symlinked manifests and symlinked source markers.
+6. Lexical/physical domain escapes and non-regular manifests.
+
+### CI discovery, loader and native proof
+
+The existing Script default command discovers workspace-paths.test.ts and its actual freshness gate. Keep that command unchanged.
+
+Add one explicit Linux job to test.yml: Node **20.19.0 and 24.15.0**, ubuntu-24.04, five-minute deadline, existing pinned checkout/setup-node actions. It runs for full epic and relevant Script/Desktop selections, installs nothing, and runs:
+
+~~~bash
+node --test packages/script/test/workspace-paths-bootstrap.node-smoke.mjs
+~~~
+
+Retain exact Node version, source SHA and generated entry identity. Each cell must discover/pass six cases; no zero-case/skipped acceptance. Preserve all existing job budgets/concurrency. These Linux cells do not establish Windows/macOS equivalence.
+
+Focused qualification additionally loads the actual Desktop configuration through Electron-Vite 5.0.0's public loadConfigFromFile under Node20 and Node24 in a real frozen workspace, command=build/mode=production. Verify returned config path and renderer publicDir against the registered App root. Use the actual vendor loader, not a substitute parser/source assertion. Preserve output/errors/runtime pins.
+
+Run canonical Script/Desktop typechecks and then the actual Linux Desktop build/installed qualification of the composed product. A successful config load is not a built or installed app.
+
+**Rollback:** restore old test/config and remove generated entry/generator/outputs/shared registrations/workflow job atomically. Never leave a stale entry or weaker validators.
+
+## Final composed acceptance and limits
+
+- Independent source review confirms exact write sets, source mappings, type/module identity and final newlines. Shared file composition preserves every other frozen cohort.
+- Final repository guards pass with only the approved ledger removals, without new exceptions. Parent separately owns registry/readme/evidence reconciliation.
+- Focused receipts bind product SHA/tree, snapshot, source, tools and original logs. Preserve failed runs and recovery; do not anticipate success.
+- Regenerate/review the full cold Linux driver from final test.yml, including A41 routing and A42 job. Do not reuse the older 36fa86c template/pin.
+- Installed Linux uses the separate reviewed qualification-drivers/installed-linux.template.yml, unchanged atlas-platform-producer.yml/atlas-platform-consumer.yml, factory under apps/desktop/test/atlas-platform-delivery and journey under apps/desktop/test/atlas-delivery. AppImage/deb/rpm identities, isolated profiles, lifecycle, zero retries and artifact digests remain separately reported. No user-installed application is operated.
+- Count unique cases, repeated runtime qualifications and wrapper/child footers separately. Source, compiler, DOM fixture, config loader, build and installed UI each support their own claim.
+
+At proposal publication every new implementation, generated output, CI route, runtime/compiler/build/installed result, debt removal and merge remains pending.
