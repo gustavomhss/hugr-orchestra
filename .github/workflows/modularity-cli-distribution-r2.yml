@@ -1,0 +1,167 @@
+name: modularity-cli-distribution-r2
+on:
+  push:
+    branches: [qualification-modular-candidate-r2]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  CI: "true"
+jobs:
+  qualification:
+    name: CLI native recovery (Linux x64)
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: regression
+            package: cli
+            host: ubuntu-latest
+            cpu: X64
+            platform: linux
+            files: [./test/distribution-native.test.ts]
+    env:
+      ROW: ${{ toJSON(matrix) }}
+      PACKAGE: ${{ matrix.package }}
+      PACKAGE_DIR: apps/cli
+      ORCHESTRA_OMNI_CONTROL: suite
+      ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "false"
+      PRODUCT_SHA: "67eae19bc12875f5df199a80cd756bd59f5d946a"
+      PRODUCT_TREE: "c70b57de46f697786cc34d1a3d4ff01987d79f37"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Assert snapshot source identity
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
+          import { mkdirSync, writeFileSync } from 'node:fs'
+          const git = (...args) => execFileSync('git', ['--no-replace-objects', ...args], { encoding: 'utf8' }).trim()
+          const product = process.env.PRODUCT_SHA
+          const productTree = process.env.PRODUCT_TREE
+          const workflows = ['.github/workflows/modular-candidate-gates.yml', '.github/workflows/modularity-cli-distribution-r2.yml']
+          assert.match(product, /^[0-9a-f]{40}$/)
+          assert.match(productTree, /^[0-9a-f]{40}$/)
+          const snapshot = git('rev-parse', 'HEAD')
+          const snapshotTree = git('rev-parse', 'HEAD^{tree}')
+          assert.equal(snapshot, process.env.GITHUB_SHA)
+          assert.equal(git('show', '-s', '--format=%P', 'HEAD'), product)
+          assert.equal(git('rev-parse', product + '^{tree}'), productTree)
+          assert.deepEqual(git('diff', '--name-only', product, snapshot).split('\n').sort(), workflows)
+          const pins = {
+            '.github/workflows/distribution-bundle.yml': '36ef61283126b3365122466b16f3e53be634cfa5',
+            'script/distribution-deno.ts': '548905a3d36199e4ce7c07284789125ae2b00605',
+            'packages/script/src/distribution-deno.ts': '43108653dce5cee63a4350657f00c6f56a379f0c',
+            'apps/cli/test/distribution-native.test.ts': '89ba87d6b7ad59ffeb6ca92a2541dfdb1843432e',
+            'apps/cli/test/fixture/distribution-native-deno.ts': 'b81c3a4d214c55ca75abe4b82dd3c8355dea398c'
+          }
+          for (const [path, expected] of Object.entries(pins)) assert.equal(git('rev-parse', product + ':' + path), expected, path)
+          mkdirSync('distribution-logs', { recursive: true })
+          writeFileSync('distribution-logs/source.json', JSON.stringify({
+            product, productTree, snapshot, snapshotTree,
+            parent: product, delta: workflows.map((path) => ({ status: 'A', path })),
+            runtimeSourceSHA: process.env.GITHUB_SHA, pins,
+            claim: 'Q is the actual tested snapshot; all product blobs are identical to parent P. Trees P and Q differ.',
+            fullDistributionBundle: 'not run', platforms: ['linux-x64']
+          }, null, 2) + '\n')
+          NODE
+      - uses: ./.github/actions/setup-bun
+      - name: Assert native CPU and exact files
+        run: |
+          set -euo pipefail
+          bun --eval "$(cat <<'BUN'
+          import { realpathSync, statSync, writeFileSync } from 'node:fs'
+          import path from 'node:path'
+          import { validateRequest } from './script/test-ci-request.ts'
+          const row = JSON.parse(process.env.ROW)
+          if (!['regression', 'musl'].includes(row.lane)) throw new Error('BUNDLE_LANE_INVALID')
+          const arch = { X64: 'x64', ARM64: 'arm64' }[row.cpu]
+          const os = { linux: 'Linux', win32: 'Windows', darwin: 'macOS' }[row.platform]
+          if (!arch || !os || process.arch !== arch || process.platform !== row.platform || process.env.RUNNER_ARCH !== row.cpu || process.env.RUNNER_OS !== os)
+            throw new Error(`BUNDLE_NATIVE_HOST_MISMATCH: ${row.host} ${process.platform}/${process.arch}`)
+          const root = realpathSync(process.env.GITHUB_WORKSPACE)
+          const dir = realpathSync(path.resolve(root, process.env.PACKAGE_DIR)) + path.sep
+          const isFile = (file) => (statSync(path.resolve(root, file), { throwIfNoEntry: false })?.isFile() ?? false) && realpathSync(path.resolve(root, file)).startsWith(dir)
+          const request = validateRequest({ package: row.package, runner: 'bun', args: row.files }, isFile, () => ({ package: row.package, directory: process.env.PACKAGE_DIR }))
+          if (!request.args.length) throw new Error('BUNDLE_FILES_EMPTY')
+          if (new Set(request.args).size !== request.args.length) throw new Error('BUNDLE_FILES_REPEATED')
+          request.args.forEach((file) => {
+            if (!file.startsWith('./test/') || !file.endsWith('.test.ts') || file.slice(2).split('/').some((part) => !part || part === '.' || part === '..') || !isFile(`${process.env.PACKAGE_DIR}/${file}`))
+              throw new Error(`BUNDLE_FILE_INVALID_OR_MISSING: ${file}`)
+          })
+          writeFileSync(path.resolve(root, '.distribution-files'), request.args.join('\n') + '\n')
+          BUN
+          )"
+      - name: Install native Deno
+        run: |
+          set -euo pipefail
+          bun script/distribution-deno.ts --admit
+          mkdir -p distribution-logs
+          bun script/distribution-deno.ts 2>&1 | tee distribution-logs/deno-download.log
+      - name: Extract native Deno
+        run: |
+          set -euo pipefail
+          unzip -q "$DISTRIBUTION_DENO_DIRECTORY/deno.zip" -d "$DISTRIBUTION_DENO_DIRECTORY" 2>&1 | tee distribution-logs/deno-extract.log
+          chmod +x "$ORCHESTRA_DISTRIBUTION_DENO" 2>&1 | tee -a distribution-logs/deno-extract.log
+          "$ORCHESTRA_DISTRIBUTION_DENO" --version 2>&1 | tee distribution-logs/deno-version.log
+          bun script/distribution-deno.ts --verify-version distribution-logs/deno-version.log
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Require root Deno CLI rejection of a wrong version
+        run: |
+          set -euo pipefail
+          printf 'deno 2.9.6\n' > distribution-logs/deno-wrong-version.log
+          status=0
+          bun script/distribution-deno.ts --verify-version distribution-logs/deno-wrong-version.log > distribution-logs/deno-wrong-version-result.log 2>&1 || status=$?
+          [[ "$status" -eq 1 ]]
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          assert(readFileSync('distribution-logs/deno-wrong-version-result.log', 'utf8').includes('DENO_RUNTIME_VERSION_MISMATCH'))
+          writeFileSync('distribution-logs/deno-cli-control.json', JSON.stringify({
+            sourceSHA: process.env.GITHUB_SHA, command: 'script/distribution-deno.ts --verify-version',
+            positive: 'deno-version.log from actual installed runtime', negative: { input: 'deno 2.9.6', exitCode: 1,
+              diagnostic: 'DENO_RUNTIME_VERSION_MISMATCH' }
+          }, null, 2) + '\n')
+          NODE
+      - name: Run installed Deno distribution tests
+        working-directory: ${{ env.PACKAGE_DIR }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../../distribution-logs
+          args=()
+          while IFS= read -r file; do args+=("$file"); done < ../../.distribution-files
+          nonce=$(node -e "process.stdout.write(require('node:crypto').randomBytes(16).toString('hex'))")
+          status=0
+          GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL_NONCE="$nonce" bun test --preload ../../script/test-omni-control.ts --timeout 30000 "${args[@]}" 2>&1 | tee ../../distribution-logs/run.log || {
+            codes=("${PIPESTATUS[@]}")
+            status=${codes[0]}
+            if [ "$status" -eq 0 ]; then status=${codes[1]}; fi
+          }
+          printf 'omni control nonce: %s\n' "$nonce" >> ../../distribution-logs/run.log
+          exit "$status"
+      - name: Require nonce-bound positive control
+        if: always()
+        run: |
+          set -euo pipefail
+          bun --eval "$(cat <<'BUN'
+          import { readFileSync } from 'node:fs'
+          import { controlVerdict } from './script/test-ci-request.ts'
+          const verdict = controlVerdict({ name: process.env.ROW }, readFileSync('distribution-logs/run.log', 'utf8'))
+          if (!verdict.startsWith('omni positive control: pass (')) throw new Error(`BUNDLE_CONTROL_FAILED: ${verdict}`)
+          BUN
+          )"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: distribution-r2-${{ matrix.lane }}-${{ matrix.package }}-${{ matrix.host }}-${{ github.run_attempt }}
+          path: distribution-logs
+          if-no-files-found: error
+          retention-days: 14

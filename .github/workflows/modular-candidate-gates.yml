@@ -1,0 +1,148 @@
+name: modular candidate gates
+
+on:
+  push:
+    branches: [qualification-modular-candidate-r2]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CI: "true"
+  PRODUCT_SHA: "67eae19bc12875f5df199a80cd756bd59f5d946a"
+  PRODUCT_TREE: "c70b57de46f697786cc34d1a3d4ff01987d79f37"
+  BASE_SHA: "c73a3e02d1e444a2cac4ff3506c5b71dc263d15f"
+
+jobs:
+  qualification:
+    name: boundaries, plugin and approved guards (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout qualification snapshot
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Admit immutable product and workflow-only snapshot
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]]
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "$(git --no-replace-objects show -s --format=%P HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse "$PRODUCT_SHA^{tree}")" == "$PRODUCT_TREE" ]]
+          [[ "$(git --no-replace-objects rev-parse origin/dev)" == "$BASE_SHA" ]]
+          [[ "$(git --no-replace-objects merge-base "$PRODUCT_SHA" origin/dev)" == "$BASE_SHA" ]]
+          mapfile -t changed < <(git --no-replace-objects diff --name-only "$PRODUCT_SHA" HEAD | sort)
+          expected=(.github/workflows/modular-candidate-gates.yml .github/workflows/modularity-cli-distribution-r2.yml)
+          [[ "${changed[*]}" == "${expected[*]}" ]]
+          git diff --exit-code
+          git diff --cached --exit-code
+          mkdir -p modular-candidate-evidence
+          git --no-replace-objects show --no-patch --format=raw "$PRODUCT_SHA" > modular-candidate-evidence/product-commit.txt
+          git --no-replace-objects diff --raw "$PRODUCT_SHA" HEAD > modular-candidate-evidence/snapshot-delta.txt
+
+      - name: Setup frozen Bun dependencies
+        uses: ./.github/actions/setup-bun
+
+      - name: Run plugin typecheck and automatic tests
+        run: |
+          set -euo pipefail
+          (
+            cd packages/plugin
+            bun run typecheck
+            bun test ./test --preload ../../script/test-guard.ts --timeout 30000 --only-failures
+          ) 2>&1 | tee modular-candidate-evidence/plugin.log
+
+      - name: Require module boundary admission
+        run: |
+          set -euo pipefail
+          bun run check:boundaries --base origin/dev 2>&1 | tee modular-candidate-evidence/boundaries.log
+          grep -F 'module-boundaries:' modular-candidate-evidence/boundaries.log
+          ! grep -F 'NEW R16 ' modular-candidate-evidence/boundaries.log
+
+      - name: Require capability and Godfile gates
+        run: |
+          set -euo pipefail
+          bun run check:spawn-imports 2>&1 | tee modular-candidate-evidence/spawn.log
+          bun run check:godfile --base origin/dev 2>&1 | tee modular-candidate-evidence/godfile.log
+
+      - name: Prove protected paths reject without owner approval
+        run: |
+          set -euo pipefail
+          status=0
+          GUARDRAIL_APPROVED= bun run check:guards --base origin/dev --json > modular-candidate-evidence/guards-unapproved.json 2> modular-candidate-evidence/guards-unapproved.stderr || status=$?
+          [[ "$status" -eq 1 ]]
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          const report = JSON.parse(readFileSync('modular-candidate-evidence/guards-unapproved.json', 'utf8'))
+          const expected = [
+            'script/check-module-admission.ts',
+            'script/check-module-boundaries.ts',
+            'script/check-module-dependencies.ts',
+            'script/godfile.ts',
+            'script/guards/rules/protected-paths.toml',
+            'script/spawn-allowlist.json',
+          ]
+          const gates = report.findings.filter((finding) => finding.severity === 'gate')
+          assert.deepEqual(gates.map((finding) => finding.path).sort(), expected)
+          assert(gates.every((finding) => finding.rule === 'protected-paths'))
+          assert.deepEqual(report.approved, [])
+          assert.deepEqual(report.errors, [])
+          assert.equal(report.base, process.env.BASE_SHA)
+          NODE
+
+      - name: Require the recorded protected-paths approval to clear only that gate
+        env:
+          GUARDRAIL_APPROVED: protected-paths
+        run: |
+          set -euo pipefail
+          bun run check:guards --base origin/dev --json > modular-candidate-evidence/guards-approved.json 2> modular-candidate-evidence/guards-approved.stderr
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          const report = JSON.parse(readFileSync('modular-candidate-evidence/guards-approved.json', 'utf8'))
+          assert.equal(report.base, process.env.BASE_SHA)
+          assert.deepEqual(report.approved, ['protected-paths'])
+          assert.deepEqual(report.errors, [])
+          assert.equal(report.findings.some((finding) => finding.severity === 'gate'), false)
+          assert.equal(report.touchesGuards, true)
+          writeFileSync('modular-candidate-evidence/summary.json', JSON.stringify({
+            product: process.env.PRODUCT_SHA,
+            productTree: process.env.PRODUCT_TREE,
+            base: process.env.BASE_SHA,
+            snapshot: process.env.GITHUB_SHA,
+            plugin: 'typecheck and automatic tests passed',
+            boundaries: 'passed with no new R16 findings',
+            guards: {
+              negativeControl: 'six protected-paths gates without approval',
+              approved: report.approved,
+              remainingGates: 0,
+              warnings: report.findings.length,
+            },
+          }, null, 2) + '\n')
+          NODE
+
+      - name: Verify product checkout remained unchanged
+        if: always()
+        run: |
+          set -euo pipefail
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse "$PRODUCT_SHA^{tree}")" == "$PRODUCT_TREE" ]]
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Upload gate receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-candidate-gates-${{ github.run_id }}-${{ github.run_attempt }}-${{ env.PRODUCT_SHA }}
+          path: modular-candidate-evidence/
+          if-no-files-found: error
+          retention-days: 14
