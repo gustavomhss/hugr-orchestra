@@ -17,6 +17,10 @@ paths = [
   "packages/script/src/check-module-boundaries.ts",
   "packages/script/src/check-module-admission.ts",
   "packages/script/src/check-module-dependencies.ts",
+  "script/test-guard.ts",
+  "script/test-omni-control.ts",
+  "packages/script/src/test-guard.ts",
+  "packages/core/test/omni-control.ts",
 ]
 exclude = []
 # Workflow edits are not listed: the gha-* rules judge what matters in them, and a blanket label on every workflow change turns the approval into a rubber stamp.

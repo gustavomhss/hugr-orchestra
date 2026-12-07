@@ -3,7 +3,7 @@ group = "hygiene"
 severity = "warn"
 on = "added-lines"
 paths = ["**"]
-exclude = ["**/*.md", "script/test-guard.ts", "native/omni/**"]
+exclude = ["**/*.md", "packages/script/src/test-guard.ts", "native/omni/**"]
 skip_comments = ["//", "#"]
 # AGENTS.md: tests run on GitHub Actions; only the owner may allow a local run. An agent that sets this skips the stop.
 match = '''ORCHESTRA_LOCAL_TESTS\s*[=:]\s*['"]?1'''

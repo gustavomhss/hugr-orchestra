@@ -13,6 +13,7 @@
     "typecheck": "tsgo --noEmit"
   },
   "exports": {
+    "./test/omni-control": "./test/omni-control.ts",
     "./activity-worktree": "./src/activity-worktree.ts",
     "./activity-arm": "./src/activity-arm.ts",
     "./activity-artifact-move-linux": "./src/activity-artifact-move-linux.ts",

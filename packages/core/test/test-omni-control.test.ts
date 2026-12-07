@@ -148,7 +148,7 @@ const scopeReceipt = {
   body: "ORCHESTRA_OMNI_CONTROL: declared",
 }
 const mentions: Record<string, string> = {
-  "script/test-omni-control.ts": "the control reads its scope",
+  "packages/core/test/omni-control.ts": "the control reads its scope",
   "packages/core/script/test-browser.ts": "aggregates declared VM receipts while preserving the parent suite scope",
   "packages/core/test/browser-suite-control.test.ts": "qualifies the isolated browser aggregate with real positive and negative child runs",
   ".github/workflows/test-ci.yml": "the Run tests step sets the scope from the request (pinned below)",
@@ -345,7 +345,7 @@ test("scope extraction has known-file controls and rejects empty, missing, unled
   expect(() => inspectScopeSources({})).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
   sources[scopeReceipt.path] = readFileSync(path.join(root, scopeReceipt.path), "latin1")
-  expect(inspectScopeSources(sources)["script/test-omni-control.ts"]).toBeGreaterThan(0)
+  expect(inspectScopeSources(sources)["packages/core/test/omni-control.ts"]).toBeGreaterThan(0)
   expect(() => inspectScopeSources(Object.fromEntries(Object.keys(sources).map((file) => [file, ""])))).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
   const workflow = ".github/workflows/distribution-bundle.yml"
   expect(() => inspectScopeSources(Object.fromEntries(Object.entries(sources).filter(([file]) => file !== workflow)))).toThrow(`OMNI_SCOPE_STALE: ${workflow}`)
