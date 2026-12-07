@@ -2954,3 +2954,178 @@ qualify its affected inputs. Automated or agent review cannot stand in for 90-E.
 Stop for any unexpected file, changed baseline, broader assertion, missing actual command,
 unresolved source discrepancy or fabricated completion. The final cold Linux and installed
 Linux qualifications remain reserved for the completed integrated candidate.
+
+## 70-D-B frozen cut — Backend product ownership and generated compatibility data
+
+**Status:** frozen for bounded source authorship on 2026-12-07. Product postimages,
+derived outputs and B runtime qualification are not yet complete.
+
+The source parent is `0ca0b86adbeb55a63b2587c80bb5c57752cef8fa`, tree `d7ef9744f4190011fb3e24df9e16045d71fbbffc`,
+with live reconciled base `28158ae2e53ce8533dc802842df97411038d571b`. This parent already preserves
+the ten incoming Atlas files exactly, the 70-D-A shared owners, the SQLite removal and
+Linux-generated lock, and the separately reviewed fixture/navigation corrections.
+The central contract preimage is blob `23a57290ed524804e6e3e65adc28978d734b41e9`,
+SHA256 `a9122a348ffaa95c7d37c35e9b22a2e79cf680a52f78020c101c6b628d3e9617`.
+
+### Normative companion and independent review
+
+The complete closed scope, source pins, inverse map, data partition, serializer, provenance,
+API and qualification conditions are the byte-exact
+[Toolkit product contract](evidence/modularity/toolkit-product-contract.json).
+It was reviewed at proposal commit `0e93a454313ed33d89ed390d1eb6eea100a3b43f`,
+blob `f78d6e3ce656789357088a890fba7de1264db660`,
+SHA256 `ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a`
+(362235 UTF-8 bytes). This amendment ratifies that exact design before any product
+authorship. The companion's DRAFT status and delivery text describe its earlier proposal
+commit; they do not mark B source or runtime complete. The source authority is this
+central freeze together with the companion's bounded requirements.
+
+Independent review approved the design for this freeze after 948 static checks, including
+222 fresh MCP source bodies (3355380 bytes): the 119 existing writer preimages and
+103 additional source/control/test paths. The full review receipt has SHA256
+`a2a92198b63f09c88c324c09b10890c865a825e7f3e2e7b95dd4bd9335c81b42`;
+its compact receipt has SHA256
+`c29e467ce24a142b9b8f8d5daea40ca16301457e1cd16a97da8d27856f5d0438`.
+Root also revalidated 135 writer/control pins and all 105 proposed additions against
+the current parent through nonrecursive Git trees, and matched the before-pin digest
+`c300f6aad1d83f279ae0c7add3099fae71e1329d4c7c1b8a58bc709f3362781a`.
+
+One editorial count in the immutable companion needs this explicit interpretation:
+`currentParentDelta.readOnlyUniquePaths = 94` denotes the selected union of controls
+and preservation records. Five of those records also belong to the writer set; 89 are
+strictly outside it. The complete additional union, including governing sources and
+retained tests, is 103 paths outside the 119 writer preimages. No source pin is missing,
+and neither union overlaps the ten incoming Atlas changes. Do not treat 94 as a count
+of strictly read-only paths.
+
+### Closed writer set and phase partition
+
+The companion enumerates exactly **224 unique product/central paths**: 91 deletions,
+105 additions, 25 modifications and three regenerations, with 90 explicit renames.
+Of its 218 authored paths, this central file is handled by the freeze itself.
+Consequently, the next source-authoring phase has **217 paths**, followed by the
+**six Actions-generated outputs** listed below. The author must preserve this newly
+frozen central document, rather than overwrite it using its old preimage.
+
+Publishing the byte-exact companion alongside this freeze is the contract carrier,
+separate from the 224-path product/central set. Temporary qualification drivers or
+canonical requests belong only to separately reviewed qualification children. They
+are not permission to expand product writers. Any additional product path, public
+export, layer, scope reader, token, generated writer or semantic change requires a
+new bounded central decision before authorship.
+
+### Ownership, API and behavior
+
+Create the private product workspace `modules/backend-toolkit`, named
+`@orchestra/backend-toolkit`, with no product exports. The module owns the 17 exclusive
+packs and their five auxiliary inputs, Java/Python/Rust runtime definitions, the
+Cassandra authorial constants, the ordered source catalogs and the two existing
+producers. Move the complete Backend skill root: 61 exact files, including 60 SKILL.md
+files and the 4267-byte continuity asset, totaling 197464 bytes. Preserve every relative
+skill key, byte and mode. A single physical root replaces the old Backend root; use
+no symlink or overlay.
+
+The existing Core engine, facade, Reference objects, errors, Root, acquisition,
+diagnostics, environment handling, caller override precedence and lifetimes remain.
+Core alone must still receive all 22 engines, five runtimes and seven entry skills,
+in the same order. The five shared pack objects and shared Node/Go runtime objects
+are imported by reference from their canonical Core owners. Do not add a second
+engine, an empty/partial default, a new provider layer, unmanaged execution fallback
+or a Core runtime/type/dev dependency on the product.
+
+Preserve all 545 existing Core export key/value pairs. Add exactly these eight entries,
+with no wildcard and no private pinned-artifact export:
+
+| New Core export | Target |
+| --- | --- |
+| `./toolkit/manifest` | `./src/toolkit/manifest.ts` |
+| `./toolkit/packs/actionlint` | `./src/toolkit/packs/actionlint.ts` |
+| `./toolkit/packs/ast-grep` | `./src/toolkit/packs/ast-grep.ts` |
+| `./toolkit/packs/gitleaks` | `./src/toolkit/packs/gitleaks.ts` |
+| `./toolkit/packs/kubeconform` | `./src/toolkit/packs/kubeconform.ts` |
+| `./toolkit/packs/squawk` | `./src/toolkit/packs/squawk.ts` |
+| `./toolkit/runtimes/node` | `./src/toolkit/runtimes/node.ts` |
+| `./toolkit/runtimes/go` | `./src/toolkit/runtimes/go.ts` |
+
+The product-private Artifact type derives from public Toolkit NativeEngine targets.
+Preserve the closed EngineId and EntrySkill unions, the current public Runtime types,
+namespaces and exported values. The existing Core project-version API reads the
+openapi-generator entry from the same generated ENGINES object.
+
+The seat resolver changes only Backend's physical root. Preserve other seats' generic
+specialists lookup, source/installed extraction, cache lifetime, grants and containment.
+The Backend packaged subtree and digest must be byte-identical. The all-seat aggregate
+also contains the separately authorized Maestro team-guide path edit, so aggregate
+byte identity is not claimed.
+
+### Sole generated projection and actual input provenance
+
+Only Linux GitHub Actions may execute generators, product code, tests, builds or
+typechecks. The six derived files are:
+
+| Derived file | Actual producer |
+| --- | --- |
+| `packages/core/generated/backend-toolkit/defaults.ts` | modules/backend-toolkit/script/generate.ts |
+| `packages/core/generated/backend-toolkit/compatibility.ts` | modules/backend-toolkit/script/generate.ts |
+| `packages/core/generated/backend-toolkit/provenance.json` | modules/backend-toolkit/script/generate.ts |
+| `packages/core/src/backend-toolkit/entry-skills.gen.ts` | modules/backend-toolkit/script/generate.ts |
+| `docs/architecture/skills.md` | script/skill-inventory.ts |
+| `bun.lock` | Pinned Bun in GitHub Actions on Linux |
+
+The new workspace lock must be generated with the pinned Bun and reviewed against the
+already integrated SQLite lock; preserve unrelated resolutions. Its actual approved
+bytes become the projection input. Do not hand-author generated defaults, compatibility
+data, provenance or the compatibility tuple.
+
+The projection serializes only the 17 exclusive packs and three exclusive runtimes.
+Shared values remain imports. Serialization inspects own descriptors without invoking
+accessors, preserves insertion order, emits JSON-quoted computed property names and
+rejects the ambiguous/unsupported values listed in the companion. Keep the exact seven
+literal entry-skill tuple and 22 literal engine keys; do not widen them into string
+unions to pass checks. The producer's permanent rules must allow a future valid add
+instead of imposing frozen qualification cardinalities on future source.
+
+Compute hashes over actual input bytes, including the Kubeconform notice data and
+notice-source helper closure. Discover declared source roots independent of Git index
+status, reject undeclared value/data dependencies and foreign checkout resolution,
+exclude all four projection outputs from the input set, and avoid recursive self-hashes.
+Generated bytes contain no current time, absolute checkout path, run identity or hidden
+process state. Run/job/source identities belong in separate evidence receipts.
+
+Render twice in fresh Bun processes and bootstrap in an independently installed copy
+after removing all four projection outputs. Check mode must refuse stale, missing and
+extra outputs without repairing them. Publish only the exact bytes returned by the
+reviewed Linux generation, then run check mode and frozen install on the complete
+published candidate.
+
+### Required qualification and refusal conditions
+
+All eleven B stages in the companion remain required: independent postimage/inverse-map
+review; lock generation; rendering; determinism/bootstrap; data/API/type identity;
+the 23 retained consumer suites plus new producer tests; real producer controls;
+source/installed skills identity; canonical boundary and graph checks; input footprint
+sensitivity; and verification of the exact complete published candidate.
+
+Retain the existing test locations, assertions, deadlines and canonical runner behavior.
+The real temporary add must create a 23rd catalog entry while preserving the original
+22-key prefix. Shared/exclusive bump controls must reach their actual owners, and
+source-changing producer commands must use a fresh read of changed data. The earlier
+claimed A add defect was retracted after checking the actual post-A producer; no
+unrelated insertion hardening is part of this cut.
+
+Compare old and generated Cassandra data bytes, ordered replacements and exported
+values; keep patch algorithms, guards, effects and diagnostics exact. Prove caller
+overrides and default behavior in the retained Core, API, CLI, Location and background
+contexts. Preserve current Review catalog digests, generations and prior histories.
+Use physical and provenance-projected graphs together; generated data must not conceal
+a new Core-to-product dependency or cycle.
+
+No skipped or zero-job run counts as executed proof. No retry, assertion/deadline
+relaxation, fabricated runtime identity, self-approved protected-path label or local
+product execution is authorized. Keep first failures and actual toolchain/command
+records. Stop for an unexpected writer, mismatched input, unclassified active reader,
+broader API, missing runtime observation or unresolved generated output.
+
+This freeze does not complete 90-C, the real cold-human 90-E exercise, protected-path
+review or the reserved final full cold and fresh installed Linux qualifications.
+Those gates follow the fully authored, generated and scoped-qualified candidate.
