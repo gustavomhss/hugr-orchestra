@@ -186,7 +186,11 @@ const index = Effect.fn("AtlasIndex.index")(function* (
     }),
   )
   if (!runtime.executable) return indexed(false, planned.tool, null, null, runtime.message)
-  const bin = yield* dependencies.npm.which(`${planned.pkg}@${planned.version}`, planned.tool)
+  const bin = yield* dependencies.npm.which(
+    `${planned.pkg}@${planned.version}`,
+    planned.tool,
+    planned.tool === "scip-typescript" ? { entrypoint: true } : undefined,
+  )
   if (!bin) return indexed(false, planned.tool, null, null, `could not install ${planned.pkg}@${planned.version}`)
   const args = [
     ...planned.args,

@@ -102,7 +102,7 @@ jobs:
         run: |
           set -euo pipefail
           nonce=$(node -p 'require("node:crypto").randomBytes(16).toString("hex")')
-          files=(./test/atlas-node-runtime.test.ts)
+          files=(./test/atlas-node-runtime.test.ts ./test/npm-entrypoint.test.ts)
           if [ "$RUNNER_OS" = Linux ]; then
             files+=(./test/capability-runtime.test.ts ./test/capability-runtime-metadata.test.ts
               ./test/backend-toolkit-target.test.ts ./test/backend-toolkit-packs.test.ts ./test/backend-toolkit-floors.test.ts
