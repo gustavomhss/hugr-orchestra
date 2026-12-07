@@ -569,3 +569,76 @@ Frozen before implementation on product `bf085ffb3f5e06673193e52d35755a34e4b58dd
 **Write-set and preservation.** Only `apps/desktop/test/atlas-delivery/build-driver.ts` may change for this implementation, adding that restricted plugin and a concise explanation. Preserve the absolute entrypoint/output assertions, `target: "node"`, `format: "esm"`, `packages: "external"`, `env: "disable"`, in-memory build without `outdir`, exactly one output, regular output artifact and exclusive `wx` write. Preserve the existing build-receipt shape. Keep `run.ts`, its entry assertion and native version checks, journey/observer bodies, all data/schema definitions, public exports, dependencies, locks, policies, boundary ledger and protected scripts unchanged. No runtime loader, extra Node flag, global package bundling, private import path, wildcard export or new waiver is permitted.
 
 **Verification and independence.** Independently review the exact two-entry filter and public resolution, then rerun the existing actual-builder/Node-24.15 probe with identical sentinel and cleanup requirements, using source pins for this implementation and canonical request bytes. Run the existing delivery harness typecheck and the complete final technical gates in Linux CI. The 19 Script tests, Core tests and earlier type receipts keep their actual source pins; no fresh installed journey, index, benchmark or cross-platform result is claimed by this bounded probe.
+
+
+## A14–A17 — Next scaffolding cuts after PR #1900
+
+Frozen on 7 December 2026 before authoring, against `7ed64a97bcb93fb3b8120e280f39a5f231745514`, tree `971a4c84fe9c44c52b1178a36cc9103e56fb2620`. PR #1900 is already merged at `db2460b32a285b1a61b54783a1b41340959602b4`; this base additionally contains the separately owned Apple-signing policy integration. The six incoming paths are preserved. These amendments continue this existing contract and the existing restructure plan; they do not replace earlier receipts.
+
+### Release, independence and common invariants
+
+| Requirement | Design parameter | Independence and owner |
+| --- | --- | --- |
+| The native-control check recognizes exactly the reviewed current command. | A14: update its exact command fingerprint and extend the existing mutation table. | Test-only integration repair; separate commit/review. |
+| HTTP integration witnesses belong to Server without Core importing Server internals. | A15: relocate the two existing witnesses, retarget ten imports each and remove only their obsolete ledger rows. | No production behavior or public surface change. |
+| A contributor finds the current owner and applicable repository check. | A16: repair the two existing documentation entry points. | Documentation-only; no new registry or generated catalogue. |
+| Board navigation and a single issue's workspace have separate presentation owners. | A17: extract the existing local detail component into one private sibling. | Controller and reactive lifetime remain unchanged; no dependency on A15. |
+
+All authors start from this committed freeze, write only their assigned paths and create separate commits. The lead composes and publishes; another agent and the lead review source before qualification. Tests, builds, typechecks and repository gates run only through Linux GitHub Actions. No local execution, installed application changes, full-suite label, test suppression, new waiver, policy relaxation or dependency update is authorized by these amendments. Rollback is the individual normal commit revert, retaining public entries and existing persisted data.
+
+Preserve production Core/Server/Protocol/Schema/Client/native trees, migrations, manifests, locks, CSS, translations, skill bodies and shipped payloads except the two explicitly named App presentation files. Preserve all existing protected scripts, guard rules, spawn allowlist and Godfile waivers/500–750 limits. The only ledger edit is removal of the fourteen A15 entries; no entry is added or broadened. Historical timings and qualification failures stay historical. Do not duplicate operational control declarations into documentation or new receipts.
+
+### A14 — Review the inherited Atlas runtime command
+
+**Observed defect.** Base `7ed64a97bcb93fb3b8120e280f39a5f231745514` adds exactly `files+=(../../apps/desktop/test/atlas-platform-delivery/signing.test.ts)` to the focused runtime step while its source check still pins the previous command. Linux snapshot `16c312bb5857599ac17f1e0a4302e13af776346c`, run `47826258923`, job `146653261593`, executed all fifteen existing control tests: thirteen passed and two failed with `OMNI_ATLAS_RUNTIME_COMMAND`. The outer native control reported not applicable, with no spawn or delegation; this is not a native execution proof. The red run remains recorded.
+
+**Write-set:** only `packages/core/test/test-omni-control.test.ts`. Update the reviewed-command comment and the expected SHA-256 from `d7f2c601e9dc2cfd2a6a1fce02e9f4287e65cdfbf7f4e536586745ad580e6d47` to `5d841f7d17e2ffc880577c457d5860e9a848a5fecd670000791f74fcc7424024`. The new value covers the complete normalized YAML run scalar, not an extracted allowlist or a partial match. Removing only the added signing-test line reconstructs the old command and its old hash exactly.
+
+Extend the existing mutation table with two cases on that added line: deletion and substitution of the named test with another file. Both must fail with the same exact command error. Keep the existing fifteen test declarations, all assertions and mutation cases, the closed set of eighteen operational paths, mandatory historical-receipt byte checks, scope/job/step checks, nonce binding, pipefail and exit checks unchanged. No workflow or runtime code changes, dynamic expected hash, dual accepted fingerprint, ignored command portion or newly accepted control source.
+
+**Acceptance:** independent source/digest review; the same fifteen-test file passes in Linux with both added negative cases executed; Core package typecheck and existing guards/Godfile pass. Prior red evidence is not rewritten. The signing policy and installed-platform campaign remain separately owned.
+
+### A15 — Put the existing HTTP witnesses in Server
+
+**Exact relocations:**
+
+| Source | Destination | Original blob |
+| --- | --- | --- |
+| `packages/core/test/session-archive-http.test.ts` | `packages/server/test/session-archive-http.test.ts` | `fd2875531a6185e069646ccefb99a755d0f86cda` |
+| `packages/core/test/tool-task-http.test.ts` | `packages/server/test/tool-task-http.test.ts` | `449b352e1ec26333252f4e4b8969a37811448d7f` |
+
+Each moved file changes only ten import specifiers: two Protocol paths become their existing `@orchestra/protocol` exports; the three Core test helpers become existing `@orchestra/core/test/fixture/{omni-expect,tmpdir}` and `@orchestra/core/test/lib/effect` exports; five Server paths become local `../src/...` imports. Reversing these replacements must recover each original byte for byte. Keep every other import, statement and comment, including existing private Core imports, unchanged.
+
+Additionally remove exactly the fourteen R5 rows for these two original paths from `script/boundary-ledger.json` (original blob `1d1bf3e04570ce34232f0a591906648152cb65a6`). Preserve order and content of every other row. The expected full boundary result is sixty-eight remaining debts, zero new and zero stale; this is an expectation until actual execution.
+
+**Execution/lifetime contract:** all four existing live cases, thirty-three expectation calls and four native-spawn declarations remain, with their names, bodies and deadlines intact. They exercise recovery holds/unknown evidence, archive CRUD/history/errors, both cursor directions and the native Task-bearing HTTP Location. Preserve real TCP/NodeHttpServer, SQLite, Git via AppProcess, authentication/middleware/Layer ordering, SessionExecution noop versus local nodes, canonical helper identity and fixture finalization. No new mock, fixture, service or export.
+
+**Discovery closure:** Core and Server resolve the same three preload files; Server already owns the corresponding package dependencies and neighboring HTTP witnesses. The real planner must cease selecting the removed Core paths, and existing Server discovery must include both new paths. Four old timing measurements remain historical under their measured paths; do not relabel them as Server measurements. Inspect remaining operational references in CI and distinguish historical documents/timings from live selectors. Renames remain within the existing test globs; verify Git rename recognition and actual guards rather than presuming that outcome.
+
+**Acceptance:** byte-mapping review; all four cases execute at the new paths in Linux, with zero skip and a successful actual native control; Core/Server package typechecks; actual planner/admission/readers inspection; existing boundaries, spawn, Omni expectation guard and repository guards. No full-suite rerun solely because test ownership moved.
+
+### A16 — Keep the existing navigation current
+
+**Write-set:** only `docs/architecture/source-paths.md` (original blob `05df9477104a620fc1abf5e81922b48ad3d1af53`) and `script/README.md` (original blob `e0a15ac7811a400aeb67564e844a7c42c43d63b5`).
+
+The source-path map currently repeats an obsolete live count of eighty-nine exceptions. Replace that volatile claim with the existing ledger as current authority and a correctly pinned link to PR #1900's historical qualification. Preserve its navigation tables. Add a short task-oriented entry index to the existing tooling README, linking the actual boundary/export/README/skill/test commands and their owners; verify command syntax against the implementation. Clarify dated CI-once instructions as historical and point current cadence to the existing contributor instructions, without rewriting the historical evidence.
+
+Preserve generated blocks, catalogue, module registry, operational skills and all runtime content. No new page, registry, generator, taxonomy or counter. The skills catalogue describes source/distribution roles; it does not grant runtime access or register a seat's skills.
+
+**Acceptance:** independent diff/link/command review against the candidate tree, exact two-path scope and unchanged generated blocks. Existing composed guards suffice; no new unit tests or separate test suite for these prose changes.
+
+### A17 — Separate an issue workspace from Board navigation
+
+**Write-set:** modify `packages/app-shell/src/orchestra/chapters/board/board.tsx` (original blob `4ca51b2189ee9572dda735fda3531af9a2206f19`) and create its sibling `issue-detail.tsx`. Extract the existing local `Detail` into one private `IssueDetail` component. The existing controller `d77a4991e7b5eec7720a3a64001bcd5a62d08709` remains byte-identical and is the only owner of requests, caches, generations, cancelation, writes, secrets and drafts.
+
+Board retains project/list/lanes/replay/inbox/overview, keyboard navigation, root/scroller and peek/full transitions. The extracted component owns the existing one-issue header and Overview/Conversation/Executions/History/Properties composition, attachments and its local picker. Do not create a package, public export, registration, controller, provider or dependency abstraction.
+
+**Reactive/presentation contract:** keep the public Board entry and chapter lazy registration unchanged. Mount the extracted component at the same existing DetailState Match with the same issue-ref equality condition, without keyed semantics, new roots, effects, memos or intermediate mounting. Pass the existing store, setters, actions and reply-draft references; never snapshot reactive page/full/epic values. Use explicit narrow props or type-only Picks of existing owner types; do not instantiate another controller or introduce a generic service container.
+
+Root/scroller, openFull and the DOM scroll operation stay in Board. The area's navigation callback preserves the same store update followed by the same queued microtask and selector. Picker state remains local to the detail instance. Keep one module-level lazy IssueDocument with the same literal dynamic import and Suspense/fallback. Preserve markup, order, classes, IDs, ARIA, hidden state, i18n keys, attachments, form handlers and action/secret/draft ordering. No runtime return import from the new component to Board, router, SDK, Core or Server; any controller contract import must be type-only. No CSS, model, controller, translation, skill, test, manifest or policy changes.
+
+**Acceptance:** independent source mapping and review of Solid ownership, eager reads, method binding and module/lazy identity; the existing real-entry browser tests `board.test.ts`, `board-reply-drafts.test.ts`, `board-discussion.test.ts`, `board-executions.test.ts`, `board-views.test.ts`, `board-money.test.ts` execute under the existing browser conditions/preload in Linux; App package typecheck and real boundaries/Godfile/guards pass. No test edits or new benchmark claim. Session/timeline are unchanged, so their production benchmark gate is not triggered by this cut.
+
+### Composition and closure
+
+Qualify the stable composed product using exact source/tree identities, existing Linux test-ci requests and bounded snapshot-only type/gate wrappers. Product commits must not contain the request or qualification wrappers. Preserve before/after source, generated and policy identities; preserve real exits and complete command receipts. Tests keep their actual candidate pins, and only checks affected by a correction repeat. Open separate reviewable PRs for the independent concepts, land with verified head/base and do not treat an automatic installer matrix or the old legacy Atlas tests as a fresh full-suite pass. Record outcomes in the existing qualification packet and the PRs, including the observed A14 baseline failure.
