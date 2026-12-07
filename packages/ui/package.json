@@ -193,7 +193,8 @@
     "./v2/textarea-v2": "./src/v2/components/textarea-v2.tsx",
     "./v2/toast-v2": "./src/v2/components/toast-v2.tsx",
     "./v2/tooltip-v2": "./src/v2/components/tooltip-v2.tsx",
-    "./theme/oc-2": "./src/theme/themes/oc-2.json"
+    "./theme/oc-2": "./src/theme/themes/oc-2.json",
+    "./audio": "./src/audio.ts"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
