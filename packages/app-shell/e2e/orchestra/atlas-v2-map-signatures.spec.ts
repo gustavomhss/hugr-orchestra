@@ -61,10 +61,27 @@ for (const theme of ["light", "dark"] as const) {
         body: JSON.stringify({ provenance: fixture.provenance, distribution, bounds: { width: right - left, height: bottom - top } }, null, 2),
       })
       const bands = await explorer.locator(".atv-map-band-label").evaluateAll((elements) =>
-        elements.map((element) => ({ side: element.getAttribute("data-band-side"), direction: element.getAttribute("data-band-direction"), label: element.textContent })),
+        elements.map((element) => ({
+          side: element.getAttribute("data-band-side"), direction: element.getAttribute("data-band-direction"),
+          hub: element.getAttribute("data-band-hub"), label: element.textContent,
+        })),
       )
-      expect(bands.length).toBeGreaterThanOrEqual(2)
-      expect(bands.every((band) => band.direction === "incoming" && band.side !== "right" && band.label?.toLowerCase().includes("consumidores"))).toBe(true)
+      // The ranked reciprocal core can occupy a lateral or vertical side. A
+      // single genuinely free band is valid; never fill a semantically wrong
+      // side to meet an arbitrary band count. Check every actual placement.
+      expect(bands.length).toBeGreaterThanOrEqual(1)
+      expect(bands.every((band) => band.direction === "incoming" && band.side !== "right" &&
+        band.hub === targets[0] && band.label?.toLowerCase().includes("consumidores") &&
+        band.label?.includes("sink-a"))).toBe(true)
+      await expect(explorer.locator(".atv-map-positioned-node[data-compact-hub='true']")).toHaveAttribute("data-layout-node", targets[0])
+      const hub = distribution.find((node) => node.id === targets[0])!
+      for (const node of peripheral) {
+        expect(bands.some((band) =>
+          band.side === "left" ? node.x + node.width < hub.x
+          : band.side === "top" ? node.y + node.height < hub.y
+          : band.side === "bottom" && node.y > hub.y + hub.height),
+          `Peripheral ${node.id} must occupy a named consumer band`).toBe(true)
+      }
       const initial = await observeSignatures(page)
       expect(initial.map((edge) => edge.id).sort()).toEqual(edges.map((edge) => JSON.stringify([edge.relation, edge.from, edge.to])).sort())
       expect([...new Set(initial.map((edge) => edge.tone))].sort(), "All three tone families are rendered by this fixture").toEqual(["blue", "green", "warm"])

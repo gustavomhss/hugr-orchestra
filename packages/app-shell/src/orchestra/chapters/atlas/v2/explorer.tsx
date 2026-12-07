@@ -209,6 +209,10 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     selectRelation(undefined)
     queueMicrotask(() => {
       if (props.selection) return map.focusInspector()
+      // SVG wires are supplementary pointer targets, outside the Tab order.
+      // Return to the map's keyboard entry instead of a transient wire group.
+      if (relationOpener instanceof SVGElement && relationOpener.closest(".atv-connectors"))
+        return map.restoreExplorerFocus()
       if (relationOpener?.isConnected) {
         return map.restoreExplorerFocus(relationOpener)
       }
