@@ -172,7 +172,8 @@ def probe():
         if not os.access(binaries["HUGR_OMNI_SUPERVISOR"], os.X_OK):
             raise RuntimeError("The native Omni supervisor is not executable")
         receipt["binarySHA256"] = {name: hashlib.sha256(Path(path).read_bytes()).hexdigest() for name, path in binaries.items()}
-        private = Path(tempfile.mkdtemp(prefix="site-proof-05-preflight-", dir=os.environ.get("RUNNER_TEMP")))
+        # SRT adds Unix socket names below TMPDIR; keep this private root short.
+        private = Path(tempfile.mkdtemp(prefix="sp05-", dir="/tmp"))
         project = private / "fixture with spaces"
         project.mkdir(mode=0o700)
         env = {"PATH": os.environ["PATH"], "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",

@@ -1,7 +1,7 @@
 # Native site proof 05 — finite preparation and execution protocol
 
-Status: preparation capture 03 source candidate, pinned to the integrated
-runtime base and awaiting independent source review. No capture 03 run has
+Status: preparation capture 04 source candidate, pinned to the integrated
+runtime base and awaiting independent source review. No capture 04 run has
 occurred. Do not publish or run this candidate before that review completes.
 No model execution or completed task is established by this source change.
 
@@ -35,7 +35,7 @@ was attempted. The receipt records one probe, zero provider calls, exit 1 and
 successful isolated-file cleanup. Finalization retained the failure; neither
 a native task nor a model review ran.
 
-## Candidate preparation capture 03
+## Preserved preparation capture 03
 
 [PR #1903](https://github.com/gustavomhss/hugr-orchestra/pull/1903) corrects the
 cache identity in the shared Omni action: namespace v3, observed shell
@@ -64,16 +64,68 @@ authorize a model request. PR #1903 was integrated as
 `2ed7ee4b964d79623cc377445b256ead500d9a8e`; its tree,
 `d9ec2184efe90d20b5970ae31cd0ff191279cfa2`, is identical to the qualified
 cache-regression source's tree. This integrated commit is the selected runtime
-base for capture 03.
+base for captures 03 and 04.
+
+Capture 03, source `f7d82c119184a55000c055fcea6b9e84bf72d03d`, ran once as
+`47726515465`. Frozen controls, Linux prerequisites, frozen installation,
+ripgrep, Omni preparation and guards passed. Its single confined probe reported
+runtime `0.0.78-read-alias-2-x64-path-rg`, then stopped with
+`Failed to create bridge sockets after 5 attempts`. It exited 1 after 2.143
+seconds, without reaching its deadline. The receipt records one probe, zero
+provider calls and successful isolated-file cleanup. Finalization retained the
+failure. Artifact `16019398240` remains preserved with ZIP SHA-256
+`62415ac3fcc1e0b5a6fbde3ed46d33e812035d0d7b9d80117f2f9c50cd397a06`.
+No native task, model request or review ran, and the launcher remains inactive.
+
+The source-based diagnosis is a Unix socket pathname overflow introduced by
+the preparation's temporary-directory layout. Its observed private root was
+`/home/runner/work/_temp/site-proof-05-preflight-gahglu27`. The probe appended
+`/tmp`, and Core's unchanged `ToolSafetySandbox.confine` created a fresh
+`orchestra-confined-<6 characters>` directory below it and supplied that
+directory as SRT's `TMPDIR`. This produced an 86-byte SRT temporary path.
+The pinned [SRT 0.0.78 bridge implementation](https://github.com/anthropics/sandbox-runtime/blob/v0.0.78/src/sandbox/linux-sandbox-utils.ts)
+appends 34-byte HTTP and 35-byte SOCKS socket names, including a 16-hex-character
+random id. The resulting paths would be 120 and 121 bytes. Linux's
+[`sockaddr_un.sun_path`](https://man7.org/linux/man-pages/man7/unix.7.html)
+has 108 bytes, including the pathname terminator. The retained error does not
+expose the underlying socket errno. SRT's five internal socket-readiness checks
+are part of that one probe, not five preparation or model attempts.
+
+## Preparation capture 04 — short private temporary root
+
+This capture changes only the preflight's temporary root allocation to
+`tempfile.mkdtemp(prefix="sp05-", dir="/tmp")`, plus an explanatory comment
+and this protocol record. The exclusive temporary directory retains mode
+0700. The fixture name, each private XDG/config/cache/temp subdirectory and its
+permissions, minimal child environment and existing cleanup are unchanged.
+All those directories remain below the newly owned root. No global temporary
+directory is granted as a sandbox write root or removed during cleanup.
+
+With the same generated-name lengths, the SRT temporary path becomes 48 bytes
+and its two bridge socket paths become 82 and 83 bytes. This removes the
+identified pathname overflow while preserving the native sandbox, installed
+runtime and `.complete` checks, source and policy checks, Ubuntu 22.04,
+one-probe limit, timeout, frozen controls and all execution limits. It does not
+establish a successful confined launch; a new reviewed preparation capture
+must produce that evidence. No local test, unconfined fallback, workflow rerun
+or model attempt substitutes for it.
+
+The new source is a child of capture 03 on the existing `site-proof-ready`
+branch. Relative to capture 03, only `script/site-proof-05-preflight.py` and
+this protocol change. The workflow and harness 05 remain byte-identical.
+Capture 03's source and stopped result remain immutable; this protocol
+delimits one new credential-free preparation run and does not activate the
+manual model launcher.
 
 ### Assigned runtime base and publication gate
 
-The target branch is `site-proof-ready`. Relative to capture 02, the workflow
-changes only its push branch, exact branch condition and base identity. The
-preflight Python script changes only its `BASE` constant; the execution harness
-changes only its runtime base and preparation PR provenance. Its logic,
-permissions, checks and limits are preserved. These three executable references
-now identify the same integrated commit and must remain consistent during the
+The target branch remains `site-proof-ready`. In capture 03, the changes
+relative to capture 02 were limited to the workflow's push branch, exact branch
+condition and base identity, the preflight's `BASE` constant, and the execution
+harness's runtime base and preparation PR provenance. Capture 04 adds only the
+preflight layout change declared above; the harness's logic, permissions,
+checks and limits are preserved. These three executable references still
+identify the same integrated commit and must remain consistent during the
 independent source review:
 
 1. `.github/workflows/site-proof-preflight.yml`:
@@ -220,7 +272,7 @@ nested transactions, typical model performance, billing or human acceptance.
 ## Frozen execution limits
 
 - Task: `hugr-site-debit-05`; prior attempt run: `47708735251`.
-- Runtime base for capture 03: `2ed7ee4b964d79623cc377445b256ead500d9a8e`.
+- Runtime base for capture 04: `2ed7ee4b964d79623cc377445b256ead500d9a8e`.
   The three executable references listed above identify this same base; the exact new
   capture must be pinned and reviewed before the manual launcher selects it.
 - Model: `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`; no paid fallback.
