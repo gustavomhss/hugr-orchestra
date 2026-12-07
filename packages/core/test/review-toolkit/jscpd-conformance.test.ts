@@ -4,7 +4,7 @@ import { access, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/p
 import { Effect } from "effect"
 import { BackendToolkit } from "../../src/backend-toolkit"
 import { ReviewCatalog } from "../../src/review/catalog"
-import pinned from "../../src/backend-toolkit/packs/jscpd"
+import pinned from "../../src/toolkit/packs/jscpd"
 import { LayerNode } from "../../src/effect/layer-node"
 import { AppProcess } from "../../src/process"
 import type { ReviewAnalyze } from "../../src/review-toolkit/analyze"

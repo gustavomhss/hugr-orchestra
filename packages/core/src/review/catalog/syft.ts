@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/syft"
+import pinned from "../../toolkit/packs/syft"
 
 // No-build Syft. Pinned 1.57.1, Apache-2.0 at that tag.
 // Standard and Deep route it when a named lockfile changes. Quick does not.

@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/jscpd"
+import pinned from "../../toolkit/packs/jscpd"
 
 // No-build duplication scan. A clone is a review candidate, never proof of a defect.
 // Standard and Deep route it when a source extension changes. Quick does not.

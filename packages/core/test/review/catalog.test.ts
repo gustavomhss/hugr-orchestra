@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { Schema } from "effect"
-import astGrep from "../../src/backend-toolkit/packs/ast-grep"
-import gitleaks from "../../src/backend-toolkit/packs/gitleaks"
+import astGrep from "../../src/toolkit/packs/ast-grep"
+import gitleaks from "../../src/toolkit/packs/gitleaks"
 import { ReviewCatalog } from "../../src/review/catalog"
 
 const catalog: ReviewCatalog.Catalog = ReviewCatalog.current

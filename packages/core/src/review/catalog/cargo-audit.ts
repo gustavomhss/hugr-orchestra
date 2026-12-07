@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/cargo-audit"
+import pinned from "../../toolkit/packs/cargo-audit"
 
 export const cargoAudit = {
   pack: {

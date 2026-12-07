@@ -1,4 +1,4 @@
-import ruffPin from "../../backend-toolkit/packs/ruff"
+import ruffPin from "../../toolkit/packs/ruff"
 
 // Tagged 0.17.3 rule docs captured in 0af06173cf. A warning is not a confirmed defect.
 // https://github.com/astral-sh/ruff/blob/0.17.3/crates/ruff_linter/src/rules/pyflakes/rules/undefined_name.rs#L6-L27

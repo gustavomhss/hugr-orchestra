@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/osv-scanner"
+import pinned from "../../toolkit/packs/osv-scanner"
 
 // No-build OSV-Scanner (design §7.3, §7.4). Pinned 2.7.1, Apache-2.0 at that tag.
 // Standard and Deep route it when a named lockfile changes. Quick does not.

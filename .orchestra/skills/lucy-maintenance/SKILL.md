@@ -55,8 +55,12 @@ The §8.3 budgets, §8.4 rungs and probe attempts, the §5.3 triggers and the §
 
 Reuse an engine the toolkit already lists (`gitleaks`, `squawk`, `actionlint`) when the review pack is that same pin.
 A Lucy-only pin stays out of `ENGINES`. `osv-scanner` is that shape: the catalog imports
-`packages/core/src/backend-toolkit/packs/osv-scanner.ts`, and that file is not an `ENGINES` entry. Its asset is `raw`,
+`packages/core/src/toolkit/packs/osv-scanner.ts`, and that file is not an `ENGINES` entry. Its asset is `raw`,
 not an archive. Name the member the release actually publishes.
+
+Shared descriptors live under `packages/core/src/toolkit/packs/`. Keep existing `pin.source` values when moving a
+descriptor: they are stable catalog identifiers, not filesystem lookups, and both `catalogDigest` and
+`ReviewLedger.generation` include them. Preserving them keeps the existing precision history.
 
 - Read the licence text at the tag. Copy each target's SRI from that release's checksum. Leave `floor` empty unless a
   floor was measured. Do not claim a minimum OS from memory. A pin declaration that does not match the catalog check

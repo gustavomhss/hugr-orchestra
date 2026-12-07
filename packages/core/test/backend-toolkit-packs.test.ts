@@ -112,9 +112,14 @@ describe("backend toolkit packs", () => {
     const dir = path.join(import.meta.dir, "../src/backend-toolkit/packs")
     const files = await Array.fromAsync(new Bun.Glob("*").scan(dir))
     expect(files).toContain("index.ts")
-    const unfilled = await Promise.all(
-      files.map(async (file) => ((await Bun.file(path.join(dir, file)).text()).includes("TODO-PIN") ? [file] : [])),
-    )
+    const shared = path.join(import.meta.dir, "../src/toolkit/packs")
+    const sharedFiles = await Array.fromAsync(new Bun.Glob("*").scan(shared))
+    expect(sharedFiles.filter((file) => file.endsWith(".ts"))).toHaveLength(19)
+    expect(sharedFiles.filter((file) => file.endsWith(".notices.json"))).toHaveLength(3)
+    const unfilled = await Promise.all([
+      ...files.map(async (file) => ((await Bun.file(path.join(dir, file)).text()).includes("TODO-PIN") ? [file] : [])),
+      ...sharedFiles.map(async (file) => ((await Bun.file(path.join(shared, file)).text()).includes("TODO-PIN") ? [`toolkit/packs/${file}`] : [])),
+    ])
     expect(unfilled.flat()).toEqual([])
     // gitleaks is the host-side Memory scanner, with no recipe.
     expect(BackendToolkitManifest.ENGINES.gitleaks.fit).toMatchObject({ role: "check", skills: [] })

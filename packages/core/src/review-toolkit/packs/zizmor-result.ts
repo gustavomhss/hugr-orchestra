@@ -3,7 +3,7 @@ export * as ReviewZizmorResult from "./zizmor-result"
 import type { ResearchProcess } from "../../research-toolkit/process"
 import type { ReviewSarif } from "../sarif"
 import { ReviewNativeSarif } from "../native-sarif"
-import zizmor from "../../backend-toolkit/packs/zizmor"
+import zizmor from "../../toolkit/packs/zizmor"
 
 export type Options = Omit<ReviewNativeSarif.Options, "pack" | "version">
 

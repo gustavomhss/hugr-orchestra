@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import pinned from "../../src/backend-toolkit/packs/zizmor"
+import pinned from "../../src/toolkit/packs/zizmor"
 
 test("zizmor 1.32.0 has independently verified release artifact and license pins", () => {
   expect(pinned.version).toBe("1.32.0")

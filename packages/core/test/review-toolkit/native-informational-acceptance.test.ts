@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import zizmor from "../../src/backend-toolkit/packs/zizmor"
+import zizmor from "../../src/toolkit/packs/zizmor"
 import { ReviewNativeSarif } from "../../src/review-toolkit/native-sarif"
 import { ReviewSarif } from "../../src/review-toolkit/sarif"
 import { ReviewZizmorResult } from "../../src/review-toolkit/packs/zizmor-result"

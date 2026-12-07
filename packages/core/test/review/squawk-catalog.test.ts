@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import squawk from "../../src/backend-toolkit/packs/squawk"
+import squawk from "../../src/toolkit/packs/squawk"
 import { phase4 } from "../../src/review/catalog/phase4"
 import { ReviewSquawkReport } from "../../src/review-toolkit/packs/squawk-report"
 import { ReviewCatalog } from "../../src/review/catalog"

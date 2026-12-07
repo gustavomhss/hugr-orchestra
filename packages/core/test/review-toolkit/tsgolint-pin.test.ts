@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import pinned from "../../src/backend-toolkit/packs/tsgolint"
+import pinned from "../../src/toolkit/packs/tsgolint"
 
 test("tsgolint 7.0.2005 pins the registry tarballs and the tag licence", () => {
   expect(pinned.version).toBe("7.0.2005")

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import pinned from "../../src/backend-toolkit/packs/oxlint"
+import pinned from "../../src/toolkit/packs/oxlint"
 
 test("oxlint 1.91.0 pins the independently verified artifact and license bytes", () => {
   expect(pinned.version).toBe("1.91.0")

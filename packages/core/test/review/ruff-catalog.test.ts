@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import ruffPin from "../../src/backend-toolkit/packs/ruff"
+import ruffPin from "../../src/toolkit/packs/ruff"
 import { ruff } from "../../src/review/catalog/ruff"
 import { ReviewCatalog } from "../../src/review/catalog"
 import { ReviewRoute } from "../../src/review/route"

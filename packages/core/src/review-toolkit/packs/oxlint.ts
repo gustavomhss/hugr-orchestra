@@ -1,7 +1,7 @@
 export * as ReviewPackOxlint from "./oxlint"
 
 import { Effect } from "effect"
-import pinned from "../../backend-toolkit/packs/oxlint"
+import pinned from "../../toolkit/packs/oxlint"
 import { BackendToolkit } from "../../backend-toolkit"
 
 export { prepare, argv, environment } from "./oxlint-input"

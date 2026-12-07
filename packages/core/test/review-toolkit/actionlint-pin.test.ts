@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import pinned from "../../src/backend-toolkit/packs/actionlint"
+import pinned from "../../src/toolkit/packs/actionlint"
 
 test("actionlint 1.7.12 has the independently approved artifact and license pins", () => {
   expect(pinned.version).toBe("1.7.12")

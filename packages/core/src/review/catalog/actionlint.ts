@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/actionlint"
+import pinned from "../../toolkit/packs/actionlint"
 
 // Native kinds and diagnostics at rhysd/actionlint 914e7df21a07ef503a81201c76d2b11c789d3fca.
 // https://github.com/rhysd/actionlint/blob/914e7df21a07ef503a81201c76d2b11c789d3fca/docs/checks.md

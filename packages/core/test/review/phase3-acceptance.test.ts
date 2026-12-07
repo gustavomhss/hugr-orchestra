@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
-import astGrep from "../../src/backend-toolkit/packs/ast-grep"
+import astGrep from "../../src/toolkit/packs/ast-grep"
 import { ReviewCatalog } from "../../src/review/catalog"
 import { ReviewRoute } from "../../src/review/route"
 import { ReviewRouting } from "../../src/review/routing"

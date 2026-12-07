@@ -2,8 +2,8 @@ import { expect, test } from "bun:test"
 import { ReviewCatalog } from "../../src/review/catalog"
 import { ReviewLocalCheckCards } from "../../src/review/catalog/local-checks"
 import { ReviewRoute } from "../../src/review/route"
-import shfmtPin from "../../src/backend-toolkit/packs/shfmt"
-import cargoMachetePin from "../../src/backend-toolkit/packs/cargo-machete"
+import shfmtPin from "../../src/toolkit/packs/shfmt"
+import cargoMachetePin from "../../src/toolkit/packs/cargo-machete"
 
 const cards = [ReviewLocalCheckCards.shfmt.pack, ReviewLocalCheckCards.cargoMachete.pack]
 const ids: ReadonlyArray<string> = cards.map((pack) => pack.id)

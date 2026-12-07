@@ -1,6 +1,6 @@
 import type { Pack } from "../manifest"
-import type { TargetId } from "../target"
-import { BackendToolkitNoticeSources } from "../notice-sources"
+import type { TargetId } from "../../backend-toolkit/target"
+import { BackendToolkitNoticeSources } from "../../backend-toolkit/notice-sources"
 import sources from "./kubeconform.notices.json"
 
 const VERSION = "0.8.0"

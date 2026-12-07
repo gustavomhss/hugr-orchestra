@@ -24,6 +24,7 @@ import type { Pack } from "../src/backend-toolkit/manifest"
 import { TARGETS } from "../src/backend-toolkit/target"
 
 const PACKS = path.join(import.meta.dir, "../src/backend-toolkit/packs")
+const SHARED_PACKS = path.join(import.meta.dir, "../src/toolkit/packs")
 const RECIPES = path.join(import.meta.dir, "../../../modules/specialists/backend/skills/backend-codegen")
 const SKILLS = (await readdir(path.resolve(import.meta.dir, "../../../modules/specialists/backend/skills"), { withFileTypes: true }))
   .filter((entry) => entry.isDirectory()).map((entry) => entry.name).toSorted()
@@ -110,13 +111,14 @@ async function add(id: string) {
     path.join(PACKS, "index.ts"),
     barrel
       .replace(imports.join("\n"), [...imports, `import ${name} from "./${id}"`].toSorted().join("\n"))
-      .replace(/\n}\n*$/, `\n  [${name}.id]: ${name},\n}\n`),
+      .replace(/\n} satisfies Readonly<Record<string, Pack>>\n*$/, `\n  [${name}.id]: ${name},\n} satisfies Readonly<Record<string, Pack>>\n`),
   )
   console.log(`wrote packs/${id}.ts, backend-codegen/${group}/${id}/SKILL.md and the barrel entry; fill every TODO-PIN`)
 }
 
 async function bump(id: string, version: string) {
-  const file = path.join(PACKS, `${id}.ts`)
+  const shared = path.join(SHARED_PACKS, `${id}.ts`)
+  const file = (await Bun.file(shared).exists()) ? shared : path.join(PACKS, `${id}.ts`)
   const pack: Pack = (await import(file)).default
   const old = pack.version
   const text = (await readFile(file, "utf8")).replaceAll(`"${old}"`, `"${version}"`)

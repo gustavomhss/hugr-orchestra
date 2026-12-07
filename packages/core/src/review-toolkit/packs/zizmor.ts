@@ -1,7 +1,7 @@
 export * as ReviewPackZizmor from "./zizmor"
 
 import { Effect } from "effect"
-import pinned from "../../backend-toolkit/packs/zizmor"
+import pinned from "../../toolkit/packs/zizmor"
 import { BackendToolkit } from "../../backend-toolkit"
 
 export { RULES } from "./zizmor-rules"

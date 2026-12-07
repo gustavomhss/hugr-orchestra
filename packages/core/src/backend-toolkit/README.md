@@ -3,7 +3,8 @@
 ## Purpose and ownership
 
 - Engine (core-owned): `index.ts` (`@orchestra/core/backend-toolkit`), `hosted.ts`, `launcher.ts`, `manifest.ts`, `target.ts`, `runtimes/`.
-- Packs (`packs/`, `entry-skills.gen.ts`) describe each pinned engine: how to acquire it and which entry skills it exposes.
+- The Backend catalog (`packs/index.ts`, `entry-skills.gen.ts`) keeps its 22 defaults in the same order. Seventeen Backend-exclusive descriptors remain in `packs/`; the catalog imports its five shared descriptors from `../toolkit/packs/`.
+- Nineteen shared native descriptors and their three notice JSON files live in `../toolkit/packs/`, under the Core toolkit capability domain. Their generic engine and pack types live in `../toolkit/manifest.ts`; the Backend manifest keeps the closed Backend entry-skill type.
 
 ## Public entry points and consumers
 
@@ -17,10 +18,12 @@
 ## Assets, schemas and generated files
 
 - `packages/core/src/backend-toolkit/entry-skills.gen.ts` is generated from `modules/specialists/backend/skills` by `packages/core/script/toolkit-pack.ts`; never edit it by hand. The `*.package-lock.json` files under `packs/` are pinned inputs.
+- `toolkit-pack.ts add` creates Backend packs and recipes. `bump` updates a shared descriptor in `../toolkit/packs/` when that owner exists; otherwise it updates the Backend descriptor. Shared descriptors are native, so the four npm lockfiles remain beside their Backend packs.
 
 ## Persistence, identity and lifetime
 
 - Acquired engines live in a cache root that defaults to `BACKEND_TOOLKIT_ROOT` or `backend-toolkit` under the global cache directory.
+- Review `pin.source` values remain stable catalog identifiers. They are not physical file lookups: moving a descriptor changes its imports while preserving the identifier, `catalogDigest`, `ReviewLedger.generation` and the existing precision history. The physical shared owner is `packages/core/src/toolkit/packs/`.
 
 ## Shell preparation
 

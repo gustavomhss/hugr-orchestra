@@ -1,4 +1,4 @@
-import gitleaks from "../../backend-toolkit/packs/gitleaks"
+import gitleaks from "../../toolkit/packs/gitleaks"
 import type { ReviewCatalog } from "./index"
 import { actionlint } from "./actionlint"
 import { oxlint } from "./oxlint"

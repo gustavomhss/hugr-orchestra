@@ -1,7 +1,7 @@
 export * as ReviewPackActionlint from "./actionlint"
 
 import { Effect } from "effect"
-import pinned from "../../backend-toolkit/packs/actionlint"
+import pinned from "../../toolkit/packs/actionlint"
 import { BackendToolkit } from "../../backend-toolkit"
 
 export { RULES } from "./actionlint-report"

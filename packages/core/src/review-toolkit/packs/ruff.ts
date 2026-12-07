@@ -1,9 +1,9 @@
 export * as ReviewPackRuff from "./ruff"
 
 import { Effect } from "effect"
-import pinned from "../../backend-toolkit/packs/ruff"
+import pinned from "../../toolkit/packs/ruff"
 import { BackendToolkit } from "../../backend-toolkit"
-import type { Pack } from "../../backend-toolkit/manifest"
+import type { Pack } from "../../toolkit/manifest"
 import { Probe } from "../../research-toolkit/probe/types"
 import { ResearchProcess } from "../../research-toolkit/process"
 import type { Outcome } from "../../research-toolkit/process"

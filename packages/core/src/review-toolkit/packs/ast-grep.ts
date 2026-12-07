@@ -3,9 +3,9 @@ export * as ReviewPackAstGrep from "./ast-grep"
 import path from "path"
 import { mkdir, writeFile } from "fs/promises"
 import { Effect } from "effect"
-import pinned from "../../backend-toolkit/packs/ast-grep"
+import pinned from "../../toolkit/packs/ast-grep"
 import { BackendToolkit } from "../../backend-toolkit"
-import type { Pack } from "../../backend-toolkit/manifest"
+import type { Pack } from "../../toolkit/manifest"
 import { pattern, rules } from "./ast-grep-rules"
 
 export { pattern, rules }

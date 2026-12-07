@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/staticcheck"
+import pinned from "../../toolkit/packs/staticcheck"
 
 // First-pass staticcheck (design §7.4). Pinned 2026.2.2, MIT at that tag. The host names the binary.
 // It does not add a flag. Linux x64 is the only qualified runtime. Standard and Deep route it; Quick does not.

@@ -6,7 +6,7 @@ import { ReviewPackSquawk } from "../../src/review-toolkit/packs/squawk"
 import { ReviewSquawkReport } from "../../src/review-toolkit/packs/squawk-report"
 import type { Outcome } from "../../src/research-toolkit/process"
 import { Probe } from "../../src/research-toolkit/probe/types"
-import pinned from "../../src/backend-toolkit/packs/squawk"
+import pinned from "../../src/toolkit/packs/squawk"
 import { tmpdir } from "../fixture/tmpdir"
 
 // Unit fixtures only. No squawk binary was run; these do not claim host conformance.

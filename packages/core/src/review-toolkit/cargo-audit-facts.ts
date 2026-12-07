@@ -2,7 +2,7 @@ export * as ReviewCargoAuditFacts from "./cargo-audit-facts"
 
 import { Effect } from "effect"
 import { BackendToolkit } from "../backend-toolkit"
-import pinned from "../backend-toolkit/packs/cargo-audit"
+import pinned from "../toolkit/packs/cargo-audit"
 import { ResearchProcess } from "../research-toolkit/process"
 
 // Status-only pin lookup. Never ensure, prefetch, or start a process at import.

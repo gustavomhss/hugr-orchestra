@@ -1,5 +1,5 @@
 import type { Pack } from "../manifest"
-import type { TargetId } from "../target"
+import type { TargetId } from "../../backend-toolkit/target"
 
 const version = "1.23.0"
 const release = `https://github.com/open-policy-agent/opa/releases/download/v${version}`

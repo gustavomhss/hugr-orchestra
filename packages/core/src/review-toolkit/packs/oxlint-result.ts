@@ -3,7 +3,7 @@ export * as ReviewOxlintResult from "./oxlint-result"
 import type { ResearchProcess } from "../../research-toolkit/process"
 import type { ReviewSarif } from "../sarif"
 import { ReviewNativeSarif } from "../native-sarif"
-import oxlint from "../../backend-toolkit/packs/oxlint"
+import oxlint from "../../toolkit/packs/oxlint"
 
 export type Options = Omit<ReviewNativeSarif.Options, "pack" | "version">
 

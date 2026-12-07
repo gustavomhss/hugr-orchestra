@@ -1,4 +1,4 @@
-import squawk from "../../backend-toolkit/packs/squawk"
+import squawk from "../../toolkit/packs/squawk"
 
 // Tagged v2.67.0 evidence (e5ddccc380). Rule objects carry only schema fields; source URLs stay in comments.
 // Inventory is not emission: require-timeout-settings is a deprecated alias, and require-table-schema and

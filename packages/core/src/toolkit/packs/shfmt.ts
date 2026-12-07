@@ -1,6 +1,6 @@
 import type { Pack } from "../manifest"
-import type { TargetId } from "../target"
-import { BackendToolkitNoticeSources } from "../notice-sources"
+import type { TargetId } from "../../backend-toolkit/target"
+import { BackendToolkitNoticeSources } from "../../backend-toolkit/notice-sources"
 import sources from "./shfmt.notices.json"
 
 // Pinned artifact for explicit preparation; Lucy analysis is qualified only on Linux x64, outside ENGINES.

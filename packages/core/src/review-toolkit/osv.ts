@@ -2,7 +2,7 @@ export * as ReviewOsv from "./osv"
 
 import { Effect } from "effect"
 import { BackendToolkit } from "../backend-toolkit"
-import pinned from "../backend-toolkit/packs/osv-scanner"
+import pinned from "../toolkit/packs/osv-scanner"
 import { Probe } from "../research-toolkit/probe/types"
 import { ResearchProcess } from "../research-toolkit/process"
 import { ReviewOsvFacts } from "./osv-facts"

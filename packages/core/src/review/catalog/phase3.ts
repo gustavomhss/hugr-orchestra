@@ -1,4 +1,4 @@
-import astGrep from "../../backend-toolkit/packs/ast-grep"
+import astGrep from "../../toolkit/packs/ast-grep"
 
 // Phase 3 catalog data (plan WP 3.1). Lucy reuses the backend pin and does not borrow the backend grant.
 // Content patterns only suggest; route.ts binds lenses from paths. The lifetime signal uses identifier

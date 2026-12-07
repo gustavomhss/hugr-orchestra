@@ -2,7 +2,7 @@ export * as ReviewPackJscpd from "./jscpd"
 
 import { Effect, Option, Schema } from "effect"
 import { BackendToolkit } from "../../backend-toolkit"
-import pinned from "../../backend-toolkit/packs/jscpd"
+import pinned from "../../toolkit/packs/jscpd"
 import { ResearchProcess } from "../../research-toolkit/process"
 import { ReviewNativeFiles } from "../native-files"
 import { ReviewSarif } from "../sarif"

@@ -3,9 +3,9 @@ export * as ReviewPackGitleaks from "./gitleaks"
 import path from "path"
 import { mkdir, writeFile } from "fs/promises"
 import { Effect } from "effect"
-import pinned from "../../backend-toolkit/packs/gitleaks"
+import pinned from "../../toolkit/packs/gitleaks"
 import { BackendToolkit } from "../../backend-toolkit"
-import type { Pack } from "../../backend-toolkit/manifest"
+import type { Pack } from "../../toolkit/manifest"
 
 // Lucy's own entry over the backend toolkit's pinned gitleaks: the same artifact, so the same install directory, found
 // where the host already installed it. A review never fetches it (design §7.1: never install, network off) and never

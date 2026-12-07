@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/tsgolint"
+import pinned from "../../toolkit/packs/tsgolint"
 
 // Build-lane typed lint (plan 5.1). The host runs pinned oxlint 1.91.0 with --type-aware and the pinned
 // tsgolint 7.0.2005. It does not install a project tool and it does not search PATH. Linux x64 is the

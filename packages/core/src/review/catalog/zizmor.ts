@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/zizmor"
+import pinned from "../../toolkit/packs/zizmor"
 
 // zizmor 1.32.0, source 21bd300700d43d9ba04b0c1fce72a89391ac80b4.
 // Severity is per finding: the SARIF `level` spelling (note/warning/error) is the

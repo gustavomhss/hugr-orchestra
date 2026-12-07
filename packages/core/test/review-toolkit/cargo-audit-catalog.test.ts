@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import pinned from "../../src/backend-toolkit/packs/cargo-audit"
+import pinned from "../../src/toolkit/packs/cargo-audit"
 import { BackendToolkitManifest } from "../../src/backend-toolkit/manifest"
 import { ReviewToolkitManifest } from "../../src/review-toolkit/manifest"
 import { ReviewCatalog } from "../../src/review/catalog"

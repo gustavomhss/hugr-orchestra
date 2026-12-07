@@ -1,7 +1,7 @@
 export * as ReviewLocalCheckCards from "./local-checks"
 
-import shfmtPin from "../../backend-toolkit/packs/shfmt"
-import cargoMachetePin from "../../backend-toolkit/packs/cargo-machete"
+import shfmtPin from "../../toolkit/packs/shfmt"
+import cargoMachetePin from "../../toolkit/packs/cargo-machete"
 
 const card = (pin: typeof shfmtPin | typeof cargoMachetePin, extensions: string[], paths: string[], languages: "any" | string[], cost: "low" | "medium", template: string) => ({ pack: {
   id: pin.id, tool: pin.id, version: pin.version,

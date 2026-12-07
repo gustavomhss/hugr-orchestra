@@ -1,4 +1,4 @@
-import pinned from "../../backend-toolkit/packs/oxlint"
+import pinned from "../../toolkit/packs/oxlint"
 
 // The host classification is a candidate, not a confirmed defect.
 // https://github.com/oxc-project/oxc/blob/f3fcdcc61b08e9880476279ba21a363967940fa4/crates/oxc_linter/src/rules/eslint/no_debugger.rs#L17-L52

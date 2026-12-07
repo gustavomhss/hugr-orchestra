@@ -1,14 +1,15 @@
-import actionlint from "./actionlint"
-import astGrep from "./ast-grep"
+import type { Pack } from "../manifest"
+import actionlint from "../../toolkit/packs/actionlint"
+import astGrep from "../../toolkit/packs/ast-grep"
 import buf from "./buf"
 import controllerGen from "./controller-gen"
 import datafusionCli from "./datafusion-cli"
 import datamodelCodegen from "./datamodel-codegen"
-import gitleaks from "./gitleaks"
+import gitleaks from "../../toolkit/packs/gitleaks"
 import gocqlxSchemagen from "./gocqlx-schemagen"
 import kiota from "./kiota"
 import kopium from "./kopium"
-import kubeconform from "./kubeconform"
+import kubeconform from "../../toolkit/packs/kubeconform"
 import kyselyCodegen from "./kysely-codegen"
 import modelina from "./modelina"
 import ogen from "./ogen"
@@ -19,7 +20,7 @@ import protocGenEs from "./protoc-gen-es"
 import sqlc from "./sqlc"
 import sqlglot from "./sqlglot"
 import sqlx from "./sqlx"
-import squawk from "./squawk"
+import squawk from "../../toolkit/packs/squawk"
 
 // One import and one entry per pack (ruling M6-1); `script/toolkit-pack.ts add` writes both. Keyed by each pack's own
 // id, in the order the toolkit lists them.
@@ -46,4 +47,4 @@ export const ENGINES = {
   [datafusionCli.id]: datafusionCli,
   [gocqlxSchemagen.id]: gocqlxSchemagen,
   [modelina.id]: modelina,
-}
+} satisfies Readonly<Record<string, Pack>>
