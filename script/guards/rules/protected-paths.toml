@@ -11,6 +11,12 @@ paths = [
   "script/godfile.ts",
   "script/check-*.ts",
   "script/guards/**",
+  "packages/script/src/godfile.ts",
+  "packages/script/src/rename-ledger.ts",
+  "packages/script/src/module-architecture.ts",
+  "packages/script/src/check-module-boundaries.ts",
+  "packages/script/src/check-module-admission.ts",
+  "packages/script/src/check-module-dependencies.ts",
 ]
 exclude = []
 # Workflow edits are not listed: the gha-* rules judge what matters in them, and a blanket label on every workflow change turns the approval into a rubber stamp.

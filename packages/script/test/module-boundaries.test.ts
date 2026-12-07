@@ -4,8 +4,8 @@ import { afterAll, describe, expect, test } from "bun:test"
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { check, run } from "../../../script/check-module-boundaries"
-import { fullSourceExports, isTestFile, loadWorkspace, renderReadmeBlock, resolveExport, type Architecture, type DependencyRule } from "../../../script/module-architecture"
+import { check, run } from "../src/check-module-boundaries"
+import { fullSourceExports, isTestFile, loadWorkspace, renderReadmeBlock, resolveExport, type Architecture, type DependencyRule } from "../src/module-architecture"
 
 type Tree = { files: Record<string, string>; architecture: Architecture; ledger: Record<string, string>[] }
 

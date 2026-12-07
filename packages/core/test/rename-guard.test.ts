@@ -5,7 +5,7 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { readFileSync } from "node:fs"
-import { kept, keptPaths, oldNames, protectedStrings } from "../../../script/rename-ledger"
+import { kept, keptPaths, oldNames, protectedStrings } from "@orchestra/script/rename-ledger"
 
 const root = path.resolve(import.meta.dir, "../../..")
 const listing = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: root })
