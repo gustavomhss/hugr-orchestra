@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "reviewer": "/root",
+  "author": "/root/finish_a45_a46",
+  "status": "APPROVED_FOR_SOURCE_BOUND_LINUX_DIAGNOSIS",
+  "qualification": {
+    "commit": "3aa661d9f71e3100cfcd363218b4157459f15067",
+    "tree": "b2eed2f2f30a01fcbc0769521443b90b04194c1a",
+    "parent": "32df0b78768028b36204048ed806046f14362851",
+    "singlePath": ".github/workflows/modular-toolkit-scan.yml",
+    "action": "add",
+    "mode": "100644",
+    "blob": "02bda6e3771b7ed5b567f6535e5b53df8283355f",
+    "sha256": "2b5baf14d3d0cea4fe6a6632b7c81dc892a55ee9f9b687981fe38b0ef4d29eb5",
+    "bytes": 14566
+  },
+  "product": {
+    "commit": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "helper": {
+    "path": "RUNNER_TEMP/toolkit-product-scan-diagnostic.mjs",
+    "blob": "6fd2c88b66fac3351a87ca8283701590cc7f8acc",
+    "sha256": "c24709964e49adf9b1295053049d2baa6be6add3064885aadd37950fd08981f8",
+    "bytes": 10746,
+    "materialization": "verbatim quoted heredoc to RUNNER_TEMP only; self-check against actual Q workflow"
+  },
+  "sourcePins": [
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9",
+      "sha256": "9f829350a1ea9abf9a99af3fe1a7d3196c770f901068e6fff7761bfd0e232e64",
+      "bytes": 22495,
+      "mode": "100644",
+      "treeMatch": true,
+      "bodyMatch": true
+    },
+    {
+      "path": "modules/backend-toolkit/test/generation.test.ts",
+      "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+      "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+      "bytes": 10883,
+      "mode": "100644",
+      "treeMatch": true,
+      "bodyMatch": true
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850,
+      "mode": "100644",
+      "treeMatch": true,
+      "bodyMatch": true
+    },
+    {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182,
+      "mode": "100644",
+      "treeMatch": true,
+      "bodyMatch": true
+    }
+  ],
+  "metadataChecks": {
+    "singleDirectParentProduct": true,
+    "singleAddedWorkflow": true,
+    "workflowAndHelperReadBack": true,
+    "helperVerbatimPayload": true,
+    "originalFixtureDeclarationUniqueAndByteExact": true,
+    "captureBodyExactlyMatchesDeclaration": true,
+    "allFourPinBytesDigestModeAndTreeBindings": true,
+    "manifestExactHashes": true,
+    "noPrivateRuntimeIdentifier": true
+  },
+  "reviewConclusions": [
+    "Read complete workflow, helper and canonical setup action; existing generator and test source were also read in full.",
+    "Actual Linux x64 Actions event/ref/repository/after and directQparent/Ptree are admitted twice; unchanged tracked bytes and no new tracked product writer are required.",
+    "Quoted heredoc is materialized solely in RUNNER_TEMP and compared with the actual workflow bytes before observation.",
+    "Bun1.3.14 and Node24.15 setup uses the unchanged canonical frozen-lock action; no package changes or new environment overrides.",
+    "The fixture is reconstructed as strings only, with its declaration byte-exact in the pinned test. Neither raw scanned import strings nor required fixture modules are executed.",
+    "Twelve diagnostic observations call the actual Bun scanner and original product guard; throws are captured as data so their distinction is visible, not interpreted as passing tests.",
+    "The one original B6failure and its12passes remain bound to the earlier run/job/Q. DIAGNOSTIC_COMPLETE means observation completed, not a source fix or B6acceptance.",
+    "No retries, source edits, generator writes or relaxed assertions; artifact upload always retains diagnostic failure evidence."
+  ],
+  "runtime": "NOT_RUN",
+  "launch": {
+    "branch": "modular-toolkit-scan",
+    "event": "push",
+    "runner": "ubuntu-24.04",
+    "timeoutMinutes": 15
+  }
+}

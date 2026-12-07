@@ -170,6 +170,11 @@
       "bytes": 159521
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-scan-diagnostic.json",
+      "sha256": "59fd801c580c1831fff4f12f4c41c0329cb53a76b6fb71999f814906bafbf693",
+      "bytes": 4270
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-skills-source.json",
       "bytes": 250743,
       "sha256": "8b054bc31b440e5cb82754e27519f70ec174419da572c7c2a245f372dbfb9da2"
@@ -258,6 +263,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-generation-qualification-source.json",
       "sha256": "06bd003513ea992ffe1b4ad9421eac4a61d4931613467a11fca9a007ac7f196f",
       "bytes": 18183
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-diagnostic-source.json",
+      "sha256": "3a5d065ad9206f29b11621e942b073023cdedd16107f699c6d878f3832b3e957",
+      "bytes": 4943
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-source-elements.json",
