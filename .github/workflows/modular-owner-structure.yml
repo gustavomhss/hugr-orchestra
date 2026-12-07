@@ -1,0 +1,364 @@
+name: Modular owner structure qualification
+'on':
+  push:
+    branches:
+    - qualification-structure-*
+permissions:
+  contents: read
+env:
+  QUAL_PRODUCT_SHA: 70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9
+  QUAL_PRODUCT_TREE: 1d8610ab9fff065e06795515f15eedf42f2ef90c
+  QUAL_BASE_SHA: c73a3e02d1e444a2cac4ff3506c5b71dc263d15f
+  QUAL_WORKFLOW_PATH: .github/workflows/modular-owner-structure.yml
+defaults:
+  run:
+    shell: bash
+jobs:
+  structure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: "set -euo pipefail\npython3 <<'PY'\nimport json, os, pathlib, re, subprocess\nevidence = pathlib.Path(os.environ[\"\
+        RUNNER_TEMP\"]) / \"modular-owner-evidence\"\nevidence.mkdir(parents=True, exist_ok=True)\ndef git(*args):\n    return\
+        \ subprocess.check_output([\"git\", \"--no-replace-objects\", *args], text=True).strip()\nexpected = {\"product\"\
+        : os.environ[\"QUAL_PRODUCT_SHA\"], \"tree\": os.environ[\"QUAL_PRODUCT_TREE\"], \"base\": os.environ[\"QUAL_BASE_SHA\"\
+        ]}\nobserved = {\"product\": git(\"rev-parse\", \"HEAD\"), \"tree\": git(\"rev-parse\", \"HEAD^{tree}\"),\n      \
+        \      \"liveDev\": git(\"rev-parse\", \"origin/dev\"), \"snapshot\": os.environ[\"GITHUB_SHA\"],\n            \"\
+        snapshotParents\": git(\"show\", \"-s\", \"--format=%P\", os.environ[\"GITHUB_SHA\"]).split(),\n            \"snapshotTree\"\
+        : git(\"rev-parse\", os.environ[\"GITHUB_SHA\"] + \"^{tree}\"),\n            \"snapshotDelta\": git(\"diff\", \"--name-only\"\
+        , expected[\"product\"], os.environ[\"GITHUB_SHA\"]).splitlines(),\n            \"mergeBase\": git(\"merge-base\"\
+        , \"HEAD\", \"origin/dev\"),\n            \"trackedStatus\": git(\"status\", \"--porcelain=v1\", \"--untracked-files=no\"\
+        )}\nreceipt = {\"expected\": expected, \"observed\": observed, \"runnerOS\": os.environ[\"RUNNER_OS\"],\n        \
+        \   \"runnerArch\": os.environ[\"RUNNER_ARCH\"], \"runID\": os.environ[\"GITHUB_RUN_ID\"],\n           \"runAttempt\"\
+        : os.environ[\"GITHUB_RUN_ATTEMPT\"]}\n(evidence / \"source-admission.json\").write_text(json.dumps(receipt, indent=2)\
+        \ + \"\\n\")\nprint(json.dumps(receipt, indent=2))\nassert os.environ[\"RUNNER_OS\"] == \"Linux\" and os.environ[\"\
+        RUNNER_ARCH\"] == \"X64\"\nassert os.environ[\"GITHUB_ACTIONS\"] == \"true\" and os.environ[\"CI\"] == \"true\"\n\
+        assert not os.environ.get(\"GUARDRAIL_APPROVED\") and not os.environ.get(\"ORCHESTRA_LOCAL_TESTS\")\nassert all(re.fullmatch(r\"\
+        [a-f0-9]{40}\", value) for value in expected.values())\nassert re.fullmatch(r\"[a-f0-9]{40}\", observed[\"snapshot\"\
+        ])\nassert observed[\"product\"] == expected[\"product\"], \"Product HEAD differs from pin\"\nassert observed[\"tree\"\
+        ] == expected[\"tree\"], \"Product tree differs from pin\"\nassert observed[\"liveDev\"] == expected[\"base\"], \"\
+        Live dev changed: reread and repin\"\nassert observed[\"mergeBase\"] == expected[\"base\"], \"Product does not contain\
+        \ the pinned dev baseline\"\nassert observed[\"snapshotParents\"] == [expected[\"product\"]], \"Snapshot must be one\
+        \ child of P\"\nassert observed[\"snapshotDelta\"] == [\".github/workflows/modular-owner-structure.yml\"]\nassert\
+        \ observed[\"trackedStatus\"] == \"\", \"Tracked product is dirty before execution\"\nsubprocess.run([\"git\", \"\
+        diff\", \"--exit-code\"], check=True)\nsubprocess.run([\"git\", \"diff\", \"--cached\", \"--exit-code\"], check=True)\n\
+        PY\n"
+    - name: Materialize reviewed structural witness outside checkout
+      id: materialize
+      run: "set -euo pipefail\ncat > \"$RUNNER_TEMP/a45-a46-witness.mjs\" <<'MODULAR_A45_A46_WITNESS'\n// Snapshot-only Linux\
+        \ qualification. Materialize under RUNNER_TEMP, outside the product checkout.\nimport assert from \"node:assert/strict\"\
+        \nimport { createHash } from \"node:crypto\"\nimport { createReadStream } from \"node:fs\"\nimport { lstat, mkdir,\
+        \ mkdtemp, readFile, readlink, realpath, rm, writeFile } from \"node:fs/promises\"\nimport path from \"node:path\"\
+        \nimport { fileURLToPath, pathToFileURL } from \"node:url\"\n\nconst freeze = \"614081bb674a7316b71aafcbde0697fcbde1d7ad\"\
+        \nconst inputs = {\n  \"packages/core/src/project/copy.ts\": \"9cfd7e0e0cac1fbc7ab10a976bbea71959dbd948\",\n  \"packages/core/src/project/copy-error.ts\"\
+        : \"308d1bdfb2bc1c48add78b0fc2128aa0db56802f\",\n  \"packages/core/src/project/copy-strategies.ts\": \"fa94021cc1ea49fa62a3f4c1b04a6dfe4d026518\"\
+        ,\n  \"packages/core/src/location-services.ts\": \"4a0c8077c32cfd237dc8b78a3419cef43d3f1146\",\n  \"packages/server/src/handlers/project-copy.ts\"\
+        : \"fa6258457253f29e7edb555079aac1565c2a9409\",\n  \"packages/core/README.md\": \"048563cd27dd4581888c30afc6aad40ee0ce1e1d\"\
+        ,\n  \"script/module-architecture.json\": \"3d4538bc1e78a5e4fb71356c42b53b0faf640539\",\n  \"packages/core/src/session/execution/local.ts\"\
+        : \"82570dac923da9734aba868d279631ba6384b064\",\n  \"packages/server/src/routes.ts\": \"04b07e538329fad906e1f9d0afe7db0f8c5d74d8\"\
+        ,\n  \"packages/core/src/session/README.md\": \"0ea2325d76c3b05fce325dca474bb53e578dd074\",\n  \".orchestra/skills/session-core-maintenance/SKILL.md\"\
+        : \"1a21a52b410d9b1feb407bc86bf2637dd3a555f0\",\n  \"packages/core/package.json\": \"4c0bd4a55e0f1834ae19fcdf5be40866d84fbbc0\"\
+        ,\n  \"script/boundary-ledger.json\": \"7cacf55ac93eddfe187d335b8d3c7d0d1b689917\"\n}\nconst outputs = {\n  \"packages/core/src/project-copy/service.ts\"\
+        : \"c58839494a7272b2fdc6186acb34e1593a104772\",\n  \"packages/core/src/project-copy/error.ts\": \"308d1bdfb2bc1c48add78b0fc2128aa0db56802f\"\
+        ,\n  \"packages/core/src/project-copy/strategies.ts\": \"30436ea6271897a775927e74fd33fb49f0a61345\",\n  \"packages/core/src/project-copy.ts\"\
+        : \"aa567d066a034db2c5a04aeead1a9074635a49d2\",\n  \"packages/core/src/project-copy/README.md\": \"259a46a09c4b50207d1b9058ade1066b428198bc\"\
+        ,\n  \"packages/core/src/project/copy.ts\": \"364b75af824fc453596d68f93e24062e8ef46793\",\n  \"packages/core/src/project/copy-error.ts\"\
+        : \"a1c71fdffc1ad50dac31cfcaf46b8b12eaf92ecf\",\n  \"packages/core/src/project/copy-strategies.ts\": \"7228c5c7bfa86c0a5a455160f1e06ac9305e2178\"\
+        ,\n  \"packages/core/src/location-services.ts\": \"9afd78a62598b3ae38b557fbcc0e023b54f01e82\",\n  \"packages/server/src/handlers/project-copy.ts\"\
+        : \"2354273a934981693e87ac7b10950b485f3c0782\",\n  \"script/module-architecture.json\": \"90ac2df2998076aed3da9bb628ed4b109a696b9f\"\
+        ,\n  \"packages/core/README.md\": \"301d2caf3a923adab6e2e721da0fcedcfbf3e6c0\",\n  \"packages/core/src/host/session-execution.ts\"\
+        : \"968240f2f934c15699f612730beb578a1ec340ae\",\n  \"packages/core/src/session/execution/local.ts\": \"6a4b4a2ac9e5a319ed7606347356af136c26fc7a\"\
+        ,\n  \"packages/server/src/routes.ts\": \"70ad073d310d48ddf01435807714645bf1650cf5\",\n  \"packages/core/src/host/README.md\"\
+        : \"60eaf6beba09f8d1d1b3c393302b735b76c0cff2\",\n  \"packages/core/src/session/README.md\": \"1b4cb27704c804e942faf2f23e0c0650437e8688\"\
+        ,\n  \".orchestra/skills/session-core-maintenance/SKILL.md\": \"d98739120d9c8a9b53de1f5e4c6f20428190ba08\"\n}\nconst\
+        \ measurementSources = {\n  \"packages/script/src/module-architecture.ts\": \"72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0\"\
+        ,\n  \"packages/script/src/check-module-boundaries.ts\": \"5857e899631867ca58dbc97f288fa5982208eb92\",\n  \"packages/script/src/check-module-dependencies.ts\"\
+        : \"02fb1af6ca0ef46e25fda00dfe001d295ffe73b0\",\n  \"packages/core/src/session/execution.ts\": \"3ed950f9413ae75e7d4cacb0323a983097d37575\"\
+        ,\n  \"packages/core/src/session/schema.ts\": \"7f9d46d97a61d7e661f319ec2eb5c47e663d64cd\"\n}\nconst root = await\
+        \ realpath(process.env.GITHUB_WORKSPACE)\nconst temporary = await realpath(process.env.RUNNER_TEMP)\nconst P = process.env.QUAL_PRODUCT_SHA\n\
+        const tree = process.env.QUAL_PRODUCT_TREE\nconst Q = process.env.GITHUB_SHA\nconst workflow = process.env.QUAL_WORKFLOW_PATH\n\
+        const evidence = path.join(temporary, \"modular-a45-a46-evidence\")\nconst sha256 = (bytes) => createHash(\"sha256\"\
+        ).update(bytes).digest(\"hex\")\nconst gitBlob = (bytes) => createHash(\"sha1\").update(\"blob \" + bytes.length +\
+        \ \"\\0\").update(bytes).digest(\"hex\")\nconst records = []\nassert.equal(process.platform, \"linux\")\nassert.equal(process.env.GITHUB_ACTIONS,\
+        \ \"true\")\nassert.equal(process.env.CI, \"true\")\nfor (const value of [P, tree, Q]) assert.match(value ?? \"\"\
+        , /^[a-f0-9]{40}$/)\nassert.match(workflow ?? \"\", /^\\.github\\/workflows\\/[a-z0-9-]+\\.yml$/)\nassert.ok(!fileURLToPath(import.meta.url).startsWith(root\
+        \ + path.sep))\nawait mkdir(evidence, { recursive: true })\n\nfunction git(args, cwd = root) {\n  const result = Bun.spawnSync([\"\
+        timeout\", \"--signal=TERM\", \"--kill-after=2s\", \"120s\", \"git\", \"--no-replace-objects\", ...args], {\n    cwd,\
+        \ stdout: \"pipe\", stderr: \"pipe\",\n  })\n  assert.equal(result.exitCode, 0, \"git \" + args.join(\" \") + \"\\\
+        n\" + result.stderr.toString())\n  return result.stdout\n}\nfunction clean() {\n  assert.equal(git([\"rev-parse\"\
+        , \"HEAD\"]).toString().trim(), P)\n  assert.equal(git([\"rev-parse\", \"HEAD^{tree}\"]).toString().trim(), tree)\n\
+        \  assert.equal(git([\"status\", \"--porcelain=v1\", \"--untracked-files=no\"]).toString(), \"\")\n}\nconst save =\
+        \ (name, value) => writeFile(path.join(evidence, name), JSON.stringify(value, null, 2) + \"\\n\")\nasync function\
+        \ measure(name, body) {\n  const started = new Date().toISOString()\n  try {\n    const result = await body()\n  \
+        \  records.push({ name, pass: true, started, finished: new Date().toISOString(), result })\n  } catch (error) {\n\
+        \    records.push({ name, pass: false, started, finished: new Date().toISOString(), error: String(error.stack ?? error)\
+        \ })\n  }\n  await save(\"cases.json\", records)\n  console.log(name + \": \" + (records.at(-1).pass ? \"PASS\" :\
+        \ \"FAIL\"))\n}\nclean()\ngit([\"merge-base\", \"--is-ancestor\", freeze, P])\nassert.equal(git([\"show\", \"-s\"\
+        , \"--format=%P\", Q]).toString().trim(), P)\nassert.deepEqual(git([\"diff\", \"--name-only\", P, Q]).toString().trim().split(\"\
+        \\n\"), [workflow])\nfor (const [file, blob] of Object.entries(outputs)) assert.equal(gitBlob(await readFile(path.join(root,\
+        \ file))), blob, file)\nfor (const [file, blob] of Object.entries(inputs)) assert.equal(gitBlob(git([\"show\", freeze\
+        \ + \":\" + file])), blob, file)\nfor (const [file, blob] of Object.entries(measurementSources)) assert.equal(gitBlob(await\
+        \ readFile(path.join(root, file))), blob, file)\nawait save(\"admission.json\", { P, tree, Q, snapshotTree: git([\"\
+        rev-parse\", Q + \"^{tree}\"]).toString().trim(), freeze, workflow, inputs, outputs, measurementSources })\n\nconst\
+        \ architecture = await import(pathToFileURL(path.join(root, \"packages/script/src/module-architecture.ts\")).href)\n\
+        const checker = await import(pathToFileURL(path.join(root, \"packages/script/src/check-module-boundaries.ts\")).href)\n\
+        const scratch = await mkdtemp(path.join(temporary, \"modular-a45-a46-\"))\nconst baseline = path.join(scratch, \"\
+        before\")\nconst mutant = path.join(scratch, \"controls\")\nfor (const target of [baseline, mutant]) {\n  git([\"\
+        clone\", \"--no-hardlinks\", \"--no-checkout\", root, target], temporary)\n  git([\"checkout\", \"--detach\", P],\
+        \ target)\n}\nawait measure(\"candidate-boundary-gate\", async () => {\n  const result = checker.run({ root, args:\
+        \ [\"--json\"] })\n  await save(\"candidate-boundary-gate.json\", result)\n  assert.equal(result.code, 0, JSON.stringify(result))\n\
+        \  const checked = checker.check(architecture.loadWorkspace(root), () => true)\n  assert.ok(checked.parsed >= 4000\
+        \ && checked.edges >= 2000)\n  assert.equal(checked.violations.filter((entry) => entry.rule === \"R18\").length, 0)\n\
+        \  return { parsed: checked.parsed, crossPackageEdges: checked.edges, limits: checked.analysisLimits, code: result.code\
+        \ }\n})\n\n// Reverse only these two cuts in a disposable copy of P. Later unrelated work remains present.\nconst\
+        \ restore = [\n  \"packages/core/src/project/copy.ts\", \"packages/core/src/project/copy-error.ts\",\n  \"packages/core/src/project/copy-strategies.ts\"\
+        , \"packages/core/src/location-services.ts\",\n  \"packages/server/src/handlers/project-copy.ts\", \"packages/core/README.md\"\
+        ,\n  \"script/module-architecture.json\", \"packages/core/src/session/execution/local.ts\",\n  \"packages/server/src/routes.ts\"\
+        , \"packages/core/src/session/README.md\",\n  \".orchestra/skills/session-core-maintenance/SKILL.md\",\n]\nfor (const\
+        \ file of restore) await writeFile(path.join(baseline, file), git([\"show\", freeze + \":\" + file]))\nfor (const\
+        \ file of [\n  \"packages/core/src/project-copy.ts\", \"packages/core/src/project-copy/service.ts\",\n  \"packages/core/src/project-copy/error.ts\"\
+        , \"packages/core/src/project-copy/strategies.ts\",\n  \"packages/core/src/project-copy/README.md\", \"packages/core/src/host/session-execution.ts\"\
+        ,\n  \"packages/core/src/host/README.md\",\n]) await rm(path.join(baseline, file))\nconst manifest = JSON.parse(await\
+        \ readFile(path.join(baseline, \"packages/core/package.json\"), \"utf8\"))\nfor (const key of [\"./project-copy\"\
+        , \"./host/session-execution\"]) {\n  assert.ok(Object.hasOwn(manifest.exports, key))\n  delete manifest.exports[key]\n\
+        }\nawait writeFile(path.join(baseline, \"packages/core/package.json\"), JSON.stringify(manifest, null, 2) + \"\\n\"\
+        )\nconst removedRows = JSON.parse(git([\"show\", freeze + \":script/boundary-ledger.json\"]).toString()).entries.filter((entry)\
+        \ =>\n  entry.rule === \"R7\" && [\"packages/server/src/handlers/project-copy.ts\", \"packages/server/src/routes.ts\"\
+        ].includes(entry.file))\nassert.equal(removedRows.length, 2)\nconst ledger = JSON.parse(await readFile(path.join(baseline,\
+        \ \"script/boundary-ledger.json\"), \"utf8\"))\nassert.ok(removedRows.every((entry) => !ledger.entries.some((item)\
+        \ => item.rule === entry.rule && item.file === entry.file && item.specifier === entry.specifier)))\nledger.entries.push(...removedRows)\n\
+        await writeFile(path.join(baseline, \"script/boundary-ledger.json\"), JSON.stringify(ledger, null, 2) + \"\\n\")\n\
+        await save(\"before-delta.json\", { from: P, restored: restore, removedRows,\n  changed: git([\"diff\", \"--name-status\"\
+        ], baseline).toString(), productUnchanged: true })\nawait measure(\"reversed-boundary-gate\", async () => {\n  const\
+        \ result = checker.run({ root: baseline, args: [\"--json\"] })\n  await save(\"reversed-boundary-gate.json\", result)\n\
+        \  assert.equal(result.code, 0, JSON.stringify(result))\n  return { code: result.code, new: result.report.new.length,\
+        \ stale: result.report.stale.length }\n})\n\nconst renamed = new Map([\n  [\"packages/core/src/project-copy.ts\",\
+        \ \"packages/core/src/project/copy.ts\"],\n  [\"packages/core/src/project-copy/service.ts\", \"packages/core/src/project/copy.ts\"\
+        ],\n  [\"packages/core/src/project-copy/error.ts\", \"packages/core/src/project/copy-error.ts\"],\n  [\"packages/core/src/project-copy/strategies.ts\"\
+        , \"packages/core/src/project/copy-strategies.ts\"],\n  [\"packages/core/src/host/session-execution.ts\", \"packages/core/src/session/execution/local.ts\"\
+        ],\n])\nconst identity = (file) => renamed.get(file) ?? file\n// Measurement resolution uses the canonical parser,\
+        \ aliases and public exports matcher.\n// Static value imports/reexports are measured; lazy/indeterminate loads are\
+        \ recorded as limits.\nasync function graph(directory) {\n  const workspace = architecture.loadWorkspace(directory)\n\
+        \  const files = new Set(workspace.files)\n  const source = workspace.files.filter((file) => {\n    const member =\
+        \ workspace.memberOf(file)\n    return member && architecture.SOURCE.test(file) && !/(^|\\/)node_modules\\//.test(file)\n\
+        \      && !file.startsWith(member.path + \"/dist/\") && (!file.startsWith(\"modules/atlas/\") || file.startsWith(\"\
+        modules/atlas/boundary/\"))\n  })\n  const edges = []\n  const limits = []\n  const stem = (file) => {\n    const\
+        \ alternate = file.replace(/\\.([cm]?)js(x?)$/, \".$1ts$2\")\n    return [file, file + \".ts\", file + \".tsx\", file\
+        \ + \"/index.ts\", file + \"/index.tsx\", alternate, alternate.replace(/\\.ts$/, \".tsx\")]\n      .find((candidate)\
+        \ => files.has(candidate))\n  }\n  for (const file of source) {\n    const member = workspace.memberOf(file)\n   \
+        \ const parsed = architecture.specifiersOf(file, await readFile(path.join(directory, file), \"utf8\"))\n    assert.equal(parsed.errors.length,\
+        \ 0, file + \": \" + parsed.errors.join(\"; \"))\n    limits.push(...parsed.indeterminate.map((item) => ({ file, ...item,\
+        \ limitation: \"indeterminate loader; excluded from eager graph\" })))\n    for (const item of parsed.found) {\n \
+        \     if (item.typeOnly) continue\n      if (![\"import\", \"export\", \"import-equals\"].includes(item.kind)) {\n\
+        \        limits.push({ file, specifier: item.specifier, kind: item.kind, limitation: \"non-eager literal; excluded\
+        \ from eager graph\" })\n        continue\n      }\n      let target\n      if (item.specifier.startsWith(\".\") ||\
+        \ item.specifier.startsWith(\"/\")) target = stem(path.posix.normalize(path.posix.join(path.posix.dirname(file), item.specifier)))\n\
+        \      else {\n        const alias = Object.entries(member.spec.aliases ?? {}).find(([prefix]) => item.specifier.startsWith(prefix))\n\
+        \        const owner = workspace.members.find((candidate) => item.specifier === candidate.name || item.specifier.startsWith(candidate.name\
+        \ + \"/\"))\n        if (alias) target = stem(member.path + \"/\" + alias[1] + item.specifier.slice(alias[0].length))\n\
+        \        else if (owner) {\n          const subpath = item.specifier === owner.name ? \".\" : \"./\" + item.specifier.slice(owner.name.length\
+        \ + 1)\n          const hit = owner.manifest.exports === undefined\n            ? { target: subpath === \".\" ? (owner.manifest.main\
+        \ ?? \"index.js\") : subpath }\n            : architecture.resolveExport(owner.manifest.exports, subpath)\n      \
+        \    if (hit) target = owner.manifest.exports === undefined ? stem(path.posix.join(owner.path, hit.target)) : path.posix.join(owner.path,\
+        \ hit.target)\n          if (target && !files.has(target)) {\n            limits.push({ file, specifier: item.specifier,\
+        \ target, limitation: \"workspace export points outside the tracked graph\" })\n            target = undefined\n \
+        \         }\n          if (!hit) limits.push({ file, specifier: item.specifier, limitation: \"workspace public export\
+        \ did not resolve\" })\n        }\n        if (item.specifier.startsWith(\"#\")) limits.push({ file, specifier: item.specifier,\
+        \ limitation: \"package-internal conditional alias is outside the existing boundary resolver's eager graph\" })\n\
+        \      }\n      if (target) edges.push({ from: file, to: target, specifier: item.specifier, kind: item.kind })\n \
+        \     else if (item.specifier.startsWith(\".\") || item.specifier.startsWith(\"/\")) limits.push({ file, specifier:\
+        \ item.specifier, limitation: \"relative static asset/source target not resolved in tracked files\" })\n    }\n  }\n\
+        \  return { parsed: source.length, nodes: source, edges, limits }\n}\nfunction normalized(value) {\n  return {\n \
+        \   nodes: [...new Set(value.nodes.map(identity))].sort(),\n    edges: [...new Set(value.edges.map((edge) => [identity(edge.from),\
+        \ identity(edge.to)])\n      .filter(([from, to]) => from !== to).map((edge) => JSON.stringify(edge)))].sort(),\n\
+        \  }\n}\nfunction physical(value) {\n  return { nodes: [...value.nodes].sort(), edges: [...new Set(value.edges.map((edge)\
+        \ => JSON.stringify([edge.from, edge.to])))].sort() }\n}\nfunction components(value) {\n  const next = new Map(value.nodes.map((node)\
+        \ => [node, []]))\n  for (const serialized of value.edges) {\n    const [from, to] = JSON.parse(serialized)\n    if\
+        \ (!next.has(from)) next.set(from, [])\n    if (!next.has(to)) next.set(to, [])\n    next.get(from).push(to)\n  }\n\
+        \  const number = new Map(), low = new Map(), active = new Set(), stack = [], groups = []\n  let index = 0\n  function\
+        \ visit(node) {\n    number.set(node, index); low.set(node, index++); active.add(node); stack.push(node)\n    for\
+        \ (const child of next.get(node)) {\n      if (!number.has(child)) { visit(child); low.set(node, Math.min(low.get(node),\
+        \ low.get(child))) }\n      else if (active.has(child)) low.set(node, Math.min(low.get(node), number.get(child)))\n\
+        \    }\n    if (low.get(node) !== number.get(node)) return\n    const group = []\n    for (;;) { const child = stack.pop();\
+        \ active.delete(child); group.push(child); if (child === node) break }\n    if (group.length > 1) groups.push(group.sort())\n\
+        \  }\n  for (const node of next.keys()) if (!number.has(node)) visit(node)\n  return groups.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)))\n\
+        }\nawait measure(\"static-value-graph-correspondence\", async () => {\n  const before = await graph(baseline), after\
+        \ = await graph(root)\n  await save(\"graph-before.json\", before); await save(\"graph-after.json\", after)\n  const\
+        \ left = normalized(before), right = normalized(after)\n  await save(\"graph-normalized.json\", { correspondence:\
+        \ [...renamed], before: left, after: right })\n  assert.deepEqual(right, left, \"Static graph changed beyond the declared\
+        \ moves and forwarding entries\")\n  const beforeScc = components(left), afterScc = components(right)\n  const physicalBefore\
+        \ = components(physical(before)), physicalAfter = components(physical(after))\n  const projectedAfter = physicalAfter.map((group)\
+        \ => [...new Set(group.map(identity))].sort())\n  await save(\"scc.json\", { before: beforeScc, after: afterScc, physicalBefore,\
+        \ physicalAfter, projectedAfter,\n    correspondence: [...renamed], dynamicLimitsBefore: before.limits, dynamicLimitsAfter:\
+        \ after.limits })\n  assert.ok(projectedAfter.every((group) => group.length > 1), \"A new physical cycle was hidden\
+        \ by the move correspondence\")\n  const comparable = (groups) => [...new Set(groups.map((group) => JSON.stringify(group)))].sort()\n\
+        \  assert.deepEqual(comparable(projectedAfter), comparable(physicalBefore.map((group) => [...new Set(group.map(identity))].sort())))\n\
+        \  assert.deepEqual(afterScc, beforeScc)\n  return { beforeFiles: before.parsed, afterFiles: after.parsed, staticEdges:\
+        \ right.edges.length, existingNontrivialComponents: afterScc.length, newComponents: 0,\n    limitation: \"Static value\
+        \ graph only; conditional aliases, lazy and indeterminate loaders are retained in the evidence.\" }\n})\n\nconst controls\
+        \ = [\n  [\"copy-error-entry\", \"packages/core/src/project-copy/error.ts\", 'import \"../project-copy\"\\n', \"R18\"\
+        , false],\n  [\"copy-error-compat\", \"packages/core/src/project-copy/error.ts\", 'import \"../project/copy-error\"\
+        \\n', \"R18\", false],\n  [\"copy-error-strategies\", \"packages/core/src/project-copy/error.ts\", 'import \"./strategies\"\
+        \\n', \"R18\", false],\n  [\"strategy-old-service\", \"packages/core/src/project-copy/strategies.ts\", 'import \"\
+        ../project/copy\"\\n', \"R18\", false],\n  [\"strategy-public-service\", \"packages/core/src/project-copy/strategies.ts\"\
+        , 'import \"../project-copy\"\\n', \"R18\", false],\n  [\"strategy-canonical-service\", \"packages/core/src/project-copy/strategies.ts\"\
+        , 'import \"./service\"\\n', \"R18\", false],\n  [\"compat-strategy-service\", \"packages/core/src/project/copy-strategies.ts\"\
+        , 'import \"./copy\"\\n', \"R18\", false],\n  [\"canonical-service-compat\", \"packages/core/src/project-copy/service.ts\"\
+        , 'import \"../project/copy\"\\n', \"R18\", false],\n  [\"entry-compat-error\", \"packages/core/src/project-copy.ts\"\
+        , 'export { DirectoryUnavailableError } from \"./project/copy-error\"\\n', \"R18\", false],\n  [\"error-allowed-schema\"\
+        , \"packages/core/src/project-copy/error.ts\", 'export type { AbsolutePath } from \"../schema\"\\n', \"R18\", true],\n\
+        \  [\"strategy-type-service\", \"packages/core/src/project-copy/strategies.ts\", 'export type { Strategy } from \"\
+        ./service\"\\n', \"R18\", true],\n  [\"port-canonical-provider\", \"packages/core/src/session/execution.ts\", 'export\
+        \ { SessionExecutionLocal } from \"../host/session-execution\"\\n', \"R18\", false],\n  [\"port-old-provider\", \"\
+        packages/core/src/session/execution.ts\", 'import \"./execution/local\"\\n', \"R18\", false],\n  [\"port-provider-type\"\
+        , \"packages/core/src/session/execution.ts\", 'import type { SessionExecutionLocal } from \"../host/session-execution\"\
+        \\n', \"R18\", false],\n  [\"provider-compat\", \"packages/core/src/host/session-execution.ts\", 'import \"../session/execution/local\"\
+        \\n', \"R18\", false],\n  [\"port-normal-schema\", \"packages/core/src/session/execution.ts\", 'export type { SessionSchema\
+        \ } from \"./schema\"\\n', \"R18\", true],\n  [\"deep-copy-service\", \"packages/server/src/handlers/project-copy.ts\"\
+        , 'import \"../../../core/src/project-copy/service\"\\n', \"R7\", false],\n  [\"deep-copy-strategies\", \"packages/server/src/handlers/project-copy.ts\"\
+        , 'import \"../../../core/src/project-copy/strategies\"\\n', \"R7\", false],\n  [\"public-copy-entry\", \"packages/server/src/handlers/project-copy.ts\"\
+        , 'import \"@orchestra/core/project-copy\"\\n', \"R7\", true],\n]\nfor (const [name, file, appended, rule, positive]\
+        \ of controls) await measure(name, async () => {\n  const original = await readFile(path.join(mutant, file))\n  try\
+        \ {\n    await writeFile(path.join(mutant, file), original.toString() + \"\\n\" + appended)\n    const result = checker.check(architecture.loadWorkspace(mutant),\
+        \ () => true)\n    await save(name + \".json\", { file, appended, result })\n    assert.ok(result.parsed >= 4000 &&\
+        \ result.edges >= 2000)\n    const hits = result.violations.filter((entry) => entry.rule === rule && entry.file ===\
+        \ file)\n    if (positive) {\n      assert.equal(hits.length, 0, JSON.stringify(hits))\n      assert.equal(result.violations.filter((entry)\
+        \ => entry.rule === \"R18\").length, 0, JSON.stringify(result.violations))\n    }\n    else assert.ok(hits.length\
+        \ > 0, \"Expected \" + rule + \" on \" + file)\n    assert.equal(result.violations.filter((entry) => entry.rule ===\
+        \ \"R13\").length, 0)\n    return { positive, rule, hits, allViolations: result.violations.length }\n  } finally {\
+        \ await writeFile(path.join(mutant, file), original) }\n})\nfor (const [name, file, replacement] of [\n  [\"compat-error-wrong-owner\"\
+        , \"packages/core/src/project/copy-error.ts\", 'export { DirectoryUnavailableError } from \"../project-copy/service\"\
+        \\n'],\n  [\"compat-provider-wrong-owner\", \"packages/core/src/session/execution/local.ts\", 'export { node } from\
+        \ \"../execution\"\\n'],\n]) await measure(name, async () => {\n  const original = await readFile(path.join(mutant,\
+        \ file))\n  try {\n    await writeFile(path.join(mutant, file), replacement)\n    const result = checker.check(architecture.loadWorkspace(mutant),\
+        \ () => true)\n    await save(name + \".json\", { file, replacement, result })\n    assert.ok(result.parsed >= 4000\
+        \ && result.edges >= 2000)\n    assert.equal(result.violations.filter((entry) => entry.rule === \"R13\").length, 0)\n\
+        \    const hits = result.violations.filter((entry) => entry.rule === \"R18\" && entry.file === file)\n    assert.ok(hits.length\
+        \ > 0)\n    return { hits }\n  } finally { await writeFile(path.join(mutant, file), original) }\n})\nfor (const typeOnly\
+        \ of [false, true]) await measure(\"port-intermediary-\" + (typeOnly ? \"type\" : \"value\"), async () => {\n  const\
+        \ port = \"packages/core/src/session/execution.ts\", bridge = \"packages/core/src/session/schema.ts\"\n  const originalPort\
+        \ = await readFile(path.join(mutant, port)), originalBridge = await readFile(path.join(mutant, bridge))\n  try {\n\
+        \    assert.match(originalPort.toString(), /import \\{ SessionSchema \\} from \"\\.\\/schema\"/)\n    await writeFile(path.join(mutant,\
+        \ bridge), originalBridge.toString() + '\\nexport ' + (typeOnly ? \"type \" : \"\") + '{ SessionExecutionLocal } from\
+        \ \"../host/session-execution\"\\n')\n    const result = checker.check(architecture.loadWorkspace(mutant), () => true)\n\
+        \    await save(\"port-intermediary-\" + (typeOnly ? \"type\" : \"value\") + \".json\", result)\n    assert.ok(result.parsed\
+        \ >= 4000 && result.edges >= 2000)\n    assert.equal(result.violations.filter((entry) => entry.rule === \"R13\").length,\
+        \ 0)\n    const hits = result.violations.filter((entry) => entry.rule === \"R18\" && entry.file === port && entry.specifier\
+        \ === \"static:src/host/session-execution.ts\")\n    if (typeOnly) {\n      assert.equal(hits.length, 0)\n      assert.equal(result.violations.filter((entry)\
+        \ => entry.rule === \"R18\").length, 0)\n    }\n    else assert.ok(hits.length > 0)\n    return { typeOnly, hits }\n\
+        \  } finally {\n    await writeFile(path.join(mutant, port), originalPort)\n    await writeFile(path.join(mutant,\
+        \ bridge), originalBridge)\n  }\n})\n\nawait measure(\"tracked-reader-inventory\", async () => {\n  const terms =\
+        \ [\"project/copy\", \"project-copy\", \"copy-error\", \"copy-strategies\", \"./copy\", \"execution/local\", \"./local\"\
+        , \"host/session-execution\", \"ProjectCopy\", \"SessionExecutionLocal\"]\n  const entries = git([\"ls-tree\", \"\
+        -r\", \"-z\", P]).toString().split(\"\\0\").filter(Boolean).map((entry) => {\n    const separator = entry.indexOf(\"\
+        \\t\")\n    assert.ok(separator > 0)\n    const meta = entry.slice(0, separator), file = entry.slice(separator + 1),\
+        \ [mode, type, blob] = meta.split(\" \")\n    return { mode, type, blob, file }\n  })\n  const matched = [], gitlinks\
+        \ = []\n  for (const entry of entries) {\n    if (entry.type !== \"blob\") { gitlinks.push(entry); continue }\n  \
+        \  const file = path.join(root, entry.file)\n    const stat = await lstat(file)\n    const link = entry.mode === \"\
+        120000\" ? Buffer.from(await readlink(file)) : undefined\n    const size = link?.length ?? stat.size\n    const hash\
+        \ = createHash(\"sha1\").update(\"blob \" + size + \"\\0\")\n    const hits = []\n    let offset = 0, tail = Buffer.alloc(0)\n\
+        \    const chunks = link ? [link] : createReadStream(file)\n    for await (const chunk of chunks) {\n      hash.update(chunk)\n\
+        \      const buffer = Buffer.concat([tail, chunk]), base = offset - tail.length\n      for (const term of terms) for\
+        \ (let from = 0;;) {\n        const found = buffer.indexOf(term, from)\n        if (found < 0) break\n        const\
+        \ absolute = base + found\n        if (absolute + Buffer.byteLength(term) > offset) hits.push({ term, byte: absolute,\
+        \ context: buffer.subarray(Math.max(0, found - 80), Math.min(buffer.length, found + term.length + 120)).toString(\"\
+        utf8\") })\n        from = found + term.length\n      }\n      offset += chunk.length\n      tail = buffer.subarray(Math.max(0,\
+        \ buffer.length - 256))\n    }\n    assert.equal(hash.digest(\"hex\"), entry.blob, \"Tracked bytes changed: \" + entry.file)\n\
+        \    if (hits.length) matched.push({ ...entry, bytes: size, disposition: \"unclassified; requires reader review\"\
+        , hits })\n  }\n  await save(\"tracked-reader-inventory.json\", { P, tree, terms, trackedEntries: entries.length,\
+        \ gitlinks, matched,\n    limits: [\"Every tracked blob was byte-hashed and searched, including docs and binary data;\
+        \ no automatic historical exemption.\",\n      \"Gitlinks, if present, identify separate object stores and are listed\
+        \ rather than silently searched as this tree.\",\n      \"An inventory is observed references; it does not classify\
+        \ or approve operational readers.\"] })\n  return { trackedEntries: entries.length, matchedFiles: matched.length,\
+        \ gitlinks: gitlinks.length }\n})\nclean()\nassert.equal(git([\"diff\", \"--name-only\"], mutant).toString(), \"\"\
+        )\nassert.equal(records.length, 27, \"Qualification case count changed\")\nassert.equal(new Set(records.map((entry)\
+        \ => entry.name)).size, 27, \"Qualification case names are not unique\")\nawait save(\"summary.json\", { P, tree,\
+        \ Q, freeze, workflow, expectedCases: 27, completedCases: records.length,\n  pass: records.every((entry) => entry.pass),\
+        \ records })\nawait rm(scratch, { recursive: true, force: true })\nprocess.exitCode = records.every((entry) => entry.pass)\
+        \ ? 0 : 1\nMODULAR_A45_A46_WITNESS\n"
+    - name: Install canonical pinned Bun and frozen dependencies with Node 24
+      id: setup
+      uses: ./.github/actions/setup-bun
+      with:
+        node-version: 24.15.0
+    - name: Record and verify canonical installed toolchain
+      id: runtime
+      run: 'set -euo pipefail
+
+        python3 <<''PY''
+
+        import json, os, pathlib, subprocess
+
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+
+        expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+
+        bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+
+        node = subprocess.check_output(["node", "--version"], text=True).strip()
+
+        receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+
+        (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence/toolchain.json").write_text(json.dumps(receipt,
+        indent=2) + "\n")
+
+        print(json.dumps(receipt))
+
+        assert bun == expected and node == "v24.15.0"
+
+        assert not os.environ.get("NODE_OPTIONS")
+
+        PY
+
+        '
+    - name: Run canonical base-sensitive boundary gate
+      id: boundaries
+      continue-on-error: true
+      run: bun run check:boundaries --base origin/dev
+    - name: Qualify graph, SCCs, guard controls and every tracked reader
+      id: structure
+      if: always() && steps.runtime.outcome == 'success'
+      continue-on-error: true
+      run: timeout --signal=TERM --kill-after=10s 1200s bun --no-install "$RUNNER_TEMP/a45-a46-witness.mjs"
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: '{"checkout":"${{ steps.checkout.outcome }}","pins":"${{ steps.pins.outcome }}","setup":"${{ steps.setup.outcome
+          }}","runtime":"${{ steps.runtime.outcome }}","boundaries":"${{ steps.boundaries.outcome }}","structure":"${{ steps.structure.outcome
+          }}"}'
+      run: "set -euo pipefail\npython3 <<'PY'\nimport json, os, pathlib, subprocess, sys\ndirectory = pathlib.Path(os.environ[\"\
+        RUNNER_TEMP\"]) / \"modular-owner-evidence\"\ndirectory.mkdir(parents=True, exist_ok=True)\noutcomes = json.loads(os.environ[\"\
+        QUAL_OUTCOMES\"])\nif os.environ.get(\"QUAL_NODE_VERSION\") == \"24.15.0\" and \"QUAL_DESKTOP_BUILD\" in os.environ:\n\
+        \    outcomes[\"native\"] = os.environ[\"QUAL_NATIVE\"]\n    outcomes[\"native_layout\"] = os.environ[\"QUAL_NATIVE_LAYOUT\"\
+        ]\n    outcomes[\"desktop_build\"] = os.environ[\"QUAL_DESKTOP_BUILD\"]\n    outcomes[\"worker_witness\"] = os.environ[\"\
+        QUAL_WORKER_WITNESS\"]\ndef git(*args):\n    return subprocess.check_output([\"git\", \"--no-replace-objects\", *args],\
+        \ text=True).strip()\nsource = {\"product\": git(\"rev-parse\", \"HEAD\"), \"tree\": git(\"rev-parse\", \"HEAD^{tree}\"\
+        ),\n          \"trackedStatus\": git(\"status\", \"--porcelain=v1\", \"--untracked-files=no\")}\nreceipt = {\"outcomes\"\
+        : outcomes, \"source\": source, \"allRequiredSucceeded\": all(value == \"success\" for value in outcomes.values())}\n\
+        (directory / \"final-outcomes.json\").write_text(json.dumps(receipt, indent=2) + \"\\n\")\nprint(json.dumps(receipt,\
+        \ indent=2))\nassert source[\"product\"] == os.environ[\"QUAL_PRODUCT_SHA\"]\nassert source[\"tree\"] == os.environ[\"\
+        QUAL_PRODUCT_TREE\"]\nassert not source[\"trackedStatus\"], \"Tracked product changed during qualification\"\nsubprocess.run([\"\
+        git\", \"diff\", \"--exit-code\"], check=True)\nsubprocess.run([\"git\", \"diff\", \"--cached\", \"--exit-code\"],\
+        \ check=True)\nassert receipt[\"allRequiredSucceeded\"], \"At least one required command failed, timed out or did\
+        \ not run\"\nPY\n"
+    - name: Preserve complete qualification evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-owner-structure-${{ github.run_attempt }}
+        if-no-files-found: error
+        path: '${{ runner.temp }}/modular-owner-evidence/
+
+          ${{ runner.temp }}/modular-a45-a46-evidence/
+
+          '
