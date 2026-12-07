@@ -1,0 +1,1404 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "reviewer": "/root",
+  "author": "/root/finish_a36",
+  "status": "SOURCE_APPROVED_WITH_REQUIRED_REBIND_AND_WRAPPER_REVIEW_BEFORE_RUNTIME",
+  "source": {
+    "commit": "45dbabe4d847f0fa6b5071dba13f6ca5fff9a48b",
+    "tree": "dea06cd877b307026dde9d55c6ba8413e5b5f529",
+    "parent": "337f9a1d1bd619d503422bbf254c5f359488da21",
+    "product": "32df0b78768028b36204048ed806046f14362851",
+    "productTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "blob": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
+    "sha256": "afcdd3ea39d21403a429eccbc000a150d35382a013612fa3805d50526bf4ad8a",
+    "bytes": 54251,
+    "manifestBlob": "c2bf0d23b069b141848fd4064d9c99bbd3eb2727",
+    "manifestSha256": "e4d8e14cc83a650b374780a513c24baee18213ad75061e277736dc3b9f28a2ae"
+  },
+  "initialFinding": {
+    "severity": "BLOCKER",
+    "path": "apps/cli/script/build.ts",
+    "expected": {
+      "path": "apps/cli/script/build.ts",
+      "blob": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+      "sha256": "fdf21833c52d5f25023709502546c774b996e1f8c148054be89f457aca6ff32b",
+      "bytes": 15911,
+      "mode": "100644"
+    },
+    "actual": {
+      "path": "build.ts",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+      "size": 15911,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/1356ee5f7a85c502b68ff47761d167e9e9c6f16d"
+    },
+    "reason": "pinCheck currently asserts every input is non-executable and declares this executable production build script mode100644."
+  },
+  "resolution": {
+    "onlyTwoLiteralEdits": true,
+    "inverseRecoversEntireInitialHelper": true,
+    "productSourceOrModesChanged": false,
+    "embeddedTemplateUnchanged": true,
+    "builderTemplateUnchanged": true,
+    "actualExecutablePinPreserved": true
+  },
+  "sourceMetadata": {
+    "pins": 25,
+    "pinBodiesBytesAndSHA256Verified": true,
+    "treeBindings": [
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/seats/seat.ts",
+        "blob": "8cf300e7c4f8945e8fff80254eb7fe1a281a936c",
+        "mode": "100644",
+        "bytes": 7450,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/seats/index.ts",
+        "blob": "a4f0ecf5b5144f91837571286f91fc552be0c826",
+        "mode": "100644",
+        "bytes": 2398,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/seats/backend.ts",
+        "blob": "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+        "mode": "100644",
+        "bytes": 1599,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "mode": "100644",
+        "bytes": 8797,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/seat-skill-root.ts",
+        "blob": "c01632881ed8e61ee0b008fb41d36ef8ceba8afd",
+        "mode": "100644",
+        "bytes": 10150,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+        "blob": "a3ed7947dbf9b8a632ca1deae91a0fc1e94c94b3",
+        "mode": "100644",
+        "bytes": 2287,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/playbook-content.ts",
+        "blob": "bb65a4d61108a42f89d8b5424757936efc480351",
+        "mode": "100644",
+        "bytes": 2013,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/src/roster.ts",
+        "blob": "2ababb5d4e24f233c604cac12a6eefd631d5f6ce",
+        "mode": "100644",
+        "bytes": 12226,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "apps/cli/script/packaged-skills.ts",
+        "blob": "7b6aa98ff6fa5b97034cb3bab52dbaedd2186194",
+        "mode": "100644",
+        "bytes": 1016,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "apps/cli/script/build.ts",
+        "blob": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+        "mode": "100755",
+        "bytes": 15911,
+        "kind": "pin",
+        "match": true,
+        "correction": "actual tree mode100755 independently read"
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "packages/core/src/packaged-skills.ts",
+        "blob": "3bfc1a1d220557ca18addd33166ffe38bc5fc735",
+        "mode": "100644",
+        "bytes": 7627,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "packages/core/src/global.ts",
+        "blob": "ba7790536b60c6075ff37854c4db14909b779183",
+        "mode": "100644",
+        "bytes": 2166,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "packages/core/src/installation/version.ts",
+        "blob": "1156468417e2e34a69eedcc28c853c49fd53c77d",
+        "mode": "100644",
+        "bytes": 444,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "mode": "100644",
+        "bytes": 1965,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "mode": "100644",
+        "bytes": 39810,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "mode": "100644",
+        "bytes": 2010,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "mode": "100644",
+        "bytes": 1322,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "mode": "100644",
+        "bytes": 8836,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "script/skill-source-registry.json",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "mode": "100644",
+        "bytes": 4623,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "mode": "100644",
+        "bytes": 5213,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": ".gitattributes",
+        "blob": "915ce934d259a43b145226de3d79f0b774785cff",
+        "mode": "100644",
+        "bytes": 3502,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+        "blob": "8f319b4adf1dca173acc0edf497bdccd8bff04e0",
+        "mode": "100644",
+        "bytes": 8141,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/test/seat-skill-root.test.ts",
+        "blob": "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+        "mode": "100644",
+        "bytes": 15151,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/maestro/coordination/test/v2-guide.test.ts",
+        "blob": "d41839111ff4b64e6e532dd0df0acbf26c911105",
+        "mode": "100644",
+        "bytes": 4575,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "bytes": 498182,
+        "kind": "pin",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/SKILL.md",
+        "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+        "mode": "100644",
+        "bytes": 5863,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/SKILL.md",
+        "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+        "mode": "100644",
+        "bytes": 5863,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/app-auth/SKILL.md",
+        "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+        "mode": "100644",
+        "bytes": 2039,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/app-auth/SKILL.md",
+        "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+        "mode": "100644",
+        "bytes": 2039,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/codec/SKILL.md",
+        "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e",
+        "mode": "100644",
+        "bytes": 2832,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/codec/SKILL.md",
+        "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e",
+        "mode": "100644",
+        "bytes": 2832,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/graphql/SKILL.md",
+        "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+        "mode": "100644",
+        "bytes": 2738,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/graphql/SKILL.md",
+        "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+        "mode": "100644",
+        "bytes": 2738,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/grpc/SKILL.md",
+        "blob": "640ad745e754d963eeca8cb01a397525e75cea6f",
+        "mode": "100644",
+        "bytes": 2661,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/grpc/SKILL.md",
+        "blob": "640ad745e754d963eeca8cb01a397525e75cea6f",
+        "mode": "100644",
+        "bytes": 2661,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/observability/SKILL.md",
+        "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+        "mode": "100644",
+        "bytes": 1900,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/observability/SKILL.md",
+        "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+        "mode": "100644",
+        "bytes": 1900,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/rest/SKILL.md",
+        "blob": "810e68189f856fe30a0bd50267add540889b945e",
+        "mode": "100644",
+        "bytes": 2607,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/rest/SKILL.md",
+        "blob": "810e68189f856fe30a0bd50267add540889b945e",
+        "mode": "100644",
+        "bytes": 2607,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/sse/SKILL.md",
+        "blob": "0525983ede8f2e7f269d75be6f195934a6300458",
+        "mode": "100644",
+        "bytes": 2366,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/sse/SKILL.md",
+        "blob": "0525983ede8f2e7f269d75be6f195934a6300458",
+        "mode": "100644",
+        "bytes": 2366,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/upload/SKILL.md",
+        "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+        "mode": "100644",
+        "bytes": 2061,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/upload/SKILL.md",
+        "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+        "mode": "100644",
+        "bytes": 2061,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/webhook/SKILL.md",
+        "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+        "mode": "100644",
+        "bytes": 2227,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/webhook/SKILL.md",
+        "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+        "mode": "100644",
+        "bytes": 2227,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-api/websocket/SKILL.md",
+        "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+        "mode": "100644",
+        "bytes": 2308,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-api/websocket/SKILL.md",
+        "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+        "mode": "100644",
+        "bytes": 2308,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-check/SKILL.md",
+        "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6",
+        "mode": "100644",
+        "bytes": 5046,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-check/SKILL.md",
+        "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6",
+        "mode": "100644",
+        "bytes": 5046,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-check/faults/SKILL.md",
+        "blob": "79005ea2419ec6ec21f9392c87874af4add98166",
+        "mode": "100644",
+        "bytes": 2317,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-check/faults/SKILL.md",
+        "blob": "79005ea2419ec6ec21f9392c87874af4add98166",
+        "mode": "100644",
+        "bytes": 2317,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-check/generated-inputs/SKILL.md",
+        "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+        "mode": "100644",
+        "bytes": 2644,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-check/generated-inputs/SKILL.md",
+        "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+        "mode": "100644",
+        "bytes": 2644,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-check/http-fixtures/SKILL.md",
+        "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+        "mode": "100644",
+        "bytes": 2234,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-check/http-fixtures/SKILL.md",
+        "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+        "mode": "100644",
+        "bytes": 2234,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-check/real-services/SKILL.md",
+        "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+        "mode": "100644",
+        "bytes": 2717,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-check/real-services/SKILL.md",
+        "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+        "mode": "100644",
+        "bytes": 2717,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+        "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+        "mode": "100644",
+        "bytes": 825,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/SKILL.md",
+        "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+        "mode": "100644",
+        "bytes": 825,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+        "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+        "mode": "100644",
+        "bytes": 395,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/code/SKILL.md",
+        "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+        "mode": "100644",
+        "bytes": 395,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+        "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+        "mode": "100644",
+        "bytes": 4288,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/code/ast-grep/SKILL.md",
+        "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+        "mode": "100644",
+        "bytes": 4288,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/kube/SKILL.md",
+        "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed",
+        "mode": "100644",
+        "bytes": 483,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/kube/SKILL.md",
+        "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed",
+        "mode": "100644",
+        "bytes": 483,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/SKILL.md",
+        "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65",
+        "mode": "100644",
+        "bytes": 4622,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/kube/controller-gen/SKILL.md",
+        "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65",
+        "mode": "100644",
+        "bytes": 4622,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/kube/kopium/SKILL.md",
+        "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+        "mode": "100644",
+        "bytes": 4754,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/kube/kopium/SKILL.md",
+        "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+        "mode": "100644",
+        "bytes": 4754,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/SKILL.md",
+        "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31",
+        "mode": "100644",
+        "bytes": 3702,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/kube/kubeconform/SKILL.md",
+        "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31",
+        "mode": "100644",
+        "bytes": 3702,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/SKILL.md",
+        "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+        "mode": "100644",
+        "bytes": 520,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/SKILL.md",
+        "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+        "mode": "100644",
+        "bytes": 520,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/buf/SKILL.md",
+        "blob": "2acc80c7bed26804d56453eef67895602bccdac6",
+        "mode": "100644",
+        "bytes": 4475,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/buf/SKILL.md",
+        "blob": "2acc80c7bed26804d56453eef67895602bccdac6",
+        "mode": "100644",
+        "bytes": 4475,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+        "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+        "mode": "100644",
+        "bytes": 5171,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+        "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+        "mode": "100644",
+        "bytes": 5171,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/kiota/SKILL.md",
+        "blob": "195fc7519f2e290e2083b88054da03df12cec91e",
+        "mode": "100644",
+        "bytes": 4067,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/kiota/SKILL.md",
+        "blob": "195fc7519f2e290e2083b88054da03df12cec91e",
+        "mode": "100644",
+        "bytes": 4067,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/modelina/SKILL.md",
+        "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+        "mode": "100644",
+        "bytes": 4531,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/modelina/SKILL.md",
+        "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+        "mode": "100644",
+        "bytes": 4531,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/ogen/SKILL.md",
+        "blob": "320c007206d1c23ea166a929f767573bde3d602d",
+        "mode": "100644",
+        "bytes": 4503,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/ogen/SKILL.md",
+        "blob": "320c007206d1c23ea166a929f767573bde3d602d",
+        "mode": "100644",
+        "bytes": 4503,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+        "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554",
+        "mode": "100644",
+        "bytes": 4819,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+        "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554",
+        "mode": "100644",
+        "bytes": 4819,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/orval/SKILL.md",
+        "blob": "5a40cd33905135150a45658d31a345ce986d32e3",
+        "mode": "100644",
+        "bytes": 4697,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/orval/SKILL.md",
+        "blob": "5a40cd33905135150a45658d31a345ce986d32e3",
+        "mode": "100644",
+        "bytes": 4697,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+        "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+        "mode": "100644",
+        "bytes": 5224,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+        "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+        "mode": "100644",
+        "bytes": 5224,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/SKILL.md",
+        "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+        "mode": "100644",
+        "bytes": 443,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/SKILL.md",
+        "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+        "mode": "100644",
+        "bytes": 443,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+        "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+        "mode": "100644",
+        "bytes": 4123,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+        "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+        "mode": "100644",
+        "bytes": 4123,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+        "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+        "mode": "100644",
+        "bytes": 5491,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+        "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+        "mode": "100644",
+        "bytes": 5491,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+        "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+        "mode": "100644",
+        "bytes": 3720,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+        "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+        "mode": "100644",
+        "bytes": 3720,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+        "blob": "81a2fafb0836362ab48c34d67a92214020ae2add",
+        "mode": "100644",
+        "bytes": 3895,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+        "blob": "81a2fafb0836362ab48c34d67a92214020ae2add",
+        "mode": "100644",
+        "bytes": 3895,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/SKILL.md",
+        "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+        "mode": "100644",
+        "bytes": 4682,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlc/SKILL.md",
+        "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+        "mode": "100644",
+        "bytes": 4682,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/SKILL.md",
+        "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+        "mode": "100644",
+        "bytes": 3317,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlglot/SKILL.md",
+        "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+        "mode": "100644",
+        "bytes": 3317,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/SKILL.md",
+        "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+        "mode": "100644",
+        "bytes": 4614,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlx/SKILL.md",
+        "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+        "mode": "100644",
+        "bytes": 4614,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-codegen/sql/squawk/SKILL.md",
+        "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+        "mode": "100644",
+        "bytes": 4094,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-codegen/sql/squawk/SKILL.md",
+        "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+        "mode": "100644",
+        "bytes": 4094,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+        "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+        "mode": "100644",
+        "bytes": 4790,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-concurrency/SKILL.md",
+        "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+        "mode": "100644",
+        "bytes": 4790,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-concurrency/cancellation/SKILL.md",
+        "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+        "mode": "100644",
+        "bytes": 2291,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-concurrency/cancellation/SKILL.md",
+        "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+        "mode": "100644",
+        "bytes": 2291,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-concurrency/jobs/SKILL.md",
+        "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+        "mode": "100644",
+        "bytes": 2772,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-concurrency/jobs/SKILL.md",
+        "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+        "mode": "100644",
+        "bytes": 2772,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-concurrency/retries/SKILL.md",
+        "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+        "mode": "100644",
+        "bytes": 2748,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-concurrency/retries/SKILL.md",
+        "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+        "mode": "100644",
+        "bytes": 2748,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-concurrency/streams/SKILL.md",
+        "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+        "mode": "100644",
+        "bytes": 2860,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-concurrency/streams/SKILL.md",
+        "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+        "mode": "100644",
+        "bytes": 2860,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-data/SKILL.md",
+        "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+        "mode": "100644",
+        "bytes": 4862,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-data/SKILL.md",
+        "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+        "mode": "100644",
+        "bytes": 4862,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-data/migration-phase/SKILL.md",
+        "blob": "685858d1b4af43536dc343452a6ecde32f8244c1",
+        "mode": "100644",
+        "bytes": 2992,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-data/migration-phase/SKILL.md",
+        "blob": "685858d1b4af43536dc343452a6ecde32f8244c1",
+        "mode": "100644",
+        "bytes": 2992,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-data/query/SKILL.md",
+        "blob": "64cf7f280af690ec7f812da563032140a0c3d447",
+        "mode": "100644",
+        "bytes": 2368,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-data/query/SKILL.md",
+        "blob": "64cf7f280af690ec7f812da563032140a0c3d447",
+        "mode": "100644",
+        "bytes": 2368,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-data/transaction/SKILL.md",
+        "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+        "mode": "100644",
+        "bytes": 2370,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-data/transaction/SKILL.md",
+        "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+        "mode": "100644",
+        "bytes": 2370,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "mode": "100644",
+        "bytes": 6807,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/SKILL.md",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "mode": "100644",
+        "bytes": 6807,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/feature/SKILL.md",
+        "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+        "mode": "100644",
+        "bytes": 2230,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/feature/SKILL.md",
+        "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+        "mode": "100644",
+        "bytes": 2230,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/migration/SKILL.md",
+        "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+        "mode": "100644",
+        "bytes": 2634,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/migration/SKILL.md",
+        "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+        "mode": "100644",
+        "bytes": 2634,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/optimization/SKILL.md",
+        "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+        "mode": "100644",
+        "bytes": 1752,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/optimization/SKILL.md",
+        "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+        "mode": "100644",
+        "bytes": 1752,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/refactor/SKILL.md",
+        "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+        "mode": "100644",
+        "bytes": 2058,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/refactor/SKILL.md",
+        "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+        "mode": "100644",
+        "bytes": 2058,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/references/continuity.md",
+        "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+        "mode": "100644",
+        "bytes": 4267,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/references/continuity.md",
+        "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+        "mode": "100644",
+        "bytes": 4267,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/repair/SKILL.md",
+        "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+        "mode": "100644",
+        "bytes": 2328,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/repair/SKILL.md",
+        "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+        "mode": "100644",
+        "bytes": 2328,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-implement/tests/SKILL.md",
+        "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a",
+        "mode": "100644",
+        "bytes": 1947,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-implement/tests/SKILL.md",
+        "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a",
+        "mode": "100644",
+        "bytes": 1947,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-refactor/SKILL.md",
+        "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+        "mode": "100644",
+        "bytes": 4226,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-refactor/SKILL.md",
+        "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+        "mode": "100644",
+        "bytes": 4226,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/SKILL.md",
+        "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf",
+        "mode": "100644",
+        "bytes": 2624,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-refactor/scoped-transformation/SKILL.md",
+        "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf",
+        "mode": "100644",
+        "bytes": 2624,
+        "kind": "baseline-skill",
+        "match": true
+      },
+      {
+        "root": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+        "path": "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+        "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+        "mode": "100644",
+        "bytes": 2523,
+        "kind": "current-skill",
+        "match": true
+      },
+      {
+        "root": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "path": "modules/specialists/backend/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+        "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+        "mode": "100644",
+        "bytes": 2523,
+        "kind": "baseline-skill",
+        "match": true
+      }
+    ],
+    "skills": {
+      "files": 61,
+      "skillNodes": 60,
+      "bytes": 197464,
+      "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+      "guideOccurrences": 2,
+      "guideForward": true,
+      "guideInverse": true,
+      "resolverUnique": 1,
+      "resolverExactDelta": true,
+      "registryExactDelta": true,
+      "helperPrivateNamesAbsent": true
+    }
+  },
+  "manualReview": [
+    "Read the complete helper and both embedded/builder source strings. No product execution took place in this review.",
+    "Canonical seatSkillsFiles and CLI packagedSkills produce the actual maps; every seat payload is compared with the freeze, allowing only the exact two path substitutions in one Maestro guide.",
+    "Current and historical Backend trees are bound to identical61 Git blobs and modes, and the runtime verifies the actual61 bodies and60 inventory nodes.",
+    "The actual source-root resolver, source roster grants, full normalized profile, embedded extracted roots and grants are compared with independently read canonical API source.",
+    "The builder uses the canonical virtual module and its real embedded define. The isolated explicit proof version is labeled as a fixture, with no whole-installed-product claim.",
+    "Three fresh embedded processes establish extraction, reuse and actual recovery from changed/missing/extra Backend payloads; unrelated roots must remain unchanged.",
+    "Temporary proof cache targets must not preexist. Cleanup only removes owned namespaces and verifies all sibling cache entries and repository identity/index/status plus pinned bytes.",
+    "First failure remains authoritative even when finalization fails, and the helper writes a failure receipt before throwing.",
+    "Caller must preserve canonical test preloads, actual Actions source/event/ref admission and provide the required historical objects; this helper itself does not mutate refs or set environment overrides.",
+    "The reviewed P32df contains a subsequently observed independent generator-test failure. Rebind to the corrected product and revalidate exact pin/tree mappings before launching the composed qualification."
+  ],
+  "runtime": "NOT_RUN",
+  "reviewLimit": "Source review does not close B8; composed wrapper source and exact binding, actual Linux run and evidence admission remain required."
+}

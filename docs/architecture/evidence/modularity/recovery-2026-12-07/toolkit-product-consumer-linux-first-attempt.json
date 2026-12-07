@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "FAIL_PRODUCT_TEST_WITH_CANONICAL_CONTROL_READER_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "parents": [
+      "270c22c65c30bdfedb6ddd17fc81d63aa0da751c"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "COMPLETE_TOOLKIT_SOURCE_AND_LINUX_DERIVED_BYTES_INTEGRATED_B5_TO_B11_PENDING"
+  },
+  "reviewCheckpoint": {
+    "commit": "b1490f3d0e0fb2fb9c2777302afb753d124d4e96",
+    "tree": "65386e1afe381750ed13e5b375e8979b776e9d55",
+    "files": 47
+  },
+  "runs": [
+    {
+      "key": "core18",
+      "sha": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+      "branch": "ci-run-linux-mxdv48k7-201b53a",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "b1b164c870f4ddb652f1c701a661c5af8fab2244",
+      "requestBlob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+      "status": "completed",
+      "mode": "100644",
+      "event": "push",
+      "reviewCheckpoint": "b1490f3d0e0fb2fb9c2777302afb753d124d4e96",
+      "run": 47939350258,
+      "conclusion": "success",
+      "job": 147048399132,
+      "runnerJob": "test (ubuntu-24.04)",
+      "runAttempt": 1,
+      "workflow": ".github/workflows/test-ci.yml",
+      "testStep": {
+        "name": "Run tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      "cleanup": "success",
+      "reportedTests": {
+        "pass": 174,
+        "fail": 0,
+        "expect": 897,
+        "files": 18
+      },
+      "log": {
+        "utf8Bytes": 100781,
+        "sha256": "d95d3df57ebf5351825297412f01e06f24c30a1a018c4d856575fdb30812d52e"
+      },
+      "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+    },
+    {
+      "key": "loopback",
+      "sha": "a3007cefd618ffc973001a88cfbecb8482298da6",
+      "branch": "ci-run-linux-mxdv48k7-a3007ce",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "c3608548d9a46d32cac2c8c04dcbc26243b0229d",
+      "requestBlob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+      "status": "completed",
+      "mode": "100644",
+      "event": "push",
+      "reviewCheckpoint": "b1490f3d0e0fb2fb9c2777302afb753d124d4e96",
+      "run": 47939353581,
+      "conclusion": "success",
+      "job": 147048410711,
+      "runnerJob": "test (ubuntu-24.04)",
+      "runAttempt": 1,
+      "workflow": ".github/workflows/test-ci.yml",
+      "testStep": {
+        "name": "Run tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      "cleanup": "success",
+      "reportedTests": {
+        "pass": 3,
+        "fail": 0,
+        "expect": 78,
+        "files": 1
+      },
+      "log": {
+        "utf8Bytes": 73728,
+        "sha256": "64c7f56b9e0a16107265d931e8ffaa71b8f633404796df913b9adc2f09fba6e5"
+      },
+      "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+    },
+    {
+      "key": "maestro3",
+      "sha": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+      "branch": "ci-run-linux-mxdv48k7-557b543",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "fb40f5483aecb46a8947f651bcb320913d2ae95f",
+      "requestBlob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+      "status": "completed",
+      "mode": "100644",
+      "event": "push",
+      "reviewCheckpoint": "b1490f3d0e0fb2fb9c2777302afb753d124d4e96",
+      "run": 47939356951,
+      "conclusion": "success",
+      "job": 147048420982,
+      "runnerJob": "test (ubuntu-24.04)",
+      "runAttempt": 1,
+      "workflow": ".github/workflows/test-ci.yml",
+      "testStep": {
+        "name": "Run tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      "cleanup": "success",
+      "reportedTests": {
+        "pass": 31,
+        "fail": 0,
+        "expect": 280,
+        "files": 3
+      },
+      "log": {
+        "utf8Bytes": 77381,
+        "sha256": "ad956c630f21ef67fc34136c741c9414b465f8d187ce64437b1846f2b4e464f4"
+      },
+      "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+    },
+    {
+      "key": "script1",
+      "sha": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+      "branch": "ci-run-linux-mxdv48k7-70b102d",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "951fbc344d31417a5cdc7f943dc17689a384e95e",
+      "requestBlob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+      "status": "completed",
+      "mode": "100644",
+      "event": "push",
+      "reviewCheckpoint": "b1490f3d0e0fb2fb9c2777302afb753d124d4e96",
+      "run": 47939358935,
+      "conclusion": "success",
+      "job": 147048427693,
+      "runnerJob": "test (ubuntu-24.04)",
+      "runAttempt": 1,
+      "workflow": ".github/workflows/test-ci.yml",
+      "testStep": {
+        "name": "Run tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      "cleanup": "success",
+      "reportedTests": {
+        "pass": 4,
+        "fail": 0,
+        "expect": 7,
+        "files": 1
+      },
+      "log": {
+        "utf8Bytes": 240122,
+        "sha256": "16474d261f2b440d7891b490fc770d987770ebeef18b12d363ce0b3bd8876c59"
+      },
+      "controlValidation": "CANONICAL_PRELOAD_APPLICABILITY_READER_PENDING"
+    },
+    {
+      "key": "product2",
+      "sha": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+      "branch": "ci-run-linux-mxdv48k7-d570239",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "b0e8006e9a68bf7ae917527706c540d418547bf3",
+      "requestBlob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+      "status": "completed",
+      "mode": "100644",
+      "event": "push",
+      "reviewCheckpoint": "b1490f3d0e0fb2fb9c2777302afb753d124d4e96",
+      "run": 47939365100,
+      "conclusion": "failure",
+      "job": 147048447978,
+      "runnerJob": "test (ubuntu-24.04)",
+      "runAttempt": 1,
+      "workflow": ".github/workflows/test-ci.yml",
+      "testStep": {
+        "name": "Run tests",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 22
+      },
+      "cleanup": "success",
+      "reportedTests": {
+        "pass": 12,
+        "fail": 1,
+        "expect": 91,
+        "files": 2
+      },
+      "log": {
+        "utf8Bytes": 77821,
+        "sha256": "bf80948a726f6e0e02439894241741badf5d08aedd0a32756be6b4ca683c7931"
+      },
+      "controlValidation": "CANONICAL_PRELOAD_APPLICABILITY_READER_PENDING"
+    }
+  ],
+  "totals": {
+    "pass": 224,
+    "fail": 1,
+    "expectCalls": 1353,
+    "selectedFiles": 25
+  },
+  "firstFailure": {
+    "run": 47939365100,
+    "job": 147048447978,
+    "case": "source-bound generation > uses Bun's value scan while ignoring strings, regexes, comments and erased types",
+    "test": "modules/backend-toolkit/test/generation.test.ts",
+    "implementation": "modules/backend-toolkit/script/generate.ts",
+    "message": "projection:unmatched-loader:require-call",
+    "status": "UNDER_SOURCE_BOUND_LINUX_DIAGNOSIS",
+    "retries": 0,
+    "testAssertionsChanged": false
+  },
+  "limits": [
+    "All five workflows completed on the original canonical Linux request runner, attempt1. Four jobs succeeded and one failed in Run tests; every cleanup job succeeded.",
+    "A green job does not by itself establish the original uploader's controlVerdict. A read-only Linux reader must apply the actual canonical exported functions to these original logs, using actual runtime control data without publishing private values or their digests.",
+    "No test or timeout was removed, skipped or relaxed. A future rerun requires a diagnosed source correction and a separate source identity, with this first failure preserved.",
+    "These are scoped Linux consumer results atP32df, not final full-cold or installed coverage, and do not qualify macOS or Windows."
+  ]
+}

@@ -72,6 +72,27 @@
         "No fabricated ready approval, runtime identity, measurement identity or changed admission rule",
         "Execution scope and any required owner-held final-batch decision remain unresolved until concrete candidate preparation"
       ]
+    },
+    {
+      "id": "omni-full-linux-release-composition",
+      "status": "AUTHORIZED_WITHIN_FROZEN_FINAL_LINUX_CALLER",
+      "basis": [
+        {
+          "path": ".github/workflows/omni-release-linux.yml",
+          "blob": "68f3c3b23cb76bf9b7ef5d75acc4db20c7fcfe1d"
+        },
+        {
+          "path": ".github/workflows/omni-artifacts.yml",
+          "blob": "18a8ca1985d402490fdb1e0f0a09589dffc13e9b"
+        }
+      ],
+      "reason": "The generic omni-artifacts pack input expands to eight platform cells. The existing Linux release workflow already invokes the real pack, clean-install verification and SDK proofs. Composing that complete Linux surface stays within the frozen Linux-only scope.",
+      "requirements": [
+        "Preserve all four logical jobs: x64 GNU release, the three additional Linux package cells, full QA and the read-only registry check; six actual executions in total.",
+        "Keep the original60minute release/package,75minute full-QA and5minute registry deadlines and each job's success/observational policy.",
+        "Require all four original target artifacts, real tarballs, host/source/runtime/ABI/binary bindings, clean-install verification and SDK quickstart evidence.",
+        "No claim that the eight-platform reusable or literal pack:true input ran. No npm publication, stable release, foreign OS execution, signing allowlist change or generated runtime identity."
+      ]
     }
   ],
   "productExecution": false

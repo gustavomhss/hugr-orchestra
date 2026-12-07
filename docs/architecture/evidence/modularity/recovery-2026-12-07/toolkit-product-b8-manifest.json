@@ -1,0 +1,741 @@
+{
+  "format": 1,
+  "status": "AUTHORING_COMPLETE_STATIC_ONLY_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "parent": {
+    "commit": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+  },
+  "freeze": {
+    "commit": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "tree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a"
+    }
+  },
+  "file": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8.mjs",
+    "blob": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
+    "sha256": "afcdd3ea39d21403a429eccbc000a150d35382a013612fa3805d50526bf4ad8a",
+    "bytes": 54251
+  },
+  "interface": "export async function qualify({root,evidence,expectedCommit,expectedTree,freeze}); freeze is the exact commit string. Returns a JSON-serializable receipt or throws after preserving first failure.",
+  "caller": "Canonical Maestro bun:test wrapper authored separately. Materialize this byte-exact helper under RUNNER_TEMP/toolkit-product-b8; retain existing preloads and inherited environment. Provide bee0 and P Git objects before invoking; this helper never fetches or mutates refs.",
+  "evidence": "Call with a new directory under real RUNNER_TEMP outside the checkout. b8-summary.json and numbered sanitized command logs are retained; source payloads/build request stay in a separate temporary work directory, not receipts.",
+  "scope": "Skills source/embedded payload, extraction, recovery and grants witness; not the complete installed-product gate",
+  "config": {
+    "sha256": "59961b7565c69d18c7d9feb6026b0bd7d5b6849d67287bdb297bdc2a48ec13fd",
+    "bytes": 19285,
+    "pins": [
+      {
+        "path": "modules/maestro/coordination/src/seats/seat.ts",
+        "blob": "8cf300e7c4f8945e8fff80254eb7fe1a281a936c",
+        "sha256": "f7ee1867c1cc7ba034ce6fa4939f1298f38c25098d7f4e4b31185a07ab6b5b4d",
+        "bytes": 7450,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/seats/index.ts",
+        "blob": "a4f0ecf5b5144f91837571286f91fc552be0c826",
+        "sha256": "3c46606588711e9af4f71c8c3d04c69c76435bd7ca5049b8a7fafac014673f6b",
+        "bytes": 2398,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/seats/backend.ts",
+        "blob": "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+        "sha256": "443cece7cb51ff4f5424b7d475f8e072a81707615bb589d24c9f43de0ae496fb",
+        "bytes": 1599,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "sha256": "7aaebead2a68c47dd89f2e86541d53114039d5a1b38cb00ec6c455827fcb087f",
+        "bytes": 8797,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skill-root.ts",
+        "blob": "c01632881ed8e61ee0b008fb41d36ef8ceba8afd",
+        "sha256": "804a7ec1d341ba32e074d1badd3cbce8612b218d105b61660beae44340dd705c",
+        "bytes": 10150,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+        "blob": "a3ed7947dbf9b8a632ca1deae91a0fc1e94c94b3",
+        "sha256": "f8bb11f21a4859649f8e154c8cf468cc605c516bf219816290cb329a9c38015a",
+        "bytes": 2287,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/playbook-content.ts",
+        "blob": "bb65a4d61108a42f89d8b5424757936efc480351",
+        "sha256": "d5b24f4a95400b1e2e965605e2e81145419d17a30efd71baefbaee4b7c6741fa",
+        "bytes": 2013,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/roster.ts",
+        "blob": "2ababb5d4e24f233c604cac12a6eefd631d5f6ce",
+        "sha256": "8f95db1b05e3451995a2e973642aad150ce5633f7ef5551cafe6135879090791",
+        "bytes": 12226,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/cli/script/packaged-skills.ts",
+        "blob": "7b6aa98ff6fa5b97034cb3bab52dbaedd2186194",
+        "sha256": "ef2b279c0a3b24dd4e9ee46feae827bc1a468c3fb63c3a6883c2a2ffaa17e7f8",
+        "bytes": 1016,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/cli/script/build.ts",
+        "blob": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+        "sha256": "fdf21833c52d5f25023709502546c774b996e1f8c148054be89f457aca6ff32b",
+        "bytes": 15911,
+        "mode": "100755"
+      },
+      {
+        "path": "packages/core/src/packaged-skills.ts",
+        "blob": "3bfc1a1d220557ca18addd33166ffe38bc5fc735",
+        "sha256": "34aaffa1dceb5dba1411ecfece00647dc54c04ccfb191f31034ea0d2c3eef78c",
+        "bytes": 7627,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/src/global.ts",
+        "blob": "ba7790536b60c6075ff37854c4db14909b779183",
+        "sha256": "385f04e29c01cfa0bb6c98ba483e22b271066b263d6fac74a88a86cf078ac790",
+        "bytes": 2166,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/src/installation/version.ts",
+        "blob": "1156468417e2e34a69eedcc28c853c49fd53c77d",
+        "sha256": "83a62d6bdb3b5f2b7b321609dd5846db17a9a0070bff20ffcd1b6fa487db2450",
+        "bytes": 444,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+        "bytes": 1965,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+        "bytes": 39810,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+        "bytes": 2010,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "bytes": 1322,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3",
+        "bytes": 8836,
+        "mode": "100644"
+      },
+      {
+        "path": "script/skill-source-registry.json",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "sha256": "744b1bb051ab6cc8071e6f663540b2977083dbaeb87197db2e571ce06fc09cae",
+        "bytes": 4623,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+        "bytes": 5213,
+        "mode": "100644"
+      },
+      {
+        "path": ".gitattributes",
+        "blob": "915ce934d259a43b145226de3d79f0b774785cff",
+        "sha256": "b05d303c7609bc746f82eaac1c065343400d34430609d936aa1bb902f9e7f7c4",
+        "bytes": 3502,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+        "blob": "8f319b4adf1dca173acc0edf497bdccd8bff04e0",
+        "sha256": "b15af0a492591da132f506edee834a4996b078667d014fc13a69b34b03431f25",
+        "bytes": 8141,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/test/seat-skill-root.test.ts",
+        "blob": "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+        "sha256": "c3f4d8a28fb7c9c367bf8dcb2316c6b9b4d14120bc760ac7649820bcc4daa60d",
+        "bytes": 15151,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/test/v2-guide.test.ts",
+        "blob": "d41839111ff4b64e6e532dd0df0acbf26c911105",
+        "sha256": "80ecee2cbdce14fac1b1fb66fce9e9115462e981cfea4a7f0b9f75af8c595b38",
+        "bytes": 4575,
+        "mode": "100644"
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "bytes": 498182,
+        "mode": "100644"
+      }
+    ],
+    "backendFiles": [
+      {
+        "relative": "backend-api/SKILL.md",
+        "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+        "sha256": "ac673b995f0304c2a5c9078a42311b548c5224bf0dab22d17fcb916bf7787128",
+        "bytes": 5863,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/app-auth/SKILL.md",
+        "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+        "sha256": "4c24e89328f0839f0c5c47e2a35bac7566872f98d2de0cc873ff2f3aee23f8b6",
+        "bytes": 2039,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/codec/SKILL.md",
+        "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e",
+        "sha256": "157c7b754a4e85800d149590ac872a7c95c2a4c4a106e3686db1046c420f8d7f",
+        "bytes": 2832,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/graphql/SKILL.md",
+        "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+        "sha256": "bf652281c5b3e3292d21901d0dc939e601fe0a3a569ebdd57c65f0c58550e393",
+        "bytes": 2738,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/grpc/SKILL.md",
+        "blob": "640ad745e754d963eeca8cb01a397525e75cea6f",
+        "sha256": "b62e60afc77ee49ad42f8da26fce5f38682bf3b70972a396a5bfece6b11ddc54",
+        "bytes": 2661,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/observability/SKILL.md",
+        "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+        "sha256": "00fc76f9f0b937a0e0f65214349e1a303e60e0187dbca3be58e95a703dc1e176",
+        "bytes": 1900,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/rest/SKILL.md",
+        "blob": "810e68189f856fe30a0bd50267add540889b945e",
+        "sha256": "0f6c044d7a326629b265e91e055991fa5a0751140dcc42f6aa306458bba993fc",
+        "bytes": 2607,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/sse/SKILL.md",
+        "blob": "0525983ede8f2e7f269d75be6f195934a6300458",
+        "sha256": "fefeb05ed31d93fcf0241d39fb4ad43a4c32830b0b1f9231c423e03b269d42ce",
+        "bytes": 2366,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/upload/SKILL.md",
+        "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+        "sha256": "4ad829dbbfaf393574dfd6724e46238106cb2f9bff328ac0f395a3c10d940bcd",
+        "bytes": 2061,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/webhook/SKILL.md",
+        "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+        "sha256": "c902262892ade7944fd10a32e7ebdd5bd36feda412fbf95553736eede180bdba",
+        "bytes": 2227,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-api/websocket/SKILL.md",
+        "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+        "sha256": "d8dc7b5b91371f6f2cb6b4a6ed693c4e2430275cd19b406ab958d12160073e37",
+        "bytes": 2308,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-check/SKILL.md",
+        "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6",
+        "sha256": "57f86421f8f0ae4664ae0f9793be6ff0ef27850e0b1902775c93b8bb4f68f784",
+        "bytes": 5046,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-check/faults/SKILL.md",
+        "blob": "79005ea2419ec6ec21f9392c87874af4add98166",
+        "sha256": "547621ea2a238c1871a944f3ae944712351c7a13430772c32e6183b49d91e171",
+        "bytes": 2317,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-check/generated-inputs/SKILL.md",
+        "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+        "sha256": "640279a894fe6b0ab17d33d2ef760862afef972d77d6454fdefe287cbdfe7c10",
+        "bytes": 2644,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-check/http-fixtures/SKILL.md",
+        "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+        "sha256": "6c635055f54d42937c6c00adb42eb2f6770d43a9be94a2a2847d03638622ff3d",
+        "bytes": 2234,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-check/real-services/SKILL.md",
+        "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+        "sha256": "540711b5d2d32d910f09a804a0813ef54ad894423b93e5ef784827fd167afacb",
+        "bytes": 2717,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/SKILL.md",
+        "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+        "sha256": "ef8755479beefc3be7a36c5ff3abca74a42a5f7e91d0ca37281424227f17a318",
+        "bytes": 825,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/code/SKILL.md",
+        "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+        "sha256": "fdf88fa1ba90ebad3b187af9df1fd3fac109fed53435082f7b14d337941f41e5",
+        "bytes": 395,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/code/ast-grep/SKILL.md",
+        "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+        "sha256": "df73309438a2fa30a394709c033ed1de9871866872472f7dd780f3f5b104a1b4",
+        "bytes": 4288,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/kube/SKILL.md",
+        "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed",
+        "sha256": "60d09439524811c8ea4227cfe1f473a0f6b661ecb10c0a0fbe526c15dd7c44a9",
+        "bytes": 483,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/kube/controller-gen/SKILL.md",
+        "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65",
+        "sha256": "04853703c75efc8bec49f089af8c081d0ae8b714de43e1e31b3e4c09d8b3ae8c",
+        "bytes": 4622,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/kube/kopium/SKILL.md",
+        "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+        "sha256": "6fe49b3cdb27b8397012dc568abfee2e04db8f3d0b386e1428377462cefe153d",
+        "bytes": 4754,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/kube/kubeconform/SKILL.md",
+        "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31",
+        "sha256": "e1bd64dd35e6f4a65e10ee2249c5e0b1b4fe7e6f806de5b1ebc67adcc2a22712",
+        "bytes": 3702,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/SKILL.md",
+        "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+        "sha256": "314931ea6b174f5a4f29c77418c9482f39e9beed8655b018e42eb2586de22164",
+        "bytes": 520,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/buf/SKILL.md",
+        "blob": "2acc80c7bed26804d56453eef67895602bccdac6",
+        "sha256": "731d0f52da7da1a3aebdf4d25a6605761fb0c55d950b01323fb187b841f7fd5d",
+        "bytes": 4475,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/datamodel-codegen/SKILL.md",
+        "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+        "sha256": "67c5e7d0dd2fea262af609d764e23b0c7d51da58e203e8c9d3857b45085ed85e",
+        "bytes": 5171,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/kiota/SKILL.md",
+        "blob": "195fc7519f2e290e2083b88054da03df12cec91e",
+        "sha256": "25ee0c58cc6de96ca583a6b863e052f5b53518f1a37cbd73c317427ddc4e6897",
+        "bytes": 4067,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/modelina/SKILL.md",
+        "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+        "sha256": "8c5f3ce746b6a8c4d6bed1e73d4b5e6dca052db419cf98bdd7f7953cd2cba9ee",
+        "bytes": 4531,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/ogen/SKILL.md",
+        "blob": "320c007206d1c23ea166a929f767573bde3d602d",
+        "sha256": "2c046a33365dede72aa26bdabdcb70a97c208512edd88c43fd22ef435f25c0ae",
+        "bytes": 4503,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/openapi-generator/SKILL.md",
+        "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554",
+        "sha256": "20a84e38f2c0eb86e00f78c52e33cd270089a3daa6014f98bcfd5e93fb16cabe",
+        "bytes": 4819,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/orval/SKILL.md",
+        "blob": "5a40cd33905135150a45658d31a345ce986d32e3",
+        "sha256": "1c7fe351bde3a35b67c4606d816f2622214e698763bfdc0ce1182004c03a8e86",
+        "bytes": 4697,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/schema/protoc-gen-es/SKILL.md",
+        "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+        "sha256": "4dbaa8e4b1e4976d3322fa07a2778f0d68affe62abd4055f9ea7e12ac904cd26",
+        "bytes": 5224,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/SKILL.md",
+        "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+        "sha256": "1e1b043a1fea9d9175d1ae9ea64c61b1f2b2978669d9a9d5f8847ae66c2ad352",
+        "bytes": 443,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/datafusion-cli/SKILL.md",
+        "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+        "sha256": "59d67238979204c2125365a170fd33b95a28b560d1ceab3df8d752e8a2a958b9",
+        "bytes": 4123,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+        "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+        "sha256": "63aa7ce365d8335f5221d1b84819651288df5ed644e28ad65094713f0a87f555",
+        "bytes": 5491,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/kysely-codegen/SKILL.md",
+        "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+        "sha256": "03599c0974816190b5f6e3ad0ff0ff9c12dab23c1836f2225c3fdf80567e51c7",
+        "bytes": 3720,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/postgres-language-server/SKILL.md",
+        "blob": "81a2fafb0836362ab48c34d67a92214020ae2add",
+        "sha256": "7929e108ce39160807b824e4a0973007ce0f3fa0a18db3a55f692db45c9bc32e",
+        "bytes": 3895,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/sqlc/SKILL.md",
+        "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+        "sha256": "8839e7430b4fa9b658cda989daf18a9ce4bae03e84d65d42892424729baba229",
+        "bytes": 4682,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/sqlglot/SKILL.md",
+        "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+        "sha256": "329a83986d2a965b7473a1c0fcccfd80ef380866e1f3905b07c58ac46cfa7805",
+        "bytes": 3317,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/sqlx/SKILL.md",
+        "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+        "sha256": "b269dc3ee13328eddfb06eb6a841ea058cac88d275ced908b894e58c38137d50",
+        "bytes": 4614,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-codegen/sql/squawk/SKILL.md",
+        "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+        "sha256": "adbc20e2df97877bde97223fe7e0fa89061458d94a3e827f4beec83fb180201a",
+        "bytes": 4094,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-concurrency/SKILL.md",
+        "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+        "sha256": "a5a52a86d6d0c2424cbcdf448c170017d850db0650de36f8160fb94051ce7c06",
+        "bytes": 4790,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-concurrency/cancellation/SKILL.md",
+        "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+        "sha256": "1abaa9e6febf6516dda2fa55dc3ea1b499c03c809508569efddbb2946c557cac",
+        "bytes": 2291,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-concurrency/jobs/SKILL.md",
+        "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+        "sha256": "74f9a038550b39f180db475454a54d692585cc931850e9dd37ad9d2b9e345fe7",
+        "bytes": 2772,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-concurrency/retries/SKILL.md",
+        "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+        "sha256": "2a2ef50e1765b584ba0e099bb8643b6e7bed009818c1d5991b4f91b8b2221049",
+        "bytes": 2748,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-concurrency/streams/SKILL.md",
+        "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+        "sha256": "38fbab03ded4bf200f0d8f4eb48005b57f9f489e4699bcbf104b079aa9bd0b70",
+        "bytes": 2860,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-data/SKILL.md",
+        "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+        "sha256": "180bbac2c1b49c8cae3af9a74a5d03d2b00309d104f97132e2cadf3e69d5af8d",
+        "bytes": 4862,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-data/migration-phase/SKILL.md",
+        "blob": "685858d1b4af43536dc343452a6ecde32f8244c1",
+        "sha256": "f597f1a7c8fe1ad309ecd65c68efc3c4bb06170322b51aec315696234243fac1",
+        "bytes": 2992,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-data/query/SKILL.md",
+        "blob": "64cf7f280af690ec7f812da563032140a0c3d447",
+        "sha256": "32aec642d0e8be971549797ebd9e79158fc6564d3baa40efcc1e88dcb680942b",
+        "bytes": 2368,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-data/transaction/SKILL.md",
+        "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+        "sha256": "ec2a4d82e43beefd58104e02c8c2d1d44cc5f522683f99bf336cef291e869700",
+        "bytes": 2370,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/SKILL.md",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+        "bytes": 6807,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/feature/SKILL.md",
+        "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+        "sha256": "ffa8d0c00ffc79b95b72668bd71d90d9390c0d98e903059f89cd6910a5e968b9",
+        "bytes": 2230,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/migration/SKILL.md",
+        "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+        "sha256": "5b6d109c6c60e2e27d54df7e90c7bdadae14d56b89c0d7ef958da078067d34d8",
+        "bytes": 2634,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/optimization/SKILL.md",
+        "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+        "sha256": "050cbbdcfa870bebf2dd40c19b6286631c450a93b1b8615f1d006843df67e9ee",
+        "bytes": 1752,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/refactor/SKILL.md",
+        "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+        "sha256": "c755b985438d657ac9cf2d278e6c51b7d45d1b949bfa7aa11dd6d679cc5064de",
+        "bytes": 2058,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/references/continuity.md",
+        "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+        "sha256": "e8636d7a51b19016301ce4f7d8ea8b5e5e545cf611db73491ab64f40d3d034f9",
+        "bytes": 4267,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/repair/SKILL.md",
+        "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+        "sha256": "04986327aa395de1f0ecc29bc748c8fd5c6eb5aa72beee8c3400fc9e394842cd",
+        "bytes": 2328,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-implement/tests/SKILL.md",
+        "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a",
+        "sha256": "c20d6f157e9c6cc30fbb5c8cc6c08d6bc86ebbcc8a7fd1e73bbf9706bc180e7e",
+        "bytes": 1947,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-refactor/SKILL.md",
+        "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+        "sha256": "6b94488e3e5c640ed270bbed5741de69565df0bea4b83f8a9a2744a2e89f88ea",
+        "bytes": 4226,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-refactor/scoped-transformation/SKILL.md",
+        "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf",
+        "sha256": "e28ee1727f04b6e9958295444e4c15b495861e73b5f16ee4340d25fa51e779c9",
+        "bytes": 2624,
+        "mode": "100644"
+      },
+      {
+        "relative": "backend-refactor/syntax-vs-symbol/SKILL.md",
+        "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+        "sha256": "21497842905d9068a1b26c41f27c54eaf66247b50c32fb4ac25a324749b9f340",
+        "bytes": 2523,
+        "mode": "100644"
+      }
+    ],
+    "backendDigest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40"
+  },
+  "templates": {
+    "embedded": {
+      "sha256": "ea2d54e68d36cbb5aae62acdd5da3399ab5a0468ad1165fbf50ff9da7f15bcbc",
+      "bytes": 3653
+    },
+    "builder": {
+      "sha256": "d1506db45baa913e81c4d96fefddcf052e9b5aad1a54d5b09614373cd84eb8dd",
+      "bytes": 1230
+    }
+  },
+  "cases": [
+    "admission-and-pins: real Linux/Bun/CI, P/freeze trees and ancestry; actual HEAD recorded separately;25 current inputs plus historical contract and61subtree identity",
+    "backend-61-source-identity: Git blobs/modes and relative keys before/after, actual filesystem bytes,61file digest,60 canonical describe nodes",
+    "canonical-producers-and-guide-delta: invoke seatSkillsFiles and packagedSkills; all-seat source maps equal baseline except exact two replacements in one Maestro guide; other seat modes/bytes exact",
+    "inventory-and-source-grants: real skillInventory60 records; registry unchanged except root retarget; canonical source root and roster skill/external-directory grants",
+    "cli-installed-materialization: real PackagedSkills.materialize of canonicalCLI maps into isolated temp cache; actualBackend61bytes/digest and inode reuse",
+    "embedded-build: one Bun.build mini entry with actual canonical virtualmodule and embedded flag; explicit isolated qualificationversion; no environment overrides",
+    "embedded-installed-tree-and-grants: first two fresh Bun children verify actual embedded roots/grants and inode reuse",
+    "embedded-real-payload-recovery: third fresh Bun child repairs corrupted/missing/extra Backend files; all61originalbytes and grants verified while unrelated seat roots stay exact"
+  ],
+  "deadlines": {
+    "eachSubprocessMs": 90000,
+    "recommendedWrapperMs": 300000
+  },
+  "writeSet": [
+    "new temporary helper/evidence/build files under RUNNER_TEMP",
+    "fresh content-addressed cache namespaces under inherited Global.Path.cache, owned by the explicit qualificationversion and removed in finally"
+  ],
+  "cleanup": "Never deletes preexisting cache entries; namespace freshness is mandatory. Finalizer requires preserved sibling entries and HEAD/tree/refs/index/status plus25input hashes and Backend61digest unchanged. First failure remains authoritative.",
+  "limitations": [
+    "No helper/product/tests/build/generator executed while authoring.",
+    "Embedded skills witness is not a full installed CLI, AppImage, deb, rpm or desktop-sidecar gate.",
+    "The generic canonical seat-skill-root and v2-guide requests remain separate; this helper does not rerun their synthetic lock/concurrency/rollback suites.",
+    "No claim of all-seat bundle byte equality: the exact authorized Maestro guide delta is required.",
+    "Import-stripped V8 parse is only a syntax inspection; it is not Bun execution or typecheck."
+  ],
+  "staticChecks": [
+    {
+      "name": "config has61unique relativefiles",
+      "pass": true
+    },
+    {
+      "name": "61files sum197464bytes",
+      "pass": true
+    },
+    {
+      "name": "60Skillrecords",
+      "pass": true
+    },
+    {
+      "name": "all61mode100644",
+      "pass": true
+    },
+    {
+      "name": "25explicitcurrentpins",
+      "pass": true
+    },
+    {
+      "name": "finalPtreebound",
+      "pass": true
+    },
+    {
+      "name": "noenvironmentwrites",
+      "pass": true
+    },
+    {
+      "name": "nochildenvoverride",
+      "pass": true
+    },
+    {
+      "name": "norestrictedscopeidentifier",
+      "pass": true
+    },
+    {
+      "name": "nocontrollerplaceholders",
+      "pass": true
+    },
+    {
+      "name": "eightphasecalls",
+      "pass": true
+    },
+    {
+      "name": "syntaxparsednotexecuted",
+      "pass": true
+    }
+  ],
+  "independentReview": "ROOT_REVIEW_COMPLETED: one executable-mode finding corrected; approval of corrected bytes pending.",
+  "runtime": "NOT_RUN",
+  "referenceMutation": false,
+  "dispatch": false,
+  "preDispatchCorrection": {
+    "priorCommit": "337f9a1d1bd619d503422bbf254c5f359488da21",
+    "priorHelperBlob": "20660f1ae4bd9c26d36a4bc5e922ebe4b461224d",
+    "finding": "The pinned CLI build producer is Git mode100755. The original helper incorrectly declared all25pins non-executable.",
+    "changes": [
+      "Only apps/cli/script/build.ts pin mode changed100644→100755.",
+      "pinCheck compares executable bits to each declared pin mode. No source chmod or other guard change."
+    ],
+    "runtime": "NOT_RUN",
+    "unchangedEmbeddedSha256": "ea2d54e68d36cbb5aae62acdd5da3399ab5a0468ad1165fbf50ff9da7f15bcbc",
+    "unchangedBuilderSha256": "d1506db45baa913e81c4d96fefddcf052e9b5aad1a54d5b09614373cd84eb8dd"
+  }
+}

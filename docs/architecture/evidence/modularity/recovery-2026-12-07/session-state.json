@@ -40,10 +40,14 @@
     "Bounded positive-reader classification retained 42 campaign members, 423 Relay candidates and 78 already-scoped Backend research files",
     "B2/B3/B4 passed in one Linux Actions run: generated lock, real producers, fresh-process determinism, independent installed bootstrap and foreign-workspace rejection",
     "All six returned byte streams independently verified and published; prior 34 workspace and 1955 package lock records preserved",
-    "Five canonical Linux consumer requests independently reviewed against 25 exact test files and 12 runner controls"
+    "Five canonical Linux consumer requests independently reviewed against 25 exact test files and 12 runner controls",
+    "Original audio qualification logs recovered:45/45AAC bodies in actual Web and Desktop outputs; initial Desktop parser failure retained alongside corrected separate proof",
+    "Five B6 canonical Linux runs completed:224testspassed/1failed; all actual run/branch/source identities checked; canonical runtime control reader still pending",
+    "Atlas725 and AppShell268 nominal members classified and retained; original inventory binding and current AppShell drift explicitly preserved",
+    "B8 source helper independently reviewed; executable-script pin corrected,147metadata bindings verified; rebind/wrapper/runtime still pending"
   ],
   "pending": [
-    "Execute B6 five canonical Linux requests and affected typechecks; complete B5 and B7-B11 witnesses on the published complete source",
+    "Diagnose and correct the one B6 generator-test failure without weakening assertions, regenerate provenance, validate canonical test control, rerun affected requests on the corrected source, and complete affected typechecks/B5/B7-B11 witnesses",
     "Preload-cache runtime hash witness after final source inputs settle",
     "90-C complete current file and recovery classification",
     "90-E real unfamiliar human exercise",
@@ -98,7 +102,9 @@
     "job": 147036920248,
     "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
     "status": "PASS_B2_B3_B4",
-    "publishedExactBytes": "32df0b78768028b36204048ed806046f14362851"
+    "publishedExactBytes": "32df0b78768028b36204048ed806046f14362851",
+    "latestConsumerRuns": "toolkit-product-consumer-linux-first-attempt.json",
+    "consumerStatus": "FAIL_PRODUCT_TEST_WITH_CANONICAL_CONTROL_READER_PENDING"
   },
   "artifactRecovery": {
     "status": "PASS_READ_ONLY_RECOVERY",
@@ -168,7 +174,10 @@
     "boundedNominalClassifications": {
       "campaign": 42,
       "relay": 423,
-      "remaining": 2975
+      "atlasDocs": 725,
+      "appShell": 268,
+      "classified": 1458,
+      "remaining": 1982
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true
@@ -275,6 +284,108 @@
         "mode": "100644"
       }
     ],
-    "status": "SOURCE_REVIEWED_NOT_YET_LAUNCHED"
+    "status": "FAIL_PRODUCT_TEST_WITH_CANONICAL_CONTROL_READER_PENDING",
+    "runs": [
+      {
+        "key": "core18",
+        "run": 47939350258,
+        "job": 147048399132,
+        "sha": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+        "reportedTests": {
+          "pass": 174,
+          "fail": 0,
+          "expect": 897,
+          "files": 18
+        },
+        "conclusion": "success",
+        "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+      },
+      {
+        "key": "loopback",
+        "run": 47939353581,
+        "job": 147048410711,
+        "sha": "a3007cefd618ffc973001a88cfbecb8482298da6",
+        "reportedTests": {
+          "pass": 3,
+          "fail": 0,
+          "expect": 78,
+          "files": 1
+        },
+        "conclusion": "success",
+        "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+      },
+      {
+        "key": "maestro3",
+        "run": 47939356951,
+        "job": 147048420982,
+        "sha": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+        "reportedTests": {
+          "pass": 31,
+          "fail": 0,
+          "expect": 280,
+          "files": 3
+        },
+        "conclusion": "success",
+        "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+      },
+      {
+        "key": "script1",
+        "run": 47939358935,
+        "job": 147048427693,
+        "sha": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+        "reportedTests": {
+          "pass": 4,
+          "fail": 0,
+          "expect": 7,
+          "files": 1
+        },
+        "conclusion": "success",
+        "controlValidation": "CANONICAL_PRELOAD_APPLICABILITY_READER_PENDING"
+      },
+      {
+        "key": "product2",
+        "run": 47939365100,
+        "job": 147048447978,
+        "sha": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+        "reportedTests": {
+          "pass": 12,
+          "fail": 1,
+          "expect": 91,
+          "files": 2
+        },
+        "conclusion": "failure",
+        "controlValidation": "CANONICAL_PRELOAD_APPLICABILITY_READER_PENDING"
+      }
+    ],
+    "receipt": "toolkit-product-consumer-linux-first-attempt.json",
+    "totals": {
+      "pass": 224,
+      "fail": 1,
+      "expectCalls": 1353,
+      "selectedFiles": 25
+    }
+  },
+  "audioRecovery": {
+    "receipt": "audio-emitted-linux-recovered.json",
+    "status": "ORIGINAL_LINUX_RESULTS_RECOVERED_WITH_INITIAL_DESKTOP_FAILURE_PRESERVED",
+    "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+    "independentArchiveRehashThisPass": false
+  },
+  "b8Witness": {
+    "source": "45dbabe4d847f0fa6b5071dba13f6ca5fff9a48b",
+    "helperBlob": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
+    "review": "SOURCE_APPROVED_REBIND_AND_WRAPPER_PENDING",
+    "runtime": "NOT_RUN"
+  },
+  "activeSourceIssue": {
+    "run": 47939365100,
+    "job": 147048447978,
+    "case": "source-bound generation > uses Bun's value scan while ignoring strings, regexes, comments and erased types",
+    "test": "modules/backend-toolkit/test/generation.test.ts",
+    "implementation": "modules/backend-toolkit/script/generate.ts",
+    "message": "projection:unmatched-loader:require-call",
+    "status": "UNDER_SOURCE_BOUND_LINUX_DIAGNOSIS",
+    "retries": 0,
+    "testAssertionsChanged": false
   }
 }

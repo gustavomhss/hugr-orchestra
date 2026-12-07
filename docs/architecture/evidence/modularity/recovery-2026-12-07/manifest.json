@@ -20,6 +20,11 @@
       "bytes": 7505
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/audio-emitted-linux-recovered.json",
+      "sha256": "b14b50306b5438d9625e16de9656eea63ea1717240743de42be79dafec3ccfdf",
+      "bytes": 29675
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-research-navigation-source.json",
       "sha256": "a4d2c399ff356e10f05eb35614f123cb68acc2ea3b5a0c25dbe27d02799a297b",
       "bytes": 3555
@@ -28,6 +33,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/copy-host-identity.json",
       "sha256": "f201730d7a4baecaa26fa60c8f418717faeddf913400022486d4808aa788f5cc",
       "bytes": 15208
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-app-shell-history-classification.json",
+      "sha256": "373853f0705cf568232e12d713e8e4dfd37c78df9cfa14f7b582d93218fdcff7",
+      "bytes": 132935
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-atlas-docs-history-classification.json",
+      "sha256": "bdf6f9a48908fc438d1565e645dda6f4b6b1a1265e6530c42f1def5f3b589c45",
+      "bytes": 377868
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-backend-research-classification.json",
@@ -56,8 +71,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-qualification-source-decisions.json",
-      "sha256": "22d8abf1f9e5c41a64cda73e7d9e814827b88e235c7870533869c7e76c2f35a5",
-      "bytes": 3760
+      "sha256": "73c311456e15380594b42e06ee3f910259bf41d0bca3afcf5128ce06f0a0989d",
+      "bytes": 5194
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/hosted-source-fixtures.json",
@@ -103,6 +118,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-settings-r18-workflow.json",
       "sha256": "0ae0af23e7c28c3066ddc9f73a2c6ab1c84553e167f6180d01f48cab3d318a7d",
       "bytes": 2795
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b8-root.json",
+      "sha256": "5a7f5331a2c0092641d276d2ef75f549093b1e1e2a19561a89dda8fc2c2960ea",
+      "bytes": 51737
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-consumer-requests-root.json",
@@ -161,8 +181,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "96bc7a329d0da7dd0ef693206c20dfc478c2458437216fd905cdba26d3025821",
-      "bytes": 12670
+      "sha256": "e579d43609afcad2655766a92f7d4777ffe95a7475841b567dbfcc35c6a54c2f",
+      "bytes": 16837
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -183,6 +203,21 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-nominal-readers.json",
       "sha256": "4c6d56e4936ed024fcefede6c063e56c07dfcaa2597b8ddfc471f7ad9eb104bc",
       "bytes": 25423
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8-manifest.json",
+      "sha256": "e4d8e14cc83a650b374780a513c24baee18213ad75061e277736dc3b9f28a2ae",
+      "bytes": 29777
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8.mjs",
+      "sha256": "afcdd3ea39d21403a429eccbc000a150d35382a013612fa3805d50526bf4ad8a",
+      "bytes": 54251
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-linux-first-attempt.json",
+      "sha256": "394c8ec6ed895a48afcf937d8213bf65a41432166465c9ec58434fe31ac7299e",
+      "bytes": 8058
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-request-core18.json",

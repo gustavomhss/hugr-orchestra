@@ -1,0 +1,842 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "ORIGINAL_LINUX_RESULTS_RECOVERED_WITH_INITIAL_DESKTOP_FAILURE_PRESERVED",
+  "source": {
+    "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+    "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+    "base": "8d520c484cbf943f764bc599fc19b422667c5874"
+  },
+  "inventory": {
+    "sourceBasis": "23fb4498f8221a8e9c45dfcb6bc2bd93f7bca98e",
+    "tree": "6753513ebbbf061ef0cd7a276534c2fff867f41d",
+    "frozenInventory": "desktop-app-ui/audio-source-pins.json",
+    "count": 45,
+    "files": [
+      {
+        "path": "packages/ui/src/assets/audio/alert-01.aac",
+        "gitBlob": "dc608d8b1cf7ba3e9b7120ae0e6e3cf34799df1e",
+        "bytes": 6304
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-02.aac",
+        "gitBlob": "008bc4f700972feee14a696126b691efadae1837",
+        "bytes": 4688
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-03.aac",
+        "gitBlob": "bd977d4afb3dac2df7bd4b8c6200f67c5b767c06",
+        "bytes": 1605
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-04.aac",
+        "gitBlob": "a1d6cdcc71c1e7a69871eae0dd824aed5014b5fe",
+        "bytes": 5317
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-05.aac",
+        "gitBlob": "185d7372d8f10f28fd24cf61d3be842c424b4d2c",
+        "bytes": 5207
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-06.aac",
+        "gitBlob": "8da19b7d8d6bfb67cb6b414d8d992fd851039c71",
+        "bytes": 7407
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-07.aac",
+        "gitBlob": "6cfd9533e86239654d68fccacf21634168600b52",
+        "bytes": 5186
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-08.aac",
+        "gitBlob": "880387150105c4ac3b622d490395c7588e1a37fa",
+        "bytes": 6321
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-09.aac",
+        "gitBlob": "13662cdd50775a3a690fa24a613a3ba1e252feaf",
+        "bytes": 3835
+      },
+      {
+        "path": "packages/ui/src/assets/audio/alert-10.aac",
+        "gitBlob": "9720f0b79aeec2e592d41753170bf2f3bcf7b97d",
+        "bytes": 6686
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-01.aac",
+        "gitBlob": "d5ece46f1d1ccdc9b4c3d4b75c47584554c534db",
+        "bytes": 3065
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-02.aac",
+        "gitBlob": "2bf272c1ac777baeb2b0130501c47ea4050b3f30",
+        "bytes": 4011
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-03.aac",
+        "gitBlob": "5011f12d1034394a1a2e4c47e2e01656defcb001",
+        "bytes": 4385
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-04.aac",
+        "gitBlob": "af6fd3c0a3f290cdb0ffc296dc0b08968fd6068a",
+        "bytes": 5578
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-05.aac",
+        "gitBlob": "75ce28a8c418819ed61b0f3bb57f10d794c10023",
+        "bytes": 3830
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-06.aac",
+        "gitBlob": "1aa68df769f223696a761b00aab786e1141a116d",
+        "bytes": 5615
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-07.aac",
+        "gitBlob": "47d0e602a1a1d51308ef3fa093dddc42662bf2f1",
+        "bytes": 4036
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-08.aac",
+        "gitBlob": "ce6c3cffd3caf3230b506921388cb4292f4ac107",
+        "bytes": 5301
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-09.aac",
+        "gitBlob": "450bc5e747c4d5304fab92fc8050bba866376bbd",
+        "bytes": 12087
+      },
+      {
+        "path": "packages/ui/src/assets/audio/bip-bop-10.aac",
+        "gitBlob": "50076b3c91d40629b79e6f759d389361505185e2",
+        "bytes": 3206
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-01.aac",
+        "gitBlob": "b55a4dc4e3d324e6aa0df3dad5c8c0417e766bfc",
+        "bytes": 1760
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-02.aac",
+        "gitBlob": "efa349ec1c6ccf428f563e1e7330f341823993f2",
+        "bytes": 4186
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-03.aac",
+        "gitBlob": "f9650c8e49518feed23d69fdb7b433db813415b9",
+        "bytes": 3768
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-04.aac",
+        "gitBlob": "0abd12f29790f971d005fc72093e94cbe8a928d3",
+        "bytes": 1875
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-05.aac",
+        "gitBlob": "2352663343b8f4336eda09257d4b056cf6376877",
+        "bytes": 4797
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-06.aac",
+        "gitBlob": "7e5b66ecd900de06c58ee27f0f6d57f7950857b9",
+        "bytes": 2812
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-07.aac",
+        "gitBlob": "80b5b02c01c7dd3cdf3f22812222205d5acae7c5",
+        "bytes": 2095
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-08.aac",
+        "gitBlob": "96e92f99f995525ef44d6594b4df38951445ade8",
+        "bytes": 4240
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-09.aac",
+        "gitBlob": "d3e545be376afbeb25fa80d4e38ee21b172c579c",
+        "bytes": 2994
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-10.aac",
+        "gitBlob": "798291aadbe013f11543c76659476d7192feaf9f",
+        "bytes": 2302
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-11.aac",
+        "gitBlob": "64caccf36a6643a93f9b50554fcca2deed7442b0",
+        "bytes": 5767
+      },
+      {
+        "path": "packages/ui/src/assets/audio/nope-12.aac",
+        "gitBlob": "39ec243b551e925b238f5fd49a4f3a30f8a04a23",
+        "bytes": 5722
+      },
+      {
+        "path": "packages/ui/src/assets/audio/staplebops-01.aac",
+        "gitBlob": "8bb6abf28c28f871811367081c1af61944c7c42a",
+        "bytes": 3888
+      },
+      {
+        "path": "packages/ui/src/assets/audio/staplebops-02.aac",
+        "gitBlob": "577a9e7f5a400b1ac6cae7e8fa46c232a2e3d103",
+        "bytes": 3542
+      },
+      {
+        "path": "packages/ui/src/assets/audio/staplebops-03.aac",
+        "gitBlob": "934f19ce706e421022176377e9b7487097c7cbae",
+        "bytes": 5310
+      },
+      {
+        "path": "packages/ui/src/assets/audio/staplebops-04.aac",
+        "gitBlob": "3447c27341077150c44a95026c9d07bff9ba9e7f",
+        "bytes": 4667
+      },
+      {
+        "path": "packages/ui/src/assets/audio/staplebops-05.aac",
+        "gitBlob": "6d20a1a0c6a84298f4134f08a6ebf2dfd28a45df",
+        "bytes": 3461
+      },
+      {
+        "path": "packages/ui/src/assets/audio/staplebops-06.aac",
+        "gitBlob": "5f68ade43fa204ab2eb77182ac44d34510d3ea17",
+        "bytes": 4282
+      },
+      {
+        "path": "packages/ui/src/assets/audio/staplebops-07.aac",
+        "gitBlob": "895c06f9bb75366aca3019075e393891f26d23e8",
+        "bytes": 4627
+      },
+      {
+        "path": "packages/ui/src/assets/audio/yup-01.aac",
+        "gitBlob": "fd300404f7f09b3bd2821f949c77bed83159f38a",
+        "bytes": 4419
+      },
+      {
+        "path": "packages/ui/src/assets/audio/yup-02.aac",
+        "gitBlob": "68ae153a6e95dad9b0c6f649b4412c577d2f2bdb",
+        "bytes": 3767
+      },
+      {
+        "path": "packages/ui/src/assets/audio/yup-03.aac",
+        "gitBlob": "6d5d968f80bd21aac7c4c85146030fbfcf497810",
+        "bytes": 7180
+      },
+      {
+        "path": "packages/ui/src/assets/audio/yup-04.aac",
+        "gitBlob": "d3e88fe958d06260646acf522dbfcdd4dc5a4d4e",
+        "bytes": 8376
+      },
+      {
+        "path": "packages/ui/src/assets/audio/yup-05.aac",
+        "gitBlob": "3613c5d782e2e6c5b3fc1c551a8e097011a6cb74",
+        "bytes": 5423
+      },
+      {
+        "path": "packages/ui/src/assets/audio/yup-06.aac",
+        "gitBlob": "15786225db15f539ab0a05c7834857317f2cb598",
+        "bytes": 2878
+      }
+    ]
+  },
+  "toolchain": {
+    "bun": "1.3.14",
+    "expectedBun": "1.3.14",
+    "installerNode": "v24.15.0",
+    "packageManager": "bun@1.3.14"
+  },
+  "surfaces": [
+    {
+      "kind": "web",
+      "run": 47898498366,
+      "job": 146907401753,
+      "identity": {
+        "expected": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "base": "8d520c484cbf943f764bc599fc19b422667c5874"
+        },
+        "observed": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "liveDev": "8d520c484cbf943f764bc599fc19b422667c5874",
+          "snapshot": "8280c8ac6a8c6386ff9898749eb89982422ae2fb",
+          "snapshotParents": [
+            "94fd7da087729bf0eafa57314fbb37223cf9041a"
+          ],
+          "snapshotTree": "8f6e43790659bb39f007f0edf3feeabcd5fdf0bc",
+          "snapshotDelta": [
+            ".github/workflows/modular-audio-qualification.yml"
+          ],
+          "mergeBase": "8d520c484cbf943f764bc599fc19b422667c5874",
+          "trackedStatus": ""
+        },
+        "runnerOS": "Linux",
+        "runnerArch": "X64",
+        "runID": "47898498366",
+        "runAttempt": "1"
+      },
+      "freshBuild": {
+        "surface": "web",
+        "outputBeforeBuild": "absent",
+        "build": "vite build",
+        "prebuild": null,
+        "environment": {
+          "NODE_OPTIONS": null,
+          "ORCHESTRA_CHANNEL": null,
+          "ORCHESTRA_FAST_BUILD": null,
+          "ORCHESTRA_CLI_PREBUILT_DIR": null,
+          "RUST_TARGET": null
+        },
+        "viteMode": "production (canonical build command)",
+        "channel": "dev (canonical default)",
+        "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+        "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+        "snapshot": "8280c8ac6a8c6386ff9898749eb89982422ae2fb"
+      },
+      "commands": [
+        {
+          "event": "canonical-command",
+          "name": "web-build",
+          "exitCode": 0,
+          "argv": [
+            "bun",
+            "run",
+            "build"
+          ]
+        },
+        {
+          "event": "canonical-command",
+          "name": "web-inventory",
+          "exitCode": 0,
+          "argv": [
+            "node",
+            "/home/runner/work/_temp/modular-emitted-audio.mjs",
+            "web"
+          ]
+        }
+      ],
+      "result": {
+        "surface": "web",
+        "status": "passed",
+        "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+        "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+        "snapshot": "8280c8ac6a8c6386ff9898749eb89982422ae2fb",
+        "cases": [
+          {
+            "name": "real-linux-source-and-harness-admission",
+            "status": "passed",
+            "result": {
+              "sourceClean": true,
+              "uiBundlesExecuted": false,
+              "compiler": "5.8.2"
+            }
+          },
+          {
+            "name": "frozen-public-source-and-all-45-aac-bodies",
+            "status": "passed",
+            "result": {
+              "count": 45,
+              "bytes": 207808,
+              "publicExport": true
+            }
+          },
+          {
+            "name": "actual-html-and-emitted-lazy-import-graph",
+            "status": "passed",
+            "result": {
+              "registries": 1,
+              "keysPerRegistry": 45,
+              "mappedBodies": 45
+            }
+          },
+          {
+            "name": "unchanged-source-and-emitted-evidence",
+            "status": "passed",
+            "result": {
+              "outputFilesRead": 1014,
+              "retainedFiles": 118,
+              "trackedProductClean": true
+            }
+          }
+        ],
+        "registries": [
+          {
+            "file": "apps/web/dist/assets/index-D4kRHYnP.js",
+            "rows": 45,
+            "inline": 19,
+            "fileBodies": 26
+          }
+        ],
+        "error": null
+      },
+      "outcomes": {
+        "outcomes": {
+          "checkout": "success",
+          "pins": "success",
+          "command_helper": "success",
+          "audio_helper": "success",
+          "asset_pins": "success",
+          "setup": "success",
+          "runtime": "success",
+          "fresh": "success",
+          "build": "success",
+          "inventory": "success"
+        },
+        "source": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "trackedStatus": ""
+        },
+        "allRequiredSucceeded": true
+      },
+      "retrievedLog": {
+        "utf8Bytes": 534518,
+        "sha256": "4ed9bd856b9c45c54f8156dc5eac4c3de4ee6f01de4b0305b608e9d776b843f3"
+      }
+    },
+    {
+      "kind": "desktop-initial-failed",
+      "run": 47898498366,
+      "job": 146907402087,
+      "identity": {
+        "expected": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "base": "8d520c484cbf943f764bc599fc19b422667c5874"
+        },
+        "observed": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "liveDev": "8d520c484cbf943f764bc599fc19b422667c5874",
+          "snapshot": "8280c8ac6a8c6386ff9898749eb89982422ae2fb",
+          "snapshotParents": [
+            "94fd7da087729bf0eafa57314fbb37223cf9041a"
+          ],
+          "snapshotTree": "8f6e43790659bb39f007f0edf3feeabcd5fdf0bc",
+          "snapshotDelta": [
+            ".github/workflows/modular-audio-qualification.yml"
+          ],
+          "mergeBase": "8d520c484cbf943f764bc599fc19b422667c5874",
+          "trackedStatus": ""
+        },
+        "runnerOS": "Linux",
+        "runnerArch": "X64",
+        "runID": "47898498366",
+        "runAttempt": "1"
+      },
+      "freshBuild": {
+        "surface": "desktop",
+        "outputBeforeBuild": "absent",
+        "build": "electron-vite build",
+        "prebuild": "bun ./scripts/prebuild.ts",
+        "environment": {
+          "NODE_OPTIONS": null,
+          "ORCHESTRA_CHANNEL": null,
+          "ORCHESTRA_FAST_BUILD": null,
+          "ORCHESTRA_CLI_PREBUILT_DIR": null,
+          "RUST_TARGET": null
+        },
+        "viteMode": "production (canonical build command)",
+        "channel": "dev (canonical default)",
+        "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+        "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+        "snapshot": "8280c8ac6a8c6386ff9898749eb89982422ae2fb"
+      },
+      "commands": [
+        {
+          "event": "canonical-command",
+          "name": "desktop-build",
+          "exitCode": 0,
+          "argv": [
+            "bun",
+            "run",
+            "build"
+          ]
+        },
+        {
+          "event": "canonical-command",
+          "name": "desktop-inventory",
+          "exitCode": 1,
+          "argv": [
+            "node",
+            "/home/runner/work/_temp/modular-emitted-audio.mjs",
+            "desktop"
+          ]
+        }
+      ],
+      "result": {
+        "surface": "desktop",
+        "status": "failed",
+        "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+        "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+        "snapshot": "8280c8ac6a8c6386ff9898749eb89982422ae2fb",
+        "cases": [
+          {
+            "name": "real-linux-source-and-harness-admission",
+            "status": "passed",
+            "result": {
+              "sourceClean": true,
+              "uiBundlesExecuted": false,
+              "compiler": "5.8.2"
+            }
+          },
+          {
+            "name": "frozen-public-source-and-all-45-aac-bodies",
+            "status": "passed",
+            "result": {
+              "count": 45,
+              "bytes": 207808,
+              "publicExport": true
+            }
+          },
+          {
+            "name": "actual-html-and-emitted-lazy-import-graph",
+            "status": "failed",
+            "error": "AssertionError [ERR_ASSERTION]: Unexpected audio preload dependencies"
+          }
+        ],
+        "registries": [],
+        "error": "AssertionError [ERR_ASSERTION]: Unexpected audio preload dependencies\n    at loader (file:///home/runner/work/_temp/modular-emitted-audio.mjs:159:5)\n    at file:///home/runner/work/_temp/modular-emitted-audio.mjs:481:30\n    at Array.map (<anonymous>)\n    at visit (file:///home/runner/work/_temp/modular-emitted-audio.mjs:478:40)\n    at visitNodes (/home/runner/work/hugr-orchestra/hugr-orchestra/node_modules/.bun/typescript@5.8.2/node_modules/typescript/lib/typescript.js:32316:22)\n    at forEachChildInCallOrNewExpression (/home/runner/work/hugr-orchestra/hugr-orchestra/node_modules/.bun/typescript@5.8.2/node_modules/typescript/lib/typescript.js:32783:99)\n    at Object.forEachChild (/home/runner/work/hugr-orchestra/hugr-orchestra/node_modules/.bun/typescript@5.8.2/node_modules/typescript/lib/typescript.js:32829:35)\n    at visit (file:///home/runner/work/_temp/modular-emitted-audio.mjs:486:12)\n    at visitNode2 (/home/runner/work/hugr-orchestra/hugr-orchestra/node_modules/.bun/typescript@5.8.2/node_modules/typescript/lib/typescript.js:32308:18)\n    at forEachChildInBinaryExpression (/home/runner/work/hugr-orchestra/hugr-orchestra/node_modules/.bun/typescript@5.8.2/node_modules/typescript/lib/typescript.js:32506:87)"
+      },
+      "outcomes": {
+        "outcomes": {
+          "checkout": "success",
+          "pins": "success",
+          "command_helper": "success",
+          "audio_helper": "success",
+          "asset_pins": "success",
+          "setup": "success",
+          "runtime": "success",
+          "fresh": "success",
+          "native": "success",
+          "native_layout": "success",
+          "build": "success",
+          "inventory": "failure"
+        },
+        "source": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "trackedStatus": ""
+        },
+        "allRequiredSucceeded": false
+      },
+      "retrievedLog": {
+        "utf8Bytes": 563739,
+        "sha256": "aa5064658fff495c44429fa8dd44df8b0aa580fb01eeb50fefd7f25e2419474e"
+      }
+    },
+    {
+      "kind": "desktop-recovery",
+      "run": 47902920956,
+      "job": 146920276779,
+      "identity": {
+        "expected": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "base": "8d520c484cbf943f764bc599fc19b422667c5874"
+        },
+        "observed": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "liveDev": "8d520c484cbf943f764bc599fc19b422667c5874",
+          "snapshot": "8be17f98dcaf1782eec14bd4655f51fbd88a88c9",
+          "snapshotParents": [
+            "94fd7da087729bf0eafa57314fbb37223cf9041a"
+          ],
+          "snapshotTree": "9f6d02c99200aa30b4402e478f7e99a71f991ae7",
+          "snapshotDelta": [
+            ".github/workflows/modular-audio-recovery.yml"
+          ],
+          "mergeBase": "8d520c484cbf943f764bc599fc19b422667c5874",
+          "trackedStatus": ""
+        },
+        "runnerOS": "Linux",
+        "runnerArch": "X64",
+        "runID": "47902920956",
+        "runAttempt": "1"
+      },
+      "freshBuild": {
+        "surface": "desktop",
+        "outputBeforeBuild": "absent",
+        "build": "electron-vite build",
+        "prebuild": "bun ./scripts/prebuild.ts",
+        "environment": {
+          "NODE_OPTIONS": null,
+          "ORCHESTRA_CHANNEL": null,
+          "ORCHESTRA_FAST_BUILD": null,
+          "ORCHESTRA_CLI_PREBUILT_DIR": null,
+          "RUST_TARGET": null
+        },
+        "viteMode": "production (canonical build command)",
+        "channel": "dev (canonical default)",
+        "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+        "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+        "snapshot": "8be17f98dcaf1782eec14bd4655f51fbd88a88c9"
+      },
+      "commands": [
+        {
+          "event": "canonical-command",
+          "name": "desktop-build",
+          "exitCode": 0,
+          "argv": [
+            "bun",
+            "run",
+            "build"
+          ]
+        },
+        {
+          "event": "canonical-command",
+          "name": "desktop-inventory",
+          "exitCode": 0,
+          "argv": [
+            "node",
+            "/home/runner/work/_temp/modular-emitted-audio.mjs",
+            "desktop"
+          ]
+        }
+      ],
+      "result": {
+        "surface": "desktop",
+        "status": "passed",
+        "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+        "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+        "snapshot": "8be17f98dcaf1782eec14bd4655f51fbd88a88c9",
+        "cases": [
+          {
+            "name": "real-linux-source-and-harness-admission",
+            "status": "passed",
+            "result": {
+              "sourceClean": true,
+              "uiBundlesExecuted": false,
+              "compiler": "5.8.2"
+            }
+          },
+          {
+            "name": "closed-empty-preload-grammar-controls",
+            "status": "passed",
+            "result": {
+              "controls": [
+                {
+                  "expression": "[]",
+                  "expected": "empty-array",
+                  "observed": "empty-array"
+                },
+                {
+                  "expression": "true ? [] : void 0",
+                  "expected": "vite-es-unminified-empty",
+                  "observed": "vite-es-unminified-empty"
+                },
+                {
+                  "expression": "(true) ? ([]) : (void (0))",
+                  "expected": "vite-es-unminified-empty",
+                  "observed": "vite-es-unminified-empty"
+                },
+                {
+                  "expression": "[\"unexpected.js\"]",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "true ? [\"unexpected.js\"] : void 0",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "false ? [] : void 0",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "flag ? [] : void 0",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "true ? [] : undefined",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "true ? [] : void 1",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "void 0",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "__vite__mapDeps([])",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "true ? __vite__mapDeps([0]) : void 0",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                },
+                {
+                  "expression": "(touch(), [])",
+                  "expected": "rejected",
+                  "observed": "rejected"
+                }
+              ],
+              "evaluatedJavaScript": false
+            }
+          },
+          {
+            "name": "frozen-public-source-and-all-45-aac-bodies",
+            "status": "passed",
+            "result": {
+              "count": 45,
+              "bytes": 207808,
+              "publicExport": true
+            }
+          },
+          {
+            "name": "actual-html-and-emitted-lazy-import-graph",
+            "status": "passed",
+            "result": {
+              "registries": 1,
+              "keysPerRegistry": 45,
+              "mappedBodies": 45
+            }
+          },
+          {
+            "name": "unchanged-source-and-emitted-evidence",
+            "status": "passed",
+            "result": {
+              "outputFilesRead": 1020,
+              "retainedFiles": 119,
+              "trackedProductClean": true
+            }
+          }
+        ],
+        "registries": [
+          {
+            "file": "apps/desktop/out/renderer/assets/index-HvILDbDT.js",
+            "rows": 45,
+            "inline": 19,
+            "fileBodies": 26
+          }
+        ],
+        "error": null
+      },
+      "outcomes": {
+        "outcomes": {
+          "checkout": "success",
+          "pins": "success",
+          "command_helper": "success",
+          "audio_helper": "success",
+          "asset_pins": "success",
+          "setup": "success",
+          "runtime": "success",
+          "fresh": "success",
+          "native": "success",
+          "native_layout": "success",
+          "build": "success",
+          "inventory": "success"
+        },
+        "source": {
+          "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+          "tree": "dbe3f9df91dbe544686b3923310bfa4b7100faa7",
+          "trackedStatus": ""
+        },
+        "allRequiredSucceeded": true
+      },
+      "retrievedLog": {
+        "utf8Bytes": 578662,
+        "sha256": "e59909c8476c8a9e797e83d6cce75d485d41576361dea4d94d30887058ad3367"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16094557640,
+      "name": "modular-audio-web-1",
+      "size_in_bytes": 1548069,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16094557640",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16094557640/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:08:45Z",
+      "expires_at": "2026-12-14T19:08:43Z",
+      "updated_at": "2026-12-07T19:08:45Z",
+      "digest": "sha256:4eb92aedaf4c139b211e249a0eb8c785dd76778762553a8ca85e2ab5da3249b9",
+      "workflow_run": {
+        "id": 47898498366,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "qualification-audio-current",
+        "head_sha": "8280c8ac6a8c6386ff9898749eb89982422ae2fb"
+      }
+    },
+    {
+      "id": 16094328203,
+      "name": "modular-audio-desktop-1",
+      "size_in_bytes": 61365,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16094328203",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16094328203/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:08:49Z",
+      "expires_at": "2026-12-14T19:08:49Z",
+      "updated_at": "2026-12-07T19:08:49Z",
+      "digest": "sha256:6d35b5fe62bc6d7d924a745806c9450ad01b7b20c875e708dfc25e91d492162c",
+      "workflow_run": {
+        "id": 47898498366,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "qualification-audio-current",
+        "head_sha": "8280c8ac6a8c6386ff9898749eb89982422ae2fb"
+      }
+    },
+    {
+      "id": 16095914073,
+      "name": "modular-audio-desktop-1",
+      "size_in_bytes": 1979298,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16095914073",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16095914073/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:47:23Z",
+      "expires_at": "2026-12-14T19:47:21Z",
+      "updated_at": "2026-12-07T19:47:23Z",
+      "digest": "sha256:3e536d05f1fc8c0de53b3b66b21652dc8d098a13947269875eb847b3e173ca3e",
+      "workflow_run": {
+        "id": 47902920956,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "qualification-audio-recovery-current",
+        "head_sha": "8be17f98dcaf1782eec14bd4655f51fbd88a88c9"
+      }
+    }
+  ],
+  "observations": {
+    "webAndRecoveredDesktop": {
+      "sourceFiles": 45,
+      "sourceBytes": 207808,
+      "registryCountEach": 1,
+      "rowsEach": 45,
+      "inlineEach": 19,
+      "fileBodiesEach": 26,
+      "sourceClean": true
+    },
+    "parserControls": {
+      "total": 13,
+      "accepted": 3,
+      "rejected": 10,
+      "evaluatedJavaScript": false
+    },
+    "freshExecutionDuringRecovery": false
+  },
+  "limitations": [
+    "This receipt is recovered from the original GitHub job APIs and complete decoded job logs; no build, test or product was rerun for recovery.",
+    "The original Desktop build succeeded but its emitted-inventory parser failed on the empty preload expression. That failing run remains explicitly recorded; the corrected parser's separate successful run has its own snapshot identity.",
+    "The original root session recorded an independent rehash of118Web and119Desktop retained members before the execution environment was lost. That scratch review file is unavailable; this recovered receipt does not recreate or claim a new independent member/ZIP rehash.",
+    "Artifact digests and sizes are the original GitHub metadata and matching upload records, not newly downloaded ZIP hashes in this recovery pass.",
+    "The proof inspects actual emitted HTML/lazy imports and AAC bodies. It does not claim UI playback, a full installed product, cross-version recovery, other operating systems or final-candidate qualification.",
+    "Temporary Actions artifact retention is not durable external recovery custody."
+  ]
+}
