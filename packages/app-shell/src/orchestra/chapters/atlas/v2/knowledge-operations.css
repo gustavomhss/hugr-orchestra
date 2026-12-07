@@ -145,7 +145,7 @@
 .atk-event time,
 .atk-event-meta {
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--orchestra-font-size-sm);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -191,7 +191,7 @@
 .atk-event-context dt,
 .atk-delivery-summary dt {
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--orchestra-font-size-sm);
   font-weight: 500;
 }
 .atk-event-context dd {

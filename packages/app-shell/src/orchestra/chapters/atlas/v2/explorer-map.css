@@ -29,6 +29,7 @@
   --atmap-stage: color-mix(in srgb, var(--mx-modal) 96%, var(--mx-strong));
   --atmap-node-surface: var(--mx-modal);
   --atmap-node-line: color-mix(in srgb, var(--mx-strong) 20%, var(--mx-modal));
+  --atmap-node-hover-line: color-mix(in srgb, var(--mx-strong) 34%, var(--mx-modal));
   --atmap-node-mark: color-mix(in srgb, var(--mx-strong) 6%, var(--mx-modal));
   --atmap-warm-mark: color-mix(in srgb, var(--mx-warm) 10%, var(--mx-modal));
   --atmap-accent-mark: color-mix(in srgb, var(--mx-blue) 10%, var(--mx-modal));
@@ -36,6 +37,9 @@
   --atmap-node-related: color-mix(in srgb, var(--mx-blue) 65%, var(--atmap-node-line));
   --atmap-grid-dot: color-mix(in srgb, var(--mx-strong) 7%, transparent);
   --atmap-wire: color-mix(in srgb, var(--mx-strong) 60%, var(--mx-modal));
+  --atmap-control-fill: color-mix(in srgb, var(--mx-strong) 3%, var(--mx-modal));
+  --atmap-control-hover: color-mix(in srgb, var(--mx-strong) 6%, var(--mx-modal));
+  --atmap-control-pressed: color-mix(in srgb, var(--mx-strong) 9%, var(--mx-modal));
 }
 
 /* A hosted Map combines scope and context in one row. Source details stay in disclosures. */
@@ -473,6 +477,18 @@
   padding: var(--atmap-tight) var(--atmap-inline);
   font-size: var(--orchestra-font-size-lg);
 }
+.atv-explorer .atv-map-toolbar .atv-segmented > button[aria-pressed="true"] {
+  background: var(--mx-enabled);
+  color: var(--mx-strong);
+  font-weight: 500;
+  box-shadow: var(--mx-card-shadow);
+}
+.atv-explorer .atv-map-toolbar .atv-segmented > button[aria-pressed="true"] .wf-ic {
+  color: var(--mx-blue);
+}
+.atv-explorer .atv-map-toolbar .atv-segmented > button:not([aria-pressed="true"]):hover {
+  background: var(--atmap-control-hover);
+}
 .atv-explorer .atv-map-toolbar .atv-search {
   flex: 1;
   inline-size: auto;
@@ -480,13 +496,19 @@
   max-inline-size: none;
   gap: var(--atmap-small);
   padding-inline: var(--atmap-inline);
-  border: var(--atmap-line) solid transparent;
+  border: var(--atmap-line) solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
-  background: none;
+  background: var(--atmap-control-fill);
+  transition:
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atv-explorer .atv-map-toolbar .atv-search:hover {
+  border-color: var(--mx-rim);
 }
 .atv-explorer .atv-map-toolbar .atv-search:focus-within {
   border-color: var(--mx-blue);
-  background: var(--mx-soft);
+  background: var(--mx-modal);
 }
 .atv-explorer .atv-map-toolbar .atv-search input {
   inline-size: 100%;
@@ -524,7 +546,7 @@
 .atv-map-options > summary:hover,
 .atv-map-options[open] > summary {
   color: var(--mx-strong);
-  background: var(--mx-soft);
+  background: var(--atmap-control-hover);
 }
 .atv-map-options > .atv-map-detail {
   position: absolute;
@@ -611,7 +633,7 @@
   font: 500 var(--orchestra-font-size-md) / 1.4 var(--mx-sans);
 }
 .atv-explorer .atv-map-camera > button:hover:not(:disabled) {
-  background: var(--mx-soft);
+  background: var(--atmap-control-hover);
   color: var(--mx-strong);
 }
 .atv-explorer .atv-map-camera > button:disabled {
@@ -776,8 +798,8 @@
   overflow: visible;
 }
 .atv-explorer[data-presentation="map"] .atv-map-positioned-node .atv-node:is(:hover, :focus-within) {
-  border-color: var(--mx-rim);
-  box-shadow: var(--mx-pop-shadow);
+  border-color: var(--atmap-node-hover-line);
+  box-shadow: var(--mx-card-shadow);
 }
 .atv-explorer[data-presentation="map"] .atv-map-positioned-node .atv-node[data-related="true"] {
   border-color: var(--atmap-node-related);
@@ -1158,16 +1180,37 @@
   .atv-explorer .atv-map-toolbar :is(button, summary) { min-block-size: var(--atmap-control); }
   .atw-workspace[data-map-canvas="true"] { --atw-map-control: 44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .atv-explorer :is(.atv-node, .atv-node-select, .atv-inspector, .atv-map-toolbar) {
-    transition: none;
-    animation: none;
-  }
-}
-
 .atv-explorer .atv-map-toolbar .atv-search > button {
   inline-size: var(--atmap-control);
   min-inline-size: var(--atmap-control);
   block-size: var(--atmap-control);
+}
+
+/* Feedback stays in screen space and never moves the camera's measured objects. */
+.atv-explorer .atv-map-toolbar :is(button, summary),
+.atv-explorer .atv-map-camera > button,
+.atv-explorer .atv-map-guide > summary {
+  transition:
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atv-explorer .atv-map-toolbar .atv-search > button:hover,
+.atv-explorer .atv-map-toolbar .atv-explorer-relations-action:hover:not(:disabled) {
+  background: var(--atmap-control-hover);
+  color: var(--mx-strong);
+}
+.atv-explorer .atv-map-toolbar :is(button, summary):active:not(:disabled),
+.atv-explorer .atv-map-camera > button:active:not(:disabled) {
+  background: var(--atmap-control-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atv-explorer :is(.atv-node, .atv-node-select, .atv-inspector, .atv-map-toolbar, .atv-search),
+  .atv-explorer .atv-map-toolbar :is(button, summary),
+  .atv-explorer .atv-map-camera > button,
+  .atv-explorer .atv-map-guide > summary {
+    transition: none;
+    animation: none;
+  }
 }
 

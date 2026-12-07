@@ -2,6 +2,7 @@
   display: grid;
   gap: 7px;
   padding: 16px 18px;
+  margin-block-end: var(--atv-inset);
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
@@ -17,7 +18,7 @@
 .atp-review-source small {
   overflow-wrap: anywhere;
   font-family: var(--mx-mono);
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--atv-meta);
   line-height: 1.7;
 }
 

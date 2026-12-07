@@ -451,6 +451,7 @@
   --atv-list-meta-max: 140px;
   --atv-list-icon: 28px;
   --atv-list-divider: 1px;
+  --atv-list-row-line: var(--mx-line);
 }
 .atv-explorer[data-presentation="list"] .atv-canvas,
 .atv-explorer[data-presentation="list"] .atv-canvas-scroll .atv-canvas[data-boundaries] {
@@ -495,15 +496,23 @@
   font-size: var(--orchestra-font-size-lg);
   font-weight: 600;
 }
+.atv-explorer[data-presentation="list"] .atv-canvas > .atv-lane > .atv-lane-heading {
+  padding-block-end: var(--atv-list-gap);
+  border-block-end: var(--atv-list-divider) solid var(--atv-list-row-line);
+}
 .atv-node[data-node-presentation="list"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  border-color: var(--atv-list-row-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-modal);
   box-shadow: none;
   overflow: visible;
 }
-.atv-node[data-node-presentation="list"]:hover { background: var(--atv-reader-well); }
+.atv-node[data-node-presentation="list"]:hover {
+  border-color: var(--mx-rim);
+  background: var(--atv-reader-well);
+}
 .atv-node[data-node-presentation="list"].selected {
   border-color: var(--mx-blue);
   background: var(--atv-selected);
@@ -527,6 +536,7 @@
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-title strong {
   min-inline-size: 0;
   font-size: var(--orchestra-font-size-xl);
+  font-weight: 600;
   line-height: 1.45;
   white-space: normal;
   overflow: visible;
@@ -553,6 +563,12 @@
   -webkit-line-clamp: 3;
   overflow-wrap: anywhere;
 }
+.atv-explorer .atv-node[data-node-presentation="list"] .atv-node-purpose-missing {
+  align-self: start;
+  padding-block-start: var(--atv-tight);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-path {
   display: block;
   grid-column: 1 / 3;
@@ -572,6 +588,8 @@
   gap: var(--atv-list-gap);
   max-inline-size: var(--atv-list-meta-max);
   padding: 0;
+  padding-inline-start: var(--atv-list-inset);
+  border-inline-start: var(--atv-list-divider) solid var(--atv-list-row-line);
   font-size: var(--orchestra-font-size-sm);
 }
 .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-select:focus-visible {
@@ -616,5 +634,7 @@
   .atv-explorer .atv-node[data-node-presentation="list"] .atv-node-meta {
     grid-column: 2;
     grid-row: 1;
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 }

@@ -22,6 +22,14 @@
   font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-sans);
   border-radius: var(--orchestra-radius-sm);
   cursor: pointer;
+  min-block-size: var(--atv-control-height);
+  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atp-context nav > button:hover {
+  background: var(--orchestra-overlay-hover);
+  color: var(--mx-strong);
 }
 .atp-context nav > button[aria-current="page"] {
   color: var(--mx-strong);
@@ -49,8 +57,8 @@
 .atp-layout {
   display: grid;
   grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
-  gap: 40px;
-  padding-block-start: 28px;
+  gap: var(--atw-gutter);
+  padding-block-start: var(--atv-section-gap);
 }
 .atp-elements {
   display: flex;
@@ -69,13 +77,21 @@
   background: transparent;
   color: var(--mx-strong);
   cursor: pointer;
+  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .atp-elements > button[aria-current="true"] {
-  border-color: var(--mx-line);
+  border-color: var(--atv-line-strong);
+  background: var(--atv-selected);
+}
+.atp-elements > button:hover:not([aria-current="true"]) {
   background: var(--mx-soft);
 }
-.atp-elements > button:hover {
-  background: var(--mx-soft);
+.atp-elements > button:active {
+  background: var(--orchestra-overlay-pressed);
+}
+.atlas-v2 .atp-elements > button:focus-visible {
+  outline-offset: calc(-1 * var(--atv-tight));
 }
 .atp-elements > button > .atn-ordinal {
   padding-block-start: 5px;
@@ -84,6 +100,8 @@
   display: grid;
   gap: 8px;
   flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atp-elements > button strong {
   font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-emphasis);
@@ -96,7 +114,7 @@
 }
 .atp-status {
   color: var(--mx-dim);
-  font: 400 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  font: 400 var(--atv-meta) / 1.5 var(--mx-sans);
 }
 .atp-status[data-state="evidenced"],
 .atp-status[data-state="accepted"] {
@@ -170,6 +188,7 @@
   border-radius: var(--orchestra-radius-md);
   display: grid;
   gap: 14px;
+  background: var(--mx-soft);
 }
 .atp-mapping[data-state="accepted"] {
   border-inline-start: 3px solid var(--mx-good);
@@ -198,12 +217,12 @@
 }
 .atp-mapping small {
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--atv-meta);
   overflow-wrap: anywhere;
 }
 .atp-mapping-origin {
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--atv-meta);
 }
 .atp-mapping-origin summary {
   cursor: pointer;

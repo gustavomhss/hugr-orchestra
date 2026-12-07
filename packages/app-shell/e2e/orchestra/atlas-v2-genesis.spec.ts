@@ -5,6 +5,7 @@ import { AtlasGenesisKnowledge } from "@orchestra/schema/atlas-screen"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import { SYNTHETIC, syntheticSnapshot } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
+import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 
 // The approved-document shape and reading flow also exist in chapter-atlas.spec.ts.
 // This case uses the current v2 snapshot/catalog fixture, with a separate Genesis channel.
@@ -107,6 +108,22 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
     await expect(librarySearch).toHaveValue("")
     expect(new URL(page.url()).searchParams.get("scope")).toBe(SYNTHETIC.scope)
     await captureReading("overview")
+    const topics = atlas.getByRole("navigation", { name: "Temas", exact: true })
+    await topics.getByRole("link", { name: "S1 · Core e API", exact: true }).click()
+    await librarySearch.fill("no-existing-library-record")
+    const readingLibrary = atlas.locator('[data-atlas-reading="library"]')
+    await expect(readingLibrary.getByRole("status")).toHaveText("Nada corresponde.")
+    await readingLibrary.getByRole("link", { name: "Documentos 0", exact: true }).click()
+    await captureReading("empty-results")
+    await readingLibrary.getByRole("button", { name: "Limpar filtro", exact: true }).click()
+    await expect(librarySearch).toHaveValue("")
+    await expect(librarySearch).toBeFocused()
+    await expect(topics.getByRole("link", { name: "Todos os temas", exact: true })).toHaveAttribute("aria-current", "true")
+    await expect(readingLibrary.getByRole("link", { name: "Documentos 2", exact: true })).toHaveAttribute("aria-current", "true")
+    await expect(readingLibrary.getByRole("link", { name: new RegExp(approved.title) })).toBeVisible()
+    expect(new URL(page.url()).searchParams.get("scope")).toBe(SYNTHETIC.scope)
+    expect(new URL(page.url()).searchParams.get("gscope")).toBeNull()
+    await captureReading("filter-recovered")
     await librarySearch.fill("recorded body")
     await atlas.getByRole("link", { name: new RegExp(approved.title) }).click()
     await expect(atlas.getByRole("heading", { name: approved.title, exact: true })).toBeFocused()
@@ -230,6 +247,55 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
       ),
     })
   } finally {
+    await page.close()
+    await fixture.dispose()
+  }
+})
+
+test("Atlas 2 distinguishes an empty fact collection from filters and restores search after clearing @production-channel", async ({
+  page,
+}, testInfo) => {
+  if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+  expect(testInfo.config.metadata.bundle).toBe("production")
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const fixture = await setupSyntheticAtlas(page, "light")
+  const h = createCaptureHarness(page, testInfo, fixture, { width: 1440, height: 900, theme: "light" })
+  fixture.setSnapshot({ ...syntheticSnapshot, facts: [], candidates: [] })
+  let completed = false
+  try {
+    await h.go("facts", { target: SYNTHETIC.anchor })
+    const facts = h.surface("knowledge-library")
+    const results = facts.locator("[data-fact-results]")
+    await expect(results.getByRole("heading", {
+      name: "Nenhum fato retornado para este escopo.", exact: true,
+    })).toBeVisible()
+    await expect(facts.getByRole("button", { name: "Limpar filtro", exact: true })).toHaveCount(0)
+    await h.capture("facts-empty-collection", facts)
+
+    fixture.setSnapshot(syntheticSnapshot)
+    await h.go("facts", { target: SYNTHETIC.anchor })
+    const original = syntheticSnapshot.facts.find((fact) => fact.key === SYNTHETIC.fact)!
+    const row = results.locator(`[data-fact-key="${original.key}"]`)
+    await expect(row).toContainText(original.claim)
+    const search = facts.getByRole("searchbox", {
+      name: "Pesquisar afirmações, arquivos ou referências no código", exact: true,
+    })
+    await search.fill("no-existing-fact-record")
+    await expect(results.getByRole("heading", {
+      name: "Nenhum fato corresponde a estes filtros", exact: true,
+    })).toBeVisible()
+    await h.capture("facts-filtered-empty", facts)
+    await results.getByRole("button", { name: "Limpar filtro", exact: true }).click()
+    await expect(search).toHaveValue("")
+    await expect(search).toBeFocused()
+    await expect(row).toContainText(original.claim)
+    await expect(facts.getByRole("button", { name: "Limpar filtro", exact: true })).toHaveCount(0)
+    h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.anchor, factSearch: null, factTier: null, factState: "all" })
+    await h.capture("facts-filter-recovered", facts)
+    h.healthy(["facts-empty-collection", "facts-filtered-empty", "facts-filter-recovered"])
+    completed = true
+  } finally {
+    await h.finish(completed)
     await page.close()
     await fixture.dispose()
   }

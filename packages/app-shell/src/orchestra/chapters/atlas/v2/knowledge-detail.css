@@ -109,7 +109,7 @@
   font-size: var(--atv-meta);
 }
 .atk-related-facts .mx-btn {
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 .atk-actions {
   flex-wrap: wrap;
@@ -199,10 +199,14 @@
 .atk-library-about > summary,
 .atk-library-filters > summary,
 .atk-fact-help > summary {
+  min-block-size: var(--atv-control-height);
   padding-block: var(--atk-library-small-gap);
   cursor: pointer;
   color: var(--mx-strong);
 }
+.atk-library-about > summary:hover,
+.atk-library-filters > summary:hover,
+.atk-fact-help > summary:hover { color: var(--mx-blue); }
 .atk-library-filters > summary > span + span {
   margin-inline-start: var(--atk-library-gap);
   color: var(--mx-dim);

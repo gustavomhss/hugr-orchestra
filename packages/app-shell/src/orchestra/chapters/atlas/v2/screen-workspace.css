@@ -31,7 +31,7 @@
 .ats-layout {
   display: grid;
   grid-template-columns: minmax(230px, 0.75fr) minmax(0, 2fr);
-  gap: 30px;
+  gap: var(--atv-section-gap);
   align-items: start;
 }
 .ats-browser {
@@ -47,6 +47,7 @@
   overflow-y: auto;
   padding: 4px;
   margin: -4px;
+  scrollbar-width: thin;
 }
 .ats-browser nav > button {
   display: flex;
@@ -59,13 +60,21 @@
   background: transparent;
   color: var(--mx-strong);
   text-align: start;
+  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .ats-browser nav > button:hover {
   background: var(--mx-soft);
 }
+.ats-browser nav > button:active {
+  background: var(--orchestra-overlay-pressed);
+}
 .ats-browser nav > button[aria-current="page"] {
-  background: var(--mx-modal);
-  border-color: var(--mx-line);
+  background: var(--atv-selected);
+  border-color: var(--atv-line-strong);
+}
+.ats-browser nav > button:focus-visible {
+  outline-offset: calc(-1 * var(--atv-tight));
 }
 .ats-browser nav > button > span:not(.ats-screen-icon) {
   display: grid;
@@ -101,10 +110,11 @@
 }
 .ats-detail {
   min-inline-size: 0;
-  padding: 30px;
+  padding: var(--atv-section-gap);
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-modal);
+  background: var(--atv-paper);
+  box-shadow: var(--mx-card-shadow);
 }
 .atlas-v2 .ats-detail-head h2 {
   margin-block: 8px 10px;
@@ -205,11 +215,21 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
   padding: 9px 12px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   color: var(--mx-strong);
+  background: var(--mx-soft);
   font-size: var(--atv-control);
+  text-align: start;
+  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.ats-shared button:hover {
+  background: var(--atv-selected);
+  border-color: var(--atv-line-strong);
 }
 .ats-shared button code {
   color: var(--mx-dim);
@@ -273,6 +293,11 @@
   color: var(--mx-strong);
   text-align: start;
   font-size: var(--atv-control);
+  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.ats-dependencies > button:hover,
+.ats-saved > button:hover {
+  background: var(--mx-soft);
 }
 .ats-dependencies > button > span {
   display: grid;
@@ -385,7 +410,7 @@
     gap: 20px;
   }
   .ats-detail {
-    padding: 24px;
+    padding: var(--atv-gutter);
   }
   .ats-source-strip {
     flex-wrap: wrap;
@@ -417,7 +442,7 @@
     max-block-size: 290px;
   }
   .ats-detail {
-    padding: 20px;
+    padding: var(--atv-inset);
   }
   .ats-evidence dl,
   .ats-coverage dl {

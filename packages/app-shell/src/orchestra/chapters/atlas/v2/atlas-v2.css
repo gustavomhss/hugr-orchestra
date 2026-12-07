@@ -28,7 +28,7 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
-  padding: 28px 30px 44px;
+  padding: 28px var(--atw-gutter, var(--atv-gutter)) 44px;
   color: var(--mx-strong);
   font: 400 var(--atv-body) / 1.6 var(--mx-sans);
   text-align: start;
@@ -96,6 +96,14 @@
   white-space: normal;
   text-align: start;
   box-shadow: none;
+  transition:
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atlas-v2 .mx-btn:not(.primary):active:not(:disabled) {
+  border-color: var(--mx-rim);
+  background: var(--mx-enabled);
 }
 .atlas-v2 .mx-btn.icon {
   inline-size: 38px;
@@ -756,6 +764,7 @@
   border-block-end: var(--atv-hairline) solid var(--atv-line);
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  background: var(--atv-reader-well);
 }
 .atv-inline-icon {
   display: inline-flex;
@@ -770,9 +779,16 @@
   background: none;
   color: var(--mx-dim);
   vertical-align: middle;
+  transition:
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .atv-inline-icon:hover {
   background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.atv-inline-icon:active {
+  background: var(--mx-enabled);
   color: var(--mx-strong);
 }
 .atv-inspector-return {
@@ -865,12 +881,20 @@
   gap: var(--atv-tight);
   padding: var(--atv-small) var(--atv-tight);
   border: 0;
+  border-radius: var(--orchestra-radius-xs);
   background: none;
   color: var(--mx-dim);
   font-size: var(--atv-control);
   line-height: 1.5;
   white-space: normal;
   overflow-wrap: anywhere;
+  transition:
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.atv-inspector-tabs > button:hover { background: var(--mx-soft); }
+.atlas-v2 .atv-inspector-tabs > button:focus-visible {
+  outline-offset: calc(var(--atv-tight) * -1);
 }
 .atv-inspector-tabs > button[aria-pressed="true"] {
   color: var(--mx-strong);
@@ -1064,12 +1088,17 @@
   min-inline-size: 0;
   padding: 11px 0;
   border: 0;
+  border-radius: var(--orchestra-radius-sm);
   background: none;
   color: var(--mx-dim);
   text-align: start;
+  transition:
+    color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .atv-source:hover {
   color: var(--mx-blue);
+  background: var(--mx-soft);
 }
 .atv-source > .wf-ic {
   margin-block-start: 2px;
