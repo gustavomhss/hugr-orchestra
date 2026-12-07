@@ -52,6 +52,7 @@
     "@orchestra/plugin": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
-    "@typescript/native-preview": "catalog:"
+    "@typescript/native-preview": "catalog:",
+    "@orchestra/script": "workspace:*"
   }
 }
