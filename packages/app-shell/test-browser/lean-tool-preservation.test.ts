@@ -21,11 +21,11 @@ if (process.env.LEAN_WRAPPER_DOM !== "1") {
   } })
   // Rendered session-ui, app and schema modules load as solidDom() copies (./solid-dom).
   const { solidDom } = await import("./solid-dom")
-  const { PART_MAPPING, ToolRegistry }: typeof import("../../session-ui/src/components/message-part") = await import(
-    solidDom("../../session-ui/src/components/message-part", import.meta.dir)
+  const { PART_MAPPING, ToolRegistry }: typeof import("@orchestra/session-ui/message-part") = await import(
+    solidDom("@orchestra/session-ui/message-part", import.meta.dir)
   )
-  const { DataProvider }: typeof import("../../session-ui/src/context/data") = await import(
-    solidDom("../../session-ui/src/context/data", import.meta.dir)
+  const { DataProvider }: typeof import("@orchestra/session-ui/context") = await import(
+    solidDom("@orchestra/session-ui/context", import.meta.dir)
   )
   const { LanguageProvider }: typeof import("@/context/language") = await import(solidDom("@/context/language", import.meta.dir))
   const { PlatformProvider }: typeof import("@/context/platform") = await import(solidDom("@/context/platform", import.meta.dir))
