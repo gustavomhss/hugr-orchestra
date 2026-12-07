@@ -224,7 +224,7 @@ export async function explore(page: Page, corpus: Corpus, evidence: Evidence, bi
     files: fingerprints(corpus.directory, corpus.inputs.map((input) => input.path)) }
   evidence.json("1-map-original-camera.json", { frame: before, corpus: corpusBinding })
   const frames = [before]
-  for (const [name, control] of [["map-fit-object", "Fit graph"], ["map-zoom-out-object", "Zoom out (−)"]] as const) {
+  for (const [name, control] of [["map-fit-object", "Fit graph"], ["map-readable-object", "Zoom in (+)"]] as const) {
     const previousK = frames[frames.length - 1]!.k
     await mapNavigation.getByRole("button", { name: control, exact: true }).click()
     if (name === "map-fit-object") {
@@ -234,16 +234,20 @@ export async function explore(page: Page, corpus: Corpus, evidence: Evidence, bi
         cameraBar: await explorer.locator('.atv-map-camera').boundingBox(), corpus: corpusBinding })
       await mapNavigation.getByRole("button", { name: "Fit graph", exact: true }).click()
     }
-    await expect.poll(async () => Number(await viewport.getAttribute("data-camera-k"))).toBeLessThan(previousK)
+    await expect.poll(async () => {
+      const k = Number(await viewport.getAttribute("data-camera-k"))
+      return name === "map-fit-object" ? k < previousK : k > previousK
+    }).toBe(true)
     await expect(viewport).toHaveAttribute("data-ready", "true")
     const frame = await observeFrame()
     const { k, ...actual } = frame
-    assert.ok(Number.isFinite(k) && k > 0 && k < previousK && k < originalK)
+    assert.ok(Number.isFinite(k) && k > 0 && k < originalK)
+    assert.ok(name === "map-fit-object" ? k < previousK : k > previousK)
     assert.deepEqual(actual, unchanged, "Map reframing must preserve window, chrome, selection, nodes and relations")
-    if (name === "map-zoom-out-object") assert.ok(Math.abs(k - previousK / 1.2) < 1e-9)
+    if (name === "map-readable-object") assert.ok(Math.abs(k - previousK * 1.2) < 1e-9)
     const coverage = await viewport.evaluate((map) => {
       const area = map.getBoundingClientRect()
-      const covers = ['.atv-explorer-bar', '.atv-map-camera', '.atv-map-footer', '[data-atlas-v2="inspector"]'].map((selector) => {
+      const covers = ['.atv-map-toolbar', '.atv-map-camera', '.atv-map-footer', '[data-atlas-v2="inspector"]'].map((selector) => {
         const element = document.querySelector(selector)
         if (!element) throw new Error(`Missing native map boundary: ${selector}`)
         return { selector, rect: element.getBoundingClientRect() }
