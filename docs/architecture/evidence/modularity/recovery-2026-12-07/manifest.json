@@ -110,6 +110,16 @@
       "bytes": 123661
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-generation-qualification-root.json",
+      "sha256": "cc1be51a7f819fd7feb3ac7d41c3de49f06f04200456e65e153b27b98b88cb85",
+      "bytes": 4654
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-generation-qualification.json",
+      "sha256": "880e3440198b477716be4bd2ce65a8ed4cfe2f63db30d6647627ac4a815333a9",
+      "bytes": 23334
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-generation-source.json",
       "sha256": "cfeb4253598ef79aa5c2b8e36c256ecc0268363ebf3065428a096b7b3f4e0aa3",
       "bytes": 187807
@@ -163,6 +173,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-nominal-readers.json",
       "sha256": "4c6d56e4936ed024fcefede6c063e56c07dfcaa2597b8ddfc471f7ad9eb104bc",
       "bytes": 25423
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-generation-qualification-source.json",
+      "sha256": "06bd003513ea992ffe1b4ad9421eac4a61d4931613467a11fca9a007ac7f196f",
+      "bytes": 18183
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-source-elements.json",

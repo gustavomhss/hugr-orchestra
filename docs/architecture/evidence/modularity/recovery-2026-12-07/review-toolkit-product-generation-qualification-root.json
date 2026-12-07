@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "reviewer": "/root",
+  "status": "APPROVED_SCOPED_GENERATION_SOURCE_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "productTree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+    "qualification": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+    "qualificationTree": "c8141837c35409c8464092f65de8ebff5f080d6a"
+  },
+  "workflow": {
+    "path": ".github/workflows/modular-toolkit-product-generation.yml",
+    "blob": "cb9465584fb37ab7c09f94de58651fe3ad86c354",
+    "sha256": "876d6f27e353dbaa92caf34968b2b6cabe3a89ada3631adf3cd9725d64950217",
+    "bytes": 37910
+  },
+  "helper": {
+    "blob": "789f3036bbfab8f804aa4a3a60a9c3331c2e2bdf",
+    "sha256": "d34565fffabe484c9c014c19499e250081bc0dc571b3419a25e9c6cef8447dcc",
+    "bytes": 25926,
+    "tracked": false,
+    "location": "RUNNER_TEMP"
+  },
+  "checks": [
+    {
+      "id": "exact-workflow-source",
+      "evidence": "cb9465584fb37ab7c09f94de58651fe3ad86c354 / 37910 bytes",
+      "passed": true
+    },
+    {
+      "id": "exact-helper-source",
+      "evidence": "d34565fffabe484c9c014c19499e250081bc0dc571b3419a25e9c6cef8447dcc / 25926 bytes",
+      "passed": true
+    },
+    {
+      "id": "three-base64-blocks",
+      "evidence": [
+        12000,
+        12000,
+        10568
+      ],
+      "passed": true
+    },
+    {
+      "id": "payload-same-as-reviewed-helper",
+      "passed": true
+    },
+    {
+      "id": "direct-parent-and-tree",
+      "evidence": {
+        "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+        "productTree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+        "qualification": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+        "qualificationTree": "c8141837c35409c8464092f65de8ebff5f080d6a"
+      },
+      "passed": true
+    },
+    {
+      "id": "one-workflow-addition",
+      "evidence": [
+        {
+          "path": ".github/workflows/modular-toolkit-product-generation.yml",
+          "status": "added",
+          "sha": "cb9465584fb37ab7c09f94de58651fe3ad86c354"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "live-dev-prelaunch-read",
+      "evidence": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+      "passed": true
+    },
+    {
+      "id": "branch-admission",
+      "evidence": "modular-toolkit-generation; actual repository/push/ref/deleted/after/HEAD identity",
+      "passed": true
+    },
+    {
+      "id": "parent-lock-binding",
+      "evidence": "df8a233cfdd73e4b74291462b9d331d443415ec8 / f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147",
+      "passed": true
+    },
+    {
+      "id": "initial-failure-preserved",
+      "evidence": "First state.failure retained; later failures append to state.failures",
+      "passed": true
+    }
+  ],
+  "manualReview": [
+    "Read complete helper, wrapper and unchanged canonical setup-bun action. The explicit allow-lockfile-update interface is confined to the lock-generation purpose; installed-tree cache is disabled by that existing interface.",
+    "Lock semantic check permits exactly one workspace and one package addition while preserving every existing workspace/package record and all remaining top-level data. A real frozen installation and canonical lock validator follow.",
+    "Only six output paths may change. The producer and inventory run twice in separate actual Bun processes; output bytes and modes must match.",
+    "Independent checkout has no inherited node_modules and no four projection outputs before or after its own frozen install. Its own Core resolver and all six regenerated outputs are checked; forced foreign resolution must be rejected before any projection write.",
+    "Provenance must match the exact 117-input contract with actual bytes, modes, hashes and Git blobs, exclude projection outputs from inputs, and include the notice closure.",
+    "Final transport carries complete bytes, per-file SHA256/Git blob and a manifest digest. Diagnostic data cannot satisfy successful output admission.",
+    "The snapshot is actual Q while product P is recorded explicitly; no runtime identity overwrite or new test scope is introduced.",
+    "B5 through B11 and all final global gates remain pending; this source approval is only B2/B3/B4."
+  ],
+  "findings": [
+    {
+      "id": "dispatch-bootstrap",
+      "status": "RESOLVED",
+      "resolution": "New workflow uses closed push admission."
+    },
+    {
+      "id": "failure-preservation",
+      "status": "RESOLVED",
+      "resolution": "First failure retained across finalizer failure."
+    }
+  ],
+  "productExecution": false,
+  "launchByRootOnly": true
+}

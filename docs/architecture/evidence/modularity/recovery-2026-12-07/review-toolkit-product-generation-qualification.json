@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED_SOURCE_SCOPE_RUNTIME_NOT_RUN",
+  "reviewDate": "2026-12-07",
+  "reviewer": "finish_qualification",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": {
+    "stages": [
+      "B2-lock",
+      "B3-render",
+      "B4-determinism"
+    ],
+    "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "productTree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "qualification": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+    "qualificationTree": "c8141837c35409c8464092f65de8ebff5f080d6a",
+    "branch": "modular-toolkit-generation",
+    "soleQualificationDelta": ".github/workflows/modular-toolkit-product-generation.yml"
+  },
+  "files": {
+    "workflow": {
+      "path": ".github/workflows/modular-toolkit-product-generation.yml",
+      "blob": "cb9465584fb37ab7c09f94de58651fe3ad86c354",
+      "sha256": "876d6f27e353dbaa92caf34968b2b6cabe3a89ada3631adf3cd9725d64950217",
+      "bytes": 37910,
+      "mode": "100644"
+    },
+    "helper": {
+      "location": "RUNNER_TEMP/toolkit-product-generation-driver.mjs",
+      "blob": "789f3036bbfab8f804aa4a3a60a9c3331c2e2bdf",
+      "sha256": "d34565fffabe484c9c014c19499e250081bc0dc571b3419a25e9c6cef8447dcc",
+      "bytes": 25926,
+      "mode": "0600 at materialization; not a product tree entry"
+    }
+  },
+  "reviewMethod": "Read complete workflow and Node helper, canonical installer/validator and producers, compared payload bytes and source hashes, parsed workflow as YAML, inspected P/Q Git objects and one-file compare, independently checked new file mode. Static only; no local product execution, no dispatch or ref mutation.",
+  "resolvedFindings": [
+    {
+      "id": "unmerged-workflow-dispatch",
+      "original": "dce762b7576800f96fa311a4d33eec04a70d4317",
+      "finding": "A workflow absent from the default branch cannot bootstrap via workflow_dispatch alone.",
+      "resolution": "Root approved the exact three-word branch modular-toolkit-generation. New source admits only its real push, repository/ref/deleted/after fields and actual Q checkout. The superseded object had no run."
+    },
+    {
+      "id": "explicit-parent-lock",
+      "resolution": "Admission now binds the integrated SQLite lock by Git blob df8a233cfdd73e4b74291462b9d331d443415ec8 and SHA256 f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147 before installer changes."
+    },
+    {
+      "id": "first-failure-retention",
+      "resolution": "The final helper keeps state.failure as the first error and appends later errors to state.failures; exact inverse to helper 0595b530 confirmed. No command, deadline, gate or transport behavior changed."
+    }
+  ],
+  "conclusions": {
+    "identity": "Actual GITHUB_SHA remains Q. Q must be a single-parent child of P and differ by only the one reviewed workflow; P tree, freeze and dev ancestry are checked. The receipt separately labels product and qualification identities. It does not claim this child run is final 90-A P execution.",
+    "bootstrap": "Canonical setup-bun with its approved allow-lockfile-update mode disables installed-tree reuse. A separately cloned checkout has no node_modules, uses the derived frozen lock, installs itself and has all four projection outputs absent before and after installation.",
+    "lock": "Bun 1.3.14 generates the actual lock. Semantic comparison permits exactly one Backend workspace and one workspace package, retains every pre-existing workspace/package and all other top-level lock fields, and verifies dependency maps against the authored manifest. Frozen install, unchanged lock bytes and the real canonical validateInstallLock entrypoint are required.",
+    "generation": "The actual Backend generator and actual skill-inventory wrapper run twice in fresh Bun processes. All six output metadata/bytes must match, then both actual --check modes run. No hand-authored projection is transported as a generated result.",
+    "provenance": "Exactly 117 unique frozen input paths are checked by reading actual bytes, mode, Git blob and SHA256. Product inputs must equal P; the same-job lock is explicitly labelled as derived. Code output hashes and input digest are recomputed, the four projection outputs are excluded from inputs, and notice JSON/helper closure coverage is required.",
+    "foreignResolver": "The independent checkout first resolves Core from itself and reproduces output bytes. A real symlink change must make Bun resolve Core from the main checkout and the actual generator must reject with projection:foreign-workspace without writing outputs. Symlink targets are restored in finally. The temporary clone's intentionally removed projection is not claimed restored; main output bytes and checks must remain unchanged.",
+    "transport": "All six file byte streams have ordered base64 frames, byte count, SHA256, Git blob and a manifest digest. A failed/incomplete run is labelled DIAGNOSTIC and exits nonzero; only completed stages yield DERIVED. Root must independently reconcile full bytes, source/run/job identity and successful run conclusion before publication.",
+    "policies": "Read-only repository permissions, one native Linux x64 job, 45-minute job deadline, existing canonical setup behavior, 120-second ordinary subprocess deadline, 20-minute frozen installation deadlines, no continue-on-error and always-retained evidence. No environment identity override or remote repository write occurs."
+  },
+  "remaining": [
+    "B5 actual data/runtime/type and catalog/probation identities",
+    "B6 canonical retained consumers and new producer tests/typecheck",
+    "B7 real add/bump/floors",
+    "B8 source/installed skills and lifetimes",
+    "B9 module/graph/reader gates",
+    "B10 footprints",
+    "B11 exact published complete-candidate checks",
+    "Final full cold and fresh installed Linux",
+    "Nix original measure/verify and remaining cross-version 90-B as separately governed"
+  ],
+  "runtime": {
+    "status": "NOT_RUN_BY_REVIEWER",
+    "testsExecuted": 0,
+    "generatedOutputsAdmitted": 0,
+    "branchMutation": false,
+    "dispatch": false
+  },
+  "checks": [
+    {
+      "id": "yaml-closed-push-trigger",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "push": {
+          "branches": [
+            "modular-toolkit-generation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "read-only-workflow-permissions",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "contents": "read"
+      }
+    },
+    {
+      "id": "single-native-linux-job",
+      "kind": "static",
+      "passed": true,
+      "evidence": "ubuntu-24.04"
+    },
+    {
+      "id": "job-deadline",
+      "kind": "static",
+      "passed": true,
+      "evidence": 45
+    },
+    {
+      "id": "three-payload-segments",
+      "kind": "static",
+      "passed": true,
+      "evidence": [
+        12000,
+        12000,
+        10408
+      ]
+    },
+    {
+      "id": "payload-is-exact-helper",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "bytes": 25806,
+        "sha256": "65fc50d2712ecd5f174657004b4f51343ba5a71ae165d7cd89cb57ffcf80d810"
+      }
+    },
+    {
+      "id": "source-body:AGENTS.md",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "bytes": 16583,
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+      }
+    },
+    {
+      "id": "helper-pin:AGENTS.md",
+      "kind": "static",
+      "passed": true,
+      "evidence": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+    },
+    {
+      "id": "source-body:bun.lock",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "bun.lock",
+        "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+        "bytes": 497726,
+        "sha256": "f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147"
+      }
+    },
+    {
+      "id": "helper-pin:bun.lock",
+      "kind": "static",
+      "passed": true,
+      "evidence": "df8a233cfdd73e4b74291462b9d331d443415ec8"
+    },
+    {
+      "id": "source-body:docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "bytes": 362235,
+        "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a"
+      }
+    },
+    {
+      "id": "helper-pin:docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "kind": "static",
+      "passed": true,
+      "evidence": "f78d6e3ce656789357088a890fba7de1264db660"
+    },
+    {
+      "id": "source-body:.github/actions/setup-bun/action.yml",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "bytes": 8850,
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61"
+      }
+    },
+    {
+      "id": "helper-pin:.github/actions/setup-bun/action.yml",
+      "kind": "static",
+      "passed": true,
+      "evidence": "d836dfa353bd1155667d18a4cf7fe60b2f19e675"
+    },
+    {
+      "id": "source-body:packages/script/src/ci-install-lock.ts",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "packages/script/src/ci-install-lock.ts",
+        "blob": "d271739d54eb95453b384e3b8cd1f6f136261184",
+        "bytes": 6875,
+        "sha256": "7d11fd03d3aebfb7ced201bd97429c7df11884ee111139ec341ac73ae923b995"
+      }
+    },
+    {
+      "id": "helper-pin:packages/script/src/ci-install-lock.ts",
+      "kind": "static",
+      "passed": true,
+      "evidence": "d271739d54eb95453b384e3b8cd1f6f136261184"
+    },
+    {
+      "id": "source-body:script/skill-inventory.ts",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "script/skill-inventory.ts",
+        "blob": "5b4277945b2cad78d666b59af1bb5fb90e24696c",
+        "bytes": 857,
+        "sha256": "df600f67c0d5efe2cc69922b67753d1ddd65813ac6a61a69a30bfa7a48f0ac81"
+      }
+    },
+    {
+      "id": "helper-pin:script/skill-inventory.ts",
+      "kind": "static",
+      "passed": true,
+      "evidence": "5b4277945b2cad78d666b59af1bb5fb90e24696c"
+    },
+    {
+      "id": "source-body:packages/script/src/skill-inventory.ts",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "bytes": 8836,
+        "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3"
+      }
+    },
+    {
+      "id": "helper-pin:packages/script/src/skill-inventory.ts",
+      "kind": "static",
+      "passed": true,
+      "evidence": "09d787c21c7821e73236e8d4989bc351042c8f71"
+    },
+    {
+      "id": "source-body:modules/backend-toolkit/script/generate.ts",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9",
+        "bytes": 22495,
+        "sha256": "9f829350a1ea9abf9a99af3fe1a7d3196c770f901068e6fff7761bfd0e232e64"
+      }
+    },
+    {
+      "id": "source-body:modules/backend-toolkit/package.json",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "bytes": 630,
+        "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9"
+      }
+    },
+    {
+      "id": "source-body:package.json",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "package.json",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "bytes": 6508,
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc"
+      }
+    },
+    {
+      "id": "Q-is-actual-event-source",
+      "kind": "static",
+      "passed": true,
+      "evidence": "q === process.env.GITHUB_SHA && event.after === q"
+    },
+    {
+      "id": "single-parent-P",
+      "kind": "static",
+      "passed": true,
+      "evidence": "assert.deepEqual(parents, [q, CONFIG.product]"
+    },
+    {
+      "id": "P-tree-pinned",
+      "kind": "static",
+      "passed": true,
+      "evidence": "CONFIG.product + \"^{tree}\""
+    },
+    {
+      "id": "freeze-and-base-ancestors",
+      "kind": "static",
+      "passed": true,
+      "evidence": "[\"merge-base\", \"--is-ancestor\", CONFIG.freeze, CONFIG.product]"
+    },
+    {
+      "id": "sole-workflow-delta",
+      "kind": "static",
+      "passed": true,
+      "evidence": "assert.deepEqual(delta, [CONFIG.workflow]"
+    },
+    {
+      "id": "workflow-absent-in-P",
+      "kind": "static",
+      "passed": true,
+      "evidence": "!pTree.has(file)"
+    },
+    {
+      "id": "helper-outside-checkout",
+      "kind": "static",
+      "passed": true,
+      "evidence": "SELF === path.join(TEMP, CONFIG.helper)"
+    },
+    {
+      "id": "live-dev-binding",
+      "kind": "static",
+      "passed": true,
+      "evidence": "[CONFIG.base, \"refs/heads/dev\"]"
+    },
+    {
+      "id": "source-lock-bytes",
+      "kind": "static",
+      "passed": true,
+      "evidence": "CONFIG.parentLockSha256"
+    },
+    {
+      "id": "lock-comparison-adds-workspace-only",
+      "kind": "static",
+      "passed": true,
+      "evidence": "[\"modules/backend-toolkit\"]"
+    },
+    {
+      "id": "lock-comparison-adds-package-only",
+      "kind": "static",
+      "passed": true,
+      "evidence": "[\"@orchestra/backend-toolkit\"]"
+    },
+    {
+      "id": "all-old-lock-workspaces-preserved",
+      "kind": "static",
+      "passed": true,
+      "evidence": "for (const [key,value] of Object.entries(before.workspaces))"
+    },
+    {
+      "id": "all-old-resolutions-preserved",
+      "kind": "static",
+      "passed": true,
+      "evidence": "for (const [key,value] of Object.entries(before.packages))"
+    },
+    {
+      "id": "other-lock-fields-preserved",
+      "kind": "static",
+      "passed": true,
+      "evidence": "if (![\"workspaces\",\"packages\"].includes(key)) equal(before[key], after[key])"
+    },
+    {
+      "id": "canonical-frozen-install",
+      "kind": "static",
+      "passed": true,
+      "evidence": "[\"install\", \"--frozen-lockfile\"]"
+    },
+    {
+      "id": "frozen-lock-byte-stability",
+      "kind": "static",
+      "passed": true,
+      "evidence": "identify(ROOT, \"bun.lock\"), resolved"
+    },
+    {
+      "id": "canonical-validator",
+      "kind": "static",
+      "passed": true,
+      "evidence": "[\"--no-install\", \"./packages/script/src/ci-install-lock.ts\", \"--fingerprint\"]"
+    },
+    {
+      "id": "pinned-Bun",
+      "kind": "static",
+      "passed": true,
+      "evidence": "run(\"bun-version\", \"bun\", [\"--version\"]).trim(), \"1.3.14\""
+    },
+    {
+      "id": "canonical-generator",
+      "kind": "static",
+      "passed": true,
+      "evidence": "./modules/backend-toolkit/script/generate.ts"
+    },
+    {
+      "id": "canonical-skill-producer",
+      "kind": "static",
+      "passed": true,
+      "evidence": "./script/skill-inventory.ts"
+    },
+    {
+      "id": "fresh-two-processes",
+      "kind": "static",
+      "passed": true,
+      "evidence": "run(\"render-second-fresh-process\", \"bun\", generate)"
+    },
+    {
+      "id": "six-output-byte-comparison",
+      "kind": "static",
+      "passed": true,
+      "evidence": "assert.deepEqual(snapshot(), first"
+    },
+    {
+      "id": "projection-check-real",
+      "kind": "static",
+      "passed": true,
+      "evidence": "run(\"projection-check\""
+    },
+    {
+      "id": "skill-check-real",
+      "kind": "static",
+      "passed": true,
+      "evidence": "run(\"skills-check\""
+    },
+    {
+      "id": "exact-six-writers",
+      "kind": "static",
+      "passed": true,
+      "evidence": "assert.deepEqual(mutations(OUTPUTS), [...OUTPUTS].sort())"
+    },
+    {
+      "id": "independent-clone",
+      "kind": "static",
+      "passed": true,
+      "evidence": "[\"clone\", \"--no-hardlinks\", \"--no-checkout\", ROOT, bootstrap]"
+    },
+    {
+      "id": "independent-head-and-tree",
+      "kind": "static",
+      "passed": true,
+      "evidence": "state.identity.qualificationTree"
+    },
+    {
+      "id": "no-inherited-node_modules",
+      "kind": "static",
+      "passed": true,
+      "evidence": "!fs.existsSync(path.join(bootstrap, \"node_modules\"))"
+    },
+    {
+      "id": "no-tracked-node_modules",
+      "kind": "static",
+      "passed": true,
+      "evidence": "file.split(\"/\").includes(\"node_modules\")"
+    },
+    {
+      "id": "outputs-absent-before-and-after-install",
+      "kind": "static",
+      "passed": true,
+      "evidence": "installer borrowed or generated projection"
+    },
+    {
+      "id": "independent-frozen-install",
+      "kind": "static",
+      "passed": true,
+      "evidence": "run(\"bootstrap-frozen-install\""
+    },
+    {
+      "id": "own-workspace-resolver",
+      "kind": "static",
+      "passed": true,
+      "evidence": "sourceFile(bootstrap, \"packages/core/src/toolkit/packs/actionlint.ts\")"
+    },
+    {
+      "id": "independent-output-bytes",
+      "kind": "static",
+      "passed": true,
+      "evidence": "assert.deepEqual(snapshot(bootstrap), first"
+    },
+    {
+      "id": "foreign-workspace-resolves-main",
+      "kind": "static",
+      "passed": true,
+      "evidence": "sourceFile(ROOT, \"packages/core/src/toolkit/packs/actionlint.ts\")"
+    },
+    {
+      "id": "real-generator-rejects-foreign",
+      "kind": "static",
+      "passed": true,
+      "evidence": "120000, \"projection:foreign-workspace\""
+    },
+    {
+      "id": "negative-writes-nothing",
+      "kind": "static",
+      "passed": true,
+      "evidence": "negative control wrote projection"
+    },
+    {
+      "id": "symlink-finally-restoration",
+      "kind": "static",
+      "passed": true,
+      "evidence": "fs.symlinkSync(target, file, \"dir\")"
+    },
+    {
+      "id": "main-output-preservation",
+      "kind": "static",
+      "passed": true,
+      "evidence": "foreign-root control mutated main outputs"
+    },
+    {
+      "id": "provenance-cardinality117",
+      "kind": "static",
+      "passed": true,
+      "evidence": "assert.equal(expected.length, 117)"
+    },
+    {
+      "id": "each-input-read-and-hashed",
+      "kind": "static",
+      "passed": true,
+      "evidence": "assert.deepEqual(item, identify(root, item.path)"
+    },
+    {
+      "id": "source-inputs-pinned-P",
+      "kind": "static",
+      "passed": true,
+      "evidence": "item.blob, pTree.get(item.path)?.blob"
+    },
+    {
+      "id": "derived-lock-labelled",
+      "kind": "static",
+      "passed": true,
+      "evidence": "origin: \"derived-by-pinned-bun-in-this-job\""
+    },
+    {
+      "id": "no-recursive-inputs",
+      "kind": "static",
+      "passed": true,
+      "evidence": "!PROJECTION.includes(item.path)"
+    },
+    {
+      "id": "provenance-input-digest",
+      "kind": "static",
+      "passed": true,
+      "evidence": "sha256(Buffer.from(JSON.stringify(provenance.inputs)))"
+    },
+    {
+      "id": "notice-data-covered",
+      "kind": "static",
+      "passed": true,
+      "evidence": "packages/core/src/toolkit/packs/kubeconform.notices.json"
+    },
+    {
+      "id": "notice-helper-covered",
+      "kind": "static",
+      "passed": true,
+      "evidence": "packages/core/src/backend-toolkit/notice-sources.ts"
+    },
+    {
+      "id": "transport-complete-base64",
+      "kind": "static",
+      "passed": true,
+      "evidence": "encoded.slice(index * 4096, (index + 1) * 4096)"
+    },
+    {
+      "id": "transport-manifest-digest",
+      "kind": "static",
+      "passed": true,
+      "evidence": "manifestSha256: sha256(manifestBytes)"
+    },
+    {
+      "id": "diagnostic-not-derived",
+      "kind": "static",
+      "passed": true,
+      "evidence": "pass ? \"FRANGONILDO_DERIVED\" : \"FRANGONILDO_DIAGNOSTIC\""
+    },
+    {
+      "id": "all-stages-required",
+      "kind": "static",
+      "passed": true,
+      "evidence": "state.stages.admission && state.stages.lock && state.stages.qualification"
+    },
+    {
+      "id": "failed-finish-nonzero",
+      "kind": "static",
+      "passed": true,
+      "evidence": "if (!pass) process.exitCode = 1"
+    },
+    {
+      "id": "root-review-required",
+      "kind": "static",
+      "passed": true,
+      "evidence": "Root review of six exact returned byte streams"
+    },
+    {
+      "id": "remaining-B5-B11-declared",
+      "kind": "static",
+      "passed": true,
+      "evidence": "B11 published-exact checks"
+    },
+    {
+      "id": "canonical-update-mode-disables-installed-cache",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "node-version": "24.15",
+        "allow-lockfile-update": "true"
+      }
+    },
+    {
+      "id": "no-continue-on-error",
+      "kind": "static",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "id": "outcome-and-upload-always",
+      "kind": "static",
+      "passed": true,
+      "evidence": [
+        "Retain outcome and transport complete output bytes",
+        "Upload all generation evidence"
+      ]
+    },
+    {
+      "id": "first-failure-only-helper-delta",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "from": "0595b530d95a3bffbd563551f43796f8d21777f3",
+        "to": "789f3036bbfab8f804aa4a3a60a9c3331c2e2bdf"
+      }
+    },
+    {
+      "id": "first-failure-retained",
+      "kind": "static",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "id": "final-workflow-only-payload-delta",
+      "kind": "static",
+      "passed": true,
+      "evidence": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "final-payload-exact",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "segments": [
+          12000,
+          12000,
+          10568
+        ],
+        "bytes": 25926
+      }
+    },
+    {
+      "id": "final-materializer-sha-and-bytes",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "sha256": "d34565fffabe484c9c014c19499e250081bc0dc571b3419a25e9c6cef8447dcc",
+        "bytes": 25926
+      }
+    },
+    {
+      "id": "final-Q-parent",
+      "kind": "static",
+      "passed": true,
+      "evidence": [
+        "270c22c65c30bdfedb6ddd17fc81d63aa0da751c"
+      ]
+    },
+    {
+      "id": "final-one-file-delta",
+      "kind": "static",
+      "passed": true,
+      "evidence": [
+        {
+          "path": ".github/workflows/modular-toolkit-product-generation.yml",
+          "status": "added",
+          "blob": "cb9465584fb37ab7c09f94de58651fe3ad86c354"
+        }
+      ]
+    },
+    {
+      "id": "final-workflow-mode",
+      "kind": "static",
+      "passed": true,
+      "evidence": {
+        "path": "modular-toolkit-product-generation.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb9465584fb37ab7c09f94de58651fe3ad86c354",
+        "size": 37910,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/cb9465584fb37ab7c09f94de58651fe3ad86c354"
+      }
+    }
+  ]
+}

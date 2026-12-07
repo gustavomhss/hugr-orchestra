@@ -1,0 +1,397 @@
+{
+  "format": 1,
+  "status": "AUTHORING_COMPLETE_STATIC_REVIEW_PENDING_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "purpose": "Scoped 70-D-B stages B2/B3/B4 only. This workflow generates and verifies derived bytes; it does not claim complete B qualification.",
+  "authority": {
+    "sourceFreeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "contract": {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660"
+    },
+    "finalSourceReview": {
+      "commit": "6d6100ae2942d637a543930c47f26cc3b1b07a1d",
+      "blob": "5bead7f9d53a696f9295fb00805a04768330c127",
+      "checks": 273,
+      "runtime": "NOT_RUN"
+    },
+    "rootInstruction": "Prepare one workflow, helper only in RUNNER_TEMP, no branch/dispatch. Root confirmed exact push branch modular-toolkit-generation."
+  },
+  "source": {
+    "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "productTree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+    "qualification": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+    "qualificationTree": "c8141837c35409c8464092f65de8ebff5f080d6a",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "qualificationParents": [
+      "270c22c65c30bdfedb6ddd17fc81d63aa0da751c"
+    ],
+    "qualificationDelta": [
+      {
+        "path": ".github/workflows/modular-toolkit-product-generation.yml",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "cb9465584fb37ab7c09f94de58651fe3ad86c354",
+          "sha256": "876d6f27e353dbaa92caf34968b2b6cabe3a89ada3631adf3cd9725d64950217",
+          "bytes": 37910,
+          "mode": "100644"
+        }
+      }
+    ],
+    "referenceCreated": false,
+    "dispatched": false,
+    "checkedByMcp": {
+      "parentTree": true,
+      "sixOutputPreimages": true,
+      "canonicalControls": true,
+      "onePathCompare": true,
+      "helperAndWorkflowReread": true
+    }
+  },
+  "workflow": {
+    "path": ".github/workflows/modular-toolkit-product-generation.yml",
+    "blob": "cb9465584fb37ab7c09f94de58651fe3ad86c354",
+    "sha256": "876d6f27e353dbaa92caf34968b2b6cabe3a89ada3631adf3cd9725d64950217",
+    "bytes": 37910,
+    "trigger": {
+      "event": "push",
+      "branch": "modular-toolkit-generation",
+      "ref": "refs/heads/modular-toolkit-generation",
+      "otherEvents": []
+    },
+    "runner": "ubuntu-24.04",
+    "timeoutMinutes": 45,
+    "permissions": {
+      "contents": "read"
+    },
+    "actions": [
+      {
+        "name": "actions/checkout",
+        "sha": "34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "fetchDepth": 0,
+        "persistCredentials": false
+      },
+      {
+        "name": "actions/setup-node",
+        "sha": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "version": "24.15"
+      },
+      {
+        "name": "canonical setup-bun",
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "nodeVersion": "24.15",
+        "allowLockfileUpdate": true
+      },
+      {
+        "name": "actions/upload-artifact",
+        "sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "if": "always()",
+        "retentionDays": 7,
+        "includeHiddenFiles": true,
+        "ifNoFilesFound": "error"
+      }
+    ],
+    "continueOnError": false,
+    "retriesAdded": 0,
+    "ownerScopeOrTestEnvironmentInjected": false
+  },
+  "helper": {
+    "location": "RUNNER_TEMP/toolkit-product-generation-driver.mjs",
+    "blob": "789f3036bbfab8f804aa4a3a60a9c3331c2e2bdf",
+    "sha256": "d34565fffabe484c9c014c19499e250081bc0dc571b3419a25e9c6cef8447dcc",
+    "bytes": 25926,
+    "encodedPayloadChunks": 3,
+    "maxInlineScriptCharacters": 12135,
+    "materializerMode": "0600",
+    "materialization": "Each reviewed base64 chunk is staged in RUNNER_TEMP. Node validates canonical base64, decoded length and SHA256 before exclusive creation. The running helper compares its actual bytes to the payload parsed from the actual qualification workflow.",
+    "imports": [
+      "node:assert/strict",
+      "node:crypto",
+      "node:child_process",
+      "node:fs",
+      "node:path",
+      "node:url"
+    ],
+    "productDependencyImports": [],
+    "localValidation": "JavaScript syntax parsed without invocation; five independent base64 encoding vectors; complete payload equality. No helper or product execution."
+  },
+  "admission": {
+    "exact": [
+      "native linux/x64",
+      "real CI and GITHUB_ACTIONS",
+      "repository",
+      "push event",
+      "exact GITHUB_REF",
+      "event.repository.full_name",
+      "event.ref",
+      "event.deleted=false",
+      "event.after=HEAD=GITHUB_SHA",
+      "Q single parent P",
+      "P tree",
+      "freeze ancestor of P",
+      "live base ancestor of P",
+      "live origin/dev equals base at admission",
+      "only workflow P-to-Q delta",
+      "canonical control blobs",
+      "actual temporary driver equals reviewed workflow payload",
+      "clean checkout",
+      "parent lock SHA1/SHA256",
+      "first three projection paths absent in P"
+    ],
+    "canonicalControls": [
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      {
+        "path": "bun.lock",
+        "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660"
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675"
+      },
+      {
+        "path": "packages/script/src/ci-install-lock.ts",
+        "blob": "d271739d54eb95453b384e3b8cd1f6f136261184"
+      },
+      {
+        "path": "script/skill-inventory.ts",
+        "blob": "5b4277945b2cad78d666b59af1bb5fb90e24696c"
+      },
+      {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71"
+      }
+    ],
+    "parentLock": {
+      "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+      "sha256": "f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147"
+    },
+    "noIdentityEnvironmentOverride": true
+  },
+  "stages": [
+    {
+      "id": "B2",
+      "state": "NOT_RUN",
+      "commands": [
+        "canonical setup-bun allow-lockfile-update=true (real pinned Bun install)",
+        "bun --version",
+        "Bun.JSONC semantic lock comparator",
+        "bun install --frozen-lockfile",
+        "bun --no-install ./packages/script/src/ci-install-lock.ts --fingerprint"
+      ],
+      "required": "Bun 1.3.14; exactly one added workspace and package @orchestra/backend-toolkit; unchanged previous workspace/package values, lock versions and other top-level fields; new dependencies exactly match the product manifest; immutable resolved lock on the frozen install; no unrelated working-tree writer.",
+      "timeoutPerExplicitInstallMinutes": 20,
+      "cache": "Canonical allow-lockfile-update disables installed-tree restoration. Canonical Bun package byte cache may be used; this scoped generation is not the reserved full-cold gate."
+    },
+    {
+      "id": "B3",
+      "state": "NOT_RUN",
+      "commands": [
+        "bun --no-install ./modules/backend-toolkit/script/generate.ts --write",
+        "bun --no-install ./script/skill-inventory.ts --write"
+      ],
+      "required": "Exactly six output paths, regular 100644 files; input provenance recomputed independently from all 117 actual paths, modes and bytes; non-lock inputs match reviewed P, lock honestly records generation in this job; three non-self-referential output records; canonical declared toolchain.",
+      "special": "The resolved lock precedes projection and is itself a provenance input. No run ID, clock or Q identity is written into deterministic product outputs."
+    },
+    {
+      "id": "B4",
+      "state": "NOT_RUN",
+      "commands": [
+        "second fresh-process generator --write",
+        "second fresh-process skill inventory --write",
+        "generator --check",
+        "skill inventory --check",
+        "git clone --no-hardlinks --no-checkout into RUNNER_TEMP",
+        "checkout actual Q",
+        "independent bun install --frozen-lockfile with all four projection outputs absent",
+        "actual Bun workspace resolution probe",
+        "fresh bootstrap generator and skill-inventory --write",
+        "bootstrap --check for both producers",
+        "real symlink substitution to foreign main Core",
+        "required projection:foreign-workspace rejection",
+        "final main --check for both producers"
+      ],
+      "required": "All six byte records equal between two main fresh processes and a separately installed checkout. Bootstrap has no inherited or tracked node_modules, all four outputs stay absent after installation, Core resolves into that checkout. The negative fixture demonstrably resolves to foreign Core, rejects before writing projections and restores original links in finally. Main bytes stay equal throughout."
+    }
+  ],
+  "derivedOutputs": [
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "exists": false,
+      "after": "GENERATED_ONLY_IN_ACTIONS_NOT_AUTHORED",
+      "producer": "modules/backend-toolkit/script/generate.ts --write"
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "exists": false,
+      "after": "GENERATED_ONLY_IN_ACTIONS_NOT_AUTHORED",
+      "producer": "modules/backend-toolkit/script/generate.ts --write"
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "exists": false,
+      "after": "GENERATED_ONLY_IN_ACTIONS_NOT_AUTHORED",
+      "producer": "modules/backend-toolkit/script/generate.ts --write"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "exists": true,
+      "blob": "9bc0ef240df1d2f6cd08d0480604852e550015b0",
+      "mode": "100644",
+      "type": "blob",
+      "after": "GENERATED_ONLY_IN_ACTIONS_NOT_AUTHORED",
+      "producer": "modules/backend-toolkit/script/generate.ts --write"
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "exists": true,
+      "blob": "002670685723edead6a9dd6ad1f0923a085c34e2",
+      "mode": "100644",
+      "type": "blob",
+      "after": "GENERATED_ONLY_IN_ACTIONS_NOT_AUTHORED",
+      "producer": "script/skill-inventory.ts --write"
+    },
+    {
+      "path": "bun.lock",
+      "exists": true,
+      "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+      "mode": "100644",
+      "type": "blob",
+      "after": "GENERATED_ONLY_IN_ACTIONS_NOT_AUTHORED",
+      "producer": "pinned Bun"
+    }
+  ],
+  "runtimeWriterSets": {
+    "initial": [],
+    "afterInstall": [
+      "bun.lock"
+    ],
+    "afterGeneration": [
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "docs/architecture/skills.md",
+      "bun.lock"
+    ],
+    "bootstrap": "same six paths, only inside the isolated disposable checkout"
+  },
+  "transport": {
+    "successPrefix": "FRANGONILDO_DERIVED",
+    "failurePrefix": "FRANGONILDO_DIAGNOSTIC",
+    "sequence": [
+      "BEGIN manifest JSON",
+      "CHUNK JSON for each file in manifest ordinal order",
+      "FILE_END JSON per file",
+      "END JSON with manifest SHA256 and status"
+    ],
+    "encoding": "Base64 encode complete bytes, then split into consecutive 4096-character chunks. Concatenate before decoding; do not reconstruct source text from summaries.",
+    "fieldsPerFile": [
+      "ordinal",
+      "path",
+      "mode",
+      "bytes",
+      "sha256",
+      "blob",
+      "encoding",
+      "base64Length",
+      "chunks",
+      "producer",
+      "origin"
+    ],
+    "artifact": "RUNNER_TEMP/toolkit-product-generation-evidence contains raw outputs, workflow/driver bytes, parent lock, commands/logs, semantic/provenance receipts, state and summary.",
+    "successCondition": "All three runtime stages completed and status PASS. Failure files are diagnostic-current-worktree-not-admitted; they are not claimed to have been generated.",
+    "rootAdmission": [
+      "Read actual run/job API identity and SUCCESS conclusion; reject skipped, cancelled, zero-job or failing runs.",
+      "Require one complete success group and exact P/Q/tree/base/freeze/repository/ref/run identity matching the reviewed candidate.",
+      "Require the six unique paths in fixed order and mode100644, with no extra files or duplicate/out-of-order/missing chunks.",
+      "Verify chunk count and base64 length; concatenate all chunks, decode, and require canonical re-encoding.",
+      "Independently recompute decoded byte length, SHA256 and Git blob SHA1 for all six complete streams.",
+      "Hash the exact JSON BEGIN payload plus LF and require END manifestSha256 equality.",
+      "Review semantic generated contents and provenance against P plus the derived lock, preserve all diagnostic first failures.",
+      "Only root may create exact blobs through MCP and compose a six-output candidate. Do not move a branch as part of this workflow."
+    ]
+  },
+  "failureRetention": {
+    "alwaysFinish": true,
+    "alwaysArtifact": true,
+    "firstFailurePreserved": true,
+    "subsequentFailuresAppended": true,
+    "failureDoesNotPassTransport": true,
+    "initialUnusedDraft": {
+      "commit": "dce762b7576800f96fa311a4d33eec04a70d4317",
+      "reason": "Undispatchable new workflow_dispatch trigger found statically; never executed."
+    },
+    "triggerRepair": {
+      "beforeHelper": "2b425ceb5ed2361c83ec30094849531f42732734",
+      "afterHelper": "0595b530d95a3bffbd563551f43796f8d21777f3",
+      "edits": [
+        {
+          "start": 461,
+          "before": "  repository: \"gustavomhss/hugr-orchestra\",",
+          "after": "  repository: \"gustavomhss/hugr-orchestra\",\n  branch: \"modular-toolkit-generation\",\n  parentLockSha256: \"f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147\","
+        },
+        {
+          "start": 756,
+          "before": "  pins: {\n",
+          "after": "  pins: {\n    \"AGENTS.md\": \"643ec9f8f960895b2e3294f7f2cc25db6f8488e4\",\n    \"bun.lock\": \"df8a233cfdd73e4b74291462b9d331d443415ec8\",\n"
+        },
+        {
+          "start": 5192,
+          "before": "  assert(process.env.GITHUB_REPOSITORY === CONFIG.repository && process.env.GITHUB_EVENT_NAME === \"workflow_dispatch\", \"repository/event\")",
+          "after": "  assert(process.env.GITHUB_REPOSITORY === CONFIG.repository && process.env.GITHUB_EVENT_NAME === \"push\", \"repository/event\")\n  assert(process.env.GITHUB_REF === \"refs/heads/\" + CONFIG.branch, \"qualification ref\")\n  const event = json(process.env.GITHUB_EVENT_PATH)\n  assert(event.repository?.full_name === CONFIG.repository && event.ref === process.env.GITHUB_REF && event.deleted === false, \"actual push event\")"
+        },
+        {
+          "start": 6257,
+          "before": "  assert(q === process.env.GITHUB_SHA, \"HEAD/event mismatch\")",
+          "after": "  assert(q === process.env.GITHUB_SHA && event.after === q, \"HEAD/event.after mismatch\")"
+        },
+        {
+          "start": 7781,
+          "before": "    ref: process.env.GITHUB_REF, node: process.version, platform: process.platform, arch: process.arch,",
+          "after": "    ref: process.env.GITHUB_REF, event: process.env.GITHUB_EVENT_NAME, eventAfter: event.after, eventDeleted: event.deleted,\n    repository: event.repository.full_name, node: process.version, platform: process.platform, arch: process.arch,"
+        },
+        {
+          "start": 11943,
+          "before": "  fs.writeFileSync(path.join(EVIDENCE, \"parent-bun.lock\"), bytesAt(ROOT, \"bun.lock\"))",
+          "after": "  assert.equal(identify(ROOT, \"bun.lock\").sha256, CONFIG.parentLockSha256, \"reviewed parent lock bytes\")\n  assert.equal(identify(ROOT, \"bun.lock\").blob, CONFIG.pins[\"bun.lock\"], \"reviewed parent lock blob\")\n  fs.writeFileSync(path.join(EVIDENCE, \"parent-bun.lock\"), bytesAt(ROOT, \"bun.lock\"))"
+        }
+      ],
+      "inverseExact": true,
+      "reason": "Root-approved push bootstrap, actual event identity and explicit parent-lock pin."
+    },
+    "firstFailureRepair": {
+      "beforeHelper": "0595b530d95a3bffbd563551f43796f8d21777f3",
+      "afterHelper": "789f3036bbfab8f804aa4a3a60a9c3331c2e2bdf",
+      "before": "  state.failure = { stage: command, message: String(error), stack: error?.stack ?? null }",
+      "after": "  const failure = { stage: command, message: String(error), stack: error?.stack ?? null }\n  state.failures = [...(state.failures ?? (state.failure ? [state.failure] : [])), failure]\n  state.failure ??= failure",
+      "inverseExact": true,
+      "previousQualification": "70fbed0cc8033195e9ce609ad79b7b0d377aeed0",
+      "reason": "Preserve first diagnostic explicitly when the always-run finish stage also fails."
+    }
+  },
+  "remainingRequiredStages": [
+    "B5 baseline/candidate values, catalogDigest/probation and object/reference/error/type identities",
+    "B6 exact 23 retained consumers plus two new producer suites through canonical test-ci requests; affected package typechecks",
+    "B7 real temporary add, exclusive/shared bump, skills and floors with writer/order preservation",
+    "B8 complete source/installed skills, extraction/recovery/grants and authorized Maestro guide delta",
+    "B9 unchanged canonical boundaries/guards, whole-tracked readers, value/type/package graph and physical/projected SCC",
+    "B10 Turbo/Nix/dependency/source/provenance footprint mutation controls",
+    "B11 frozen install plus generator/skills --check on exact published derived candidate, integrated affected consumers",
+    "Separately reserved once-per-epic final full-cold and fresh-installed Linux gates"
+  ],
+  "limitations": [
+    "Runtime NOT_RUN",
+    "Generated files absent/stale until actual Linux run",
+    "Author cannot create branch or dispatch",
+    "This is source/static review evidence, not passing qualification"
+  ]
+}
