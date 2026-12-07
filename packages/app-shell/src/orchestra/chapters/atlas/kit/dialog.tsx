@@ -2,6 +2,7 @@ import { createContext, type JSX, onCleanup, onMount, Show, useContext } from "s
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { backdropDismiss } from "../../dialog-backdrop"
+import { Icon } from "./chips"
 
 const DialogCloseContext = createContext<(close: () => void) => void>()
 export const AtlasDialogActivityContext = createContext<{ busy: () => boolean; trackEdits: boolean }>()
@@ -33,23 +34,30 @@ export function AtDialog(props: {
     input: undefined as HTMLElement | undefined,
   }
   const deferred = { close: undefined as (() => void) | undefined }
+  const lifecycle = { disposing: false }
   let dialog!: HTMLDialogElement
   let guard: HTMLHeadingElement | undefined
   const requestClose = (close: () => void) => {
     if (busy()) return setState("waiting", true)
     if (!dirty()) return close()
-    if (state.discard) return guard?.focus({ preventScroll: true })
+    if (state.discard) return guard?.focus()
     focus.input = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
     deferred.close = close
     setState("discard", true)
-    queueMicrotask(() => guard?.focus({ preventScroll: true }))
+    queueMicrotask(() => guard?.focus())
   }
-  const backdrop = backdropDismiss((target) => requestClose(() => target.close()))
+  // Clear the owner in this event; waiting for native close leaves a closed sheet
+  // that can consume an immediate request to reopen the same form.
+  const backdrop = backdropDismiss(() => requestClose(props.onClose))
   onMount(() => {
     dialog.showModal()
     dialog.querySelector<HTMLElement>("textarea, input")?.focus()
   })
   onCleanup(() => {
+    // Direct Done/Cancel callbacks can unmount an open modal. Release its inert
+    // background before restoring focus, without calling the owner twice.
+    lifecycle.disposing = true
+    if (dialog.open) dialog.close()
     if (focus.opener?.isConnected) focus.opener.focus({ preventScroll: true })
   })
   return (
@@ -58,18 +66,22 @@ export function AtDialog(props: {
         ref={dialog}
         class="mx-dialog"
         classList={{ wide: !!props.wide }}
+        data-atlas-dialog
         aria-labelledby="atlas-dialog-title"
+        aria-describedby={props.text ? "atlas-dialog-description" : undefined}
         // A Kobalte layer behind this modal can take Escape on the document; the modal is the top layer, so it takes it first.
         on:keydown={(event) => {
           if (event.key !== "Escape" || event.defaultPrevented) return
           event.preventDefault()
-          requestClose(() => dialog.close())
+          requestClose(props.onClose)
         }}
         onCancel={(event) => {
           event.preventDefault()
-          requestClose(() => dialog.close())
+          requestClose(props.onClose)
         }}
-        onClose={() => props.onClose()}
+        onClose={() => {
+          if (!lifecycle.disposing) props.onClose()
+        }}
         onPointerDown={backdrop.onPointerDown}
         onClick={backdrop.onClick}
       >
@@ -82,12 +94,22 @@ export function AtDialog(props: {
           <header class="mx-dialog-head">
             <div>
               <h2 id="atlas-dialog-title">{props.title}</h2>
-              <Show when={props.text}>
-                <p>{props.text}</p>
-              </Show>
             </div>
+            <button
+              type="button"
+              class="mx-link atk-dialog-close"
+              aria-label={language.t("orchestra.atlas.sheets.close")}
+              onClick={() => requestClose(props.onClose)}
+            >
+              <Icon name="close" />
+            </button>
           </header>
           <div class="mx-dialog-body">
+            <Show when={props.text}>
+              <p id="atlas-dialog-description" class="atk-dialog-intro">
+                {props.text}
+              </p>
+            </Show>
             <Show when={state.waiting && busy()}>
               <p class="mx-note" role="status">
                 {language.t("orchestra.atlas.knowledge.dialogBusy")}
@@ -105,7 +127,7 @@ export function AtDialog(props: {
                     class="mx-btn"
                     onClick={() => {
                       setState("discard", false)
-                      focus.input?.focus({ preventScroll: true })
+                      focus.input?.focus()
                     }}
                   >
                     {language.t("orchestra.atlas.knowledge.keepEditing")}

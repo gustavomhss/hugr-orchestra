@@ -26,13 +26,9 @@ describe("Atlas dependency canvas layout", () => {
     expect(layout.paths).toHaveLength(4)
     expect(new Set(layout.positions.map((node) => `${node.x},${node.y}`)).size).toBe(4)
     const returning = layout.paths.find((edge) => edge.id === "c->a")!
-    const from = layout.positions.find((node) => node.id === "c")!
-    const to = layout.positions.find((node) => node.id === "a")!
     expect(returning.returning).toBe(true)
-    expect(returning.path.startsWith(`M${from.x + from.width} ${from.y + from.height / 2}`)).toBe(true)
-    expect(returning.path.endsWith(`L${to.x} ${to.y + to.height / 2}`)).toBe(true)
-    const coordinates = [...returning.path.matchAll(/(?:M|L|Q)(-?[\d.]+) (-?[\d.]+)/g)].map((match) => ({ x: Number(match[1]), y: Number(match[2]) }))
-    expect(Math.min(...coordinates.map((point) => point.y))).toBeLessThan(Math.min(...layout.positions.map((node) => node.y)))
+    expectRouteGeometry(layout)
+    expectSmoothDetour(returning.path, Math.min(...layout.positions.map((node) => node.y)))
     expect(layoutExplorerNodes(nodes(["a", "tail", "c", "b"]), links.toReversed())).toEqual(layout)
   })
 
@@ -59,15 +55,13 @@ describe("Atlas dependency canvas layout", () => {
     expect(Math.min(...layout.positions.filter((node) => node.component === "disconnected").map((node) => node.y))).toBeGreaterThan(connectedBottom)
   })
 
-  test("long forward connections route above intermediate cards and keep their direction", () => {
-    const layout = layoutExplorerNodes(nodes(["a", "b", "c"]), [dependency("a", "b"), dependency("b", "c"), dependency("a", "c")])
+  test("long forward connections arc above measured tall cards and keep their direction", () => {
+    const layout = layoutExplorerNodes(nodes(["a", "b", "c"]), [dependency("a", "b"), dependency("b", "c"), dependency("a", "c")], new Map([["b", 332]]))
     const path = layout.paths.find((edge) => edge.id === "a->c")!
     expect(path.returning).toBe(false)
-    expect(path.path).toContain("Q")
-    const from = layout.positions.find((node) => node.id === "a")!
-    const to = layout.positions.find((node) => node.id === "c")!
-    expect(path.path.startsWith(`M${from.x + from.width} ${from.y + from.height / 2}`)).toBe(true)
-    expect(path.path.endsWith(`L${to.x} ${to.y + to.height / 2}`)).toBe(true)
+    expect(layout.positions.find((node) => node.id === "b")!.height).toBe(332)
+    expectRouteGeometry(layout)
+    expectSmoothDetour(path.path, Math.min(...layout.positions.map((node) => node.y)))
   })
 
   test("an empty graph and an isolated self-dependency both have finite geometry", () => {
@@ -76,6 +70,33 @@ describe("Atlas dependency canvas layout", () => {
     expect(layout.positions).toHaveLength(1)
     expect(layout.paths[0].returning).toBe(true)
     expect(layout.paths[0].path).not.toMatch(/NaN|Infinity/)
+    expectRouteGeometry(layout)
+    expectSmoothDetour(layout.paths[0].path, layout.positions[0].y)
+  })
+
+  test("separate cyclic regions contain their complete return curves and leave unrelated objects clear", () => {
+    const layout = layoutExplorerNodes(nodes(["a", "b", "c", "x", "y", "loose"]), [
+      dependency("a", "b"), dependency("b", "c"), dependency("c", "a"), dependency("x", "y"), dependency("y", "x"),
+    ], new Map([["b", 348], ["x", 216]]))
+    expect(layout.regions).toHaveLength(3)
+    expectRouteGeometry(layout)
+    for (const path of layout.paths.filter((edge) => edge.returning)) {
+      const component = layout.positions.find((node) => node.id === path.from)!.component
+      expectSmoothDetour(path.path, Math.min(...layout.positions.filter((node) => node.component === component).map((node) => node.y)))
+    }
+  })
+
+  test("dense branches retain deterministic obstacle-free long and return curves", () => {
+    const branches = Array.from({ length: 68 }, (_, index) => `branch-${String(index).padStart(2, "0")}`)
+    const ids = ["root", ...branches, "sink", "tail"]
+    const detours = [dependency("root", "tail"), dependency("tail", "sink"), ...[0, 17, 34, 51, 67].map((index) => dependency(branches[index], "tail"))]
+    const links = [...branches.map((id) => dependency("root", id)), ...branches.map((id) => dependency(id, "sink")), dependency("sink", "tail"), ...detours]
+    const heights = new Map(branches.map((id, index) => [id, 72 + (index % 5) * 32]))
+    const layout = layoutExplorerNodes(nodes(ids), links, heights)
+    expect(layout.paths).toHaveLength(links.length)
+    expectRouteGeometry(layout, detours.map((edge) => edge.id))
+    for (const edge of detours) expectSmoothDetour(layout.paths.find((path) => path.id === edge.id)!.path, Math.min(...layout.positions.map((node) => node.y)))
+    expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed(), new Map([...heights].toReversed()))).toEqual(layout)
   })
 
   test("ordinary reading of a 108-node chain keeps authored typography and begins at the leading edge", () => {
@@ -125,3 +146,99 @@ describe("Atlas dependency canvas layout", () => {
     expect(zoomExplorerAt(view, 1000, 210, 180).k).toBe(2)
   })
 })
+
+type Point = { x: number; y: number }
+
+// Interpret the emitted SVG independently of the router. These helpers also
+// understand lines/quadratics so geometry assertions do not pin command spelling.
+function pathSegments(path: string) {
+  const commands = [...path.matchAll(/([MLQC])([^MLQC]*)/g)]
+  const coordinates = (command: RegExpMatchArray) => {
+    const values = [...command[2].matchAll(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)].map((match) => Number(match[0]))
+    return Array.from({ length: values.length / 2 }, (_, index) => ({ x: values[index * 2], y: values[index * 2 + 1] }))
+  }
+  if (commands[0]?.[1] !== "M") throw new Error("Expected an SVG move before its segments")
+  let previous = coordinates(commands[0])[0]
+  return commands.slice(1).map((command) => {
+    const points = [previous, ...coordinates(command)]
+    const expected = command[1] === "C" ? 4 : command[1] === "Q" ? 3 : 2
+    if (points.length !== expected) throw new Error(`Invalid SVG ${command[1]} segment`)
+    previous = points.at(-1)!
+    return points
+  })
+}
+
+function pointAt(points: Point[], t: number): Point {
+  if (points.length === 1) return points[0]
+  return pointAt(points.slice(1).map((point, index) => ({
+    x: points[index].x * (1 - t) + point.x * t,
+    y: points[index].y * (1 - t) + point.y * t,
+  })), t)
+}
+
+function sampleSegments(segments: Point[][]) {
+  return segments.flatMap((points) => {
+    // A Bézier derivative is bounded by degree times its longest control edge.
+    // The step therefore stays at most four world units even on a tall return.
+    const speed = (points.length - 1) * Math.max(...points.slice(1).map((point, index) => Math.hypot(point.x - points[index].x, point.y - points[index].y)))
+    const steps = Math.max(1, Math.ceil(speed / 4))
+    return Array.from({ length: steps + 1 }, (_, index) => pointAt(points, index / steps))
+  })
+}
+
+function expectRouteGeometry(layout: ReturnType<typeof layoutExplorerNodes>, ids?: string[]) {
+  const violations = new Set<string>()
+  for (const edge of layout.paths.filter((path) => !ids || ids.includes(path.id))) {
+    const from = layout.positions.find((node) => node.id === edge.from)!
+    const to = layout.positions.find((node) => node.id === edge.to)!
+    const region = layout.regions.find((item) => item.id === from.component)!
+    const segments = pathSegments(edge.path)
+    const first = segments[0]
+    const last = segments.at(-1)!
+    expect(first[0]).toEqual({ x: from.x + from.width, y: from.y + from.height / 2 })
+    expect(last.at(-1)).toEqual({ x: to.x, y: to.y + to.height / 2 })
+    expect(first[1].x).toBeGreaterThan(first[0].x)
+    expect(first[1].y).toBe(first[0].y)
+    expect(last.at(-1)!.x).toBeGreaterThan(last.at(-2)!.x)
+    expect(last.at(-1)!.y).toBe(last.at(-2)!.y)
+    for (const point of segments.flat()) {
+      if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) violations.add(`${edge.id}: non-finite control`)
+      if (point.x < 0 || point.x > layout.width || point.y < 0 || point.y > layout.height) violations.add(`${edge.id}: control outside world`)
+      if (point.x < region.x || point.x > region.x + region.width || point.y < region.y || point.y > region.y + region.height) violations.add(`${edge.id}: control outside connected region`)
+      for (const node of layout.positions.filter((node) => node.id !== edge.from && node.id !== edge.to)) {
+        if (Math.hypot(Math.max(node.x - point.x, 0, point.x - node.x - node.width), Math.max(node.y - point.y, 0, point.y - node.y - node.height)) < 24)
+          violations.add(`${edge.id}: control lacks clearance from ${node.id}`)
+      }
+    }
+    for (const point of sampleSegments(segments)) {
+      for (const node of layout.positions) {
+        if (node.id === edge.from || node.id === edge.to) continue
+        if (point.x > node.x && point.x < node.x + node.width && point.y > node.y && point.y < node.y + node.height)
+          violations.add(`${edge.id}: crosses ${node.id}`)
+      }
+    }
+  }
+  expect([...violations]).toEqual([])
+}
+
+function expectSmoothDetour(path: string, cardTop: number) {
+  const segments = pathSegments(path)
+  for (let index = 0; index < segments.length - 1; index++) {
+    const before = segments[index]
+    const after = segments[index + 1]
+    const incoming = { x: (before.at(-1)!.x - before.at(-2)!.x) * (before.length - 1), y: (before.at(-1)!.y - before.at(-2)!.y) * (before.length - 1) }
+    const outgoing = { x: (after[1].x - after[0].x) * (after.length - 1), y: (after[1].y - after[0].y) * (after.length - 1) }
+    expect(Math.hypot(incoming.x, incoming.y)).toBeGreaterThan(0)
+    expect(incoming.x).toBeCloseTo(outgoing.x, 8)
+    expect(incoming.y).toBeCloseTo(outgoing.y, 8)
+  }
+  const samples = sampleSegments(segments)
+  expect(Math.min(...samples.map((point) => point.y))).toBeLessThanOrEqual(cardTop - 24)
+  const left = Math.min(...samples.map((point) => point.x))
+  const right = Math.max(...samples.map((point) => point.x))
+  const nearest = (x: number) => samples.reduce((best, point) => Math.abs(point.x - x) < Math.abs(best.x - x) ? point : best)
+  const middle = nearest((left + right) / 2)
+  // Tangency alone would accept a straight bus expressed with cubic commands.
+  // Its two flanks must visibly descend from the apex in world coordinates.
+  expect(Math.min(nearest(left + (right - left) / 4).y, nearest(left + (right - left) * 3 / 4).y) - middle.y).toBeGreaterThan(8)
+}

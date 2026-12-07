@@ -1,4 +1,4 @@
-import { fitView, rounded, toWorld, zoomAt } from "../../../relay/geometry"
+import { fitView, toWorld, zoomAt } from "../../../relay/geometry"
 import type { Rect, View } from "../../../relay/geometry"
 import type { ExplorerLane } from "./exploration"
 
@@ -6,6 +6,9 @@ export const EXPLORER_NODE_WIDTH = 240
 const COLUMN_GAP = 112
 const ROW_GAP = 48
 const MARGIN = 64
+const DETOUR_RISE = 96
+const DETOUR_CLEARANCE = 24
+const DETOUR_GAP = 12
 
 // Fit is an explicit overview. Relay's readable 10% floor is too large for a
 // long code dependency chain; ordinary entry still starts at a readable scale.
@@ -112,12 +115,12 @@ export function layoutExplorerNodes(
         if (!remaining[to]) starts.push(to)
       })
     }
-    // Members of a cycle occupy consecutive columns; its backward edges use
-    // reserved return corridors above this connected component.
+    // Members of a cycle occupy consecutive columns. Skips and returns reserve
+    // enough headroom for a real arch, including clearance above the tallest card.
     const nodeRanks = new Map(components.flatMap((component, index) => component.map((id, offset) => [id, rank[index] + offset] as const)))
     const routed = links.filter((edge) => nodeRanks.get(edge.to)! !== nodeRanks.get(edge.from)! + 1)
-    const top = nextY + (routed.length ? 36 + routed.length * 12 : 0)
-    routed.forEach((edge, index) => corridors.set(edge.id, nextY + index * 12))
+    const top = nextY + (routed.length ? DETOUR_RISE + DETOUR_CLEARANCE + (routed.length - 1) * DETOUR_GAP : 0)
+    routed.forEach((edge, index) => corridors.set(edge.id, nextY + index * DETOUR_GAP))
     const columns = [...new Set(nodeRanks.values())].sort((a, b) => a - b).map((column) => ({
       rank: column,
       ids: group.filter((id) => nodeRanks.get(id) === column),
@@ -163,6 +166,7 @@ export function layoutExplorerNodes(
   }
 
   const byId = new Map(positions.map((node) => [node.id, node]))
+  const regionById = new Map(regions.map((region) => [region.id, region]))
   const paths = edges.map((edge, index) => {
     const from = byId.get(edge.from)!
     const to = byId.get(edge.to)!
@@ -175,10 +179,30 @@ export function layoutExplorerNodes(
       const bend = (tx - sx) / 2
       return { id: edge.id, from: edge.from, to: edge.to, path: `M${sx} ${sy} C${sx + bend} ${sy} ${tx - bend} ${ty} ${tx} ${ty}`, returning: false }
     }
-    const lead = 20 + (index % 4) * 8
+    const lead = 32 + (index % 4) * 8
+    const exit = sx + lead
+    const entry = tx - lead
+    const shoulder = corridor + Math.min(DETOUR_RISE, Math.max(72, Math.abs(tx - sx) / 8))
+    const middle = (exit + entry) / 2
+    const span = (entry - exit) / 5
+    const handle = Math.min(32, (sy - shoulder) / 2, (ty - shoulder) / 2)
+    // Each side stays inside its column gutter. Both middle curves have their
+    // full control hull above every card; matched handles keep all joins C1.
+    // A signed span gives backward edges and self-loops the same smooth apex.
+    const region = regionById.get(from.component)!
+    const left = Math.min(region.x, entry)
+    const right = Math.max(region.x + region.width, exit)
+    region.x = left
+    region.width = right - left
     return {
       id: edge.id, from: edge.from, to: edge.to,
-      path: rounded([[sx, sy], [sx + lead, sy], [sx + lead, corridor], [tx - lead, corridor], [tx - lead, ty], [tx, ty]], 12),
+      path: [
+        `M${sx} ${sy}`,
+        `C${exit} ${sy} ${exit} ${shoulder + handle} ${exit} ${shoulder}`,
+        `C${exit} ${shoulder - handle} ${middle - span} ${corridor} ${middle} ${corridor}`,
+        `C${middle + span} ${corridor} ${entry} ${shoulder - handle} ${entry} ${shoulder}`,
+        `C${entry} ${shoulder + handle} ${entry} ${ty} ${tx} ${ty}`,
+      ].join(" "),
       returning: to.rank <= from.rank,
     }
   })

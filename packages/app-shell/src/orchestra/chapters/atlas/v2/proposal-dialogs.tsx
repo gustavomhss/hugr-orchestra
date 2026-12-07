@@ -71,7 +71,8 @@ export function AtlasProposalDialogs(props: {
                 onInput={(event) => props.onActor(event.currentTarget.value)}
               />
             </label>
-            <div class="atp-confirm-criteria">
+            <fieldset class="atp-confirm-criteria">
+              <legend>{language.t("orchestra.atlas.narrative.proposal.criteria")}</legend>
               <For each={target().element.criteria}>
                 {(criterion) => (
                   <label>
@@ -90,7 +91,7 @@ export function AtlasProposalDialogs(props: {
                   </label>
                 )}
               </For>
-            </div>
+            </fieldset>
             <label class="mx-field">
               <span>{language.t("orchestra.atlas.narrative.proposal.evidence")}</span>
               <textarea
