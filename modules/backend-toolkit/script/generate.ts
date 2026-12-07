@@ -235,7 +235,8 @@ function dependencyTokens(source: string) {
 
 /** Bun 1.3.14 scan erases type-only imports; neither transform/macros nor scanImports run here. */
 export function scanValueImports(text: string) {
-  const scan = new Bun.Transpiler({ loader: "ts", target: "bun" }).scan(text)
+  // Bun omits require-call import records unless allowBunRuntime is enabled.
+  const scan = new Bun.Transpiler({ loader: "ts", target: "bun", allowBunRuntime: true }).scan(text)
   for (const item of scan.imports)
     if (!["import-statement", "dynamic-import", "require-call", "require-resolve"].includes(item.kind))
       throw new Error("projection:import-kind:" + item.kind)
