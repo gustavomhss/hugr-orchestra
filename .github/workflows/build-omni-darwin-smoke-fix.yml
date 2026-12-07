@@ -1,0 +1,121 @@
+name: build Omni Darwin smoke portability fix
+
+on:
+  push:
+    branches:
+      - "build-omni-darwin-smoke-snapshot-*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Canonicalize Darwin temporary paths and tar executable
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PRODUCT_SHA: "65b5b081cd465cdb72861a7da8346eccbb7abd6d"
+      PRODUCT_TREE: "c1c45404e4a74ffffe227af6e55e94ad241b2bca"
+      SOURCE_PATH: "native/omni/scripts/artifacts.node-smoke.mjs"
+      SOURCE_BLOB: "d742df693d26dace4991388c2b9a5fb66043bdd6"
+      TARGET_BRANCH: "modular-closure-candidate-r2"
+    steps:
+      - name: Checkout exact product
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Admit source and target branch
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]]
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse 'HEAD^{tree}')" == "$PRODUCT_TREE" ]]
+          [[ "$(git --no-replace-objects show -s --format=%P "$GITHUB_SHA")" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" "$GITHUB_SHA")" == .github/workflows/build-omni-darwin-smoke-fix.yml ]]
+          [[ "$(git --no-replace-objects rev-parse "$PRODUCT_SHA:$SOURCE_PATH")" == "$SOURCE_BLOB" ]]
+          [[ "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH" | cut -f1)" == "$PRODUCT_SHA" ]]
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Apply the Darwin portability fix
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("native/omni/scripts/artifacts.node-smoke.mjs")
+          text = path.read_text()
+          old_import = 'import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";'
+          new_import = 'import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";'
+          assert text.count(old_import) == 1, "node:fs import changed"
+          text = text.replace(old_import, new_import)
+          for prefix in ["omni-conpty-layout-", "omni-main-package-", "omni-artifact-control-", "omni-empty-pack-"]:
+              old = f'const tmp = mkdtempSync(join(tmpdir(), "{prefix}"));'
+              new = f'const tmp = realpathSync(mkdtempSync(join(tmpdir(), "{prefix}")));'
+              assert text.count(old) == 1, f"temporary directory anchor changed: {prefix}"
+              text = text.replace(old, new)
+          old_tar = '      const tar = (...args) => execFileSync("tar", args, { cwd: join(out, "tarballs"), timeout: 10_000 });'
+          new_tar = '      const tar = (...args) => execFileSync(process.platform === "darwin" ? "/usr/bin/tar" : "tar", args, { cwd: join(out, "tarballs"), timeout: 10_000 });'
+          assert text.count(old_tar) == 1, "tar command anchor changed"
+          text = text.replace(old_tar, new_tar)
+          path.write_text(text)
+          PY
+          [[ "$(git diff --numstat -- "$SOURCE_PATH")" == $'6\t6\t'"$SOURCE_PATH" ]]
+          [[ "$(git diff --name-only)" == "$SOURCE_PATH" ]]
+          git diff --check
+          grep -F 'realpathSync(mkdtempSync(join(tmpdir(), "omni-conpty-layout-")))' "$SOURCE_PATH"
+          grep -F 'process.platform === "darwin" ? "/usr/bin/tar" : "tar"' "$SOURCE_PATH"
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Run the artifact gate controls on Linux
+        run: node --test "$SOURCE_PATH"
+
+      - name: Commit and publish the product candidate
+        run: |
+          set -euo pipefail
+          git config user.name "Qualification builder"
+          git config user.email "qualification@example.invalid"
+          git add -- "$SOURCE_PATH"
+          git commit -m "fix(omni): canonicalize Darwin artifact smoke paths"
+          candidate=$(git --no-replace-objects rev-parse HEAD)
+          tree=$(git --no-replace-objects rev-parse 'HEAD^{tree}')
+          [[ "$(git --no-replace-objects show -s --format=%P HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" HEAD)" == "$SOURCE_PATH" ]]
+          mkdir -p omni-darwin-smoke-build
+          printf '%s\n' "$candidate" > omni-darwin-smoke-build/candidate-sha.txt
+          printf '%s\n' "$tree" > omni-darwin-smoke-build/candidate-tree.txt
+          git --no-replace-objects show --stat --oneline HEAD > omni-darwin-smoke-build/commit.txt
+          git --no-replace-objects diff --binary "$PRODUCT_SHA" HEAD > omni-darwin-smoke-build/product.patch
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          path = pathlib.Path(os.environ["SOURCE_PATH"])
+          receipt = {
+              "parent": os.environ["PRODUCT_SHA"],
+              "parentTree": os.environ["PRODUCT_TREE"],
+              "candidate": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "candidateTree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "source": os.environ["SOURCE_PATH"],
+              "sourceSha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+              "delta": {"insertions": 6, "deletions": 6},
+              "darwin": {"temporaryPaths": "realpath", "tar": "/usr/bin/tar"},
+              "linuxControl": "node --test artifacts.node-smoke.mjs passed",
+          }
+          pathlib.Path("omni-darwin-smoke-build/receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          [[ "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH" | cut -f1)" == "$candidate" ]]
+
+      - name: Upload construction receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: omni-darwin-smoke-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: omni-darwin-smoke-build/
+          if-no-files-found: warn
+          retention-days: 14
