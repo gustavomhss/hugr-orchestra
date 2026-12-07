@@ -36,6 +36,7 @@
     "./test-ci-upload": "./src/test-ci-upload.ts",
     "./distribution-deno": "./src/distribution-deno.ts",
     "./godfile": "./src/godfile.ts",
-    "./rename-ledger": "./src/rename-ledger.ts"
+    "./rename-ledger": "./src/rename-ledger.ts",
+    "./monolith-inventory": "./src/monolith-inventory.ts"
   }
 }

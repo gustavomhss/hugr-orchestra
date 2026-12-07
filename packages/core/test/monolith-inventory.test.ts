@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
 import path from "node:path"
 import { mkdir, rename, rm } from "node:fs/promises"
-import { monolithInventory } from "../../../script/monolith-inventory"
+import { monolithInventory } from "@orchestra/script/monolith-inventory"
 import { inventoryFixture } from "./fixture/monolith-inventory"
 
 test("captures declared Bun, nested SDK/binding, Atlas, Cargo, assets and pinned inputs", async () => {

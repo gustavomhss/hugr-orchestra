@@ -92,26 +92,8 @@
     },
     {
       "rule": "R5",
-      "file": "packages/core/test/monolith-inventory-source.test.ts",
-      "specifier": "../../../script/monolith-inventory",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/monolith-inventory.test.ts",
-      "specifier": "../../../script/monolith-inventory",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/script/test/archive-inventory.test.ts",
       "specifier": "../../../script/archive-inventory",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/module-resolver.test.ts",
-      "specifier": "../../../script/monolith-inventory",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {
