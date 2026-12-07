@@ -873,3 +873,5 @@ Próximos marcos: evidência e pesquisa restantes (`specs/backend-specialist`, `
 ## Internal modularity follow-through — 6 December 2026
 
 The merged repository organization is the baseline for the next internal cuts. [Modularity preservation contracts](modularity-contracts.md) records the frozen requirements, public and lifetime invariants, exact consumer closures, staged release and Linux qualification for scaffolding admission, Core boundaries and frontend/Desktop ownership. It is the current execution contract; earlier dated receipts in this plan remain historical.
+
+The [internal modularity qualification packet](evidence/modularity/qualification.md) now records the implemented Core, frontend/Desktop and scaffolding cuts, their immutable CI evidence and source-preservation proofs. It keeps the old Atlas E2E failures and the protected-path review decision explicit, alongside the measured structural improvement.
