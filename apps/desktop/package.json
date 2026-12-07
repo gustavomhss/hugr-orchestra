@@ -12,7 +12,7 @@
   "scripts": {
     "linux": "bun scripts/linux-workspace.ts",
     "typecheck": "tsgo -b",
-    "test": "bun run test:bun && bun run test:node",
+    "test": "bun run test:bun && bun run test:node && bun run test:browser",
     "test:bun": "bun test",
     "test:node": "node --experimental-strip-types --test \"src/**/*.node.test.ts\"",
     "test:app-dock:e2e": "bun run src/main/app-dock-security.test.ts",
@@ -29,7 +29,8 @@
     "package": "electron-builder --config electron-builder.config.ts",
     "package:mac": "electron-builder --mac --config electron-builder.config.ts",
     "package:win": "electron-builder --win --config electron-builder.config.ts",
-    "package:linux": "electron-builder --linux --config electron-builder.config.ts"
+    "package:linux": "electron-builder --linux --config electron-builder.config.ts",
+    "test:browser": "ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser --path-ignore-patterns 'src/**/*.node.test.ts'"
   },
   "main": "./out/main/index.js",
   "dependencies": {

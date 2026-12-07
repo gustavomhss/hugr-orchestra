@@ -32,18 +32,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/app-shell/test-browser/desktop-zoom.test.ts",
-      "specifier": "../../../apps/desktop/src/renderer/webview-zoom",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/app-shell/test-browser/prompt-attachments.test.ts",
-      "specifier": "../../session-ui/src/v2/components/prompt-input/attachments",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/core/src/plugin/sdk-package.ts",
       "specifier": "../../../plugin/package.json",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -52,12 +40,6 @@
       "rule": "R5",
       "file": "packages/core/test/fixture/sdk-registry.ts",
       "specifier": "../../../plugin/package.json",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/resource-paths.test.ts",
-      "specifier": "../../../apps/desktop/scripts/resource-paths.ts",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {

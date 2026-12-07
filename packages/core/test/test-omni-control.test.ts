@@ -165,6 +165,8 @@ const mentions: Record<string, string> = {
   "packages/core/test/fixture/omni-control-isolate.ts": "actual negative and positive isolated child preload controls use declared scope",
   "packages/script/test/test-plan.test.ts": "asserts Desktop shards do not override suite scope with declared",
   "native/omni/campaign/package.json": "the campaign package's test script declares the control, as its tests spawn through omni",
+  "apps/desktop/package.json": "only its dedicated browser script declares scope; unit, Node and default commands retain their scope",
+  "packages/session-ui/package.json": "only its dedicated browser script declares scope; src unit and default commands retain their scope",
   "AGENTS.md": "documents the control",
 }
 
@@ -186,6 +188,10 @@ const DECLARED_STEPS = [
   "Prove Schema ELF ABI", "Prove packaged parser ABI",
 ]
 const muslGuest = "apps/cli/test/fixture/distribution-musl-guest.test.ts"
+const browserCommands = {
+  "apps/desktop/package.json": "ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser --path-ignore-patterns 'src/**/*.node.test.ts'",
+  "packages/session-ui/package.json": "ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser",
+} as const
 
 test("only the ledgered files mention the control's scope variable, and test-ci.yml sets it only from the request", () => {
   const listing = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: root })
@@ -196,6 +202,9 @@ test("only the ledgered files mention the control's scope variable, and test-ci.
   const found = inspectScopeSources(sources)
   expect(found[".github/workflows/test-ci.yml"]).toBe(1)
   expect(found["turbo.json"]).toBe(1)
+  expect(found["apps/desktop/package.json"]).toBe(1)
+  expect(found["packages/session-ui/package.json"]).toBe(1)
+  inspectBrowserAssignments(sources)
   expect(readFileSync(path.join(root, "turbo.json"), "utf8")).toMatch(/"globalEnv":\s*\[[^\]]*"ORCHESTRA_OMNI_CONTROL"[^\]]*\]/)
   const workflow = YAML.parse(readFileSync(path.join(root, ".github/workflows/test-ci.yml"), "utf8")) as {
     env?: Record<string, string>
@@ -280,6 +289,57 @@ test("native scope and strict-mode mutations of real source fail by exact path",
   expect(() => inspectNativeAssignments(sources, guest.replace('import { expectSpawn }', 'import type { expectSpawn }'))).toThrow(`OMNI_MUSL_GUEST_IMPORT: ${muslGuest}`)
 })
 
+test("only the two owned browser scripts declare scope, and scope or routing mutations fail by exact path", () => {
+  const sources = Object.fromEntries(Object.keys(mentions).map((file) => [
+    file, readFileSync(path.join(root, file), "utf8").replaceAll("\r\n", "\n"),
+  ]))
+  inspectBrowserAssignments(sources)
+  const reject = (file: string, edits: [string, string][], failure = "OMNI_BROWSER_SCRIPT_SCOPE") => {
+    const mutated = edits.reduce((text, [before, after]) => {
+      requireScope(text.split(before).length === 2, "OMNI_MUTATION_TARGET: " + file + ": " + JSON.stringify(before))
+      return text.replace(before, after)
+    }, sources[file])
+    expect(() => inspectBrowserAssignments({ ...sources, [file]: mutated })).toThrow(failure + ": " + file)
+  }
+  Object.entries(browserCommands).forEach(([file, command]) => {
+    const prefix = "ORCHESTRA_OMNI_CONTROL=declared "
+    const quoted = JSON.stringify(command)
+    requireScope(command.startsWith(prefix), "OMNI_MUTATION_TARGET: " + file + ": browser prefix")
+    const plain = command.slice(prefix.length)
+    for (const changed of [
+      plain,
+      prefix + command,
+      command.replace("=declared ", "=suite "),
+      command.replace("=declared ", "=off "),
+      command.replace(/\.\/test-browser(?= |$)/, "./src"),
+      command.replace("../../script/test-browser.ts", "../../script/other-browser.ts"),
+    ])
+      reject(file, [[quoted, JSON.stringify(changed)]])
+    const stable = file === "apps/desktop/package.json" ? {
+      test: "bun run test:bun && bun run test:node && bun run test:browser",
+      "test:bun": "bun test",
+      "test:node": 'node --experimental-strip-types --test "src/**/*.node.test.ts"',
+    } : {
+      test: "bun test src --only-failures && bun run test:browser",
+    }
+    Object.entries(stable).forEach(([name, value]) => {
+      const before = JSON.stringify(name) + ": " + JSON.stringify(value)
+      const after = JSON.stringify(name) + ": " + JSON.stringify(prefix + value)
+      reject(file, [[before, after]])
+      reject(file, [[quoted, JSON.stringify(plain)], [before, after]])
+    })
+    reject(file, [['"scripts": {', '"scripts": {\n    "test:unit": "ORCHESTRA_OMNI_CONTROL=declared bun test",']])
+  })
+
+  const workflow = ".github/workflows/test.yml"
+  const browser = "              (cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)\n"
+  const node = "              GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream\n"
+  reject(workflow, [[browser, ""]], "OMNI_BROWSER_WORKFLOW_SCOPE")
+  reject(workflow, [[browser, browser + browser]], "OMNI_BROWSER_WORKFLOW_SCOPE")
+  reject(workflow, [[node + browser, browser + node]], "OMNI_BROWSER_WORKFLOW_SCOPE")
+  reject(workflow, [["GITHUB_ACTIONS=false bun turbo run test:bun", "GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL=declared bun turbo run test:bun"]], "OMNI_BROWSER_WORKFLOW_SCOPE")
+})
+
 test("scope extraction has known-file controls and rejects empty, missing, unledgered and stale sources", () => {
   expect(() => scopeSources([])).toThrow("OMNI_SCOPE_LIST_EMPTY")
   expect(() => inspectScopeSources({})).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
@@ -301,7 +361,7 @@ test("only the exact mandatory historical receipt is classified as log data", ()
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
   const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
   sources[scopeReceipt.path] = receipt
-  expect(Object.keys(inspectScopeSources(sources))).toHaveLength(18)
+  expect(Object.keys(inspectScopeSources(sources))).toHaveLength(20)
   expect(inspectScopeSources(sources)[scopeReceipt.path]).toBeUndefined()
   const missing = { ...sources }
   delete missing[scopeReceipt.path]
@@ -355,6 +415,50 @@ function inspectScopeSources(sources: Record<string, string>) {
   Object.keys(mentions).forEach((file) => requireScope(Object.hasOwn(found, file), `OMNI_SCOPE_STALE: ${file}`))
   expect(Object.keys(found).toSorted()).toEqual(Object.keys(mentions).toSorted())
   return found
+}
+
+function inspectBrowserAssignments(sources: Record<string, string>) {
+  Object.entries(browserCommands).forEach(([file, command]) => {
+    const failure = "OMNI_BROWSER_SCRIPT_SCOPE: " + file
+    requireScope(sources[file]?.trim(), failure)
+    const manifest: unknown = JSON.parse(sources[file])
+    requireScope(manifest && typeof manifest === "object" && "scripts" in manifest &&
+      manifest.scripts && typeof manifest.scripts === "object" && !Array.isArray(manifest.scripts), failure)
+    const scripts = new Map(Object.entries(manifest.scripts))
+    requireScope(
+      scripts.get("test:browser") === command &&
+        sources[file].match(scopeVariable)?.length === 1 && !sources[file].match(spawnerVariable) &&
+        [...scripts].every(([name, value]) => typeof value === "string" && (name === "test:browser" || !value.match(scopeVariable))),
+      failure,
+    )
+    const expected = file === "apps/desktop/package.json" ? {
+      test: "bun run test:bun && bun run test:node && bun run test:browser",
+      "test:bun": "bun test",
+      "test:node": 'node --experimental-strip-types --test "src/**/*.node.test.ts"',
+    } : {
+      test: "bun test src --only-failures && bun run test:browser",
+    }
+    requireScope(Object.entries(expected).every(([name, value]) => scripts.get(name) === value), failure)
+  })
+
+  const file = ".github/workflows/test.yml"
+  const source = sources[file]?.replaceAll("\r\n", "\n") ?? ""
+  const start = '          if [ -n "$DESKTOP" ]; then\n'
+  const end = "          # Boundary's existing test task"
+  requireScope(source.split(start).length === 2, "OMNI_BROWSER_WORKFLOW_SCOPE: " + file)
+  const remainder = source.split(start)[1] ?? ""
+  requireScope(remainder.split(end).length === 2, "OMNI_BROWSER_WORKFLOW_SCOPE: " + file)
+  const desktop = remainder.split(end)[0] ?? ""
+  const node = [
+    '            if [ "$DESKTOP" = "node" ]; then',
+    "              GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream",
+    "              (cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)",
+    "              exit 0",
+    "            fi",
+  ].join("\n")
+  requireScope(desktop.startsWith(node + "\n") &&
+    desktop.split("bun run test:browser").length === 2 && !desktop.match(scopeVariable),
+    "OMNI_BROWSER_WORKFLOW_SCOPE: " + file)
 }
 
 function inspectNativeAssignments(sources: Record<string, string>, guest: string) {

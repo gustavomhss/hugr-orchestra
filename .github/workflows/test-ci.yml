@@ -280,7 +280,7 @@ jobs:
               # test-browser/ files follow `test:browser` instead: solid-js has no `solid`
               # export, so under `solid` it falls through to `node` and loads its server build,
               # where memos never recompute and onMount never runs. They also preload happydom.
-              if [ "$DIRECTORY" = "packages/app-shell" ]; then
+              if [ "$DIRECTORY" = "packages/app-shell" ] || [ "$DIRECTORY" = "apps/desktop" ] || [ "$DIRECTORY" = "packages/session-ui" ]; then
                 unit=()
                 browser=()
                 common=()
@@ -308,10 +308,18 @@ jobs:
                 done
                 status=0
                 if [ ${#unit[@]} -gt 0 ] || [ ${#browser[@]} -eq 0 ]; then
-                  GITHUB_ACTIONS=false bun test --conditions=solid "${unit[@]}" "${common[@]}" || status=$?
+                  conditions=()
+                  if [ "$DIRECTORY" = "packages/app-shell" ]; then conditions=(--conditions=solid); fi
+                  # Session UI previously had only src tests; its browser directory is explicit-only here.
+                  if [ "$DIRECTORY" = "packages/session-ui" ] && [ ${#unit[@]} -eq 0 ]; then unit=(./src); fi
+                  GITHUB_ACTIONS=false bun test "${conditions[@]}" "${unit[@]}" "${common[@]}" || status=$?
                 fi
                 if [ ${#browser[@]} -gt 0 ]; then
-                  GITHUB_ACTIONS=false bun test --isolate --conditions=browser --preload ../../script/test-omni-control.ts --preload ./happydom.ts "${browser[@]}" "${common[@]}" || status=$?
+                  dom=./happydom.ts
+                  discovery=()
+                  if [ "$DIRECTORY" != "packages/app-shell" ]; then dom=../../packages/app-shell/happydom.ts; fi
+                  if [ "$DIRECTORY" = "apps/desktop" ]; then discovery=(--path-ignore-patterns 'src/**/*.node.test.ts'); fi
+                  GITHUB_ACTIONS=false bun test --isolate --conditions=browser --preload ../../script/test-omni-control.ts --preload "$dom" "${discovery[@]}" "${browser[@]}" "${common[@]}" || status=$?
                 fi
                 exit $status
               fi

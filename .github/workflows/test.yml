@@ -448,11 +448,12 @@ jobs:
             (cd packages/app-shell && GITHUB_ACTIONS=false bun run ../../script/test-browser.ts "${files[@]/#/./}" "${report[@]}")
             exit 0
           fi
-          # Desktop's full package command composes Bun and Node. Separate jobs keep setup plus execution
+          # Desktop's full package command composes Bun, Node and browser tests. Separate jobs keep setup plus execution
           # inside the existing clock; each Bun file belongs to one bin and each bin owns a real omni control.
           if [ -n "$DESKTOP" ]; then
             if [ "$DESKTOP" = "node" ]; then
               GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream
+              (cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)
               exit 0
             fi
             mapfile -t files < <(bun packages/script/src/test-plan.ts shard apps/desktop "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${DESKTOP_SHARD%/*}" "${DESKTOP_SHARD#*/}")

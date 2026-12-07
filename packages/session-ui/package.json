@@ -43,7 +43,8 @@
   },
   "scripts": {
     "typecheck": "tsgo --noEmit",
-    "test": "bun test src --only-failures"
+    "test": "bun test src --only-failures && bun run test:browser",
+    "test:browser": "ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser"
   },
   "devDependencies": {
     "@tsconfig/node22": "catalog:",
