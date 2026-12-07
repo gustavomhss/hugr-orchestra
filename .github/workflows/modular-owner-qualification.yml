@@ -1,0 +1,977 @@
+name: Modular owner qualification
+
+on:
+  push:
+    branches:
+      - "qualification-owners-*"
+
+permissions:
+  contents: read
+
+env:
+  QUAL_PRODUCT_SHA: "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9"
+  QUAL_PRODUCT_TREE: "1d8610ab9fff065e06795515f15eedf42f2ef90c"
+  QUAL_BASE_SHA: "c73a3e02d1e444a2cac4ff3506c5b71dc263d15f"
+  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  types:
+    name: Eight canonical typechecks and Plugin build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the exact product
+        id: checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.QUAL_PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Admit product and workflow snapshot identities
+        id: pins
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, re, subprocess
+          evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence"
+          evidence.mkdir(parents=True, exist_ok=True)
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+          expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+          observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                      "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                      "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                      "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                      "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                      "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                      "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+          receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                     "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                     "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+          (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+          assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+          assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+          assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+          assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+          assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+          assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+          assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+          assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+          assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+          assert observed["snapshotDelta"] == [".github/workflows/modular-owner-qualification.yml"]
+          assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+          subprocess.run(["git", "diff", "--exit-code"], check=True)
+          subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+          PY
+      - name: Materialize modular-run-canonical.sh outside the product
+        id: materialize_modular_run_canonical_sh
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/modular-run-canonical.sh" <<'MODULAR_MODULAR_RUN_CANONICAL_SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          name="$1"
+          relative="$2"
+          shift 2
+          [[ "$name" =~ ^[a-z0-9-]+$ ]]
+          directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+          [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+          evidence="$RUNNER_TEMP/modular-owner-evidence/commands"
+          mkdir -p "$evidence"
+          started="$(date -u +%FT%TZ)"
+          set +e
+          (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+          status="$?"
+          set -e
+          finished="$(date -u +%FT%TZ)"
+          python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          name, relative, status, started, finished, *argv = sys.argv[1:]
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence" / "commands"
+          def output(stream):
+              target = directory / (name + "." + stream)
+              data = target.read_bytes()
+              return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+          receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                     "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                     "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                     "stdout": output("stdout"), "stderr": output("stderr")}
+          (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+          PY
+          cat "$evidence/$name.stdout"
+          cat "$evidence/$name.stderr" >&2
+          exit "$status"
+          MODULAR_MODULAR_RUN_CANONICAL_SH
+      - name: Materialize a47-sdk-runtime.mjs outside the product
+        id: materialize_a47_sdk_runtime_mjs
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/a47-sdk-runtime.mjs" <<'MODULAR_A47_SDK_RUNTIME_MJS'
+          // Qualification-only witness; materialize in RUNNER_TEMP after the canonical Plugin build.
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { copyFile, mkdir, mkdtemp, readFile, readdir, realpath, writeFile } from "node:fs/promises"
+          import path from "node:path"
+          import { fileURLToPath, pathToFileURL } from "node:url"
+          
+          assert.equal(process.platform, "linux")
+          assert.equal(process.env.GITHUB_ACTIONS, "true")
+          const root = await realpath(process.env.GITHUB_WORKSPACE)
+          const work = await mkdtemp(path.join(process.env.RUNNER_TEMP, "modular-sdk-proof-"))
+          assert.ok(!fileURLToPath(import.meta.url).startsWith(root + path.sep))
+          const evidence = path.join(process.env.RUNNER_TEMP, "modular-extra-evidence")
+          await mkdir(evidence, { recursive: true })
+          const commands = []
+          const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")
+          const blob = (bytes) => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex")
+          const expected = {"basis":"Static rendering of expected JSON data and source strings from the immutable original manifest; no product function or compiler was executed.","sourceCommit":"9437381bf7c11e58648967c10f263147d6362462","manifestBlob":"3f696f1b3b6543ba659ca95b6c4880eccf04a3dc","sdkBuilderOriginalBlob":"a969919940aa47410f14386b43dbe9fc52101f83","sdkBuilderAuthoredBlob":"15309ee525458681bea7b11ac1082a2335ba07f2","generatorBodyByteIdentical":true,"packageManifest":{"name":"@orchestra/plugin","version":"1.18.27","license":"MIT","type":"module","main":"./index.js","exports":{".":"./index.js","./tool":"./tool.js","./tui":"./tui.js","./v2/effect":"./v2/effect/index.js","./v2/effect/integration":"./v2/effect/integration.js","./v2/effect/plugin":"./v2/effect/plugin.js","./v2/promise":"./v2/promise/index.js"}},"expectedSources":[{"path":"package.json","content":"{\"name\":\"@orchestra/plugin\",\"version\":\"1.18.27\",\"license\":\"MIT\",\"type\":\"module\",\"main\":\"./index.js\",\"exports\":{\".\":\"./index.js\",\"./tool\":\"./tool.js\",\"./tui\":\"./tui.js\",\"./v2/effect\":\"./v2/effect/index.js\",\"./v2/effect/integration\":\"./v2/effect/integration.js\",\"./v2/effect/plugin\":\"./v2/effect/plugin.js\",\"./v2/promise\":\"./v2/promise/index.js\"}}","bytes":345,"gitBlob":"2e0cee4d270f37ffc4e2fb8cbfbfbabce1a171f6","sha256":"f93e5e878cddceee47626633bab824c1e405e05dfed57ee5ed0ddbd2aa9d1bc9"},{"path":"index.js","content":"export * from \"orchestra-plugin-sdk:@orchestra/plugin\"\n","bytes":55,"gitBlob":"956417dc963b28355333aaccc513f0329a02710c","sha256":"1bfa50b84c260c65d4d3c79ee1e1ad7e195eaa803acc9675e1b10ea78f451e6d"},{"path":"tool.js","content":"export * from \"orchestra-plugin-sdk:@orchestra/plugin/tool\"\n","bytes":60,"gitBlob":"7e7e59f7cb2b6584f8a247748b3504a762260b74","sha256":"e616cd51b4b020c59dda537b30e911ab801c88b121a71ef86ea0ea24a2759821"},{"path":"tui.js","content":"export * from \"orchestra-plugin-sdk:@orchestra/plugin/tui\"\n","bytes":59,"gitBlob":"f1d7336133b2accc51a5a07f37d9e20494d99097","sha256":"bbda89580fa895d087d9d65ea031ee4611c6e3903206f01cef8d0913f55557e2"},{"path":"v2/effect/index.js","content":"export * from \"orchestra-plugin-sdk:@orchestra/plugin/v2/effect\"\n","bytes":65,"gitBlob":"4b792f70f62d07d7318e3d9196cf96c547ae4fe9","sha256":"d0313ecc1b9be6d6f3892a4c24f9d7af128961386d61ad43feed1d5c661bd470"},{"path":"v2/effect/integration.js","content":"export * from \"orchestra-plugin-sdk:@orchestra/plugin/v2/effect/integration\"\n","bytes":77,"gitBlob":"7badf3ca87ffba171e63fad3c6953124ad1a406a","sha256":"62d9352a4474d9bb508d80375408f53d38b8f7eda46570437611e63af679da6e"},{"path":"v2/effect/plugin.js","content":"export * from \"orchestra-plugin-sdk:@orchestra/plugin/v2/effect/plugin\"\n","bytes":72,"gitBlob":"c436e584fb4e5d647602f15a35f600fa48047e66","sha256":"a48ea3d64675b085b9d05f38aeb7d21dfe60bf30a08132328c3523f8b30f096a"},{"path":"v2/promise/index.js","content":"export * from \"orchestra-plugin-sdk:@orchestra/plugin/v2/promise\"\n","bytes":66,"gitBlob":"e38263d5874d5b41bd57bf3bd6d1ceb16c652b9d","sha256":"daf780db2cd92c59dcd45b448115483c00a6392b68b3e5ea94df5c9ef7e9f249"}],"runtimeEquality":"pending actual Actions witness"}
+          const expectedSources = Object.fromEntries(expected.expectedSources.map((entry) => [entry.path, entry.content]))
+          const originalBytes = await readFile(path.join(root, "packages/plugin/package.json"))
+          assert.equal(blob(originalBytes), expected.manifestBlob)
+          const original = JSON.parse(originalBytes)
+          const source = await realpath(Bun.resolveSync("@orchestra/plugin/tool", path.join(root, "packages/core")))
+          assert.equal(source, await realpath(path.join(root, "packages/plugin/src/tool.ts")))
+          const tool = await import(pathToFileURL(source).href)
+          const canonical = await import(pathToFileURL(path.join(root, "packages/plugin/src/package-metadata.ts")).href)
+          assert.equal(tool.sdkPackageMetadata, canonical.sdkPackageMetadata)
+          assert.deepEqual(tool.sdkPackageMetadata(), original)
+          assert.equal(JSON.stringify(tool.sdkPackageMetadata()), JSON.stringify(original))
+          const copy = tool.sdkPackageMetadata()
+          const independent = tool.sdkPackageMetadata()
+          assert.notEqual(copy, independent)
+          assert.notEqual(copy.exports, independent.exports)
+          copy.name = "mutated-probe"
+          copy.version = "0.0.0-mutated-probe"
+          copy.exports["."] = "./mutated-probe.js"
+          assert.deepEqual(independent, original)
+          assert.deepEqual(tool.sdkPackageMetadata(), original)
+          const sdk = await import(pathToFileURL(path.join(root, "packages/core/src/plugin/sdk-package.ts")).href)
+          assert.deepEqual(sdk.manifest, expected.packageManifest)
+          assert.deepEqual(Object.entries(sdk.sources), Object.entries(expectedSources))
+          const generated = path.join(work, "generated-sdk")
+          await sdk.write(generated)
+          assert.equal(await sdk.valid(generated), true)
+          async function files(directory, prefix = "") {
+            const found = []
+            for (const entry of await readdir(directory, { withFileTypes: true })) {
+              const relative = prefix + entry.name
+              if (entry.isDirectory()) found.push(...await files(path.join(directory, entry.name), relative + "/"))
+              else { assert.equal(entry.isFile(), true); found.push(relative) }
+            }
+            return found.sort()
+          }
+          assert.deepEqual(await files(generated), Object.keys(expectedSources).sort())
+          const generatedReceipt = []
+          for (const item of expected.expectedSources) {
+            const bytes = await readFile(path.join(generated, item.path))
+            assert.equal(bytes.toString("utf8"), item.content)
+            assert.equal(hash(bytes), item.sha256)
+            assert.equal(blob(bytes), item.gitBlob)
+            generatedReceipt.push({ path: item.path, bytes: bytes.length, sha256: hash(bytes), gitBlob: blob(bytes) })
+          }
+          
+          const node = Bun.which("node")
+          assert.ok(node && path.isAbsolute(node))
+          function run(name, argv, cwd, env = process.env) {
+            const started = Date.now()
+            const result = Bun.spawnSync(["timeout", "--signal=TERM", "--kill-after=5s", "120s", ...argv],
+              { cwd, env, stdout: "pipe", stderr: "pipe" })
+            const receipt = { name, argv, cwd, exitCode: result.exitCode, elapsedMs: Date.now() - started,
+              stdout: result.stdout.toString(), stderr: result.stderr.toString() }
+            commands.push(receipt)
+            console.log(JSON.stringify({ event: "modular-sdk-command", ...receipt }))
+            assert.equal(result.exitCode, 0, name + ": " + receipt.stderr)
+            assert.equal(receipt.stderr, "")
+            return receipt.stdout
+          }
+          const nodeVersion = run("node-version", [node, "--version"], work).trim()
+          assert.equal(nodeVersion, "v24.15.0")
+          const emitted = path.join(work, "emitted-plugin")
+          await mkdir(path.join(emitted, "dist"), { recursive: true })
+          await copyFile(path.join(root, "packages/plugin/package.json"), path.join(emitted, "package.json"))
+          await copyFile(path.join(root, "packages/plugin/dist/package-metadata.js"), path.join(emitted, "dist/package-metadata.js"))
+          await copyFile(path.join(root, "packages/plugin/dist/package-metadata.d.ts"), path.join(emitted, "dist/package-metadata.d.ts"))
+          const probeBody = [
+            "const first = sdkPackageMetadata();",
+            "const baseline = JSON.stringify(first);",
+            "const second = sdkPackageMetadata();",
+            "if (first === second || first.exports === second.exports) throw new Error('METADATA_COPY_IDENTITY');",
+            "first.name = 'mutated-probe';",
+            "first.version = '0.0.0-mutated-probe';",
+            "first.exports['.'] = './mutated-probe.js';",
+            "const third = sdkPackageMetadata();",
+            "if (JSON.stringify(second) !== baseline || JSON.stringify(third) !== baseline) throw new Error('METADATA_COPY_MUTATION');",
+            "console.log(JSON.stringify({ metadata: third, copyIsolation: true }));",
+          ].join("\n") + "\n"
+          const emittedEntry = path.join(work, "emitted-probe.mjs")
+          await writeFile(emittedEntry,
+            "import { sdkPackageMetadata } from './emitted-plugin/dist/package-metadata.js';\n" +
+            probeBody, { flag: "wx" })
+          const isolated = path.join(work, "outside")
+          await mkdir(isolated)
+          const closedEnv = { PATH: process.env.PATH, HOME: isolated, TMPDIR: isolated }
+          assert.equal(run("native-node-emitted-json", [node, emittedEntry], isolated, closedEnv).trim(),
+            JSON.stringify({ metadata: original, copyIsolation: true }))
+          
+          const helper = path.join(work, "public-metadata-entry.ts")
+          await writeFile(helper,
+            "import { sdkPackageMetadata } from " + JSON.stringify(source) + ";\n" +
+            probeBody, { flag: "wx" })
+          const bundled = path.join(work, "metadata-node.mjs")
+          const binary = path.join(work, "metadata-native")
+          run("bundle-public-node", [process.execPath, "build", helper, "--target", "node", "--format", "esm", "--outfile", bundled], root)
+          run("compile-public-native", [process.execPath, "build", helper, "--compile", "--outfile", binary], root)
+          assert.equal(run("fresh-node-public-metadata", [node, bundled], isolated, closedEnv).trim(),
+            JSON.stringify({ metadata: original, copyIsolation: true }))
+          const binaryBytes = await readFile(binary)
+          assert.deepEqual([...binaryBytes.subarray(0, 4)], [0x7f, 0x45, 0x4c, 0x46])
+          assert.equal(run("native-compiled-public-metadata", [binary], isolated, closedEnv).trim(),
+            JSON.stringify({ metadata: original, copyIsolation: true }))
+          assert.equal((await readdir(isolated)).includes("node_modules"), false)
+          const receipt = { product: process.env.QUAL_PRODUCT_SHA, productTree: process.env.QUAL_PRODUCT_TREE,
+            snapshot: process.env.GITHUB_SHA, platform: process.platform, arch: process.arch,
+            originalManifestBlob: blob(originalBytes), exportKeys: Object.keys(original.exports), nodeVersion,
+            publicSource: path.relative(root, source), publicCanonicalBindingIdentity: true,
+            generatedSources: generatedReceipt, nativeBinarySha256: hash(binaryBytes),
+            bundledNodeSha256: hash(await readFile(bundled)), probeSourceSha256: hash(await readFile(helper)),
+            emittedMetadataSha256: hash(await readFile(path.join(emitted, "dist/package-metadata.js"))),
+            copyIsolation: { bunSource: true, nativeNodeEmitted: true, freshBundledNode: true, nativeCompiled: true },
+            commands, runtimeResolution: "Node emitted JSON plus fresh bundled Node and native compiled public helper outside checkout, no loader/workspace environment",
+            limits: "Linux qualification; no package export added, no claim for unrun operating systems" }
+          await writeFile(path.join(evidence, "a47-sdk-runtime.json"), JSON.stringify(receipt, null, 2) + "\n")
+          console.log(JSON.stringify({ event: "a47-sdk-runtime-pass", generatedFiles: generatedReceipt.length,
+            exports: Object.keys(original.exports).length, nodeVersion }))
+          MODULAR_A47_SDK_RUNTIME_MJS
+      - name: Install canonical pinned Bun and frozen dependencies with Node 24
+        id: setup
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      
+      - name: Record and verify canonical installed toolchain
+        id: runtime
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+          bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+          node = subprocess.check_output(["node", "--version"], text=True).strip()
+          receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence/toolchain.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          assert bun == expected and node == "v24.15.0"
+          assert not os.environ.get("NODE_OPTIONS")
+          PY
+      - name: Run every canonical package typecheck serially
+        id: types
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          failed=0
+          for item in desktop:apps/desktop sessionui:packages/session-ui app:packages/app-shell script:packages/script core:packages/core cli:apps/cli plugin:packages/plugin server:packages/server; do
+            name="${item%%:*}"
+            directory="${item#*:}"
+            if bash "$RUNNER_TEMP/modular-run-canonical.sh" "typecheck-$name" "$directory" bun run typecheck; then
+              :
+            else
+              failed=1
+            fi
+          done
+          exit "$failed"
+      
+      - name: Run all Plugin cases through the installed canonical Turbo task
+        id: plugin_tests
+        if: always() && steps.runtime.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          bash "$RUNNER_TEMP/modular-run-canonical.sh" plugin-turbo-version . bun turbo --version
+          [[ "$(cat "$RUNNER_TEMP/modular-owner-evidence/commands/plugin-turbo-version.stdout")" == 2.10.2 ]]
+          bash "$RUNNER_TEMP/modular-run-canonical.sh" plugin-turbo . bun turbo run test --filter=@orchestra/plugin --force
+          python3 <<'PY'
+          import os, pathlib, re
+          evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence/commands"
+          output = (evidence / "plugin-turbo.stdout").read_text() + (evidence / "plugin-turbo.stderr").read_text()
+          output = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", output)
+          assert re.search(r"(?:^|\s)3 pass(?:\s|$)", output), "All three Plugin cases must execute"
+          assert re.search(r"(?:^|\s)0 fail(?:\s|$)", output), "Plugin cases did not report zero failures"
+          assert not re.search(r"(?:^|\s)[1-9][0-9]* skip(?:\s|$)", output), "Plugin cases were skipped"
+          PY
+      
+      - name: Run canonical Plugin build
+        id: plugin_build
+        if: always() && steps.runtime.outcome == 'success'
+        continue-on-error: true
+        run: bash "$RUNNER_TEMP/modular-run-canonical.sh" plugin-build packages/plugin bun run build
+      
+      # ROOT_A47_RUNTIME_WITNESS_AFTER_PLUGIN_BUILD
+      - name: Prove SDK bytes and emitted fresh Node and compiled metadata
+        id: sdk_witness
+        if: always() && steps.plugin_build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bash "$RUNNER_TEMP/modular-run-canonical.sh" sdk-runtime packages/plugin bun "$RUNNER_TEMP/a47-sdk-runtime.mjs"
+      - name: Require every result and an unchanged product
+        id: final
+        if: always()
+        env:
+          QUAL_OUTCOMES: |
+            {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "setup": "${{ steps.setup.outcome }}", "runtime": "${{ steps.runtime.outcome }}", "types": "${{ steps.types.outcome }}", "plugin_tests": "${{ steps.plugin_tests.outcome }}", "plugin_build": "${{ steps.plugin_build.outcome }}", "sdk_witness": "${{ steps.sdk_witness.outcome }}"}
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, subprocess, sys
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence"
+          directory.mkdir(parents=True, exist_ok=True)
+          outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+          if os.environ.get("QUAL_NODE_VERSION") == "24.15.0" and "QUAL_DESKTOP_BUILD" in os.environ:
+              outcomes["native"] = os.environ["QUAL_NATIVE"]
+              outcomes["native_layout"] = os.environ["QUAL_NATIVE_LAYOUT"]
+              outcomes["desktop_build"] = os.environ["QUAL_DESKTOP_BUILD"]
+              outcomes["worker_witness"] = os.environ["QUAL_WORKER_WITNESS"]
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+          source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+          receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+          (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+          assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+          assert not source["trackedStatus"], "Tracked product changed during qualification"
+          subprocess.run(["git", "diff", "--exit-code"], check=True)
+          subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+          assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+          PY
+      - name: Preserve source identities and every command receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-owner-types-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/modular-owner-evidence/
+            ${{ runner.temp }}/modular-extra-evidence/
+
+  browser:
+    name: Desktop and Session UI canonical browser suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the exact product
+        id: checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.QUAL_PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Admit product and workflow snapshot identities
+        id: pins
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, re, subprocess
+          evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence"
+          evidence.mkdir(parents=True, exist_ok=True)
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+          expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+          observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                      "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                      "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                      "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                      "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                      "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                      "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+          receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                     "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                     "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+          (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+          assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+          assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+          assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+          assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+          assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+          assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+          assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+          assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+          assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+          assert observed["snapshotDelta"] == [".github/workflows/modular-owner-qualification.yml"]
+          assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+          subprocess.run(["git", "diff", "--exit-code"], check=True)
+          subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+          PY
+      - name: Materialize modular-run-canonical.sh outside the product
+        id: materialize_modular_run_canonical_sh
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/modular-run-canonical.sh" <<'MODULAR_MODULAR_RUN_CANONICAL_SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          name="$1"
+          relative="$2"
+          shift 2
+          [[ "$name" =~ ^[a-z0-9-]+$ ]]
+          directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+          [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+          evidence="$RUNNER_TEMP/modular-owner-evidence/commands"
+          mkdir -p "$evidence"
+          started="$(date -u +%FT%TZ)"
+          set +e
+          (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+          status="$?"
+          set -e
+          finished="$(date -u +%FT%TZ)"
+          python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          name, relative, status, started, finished, *argv = sys.argv[1:]
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence" / "commands"
+          def output(stream):
+              target = directory / (name + "." + stream)
+              data = target.read_bytes()
+              return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+          receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                     "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                     "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                     "stdout": output("stdout"), "stderr": output("stderr")}
+          (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+          PY
+          cat "$evidence/$name.stdout"
+          cat "$evidence/$name.stderr" >&2
+          exit "$status"
+          MODULAR_MODULAR_RUN_CANONICAL_SH
+      - name: Install canonical pinned Bun and frozen dependencies with Node 24
+        id: setup
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      
+      - name: Record and verify canonical installed toolchain
+        id: runtime
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+          bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+          node = subprocess.check_output(["node", "--version"], text=True).strip()
+          receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence/toolchain.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          assert bun == expected and node == "v24.15.0"
+          assert not os.environ.get("NODE_OPTIONS")
+          PY
+      - name: Build or restore source-keyed real Omni companions
+        id: native
+        uses: ./.github/actions/omni-binaries
+      - name: Run Desktop canonical browser suite
+        id: desktop_browser
+        continue-on-error: true
+        timeout-minutes: 8
+        run: bash "$RUNNER_TEMP/modular-run-canonical.sh" desktop-browser apps/desktop bun run test:browser
+      
+      - name: Run Session UI canonical browser suite
+        id: sessionui_browser
+        if: always() && steps.native.outcome == 'success' && steps.runtime.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: bash "$RUNNER_TEMP/modular-run-canonical.sh" sessionui-browser packages/session-ui bun run test:browser
+      - name: Require every result and an unchanged product
+        id: final
+        if: always()
+        env:
+          QUAL_OUTCOMES: |
+            {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "setup": "${{ steps.setup.outcome }}", "runtime": "${{ steps.runtime.outcome }}", "native": "${{ steps.native.outcome }}", "desktop_browser": "${{ steps.desktop_browser.outcome }}", "sessionui_browser": "${{ steps.sessionui_browser.outcome }}"}
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, subprocess, sys
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence"
+          directory.mkdir(parents=True, exist_ok=True)
+          outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+          if os.environ.get("QUAL_NODE_VERSION") == "24.15.0" and "QUAL_DESKTOP_BUILD" in os.environ:
+              outcomes["native"] = os.environ["QUAL_NATIVE"]
+              outcomes["native_layout"] = os.environ["QUAL_NATIVE_LAYOUT"]
+              outcomes["desktop_build"] = os.environ["QUAL_DESKTOP_BUILD"]
+              outcomes["worker_witness"] = os.environ["QUAL_WORKER_WITNESS"]
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+          source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+          receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+          (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+          assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+          assert not source["trackedStatus"], "Tracked product changed during qualification"
+          subprocess.run(["git", "diff", "--exit-code"], check=True)
+          subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+          assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+          PY
+      - name: Preserve source identities and every command receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-owner-browser-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/modular-owner-evidence/
+            ${{ runner.temp }}/modular-extra-evidence/
+
+  native_config:
+    name: Native Node ${{ matrix.node }} bootstrap and real config
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20.19.0", "24.15.0"]
+    env:
+      QUAL_NODE_VERSION: ${{ matrix.node }}
+    steps:
+      - name: Checkout the exact product
+        id: checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.QUAL_PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Admit product and workflow snapshot identities
+        id: pins
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, re, subprocess
+          evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence"
+          evidence.mkdir(parents=True, exist_ok=True)
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+          expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+          observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                      "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                      "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                      "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                      "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                      "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                      "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+          receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                     "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                     "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+          (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+          assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+          assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+          assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+          assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+          assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+          assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+          assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+          assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+          assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+          assert observed["snapshotDelta"] == [".github/workflows/modular-owner-qualification.yml"]
+          assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+          subprocess.run(["git", "diff", "--exit-code"], check=True)
+          subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+          PY
+      - name: Materialize modular-run-canonical.sh outside the product
+        id: materialize_modular_run_canonical_sh
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/modular-run-canonical.sh" <<'MODULAR_MODULAR_RUN_CANONICAL_SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          name="$1"
+          relative="$2"
+          shift 2
+          [[ "$name" =~ ^[a-z0-9-]+$ ]]
+          directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+          [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+          evidence="$RUNNER_TEMP/modular-owner-evidence/commands"
+          mkdir -p "$evidence"
+          started="$(date -u +%FT%TZ)"
+          set +e
+          (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+          status="$?"
+          set -e
+          finished="$(date -u +%FT%TZ)"
+          python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          name, relative, status, started, finished, *argv = sys.argv[1:]
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence" / "commands"
+          def output(stream):
+              target = directory / (name + "." + stream)
+              data = target.read_bytes()
+              return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+          receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                     "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                     "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                     "stdout": output("stdout"), "stderr": output("stderr")}
+          (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+          PY
+          cat "$evidence/$name.stdout"
+          cat "$evidence/$name.stderr" >&2
+          exit "$status"
+          MODULAR_MODULAR_RUN_CANONICAL_SH
+      - name: Materialize modular-load-config.mjs outside the product
+        id: materialize_modular_load_config_mjs
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/modular-load-config.mjs" <<'MODULAR_MODULAR_LOAD_CONFIG_MJS'
+          // Qualification-only native Node script; pipe this file to Node from apps/desktop.
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { readFile, realpath, mkdir, writeFile } from "node:fs/promises"
+          import path from "node:path"
+          import { fileURLToPath } from "node:url"
+          import { loadConfigFromFile } from "electron-vite"
+          import { WorkspacePaths } from "@orchestra/script/workspace-paths/bootstrap"
+          
+          assert.equal(process.platform, "linux")
+          assert.equal(process.arch, "x64")
+          assert.equal(process.env.GITHUB_ACTIONS, "true")
+          assert.equal(process.versions.node, process.env.QUAL_NODE_VERSION)
+          assert.ok(["20.19.0", "24.15.0"].includes(process.versions.node))
+          assert.deepEqual(process.execArgv, ["--input-type=module"])
+          assert.equal(process.env.NODE_OPTIONS ?? "", "")
+          const root = await realpath(process.env.GITHUB_WORKSPACE)
+          const desktop = await realpath(path.join(root, "apps/desktop"))
+          assert.equal(await realpath(process.cwd()), desktop)
+          const configFile = path.join(desktop, "electron.vite.config.ts")
+          const bootstrapPath = await realpath(fileURLToPath(import.meta.resolve("@orchestra/script/workspace-paths/bootstrap")))
+          assert.equal(bootstrapPath, await realpath(path.join(root, "packages/script/generated/workspace-paths/workspace-paths.js")))
+          const workspace = WorkspacePaths.make(desktop)
+          assert.equal(await realpath(workspace.module("app")), await realpath(path.join(root, "packages/app-shell")))
+          const electronViteEntry = await realpath(fileURLToPath(import.meta.resolve("electron-vite")))
+          let electronViteDirectory = path.dirname(electronViteEntry)
+          let electronVitePackage
+          for (;;) {
+            try {
+              const candidate = JSON.parse(await readFile(path.join(electronViteDirectory, "package.json"), "utf8"))
+              if (candidate.name === "electron-vite") { electronVitePackage = candidate; break }
+            } catch (error) {
+              if (error.code !== "ENOENT") throw error
+            }
+            const parent = path.dirname(electronViteDirectory)
+            assert.notEqual(parent, electronViteDirectory, "Cannot find installed electron-vite manifest")
+            electronViteDirectory = parent
+          }
+          assert.equal(electronVitePackage.version, "5.0.0")
+          const loaded = await loadConfigFromFile({ command: "build", mode: "production" }, configFile, desktop)
+          assert.ok(loaded && loaded.config)
+          assert.equal(await realpath(loaded.path), await realpath(configFile))
+          assert.ok(loaded.config.main && loaded.config.preload && loaded.config.renderer)
+          assert.equal(loaded.config.renderer.publicDir, path.join(workspace.module("app"), "public"))
+          assert.equal(loaded.config.renderer.root, "src/renderer")
+          assert.equal(loaded.config.main.build.rollupOptions.input["cli-digest-worker"], "src/main/cli-digest-worker.ts")
+          assert.deepEqual(loaded.config.main.build.rollupOptions.output.manualChunks["cli-artifact-integrity"], ["src/main/cli-artifact-integrity.ts"])
+          assert.equal(loaded.config.main.build.rollupOptions.output.entryFileNames({ name: "cli-digest-worker" }), "[name].mjs")
+          assert.equal(loaded.config.main.build.rollupOptions.output.chunkFileNames({ name: "cli-artifact-integrity" }), "chunks/[name].mjs")
+          assert.ok(Array.isArray(loaded.dependencies))
+          const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")
+          const inputs = []
+          for (const relative of ["apps/desktop/electron.vite.config.ts", "packages/script/package.json", "packages/script/generated/workspace-paths/workspace-paths.js", "packages/script/src/workspace-paths.ts"]) {
+            const bytes = await readFile(path.join(root, relative))
+            inputs.push({ path: relative, bytes: bytes.length, sha256: hash(bytes) })
+          }
+          const receipt = {
+            product: process.env.QUAL_PRODUCT_SHA, productTree: process.env.QUAL_PRODUCT_TREE,
+            snapshot: process.env.GITHUB_SHA, nodeVersion: process.versions.node,
+            execArgv: process.execArgv, nodeOptions: null, platform: process.platform, arch: process.arch,
+            loader: { api: "electron-vite.loadConfigFromFile", version: electronVitePackage.version, entry: electronViteEntry },
+            bootstrap: { publicSpecifier: "@orchestra/script/workspace-paths/bootstrap", resolved: bootstrapPath },
+            config: { path: loaded.path, dependencies: loaded.dependencies, rendererPublicDir: loaded.config.renderer.publicDir,
+              mainInput: loaded.config.main.build.rollupOptions.input, manualChunks: loaded.config.main.build.rollupOptions.output.manualChunks },
+            inputs, limits: "Native Node loads the actual Electron Vite 5 config and public generated JavaScript bootstrap. Desktop build is a separate canonical step in the Node 24 cell.",
+          }
+          const evidence = path.join(process.env.RUNNER_TEMP, "modular-owner-evidence")
+          await mkdir(evidence, { recursive: true })
+          await writeFile(path.join(evidence, "electron-vite-config.json"), JSON.stringify(receipt, null, 2) + "\n")
+          console.log(JSON.stringify({ event: "native-electron-vite-config-pass", node: process.versions.node, electronVite: electronVitePackage.version, bootstrap: bootstrapPath }))
+          MODULAR_MODULAR_LOAD_CONFIG_MJS
+      - name: Materialize a43-emitted-worker.mjs outside the product
+        id: materialize_a43_emitted_worker_mjs
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/a43-emitted-worker.mjs" <<'MODULAR_A43_EMITTED_WORKER_MJS'
+          // Qualification-only Node witness after the canonical Linux Desktop build.
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { builtinModules, createRequire } from "node:module"
+          import { copyFile, lstat, mkdir, mkdtemp, readFile, realpath, symlink, writeFile } from "node:fs/promises"
+          import path from "node:path"
+          import { fileURLToPath } from "node:url"
+          import { Worker } from "node:worker_threads"
+          
+          assert.equal(process.platform, "linux")
+          assert.equal(process.versions.node, "24.15.0")
+          assert.equal(process.env.GITHUB_ACTIONS, "true")
+          const root = await realpath(process.env.GITHUB_WORKSPACE)
+          const work = await mkdtemp(path.join(process.env.RUNNER_TEMP, "modular-worker-proof-"))
+          assert.ok(!fileURLToPath(import.meta.url).startsWith(root + path.sep))
+          const evidence = path.join(process.env.RUNNER_TEMP, "modular-extra-evidence")
+          await mkdir(evidence, { recursive: true })
+          const ts = createRequire(path.join(root, "packages/script/package.json"))("typescript")
+          const build = await realpath(path.join(root, "apps/desktop/out/main"))
+          const entry = "cli-digest-worker.mjs"
+          const isolated = path.join(work, "closure")
+          const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex")
+          const builtins = new Set(builtinModules.flatMap((name) => [name, "node:" + name.replace(/^node:/, "")]))
+          const closure = new Map()
+          const edges = []
+          async function visit(relative) {
+            if (closure.has(relative)) return
+            const source = path.resolve(build, relative)
+            assert.ok(source.startsWith(build + path.sep))
+            assert.equal(await realpath(source), source)
+            assert.equal((await lstat(source)).isFile(), true)
+            assert.match(relative, /\.(?:mjs|js)$/)
+            const bytes = await readFile(source)
+            const tree = ts.createSourceFile(relative, bytes.toString("utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
+            assert.equal(tree.parseDiagnostics.length, 0, relative + ": parse diagnostics")
+            const imports = []
+            function scan(node) {
+              if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) {
+                assert.ok(ts.isStringLiteral(node.moduleSpecifier))
+                imports.push(node.moduleSpecifier.text)
+              }
+              if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+                  (ts.isIdentifier(node.expression) && node.expression.text === "require"))) {
+                assert.equal(node.arguments.length, 1)
+                assert.ok(ts.isStringLiteral(node.arguments[0]), relative + ": nonliteral module loader")
+                imports.push(node.arguments[0].text)
+              }
+              ts.forEachChild(node, scan)
+            }
+            scan(tree)
+            closure.set(relative, { bytes: bytes.length, sha256: sha256(bytes) })
+            const destination = path.join(isolated, relative)
+            await mkdir(path.dirname(destination), { recursive: true })
+            await copyFile(source, destination)
+            assert.equal(sha256(await readFile(destination)), sha256(bytes))
+            for (const specifier of imports) {
+              if (builtins.has(specifier)) { edges.push({ from: relative, to: specifier, kind: "builtin" }); continue }
+              assert.ok(specifier.startsWith("./") || specifier.startsWith("../"), relative + ": external package " + specifier)
+              const target = path.posix.normalize(path.posix.join(path.posix.dirname(relative), specifier))
+              assert.ok(!target.startsWith("../") && !path.posix.isAbsolute(target))
+              edges.push({ from: relative, to: target, kind: "emitted" })
+              await visit(target)
+            }
+          }
+          await visit(entry)
+          assert.ok(closure.has("chunks/cli-artifact-integrity.mjs"), "The real shared integrity chunk must be emitted and used")
+          process.chdir(work)
+          const target = "linux-x64-baseline"
+          assert.equal(process.arch, "x64")
+          const payload = Buffer.from("modular CLI digest worker positive control\n")
+          const digest = sha256(payload)
+          const fixtureRoot = path.join(work, "fixtures")
+          await mkdir(fixtureRoot)
+          async function fixture(name, kind) {
+            const directory = path.join(fixtureRoot, name)
+            await mkdir(directory)
+            const file = path.join(directory, "orchestra")
+            if (kind === "symlink") {
+              const outside = path.join(work, "outside-payload")
+              await writeFile(outside, payload, { flag: "wx" })
+              await symlink(outside, file)
+            } else await writeFile(file, kind === "tampered" ? Buffer.from("tampered\n") : payload, { flag: "wx" })
+            await writeFile(path.join(directory, "manifest.json"), JSON.stringify({ schema: 1, version: "fixture-worker-1",
+              artifacts: [{ target, file: "orchestra", sha256: digest }] }), { flag: "wx" })
+            return directory
+          }
+          async function execute(name, directory) {
+            const started = Date.now()
+            const messages = []
+            let error
+            const worker = new Worker(path.join(isolated, entry), {
+              env: {}, execArgv: [], workerData: { directory, target },
+            })
+            const result = await new Promise((resolve, reject) => {
+              const timer = setTimeout(() => {
+                worker.terminate().then(() => reject(new Error("worker deadline exceeded")))
+              }, 30000)
+              worker.on("message", (message) => messages.push(message))
+              worker.once("error", (cause) => { error = { name: cause.name, message: cause.message } })
+              worker.once("exit", (exitCode) => { clearTimeout(timer); resolve({ exitCode }) })
+            })
+            return { name, directory, started, finished: Date.now(), ...result, messages, error }
+          }
+          const positiveDirectory = await fixture("valid", "valid")
+          const positive = await execute("valid-bytes", positiveDirectory)
+          assert.equal(positive.exitCode, 0)
+          assert.equal(positive.error, undefined)
+          assert.equal(positive.messages.length, 1)
+          assert.deepEqual(positive.messages[0].artifact, { path: path.join(positiveDirectory, "orchestra"), version: "fixture-worker-1" })
+          assert.ok(positive.messages[0].verifiedAt >= positive.started && positive.messages[0].verifiedAt <= positive.finished)
+          const tampered = await execute("tampered-bytes", await fixture("tampered", "tampered"))
+          assert.notEqual(tampered.exitCode, 0)
+          assert.equal(tampered.messages.length, 0)
+          assert.match(tampered.error?.message ?? "", /CLI artifact digest mismatch/)
+          const linked = await execute("symlink-artifact", await fixture("symlink", "symlink"))
+          assert.notEqual(linked.exitCode, 0)
+          assert.equal(linked.messages.length, 0)
+          assert.match(linked.error?.message ?? "", /CLI artifact must be a confined regular file/)
+          const receipt = { product: process.env.QUAL_PRODUCT_SHA, productTree: process.env.QUAL_PRODUCT_TREE,
+            snapshot: process.env.GITHUB_SHA, nodeVersion: process.versions.node, arch: process.arch,
+            emittedClosure: Object.fromEntries(closure), moduleEdges: edges,
+            workerOptions: { env: {}, execArgv: [] }, workerCwd: work, workerEntry: path.join(isolated, entry),
+            controls: [positive, tampered, linked],
+            limits: "Real emitted worker and shared chunk under native Linux Node. Synthetic integrity payload; no CLI execution, macOS signing or installed Desktop claim." }
+          await writeFile(path.join(evidence, "a43-emitted-worker.json"), JSON.stringify(receipt, null, 2) + "\n")
+          console.log(JSON.stringify({ event: "a43-emitted-worker-pass", files: closure.size, controls: 3 }))
+          MODULAR_A43_EMITTED_WORKER_MJS
+      - name: Select native Node before dependency installation
+        id: bootstrap_node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      
+      - name: Run six native Node cases without installed dependencies
+        id: bootstrap
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          [[ "$(node --version)" == "v$QUAL_NODE_VERSION" ]]
+          [[ ! -e node_modules && ! -e packages/script/node_modules && ! -e apps/desktop/node_modules ]]
+          bash "$RUNNER_TEMP/modular-run-canonical.sh" bootstrap-node packages/script node --test test/workspace-paths-bootstrap.node-smoke.mjs
+          python3 <<'PY'
+          import os, pathlib, re
+          evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence/commands"
+          output = (evidence / "bootstrap-node.stdout").read_text() + (evidence / "bootstrap-node.stderr").read_text()
+          output = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", output)
+          for label, count in {"tests": 6, "pass": 6, "fail": 0, "cancelled": 0, "skipped": 0}.items():
+              assert re.search(r"(?m)^(?:#|ℹ) " + label + " " + str(count) + r"$", output), "Missing exact native smoke summary: " + label
+          PY
+      - name: Install canonical pinned Bun and frozen dependencies with Node 24
+        id: setup
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      
+      - name: Record and verify canonical installed toolchain
+        id: runtime
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+          bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+          node = subprocess.check_output(["node", "--version"], text=True).strip()
+          receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence/toolchain.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          assert bun == expected and node == "v24.15.0"
+          assert not os.environ.get("NODE_OPTIONS")
+          PY
+      - name: Reselect the matrix Node for the real native config loader
+        id: config_node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      
+      - name: Load actual Electron Vite 5 config under native Node
+        id: config_load
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bash "$RUNNER_TEMP/modular-run-canonical.sh" electron-vite-config apps/desktop node --input-type=module < "$RUNNER_TEMP/modular-load-config.mjs"
+      
+      - name: Build or restore real Omni companions for Desktop prebuild
+        id: native
+        if: matrix.node == '24.15.0' && steps.config_load.outcome == 'success'
+        uses: ./.github/actions/omni-binaries
+      
+      - name: Lay out the actual companions for canonical Desktop and CLI build
+        id: native_layout
+        if: matrix.node == '24.15.0' && steps.native.outcome == 'success'
+        run: |
+          set -euo pipefail
+          directory="$RUNNER_TEMP/modular-owner-omni"
+          mkdir -p "$directory/linux-x64-gnu"
+          for target in "$directory/linux-x64-gnu" "$directory"; do
+            cp "$HUGR_OMNI_ADDON" "$target/hugr_omni.node"
+            cp "$HUGR_OMNI_SUPERVISOR" "$target/hugr-omni-supervisor"
+            chmod +x "$target/hugr-omni-supervisor"
+            cmp "$HUGR_OMNI_ADDON" "$target/hugr_omni.node"
+            cmp "$HUGR_OMNI_SUPERVISOR" "$target/hugr-omni-supervisor"
+          done
+          printf 'OMNI_ARTIFACTS=%s\n' "$directory" >> "$GITHUB_ENV"
+          sha256sum "$HUGR_OMNI_ADDON" "$HUGR_OMNI_SUPERVISOR" "$directory/linux-x64-gnu/hugr_omni.node" "$directory/linux-x64-gnu/hugr-omni-supervisor" > "$RUNNER_TEMP/modular-owner-evidence/omni-companions.sha256"
+      
+      - name: Run canonical Desktop prebuild and build under Node 24
+        id: desktop_build
+        if: matrix.node == '24.15.0' && steps.config_load.outcome == 'success' && steps.native_layout.outcome == 'success'
+        continue-on-error: true
+        env:
+          # Same builder memory allowance as the canonical Desktop release workflow.
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: bash "$RUNNER_TEMP/modular-run-canonical.sh" desktop-build apps/desktop bun run build
+      
+      # ROOT_A43_WORKER_WITNESS_AFTER_DESKTOP_BUILD
+      - name: Exercise the real emitted Desktop worker outside checkout
+        id: worker_witness
+        if: always() && matrix.node == '24.15.0' && steps.desktop_build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bash "$RUNNER_TEMP/modular-run-canonical.sh" desktop-worker apps/desktop node "$RUNNER_TEMP/a43-emitted-worker.mjs"
+      - name: Require every result and an unchanged product
+        id: final
+        if: always()
+        env:
+          QUAL_OUTCOMES: |
+            {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "bootstrap_node": "${{ steps.bootstrap_node.outcome }}", "bootstrap": "${{ steps.bootstrap.outcome }}", "setup": "${{ steps.setup.outcome }}", "runtime": "${{ steps.runtime.outcome }}", "config_node": "${{ steps.config_node.outcome }}", "config_load": "${{ steps.config_load.outcome }}"}
+          QUAL_NATIVE: ${{ steps.native.outcome }}
+          QUAL_NATIVE_LAYOUT: ${{ steps.native_layout.outcome }}
+          QUAL_DESKTOP_BUILD: ${{ steps.desktop_build.outcome }}
+          QUAL_WORKER_WITNESS: ${{ steps.worker_witness.outcome }}
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json, os, pathlib, subprocess, sys
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence"
+          directory.mkdir(parents=True, exist_ok=True)
+          outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+          if os.environ.get("QUAL_NODE_VERSION") == "24.15.0" and "QUAL_DESKTOP_BUILD" in os.environ:
+              outcomes["native"] = os.environ["QUAL_NATIVE"]
+              outcomes["native_layout"] = os.environ["QUAL_NATIVE_LAYOUT"]
+              outcomes["desktop_build"] = os.environ["QUAL_DESKTOP_BUILD"]
+              outcomes["worker_witness"] = os.environ["QUAL_WORKER_WITNESS"]
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+          source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+          receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+          (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+          assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+          assert not source["trackedStatus"], "Tracked product changed during qualification"
+          subprocess.run(["git", "diff", "--exit-code"], check=True)
+          subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+          assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+          PY
+      - name: Preserve source identities and every command receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-owner-node-${{ matrix.node }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/modular-owner-evidence/
+            ${{ runner.temp }}/modular-extra-evidence/
